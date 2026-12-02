@@ -7,10 +7,7 @@ const TARIEVEN = {
   apps: {
     rekenen:      { naam: 'Rekenen',      maand: 250, jaar: 2000 },
     taal:         { naam: 'Taal',         maand: 250, jaar: 2000 },
-    engels:       { naam: 'Engels',       maand: 250, jaar: 2000 },
-    geschiedenis: { naam: 'Geschiedenis', maand: 250, jaar: 2000 },
-    woordjes:     { naam: 'Woordjes',     maand: 150, jaar: 1200 },
-    topo:         { naam: 'Topo',         maand: 250, jaar: 2000 },
+    topo:         { naam: 'Topo',         maand: null, jaar: null },   // prijs volgt
   },
   combi: { maand: 400, jaar: 3500 },       // Rekenen + Taal samen
   korting: [0, 0.40, 0.50, 0.60],          // 1e kind volle prijs, 2e 40%, 3e 50%, 4e 60%
