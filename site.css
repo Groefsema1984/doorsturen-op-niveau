@@ -60,7 +60,7 @@ main section:last-child{padding-bottom:3.5rem}
 .film{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1.5rem;align-items:center}
 @media (max-width:820px){.film{grid-template-columns:1fr}}
 .film video{width:100%;border-radius:var(--on-radius);background:#000;display:block;aspect-ratio:16/9}
-.film ol{margin:0;padding-left:1.2rem}
+.film ol{margin:0;padding:1.1rem 1.25rem 1.1rem 2.6rem}
 .film ol li{margin:.35rem 0}
 .schermen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1rem}
 .schermen figure{margin:0;background:var(--on-kaart);border:1px solid var(--on-lijn);border-radius:var(--on-radius);overflow:hidden}
