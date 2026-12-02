@@ -136,3 +136,4 @@ tr.combi{background:var(--on-vak-bg)}
   .on-balk .on-knop-actie{padding:.5rem .8rem;font-size:.88rem}
   .on-tab{padding:.35rem .55rem;font-size:.85rem}
 }
+.faq-film{margin:0 0 1rem}.faq-film video{width:100%;max-width:720px;border-radius:var(--on-radius);background:#000;display:block;aspect-ratio:16/9}
