@@ -1,6 +1,6 @@
 // Prijzen voor op de website van Op Niveau. © 2026 Op Niveau
 // LET OP: de server rekent zelf (RekenenopNiveau: platform/supabase/functions/_shared/regels.js).
-// Deze kopie is alleen om te tonen. Topo heeft nog geen prijs (null).
+// Deze kopie is alleen om te tonen.
 'use strict';
 const TARIEVEN = {
   proefDagen: 7,
@@ -10,7 +10,7 @@ const TARIEVEN = {
     engels:       { naam: 'Engels',       maand: 250, jaar: 2000 },
     geschiedenis: { naam: 'Geschiedenis', maand: 250, jaar: 2000 },
     woordjes:     { naam: 'Woordjes',     maand: 150, jaar: 1200 },
-    topo:         { naam: 'Topo',         maand: null, jaar: null },
+    topo:         { naam: 'Topo',         maand: 250, jaar: 2000 },
   },
   combi: { maand: 400, jaar: 3500 },       // Rekenen + Taal samen
   korting: [0, 0.40, 0.50, 0.60],          // 1e kind volle prijs, 2e 40%, 3e 50%, 4e 60%
