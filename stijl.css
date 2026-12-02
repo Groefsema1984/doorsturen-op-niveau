@@ -1,0 +1,116 @@
+/* Taal en Rekenen op Niveau · ouderomgeving. © 2026 Op Niveau */
+@font-face{font-family:Raleway;src:url(fonts/raleway-latin.woff2) format('woff2');font-weight:300 800;font-display:swap}
+:root{--oranje:#F08A09;--knop:#B85F00;--ink:#171C24;--zacht:#5B6270;--lijn:#E4E1DA;--bg:#FAF8F4;--kaart:#fff;--groen:#1F7A4D;--rood:#B3261E;--taal:#2F6FB3;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--ink:#F2EFE9;--zacht:#A8ADB8;--lijn:#2E3440;--bg:#12161D;--kaart:#1A1F28;--knop:#F08A09;--groen:#5FC38E;--rood:#F08A80;--taal:#7FB0E6;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.55 Raleway,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--knop)}
+h1,h2,h3{line-height:1.2;margin:0 0 .4em}
+h1{font-size:clamp(30px,5vw,46px);font-weight:800}
+h2{font-size:clamp(23px,3.2vw,30px);font-weight:750}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.smal{max-width:720px}
+header.top{display:flex;align-items:center;gap:12px;padding:14px 16px;max-width:1040px;margin:0 auto}
+header.top .merk{font-weight:800;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:10px}
+header.top .merk i{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--oranje) 50%,var(--taal) 50%);display:inline-block}
+header.top nav{margin-left:auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header.top nav a{text-decoration:none;color:var(--ink);font-weight:600}
+.held{padding:48px 0 32px}
+.held p.lead{font-size:20px;color:var(--zacht);max-width:640px}
+.knop{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 22px;font:inherit;font-weight:700;background:var(--knop);color:#fff;cursor:pointer;text-decoration:none;min-height:48px}
+.knop:hover{filter:brightness(1.07)}
+.knop.zacht{background:transparent;color:var(--knop);box-shadow:inset 0 0 0 2px var(--knop)}
+.knop.klein{padding:8px 14px;min-height:38px;font-size:15px}
+.knop.gevaar{background:var(--rood)}
+.knop:disabled{opacity:.55;cursor:default}
+.kaart{background:var(--kaart);border:1px solid var(--lijn);border-radius:16px;padding:22px;margin:16px 0}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.prijs{font-size:34px;font-weight:800}
+.prijs small{font-size:16px;font-weight:600;color:var(--zacht)}
+.zacht{color:var(--zacht)}
+.klein{font-size:15px}
+.label{display:block;font-weight:700;margin:14px 0 6px}
+input[type=email],input[type=text],select{width:100%;font:inherit;padding:12px;border-radius:10px;border:1px solid var(--lijn);background:var(--bg);color:var(--ink);min-height:48px}
+.vink{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:15px}
+.vink input{width:20px;height:20px;margin-top:2px;flex:none}
+.rij{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.rij>.ruimte{flex:1}
+.status{display:inline-block;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700;background:var(--lijn)}
+.status.ok{background:color-mix(in srgb,var(--groen) 18%,transparent);color:var(--groen)}
+.status.let{background:color-mix(in srgb,var(--oranje) 22%,transparent);color:var(--knop)}
+.status.uit{background:color-mix(in srgb,var(--rood) 15%,transparent);color:var(--rood)}
+.code{font:700 30px/1.2 ui-monospace,Menlo,monospace;letter-spacing:3px;padding:10px 0}
+.melding{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;max-width:min(92vw,560px);z-index:9;box-shadow:0 8px 30px #0004}
+.melding.fout{background:var(--rood);color:#fff}
+.verborgen{display:none!important}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--lijn);vertical-align:top}
+.tabel{overflow-x:auto}
+.stappen{counter-reset:s;list-style:none;padding:0}
+.stappen li{counter-increment:s;position:relative;padding-left:44px;margin:14px 0}
+.stappen li:before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--oranje);color:#fff;font-weight:800;display:grid;place-items:center}
+.cijfer{font-size:30px;font-weight:800}
+footer{margin:48px 0 0;padding:24px 16px;border-top:1px solid var(--lijn);color:var(--zacht);font-size:14px;text-align:center}
+.concept{background:color-mix(in srgb,var(--oranje) 16%,transparent);border-left:4px solid var(--oranje);padding:10px 14px;border-radius:8px;font-size:15px}
+.app-r{border-top:5px solid var(--oranje)} .app-t{border-top:5px solid var(--taal)} .app-w{border-top:5px solid #2F6FB3} .app-e{border-top:5px solid #6544B8} .app-g{border-top:5px solid #8A4B2A}
+@media (max-width:560px){header.top nav{gap:10px;font-size:15px}.kaart{padding:16px}}
+.m0{margin:0}.mt{margin-top:14px}
+/* basissite: filmpje, schermafdrukken, prijzen */
+.eyebrow{font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--knop);margin:0 0 8px}
+.held.kort{padding:32px 0 8px}
+.film video{width:100%;border-radius:12px;display:block;background:#000;aspect-ratio:16/9}
+.twee{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.schermen{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.schermen figure{margin:0;background:var(--kaart);border:1px solid var(--lijn);border-radius:16px;overflow:hidden}
+.schermen img{width:100%;height:auto;display:block;border-bottom:1px solid var(--lijn)}
+.schermen figcaption{padding:14px 16px;font-size:15px}
+header.top nav a[aria-current]{color:var(--knop)}
+.app-rt{border-top:5px solid;border-image:linear-gradient(90deg,var(--oranje) 50%,var(--taal) 50%) 1}
+.pakketten{margin:8px 0}
+.pakket{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--lijn);border-radius:14px;padding:16px;cursor:pointer;background:var(--bg)}
+.pakket>span{display:flex;flex-direction:column;gap:4px}
+.pakket input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--knop)}
+.pakket:has(input:checked){border-color:var(--knop);box-shadow:0 0 0 1px var(--knop)}
+.pakket .prijs{font-size:26px}
+.mt2{margin-top:26px}
+.schakel{display:inline-flex;flex-wrap:wrap;gap:6px;background:var(--bg);border:1px solid var(--lijn);border-radius:12px;padding:4px}
+.schakel label{cursor:pointer}
+.schakel input{position:absolute;opacity:0;pointer-events:none}
+.schakel span{display:block;padding:9px 18px;border-radius:9px;font-weight:700;min-width:48px;text-align:center}
+.schakel input:checked+span{background:var(--knop);color:#fff}
+.schakel input:focus-visible+span{outline:2px solid var(--knop);outline-offset:2px}
+.totaal{margin-top:20px;padding:16px;border-radius:12px;background:color-mix(in srgb,var(--oranje) 10%,transparent)}
+.totaal .rij{padding:3px 0}
+/* ouderportaal: stappen */
+.stapper{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.stapper li{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:12px;border:1px solid var(--lijn)}
+.stapper li b.nr{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--lijn);font-size:14px}
+.stapper li.klaar b.nr{background:var(--groen);color:#fff}
+.stapper li.nu{border-color:var(--knop);box-shadow:0 0 0 1px var(--knop)}
+.stapper li.nu b.nr{background:var(--knop);color:#fff}
+.uitleg-inlog{margin:0 0 6px;padding-left:20px}
+header.top nav a.knop{color:#fff}
+@media (max-width:560px){header.top{flex-wrap:wrap;row-gap:8px}header.top nav{margin-left:0;width:100%;justify-content:space-between;gap:8px}}
+/* prijzentabel en aanmelden */
+.prijstabel{font-size:16px}
+.prijstabel th,.prijstabel td{padding:14px 10px;vertical-align:middle}
+.prijstabel thead th{font-size:14px;color:var(--zacht);text-transform:uppercase;letter-spacing:.05em}
+.prijstabel tbody th small{display:block;font-weight:400;color:var(--zacht);font-size:14px}
+.prijstabel td a{text-decoration:none;color:var(--ink);display:inline-block;padding:6px 12px;border-radius:10px;border:2px solid var(--lijn)}
+.prijstabel td a:hover{border-color:var(--knop)}
+.prijstabel td a b{font-size:22px;color:var(--knop)}
+.prijstabel tr.app-r th{border-left:5px solid var(--oranje)}.prijstabel tr.app-t th{border-left:5px solid var(--taal)}
+.prijstabel tr.app-rt th{border-left:5px solid var(--oranje);border-image:none}
+.prijstabel tr.app-rt{border-image:none}
+.prijstabel tr.app-w th{border-left:5px solid #2F6FB3}
+.prijstabel tr.app-e th{border-left:5px solid #6544B8}
+.prijstabel tr.app-g th{border-left:5px solid #8A4B2A}
+.mt1{margin-top:12px}
+.stapkop{display:flex;align-items:center;gap:10px;font-size:21px}
+.stapkop b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--oranje);color:#fff;font-size:16px}
+.overzicht h3{font-size:18px}
+.overzicht .prijs{font-size:26px}
+.prijstabel tr.app-r,.prijstabel tr.app-t,.prijstabel tr.app-rt,.prijstabel tr.app-w,.prijstabel tr.app-e,.prijstabel tr.app-g{border-top:0}
+#kiezer .pakketten{grid-template-columns:1fr}
+.pakket .status{align-self:flex-start}
+.code.verlopen{opacity:.35;text-decoration:line-through}

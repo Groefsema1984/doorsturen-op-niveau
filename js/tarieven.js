@@ -1,33 +1,29 @@
-// Prijzen voor op de website van Op Niveau. © 2026 Op Niveau
-// LET OP: de server rekent zelf (RekenenopNiveau: platform/supabase/functions/_shared/regels.js).
-// Deze kopie is alleen om te tonen. Topo heeft nog geen prijs (null).
+// Prijzen voor op de website. © 2026 Op Niveau
+// LET OP: de server rekent zelf (platform/supabase/functions/_shared/regels.js). Deze kopie is alleen om te tonen;
+// platformtest.mjs controleert dat beide gelijk zijn.
 'use strict';
 const TARIEVEN = {
   proefDagen: 7,
-  apps: {
-    rekenen:      { naam: 'Rekenen',      maand: 250, jaar: 2000 },
-    taal:         { naam: 'Taal',         maand: 250, jaar: 2000 },
-    engels:       { naam: 'Engels',       maand: 250, jaar: 2000 },
-    geschiedenis: { naam: 'Geschiedenis', maand: 250, jaar: 2000 },
-    woordjes:     { naam: 'Woordjes',     maand: 150, jaar: 1200 },
-    topo:         { naam: 'Topo',         maand: null, jaar: null },
+  pakketten: {
+    rekenen: { maand: '2.50', jaar: '20.00' },
+    taal:    { maand: '2.50', jaar: '20.00' },
+    combi:   { maand: '4.00', jaar: '35.00' },
+    woordjes:{ maand: '1.50', jaar: '12.00' },
+    engels:  { maand: '2.50', jaar: '20.00' },
+    geschiedenis: { maand: '2.50', jaar: '20.00' },
   },
-  combi: { maand: 400, jaar: 3500 },       // Rekenen + Taal samen
-  korting: [0, 0.40, 0.50, 0.60],          // 1e kind volle prijs, 2e 40%, 3e 50%, 4e 60%
+  extra: { woordjes: { maand: '1.50', jaar: '12.00' }, engels: { maand: '2.50', jaar: '20.00' }, geschiedenis: { maand: '2.50', jaar: '20.00' } },   // Woordjes, Engels of Geschiedenis erbij bij een ander pakket, per kind
+  korting: [0, 0.40, 0.50, 0.60],      // 1e kind volle prijs, 2e kind 40% korting, 3e 50%, 4e 60%
 };
-const euro = c => '€' + (c / 100).toFixed(2).replace('.', ',').replace(/,00$/, '');
-
-// prijs per kind (centen) voor een lijst apps; Rekenen + Taal samen = combi
-function prijsPerKind(apps, plan, t = TARIEVEN) {
-  const set = new Set(apps.filter(a => t.apps[a] && t.apps[a][plan] != null));
-  let c = 0;
-  if (set.has('rekenen') && set.has('taal')) { c += t.combi[plan]; set.delete('rekenen'); set.delete('taal'); }
-  set.forEach(a => { c += t.apps[a][plan]; });
-  return c;
-}
-function gezinsprijs(apps, plan, kinderen, t = TARIEVEN) {
-  const n = Math.min(t.korting.length, Math.max(1, kinderen | 0)), basis = prijsPerKind(apps, plan, t);
+const PAKKETNAAM = { combi: 'Rekenen + Taal', rekenen: 'Alleen Rekenen', taal: 'Alleen Taal', woordjes: 'Alleen Woordjes', engels: 'Alleen Engels', geschiedenis: 'Alleen Geschiedenis' };
+const EXTRAKORT = { woordjes: 'Woordjes', engels: 'Engels', geschiedenis: 'Geschiedenis' };
+// prijs per kind en totaal in centen; `t` mag ook de prijzen van de server zijn ({pakketten, extra, korting})
+// `extra`: lijst van extra modules (bijv. ['woordjes', 'engels']); niet bij het pakket van die app zelf
+function gezinsprijs(pakket, plan, kinderen, t = TARIEVEN, extra = []) {
+  const n = Math.min(t.korting.length, Math.max(1, kinderen | 0));
+  const ex = (extra || []).filter(x => t.extra && t.extra[x] && x !== pakket);
+  const basis = Math.round(parseFloat(t.pakketten[pakket][plan]) * 100) + ex.reduce((s, x) => s + Math.round(parseFloat(t.extra[x][plan]) * 100), 0);
   const perKind = []; for (let i = 0; i < n; i++) perKind.push(Math.round(basis * (1 - t.korting[i])));
   return { perKind, totaal: perKind.reduce((a, b) => a + b, 0) };
 }
-if (typeof module !== 'undefined') module.exports = { TARIEVEN, prijsPerKind, gezinsprijs, euro };
+const euroC = c => '€' + (c / 100).toFixed(2).replace('.', ',').replace(/,00$/, '');
