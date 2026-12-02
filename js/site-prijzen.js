@@ -12,7 +12,7 @@
     if (!apps.length) { uit.innerHTML = '<p class="zacht">Kies een of meer apps.</p>'; return; }
     const r = gezinsprijs(apps, plan, n);
     const regels = r.perKind.map((c, i) => '<li>' + (i + 1) + 'e kind: ' + euro(c) + (i ? ' (' + Math.round(TARIEVEN.korting[i] * 100) + '% korting)' : '') + '</li>').join('');
-    const combi = apps.length > 1 ? '<p class="klein zacht">' + (apps.length === 3 ? 'Alle drie' : 'Twee programma\'s') + ': staffelkorting verwerkt.</p>' : '';
+    const combi = apps.length > 1 ? '<p class="klein zacht">' + (apps.length === 3 ? 'Alle drie' : 'Twee apps') + ': staffelkorting verwerkt.</p>' : '';
     uit.innerHTML = '<span class="on-label">Totaal ' + per + '</span><span class="totaal on-cijfers">' + euro(r.totaal) + '</span>' +
       '<ul class="on-cijfers">' + regels + '</ul>' + combi +
       '<p class="klein zacht">De eerste ' + TARIEVEN.proefDagen + ' dagen zijn gratis.</p>';
