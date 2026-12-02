@@ -17,7 +17,7 @@
     grid.before(box); grid.classList.add('verborgen');
     for (const v of extraVakken) v.closest('label').classList.add('verborgen');
     appVakken.push(...box.querySelectorAll('input[name=kApp]'));
-    const kop = f.querySelector('.stapkop'); if (kop) kop.innerHTML = '<b>1</b> Kies 1, 2 of 3 programma\'s';
+    const kop = f.querySelector('.stapkop'); if (kop) kop.innerHTML = '<b>1</b> Kies 1, 2 of 3 apps';
   }
   // pakket en extra's uit de aangevinkte apps (alleen in de staffel)
   function vanApps() {
@@ -51,7 +51,7 @@
       const a = appVakken.filter(v => v.checked).map(v => NAAM[v.value]);
       document.getElementById('keuzeTekst').textContent = `${a.join(' + ')}, ${per}, ${n} ${n === 1 ? 'kind' : 'kinderen'}.`;
       const st = document.getElementById('kStaffel'), j = plan === 'jaar';
-      if (st) st.textContent = j ? 'Per kind: 1 programma €20, 2 programma\'s €35, alle 3 €45 per jaar.' : 'Per kind: 1 programma €2,50, 2 programma\'s €4, alle 3 €5 per maand.';
+      if (st) st.textContent = j ? 'Per kind: 1 app €20, 2 apps €35, alle 3 €45 per jaar.' : 'Per kind: 1 app €2,50, 2 apps €4, alle 3 €5 per maand.';
     }
     document.getElementById('opbouw').innerHTML = g.perKind.length > 1 ? g.perKind.map((c, i) =>
       `<div class="rij klein"><span class="ruimte">${i + 1}e kind${i ? ` (${Math.round(TARIEVEN.korting[i] * 100)}% korting)` : ''}</span><span>${euroC(c)}</span></div>`).join('') : '';
