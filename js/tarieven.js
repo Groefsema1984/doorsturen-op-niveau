@@ -1,21 +1,40 @@
-// Prijzen voor op de website van Op Niveau. © 2026 Op Niveau
-// LET OP: de server rekent zelf (RekenenopNiveau: platform/supabase/functions/_shared/regels.js).
-// Staffel per kind (Sander 2-12): 1 programma €2,50/€20, 2 programma's €4/€35, Rekenen + Taal + Topo €5/€45.
+// Prijzen voor op de website. © 2026 Op Niveau
+// LET OP: de server rekent zelf (platform/supabase/functions/_shared/regels.js). Deze kopie is alleen om te tonen;
+// platformtest.mjs controleert dat beide gelijk zijn.
 'use strict';
 const TARIEVEN = {
   proefDagen: 7,
-  apps: { rekenen: 'Rekenen', taal: 'Taal', topo: 'Topo' },
-  staffel: { maand: [0, 250, 400, 500], jaar: [0, 2000, 3500, 4500] },   // index = aantal programma's
-  korting: [0, 0.40, 0.50, 0.60],          // 1e kind volle prijs, 2e 40%, 3e 50%, 4e 60%
+  pakketten: {
+    rekenen: { maand: '2.50', jaar: '20.00' },
+    taal:    { maand: '2.50', jaar: '20.00' },
+    combi:   { maand: '4.00', jaar: '35.00' },
+    woordjes:{ maand: '1.50', jaar: '12.00' },
+    engels:  { maand: '2.50', jaar: '20.00' },
+    geschiedenis: { maand: '2.50', jaar: '20.00' },
+    topo: { maand: '2.50', jaar: '20.00' },
+    verkeer: { maand: '2.50', jaar: '20.00' },   // nog niet op de site (OPNIVEAU.toon)
+    typen: { maand: '2.50', jaar: '20.00' },   // nog niet op de site (OPNIVEAU.toon)
+    natuur: { maand: '2.50', jaar: '20.00' },   // nog niet op de site (OPNIVEAU.toon)
+    burgerschap: { maand: '2.50', jaar: '20.00' },   // nog niet op de site (OPNIVEAU.toon)
+  },
+  extra: { woordjes: { maand: '1.50', jaar: '12.00' }, engels: { maand: '2.50', jaar: '20.00' }, geschiedenis: { maand: '2.50', jaar: '20.00' }, topo: { maand: '2.50', jaar: '20.00' }, verkeer: { maand: '2.50', jaar: '20.00' }, typen: { maand: '2.50', jaar: '20.00' }, natuur: { maand: '2.50', jaar: '20.00' }, burgerschap: { maand: '2.50', jaar: '20.00' } },   // Woordjes, Engels, Geschiedenis, Topo of Verkeer erbij bij een ander pakket, per kind
+  // staffel Rekenen, Taal, Topo: Topo erbij bij Rekenen of Taal +€1,50/+€15, bij Rekenen + Taal +€1/+€10 (zie regels.js)
+  extraStaffel: { topo: { rekenen: { maand: '1.50', jaar: '15.00' }, taal: { maand: '1.50', jaar: '15.00' }, combi: { maand: '1.00', jaar: '10.00' } } },
+  korting: [0, 0.40, 0.50, 0.60],      // 1e kind volle prijs, 2e kind 40% korting, 3e 50%, 4e 60%
 };
-const euro = c => '€' + (c / 100).toFixed(2).replace('.', ',').replace(/,00$/, '');
-function prijsPerKind(apps, plan, t = TARIEVEN) {
-  const n = new Set(apps.filter(a => t.apps[a])).size;
-  return t.staffel[plan][Math.min(n, 3)];
+const PAKKETNAAM = { combi: 'Rekenen + Taal', rekenen: 'Alleen Rekenen', taal: 'Alleen Taal', woordjes: 'Alleen Woordjes', engels: 'Alleen Engels', geschiedenis: 'Alleen Geschiedenis', topo: 'Alleen Topo', verkeer: 'Alleen Verkeer', typen: 'Alleen Typen', natuur: 'Alleen Natuur & Techniek', burgerschap: 'Alleen Burgerschap' };
+const EXTRAKORT = { woordjes: 'Woordjes', engels: 'Engels', geschiedenis: 'Geschiedenis', topo: 'Topo', verkeer: 'Verkeer', typen: 'Typen', natuur: 'Natuur & Techniek', burgerschap: 'Burgerschap' };
+// prijs per kind en totaal in centen; `t` mag ook de prijzen van de server zijn ({pakketten, extra, korting})
+// `extra`: lijst van extra modules (bijv. ['woordjes', 'engels']); niet bij het pakket van die app zelf
+function extraPrijsSite(x, pakket, plan, t = TARIEVEN) {
+  const st = t.extraStaffel && t.extraStaffel[x] && t.extraStaffel[x][pakket];
+  return (st || t.extra[x])[plan];
 }
-function gezinsprijs(apps, plan, kinderen, t = TARIEVEN) {
-  const n = Math.min(t.korting.length, Math.max(1, kinderen | 0)), basis = prijsPerKind(apps, plan, t);
+function gezinsprijs(pakket, plan, kinderen, t = TARIEVEN, extra = []) {
+  const n = Math.min(t.korting.length, Math.max(1, kinderen | 0));
+  const ex = (extra || []).filter(x => t.extra && t.extra[x] && x !== pakket);
+  const basis = Math.round(parseFloat(t.pakketten[pakket][plan]) * 100) + ex.reduce((s, x) => s + Math.round(parseFloat(extraPrijsSite(x, pakket, plan, t)) * 100), 0);
   const perKind = []; for (let i = 0; i < n; i++) perKind.push(Math.round(basis * (1 - t.korting[i])));
   return { perKind, totaal: perKind.reduce((a, b) => a + b, 0) };
 }
-if (typeof module !== 'undefined') module.exports = { TARIEVEN, prijsPerKind, gezinsprijs, euro };
+const euroC = c => '€' + (c / 100).toFixed(2).replace('.', ',').replace(/,00$/, '');
