@@ -1,26 +1,17 @@
 // Prijzen voor op de website van Op Niveau. © 2026 Op Niveau
 // LET OP: de server rekent zelf (RekenenopNiveau: platform/supabase/functions/_shared/regels.js).
-// Deze kopie is alleen om te tonen.
+// Staffel per kind (Sander 2-12): 1 programma €2,50/€20, 2 programma's €4/€35, Rekenen + Taal + Topo €5/€45.
 'use strict';
 const TARIEVEN = {
   proefDagen: 7,
-  apps: {
-    rekenen:      { naam: 'Rekenen',      maand: 250, jaar: 2000 },
-    taal:         { naam: 'Taal',         maand: 250, jaar: 2000 },
-    topo:         { naam: 'Topo',         maand: null, jaar: null },   // prijs volgt
-  },
-  combi: { maand: 400, jaar: 3500 },       // Rekenen + Taal samen
+  apps: { rekenen: 'Rekenen', taal: 'Taal', topo: 'Topo' },
+  staffel: { maand: [0, 250, 400, 500], jaar: [0, 2000, 3500, 4500] },   // index = aantal programma's
   korting: [0, 0.40, 0.50, 0.60],          // 1e kind volle prijs, 2e 40%, 3e 50%, 4e 60%
 };
 const euro = c => '€' + (c / 100).toFixed(2).replace('.', ',').replace(/,00$/, '');
-
-// prijs per kind (centen) voor een lijst apps; Rekenen + Taal samen = combi
 function prijsPerKind(apps, plan, t = TARIEVEN) {
-  const set = new Set(apps.filter(a => t.apps[a] && t.apps[a][plan] != null));
-  let c = 0;
-  if (set.has('rekenen') && set.has('taal')) { c += t.combi[plan]; set.delete('rekenen'); set.delete('taal'); }
-  set.forEach(a => { c += t.apps[a][plan]; });
-  return c;
+  const n = new Set(apps.filter(a => t.apps[a])).size;
+  return t.staffel[plan][Math.min(n, 3)];
 }
 function gezinsprijs(apps, plan, kinderen, t = TARIEVEN) {
   const n = Math.min(t.korting.length, Math.max(1, kinderen | 0)), basis = prijsPerKind(apps, plan, t);
