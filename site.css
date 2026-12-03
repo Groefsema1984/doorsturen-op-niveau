@@ -29,7 +29,7 @@ main section:last-child{padding-bottom:3.5rem}
 .sectiekop p{margin:0;color:var(--on-zacht)}
 
 /* apps */
-.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1.1rem}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:1.1rem}
 .app{display:flex;flex-direction:column;gap:.75rem;border-top:4px solid var(--on-vak);box-shadow:var(--on-schaduw)}
 .app .wm{height:40px;width:auto;align-self:flex-start}
 .app p{margin:0}
@@ -160,3 +160,7 @@ tr.combi{background:var(--on-vak-bg)}
 .on-onder nav:not(.on-sociaal) a:hover{text-decoration:underline;color:#fff}
 @media (max-width:640px){.on-onder nav:not(.on-sociaal){margin-left:0;gap:6px 18px}}
 .on-onder nav.on-sociaal{margin-left:0}
+
+/* Typen op Niveau (vierde vak): roze, zoals in de app */
+[data-vak="typen"]{--on-vak:#B23A6E;--on-vak-banner:#F48FB8;--on-vak-bg:#FBEAF2}
+.b-typen{background:#F48FB8}
