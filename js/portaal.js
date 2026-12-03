@@ -366,7 +366,7 @@ async function nieuweCodes() {
     const codes = await functie('ouder', { actie: 'nieuwe_codes' });
     toon('#portaal', false);
     toonCodes(codes, async () => { await sb.auth.signOut(); await logInMetCode(codes.accountcode); await laad(); });
-  } catch (e) { melding(e.message, true); }
+  } catch (e) { await sb.auth.signOut(); await laad(); melding(e.message, true, 10000); }   // bv. een beheeraccount: niet omzetten, uitloggen
 }
 async function verwijder() {
   if ($('#bevestig').value.trim() !== 'VERWIJDER') return melding('Typ VERWIJDER om te bevestigen.', true);
