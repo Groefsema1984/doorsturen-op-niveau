@@ -1,2 +1,6 @@
 User-agent: *
-Disallow: /
+Allow: /
+Disallow: /beheer.html
+Disallow: /account.html
+
+Sitemap: https://op-niveau.nl/sitemap.xml
