@@ -6,7 +6,7 @@ const TARIEVEN = {
   proefDagen: 7,
   apps: { rekenen: 'Rekenen', taal: 'Taal', topo: 'Topo' },
   staffel: { maand: [0, 250, 400, 500], jaar: [0, 2000, 3500, 4500] },   // index = aantal programma's
-  korting: [0, 0.40, 0.50, 0.60],          // 1e kind volle prijs, 2e 40%, 3e 50%, 4e 60%
+  korting: [0, 0.20, 0.30, 0.40],          // 1e kind volle prijs, 2e 20%, 3e 30%, 4e 40%
 };
 const euro = c => '€' + (c / 100).toFixed(2).replace('.', ',').replace(/,00$/, '');
 function prijsPerKind(apps, plan, t = TARIEVEN) {
