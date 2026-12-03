@@ -17,8 +17,26 @@
     else if (d !== ty && ty.checked && !d.checked) ty.checked = false;   // app uit: geen Compleet meer
     else if (d !== ty && ty.checked && d.checked && anderAan.length < DRIE.length) ty.checked = false;   // Typen los + andere app: wordt gewoon een abonnement
   }
+  // de knop Aanmelden geeft de keuze uit de rekenhulp mee (zelfde pakketten als het portaal)
+  function zetAanmeldLink(apps, plan, n) {
+    const k = document.getElementById('rekenAanmelden'); if (!k) return;
+    const abo = apps.filter(a => TARIEVEN.apps[a]);
+    let url = 'account.html?aanmelden=1', tekst = 'Aanmelden: 7 dagen gratis';
+    if (apps.includes('typen') && abo.length === DRIE.length) url += '&pakket=compleet&plan=jaar&n=' + n;
+    else if (apps.includes('typen')) { url = 'account.html?kopen=typen'; tekst = 'Typcursus kopen'; }
+    else if (abo.length) {
+      const r = abo.includes('rekenen'), t = abo.includes('taal');
+      const pakket = r && t ? 'combi' : r ? 'rekenen' : t ? 'taal' : abo[0];
+      const extra = abo.filter(a => a !== pakket && !(pakket === 'combi' && (a === 'rekenen' || a === 'taal')));
+      url += '&pakket=' + pakket + '&plan=' + plan + '&n=' + n + (extra.length ? '&extra=' + extra.join(',') : '');
+    }
+    k.href = url; k.textContent = tekst;
+  }
   function reken(e) {
     regelTypen(e);
+    { const a0 = [...f.querySelectorAll('input[name=app]:checked')].map(i => i.value);
+      const pl = f.querySelector('input[name=plan]:checked').value, n0 = parseInt(f.querySelector('input[name=kinderen]:checked').value, 10);
+      zetAanmeldLink(a0, a0.includes('typen') && DRIE.every(a => a0.includes(a)) ? 'jaar' : pl, n0); }
     let apps = [...f.querySelectorAll('input[name=app]:checked')].map(i => i.value);
     const alleVier = apps.includes('typen') && DRIE.every(a => apps.includes(a));
     // Compleet kan alleen per jaar
