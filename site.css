@@ -68,7 +68,11 @@ main section:last-child{padding-bottom:3.5rem}
 .schermen figcaption{padding:.75rem .9rem;font-size:.92rem}
 
 /* stappen */
-.stappen{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:1rem}
+.stappen{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:1rem}
+/* stappen: telefoon 1 kolom, daarna 2 naast 2, 3 naast 3 en op een groot scherm alle 6 op één rij */
+@media (min-width:480px){.stappen{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:760px){.stappen{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1100px){.stappen{grid-template-columns:repeat(6,1fr);gap:.85rem}.stappen li{padding:.9rem}}
 .stappen li{counter-increment:s;background:var(--on-kaart);border:1px solid var(--on-lijn);border-radius:var(--on-radius);padding:1rem;font-size:.95rem}
 .stappen li::before{content:counter(s);display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--on-navy);color:#fff;font:800 .95rem var(--on-kop);margin-bottom:.55rem}
 .stappen b{display:block;font-family:var(--on-kop);margin-bottom:.2rem}
@@ -80,7 +84,7 @@ main section:last-child{padding-bottom:3.5rem}
 .school p{margin:0}
 
 /* veilig */
-.veilig ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:.6rem 1.5rem}
+.veilig ul{margin:0 0 .9rem;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:.6rem 1.5rem}
 .veilig li{padding-left:1.7rem;position:relative}
 .veilig li::before{content:"";position:absolute;left:0;top:.35rem;width:1.05rem;height:1.05rem;border-radius:50%;background:var(--on-goed-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%232E8B57' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/80% no-repeat}
 
@@ -140,3 +144,10 @@ tr.combi{background:var(--on-vak-bg)}
 .installeerfilm{margin:1.75rem 0 0;max-width:760px}
 .installeerfilm figcaption{font-weight:600;margin:0 0 .6rem}
 .installeerfilm video{width:100%;border-radius:var(--on-radius);background:#000;display:block;aspect-ratio:16/9}
+/* Socialemediaknoppen in de voettekst (js/sociaal.js); overal hetzelfde: ronde knop, rustige lichte kleur op navy */
+.on-sociaal{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.on-sociaal a{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:1px solid rgba(220,227,245,.35);color:#DCE3F5;text-decoration:none;transition:background-color .15s,border-color .15s}
+.on-sociaal a:hover{background:rgba(255,255,255,.12);border-color:rgba(220,227,245,.75);color:#fff}
+.on-sociaal a:focus-visible{outline:2px solid #F7C948;outline-offset:2px}
+.on-sociaal svg{display:block;width:18px;height:18px}
+@media print{.on-sociaal{display:none}}
