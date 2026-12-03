@@ -151,3 +151,4 @@ tr.combi{background:var(--on-vak-bg)}
 .on-sociaal a:focus-visible{outline:2px solid #F7C948;outline-offset:2px}
 .on-sociaal svg{display:block;width:18px;height:18px}
 @media print{.on-sociaal{display:none}}
+[data-vak="typen"]{--on-vak:#4A5BC4;--on-vak-bg:#ECEEFA}
