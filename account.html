@@ -85,7 +85,8 @@
         <li>Typ de code uit de mail in. Uw account is dan gemaakt.</li>
         <li>Voeg uw kind toe met een voornaam of bijnaam en de groep of klas.</li>
         <li>Start de gratis proefweek. U bevestigt eenmalig uw bankrekening met €0,01 via iDEAL. Zegt u in de eerste week op, dan betaalt u niets.</li>
-        <li>Koppel de iPad, Chromebook of laptop van uw kind met een koppelcode.</li>
+        <li>Zet de app op het apparaat van uw kind. Op een iPad of iPhone eerst op het beginscherm: in Safari via Deel, Zet op beginscherm.</li>
+        <li>Open de app (op een iPad of iPhone vanaf het beginscherm, niet in Safari) en koppel hem met een koppelcode.</li>
       </ol>
     </div>
     <p class="klein zacht mt" id="wissel"></p>
@@ -112,8 +113,9 @@
     <div class="kaart" id="koppelKaart" hidden>
       <h2>Koppelcode voor <span id="kpNaam"></span></h2>
       <p>Open <b id="kpApp"></b> op de iPad of laptop van uw kind en kies <b>"Thuis met ouderaccount"</b>. Vul deze code in:</p>
+      <p class="klein">Op een iPad of iPhone: zet de app eerst op het beginscherm (Safari, Deel, Zet op beginscherm). Open hem daarna vanaf het beginscherm en typ daar de code in, niet in Safari.</p>
       <div class="code" id="kpCode"></div>
-      <p class="klein zacht">Of open deze link op het apparaat van uw kind: <a id="kpLink" href="#" rel="noopener"></a></p>
+      <p class="klein zacht">Op een Chromebook of laptop kunt u ook deze link openen op het apparaat van uw kind: <a id="kpLink" href="#" rel="noopener"></a></p>
       <p class="klein zacht" id="kpGeldig" aria-live="polite">De code werkt één keer en is 15 minuten geldig.</p>
       <p class="rij"><button class="knop zacht klein" id="kpNieuw">Andere code maken</button><button class="knop zacht klein" id="kpKopieer">Link kopiëren</button><button class="knop zacht klein" id="kpSluit">Sluiten</button></p>
     </div>
@@ -135,7 +137,7 @@
 <script src="vendor/supabase-2.49.4.js"></script>
 <script src="js/gedeeld.js"></script>
 <script src="js/tarieven.js"></script><script src="js/toon.js"></script>
-<script src="js/portaal.js"></script>
+<script src="js/portaal.js?v=2"></script>
 <script src="js/prijzen.js"></script>
 </body>
 </html>

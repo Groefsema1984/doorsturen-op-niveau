@@ -57,7 +57,7 @@ function tekenStappen() {
     ['Account gemaakt', true, 'U bent ingelogd.'],
     ['Kind toevoegen', kinderen.length > 0, 'Klik bij "Kinderen" op "Kind toevoegen". Alleen een voornaam of bijnaam en de groep of klas.'],
     ['Gratis proefweek starten', !!loopt, 'Kies bij "Abonnement" een pakket en start de proefweek. U betaalt eenmalig €0,01 met iDEAL.'],
-    ['Apparaat van uw kind koppelen', apparaten.length > 0, 'Klik bij uw kind op "Koppel apparaat" en typ de code in op de iPad of laptop van uw kind.'],
+    ['Apparaat van uw kind koppelen', apparaten.length > 0, 'Zet de app op het apparaat van uw kind (op een iPad of iPhone eerst op het beginscherm). Klik dan bij uw kind op "Koppel apparaat" en typ de code in de app in.'],
   ];
   const nu = stappen.findIndex(s => !s[1]);
   toon('#stappen', nu >= 0);
