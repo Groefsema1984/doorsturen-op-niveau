@@ -161,3 +161,5 @@ tr.combi{background:var(--on-vak-bg)}
 @media (max-width:640px){.on-onder nav:not(.on-sociaal){margin-left:0;gap:6px 18px}}
 .on-onder nav.on-sociaal{margin-left:0}
 [data-vak="typen"]{--on-vak:#4A5BC4;--on-vak-bg:#ECEEFA}
+.keus label.uit{opacity:.45;cursor:not-allowed}
+.uitkomst hr{border:0;border-top:1px solid var(--on-lijn);margin:.9rem 0}
