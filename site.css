@@ -68,7 +68,11 @@ main section:last-child{padding-bottom:3.5rem}
 .schermen figcaption{padding:.75rem .9rem;font-size:.92rem}
 
 /* stappen */
-.stappen{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:1rem}
+.stappen{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:1rem}
+/* stappen: telefoon 1 kolom, daarna 2 naast 2, 3 naast 3 en op een groot scherm alle 6 op één rij */
+@media (min-width:480px){.stappen{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:760px){.stappen{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1100px){.stappen{grid-template-columns:repeat(6,1fr);gap:.85rem}.stappen li{padding:.9rem}}
 .stappen li{counter-increment:s;background:var(--on-kaart);border:1px solid var(--on-lijn);border-radius:var(--on-radius);padding:1rem;font-size:.95rem}
 .stappen li::before{content:counter(s);display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--on-navy);color:#fff;font:800 .95rem var(--on-kop);margin-bottom:.55rem}
 .stappen b{display:block;font-family:var(--on-kop);margin-bottom:.2rem}
