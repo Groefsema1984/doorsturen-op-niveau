@@ -166,3 +166,22 @@ tr.combi{background:var(--on-vak-bg)}
 .b-typen{background:#F48FB8}
 .keus label.uit{opacity:.45;cursor:not-allowed}
 .uitkomst hr{border:0;border-top:1px solid var(--on-lijn);margin:.9rem 0}
+
+/* donkere modus: lichte vakkleur-achtergronden (rijen, keuzes) worden donker, zodat de tekst leesbaar blijft */
+@media (prefers-color-scheme:dark){:root:not([data-thema="licht"]) [data-vak]{--on-vak-bg:#1B2547}}
+:root[data-thema="donker"] [data-vak]{--on-vak-bg:#1B2547}
+tr.combi th,tr.combi td{color:var(--on-ink)}
+
+/* prijzentabel op de telefoon: elke rij een kaartje, niets valt weg */
+@media (max-width:600px){
+  .tabel-wrap{overflow:visible;border:0;background:none}
+  .tabel-wrap table{min-width:0}
+  .tabel-wrap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .tabel-wrap tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:.2rem 1rem;background:var(--on-kaart);border:1px solid var(--on-lijn);border-left:4px solid var(--on-vak);border-radius:var(--on-radius);padding:.85rem 1rem;margin-bottom:.6rem}
+  .tabel-wrap tbody tr.combi{background:var(--on-vak-bg)}
+  .tabel-wrap tbody th{grid-column:1/-1;padding:0 0 .35rem;border:0}
+  .tabel-wrap tbody td{padding:0;border:0;font-size:1.05rem}
+  .tabel-wrap tbody td[colspan]{grid-column:1/-1}
+  .tabel-wrap tbody td[colspan]::before{content:none}
+  .tabel-wrap tbody td::before{content:attr(data-label);display:block;font:600 .72rem var(--on-kop);letter-spacing:.08em;text-transform:uppercase;color:var(--on-zacht)}
+}
