@@ -23,7 +23,7 @@
     const abo = apps.filter(a => TARIEVEN.apps[a]);
     let url = 'account.html?aanmelden=1', tekst = 'Aanmelden: 7 dagen gratis';
     if (apps.includes('typen') && abo.length === DRIE.length) url += '&pakket=compleet&plan=jaar&n=' + n;
-    else if (apps.includes('typen')) { url = 'account.html?kopen=typen'; tekst = 'Typcursus kopen'; }
+    else if (apps.includes('typen')) { url = 'account.html?aanmelden=1&kopen=typen'; tekst = 'Typcursus kopen'; }
     else if (abo.length) {
       const r = abo.includes('rekenen'), t = abo.includes('taal');
       const pakket = r && t ? 'combi' : r ? 'rekenen' : t ? 'taal' : abo[0];
@@ -51,7 +51,7 @@
       const r = gezinsprijs(apps, 'jaar', n);
       uit.innerHTML = '<span class="on-label">Compleet, totaal per jaar</span><span class="totaal on-cijfers">' + euro(r.totaal) + '</span>' +
         '<ul class="on-cijfers">' + regels(r) + '</ul>' +
-        '<p class="klein zacht">Rekenen, Taal, Topo en Typen. Compleet kan alleen per jaar. Typen gaat open na de bedenktijd van 14 dagen; de andere apps kunt u meteen gebruiken.</p>' +
+        '<p class="klein zacht">Rekenen, Taal, Topo en Typen. Compleet kan alleen per jaar. Alle vier de apps, ook Typen, kunt u meteen gebruiken.</p>' +
         '<p class="klein zacht">De eerste ' + TARIEVEN.proefDagen + ' dagen zijn gratis.</p>';
       return;
     }
