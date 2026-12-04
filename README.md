@@ -8,3 +8,4 @@ Statische site voor het merk Op Niveau: alle zes apps, uitleg, prijzen met reken
 - Prijzen in `js/tarieven.js` zijn een kopie om te tonen; de server rekent zelf (RekenenopNiveau `platform/supabase/functions/_shared/regels.js`). Topo: prijs volgt.
 - Huisstijl v1 in `huisstijl/` (kopie uit het huisstijlpakket).
 - Publiceren: deze map als root van een GitHub Pages-repo met `CNAME` `op-niveau.nl`.
+- Veelgestelde vragen staan twee keer in `index.html`: als `<details>` en als FAQPage-gegevens voor Google (JSON-LD in de kop). Pas een antwoord op beide plekken aan.
