@@ -175,3 +175,4 @@ footer.on-onder .voetlinks{display:flex;flex-wrap:wrap;gap:6px 26px;margin-left:
 footer.on-onder .voetlinks a{color:#DCE3F5;font-size:16px;text-decoration:none}
 footer.on-onder .voetlinks a:hover{text-decoration:underline;color:#fff}
 @media (max-width:640px){footer.on-onder .on-in{padding-left:16px;padding-right:16px}footer.on-onder .voetlinks{margin-left:0;gap:6px 18px}}
+.kindrij{gap:12px;align-items:flex-end;flex-wrap:wrap}.kindrij .ruimte{min-width:180px}.koppelblok{gap:16px;align-items:flex-start;border-top:1px solid #e5e7eb;padding-top:12px;margin-top:12px}.koppelblok .qr{width:132px;flex:none}.koppelblok .qr svg{width:100%;height:auto;display:block}
