@@ -185,3 +185,19 @@ tr.combi th,tr.combi td{color:var(--on-ink)}
   .tabel-wrap tbody td[colspan]::before{content:none}
   .tabel-wrap tbody td::before{content:attr(data-label);display:block;font:600 .72rem var(--on-kop);letter-spacing:.08em;text-transform:uppercase;color:var(--on-zacht)}
 }
+
+/* wie zit erachter (homepage) + over.html */
+.wie{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.2rem 2rem;align-items:center}
+.wie img{width:200px;height:200px;border-radius:50%;object-fit:cover;display:block;border:4px solid var(--on-kaart);box-shadow:var(--on-schaduw)}
+.wie h2{font-size:1.4rem;margin:.3rem 0 .5rem}
+.wie p{margin:0;max-width:62ch}
+.mt-k{margin-top:1rem!important}
+@media (max-width:640px){.wie{grid-template-columns:1fr;text-align:center}.wie img{width:150px;height:150px;margin:0 auto}.wie p{margin:0 auto}}
+.verhaal{max-width:680px;margin:0 auto;padding:2.5rem 0 3.5rem}
+.verhaal figure{margin:0 0 1.8rem}
+.verhaal figure img{display:block;width:100%;border-radius:var(--on-radius);box-shadow:var(--on-schaduw)}
+.verhaal h2{font-size:1.35rem;margin:2rem 0 .5rem}
+.verhaal p{font-size:1.06rem;line-height:1.7;margin:0 0 1rem}
+.verhaal .intro{font-size:1.2rem;font-weight:600}
+.verhaal .onder{font-style:italic;color:var(--on-zacht);margin-top:1.8rem}
+.verhaal .knoppen{margin-top:2rem}
