@@ -210,3 +210,8 @@ tr.combi th,tr.combi td{color:var(--on-ink)}
 .veilig h2,.school-blok h2{font-size:1.4rem;margin:.3rem 0 .8rem}
 .school-blok ul{margin:.8rem 0 0;padding-left:1.2rem}
 .school-blok li{margin:.25rem 0}
+
+/* Oefenen per onderwerp (zoekpagina's op de vaksites) */
+.onderwerpen{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.onderwerp h3{margin:0 0 .4rem}.onderwerp h3 a{color:inherit;text-decoration:none}
+.onderwerp ul{margin:0;padding-left:1.1rem}.onderwerp li{margin:.3rem 0}
