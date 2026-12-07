@@ -42,15 +42,15 @@
 .k-water{fill:#a8d4e6;stroke:#7fb4c9;stroke-width:.6;pointer-events:none}
 .it.prov{fill:#EFE7D2;stroke:#fff;stroke-width:2}
 .it.zee{fill:#bcdbe8;stroke:none}
-.it.prov:hover{fill:#E4D6B0}
-.it.zee:hover{fill:#aed2e2}
+.tikbaar .it.prov:hover{fill:#E4D6B0}
+.tikbaar .it.zee:hover{fill:#aed2e2}
 .it.prov.gekozen,.it.prov.foutplek,.it.zee.foutplek,.k-zee.foutplek{fill:#F2C3BF}
 .it.prov.goedplek,.it.zee.goedplek{fill:#9FD8B5!important}
 .d-kaartvraag #dCheck{display:none}
 .d-kaartvraag.klaar #dCheck{display:inline-flex}
 .stad .raak{fill:transparent}
 .stad .stip{fill:var(--on-navy);stroke:#fff;stroke-width:2.5}
-.stad:hover .stip{fill:var(--on-oranje)}
+.tikbaar .stad:hover .stip{fill:var(--on-oranje)}
 .stad.foutplek .stip{fill:var(--on-fout)}
 .stad.goedplek .stip{fill:var(--on-goed)}
 .stad.goedplek .raak{fill:rgba(46,139,87,.25)}
@@ -64,3 +64,33 @@
 .d-info-raster h3{margin:.1rem 0 .4rem}
 .d-info-raster p{margin:.3rem 0}
 @media (prefers-color-scheme:dark){.d-fb.hint{background:#3A3218;color:#F5ECD0}}
+/* koppelen */
+.d-tip{font-size:.9rem;margin:-.2rem 0 .7rem}
+.d-koppel{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.d-kol{display:grid;gap:.55rem;align-content:start}
+.d-kop-knop{display:flex;align-items:center;gap:.6rem;text-align:left;width:100%;min-height:3rem;padding:.6rem .75rem;border:2px solid var(--on-lijn);border-radius:var(--on-radius-klein);background:var(--on-kaart);color:var(--on-ink);font:inherit;font-size:1rem;cursor:pointer}
+.d-kop-knop>i{flex:none;width:.85rem;height:.85rem;border-radius:50%}
+.d-kop-knop>i.leeg{border:2px solid var(--on-lijn)}
+.d-kop-knop.gekozen{border-color:var(--on-vak);background:var(--on-vak-bg)}
+.d-kop-knop.vast{border-color:var(--on-goed);background:var(--on-goed-bg);cursor:default}
+.d-kop-knop:disabled{cursor:default}
+/* volgorde */
+.d-rij{list-style:none;padding:0;margin:.2rem 0 .8rem;display:grid;gap:.45rem}
+.d-rij li{display:flex;align-items:center;gap:.6rem;min-height:3rem}
+.d-rij li>span{flex:none;width:1.8rem;height:1.8rem;border-radius:50%;display:grid;place-items:center;background:var(--on-vak-bg);color:var(--on-ink);font-weight:700;font-size:.85rem}
+.d-rij li.leeg::after{content:"";flex:1;height:2.6rem;border:2px dashed var(--on-lijn);border-radius:var(--on-radius-klein)}
+.d-pool{display:flex;flex-wrap:wrap;gap:.5rem}
+.d-blok{padding:.6rem .9rem;min-height:2.8rem;border:2px solid var(--on-lijn);border-radius:var(--on-radius-klein);background:var(--on-kaart);color:var(--on-ink);font:inherit;font-size:1rem;cursor:pointer;text-align:left}
+.d-rij .d-blok{flex:1;border-color:var(--on-vak)}
+.d-blok.vast{border-color:var(--on-goed)!important;background:var(--on-goed-bg);cursor:default}
+.d-blok:disabled{cursor:default}
+/* kaart met gekleurde plek */
+.d-kaartvak.klein{width:min(100%,calc(46vh * 850 / 980),420px)}
+.it.prov.doelplek{fill:var(--on-oranje)!important}
+.stad.doelplek .stip{fill:var(--on-oranje);stroke:#fff;stroke-width:3}
+.d-kaartvak:not(:has(.tikbaar)) svg{cursor:default}
+/* spelling */
+.d-woord{font-size:1.1rem;letter-spacing:.02em}
+.d-woord mark{background:#FDE2B8;color:inherit;border-radius:3px;padding:0 .08em}
+.d-fb s{color:var(--on-fout)}
+@media (max-width:420px){.d-koppel{gap:.45rem}.d-kop-knop{font-size:.92rem;padding:.55rem .6rem}}

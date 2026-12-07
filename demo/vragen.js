@@ -3,8 +3,10 @@
    op een vaksite alle vier van dat vak.
    Regels (KWALITEIT.md en vraagvormen): één goed antwoord, nooit drie keer meerkeuze achter elkaar,
    afleiders zijn echte denkfouten, hint bij de eerste fout en uitleg bij de tweede.
-   vorm: mc (meerkeuze, goed = index), getal, tekst (goed = lijst met goede antwoorden), kaart (doel = plek op de kaart).
-   Bij Topo mag een kleine tikfout (zaakvak), bij Rekenen en Taal niet. */
+   vorm: mc (meerkeuze, goed = index), getal, tekst (goed = lijst met goede antwoorden), koppel (paren),
+   volgorde (goed = items in de goede volgorde), kaart (tik op doel), kaartnaam (doel is gekleurd, typ de naam).
+   Per vak hooguit één meerkeuzevraag per groep. Bij Topo telt een kleine spelfout als goed (de plek is herkend),
+   maar dan typt het kind de naam nog één keer goed over. Bij een tweede fout bij intikken typt het kind het goede antwoord over. */
 const DEMO_GROEPEN = [
   { id: 1, naam: 'Groep 3 en 4' },
   { id: 2, naam: 'Groep 5 en 6' },
@@ -22,9 +24,9 @@ const DEMO_VRAGEN = {
       { vorm: 'getal', vraag: '7 + 5 =', goed: 12,
         hint: 'Maak eerst 10: 7 + 3 = 10. Hoeveel moet je er dan nog bij doen?',
         uitleg: '7 + 3 = 10. Van de 5 heb je er dan nog 2 over. 10 + 2 = 12.' },
-      { vorm: 'mc', vraag: 'Welk getal komt na 39?', opties: ['30', '40', '49'], goed: 1,
-        hint: 'Na de 9 begint er een nieuw tiental.',
-        uitleg: 'Na 39 komt 40. De 9 wordt een 0 en er komt een tiental bij: 3 tientallen worden 4 tientallen.' },
+      { vorm: 'koppel', vraag: 'Koppel elke som aan het goede antwoord.', paren: [['2 + 3', '5'], ['4 + 4', '8'], ['10 − 3', '7']],
+        hint: 'Reken eerst elke som uit. Tel bij een min terug.',
+        uitleg: '2 + 3 = 5, 4 + 4 = 8 en 10 − 3 = 7.' },
       { vorm: 'getal', vraag: '15 − 6 =', goed: 9,
         hint: 'Ga eerst terug naar 10: 15 − 5 = 10. Hoeveel moet er dan nog af?',
         uitleg: '15 − 5 = 10. Dan moet er nog 1 af: 10 − 1 = 9.' },
@@ -36,9 +38,9 @@ const DEMO_VRAGEN = {
       { vorm: 'getal', vraag: '6 × 8 =', goed: 48,
         hint: 'Weet je hoeveel 5 × 8 is? Doe er dan nog één keer 8 bij.',
         uitleg: '5 × 8 = 40. Nog één keer 8 erbij: 40 + 8 = 48.' },
-      { vorm: 'mc', vraag: 'Welke breuk is het grootst?', opties: ['½', '⅓', '¼'], goed: 0,
-        hint: 'Denk aan een pizza. Bij welke breuk verdeel je hem in de minste stukken?',
-        uitleg: 'Hoe minder stukken, hoe groter elk stuk. ½ is de helft en dus het grootst. Een groter getal onder de streep maakt het stuk juist kleiner.' },
+      { vorm: 'volgorde', vraag: 'Zet de breuken op volgorde, van klein naar groot.', goed: ['¼', '⅓', '½'],
+        hint: 'Denk aan een pizza. Hoe meer stukken, hoe kleiner elk stuk.',
+        uitleg: '¼ is een pizza in 4 stukken, ⅓ in 3 stukken en ½ in 2 stukken. Een groter getal onder de streep maakt het stuk juist kleiner.' },
       { vorm: 'tekst', vraag: 'Een film begint om 18.45 uur en duurt 1 uur en 30 minuten. Hoe laat is de film afgelopen?', plek: 'bijvoorbeeld 17.30', goed: ['20.15', '20:15', '20.15 uur', '20:15 uur', '8.15', '8:15', '8.15 uur', 'kwart over acht', 'kwart over 8'],
         hint: 'Tel eerst 1 uur erbij. Hoe laat is het dan? Tel daarna de 30 minuten erbij.',
         uitleg: '18.45 uur + 1 uur = 19.45 uur. Dan nog 30 minuten: 15 minuten tot 20.00 uur en nog 15 minuten. De film is om 20.15 uur afgelopen.' },
@@ -47,18 +49,18 @@ const DEMO_VRAGEN = {
         uitleg: '€12,50 + €0,50 = €13. €13 + €7 = €20. Samen krijg je €0,50 + €7 = €7,50 terug.' }
     ],
     3: [
-      { vorm: 'mc', vraag: 'Een fiets kost €240. Je krijgt 25% korting. Hoeveel betaal je?', opties: ['€60', '€180', '€215'], goed: 1,
-        hint: '25% is een kwart. Hoeveel is een kwart van €240? Is dat wat je betaalt?',
-        uitleg: '25% van €240 is €60. Dat is de korting. Je betaalt €240 − €60 = €180. €215 krijg je als je €25 aftrekt in plaats van 25%.' },
-      { vorm: 'getal', vraag: '0,4 × 30 =', goed: 12,
-        hint: '0,4 is 4 tienden. Hoeveel is één tiende van 30?',
-        uitleg: 'Eén tiende van 30 is 3. Vier tienden is 4 × 3 = 12.' },
+      { vorm: 'koppel', vraag: 'Koppel elk percentage aan de breuk die evenveel is.', paren: [['50%', '½'], ['25%', '¼'], ['10%', '1/10']],
+        hint: 'Procent betekent per honderd. 50% is 50 van de 100.',
+        uitleg: '50 van de 100 is de helft: ½. 25 van de 100 is een kwart: ¼. 10 van de 100 is een tiende: 1/10.' },
+      { vorm: 'getal', vraag: 'Een fiets kost €240. Je krijgt 25% korting. Hoeveel euro betaal je?', eenheid: 'euro', goed: 180,
+        hint: '25% is een kwart. Hoeveel is een kwart van €240? Dat is de korting, niet wat je betaalt.',
+        uitleg: '25% van €240 is €60. Dat is de korting. Je betaalt €240 − €60 = €180.' },
       { vorm: 'getal', vraag: 'Op een kaart met schaal 1 : 50.000 is een weg 4 cm lang. Hoeveel kilometer is die weg in het echt?', eenheid: 'km', goed: 2,
         hint: '1 cm op de kaart is 50.000 cm in het echt. Hoeveel meter is dat?',
         uitleg: '1 cm op de kaart is 50.000 cm = 500 m in het echt. 4 cm is dan 4 × 500 m = 2.000 m = 2 km.' },
-      { vorm: 'mc', vraag: 'Welk getal is het grootst?', opties: ['0,7', '0,65', '0,069'], goed: 0,
-        hint: 'Maak de getallen even lang: 0,700, 0,650 en 0,069.',
-        uitleg: '0,700 is meer dan 0,650 en 0,069. Een getal met meer cijfers achter de komma is niet vanzelf groter.' }
+      { vorm: 'volgorde', vraag: 'Zet de getallen op volgorde, van klein naar groot.', goed: ['0,069', '0,65', '0,7'],
+        hint: 'Maak de getallen even lang: 0,069, 0,650 en 0,700.',
+        uitleg: '0,069 < 0,650 < 0,700. Een getal met meer cijfers achter de komma is niet vanzelf groter.' }
     ],
     4: [
       { vorm: 'getal', vraag: 'Los op: 3x + 5 = 20. Wat is x?', goed: 5,
@@ -70,33 +72,33 @@ const DEMO_VRAGEN = {
       { vorm: 'getal', vraag: 'Een rechthoekige tuin is 12 m lang en 5 m breed. Hoe lang is de schuine lijn van de ene hoek naar de hoek er schuin tegenover?', eenheid: 'm', goed: 13,
         hint: 'Gebruik de stelling van Pythagoras: a² + b² = c².',
         uitleg: '12² + 5² = 144 + 25 = 169. De wortel van 169 is 13. De schuine lijn is 13 m.' },
-      { vorm: 'mc', vraag: 'Hoeveel is 2⁵?', opties: ['10', '25', '32'], goed: 2,
-        hint: '2⁵ betekent: 2 × 2 × 2 × 2 × 2.',
-        uitleg: '2 × 2 = 4, × 2 = 8, × 2 = 16, × 2 = 32. 10 krijg je als je 2 × 5 doet, en 25 is 5².' }
+      { vorm: 'koppel', vraag: 'Koppel elke macht aan de uitkomst.', paren: [['2⁵', '32'], ['5²', '25'], ['10³', '1000']],
+        hint: 'Een macht is keer zichzelf: 5² = 5 × 5.',
+        uitleg: '2⁵ = 2 × 2 × 2 × 2 × 2 = 32. 5² = 5 × 5 = 25. 10³ = 10 × 10 × 10 = 1000.' }
     ]
   },
   taal: {
     1: [
-      { vorm: 'mc', vraag: 'Welk woord rijmt op boom?', opties: ['droom', 'boot', 'bal'], goed: 0,
-        hint: 'Zeg de woorden hardop. Welk woord eindigt net als boom op -oom?',
-        uitleg: 'Boom en droom eindigen allebei op -oom. Daarom rijmen ze. Boot begint wel hetzelfde, maar eindigt anders.' },
+      { vorm: 'koppel', vraag: 'Koppel de woorden die rijmen.', paren: [['boom', 'droom'], ['huis', 'muis'], ['kat', 'mat']],
+        hint: 'Zeg de woorden hardop. Rijmwoorden eindigen op dezelfde klank.',
+        uitleg: 'Boom en droom eindigen op -oom, huis en muis op -uis, kat en mat op -at.' },
       { vorm: 'tekst', vraag: 'Ik heb een hon… Is het hond of hont? Typ het woord.', goed: ['hond'],
         hint: 'Maak het woord langer: één hond, twee hon…en. Hoor je dan een d of een t?',
         uitleg: 'Twee honden: je hoort een d. Daarom schrijf je ook hond met een d.' },
-      { vorm: 'mc', vraag: 'Eén boek, twee …', opties: ['boeks', 'boeken', 'boekken'], goed: 1,
+      { vorm: 'tekst', vraag: 'Eén boek, twee … Typ het woord.', goed: ['boeken'],
         hint: 'Meestal zet je -en achter het woord.',
         uitleg: 'Eén boek, twee boeken. Na twee klinkers, zoals oe, schrijf je geen dubbele k.' },
-      { vorm: 'tekst', vraag: 'Welk dier zegt miauw? Typ het woord.', goed: ['kat', 'poes', 'de kat', 'de poes', 'een kat', 'een poes'],
-        hint: 'Het is een huisdier met snorharen dat graag muizen vangt.',
-        uitleg: 'Een kat of poes zegt miauw. Een hond zegt woef.' }
+      { vorm: 'mc', vraag: 'Welk woord hoort er niet bij?', opties: ['appel', 'peer', 'stoel'], goed: 2,
+        hint: 'Twee woorden kun je opeten.',
+        uitleg: 'Appel en peer zijn fruit. Een stoel is een meubel, die hoort er niet bij.' }
     ],
     2: [
       { vorm: 'tekst', vraag: 'Vul in: Gisteren … mijn moeder de hele dag thuis. (werken)', goed: ['werkte'],
         hint: 'De stam is werk. Zit de laatste letter van de stam in ’t kofschip?',
         uitleg: 'De stam werk eindigt op een k. Die zit in ’t kofschip, dus schrijf je -te: werkte.' },
-      { vorm: 'mc', vraag: 'De grote hond blaft hard. Welk woord is een bijvoeglijk naamwoord?', opties: ['grote', 'hond', 'blaft'], goed: 0,
-        hint: 'Een bijvoeglijk naamwoord zegt iets over een zelfstandig naamwoord. Hoe is de hond?',
-        uitleg: 'Grote zegt hoe de hond is. Dat is een bijvoeglijk naamwoord. Hond is een zelfstandig naamwoord en blaft is een werkwoord.' },
+      { vorm: 'koppel', vraag: 'De grote hond blaft. Koppel elk woord aan de woordsoort.', paren: [['grote', 'bijvoeglijk naamwoord'], ['hond', 'zelfstandig naamwoord'], ['blaft', 'werkwoord']],
+        hint: 'Een werkwoord is iets wat je doet. Een bijvoeglijk naamwoord zegt hoe iets is.',
+        uitleg: 'Blaft is wat de hond doet: een werkwoord. Hond is een ding of dier: een zelfstandig naamwoord. Grote zegt hoe de hond is: een bijvoeglijk naamwoord.' },
       { vorm: 'tekst', vraag: 'Vul in: Hij … het een leuk boek. (vinden)', goed: ['vindt'],
         hint: 'Zet loopt op de plek van het werkwoord: hij loopt. Hoort er een t achter?',
         uitleg: 'Bij hij schrijf je de stam + t: hij loopt, hij vindt. De stam vind eindigt al op een d, maar de t komt er toch achter.' },
@@ -105,15 +107,15 @@ const DEMO_VRAGEN = {
         uitleg: 'Een paraplu neem je mee als het gaat regenen. Een donkergrijze lucht past daar ook bij. Mila verwacht dus regen.' }
     ],
     3: [
-      { vorm: 'mc', vraag: 'Welke zin is goed geschreven?', opties: ['Hij word morgen twaalf.', 'Hij wordt morgen twaalf.', 'Hij wort morgen twaalf.'], goed: 1,
-        hint: 'Zet loopt op de plek van het werkwoord: hij loopt. Hoort er een t achter?',
-        uitleg: 'Bij hij schrijf je de stam + t. De stam is word, dus: hij wordt.' },
+      { vorm: 'volgorde', vraag: 'Lees: Voordat Sem aan zijn huiswerk begon, smeerde hij twee boterhammen. Het brood had hij na school bij de bakker gekocht. Wat deed Sem eerst, wat daarna en wat als laatste?', goed: ['brood kopen bij de bakker', 'boterhammen smeren', 'huiswerk maken'],
+        hint: 'De zinnen staan niet in de goede volgorde. Let op de woorden voordat en had gekocht.',
+        uitleg: 'Had gekocht betekent: dat was al eerder gebeurd. Eerst kocht Sem na school het brood. Daarna smeerde hij boterhammen. Voordat betekent dat het huiswerk pas daarna kwam: dat deed hij als laatste.' },
+      { vorm: 'koppel', vraag: 'Koppel elk signaalwoord aan wat het aangeeft.', paren: [['hoewel', 'tegenstelling'], ['omdat', 'reden'], ['daarna', 'volgorde in tijd']],
+        hint: 'Bij welk woord gebeurt er iets wat je niet verwacht?',
+        uitleg: 'Hoewel het regende, ging de wedstrijd door: een tegenstelling. Omdat geeft een reden. Daarna zegt wat er later gebeurt.' },
       { vorm: 'tekst', vraag: 'Vul in, in de verleden tijd: Wij … de hele middag. (dansen)', goed: ['dansten'],
         hint: 'De stam is dans. Zit de s in ’t kofschip?',
         uitleg: 'De stam dans eindigt op een s. Die zit in ’t kofschip, dus -te. Meervoud: -ten. Wij dansten.' },
-      { vorm: 'mc', vraag: 'Hoewel het hard regende, ging de wedstrijd gewoon door. Wat betekent hoewel hier?', opties: ['omdat', 'ondanks dat', 'zodat'], goed: 1,
-        hint: 'Past de regen bij een wedstrijd die doorgaat, of is het juist een tegenstelling?',
-        uitleg: 'Je zou denken dat de wedstrijd niet doorgaat bij regen. Toch gebeurt het. Hoewel geeft zo’n tegenstelling aan: ondanks dat het regende.' },
       { vorm: 'tekst', vraag: 'In de zomer zwemmen mijn neven in het meer. Wat is het onderwerp van deze zin?', goed: ['mijn neven'],
         hint: 'Zoek eerst de persoonsvorm. Vraag dan: wie of wat zwemmen?',
         uitleg: 'De persoonsvorm is zwemmen. Wie zwemmen? Mijn neven. Dat is het onderwerp.' }
@@ -122,15 +124,15 @@ const DEMO_VRAGEN = {
       { vorm: 'tekst', vraag: 'Vul in: Hij heeft het hek groen … (verven)', goed: ['geverfd'],
         hint: 'Kijk naar het hele werkwoord: verven. Welke letter staat er voor -en? Zit die in ’t kofschip?',
         uitleg: 'Voor -en staat een v. De v zit niet in ’t kofschip, dus schrijf je een d: geverfd. Net als leven: geleefd.' },
-      { vorm: 'mc', vraag: 'Welke woorden betekenen ongeveer hetzelfde als cruciaal?', opties: ['heel belangrijk', 'niet duidelijk', 'overbodig'], goed: 0,
-        hint: 'Iets wat cruciaal is, mag je niet overslaan.',
-        uitleg: 'Cruciaal betekent heel belangrijk, beslissend. Overbodig betekent juist het omgekeerde.' },
+      { vorm: 'mc', vraag: 'Lees: Steeds meer gemeenten vervangen stoeptegels door planten. Dat staat niet alleen mooier: regenwater zakt zo beter in de grond, waardoor straten minder snel onderlopen. Wat is volgens de tekst het belangrijkste voordeel?', opties: ['Het staat mooier.', 'Straten lopen minder snel onder.', 'Planten zijn goedkoper dan tegels.'], goed: 1,
+        hint: 'Let op de woorden niet alleen. Wat komt er na de dubbele punt?',
+        uitleg: 'Niet alleen mooier betekent: mooier is een bijzaak, er komt nog iets belangrijkers. Na de dubbele punt staat het echte voordeel: het water zakt in de grond, dus straten lopen minder snel onder. Over de prijs zegt de tekst niets.' },
       { vorm: 'tekst', vraag: 'Morgen gaan wij met de trein naar Utrecht. Wat is de persoonsvorm?', goed: ['gaan'],
         hint: 'Zet de zin in de verleden tijd. Welk woord verandert dan?',
         uitleg: 'Maak er verleden tijd van: Gisteren gingen wij met de trein naar Utrecht. Gaan verandert in gingen. Dat is de persoonsvorm.' },
-      { vorm: 'mc', vraag: 'De gemeente plant extra bomen, want bomen geven in de zomer verkoeling. Wat geeft het signaalwoord want aan?', opties: ['een reden', 'een tegenstelling', 'een opsomming'], goed: 0,
-        hint: 'Waarom plant de gemeente extra bomen?',
-        uitleg: 'Na want volgt waarom de gemeente bomen plant: voor verkoeling. Want geeft een reden aan.' }
+      { vorm: 'koppel', vraag: 'Koppel elk signaalwoord aan wat het aangeeft.', paren: [['want', 'reden'], ['dus', 'conclusie'], ['bijvoorbeeld', 'voorbeeld']],
+        hint: 'Na want volgt waarom iets zo is.',
+        uitleg: 'Want geeft een reden. Dus geeft een conclusie. Bijvoorbeeld kondigt een voorbeeld aan.' }
     ]
   },
   topo: {
@@ -144,48 +146,48 @@ const DEMO_VRAGEN = {
       { vorm: 'kaart', vraag: 'Tik op de provincie Noord-Holland.', doel: 'prov:noord-holland',
         hint: 'Noord-Holland ligt aan zee, boven Zuid-Holland. Het lijkt op een lange arm naar boven.',
         uitleg: 'Noord-Holland is de provincie aan zee, tussen de Noordzee en het IJsselmeer.' },
-      { vorm: 'mc', vraag: 'Welk Waddeneiland is het grootst?', opties: ['Ameland', 'Texel', 'Vlieland'], goed: 1,
-        hint: 'Het grootste eiland ligt het dichtst bij Noord-Holland.',
-        uitleg: 'Texel is het grootste Waddeneiland. Het ligt vlak boven Den Helder in Noord-Holland.' }
+      { vorm: 'kaart', vraag: 'Tik op de Waddenzee.', doel: 'nl:waddenzee',
+        hint: 'De Waddenzee ligt helemaal bovenaan, tussen het land en de eilanden.',
+        uitleg: 'De Waddenzee ligt tussen de Waddeneilanden en het vasteland. Bij eb valt een groot deel droog.' }
     ],
     2: [
       { vorm: 'kaart', vraag: 'Tik op de provincie Friesland.', doel: 'prov:friesland',
         hint: 'Friesland ligt in het noorden, links van Groningen.',
         uitleg: 'Friesland ligt in het noorden van Nederland, tussen het IJsselmeer en Groningen.' },
-      { vorm: 'tekst', topo: true, vraag: 'Welke provincie ligt het verst naar het zuiden? Typ de naam.', goed: ['Limburg'],
+      { vorm: 'kaartnaam', topo: true, vraag: 'Welke provincie is oranje gekleurd? Typ de naam.', doel: 'prov:limburg', goed: ['Limburg'],
         hint: 'Deze provincie is lang en smal en ligt tussen België en Duitsland.',
-        uitleg: 'Limburg ligt het verst naar het zuiden. Maastricht is daar de hoofdstad.' },
+        uitleg: 'Dit is Limburg, de zuidelijkste provincie. Maastricht is daar de hoofdstad.' },
       { vorm: 'kaart', vraag: 'Tik op de stad Utrecht.', doel: 'plaats:nl:utrecht', steden: true,
         hint: 'De stad Utrecht ligt midden in het land, in de provincie Utrecht.',
         uitleg: 'Utrecht ligt bijna precies in het midden van Nederland.' },
-      { vorm: 'mc', vraag: 'Welke provincie grenst niet aan het buitenland?', opties: ['Gelderland', 'Utrecht', 'Limburg'], goed: 1,
-        hint: 'Kijk welke van de drie provincies helemaal binnen Nederland ligt.',
-        uitleg: 'Utrecht ligt midden in het land en heeft geen grens met België of Duitsland. Gelderland en Limburg grenzen aan Duitsland.' }
+      { vorm: 'koppel', vraag: 'Koppel elke provincie aan haar hoofdstad.', paren: [['Friesland', 'Leeuwarden'], ['Drenthe', 'Assen'], ['Limburg', 'Maastricht']],
+        hint: 'Maastricht ligt helemaal in het zuiden. Leeuwarden ligt in het noorden, net als Friesland.',
+        uitleg: 'Friesland: Leeuwarden. Drenthe: Assen. Limburg: Maastricht.' }
     ],
     3: [
       { vorm: 'kaart', vraag: 'Tik op Zwolle, de hoofdstad van Overijssel.', doel: 'plaats:nl:zwolle', steden: true,
         hint: 'Zwolle ligt in het noordwesten van Overijssel, niet ver van het IJsselmeer.',
         uitleg: 'Zwolle ligt aan de IJssel, in het noordwesten van Overijssel.' },
-      { vorm: 'tekst', topo: true, vraag: 'Wat is de hoofdstad van Zeeland?', goed: ['Middelburg'],
+      { vorm: 'kaartnaam', topo: true, steden: true, vraag: 'De oranje stip is de hoofdstad van Zeeland. Hoe heet deze stad?', doel: 'plaats:nl:middelburg', goed: ['Middelburg'],
         hint: 'De stad ligt op Walcheren en begint met een M.',
         uitleg: 'Middelburg is de hoofdstad van Zeeland. Vlissingen ligt er vlak bij, maar is niet de hoofdstad.' },
       { vorm: 'kaart', vraag: 'Tik op de provincie Flevoland.', doel: 'prov:flevoland',
         hint: 'Flevoland is de jongste provincie. Het land is drooggemaakt en ligt in het IJsselmeer.',
         uitleg: 'Flevoland ligt in het midden, waar vroeger water was. Het is in 1986 een provincie geworden.' },
-      { vorm: 'mc', vraag: 'Wat is de hoofdstad van Noord-Brabant?', opties: ['Eindhoven', '’s-Hertogenbosch', 'Breda'], goed: 1,
-        hint: 'Het is niet de grootste stad van Noord-Brabant. De stad heet ook wel Den Bosch.',
-        uitleg: '’s-Hertogenbosch (Den Bosch) is de hoofdstad. Eindhoven is de grootste stad, maar niet de hoofdstad.' }
+      { vorm: 'koppel', vraag: 'Koppel elke provincie aan haar hoofdstad.', paren: [['Noord-Brabant', '’s-Hertogenbosch'], ['Overijssel', 'Zwolle'], ['Gelderland', 'Arnhem']],
+        hint: 'De hoofdstad is niet altijd de grootste stad. Eindhoven en Nijmegen zijn geen hoofdstad.',
+        uitleg: 'Noord-Brabant: ’s-Hertogenbosch (Den Bosch). Overijssel: Zwolle. Gelderland: Arnhem.' }
     ],
     4: [
       { vorm: 'kaart', vraag: 'Tik op Maastricht.', doel: 'plaats:nl:maastricht', steden: true,
         hint: 'Maastricht ligt in het puntje van Limburg, helemaal in het zuiden.',
         uitleg: 'Maastricht is de hoofdstad van Limburg en ligt in het zuidelijkste puntje van Nederland.' },
-      { vorm: 'mc', vraag: 'Welk bewoond Waddeneiland ligt het verst naar het oosten?', opties: ['Terschelling', 'Ameland', 'Schiermonnikoog'], goed: 2,
-        hint: 'Het eiland hoort bij Friesland en ligt het dichtst bij Groningen.',
-        uitleg: 'Van west naar oost: Texel, Vlieland, Terschelling, Ameland, Schiermonnikoog. Schiermonnikoog ligt dus het verst naar het oosten.' },
-      { vorm: 'tekst', topo: true, vraag: 'Welke provincie ligt tussen de provincie Utrecht en Duitsland?', goed: ['Gelderland'],
+      { vorm: 'volgorde', vraag: 'Zet de bewoonde Waddeneilanden op volgorde, van west naar oost.', goed: ['Texel', 'Vlieland', 'Terschelling', 'Ameland', 'Schiermonnikoog'],
+        hint: 'Texel ligt het dichtst bij Noord-Holland, Schiermonnikoog het dichtst bij Groningen.',
+        uitleg: 'Van west naar oost: Texel, Vlieland, Terschelling, Ameland, Schiermonnikoog. Een ezelsbruggetje: TV Tegen Alle Saaiheid.' },
+      { vorm: 'kaartnaam', topo: true, vraag: 'Welke provincie is oranje gekleurd? Typ de naam.', doel: 'prov:gelderland', goed: ['Gelderland'],
         hint: 'Het is de grootste provincie van Nederland. De Veluwe ligt erin.',
-        uitleg: 'Gelderland ligt tussen Utrecht en Duitsland. Arnhem is de hoofdstad.' },
+        uitleg: 'Dit is Gelderland. Arnhem is de hoofdstad.' },
       { vorm: 'kaart', vraag: 'Tik op Leeuwarden, de hoofdstad van Friesland.', doel: 'plaats:nl:leeuwarden', steden: true,
         hint: 'Leeuwarden ligt in het noordelijke deel van Friesland, een stuk van de Waddenzee af.',
         uitleg: 'Leeuwarden ligt in het noordelijke deel van Friesland. Het is de grootste stad van de provincie.' }

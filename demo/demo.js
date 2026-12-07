@@ -1,12 +1,17 @@
 /* ===== Demo Op Niveau: een paar vragen zonder account =====
    Niets wordt bewaard en niets gaat naar een server.
-   ?vak=rekenen|taal|topo  → alleen dat vak (4 vragen), zonder vak → Rekenen, Taal en Topo (3 per vak). */
+   ?vak=rekenen|taal|topo  → alleen dat vak (4 vragen), zonder vak → Rekenen, Taal en Topo (3 per vak).
+   Vormen: meerkeuze, getal, tekst, koppelen, volgorde, tikken op de kaart, naam typen bij een plek op de kaart.
+   Eerste fout: hint. Tweede fout: het goede antwoord met uitleg; bij intikken typt het kind het goede antwoord daarna over.
+   Topo: een kleine spelfout telt als goed (de plek is herkend), maar het kind typt de naam nog één keer goed over. */
 (function () {
   const $ = (q, r = document) => r.querySelector(q);
   const $$ = (q, r = document) => [...r.querySelectorAll(q)];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const schud = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]] } return b };
+  const schudAnders = a => { if (a.length < 2) return a.slice(); let b; do b = schud(a); while (b.every((x, i) => x === a[i])); return b };
   const SVGNS = 'http://www.w3.org/2000/svg';
+  const KLEUREN = ['#F28C28', '#22B8A7', '#7B55D6', '#F7C948', '#2F6FB3'];
 
   const par = new URLSearchParams(location.search);
   const EEN = DEMO_VAKKEN[par.get('vak')] ? par.get('vak') : null;
@@ -39,14 +44,19 @@
   }
 
   // ---------- vraag ----------
+  const TIP = {
+    koppel: 'Tik links iets aan en daarna rechts wat erbij hoort.',
+    volgorde: 'Tik de blokjes aan in de goede volgorde. Tik een gekozen blokje aan om het terug te zetten.'
+  };
   function toon() {
     const { vak, q } = S.lijst[S.i];
-    S.poging = 0; S.klaar = false;
+    S.poging = 0; S.klaar = false; S.fase = null; S.kaartKeus = null; S.svg = null;
     zetVak(vak);
     doos.innerHTML = `<div class="d-kaart d-vraag${q.vorm === 'kaart' ? ' d-kaartvraag' : ''}">
       <div class="d-kop"><img class="d-wm" src="../huisstijl/logo/${DEMO_VAKKEN[vak].wm}" alt="${esc(DEMO_VAKKEN[vak].naam)} op Niveau" width="150" height="36"><span class="zacht">Vraag ${S.i + 1} van ${S.lijst.length}</span></div>
       <div class="on-voortgang" aria-hidden="true"><i></i></div>
       <h2 id="dVraag" tabindex="-1">${esc(q.vraag)}</h2>
+      ${TIP[q.vorm] ? `<p class="zacht d-tip">${TIP[q.vorm]}</p>` : ''}
       <div id="dAntw">${antwoordVak(q)}</div>
       <div id="dFb" aria-live="polite"></div>
       <div class="d-knoppen"><button type="button" class="on-knop on-knop-vak" id="dCheck">Controleer</button></div>
@@ -54,39 +64,94 @@
     $('.on-voortgang>i').style.setProperty('--p', (100 * S.i / S.lijst.length) + '%');
     $('#dCheck').onclick = controleer;
     if (q.vorm === 'mc') $$('.on-optie').forEach(b => b.onclick = () => { if (S.klaar || b.disabled) return; $$('.on-optie').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); });
+    if (q.vorm === 'koppel') koppelStart(q);
+    if (q.vorm === 'volgorde') volgordeStart(q);
+    if (q.vorm === 'kaart' || q.vorm === 'kaartnaam') tekenKaart(q);
     const inp = $('#dInvoer');
     if (inp) inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); S.klaar ? verder() : controleer(); } });
-    if (q.vorm === 'kaart') tekenKaart(q);
     if (S.i > 0) (inp || $('#dVraag')).focus({ preventScroll: true });
   }
 
+  function invoerVak(plek) { return `<label class="d-invul breed"><span class="vh">Jouw antwoord</span><input id="dInvoer" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(plek || 'Typ hier je antwoord')}"></label>`; }
   function antwoordVak(q) {
     if (q.vorm === 'mc') {
       S.volg = schud(q.opties.map((_, i) => i));
       return `<div class="d-opties">${S.volg.map((i, n) => `<button type="button" class="on-optie" aria-pressed="false" data-i="${i}"><b>${'ABC'[n]}</b>${esc(q.opties[i])}</button>`).join('')}</div>`;
     }
     if (q.vorm === 'getal') return `<label class="d-invul"><span class="vh">Jouw antwoord</span><input id="dInvoer" inputmode="decimal" autocomplete="off" spellcheck="false">${q.eenheid ? `<span class="d-eenheid">${esc(q.eenheid)}</span>` : ''}</label>`;
-    if (q.vorm === 'tekst') return `<label class="d-invul breed"><span class="vh">Jouw antwoord</span><input id="dInvoer" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(q.plek || 'Typ hier je antwoord')}"></label>`;
+    if (q.vorm === 'tekst') return invoerVak(q.plek);
+    if (q.vorm === 'koppel') return `<div class="d-koppel"><div class="d-kol" id="dLinks"></div><div class="d-kol" id="dRechts"></div></div>`;
+    if (q.vorm === 'volgorde') return `<ol class="d-rij" id="dRij"></ol><div class="d-pool" id="dPool"></div>`;
     if (q.vorm === 'kaart') return `<div class="d-kaartvak" id="dKaart" role="group" aria-label="Kaart van Nederland. Tik op de goede plek."></div><p class="zacht d-tik" id="dTik">Tik op de kaart.</p>`;
+    if (q.vorm === 'kaartnaam') return `<div class="d-kaartvak klein" id="dKaart" role="img" aria-label="Kaart van Nederland met één plek in oranje"></div>${invoerVak('Typ de naam')}`;
     return '';
+  }
+
+  // ---------- koppelen ----------
+  function koppelStart(q) {
+    S.k = { rechts: schudAnders(q.paren.map((_, i) => i)), paar: {}, vast: {}, sel: 0 };
+    koppelTeken(q);
+  }
+  function koppelTeken(q) {
+    const K = S.k, uit = S.klaar;
+    const rechtsBij = {}; for (const li in K.paar) rechtsBij[K.paar[li]] = +li;
+    $('#dLinks').innerHTML = q.paren.map((p, li) => {
+      const g = K.paar[li] != null;
+      return `<button type="button" class="d-kop-knop${K.sel === li && !uit ? ' gekozen' : ''}${g ? ' gekoppeld' : ''}${K.vast[li] ? ' vast' : ''}" data-l="${li}"${K.vast[li] || uit ? ' disabled' : ''}><i${g ? ` data-kleur="${li}"` : ' class="leeg"'}></i>${esc(p[0])}</button>`;
+    }).join('');
+    $('#dRechts').innerHTML = K.rechts.map(ri => {
+      const li = rechtsBij[ri], vast = li != null && K.vast[li];
+      return `<button type="button" class="d-kop-knop${li != null ? ' gekoppeld' : ''}${vast ? ' vast' : ''}" data-r="${ri}"${vast || uit ? ' disabled' : ''}><i${li != null ? ` data-kleur="${li}"` : ' class="leeg"'}></i>${esc(q.paren[ri][1])}</button>`;
+    }).join('');
+    $$('[data-kleur]', doos).forEach(i => i.style.background = KLEUREN[+i.dataset.kleur % KLEUREN.length]);
+    $$('[data-l]', doos).forEach(b => b.onclick = () => { K.sel = +b.dataset.l; koppelTeken(q); });
+    $$('[data-r]', doos).forEach(b => b.onclick = () => {
+      const ri = +b.dataset.r;
+      if (K.sel == null) { $('#dFb').innerHTML = '<p class="d-melding">Tik eerst links iets aan.</p>'; return; }
+      for (const li in K.paar) if (K.paar[li] === ri && !K.vast[li]) delete K.paar[li];
+      K.paar[K.sel] = ri;
+      const vrij = q.paren.map((_, i) => i).find(i => K.paar[i] == null);
+      K.sel = vrij == null ? null : vrij;
+      $('#dFb').innerHTML = '';
+      koppelTeken(q);
+    });
+  }
+
+  // ---------- volgorde ----------
+  function volgordeStart(q) {
+    S.v = { pool: schudAnders(q.goed.map((_, i) => i)), rij: [], vast: 0 };
+    volgordeTeken(q);
+  }
+  function volgordeTeken(q) {
+    const V = S.v, uit = S.klaar;
+    $('#dRij').innerHTML = q.goed.map((_, n) => {
+      const i = V.rij[n];
+      if (i == null) return `<li class="leeg"><span>${n + 1}</span></li>`;
+      return `<li><span>${n + 1}</span><button type="button" class="d-blok${n < V.vast ? ' vast' : ''}" data-rij="${n}"${n < V.vast || uit ? ' disabled' : ''}>${esc(q.goed[i])}</button></li>`;
+    }).join('');
+    $('#dPool').innerHTML = V.pool.filter(i => !V.rij.includes(i)).map(i => `<button type="button" class="d-blok" data-pool="${i}"${uit ? ' disabled' : ''}>${esc(q.goed[i])}</button>`).join('');
+    $$('[data-pool]', doos).forEach(b => b.onclick = () => { V.rij.push(+b.dataset.pool); $('#dFb').innerHTML = ''; volgordeTeken(q); });
+    $$('[data-rij]', doos).forEach(b => b.onclick = () => { V.rij.splice(+b.dataset.rij, 1); volgordeTeken(q); });
   }
 
   // ---------- kaart ----------
   function el(tag, attrs, ouder) { const e = document.createElementNS(SVGNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (ouder) ouder.appendChild(e); return e; }
   const pad = rs => rs.map(r => { let d = 'M' + r[0] + ',' + r[1]; for (let i = 2; i < r.length; i += 2) d += 'L' + r[i] + ',' + r[i + 1]; return d + 'Z'; }).join('');
   function tekenKaart(q) {
-    const K = DEMO_KAART, vak = $('#dKaart');
-    const svg = el('svg', { viewBox: K.vb.join(' '), preserveAspectRatio: 'xMidYMid meet' }, vak);
+    const K = DEMO_KAART, vak = $('#dKaart'), tik = q.vorm === 'kaart';
+    const svg = el('svg', { viewBox: K.vb.join(' '), preserveAspectRatio: 'xMidYMid meet', class: tik ? 'tikbaar' : '' }, vak);
     el('rect', { x: K.vb[0], y: K.vb[1], width: K.vb[2], height: K.vb[3], class: 'k-zee', 'data-id': 'zee' }, svg);
     for (const b of K.basis) if (b.k !== 'water') el('path', b.k === 'buur' ? { d: b.d, class: 'k-buur', 'data-id': 'buur' } : { d: b.d, class: 'k-' + b.k }, svg);
-    for (const [id, it] of Object.entries(K.items)) if (it.v === 'poly') el('path', { d: pad(it.g), class: 'it ' + (it.c === 'zee' ? 'zee' : 'prov'), 'data-id': id }, svg);
+    for (const [id, it] of Object.entries(K.items)) if (it.v === 'poly') el('path', { d: pad(it.g), class: 'it ' + (it.c === 'zee' ? 'zee' : 'prov') + (!tik && id === q.doel ? ' doelplek' : ''), 'data-id': id }, svg);
     for (const b of K.basis) if (b.k === 'water') el('path', { d: b.d, class: 'k-water' }, svg);
     if (q.steden) for (const [id, it] of Object.entries(K.items)) if (it.v === 'punt') {
-      const g = el('g', { class: 'stad', 'data-id': id }, svg);
+      const doel = !tik && id === q.doel;
+      const g = el('g', { class: 'stad' + (doel ? ' doelplek' : ''), 'data-id': id }, svg);
       el('circle', { cx: it.p[0], cy: it.p[1], r: 22, class: 'raak' }, g);
-      el('circle', { cx: it.p[0], cy: it.p[1], r: 7, class: 'stip' }, g);
+      el('circle', { cx: it.p[0], cy: it.p[1], r: doel ? 12 : 7, class: 'stip' }, g);
     }
     S.svg = svg;
+    if (!tik) return;
     svg.addEventListener('click', e => {
       if (S.klaar) return;
       const t = e.target.closest('[data-id]'); if (!t) return;
@@ -112,39 +177,79 @@
     }
     return d[a.length][b.length];
   }
-  function getal(s) { s = String(s).trim().replace(/\s/g, '').replace(/(km|m|cm|€)$/i, ''); if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, ''); s = s.replace(',', '.'); return s === '' || isNaN(+s) ? null : +s; }
+  function getal(s) { s = String(s).trim().replace(/\s/g, '').replace(/(km|m|cm|€|euro)$/i, '').replace(/^€/, ''); if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, ''); s = s.replace(',', '.'); return s === '' || isNaN(+s) ? null : +s; }
+  // het goede woord, met de letters die anders zijn gemarkeerd
+  function spellingVerschil(fout, goed) {
+    const a = fout.trim().toLowerCase(), b = goed, bl = goed.toLowerCase();
+    let i = 0; while (i < a.length && i < b.length && a[i] === bl[i]) i++;
+    let j = 0; while (j < a.length - i && j < b.length - i && a[a.length - 1 - j] === bl[b.length - 1 - j]) j++;
+    const mid = b.slice(i, b.length - j);
+    return mid ? `${esc(b.slice(0, i))}<mark>${esc(mid)}</mark>${esc(b.slice(b.length - j))}` : esc(b);
+  }
 
   function oordeel(q) {
     if (q.vorm === 'mc') { const b = $('.on-optie[aria-pressed="true"]'); if (!b) return { leeg: true }; return { goed: +b.dataset.i === q.goed, knop: b }; }
     if (q.vorm === 'getal') { const v = $('#dInvoer').value; if (!v.trim()) return { leeg: true }; const n = getal(v); if (n == null) return { onleesbaar: true }; return { goed: Math.abs(n - q.goed) < 1e-9 }; }
-    if (q.vorm === 'tekst') {
-      const v = schoon($('#dInvoer').value); if (!v) return { leeg: true };
+    if (q.vorm === 'tekst' || q.vorm === 'kaartnaam') {
+      const ruw = $('#dInvoer').value, v = schoon(ruw); if (!v) return { leeg: true };
       const lijst = q.goed.map(schoon);
       if (lijst.includes(v)) return { goed: true };
-      if (q.topo && lijst.some(g => g.length > 5 && afstand(v, g) <= 1)) return { goed: true, spel: q.goed[0] };
+      if (q.topo && lijst.some(g => g.length > 4 && afstand(v, g) <= (g.length > 8 ? 2 : 1))) return { goed: true, spel: q.goed[0], ruw };
       return { goed: false };
+    }
+    if (q.vorm === 'koppel') {
+      if (Object.keys(S.k.paar).length < q.paren.length) return { leeg: true };
+      const fout = q.paren.map((_, li) => li).filter(li => S.k.paar[li] !== li);
+      return { goed: !fout.length, fout };
+    }
+    if (q.vorm === 'volgorde') {
+      if (S.v.rij.length < q.goed.length) return { leeg: true };
+      let vast = 0; while (vast < q.goed.length && S.v.rij[vast] === vast) vast++;
+      return { goed: vast === q.goed.length, vast };
     }
     if (q.vorm === 'kaart') { if (!S.kaartKeus) return { leeg: true }; return { goed: S.kaartKeus === q.doel, id: S.kaartKeus }; }
   }
 
+  const LEEG = { mc: 'Kies eerst een antwoord.', kaart: 'Tik eerst op de kaart.', koppel: 'Maak eerst alle paren.', volgorde: 'Zet eerst alle blokjes op een plek.' };
+  // teken koppelen of volgorde als 'alles vast' (na goed of na de uitleg)
+  function allesVast(q) {
+    if (q.vorm === 'koppel') { S.k.paar = {}; q.paren.forEach((_, li) => { S.k.paar[li] = li; S.k.vast[li] = true }); S.k.sel = null; koppelTeken(q); }
+    if (q.vorm === 'volgorde') { S.v.rij = q.goed.map((_, i) => i); S.v.vast = q.goed.length; volgordeTeken(q); }
+  }
+
   function controleer() {
     if (S.klaar) return verder();
-    const { vak, q } = S.lijst[S.i];
-    const r = oordeel(q), fb = $('#dFb');
-    if (r.leeg) { fb.innerHTML = `<p class="d-melding">${q.vorm === 'mc' ? 'Kies eerst een antwoord.' : q.vorm === 'kaart' ? 'Tik eerst op de kaart.' : 'Typ eerst je antwoord.'}</p>`; return; }
+    if (S.fase === 'overtypen') return overtypenCheck();
+    const { vak, q } = S.lijst[S.i], fb = $('#dFb');
+    const r = oordeel(q);
+    if (r.leeg) { fb.innerHTML = `<p class="d-melding">${LEEG[q.vorm] || 'Typ eerst je antwoord.'}</p>`; return; }
     if (r.onleesbaar) { fb.innerHTML = `<p class="d-melding">Typ alleen een getal, bijvoorbeeld 12 of 0,5.</p>`; return; }
     S.poging++;
     if (r.goed) {
       S.goed++; S.perVak[vak] = (S.perVak[vak] || 0) + 1;
       if (r.knop) r.knop.classList.add('goed');
       if (q.vorm === 'kaart') kaartMarkeer(q.doel, 'goedplek');
-      klaar(`<div class="d-fb goed"><b>Goed zo!</b>${r.spel ? ` Let op de spelling: ${esc(r.spel)}.` : ''}${S.poging > 1 ? ' Na de hint lukte het.' : ''}</div>`);
+      allesVast(q);
+      if (r.spel) {
+        // plek herkend, spelling nog niet: uitleg en één keer goed overtypen
+        return overtypen(r.spel, `<div class="d-fb hint"><b>Goed, je weet de plek!</b> Let wel op de spelling. Je schreef <s>${esc(r.ruw.trim())}</s>. Het is <b class="d-woord">${spellingVerschil(r.ruw, r.spel)}</b>.</div><p class="d-melding">Typ de naam nog één keer goed. Zo onthoud je hoe je hem schrijft.</p>`);
+      }
+      klaar(`<div class="d-fb goed"><b>Goed zo!</b>${S.poging > 1 ? ' Na de hint lukte het.' : ''}</div>`);
       return;
     }
     if (S.poging === 1) {
       let wat = '';
       if (r.knop) { r.knop.classList.add('fout'); r.knop.disabled = true; r.knop.setAttribute('aria-pressed', 'false'); }
       if (q.vorm === 'kaart') { const it = DEMO_KAART.items[r.id]; wat = it ? `Dat is ${esc(it.n)}. ` : ''; kaartMarkeer(r.id, 'foutplek'); S.kaartKeus = null; }
+      if (q.vorm === 'koppel') {
+        const n = r.fout.length; wat = `${n === q.paren.length ? 'Geen enkel paar klopt' : n === 1 ? 'Eén paar klopt' : n + ' paren kloppen'}${n === q.paren.length ? '' : ' nog niet'}. ${n < q.paren.length ? 'De goede paren blijven staan. ' : ''}`;
+        q.paren.forEach((_, li) => { if (!r.fout.includes(li)) S.k.vast[li] = true; else delete S.k.paar[li]; });
+        S.k.sel = r.fout[0]; koppelTeken(q);
+      }
+      if (q.vorm === 'volgorde') {
+        wat = r.vast === 0 ? 'De eerste staat nog niet goed. ' : r.vast === 1 ? 'De eerste staat goed, daarna gaat het mis. ' : `De eerste ${r.vast} staan goed, daarna gaat het mis. `;
+        S.v.rij = S.v.rij.slice(0, r.vast); S.v.vast = r.vast; volgordeTeken(q);
+      }
       fb.innerHTML = `<div class="d-fb hint"><b>Nog niet goed.</b> ${wat}<span class="d-hintlabel">Hint:</span> ${esc(q.hint)}</div>`;
       const inp = $('#dInvoer'); if (inp) { inp.select(); inp.focus({ preventScroll: true }); }
       return;
@@ -153,21 +258,40 @@
     let goedTekst = '';
     if (q.vorm === 'mc') { if (r.knop) r.knop.classList.add('fout'); const g = $(`.on-optie[data-i="${q.goed}"]`); if (g) g.classList.add('goed'); goedTekst = q.opties[q.goed]; }
     else if (q.vorm === 'getal') goedTekst = String(q.goed).replace('.', ',') + (q.eenheid ? ' ' + q.eenheid : '');
-    else if (q.vorm === 'tekst') goedTekst = q.goed[0];
+    else if (q.vorm === 'tekst' || q.vorm === 'kaartnaam') goedTekst = q.goed[0];
     else if (q.vorm === 'kaart') { kaartMarkeer(r.id, 'foutplek'); kaartMarkeer(q.doel, 'goedplek'); goedTekst = DEMO_KAART.items[q.doel].n + ' (groen op de kaart)'; }
-    klaar(`<div class="d-fb uitleg"><b>Het goede antwoord is: ${esc(goedTekst)}</b><p>${esc(q.uitleg)}</p></div>`);
+    else if (q.vorm === 'koppel' || q.vorm === 'volgorde') allesVast(q);
+    const kop = goedTekst ? `Het goede antwoord is: ${esc(goedTekst)}` : (q.vorm === 'koppel' ? 'Zo horen de paren bij elkaar.' : 'Zo is de goede volgorde.');
+    const html = `<div class="d-fb uitleg"><b>${kop}</b><p>${esc(q.uitleg)}</p></div>`;
+    if (q.vorm === 'tekst' || q.vorm === 'kaartnaam') return overtypen(q.goed[0], html + `<p class="d-melding">Typ het goede antwoord nu zelf over. Zo onthoud je het beter.</p>`);
+    klaar(html);
+  }
+
+  // ---------- overtypen ----------
+  function overtypen(doel, html) {
+    S.fase = 'overtypen'; S.overDoel = doel; S.overHtml = html.replace(/<p class="d-melding">[\s\S]*$/, '');
+    $('#dFb').innerHTML = html;
+    const inp = $('#dInvoer'); inp.value = ''; inp.placeholder = 'Typ het hier over'; inp.focus({ preventScroll: true });
+  }
+  function overtypenCheck() {
+    const inp = $('#dInvoer'), v = schoon(inp.value);
+    if (!v) { inp.focus(); return; }
+    if (v === schoon(S.overDoel)) { klaar(S.overHtml + `<div class="d-fb goed"><b>Goed overgetypt!</b></div>`); return; }
+    let m = $('#dFb .d-melding'); if (!m) { m = document.createElement('p'); m.className = 'd-melding'; $('#dFb').appendChild(m); }
+    m.innerHTML = `Kijk nog eens goed: <b class="d-woord">${spellingVerschil(inp.value, S.overDoel)}</b>. Typ het precies zo.`;
+    inp.select();
   }
 
   function klaar(html) {
-    S.klaar = true;
-    const kaart = $('.d-vraag'); if (kaart) kaart.classList.add('klaar');
+    S.klaar = true; S.fase = null;
     $('#dFb').innerHTML = html;
-    $$('.on-optie').forEach(b => b.disabled = true);
+    const kaart = $('.d-vraag'); if (kaart) kaart.classList.add('klaar');
+    $$('.on-optie, .d-kop-knop, .d-blok', doos).forEach(b => b.disabled = true);
     const inp = $('#dInvoer'); if (inp) inp.readOnly = true;
     const k = $('#dCheck'); k.textContent = S.i + 1 < S.lijst.length ? 'Volgende vraag' : 'Bekijk de uitslag'; k.focus({ preventScroll: true });
   }
 
-  function verder() { S.i++; S.kaartKeus = null; S.svg = null; if (S.i < S.lijst.length) toon(); else uitslag(); }
+  function verder() { S.i++; if (S.i < S.lijst.length) toon(); else uitslag(); }
 
   // ---------- uitslag ----------
   function uitslag() {
