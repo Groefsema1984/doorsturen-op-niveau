@@ -1,0 +1,228 @@
+// ===== Op Niveau · startscherm (de schil) =====
+// Alle vakken zijn zichtbaar, elk met een cirkel per onderdeel. Op dit adres speel je gratis de specials
+// (nu: de kerstquiz). De vakken zelf open je met een account; tik je op een dicht vak, dan zie je hoe dat werkt.
+// Geen account en geen server: alles wat hier gebeurt, staat alleen in de browser op dit apparaat.
+const SCHIL_VAKKEN = [
+  { id: 'rekenen', naam: 'Rekenen', k: '#C8651A', ic: '🔢', url: 'https://rekenenopniveau.nl/', delen: ['Getallen', 'Verhoudingen', 'Meten', 'Verbanden'] },
+  { id: 'taal', naam: 'Taal', k: '#127F76', ic: '📖', url: 'https://taal-op-niveau.nl/', delen: ['Lezen', 'Woorden', 'Spelling', 'Zinnen'] },
+  { id: 'topo', naam: 'Topo', k: '#9A6B00', ic: '🗺️', url: 'https://topoopniveau.nl/', delen: ['Nederland', 'Europa', 'Wereld'] },
+  { id: 'typen', naam: 'Typen', k: '#B23A6E', ic: '⌨️', url: 'https://typenopniveau.nl/', delen: ['Toetsen', 'Vlot typen', 'Voor school'] }
+];
+// Alleen voor de testlink (raw.githack.com): de vakken uit hun testversie halen, niet van de live sites.
+if (location.hostname === 'raw.githack.com') {
+  const T = 'https://raw.githack.com/Groefsema1984/', B = '/claude/slimme-start-uitleg-1796648495/index.html';
+  const R = { rekenen: 'RekenenopNiveau', taal: 'TaalopNiveau', topo: 'TopoopNiveau', typen: 'TypenopNiveau' };
+  SCHIL_VAKKEN.forEach(v => { v.url = T + R[v.id] + B });
+}
+// In de winkel-app (App Store, Google Play) staat nergens een link om te kopen; in de browser wel.
+function winkelApp(){
+  try {
+    if (/[?&]winkel=1/.test(location.search)) sessionStorage.setItem('opn-winkel', '1');
+    return sessionStorage.getItem('opn-winkel') === '1' || /OpNiveauApp/.test(navigator.userAgent);
+  } catch (e) { return false }
+}
+
+// Links naar de site: in de browser relatief, in de winkel-app (lokale bestanden) naar https://op-niveau.nl.
+const SITE = /^https?:$/.test(location.protocol) && !winkelApp() ? '..' : 'https://op-niveau.nl';
+
+// Alles tekenen in <main>. Inline style-attributen mogen niet (CSP), dus kleuren gaan via data-css.
+function app(html){
+  const m = document.getElementById('app');
+  const terug = location.hash === '#kerst' ? `<p class="app-terug"><a href="./">← Alle vakken</a></p>` : '';
+  m.innerHTML = terug + html;
+  m.classList.toggle('breed', html.indexOf('s-vakken') > -1);   // startscherm: op een tablet of laptop de vakken in een ruit
+  m.querySelectorAll('[data-css]').forEach(el => { el.style.cssText = el.getAttribute('data-css') });
+  window.scrollTo(0, 0);
+  m.focus({ preventScroll: true });
+}
+// Cirkels per onderdeel in de vier Op Niveau-kleuren (oranje, turkoois, paars, geel), in elk vak dezelfde volgorde.
+// Bij een open vak staat de cirkel licht in zijn kleur klaar en vult hij zich met wat je al kunt (pct, 0 t/m 100).
+const SCHIL_KLEUREN = ['#F28C28', '#22B8A7', '#7B55D6', '#F7C948'];
+function schilRing(naam, i, open, pct){
+  const W = 52, c = W / 2, r = c - 6, k = SCHIL_KLEUREN[i % SCHIL_KLEUREN.length], omtrek = 2 * Math.PI * r;
+  const heeft = open && typeof pct === 'number', p = heeft ? Math.max(0, Math.min(100, Math.round(pct))) : 0;
+  const boog = heeft && p > 0 ? `<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${k}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(omtrek * p / 100).toFixed(1)} ${omtrek.toFixed(1)}" transform="rotate(-90 ${c} ${c})"/>` : '';
+  const getal = heeft ? `<text x="${c}" y="${c}" text-anchor="middle" dominant-baseline="central" class="s-ringpct">${p}%</text>` : '';
+  const label = esc(naam) + (open ? (heeft ? `: ${p} procent` : '') : ': nog niet open');
+  return `<figure class="s-ring"><svg viewBox="0 0 ${W} ${W}" width="${W}" height="${W}" role="img" aria-label="${label}"><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${open ? k : 'var(--on-ring)'}" stroke-opacity="${open ? .3 : 1}" stroke-width="7"/>${boog}${getal}</svg><figcaption>${esc(naam)}</figcaption></figure>`;
+}
+// Voortgang die een vak meegeeft als je terugkomt: ?vg=rekenen~5~42~40.50.30.48~6 (vak, niveau 1-12, procent op weg,
+// procent per onderdeel, hoeveel er klaarstaat om te herhalen).
+// Alleen getallen, geen naam; bewaard op dit apparaat in localStorage 'opn-voortgang'.
+function schilVoortgang(){
+  let o = {};
+  try { o = JSON.parse(localStorage.getItem('opn-voortgang') || '{}') || {} } catch (e) {}
+  const m = /[?&]vg=([a-z]+)~(\d{1,2})~(\d{1,3})~([\d.]*)(?:~(\d{1,3}))?/.exec(location.search), v = m && SCHIL_VAKKEN.find(x => x.id === m[1]);
+  if (v) {
+    const n = +m[2], d = m[4] ? m[4].split('.').slice(0, v.delen.length).map(x => Math.min(100, +x || 0)) : [];
+    if (n >= 1 && n <= 12) { o[v.id] = { n, p: Math.min(100, +m[3]), d, h: +m[5] || 0, t: Date.now() }; try { localStorage.setItem('opn-voortgang', JSON.stringify(o)) } catch (e) {} }
+    try { history.replaceState(null, '', location.pathname + location.search.replace(/[?&]vg=[^&]*/, '').replace(/^&/, '?') + location.hash) } catch (e) {}
+  }
+  return o;
+}
+function schilVoortgangVan(id){ try { return (JSON.parse(localStorage.getItem('opn-voortgang') || '{}') || {})[id] || null } catch (e) { return null } }
+function schilNiveau(g){
+  if (!g) return 'Tik om te oefenen';
+  const p = Math.round(g.p);
+  return g.n >= 12 ? `Niveau 12 · ${p}% klaar` : `Niveau ${g.n} · ${p}% op weg naar niveau ${g.n + 1}`;
+}
+// Adres van een vak, met Slimme Start (?slim=15) of gewoon. In de browser met ?schil=1, zodat het vak de weg terug kent.
+function schilVakUrl(u, slim){
+  const extra = [slim ? 'slim=15' : '', winkelApp() && location.hostname !== 'raw.githack.com' ? '' : 'schil=1'].filter(Boolean).join('&');
+  return extra ? u + (u.indexOf('?') > -1 ? '&' : '?') + extra : u;
+}
+// Slimme Start voor alle vakken: 10 minuten herhalen in het vak waar het meeste klaarstaat om te herhalen,
+// daarna 10 minuten nieuwe stof in een ander vak (het vak waarin het langst niet is geoefend). Eén vak open: beide delen daarin.
+function schilSlimPlan(OPEN, VG){
+  const open = SCHIL_VAKKEN.filter(v => OPEN[v.id]);
+  if (!open.length) return null;
+  const t = v => (VG[v.id] && VG[v.id].t) || 0, h = v => (VG[v.id] && VG[v.id].h) || 0;
+  const een = open.slice().sort((a, b) => (h(b) - h(a)) || (t(a) - t(b)))[0];
+  const twee = open.filter(v => v !== een).sort((a, b) => t(a) - t(b))[0] || een;
+  return { een, twee };
+}
+function schilSlimBlok(OPEN, VG){
+  const p = schilSlimPlan(OPEN, VG);
+  if (!p) return '';
+  const u = schilVakUrl(OPEN[p.een.id], false), href = u + (u.indexOf('?') > -1 ? '&' : '?') + 'slim=10&deel=herhaal&volgend=' + encodeURIComponent(p.twee.naam);
+  return `<div class="s-slimblok"><a class="s-slimgroot" id="sSlimGroot" data-twee="${p.twee.id}" href="${esc(href)}">
+    <span class="s-slimic" aria-hidden="true">${schilKlokSvg()}</span>
+    <span class="s-slimtekst"><b>Slimme Start · 20 minuten</b><small>10 minuten herhalen bij ${esc(p.een.naam)}, daarna 10 minuten nieuwe stof bij ${esc(p.twee.naam)}.</small></span>
+    <span class="s-pijl" aria-hidden="true">→</span></a>
+    <button class="s-watis" id="sWatIs">Wat is Slimme Start?</button></div>`;
+}
+// Deel 2: het vak stuurt na deel 1 terug met ?verder=1; dan meteen door naar het tweede vak (nieuwe stof).
+function schilSlimVerder(OPEN){
+  if (!/[?&]verder=1/.test(location.search)) return false;
+  let plan = null;
+  try { plan = JSON.parse(localStorage.getItem('opn-slimplan') || 'null'); localStorage.removeItem('opn-slimplan') } catch (e) {}
+  if (!plan || !OPEN[plan.v] || !(plan.tot > Date.now())) {
+    try { history.replaceState(null, '', location.pathname + location.search.replace(/[?&]verder=1/, '').replace(/^&/, '?')) } catch (e) {}
+    return false;
+  }
+  const u = schilVakUrl(OPEN[plan.v], false);
+  location.replace(u + (u.indexOf('?') > -1 ? '&' : '?') + 'slim=10&deel=nieuw');
+  return true;
+}
+function schilKlokSvg(){
+  return '<svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="22" r="14" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M20 22V14M20 22l6 4" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M15 4h10" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M20 8 A14 14 0 0 1 34 22 L20 22 Z" fill="currentColor" opacity=".45"/></svg>';
+}
+function schilUitleg(){
+  schilSluit();
+  const d = document.createElement('div'); d.id = 'sDlg'; d.className = 's-dlg';
+  d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'sDlgKop');
+  d.innerHTML = `<div class="s-dlgin s-uitleg"><span class="s-slimic groot" aria-hidden="true">${schilKlokSvg()}</span>
+    <h2 id="sDlgKop">Wat is Slimme Start?</h2>
+    <p>Bij Slimme Start kiest de app voor jou wat je het beste kunt oefenen. Je hoeft zelf niets te zoeken.</p>
+    <ul>
+      <li><b>Slimme Start bij een vak:</b> 15 minuten oefenen in dat vak. Je krijgt vragen die je bijna kunt, en vragen die je eerder fout had. Die komen terug op het goede moment, zodat je ze echt onthoudt.</li>
+      <li><b>De grote knop bovenaan:</b> 20 minuten, in twee delen. Eerst 10 minuten herhalen in het vak waar het meeste klaarstaat om te herhalen. Daarna 10 minuten nieuwe stof in een ander vak: het vak waarin je het langst niet hebt geoefend. Zo blijft alles bij.</li>
+      <li><b>Rechtsboven</b> zie je hoeveel minuten je nog hebt. Is de tijd om, dan ben je klaar voor vandaag. Doorgaan mag ook.</li>
+    </ul>
+    <h3>Niveau en cirkels</h3>
+    <p>Elk vak heeft 12 niveaus, van groep 3 tot de middelbare school. Bij elk vak zie je op welk niveau je zit en hoe ver je op weg bent naar het volgende niveau. De cirkels laten per onderdeel zien hoeveel je al kunt.</p>
+    <p class="zacht klein">Voor ouders: de voortgang staat alleen op dit apparaat. Er gaat geen naam of ander persoonsgegeven mee.</p>
+    <div class="s-dlgknoppen"><button class="on-knop on-knop-actie" id="sDlgDicht">Begrepen</button></div></div>`;
+  d.addEventListener('click', e => { if (e.target === d) schilSluit() });
+  document.body.appendChild(d);
+  $('#sDlgDicht').onclick = schilSluit;
+  $('#sDlgDicht').focus();
+}
+function schilKerst(){
+  const n = K && K.niv;
+  return `<button class="s-kerst" id="sKerst">
+    <span class="s-kerstboom" aria-hidden="true">${boomSvg()}</span>
+    <span class="s-kersttekst"><span class="on-label geel">Gratis · speciaal</span><b>Hoe is jouw kerstniveau?</b>
+    <small>${n ? `Jouw kerstniveau: ${n} van 12. Train het omhoog!` : 'Tien vragen, op jouw niveau. Daarna train je je niveau omhoog.'}</small></span>
+    <span class="s-pijl" aria-hidden="true">→</span></button>`;
+}
+// Vakken die in de app gekoppeld zijn (koppel.html zet ze klaar): { rekenen: 'https://rekenenopniveau.nl/', ... }
+function schilOpen(){
+  try {
+    const v = JSON.parse(localStorage.getItem('opn-vakken') || '{}') || {}, o = {};
+    for (const k in v) if (/^https:\/\/[a-z0-9.-]+\.nl\/[^\s"'<>]*$/.test(v[k])) o[k] = v[k];
+    return o;
+  } catch (e) { return {} }
+}
+// ?gekoppeld=taal: dat vak is net in de app gekoppeld met een getypte code
+function schilGekoppeld(){
+  const m = /[?&]gekoppeld=([a-z]+)/.exec(location.search), v = m && SCHIL_VAKKEN.find(x => x.id === m[1]);
+  if (!v) return;
+  try { const o = JSON.parse(localStorage.getItem('opn-vakken') || '{}') || {}; o[v.id] = v.url; localStorage.setItem('opn-vakken', JSON.stringify(o)) } catch (e) {}
+}
+function schilScherm(){
+  schilGekoppeld();
+  const van = /[?&]van=kerst/.test(location.search), OPEN = schilOpen(), VG = schilVoortgang();
+  if (schilSlimVerder(OPEN)) return;
+  app(`<section class="s-welkom"><h1>Alle vakken</h1><p class="zacht">Kies wat je wilt doen.</p></section>
+    ${schilSlimBlok(OPEN, VG)}
+    <div class="${van ? 's-uitgelicht' : ''}">${schilKerst()}</div>
+    <h2 class="s-tussen">Vakken</h2>
+    <div class="s-vakken">${SCHIL_VAKKEN.map(v => { const open = !!OPEN[v.id], g = open ? VG[v.id] : null; return `<div class="s-vak${open ? ' open' : ''}" data-css="--vk:${v.k}">
+      <button class="s-vakknop" data-v="${v.id}"><span class="s-vakkop"><img class="s-ic" src="../huisstijl/logo/vak/${v.id}.svg?v=3" alt="" width="48" height="48"><span><b>${esc(v.naam)}</b><small>${open ? schilNiveau(g) : '<svg class="s-slot" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="2.5" y="7" width="11" height="8" rx="2" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg> ' + (VG[v.id] && VG[v.id].n && v.id !== 'typen' ? `Niveautest: niveau ${VG[v.id].n}` : v.id === 'typen' ? 'Gratis proefles' : 'Gratis instaptoets')}</small></span>${open ? '<span class="s-pijl" aria-hidden="true">→</span>' : ''}</span>
+      ${g && g.n < 12 ? `<span class="s-balk" aria-hidden="true"><i data-css="width:${Math.round(g.p)}%"></i></span>` : ''}
+      <span class="s-ringen">${v.delen.map((d, i) => schilRing(d, i, open, g ? g.d[i] : undefined)).join('')}</span></button>
+      ${open ? `<a class="s-slimvak" href="${esc(schilVakUrl(OPEN[v.id], true))}">${schilKlokSvg()}Slimme Start · 15 min</a>` : ''}</div>` }).join('')}</div>
+    ${kerstVoet()}`);
+  $('#sKerst').onclick = () => { location.hash = 'kerst' };
+  const w = $('#sWatIs'); if (w) w.onclick = schilUitleg;
+  const g = $('#sSlimGroot'); if (g) g.onclick = () => { try { localStorage.setItem('opn-slimplan', JSON.stringify({ v: g.dataset.twee, tot: Date.now() + 3 * 3600000 })) } catch (e) {} };
+  $$('.s-vakknop').forEach(b => b.onclick = () => { const u = OPEN[b.dataset.v]; if (u) location.href = schilVakUrl(u, false); else schilDicht(b.dataset.v) });
+  if (/[?&]gekoppeld=/.test(location.search)) { melding('Je vakken staan klaar!'); try { history.replaceState(null, '', location.pathname + '?winkel=1') } catch (e) {} }
+}
+function schilDicht(id){
+  const v = SCHIL_VAKKEN.find(x => x.id === id), winkel = winkelApp();
+  schilSluit();
+  const d = document.createElement('div'); d.id = 'sDlg'; d.className = 's-dlg';
+  d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'sDlgKop');
+  // Gratis instaptoets (Typen: proefles): één keer per vak, zonder account (zie opnapp.js in de vakken)
+  const wat = v.id === 'typen' ? 'proefles' : 'instaptoets', gedaan = !!(schilVoortgangVan(v.id));
+  const test = `<a class="on-knop on-knop-actie" id="sTest" href="${esc((u => u + (u.indexOf('?') > -1 ? '&' : '?') + 'test=1')(schilVakUrl(v.url, false)))}">${gedaan ? `Bekijk je ${wat}` : `Doe gratis de ${wat}`}</a>`;
+  const knoppen = winkel
+    ? test + `<a class="on-knop on-knop-rand donker" href="${esc(v.url + '?koppelen=1&terug=' + encodeURIComponent('https://op-niveau.nl/app/?winkel=1&gekoppeld=' + v.id))}">Ik heb een koppelcode voor ${esc(v.naam)}</a>`
+    : test + `<a class="on-knop on-knop-rand donker" href="${SITE}/#apps">Bekijk hoe ${esc(v.naam)} werkt</a><a class="on-knop on-knop-rand donker" href="${SITE}/account.html">Ik heb al een account</a>`;
+  d.innerHTML = `<div class="s-dlgin"><img class="s-ic groot" src="../huisstijl/logo/vak/${v.id}.svg?v=3" alt="" width="76" height="76">
+    <h2 id="sDlgKop">${esc(v.naam)} open je met een account</h2>
+    <p>Bij ${esc(v.naam)} oefen je op je eigen niveau, met uitleg bij elke fout.</p>
+    <p>${v.id === 'typen' ? 'Probeer eerst gratis les 1. Dat kan één keer.' : 'Wil je weten op welk niveau je zit? Doe gratis de instaptoets. Dat kan één keer.'}</p>
+    <p class="zacht">${winkel ? 'Voor ouders: heeft u al een account? Koppel dan dit apparaat.' : 'Voor ouders: u kunt alle vakken 7 dagen gratis proberen.'}</p>
+    <div class="s-dlgknoppen">${knoppen}<button class="k-opnieuw" id="sDlgDicht">Terug naar alle vakken</button></div></div>`;
+  d.addEventListener('click', e => { if (e.target === d) schilSluit() });
+  document.body.appendChild(d);
+  $('#sDlgDicht').onclick = schilSluit;
+  d.querySelector('a,button').focus();
+}
+function schilSluit(){ const d = document.getElementById('sDlg'); if (d) d.parentNode.removeChild(d) }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') schilSluit() });
+
+// Korte opening ("flash"), één keer per bezoek; niet bij 'minder beweging'.
+function schilOpening(){
+  try { if (sessionStorage.getItem('opn-opening')) return; sessionStorage.setItem('opn-opening', '1') } catch (e) { return }
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const o = document.createElement('div'); o.className = 's-opening'; o.setAttribute('aria-hidden', 'true');
+  o.innerHTML = `<div class="s-opin"><img src="../huisstijl/logo/icoon.svg" alt="" width="112" height="112"><b>Op Niveau</b><small>Oefenen op je eigen niveau</small></div>`;
+  const weg = () => { o.classList.add('weg'); setTimeout(() => { if (o.parentNode) o.parentNode.removeChild(o) }, 500) };
+  o.onclick = weg; document.body.appendChild(o); setTimeout(weg, 1700);
+}
+// In de winkel-app: geen link naar de site met prijzen (regels App Store en Google Play).
+if (winkelApp()) { const a = document.querySelector('.app-site'); if (a) a.hidden = true; document.documentElement.classList.add('winkel') }
+function route(){
+  schilSluit();
+  if (location.hash === '#kerst') { if (!SES) kerstIntro() } else { SES = null; schilScherm() }
+}
+window.addEventListener('hashchange', route);
+// In de winkel-app: een koppellink opniveau://koppel#n=...&rekenen=... opent de koppelpagina in de app.
+(function(){
+  const A = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+  if (!A) return;
+  const naar = url => { const m = /^opniveau:\/\/koppel(#\S*)$/.exec(url || ''); if (m) location.href = 'https://op-niveau.nl/koppel.html' + m[1] };
+  try {
+    A.addListener('appUrlOpen', e => naar(e && e.url));
+    A.getLaunchUrl().then(x => {
+      const u = x && x.url;
+      try { if (u && sessionStorage.getItem('opn-launch') !== u) { sessionStorage.setItem('opn-launch', u); naar(u) } } catch (e) {}
+    });
+  } catch (e) {}
+})();
+schilOpening();
+route();
