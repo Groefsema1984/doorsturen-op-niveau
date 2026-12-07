@@ -1,0 +1,41 @@
+# Begrijpend lezen op Niveau (proefversie)
+
+Adres: `op-niveau.nl/begrijpend-lezen/`. De pagina staat op `noindex` en heeft nog geen link vanaf het startscherm of de site. Sander kiest wanneer hij zichtbaar wordt en hoe hij open gaat (gratis, of als onderdeel van een pakket).
+
+## Wat erin zit (versie 1, 7-12-2026)
+
+- **Groep 5 tot en met 8**, in twee leesniveaus: band A (groep 5-6) en band B (groep 7-8, met feit en mening).
+- **Twee thema's als kennisreeks**: *Bijen* en *Nederland en het water*. Per thema en per band staan drie teksten die op elkaar voortbouwen. Samen zijn dat 12 teksten met 66 vragen.
+- **39 korte oefenteksten** (één alinea, één vraag), voor de vergelijkbare opgave na een fout en voor het herhalen.
+- **Zeven deelvaardigheden**: woorden begrijpen, verwijswoorden, signaalwoorden, hoofdzaak en opbouw, tussen de regels lezen, precies lezen, en feit of mening (alleen groep 7-8).
+- **Drie vraagvormen**: meerkeuze (elke foute optie hoort bij één denkfout met een eigen tip), klikken op een zin of woord in de tekst, en waar / niet waar / staat niet in de tekst. Er staan nooit drie keuzevragen achter elkaar.
+- **Leerlus**: bij de eerste fout krijg je een tip en licht de alinea op. Bij de tweede fout krijg je uitleg in drie stappen (zoek de plek, lees het verband, conclusie) en licht de bewijszin op. Daarna kun je meteen een vergelijkbare korte tekst doen.
+- **Herhalen op de deelvaardigheid**, nooit met dezelfde tekst. Het ritme is 2 dagen, 1 week, 2 weken, 1 maand en 2 maanden.
+- **Scherm**: op een tablet of laptop staat de tekst links vast en de vraag rechts. Op een telefoon staat de tekst boven de vraag en kun je hem inklappen. Alinea's zijn genummerd. Er is een voorleesknop voor de tekst en voor de vraag.
+- **Anoniem**: alles staat in `localStorage` (`opn-bl`) op het apparaat. Er gaat niets naar een server.
+
+## Bestanden
+
+- `bl-teksten.js`: thema's, teksten, vragen en korte oefenteksten. Uitleg over het formaat staat bovenin.
+- `bl.js`: de leeromgeving (schermen, leerlus, herhalen, voorlezen).
+- `bl.css`: het leesscherm. Basis: `../huisstijl/op-niveau.css` en `../app/app.css`.
+- `../tools/bl-controle.js`: controleert de inhoud, ook in de GitHub-controle. Het kijkt of elke plek in de tekst bestaat, of er precies één goed antwoord is, of elke foute optie een denkfout heeft, of de afwisselregel klopt, of er per deelvaardigheid en band minstens 3 korte teksten zijn, en hoe lang de vraagzinnen zijn.
+- De taalcheck (`tools/taalcheck`) controleert alle teksten in deze map.
+
+## Onderbouwing (bronnen nagekeken op 7-12-2026)
+
+- **Tekststructuur expliciet oefenen**: Bogaerds-Hazenberg, Evers-Vermeul & Van den Bergh (2021), *Reading Research Quarterly*. Een meta-analyse van 44 (quasi-)experimentele studies in groep 6-8, met positieve directe effecten op begrijpend lezen.
+- **Lezen gekoppeld aan kennisopbouw**: Hwang, Cabell & Joyner (2022), *Scientific Studies of Reading* 26(3). Een meta-analyse van 35 studies: woordenschat ES 0,91, begrijpend lezen ES 0,40 en op gestandaardiseerde leestoetsen ES 0,25. In het Gemini-gesprek stond hier ten onrechte 0,11.
+- **Leesstrategieën in de klas**: Okkinga e.a. (2018), *Educational Psychology Review* 30(4). Dat is niet *Educational Research Review*, zoals in het Gemini-gesprek stond. Het is een meta-analyse van 52 studies: d = 0,43 op eigen toetsen en d = 0,19 op gestandaardiseerde toetsen. Strategieën zijn dus nuttig, maar ze zijn niet genoeg.
+- **Infereren**: Elleman (2017), *Journal of Educational Psychology*. De studie bestaat. De effectgroottes uit het Gemini-gesprek heb ik nog niet zelf in de bron gecontroleerd. Gebruik ze daarom nog niet in teksten voor ouders.
+- **Kennisrijk curriculum (MORE)**: Kim e.a., Harvard. Er zijn meerdere publicaties. Controleer de precieze cijfers voordat je ze gebruikt.
+- **Schrijven om te lezen**: Graham & Hebert (2011), *Harvard Educational Review*. Dit gaat over echt schrijven. Klik- en sleepvragen zijn dus niet hetzelfde en we claimen dat ook niet.
+- De "meta-analyse 2026" uit het Gemini-gesprek is niet te vinden. We gebruiken hem niet.
+
+## Feiten in de teksten
+
+Watersnood 1953 (datum, 1836 doden, 72.000 geëvacueerden, meer dan 150 dijkdoorbraken): Rijkswaterstaat. Wilde bijen (360 soorten, meer dan de helft bedreigd): NOS. Honingbij (taken naar leeftijd, kwispeldans, 1500 eitjes per dag): Vroege Vogels. Overige jaartallen (Beemster 1612, Afsluitdijk gesloten 1932, Kinderdijk Werelderfgoed 1997, Maeslantkering 1997) zijn algemeen bekende feiten die in de Canon van Nederland of bij Rijkswaterstaat staan.
+
+## Volgende stappen (fase 2)
+
+Gatentekst met signaalwoorden, ordenen, structuurschema invullen, citeervragen (VO), een niveautoets met ongeziene teksten, groep 3-4 en VO, meer thema's (bij voorkeur aansluitend op Topo, Geschiedenis, Verkeer en Natuur), een tegel op het startscherm en een koppeling met het ouderaccount.

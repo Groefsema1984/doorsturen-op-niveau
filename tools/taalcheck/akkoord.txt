@@ -1,0 +1,3 @@
+# Goedgekeurde taalcheck-meldingen: nagekeken, geen fout (bijv. eigennaam, vakterm of bewust foute zin in een oefening).
+# Elke regel: regel | gemarkeerd woord | tekst
+MORFOLOGIK_RULE_NL_NL | on-knop-rand | on-knop-rand donker

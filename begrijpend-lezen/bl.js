@@ -1,0 +1,294 @@
+// ===== Begrijpend lezen op Niveau · de leeromgeving =====
+// Geen account en geen server: de voortgang staat alleen in de browser op dit apparaat (localStorage 'opn-bl').
+// Didactiek (zie LEESMIJ.md):
+//  - twee knoppen: tekstniveau (band A = groep 5-6, band B = groep 7-8) en deelvaardigheid (7 stuks);
+//  - kennisreeksen: per thema drie teksten die op elkaar voortbouwen;
+//  - leerlus: fout 1 = hint en de alinea licht op, fout 2 = uitleg in drie stappen en de bewijszin licht op,
+//    daarna direct een vergelijkbare korte tekst met dezelfde deelvaardigheid;
+//  - herhalen op de deelvaardigheid (nooit dezelfde tekst): 2 dagen, 1 week, 2 weken, 1 maand, 2 maanden;
+//  - nooit drie keuzevragen (meerkeuze of waar/niet waar) achter elkaar.
+const BL_SLEUTEL = 'opn-bl';
+const BL_DAG = 864e5;
+const BL_RITME = [2, 7, 14, 30, 60];          // dagen tot de volgende herhaling, per stap
+const BL_VH = {
+  woord:     { naam: 'Woorden begrijpen',      uitleg: 'Je leidt de betekenis van een woord af uit de zinnen eromheen.' },
+  verwijzen: { naam: 'Verwijswoorden',         uitleg: 'Je ziet waar woorden als hij, die, daar en dat naar verwijzen.' },
+  signaal:   { naam: 'Signaalwoorden',         uitleg: 'Je herkent verbanden: reden, gevolg, tegenstelling, opsomming.' },
+  structuur: { naam: 'Hoofdzaak en opbouw',    uitleg: 'Je vindt de kern van een alinea en ziet hoe een tekst is opgebouwd.' },
+  infereren: { naam: 'Tussen de regels lezen', uitleg: 'Je combineert aanwijzingen tot iets wat er niet letterlijk staat.' },
+  bewaken:   { naam: 'Precies lezen',          uitleg: 'Je leest wat er echt staat, en merkt het als iets niet klopt.' },
+  kritisch:  { naam: 'Feit of mening',         uitleg: 'Je onderscheidt feiten, meningen en argumenten (groep 7 en 8).' }
+};
+const BL_FOUT = {
+  eigen: 'Dat kan best kloppen, maar staat het ook in de tekst? Zoek het bewijs.',
+  deel: 'Dat staat wel in de tekst, maar het is maar een klein stukje. De vraag gaat over meer.',
+  letterlijk: 'Die woorden lijken op de tekst, maar ze passen niet bij deze vraag. Lees de vraag nog eens.',
+  verwijs: 'Kijk goed wie of wat er vlak daarvoor genoemd wordt.',
+  signaal: 'Wat doet het signaalwoord: komt er een reden, een gevolg, een tegenstelling of iets extra’s?',
+  omgekeerd: 'Je hebt het precies andersom gelezen. Lees de zin nog eens rustig.',
+  structuur: 'Kijk hoe de tekst in elkaar zit: wat gebeurt er in elke alinea?',
+  verkeerdeplek: 'Dat staat in een ander deel van de tekst. Kijk in de alinea waar de vraag over gaat.',
+  kritisch: 'Een feit kun je controleren. Een mening is wat iemand ervan vindt.'
+};
+const BL_GROEPEN = [{ g: 5, band: 'A' }, { g: 6, band: 'A' }, { g: 7, band: 'B' }, { g: 8, band: 'B' }];
+
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const $ = (q, r = document) => r.querySelector(q);
+const $$ = (q, r = document) => [...r.querySelectorAll(q)];
+const schud = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]] } return b };
+const isKeuze = v => v === 'mc' || v === 'wn';
+const nu = () => Date.now();
+const normWoord = s => String(s || '').toLowerCase().replace(/[’']/g, '’').replace(/[^a-zà-ÿ’0-9-]/g, '');
+
+// ---------- opslag ----------
+function blLeeg(){ return { v: 1, groep: 0, band: '', klaar: {}, vh: {}, micro: {}, dagen: [] } }
+function blLaad(){ try { const x = JSON.parse(localStorage.getItem(BL_SLEUTEL) || 'null'); if (x && x.v === 1) return Object.assign(blLeeg(), x) } catch (e) {} return blLeeg() }
+let B = blLaad();
+function blBewaar(){ try { localStorage.setItem(BL_SLEUTEL, JSON.stringify(B)) } catch (e) {} }
+let SES = null;
+
+// Een deelvaardigheid bijhouden: g/t = goed in één keer / totaal; stap = plek in het herhaalritme; due = wanneer herhalen.
+function vhVan(id){ return B.vh[id] || (B.vh[id] = { g: 0, t: 0, stap: 0, due: 0 }) }
+function vhPct(id){
+  const x = B.vh[id]; if (!x || !x.t) return 0;
+  // 60% voor goed lezen (pas vol na minstens 6 vragen), 40% voor vasthouden: hoe ver het herhaalritme is
+  const acc = x.g / x.t, genoeg = Math.min(x.t, 6) / 6, hh = Math.min(x.stap, 5) / 5;
+  return Math.round(100 * Math.min(1, acc * genoeg * 0.6 + hh * 0.4));
+}
+// Na een vraag uit een gewone tekst: fout = binnen 2 dagen herhalen.
+function vhNaVraag(id, goed){
+  const x = vhVan(id); x.t++; if (goed) x.g++;
+  if (!goed) { x.stap = 0; x.due = nu() + BL_RITME[0] * BL_DAG }
+}
+// Na een herhaling: goed = een stap verder in het ritme, fout = terug naar het begin.
+function vhNaHerhaal(id, goed){
+  const x = vhVan(id); x.t++; if (goed) x.g++;
+  if (goed) { x.stap = Math.min(BL_RITME.length, x.stap + 1); x.due = x.stap >= BL_RITME.length ? 0 : nu() + BL_RITME[x.stap] * BL_DAG }
+  else { x.stap = 0; x.due = nu() + BL_RITME[0] * BL_DAG }
+}
+const vhOpen = () => Object.keys(BL_VH).filter(k => B.band === 'B' || k !== 'kritisch');
+const teHerhalen = () => vhOpen().filter(k => B.vh[k] && B.vh[k].due && B.vh[k].due <= nu());
+
+// Een korte oefentekst kiezen: zelfde band en deelvaardigheid, het langst niet gezien; houdt de afwisselregel aan.
+function kiesMicro(vh, vormen, nietId){
+  const twee = vormen.length >= 2 && isKeuze(vormen[vormen.length - 1]) && isKeuze(vormen[vormen.length - 2]);
+  let kand = BL_MICRO.filter(m => m.band === B.band && m.vh === vh && m.id !== nietId);
+  if (!kand.length) kand = BL_MICRO.filter(m => m.vh === vh && m.id !== nietId);
+  const goedeVorm = kand.filter(m => !(twee && isKeuze(m.q.vorm)));
+  if (goedeVorm.length) kand = goedeVorm;
+  return kand.map(m => [(B.micro[m.id] || 0) + Math.random(), m]).sort((a, b) => a[0] - b[0])[0][1];
+}
+
+// ---------- tekenen ----------
+function app(html, breed){
+  const m = document.getElementById('app');
+  m.innerHTML = html;
+  m.classList.toggle('breed', !!breed);
+  m.querySelectorAll('[data-css]').forEach(el => { el.style.cssText = el.getAttribute('data-css') });
+  window.scrollTo(0, 0);
+  m.focus({ preventScroll: true });
+}
+function ring(pct, maat = 46){
+  const c = maat / 2, r = c - 5, om = 2 * Math.PI * r, p = Math.max(0, Math.min(100, pct));
+  return `<svg viewBox="0 0 ${maat} ${maat}" width="${maat}" height="${maat}" aria-hidden="true"><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="var(--on-ring)" stroke-width="6"/>${p > 0 ? `<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="var(--on-vak)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(om * p / 100).toFixed(1)} ${om.toFixed(1)}" transform="rotate(-90 ${c} ${c})"/>` : ''}<text x="${c}" y="${c}" text-anchor="middle" dominant-baseline="central" class="bl-ringpct">${p}%</text></svg>`;
+}
+function voet(){ return `<p class="sterretje">* Je voortgang staat alleen op dit apparaat. Er gaat niets naar ons toe.</p>` }
+
+// ---------- voorlezen ----------
+let STEM = null;
+function kiesStem(){ try { const s = speechSynthesis.getVoices().filter(v => /^nl(-|_|$)/i.test(v.lang)); STEM = s.find(v => /nl-NL/i.test(v.lang)) || s[0] || null } catch (e) {} }
+if ('speechSynthesis' in window) { kiesStem(); speechSynthesis.onvoiceschanged = kiesStem }
+function leesVoor(tekst){
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(tekst); u.lang = 'nl-NL'; u.rate = B.band === 'A' ? 0.85 : 0.95; if (STEM) u.voice = STEM;
+  speechSynthesis.speak(u);
+}
+const kanVoorlezen = () => 'speechSynthesis' in window;
+
+// ---------- schermen ----------
+function blStart(){
+  if (!B.groep) return kiesGroep();
+  thuis();
+}
+function kiesGroep(){
+  app(`<section class="bl-held"><span class="on-label geel">Nieuw · proefversie</span><h1>Begrijpend lezen</h1>
+    <p>Lees korte, echte teksten over één onderwerp tegelijk. Bij elke vraag zoek je het bewijs in de tekst. Gaat het mis, dan krijg je eerst een hint en daarna uitleg in drie stappen.</p></section>
+    <div class="k-kaart"><h2>In welke groep zit je?</h2><p class="zacht">Dan krijg je teksten op jouw niveau.</p>
+    <div class="k-start">${BL_GROEPEN.map(x => `<button class="on-knop k-startknop" data-g="${x.g}">Groep ${x.g}</button>`).join('')}</div>
+    <p class="zacht klein">Groep 3, 4 en de middelbare school volgen later.</p></div>${voet()}`);
+  $$('[data-g]').forEach(b => b.onclick = () => { const x = BL_GROEPEN.find(y => y.g === +b.dataset.g); B.groep = x.g; B.band = x.band; blBewaar(); thuis() });
+}
+function thuis(){
+  const her = teHerhalen();
+  const reeks = t => BL_TEKSTEN.filter(x => x.thema === t.id && x.band === B.band).sort((a, b) => a.nr - b.nr);
+  const volgende = t => reeks(t).find(x => B.klaar[x.id] == null) || null;
+  app(`<div class="bl-kop"><div><span class="on-label">Groep ${B.groep}</span><h1>Begrijpend lezen</h1></div>
+      <button class="bl-link" id="blGroep">Andere groep</button></div>
+    ${her.length ? `<button class="bl-herhaal" id="blHerhaal"><b>Herhalen · ${her.length} ${her.length === 1 ? 'vaardigheid' : 'vaardigheden'}</b><small>Korte nieuwe teksten om vast te houden wat je hebt geleerd.</small><span aria-hidden="true">→</span></button>` : ''}
+    <h2 class="bl-tussen">Kies een onderwerp</h2>
+    <p class="zacht klein bl-tip">Lees de teksten van een onderwerp op volgorde. Wat je in tekst 1 leert, helpt je bij tekst 2 en 3.</p>
+    <div class="bl-themas">${BL_THEMAS.map(t => { const r = reeks(t), v = volgende(t), n = r.filter(x => B.klaar[x.id] != null).length;
+      return `<div class="bl-thema"><div class="bl-themakop"><span class="bl-ic" aria-hidden="true">${t.ic}</span><div><b>${esc(t.naam)}</b><small>${esc(t.zin)}</small></div></div>
+        <ol class="bl-reeks">${r.map(x => `<li><button class="bl-tekstknop${B.klaar[x.id] != null ? ' klaar' : ''}${v === x ? ' nu' : ''}" data-t="${x.id}"><span class="bl-nr">${x.nr}</span><span>${esc(x.titel)}</span>${B.klaar[x.id] != null ? `<small>${B.klaar[x.id]}/${x.vragen.length} in één keer goed</small>` : ''}</button></li>`).join('')}</ol>
+        <p class="zacht klein">${n} van de ${r.length} teksten gelezen</p></div>` }).join('')}</div>
+    <h2 class="bl-tussen">Jouw leesvaardigheden</h2>
+    <div class="bl-vhs">${vhOpen().map(k => `<div class="bl-vh">${ring(vhPct(k))}<div><b>${BL_VH[k].naam}</b><small>${BL_VH[k].uitleg}</small></div></div>`).join('')}</div>
+    ${voet()}`);
+  $('#blGroep').onclick = () => { B.groep = 0; blBewaar(); kiesGroep() };
+  $$('[data-t]').forEach(b => b.onclick = () => startTekst(BL_TEKSTEN.find(x => x.id === b.dataset.t)));
+  if ($('#blHerhaal')) $('#blHerhaal').onclick = startHerhaal;
+}
+
+// ---------- een tekst lezen ----------
+function startTekst(tekst){
+  SES = { modus: 'tekst', tekst, rij: tekst.vragen.map(q => ({ tekst, q })), i: 0, goed: 0, vormen: [], extra: null };
+  volgende();
+}
+function startHerhaal(){
+  const her = schud(teHerhalen()).slice(0, 5), vormen = [], rij = [];
+  her.forEach(vh => { const m = kiesMicro(vh, vormen); vormen.push(m.q.vorm); rij.push({ tekst: m, q: m.q, micro: true }) });
+  SES = { modus: 'herhaal', rij, i: 0, goed: 0, vormen: [], extra: null };
+  volgende();
+}
+function volgende(){
+  if (SES.extra) { const e = SES.extra; SES.extra = null; return toonVraag(e, true) }
+  if (SES.i >= SES.rij.length) return klaar();
+  toonVraag(SES.rij[SES.i], false);
+}
+// Tekst opbouwen: elke zin en (bij een woordvraag) elk woord is aan te klikken.
+function tekstHtml(tekst, q){
+  const woorden = q.vorm === 'klik' && q.doel === 'woord', zinnen = q.vorm === 'klik' && q.doel === 'zin';
+  const zin = (z, a, i) => {
+    const binnen = woorden ? z.split(/(\s+)/).map((w, j) => /\s/.test(w) || !w ? w : `<span class="bl-w" role="button" tabindex="0" data-a="${a}" data-z="${i}" data-w="${esc(normWoord(w))}">${esc(w)}</span>`).join('') : esc(z);
+    return zinnen ? `<span class="bl-z klikbaar" role="button" tabindex="0" data-a="${a}" data-z="${i}">${binnen}</span> ` : `<span class="bl-z" data-a="${a}" data-z="${i}">${binnen}</span> `;
+  };
+  const meer = tekst.al.length > 1;
+  return `${tekst.titel ? `<h2 class="bl-titel">${esc(tekst.titel)}</h2>` : ''}${tekst.al.map((al, a) => `<p class="bl-al" data-a="${a}">${meer ? `<span class="bl-alnr" aria-label="Alinea ${a + 1}">${a + 1}</span>` : ''}${al.map((z, i) => zin(z, a, i)).join('')}</p>`).join('')}`;
+}
+function vraagHtml(q){
+  if (q.vorm === 'mc') { SES.volg = schud(q.o.map((_, i) => i)); return `<div class="k-opties" role="group" aria-labelledby="blV">${SES.volg.map(i => `<button class="k-optie" data-i="${i}">${esc(q.o[i].t)}</button>`).join('')}</div>` }
+  if (q.vorm === 'wn') return `<p class="zacht klein">Klopt deze zin met de tekst?</p><div class="k-opties bl-drie" role="group" aria-labelledby="blV"><button class="k-optie" data-k="waar">Waar</button><button class="k-optie" data-k="niet">Niet waar</button><button class="k-optie" data-k="staat">Staat niet in de tekst</button></div>`;
+  return `<p class="bl-klikuitleg">👆 Klik in de tekst op ${q.doel === 'woord' ? 'het goede woord' : 'de goede zin'}.</p>`;
+}
+function toonVraag(item, isExtra){
+  const { tekst, q } = item;
+  SES.item = item; SES.poging = 0; SES.klaar = false; SES.isExtra = isExtra; SES.vormen.push(q.vorm);
+  const totaal = SES.rij.length, nr = SES.i + 1;
+  const kop = isExtra ? 'Vergelijkbare opgave' : SES.modus === 'herhaal' ? `Herhalen · ${nr} van ${totaal}` : `Vraag ${nr} van ${totaal}`;
+  const stelling = q.vorm === 'wn' ? `<p class="bl-stelling">“${esc(q.v)}”</p>` : `<h3 id="blV" class="bl-vraag">${esc(q.v)}</h3>`;
+  app(`<div class="k-vraagkop"><button class="k-stop" id="blStop">✕ Stoppen</button><span>${kop}</span></div>
+    <div class="k-balk" aria-hidden="true"><i data-css="width:${100 * SES.i / totaal}%"></i></div>
+    <div class="bl-lees">
+      <section class="bl-tekst${item.micro || isExtra ? ' micro' : ''}" aria-label="Leestekst">
+        <div class="bl-tekstbalk">${kanVoorlezen() ? `<button class="bl-link" id="blVoorTekst">🔊 Lees de tekst voor</button>` : ''}<button class="bl-link bl-inklap" id="blInklap" aria-expanded="true">Tekst verbergen</button></div>
+        <div id="blTekst">${tekstHtml(tekst, q)}</div>
+      </section>
+      <section class="bl-vraagvak k-kaart" aria-live="polite">
+        <span class="k-cat">${esc(BL_VH[q.vh || tekst.vh].naam)}</span>
+        ${q.vorm === 'wn' ? `<h3 id="blV" class="bl-vraag">Waar, niet waar, of staat het niet in de tekst?</h3>` : ''}${stelling}
+        ${kanVoorlezen() ? `<button class="bl-link" id="blVoorVraag">🔊 Lees de vraag voor</button>` : ''}
+        <div id="blAntw">${vraagHtml(q)}</div><div id="blFb"></div><div class="k-knoppen" id="blKnoppen"></div>
+      </section>
+    </div>${voet()}`, true);
+  $('#blStop').onclick = () => { if ('speechSynthesis' in window) speechSynthesis.cancel(); SES = null; thuis() };
+  $('#blInklap').onclick = () => { const t = $('#blTekst'), open = !t.hidden; t.hidden = open; $('#blInklap').textContent = open ? 'Tekst tonen' : 'Tekst verbergen'; $('#blInklap').setAttribute('aria-expanded', String(!open)) };
+  if ($('#blVoorTekst')) $('#blVoorTekst').onclick = () => leesVoor([tekst.titel || ''].concat(tekst.al.map(a => a.join(' '))).join('. '));
+  if ($('#blVoorVraag')) $('#blVoorVraag').onclick = () => leesVoor(q.vorm === 'wn' ? 'Klopt deze zin met de tekst? ' + q.v : q.v + (q.o ? ' ' + SES.volg.map(i => q.o[i].t).join('. ') : ''));
+  if (q.vorm === 'mc') $$('#blAntw .k-optie').forEach(b => b.onclick = () => antwoord(b, +b.dataset.i));
+  if (q.vorm === 'wn') $$('#blAntw .k-optie').forEach(b => b.onclick = () => antwoord(b, b.dataset.k));
+  if (q.vorm === 'klik') $$(q.doel === 'woord' ? '#blTekst .bl-w' : '#blTekst .bl-z.klikbaar').forEach(b => {
+    b.onclick = () => antwoord(b, { a: +b.dataset.a, z: +b.dataset.z, w: b.dataset.w });
+    b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); b.click() } };
+  });
+}
+function isGoed(q, k){
+  if (q.vorm === 'mc') return !!q.o[k].ok;
+  if (q.vorm === 'wn') return k === q.ok;
+  return q.ok.some(o => o[0] === k.a && o[1] === k.z && (q.doel !== 'woord' || normWoord(o[2]) === k.w));
+}
+function foutTip(q, k){
+  if (q.vorm === 'mc') return BL_FOUT[q.o[k].f] || '';
+  if (q.vorm === 'wn') {
+    if (k === 'staat') return 'Het staat wél in de tekst. Zoek de zin erover.';
+    if (q.ok === 'staat') return 'Zoek het bewijs. Staat dit echt in de tekst, of denk je het er zelf bij?';
+    return 'Lees precies wat er staat. Klopt elk woord van de zin?';
+  }
+  const goedeAlinea = q.ok.some(o => o[0] === k.a);
+  return goedeAlinea ? 'Je zit in de goede alinea. Kijk nog eens goed naar de andere zinnen en woorden.' : 'Dat is niet de goede plek. Kijk in de alinea die oplicht.';
+}
+// Op een telefoon staat de uitleg onder de tekst: schuif hem in beeld na een klik in de tekst.
+function toonFb(){ const f = $('#blFb'); if (f && window.innerWidth < 900) setTimeout(() => f.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 30) }
+function zetUit(e){ if (e.tagName === 'BUTTON') e.disabled = true; else { e.classList.add('uit'); e.tabIndex = -1 } }
+function licht(sel, cls){ $$(sel).forEach(e => e.classList.add(cls)) }
+function bewijs(q){ return q.vorm === 'klik' ? q.ok[0] : q.bw }
+function alineaVan(q){ const b = bewijs(q); return q.al != null ? q.al : b ? b[0] : null }
+function goedAntwoordTekst(q){
+  if (q.vorm === 'mc') return q.o.find(o => o.ok).t;
+  if (q.vorm === 'wn') return { waar: 'Waar', niet: 'Niet waar', staat: 'Staat niet in de tekst' }[q.ok];
+  return '';
+}
+function antwoord(knop, k){
+  if (SES.klaar || knop.disabled || knop.classList.contains('uit')) return;
+  const { q } = SES.item, vh = q.vh || SES.item.tekst.vh;
+  SES.poging++;
+  const goed = isGoed(q, k);
+  if (goed) {
+    knop.classList.add('goed');
+    const b = bewijs(q); if (b) licht(`#blTekst .bl-z[data-a="${b[0]}"][data-z="${b[1]}"]`, 'bewijs');
+    afronden(true, vh, `<div class="k-fb goed"><b>${SES.poging === 1 ? 'Goed zo!' : 'Nu goed!'}</b><p>${esc(q.uitleg)}</p></div>`);
+    return;
+  }
+  knop.classList.add('fout'); zetUit(knop);
+  toonFb();
+  if (SES.poging === 1) {
+    const a = alineaVan(q); if (a != null) licht(`#blTekst .bl-al[data-a="${a}"]`, 'licht');
+    $('#blFb').innerHTML = `<div class="k-fb fout"><b>Nog niet goed. Probeer het nog een keer.</b><p>${esc(foutTip(q, k))}</p><p><b>Tip:</b> ${esc(q.hint)}</p></div>`;
+    return;
+  }
+  // tweede fout: uitleg in drie stappen, bewijs oplichten, goede antwoord tonen
+  const b = bewijs(q), a = alineaVan(q);
+  if (b) licht(`#blTekst .bl-z[data-a="${b[0]}"][data-z="${b[1]}"]`, 'bewijs');
+  if (q.vorm === 'klik') q.ok.forEach(o => licht(q.doel === 'woord' ? `#blTekst .bl-w[data-a="${o[0]}"][data-z="${o[1]}"][data-w="${normWoord(o[2])}"]` : `#blTekst .bl-z[data-a="${o[0]}"][data-z="${o[1]}"]`, 'goed'));
+  if (q.vorm === 'mc') $$('#blAntw .k-optie').forEach(x => { if (q.o[+x.dataset.i].ok) x.classList.add('goed') });
+  if (q.vorm === 'wn') $$('#blAntw .k-optie').forEach(x => { if (x.dataset.k === q.ok) x.classList.add('goed') });
+  const plek = a != null && SES.item.tekst.al.length > 1 ? `De vraag gaat over alinea ${a + 1}. Die licht op in de tekst.` : 'Lees de tekst nog eens. Het belangrijke stuk licht op.';
+  const conclusie = q.vorm === 'klik' ? `Het goede antwoord is groen gemaakt in de tekst.` : `Het goede antwoord is: "${goedAntwoordTekst(q).replace(/\.$/, '')}".`;
+  afronden(false, vh, `<div class="k-fb fout"><b>Zo vind je het antwoord:</b><ol class="bl-stappen"><li><b>Zoek de plek.</b> ${esc(plek)}</li><li><b>Lees het verband.</b> ${esc(q.uitleg)}</li><li><b>Conclusie.</b> ${esc(conclusie)}</li></ol></div>`);
+}
+function afronden(goed, vh, fb){
+  SES.klaar = true;
+  const telt = goed && SES.poging === 1, item = SES.item;
+  $$('#blAntw .k-optie').forEach(e => { e.disabled = true });
+  $$('#blTekst [role="button"]').forEach(zetUit);
+  $('#blFb').innerHTML = fb; toonFb();
+  if (item.micro || SES.isExtra) B.micro[item.tekst.id] = nu();
+  if (SES.modus === 'herhaal' && !SES.isExtra) vhNaHerhaal(vh, telt);
+  else if (!SES.isExtra) vhNaVraag(vh, telt);
+  if (!SES.isExtra && telt) SES.goed++;
+  const vandaag = new Date().toISOString().slice(0, 10); if (!B.dagen.includes(vandaag)) B.dagen = B.dagen.concat(vandaag).slice(-60);
+  blBewaar();
+  const knoppen = [];
+  if (!telt && !SES.isExtra) knoppen.push(`<button class="on-knop on-knop-actie" id="blExtra">Probeer een vergelijkbare opgave</button>`);
+  const laatste = !SES.isExtra && SES.i + 1 >= SES.rij.length;
+  knoppen.push(`<button class="on-knop ${knoppen.length ? 'on-knop-rand donker' : 'on-knop-actie'}" id="blVerder">${SES.isExtra ? 'Terug naar de tekst →' : laatste ? 'Klaar, bekijk je resultaat' : 'Volgende vraag →'}</button>`);
+  $('#blKnoppen').innerHTML = knoppen.join('');
+  if ($('#blExtra')) $('#blExtra').onclick = () => { const m = kiesMicro(vh, SES.vormen, item.tekst.id); SES.extra = { tekst: m, q: m.q, micro: true }; SES.i++; volgende() };
+  $('#blVerder').onclick = () => { if (!SES.isExtra) SES.i++; volgende() };
+  ($('#blExtra') || $('#blVerder')).focus();
+}
+function klaar(){
+  const s = SES; SES = null;
+  if (s.modus === 'tekst') { B.klaar[s.tekst.id] = s.goed; blBewaar() }
+  const n = s.rij.length, r = s.modus === 'tekst' ? BL_TEKSTEN.filter(x => x.thema === s.tekst.thema && x.band === s.tekst.band).sort((a, b) => a.nr - b.nr) : [];
+  const verder = s.modus === 'tekst' ? r.find(x => x.nr > s.tekst.nr && B.klaar[x.id] == null) : null;
+  app(`<div class="k-kaart k-midden bl-klaar"><span class="k-groot" aria-hidden="true">${s.goed === n ? '🌟' : '📖'}</span>
+    <h1>${s.modus === 'herhaal' ? 'Herhaling klaar' : 'Tekst uitgelezen'}</h1>
+    <p>Je had er <b>${s.goed} van de ${n}</b> in één keer goed.</p>
+    <p class="zacht">${s.goed === n ? 'Knap gelezen! Je hebt overal het bewijs gevonden.' : 'Wat nog lastig was, komt later terug in een korte nieuwe tekst. Zo onthoud je het beter.'}</p>
+    <div class="k-knoppen midden">${verder ? `<button class="on-knop on-knop-actie" id="blDoor">Lees tekst ${verder.nr}: ${esc(verder.titel)}</button>` : ''}<button class="on-knop ${verder ? 'on-knop-rand donker' : 'on-knop-actie'}" id="blThuis">Naar het overzicht</button></div></div>${voet()}`);
+  if (verder) $('#blDoor').onclick = () => startTekst(verder);
+  $('#blThuis').onclick = thuis;
+}
+
+if (typeof document !== 'undefined' && document.getElementById('app')) blStart();
