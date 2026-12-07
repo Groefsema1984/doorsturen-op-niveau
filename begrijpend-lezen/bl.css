@@ -70,3 +70,19 @@
   .bl-inklap{display:none}
 }
 .bl-klaar h1{margin:6px 0}
+
+/* gatentekst, ordenen, niveautoets */
+.bl-gat{display:inline-block;min-width:5.5em;border-bottom:3px solid var(--on-vak);background:var(--on-vak-bg);border-radius:4px 4px 0 0;padding:0 .3em;text-align:center;color:var(--on-zacht);font-weight:700}
+.bl-gat.gevuld{color:var(--on-ink);background:var(--on-goed-bg);border-color:var(--on-goed)}
+.bl-gatopties{grid-template-columns:1fr 1fr}
+.bl-rij{margin:6px 0 0;padding-left:1.6rem;display:grid;gap:8px}
+.bl-rij li{background:var(--on-vak-bg);border-radius:10px;padding:8px 10px;line-height:1.5}
+.bl-rij li.leeg{background:none;color:var(--on-zacht);list-style:none;margin-left:-1.6rem;font-size:.9rem}
+.bl-rij li.goed{background:var(--on-goed-bg)}
+.bl-zinknop{font-size:.98rem;line-height:1.45}
+.bl-toetskaart{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;position:relative;cursor:pointer;border:2px solid var(--on-geel);border-radius:14px;padding:12px 44px 12px 16px;background:#FFF8E1;color:var(--on-ink);margin-top:10px}
+.bl-toetskaart b{font-family:var(--on-kop);font-size:1.05rem}
+.bl-toetskaart small{color:var(--on-zacht)}
+.bl-toetskaart span{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:1.5rem;font-weight:800}
+.bl-links{text-align:left}
+.bl-links ul{margin:.4rem 0 0;padding-left:1.2rem}

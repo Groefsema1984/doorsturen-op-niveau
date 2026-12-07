@@ -36,12 +36,12 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&a
 const $ = (q, r = document) => r.querySelector(q);
 const $$ = (q, r = document) => [...r.querySelectorAll(q)];
 const schud = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]] } return b };
-const isKeuze = v => v === 'mc' || v === 'wn';
+const isKeuze = v => v === 'mc' || v === 'wn' || v === 'gat';   // gatentekst: kiezen uit opties, telt mee in de afwisselregel
 const nu = () => Date.now();
 const normWoord = s => String(s || '').toLowerCase().replace(/[’']/g, '’').replace(/[^a-zà-ÿ’0-9-]/g, '');
 
 // ---------- opslag ----------
-function blLeeg(){ return { v: 1, groep: 0, band: '', klaar: {}, vh: {}, micro: {}, dagen: [] } }
+function blLeeg(){ return { v: 1, groep: 0, band: '', klaar: {}, vh: {}, micro: {}, dagen: [], toets: [] } }
 function blLaad(){ try { const x = JSON.parse(localStorage.getItem(BL_SLEUTEL) || 'null'); if (x && x.v === 1) return Object.assign(blLeeg(), x) } catch (e) {} return blLeeg() }
 let B = blLaad();
 function blBewaar(){ try { localStorage.setItem(BL_SLEUTEL, JSON.stringify(B)) } catch (e) {} }
@@ -117,15 +117,17 @@ function kiesGroep(){
     <div class="k-kaart"><h2>In welke groep zit je?</h2><p class="zacht">Dan krijg je teksten op jouw niveau.</p>
     <div class="k-start">${BL_GROEPEN.map(x => `<button class="on-knop k-startknop" data-g="${x.g}">Groep ${x.g}</button>`).join('')}</div>
     <p class="zacht klein">Groep 3, 4 en de middelbare school volgen later.</p></div>${voet()}`);
-  $$('[data-g]').forEach(b => b.onclick = () => { const x = BL_GROEPEN.find(y => y.g === +b.dataset.g); B.groep = x.g; B.band = x.band; blBewaar(); thuis() });
+  $$('[data-g]').forEach(b => b.onclick = () => { const x = BL_GROEPEN.find(y => y.g === +b.dataset.g); B.groep = x.g; if (!(B.band === 'B' && x.band === 'A')) B.band = x.band; blBewaar(); thuis() });
 }
 function thuis(){
   const her = teHerhalen();
-  const reeks = t => BL_TEKSTEN.filter(x => x.thema === t.id && x.band === B.band).sort((a, b) => a.nr - b.nr);
+  const reeks = t => BL_TEKSTEN.filter(x => !x.toets && x.thema === t.id && x.band === B.band).sort((a, b) => a.nr - b.nr);
+  const niveau = B.band === 'B' && B.groep < 7 ? ' · leesniveau groep 7-8' : '';
   const volgende = t => reeks(t).find(x => B.klaar[x.id] == null) || null;
-  app(`<div class="bl-kop"><div><span class="on-label">Groep ${B.groep}</span><h1>Begrijpend lezen</h1></div>
+  app(`<div class="bl-kop"><div><span class="on-label">Groep ${B.groep}${niveau}</span><h1>Begrijpend lezen</h1></div>
       <button class="bl-link" id="blGroep">Andere groep</button></div>
     ${her.length ? `<button class="bl-herhaal" id="blHerhaal"><b>Herhalen · ${her.length} ${her.length === 1 ? 'vaardigheid' : 'vaardigheden'}</b><small>Korte nieuwe teksten om vast te houden wat je hebt geleerd.</small><span aria-hidden="true">→</span></button>` : ''}
+    ${kanToets() ? `<button class="bl-toetskaart" id="blToets"><b>🏅 Niveautoets</b><small>Klaar voor de teksten van groep 7 en 8? Lees twee nieuwe teksten, zonder hints.</small><span aria-hidden="true">→</span></button>` : ''}
     <h2 class="bl-tussen">Kies een onderwerp</h2>
     <p class="zacht klein bl-tip">Lees de teksten van een onderwerp op volgorde. Wat je in tekst 1 leert, helpt je bij tekst 2 en 3.</p>
     <div class="bl-themas">${BL_THEMAS.map(t => { const r = reeks(t), v = volgende(t), n = r.filter(x => B.klaar[x.id] != null).length;
@@ -138,6 +140,7 @@ function thuis(){
   $('#blGroep').onclick = () => { B.groep = 0; blBewaar(); kiesGroep() };
   $$('[data-t]').forEach(b => b.onclick = () => startTekst(BL_TEKSTEN.find(x => x.id === b.dataset.t)));
   if ($('#blHerhaal')) $('#blHerhaal').onclick = startHerhaal;
+  if ($('#blToets')) $('#blToets').onclick = startToets;
 }
 
 // ---------- een tekst lezen ----------
@@ -151,6 +154,14 @@ function startHerhaal(){
   SES = { modus: 'herhaal', rij, i: 0, goed: 0, vormen: [], extra: null };
   volgende();
 }
+// Niveautoets van groep 5-6 naar groep 7-8: ongeziene teksten op het niveau van groep 7-8, zonder hints.
+const BL_TOETS_GRENS = 0.8;
+function startToets(){
+  const rij = BL_TEKSTEN.filter(t => t.toets && t.band === B.band).flatMap(t => t.vragen.map(q => ({ tekst: t, q })));
+  SES = { modus: 'toets', rij, i: 0, goed: 0, mis: [], vormen: [], extra: null };
+  volgende();
+}
+const kanToets = () => B.band === 'A' && BL_TEKSTEN.some(t => t.toets && t.band === 'A') && BL_TEKSTEN.filter(t => !t.toets && t.band === 'A' && B.klaar[t.id] != null).length >= 3;
 function volgende(){
   if (SES.extra) { const e = SES.extra; SES.extra = null; return toonVraag(e, true) }
   if (SES.i >= SES.rij.length) return klaar();
@@ -160,22 +171,41 @@ function volgende(){
 function tekstHtml(tekst, q){
   const woorden = q.vorm === 'klik' && q.doel === 'woord', zinnen = q.vorm === 'klik' && q.doel === 'zin';
   const zin = (z, a, i) => {
+    if (q.vorm === 'gat' && q.plek[0] === a && q.plek[1] === i) return `<span class="bl-z" data-a="${a}" data-z="${i}">${gatZin(z, q.woord)}</span> `;
     const binnen = woorden ? z.split(/(\s+)/).map((w, j) => /\s/.test(w) || !w ? w : `<span class="bl-w" role="button" tabindex="0" data-a="${a}" data-z="${i}" data-w="${esc(normWoord(w))}">${esc(w)}</span>`).join('') : esc(z);
     return zinnen ? `<span class="bl-z klikbaar" role="button" tabindex="0" data-a="${a}" data-z="${i}">${binnen}</span> ` : `<span class="bl-z" data-a="${a}" data-z="${i}">${binnen}</span> `;
   };
+  if (q.vorm === 'orden') return ordenTekstHtml(tekst);
   const meer = tekst.al.length > 1;
   return `${tekst.titel ? `<h2 class="bl-titel">${esc(tekst.titel)}</h2>` : ''}${tekst.al.map((al, a) => `<p class="bl-al" data-a="${a}">${meer ? `<span class="bl-alnr" aria-label="Alinea ${a + 1}">${a + 1}</span>` : ''}${al.map((z, i) => zin(z, a, i)).join('')}</p>`).join('')}`;
+}
+// Gatentekst: het signaalwoord is uit de zin gehaald en wordt een leeg vakje.
+function gatZin(z, woord){
+  const i = z.indexOf(woord);
+  return i < 0 ? esc(z) : esc(z.slice(0, i)) + `<span class="bl-gat" id="blGat" aria-label="leeg vakje">………</span>` + esc(z.slice(i + woord.length));
+}
+// Ordenen: de zinnen van één alinea staan door elkaar; het kind tikt ze in de goede volgorde aan.
+function ordenTekstHtml(tekst){
+  return `${tekst.titel ? `<h2 class="bl-titel">${esc(tekst.titel)}</h2>` : ''}<p class="zacht klein">De zinnen van deze korte tekst staan door elkaar. Zet ze in de goede volgorde.</p><ol class="bl-rij" id="blRij"></ol>`;
+}
+// Platte tekst om voor te lezen (zonder het antwoord van een gatentekst).
+function tekstPlat(tekst, q){
+  if (q.vorm === 'orden') return 'De zinnen staan door elkaar. ' + SES.orden.map(i => tekst.al[0][i]).join(' ');
+  return [tekst.titel || ''].concat(tekst.al.map((al, a) => al.map((z, i) => q.vorm === 'gat' && q.plek[0] === a && q.plek[1] === i ? z.replace(q.woord, '... leeg vakje ...') : z).join(' '))).join('. ');
 }
 function vraagHtml(q){
   if (q.vorm === 'mc') { SES.volg = schud(q.o.map((_, i) => i)); return `<div class="k-opties" role="group" aria-labelledby="blV">${SES.volg.map(i => `<button class="k-optie" data-i="${i}">${esc(q.o[i].t)}</button>`).join('')}</div>` }
   if (q.vorm === 'wn') return `<p class="zacht klein">Klopt deze zin met de tekst?</p><div class="k-opties bl-drie" role="group" aria-labelledby="blV"><button class="k-optie" data-k="waar">Waar</button><button class="k-optie" data-k="niet">Niet waar</button><button class="k-optie" data-k="staat">Staat niet in de tekst</button></div>`;
+  if (q.vorm === 'gat') { SES.volg = schud(q.o.map((_, i) => i)); return `<p class="zacht klein">Welk woord hoort op de lege plek in de tekst?</p><div class="k-opties bl-gatopties" role="group" aria-labelledby="blV">${SES.volg.map(i => `<button class="k-optie" data-i="${i}">${esc(q.o[i].t)}</button>`).join('')}</div>` }
+  if (q.vorm === 'orden') return `<div class="k-opties" id="blPool">${SES.orden.map(i => `<button class="k-optie bl-zinknop" data-i="${i}">${esc(SES.item.tekst.al[0][i])}</button>`).join('')}</div><button class="bl-link" id="blLeeg">Opnieuw beginnen</button><div class="k-knoppen"><button class="on-knop on-knop-vak" id="blCheck" disabled>Controleer de volgorde</button></div>`;
   return `<p class="bl-klikuitleg">👆 Klik in de tekst op ${q.doel === 'woord' ? 'het goede woord' : 'de goede zin'}.</p>`;
 }
 function toonVraag(item, isExtra){
   const { tekst, q } = item;
   SES.item = item; SES.poging = 0; SES.klaar = false; SES.isExtra = isExtra; SES.vormen.push(q.vorm);
+  if (q.vorm === 'orden') { SES.orden = schud(tekst.al[0].map((_, i) => i)); if (SES.orden.every((x, i) => x === i)) SES.orden.reverse(); SES.rijtje = [] }
   const totaal = SES.rij.length, nr = SES.i + 1;
-  const kop = isExtra ? 'Vergelijkbare opgave' : SES.modus === 'herhaal' ? `Herhalen · ${nr} van ${totaal}` : `Vraag ${nr} van ${totaal}`;
+  const kop = isExtra ? 'Vergelijkbare opgave' : SES.modus === 'herhaal' ? `Herhalen · ${nr} van ${totaal}` : SES.modus === 'toets' ? `Niveautoets · ${nr} van ${totaal}` : `Vraag ${nr} van ${totaal}`;
   const stelling = q.vorm === 'wn' ? `<p class="bl-stelling">“${esc(q.v)}”</p>` : `<h3 id="blV" class="bl-vraag">${esc(q.v)}</h3>`;
   app(`<div class="k-vraagkop"><button class="k-stop" id="blStop">✕ Stoppen</button><span>${kop}</span></div>
     <div class="k-balk" aria-hidden="true"><i data-css="width:${100 * SES.i / totaal}%"></i></div>
@@ -193,22 +223,37 @@ function toonVraag(item, isExtra){
     </div>${voet()}`, true);
   $('#blStop').onclick = () => { if ('speechSynthesis' in window) speechSynthesis.cancel(); SES = null; thuis() };
   $('#blInklap').onclick = () => { const t = $('#blTekst'), open = !t.hidden; t.hidden = open; $('#blInklap').textContent = open ? 'Tekst tonen' : 'Tekst verbergen'; $('#blInklap').setAttribute('aria-expanded', String(!open)) };
-  if ($('#blVoorTekst')) $('#blVoorTekst').onclick = () => leesVoor([tekst.titel || ''].concat(tekst.al.map(a => a.join(' '))).join('. '));
+  if ($('#blVoorTekst')) $('#blVoorTekst').onclick = () => leesVoor(tekstPlat(tekst, q));
   if ($('#blVoorVraag')) $('#blVoorVraag').onclick = () => leesVoor(q.vorm === 'wn' ? 'Klopt deze zin met de tekst? ' + q.v : q.v + (q.o ? ' ' + SES.volg.map(i => q.o[i].t).join('. ') : ''));
-  if (q.vorm === 'mc') $$('#blAntw .k-optie').forEach(b => b.onclick = () => antwoord(b, +b.dataset.i));
+  if (q.vorm === 'mc' || q.vorm === 'gat') $$('#blAntw .k-optie').forEach(b => b.onclick = () => antwoord(b, +b.dataset.i));
+  if (q.vorm === 'orden') koppelOrden(tekst);
   if (q.vorm === 'wn') $$('#blAntw .k-optie').forEach(b => b.onclick = () => antwoord(b, b.dataset.k));
   if (q.vorm === 'klik') $$(q.doel === 'woord' ? '#blTekst .bl-w' : '#blTekst .bl-z.klikbaar').forEach(b => {
     b.onclick = () => antwoord(b, { a: +b.dataset.a, z: +b.dataset.z, w: b.dataset.w });
     b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); b.click() } };
   });
 }
+function koppelOrden(tekst){
+  const teken = () => {
+    $('#blRij').innerHTML = SES.rijtje.map(i => `<li>${esc(tekst.al[0][i])}</li>`).join('') || '<li class="leeg">Tik hieronder de zin aan die als eerste komt.</li>';
+    $$('#blPool .k-optie').forEach(b => { b.disabled = SES.klaar || SES.rijtje.includes(+b.dataset.i) });
+    $('#blCheck').disabled = SES.klaar || SES.rijtje.length < tekst.al[0].length;
+  };
+  SES.tekenOrden = teken;
+  $$('#blPool .k-optie').forEach(b => b.onclick = () => { if (SES.klaar) return; SES.rijtje.push(+b.dataset.i); teken() });
+  $('#blLeeg').onclick = () => { if (SES.klaar) return; SES.rijtje = []; teken() };
+  $('#blCheck').onclick = () => antwoord($('#blCheck'), SES.rijtje.slice());
+  teken();
+}
 function isGoed(q, k){
-  if (q.vorm === 'mc') return !!q.o[k].ok;
+  if (q.vorm === 'mc' || q.vorm === 'gat') return !!q.o[k].ok;
+  if (q.vorm === 'orden') return k.every((x, i) => x === i);
   if (q.vorm === 'wn') return k === q.ok;
   return q.ok.some(o => o[0] === k.a && o[1] === k.z && (q.doel !== 'woord' || normWoord(o[2]) === k.w));
 }
 function foutTip(q, k){
-  if (q.vorm === 'mc') return BL_FOUT[q.o[k].f] || '';
+  if (q.vorm === 'mc' || q.vorm === 'gat') return BL_FOUT[q.o[k].f] || '';
+  if (q.vorm === 'orden') { const n = k.findIndex((x, i) => x !== i); return n === 0 ? 'De eerste zin klopt nog niet. Welke zin begint het verhaal?' : `De eerste ${n} ${n === 1 ? 'zin staat' : 'zinnen staan'} goed. Daarna gaat het mis.` }
   if (q.vorm === 'wn') {
     if (k === 'staat') return 'Het staat wél in de tekst. Zoek de zin erover.';
     if (q.ok === 'staat') return 'Zoek het bewijs. Staat dit echt in de tekst, of denk je het er zelf bij?';
@@ -221,10 +266,10 @@ function foutTip(q, k){
 function toonFb(){ const f = $('#blFb'); if (f && window.innerWidth < 900) setTimeout(() => f.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 30) }
 function zetUit(e){ if (e.tagName === 'BUTTON') e.disabled = true; else { e.classList.add('uit'); e.tabIndex = -1 } }
 function licht(sel, cls){ $$(sel).forEach(e => e.classList.add(cls)) }
-function bewijs(q){ return q.vorm === 'klik' ? q.ok[0] : q.bw }
+function bewijs(q){ return q.vorm === 'klik' ? q.ok[0] : q.vorm === 'gat' ? q.plek : q.bw }
 function alineaVan(q){ const b = bewijs(q); return q.al != null ? q.al : b ? b[0] : null }
 function goedAntwoordTekst(q){
-  if (q.vorm === 'mc') return q.o.find(o => o.ok).t;
+  if (q.vorm === 'mc' || q.vorm === 'gat') return q.o.find(o => o.ok).t;
   if (q.vorm === 'wn') return { waar: 'Waar', niet: 'Niet waar', staat: 'Staat niet in de tekst' }[q.ok];
   return '';
 }
@@ -233,6 +278,9 @@ function antwoord(knop, k){
   const { q } = SES.item, vh = q.vh || SES.item.tekst.vh;
   SES.poging++;
   const goed = isGoed(q, k);
+  if (q.vorm === 'gat' && goed && $('#blGat')) { $('#blGat').textContent = q.woord; $('#blGat').classList.add('gevuld') }
+  if (q.vorm === 'orden') return antwoordOrden(q, goed, k);
+  if (SES.modus === 'toets') return antwoordToets(knop, q, goed);
   if (goed) {
     knop.classList.add('goed');
     const b = bewijs(q); if (b) licht(`#blTekst .bl-z[data-a="${b[0]}"][data-z="${b[1]}"]`, 'bewijs');
@@ -250,17 +298,42 @@ function antwoord(knop, k){
   const b = bewijs(q), a = alineaVan(q);
   if (b) licht(`#blTekst .bl-z[data-a="${b[0]}"][data-z="${b[1]}"]`, 'bewijs');
   if (q.vorm === 'klik') q.ok.forEach(o => licht(q.doel === 'woord' ? `#blTekst .bl-w[data-a="${o[0]}"][data-z="${o[1]}"][data-w="${normWoord(o[2])}"]` : `#blTekst .bl-z[data-a="${o[0]}"][data-z="${o[1]}"]`, 'goed'));
-  if (q.vorm === 'mc') $$('#blAntw .k-optie').forEach(x => { if (q.o[+x.dataset.i].ok) x.classList.add('goed') });
+  if (q.vorm === 'mc' || q.vorm === 'gat') $$('#blAntw .k-optie').forEach(x => { if (q.o[+x.dataset.i].ok) x.classList.add('goed') });
+  if (q.vorm === 'gat' && $('#blGat')) { $('#blGat').textContent = q.woord; $('#blGat').classList.add('gevuld') }
   if (q.vorm === 'wn') $$('#blAntw .k-optie').forEach(x => { if (x.dataset.k === q.ok) x.classList.add('goed') });
   const plek = a != null && SES.item.tekst.al.length > 1 ? `De vraag gaat over alinea ${a + 1}. Die licht op in de tekst.` : 'Lees de tekst nog eens. Het belangrijke stuk licht op.';
   const conclusie = q.vorm === 'klik' ? `Het goede antwoord is groen gemaakt in de tekst.` : `Het goede antwoord is: "${goedAntwoordTekst(q).replace(/\.$/, '')}".`;
   afronden(false, vh, `<div class="k-fb fout"><b>Zo vind je het antwoord:</b><ol class="bl-stappen"><li><b>Zoek de plek.</b> ${esc(plek)}</li><li><b>Lees het verband.</b> ${esc(q.uitleg)}</li><li><b>Conclusie.</b> ${esc(conclusie)}</li></ol></div>`);
+}
+function antwoordOrden(q, goed, k){
+  const vh = q.vh || SES.item.tekst.vh, al = SES.item.tekst.al[0];
+  if (SES.modus === 'toets') return antwoordToets($('#blCheck'), q, goed, al.join(' '));
+  if (goed) return afronden(true, vh, `<div class="k-fb goed"><b>${SES.poging === 1 ? 'Goed zo!' : 'Nu goed!'}</b><p>${esc(q.uitleg)}</p></div>`);
+  if (SES.poging === 1) {
+    $('#blFb').innerHTML = `<div class="k-fb fout"><b>Nog niet goed. Probeer het nog een keer.</b><p>${esc(foutTip(q, k))}</p><p><b>Tip:</b> ${esc(q.hint)}</p></div>`;
+    SES.rijtje = []; SES.tekenOrden(); toonFb(); return;
+  }
+  SES.rijtje = al.map((_, i) => i); SES.klaar = true; SES.tekenOrden(); $$('#blRij li').forEach(li => li.classList.add('goed'));
+  afronden(false, vh, `<div class="k-fb fout"><b>Zo vind je de volgorde:</b><ol class="bl-stappen"><li><b>Zoek het begin.</b> Welke zin kan als eerste staan, zonder dat je iets anders hoeft te weten?</li><li><b>Lees het verband.</b> ${esc(q.uitleg)}</li><li><b>Conclusie.</b> De goede volgorde staat nu bovenaan.</li></ol></div>`);
+}
+// Niveautoets: geen hints en geen tweede kans. Na elke vraag kort of het goed was; de uitleg komt bij de uitslag.
+function antwoordToets(knop, q, goed, goedTekst){
+  SES.klaar = true;
+  if (knop) knop.classList.add(goed ? 'goed' : 'fout');
+  if (goed) SES.goed++; else SES.mis.push(q);
+  $$('#blAntw .k-optie').forEach(e => { e.disabled = true }); $$('#blTekst [role="button"]').forEach(zetUit);
+  if (q.vorm === 'orden') { SES.klaar = true; SES.tekenOrden() }
+  $('#blFb').innerHTML = `<div class="k-fb ${goed ? 'goed' : 'fout'}"><b>${goed ? 'Goed.' : 'Dat is niet goed.'}</b></div>`; toonFb();
+  const laatste = SES.i + 1 >= SES.rij.length;
+  $('#blKnoppen').innerHTML = `<button class="on-knop on-knop-actie" id="blVerder">${laatste ? 'Bekijk je uitslag' : 'Volgende vraag →'}</button>`;
+  $('#blVerder').onclick = () => { SES.i++; volgende() }; $('#blVerder').focus();
 }
 function afronden(goed, vh, fb){
   SES.klaar = true;
   const telt = goed && SES.poging === 1, item = SES.item;
   $$('#blAntw .k-optie').forEach(e => { e.disabled = true });
   $$('#blTekst [role="button"]').forEach(zetUit);
+  if (SES.tekenOrden && SES.item.q.vorm === 'orden') SES.tekenOrden();
   $('#blFb').innerHTML = fb; toonFb();
   if (item.micro || SES.isExtra) B.micro[item.tekst.id] = nu();
   if (SES.modus === 'herhaal' && !SES.isExtra) vhNaHerhaal(vh, telt);
@@ -279,6 +352,7 @@ function afronden(goed, vh, fb){
 }
 function klaar(){
   const s = SES; SES = null;
+  if (s.modus === 'toets') return toetsUitslag(s);
   if (s.modus === 'tekst') { B.klaar[s.tekst.id] = s.goed; blBewaar() }
   const n = s.rij.length, r = s.modus === 'tekst' ? BL_TEKSTEN.filter(x => x.thema === s.tekst.thema && x.band === s.tekst.band).sort((a, b) => a.nr - b.nr) : [];
   const verder = s.modus === 'tekst' ? r.find(x => x.nr > s.tekst.nr && B.klaar[x.id] == null) : null;
@@ -288,6 +362,21 @@ function klaar(){
     <p class="zacht">${s.goed === n ? 'Knap gelezen! Je hebt overal het bewijs gevonden.' : 'Wat nog lastig was, komt later terug in een korte nieuwe tekst. Zo onthoud je het beter.'}</p>
     <div class="k-knoppen midden">${verder ? `<button class="on-knop on-knop-actie" id="blDoor">Lees tekst ${verder.nr}: ${esc(verder.titel)}</button>` : ''}<button class="on-knop ${verder ? 'on-knop-rand donker' : 'on-knop-actie'}" id="blThuis">Naar het overzicht</button></div></div>${voet()}`);
   if (verder) $('#blDoor').onclick = () => startTekst(verder);
+  $('#blThuis').onclick = thuis;
+}
+
+function toetsUitslag(s){
+  const n = s.rij.length, gehaald = s.goed / n >= BL_TOETS_GRENS;
+  B.toets = (B.toets || []).concat({ d: new Date().toISOString().slice(0, 10), g: s.goed, n }).slice(-10);
+  if (gehaald) B.band = 'B';
+  s.mis.forEach(q => { const x = vhVan(q.vh); x.stap = 0; x.due = nu() + BL_RITME[0] * BL_DAG });   // wat misging, komt terug in het herhalen
+  blBewaar();
+  app(`<div class="k-kaart k-midden bl-klaar"><span class="k-groot" aria-hidden="true">${gehaald ? '🏅' : '📖'}</span>
+    <h1>${gehaald ? 'Niveautoets gehaald!' : 'Nog even oefenen'}</h1>
+    <p>Je had er <b>${s.goed} van de ${n}</b> goed. Nodig: ${Math.ceil(BL_TOETS_GRENS * n)}.</p>
+    <p class="zacht">${gehaald ? 'Vanaf nu lees je de teksten van groep 7 en 8. Je oefent er ook met feit en mening.' : 'Lees nog een paar teksten en herhaal wat lastig was. Daarna kun je de toets opnieuw doen.'}</p>
+    ${s.mis.length ? `<div class="k-fb fout bl-links"><b>Dit ging nog mis:</b><ul>${s.mis.map(q => `<li>${esc(BL_VH[q.vh].naam)}: ${esc(q.uitleg)}</li>`).join('')}</ul></div>` : ''}
+    <div class="k-knoppen midden"><button class="on-knop on-knop-actie" id="blThuis">Naar het overzicht</button></div></div>${voet()}`);
   $('#blThuis').onclick = thuis;
 }
 

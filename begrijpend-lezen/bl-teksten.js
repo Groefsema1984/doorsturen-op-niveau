@@ -523,4 +523,293 @@ const BL_MICRO = [
     q: { vorm: 'mc', v: 'Welk argument geven de winkeliers?', o: [{ t: 'Er komen dan misschien minder klanten.', ok: 1 }, { t: 'Het wordt veiliger in de straat.', f: 'omgekeerd' }, { t: 'De straat wordt op zaterdag autovrij.', f: 'deel' }, { t: 'Fietsers en wandelaars zijn blij.', f: 'omgekeerd' }], bw: [0, 1],
       hint: 'Zoek de zin die over winkeliers gaat.', uitleg: 'De winkeliers zijn bang voor minder klanten. Dat het veiliger wordt, is het argument van fietsers en wandelaars.' } }
 ];
+
+// ===================== Fase 2 (7-12-2026): thema Verkeer, niveautoets, gatentekst en ordenen =====================
+// Gatentekst (gat): het woord q.woord is uit zin q.plek gehaald; het kind kiest het goede woord.
+// Ordenen (orden): alleen bij korte teksten; de zinnen van de enige alinea staan door elkaar.
+// Verkeersregels nagekeken op 7-12-2026 (RVV 1990, Rijksoverheid, VVN): fietsverlichting, gelijkwaardig kruispunt,
+// haaientanden, dode hoek, verbod op mobiel vasthouden op de fiets sinds 1 juli 2019.
+BL_THEMAS.push({ id: 'verkeer', naam: 'Veilig in het verkeer', ic: '🚲', zin: 'Wat moet je weten om veilig te fietsen?' });
+
+BL_TEKSTEN.push(
+  // ===================== VERKEER · groep 5-6 =====================
+  { id: 'vk-a1', thema: 'verkeer', band: 'A', nr: 1, titel: 'Zien en gezien worden',
+    al: [
+      ['In de winter is het vaak al donker als je uit school fietst.', 'Dan moet je fietslicht aan.', 'Voor op je fiets zit een wit of geel lampje.', 'Achter zit een rood lampje.'],
+      ['Licht helpt jou om de weg te zien.', 'Maar het belangrijkste is dat anderen jóú zien.', 'Een automobilist ziet een fietser zonder licht vaak pas als het te laat is.', 'Zet je licht dus ook aan als het schemert of mist.'],
+      ['Ook reflectoren zijn belangrijk.', 'Dat zijn plaatjes die licht terugkaatsen.', 'Je hebt een rode reflector achter, gele reflectoren op je trappers en reflectie op je wielen.', 'Schijnt een koplamp op je fiets, dan lichten ze fel op.'],
+      ['Controleer daarom elke week even of je lampjes het nog doen.', 'Zo kom je veilig thuis.']
+    ],
+    vragen: [
+      { vh: 'woord', vorm: 'klik', doel: 'zin', v: 'Klik op de zin die uitlegt wat reflectoren zijn.',
+        ok: [[2, 1]], al: 2,
+        hint: 'Het woord staat in alinea 3. Welke zin legt het uit?',
+        uitleg: 'Na "Ook reflectoren zijn belangrijk." volgt de uitleg: "Dat zijn plaatjes die licht terugkaatsen."' },
+      { vh: 'structuur', vorm: 'mc', v: 'Wat is volgens alinea 2 het belangrijkste van fietslicht?',
+        o: [{ t: 'Dat anderen jou zien', ok: 1 }, { t: 'Dat jij de weg ziet', f: 'deel' }, { t: 'Dat je fiets mooi oplicht', f: 'eigen' }, { t: 'Dat het in de winter donker is', f: 'verkeerdeplek' }],
+        bw: [1, 1], hint: 'Zoek in alinea 2 het woord "belangrijkste".',
+        uitleg: 'Licht helpt jou ook om de weg te zien. Maar de schrijver zegt: "het belangrijkste is dat anderen jóú zien."' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 3 staat: "dan lichten ze fel op". Klik op het woord waar "ze" naar verwijst.',
+        ok: [[2, 0, 'reflectoren']], al: 2,
+        hint: 'Waar gaat alinea 3 over? Wat licht er op als er een koplamp op schijnt?',
+        uitleg: 'Alinea 3 gaat over reflectoren. Die kaatsen licht terug, dus "ze" zijn de reflectoren.' },
+      { vh: 'signaal', vorm: 'gat', v: 'Welk woord past op de lege plek in alinea 4?', plek: [3, 0], woord: 'daarom',
+        o: [{ t: 'daarom', ok: 1 }, { t: 'echter', f: 'signaal' }, { t: 'toen', f: 'signaal' }, { t: 'want', f: 'signaal' }],
+        hint: 'De zinnen ervoor zeggen waarom licht zo belangrijk is. Wat volgt daaruit?',
+        uitleg: 'Licht en reflectoren zijn belangrijk. Het gevolg is dat je ze elke week controleert. Voor een gevolg past "daarom".' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Achter op je fiets moet een wit lampje zitten.', ok: 'niet', bw: [0, 3],
+        hint: 'Lees alinea 1 precies. Welke kleur zit voor, en welke achter?',
+        uitleg: 'Wit of geel zit voor. Achter zit een rood lampje.' }
+    ] },
+
+  { id: 'vk-a2', thema: 'verkeer', band: 'A', nr: 2, titel: 'Wie mag eerst?',
+    al: [
+      ['Op een kruispunt komen wegen bij elkaar.', 'Soms rijden er van twee kanten tegelijk mensen naartoe.', 'Wie mag er dan als eerste door?', 'Dat staat in de verkeersregels, zodat niemand hoeft te raden.'],
+      ['Staan er geen borden en geen strepen op de weg, dan is het een gelijkwaardig kruispunt.', 'Daar geldt een simpele regel: verkeer van rechts gaat voor.', 'Komt er iemand van rechts, dan wacht jij dus.'],
+      ['Vaak staan er wel witte driehoekjes op de weg.', 'Die heten haaientanden.', 'Wijzen de punten naar jou toe, dan moet jij iedereen voor laten gaan.', 'Het maakt dan niet uit van welke kant de ander komt.'],
+      ['Kijk op een kruispunt altijd links, rechts en nog een keer links.', 'Ook als je voorrang hebt, want niet iedereen let goed op.']
+    ],
+    vragen: [
+      { vh: 'woord', vorm: 'mc', v: 'Wat zijn haaientanden?',
+        o: [{ t: 'Witte driehoekjes op de weg', ok: 1 }, { t: 'Borden bij een kruispunt', f: 'eigen' }, { t: 'Scherpe stenen langs de weg', f: 'letterlijk' }, { t: 'Strepen voor een zebrapad', f: 'eigen' }],
+        bw: [2, 1], hint: 'Kijk in alinea 3. Welk woord staat er vlak voor "Die heten haaientanden"?',
+        uitleg: '"Die heten haaientanden" wijst terug naar de witte driehoekjes in de zin ervoor.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik op de zin met de regel voor een gelijkwaardig kruispunt.',
+        ok: [[1, 1]], al: 1,
+        hint: 'Zoek in alinea 2 het woord "regel".',
+        uitleg: 'Op een gelijkwaardig kruispunt geldt: verkeer van rechts gaat voor.' },
+      { vh: 'infereren', vorm: 'wn', v: 'De haaientanden wijzen naar jou. Een auto komt van links. Jij mag eerst.', ok: 'niet', bw: [2, 3],
+        hint: 'Lees de laatste zin van alinea 3.',
+        uitleg: 'Bij haaientanden laat jij iedereen voorgaan, van welke kant de ander ook komt. Dus ook als hij van links komt.' },
+      { vh: 'signaal', vorm: 'gat', v: 'Welk woord past op de lege plek in alinea 4?', plek: [3, 1], woord: 'want',
+        o: [{ t: 'want', ok: 1 }, { t: 'maar', f: 'signaal' }, { t: 'daarna', f: 'signaal' }, { t: 'dus', f: 'signaal' }],
+        hint: 'Het tweede deel van de zin geeft een reden. Welk woord hoort bij een reden?',
+        uitleg: 'Je moet ook kijken als je voorrang hebt. De reden: niet iedereen let goed op. Een reden begin je met "want".' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 2 staat: "Daar geldt een simpele regel". Klik op het woord waar "Daar" naar verwijst.',
+        ok: [[1, 0, 'kruispunt']], al: 1,
+        hint: 'Over welke plek gaat de zin ervoor?',
+        uitleg: 'De zin ervoor gaat over een gelijkwaardig kruispunt. Op die plek geldt de regel.' }
+    ] },
+
+  { id: 'vk-a3', thema: 'verkeer', band: 'A', nr: 3, titel: 'Pas op voor de dode hoek',
+    al: [
+      ['Een vrachtwagenchauffeur zit hoog in zijn cabine.', 'Hij heeft veel spiegels, maar toch kan hij niet alles zien.', 'Vlak naast en vlak voor de vrachtwagen zijn plekken die hij niet ziet.', 'Zo’n plek heet een dode hoek.'],
+      ['Vooral rechts naast de vrachtwagen is het gevaarlijk.', 'Slaat de vrachtwagen rechtsaf, dan kan hij een fietser raken die daar staat.', 'De chauffeur heeft die fietser dan niet gezien.', 'Zulke ongelukken gebeuren helaas nog elk jaar.'],
+      ['Wacht je bij een kruispunt naast een vrachtwagen?', 'Blijf dan een eindje achter de vrachtwagen staan.', 'Of zorg dat je ver genoeg ervoor staat, zodat de chauffeur je goed ziet.', 'Kun jij de chauffeur in zijn spiegel zien, dan ziet hij jou meestal ook.', 'Wacht dus nooit vlak rechts naast een vrachtwagen.']
+    ],
+    vragen: [
+      { vh: 'woord', vorm: 'klik', doel: 'zin', v: 'Klik op de zin die uitlegt wat een dode hoek is.',
+        ok: [[0, 2], [0, 3]], al: 0,
+        hint: 'Zoek in alinea 1 de plekken die de chauffeur niet kan zien.',
+        uitleg: 'Een dode hoek is een plek naast of voor de vrachtwagen die de chauffeur niet kan zien.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Waar gaat alinea 3 over?',
+        o: [{ t: 'Wat jij kunt doen om veilig te blijven', ok: 1 }, { t: 'Waarom de chauffeur hoog zit', f: 'verkeerdeplek' }, { t: 'Hoeveel spiegels een vrachtwagen heeft', f: 'eigen' }, { t: 'Wat er gebeurt als een vrachtwagen rechtsaf slaat', f: 'verkeerdeplek' }],
+        hint: 'Alinea 3 geeft tips. Voor wie zijn die tips?',
+        uitleg: 'Alinea 3 zegt wat jij als fietser kunt doen: achter de vrachtwagen blijven of ver genoeg ervoor staan.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 1 staat: "Zo’n plek heet een dode hoek." Klik in alinea 1 op het woord waar "Zo’n plek" naar verwijst.',
+        ok: [[0, 2, 'plekken']], al: 0,
+        hint: 'Kijk in de zin vlak ervoor. Over welke plekken gaat die zin?',
+        uitleg: '"Zo’n plek" verwijst naar de plekken naast en voor de vrachtwagen die de chauffeur niet ziet.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom is het gevaarlijk om rechts naast een vrachtwagen te wachten?',
+        o: [{ t: 'De chauffeur kan je niet zien en je raken als hij rechtsaf slaat.', ok: 1 }, { t: 'De vrachtwagen rijdt heel hard weg.', f: 'eigen' }, { t: 'Je kunt het stoplicht dan niet zien.', f: 'eigen' }, { t: 'Vrachtwagens slaan nooit rechtsaf.', f: 'omgekeerd' }],
+        bw: [1, 1], hint: 'Combineer alinea 1 (wat de chauffeur niet ziet) met alinea 2 (wat de vrachtwagen doet).',
+        uitleg: 'Rechts naast de vrachtwagen ligt een dode hoek. Slaat hij rechtsaf, dan raakt hij misschien een fietser die hij niet heeft gezien.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Een vrachtwagenchauffeur heeft maar één spiegel.', ok: 'niet', bw: [0, 1],
+        hint: 'Wat staat er in alinea 1 over de spiegels?',
+        uitleg: 'In alinea 1 staat: "Hij heeft veel spiegels". Dus niet maar één.' }
+    ] },
+
+  // ===================== VERKEER · groep 7-8 =====================
+  { id: 'vk-b1', thema: 'verkeer', band: 'B', nr: 1, titel: 'Waarom een rotonde veiliger is',
+    al: [
+      ['Vroeger had bijna elk dorp een gewoon kruispunt in het midden.', 'Tegenwoordig zie je op veel van die plekken een rotonde.', 'Daar is een goede reden voor: op een rotonde gebeuren minder ernstige ongelukken.'],
+      ['Dat komt in de eerste plaats door de snelheid.', 'Omdat je om het middeneiland heen moet sturen, moet je afremmen.', 'Bij een lage snelheid is een botsing veel minder zwaar.', 'Ook fietsers en voetgangers hebben daar voordeel van.'],
+      ['Bovendien rijdt iedereen op een rotonde dezelfde kant op.', 'Op een kruispunt kunnen auto’s elkaar van voren of van opzij raken.', 'Op een rotonde kan dat nauwelijks, waardoor er minder gevaarlijke punten zijn.'],
+      ['Let wel op: op de meeste rotondes heeft het verkeer óp de rotonde voorrang.', 'Dat zie je aan de haaientanden bij de ingang.', 'Toch is dat niet overal zo, dus kijk altijd goed naar de borden en de strepen.'],
+      ['Verkeerskundigen zien de rotonde als een van de veiligste oplossingen voor een kruising.', 'Daarom liggen er in Nederland inmiddels duizenden.', 'Een nadeel is wel dat een rotonde veel meer ruimte nodig heeft dan een gewoon kruispunt.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'mc', v: 'Welke vraag beantwoordt deze tekst vooral?',
+        o: [{ t: 'Waarom is een rotonde veiliger dan een kruispunt?', ok: 1 }, { t: 'Hoe bouw je een rotonde?', f: 'eigen' }, { t: 'Wie heeft voorrang op een kruispunt?', f: 'deel' }, { t: 'Hoeveel rotondes zijn er in Nederland?', f: 'eigen' }],
+        hint: 'Kijk naar de titel en naar de laatste zin van alinea 1.',
+        uitleg: 'De titel en alinea 1 stellen de vraag. Alinea 2 en 3 geven twee redenen. Alinea 4 geeft nog een waarschuwing.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'zin', v: 'Alinea 2 begint met "Dat komt". Klik op de zin waar "Dat" naar verwijst.',
+        ok: [[0, 2]], al: 0,
+        hint: '"Dat" wijst terug naar het einde van alinea 1.',
+        uitleg: '"Dat" verwijst naar het feit dat er op een rotonde minder ernstige ongelukken gebeuren.' },
+      { vh: 'signaal', vorm: 'gat', v: 'Welk woord past op de lege plek in alinea 3?', plek: [2, 0], woord: 'Bovendien',
+        o: [{ t: 'Bovendien', ok: 1 }, { t: 'Daarentegen', f: 'signaal' }, { t: 'Kortom', f: 'signaal' }, { t: 'Vroeger', f: 'signaal' }],
+        hint: 'Alinea 2 gaf een eerste reden. Wat doet alinea 3?',
+        uitleg: 'Alinea 3 geeft een tweede reden. Voor iets wat erbij komt, past "Bovendien".' },
+      { vh: 'signaal', vorm: 'klik', doel: 'zin', v: 'Klik op de zin die een gevolg geeft van het afremmen.',
+        ok: [[1, 2]], al: 1,
+        hint: 'Je remt af. Wat gebeurt er dan bij een botsing?',
+        uitleg: 'Door het afremmen rijd je langzamer, en bij een lage snelheid is een botsing minder zwaar.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Op elke rotonde in Nederland heeft het verkeer op de rotonde voorrang.', ok: 'niet', bw: [3, 2],
+        hint: 'Lees alinea 4 helemaal, ook de laatste zin.',
+        uitleg: 'Er staat "op de meeste rotondes", en daarna: "Toch is dat niet overal zo." Dus niet op elke rotonde.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom zijn er op een rotonde minder botsingen van voren?',
+        o: [{ t: 'Iedereen rijdt dezelfde kant op.', ok: 1 }, { t: 'Er staan meer borden.', f: 'eigen' }, { t: 'Er rijden minder auto’s.', f: 'eigen' }, { t: 'Het verkeer op de rotonde heeft voorrang.', f: 'verkeerdeplek' }],
+        bw: [2, 0], hint: 'Kijk in alinea 3. Wat is er anders dan op een kruispunt?',
+        uitleg: 'Als iedereen dezelfde kant op rijdt, kom je elkaar niet van voren tegen. Daardoor zijn er minder gevaarlijke punten.' }
+    ] },
+
+  { id: 'vk-b2', thema: 'verkeer', band: 'B', nr: 2, titel: 'Handen aan het stuur',
+    al: [
+      ['Sinds 1 juli 2019 mag je op de fiets je telefoon niet meer vasthouden.', 'Dat geldt ook als je stilstaat voor een stoplicht.', 'Word je betrapt, dan krijg je een boete.', 'Voor automobilisten gold zo’n verbod al sinds 2002.'],
+      ['De regel kwam er omdat veel fietsers op hun scherm keken in plaats van op de weg.', 'Wie een bericht typt, kijkt al snel een paar seconden niet voor zich uit.', 'In die tijd fiets je al snel tien tot twintig meter zonder iets te zien.', 'Volgens onderzoekers reageren fietsers die met hun telefoon bezig zijn duidelijk later op gevaar.'],
+      ['Niet iedereen was meteen enthousiast.', 'Sommige mensen vonden dat de overheid zich te veel bemoeide met wat fietsers doen.', 'Anderen wezen erop dat je met muziek via oordopjes ook minder goed oplet.'],
+      ['Een telefoon in een houder op je stuur mag wel.', 'Kijk er dan alleen kort naar, bijvoorbeeld voor de route.', 'Ik vind dat een verstandige oplossing: zo blijven je handen aan het stuur en je ogen op de weg.']
+    ],
+    vragen: [
+      { vh: 'bewaken', vorm: 'mc', v: 'Wanneer mag je volgens de tekst je telefoon op de fiets niet vasthouden?',
+        o: [{ t: 'Altijd, ook als je stilstaat voor een stoplicht', ok: 1 }, { t: 'Alleen als je hard fietst', f: 'eigen' }, { t: 'Alleen als je een bericht typt', f: 'deel' }, { t: 'Alleen in het donker', f: 'eigen' }],
+        bw: [0, 1], hint: 'Lees alinea 1 helemaal, ook de tweede zin.',
+        uitleg: 'Je mag je telefoon niet vasthouden. "Dat geldt ook als je stilstaat voor een stoplicht."' },
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik op de zin waarin de schrijver een eigen mening geeft.',
+        ok: [[3, 2]], al: 3,
+        hint: 'Zoek woorden als "ik vind".',
+        uitleg: '"Ik vind dat een verstandige oplossing" is wat de schrijver vindt. Dat is een mening.' },
+      { vh: 'signaal', vorm: 'gat', v: 'Welk woord past op de lege plek in alinea 2?', plek: [1, 0], woord: 'omdat',
+        o: [{ t: 'omdat', ok: 1 }, { t: 'hoewel', f: 'signaal' }, { t: 'zodat', f: 'signaal' }, { t: 'tenzij', f: 'signaal' }],
+        hint: 'Het tweede deel van de zin zegt waarom de regel er kwam.',
+        uitleg: 'Het tweede deel geeft de reden voor de regel. Een reden leid je in met "omdat".' },
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik op de zin met een argument van mensen die tegen de regel waren.',
+        ok: [[2, 1]], al: 2,
+        hint: 'Alinea 3 gaat over mensen die niet enthousiast waren. Wat vonden zij?',
+        uitleg: 'Sommige mensen vonden dat de overheid zich te veel bemoeide met fietsers. Dat is een argument tegen de regel.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Wie op de fiets een bericht typt, ziet een stuk van de weg niet.', ok: 'waar', bw: [1, 2],
+        hint: 'Combineer de twee laatste zinnen van alinea 2.',
+        uitleg: 'Wie typt, kijkt een paar seconden niet voor zich uit. In die tijd fiets je al snel tien tot twintig meter zonder iets te zien.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "betrapt worden" in alinea 1?',
+        o: [{ t: 'Gezien worden terwijl je iets doet wat niet mag', ok: 1 }, { t: 'Van je fiets vallen', f: 'eigen' }, { t: 'Een bericht krijgen', f: 'eigen' }, { t: 'Op de trappers gaan staan', f: 'letterlijk' }],
+        bw: [0, 2], hint: 'Wat volgt er als je betrapt wordt?',
+        uitleg: 'Na het betrappen volgt een boete. Je bent dus gezien terwijl je iets deed wat niet mag.' }
+    ] },
+
+  { id: 'vk-b3', thema: 'verkeer', band: 'B', nr: 3, titel: 'Een straat zonder auto’s',
+    al: [
+      ['Bij veel basisscholen is het ’s ochtends een drukte van belang.', 'Ouders zetten hun kinderen met de auto vlak voor de deur af.', 'Daardoor wordt het voor kinderen die lopen of fietsen juist gevaarlijker.'],
+      ['Sommige gemeenten proberen daarom een schoolstraat uit.', 'Bij een schoolstraat mogen er rond het begin en het einde van de schooldag geen auto’s in de straat rijden.', 'Een hek of een paar vrijwilligers houden de straat dan vrij.'],
+      ['Voorstanders zeggen dat kinderen zo veiliger en zelfstandiger naar school gaan.', 'Ook is de lucht bij de school schoner als er minder auto’s stationair draaien.'],
+      ['Er is ook kritiek.', 'Bewoners van de straat kunnen hun eigen huis op die momenten niet met de auto bereiken.', 'En ouders die verder weg wonen, vrezen dat ze hun kind nu een eind verderop moeten afzetten, waar het ook druk wordt.'],
+      ['Of een schoolstraat werkt, hangt dus af van de plek.', 'Daarom kiezen gemeenten er vaak voor om het eerst een paar weken te proberen.', 'Pas daarna besluiten ze of de schoolstraat blijft.']
+    ],
+    vragen: [
+      { vh: 'woord', vorm: 'klik', doel: 'zin', v: 'Klik op de zin die uitlegt wat een schoolstraat is.',
+        ok: [[1, 1]], al: 1,
+        hint: 'Zoek een zin die begint met "Bij een schoolstraat".',
+        uitleg: 'Bij een schoolstraat mogen er rond het begin en het einde van de schooldag geen auto’s in de straat rijden.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Welke opbouw heeft deze tekst?',
+        o: [{ t: 'Probleem, oplossing, voor- en tegenargumenten, conclusie', ok: 1 }, { t: 'Een verhaal in de volgorde van de tijd', f: 'structuur' }, { t: 'Een vergelijking tussen twee scholen', f: 'structuur' }, { t: 'Alleen argumenten voor een schoolstraat', f: 'deel' }],
+        hint: 'Bedenk per alinea in een paar woorden waar hij over gaat.',
+        uitleg: 'Alinea 1 is het probleem, alinea 2 de oplossing, alinea 3 de voorstanders, alinea 4 de kritiek en alinea 5 de conclusie.' },
+      { vh: 'signaal', vorm: 'gat', v: 'Welk woord past op de lege plek in alinea 5?', plek: [4, 0], woord: 'dus',
+        o: [{ t: 'dus', ok: 1 }, { t: 'nooit', f: 'signaal' }, { t: 'daarna', f: 'signaal' }, { t: 'vroeger', f: 'signaal' }],
+        hint: 'Alinea 5 trekt een conclusie uit wat ervoor staat.',
+        uitleg: 'Er zijn voor- en tegenargumenten. De conclusie is dat het afhangt van de plek. Bij een conclusie past "dus".' },
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik op een argument van de voorstanders.',
+        ok: [[2, 0], [2, 1]], al: 2,
+        hint: 'Zoek de alinea die met "Voorstanders" begint.',
+        uitleg: 'Voorstanders noemen twee argumenten: kinderen gaan veiliger en zelfstandiger naar school, en de lucht is schoner.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Een schoolstraat kan het op een andere plek in de wijk drukker maken.', ok: 'waar', bw: [3, 2],
+        hint: 'Lees de laatste zin van alinea 4.',
+        uitleg: 'Ouders vrezen dat ze hun kind verderop moeten afzetten, "waar het ook druk wordt". De drukte kan dus verschuiven.' },
+      { vh: 'verwijzen', vorm: 'mc', v: 'In alinea 5 staat: "om het eerst een paar weken te proberen". Wat is "het"?',
+        o: [{ t: 'Een schoolstraat', ok: 1 }, { t: 'Met de auto naar school gaan', f: 'verwijs' }, { t: 'Kritiek geven', f: 'verwijs' }, { t: 'De plek', f: 'verwijs' }],
+        bw: [4, 0], hint: 'Wat proberen gemeenten volgens alinea 2 uit?',
+        uitleg: 'De hele tekst gaat over de schoolstraat. Gemeenten proberen eerst een paar weken een schoolstraat uit.' }
+    ] },
+
+  // ===================== NIVEAUTOETS groep 5-6 -> 7-8 =====================
+  // Teksten op het niveau van groep 7-8, nergens anders gebruikt. Geen hints tijdens de toets; 8 van de 10 goed = gehaald.
+  { id: 'toets-a1', thema: 'toets', band: 'A', toets: true, nr: 1, titel: 'Van loopmachine tot fiets',
+    al: [
+      ['De eerste fiets had geen trappers.', 'In 1817 bedacht de Duitser Karl Drais een houten loopmachine.', 'Je zat erop en zette je af met je voeten, zoals op een loopfietsje.'],
+      ['Ongeveer vijftig jaar later kwamen er fietsen met trappers aan het voorwiel.', 'Om sneller te gaan, maakten de bouwers dat voorwiel steeds groter.', 'Zo ontstond de hoge bi, met een enorm voorwiel en een klein achterwiel.', 'Hard rijden kon wel, maar wie viel, viel van grote hoogte.'],
+      ['Rond 1885 kwam er een veiliger fiets: twee even grote wielen en een ketting naar het achterwiel.', 'Die fiets was veilig en lijkt al sterk op de fiets van nu.', 'Daardoor werd fietsen iets voor iedereen.'],
+      ['Tegenwoordig zijn er in Nederland meer fietsen dan inwoners.']
+    ],
+    vragen: [
+      { vh: 'signaal', vorm: 'gat', v: 'Welk woord past op de lege plek in alinea 3?', plek: [2, 2], woord: 'Daardoor',
+        o: [{ t: 'Daardoor', ok: 1 }, { t: 'Toch', f: 'signaal' }, { t: 'Vroeger', f: 'signaal' }, { t: 'Eerst', f: 'signaal' }],
+        hint: '', uitleg: 'Omdat de fiets veiliger werd, ging iedereen fietsen. Dat is een gevolg, dus "Daardoor".' },
+      { vh: 'structuur', vorm: 'mc', v: 'Hoe is deze tekst opgebouwd?',
+        o: [{ t: 'In de volgorde van de tijd', ok: 1 }, { t: 'Probleem en oplossing', f: 'structuur' }, { t: 'Mening en argumenten', f: 'structuur' }, { t: 'Een vergelijking van twee landen', f: 'structuur' }],
+        hint: '', uitleg: 'De tekst begint in 1817, gaat via de hoge bi naar 1885 en eindigt bij nu.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 3 staat "Die fiets was veilig". Klik op het woord waar "Die fiets" naar verwijst.',
+        ok: [[2, 0, 'fiets']], al: 2, hint: '',
+        uitleg: '"Die fiets" verwijst naar de veiligere fiets uit de zin ervoor, met twee even grote wielen.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom was de hoge bi gevaarlijk?',
+        o: [{ t: 'Je zat hoog, dus een val was zwaar.', ok: 1 }, { t: 'Hij had geen trappers.', f: 'verkeerdeplek' }, { t: 'Hij was van hout.', f: 'verkeerdeplek' }, { t: 'Hij had een ketting.', f: 'verkeerdeplek' }],
+        bw: [1, 3], hint: '', uitleg: 'Door het enorme voorwiel zat je hoog. "Wie viel, viel van grote hoogte."' },
+      { vh: 'bewaken', vorm: 'wn', v: 'De loopmachine van Karl Drais had al een ketting.', ok: 'niet', bw: [0, 0],
+        hint: '', uitleg: 'De eerste fiets had geen trappers. De ketting kwam pas rond 1885.' }
+    ] },
+
+  { id: 'toets-a2', thema: 'toets', band: 'A', toets: true, nr: 2, titel: 'Waar komt regen vandaan?',
+    al: [
+      ['Water verdwijnt nooit echt.', 'Als de zon op de zee, een meer of een plas schijnt, verdampt er water.', 'Het wordt dan waterdamp: een gas dat je niet kunt zien.', 'Hoe warmer het is, hoe sneller dat gaat.'],
+      ['Warme lucht met waterdamp stijgt op.', 'Hoog in de lucht is het kouder.', 'Daar verandert de waterdamp weer in piepkleine druppeltjes.', 'Heel veel van die druppeltjes samen vormen een wolk.'],
+      ['In een wolk botsen de druppeltjes tegen elkaar en worden ze groter.', 'Als ze te zwaar worden, kan de lucht ze niet meer dragen.', 'Dan vallen ze naar beneden: het regent.'],
+      ['Het regenwater stroomt via beken en rivieren weer naar zee.', 'Daar begint alles opnieuw.', 'Dat rondje heet de kringloop van het water.']
+    ],
+    vragen: [
+      { vh: 'woord', vorm: 'klik', doel: 'zin', v: 'Klik op de zin die uitlegt wat waterdamp is.',
+        ok: [[0, 2]], al: 0, hint: '', uitleg: 'Na de dubbele punt staat de uitleg: een gas dat je niet kunt zien.' },
+      { vh: 'signaal', vorm: 'mc', v: 'Waarom vallen de druppels volgens alinea 3 naar beneden?',
+        o: [{ t: 'Ze worden te zwaar voor de lucht.', ok: 1 }, { t: 'Het wordt warmer in de wolk.', f: 'eigen' }, { t: 'De zon schijnt op de wolk.', f: 'verkeerdeplek' }, { t: 'De wolk stijgt op.', f: 'omgekeerd' }],
+        bw: [2, 1], hint: '', uitleg: 'Als de druppels te zwaar worden, kan de lucht ze niet meer dragen. Dan vallen ze.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 4 staat: "Daar begint alles opnieuw." Klik op het woord waar "Daar" naar verwijst.',
+        ok: [[3, 0, 'zee']], al: 3, hint: '', uitleg: 'Het water stroomt naar zee. Daar, in de zee, verdampt het weer.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Hoog in de lucht is het warmer dan bij de grond.', ok: 'niet', bw: [1, 1],
+        hint: '', uitleg: 'In alinea 2 staat: "Hoog in de lucht is het kouder."' },
+      { vh: 'structuur', vorm: 'mc', v: 'Welke volgorde beschrijft de tekst?',
+        o: [{ t: 'verdampen, wolk, regen, naar zee', ok: 1 }, { t: 'wolk, verdampen, naar zee, regen', f: 'structuur' }, { t: 'regen, verdampen, naar zee, wolk', f: 'structuur' }, { t: 'naar zee, regen, wolk, verdampen', f: 'structuur' }],
+        hint: '', uitleg: 'Eerst verdampt het water, dan vormt het een wolk, dan valt het als regen en dan stroomt het naar zee.' }
+    ] }
+);
+
+// Micro-teksten met de nieuwe vraagvormen: gatentekst (signaalwoorden) en ordenen (structuur).
+BL_MICRO.push(
+  // ---------- band A ----------
+  { id: 'ma-gat-1', band: 'A', vh: 'signaal', al: [['Sem wilde graag buiten voetballen.', 'Maar het regende heel hard.', 'Daarom bleef hij binnen en ging hij tekenen.']],
+    q: { vorm: 'gat', v: 'Welk woord past op de lege plek?', plek: [0, 2], woord: 'Daarom',
+      o: [{ t: 'Daarom', ok: 1 }, { t: 'Toch', f: 'signaal' }, { t: 'Ook', f: 'signaal' }, { t: 'Want', f: 'signaal' }],
+      hint: 'Binnen blijven is een gevolg van de regen. Welk woord past bij een gevolg?', uitleg: 'Het regende hard. Het gevolg: Sem bleef binnen. Bij een gevolg past "Daarom".' } },
+  { id: 'ma-gat-2', band: 'A', vh: 'signaal', al: [['Een egel slaapt in de winter.', 'In de herfst eet hij heel veel, want hij moet genoeg vet hebben voor de lange winter.']],
+    q: { vorm: 'gat', v: 'Welk woord past op de lege plek?', plek: [0, 1], woord: 'want',
+      o: [{ t: 'want', ok: 1 }, { t: 'maar', f: 'signaal' }, { t: 'toen', f: 'signaal' }, { t: 'of', f: 'signaal' }],
+      hint: 'Na de lege plek staat waarom de egel veel eet. Welk woord geeft een reden?', uitleg: 'De egel eet veel omdat hij vet nodig heeft. Dat is een reden, en bij een reden past "want".' } },
+  { id: 'ma-gat-3', band: 'A', vh: 'signaal', al: [['Pinguïns zijn vogels.', 'Toch kunnen ze niet vliegen.', 'Ze zijn wel heel goede zwemmers.']],
+    q: { vorm: 'gat', v: 'Welk woord past op de lege plek?', plek: [0, 1], woord: 'Toch',
+      o: [{ t: 'Toch', ok: 1 }, { t: 'Daarom', f: 'signaal' }, { t: 'Daarna', f: 'signaal' }, { t: 'Ook', f: 'signaal' }],
+      hint: 'De meeste vogels kunnen vliegen. Is het bij pinguïns hetzelfde of juist anders?', uitleg: 'Je verwacht dat vogels vliegen, maar pinguïns doen dat niet. Bij zo’n tegenstelling past "Toch".' } },
+  { id: 'ma-ord-1', band: 'A', vh: 'structuur', al: [['Tim pakt een boterham uit de zak.', 'Hij smeert er boter op.', 'Daarna legt hij er een plak kaas op.', 'Tot slot eet hij de boterham lekker op.']],
+    q: { vorm: 'orden', v: 'Zet de zinnen in de goede volgorde.',
+      hint: 'Welke zin noemt Tim bij naam? Let daarna op woorden als "Daarna" en "Tot slot".', uitleg: 'Eerst pakt Tim de boterham, dan smeert hij boter, daarna komt de kaas en tot slot eet hij hem op.' } },
+  { id: 'ma-ord-2', band: 'A', vh: 'structuur', al: [['Een rups eet dagenlang bladeren.', 'Als hij groot genoeg is, maakt hij een pop.', 'In die pop verandert hij langzaam.', 'Na een tijdje kruipt er een vlinder uit.']],
+    q: { vorm: 'orden', v: 'Zet de zinnen in de goede volgorde.',
+      hint: 'Wat komt er eerst: de rups, de pop of de vlinder?', uitleg: 'Eerst eet de rups, dan maakt hij een pop, in die pop verandert hij en tot slot komt er een vlinder uit.' } },
+  // ---------- band B ----------
+  { id: 'mb-gat-1', band: 'B', vh: 'signaal', al: [['Veel mensen denken dat een tomaat een groente is.', 'Biologen noemen een tomaat echter een vrucht, omdat er zaadjes in zitten.']],
+    q: { vorm: 'gat', v: 'Welk woord past op de lege plek?', plek: [0, 1], woord: 'echter',
+      o: [{ t: 'echter', ok: 1 }, { t: 'bovendien', f: 'signaal' }, { t: 'dus', f: 'signaal' }, { t: 'vervolgens', f: 'signaal' }],
+      hint: 'Zeggen de twee zinnen hetzelfde, of spreken ze elkaar tegen?', uitleg: 'Veel mensen zeggen groente, biologen zeggen vrucht. Dat is een tegenstelling, dus past "echter".' } },
+  { id: 'mb-gat-2', band: 'B', vh: 'signaal', al: [['In de bult van een kameel zit geen water, maar vet.', 'Dat vet kan zijn lichaam omzetten in energie.', 'Een kameel kan dus lang zonder eten in de woestijn.']],
+    q: { vorm: 'gat', v: 'Welk woord past op de lege plek?', plek: [0, 2], woord: 'dus',
+      o: [{ t: 'dus', ok: 1 }, { t: 'daarentegen', f: 'signaal' }, { t: 'echter', f: 'signaal' }, { t: 'eerst', f: 'signaal' }],
+      hint: 'De laatste zin is een conclusie uit de zinnen ervoor. Welk woord past bij een conclusie?', uitleg: 'Omdat het vet energie geeft, kan de kameel lang zonder eten. Dat is een conclusie, dus past "dus".' } },
+  { id: 'mb-gat-3', band: 'B', vh: 'signaal', al: [['Uilen jagen vooral in het donker.', 'Ze kunnen namelijk heel goed horen.', 'Zo vinden ze een muis, ook als ze die niet zien.']],
+    q: { vorm: 'gat', v: 'Welk woord past op de lege plek?', plek: [0, 1], woord: 'namelijk',
+      o: [{ t: 'namelijk', ok: 1 }, { t: 'daarentegen', f: 'signaal' }, { t: 'vervolgens', f: 'signaal' }, { t: 'kortom', f: 'signaal' }],
+      hint: 'Zin 2 legt uit waarom uilen in het donker kunnen jagen. Welk woord kondigt een uitleg of reden aan?', uitleg: 'Zin 2 geeft de reden dat uilen in het donker kunnen jagen. Daar past "namelijk" bij.' } },
+  { id: 'mb-ord-1', band: 'B', vh: 'structuur', al: [['In 1953 brak tijdens een zware storm op veel plaatsen de dijk door.', 'Grote delen van Zeeland liepen onder water.', 'Na die ramp besloot de regering de kust beter te beschermen.', 'Zo ontstonden de Deltawerken.']],
+    q: { vorm: 'orden', v: 'Zet de zinnen in de goede volgorde.',
+      hint: 'Zoek eerst de oorzaak. Woorden als "Na die ramp" en "Zo" verwijzen terug naar iets wat al genoemd is.', uitleg: 'Eerst de storm, dan het gevolg (water in Zeeland), daarna het besluit en tot slot de Deltawerken.' } },
+  { id: 'mb-ord-2', band: 'B', vh: 'structuur', al: [['Door de warmte smelt het ijs rond de Noordpool steeds verder.', 'Daardoor kunnen ijsberen minder goed jagen, want ze jagen vanaf het ijs op zeehonden.', 'Het gevolg is dat veel ijsberen te weinig eten vinden.', 'In sommige gebieden wordt hun aantal dan ook kleiner.']],
+    q: { vorm: 'orden', v: 'Zet de zinnen in de goede volgorde.',
+      hint: 'Dit is een rij van oorzaak en gevolg. Welke zin is de eerste oorzaak?', uitleg: 'Het ijs smelt, daardoor jagen ijsberen slechter, het gevolg is te weinig eten en dan wordt hun aantal kleiner.' } }
+);
+
 if (typeof module !== 'undefined') module.exports = { BL_THEMAS, BL_TEKSTEN, BL_MICRO };

@@ -36,6 +36,18 @@ Adres: `op-niveau.nl/begrijpend-lezen/`. De pagina staat op `noindex` en heeft n
 
 Watersnood 1953 (datum, 1836 doden, 72.000 geëvacueerden, meer dan 150 dijkdoorbraken): Rijkswaterstaat. Wilde bijen (360 soorten, meer dan de helft bedreigd): NOS. Honingbij (taken naar leeftijd, kwispeldans, 1500 eitjes per dag): Vroege Vogels. Overige jaartallen (Beemster 1612, Afsluitdijk gesloten 1932, Kinderdijk Werelderfgoed 1997, Maeslantkering 1997) zijn algemeen bekende feiten die in de Canon van Nederland of bij Rijkswaterstaat staan.
 
-## Volgende stappen (fase 2)
+## Fase 2 (7-12-2026, gebouwd)
 
-Gatentekst met signaalwoorden, ordenen, structuurschema invullen, citeervragen (VO), een niveautoets met ongeziene teksten, groep 3-4 en VO, meer thema's (bij voorkeur aansluitend op Topo, Geschiedenis, Verkeer en Natuur), een tegel op het startscherm en een koppeling met het ouderaccount.
+- **Gatentekst** (`vorm: 'gat'`, `plek`, `woord`, `o`): één signaalwoord valt weg in de tekst; het kind kiest het passende woord. Telt als keuzevraag (nooit drie keuzevragen achter elkaar). Foute opties zijn grammaticaal mogelijk maar geven het verkeerde verband; vermijd woorden die ook als bijwoord passen (zoals "toch", "ook", "bijvoorbeeld").
+- **Ordenen** (`vorm: 'orden'`): de zinnen van een korte tekst (één alinea, 3-6 zinnen) staan door elkaar. Alleen in korte oefenteksten, met één logische volgorde (verwijswoorden en signaalwoorden dwingen de volgorde af).
+- **Thema Verkeer**: drie teksten per band (licht en reflectoren, voorrang, dode hoek; rotonde, telefoonverbod op de fiets, schoolstraat).
+- **Niveautoets A -> B**: twee ongeziene teksten (10 vragen) zonder hints; 8 goed = door naar groep 7-8. Beschikbaar na 3 gelezen teksten in band A. Wat misgaat, komt terug in het herhalen.
+
+Feiten verkeer, gecontroleerd 7-12-2026:
+- Fietsverlichting voor wit of geel, achter rood; rode achterreflector, gele pedaalreflectoren, reflectie op de wielen: rijksoverheid.nl, "Wat zijn de regels voor fietsverlichting en reflectie op een fiets?"
+- Telefoon vasthouden op de fiets verboden sinds 1 juli 2019, ook bij stilstaan voor een stoplicht; houder mag: Staatsblad 2019, 237 en NOS 2252208. Voor automobilisten sinds 2002.
+- Gelijkwaardig kruispunt: verkeer van rechts gaat voor (RVV 1990 art. 15).
+
+## Volgende stappen (fase 3)
+
+Structuurschema invullen, citeervragen (VO), groep 3-4 en VO, meer thema's (aansluitend op Topo, Geschiedenis en Natuur), een tegel op het startscherm en een koppeling met het ouderaccount.
