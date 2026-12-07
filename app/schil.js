@@ -3,10 +3,10 @@
 // (nu: de kerstquiz). De vakken zelf open je met een account; tik je op een dicht vak, dan zie je hoe dat werkt.
 // Geen account en geen server: alles wat hier gebeurt, staat alleen in de browser op dit apparaat.
 const SCHIL_VAKKEN = [
-  { id: 'rekenen', naam: 'Rekenen', k: '#C8651A', ic: '🔢', delen: ['Getallen', 'Verhoudingen', 'Meten', 'Verbanden'] },
-  { id: 'taal', naam: 'Taal', k: '#127F76', ic: '📖', delen: ['Lezen', 'Woorden', 'Spelling', 'Zinnen'] },
-  { id: 'topo', naam: 'Topo', k: '#9A6B00', ic: '🗺️', delen: ['Nederland', 'Europa', 'Wereld'] },
-  { id: 'typen', naam: 'Typen', k: '#B23A6E', ic: '⌨️', delen: ['Toetsen', 'Vlot typen', 'Voor school'] }
+  { id: 'rekenen', naam: 'Rekenen', k: '#C8651A', ic: '🔢', url: 'https://rekenenopniveau.nl/', delen: ['Getallen', 'Verhoudingen', 'Meten', 'Verbanden'] },
+  { id: 'taal', naam: 'Taal', k: '#127F76', ic: '📖', url: 'https://taal-op-niveau.nl/', delen: ['Lezen', 'Woorden', 'Spelling', 'Zinnen'] },
+  { id: 'topo', naam: 'Topo', k: '#9A6B00', ic: '🗺️', url: 'https://topoopniveau.nl/', delen: ['Nederland', 'Europa', 'Wereld'] },
+  { id: 'typen', naam: 'Typen', k: '#B23A6E', ic: '⌨️', url: 'https://typenopniveau.nl/', delen: ['Toetsen', 'Vlot typen', 'Voor school'] }
 ];
 // In de winkel-app (App Store, Google Play) staat nergens een link om te kopen; in de browser wel.
 function winkelApp(){
@@ -48,7 +48,14 @@ function schilOpen(){
     return o;
   } catch (e) { return {} }
 }
+// ?gekoppeld=taal: dat vak is net in de app gekoppeld met een getypte code
+function schilGekoppeld(){
+  const m = /[?&]gekoppeld=([a-z]+)/.exec(location.search), v = m && SCHIL_VAKKEN.find(x => x.id === m[1]);
+  if (!v) return;
+  try { const o = JSON.parse(localStorage.getItem('opn-vakken') || '{}') || {}; o[v.id] = v.url; localStorage.setItem('opn-vakken', JSON.stringify(o)) } catch (e) {}
+}
 function schilScherm(){
+  schilGekoppeld();
   const van = /[?&]van=kerst/.test(location.search), OPEN = schilOpen();
   app(`<section class="s-welkom"><h1>Alle vakken</h1><p class="zacht">Kies wat je wilt doen.</p></section>
     <div class="${van ? 's-uitgelicht' : ''}">${schilKerst()}</div>
@@ -59,7 +66,7 @@ function schilScherm(){
     ${kerstVoet()}`);
   $('#sKerst').onclick = () => { location.hash = 'kerst' };
   $$('.s-vak').forEach(b => b.onclick = () => { const u = OPEN[b.dataset.v]; if (u) location.href = u; else schilDicht(b.dataset.v) });
-  if (/[?&]gekoppeld=1/.test(location.search)) { melding('Je vakken staan klaar!'); try { history.replaceState(null, '', location.pathname + '?winkel=1') } catch (e) {} }
+  if (/[?&]gekoppeld=/.test(location.search)) { melding('Je vakken staan klaar!'); try { history.replaceState(null, '', location.pathname + '?winkel=1') } catch (e) {} }
 }
 function schilDicht(id){
   const v = SCHIL_VAKKEN.find(x => x.id === id), winkel = winkelApp();
@@ -67,8 +74,8 @@ function schilDicht(id){
   const d = document.createElement('div'); d.id = 'sDlg'; d.className = 's-dlg';
   d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'sDlgKop');
   const knoppen = winkel
-    ? `<a class="on-knop on-knop-actie" href="${SITE}/koppel.html">Ik heb een koppellink of code</a>`
-    : `<a class="on-knop on-knop-actie" href="${SITE}/#apps">Bekijk hoe ${esc(v.naam)} werkt</a><a class="on-knop on-knop-rand" href="${SITE}/koppel.html">Ik heb al een account</a>`;
+    ? `<a class="on-knop on-knop-actie" href="${esc(v.url + '?koppelen=1&terug=' + encodeURIComponent('https://op-niveau.nl/app/?winkel=1&gekoppeld=' + v.id))}">Ik heb een koppelcode voor ${esc(v.naam)}</a>`
+    : `<a class="on-knop on-knop-actie" href="${SITE}/#apps">Bekijk hoe ${esc(v.naam)} werkt</a><a class="on-knop on-knop-rand" href="${SITE}/account.html">Ik heb al een account</a>`;
   d.innerHTML = `<div class="s-dlgin"><span class="s-ic groot" aria-hidden="true">${v.ic}</span>
     <h2 id="sDlgKop">${esc(v.naam)} open je met een account</h2>
     <p>Bij ${esc(v.naam)} oefen je op je eigen niveau, met uitleg bij elke fout.</p>
