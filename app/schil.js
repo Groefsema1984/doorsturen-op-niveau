@@ -6,7 +6,8 @@ const SCHIL_VAKKEN = [
   { id: 'rekenen', naam: 'Rekenen', k: '#C8651A', ic: '🔢', url: 'https://rekenenopniveau.nl/', delen: ['Getallen', 'Verhoudingen', 'Meten', 'Verbanden'] },
   { id: 'taal', naam: 'Taal', k: '#127F76', ic: '📖', url: 'https://taal-op-niveau.nl/', delen: ['Lezen', 'Woorden', 'Spelling', 'Zinnen'] },
   { id: 'topo', naam: 'Topo', k: '#9A6B00', ic: '🗺️', url: 'https://topoopniveau.nl/', delen: ['Nederland', 'Europa', 'Wereld'] },
-  { id: 'typen', naam: 'Typen', k: '#B23A6E', ic: '⌨️', url: 'https://typenopniveau.nl/', delen: ['Toetsen', 'Vlot typen', 'Voor school'] }
+  { id: 'typen', naam: 'Typen', k: '#B23A6E', ic: '⌨️', url: 'https://typenopniveau.nl/', delen: ['Toetsen', 'Vlot typen', 'Voor school'] },
+  { id: 'engels', naam: 'Engels', k: '#6544B8', ic: '💬', url: 'https://engelsopniveau.nl/', delen: ['Luisteren', 'Woorden', 'Lezen', 'Grammatica', 'Spreken'] }
 ];
 // Alleen voor de testlink (raw.githack.com): de vakken uit hun testversie halen, niet van de live sites.
 if (location.hostname === 'raw.githack.com') {
@@ -161,7 +162,7 @@ function schilScherm(){
     <div class="s-vakken">${SCHIL_VAKKEN.map(v => { const open = !!OPEN[v.id], g = open ? VG[v.id] : null; return `<div class="s-vak${open ? ' open' : ''}" data-css="--vk:${v.k}">
       <button class="s-vakknop" data-v="${v.id}"><span class="s-vakkop"><img class="s-ic" src="../huisstijl/logo/vak/${v.id}.svg?v=3" alt="" width="48" height="48"><span><b>${esc(v.naam)}</b><small>${open ? schilNiveau(g) : '<svg class="s-slot" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="2.5" y="7" width="11" height="8" rx="2" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg> ' + (VG[v.id] && VG[v.id].n && v.id !== 'typen' ? `Instaptoets: niveau ${VG[v.id].n}` : v.id === 'typen' ? 'Gratis proefles' : 'Gratis instaptoets')}</small></span>${open ? '<span class="s-pijl" aria-hidden="true">→</span>' : ''}</span>
       ${g && g.n < 12 ? `<span class="s-balk" aria-hidden="true"><i data-css="width:${Math.round(g.p)}%"></i></span>` : ''}
-      <span class="s-ringen">${v.delen.map((d, i) => schilRing(d, i, open, g ? g.d[i] : undefined)).join('')}</span></button>
+      <span class="s-ringen${v.delen.length > 4 ? ' vijf' : ''}">${v.delen.map((d, i) => schilRing(d, i, open, g ? g.d[i] : undefined)).join('')}</span></button>
       ${open ? `<a class="s-slimvak" href="${esc(schilVakUrl(OPEN[v.id], true))}">${schilKlokSvg()}Slimme Start · 15 min</a>` : ''}</div>` }).join('')}</div>
     ${kerstVoet()}`);
   $('#sKerst').onclick = () => { location.hash = 'kerst' };
