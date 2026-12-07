@@ -40,17 +40,26 @@ function schilKerst(){
     <small>${n ? `Jouw kerstniveau: ${n} van 12. Train het omhoog!` : 'Tien vragen, op jouw niveau. Daarna train je je niveau omhoog.'}</small></span>
     <span class="s-pijl" aria-hidden="true">→</span></button>`;
 }
+// Vakken die in de app gekoppeld zijn (koppel.html zet ze klaar): { rekenen: 'https://rekenenopniveau.nl/', ... }
+function schilOpen(){
+  try {
+    const v = JSON.parse(localStorage.getItem('opn-vakken') || '{}') || {}, o = {};
+    for (const k in v) if (/^https:\/\/[a-z0-9.-]+\.nl\/[^\s"'<>]*$/.test(v[k])) o[k] = v[k];
+    return o;
+  } catch (e) { return {} }
+}
 function schilScherm(){
-  const van = /[?&]van=kerst/.test(location.search);
+  const van = /[?&]van=kerst/.test(location.search), OPEN = schilOpen();
   app(`<section class="s-welkom"><h1>Alle vakken</h1><p class="zacht">Kies wat je wilt doen.</p></section>
     <div class="${van ? 's-uitgelicht' : ''}">${schilKerst()}</div>
     <h2 class="s-tussen">Vakken</h2>
-    <div class="s-vakken">${SCHIL_VAKKEN.map(v => `<button class="s-vak" data-v="${v.id}" data-css="--vk:${v.k}" aria-label="${esc(v.naam)}, open je met een account">
-      <span class="s-vakkop"><span class="s-ic" aria-hidden="true">${v.ic}</span><span><b>${esc(v.naam)}</b><small>🔒 Open met een account</small></span></span>
-      <span class="s-ringen">${v.delen.map(schilRing).join('')}</span></button>`).join('')}</div>
+    <div class="s-vakken">${SCHIL_VAKKEN.map(v => { const open = !!OPEN[v.id]; return `<button class="s-vak${open ? ' open' : ''}" data-v="${v.id}" data-css="--vk:${v.k}" aria-label="${esc(v.naam)}${open ? '' : ', open je met een account'}">
+      <span class="s-vakkop"><span class="s-ic" aria-hidden="true">${v.ic}</span><span><b>${esc(v.naam)}</b><small>${open ? 'Tik om te oefenen' : '🔒 Open met een account'}</small></span>${open ? '<span class="s-pijl" aria-hidden="true">→</span>' : ''}</span>
+      <span class="s-ringen">${v.delen.map(schilRing).join('')}</span></button>` }).join('')}</div>
     ${kerstVoet()}`);
   $('#sKerst').onclick = () => { location.hash = 'kerst' };
-  $$('.s-vak').forEach(b => b.onclick = () => schilDicht(b.dataset.v));
+  $$('.s-vak').forEach(b => b.onclick = () => { const u = OPEN[b.dataset.v]; if (u) location.href = u; else schilDicht(b.dataset.v) });
+  if (/[?&]gekoppeld=1/.test(location.search)) { melding('Je vakken staan klaar!'); try { history.replaceState(null, '', location.pathname + '?winkel=1') } catch (e) {} }
 }
 function schilDicht(id){
   const v = SCHIL_VAKKEN.find(x => x.id === id), winkel = winkelApp();
@@ -89,5 +98,18 @@ function route(){
   if (location.hash === '#kerst') { if (!SES) kerstIntro() } else { SES = null; schilScherm() }
 }
 window.addEventListener('hashchange', route);
+// In de winkel-app: een koppellink opniveau://koppel#n=...&rekenen=... opent de koppelpagina in de app.
+(function(){
+  const A = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+  if (!A) return;
+  const naar = url => { const m = /^opniveau:\/\/koppel(#\S*)$/.exec(url || ''); if (m) location.href = 'https://op-niveau.nl/koppel.html' + m[1] };
+  try {
+    A.addListener('appUrlOpen', e => naar(e && e.url));
+    A.getLaunchUrl().then(x => {
+      const u = x && x.url;
+      try { if (u && sessionStorage.getItem('opn-launch') !== u) { sessionStorage.setItem('opn-launch', u); naar(u) } } catch (e) {}
+    });
+  } catch (e) {}
+})();
 schilOpening();
 route();
