@@ -129,3 +129,7 @@ button{font:inherit}
 
 .s-vak .s-pijl{margin-left:auto;color:var(--vk)}
 .s-slot{vertical-align:-1px;margin-right:2px}
+/* tablet en laptop: startscherm met de vakken in een ruit, alles wat groter */
+@media (min-width:760px){#app.breed{max-width:980px}.s-vakken{grid-template-columns:1fr 1fr;gap:20px}
+ .s-vak{padding:22px 22px 18px;border-radius:18px;border-left-width:8px}.s-vakkop{gap:16px}.s-vakkop b{font-size:1.5rem}.s-vakkop small{font-size:.95rem}
+ .s-ic{width:76px;height:76px;border-radius:18px}.s-ringen{margin-top:18px;gap:8px 14px}.s-ring{width:84px}.s-ring svg{width:60px;height:60px}.s-ring figcaption{font-size:.82rem}}

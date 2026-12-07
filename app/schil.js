@@ -24,6 +24,7 @@ function app(html){
   const m = document.getElementById('app');
   const terug = location.hash === '#kerst' ? `<p class="app-terug"><a href="./">← Alle vakken</a></p>` : '';
   m.innerHTML = terug + html;
+  m.classList.toggle('breed', html.indexOf('s-vakken') > -1);   // startscherm: op een tablet of laptop de vakken in een ruit
   m.querySelectorAll('[data-css]').forEach(el => { el.style.cssText = el.getAttribute('data-css') });
   window.scrollTo(0, 0);
   m.focus({ preventScroll: true });
