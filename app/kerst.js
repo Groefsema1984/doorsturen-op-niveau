@@ -35,7 +35,9 @@ function cirkel(b, k, maat = 56){
 const catPct = id => { const x = K.cats[id]; return x && x.t ? Math.round(100 * x.g / x.t) : 0 };
 
 // ---------- schermen ----------
-function kerstVoet(){ return `<p class="sterretje">* Je voortgang staat alleen op dit apparaat, in deze browser. Wis je je browsergegevens, dan begin je opnieuw. Er gaat niets naar ons toe.</p>` }
+function kerstVoet(){ return winkelApp()
+  ? `<p class="sterretje">* Je voortgang van de specials staat alleen op dit apparaat, in deze app. Verwijder je de app, dan begin je opnieuw. Er gaat niets naar ons toe.</p>`
+  : `<p class="sterretje">* Je voortgang staat alleen op dit apparaat, in deze browser. Wis je je browsergegevens, dan begin je opnieuw. Er gaat niets naar ons toe.</p>` }
 function kerstIntro(){
   if (K.niv) return kerstUitslag();
   app(`<section class="k-held"><div class="k-boom" aria-hidden="true">${boomSvg()}</div>
@@ -170,7 +172,7 @@ function kerstUitslag(oud){
     <div class="k-kaart"><h2>Train een onderdeel</h2><p class="zacht">De cirkel laat zien hoeveel je goed had. Kies een onderdeel om te oefenen.</p>
     <div class="k-cats">${KERST_CATS.map(c => `<button class="k-catknop" data-c="${c.id}" data-css="--ck:${c.k}">${cirkel(catPct(c.id), c.k)}<span><b>${c.ic} ${esc(c.naam)}</b><small>${catPct(c.id)}% goed</small></span></button>`).join('')}</div>
     <div class="k-knoppen"><button class="on-knop ${mag ? 'on-knop-actie' : 'on-knop-rand donker'}" id="kNieuw" ${mag ? '' : 'disabled'}>Doe een nieuwe quiz</button>${mag ? '' : '<span class="zacht klein">Train eerst één onderdeel, daarna kun je een nieuwe quiz doen.</span>'}</div></div>
-    <div class="k-kaart k-tip"><b>📱 Tip: zet de kerstquiz op je beginscherm.</b> Dan blijft je voortgang langer bewaard. Op een iPhone: tik op het deelknopje en kies "Zet op beginscherm". Op Android: tik op de drie puntjes en kies "Toevoegen aan startscherm".</div>
+    ${winkelApp() ? '' : `<div class="k-kaart k-tip"><b>📱 Tip: zet de kerstquiz op je beginscherm.</b> Dan blijft je voortgang langer bewaard. Op een iPhone: tik op het deelknopje en kies "Zet op beginscherm". Op Android: tik op de drie puntjes en kies "Toevoegen aan startscherm".</div>`}
     <div class="k-kaart k-brug"><b>Vond je het leuk om op je eigen niveau te oefenen?</b> Zo werkt Op Niveau ook voor rekenen, taal, topo en typen: bij een fout krijg je uitleg en de app onthoudt wat je nog moet herhalen. ${winkelApp() ? '<a href="./">Bekijk alle vakken</a>' : '<a href="../#apps">Bekijk hoe het werkt</a>'}</div>
     ${kerstVoet()}<p class="k-wis"><button class="k-opnieuw" id="kWis">Alles wissen en opnieuw beginnen</button></p>`);
   $$('.k-catknop').forEach(b => b.onclick = () => startTraining(+b.dataset.c));
