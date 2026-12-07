@@ -1,0 +1,88 @@
+// ===== Op Niveau · startscherm (de schil) =====
+// Alle vakken zijn zichtbaar, elk met een cirkel per onderdeel. Op dit adres speel je gratis de specials
+// (nu: de kerstquiz). De vakken zelf open je met een account; tik je op een dicht vak, dan zie je hoe dat werkt.
+// Geen account en geen server: alles wat hier gebeurt, staat alleen in de browser op dit apparaat.
+const SCHIL_VAKKEN = [
+  { id: 'rekenen', naam: 'Rekenen', k: '#C8651A', ic: '🔢', delen: ['Getallen', 'Verhoudingen', 'Meten', 'Verbanden'] },
+  { id: 'taal', naam: 'Taal', k: '#127F76', ic: '📖', delen: ['Lezen', 'Woorden', 'Spelling', 'Zinnen'] },
+  { id: 'topo', naam: 'Topo', k: '#9A6B00', ic: '🗺️', delen: ['Nederland', 'Europa', 'Wereld'] },
+  { id: 'typen', naam: 'Typen', k: '#B23A6E', ic: '⌨️', delen: ['Toetsen', 'Vlot typen', 'Voor school'] }
+];
+// In de winkel-app (App Store, Google Play) staat nergens een link om te kopen; in de browser wel.
+function winkelApp(){
+  try {
+    if (/[?&]winkel=1/.test(location.search)) sessionStorage.setItem('opn-winkel', '1');
+    return sessionStorage.getItem('opn-winkel') === '1' || /OpNiveauApp/.test(navigator.userAgent);
+  } catch (e) { return false }
+}
+
+// Alles tekenen in <main>. Inline style-attributen mogen niet (CSP), dus kleuren gaan via data-css.
+function app(html){
+  const m = document.getElementById('app');
+  const terug = location.hash === '#kerst' ? `<p class="app-terug"><a href="./">← Alle vakken</a></p>` : '';
+  m.innerHTML = terug + html;
+  m.querySelectorAll('[data-css]').forEach(el => { el.style.cssText = el.getAttribute('data-css') });
+  window.scrollTo(0, 0);
+  m.focus({ preventScroll: true });
+}
+function schilRing(naam){
+  const W = 52, c = W / 2, r = c - 6;
+  return `<figure class="s-ring"><svg viewBox="0 0 ${W} ${W}" width="${W}" height="${W}" role="img" aria-label="${esc(naam)}: nog niet open"><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="var(--on-ring)" stroke-width="7"/></svg><figcaption>${esc(naam)}</figcaption></figure>`;
+}
+function schilKerst(){
+  const n = K && K.niv;
+  return `<button class="s-kerst" id="sKerst">
+    <span class="s-kerstboom" aria-hidden="true">${boomSvg()}</span>
+    <span class="s-kersttekst"><span class="on-label geel">Gratis · speciaal</span><b>Hoe is jouw kerstniveau?</b>
+    <small>${n ? `Jouw kerstniveau: ${n} van 12. Train het omhoog!` : 'Tien vragen, op jouw niveau. Daarna train je je niveau omhoog.'}</small></span>
+    <span class="s-pijl" aria-hidden="true">→</span></button>`;
+}
+function schilScherm(){
+  const van = /[?&]van=kerst/.test(location.search);
+  app(`<section class="s-welkom"><h1>Alle vakken</h1><p class="zacht">Kies wat je wilt doen.</p></section>
+    <div class="${van ? 's-uitgelicht' : ''}">${schilKerst()}</div>
+    <h2 class="s-tussen">Vakken</h2>
+    <div class="s-vakken">${SCHIL_VAKKEN.map(v => `<button class="s-vak" data-v="${v.id}" data-css="--vk:${v.k}" aria-label="${esc(v.naam)}, open je met een account">
+      <span class="s-vakkop"><span class="s-ic" aria-hidden="true">${v.ic}</span><span><b>${esc(v.naam)}</b><small>🔒 Open met een account</small></span></span>
+      <span class="s-ringen">${v.delen.map(schilRing).join('')}</span></button>`).join('')}</div>
+    ${kerstVoet()}`);
+  $('#sKerst').onclick = () => { location.hash = 'kerst' };
+  $$('.s-vak').forEach(b => b.onclick = () => schilDicht(b.dataset.v));
+}
+function schilDicht(id){
+  const v = SCHIL_VAKKEN.find(x => x.id === id), winkel = winkelApp();
+  schilSluit();
+  const d = document.createElement('div'); d.id = 'sDlg'; d.className = 's-dlg';
+  d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'sDlgKop');
+  const knoppen = winkel
+    ? `<a class="on-knop on-knop-actie" href="../koppel.html">Ik heb een koppellink of code</a>`
+    : `<a class="on-knop on-knop-actie" href="../#apps">Bekijk hoe ${esc(v.naam)} werkt</a><a class="on-knop on-knop-rand" href="../koppel.html">Ik heb al een account</a>`;
+  d.innerHTML = `<div class="s-dlgin"><span class="s-ic groot" aria-hidden="true">${v.ic}</span>
+    <h2 id="sDlgKop">${esc(v.naam)} open je met een account</h2>
+    <p>Bij ${esc(v.naam)} oefen je op je eigen niveau, met uitleg bij elke fout.</p>
+    <p class="zacht">${winkel ? 'Voor ouders: heeft u al een account? Koppel dan dit apparaat.' : 'Voor ouders: u kunt alle vakken 7 dagen gratis proberen.'}</p>
+    <div class="s-dlgknoppen">${knoppen}<button class="k-opnieuw" id="sDlgDicht">Terug naar alle vakken</button></div></div>`;
+  d.addEventListener('click', e => { if (e.target === d) schilSluit() });
+  document.body.appendChild(d);
+  $('#sDlgDicht').onclick = schilSluit;
+  d.querySelector('a,button').focus();
+}
+function schilSluit(){ const d = document.getElementById('sDlg'); if (d) d.parentNode.removeChild(d) }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') schilSluit() });
+
+// Korte opening ("flash"), één keer per bezoek; niet bij 'minder beweging'.
+function schilOpening(){
+  try { if (sessionStorage.getItem('opn-opening')) return; sessionStorage.setItem('opn-opening', '1') } catch (e) { return }
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const o = document.createElement('div'); o.className = 's-opening'; o.setAttribute('aria-hidden', 'true');
+  o.innerHTML = `<div class="s-opin"><img src="../huisstijl/logo/icoon.svg" alt="" width="112" height="112"><b>Op Niveau</b><small>Oefenen op je eigen niveau</small></div>`;
+  const weg = () => { o.classList.add('weg'); setTimeout(() => { if (o.parentNode) o.parentNode.removeChild(o) }, 500) };
+  o.onclick = weg; document.body.appendChild(o); setTimeout(weg, 1700);
+}
+function route(){
+  schilSluit();
+  if (location.hash === '#kerst') { if (!SES) kerstIntro() } else { SES = null; schilScherm() }
+}
+window.addEventListener('hashchange', route);
+schilOpening();
+route();

@@ -1,0 +1,15 @@
+{
+  "name": "Op Niveau",
+  "short_name": "Op Niveau",
+  "description": "Oefenen op je eigen niveau: rekenen, taal, topo, typen en gratis specials zoals de kerstquiz.",
+  "lang": "nl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0C1D48",
+  "theme_color": "#0C1D48",
+  "icons": [
+    { "src": "../huisstijl/logo/png/icoon-vierkant-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "../huisstijl/logo/icoon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

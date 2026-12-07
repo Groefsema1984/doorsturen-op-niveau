@@ -1,0 +1,191 @@
+// ===== Kerst op Niveau · quiz en training =====
+// Geen account, niets naar een server: de voortgang staat alleen in de browser op dit apparaat (localStorage).
+const KERST_SLEUTEL = 'opn-kerst';
+const KERST_NIVNAAM = n => n <= 3 ? 'Kerstbeginner' : n <= 6 ? 'Kerstkenner' : n <= 9 ? 'Kerstexpert' : 'Kerstprofessor';
+const KERST_START = [
+  { t: 'Groep 3 tot en met 5', n: 2 }, { t: 'Groep 6 tot en met 8', n: 5 },
+  { t: 'Middelbare school', n: 8 }, { t: 'Volwassene', n: 10 }
+];
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const $ = (q, r = document) => r.querySelector(q);
+const $$ = (q, r = document) => [...r.querySelectorAll(q)];
+const schud = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]] } return b };
+const kies = v => v === 'mc' || v === 'wn';
+
+function kLaad(){ try { const x = JSON.parse(localStorage.getItem(KERST_SLEUTEL) || 'null'); if (x && x.v === 1) return x } catch (e) {} return { v: 1, niv: 0, best: 0, start: 0, cats: {}, gezien: [], quizzen: 0, rondes: 0 } }
+let K = kLaad();
+function kBewaar(){ try { localStorage.setItem(KERST_SLEUTEL, JSON.stringify(K)) } catch (e) {} }
+let SES = null;
+
+// ---------- vragen kiezen ----------
+function kiesVraag(L, cat, gebruikt, vormen){
+  const twee = vormen.length >= 2 && kies(vormen[vormen.length - 1]) && kies(vormen[vormen.length - 2]);  // nooit 3x meerkeuze achter elkaar
+  let kand = KERST_VRAGEN.filter(q => !gebruikt.includes(q.id) && (!cat || q.cat === cat) && !(twee && kies(q.vorm)));
+  if (!kand.length) kand = KERST_VRAGEN.filter(q => !gebruikt.includes(q.id) && (!cat || q.cat === cat));
+  if (!kand.length) return null;
+  const score = q => Math.abs(q.niv - L) + (K.gezien.includes(q.id) ? 1.5 : 0) + Math.random() * 0.9;
+  return kand.map(q => [score(q), q]).sort((a, b) => a[0] - b[0])[0][1];
+}
+function cirkel(b, k, maat = 56){
+  const c = maat / 2, r = c - 6, sw = 7, a = Math.min(359, 3.6 * b);
+  const p = x => [c + r * Math.sin(x * Math.PI / 180), c - r * Math.cos(x * Math.PI / 180)];
+  const [x1, y1] = p(a); const boog = b >= 100 ? `<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${k}" stroke-width="${sw}"/>` : b > 0 ? `<path d="M${c} ${c - r} A${r} ${r} 0 ${a > 180 ? 1 : 0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" fill="none" stroke="${k}" stroke-width="${sw}" stroke-linecap="round"/>` : '';
+  return `<svg viewBox="0 0 ${maat} ${maat}" width="${maat}" height="${maat}" aria-hidden="true"><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="var(--on-ring)" stroke-width="${sw}"/>${boog}</svg>`;
+}
+const catPct = id => { const x = K.cats[id]; return x && x.t ? Math.round(100 * x.g / x.t) : 0 };
+
+// ---------- schermen ----------
+function kerstVoet(){ return `<p class="sterretje">* Je voortgang staat alleen op dit apparaat, in deze browser. Wis je je browsergegevens, dan begin je opnieuw. Er gaat niets naar ons toe.</p>` }
+function kerstIntro(){
+  if (K.niv) return kerstUitslag();
+  app(`<section class="k-held"><div class="k-boom" aria-hidden="true">${boomSvg()}</div>
+    <span class="on-label geel">Gratis · zonder account</span><h1>Hoe is jouw kerstniveau?</h1>
+    <p>Tien vragen over kerst: de betekenis, de geschiedenis, tradities in de wereld, taal en een paar sommen. De vragen passen zich aan jou aan. Daarna weet je je kerstniveau, van 1 tot 12. En dat kun je omhoog trainen.</p></section>
+    <div class="k-kaart"><h2>Wie speelt er?</h2><p class="zacht">Dan beginnen we op een passend niveau.</p>
+    <div class="k-start">${KERST_START.map((s, i) => `<button class="on-knop k-startknop" data-s="${i}">${esc(s.t)}</button>`).join('')}</div></div>${kerstVoet()}`);
+  $$('.k-startknop').forEach(b => b.onclick = () => { const s = KERST_START[+b.dataset.s]; K.start = s.n; kBewaar(); startQuiz(s.n) });
+}
+function startQuiz(L){
+  const cats = schud([1, 2, 3, 4, 5, 6]).concat(schud([1, 2, 3, 4, 5, 6]).slice(0, 4));
+  SES = { modus: 'quiz', cats, n: 10, i: 0, L, Ls: [], goed: 0, gebruikt: [], vormen: [], log: [] };
+  volgende();
+}
+function startTraining(cat){
+  SES = { modus: 'train', cat, n: 6, i: 0, L: K.niv || K.start || 5, Ls: [], goed: 0, gebruikt: [], vormen: [], log: [] };
+  volgende();
+}
+function volgende(){
+  if (SES.i >= SES.n) return SES.modus === 'quiz' ? klaarQuiz() : klaarTraining();
+  const cat = SES.modus === 'quiz' ? SES.cats[SES.i] : SES.cat;
+  const q = kiesVraag(SES.L, cat, SES.gebruikt, SES.vormen) || kiesVraag(SES.L, 0, SES.gebruikt, SES.vormen);
+  if (!q) return SES.modus === 'quiz' ? klaarQuiz() : klaarTraining();
+  SES.q = q; SES.poging = 0; SES.klaar = false; SES.gebruikt.push(q.id); SES.vormen.push(q.vorm);
+  toonVraag(q);
+}
+function toonVraag(q){
+  const c = KERST_CATS.find(x => x.id === q.cat);
+  const kop = SES.modus === 'quiz' ? `Vraag ${SES.i + 1} van ${SES.n}` : `Training ${esc(c.naam)} · ${SES.i + 1} van ${SES.n}`;
+  app(`<div class="k-vraagkop"><button class="k-stop" id="kStop">✕ Stoppen</button><span>${kop}</span></div>
+    <div class="k-balk" aria-hidden="true"><i data-css="width:${100 * SES.i / SES.n}%"></i></div>
+    <div class="k-kaart k-vraag" data-css="--ck:${c.k}"><span class="k-cat">${c.ic} ${esc(c.naam)}</span>
+    <h2 id="kVraag">${esc(q.vraag)}</h2><div id="kAntw">${antwoordVak(q)}</div><div id="kFb" aria-live="polite"></div>
+    <div class="k-knoppen" id="kKnoppen"><button class="on-knop on-knop-actie" id="kCheck">Controleer</button></div></div>${kerstVoet()}`);
+  $('#kStop').onclick = () => { SES = null; kerstIntro() };
+  $('#kCheck').onclick = controleer;
+  koppelInvoer(q);
+}
+function antwoordVak(q){
+  if (q.vorm === 'mc') { SES.volg = schud(q.opties.map((_, i) => i)); return `<div class="k-opties" role="radiogroup" aria-labelledby="kVraag">${SES.volg.map(i => `<button class="k-optie" role="radio" aria-checked="false" data-i="${i}">${esc(q.opties[i])}</button>`).join('')}</div>` }
+  if (q.vorm === 'wn') return `<div class="k-opties twee" role="radiogroup" aria-labelledby="kVraag"><button class="k-optie" role="radio" aria-checked="false" data-i="1">Waar</button><button class="k-optie" role="radio" aria-checked="false" data-i="0">Niet waar</button></div>`;
+  if (q.vorm === 'invul') return `<input class="k-invoer" id="kIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-labelledby="kVraag" placeholder="Typ je antwoord">`;
+  if (q.vorm === 'getal') return `<div class="k-getal"><input class="k-invoer" id="kIn" type="text" inputmode="decimal" autocomplete="off" aria-labelledby="kVraag" placeholder="Je antwoord">${q.eenheid ? `<span>${esc(q.eenheid)}</span>` : ''}</div>`;
+  if (q.vorm === 'volgorde') { SES.rij = []; SES.items = schud(q.items); return `<p class="zacht klein">Tik de onderdelen aan in de goede volgorde.</p><ol class="k-rij" id="kRij"></ol><div class="k-opties" id="kPool">${SES.items.map(t => `<button class="k-optie" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div><button class="k-opnieuw" id="kLeeg">Opnieuw beginnen</button>` }
+  if (q.vorm === 'koppel') { const rechts = schud([...new Set(q.paren.map(p => p[1]))]); return `<div class="k-koppel">${q.paren.map((p, i) => `<label class="k-paar"><span>${esc(p[0])}</span><select data-i="${i}"><option value="">Kies…</option>${rechts.map(r => `<option>${esc(r)}</option>`).join('')}</select></label>`).join('')}</div>` }
+  return '';
+}
+function koppelInvoer(q){
+  $$('.k-opties:not(#kPool) .k-optie').forEach(b => b.onclick = () => { if (SES.klaar) return; $$('.k-optie').forEach(x => { x.classList.remove('kies'); x.setAttribute('aria-checked', 'false') }); b.classList.add('kies'); b.setAttribute('aria-checked', 'true'); SES.keuze = +b.dataset.i });
+  SES.keuze = null;
+  const inv = $('#kIn'); if (inv) { inv.focus(); inv.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); SES.klaar ? $('#kVerder') && $('#kVerder').click() : controleer() } } }
+  if (q.vorm === 'volgorde') {
+    const teken = () => { $('#kRij').innerHTML = SES.rij.map(t => `<li>${esc(t)}</li>`).join(''); $$('#kPool .k-optie').forEach(b => b.disabled = SES.rij.includes(b.dataset.t)) };
+    $$('#kPool .k-optie').forEach(b => b.onclick = () => { if (SES.klaar) return; SES.rij.push(b.dataset.t); teken() });
+    $('#kLeeg').onclick = () => { if (SES.klaar) return; SES.rij = []; teken() };
+  }
+}
+const norm = s => String(s || '').toLowerCase().normalize('NFC').replace(/[.,!?;:'"()]/g, ' ').replace(/\s+/g, ' ').trim();
+function getalVan(s, q){
+  let t = String(s || '').trim().toLowerCase().replace(/€|%|km\/u|cm³|cm3|kwh|minuten|minuut|min|jaar|cm|gram|meter|uur|\s/g, '');
+  if (q.eenheid === 'uur') t = t.replace(/[:.]00$/, '');
+  const br = t.match(/^(-?\d+)\/(\d+)$/); if (br) return +br[1] / +br[2];
+  t = t.replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.');
+  return t === '' || isNaN(+t) ? null : +t;
+}
+// antwoord beoordelen: true, false of null (nog niets ingevuld)
+function beoordeel(q){
+  if (q.vorm === 'mc') return SES.keuze == null ? null : SES.keuze === q.antw;
+  if (q.vorm === 'wn') return SES.keuze == null ? null : (SES.keuze === 1) === q.antw;
+  if (q.vorm === 'invul') { const v = norm($('#kIn').value); return v ? q.antw.map(norm).includes(v) : null }
+  if (q.vorm === 'getal') { const v = getalVan($('#kIn').value, q); return v == null ? null : Math.abs(v - q.antw) <= (q.marge || 1e-9) }
+  if (q.vorm === 'volgorde') return SES.rij.length < q.items.length ? null : SES.rij.every((t, i) => t === q.items[i]);
+  if (q.vorm === 'koppel') { const s = $$('.k-koppel select'); if (s.some(x => !x.value)) return null; return s.every(x => x.value === q.paren[+x.dataset.i][1]) }
+  return false;
+}
+function goedAntwoord(q){
+  if (q.vorm === 'mc') return q.opties[q.antw];
+  if (q.vorm === 'wn') return q.antw ? 'Waar' : 'Niet waar';
+  if (q.vorm === 'invul') return q.antw[0];
+  if (q.vorm === 'getal') return String(q.antw).replace('.', ',') + (q.eenheid ? ' ' + q.eenheid : '');
+  if (q.vorm === 'volgorde') return q.items.join(' → ');
+  if (q.vorm === 'koppel') return q.paren.map(p => p[0] + ': ' + p[1]).join(' · ');
+  return '';
+}
+function bronTekst(q){ const b = BRON[q.bron]; if (!b) return ''; return `<p class="k-bron">Bron: ${b.u ? `<a href="${esc(b.u)}" target="_blank" rel="noopener">${esc(b.n)}</a>` : esc(b.n)}</p>` }
+function controleer(){
+  const q = SES.q; if (SES.klaar) return;
+  const r = beoordeel(q);
+  if (r === null) { $('#kFb').innerHTML = `<div class="k-fb">Kies of vul eerst een antwoord in.</div>`; return }
+  SES.poging++;
+  // training: bij de eerste fout eerst een hint en nog een kans
+  if (!r && SES.modus === 'train' && SES.poging === 1) { $('#kFb').innerHTML = `<div class="k-fb fout"><b>Nog niet goed.</b> Tip: ${esc(q.hint)}</div>`; return }
+  SES.klaar = true;
+  const telt = SES.poging === 1 && r;
+  const x = K.cats[q.cat] || { g: 0, t: 0 }; x.t++; if (telt) x.g++; K.cats[q.cat] = x;
+  if (!K.gezien.includes(q.id)) K.gezien.push(q.id);
+  SES.log.push({ id: q.id, niv: q.niv, goed: telt });
+  if (telt) SES.goed++;
+  SES.L = Math.max(1, Math.min(12, SES.L + (telt ? 1 : -1))); SES.Ls.push(SES.L);
+  kBewaar();
+  $$('#kAntw button, #kAntw input, #kAntw select').forEach(e => e.disabled = true);
+  if (q.vorm === 'mc' || q.vorm === 'wn') $$('.k-opties .k-optie').forEach(b => { const i = +b.dataset.i; const juist = q.vorm === 'mc' ? i === q.antw : (i === 1) === q.antw; if (juist) b.classList.add('goed'); else if (b.classList.contains('kies')) b.classList.add('fout') });
+  $('#kFb').innerHTML = `<div class="k-fb ${r ? 'goed' : 'fout'}"><b>${r ? (telt ? 'Goed zo!' : 'Nu goed!') : 'Helaas, dit is het goede antwoord: ' + esc(goedAntwoord(q))}</b><p>${esc(q.uitleg)}</p>${bronTekst(q)}</div>`;
+  $('#kKnoppen').innerHTML = `<button class="on-knop on-knop-actie" id="kVerder">${SES.i + 1 >= SES.n ? 'Bekijk je uitslag' : 'Volgende vraag →'}</button>`;
+  $('#kVerder').onclick = () => { SES.i++; volgende() }; $('#kVerder').focus();
+}
+function klaarQuiz(){
+  const laatste = SES.Ls.slice(-5); let n = laatste.length ? Math.round(laatste.reduce((a, b) => a + b, 0) / laatste.length) : 1;
+  if (!SES.goed) n = 1; n = Math.max(1, Math.min(12, n));
+  const oud = K.niv; K.niv = n; K.best = Math.max(K.best || 0, n); K.quizzen++; K.klaarRonde = K.rondes; kBewaar();
+  SES = null; kerstUitslag(oud);
+}
+function klaarTraining(){
+  const goed = SES.goed, n = SES.log.length, cat = SES.cat; K.rondes++; kBewaar(); SES = null;
+  const c = KERST_CATS.find(x => x.id === cat);
+  app(`<div class="k-kaart k-midden"><span class="k-groot" aria-hidden="true">${c.ic}</span><h1>Training klaar</h1>
+    <p>Je had er ${goed} van de ${n} in één keer goed bij ${esc(c.naam)}.</p>
+    <p>Klaar voor een nieuwe quiz? Daarmee kan je kerstniveau omhoog.</p>
+    <div class="k-knoppen midden"><button class="on-knop on-knop-actie" id="kNieuw">Doe een nieuwe quiz</button><button class="on-knop on-knop-rand donker" id="kMeer">Nog een onderdeel trainen</button></div></div>${kerstVoet()}`);
+  $('#kNieuw').onclick = () => startQuiz(K.niv || K.start || 5);
+  $('#kMeer').onclick = () => kerstUitslag();
+}
+function deelTekst(){ return `Mijn kerstniveau is ${K.niv} (${KERST_NIVNAAM(K.niv)})! 🎄 Hoe is jouw kerstniveau? Doe gratis de kerstquiz van Op Niveau:` }
+const DEEL_URL = 'https://op-niveau.nl/kerst/';
+function kerstUitslag(oud){
+  const n = K.niv, omhoog = oud && n > oud, mag = K.rondes > (K.klaarRonde || 0);
+  app(`<section class="k-uitslag"><span class="on-label geel">${omhoog ? 'Je bent gestegen!' : 'Jouw uitslag'}</span>
+    <div class="k-niveau" aria-label="Kerstniveau ${n} van 12"><b>${n}</b><small>van 12</small></div>
+    <h1>${esc(KERST_NIVNAAM(n))}</h1>
+    <p>${omhoog ? `Van niveau ${oud} naar ${n}. Goed getraind!` : 'Dit is je kerstniveau. Train een onderdeel en doe daarna een nieuwe quiz om hoger te komen.'}</p>
+    <div class="k-delen"><button class="on-knop on-knop-actie" id="kDeel">Deel je kerstniveau</button><a class="on-knop on-knop-rand" id="kWa" href="https://wa.me/?text=${encodeURIComponent(deelTekst() + ' ' + DEEL_URL)}" target="_blank" rel="noopener">Via WhatsApp</a></div></section>
+    <div class="k-kaart"><h2>Train een onderdeel</h2><p class="zacht">De cirkel laat zien hoeveel je goed had. Kies een onderdeel om te oefenen.</p>
+    <div class="k-cats">${KERST_CATS.map(c => `<button class="k-catknop" data-c="${c.id}" data-css="--ck:${c.k}">${cirkel(catPct(c.id), c.k)}<span><b>${c.ic} ${esc(c.naam)}</b><small>${catPct(c.id)}% goed</small></span></button>`).join('')}</div>
+    <div class="k-knoppen"><button class="on-knop ${mag ? 'on-knop-actie' : 'on-knop-rand donker'}" id="kNieuw" ${mag ? '' : 'disabled'}>Doe een nieuwe quiz</button>${mag ? '' : '<span class="zacht klein">Train eerst één onderdeel, daarna kun je een nieuwe quiz doen.</span>'}</div></div>
+    <div class="k-kaart k-tip"><b>📱 Tip: zet de kerstquiz op je beginscherm.</b> Dan blijft je voortgang langer bewaard. Op een iPhone: tik op het deelknopje en kies "Zet op beginscherm". Op Android: tik op de drie puntjes en kies "Toevoegen aan startscherm".</div>
+    <div class="k-kaart k-brug"><b>Vond je het leuk om op je eigen niveau te oefenen?</b> Zo werkt Op Niveau ook voor rekenen, taal, topo en typen: bij een fout krijg je uitleg en de app onthoudt wat je nog moet herhalen. <a href="../#apps">Bekijk hoe het werkt</a></div>
+    ${kerstVoet()}<p class="k-wis"><button class="k-opnieuw" id="kWis">Alles wissen en opnieuw beginnen</button></p>`);
+  $$('.k-catknop').forEach(b => b.onclick = () => startTraining(+b.dataset.c));
+  const nw = $('#kNieuw'); if (nw && mag) nw.onclick = () => startQuiz(K.niv);
+  $('#kDeel').onclick = async () => {
+    const t = deelTekst();
+    if (navigator.share) { try { await navigator.share({ title: 'Kerst op Niveau', text: t, url: DEEL_URL }); return } catch (e) { if (e && e.name === 'AbortError') return } }
+    try { await navigator.clipboard.writeText(t + ' ' + DEEL_URL); melding('Gekopieerd! Plak het in een bericht.') } catch (e) { melding(t + ' ' + DEEL_URL) }
+  };
+  $('#kWis').onclick = () => { if (!$('#kWis').dataset.zeker) { $('#kWis').dataset.zeker = '1'; $('#kWis').textContent = 'Weet je het zeker? Tik nog een keer om alles te wissen'; return } K = { v: 1, niv: 0, best: 0, start: 0, cats: {}, gezien: [], quizzen: 0, rondes: 0 }; kBewaar(); kerstIntro() };
+}
+function melding(t){ const m = document.createElement('div'); m.className = 'k-melding'; m.setAttribute('role', 'status'); m.textContent = t; document.body.appendChild(m); setTimeout(() => m.remove(), 3500) }
+function boomSvg(){
+  return `<svg viewBox="0 0 120 140" width="120" height="140"><polygon points="60,10 66,24 81,24 69,33 73,47 60,38 47,47 51,33 39,24 54,24" fill="#F7C948"/>
+    <polygon points="60,30 95,80 25,80" fill="#2E7D4F"/><polygon points="60,55 105,115 15,115" fill="#2E7D4F"/>
+    <rect x="52" y="115" width="16" height="18" rx="2" fill="#8A4B2A"/>
+    <circle cx="48" cy="70" r="5" fill="#C2453D"/><circle cx="72" cy="66" r="4" fill="#F28C28"/><circle cx="40" cy="100" r="5" fill="#F7C948"/><circle cx="66" cy="95" r="5" fill="#22B8A7"/><circle cx="84" cy="106" r="4" fill="#C2453D"/><circle cx="58" cy="108" r="4" fill="#7B55D6"/></svg>`;
+}
