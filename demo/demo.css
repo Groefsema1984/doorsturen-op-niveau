@@ -94,3 +94,31 @@
 .d-woord mark{background:#FDE2B8;color:inherit;border-radius:3px;padding:0 .08em}
 .d-fb s{color:var(--on-fout)}
 @media (max-width:420px){.d-koppel{gap:.45rem}.d-kop-knop{font-size:.92rem;padding:.55rem .6rem}}
+/* demo-label */
+.d-teller{display:inline-flex;align-items:center;gap:.6rem}
+.d-demo{font-family:var(--on-kop);font-weight:700;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;background:var(--on-navy);color:#fff;border-radius:999px;padding:.2rem .6rem}
+/* uitslag: niveau */
+.d-uitslag h3{font-size:1.05rem;margin:1.3rem 0 .6rem}
+.d-niv{border:1px solid var(--on-lijn);border-left:4px solid var(--on-vak);border-radius:var(--on-radius-klein);padding:.75rem .9rem;margin-bottom:.6rem}
+.d-niv-kop{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:.45rem}
+.d-niv-kop span{font-family:var(--on-kop);font-weight:700;color:var(--on-vak)}
+.d-niv-balk{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-bottom:.5rem}
+.d-niv-balk i{height:12px;border-radius:3px;background:var(--on-ring)}
+.d-niv-balk i.vol{background:var(--on-vak)}
+.d-niv-balk i.erbij{transition:background .8s ease,box-shadow .8s ease}
+.d-niv-balk i.erbij.aan{background:var(--on-geel);box-shadow:0 0 0 2px var(--on-vak) inset}
+.d-niv p{margin:0;font-size:.95rem;line-height:1.55}
+/* uitslag: herhalen */
+.d-herhaal{border-radius:var(--on-radius-klein);padding:.75rem .9rem;margin-bottom:.6rem}
+.d-herhaal h4{margin:0 0 .35rem;font-size:.98rem}
+.d-herhaal p{margin:.3rem 0;font-size:.95rem;line-height:1.55}
+.d-herhaal.fout{background:#FEF8E6;color:#2B2410}
+.d-herhaal.goed{background:var(--on-goed-bg)}
+.d-herhaal ul{margin:.2rem 0 .4rem;padding-left:1.1rem;font-size:.92rem}
+.d-tijdlijn{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);padding:0;margin:.7rem 0 .2rem;position:relative}
+.d-tijdlijn::before{content:"";position:absolute;left:10%;right:10%;top:7px;height:2px;background:var(--on-goed)}
+.d-tijdlijn li{display:flex;flex-direction:column;align-items:center;gap:.3rem;font-size:.74rem;text-align:center;position:relative;white-space:nowrap}
+.d-tijdlijn i{width:16px;height:16px;border-radius:50%;background:var(--on-kaart);border:3px solid var(--on-goed)}
+.d-slot{margin-top:1rem}
+@media (prefers-color-scheme:dark){.d-herhaal.fout{background:#3A3218;color:#F5ECD0}}
+@media (prefers-reduced-motion:reduce){.d-niv-balk i.erbij{transition:none}}

@@ -38,7 +38,7 @@
   function begin(groep) {
     const lijst = [];
     for (const vak of VAKKEN) DEMO_VRAGEN[vak][groep].slice(0, PER_VAK).forEach(q => lijst.push({ vak, q }));
-    S = { groep, lijst, i: 0, goed: 0, perVak: {} };
+    S = { groep, lijst, i: 0, goed: 0, perVak: {}, uit: [] };
     toon();
     doos.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -53,7 +53,7 @@
     S.poging = 0; S.klaar = false; S.fase = null; S.kaartKeus = null; S.svg = null;
     zetVak(vak);
     doos.innerHTML = `<div class="d-kaart d-vraag${q.vorm === 'kaart' ? ' d-kaartvraag' : ''}">
-      <div class="d-kop"><img class="d-wm" src="../huisstijl/logo/${DEMO_VAKKEN[vak].wm}" alt="${esc(DEMO_VAKKEN[vak].naam)} op Niveau" width="150" height="36"><span class="zacht">Vraag ${S.i + 1} van ${S.lijst.length}</span></div>
+      <div class="d-kop"><img class="d-wm" src="../huisstijl/logo/${DEMO_VAKKEN[vak].wm}" alt="${esc(DEMO_VAKKEN[vak].naam)} op Niveau" width="150" height="36"><span class="d-teller"><span class="d-demo">Demo</span><span class="zacht">Vraag ${S.i + 1} van ${S.lijst.length}</span></span></div>
       <div class="on-voortgang" aria-hidden="true"><i></i></div>
       <h2 id="dVraag" tabindex="-1">${esc(q.vraag)}</h2>
       ${TIP[q.vorm] ? `<p class="zacht d-tip">${TIP[q.vorm]}</p>` : ''}
@@ -227,6 +227,7 @@
     S.poging++;
     if (r.goed) {
       S.goed++; S.perVak[vak] = (S.perVak[vak] || 0) + 1;
+      S.uit[S.i] = S.poging === 1 ? 'goed' : 'hint';
       if (r.knop) r.knop.classList.add('goed');
       if (q.vorm === 'kaart') kaartMarkeer(q.doel, 'goedplek');
       allesVast(q);
@@ -255,6 +256,7 @@
       return;
     }
     // tweede fout: goede antwoord + uitleg
+    S.uit[S.i] = 'fout';
     let goedTekst = '';
     if (q.vorm === 'mc') { if (r.knop) r.knop.classList.add('fout'); const g = $(`.on-optie[data-i="${q.goed}"]`); if (g) g.classList.add('goed'); goedTekst = q.opties[q.goed]; }
     else if (q.vorm === 'getal') goedTekst = String(q.goed).replace('.', ',') + (q.eenheid ? ' ' + q.eenheid : '');
@@ -294,23 +296,64 @@
   function verder() { S.i++; if (S.i < S.lijst.length) toon(); else uitslag(); }
 
   // ---------- uitslag ----------
+  // Zo gaat de app verder. Volgt de echte motor (RekenenopNiveau src/adaptief.js en herhalen.js):
+  // fout of met hint -> foutenbank: nog in dezelfde oefenronde, dan na 1 en 3 dagen; opgelost na 2 keer achter elkaar goed.
+  // beheerst -> slim herhalen na 2 dagen, 1 week, 2 weken, 1 maand en 2 maanden.
+  const START_NIV = { 1: 2, 2: 4, 3: 6, 4: 8 };
+  const HERHAAL = ['2 dagen', '1 week', '2 weken', '1 maand', '2 maanden'];
+  const kort = t => { t = String(t).replace(/^Lees: /, ''); return t.length > 60 ? t.slice(0, 57).replace(/\s+\S*$/, '') + '…' : t; };
+  function niveauBlok(vak) {
+    const idx = S.lijst.map((x, i) => i).filter(i => S.lijst[i].vak === vak);
+    const alles = idx.every(i => S.uit[i] === 'goed');
+    const naam = esc(DEMO_VAKKEN[vak].naam);
+    if (vak === 'topo') {
+      // Topo werkt met kaarten van grof naar fijn, niet met 12 niveaus
+      const tekst = alles
+        ? 'Alles in één keer goed. Uw kind gaat door naar fijnere topografie: meer en kleinere plekken op de kaart.'
+        : 'Nog niet alles in één keer goed. Uw kind oefent deze plekken eerst verder, met de lastige vaker.';
+      return `<div class="d-niv" data-vak="${vak}"><div class="d-niv-kop"><b>${naam}</b><span>${alles ? 'verder <span class="d-pijl">→</span> fijner' : 'eerst oefenen'}</span></div><p>${tekst}</p></div>`;
+    }
+    const n = START_NIV[S.groep];
+    const blokjes = Array.from({ length: 12 }, (_, k) => `<i class="${k < n ? 'vol' : ''}${alles && k === n ? ' erbij' : ''}"></i>`).join('');
+    const tekst = alles
+      ? `Alles in één keer goed. De vragen worden moeilijker. Beheerst uw kind dit niveau, dan volgt de niveautoets. Gehaald? Dan gaat het naar niveau ${n + 1}.`
+      : `Nog niet alles in één keer goed. Uw kind oefent eerst verder op niveau ${n}, met de lastige vragen vaker.`;
+    return `<div class="d-niv" data-vak="${vak}"><div class="d-niv-kop"><b>${naam}</b><span>${alles ? `niveau ${n} <span class="d-pijl">→</span> ${n + 1}` : `niveau ${n} van 12`}</span></div>
+      <div class="d-niv-balk" aria-hidden="true">${blokjes}</div><p>${tekst}</p></div>`;
+  }
+  function herhaalBlok() {
+    const fout = S.lijst.map((x, i) => i).filter(i => S.uit[i] !== 'goed');
+    const goed = S.lijst.map((x, i) => i).filter(i => S.uit[i] === 'goed');
+    const tijdlijn = `<ol class="d-tijdlijn">${HERHAAL.map(h => `<li><i></i><span>${h}</span></li>`).join('')}</ol>`;
+    const foutDeel = fout.length ? `<div class="d-herhaal fout"><h4>Naar de foutenbank (${fout.length})</h4>
+        <ul>${fout.slice(0, 4).map(i => `<li>${esc(kort(S.lijst[i].q.vraag))}</li>`).join('')}${fout.length > 4 ? `<li class="zacht">en nog ${fout.length - 4}</li>` : ''}</ul>
+        <p>Komt nog in dezelfde oefenronde terug, daarna na 1 dag en na 3 dagen. Twee keer achter elkaar goed? Dan is de fout opgelost.</p></div>` : '';
+    const goedDeel = goed.length ? `<div class="d-herhaal goed"><h4>Slim herhalen (${goed.length} in één keer goed)</h4>
+        <p>Wat uw kind beheerst, komt op deze momenten nog eens terug. Gaat het weer goed, dan schuift de volgende herhaling op. Zo onthoudt uw kind het blijvend.</p>${tijdlijn}</div>`
+      : `<div class="d-herhaal goed"><h4>Slim herhalen</h4><p>Zodra uw kind iets beheerst, komt het terug na:</p>${tijdlijn}</div>`;
+    return foutDeel + goedDeel;
+  }
   function uitslag() {
     zetVak(EEN);
     const n = S.lijst.length;
-    const perVak = EEN ? '' : `<ul class="d-pervak">${VAKKEN.map(v => `<li data-vak="${v}"><b>${esc(DEMO_VAKKEN[v].naam)}</b> ${S.perVak[v] || 0} van ${PER_VAK} goed</li>`).join('')}</ul>`;
     const anderen = EEN ? `<p class="d-ook">Probeer ook: ${Object.keys(DEMO_VAKKEN).filter(v => v !== EEN).map(v => `<a href="?vak=${v}">${esc(DEMO_VAKKEN[v].naam)}</a>`).join(' · ')} · <a href="./">alle drie</a></p>` : '';
     const knop = WINKEL ? '' : `<a class="on-knop on-knop-actie" href="../account.html?aanmelden=1">Start 7 dagen gratis</a>`;
     doos.innerHTML = `<div class="d-kaart d-uitslag">
-      <div class="on-label">Klaar!</div>
+      <div class="d-teller"><span class="d-demo">Demo</span><span class="on-label">Klaar!</span></div>
       <h2>Je had ${S.goed} van de ${n} vragen goed</h2>
-      ${perVak}
-      <p>Dit was een proefje. In de echte app begint uw kind met een korte instaptoets. Daarna oefent het altijd op het eigen niveau: gaat het goed, dan worden de vragen moeilijker. Bij een fout komt er eerst een hint en dan uitleg, net als hier. En door slim herhalen onthoudt uw kind blijvend wat het leert.</p>
+      <p class="zacht">Dit was een demo. Zo zou de app nu verdergaan met deze antwoorden:</p>
+      <h3>Het niveau</h3>
+      ${VAKKEN.map(niveauBlok).join('')}
+      <h3>Herhalen</h3>
+      ${herhaalBlok()}
+      <p class="d-slot">In de echte app begint uw kind met een korte instaptoets en oefent het daarna altijd op het eigen niveau. U ziet in uw account wat goed gaat en wat nog lastig is.</p>
       <div class="d-knoppen">${knop}<button type="button" class="on-knop on-knop-rand" id="dOpnieuw">Nog een keer, andere groep</button></div>
       ${anderen}
     </div>`;
     $('#dOpnieuw').onclick = start;
     $('.d-uitslag h2').setAttribute('tabindex', '-1'); $('.d-uitslag h2').focus({ preventScroll: true });
     doos.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(() => $$('.d-niv-balk .erbij', doos).forEach(x => x.classList.add('aan')), 600);
   }
 
   // kop van de pagina per vak
