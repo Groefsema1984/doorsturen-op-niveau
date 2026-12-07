@@ -16,6 +16,9 @@ function winkelApp(){
   } catch (e) { return false }
 }
 
+// Links naar de site: in de browser relatief, in de winkel-app (lokale bestanden) naar https://op-niveau.nl.
+const SITE = /^https?:$/.test(location.protocol) && !winkelApp() ? '..' : 'https://op-niveau.nl';
+
 // Alles tekenen in <main>. Inline style-attributen mogen niet (CSP), dus kleuren gaan via data-css.
 function app(html){
   const m = document.getElementById('app');
@@ -55,8 +58,8 @@ function schilDicht(id){
   const d = document.createElement('div'); d.id = 'sDlg'; d.className = 's-dlg';
   d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'sDlgKop');
   const knoppen = winkel
-    ? `<a class="on-knop on-knop-actie" href="../koppel.html">Ik heb een koppellink of code</a>`
-    : `<a class="on-knop on-knop-actie" href="../#apps">Bekijk hoe ${esc(v.naam)} werkt</a><a class="on-knop on-knop-rand" href="../koppel.html">Ik heb al een account</a>`;
+    ? `<a class="on-knop on-knop-actie" href="${SITE}/koppel.html">Ik heb een koppellink of code</a>`
+    : `<a class="on-knop on-knop-actie" href="${SITE}/#apps">Bekijk hoe ${esc(v.naam)} werkt</a><a class="on-knop on-knop-rand" href="${SITE}/koppel.html">Ik heb al een account</a>`;
   d.innerHTML = `<div class="s-dlgin"><span class="s-ic groot" aria-hidden="true">${v.ic}</span>
     <h2 id="sDlgKop">${esc(v.naam)} open je met een account</h2>
     <p>Bij ${esc(v.naam)} oefen je op je eigen niveau, met uitleg bij elke fout.</p>
@@ -79,6 +82,8 @@ function schilOpening(){
   const weg = () => { o.classList.add('weg'); setTimeout(() => { if (o.parentNode) o.parentNode.removeChild(o) }, 500) };
   o.onclick = weg; document.body.appendChild(o); setTimeout(weg, 1700);
 }
+// In de winkel-app: geen link naar de site met prijzen (regels App Store en Google Play).
+if (winkelApp()) { const a = document.querySelector('.app-site'); if (a) a.hidden = true; document.documentElement.classList.add('winkel') }
 function route(){
   schilSluit();
   if (location.hash === '#kerst') { if (!SES) kerstIntro() } else { SES = null; schilScherm() }
