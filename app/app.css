@@ -21,7 +21,7 @@ button{font:inherit}
 .s-kerst{display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;color:#fff;border:0;border-radius:16px;padding:14px 16px;
   background:linear-gradient(125deg,#123B2A,#1E5A3E 55%,#0C1D48);box-shadow:var(--on-schaduw);transition:transform .15s}
 .s-kerst:hover{transform:translateY(-2px)}
-.s-kerst:focus-visible,.s-vak:focus-visible,.k-optie:focus-visible,.k-catknop:focus-visible,.k-startknop:focus-visible{outline:3px solid var(--on-geel);outline-offset:2px}
+.s-kerst:focus-visible,.s-vakknop:focus-visible,.s-slimgroot:focus-visible,.s-slimvak:focus-visible,.s-watis:focus-visible,.k-optie:focus-visible,.k-catknop:focus-visible,.k-startknop:focus-visible{outline:3px solid var(--on-geel);outline-offset:2px}
 .s-kerstboom svg{width:64px;height:75px;display:block}
 .s-kersttekst{display:flex;flex-direction:column;gap:4px;flex:1}
 .s-kersttekst b{font-family:var(--on-kop);font-size:1.25rem;line-height:1.2}
@@ -31,7 +31,8 @@ button{font:inherit}
 @keyframes s-pols{50%{transform:scale(1.03)}}
 .on-body .s-tussen{font-size:1.1rem;margin:22px 0 10px}
 .s-vakken{display:grid;gap:12px}
-.s-vak{display:block;width:100%;text-align:left;background:var(--on-kaart);border:1px solid var(--on-lijn);border-left:6px solid var(--vk,#999);border-radius:14px;padding:12px 14px;cursor:pointer;color:var(--on-ink)}
+.s-vak{display:flex;flex-direction:column;background:var(--on-kaart);border:1px solid var(--on-lijn);border-left:6px solid var(--vk,#999);border-radius:14px;padding:12px 14px;color:var(--on-ink)}
+.s-vakknop{display:block;width:100%;text-align:left;background:none;border:0;padding:0;cursor:pointer;color:inherit;border-radius:10px}
 .s-vakkop{display:flex;align-items:center;gap:10px}
 .s-vakkop b{display:block;font-family:var(--on-kop);font-size:1.1rem}
 .s-vakkop small{color:var(--on-zacht);font-size:.82rem}
@@ -130,6 +131,29 @@ button{font:inherit}
 .s-vak .s-pijl{margin-left:auto;color:var(--vk)}
 .s-slot{vertical-align:-1px;margin-right:2px}
 /* tablet en laptop: startscherm met de vakken in een ruit, alles wat groter */
+/* voortgang en Slimme Start */
+.s-ringpct{font:800 11px var(--on-kop);fill:var(--on-ink)}
+.s-balk{display:block;height:8px;border-radius:99px;background:var(--on-lijn);margin:10px 0 2px;overflow:hidden}
+.s-balk i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#F28C28,#22B8A7,#7B55D6)}
+.s-slimvak{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-top:10px;padding:.45rem .85rem;border-radius:999px;background:#FDEBD8;color:#7A3D00;font:700 .88rem var(--on-kop);text-decoration:none;min-height:40px}
+.s-slimvak svg{width:20px;height:20px}
+.s-slimvak:hover{background:#FBDDBD}
+.s-slimblok{margin:0 0 14px}
+.s-slimgroot{display:flex;align-items:center;gap:14px;border-radius:16px;padding:14px 16px;background:linear-gradient(125deg,#F28C28,#E0701A);color:#2B1400;text-decoration:none;box-shadow:var(--on-schaduw);transition:transform .15s}
+.s-slimgroot:hover{transform:translateY(-2px)}
+.s-slimic{display:grid;place-items:center;width:56px;height:56px;flex:none;border-radius:14px;background:rgba(255,255,255,.35)}
+.s-slimic.groot{margin:0 auto 10px;width:72px;height:72px;background:#FDEBD8;color:#C8651A}
+.s-slimic.groot svg{width:48px;height:48px}
+.s-slimtekst{display:flex;flex-direction:column;gap:4px;flex:1}
+.s-slimtekst b{font-family:var(--on-kop);font-size:1.25rem;line-height:1.2}
+.s-slimtekst small{font-size:.9rem;line-height:1.35}
+.s-watis{background:none;border:0;padding:.5rem .2rem;margin-top:4px;color:var(--on-navy-2);font-weight:700;text-decoration:underline;cursor:pointer;min-height:40px}
+.s-uitleg{text-align:left;max-width:520px;max-height:calc(100vh - 32px);overflow:auto}
+.s-uitleg h2{text-align:center}
+.s-uitleg h3{font-size:1.05rem;margin:14px 0 4px}
+.s-uitleg ul{padding-left:1.1rem;margin:.6rem 0}
+.s-uitleg li{margin:.45rem 0;line-height:1.45}
 @media (min-width:760px){#app.breed{max-width:980px}.s-vakken{grid-template-columns:1fr 1fr;gap:20px}
  .s-vak{padding:22px 22px 18px;border-radius:18px;border-left-width:8px}.s-vakkop{gap:16px}.s-vakkop b{font-size:1.5rem}.s-vakkop small{font-size:.95rem}
- .s-ic{width:76px;height:76px;border-radius:18px}.s-ringen{margin-top:18px;gap:8px 14px}.s-ring{width:84px}.s-ring svg{width:60px;height:60px}.s-ring figcaption{font-size:.82rem}}
+ .s-ic{width:76px;height:76px;border-radius:18px}.s-ringen{margin-top:18px;gap:8px 14px}.s-ring{width:84px}.s-ring svg{width:60px;height:60px}.s-ring figcaption{font-size:.82rem}
+ .s-slimgroot{padding:18px 22px}.s-slimtekst b{font-size:1.45rem}.s-slimvak{font-size:.95rem}}

@@ -30,11 +30,77 @@ function app(html){
   m.focus({ preventScroll: true });
 }
 // Cirkels per onderdeel in de vier Op Niveau-kleuren (oranje, turkoois, paars, geel), in elk vak dezelfde volgorde.
-// Bij een open vak staat de cirkel licht in zijn kleur klaar; de voortgang zelf staat in het vak.
+// Bij een open vak staat de cirkel licht in zijn kleur klaar en vult hij zich met wat je al kunt (pct, 0 t/m 100).
 const SCHIL_KLEUREN = ['#F28C28', '#22B8A7', '#7B55D6', '#F7C948'];
-function schilRing(naam, i, open){
-  const W = 52, c = W / 2, r = c - 6, k = SCHIL_KLEUREN[i % SCHIL_KLEUREN.length];
-  return `<figure class="s-ring"><svg viewBox="0 0 ${W} ${W}" width="${W}" height="${W}" role="img" aria-label="${esc(naam)}${open ? '' : ': nog niet open'}"><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${open ? k : 'var(--on-ring)'}" stroke-opacity="${open ? .35 : 1}" stroke-width="7"/></svg><figcaption>${esc(naam)}</figcaption></figure>`;
+function schilRing(naam, i, open, pct){
+  const W = 52, c = W / 2, r = c - 6, k = SCHIL_KLEUREN[i % SCHIL_KLEUREN.length], omtrek = 2 * Math.PI * r;
+  const heeft = open && typeof pct === 'number', p = heeft ? Math.max(0, Math.min(100, Math.round(pct))) : 0;
+  const boog = heeft && p > 0 ? `<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${k}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(omtrek * p / 100).toFixed(1)} ${omtrek.toFixed(1)}" transform="rotate(-90 ${c} ${c})"/>` : '';
+  const getal = heeft ? `<text x="${c}" y="${c}" text-anchor="middle" dominant-baseline="central" class="s-ringpct">${p}%</text>` : '';
+  const label = esc(naam) + (open ? (heeft ? `: ${p} procent` : '') : ': nog niet open');
+  return `<figure class="s-ring"><svg viewBox="0 0 ${W} ${W}" width="${W}" height="${W}" role="img" aria-label="${label}"><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${open ? k : 'var(--on-ring)'}" stroke-opacity="${open ? .3 : 1}" stroke-width="7"/>${boog}${getal}</svg><figcaption>${esc(naam)}</figcaption></figure>`;
+}
+// Voortgang die een vak meegeeft als je terugkomt: ?vg=rekenen~5~42~40.50.30.48 (vak, niveau 1-12, procent op weg, procent per onderdeel).
+// Alleen getallen, geen naam; bewaard op dit apparaat in localStorage 'opn-voortgang'.
+function schilVoortgang(){
+  let o = {};
+  try { o = JSON.parse(localStorage.getItem('opn-voortgang') || '{}') || {} } catch (e) {}
+  const m = /[?&]vg=([a-z]+)~(\d{1,2})~(\d{1,3})~([\d.]*)/.exec(location.search), v = m && SCHIL_VAKKEN.find(x => x.id === m[1]);
+  if (v) {
+    const n = +m[2], d = m[4] ? m[4].split('.').slice(0, v.delen.length).map(x => Math.min(100, +x || 0)) : [];
+    if (n >= 1 && n <= 12) { o[v.id] = { n, p: Math.min(100, +m[3]), d, t: Date.now() }; try { localStorage.setItem('opn-voortgang', JSON.stringify(o)) } catch (e) {} }
+    try { history.replaceState(null, '', location.pathname + location.search.replace(/[?&]vg=[^&]*/, '').replace(/^&/, '?') + location.hash) } catch (e) {}
+  }
+  return o;
+}
+function schilNiveau(g){
+  if (!g) return 'Tik om te oefenen';
+  const p = Math.round(g.p);
+  return g.n >= 12 ? `Niveau 12 · ${p}% klaar` : `Niveau ${g.n} · ${p}% op weg naar niveau ${g.n + 1}`;
+}
+// Adres van een vak, met Slimme Start (?slim=15) of gewoon. In de browser met ?schil=1, zodat het vak de weg terug kent.
+function schilVakUrl(u, slim){
+  const extra = [slim ? 'slim=15' : '', winkelApp() ? '' : 'schil=1'].filter(Boolean).join('&');
+  return extra ? u + (u.indexOf('?') > -1 ? '&' : '?') + extra : u;
+}
+// Slimme Start bovenaan kiest het vak voor vandaag: het open vak waarin je het langst niet hebt geoefend.
+function schilVakVanDeDag(OPEN, VG){
+  const open = SCHIL_VAKKEN.filter(v => OPEN[v.id]);
+  if (!open.length) return null;
+  return open.slice().sort((a, b) => ((VG[a.id] && VG[a.id].t) || 0) - ((VG[b.id] && VG[b.id].t) || 0))[0];
+}
+function schilSlimBlok(OPEN, VG){
+  const v = schilVakVanDeDag(OPEN, VG);
+  if (!v) return '';
+  return `<div class="s-slimblok"><a class="s-slimgroot" id="sSlimGroot" href="${esc(schilVakUrl(OPEN[v.id], true))}">
+    <span class="s-slimic" aria-hidden="true">${schilKlokSvg()}</span>
+    <span class="s-slimtekst"><b>Slimme Start · 15 minuten</b><small>Vandaag: ${esc(v.naam)}. De app kiest wat jij nu het beste kunt oefenen.</small></span>
+    <span class="s-pijl" aria-hidden="true">→</span></a>
+    <button class="s-watis" id="sWatIs">Wat is Slimme Start?</button></div>`;
+}
+function schilKlokSvg(){
+  return '<svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="22" r="14" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M20 22V14M20 22l6 4" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M15 4h10" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M20 8 A14 14 0 0 1 34 22 L20 22 Z" fill="currentColor" opacity=".45"/></svg>';
+}
+function schilUitleg(){
+  schilSluit();
+  const d = document.createElement('div'); d.id = 'sDlg'; d.className = 's-dlg';
+  d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'sDlgKop');
+  d.innerHTML = `<div class="s-dlgin s-uitleg"><span class="s-slimic groot" aria-hidden="true">${schilKlokSvg()}</span>
+    <h2 id="sDlgKop">Wat is Slimme Start?</h2>
+    <p>Slimme Start is een kwartier oefenen waarbij de app voor jou kiest wat je het beste kunt doen. Je hoeft zelf niets te zoeken.</p>
+    <ul>
+      <li><b>Slimme Start bij een vak:</b> 15 minuten oefenen in dat vak. Je krijgt vragen die je bijna kunt, en vragen die je eerder fout had. Die komen terug op het goede moment, zodat je ze echt onthoudt.</li>
+      <li><b>De grote knop bovenaan:</b> de app kiest ook het vak. Elke keer het vak waarin je het langst niet hebt geoefend, zodat alles bijblijft.</li>
+      <li><b>Rechtsboven</b> zie je hoeveel minuten je nog hebt. Na een kwartier ben je klaar voor vandaag. Doorgaan mag ook.</li>
+    </ul>
+    <h3>Niveau en cirkels</h3>
+    <p>Elk vak heeft 12 niveaus, van groep 3 tot de middelbare school. Bij elk vak zie je op welk niveau je zit en hoe ver je op weg bent naar het volgende niveau. De cirkels laten per onderdeel zien hoeveel je al kunt.</p>
+    <p class="zacht klein">Voor ouders: de voortgang staat alleen op dit apparaat. Er gaat geen naam of ander persoonsgegeven mee.</p>
+    <div class="s-dlgknoppen"><button class="on-knop on-knop-actie" id="sDlgDicht">Begrepen</button></div></div>`;
+  d.addEventListener('click', e => { if (e.target === d) schilSluit() });
+  document.body.appendChild(d);
+  $('#sDlgDicht').onclick = schilSluit;
+  $('#sDlgDicht').focus();
 }
 function schilKerst(){
   const n = K && K.niv;
@@ -60,16 +126,20 @@ function schilGekoppeld(){
 }
 function schilScherm(){
   schilGekoppeld();
-  const van = /[?&]van=kerst/.test(location.search), OPEN = schilOpen();
+  const van = /[?&]van=kerst/.test(location.search), OPEN = schilOpen(), VG = schilVoortgang();
   app(`<section class="s-welkom"><h1>Alle vakken</h1><p class="zacht">Kies wat je wilt doen.</p></section>
+    ${schilSlimBlok(OPEN, VG)}
     <div class="${van ? 's-uitgelicht' : ''}">${schilKerst()}</div>
     <h2 class="s-tussen">Vakken</h2>
-    <div class="s-vakken">${SCHIL_VAKKEN.map(v => { const open = !!OPEN[v.id]; return `<button class="s-vak${open ? ' open' : ''}" data-v="${v.id}" data-css="--vk:${v.k}">
-      <span class="s-vakkop"><img class="s-ic" src="../huisstijl/logo/vak/${v.id}.svg?v=3" alt="" width="48" height="48"><span><b>${esc(v.naam)}</b><small>${open ? 'Tik om te oefenen' : '<svg class="s-slot" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="2.5" y="7" width="11" height="8" rx="2" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg> Open met een account'}</small></span>${open ? '<span class="s-pijl" aria-hidden="true">→</span>' : ''}</span>
-      <span class="s-ringen">${v.delen.map((d, i) => schilRing(d, i, open)).join('')}</span></button>` }).join('')}</div>
+    <div class="s-vakken">${SCHIL_VAKKEN.map(v => { const open = !!OPEN[v.id], g = open ? VG[v.id] : null; return `<div class="s-vak${open ? ' open' : ''}" data-css="--vk:${v.k}">
+      <button class="s-vakknop" data-v="${v.id}"><span class="s-vakkop"><img class="s-ic" src="../huisstijl/logo/vak/${v.id}.svg?v=3" alt="" width="48" height="48"><span><b>${esc(v.naam)}</b><small>${open ? schilNiveau(g) : '<svg class="s-slot" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="2.5" y="7" width="11" height="8" rx="2" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg> Open met een account'}</small></span>${open ? '<span class="s-pijl" aria-hidden="true">→</span>' : ''}</span>
+      ${g && g.n < 12 ? `<span class="s-balk" aria-hidden="true"><i data-css="width:${Math.round(g.p)}%"></i></span>` : ''}
+      <span class="s-ringen">${v.delen.map((d, i) => schilRing(d, i, open, g ? g.d[i] : undefined)).join('')}</span></button>
+      ${open ? `<a class="s-slimvak" href="${esc(schilVakUrl(OPEN[v.id], true))}">${schilKlokSvg()}Slimme Start · 15 min</a>` : ''}</div>` }).join('')}</div>
     ${kerstVoet()}`);
   $('#sKerst').onclick = () => { location.hash = 'kerst' };
-  $$('.s-vak').forEach(b => b.onclick = () => { const u = OPEN[b.dataset.v]; if (u) location.href = u; else schilDicht(b.dataset.v) });
+  const w = $('#sWatIs'); if (w) w.onclick = schilUitleg;
+  $$('.s-vakknop').forEach(b => b.onclick = () => { const u = OPEN[b.dataset.v]; if (u) location.href = schilVakUrl(u, false); else schilDicht(b.dataset.v) });
   if (/[?&]gekoppeld=/.test(location.search)) { melding('Je vakken staan klaar!'); try { history.replaceState(null, '', location.pathname + '?winkel=1') } catch (e) {} }
 }
 function schilDicht(id){
