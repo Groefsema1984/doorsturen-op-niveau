@@ -28,9 +28,12 @@ function app(html){
   window.scrollTo(0, 0);
   m.focus({ preventScroll: true });
 }
-function schilRing(naam){
-  const W = 52, c = W / 2, r = c - 6;
-  return `<figure class="s-ring"><svg viewBox="0 0 ${W} ${W}" width="${W}" height="${W}" role="img" aria-label="${esc(naam)}: nog niet open"><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="var(--on-ring)" stroke-width="7"/></svg><figcaption>${esc(naam)}</figcaption></figure>`;
+// Cirkels per onderdeel in de vier Op Niveau-kleuren (oranje, turkoois, paars, geel), in elk vak dezelfde volgorde.
+// Bij een open vak staat de cirkel licht in zijn kleur klaar; de voortgang zelf staat in het vak.
+const SCHIL_KLEUREN = ['#F28C28', '#22B8A7', '#7B55D6', '#F7C948'];
+function schilRing(naam, i, open){
+  const W = 52, c = W / 2, r = c - 6, k = SCHIL_KLEUREN[i % SCHIL_KLEUREN.length];
+  return `<figure class="s-ring"><svg viewBox="0 0 ${W} ${W}" width="${W}" height="${W}" role="img" aria-label="${esc(naam)}${open ? '' : ': nog niet open'}"><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${open ? k : 'var(--on-ring)'}" stroke-opacity="${open ? .35 : 1}" stroke-width="7"/></svg><figcaption>${esc(naam)}</figcaption></figure>`;
 }
 function schilKerst(){
   const n = K && K.niv;
@@ -61,8 +64,8 @@ function schilScherm(){
     <div class="${van ? 's-uitgelicht' : ''}">${schilKerst()}</div>
     <h2 class="s-tussen">Vakken</h2>
     <div class="s-vakken">${SCHIL_VAKKEN.map(v => { const open = !!OPEN[v.id]; return `<button class="s-vak${open ? ' open' : ''}" data-v="${v.id}" data-css="--vk:${v.k}" aria-label="${esc(v.naam)}${open ? '' : ', open je met een account'}">
-      <span class="s-vakkop"><img class="s-ic" src="../huisstijl/logo/vak/${v.id}.svg" alt="" width="48" height="48"><span><b>${esc(v.naam)}</b><small>${open ? 'Tik om te oefenen' : '<svg class="s-slot" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="2.5" y="7" width="11" height="8" rx="2" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg> Open met een account'}</small></span>${open ? '<span class="s-pijl" aria-hidden="true">→</span>' : ''}</span>
-      <span class="s-ringen">${v.delen.map(schilRing).join('')}</span></button>` }).join('')}</div>
+      <span class="s-vakkop"><img class="s-ic" src="../huisstijl/logo/vak/${v.id}.svg?v=2" alt="" width="48" height="48"><span><b>${esc(v.naam)}</b><small>${open ? 'Tik om te oefenen' : '<svg class="s-slot" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="2.5" y="7" width="11" height="8" rx="2" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg> Open met een account'}</small></span>${open ? '<span class="s-pijl" aria-hidden="true">→</span>' : ''}</span>
+      <span class="s-ringen">${v.delen.map((d, i) => schilRing(d, i, open)).join('')}</span></button>` }).join('')}</div>
     ${kerstVoet()}`);
   $('#sKerst').onclick = () => { location.hash = 'kerst' };
   $$('.s-vak').forEach(b => b.onclick = () => { const u = OPEN[b.dataset.v]; if (u) location.href = u; else schilDicht(b.dataset.v) });
@@ -76,7 +79,7 @@ function schilDicht(id){
   const knoppen = winkel
     ? `<a class="on-knop on-knop-actie" href="${esc(v.url + '?koppelen=1&terug=' + encodeURIComponent('https://op-niveau.nl/app/?winkel=1&gekoppeld=' + v.id))}">Ik heb een koppelcode voor ${esc(v.naam)}</a>`
     : `<a class="on-knop on-knop-actie" href="${SITE}/#apps">Bekijk hoe ${esc(v.naam)} werkt</a><a class="on-knop on-knop-rand" href="${SITE}/account.html">Ik heb al een account</a>`;
-  d.innerHTML = `<div class="s-dlgin"><img class="s-ic groot" src="../huisstijl/logo/vak/${v.id}.svg" alt="" width="76" height="76">
+  d.innerHTML = `<div class="s-dlgin"><img class="s-ic groot" src="../huisstijl/logo/vak/${v.id}.svg?v=2" alt="" width="76" height="76">
     <h2 id="sDlgKop">${esc(v.naam)} open je met een account</h2>
     <p>Bij ${esc(v.naam)} oefen je op je eigen niveau, met uitleg bij elke fout.</p>
     <p class="zacht">${winkel ? 'Voor ouders: heeft u al een account? Koppel dan dit apparaat.' : 'Voor ouders: u kunt alle vakken 7 dagen gratis proberen.'}</p>
