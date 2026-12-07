@@ -54,6 +54,7 @@ function schilVoortgang(){
   }
   return o;
 }
+function schilVoortgangVan(id){ try { return (JSON.parse(localStorage.getItem('opn-voortgang') || '{}') || {})[id] || null } catch (e) { return null } }
 function schilNiveau(g){
   if (!g) return 'Tik om te oefenen';
   const p = Math.round(g.p);
@@ -152,7 +153,7 @@ function schilScherm(){
     <div class="${van ? 's-uitgelicht' : ''}">${schilKerst()}</div>
     <h2 class="s-tussen">Vakken</h2>
     <div class="s-vakken">${SCHIL_VAKKEN.map(v => { const open = !!OPEN[v.id], g = open ? VG[v.id] : null; return `<div class="s-vak${open ? ' open' : ''}" data-css="--vk:${v.k}">
-      <button class="s-vakknop" data-v="${v.id}"><span class="s-vakkop"><img class="s-ic" src="../huisstijl/logo/vak/${v.id}.svg?v=3" alt="" width="48" height="48"><span><b>${esc(v.naam)}</b><small>${open ? schilNiveau(g) : '<svg class="s-slot" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="2.5" y="7" width="11" height="8" rx="2" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg> Open met een account'}</small></span>${open ? '<span class="s-pijl" aria-hidden="true">→</span>' : ''}</span>
+      <button class="s-vakknop" data-v="${v.id}"><span class="s-vakkop"><img class="s-ic" src="../huisstijl/logo/vak/${v.id}.svg?v=3" alt="" width="48" height="48"><span><b>${esc(v.naam)}</b><small>${open ? schilNiveau(g) : '<svg class="s-slot" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="2.5" y="7" width="11" height="8" rx="2" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg> ' + (VG[v.id] && VG[v.id].n && v.id !== 'typen' ? `Niveautest: niveau ${VG[v.id].n}` : v.id === 'typen' ? 'Gratis proefles' : 'Gratis niveautest')}</small></span>${open ? '<span class="s-pijl" aria-hidden="true">→</span>' : ''}</span>
       ${g && g.n < 12 ? `<span class="s-balk" aria-hidden="true"><i data-css="width:${Math.round(g.p)}%"></i></span>` : ''}
       <span class="s-ringen">${v.delen.map((d, i) => schilRing(d, i, open, g ? g.d[i] : undefined)).join('')}</span></button>
       ${open ? `<a class="s-slimvak" href="${esc(schilVakUrl(OPEN[v.id], true))}">${schilKlokSvg()}Slimme Start · 15 min</a>` : ''}</div>` }).join('')}</div>
@@ -168,12 +169,16 @@ function schilDicht(id){
   schilSluit();
   const d = document.createElement('div'); d.id = 'sDlg'; d.className = 's-dlg';
   d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'sDlgKop');
+  // Gratis niveautest (Typen: proefles): één keer per vak, zonder account (zie opnapp.js in de vakken)
+  const wat = v.id === 'typen' ? 'proefles' : 'niveautest', gedaan = !!(schilVoortgangVan(v.id));
+  const test = `<a class="on-knop on-knop-actie" id="sTest" href="${esc(schilVakUrl(v.url, false) + (winkel ? '?' : '&') + 'test=1')}">${gedaan ? `Bekijk je ${wat}` : `Doe gratis de ${wat}`}</a>`;
   const knoppen = winkel
-    ? `<a class="on-knop on-knop-actie" href="${esc(v.url + '?koppelen=1&terug=' + encodeURIComponent('https://op-niveau.nl/app/?winkel=1&gekoppeld=' + v.id))}">Ik heb een koppelcode voor ${esc(v.naam)}</a>`
-    : `<a class="on-knop on-knop-actie" href="${SITE}/#apps">Bekijk hoe ${esc(v.naam)} werkt</a><a class="on-knop on-knop-rand" href="${SITE}/account.html">Ik heb al een account</a>`;
+    ? test + `<a class="on-knop on-knop-rand donker" href="${esc(v.url + '?koppelen=1&terug=' + encodeURIComponent('https://op-niveau.nl/app/?winkel=1&gekoppeld=' + v.id))}">Ik heb een koppelcode voor ${esc(v.naam)}</a>`
+    : test + `<a class="on-knop on-knop-rand donker" href="${SITE}/#apps">Bekijk hoe ${esc(v.naam)} werkt</a><a class="on-knop on-knop-rand donker" href="${SITE}/account.html">Ik heb al een account</a>`;
   d.innerHTML = `<div class="s-dlgin"><img class="s-ic groot" src="../huisstijl/logo/vak/${v.id}.svg?v=3" alt="" width="76" height="76">
     <h2 id="sDlgKop">${esc(v.naam)} open je met een account</h2>
     <p>Bij ${esc(v.naam)} oefen je op je eigen niveau, met uitleg bij elke fout.</p>
+    <p>${v.id === 'typen' ? 'Probeer eerst gratis les 1. Dat kan één keer.' : 'Wil je weten op welk niveau je zit? Doe gratis de niveautest. Dat kan één keer.'}</p>
     <p class="zacht">${winkel ? 'Voor ouders: heeft u al een account? Koppel dan dit apparaat.' : 'Voor ouders: u kunt alle vakken 7 dagen gratis proberen.'}</p>
     <div class="s-dlgknoppen">${knoppen}<button class="k-opnieuw" id="sDlgDicht">Terug naar alle vakken</button></div></div>`;
   d.addEventListener('click', e => { if (e.target === d) schilSluit() });
