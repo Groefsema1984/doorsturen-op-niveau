@@ -35,8 +35,8 @@ button{font:inherit}
 .s-vakkop{display:flex;align-items:center;gap:10px}
 .s-vakkop b{display:block;font-family:var(--on-kop);font-size:1.1rem}
 .s-vakkop small{color:var(--on-zacht);font-size:.82rem}
-.s-ic{font-size:1.6rem;line-height:1}
-.s-ic.groot{font-size:2.6rem;display:block;margin-bottom:6px}
+.s-ic{width:48px;height:48px;flex:none;display:block;border-radius:12px}
+.s-ic.groot{width:76px;height:76px;border-radius:18px;margin:0 auto 10px}
 .s-ringen{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:8px;opacity:.75}
 .s-ring{margin:0;display:flex;flex-direction:column;align-items:center;width:68px}
 .s-ring svg{width:44px;height:44px}
@@ -126,3 +126,4 @@ button{font:inherit}
 .s-vak.open .s-vakkop small{color:var(--on-goed);font-weight:600}
 .s-vak.open .s-ringen{opacity:1}
 .s-vak .s-pijl{margin-left:auto;color:var(--vk)}
+.s-slot{vertical-align:-1px;margin-right:2px}
