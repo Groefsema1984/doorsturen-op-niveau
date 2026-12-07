@@ -37,12 +37,12 @@ const catPct = id => { const x = K.cats[id]; return x && x.t ? Math.round(100 * 
 // ---------- schermen ----------
 function kerstVoet(){ return winkelApp()
   ? `<p class="sterretje">* Je voortgang van de specials staat alleen op dit apparaat, in deze app. Verwijder je de app, dan begin je opnieuw. Er gaat niets naar ons toe.</p>`
-  : `<p class="sterretje">* Je voortgang staat alleen op dit apparaat, in deze browser. Wis je je browsergegevens, dan begin je opnieuw. Er gaat niets naar ons toe.</p>` }
+  : `<p class="sterretje">* Je voortgang staat alleen op dit apparaat, in deze browser. Wis je de browsergegevens, dan begin je opnieuw. Er gaat niets naar ons toe.</p>` }
 function kerstIntro(){
   if (K.niv) return kerstUitslag();
   app(`<section class="k-held"><div class="k-boom" aria-hidden="true">${boomSvg()}</div>
     <span class="on-label geel">Gratis · zonder account</span><h1>Hoe is jouw kerstniveau?</h1>
-    <p>Tien vragen over kerst: de betekenis, de geschiedenis, tradities in de wereld, taal en een paar sommen. De vragen passen zich aan jou aan. Daarna weet je je kerstniveau, van 1 tot 12. En dat kun je omhoog trainen.</p></section>
+    <p>Tien vragen over kerst: de betekenis, de geschiedenis, tradities in de wereld, taal en een paar sommen. De vragen passen zich aan jou aan. Daarna weet je welk kerstniveau je hebt, van 1 tot 12. En dat kun je omhoog trainen.</p></section>
     <div class="k-kaart"><h2>Wie speelt er?</h2><p class="zacht">Dan beginnen we op een passend niveau.</p>
     <div class="k-start">${KERST_START.map((s, i) => `<button class="on-knop k-startknop" data-s="${i}">${esc(s.t)}</button>`).join('')}</div></div>${kerstVoet()}`);
   $$('.k-startknop').forEach(b => b.onclick = () => { const s = KERST_START[+b.dataset.s]; K.start = s.n; kBewaar(); startQuiz(s.n) });
