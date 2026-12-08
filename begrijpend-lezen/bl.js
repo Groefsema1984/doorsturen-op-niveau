@@ -108,16 +108,54 @@ let STEM = null;
 // Lukt dat niet (geen internet, oude browser), dan leest de Nederlandse stem van het apparaat die zin voor.
 function kiesStem(){ try { const s = speechSynthesis.getVoices().filter(v => /^nl(-|_|$)/i.test(v.lang) && !/belg|vlaams|flemish|ellen|arnaud|dena\b/i.test(v.name)); STEM = s.find(v => /nl-NL/i.test(v.lang)) || s[0] || null } catch (e) {} }
 if ('speechSynthesis' in window) { kiesStem(); speechSynthesis.onvoiceschanged = kiesStem }
+// Opnames vooraf (tools/bl-stem): elke zin staat als stem/nl/<sleutel>.mp3, al in het goede tempo voor het niveau.
+// Een zin zonder opname haalt de app bij de stemserver (aoede.js), en lukt dat ook niet, dan leest het apparaat hem voor.
 const leesTempo = () => B.niv <= 2 ? 0.8 : B.niv <= 4 ? 0.88 : 0.95;
-function leesVoor(tekst){
-  const t = leesTempo();
-  aoedeLees([{ taal: 'nl', t: tekst }], { tempo: t, aoedeTempo: Math.max(0.8, Math.min(1, t + 0.05)), stem: () => STEM });
+let BL_OPNAMES = null;
+function laadOpnames(){ if (BL_OPNAMES || typeof fetch !== 'function') return; BL_OPNAMES = new Set();
+  fetch('stem/nl/index.json').then(r => r.ok ? r.json() : null).then(j => { if (j && Array.isArray(j.k)) j.k.forEach(k => BL_OPNAMES.add(k)) }).catch(() => {}) }
+// Sleutel van een zin: cyrb53 (53 bits) over de zin met enkele spaties. Zelfde functie in tools/bl-stem.
+function zinSleutel(z){ z = String(z).replace(/\s+/g, ' ').trim(); let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (let i = 0; i < z.length; i++) { const c = z.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677) }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36) }
+const voorleesZinnen = stukken => stukken.flatMap(t => aoedeZinnen(t)).map(z => z.replace(/\s+/g, ' ').trim()).filter(z => /[A-Za-zÀ-ÿ0-9]/.test(z));
+// Wat de knop "Lees de tekst voor" voorleest: titel en alle zinnen; bij een gatentekst staat er "leeg vakje" op de plek van het woord.
+function voorleesTekst(tekst, q, orden){
+  if (q.vorm === 'orden') return ['De zinnen staan door elkaar.'].concat((orden || tekst.al[0].map((_, i) => i)).map(i => tekst.al[0][i]));
+  const kop = tekst.titel ? (/[.!?]$/.test(tekst.titel) ? tekst.titel : tekst.titel + '.') : '';
+  return [kop].concat(tekst.al.flatMap((al, a) => al.map((z, i) => q.vorm === 'gat' && q.plek[0] === a && q.plek[1] === i ? z.replace(q.woord, 'leeg vakje') : z))).filter(Boolean);
+}
+// Wat de knop "Lees de vraag voor" voorleest: de vraag en daarna elke keuze als eigen zin.
+function voorleesVraag(q, volg){
+  if (q.vorm === 'wn') return ['Klopt deze zin met de tekst?', q.v];
+  const punt = t => /[.!?]$/.test(t) ? t : t + '.';
+  return [q.v].concat(q.o ? (volg || q.o.map((_, i) => i)).map(i => punt(q.o[i].t)) : []);
+}
+async function leesVoor(stukken){
+  aoedeStop(); aoedeOntgrendel(); laadOpnames(); const beurt = AOEDE.beurt; AOEDE.bezig = true;
+  const t = leesTempo(), rij = voorleesZinnen(stukken), eigen = z => BL_OPNAMES && BL_OPNAMES.has(zinSleutel(z));
+  rij.slice(0, 3).forEach(z => { if (!eigen(z)) aoedeUrl(z, 'nl') });
+  for (let i = 0; i < rij.length; i++) {
+    if (beurt !== AOEDE.beurt) return;
+    if (rij[i + 3] && !eigen(rij[i + 3])) aoedeUrl(rij[i + 3], 'nl');
+    const z = rij[i];
+    if (eigen(z) && await aoedeSpeel('stem/nl/' + zinSleutel(z) + '.mp3', 1)) continue;
+    if (beurt !== AOEDE.beurt) return;
+    const url = await aoedeUrl(z, 'nl');
+    if (beurt !== AOEDE.beurt) return;
+    if (url && await aoedeSpeel(url, Math.max(0.8, Math.min(1, t + 0.05)))) continue;
+    if (beurt !== AOEDE.beurt) return;
+    await aoedeApparaat(z, 'nl', t, STEM);
+  }
+  if (beurt === AOEDE.beurt) AOEDE.bezig = false;
 }
 function stopVoorlezen(){ try { aoedeStop() } catch (e) {} }
 const kanVoorlezen = () => typeof Audio !== 'undefined' || 'speechSynthesis' in window;
 
 // ---------- schermen ----------
 function blStart(){
+  laadOpnames();
   if (!B.groep) return kiesGroep();
   thuis();
 }
@@ -240,12 +278,6 @@ function gatZin(z, woord){
 function ordenTekstHtml(tekst){
   return `${tekst.titel ? `<h2 class="bl-titel">${esc(tekst.titel)}</h2>` : ''}<p class="zacht klein">De zinnen van deze korte tekst staan door elkaar. Zet ze in de goede volgorde.</p><ol class="bl-rij" id="blRij"></ol>`;
 }
-// Platte tekst om voor te lezen (zonder het antwoord van een gatentekst).
-function tekstPlat(tekst, q){
-  if (q.vorm === 'orden') return 'De zinnen staan door elkaar. ' + SES.orden.map(i => tekst.al[0][i]).join(' ');
-  const kop = tekst.titel ? (/[.!?]$/.test(tekst.titel) ? tekst.titel : tekst.titel + '.') : '';
-  return [kop].concat(tekst.al.map((al, a) => al.map((z, i) => q.vorm === 'gat' && q.plek[0] === a && q.plek[1] === i ? z.replace(q.woord, '... leeg vakje ...') : z).join(' '))).filter(Boolean).join(' ');
-}
 function vraagHtml(q){
   if (q.vorm === 'mc') { SES.volg = schud(q.o.map((_, i) => i)); return `<div class="k-opties" role="group" aria-labelledby="blV">${SES.volg.map(i => `<button class="k-optie" data-i="${i}">${esc(q.o[i].t)}</button>`).join('')}</div>` }
   if (q.vorm === 'wn') return `<p class="zacht klein">Klopt deze zin met de tekst?</p><div class="k-opties ${B.niv <= 1 ? 'bl-twee' : 'bl-drie'}" role="group" aria-labelledby="blV"><button class="k-optie" data-k="waar">Waar</button><button class="k-optie" data-k="niet">Niet waar</button>${B.niv <= 1 ? '' : '<button class="k-optie" data-k="staat">Staat niet in de tekst</button>'}</div>`;   // groep 3: alleen waar of niet waar
@@ -277,8 +309,8 @@ function toonVraag(item, isExtra){
     </div>${voet()}`, true);
   $('#blStop').onclick = () => { stopVoorlezen(); SES = null; thuis() };
   $('#blInklap').onclick = () => { const t = $('#blTekst'), open = !t.hidden; t.hidden = open; $('#blInklap').textContent = open ? 'Tekst tonen' : 'Tekst verbergen'; $('#blInklap').setAttribute('aria-expanded', String(!open)) };
-  if ($('#blVoorTekst')) $('#blVoorTekst').onclick = () => leesVoor(tekstPlat(tekst, q));
-  if ($('#blVoorVraag')) $('#blVoorVraag').onclick = () => leesVoor(q.vorm === 'wn' ? 'Klopt deze zin met de tekst? ' + q.v : q.v + (q.o ? ' ' + SES.volg.map(i => q.o[i].t).join('. ') : ''));
+  if ($('#blVoorTekst')) $('#blVoorTekst').onclick = () => leesVoor(voorleesTekst(tekst, q, SES.orden));
+  if ($('#blVoorVraag')) $('#blVoorVraag').onclick = () => leesVoor(voorleesVraag(q, q.o ? SES.volg : null));
   if (q.vorm === 'mc' || q.vorm === 'gat') $$('#blAntw .k-optie').forEach(b => b.onclick = () => antwoord(b, +b.dataset.i));
   if (isRij(q)) koppelOrden(tekst);
   if (q.vorm === 'wn') $$('#blAntw .k-optie').forEach(b => b.onclick = () => antwoord(b, b.dataset.k));
