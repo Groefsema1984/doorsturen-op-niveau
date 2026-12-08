@@ -333,6 +333,11 @@
       : `<div class="d-herhaal goed"><h4>Slim herhalen</h4><p>Zodra uw kind iets beheerst, komt het terug na:</p>${tijdlijn}</div>`;
     return foutDeel + goedDeel;
   }
+  // de gratis app in de App Store en Google Play (alleen als js/sociaal.js er adressen voor heeft, en niet in de app zelf)
+  function winkelRij() {
+    const w = !WINKEL && typeof winkelKnoppen === 'function' ? winkelKnoppen() : '';
+    return w ? `<div class="winkelrij"><span>Of download de gratis app:</span>${w}</div>` : '';
+  }
   function uitslag() {
     zetVak(EEN);
     const n = S.lijst.length;
@@ -348,6 +353,7 @@
       ${herhaalBlok()}
       <p class="d-slot">In de echte app begint uw kind met een korte instaptoets en oefent het daarna altijd op het eigen niveau. U ziet in uw account wat goed gaat en wat nog lastig is.</p>
       <div class="d-knoppen">${knop}<button type="button" class="on-knop on-knop-rand" id="dOpnieuw">Nog een keer, andere groep</button></div>
+      ${winkelRij()}
       ${anderen}
     </div>`;
     $('#dOpnieuw').onclick = start;

@@ -3,7 +3,10 @@
 const GROEPEN = ['groep 3', 'groep 4', 'groep 5', 'groep 6', 'groep 7', 'groep 8',
   'klas 1 vmbo', 'klas 2 vmbo', 'klas 3 vmbo', 'klas 4 vmbo', 'klas 1 havo', 'klas 2 havo', 'klas 3 havo', 'klas 4 havo', 'klas 5 havo',
   'klas 1 vwo', 'klas 2 vwo', 'klas 3 vwo', 'klas 4 vwo', 'klas 5 vwo', 'klas 6 vwo'];
-const APPNAAM = { rekenen: 'Rekenen op Niveau', taal: 'Taal op Niveau', woordjes: 'Woordjes op Niveau', engels: 'Engels op Niveau', geschiedenis: 'Geschiedenis op Niveau', topo: 'Topo op Niveau', typen: 'Typen op Niveau', natuur: 'Natuur & Techniek op Niveau', burgerschap: 'Burgerschap op Niveau' };
+const APPNAAM_ALLE = { rekenen: 'Rekenen op Niveau', taal: 'Taal op Niveau', woordjes: 'Woordjes op Niveau', engels: 'Engels op Niveau', geschiedenis: 'Geschiedenis op Niveau', topo: 'Topo op Niveau', typen: 'Typen op Niveau', verkeer: 'Verkeer op Niveau', natuur: 'Natuur & Techniek op Niveau', burgerschap: 'Burgerschap op Niveau' };
+// Alleen gelanceerde vakken laten zien (ook bij een gratis account met alle apps). Erbij: OPNIVEAU.vakken in config.js.
+const VAK_LIVE = (window.OPNIVEAU || {}).vakken;   // zonder lijst: alle apps (zoals bij toon)
+const APPNAAM = Array.isArray(VAK_LIVE) ? Object.fromEntries(Object.entries(APPNAAM_ALLE).filter(([a]) => VAK_LIVE.includes(a))) : APPNAAM_ALLE;
 const PAKKET = { combi: { naam: 'Rekenen + Taal', apps: ['rekenen', 'taal'] }, rekenen: { naam: 'Alleen Rekenen', apps: ['rekenen'] }, taal: { naam: 'Alleen Taal', apps: ['taal'] }, woordjes: { naam: 'Alleen Woordjes', apps: ['woordjes'] }, engels: { naam: 'Alleen Engels', apps: ['engels'] }, geschiedenis: { naam: 'Alleen Geschiedenis', apps: ['geschiedenis'] }, topo: { naam: 'Alleen Topo', apps: ['topo'] }, typen: { naam: 'Alleen Typen', apps: ['typen'] }, natuur: { naam: 'Alleen Natuur & Techniek', apps: ['natuur'] }, burgerschap: { naam: 'Alleen Burgerschap', apps: ['burgerschap'] }, compleet: { naam: 'Compleet (Rekenen, Taal, Topo en Typen)', apps: ['rekenen', 'taal', 'topo', 'typen'], alleenJaar: true } };
 // extra modules bij een pakket (de prijs komt van de server)
 const EXTRA_NAAM = { woordjes: 'Woordjes op Niveau', engels: 'Engels op Niveau', geschiedenis: 'Geschiedenis op Niveau', topo: 'Topo op Niveau', typen: 'Typen op Niveau', natuur: 'Natuur & Techniek op Niveau', burgerschap: 'Burgerschap op Niveau' };
@@ -45,7 +48,7 @@ async function laad() {
   try {
     const [st, kin, vg, ap] = await Promise.all([
       functie('ouder', { actie: 'status' }),
-      sb.from('kinderen').select('id, bijnaam, groep, aangemaakt').order('aangemaakt'),
+      sb.from('kinderen').select('*').order('aangemaakt'),   // * : ook leessteun/rekensteun (dyslexie- en dyscalculiemodus)
       sb.from('voortgang').select('kind_id, app, staat, bijgewerkt'),
       sb.from('apparaten').select('id, kind_id, omschrijving, aangemaakt, laatst_gezien, ingetrokken').is('ingetrokken', null).order('aangemaakt'),
     ]);
@@ -344,8 +347,42 @@ function tekenKinderen() {
     const ap = apparaten.filter(a => a.kind_id === k.id).map(a => `<li>${esc(a.omschrijving)} · gekoppeld ${datum(a.aangemaakt)}${a.laatst_gezien ? ' · laatst gebruikt ' + datum(a.laatst_gezien) : ''} <button class="knop zacht klein" data-intrek="${esc(a.id)}">Ontkoppelen</button></li>`).join('');
     return `<div class="kaart"><div class="rij"><h3 class="ruimte m0">${esc(k.bijnaam)} <span class="zacht klein">${esc(k.groep)}</span></h3>
       ${st.toegang.ok || gekocht.length ? `<button class="knop klein" data-link="${esc(k.id)}">Koppel een apparaat</button>` : ''}<button class="knop zacht klein" data-bewerk="${esc(k.id)}">Wijzigen</button><button class="knop zacht klein" data-wis="${esc(k.id)}">Verwijderen</button></div>
-      ${apps}<div class="koppelHier" data-kind="${esc(k.id)}"></div>${ap ? '<p class="klein zacht">Gekoppelde apparaten:</p><ul class="klein">' + ap + '</ul>' : ''}</div>`;
+      ${apps}${steunBlok(k)}<div class="koppelHier" data-kind="${esc(k.id)}"></div>${ap ? '<p class="klein zacht">Gekoppelde apparaten:</p><ul class="klein">' + ap + '</ul>' : ''}</div>`;
   }).join('');
+}
+// ---------- dyslexiemodus en dyscalculiemodus ----------
+// Twee vinkjes per kind. We slaan alleen aan of uit op (geen reden, geen verklaring). De apps nemen de stand over bij
+// de volgende keer opslaan. Alleen hulpmiddelen uit de landelijke richtlijnen voor scholen (Rijksoverheid, Protocol ERWD).
+const STEUN = [
+  { veld: 'leessteun', naam: 'Dyslexiemodus', sub: 'extra leessteun', intro: 'Als u dit aanvinkt, krijgt uw kind:', punten: [
+    'De vraag en de antwoorden worden vanzelf voorgelezen (Rekenen, Taal, Topo).',
+    'Meer ruimte tussen letters, woorden en regels, in een gewoon lettertype.',
+    'Extra tijd: 50% meer bij toetsen en bij de snelheidsrace in Topo. De klok staat standaard uit.',
+    'Een kleine spelfout telt niet mee bij lezen en woordenschat (Taal) en bij Topo. Bij spelling wel.',
+    'Typen op Niveau: geen snelheidsdoel, alleen nauwkeurig typen.'] },
+  { veld: 'rekensteun', naam: 'Dyscalculiemodus', sub: 'extra rekensteun', intro: 'Als u dit aanvinkt, krijgt uw kind bij Rekenen:', punten: [
+    '50% extra tijd bij toetsen. De klok staat standaard uit.',
+    'Hulpkaarten die altijd open kunnen: tafelkaart, honderdveld en plaatswaarde.',
+    'Getallen in een vaste kleur per plaats: eenheden, tientallen, honderdtallen, duizendtallen.',
+    'Vaker eerst een voorbeeld, daarna de som in stapjes.',
+    'Kortere rondes en vaker herhalen.'] },
+];
+function steunBlok(k) {
+  const aan = STEUN.filter(x => k[x.veld]).map(x => x.naam);
+  return `<details class="steun"${aan.length ? ' open' : ''}><summary><b>Extra steun</b> <span class="zacht klein">${aan.length ? esc(aan.join(' en ')) + ' staat aan' : 'dyslexiemodus en dyscalculiemodus'}</span></summary>
+    ${STEUN.map(x => `<div class="steunblok"><label class="rij"><input type="checkbox" data-steun="${x.veld}" data-kind="${esc(k.id)}"${k[x.veld] ? ' checked' : ''}> <span><b>${x.naam}</b> <span class="zacht">(${x.sub})</span></span></label>
+      <p class="klein m0">${x.intro}</p><ul class="klein">${x.punten.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>`).join('')}
+    <p class="klein zacht">Deze hulpmiddelen komen uit de landelijke richtlijnen voor scholen (Rijksoverheid en Protocol ERWD). Een verklaring is niet nodig: u bepaalt zelf of het uw kind helpt. We slaan alleen op dát de stand aan is, niet waarom. U kunt het altijd weer uitzetten. De modus vervangt geen begeleiding of behandeling.</p></details>`;
+}
+async function zetSteun(inp) {
+  const k = ST.kinderen.find(x => x.id === inp.dataset.kind), veld = inp.dataset.steun, t = STEUN.find(x => x.veld === veld);
+  if (!k || !t) return;
+  inp.disabled = true;
+  const r = await sb.from('kinderen').update({ [veld]: inp.checked }).eq('id', k.id);
+  inp.disabled = false;
+  if (r.error) { inp.checked = !inp.checked; return melding('Opslaan lukte niet: ' + r.error.message, true); }
+  k[veld] = inp.checked;
+  melding(`${t.naam} staat ${inp.checked ? 'aan' : 'uit'} voor ${k.bijnaam}. De app neemt het over bij de volgende keer oefenen.`);
 }
 // wat een kind erbij kost (gezinskorting), zodat de ouder het weet voordat hij opslaat
 function kindPrijsTekst() {
@@ -400,7 +437,7 @@ async function koppel(kind, app) {
     const tot = j.verloopt || Date.now() + 15 * 60e3;
     const tik = () => {
       const s = Math.max(0, Math.round((tot - Date.now()) / 1000));
-      if (s > 0) { $('#kpGeldig').textContent = `Deze code werkt één keer en is nog ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} minuten geldig.`; $('#kpNieuw').textContent = 'Andere code maken'; return; }
+      if (s > 0) { $('#kpGeldig').textContent = s > 3600 ? `Deze code werkt één keer en is geldig tot ${new Date(tot).toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' })}.` : `Deze code werkt één keer en is nog ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} minuten geldig.`; $('#kpNieuw').textContent = 'Andere code maken'; return; }
       clearInterval(klok); $('#kpCode').classList.add('verlopen');
       $('#kpGeldig').textContent = 'Deze code is verlopen. Geen probleem: maak een nieuwe code en typ die in op het apparaat van uw kind.';
       $('#kpNieuw').textContent = 'Nieuwe code maken';
@@ -453,9 +490,21 @@ const APPARAAT_STAPPEN = {
     'Meer dan één app? Ga terug en klik op de volgende app.']],
 };
 function apparaatGekozen() { try { const a = localStorage.getItem(APPARAAT_KEY); return APPARAAT_STAPPEN[a] ? a : ''; } catch (e) { return ''; } }
+// Staat de Op Niveau-app in de winkel (adres in OP_NIVEAU_WINKELS, js/sociaal.js)? Dan eerst de app, het beginscherm als tweede keuze.
+const APP_WINKEL = { ios: ['ios', 'Download in de', 'App Store', 'iPad of iPhone'], android: ['android', 'Ontdek het op', 'Google Play', 'tablet of telefoon'] };
+function appStappen(a) {
+  const w = APP_WINKEL[a], url = w && typeof OP_NIVEAU_WINKELS === 'object' ? OP_NIVEAU_WINKELS[w[0]] : '';
+  if (!url || !/^https:\/\//.test(url)) return '';
+  return `<ol class="klein apparaatlijst">
+    <li>Zet de gratis app <b>Op Niveau</b> op de ${w[3]} van uw kind.<br><a class="on-winkel" href="${esc(url)}" target="_blank" rel="noopener"><small>${w[1]}</small><b>${w[2]}</b></a></li>
+    <li>Open op datzelfde apparaat de <b>Camera</b> en richt die op de QR-code hieronder. Tik op de link die verschijnt. (Of stuur de koppellink naar dat apparaat en tik hem daar aan.)</li>
+    <li>De koppelpagina opent. Tik op <b>Open in de app</b>. De app koppelt alle vakken in één keer. Uw kind hoeft niets te typen.</li></ol>`;
+}
 function apparaatStappen(a) {
   const s = APPARAAT_STAPPEN[a];
-  return s ? `<ol class="klein apparaatlijst">${s[1].map(t => `<li>${t}</li>`).join('')}</ol>` : '<p class="klein zacht m0">Kies hierboven het apparaat. Dan ziet u precies wat u moet doen.</p>';
+  if (!s) return '<p class="klein zacht m0">Kies hierboven het apparaat. Dan ziet u precies wat u moet doen.</p>';
+  const oud = `<ol class="klein apparaatlijst">${s[1].map(t => `<li>${t}</li>`).join('')}</ol>`, app = appStappen(a);
+  return app ? app + `<details class="klein"><summary>Liever zonder app? Zet de website op het beginscherm</summary>${oud}</details>` : oud;
 }
 function apparaatKeuze() {
   const a = apparaatGekozen(), naam = 'app' + Math.random().toString(36).slice(2, 7);
@@ -473,7 +522,7 @@ function apparaatWissel(e) {
 document.addEventListener('change', apparaatWissel);
 async function maakKoppellinks(kind) {
   const j = await functie('ouder', Object.assign({ actie: 'koppellinks' }, kind ? { kind } : {}));
-  return j.kinderen;
+  return j.kinderen.map(k => Object.assign({}, k, { links: (k.links || []).filter(l => APPNAAM[l.app]) }));
 }
 // bovenaan: na het aanmelden (of zolang er nog niets gekoppeld is) meteen voor elk kind een link
 async function tekenKoppelNu() {
@@ -621,6 +670,7 @@ async function verwijder() {
   $('#verwijder').onclick = verwijder;
   $('#kpSluit').onclick = () => { $('#koppelKaart').hidden = true; clearInterval(klok); };
   $('#kpKopieer').onclick = () => navigator.clipboard.writeText($('#kpLink').href).then(() => melding('Link gekopieerd.'));
+  $('#kinderen').addEventListener('change', e => { if (e.target.dataset && e.target.dataset.steun) zetSteun(e.target); });
   $('#kinderen').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.koppel) koppel(b.dataset.koppel, b.dataset.app);

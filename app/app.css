@@ -44,8 +44,8 @@ button{font:inherit}
 .s-ring{margin:0;display:flex;flex-direction:column;align-items:center;width:68px}
 .s-ring svg{width:44px;height:44px}
 .s-ring figcaption{font-size:.7rem;color:var(--on-zacht);text-align:center;line-height:1.2}
-.s-dlg{position:fixed;inset:0;z-index:50;background:rgba(12,29,72,.55);display:grid;place-items:center;padding:16px}
-.s-dlgin{background:#fff;border-radius:16px;padding:22px 20px;max-width:420px;width:100%;text-align:center}
+.s-dlg{position:fixed;inset:0;z-index:50;background:rgba(12,29,72,.55);display:grid;padding:16px;overflow-y:auto;overscroll-behavior:contain}
+.s-dlgin{background:var(--on-kaart);color:var(--on-ink);border-radius:16px;padding:22px 20px;max-width:420px;width:100%;text-align:center;margin:auto}
 .s-dlgin h2{font-size:1.3rem;margin-bottom:8px}
 .s-dlgin p{margin:.4rem 0}
 .s-dlgknoppen{display:flex;flex-direction:column;gap:10px;margin-top:14px}
@@ -76,14 +76,14 @@ button{font:inherit}
 .k-vraag h2{font-size:1.25rem;margin:8px 0 14px;line-height:1.3}
 .k-opties{display:grid;gap:10px}
 .k-opties.twee{grid-template-columns:1fr 1fr}
-.k-optie{text-align:left;background:#fff;border:2px solid var(--on-lijn);border-radius:12px;padding:12px 14px;cursor:pointer;color:var(--on-ink);font-size:1rem;min-height:52px}
+.k-optie{text-align:left;background:var(--on-kaart);border:2px solid var(--on-lijn);border-radius:12px;padding:12px 14px;cursor:pointer;color:var(--on-ink);font-size:1rem;min-height:52px}
 .k-opties.twee .k-optie{text-align:center;font-weight:700}
 .k-optie.kies{border-color:var(--on-navy-2);background:#EEF2FC}
 .k-optie.goed{border-color:var(--on-goed);background:var(--on-goed-bg)}
 .k-optie.fout{border-color:var(--on-fout);background:var(--on-fout-bg)}
 .k-optie:disabled{cursor:default;opacity:.55}
 #kAntw .k-optie.goed:disabled,#kAntw .k-optie.fout:disabled{opacity:1}
-.k-invoer{width:100%;box-sizing:border-box;font:inherit;font-size:1.1rem;padding:12px 14px;border:2px solid var(--on-lijn);border-radius:12px;min-height:52px}
+.k-invoer{width:100%;box-sizing:border-box;font:inherit;font-size:1.1rem;padding:12px 14px;border:2px solid var(--on-lijn);border-radius:12px;min-height:52px;background:var(--on-kaart);color:var(--on-ink)}
 .k-invoer:focus{outline:none;border-color:var(--on-navy-2)}
 .k-getal{display:flex;align-items:center;gap:10px}
 .k-getal .k-invoer{max-width:200px}
@@ -92,7 +92,7 @@ button{font:inherit}
 .k-opnieuw{background:none;border:0;color:var(--on-navy-2);text-decoration:underline;cursor:pointer;padding:10px 0;font-size:.9rem}
 .k-koppel{display:grid;gap:10px}
 .k-paar{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}
-.k-paar select{font:inherit;font-size:1rem;padding:10px;border:2px solid var(--on-lijn);border-radius:10px;min-height:48px;background:#fff;width:100%}
+.k-paar select{font:inherit;font-size:1rem;padding:10px;border:2px solid var(--on-lijn);border-radius:10px;min-height:48px;background:var(--on-kaart);color:var(--on-ink);width:100%}
 .k-fb{margin-top:14px;border-radius:12px;padding:12px 14px;background:var(--on-bg)}
 .k-fb.goed{background:var(--on-goed-bg);border-left:5px solid var(--on-goed)}
 .k-fb.fout{background:var(--on-fout-bg);border-left:5px solid var(--on-fout)}
@@ -112,7 +112,7 @@ button{font:inherit}
 .k-niveau small{font-size:.85rem;color:#D9E8DF}
 .k-delen{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
 .k-cats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.k-catknop{display:flex;align-items:center;gap:8px;text-align:left;background:#fff;border:2px solid var(--on-lijn);border-radius:12px;padding:8px;cursor:pointer;color:var(--on-ink)}
+.k-catknop{display:flex;align-items:center;gap:8px;text-align:left;background:var(--on-kaart);color:var(--on-ink);border:2px solid var(--on-lijn);border-radius:12px;padding:8px;cursor:pointer;color:var(--on-ink)}
 .k-catknop:hover{border-color:var(--ck)}
 .k-catknop svg{flex:none;width:48px;height:48px}
 .k-catknop b{display:block;font-size:.88rem;line-height:1.25}
@@ -157,3 +157,9 @@ button{font:inherit}
  .s-vak{padding:22px 22px 18px;border-radius:18px;border-left-width:8px}.s-vakkop{gap:16px}.s-vakkop b{font-size:1.5rem}.s-vakkop small{font-size:.95rem}
  .s-ic{width:76px;height:76px;border-radius:18px}.s-ringen{margin-top:18px;gap:8px 14px}.s-ring{width:84px}.s-ring svg{width:60px;height:60px}.s-ring figcaption{font-size:.82rem}
  .s-slimgroot{padding:18px 22px}.s-slimtekst b{font-size:1.45rem}.s-slimvak{font-size:.95rem}}
+/* Donkere modus van de telefoon: lichte vlakken donker maken, anders valt lichte tekst weg op wit */
+@media (prefers-color-scheme:dark){
+  :root:not([data-thema="licht"]) .k-optie.kies{background:#1E2D5C;border-color:#7B9BF0}
+  :root:not([data-thema="licht"]) .k-tip{background:#2E2712;border-color:#5C4A1A}
+  :root:not([data-thema="licht"]) .app-terug a,:root:not([data-thema="licht"]) .k-opnieuw,:root:not([data-thema="licht"]) .k-brug a,:root:not([data-thema="licht"]) .s-watis{color:#A9BEF5}
+}
