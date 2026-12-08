@@ -39,7 +39,7 @@ function kerstVoet(){ return winkelApp()
   ? `<p class="sterretje">* Je voortgang van de specials staat alleen op dit apparaat, in deze app. Verwijder je de app, dan begin je opnieuw. Er gaat niets naar ons toe.</p>`
   : `<p class="sterretje">* Je kerstniveau wordt alleen in deze browser op dit apparaat bewaard. Wis je de geschiedenis van de browser, of speel je op een ander apparaat, dan begin je weer bij het begin. Er gaat niets naar ons toe.</p>` }
 // Links naar de app in de winkels. Leeg = nog niet beschikbaar: dan staat er "binnenkort" en de uitleg voor het beginscherm.
-const KERST_WINKEL = { ios: '', android: '' };
+const KERST_WINKEL = { ios: 'https://apps.apple.com/nl/app/id6844096679', android: '' };
 // Tip in de browser: blijf spelen in de app of zet de pagina op het beginscherm (niet in de winkel-app zelf)
 function kerstAppTip(){
   if (winkelApp()) return '';
@@ -47,7 +47,7 @@ function kerstAppTip(){
     KERST_WINKEL.android && `<a class="on-knop on-knop-actie" href="${KERST_WINKEL.android}" rel="noopener">Download in Google Play</a>`].filter(Boolean).join('');
   return `<div class="k-kaart k-tip"><b>📱 Blijf spelen op je telefoon</b>
     <p>${knoppen ? 'Zet de Op Niveau-app op je telefoon. Daar kun je de kerstquiz blijven spelen, en je oefent er ook rekenen, taal, topo en typen.' : 'De Op Niveau-app komt binnenkort in de App Store en Google Play. Tot die tijd zet je deze pagina op je beginscherm, dan werkt hij als een app.'}</p>
-    ${knoppen ? `<div class="k-knoppen">${knoppen}</div>` : `<p>Op een iPhone: tik op het deelknopje en kies "Zet op beginscherm". Op Android: tik op de drie puntjes en kies "Toevoegen aan startscherm".</p>`}
+    ${knoppen ? `<div class="k-knoppen">${knoppen}</div>${KERST_WINKEL.android ? '' : `<p class="zacht klein">Heb je Android? De app komt binnenkort in Google Play. Tot die tijd tik je op de drie puntjes en kies je "Toevoegen aan startscherm".</p>`}` : `<p>Op een iPhone: tik op het deelknopje en kies "Zet op beginscherm". Op Android: tik op de drie puntjes en kies "Toevoegen aan startscherm".</p>`}
     <p class="zacht klein">Kwam je hier via WhatsApp, Instagram of Facebook? Open de pagina dan eerst in Safari of Chrome. Anders onthoudt je telefoon je kerstniveau misschien niet.</p></div>`;
 }
 function kerstIntro(){
