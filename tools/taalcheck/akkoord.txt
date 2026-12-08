@@ -11,6 +11,7 @@ MORFOLOGIK_RULE_NL_NL | Kwolek | Maar Kwolek bleef aandringen, en uiteindelijk g
 MORFOLOGIK_RULE_NL_NL | Kwolek | Twee zinnen zeggen wat Kwolek vond. Welke zin niet?
 MORFOLOGIK_RULE_NL_NL | Kwolek | Waarvoor zocht Kwolek eigenlijk een nieuwe vezel?
 MORFOLOGIK_RULE_NL_NL | Kwolek | Wat had er kunnen gebeuren als Kwolek níét had aangedrongen?
+MORFOLOGIK_RULE_NL_NL | Mandeville | In het ziekenhuis van Stoke Mandeville liet hij zijn patiënten sporten: boogschieten, basketbal in een rolstoel en tafeltennis.
 MORFOLOGIK_RULE_NL_NL | boskikker | Als het gaat vriezen, kruipt de boskikker onder een laag dode bladeren.
 MORFOLOGIK_RULE_NL_NL | boskikker | Als organen langer goed blijven, kunnen ze vaker gebruikt worden om zieke mensen te helpen. Dat is waarom wetenschappers de boskikker bestuderen.
 MORFOLOGIK_RULE_NL_NL | boskikker | Een bevroren boskikker ademt nog heel langzaam.

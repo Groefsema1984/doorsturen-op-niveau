@@ -86,3 +86,25 @@ Gecontroleerde feiten (groep 3-6):
 - Hartslag kind in rust ongeveer 80-100 per minuut. Slaap 6-12 jaar: 9-12 uur. Gebroken arm: ongeveer 6 weken gips.
 - Klittenband: George de Mestral, 1941 wandeling, patent 1955. Post-it: Spencer Silver 1968, Art Fry 1974, te koop vanaf 1980. Gloeilamp: Edison 1879.
 - Beweegrichtlijn kinderen: elke dag minstens een uur (Gezondheidsraad 2017).
+
+## Groep 8 (8-9 december)
+
+24 teksten in 8 thema's (nieuw: Kritisch kijken). Tekstsoorten: betoog (bijenkasten, tegels, maan, plastic, gym), column, vraag-en-antwoord, nieuws/uitleg, verhaal. Elke tekst heeft minstens één kritisch-lezenvraag (standpunt, argument/tegenargument, feit/mening, bedoeling van de schrijver, neutraal of niet).
+
+Gecontroleerde feiten (groep 8):
+- Bijen in Nederland: ruim 350 soorten, ongeveer de helft van de wilde bijen op de Rode Lijst; concurrentie honingbij/wilde bij bij hoge kastdichtheid.
+- Aziatische hoornaar: sinds 2017 in Nederland, in 2004 voor het eerst in Frankrijk; jaagt voor bijenkasten; melden via waarneming.nl.
+- Verzilting: zoute kwel, droge zomers 2018 en 2022. Drijvende woningen IJburg (Waterbuurt), Floating Office Rotterdam (hout, zonnepanelen).
+- KNMI: zware buien vaker door klimaatverandering. E-bike ondersteuning tot 25 km/u; speedpedelec tot 45 km/u, kenteken, helm, 16+.
+- Fietsenstalling Utrecht Centraal: ongeveer 12.500 plaatsen, 2019, drie lagen, eerste 24 uur gratis.
+- Zwart gat: eerste foto 2019 (M87, ongeveer 55 miljoen lichtjaar), Event Horizon Telescope, Heino Falcke; 2022 Sagittarius A*.
+- Noorderlicht 10-11 mei 2024 in heel Nederland; zonnecyclus ongeveer 11 jaar, maximum 2024-2025; zuurstof groen/rood, stikstof blauw/paars.
+- Maan: 12 mensen 1969-1972; Artemis (VS), plannen China; waterijs bij de zuidpool waarschijnlijk.
+- Boskikker (Lithobates sylvaticus, Canada/noorden VS): tot ongeveer 2/3 van het lichaamswater bevriest, glucose als antivries.
+- Tegenstroomprincipe in eendenpoten; ook pinguïns, dolfijnen; warmteterugwinning in ventilatie.
+- Overwinterende insecten: lieveheersbeestjes in groepen, citroenvlinder als volwassen vlinder, muggenvrouwtjes in schuren.
+- Internet: 29 oktober 1969 "LO" (UCLA), ARPANET 4 computers, CWI Amsterdam 1988, Berners-Lee 1989 (CERN), eerste website 1991.
+- Kevlar: Stephanie Kwolek 1965 (DuPont, sinds 1946), vijf keer sterker dan staal bij hetzelfde gewicht. Bakeliet: Leo Baekeland 1907. Statiegeld kleine flesjes 1 juli 2021, blikjes 31 december 2022.
+- Bewegingsonderwijs: sinds 1 augustus 2023 minimaal 2 lesuren per week (groep 3-8). Doping: WADA 1999, Dopingautoriteit; Armstrong 7 Tourzeges afgenomen in 2012.
+- Paralympisch: Ludwig Guttmann, Stoke Mandeville, 29 juli 1948 (16 deelnemers boogschieten), Rome 1960 (ongeveer 400 sporters, 23 landen).
+- Influencers: #reclame/#adv volgens de Reclamecode Social Media. Telefoons uit de klas: landelijke afspraak sinds 2024.

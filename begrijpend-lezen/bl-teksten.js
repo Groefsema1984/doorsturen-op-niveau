@@ -3848,4 +3848,216 @@ BL_TEKSTEN.push(
     ] }
 );
 
+// ===================== Niveau 6 (groep 8), deel 3 =====================
+BL_THEMAS.push({ id: 'media', naam: 'Kritisch kijken', ic: '📱', zin: 'Is het echt waar, of is het reclame?' });
+
+BL_TEKSTEN.push(
+  // ---------- Sport en bewegen ----------
+  { id: 'n6-sport-1', thema: 'sport', niv: 6, nr: 1, titel: 'Twee uur gym is niet genoeg',
+    al: [
+      ['Sinds augustus 2023 is het in Nederland wettelijk geregeld: basisscholen moeten de groepen 3 tot en met 8 minstens twee lesuren bewegingsonderwijs per week geven.', 'Daarvoor was dat niet verplicht, en kregen sommige kinderen maar één uur gym per week.', 'Dat is dus een flinke verbetering.', 'Toch vind ik dat het nog steeds te weinig is.'],
+      ['Mijn eerste argument is dat veel kinderen buiten school te weinig bewegen.', 'Ze worden met de auto naar school gebracht en zitten daarna lang achter een scherm.', 'Deskundigen adviseren elke dag minstens een uur te bewegen.', 'Twee uur gym per week is daarvan maar een klein deel.'],
+      ['Mijn tweede argument is dat bewegen ook goed is voor het leren.', 'Na de gymles kunnen veel kinderen zich beter concentreren.', 'Bewegen is dus geen verloren tijd, maar helpt juist bij rekenen en lezen.', 'Ook voelen kinderen zich vaak vrolijker als ze genoeg bewegen.'],
+      ['Tegenstanders zeggen dat er al zo veel in het lesrooster moet, en dat er geen ruimte is voor nog een uur gym.', 'Dat begrijp ik.', 'Maar bewegen hoeft niet altijd in de gymzaal.', 'Een korte beweegpauze in de klas, of een les buiten op het schoolplein, kost bijna geen extra tijd.'],
+      ['Ik pleit daarom voor drie uur bewegen per week, waarvan minstens één uur buiten.', 'Kinderen die fit zijn, leren beter en voelen zich prettiger.', 'Daar heeft iedereen voordeel van.']
+    ],
+    vragen: [
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik op de zin in alinea 1 waarin het standpunt van de schrijver staat.',
+        ok: [[0, 3]], al: 0,
+        hint: 'Zoek in alinea 1 de zin met "ik vind".',
+        uitleg: '"Toch vind ik dat het nog steeds te weinig is." Dat is het standpunt: twee uur gym is te weinig.' },
+      { vh: 'signaal', vorm: 'mc', v: 'Alinea 1 eindigt met een zin die begint met "Toch". Wat laat dat zien?',
+        o: [{ t: 'Ondanks de verbetering vindt de schrijver het nog te weinig.', ok: 1 }, { t: 'De schrijver is blij met de nieuwe wet.', f: 'omgekeerd' }, { t: 'Er komt een voorbeeld van een gymles.', f: 'signaal' }, { t: 'De schrijver vat de tekst samen.', f: 'structuur' }],
+        bw: [0, 2], hint: 'De zin ervoor noemt het een flinke verbetering. Wat zegt de schrijver daarna?',
+        uitleg: 'Eerst noemt de schrijver de wet een verbetering. "Toch" laat zien dat hij het ondanks die verbetering te weinig vindt.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Vóór augustus 2023 kreeg niet elk kind twee uur gym per week.', ok: 'waar', bw: [0, 1],
+        hint: 'Lees de tweede zin van alinea 1.',
+        uitleg: 'Daarvoor was het niet verplicht, en sommige kinderen kregen maar één uur gym per week.' },
+      { vh: 'kritisch', vorm: 'schema', v: 'Zet de onderdelen van het betoog in het schema.',
+        vakken: ['Feit', 'Argument 1', 'Argument 2', 'Tegenargument'],
+        items: ['Scholen moeten minstens twee lesuren gym geven', 'Veel kinderen bewegen buiten school te weinig', 'Bewegen helpt bij het leren', 'Er is in het rooster geen ruimte voor meer gym'],
+        hint: 'Het feit staat in de eerste zin. De argumenten beginnen met "Mijn eerste argument" en "Mijn tweede argument".',
+        uitleg: 'De wet is een feit. Daarna volgen twee argumenten van de schrijver, en in alinea 4 het tegenargument van tegenstanders.' },
+      { vh: 'kritisch', vorm: 'mc', v: 'Hoe reageert de schrijver op het tegenargument?',
+        o: [{ t: 'Hij zegt dat bewegen ook in de klas of op het plein kan, zonder veel extra tijd.', ok: 1 }, { t: 'Hij zegt dat de tegenstanders gelijk hebben.', f: 'omgekeerd' }, { t: 'Hij zegt dat rekenen en lezen minder belangrijk zijn.', f: 'eigen' }, { t: 'Hij zegt dat er een nieuwe gymzaal moet komen.', f: 'eigen' }],
+        bw: [3, 3], hint: 'Lees wat er na "Maar" staat in alinea 4.',
+        uitleg: 'De schrijver begrijpt het tegenargument, maar zegt dat bewegen niet altijd in de gymzaal hoeft. Een beweegpauze kost bijna geen tijd.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "Ik pleit voor" in alinea 5?',
+        o: [{ t: 'Ik zeg dat ik vind dat iets moet gebeuren.', ok: 1 }, { t: 'Ik ben ergens tegen.', f: 'omgekeerd' }, { t: 'Ik vraag om hulp.', f: 'eigen' }, { t: 'Ik maak een grapje.', f: 'eigen' }],
+        bw: [4, 0], hint: 'Wat wil de schrijver dat er gaat gebeuren?',
+        uitleg: 'Als je ergens voor pleit, zeg je dat je vindt dat het moet gebeuren. De schrijver wil drie uur bewegen per week.' }
+    ] },
+
+  { id: 'n6-sport-2', thema: 'sport', niv: 6, nr: 2, titel: 'Winnen tegen elke prijs?',
+    al: [
+      ['Topsporters trainen jarenlang om de beste te worden.', 'Soms gaat het verschil tussen goud en zilver om een honderdste van een seconde.', 'Die druk is zo groot dat sommige sporters de regels overtreden.', 'Ze gebruiken doping.'],
+      ['Doping zijn verboden middelen of methodes die je sterker of sneller maken, of waardoor je iets langer volhoudt.', 'Denk aan pillen of injecties die je spieren laten groeien, of middelen waardoor je bloed meer zuurstof kan vervoeren.', 'Sinds 1999 is er een wereldwijde organisatie die bepaalt welke middelen verboden zijn en die sporters controleert.', 'In Nederland doet de Dopingautoriteit dat werk.', 'Daarvoor moeten topsporters regelmatig urine of bloed afstaan voor een test.'],
+      ['Waarom is doping verboden?', 'Ten eerste is het oneerlijk.', 'Wie doping gebruikt, wint niet door talent en training, maar door een middel dat anderen niet mogen gebruiken.', 'Ten tweede is het gevaarlijk.', 'Sommige middelen kunnen je hart of lever ernstig beschadigen.', 'Er zijn zelfs sporters aan overleden.'],
+      ['Bekend is het verhaal van de Amerikaanse wielrenner Lance Armstrong.', 'Hij won zeven keer de Tour de France.', 'Later bleek dat hij doping had gebruikt.', 'In 2012 werden al zijn Tourzeges hem afgenomen.', 'Hij mag zich nooit meer winnaar van die Tours noemen.'],
+      ['Controleurs kunnen sporters op elk moment testen, ook thuis.', 'Daarvoor moeten topsporters steeds doorgeven waar ze zijn.', 'Volgens sommige sporters is dat een grote inbreuk op hun privacy.', 'Anderen vinden het een kleine prijs voor eerlijke sport.']
+    ],
+    vragen: [
+      { vh: 'woord', vorm: 'klik', doel: 'zin', v: 'Klik op de zin die uitlegt wat doping is.',
+        ok: [[1, 0]], al: 1,
+        hint: 'Zoek de zin die begint met "Doping zijn".',
+        uitleg: 'Doping zijn verboden middelen of methodes die je sterker of sneller maken, of waardoor je iets langer volhoudt.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Welke vraag beantwoordt alinea 3?',
+        o: [{ t: 'Waarom is doping verboden?', ok: 1 }, { t: 'Wie controleert sporters?', f: 'verkeerdeplek' }, { t: 'Wat is doping?', f: 'verkeerdeplek' }, { t: 'Wie was Lance Armstrong?', f: 'verkeerdeplek' }],
+        hint: 'Alinea 3 begint met een vraag.',
+        uitleg: 'Alinea 3 begint met "Waarom is doping verboden?" en geeft daarna twee redenen.' },
+      { vh: 'signaal', vorm: 'mc', v: 'In alinea 3 staat: "niet door talent en training, maar door een middel". Wat doet "niet ..., maar"?',
+        o: [{ t: 'Het zet twee manieren van winnen tegenover elkaar.', ok: 1 }, { t: 'Het geeft een opsomming van middelen.', f: 'signaal' }, { t: 'Het geeft een tijdsvolgorde aan.', f: 'signaal' }, { t: 'Het geeft een voorbeeld van training.', f: 'signaal' }],
+        bw: [2, 2], hint: 'Hoe hoor je te winnen, en hoe wint iemand met doping?',
+        uitleg: 'Eerlijk winnen doe je door talent en training. Met doping win je door een middel. "Niet ..., maar" zet die twee tegenover elkaar.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 4 staat: "werden al zijn Tourzeges hem afgenomen". Klik op het woord waar "hem" naar verwijst.',
+        ok: [[3, 0, 'armstrong'], [3, 0, 'lance']], al: 3,
+        hint: 'Over welke wielrenner gaat alinea 4?',
+        uitleg: '"Hem" is Lance Armstrong, de wielrenner over wie alinea 4 gaat.' },
+      { vh: 'kritisch', vorm: 'mc', v: 'Hoe beschrijft de schrijver de discussie over controles in alinea 5?',
+        o: [{ t: 'Hij noemt beide kanten zonder zelf te kiezen.', ok: 1 }, { t: 'Hij vindt dat controles moeten stoppen.', f: 'kritisch' }, { t: 'Hij vindt dat sporters nog vaker gecontroleerd moeten worden.', f: 'kritisch' }, { t: 'Hij zegt dat alle sporters doping gebruiken.', f: 'eigen' }],
+        bw: [4, 2], hint: 'Staat er in alinea 5 "ik vind"? Wat zeggen "sommige sporters" en "anderen"?',
+        uitleg: 'De schrijver vertelt wat sommige sporters vinden en wat anderen vinden, maar geeft geen eigen mening.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Armstrong had zijn Tourzeges al verloren voordat hij stopte met wielrennen.', ok: 'staat', bw: [3, 3],
+        hint: 'Staat er in de tekst wanneer Armstrong stopte met wielrennen?',
+        uitleg: 'De tekst zegt alleen dat zijn zeges in 2012 werden afgenomen. Wanneer hij stopte, staat er niet. Je kunt dit dus niet uit de tekst halen.' }
+    ] },
+
+  { id: 'n6-sport-3', thema: 'sport', niv: 6, nr: 3, titel: 'Hoe de Paralympische Spelen begonnen',
+    al: [
+      ['Na de Tweede Wereldoorlog lagen in Engelse ziekenhuizen veel soldaten met een dwarslaesie.', 'Hun ruggenmerg was beschadigd, waardoor ze hun benen niet meer konden bewegen.', 'In die tijd dachten veel artsen dat deze mannen weinig toekomst meer hadden.'],
+      ['De Duits-Britse arts Ludwig Guttmann dacht daar anders over.', 'In het ziekenhuis van Stoke Mandeville liet hij zijn patiënten sporten: boogschieten, basketbal in een rolstoel en tafeltennis.', 'Volgens Guttmann gaf sport hun niet alleen sterkere armen, maar ook weer zelfvertrouwen en plezier.', 'Hij vond dat iedereen recht had op een actief leven.'],
+      ['Op 29 juli 1948, dezelfde dag waarop in Londen de Olympische Spelen begonnen, organiseerde hij een boogschietwedstrijd voor zestien patiënten in een rolstoel.', 'Dat was het begin van iets groots.', 'Elk jaar deden er meer sporters mee, ook uit andere landen.'],
+      ['In 1960 werden in Rome de eerste Paralympische Spelen gehouden.', 'Er deden ongeveer vierhonderd sporters uit drieëntwintig landen mee.', 'Tegenwoordig vinden de Spelen plaats in dezelfde stad als de Olympische Spelen, kort daarna.', 'Duizenden sporters doen mee: blinde zwemmers, atleten met een prothese en rolstoeltennissers.', 'Er zijn wedstrijden in meer dan twintig sporten.'],
+      ['Nederland wint op de Paralympische Spelen vaak veel medailles, bijvoorbeeld in het wielrennen, het zwemmen en het rolstoeltennis.', 'Voor veel jonge sporters met een beperking zijn deze kampioenen een groot voorbeeld.', 'Zij laten zien wat er allemaal mogelijk is.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'schema', v: 'Zet de gebeurtenissen in de goede volgorde.',
+        vakken: ['Na de oorlog', '1948', '1960', 'Nu'],
+        items: ['Guttmann laat patiënten sporten', 'Een boogschietwedstrijd voor zestien patiënten', 'De eerste Paralympische Spelen in Rome', 'Duizenden sporters, kort na de Olympische Spelen'],
+        hint: 'Volg de jaartallen en de woorden "Tegenwoordig" en "Na de Tweede Wereldoorlog".',
+        uitleg: 'Eerst liet Guttmann zijn patiënten sporten, in 1948 kwam de eerste wedstrijd, in 1960 de eerste Paralympische Spelen, en nu doen er duizenden sporters mee.' },
+      { vh: 'woord', vorm: 'klik', doel: 'zin', v: 'Klik op de zin die uitlegt wat een dwarslaesie is.',
+        ok: [[0, 1]], al: 0,
+        hint: 'Het woord staat in de eerste zin. De uitleg volgt direct daarna.',
+        uitleg: 'Bij een dwarslaesie is het ruggenmerg beschadigd, waardoor iemand bijvoorbeeld zijn benen niet meer kan bewegen.' },
+      { vh: 'signaal', vorm: 'mc', v: 'Alinea 2 begint met: "dacht daar anders over". Waar dacht Guttmann anders over?',
+        o: [{ t: 'Over het idee dat de patiënten weinig toekomst hadden', ok: 1 }, { t: 'Over de Olympische Spelen', f: 'verkeerdeplek' }, { t: 'Over boogschieten', f: 'verkeerdeplek' }, { t: 'Over de Tweede Wereldoorlog', f: 'eigen' }],
+        bw: [0, 2], hint: 'Lees de laatste zin van alinea 1.',
+        uitleg: 'Veel artsen dachten dat de mannen weinig toekomst hadden. Guttmann dacht daar anders over.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom koos Guttmann waarschijnlijk dezelfde dag als de opening van de Olympische Spelen?',
+        o: [{ t: 'Om te laten zien dat sporters in een rolstoel ook echte sporters zijn', ok: 1 }, { t: 'Omdat er die dag geen andere sport was', f: 'eigen' }, { t: 'Omdat zijn patiënten naar de Olympische Spelen wilden', f: 'eigen' }, { t: 'Omdat het toevallig zo uitkwam', f: 'eigen' }],
+        bw: [2, 0], hint: 'Wat vond Guttmann van sport voor zijn patiënten? Wat zegt het als je op dezelfde dag een wedstrijd houdt?',
+        uitleg: 'Guttmann geloofde in zijn patiënten. Door dezelfde dag te kiezen, liet hij zien dat hun sport net zo goed telt. De tekst zegt dit niet letterlijk; je leidt het af.' },
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'In alinea 2 staat wat Guttmann vond. Klik op die zin.',
+        ok: [[1, 2]], al: 1,
+        hint: 'Zoek de zin die begint met "Volgens Guttmann".',
+        uitleg: '"Volgens Guttmann gaf sport hun niet alleen sterkere armen, maar ook weer zelfvertrouwen en plezier." Dat is wat Guttmann vond.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Aan de eerste Paralympische Spelen in Rome deden duizenden sporters mee.', ok: 'niet', bw: [3, 1],
+        hint: 'Hoeveel sporters deden er in 1960 mee? Waar gaat "duizenden" over?',
+        uitleg: 'In 1960 waren het ongeveer vierhonderd sporters. "Duizenden" gaat over de Spelen van tegenwoordig.' }
+    ] },
+
+  // ---------- Kritisch kijken ----------
+  { id: 'n6-med-1', thema: 'media', niv: 6, nr: 1, titel: 'Is dit nieuws echt?',
+    al: [
+      ['"Scholen gaan volgend jaar twee maanden dicht vanwege de hitte!"', 'Stel dat je zo\'n bericht ziet in een groepsapp.', 'Je schrikt, of je wordt juist blij.', 'Misschien stuur je het meteen door naar je vrienden.', 'Maar is het eigenlijk wel waar?'],
+      ['Op internet en in apps gaan veel berichten rond die niet kloppen.', 'Soms is dat een vergissing, maar soms maakt iemand expres een nepbericht.', 'Dat kan zijn om mensen bang te maken, om ze boos te maken of om geld te verdienen met veel klikken.', 'Sommige nepberichten lijken precies op echt nieuws, met een logo en een foto.'],
+      ['Met een paar vragen kun je zelf controleren of een bericht te vertrouwen is.', 'Ten eerste: wie heeft het geschreven?', 'Een bekende nieuwsorganisatie controleert haar berichten meestal voordat ze iets publiceert.', 'Een onbekende website of een account zonder naam doet dat vaak niet.', 'Ten tweede: staat het nieuws ook op andere betrouwbare plekken?', 'Als zoiets groots echt waar is, berichten veel nieuwsmedia erover.', 'Ten derde: hoe oud is het bericht?', 'Soms wordt een oud bericht opnieuw gedeeld alsof het vandaag gebeurd is.', 'Op een betrouwbare website staat daarom meestal een datum bij het bericht.'],
+      ['Let ook op je eigen gevoel.', 'Nepberichten zijn vaak zo geschreven dat je meteen schrikt, boos wordt of heel enthousiast bent.', 'Juist dan is het slim om even te wachten voordat je iets doorstuurt.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'mc', v: 'Waarom begint de tekst met een bericht over scholen die dichtgaan?',
+        o: [{ t: 'Als voorbeeld van een bericht dat misschien niet klopt', ok: 1 }, { t: 'Omdat scholen echt dichtgaan door de hitte', f: 'letterlijk' }, { t: 'Om reclame te maken voor een app', f: 'eigen' }, { t: 'Omdat het over het klimaat gaat', f: 'eigen' }],
+        hint: 'Lees de laatste zin van alinea 1.',
+        uitleg: 'Het bericht is een voorbeeld. De tekst vraagt meteen: "Maar is het eigenlijk wel waar?" Zo begint het onderwerp: nepnieuws herkennen.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik op de zin die drie redenen noemt waarom iemand een nepbericht maakt.',
+        ok: [[1, 2]], al: 1,
+        hint: 'Zoek in alinea 2 de zin met "bang", "boos" en "geld".',
+        uitleg: 'Iemand maakt een nepbericht om mensen bang of boos te maken, of om geld te verdienen met veel klikken.' },
+      { vh: 'kritisch', vorm: 'schema', v: 'Zet de drie controlevragen uit de tekst in het schema.',
+        vakken: ['Vraag 1', 'Vraag 2', 'Vraag 3'],
+        items: ['Wie heeft het geschreven?', 'Staat het ook op andere betrouwbare plekken?', 'Hoe oud is het bericht?'],
+        hint: 'Zoek "Ten eerste", "Ten tweede" en "Ten derde" in alinea 3.',
+        uitleg: 'De drie vragen gaan over de schrijver, andere bronnen en de datum van het bericht.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Je ziet het bericht over de scholen alleen op één onbekende website. Wat is het verstandigst?',
+        o: [{ t: 'Het niet doorsturen, want het staat nergens anders.', ok: 1 }, { t: 'Het meteen doorsturen naar al je vrienden.', f: 'omgekeerd' }, { t: 'Het geloven, want het staat op internet.', f: 'eigen' }, { t: 'Je school bellen om te vragen of je vrij bent.', f: 'eigen' }],
+        bw: [2, 5], hint: 'Wat zegt de tweede controlevraag over groot nieuws?',
+        uitleg: 'Als zoiets groots echt waar was, zouden veel nieuwsmedia erover berichten. Staat het alleen op één onbekende site, dan is het waarschijnlijk niet waar.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in de laatste zin op het woord dat aangeeft dat wachten vooral dan belangrijk is.',
+        ok: [[3, 2, 'juist']], al: 3,
+        hint: 'Kijk naar het eerste woord van de laatste zin.',
+        uitleg: '"Juist" benadrukt: op het moment dat je schrikt of boos wordt, is wachten extra belangrijk.' },
+      { vh: 'verwijzen', vorm: 'wn', v: 'In alinea 3 slaat "dat" in "doet dat vaak niet" op het controleren van berichten.', ok: 'waar', bw: [2, 3],
+        hint: 'Lees de zin ervoor. Wat doet een bekende nieuwsorganisatie meestal?',
+        uitleg: 'Een bekende nieuwsorganisatie controleert berichten. Een onbekende website doet dat, controleren, vaak niet.' }
+    ] },
+
+  { id: 'n6-med-2', thema: 'media', niv: 6, nr: 2, titel: 'Is dit een tip of reclame?',
+    al: [
+      ['Lisa is twaalf en volgt een populaire influencer.', 'In een filmpje laat die enthousiast een nieuwe sportschoen zien.', '"Ik draag ze elke dag, ze zijn echt geweldig!", zegt ze.', 'Lisa wil ze meteen ook hebben.', 'Ze heeft er haar zakgeld al bijna voor bij elkaar gespaard.'],
+      ['Wat Lisa niet meteen ziet: de influencer heeft de schoenen gratis gekregen van het merk, en is ook nog betaald om het filmpje te maken.', 'Het is dus geen eerlijke tip van een vriendin, maar reclame.', 'Het merk hoopt zo dat kinderen zoals Lisa de schoenen gaan kopen.'],
+      ['In Nederland zijn daar afspraken over.', 'Een influencer die betaald wordt of iets gratis krijgt, moet dat duidelijk laten zien.', 'Dat kan bijvoorbeeld met #reclame of #adv in beeld of in de tekst.', 'Zo weet de kijker dat er geld of een cadeau achter zit.'],
+      ['Toch gaat het vaak mis.', 'De melding staat soms heel klein onderaan, tussen tientallen andere hashtags.', 'En wie snel door filmpjes scrolt, ziet hem gemakkelijk over het hoofd.', 'Bij korte filmpjes staat de melding soms maar een paar seconden in beeld.'],
+      ['Daarom is het slim om jezelf steeds dezelfde vraag te stellen: verdient iemand hier iets aan?', 'Kijk of je #reclame, #adv of "in samenwerking met" ziet.', 'Een product dat iemand aanprijst, kan best goed zijn.', 'Maar het is goed om te weten dat de mening misschien niet helemaal vrij is.']
+    ],
+    vragen: [
+      { vh: 'kritisch', vorm: 'mc', v: 'Waarom is het filmpje volgens de tekst reclame en geen gewone tip?',
+        o: [{ t: 'De influencer kreeg de schoenen gratis en werd betaald.', ok: 1 }, { t: 'De schoenen zijn niet goed.', f: 'eigen' }, { t: 'Lisa wil de schoenen hebben.', f: 'verkeerdeplek' }, { t: 'De influencer draagt ze elke dag.', f: 'letterlijk' }],
+        bw: [1, 0], hint: 'Lees alinea 2.',
+        uitleg: 'De influencer kreeg de schoenen gratis en werd betaald voor het filmpje. Daarom is het reclame.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 1 staat: "laat die enthousiast een nieuwe sportschoen zien". Klik op het woord waar "die" naar verwijst.',
+        ok: [[0, 0, 'influencer']], al: 0,
+        hint: 'Wie volgt Lisa?',
+        uitleg: 'Lisa volgt een influencer. Die influencer laat de schoen zien.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'In Nederland mag een influencer verzwijgen dat hij betaald is.', ok: 'niet', bw: [2, 1],
+        hint: 'Lees de tweede zin van alinea 3.',
+        uitleg: 'Een influencer die betaald wordt of iets gratis krijgt, moet dat duidelijk laten zien.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'zin', v: 'Alinea 5 begint met "Daarom". Klik op de zin in alinea 4 die de reden geeft.',
+        ok: [[3, 1], [3, 2]], al: 3,
+        hint: 'Waarom zie je de melding vaak niet?',
+        uitleg: 'De melding staat soms heel klein, en wie snel scrolt, ziet hem over het hoofd. Daarom moet je zelf goed opletten.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "aanprijst" in alinea 5?',
+        o: [{ t: 'Heel positief over iets vertelt, zodat anderen het willen', ok: 1 }, { t: 'Een prijs op iets plakt', f: 'letterlijk' }, { t: 'Iets goedkoper maakt', f: 'eigen' }, { t: 'Iets afkraakt', f: 'omgekeerd' }],
+        bw: [4, 2], hint: 'Wat deed de influencer met de schoenen in het filmpje?',
+        uitleg: 'Aanprijzen is heel positief over iets vertellen, zodat anderen het ook willen hebben.' },
+      { vh: 'kritisch', vorm: 'mc', v: 'Wat wil de schrijver vooral bereiken bij de lezer?',
+        o: [{ t: 'Dat de lezer kritisch kijkt of iemand geld verdient aan een tip', ok: 1 }, { t: 'Dat de lezer nooit meer filmpjes kijkt', f: 'eigen' }, { t: 'Dat de lezer de sportschoen koopt', f: 'omgekeerd' }, { t: 'Dat de lezer zelf influencer wordt', f: 'eigen' }],
+        hint: 'Lees alinea 5. Wat moet je jezelf afvragen?',
+        uitleg: 'De schrijver wil dat je jezelf afvraagt of iemand ergens iets aan verdient. Hij zegt niet dat je moet stoppen met kijken.' }
+    ] },
+
+  { id: 'n6-med-3', thema: 'media', niv: 6, nr: 3, titel: 'Column: mijn telefoon in het kluisje',
+    al: [
+      ['Toen onze juf in september vertelde dat telefoons voortaan de hele dag in een kluisje moesten, was de klas te klein.', 'Iedereen protesteerde.', 'Wat als je ouders je willen bellen?', 'Hoe weet je dan wat er in de groepsapp gebeurt?', 'Ik vond het eerlijk gezegd ook een belachelijk plan.'],
+      ['De eerste week was vreemd.', 'In de pauze stonden we een beetje onwennig op het plein.', 'Niemand keek naar een scherm, dus moesten we wel met elkaar praten.', 'Na een paar dagen begon iemand een potje voetbal, en op donderdag deed de halve klas mee aan tikkertje.', 'Tikkertje, in groep 8!', 'Zelfs de juf deed een keer mee.', 'Het leek wel alsof we weer in groep 5 zaten.'],
+      ['Nu, drie maanden later, moet ik toegeven dat ik er anders over denk.', 'In de klas ben ik minder afgeleid, omdat mijn telefoon niet steeds trilt.', 'En in de pauze heb ik meer gelachen dan in het hele vorige jaar.', 'Het is eigenlijk heerlijk rustig, zo\'n dag zonder meldingen.', 'Natuurlijk zijn er nog steeds momenten waarop ik hem mis, bijvoorbeeld als ik na school snel iets wil opzoeken.', 'Mijn cijfers voor rekenen zijn trouwens ook iets omhooggegaan.'],
+      ['Mijn conclusie?', 'Een telefoon is handig, maar hij hoeft niet de hele dag in je hand.', 'Ik denk dat veel volwassenen hun telefoon ook best wat vaker in een kluisje mogen leggen.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'mc', v: 'Wat verandert er in deze column?',
+        o: [{ t: 'De schrijver vond het plan eerst belachelijk, maar denkt er nu positief over.', ok: 1 }, { t: 'De schrijver was eerst blij, maar nu niet meer.', f: 'omgekeerd' }, { t: 'De juf verandert het plan.', f: 'eigen' }, { t: 'De klas krijgt de telefoons terug.', f: 'eigen' }],
+        hint: 'Vergelijk de laatste zin van alinea 1 met de eerste zin van alinea 3.',
+        uitleg: 'In alinea 1 noemt de schrijver het plan belachelijk. In alinea 3 geeft hij toe dat hij er nu anders over denkt.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "de klas was te klein"?',
+        o: [{ t: 'Er was veel ophef en iedereen reageerde fel.', ok: 1 }, { t: 'Het lokaal was te klein voor alle kinderen.', f: 'letterlijk' }, { t: 'Er waren te weinig kluisjes.', f: 'eigen' }, { t: 'Er zaten weinig kinderen in de klas.', f: 'eigen' }],
+        bw: [0, 1], hint: 'Lees de zin erna. Wat deed iedereen?',
+        uitleg: '"De klas was te klein" is een uitdrukking. Het betekent dat er veel ophef was. Iedereen protesteerde.' },
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik op een zin in alinea 3 waarin de schrijver een nadeel van het plan noemt.',
+        ok: [[2, 4]], al: 2,
+        hint: 'Zoek een zin waarin de schrijver de telefoon toch mist.',
+        uitleg: 'De schrijver mist zijn telefoon soms, bijvoorbeeld als hij na school iets wil opzoeken. Dat is een nadeel.' },
+      { vh: 'signaal', vorm: 'mc', v: 'In alinea 2 staat: "Niemand keek naar een scherm, dus moesten we wel met elkaar praten." Wat geeft "dus" aan?',
+        o: [{ t: 'Een gevolg', ok: 1 }, { t: 'Een tegenstelling', f: 'signaal' }, { t: 'Een voorbeeld', f: 'signaal' }, { t: 'Een vergelijking', f: 'signaal' }],
+        bw: [1, 2], hint: 'Waardoor gingen ze met elkaar praten?',
+        uitleg: 'Omdat niemand naar een scherm keek, gingen ze praten. "Dus" geeft het gevolg aan.' },
+      { vh: 'infereren', vorm: 'wn', v: 'De schrijver vindt het grappig dat groep 8 tikkertje speelt.', ok: 'waar', bw: [1, 4],
+        hint: 'Kijk naar de korte zin met het uitroepteken.',
+        uitleg: '"Tikkertje, in groep 8!" Met dat uitroepteken laat de schrijver zien dat hij het verrassend en een beetje grappig vindt, omdat het een spel voor jongere kinderen lijkt.' },
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Een column eindigt vaak met een knipoog. Klik op de zin in de laatste alinea die een knipoog naar volwassenen is.',
+        ok: [[3, 2]], al: 3,
+        hint: 'Over wie gaat de laatste zin?',
+        uitleg: 'De schrijver zegt met een knipoog dat ook volwassenen hun telefoon wel wat vaker mogen wegleggen.' }
+    ] }
+);
+
 if (typeof module !== 'undefined') module.exports = { BL_THEMAS, BL_TEKSTEN, BL_MICRO };
