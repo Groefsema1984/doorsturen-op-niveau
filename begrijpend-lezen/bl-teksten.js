@@ -2798,7 +2798,7 @@ BL_TEKSTEN.push(
     al: [
       ['Als jongen las André Kuipers al graag boeken over de ruimte.', 'Hij droomde ervan om zelf ooit naar boven te gaan.', 'Eerst werd hij arts.', 'Daarna deed hij onderzoek naar wat de ruimte met het menselijk lichaam doet.'],
       ['In 2004 ging zijn droom in vervulling.', 'Met een Russische raket vloog hij naar het internationale ruimtestation ISS.', 'Daar bleef hij ongeveer elf dagen.'],
-      ['In december 2011 ging hij opnieuw.', 'Deze keer bleef hij bijna een half jaar in het ruimtestation.', 'Hij deed proeven, maakte foto\'s van de aarde en praatte via een verbinding met schoolkinderen.', 'In het ruimtestation werkte hij samen met astronauten uit andere landen.'],
+      ['In december 2011 ging hij opnieuw.', 'Deze keer bleef hij ruim een half jaar in het ruimtestation.', 'Hij deed proeven, maakte foto\'s van de aarde en praatte via een verbinding met schoolkinderen.', 'In het ruimtestation werkte hij samen met astronauten uit andere landen.'],
       ['Vanuit de ruimte zag André hoe dun de laag lucht om de aarde is.', 'Hij zag ook hoe groot de steden zijn en hoe snel bossen verdwijnen.', 'Sindsdien vertelt hij overal dat we zuinig moeten zijn op onze planeet.', 'Een andere planeet om op te wonen hebben we namelijk niet.']
     ],
     vragen: [
@@ -2813,7 +2813,7 @@ BL_TEKSTEN.push(
       { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Hoe lang bleef André bij zijn tweede reis in de ruimte? Klik op die zin.',
         ok: [[2, 1]], al: 2,
         hint: 'Zoek de alinea over 2011.',
-        uitleg: 'Er staat: "Deze keer bleef hij bijna een half jaar in het ruimtestation."' },
+        uitleg: 'Er staat: "Deze keer bleef hij ruim een half jaar in het ruimtestation."' },
       { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 2 staat: "Daar bleef hij ongeveer elf dagen." Klik op het woord waar "Daar" naar verwijst.',
         ok: [[1, 1, 'ruimtestation'], [1, 1, 'iss']], al: 1,
         hint: 'Waar vloog hij met de raket naartoe?',
