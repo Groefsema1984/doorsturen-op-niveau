@@ -2,8 +2,8 @@
 // Eigen teksten (geen examen- of methodeteksten). Elke tekst bestaat uit alinea's, elke alinea uit zinnen.
 // Plaatsen tellen vanaf 0: [alinea, zin]. Bij een klikvraag op een woord: [alinea, zin, 'woord'].
 //
-// band A = groep 5-6 (1F in opbouw), band B = groep 7-8 (1F naar 2F).
-// Deelvaardigheden (vh): woord, verwijzen, signaal, structuur, infereren, bewaken, kritisch (alleen band B).
+// niv = leesniveau 1-6: groep 3 = 1, groep 4 = 2, ... groep 8 = 6 (middelbare school later 7-12). Doel eind groep 8: 1F, streven 2F.
+// Deelvaardigheden (vh): woord, verwijzen, signaal, structuur, infereren, bewaken, kritisch (vanaf niveau 5).
 // Vraagvormen: mc (meerkeuze, elke foute optie heeft een denkfout f), klik (klik op een zin of woord),
 //              wn (waar / niet waar / staat niet in de tekst).
 // Per vraag: hint (denkrichting, geen antwoord), uitleg (stap 2 van de uitleg: het verband), bw (bewijszin).
@@ -16,8 +16,8 @@ const BL_THEMAS = [
 ];
 
 const BL_TEKSTEN = [
-  // ===================== BIJEN · groep 5-6 =====================
-  { id: 'bij-a1', thema: 'bijen', band: 'A', nr: 1, titel: 'Een volk vol werkers',
+  // ===================== BIJEN · niveau 3 (groep 5) =====================
+  { id: 'bij-a1', thema: 'bijen', niv: 3, nr: 1, titel: 'Een volk vol werkers',
     al: [
       ['Een honingbij woont niet alleen.', 'Ze leeft samen met heel veel andere bijen in een bijenkast of in een holle boom.', 'Zo’n groep bijen heet een volk.', 'In de zomer kan een volk wel tienduizenden bijen hebben.'],
       ['In elk volk is er één koningin.', 'Zij is groter dan de andere bijen.', 'De koningin legt de hele dag eitjes.', 'Op één dag kunnen dat er meer dan duizend zijn.'],
@@ -46,7 +46,7 @@ const BL_TEKSTEN = [
         uitleg: 'In alinea 4 staat: "Darren hebben geen angel en ze halen geen eten."' }
     ] },
 
-  { id: 'bij-a2', thema: 'bijen', band: 'A', nr: 2, titel: 'De dans van de bij',
+  { id: 'bij-a2', thema: 'bijen', niv: 3, nr: 2, titel: 'De dans van de bij',
     al: [
       ['Een werkster vliegt op zoek naar bloemen met veel nectar.', 'Nectar is een zoet sap in de bloem.', 'Bijen maken er honing van.'],
       ['Heeft de werkster een goede plek gevonden, dan vliegt ze terug naar de kast.', 'Daar gaat ze dansen.', 'Met die dans vertelt ze de andere bijen waar het eten is.'],
@@ -75,7 +75,7 @@ const BL_TEKSTEN = [
         uitleg: 'Ze ruiken bij welke bloemen de danseres is geweest. Dan weten ze welke bloemen ze moeten zoeken.' }
     ] },
 
-  { id: 'bij-a3', thema: 'bijen', band: 'A', nr: 3, titel: 'Wilde bijen hebben hulp nodig',
+  { id: 'bij-a3', thema: 'bijen', niv: 3, nr: 3, titel: 'Wilde bijen hebben hulp nodig',
     al: [
       ['Bij het woord bij denk je meestal aan de honingbij.', 'Maar in Nederland leven ook heel veel wilde bijen.', 'Er zijn ongeveer 360 soorten.', 'De meeste wilde bijen wonen niet in een volk, maar alleen.'],
       ['Met veel wilde bijen gaat het niet goed.', 'Meer dan de helft van de soorten is in gevaar.', 'Ze vinden te weinig bloemen om van te eten.', 'Ook hebben ze te weinig plekken om een nest te maken.'],
@@ -104,8 +104,8 @@ const BL_TEKSTEN = [
         uitleg: 'Het eerste probleem is te weinig bloemen. Het woord "Ook" laat zien dat er een tweede probleem bij komt: te weinig plekken voor een nest.' }
     ] },
 
-  // ===================== BIJEN · groep 7-8 =====================
-  { id: 'bij-b1', thema: 'bijen', band: 'B', nr: 1, titel: 'Een carrière in de bijenkast',
+  // ===================== BIJEN · niveau 5 (groep 7) =====================
+  { id: 'bij-b1', thema: 'bijen', niv: 5, nr: 1, titel: 'Een carrière in de bijenkast',
     al: [
       ['Een werkster van de honingbij leeft in de zomer maar een paar weken.', 'Toch heeft ze in die korte tijd een hele carrière.', 'Ze krijgt namelijk steeds een andere taak, afhankelijk van haar leeftijd.'],
       ['In de eerste dagen na haar geboorte blijft de jonge werkster binnen.', 'Ze poetst lege cellen, zodat de koningin er nieuwe eitjes in kan leggen.', 'Daarna wordt ze voedster: ze voert de larven met een voedzaam sap dat ze zelf aanmaakt.'],
@@ -139,7 +139,7 @@ const BL_TEKSTEN = [
         uitleg: 'Als verzamelaars doodgaan, zijn er te weinig verzamelaars. Alinea 5 zegt wat er dan gebeurt: jongere bijen gaan eerder naar buiten.' }
     ] },
 
-  { id: 'bij-b2', thema: 'bijen', band: 'B', nr: 2, titel: 'Zonder bestuivers minder appels',
+  { id: 'bij-b2', thema: 'bijen', niv: 5, nr: 2, titel: 'Zonder bestuivers minder appels',
     al: [
       ['Bijen zijn niet alleen belangrijk voor honing.', 'Ze zorgen er ook voor dat veel planten vruchten en zaden krijgen.', 'Dat heet bestuiving.'],
       ['Bestuiving werkt zo.', 'Veel bloemen hebben stuifmeel nodig van een andere bloem van dezelfde soort.', 'Als een bij nectar drinkt, blijft er stuifmeel aan haar harige lijf plakken.', 'Vliegt ze daarna naar de volgende bloem, dan laat ze daar een deel van dat stuifmeel achter.', 'Hierdoor kan die bloem uitgroeien tot een vrucht, zoals een appel of een peer.'],
@@ -173,7 +173,7 @@ const BL_TEKSTEN = [
         uitleg: 'Alinea 2 zegt dat een vrucht uit een bestoven bloem groeit. Appelbomen bloeien in het voorjaar, dus dan zijn de bijen nodig.' }
     ] },
 
-  { id: 'bij-b3', thema: 'bijen', band: 'B', nr: 3, titel: 'Waarom wilde bijen het moeilijk hebben',
+  { id: 'bij-b3', thema: 'bijen', niv: 5, nr: 3, titel: 'Waarom wilde bijen het moeilijk hebben',
     al: [
       ['In Nederland leven ongeveer 360 soorten wilde bijen.', 'Meer dan de helft daarvan staat op de Rode Lijst.', 'Dat is een lijst van planten en dieren die in gevaar zijn.'],
       ['De belangrijkste oorzaak is een tekort aan voedsel.', 'Veel wilde bijen eten alleen van een paar soorten bloemen.', 'In weilanden met alleen gras en in tuinen vol tegels groeien die bloemen nauwelijks.', 'Daardoor vinden de bijen te weinig nectar en stuifmeel.'],
@@ -207,8 +207,8 @@ const BL_TEKSTEN = [
         uitleg: 'Alinea 2 zegt dat bijen te weinig bloemen vinden. Minder maaien zorgt voor meer bloemen. Zo pakt de oplossing de belangrijkste oorzaak aan.' }
     ] },
 
-  // ===================== WATER · groep 5-6 =====================
-  { id: 'wat-a1', thema: 'water', band: 'A', nr: 1, titel: 'Een land met natte voeten',
+  // ===================== WATER · niveau 3 (groep 5) =====================
+  { id: 'wat-a1', thema: 'water', niv: 3, nr: 1, titel: 'Een land met natte voeten',
     al: [
       ['Nederland is een laag land.', 'Ongeveer een kwart van ons land ligt zelfs onder de zeespiegel.', 'Zonder dijken en duinen zou een groot deel van Nederland vaak onder water staan.'],
       ['Een dijk is een lange, hoge wal van zand en klei.', 'Hij houdt het water van de zee of van een rivier tegen.', 'Achter de dijk kunnen mensen wonen, werken en spelen.'],
@@ -237,7 +237,7 @@ const BL_TEKSTEN = [
         uitleg: 'Gemalen pompen het regenwater uit de lage stukken land. Als ze niet werken, blijft het water daar staan.' }
     ] },
 
-  { id: 'wat-a2', thema: 'water', band: 'A', nr: 2, titel: 'De nacht van de storm',
+  { id: 'wat-a2', thema: 'water', niv: 3, nr: 2, titel: 'De nacht van de storm',
     al: [
       ['In de nacht van 31 januari op 1 februari 1953 stormde het heel hard.', 'De wind blies het zeewater hoog op tegen de kust van Zeeland, Zuid-Holland en Noord-Brabant.', 'Veel mensen lagen te slapen.'],
       ['Op meer dan honderdvijftig plekken braken de dijken door.', 'Het water stroomde de dorpen in.', 'Mensen klommen op zolders en daken om zich te redden.', 'Sommigen moesten daar dagen wachten op hulp.'],
@@ -266,7 +266,7 @@ const BL_TEKSTEN = [
         uitleg: '"Sommigen" betekent: een deel van de mensen. Het gaat over de mensen die op zolders en daken klommen.' }
     ] },
 
-  { id: 'wat-a3', thema: 'water', band: 'A', nr: 3, titel: 'Molens die water malen',
+  { id: 'wat-a3', thema: 'water', niv: 3, nr: 3, titel: 'Molens die water malen',
     al: [
       ['Bij Kinderdijk, in Zuid-Holland, staan negentien oude windmolens bij elkaar.', 'Ze zijn bijna driehonderd jaar oud.', 'Toeristen uit de hele wereld komen ernaar kijken.'],
       ['Vroeger hadden die molens een belangrijke taak.', 'Ze pompten water uit de lage polders omhoog, naar de rivier.', 'Zo bleef het land droog genoeg om op te wonen en om koeien te laten grazen.'],
@@ -295,8 +295,8 @@ const BL_TEKSTEN = [
         uitleg: 'De volgorde is: eerst molens, daarna stoomgemalen, nu elektrische gemalen. "Tegenwoordig" laat zien dat het over nu gaat.' }
     ] },
 
-  // ===================== WATER · groep 7-8 =====================
-  { id: 'wat-b1', thema: 'water', band: 'B', nr: 1, titel: 'Samen tegen het water',
+  // ===================== WATER · niveau 5 (groep 7) =====================
+  { id: 'wat-b1', thema: 'water', niv: 5, nr: 1, titel: 'Samen tegen het water',
     al: [
       ['Nederland ligt in een delta: het gebied waar grote rivieren als de Rijn, de Maas en de Schelde in zee uitmonden.', 'Dat heeft voordelen, want de grond is vruchtbaar en de rivieren zijn handige handelsroutes.', 'Tegelijkertijd brengt die ligging een groot risico mee: het water kan van twee kanten komen, uit de zee en uit de rivieren.'],
       ['Al in de middeleeuwen bouwden boeren dijken om hun land te beschermen.', 'Een dijk helpt alleen als hij nergens zwak is.', 'Eén boer die zijn stukje dijk verwaarloosde, bracht dus het hele dorp in gevaar.', 'Daarom gingen mensen samenwerken in waterschappen.'],
@@ -330,7 +330,7 @@ const BL_TEKSTEN = [
         uitleg: 'Alinea 1: water komt uit zee en uit de rivieren. Alinea 5: de zeespiegel stijgt en rivieren moeten meer water afvoeren. Het risico groeit dus van twee kanten.' }
     ] },
 
-  { id: 'wat-b2', thema: 'water', band: 'B', nr: 2, titel: 'Van ramp naar Deltawerken',
+  { id: 'wat-b2', thema: 'water', niv: 5, nr: 2, titel: 'Van ramp naar Deltawerken',
     al: [
       ['Op zaterdagavond 31 januari 1953 trok een zware noordwesterstorm over de Noordzee.', 'Tegelijkertijd was het springtij, zodat het water al hoger stond dan normaal.', 'Storm en springtij samen duwden het zeewater met enorme kracht tegen de dijken van Zeeland, Zuid-Holland en Noord-Brabant.'],
       ['In de nacht en de volgende dag bezweken de dijken op meer dan honderdvijftig plaatsen.', 'Omdat veel mensen geen telefoon hadden en de radio ’s nachts niet uitzond, werden velen in hun slaap verrast.', 'Er kwamen 1836 mensen om, en ongeveer 72.000 mensen moesten hun huis verlaten.'],
@@ -364,7 +364,7 @@ const BL_TEKSTEN = [
         uitleg: 'Alinea 4 vertelt dat het plan veranderde en dat er een kering kwam met schuiven die open en dicht kunnen.' }
     ] },
 
-  { id: 'wat-b3', thema: 'water', band: 'B', nr: 3, titel: 'Ruimte voor de rivier',
+  { id: 'wat-b3', thema: 'water', niv: 5, nr: 3, titel: 'Ruimte voor de rivier',
     al: [
       ['Lange tijd was het antwoord op hoog water steeds hetzelfde: de dijken nog hoger en sterker maken.', 'In 1993 en 1995 stonden de grote rivieren echter zo hoog dat de dijken het bijna niet meer hielden.', 'In 1995 moesten zelfs ruim 200.000 mensen tijdelijk hun huis uit.'],
       ['Daarna koos Nederland voor een andere aanpak.', 'In plaats van het water alleen tegen te houden, kreeg de rivier op sommige plekken juist meer ruimte.', 'Het programma heette daarom Ruimte voor de Rivier.'],
@@ -402,124 +402,124 @@ const BL_TEKSTEN = [
 // ===================== Korte oefenteksten =====================
 // Voor de vergelijkbare opgave na een fout en voor het herhalen. Eén alinea, één vraag, één deelvaardigheid.
 const BL_MICRO = [
-  // ---------- band A ----------
-  { id: 'ma-verw-1', band: 'A', vh: 'verwijzen', al: [['Lotte heeft een nieuwe hamster.', 'Hij heet Pluis.', 'Elke avond rent hij in zijn rad.', 'Lotte hoort het geratel tot laat in de avond.']],
+  // ---------- niveau 3 (groep 5) ----------
+  { id: 'ma-verw-1', niv: 3, vh: 'verwijzen', al: [['Lotte heeft een nieuwe hamster.', 'Hij heet Pluis.', 'Elke avond rent hij in zijn rad.', 'Lotte hoort het geratel tot laat in de avond.']],
     q: { vorm: 'klik', doel: 'woord', v: 'Klik op het woord waar "Hij" in zin 2 naar verwijst.', ok: [[0, 0, 'hamster']],
       hint: 'Lees de eerste zin. Wie heeft een naam nodig?', uitleg: 'Lotte heeft een hamster. Die hamster heet Pluis, dus "Hij" is de hamster.' } },
-  { id: 'ma-verw-2', band: 'A', vh: 'verwijzen', al: [['In de bibliotheek is een leeshoek met grote kussens.', 'Daar zitten kinderen na school vaak te lezen.', 'Ze mogen er ook spelletjes doen.']],
+  { id: 'ma-verw-2', niv: 3, vh: 'verwijzen', al: [['In de bibliotheek is een leeshoek met grote kussens.', 'Daar zitten kinderen na school vaak te lezen.', 'Ze mogen er ook spelletjes doen.']],
     q: { vorm: 'mc', v: 'Waar zitten de kinderen te lezen?', o: [{ t: 'In de leeshoek', ok: 1 }, { t: 'Op school', f: 'verwijs' }, { t: 'Thuis', f: 'eigen' }, { t: 'Op de kussens buiten', f: 'eigen' }], bw: [0, 0],
       hint: '"Daar" wijst naar een plek in de zin ervoor.', uitleg: 'De zin ervoor noemt de leeshoek. "Daar" wijst naar die leeshoek.' } },
-  { id: 'ma-verw-3', band: 'A', vh: 'verwijzen', al: [['Opa en Jesse gingen vissen bij de vijver.', 'Na een uur trok er iets aan de lijn.', 'Het was een grote karper.', 'Jesse maakte er snel een foto van.', 'Daarna zette opa hem voorzichtig terug in het water.']],
+  { id: 'ma-verw-3', niv: 3, vh: 'verwijzen', al: [['Opa en Jesse gingen vissen bij de vijver.', 'Na een uur trok er iets aan de lijn.', 'Het was een grote karper.', 'Jesse maakte er snel een foto van.', 'Daarna zette opa hem voorzichtig terug in het water.']],
     q: { vorm: 'klik', doel: 'woord', v: 'In de laatste zin staat "hem". Klik op het woord waar "hem" naar verwijst.', ok: [[0, 2, 'karper']],
       hint: 'Wat zette opa terug in het water?', uitleg: 'Opa zette de vis terug. Die vis was een karper, dus "hem" is de karper.' } },
-  { id: 'ma-sign-1', band: 'A', vh: 'signaal', al: [['Sem wilde buiten voetballen.', 'Maar het regende heel hard.', 'Daarom bleef hij binnen en bouwde hij een hut van dekens.']],
+  { id: 'ma-sign-1', niv: 3, vh: 'signaal', al: [['Sem wilde buiten voetballen.', 'Maar het regende heel hard.', 'Daarom bleef hij binnen en bouwde hij een hut van dekens.']],
     q: { vorm: 'klik', doel: 'zin', v: 'Klik op de zin die zegt wat Sem deed omdat het regende.', ok: [[0, 2]],
       hint: 'Zoek een woord dat een gevolg aankondigt.', uitleg: '"Daarom" geeft het gevolg van de regen: Sem bleef binnen.' } },
-  { id: 'ma-sign-2', band: 'A', vh: 'signaal', al: [['Een egel slaapt de hele winter.', 'In de herfst eet hij daarom extra veel slakken en kevers.', 'Zo bouwt hij een laagje vet op.']],
+  { id: 'ma-sign-2', niv: 3, vh: 'signaal', al: [['Een egel slaapt de hele winter.', 'In de herfst eet hij daarom extra veel slakken en kevers.', 'Zo bouwt hij een laagje vet op.']],
     q: { vorm: 'mc', v: 'Waarom eet een egel in de herfst extra veel?', o: [{ t: 'Omdat hij de hele winter slaapt', ok: 1 }, { t: 'Omdat er dan veel slakken zijn', f: 'eigen' }, { t: 'Omdat hij het koud heeft', f: 'eigen' }, { t: 'Omdat hij in de herfst wakker wordt', f: 'omgekeerd' }], bw: [0, 1],
       hint: 'In zin 2 staat "daarom". Lees de zin ervoor.', uitleg: '"Daarom" wijst naar de reden in de zin ervoor: de egel slaapt de hele winter. Dan kan hij niet eten.' } },
-  { id: 'ma-sign-3', band: 'A', vh: 'signaal', al: [['Eerst giet je melk in een pan.', 'Daarna verwarm je de melk op een laag vuur.', 'Ten slotte roer je er twee blokjes chocola door.']],
+  { id: 'ma-sign-3', niv: 3, vh: 'signaal', al: [['Eerst giet je melk in een pan.', 'Daarna verwarm je de melk op een laag vuur.', 'Ten slotte roer je er twee blokjes chocola door.']],
     q: { vorm: 'klik', doel: 'zin', v: 'Klik op de zin die zegt wat je als laatste doet.', ok: [[0, 2]],
       hint: 'Zoek een woord dat het einde aankondigt.', uitleg: '"Ten slotte" betekent: als laatste.' } },
-  { id: 'ma-woord-1', band: 'A', vh: 'woord', al: [['Op de boerderij staat een grote silo.', 'Een silo is een hoge, ronde toren waarin de boer voer voor zijn koeien bewaart.', 'Zo blijft het voer de hele winter droog.']],
+  { id: 'ma-woord-1', niv: 3, vh: 'woord', al: [['Op de boerderij staat een grote silo.', 'Een silo is een hoge, ronde toren waarin de boer voer voor zijn koeien bewaart.', 'Zo blijft het voer de hele winter droog.']],
     q: { vorm: 'klik', doel: 'zin', v: 'Klik op de zin die uitlegt wat een silo is.', ok: [[0, 1]],
       hint: 'Zoek een zin die begint met "Een silo is".', uitleg: 'De zin "Een silo is een hoge, ronde toren …" legt het woord uit.' } },
-  { id: 'ma-woord-2', band: 'A', vh: 'woord', al: [['Mila was zenuwachtig voor haar spreekbeurt.', 'Haar handen trilden en haar buik voelde raar.', 'Toen ze klaar was, kreeg ze een groot applaus en was ze opgelucht.']],
+  { id: 'ma-woord-2', niv: 3, vh: 'woord', al: [['Mila was zenuwachtig voor haar spreekbeurt.', 'Haar handen trilden en haar buik voelde raar.', 'Toen ze klaar was, kreeg ze een groot applaus en was ze opgelucht.']],
     q: { vorm: 'mc', v: 'Wat betekent "zenuwachtig"?', o: [{ t: 'Een beetje bang en gespannen', ok: 1 }, { t: 'Heel blij', f: 'eigen' }, { t: 'Moe en slaperig', f: 'eigen' }, { t: 'Ziek', f: 'letterlijk' }], bw: [0, 1],
       hint: 'Lees zin 2. Hoe voelde Mila zich in haar lijf?', uitleg: 'Trillende handen en een raar gevoel in je buik horen bij spanning. Mila was dus gespannen, niet ziek.' } },
-  { id: 'ma-woord-3', band: 'A', vh: 'woord', al: [['De klas ging op excursie naar een kaasboerderij.', 'Op zo’n uitstapje leer je dingen buiten de school.', 'De kinderen zagen hoe de boer kaas maakte.']],
+  { id: 'ma-woord-3', niv: 3, vh: 'woord', al: [['De klas ging op excursie naar een kaasboerderij.', 'Op zo’n uitstapje leer je dingen buiten de school.', 'De kinderen zagen hoe de boer kaas maakte.']],
     q: { vorm: 'mc', v: 'Wat is een excursie?', o: [{ t: 'Een uitstapje om iets te leren', ok: 1 }, { t: 'Een soort kaas', f: 'letterlijk' }, { t: 'Een les in de klas', f: 'omgekeerd' }, { t: 'Een boerderij', f: 'letterlijk' }], bw: [0, 1],
       hint: 'In zin 2 wordt een ander woord voor excursie gebruikt.', uitleg: '"Zo’n uitstapje" in zin 2 wijst terug naar de excursie. Een excursie is dus een uitstapje om iets te leren.' } },
-  { id: 'ma-stru-1', band: 'A', vh: 'structuur', al: [['Een poes kun je op veel manieren blij maken.', 'Ze speelt graag met een balletje of een touwtje.', 'Ze ligt graag op een warme plek in de zon.', 'En ze vindt het fijn als je haar rustig aait.']],
+  { id: 'ma-stru-1', niv: 3, vh: 'structuur', al: [['Een poes kun je op veel manieren blij maken.', 'Ze speelt graag met een balletje of een touwtje.', 'Ze ligt graag op een warme plek in de zon.', 'En ze vindt het fijn als je haar rustig aait.']],
     q: { vorm: 'klik', doel: 'zin', v: 'Klik op de zin die zegt waar de hele alinea over gaat.', ok: [[0, 0]],
       hint: 'Welke zin vat de andere zinnen samen?', uitleg: 'De eerste zin zegt het: je kunt een poes op veel manieren blij maken. De andere zinnen noemen die manieren.' } },
-  { id: 'ma-stru-2', band: 'A', vh: 'structuur', al: [['Een vlinder begint als een klein eitje.', 'Uit het eitje komt een rups, die heel veel blaadjes eet.', 'Daarna maakt de rups een pop.', 'In die pop verandert hij langzaam.', 'Ten slotte kruipt er een vlinder uit.']],
+  { id: 'ma-stru-2', niv: 3, vh: 'structuur', al: [['Een vlinder begint als een klein eitje.', 'Uit het eitje komt een rups, die heel veel blaadjes eet.', 'Daarna maakt de rups een pop.', 'In die pop verandert hij langzaam.', 'Ten slotte kruipt er een vlinder uit.']],
     q: { vorm: 'mc', v: 'Hoe is deze tekst opgebouwd?', o: [{ t: 'In de volgorde waarin het gebeurt', ok: 1 }, { t: 'Een probleem met een oplossing', f: 'structuur' }, { t: 'Twee dingen die vergeleken worden', f: 'structuur' }, { t: 'Een mening met redenen', f: 'structuur' }],
       hint: 'Let op woorden als "daarna" en "ten slotte".', uitleg: 'Eitje, rups, pop, vlinder: de tekst vertelt het in de volgorde van de tijd. "Daarna" en "ten slotte" laten dat zien.' } },
-  { id: 'ma-stru-3', band: 'A', vh: 'structuur', al: [['Fietsen is goed voor je.', 'Je lijf wordt er sterk van.', 'Je komt buiten in de frisse lucht.', 'En je kunt zelf naar je vrienden toe.']],
+  { id: 'ma-stru-3', niv: 3, vh: 'structuur', al: [['Fietsen is goed voor je.', 'Je lijf wordt er sterk van.', 'Je komt buiten in de frisse lucht.', 'En je kunt zelf naar je vrienden toe.']],
     q: { vorm: 'klik', doel: 'zin', v: 'Klik op de kernzin: de zin die zegt waar het om gaat.', ok: [[0, 0]],
       hint: 'De andere zinnen geven redenen. Waarvoor?', uitleg: 'De kernzin is "Fietsen is goed voor je." De andere zinnen zeggen waarom.' } },
-  { id: 'ma-inf-1', band: 'A', vh: 'infereren', al: [['Daan kwam binnen met een rode neus en natte schoenen.', 'Hij trok zijn wanten uit en wreef in zijn handen.', '"Mag ik warme chocolademelk?" vroeg hij.']],
+  { id: 'ma-inf-1', niv: 3, vh: 'infereren', al: [['Daan kwam binnen met een rode neus en natte schoenen.', 'Hij trok zijn wanten uit en wreef in zijn handen.', '"Mag ik warme chocolademelk?" vroeg hij.']],
     q: { vorm: 'mc', v: 'Wat voor weer was het buiten waarschijnlijk?', o: [{ t: 'Koud en nat', ok: 1 }, { t: 'Warm en zonnig', f: 'omgekeerd' }, { t: 'Droog en warm', f: 'eigen' }, { t: 'Dat kun je niet weten', f: 'letterlijk' }], bw: [0, 0],
       hint: 'Het weer staat er niet letterlijk. Welke aanwijzingen zie je?', uitleg: 'Een rode neus, wanten en warme chocolademelk wijzen op kou. Natte schoenen wijzen op regen of sneeuw.' } },
-  { id: 'ma-inf-2', band: 'A', vh: 'infereren', al: [['Oma zette de taart op tafel.', 'Er stonden negen kaarsjes op.', 'Iedereen begon te zingen voor Noor.']],
+  { id: 'ma-inf-2', niv: 3, vh: 'infereren', al: [['Oma zette de taart op tafel.', 'Er stonden negen kaarsjes op.', 'Iedereen begon te zingen voor Noor.']],
     q: { vorm: 'mc', v: 'Wat vierde Noor waarschijnlijk?', o: [{ t: 'Haar negende verjaardag', ok: 1 }, { t: 'Kerst', f: 'eigen' }, { t: 'Dat oma jarig was', f: 'verwijs' }, { t: 'Haar eerste schooldag', f: 'eigen' }], bw: [0, 1],
       hint: 'Combineer de kaarsjes met wie er toegezongen wordt.', uitleg: 'Negen kaarsjes en iedereen zingt voor Noor. Noor werd dus waarschijnlijk negen jaar.' } },
-  { id: 'ma-inf-3', band: 'A', vh: 'infereren', al: [['Ilias deed de deur van de koelkast open.', 'Hij zuchtte en deed de deur weer dicht.', 'Toen pakte hij zijn jas en een boodschappentas.']],
+  { id: 'ma-inf-3', niv: 3, vh: 'infereren', al: [['Ilias deed de deur van de koelkast open.', 'Hij zuchtte en deed de deur weer dicht.', 'Toen pakte hij zijn jas en een boodschappentas.']],
     q: { vorm: 'mc', v: 'Wat is er waarschijnlijk aan de hand?', o: [{ t: 'De koelkast was bijna leeg.', ok: 1 }, { t: 'De koelkast was kapot.', f: 'eigen' }, { t: 'Ilias had het koud.', f: 'eigen' }, { t: 'Ilias ging naar school.', f: 'eigen' }], bw: [0, 2],
       hint: 'Wat neemt Ilias mee? Waar ga je daarmee naartoe?', uitleg: 'Hij zucht bij de koelkast en pakt een boodschappentas. Hij gaat dus boodschappen doen: er was te weinig eten.' } },
-  { id: 'ma-bew-1', band: 'A', vh: 'bewaken', al: [['Een giraf is het hoogste dier op aarde.', 'Met zijn lange nek kan hij bij de bladeren hoog in de bomen.', 'Een giraf woont in de zee en zwemt de hele dag.', 'Hij eet vooral blaadjes van de acacia.']],
+  { id: 'ma-bew-1', niv: 3, vh: 'bewaken', al: [['Een giraf is het hoogste dier op aarde.', 'Met zijn lange nek kan hij bij de bladeren hoog in de bomen.', 'Een giraf woont in de zee en zwemt de hele dag.', 'Hij eet vooral blaadjes van de acacia.']],
     q: { vorm: 'klik', doel: 'zin', v: 'Eén zin past niet bij de rest. Klik op die zin.', ok: [[0, 2]],
       hint: 'Lees elke zin en vraag je af: past dit bij een dier dat blaadjes uit bomen eet?', uitleg: 'Een giraf eet blaadjes hoog in de bomen. Dan kan hij niet de hele dag in de zee zwemmen. Die zin past niet.' } },
-  { id: 'ma-bew-2', band: 'A', vh: 'bewaken', al: [['In de klas van meester Ruben staan vijf tafelgroepjes.', 'Bij elk groepje staat een plant.', 'Op vrijdag geven de kinderen alle planten water.']],
+  { id: 'ma-bew-2', niv: 3, vh: 'bewaken', al: [['In de klas van meester Ruben staan vijf tafelgroepjes.', 'Bij elk groepje staat een plant.', 'Op vrijdag geven de kinderen alle planten water.']],
     q: { vorm: 'wn', v: 'De kinderen geven de planten elke dag water.', ok: 'niet', bw: [0, 2],
       hint: 'Lees de laatste zin precies. Op welke dag?', uitleg: 'Er staat "Op vrijdag". Dat is één dag per week, niet elke dag.' } },
-  { id: 'ma-bew-3', band: 'A', vh: 'bewaken', al: [['Fenna gaat in de zomer met haar vader kamperen.', 'Ze nemen een tent, slaapzakken en een kookstel mee.', 'Fenna neemt ook haar knuffel mee.']],
+  { id: 'ma-bew-3', niv: 3, vh: 'bewaken', al: [['Fenna gaat in de zomer met haar vader kamperen.', 'Ze nemen een tent, slaapzakken en een kookstel mee.', 'Fenna neemt ook haar knuffel mee.']],
     q: { vorm: 'wn', v: 'Fenna en haar vader gaan naar Frankrijk.', ok: 'staat', bw: null,
       hint: 'Zoek in de tekst waar ze naartoe gaan. Staat het erin?', uitleg: 'De tekst zegt niet waar ze gaan kamperen. Frankrijk kan, maar het staat er niet.' } },
 
-  // ---------- band B ----------
-  { id: 'mb-verw-1', band: 'B', vh: 'verwijzen', al: [['De gemeente wil een nieuw fietspad aanleggen langs de rivier.', 'Omwonenden zijn daar niet allemaal blij mee.', 'Zij vrezen dat het er drukker wordt.', 'De wethouder belooft dat het pad pas komt als er een goed plan voor parkeren ligt.']],
+  // ---------- niveau 5 (groep 7) ----------
+  { id: 'mb-verw-1', niv: 5, vh: 'verwijzen', al: [['De gemeente wil een nieuw fietspad aanleggen langs de rivier.', 'Omwonenden zijn daar niet allemaal blij mee.', 'Zij vrezen dat het er drukker wordt.', 'De wethouder belooft dat het pad pas komt als er een goed plan voor parkeren ligt.']],
     q: { vorm: 'klik', doel: 'woord', v: 'Klik op het woord waar "Zij" in zin 3 naar verwijst.', ok: [[0, 1, 'Omwonenden']],
       hint: 'Wie zijn er in de zin ervoor niet blij?', uitleg: '"Zij" wijst terug naar de omwonenden: de mensen die bij de rivier wonen.' } },
-  { id: 'mb-verw-2', band: 'B', vh: 'verwijzen', al: [['In de winter van 1944 op 1945 was er in het westen van Nederland bijna geen eten.', 'Deze periode staat bekend als de Hongerwinter.', 'Mensen aten zelfs bloembollen om te overleven.']],
+  { id: 'mb-verw-2', niv: 5, vh: 'verwijzen', al: [['In de winter van 1944 op 1945 was er in het westen van Nederland bijna geen eten.', 'Deze periode staat bekend als de Hongerwinter.', 'Mensen aten zelfs bloembollen om te overleven.']],
     q: { vorm: 'mc', v: 'Waar verwijst "Deze periode" naar?', o: [{ t: 'De winter van 1944 op 1945', ok: 1 }, { t: 'De hele Tweede Wereldoorlog', f: 'eigen' }, { t: 'De tijd dat mensen bloembollen kweekten', f: 'eigen' }, { t: 'Het westen van Nederland', f: 'verwijs' }], bw: [0, 0],
       hint: 'Een periode is een stuk tijd. Welk stuk tijd wordt in zin 1 genoemd?', uitleg: 'Zin 1 noemt de winter van 1944 op 1945. "Deze periode" verwijst naar die winter. Het westen is een plek, geen periode.' } },
-  { id: 'mb-verw-3', band: 'B', vh: 'verwijzen', al: [['Koala’s eten bijna alleen bladeren van de eucalyptus.', 'Die bladeren bevatten weinig voedingsstoffen.', 'Daarom slapen deze dieren tot wel achttien uur per dag.', 'Zo sparen ze energie.']],
+  { id: 'mb-verw-3', niv: 5, vh: 'verwijzen', al: [['Koala’s eten bijna alleen bladeren van de eucalyptus.', 'Die bladeren bevatten weinig voedingsstoffen.', 'Daarom slapen deze dieren tot wel achttien uur per dag.', 'Zo sparen ze energie.']],
     q: { vorm: 'klik', doel: 'woord', v: 'Klik op het woord waar "deze dieren" naar verwijst.', ok: [[0, 0, 'Koala’s']],
       hint: 'Over welk dier gaat de tekst?', uitleg: 'De tekst gaat over koala’s. "Deze dieren" is een ander woord voor koala’s.' } },
-  { id: 'mb-sign-1', band: 'B', vh: 'signaal', al: [['Elektrische auto’s stoten tijdens het rijden geen uitlaatgassen uit.', 'Toch zijn ze niet helemaal schoon.', 'Voor de batterij zijn namelijk metalen nodig die in mijnen worden gewonnen.', 'Bovendien komt de stroom niet altijd uit zon of wind.']],
+  { id: 'mb-sign-1', niv: 5, vh: 'signaal', al: [['Elektrische auto’s stoten tijdens het rijden geen uitlaatgassen uit.', 'Toch zijn ze niet helemaal schoon.', 'Voor de batterij zijn namelijk metalen nodig die in mijnen worden gewonnen.', 'Bovendien komt de stroom niet altijd uit zon of wind.']],
     q: { vorm: 'klik', doel: 'woord', v: 'Klik op het signaalwoord dat een tegenstelling aangeeft.', ok: [[0, 1, 'Toch']],
       hint: 'Zin 1 zegt iets goeds. Welk woord draait dat om?', uitleg: '"Toch" geeft een tegenstelling: ze stoten geen uitlaatgassen uit, maar zijn toch niet helemaal schoon.' } },
-  { id: 'mb-sign-2', band: 'B', vh: 'signaal', al: [['Sinds de school een moestuin heeft, eten veel leerlingen meer groente.', 'Ze hebben de groente namelijk zelf gezaaid en verzorgd.', 'Kinderen proeven eerder iets wat ze zelf hebben gekweekt.']],
+  { id: 'mb-sign-2', niv: 5, vh: 'signaal', al: [['Sinds de school een moestuin heeft, eten veel leerlingen meer groente.', 'Ze hebben de groente namelijk zelf gezaaid en verzorgd.', 'Kinderen proeven eerder iets wat ze zelf hebben gekweekt.']],
     q: { vorm: 'mc', v: 'Welk verband geeft "namelijk" in zin 2 aan?', o: [{ t: 'Een reden of uitleg', ok: 1 }, { t: 'Een tegenstelling', f: 'signaal' }, { t: 'Een voorwaarde', f: 'signaal' }, { t: 'Een volgorde in de tijd', f: 'signaal' }], bw: [0, 1],
       hint: 'Zin 2 zegt waarom iets uit zin 1 gebeurt.', uitleg: '"Namelijk" kondigt een reden aan: leerlingen eten meer groente, want ze hebben die zelf gekweekt.' } },
-  { id: 'mb-sign-3', band: 'B', vh: 'signaal', al: [['Je mag de schoolbibliotheek gebruiken, mits je de boeken op tijd terugbrengt.', 'Wie te laat is, mag een week lang niets lenen.', 'Ben je een boek kwijt, dan meld je dat bij de mediathecaris.']],
+  { id: 'mb-sign-3', niv: 5, vh: 'signaal', al: [['Je mag de schoolbibliotheek gebruiken, mits je de boeken op tijd terugbrengt.', 'Wie te laat is, mag een week lang niets lenen.', 'Ben je een boek kwijt, dan meld je dat bij de mediathecaris.']],
     q: { vorm: 'mc', v: 'Wat betekent "mits" in zin 1?', o: [{ t: 'Op voorwaarde dat', ok: 1 }, { t: 'Omdat', f: 'signaal' }, { t: 'Hoewel', f: 'signaal' }, { t: 'Daarna', f: 'signaal' }], bw: [0, 0],
       hint: 'Mag je de bibliotheek altijd gebruiken, of alleen als je iets doet?', uitleg: '"Mits" geeft een voorwaarde: je mag de bibliotheek gebruiken als je de boeken op tijd terugbrengt.' } },
-  { id: 'mb-woord-1', band: 'B', vh: 'woord', al: [['De bouw van de brug liep vertraging op.', 'Door de strenge vorst kon het beton niet goed uitharden.', 'De aannemer verwacht dat de brug drie weken later opengaat dan gepland.']],
+  { id: 'mb-woord-1', niv: 5, vh: 'woord', al: [['De bouw van de brug liep vertraging op.', 'Door de strenge vorst kon het beton niet goed uitharden.', 'De aannemer verwacht dat de brug drie weken later opengaat dan gepland.']],
     q: { vorm: 'mc', v: 'Wat betekent "vertraging oplopen" hier?', o: [{ t: 'Later klaar zijn dan gepland', ok: 1 }, { t: 'Sneller klaar zijn dan gepland', f: 'omgekeerd' }, { t: 'Helemaal stoppen met bouwen', f: 'eigen' }, { t: 'Kapotgaan door de vorst', f: 'deel' }], bw: [0, 2],
       hint: 'De laatste zin zegt wanneer de brug opengaat.', uitleg: 'De brug gaat drie weken later open dan gepland. Vertraging oplopen betekent dus: later klaar zijn.' } },
-  { id: 'mb-woord-2', band: 'B', vh: 'woord', al: [['Steeds meer bedrijven laten hun spullen per schip vervoeren in plaats van per vrachtwagen.', 'Een schip kan in één keer een enorme lading meenemen.', 'Dat is goedkoper en vaak ook beter voor het milieu.']],
+  { id: 'mb-woord-2', niv: 5, vh: 'woord', al: [['Steeds meer bedrijven laten hun spullen per schip vervoeren in plaats van per vrachtwagen.', 'Een schip kan in één keer een enorme lading meenemen.', 'Dat is goedkoper en vaak ook beter voor het milieu.']],
     q: { vorm: 'klik', doel: 'woord', v: 'Klik op het woord dat betekent: alle spullen die in één keer worden vervoerd.', ok: [[0, 1, 'lading']],
       hint: 'Zoek in zin 2 wat een schip meeneemt.', uitleg: 'Een lading is alles wat een schip of vrachtwagen in één keer vervoert.' } },
-  { id: 'mb-woord-3', band: 'B', vh: 'woord', al: [['De burgemeester was sceptisch over het plan voor een skatebaan.', 'Hij betwijfelde of er genoeg jongeren gebruik van zouden maken.', 'Pas toen tweehonderd jongeren een petitie tekenden, veranderde hij van mening.']],
+  { id: 'mb-woord-3', niv: 5, vh: 'woord', al: [['De burgemeester was sceptisch over het plan voor een skatebaan.', 'Hij betwijfelde of er genoeg jongeren gebruik van zouden maken.', 'Pas toen tweehonderd jongeren een petitie tekenden, veranderde hij van mening.']],
     q: { vorm: 'mc', v: 'Wat betekent "sceptisch" in zin 1?', o: [{ t: 'Twijfelend, niet overtuigd', ok: 1 }, { t: 'Enthousiast', f: 'omgekeerd' }, { t: 'Boos', f: 'eigen' }, { t: 'Onverschillig, het maakte hem niet uit', f: 'eigen' }], bw: [0, 1],
       hint: 'Zin 2 legt uit wat de burgemeester dacht.', uitleg: 'Zin 2 zegt dat hij twijfelde. Wie sceptisch is, twijfelt of iets wel goed is.' } },
-  { id: 'mb-stru-1', band: 'B', vh: 'structuur', al: [['Een goede nachtrust is belangrijk voor je schoolprestaties.', 'Tijdens je slaap slaan je hersenen op wat je overdag hebt geleerd.', 'Wie te weinig slaapt, kan zich de volgende dag slechter concentreren.', 'Ook je humeur wordt er vaak slechter van.']],
+  { id: 'mb-stru-1', niv: 5, vh: 'structuur', al: [['Een goede nachtrust is belangrijk voor je schoolprestaties.', 'Tijdens je slaap slaan je hersenen op wat je overdag hebt geleerd.', 'Wie te weinig slaapt, kan zich de volgende dag slechter concentreren.', 'Ook je humeur wordt er vaak slechter van.']],
     q: { vorm: 'klik', doel: 'zin', v: 'Klik op de kernzin van deze alinea.', ok: [[0, 0]],
       hint: 'Welke zin zegt het belangrijkste? De andere zinnen onderbouwen die.', uitleg: 'De kernzin is de eerste zin. De andere zinnen leggen uit waarom slaap belangrijk is voor school.' } },
-  { id: 'mb-stru-2', band: 'B', vh: 'structuur', al: [['Aan het begin van de twintigste eeuw was de Zuiderzee nog een open binnenzee.', 'Bij stormen liepen de dorpen langs de kust vaak onder water.', 'Daarom werd de Afsluitdijk aangelegd, die in 1932 werd gesloten.', 'Sindsdien heet het water achter de dijk het IJsselmeer.']],
+  { id: 'mb-stru-2', niv: 5, vh: 'structuur', al: [['Aan het begin van de twintigste eeuw was de Zuiderzee nog een open binnenzee.', 'Bij stormen liepen de dorpen langs de kust vaak onder water.', 'Daarom werd de Afsluitdijk aangelegd, die in 1932 werd gesloten.', 'Sindsdien heet het water achter de dijk het IJsselmeer.']],
     q: { vorm: 'mc', v: 'Welke tekststructuur heeft deze alinea?', o: [{ t: 'Probleem en oplossing', ok: 1 }, { t: 'Een vergelijking', f: 'structuur' }, { t: 'Een mening met argumenten', f: 'structuur' }, { t: 'Een opsomming van voorbeelden', f: 'structuur' }], bw: [0, 2],
       hint: 'Wat ging er mis, en wat deden mensen daaraan?', uitleg: 'Het probleem: dorpen liepen onder water. De oplossing: de Afsluitdijk. "Daarom" verbindt die twee.' } },
-  { id: 'mb-stru-3', band: 'B', vh: 'structuur', al: [['Een kraai en een raaf lijken op elkaar, maar er zijn duidelijke verschillen.', 'Een raaf is veel groter dan een kraai.', 'Daarnaast heeft een raaf een zwaardere snavel.', 'Ook de roep verschilt: een kraai krast, een raaf maakt een diep, rollend geluid.']],
+  { id: 'mb-stru-3', niv: 5, vh: 'structuur', al: [['Een kraai en een raaf lijken op elkaar, maar er zijn duidelijke verschillen.', 'Een raaf is veel groter dan een kraai.', 'Daarnaast heeft een raaf een zwaardere snavel.', 'Ook de roep verschilt: een kraai krast, een raaf maakt een diep, rollend geluid.']],
     q: { vorm: 'mc', v: 'Welke tekststructuur heeft deze alinea?', o: [{ t: 'Een vergelijking', ok: 1 }, { t: 'Probleem en oplossing', f: 'structuur' }, { t: 'Oorzaak en gevolg', f: 'structuur' }, { t: 'Een volgorde in de tijd', f: 'structuur' }], bw: [0, 0],
       hint: 'Hoeveel dingen worden er besproken? Wat doet de tekst ermee?', uitleg: 'De tekst bespreekt twee vogels en noemt verschillen. Dat is een vergelijking.' } },
-  { id: 'mb-inf-1', band: 'B', vh: 'infereren', al: [['Toen de bel ging, pakte Yara snel haar tas.', 'Ze keek nog één keer naar het rapport in haar hand en glimlachte.', 'Thuis rende ze meteen naar de keuken om het aan haar vader te laten zien.']],
+  { id: 'mb-inf-1', niv: 5, vh: 'infereren', al: [['Toen de bel ging, pakte Yara snel haar tas.', 'Ze keek nog één keer naar het rapport in haar hand en glimlachte.', 'Thuis rende ze meteen naar de keuken om het aan haar vader te laten zien.']],
     q: { vorm: 'mc', v: 'Wat kun je afleiden over het rapport van Yara?', o: [{ t: 'Yara was blij met haar rapport.', ok: 1 }, { t: 'Yara had een slecht rapport.', f: 'omgekeerd' }, { t: 'Het rapport was van haar vader.', f: 'verwijs' }, { t: 'Yara moest het rapport inleveren.', f: 'eigen' }], bw: [0, 1],
       hint: 'Wat doet Yara als ze naar het rapport kijkt? En thuis?', uitleg: 'Ze glimlacht en rent naar huis om het te laten zien. Dat doe je als je blij bent met je rapport.' } },
-  { id: 'mb-inf-2', band: 'B', vh: 'infereren', al: [['De bakker zette om vijf uur ’s ochtends de ovens aan.', 'Om zeven uur stonden de eerste klanten al voor de deur.', 'Om negen uur waren alle croissants op.']],
+  { id: 'mb-inf-2', niv: 5, vh: 'infereren', al: [['De bakker zette om vijf uur ’s ochtends de ovens aan.', 'Om zeven uur stonden de eerste klanten al voor de deur.', 'Om negen uur waren alle croissants op.']],
     q: { vorm: 'mc', v: 'Wat kun je hieruit afleiden?', o: [{ t: 'De croissants waren populair bij de klanten.', ok: 1 }, { t: 'De bakker had te veel croissants gebakken.', f: 'omgekeerd' }, { t: 'De winkel ging om negen uur dicht.', f: 'eigen' }, { t: 'De ovens waren kapot.', f: 'eigen' }], bw: [0, 2],
       hint: 'Wat betekent het als iets al na twee uur op is?', uitleg: 'Al om negen uur was alles verkocht. Veel klanten wilden dus croissants: ze waren populair.' } },
-  { id: 'mb-inf-3', band: 'B', vh: 'infereren', al: [['Bij de ingang van het park staat een bord: honden aan de lijn.', 'Toch rent er een hond los over het gras.', 'Een parkwachter loopt met een boekje in zijn hand naar de eigenaar toe.']],
+  { id: 'mb-inf-3', niv: 5, vh: 'infereren', al: [['Bij de ingang van het park staat een bord: honden aan de lijn.', 'Toch rent er een hond los over het gras.', 'Een parkwachter loopt met een boekje in zijn hand naar de eigenaar toe.']],
     q: { vorm: 'mc', v: 'Wat gaat de parkwachter waarschijnlijk doen?', o: [{ t: 'De eigenaar aanspreken op de regel, of een boete geven', ok: 1 }, { t: 'Met de hond spelen', f: 'eigen' }, { t: 'Het bord weghalen', f: 'eigen' }, { t: 'Vragen hoe laat het is', f: 'eigen' }], bw: [0, 2],
       hint: 'Combineer het bord met wat de hond doet.', uitleg: 'Op het bord staat een regel en de hond houdt zich er niet aan. Een parkwachter met een boekje gaat daar waarschijnlijk iets van zeggen.' } },
-  { id: 'mb-bew-1', band: 'B', vh: 'bewaken', al: [['Een walvis is geen vis, maar een zoogdier.', 'Hij ademt met longen en moet daarom regelmatig naar boven om lucht te halen.', 'Een jonge walvis drinkt melk bij zijn moeder.', 'Een walvis haalt adem met kieuwen, net als een vis.']],
+  { id: 'mb-bew-1', niv: 5, vh: 'bewaken', al: [['Een walvis is geen vis, maar een zoogdier.', 'Hij ademt met longen en moet daarom regelmatig naar boven om lucht te halen.', 'Een jonge walvis drinkt melk bij zijn moeder.', 'Een walvis haalt adem met kieuwen, net als een vis.']],
     q: { vorm: 'klik', doel: 'zin', v: 'Eén zin spreekt de rest van de tekst tegen. Klik op die zin.', ok: [[0, 3]],
       hint: 'Waarmee ademt een walvis volgens zin 2?', uitleg: 'Zin 2 zegt dat een walvis met longen ademt. De laatste zin zegt kieuwen. Die zinnen spreken elkaar tegen.' } },
-  { id: 'mb-bew-2', band: 'B', vh: 'bewaken', al: [['In een klas van 28 leerlingen vroeg juf Esra wie er in de vakantie een boek had gelezen.', 'Twintig leerlingen staken hun vinger op.', 'De anderen vertelden dat ze vooral buiten hadden gespeeld.']],
+  { id: 'mb-bew-2', niv: 5, vh: 'bewaken', al: [['In een klas van 28 leerlingen vroeg juf Esra wie er in de vakantie een boek had gelezen.', 'Twintig leerlingen staken hun vinger op.', 'De anderen vertelden dat ze vooral buiten hadden gespeeld.']],
     q: { vorm: 'wn', v: 'Iedereen in de klas had in de vakantie een boek gelezen.', ok: 'niet', bw: [0, 1],
       hint: 'Hoeveel leerlingen zijn er, en hoeveel staken hun vinger op?', uitleg: 'Er zijn 28 leerlingen en twintig staken hun vinger op. Acht leerlingen lazen dus geen boek.' } },
-  { id: 'mb-bew-3', band: 'B', vh: 'bewaken', al: [['Het museum is open van dinsdag tot en met zondag.', 'Kinderen tot twaalf jaar mogen gratis naar binnen.', 'In de zomervakantie is er elke middag een speurtocht.']],
+  { id: 'mb-bew-3', niv: 5, vh: 'bewaken', al: [['Het museum is open van dinsdag tot en met zondag.', 'Kinderen tot twaalf jaar mogen gratis naar binnen.', 'In de zomervakantie is er elke middag een speurtocht.']],
     q: { vorm: 'wn', v: 'Het museum heeft een café met een terras.', ok: 'staat', bw: null,
       hint: 'Zoek in de tekst iets over een café.', uitleg: 'Er staat niets over een café in de tekst. Misschien is het er wel, maar dat kun je uit deze tekst niet weten.' } },
-  { id: 'mb-krit-1', band: 'B', vh: 'kritisch', al: [['Het schoolplein krijgt in de zomervakantie meer groen.', 'Er komen bomen, een moestuin en een waterpomp.', 'Volgens mij wordt het daardoor het mooiste schoolplein van de stad.', 'De werkzaamheden duren zes weken.']],
+  { id: 'mb-krit-1', niv: 5, vh: 'kritisch', al: [['Het schoolplein krijgt in de zomervakantie meer groen.', 'Er komen bomen, een moestuin en een waterpomp.', 'Volgens mij wordt het daardoor het mooiste schoolplein van de stad.', 'De werkzaamheden duren zes weken.']],
     q: { vorm: 'klik', doel: 'zin', v: 'Klik op de zin met een mening.', ok: [[0, 2]],
       hint: 'Een mening kun je niet controleren. Welke zin is wat iemand vindt?', uitleg: '"Volgens mij" laat zien dat het een mening is. Of iets het mooiste is, kun je niet meten.' } },
-  { id: 'mb-krit-2', band: 'B', vh: 'kritisch', al: [['Rond 21 juni is de dag in Nederland het langst van het jaar.', 'De zon komt dan al voor zes uur ’s ochtends op.', 'Iedereen zou die dag vrij moeten krijgen.']],
+  { id: 'mb-krit-2', niv: 5, vh: 'kritisch', al: [['Rond 21 juni is de dag in Nederland het langst van het jaar.', 'De zon komt dan al voor zes uur ’s ochtends op.', 'Iedereen zou die dag vrij moeten krijgen.']],
     q: { vorm: 'mc', v: 'Welke zin is een mening?', o: [{ t: 'Iedereen zou die dag vrij moeten krijgen.', ok: 1 }, { t: 'Rond 21 juni is de dag het langst van het jaar.', f: 'kritisch' }, { t: 'De zon komt dan al voor zes uur op.', f: 'kritisch' }, { t: 'Geen enkele zin; het zijn allemaal feiten.', f: 'kritisch' }], bw: [0, 2],
       hint: 'Welke zin kun je niet nakijken in een boek of op een kalender?', uitleg: 'De lengte van de dag en de tijd van zonsopkomst kun je controleren. Dat iedereen vrij zou moeten krijgen, is wat iemand vindt.' } },
-  { id: 'mb-krit-3', band: 'B', vh: 'kritisch', al: [['De gemeente wil op zaterdag de winkelstraat autovrij maken.', 'Winkeliers zijn bang dat er dan minder klanten komen.', 'Fietsers en wandelaars zijn juist blij, omdat het veiliger wordt.']],
+  { id: 'mb-krit-3', niv: 5, vh: 'kritisch', al: [['De gemeente wil op zaterdag de winkelstraat autovrij maken.', 'Winkeliers zijn bang dat er dan minder klanten komen.', 'Fietsers en wandelaars zijn juist blij, omdat het veiliger wordt.']],
     q: { vorm: 'mc', v: 'Welk argument geven de winkeliers?', o: [{ t: 'Er komen dan misschien minder klanten.', ok: 1 }, { t: 'Het wordt veiliger in de straat.', f: 'omgekeerd' }, { t: 'De straat wordt op zaterdag autovrij.', f: 'deel' }, { t: 'Fietsers en wandelaars zijn blij.', f: 'omgekeerd' }], bw: [0, 1],
       hint: 'Zoek de zin die over winkeliers gaat.', uitleg: 'De winkeliers zijn bang voor minder klanten. Dat het veiliger wordt, is het argument van fietsers en wandelaars.' } }
 ];
@@ -532,8 +532,8 @@ const BL_MICRO = [
 BL_THEMAS.push({ id: 'verkeer', naam: 'Veilig in het verkeer', ic: '🚲', zin: 'Wat moet je weten om veilig te fietsen?' });
 
 BL_TEKSTEN.push(
-  // ===================== VERKEER · groep 5-6 =====================
-  { id: 'vk-a1', thema: 'verkeer', band: 'A', nr: 1, titel: 'Zien en gezien worden',
+  // ===================== VERKEER · niveau 3 (groep 5) =====================
+  { id: 'vk-a1', thema: 'verkeer', niv: 3, nr: 1, titel: 'Zien en gezien worden',
     al: [
       ['In de winter is het vaak al donker als je uit school fietst.', 'Dan moet je je fietslicht aanzetten.', 'Voor op je fiets zit een wit of geel lampje.', 'Achter zit een rood lampje.'],
       ['Licht helpt jou om de weg te zien.', 'Maar het belangrijkste is dat anderen jóú zien.', 'Een automobilist ziet een fietser zonder licht vaak pas als het te laat is.', 'Zet je licht dus ook aan als het schemert of mist.'],
@@ -562,7 +562,7 @@ BL_TEKSTEN.push(
         uitleg: 'Wit of geel zit voor. Achter zit een rood lampje.' }
     ] },
 
-  { id: 'vk-a2', thema: 'verkeer', band: 'A', nr: 2, titel: 'Wie mag eerst?',
+  { id: 'vk-a2', thema: 'verkeer', niv: 3, nr: 2, titel: 'Wie mag eerst?',
     al: [
       ['Op een kruispunt komen wegen bij elkaar.', 'Soms rijden er van twee kanten tegelijk mensen naartoe.', 'Wie mag er dan als eerste door?', 'Dat staat in de verkeersregels, zodat niemand hoeft te raden.'],
       ['Staan er geen borden en geen strepen op de weg, dan is het een gelijkwaardig kruispunt.', 'Daar geldt een simpele regel: verkeer van rechts gaat voor.', 'Komt er iemand van rechts, dan wacht jij dus.'],
@@ -591,7 +591,7 @@ BL_TEKSTEN.push(
         uitleg: 'De zin ervoor gaat over een gelijkwaardig kruispunt. Op die plek geldt de regel.' }
     ] },
 
-  { id: 'vk-a3', thema: 'verkeer', band: 'A', nr: 3, titel: 'Pas op voor de dode hoek',
+  { id: 'vk-a3', thema: 'verkeer', niv: 3, nr: 3, titel: 'Pas op voor de dode hoek',
     al: [
       ['Een vrachtwagenchauffeur zit hoog in zijn cabine.', 'Hij heeft veel spiegels, maar toch kan hij niet alles zien.', 'Vlak naast en vlak voor de vrachtwagen zijn plekken die hij niet ziet.', 'Zo’n plek heet een dode hoek.'],
       ['Vooral rechts naast de vrachtwagen is het gevaarlijk.', 'Slaat de vrachtwagen rechtsaf, dan kan hij een fietser raken die daar staat.', 'De chauffeur heeft die fietser dan niet gezien.', 'Zulke ongelukken gebeuren helaas nog elk jaar.'],
@@ -619,8 +619,8 @@ BL_TEKSTEN.push(
         uitleg: 'In alinea 1 staat: "Hij heeft veel spiegels". Dus niet maar één.' }
     ] },
 
-  // ===================== VERKEER · groep 7-8 =====================
-  { id: 'vk-b1', thema: 'verkeer', band: 'B', nr: 1, titel: 'Waarom een rotonde veiliger is',
+  // ===================== VERKEER · niveau 5 (groep 7) =====================
+  { id: 'vk-b1', thema: 'verkeer', niv: 5, nr: 1, titel: 'Waarom een rotonde veiliger is',
     al: [
       ['Vroeger had bijna elk dorp een gewoon kruispunt in het midden.', 'Tegenwoordig zie je op veel van die plekken een rotonde.', 'Daar is een goede reden voor: op een rotonde gebeuren minder ernstige ongelukken.'],
       ['Dat komt in de eerste plaats door de snelheid.', 'Omdat je om het middeneiland heen moet sturen, moet je afremmen.', 'Bij een lage snelheid is een botsing veel minder zwaar.', 'Ook fietsers en voetgangers hebben daar voordeel van.'],
@@ -654,7 +654,7 @@ BL_TEKSTEN.push(
         uitleg: 'Als iedereen dezelfde kant op rijdt, kom je elkaar niet van voren tegen. Daardoor zijn er minder gevaarlijke punten.' }
     ] },
 
-  { id: 'vk-b2', thema: 'verkeer', band: 'B', nr: 2, titel: 'Handen aan het stuur',
+  { id: 'vk-b2', thema: 'verkeer', niv: 5, nr: 2, titel: 'Handen aan het stuur',
     al: [
       ['Sinds 1 juli 2019 mag je op de fiets je telefoon niet meer vasthouden.', 'Dat geldt ook als je stilstaat voor een stoplicht.', 'Word je betrapt, dan krijg je een boete.', 'Voor automobilisten gold zo’n verbod al sinds 2002.'],
       ['De regel kwam er omdat veel fietsers op hun scherm keken in plaats van op de weg.', 'Wie een bericht typt, kijkt al snel een paar seconden niet voor zich uit.', 'In die tijd fiets je al snel tien tot twintig meter zonder iets te zien.', 'Volgens onderzoekers reageren fietsers die met hun telefoon bezig zijn duidelijk later op gevaar.'],
@@ -687,7 +687,7 @@ BL_TEKSTEN.push(
         uitleg: 'Na het betrappen volgt een boete. Je bent dus gezien terwijl je iets deed wat niet mag.' }
     ] },
 
-  { id: 'vk-b3', thema: 'verkeer', band: 'B', nr: 3, titel: 'Een straat zonder auto’s',
+  { id: 'vk-b3', thema: 'verkeer', niv: 5, nr: 3, titel: 'Een straat zonder auto’s',
     al: [
       ['Bij veel basisscholen is het ’s ochtends een drukte van belang.', 'Ouders zetten hun kinderen met de auto vlak voor de deur af.', 'Daardoor wordt het voor kinderen die lopen of fietsen juist gevaarlijker.'],
       ['Sommige gemeenten proberen daarom een schoolstraat uit.', 'Bij een schoolstraat mogen er rond het begin en het einde van de schooldag geen auto’s in de straat rijden.', 'Een hek of een paar vrijwilligers houden de straat dan vrij.'],
@@ -721,9 +721,9 @@ BL_TEKSTEN.push(
         uitleg: 'De hele tekst gaat over de schoolstraat. Gemeenten proberen eerst een paar weken een schoolstraat uit.' }
     ] },
 
-  // ===================== NIVEAUTOETS groep 5-6 -> 7-8 =====================
-  // Teksten op het niveau van groep 7-8, nergens anders gebruikt. Geen hints tijdens de toets; 8 van de 10 goed = gehaald.
-  { id: 'toets-a1', thema: 'toets', band: 'A', toets: true, nr: 1, titel: 'Van loopmachine tot fiets',
+  // ===================== NIVEAUTOETS niveau 3 -> 4 =====================
+  // Teksten op niveau 4 (groep 6), nergens anders gebruikt. toets: n = de toets om niveau n te verlaten. Geen hints; 80% goed = gehaald.
+  { id: 'toets-a1', thema: 'toets', niv: 4, toets: 3, nr: 1, titel: 'Van loopmachine tot fiets',
     al: [
       ['De eerste fiets had geen trappers.', 'In 1817 bedacht de Duitser Karl Drais een houten loopmachine.', 'Je zat erop en zette je af met je voeten, zoals op een loopfietsje.'],
       ['Ongeveer vijftig jaar later kwamen er fietsen met trappers aan het voorwiel.', 'Om sneller te gaan, maakten de bouwers dat voorwiel steeds groter.', 'Zo ontstond de hoge bi, met een enorm voorwiel en een klein achterwiel.', 'Hard rijden kon wel, maar wie viel, viel van grote hoogte.'],
@@ -747,7 +747,7 @@ BL_TEKSTEN.push(
         hint: '', uitleg: 'De eerste fiets had geen trappers. De ketting kwam pas rond 1885.' }
     ] },
 
-  { id: 'toets-a2', thema: 'toets', band: 'A', toets: true, nr: 2, titel: 'Waar komt regen vandaan?',
+  { id: 'toets-a2', thema: 'toets', niv: 4, toets: 3, nr: 2, titel: 'Waar komt regen vandaan?',
     al: [
       ['Water verdwijnt nooit echt.', 'Als de zon op de zee, een meer of een plas schijnt, verdampt er water.', 'Het wordt dan waterdamp: een gas dat je niet kunt zien.', 'Hoe warmer het is, hoe sneller dat gaat.'],
       ['Warme lucht met waterdamp stijgt op.', 'Hoog in de lucht is het kouder.', 'Daar verandert de waterdamp weer in piepkleine druppeltjes.', 'Heel veel van die druppeltjes samen vormen een wolk.'],
@@ -772,42 +772,42 @@ BL_TEKSTEN.push(
 
 // Micro-teksten met de nieuwe vraagvormen: gatentekst (signaalwoorden) en ordenen (structuur).
 BL_MICRO.push(
-  // ---------- band A ----------
-  { id: 'ma-gat-1', band: 'A', vh: 'signaal', al: [['Het was heel koud buiten.', 'Daarom trok Fleur haar dikke jas aan.', 'Ze deed ook een muts op.']],
+  // ---------- niveau 3 (groep 5) ----------
+  { id: 'ma-gat-1', niv: 3, vh: 'signaal', al: [['Het was heel koud buiten.', 'Daarom trok Fleur haar dikke jas aan.', 'Ze deed ook een muts op.']],
     q: { vorm: 'gat', v: 'Welk woord past op de lege plek?', plek: [0, 1], woord: 'Daarom',
       o: [{ t: 'Daarom', ok: 1 }, { t: 'Toch', f: 'signaal' }, { t: 'Want', f: 'signaal' }, { t: 'Maar', f: 'signaal' }],
       hint: 'Fleur trekt een dikke jas aan. Komt dat door de kou, of gebeurt het ondanks de kou?', uitleg: 'Het was koud. Het gevolg: Fleur trok haar dikke jas aan. Bij een gevolg past "Daarom".' } },
-  { id: 'ma-gat-2', band: 'A', vh: 'signaal', al: [['Lars gaat vandaag vroeg naar bed, want morgen moet hij al om zes uur op.', 'Dan gaat hij met de klas op schoolreis.']],
+  { id: 'ma-gat-2', niv: 3, vh: 'signaal', al: [['Lars gaat vandaag vroeg naar bed, want morgen moet hij al om zes uur op.', 'Dan gaat hij met de klas op schoolreis.']],
     q: { vorm: 'gat', v: 'Welk woord past op de lege plek?', plek: [0, 0], woord: 'want',
       o: [{ t: 'want', ok: 1 }, { t: 'maar', f: 'signaal' }, { t: 'toen', f: 'signaal' }, { t: 'of', f: 'signaal' }],
       hint: 'Na de lege plek staat waarom Lars vroeg naar bed gaat. Welk woord geeft een reden?', uitleg: 'Lars gaat vroeg naar bed omdat hij morgen vroeg op moet. Dat is een reden, en bij een reden past "want".' } },
-  { id: 'ma-gat-3', band: 'A', vh: 'signaal', al: [['Pinguïns zijn vogels.', 'Toch kunnen ze niet vliegen.', 'Ze zijn wel heel goede zwemmers.']],
+  { id: 'ma-gat-3', niv: 3, vh: 'signaal', al: [['Pinguïns zijn vogels.', 'Toch kunnen ze niet vliegen.', 'Ze zijn wel heel goede zwemmers.']],
     q: { vorm: 'gat', v: 'Welk woord past op de lege plek?', plek: [0, 1], woord: 'Toch',
       o: [{ t: 'Toch', ok: 1 }, { t: 'Daarom', f: 'signaal' }, { t: 'Daarna', f: 'signaal' }, { t: 'Ook', f: 'signaal' }],
       hint: 'De meeste vogels kunnen vliegen. Is het bij pinguïns hetzelfde of juist anders?', uitleg: 'Je verwacht dat vogels vliegen, maar pinguïns doen dat niet. Bij zo’n tegenstelling past "Toch".' } },
-  { id: 'ma-ord-1', band: 'A', vh: 'structuur', al: [['Tim pakt een boterham uit de zak.', 'Hij smeert er boter op.', 'Daarna legt hij er een plak kaas op.', 'Tot slot eet hij de boterham lekker op.']],
+  { id: 'ma-ord-1', niv: 3, vh: 'structuur', al: [['Tim pakt een boterham uit de zak.', 'Hij smeert er boter op.', 'Daarna legt hij er een plak kaas op.', 'Tot slot eet hij de boterham lekker op.']],
     q: { vorm: 'orden', v: 'Zet de zinnen in de goede volgorde.',
       hint: 'Welke zin noemt Tim bij naam? Let daarna op woorden als "Daarna" en "Tot slot".', uitleg: 'Eerst pakt Tim de boterham, dan smeert hij boter, daarna komt de kaas en tot slot eet hij hem op.' } },
-  { id: 'ma-ord-2', band: 'A', vh: 'structuur', al: [['Noor vond een klein katje in het park.', 'Het katje miauwde zielig en had honger.', 'Daarom nam Noor het mee naar huis.', 'Daar kreeg het een bakje kattenvoer.']],
+  { id: 'ma-ord-2', niv: 3, vh: 'structuur', al: [['Noor vond een klein katje in het park.', 'Het katje miauwde zielig en had honger.', 'Daarom nam Noor het mee naar huis.', 'Daar kreeg het een bakje kattenvoer.']],
     q: { vorm: 'orden', v: 'Zet de zinnen in de goede volgorde.',
       hint: 'In welke zin wordt het katje voor het eerst genoemd? Let daarna op "Daarom" en "Daar".', uitleg: 'Eerst vindt Noor het katje, dan zie je dat het honger heeft, daarom neemt ze het mee en thuis krijgt het eten.' } },
-  // ---------- band B ----------
-  { id: 'mb-gat-1', band: 'B', vh: 'signaal', al: [['Veel mensen denken dat een tomaat een groente is.', 'Biologen noemen een tomaat echter een vrucht, omdat er zaadjes in zitten.']],
+  // ---------- niveau 5 (groep 7) ----------
+  { id: 'mb-gat-1', niv: 5, vh: 'signaal', al: [['Veel mensen denken dat een tomaat een groente is.', 'Biologen noemen een tomaat echter een vrucht, omdat er zaadjes in zitten.']],
     q: { vorm: 'gat', v: 'Welk woord past op de lege plek?', plek: [0, 1], woord: 'echter',
       o: [{ t: 'echter', ok: 1 }, { t: 'bovendien', f: 'signaal' }, { t: 'dus', f: 'signaal' }, { t: 'vervolgens', f: 'signaal' }],
       hint: 'Zeggen de twee zinnen hetzelfde, of spreken ze elkaar tegen?', uitleg: 'Veel mensen zeggen groente, biologen zeggen vrucht. Dat is een tegenstelling, dus past "echter".' } },
-  { id: 'mb-gat-2', band: 'B', vh: 'signaal', al: [['In de bult van een kameel zit geen water, maar vet.', 'Dat vet kan zijn lichaam omzetten in energie.', 'Een kameel kan dus lang zonder eten in de woestijn.']],
+  { id: 'mb-gat-2', niv: 5, vh: 'signaal', al: [['In de bult van een kameel zit geen water, maar vet.', 'Dat vet kan zijn lichaam omzetten in energie.', 'Een kameel kan dus lang zonder eten in de woestijn.']],
     q: { vorm: 'gat', v: 'Welk woord past op de lege plek?', plek: [0, 2], woord: 'dus',
       o: [{ t: 'dus', ok: 1 }, { t: 'daarentegen', f: 'signaal' }, { t: 'echter', f: 'signaal' }, { t: 'eerst', f: 'signaal' }],
       hint: 'De laatste zin is een conclusie uit de zinnen ervoor. Welk woord past bij een conclusie?', uitleg: 'Omdat het vet energie geeft, kan de kameel lang zonder eten. Dat is een conclusie, dus past "dus".' } },
-  { id: 'mb-gat-3', band: 'B', vh: 'signaal', al: [['Uilen jagen vooral in het donker.', 'Ze kunnen namelijk heel goed horen.', 'Zo vinden ze een muis, ook als ze die niet zien.']],
+  { id: 'mb-gat-3', niv: 5, vh: 'signaal', al: [['Uilen jagen vooral in het donker.', 'Ze kunnen namelijk heel goed horen.', 'Zo vinden ze een muis, ook als ze die niet zien.']],
     q: { vorm: 'gat', v: 'Welk woord past op de lege plek?', plek: [0, 1], woord: 'namelijk',
       o: [{ t: 'namelijk', ok: 1 }, { t: 'daarentegen', f: 'signaal' }, { t: 'vervolgens', f: 'signaal' }, { t: 'kortom', f: 'signaal' }],
       hint: 'Zin 2 legt uit waarom uilen in het donker kunnen jagen. Welk woord kondigt een uitleg of reden aan?', uitleg: 'Zin 2 geeft de reden dat uilen in het donker kunnen jagen. Daar past "namelijk" bij.' } },
-  { id: 'mb-ord-1', band: 'B', vh: 'structuur', al: [['In 1953 brak tijdens een zware storm op veel plaatsen de dijk door.', 'Grote delen van Zeeland liepen onder water.', 'Na die ramp besloot de regering de kust beter te beschermen.', 'Zo ontstonden de Deltawerken.']],
+  { id: 'mb-ord-1', niv: 5, vh: 'structuur', al: [['In 1953 brak tijdens een zware storm op veel plaatsen de dijk door.', 'Grote delen van Zeeland liepen onder water.', 'Na die ramp besloot de regering de kust beter te beschermen.', 'Zo ontstonden de Deltawerken.']],
     q: { vorm: 'orden', v: 'Zet de zinnen in de goede volgorde.',
       hint: 'Zoek eerst de oorzaak. Woorden als "Na die ramp" en "Zo" verwijzen terug naar iets wat al genoemd is.', uitleg: 'Eerst de storm, dan het gevolg (water in Zeeland), daarna het besluit en tot slot de Deltawerken.' } },
-  { id: 'mb-ord-2', band: 'B', vh: 'structuur', al: [['Door de warmte smelt het ijs rond de Noordpool steeds verder.', 'Daardoor kunnen ijsberen minder goed jagen, want ze jagen vanaf het ijs op zeehonden.', 'Het gevolg is dat veel ijsberen te weinig eten vinden.', 'In sommige gebieden wordt hun aantal dan ook kleiner.']],
+  { id: 'mb-ord-2', niv: 5, vh: 'structuur', al: [['Door de warmte smelt het ijs rond de Noordpool steeds verder.', 'Daardoor kunnen ijsberen minder goed jagen, want ze jagen vanaf het ijs op zeehonden.', 'Het gevolg is dat veel ijsberen te weinig eten vinden.', 'In sommige gebieden wordt hun aantal dan ook kleiner.']],
     q: { vorm: 'orden', v: 'Zet de zinnen in de goede volgorde.',
       hint: 'Dit is een rij van oorzaak en gevolg. Welke zin is de eerste oorzaak?', uitleg: 'Het ijs smelt, daardoor jagen ijsberen slechter, het gevolg is te weinig eten en dan wordt hun aantal kleiner.' } }
 );
@@ -816,8 +816,8 @@ BL_MICRO.push(
 BL_THEMAS.push({ id: 'ruimte', naam: 'De ruimte', ic: '🚀', zin: 'Wat is er te ontdekken boven onze hoofden?' });
 
 BL_TEKSTEN.push(
-  // ---------- groep 5-6 ----------
-  { id: 'ru-a1', thema: 'ruimte', band: 'A', nr: 1, titel: 'Onze buurman de maan',
+  // ---------- niveau 3 (groep 5) ----------
+  { id: 'ru-a1', thema: 'ruimte', niv: 3, nr: 1, titel: 'Onze buurman de maan',
     al: [
       ['De maan is het hemellichaam dat het dichtst bij de aarde staat.', 'Toch is hij gemiddeld ongeveer 384.000 kilometer van ons vandaan.', 'Hij draait in ongeveer een maand één keer om de aarde heen.'],
       ['De maan geeft zelf geen licht.', 'Hij lijkt te stralen, maar dat komt door de zon.', 'Het zonlicht valt op de maan en kaatst terug naar ons.', 'Zo werkt de maan een beetje als een spiegel.'],
@@ -846,11 +846,11 @@ BL_TEKSTEN.push(
         uitleg: 'In alinea 2 staat: "De maan geeft zelf geen licht." Het licht komt van de zon.' }
     ] },
 
-  { id: 'ru-a2', thema: 'ruimte', band: 'A', nr: 2, titel: 'De zon is een ster',
+  { id: 'ru-a2', thema: 'ruimte', niv: 3, nr: 2, titel: 'De zon is een ster',
     al: [
       ['Overdag zie je aan de hemel één grote, felle lamp: de zon.', 'Maar wist je dat de zon een ster is?', 'Hij is hetzelfde soort hemellichaam als de sterren die je ’s nachts ziet.'],
       ['Waarom lijkt de zon dan zoveel groter en feller?', 'Dat komt doordat hij veel dichter bij ons staat dan de andere sterren.', 'Het licht van de zon doet er ruim acht minuten over om bij de aarde te komen.', 'Van de dichtstbijzijnde andere ster doet het licht er ruim vier jaar over.'],
-      ['De zon is enorm.', 'Er passen meer dan een miljoen aardes in.', 'Hij bestaat uit heet gas en is aan de buitenkant ongeveer 5500 graden.'],
+      ['De zon is enorm.', 'Er passen meer dan een miljoen aardes in.', 'Hij bestaat uit heet gas.', 'Aan de buitenkant is hij ongeveer 5500 graden.'],
       ['Zonder de zon zou er geen leven op aarde zijn.', 'Planten hebben zonlicht nodig om te groeien, en mensen en dieren eten planten.', 'Kijk nooit recht in de zon, want dat is slecht voor je ogen.', 'Ook niet met een zonnebril op.']
     ],
     vragen: [
@@ -876,7 +876,7 @@ BL_TEKSTEN.push(
         uitleg: 'Er passen meer dan een miljoen aardes in de zon. Enorm betekent dus heel erg groot.' }
     ] },
 
-  { id: 'ru-a3', thema: 'ruimte', band: 'A', nr: 3, titel: 'Wonen in de ruimte',
+  { id: 'ru-a3', thema: 'ruimte', niv: 3, nr: 3, titel: 'Wonen in de ruimte',
     al: [
       ['Op ongeveer 400 kilometer boven de aarde vliegt een groot ruimtestation.', 'Het heet het ISS.', 'Er wonen en werken steeds een paar astronauten, vaak een half jaar lang.'],
       ['Het ISS gaat razendsnel.', 'In ongeveer anderhalf uur vliegt het één keer om de hele aarde.', 'Daardoor zien de astronauten elke dag zo’n zestien keer de zon opkomen.'],
@@ -905,8 +905,8 @@ BL_TEKSTEN.push(
         uitleg: 'Het ISS doet ongeveer anderhalf uur over één rondje. Op één dag gaat het dus vaak om de aarde.' }
     ] },
 
-  // ---------- groep 7-8 ----------
-  { id: 'ru-b1', thema: 'ruimte', band: 'B', nr: 1, titel: 'Waarom Pluto geen planeet meer is',
+  // ---------- niveau 5 (groep 7) ----------
+  { id: 'ru-b1', thema: 'ruimte', niv: 5, nr: 1, titel: 'Waarom Pluto geen planeet meer is',
     al: [
       ['Wie vroeger op school de planeten leerde, telde er negen.', 'De kleinste en verste was Pluto, ontdekt in 1930.', 'Tegenwoordig leer je maar acht planeten.', 'Wat is er met Pluto gebeurd?'],
       ['In de jaren na 2000 vonden sterrenkundigen steeds meer hemellichamen die op Pluto leken.', 'Eén ervan, Eris, leek zelfs groter dan Pluto.', 'Moest Eris dan de tiende planeet worden?', 'En wat als er nog tientallen zouden volgen?'],
@@ -941,7 +941,7 @@ BL_TEKSTEN.push(
         uitleg: 'Pluto is rond en draait om de zon, maar deelt zijn baan met andere brokken. Zo’n hemellichaam heet een dwergplaneet.' }
     ] },
 
-  { id: 'ru-b2', thema: 'ruimte', band: 'B', nr: 2, titel: 'Op reis naar Mars?',
+  { id: 'ru-b2', thema: 'ruimte', niv: 5, nr: 2, titel: 'Op reis naar Mars?',
     al: [
       ['Ruimtevaartorganisaties willen over een paar tientallen jaren mensen naar Mars sturen.', 'Dat klinkt spannend, maar zo’n reis is veel moeilijker dan een reis naar de maan.'],
       ['Mars staat veel verder weg.', 'Naar de maan vlieg je in ongeveer drie dagen.', 'Een reis naar Mars duurt met de raketten van nu ongeveer zeven maanden, en terug net zo lang.', 'Onderweg moeten de astronauten alles bij zich hebben: eten, water en lucht.'],
@@ -975,7 +975,7 @@ BL_TEKSTEN.push(
         uitleg: 'Voorstanders zijn vóór de reis: zij noemen wat we ervan kunnen leren. Tegenstanders zijn ertegen.' }
     ] },
 
-  { id: 'ru-b3', thema: 'ruimte', band: 'B', nr: 3, titel: 'Afval in de ruimte',
+  { id: 'ru-b3', thema: 'ruimte', niv: 5, nr: 3, titel: 'Afval in de ruimte',
     al: [
       ['Sinds 1957 zijn er duizenden satellieten de ruimte in gestuurd.', 'Ze helpen ons bij het weerbericht, bij navigatie en bij tv en internet.', 'Maar veel satellieten die kapot of oud zijn, draaien nog steeds rond de aarde.'],
       ['Samen met losse raketonderdelen en brokstukken vormen ze ruimteafval.', 'Volgens de Europese ruimtevaartorganisatie ESA cirkelen er tienduizenden stukken van meer dan tien centimeter om de aarde.', 'Van de stukjes tussen één en tien centimeter zijn er zelfs meer dan een miljoen.'],
@@ -1015,8 +1015,8 @@ BL_TEKSTEN.push(
 BL_THEMAS.push({ id: 'winter', naam: 'Dieren in de winter', ic: '🦔', zin: 'Hoe komen dieren de koude tijd door?' });
 
 BL_TEKSTEN.push(
-  // ---------- groep 5-6 ----------
-  { id: 'dw-a1', thema: 'winter', band: 'A', nr: 1, titel: 'Drie manieren om de winter door te komen',
+  // ---------- niveau 3 (groep 5) ----------
+  { id: 'dw-a1', thema: 'winter', niv: 3, nr: 1, titel: 'Drie manieren om de winter door te komen',
     al: [
       ['In de winter is het koud en is er weinig eten te vinden.', 'Dieren hebben daar verschillende oplossingen voor.', 'Je kunt ze in drie groepen verdelen.'],
       ['Sommige dieren gaan slapen.', 'Een egel en een vleermuis houden een winterslaap.', 'Ze zoeken een beschut plekje en slapen dan maandenlang.', 'Zo hebben ze bijna geen eten nodig.'],
@@ -1046,7 +1046,7 @@ BL_TEKSTEN.push(
         uitleg: 'De eekhoorn staat in de groep die wakker blijft. Hij graaft in de winter zijn noten op.' }
     ] },
 
-  { id: 'dw-a2', thema: 'winter', band: 'A', nr: 2, titel: 'Een egel in diepe slaap',
+  { id: 'dw-a2', thema: 'winter', niv: 3, nr: 2, titel: 'Een egel in diepe slaap',
     al: [
       ['In de herfst eet een egel zoveel als hij kan.', 'Hij zoekt slakken, regenwormen en kevers.', 'Zo legt hij een dikke laag vet aan.', 'Dat vet heeft hij nodig, want in de winter eet hij niets.'],
       ['Als het kouder wordt, maakt de egel een nest van bladeren.', 'Vaak ligt dat onder een struik of in een hoop takken.', 'Daar rolt hij zich op en valt hij in een diepe slaap.'],
@@ -1075,7 +1075,7 @@ BL_TEKSTEN.push(
         uitleg: 'In alinea 2 staat dat de egel een nest van bladeren maakt. Gras en veren worden niet genoemd.' }
     ] },
 
-  { id: 'dw-a3', thema: 'winter', band: 'A', nr: 3, titel: 'Help de vogels in de winter',
+  { id: 'dw-a3', thema: 'winter', niv: 3, nr: 3, titel: 'Help de vogels in de winter',
     al: [
       ['Bij vorst en sneeuw is het voor vogels lastig om eten te vinden.', 'Insecten zitten verstopt en de grond is hard.', 'Met een beetje hulp komen ze de winter beter door.'],
       ['Je kunt vogels zaadjes, pinda’s of een vetbol geven.', 'Haal wel eerst het plastic netje van de vetbol af.', 'Vogels kunnen met hun pootjes in dat netje vast komen te zitten.', 'Brood is geen goed voer, want er zit weinig in wat vogels nodig hebben.'],
@@ -1104,8 +1104,8 @@ BL_TEKSTEN.push(
         uitleg: 'In alinea 3 staat: "Zet daarom een bakje water neer en ververs het elke dag."' }
     ] },
 
-  // ---------- groep 7-8 ----------
-  { id: 'dw-b1', thema: 'winter', band: 'B', nr: 1, titel: 'Duizenden kilometers naar het zuiden',
+  // ---------- niveau 5 (groep 7) ----------
+  { id: 'dw-b1', thema: 'winter', niv: 5, nr: 1, titel: 'Duizenden kilometers naar het zuiden',
     al: [
       ['Elk najaar verlaten miljoenen vogels Nederland.', 'Ze vliegen naar het zuiden, waar het warmer is en meer voedsel te vinden is.', 'Deze reis heet de vogeltrek.'],
       ['Sommige vogels reizen opvallend ver.', 'Een boerenzwaluw vliegt van Nederland naar het zuiden van Afrika, een afstand van ongeveer tienduizend kilometer.', 'Onderweg vangt hij insecten in de lucht, zodat hij tijdens het vliegen kan eten.'],
@@ -1140,7 +1140,7 @@ BL_TEKSTEN.push(
         uitleg: 'In alinea 5 staat dat veel jonge vogels het eind niet halen. Dus niet alle vogels komen terug.' }
     ] },
 
-  { id: 'dw-b2', thema: 'winter', band: 'B', nr: 2, titel: 'Winterslaap of winterrust?',
+  { id: 'dw-b2', thema: 'winter', niv: 5, nr: 2, titel: 'Winterslaap of winterrust?',
     al: [
       ['Veel mensen denken dat alle dieren die je in de winter niet ziet, een winterslaap houden.', 'Biologen maken echter onderscheid tussen een winterslaap en een winterrust.', 'Het verschil zit vooral in de lichaamstemperatuur.'],
       ['Bij een echte winterslaap zakt de lichaamstemperatuur heel ver.', 'Een egel kan afkoelen tot een paar graden boven nul.', 'Zijn hart klopt dan heel langzaam en hij ademt maar af en toe.', 'Ook vleermuizen en hazelmuizen houden een winterslaap.'],
@@ -1175,7 +1175,7 @@ BL_TEKSTEN.push(
         uitleg: 'Guur weer is het tegenovergestelde van een zachte dag: koud, nat en winderig. Dan blijft de eekhoorn liever binnen.' }
     ] },
 
-  { id: 'dw-b3', thema: 'winter', band: 'B', nr: 3, titel: 'Moeten we vogels voeren?',
+  { id: 'dw-b3', thema: 'winter', niv: 5, nr: 3, titel: 'Moeten we vogels voeren?',
     al: [
       ['In veel tuinen staat in de winter een voederhuisje.', 'Veel mensen vinden het leuk om te zien welke vogels erop afkomen.', 'Maar is dat eigenlijk wel goed voor de vogels?'],
       ['Voorstanders vinden van wel.', 'Vooral bij strenge vorst en sneeuw vinden vogels weinig eten, en dan kan wat extra voer hun leven redden.', 'Bovendien leren kinderen en volwassenen zo de vogels in hun tuin kennen.'],

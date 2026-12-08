@@ -1,7 +1,7 @@
 // ===== Begrijpend lezen op Niveau · de leeromgeving =====
 // Geen account en geen server: de voortgang staat alleen in de browser op dit apparaat (localStorage 'opn-bl').
 // Didactiek (zie LEESMIJ.md):
-//  - twee knoppen: tekstniveau (band A = groep 5-6, band B = groep 7-8) en deelvaardigheid (7 stuks);
+//  - twee knoppen: leesniveau (1-6, één per groep: groep 3 = 1 ... groep 8 = 6) en deelvaardigheid (7 stuks);
 //  - kennisreeksen: per thema drie teksten die op elkaar voortbouwen;
 //  - leerlus: fout 1 = hint en de alinea licht op, fout 2 = uitleg in drie stappen en de bewijszin licht op,
 //    daarna direct een vergelijkbare korte tekst met dezelfde deelvaardigheid;
@@ -17,7 +17,7 @@ const BL_VH = {
   structuur: { naam: 'Hoofdzaak en opbouw',    uitleg: 'Je vindt de kern van een alinea en ziet hoe een tekst is opgebouwd.' },
   infereren: { naam: 'Tussen de regels lezen', uitleg: 'Je combineert aanwijzingen tot iets wat er niet letterlijk staat.' },
   bewaken:   { naam: 'Precies lezen',          uitleg: 'Je leest wat er echt staat, en merkt het als iets niet klopt.' },
-  kritisch:  { naam: 'Feit of mening',         uitleg: 'Je onderscheidt feiten, meningen en argumenten (groep 7 en 8).' }
+  kritisch:  { naam: 'Feit of mening',         uitleg: 'Je onderscheidt feiten, meningen en argumenten (vanaf groep 7).' }
 };
 const BL_FOUT = {
   eigen: 'Dat kan best kloppen, maar staat het ook in de tekst? Zoek het bewijs.',
@@ -30,7 +30,12 @@ const BL_FOUT = {
   verkeerdeplek: 'Dat staat in een ander deel van de tekst. Kijk in de alinea waar de vraag over gaat.',
   kritisch: 'Een feit kun je controleren. Een mening is wat iemand ervan vindt.'
 };
-const BL_GROEPEN = [{ g: 5, band: 'A' }, { g: 6, band: 'A' }, { g: 7, band: 'B' }, { g: 8, band: 'B' }];
+const BL_GROEPEN = [3, 4, 5, 6, 7, 8];
+const BL_NIV_MAX = 6;                       // middelbare school volgt later als niveau 7-12
+const groepVanNiv = n => n + 2;
+const nivVanGroep = g => g - 2;
+const BL_KRITISCH_VANAF = 5;              // feit en mening vanaf groep 7
+const isJong = () => B.niv <= 2;          // groep 3-4: grote letter, voorlezen voorop, geen "alinea" in de uitleg
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const $ = (q, r = document) => r.querySelector(q);
@@ -41,8 +46,8 @@ const nu = () => Date.now();
 const normWoord = s => String(s || '').toLowerCase().replace(/[’']/g, '’').replace(/[^a-zà-ÿ’0-9-]/g, '');
 
 // ---------- opslag ----------
-function blLeeg(){ return { v: 1, groep: 0, band: '', klaar: {}, vh: {}, micro: {}, dagen: [], toets: [] } }
-function blLaad(){ try { const x = JSON.parse(localStorage.getItem(BL_SLEUTEL) || 'null'); if (x && x.v === 1) return Object.assign(blLeeg(), x) } catch (e) {} return blLeeg() }
+function blLeeg(){ return { v: 1, groep: 0, niv: 0, hoogst: 0, klaar: {}, vh: {}, micro: {}, dagen: [], toets: [] } }
+function blLaad(){ try { const x = JSON.parse(localStorage.getItem(BL_SLEUTEL) || 'null'); if (x && x.v === 1) { const b = Object.assign(blLeeg(), x); if (!b.niv && b.band) { b.niv = b.band === 'B' ? 5 : 3; b.hoogst = b.band === 'B' ? 5 : 0 } delete b.band; return b } } catch (e) {} return blLeeg() }
 let B = blLaad();
 function blBewaar(){ try { localStorage.setItem(BL_SLEUTEL, JSON.stringify(B)) } catch (e) {} }
 let SES = null;
@@ -66,14 +71,16 @@ function vhNaHerhaal(id, goed){
   if (goed) { x.stap = Math.min(BL_RITME.length, x.stap + 1); x.due = x.stap >= BL_RITME.length ? 0 : nu() + BL_RITME[x.stap] * BL_DAG }
   else { x.stap = 0; x.due = nu() + BL_RITME[0] * BL_DAG }
 }
-const vhOpen = () => Object.keys(BL_VH).filter(k => B.band === 'B' || k !== 'kritisch');
+const vhOpen = () => Object.keys(BL_VH).filter(k => B.niv >= BL_KRITISCH_VANAF || k !== 'kritisch');
 const teHerhalen = () => vhOpen().filter(k => B.vh[k] && B.vh[k].due && B.vh[k].due <= nu());
 
-// Een korte oefentekst kiezen: zelfde band en deelvaardigheid, het langst niet gezien; houdt de afwisselregel aan.
+// Een korte oefentekst kiezen: zelfde niveau (anders het dichtstbijzijnde, liefst lager) en deelvaardigheid, het langst niet gezien; houdt de afwisselregel aan.
 function kiesMicro(vh, vormen, nietId){
   const twee = vormen.length >= 2 && isKeuze(vormen[vormen.length - 1]) && isKeuze(vormen[vormen.length - 2]);
-  let kand = BL_MICRO.filter(m => m.band === B.band && m.vh === vh && m.id !== nietId);
-  if (!kand.length) kand = BL_MICRO.filter(m => m.vh === vh && m.id !== nietId);
+  const alle = BL_MICRO.filter(m => m.vh === vh && m.id !== nietId);
+  const afst = m => Math.abs(m.niv - B.niv) * 2 + (m.niv > B.niv ? 1 : 0);
+  const best = Math.min(...alle.map(afst));
+  let kand = alle.filter(m => afst(m) === best);
   const goedeVorm = kand.filter(m => !(twee && isKeuze(m.q.vorm)));
   if (goedeVorm.length) kand = goedeVorm;
   return kand.map(m => [(B.micro[m.id] || 0) + Math.random(), m]).sort((a, b) => a[0] - b[0])[0][1];
@@ -84,6 +91,7 @@ function app(html, breed){
   const m = document.getElementById('app');
   m.innerHTML = html;
   m.classList.toggle('breed', !!breed);
+  m.dataset.niv = B.niv || '';
   m.querySelectorAll('[data-css]').forEach(el => { el.style.cssText = el.getAttribute('data-css') });
   window.scrollTo(0, 0);
   m.focus({ preventScroll: true });
@@ -101,7 +109,7 @@ if ('speechSynthesis' in window) { kiesStem(); speechSynthesis.onvoiceschanged =
 function leesVoor(tekst){
   if (!('speechSynthesis' in window)) return;
   speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(tekst); u.lang = 'nl-NL'; u.rate = B.band === 'A' ? 0.85 : 0.95; if (STEM) u.voice = STEM;
+  const u = new SpeechSynthesisUtterance(tekst); u.lang = 'nl-NL'; u.rate = B.niv <= 2 ? 0.8 : B.niv <= 4 ? 0.88 : 0.95; if (STEM) u.voice = STEM;
   speechSynthesis.speak(u);
 }
 const kanVoorlezen = () => 'speechSynthesis' in window;
@@ -115,22 +123,24 @@ function kiesGroep(){
   app(`<section class="bl-held"><span class="on-label geel">Nieuw · proefversie</span><h1>Begrijpend lezen</h1>
     <p>Lees korte, echte teksten over één onderwerp tegelijk. Bij elke vraag zoek je het bewijs in de tekst. Gaat het mis, dan krijg je eerst een hint en daarna uitleg in drie stappen.</p></section>
     <div class="k-kaart"><h2>In welke groep zit je?</h2><p class="zacht">Dan krijg je teksten op jouw niveau.</p>
-    <div class="k-start">${BL_GROEPEN.map(x => `<button class="on-knop k-startknop" data-g="${x.g}">Groep ${x.g}</button>`).join('')}</div>
-    <p class="zacht klein">Groep 3, 4 en de middelbare school volgen later.</p></div>${voet()}`);
-  $$('[data-g]').forEach(b => b.onclick = () => { const x = BL_GROEPEN.find(y => y.g === +b.dataset.g); B.groep = x.g; if (!(B.band === 'B' && x.band === 'A')) B.band = x.band; blBewaar(); thuis() });
+    <div class="k-start">${BL_GROEPEN.map(g => `<button class="on-knop k-startknop" data-g="${g}">Groep ${g}</button>`).join('')}</div>
+    <p class="zacht klein">De middelbare school volgt later.</p></div>${voet()}`);
+  $$('[data-g]').forEach(b => b.onclick = () => { B.groep = +b.dataset.g; B.niv = Math.max(nivVanGroep(B.groep), B.hoogst || 0); blBewaar(); thuis() });
 }
 function thuis(){
   const her = teHerhalen();
-  const reeks = t => BL_TEKSTEN.filter(x => !x.toets && x.thema === t.id && x.band === B.band).sort((a, b) => a.nr - b.nr);
-  const niveau = B.band === 'B' && B.groep < 7 ? ' · leesniveau groep 7-8' : '';
+  const reeks = t => BL_TEKSTEN.filter(x => !x.toets && x.thema === t.id && x.niv === B.niv).sort((a, b) => a.nr - b.nr);
+  const niveau = groepVanNiv(B.niv) !== B.groep ? ` · leesniveau groep ${groepVanNiv(B.niv)}` : '';
+  const themas = BL_THEMAS.filter(t => reeks(t).length);
   const volgende = t => reeks(t).find(x => B.klaar[x.id] == null) || null;
   app(`<div class="bl-kop"><div><span class="on-label">Groep ${B.groep}${niveau}</span><h1>Begrijpend lezen</h1></div>
       <button class="bl-link" id="blGroep">Andere groep</button></div>
     ${her.length ? `<button class="bl-herhaal" id="blHerhaal"><b>Herhalen · ${her.length} ${her.length === 1 ? 'vaardigheid' : 'vaardigheden'}</b><small>Korte nieuwe teksten om vast te houden wat je hebt geleerd.</small><span aria-hidden="true">→</span></button>` : ''}
-    ${kanToets() ? `<button class="bl-toetskaart" id="blToets"><b>🏅 Niveautoets</b><small>Klaar voor de teksten van groep 7 en 8? Lees twee nieuwe teksten, zonder hints.</small><span aria-hidden="true">→</span></button>` : ''}
+    ${kanToets() ? `<button class="bl-toetskaart" id="blToets"><b>🏅 Niveautoets</b><small>Klaar voor de teksten van groep ${groepVanNiv(B.niv + 1)}? Lees nieuwe teksten, zonder hints.</small><span aria-hidden="true">→</span></button>` : ''}
     <h2 class="bl-tussen">Kies een onderwerp</h2>
     <p class="zacht klein bl-tip">Lees de teksten van een onderwerp op volgorde. Wat je in tekst 1 leert, helpt je bij tekst 2 en 3.</p>
-    <div class="bl-themas">${BL_THEMAS.map(t => { const r = reeks(t), v = volgende(t), n = r.filter(x => B.klaar[x.id] != null).length;
+    ${themas.length ? '' : `<div class="k-kaart"><p>De teksten voor groep ${groepVanNiv(B.niv)} zijn nog in de maak.</p></div>`}
+    <div class="bl-themas">${themas.map(t => { const r = reeks(t), v = volgende(t), n = r.filter(x => B.klaar[x.id] != null).length;
       return `<div class="bl-thema"><div class="bl-themakop"><span class="bl-ic" aria-hidden="true">${t.ic}</span><div><b>${esc(t.naam)}</b><small>${esc(t.zin)}</small></div></div>
         <ol class="bl-reeks">${r.map(x => `<li><button class="bl-tekstknop${B.klaar[x.id] != null ? ' klaar' : ''}${v === x ? ' nu' : ''}" data-t="${x.id}"><span class="bl-nr">${x.nr}</span><span>${esc(x.titel)}</span>${B.klaar[x.id] != null ? `<small>${B.klaar[x.id]}/${x.vragen.length} in één keer goed</small>` : ''}</button></li>`).join('')}</ol>
         <p class="zacht klein">${n} van de ${r.length} teksten gelezen</p></div>` }).join('')}</div>
@@ -154,14 +164,14 @@ function startHerhaal(){
   SES = { modus: 'herhaal', rij, i: 0, goed: 0, vormen: [], extra: null };
   volgende();
 }
-// Niveautoets van groep 5-6 naar groep 7-8: ongeziene teksten op het niveau van groep 7-8, zonder hints.
+// Niveautoets: ongeziene teksten op het volgende niveau, zonder hints. toets: n in de tekst = de toets om niveau n te verlaten.
 const BL_TOETS_GRENS = 0.8;
 function startToets(){
-  const rij = BL_TEKSTEN.filter(t => t.toets && t.band === B.band).flatMap(t => t.vragen.map(q => ({ tekst: t, q })));
+  const rij = BL_TEKSTEN.filter(t => t.toets === B.niv).flatMap(t => t.vragen.map(q => ({ tekst: t, q })));
   SES = { modus: 'toets', rij, i: 0, goed: 0, mis: [], vormen: [], extra: null };
   volgende();
 }
-const kanToets = () => B.band === 'A' && BL_TEKSTEN.some(t => t.toets && t.band === 'A') && BL_TEKSTEN.filter(t => !t.toets && t.band === 'A' && B.klaar[t.id] != null).length >= 3;
+const kanToets = () => B.niv < BL_NIV_MAX && BL_TEKSTEN.some(t => t.toets === B.niv) && BL_TEKSTEN.filter(t => !t.toets && t.niv === B.niv && B.klaar[t.id] != null).length >= 3;
 function volgende(){
   if (SES.extra) { const e = SES.extra; SES.extra = null; return toonVraag(e, true) }
   if (SES.i >= SES.rij.length) return klaar();
@@ -177,7 +187,7 @@ function tekstHtml(tekst, q){
   };
   if (q.vorm === 'orden') return ordenTekstHtml(tekst);
   const meer = tekst.al.length > 1;
-  return `${tekst.titel ? `<h2 class="bl-titel">${esc(tekst.titel)}</h2>` : ''}${tekst.al.map((al, a) => `<p class="bl-al" data-a="${a}">${meer ? `<span class="bl-alnr" aria-label="Alinea ${a + 1}">${a + 1}</span>` : ''}${al.map((z, i) => zin(z, a, i)).join('')}</p>`).join('')}`;
+  return `${tekst.pic ? `<div class="bl-pic" aria-hidden="true">${tekst.pic}</div>` : ''}${tekst.titel ? `<h2 class="bl-titel">${esc(tekst.titel)}</h2>` : ''}${tekst.al.map((al, a) => `<p class="bl-al" data-a="${a}">${meer ? `<span class="bl-alnr" aria-label="Alinea ${a + 1}">${a + 1}</span>` : ''}${al.map((z, i) => zin(z, a, i)).join('')}</p>`).join('')}`;
 }
 // Gatentekst: het signaalwoord is uit de zin gehaald en wordt een leeg vakje.
 function gatZin(z, woord){
@@ -260,6 +270,8 @@ function isGoed(q, k){
   if (q.vorm === 'wn') return k === q.ok;
   return q.ok.some(o => o[0] === k.a && o[1] === k.z && (q.doel !== 'woord' || normWoord(o[2]) === k.w));
 }
+// Groep 3-4 kent het woord "alinea" nog niet: in de terugkoppeling heet het dan "stukje".
+function zetFb(html){ $('#blFb').innerHTML = isJong() ? html.replace(/alinea’s|alinea's/g, 'stukjes').replace(/alinea/g, 'stukje') : html }
 function foutTip(q, k){
   if (q.vorm === 'mc' || q.vorm === 'gat') return BL_FOUT[q.o[k].f] || '';
   if (q.vorm === 'schema') { const n = k.findIndex((x, i) => x !== i); return n === 0 ? `Het eerste vak (${q.vakken[0]}) klopt nog niet.` : `De eerste ${n} ${n === 1 ? 'vak klopt' : 'vakken kloppen'}. Bij "${q.vakken[n]}" gaat het mis.` }
@@ -301,7 +313,7 @@ function antwoord(knop, k){
   toonFb();
   if (SES.poging === 1) {
     const a = alineaVan(q); if (a != null) licht(`#blTekst .bl-al[data-a="${a}"]`, 'licht');
-    $('#blFb').innerHTML = `<div class="k-fb fout"><b>Nog niet goed. Probeer het nog een keer.</b><p>${esc(foutTip(q, k))}</p><p><b>Tip:</b> ${esc(q.hint)}</p></div>`;
+    zetFb(`<div class="k-fb fout"><b>Nog niet goed. Probeer het nog een keer.</b><p>${esc(foutTip(q, k))}</p><p><b>Tip:</b> ${esc(q.hint)}</p></div>`);
     return;
   }
   // tweede fout: uitleg in drie stappen, bewijs oplichten, goede antwoord tonen
@@ -320,7 +332,7 @@ function antwoordOrden(q, goed, k){
   if (SES.modus === 'toets') return antwoordToets($('#blCheck'), q, goed, al.join(' '));
   if (goed) return afronden(true, vh, `<div class="k-fb goed"><b>${SES.poging === 1 ? 'Goed zo!' : 'Nu goed!'}</b><p>${esc(q.uitleg)}</p></div>`);
   if (SES.poging === 1) {
-    $('#blFb').innerHTML = `<div class="k-fb fout"><b>Nog niet goed. Probeer het nog een keer.</b><p>${esc(foutTip(q, k))}</p><p><b>Tip:</b> ${esc(q.hint)}</p></div>`;
+    zetFb(`<div class="k-fb fout"><b>Nog niet goed. Probeer het nog een keer.</b><p>${esc(foutTip(q, k))}</p><p><b>Tip:</b> ${esc(q.hint)}</p></div>`);
     SES.rijtje = []; SES.tekenOrden(); toonFb(); return;
   }
   SES.rijtje = al.map((_, i) => i); SES.klaar = true; SES.tekenOrden(); $$('#blRij li').forEach(li => li.classList.add('goed'));
@@ -345,7 +357,7 @@ function afronden(goed, vh, fb){
   $$('#blAntw .k-optie').forEach(e => { e.disabled = true });
   $$('#blTekst [role="button"]').forEach(zetUit);
   if (SES.tekenOrden && isRij(SES.item.q)) SES.tekenOrden();
-  $('#blFb').innerHTML = fb; toonFb();
+  zetFb(fb); toonFb();
   if (item.micro || SES.isExtra) B.micro[item.tekst.id] = nu();
   if (SES.modus === 'herhaal' && !SES.isExtra) vhNaHerhaal(vh, telt);
   else if (!SES.isExtra) vhNaVraag(vh, telt);
@@ -365,7 +377,7 @@ function klaar(){
   const s = SES; SES = null;
   if (s.modus === 'toets') return toetsUitslag(s);
   if (s.modus === 'tekst') { B.klaar[s.tekst.id] = s.goed; blBewaar() }
-  const n = s.rij.length, r = s.modus === 'tekst' ? BL_TEKSTEN.filter(x => x.thema === s.tekst.thema && x.band === s.tekst.band).sort((a, b) => a.nr - b.nr) : [];
+  const n = s.rij.length, r = s.modus === 'tekst' ? BL_TEKSTEN.filter(x => x.thema === s.tekst.thema && x.niv === s.tekst.niv && !x.toets).sort((a, b) => a.nr - b.nr) : [];
   const verder = s.modus === 'tekst' ? r.find(x => x.nr > s.tekst.nr && B.klaar[x.id] == null) : null;
   app(`<div class="k-kaart k-midden bl-klaar"><span class="k-groot" aria-hidden="true">${s.goed === n ? '🌟' : '📖'}</span>
     <h1>${s.modus === 'herhaal' ? 'Herhaling klaar' : 'Tekst uitgelezen'}</h1>
@@ -379,13 +391,14 @@ function klaar(){
 function toetsUitslag(s){
   const n = s.rij.length, gehaald = s.goed / n >= BL_TOETS_GRENS;
   B.toets = (B.toets || []).concat({ d: new Date().toISOString().slice(0, 10), g: s.goed, n }).slice(-10);
-  if (gehaald) B.band = 'B';
+  const was = B.niv;
+  if (gehaald) { B.niv = Math.min(BL_NIV_MAX, B.niv + 1); B.hoogst = Math.max(B.hoogst || 0, B.niv) }
   s.mis.forEach(q => { const x = vhVan(q.vh); x.stap = 0; x.due = nu() + BL_RITME[0] * BL_DAG });   // wat misging, komt terug in het herhalen
   blBewaar();
   app(`<div class="k-kaart k-midden bl-klaar"><span class="k-groot" aria-hidden="true">${gehaald ? '🏅' : '📖'}</span>
     <h1>${gehaald ? 'Niveautoets gehaald!' : 'Nog even oefenen'}</h1>
     <p>Je had er <b>${s.goed} van de ${n}</b> goed. Nodig: ${Math.ceil(BL_TOETS_GRENS * n)}.</p>
-    <p class="zacht">${gehaald ? 'Vanaf nu lees je de teksten van groep 7 en 8. Je oefent er ook met feit en mening.' : 'Lees nog een paar teksten en herhaal wat lastig was. Daarna kun je de toets opnieuw doen.'}</p>
+    <p class="zacht">${gehaald ? `Vanaf nu lees je de teksten van groep ${groepVanNiv(B.niv)}.${B.niv === BL_KRITISCH_VANAF && was < BL_KRITISCH_VANAF ? ' Je oefent er ook met feit en mening.' : ''}` : 'Lees nog een paar teksten en herhaal wat lastig was. Daarna kun je de toets opnieuw doen.'}</p>
     ${s.mis.length ? `<div class="k-fb fout bl-links"><b>Dit ging nog mis:</b><ul>${s.mis.map(q => `<li>${esc(BL_VH[q.vh].naam)}: ${esc(q.uitleg)}</li>`).join('')}</ul></div>` : ''}
     <div class="k-knoppen midden"><button class="on-knop on-knop-actie" id="blThuis">Naar het overzicht</button></div></div>${voet()}`);
   $('#blThuis').onclick = thuis;
