@@ -6,13 +6,14 @@ const SCHIL_VAKKEN = [
   { id: 'rekenen', naam: 'Rekenen', k: '#C8651A', ic: '🔢', url: 'https://rekenenopniveau.nl/', delen: ['Getallen', 'Verhoudingen', 'Meten', 'Verbanden'] },
   { id: 'taal', naam: 'Taal', k: '#127F76', ic: '📖', url: 'https://taal-op-niveau.nl/', delen: ['Lezen', 'Woorden', 'Spelling', 'Zinnen'] },
   { id: 'topo', naam: 'Topo', k: '#9A6B00', ic: '🗺️', url: 'https://topoopniveau.nl/', delen: ['Nederland', 'Europa', 'Wereld'] },
-  { id: 'typen', naam: 'Typen', k: '#B23A6E', ic: '⌨️', url: 'https://typenopniveau.nl/', delen: ['Toetsen', 'Vlot typen', 'Voor school'] }
+  { id: 'typen', naam: 'Typen', k: '#B23A6E', ic: '⌨️', url: 'https://typenopniveau.nl/', delen: ['Toetsen', 'Vlot typen', 'Voor school'] },
+  { id: 'lezen', naam: 'Begrijpend Lezen', k: '#2F6BC4', ic: '📚', url: 'https://op-niveau.nl/begrijpend-lezen/', delen: ['Woorden', 'Opbouw', 'Afleiden', 'Kritisch'] }
 ];
 // Alleen voor de testlink (raw.githack.com): de vakken uit hun testversie halen, niet van de live sites.
 if (location.hostname === 'raw.githack.com') {
   const T = 'https://raw.githack.com/Groefsema1984/', B = '/claude/slimme-start-uitleg-1796648495/index.html';
   const R = { rekenen: 'RekenenopNiveau', taal: 'TaalopNiveau', topo: 'TopoopNiveau', typen: 'TypenopNiveau' };
-  SCHIL_VAKKEN.forEach(v => { v.url = T + R[v.id] + B });
+  SCHIL_VAKKEN.forEach(v => { v.url = v.id === 'lezen' ? T + 'doorsturen-op-niveau/claude/project-thread-4wvrw6/begrijpend-lezen/index.html' : T + R[v.id] + B });
 }
 // In de winkel-app (App Store, Google Play) staat nergens een link om te kopen; in de browser wel.
 function winkelApp(){
