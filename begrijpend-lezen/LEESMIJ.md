@@ -55,6 +55,13 @@ Feiten verkeer, gecontroleerd 7-12-2026:
 
 Feiten ruimte, gecontroleerd 8-12-2026: maan gemiddeld 384.000 km; zonlicht ruim 8 minuten, Proxima Centauri ruim 4 lichtjaar; meer dan een miljoen aardes in de zon, oppervlak ongeveer 5500 °C; ISS ongeveer 400 km hoog, rondje ongeveer 92 minuten (16 zonsopkomsten per dag); André Kuipers 2004 en 2011-2012 (193 dagen); IAU-definitie planeet 2006; Mars gemiddeld ongeveer -60 °C, reis ongeveer 7 maanden; ESA: tienduizenden stukken > 10 cm, meer dan een miljoen van 1-10 cm.
 
+## Fase 4 (8-12-2026, gebouwd)
+
+- Kwaliteitsronde over alle teksten en vragen (dubbele onderwerpen in oefenteksten vervangen, feiten opnieuw nagekeken).
+- **Thema Dieren in de winter**: drie manieren van overwinteren, de egel, vogels helpen (groep 5-6); vogeltrek, winterslaap of winterrust, vogels voeren (groep 7-8).
+
+Feiten winter, gecontroleerd 8-12-2026: winterslaap (temperatuur tot een paar graden boven nul, egel, vleermuis, hazelmuis) en winterrust (das, beer; eekhoorn gebruikt zijn voorraad): Universiteit Utrecht, "Waarom houden sommige dieren een winterslaap?". Het Geel treft vooral groenlingen, voederplek vaak schoonmaken en verplaatsen: Vroege Vogels / Dutch Wildlife Health Centre. Boerenzwaluw overwintert in zuidelijk Afrika (ongeveer 10.000 km); jonge koekoeken trekken zonder ouders.
+
 ## Volgende stappen (fase 4)
 
 Citeervragen (VO), groep 3-4 en VO, meer thema's (aansluitend op Topo, Geschiedenis en Natuur), een tegel op het startscherm en een koppeling met het ouderaccount.

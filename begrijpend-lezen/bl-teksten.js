@@ -1011,4 +1011,203 @@ BL_TEKSTEN.push(
     ] }
 );
 
+// ===================== Fase 4 (8-12-2026): thema Dieren in de winter =====================
+BL_THEMAS.push({ id: 'winter', naam: 'Dieren in de winter', ic: '🦔', zin: 'Hoe komen dieren de koude tijd door?' });
+
+BL_TEKSTEN.push(
+  // ---------- groep 5-6 ----------
+  { id: 'dw-a1', thema: 'winter', band: 'A', nr: 1, titel: 'Drie manieren om de winter door te komen',
+    al: [
+      ['In de winter is het koud en is er weinig eten te vinden.', 'Dieren hebben daar verschillende oplossingen voor.', 'Je kunt ze in drie groepen verdelen.'],
+      ['Sommige dieren gaan slapen.', 'Een egel en een vleermuis houden een winterslaap.', 'Ze zoeken een beschut plekje en slapen dan maandenlang.', 'Zo hebben ze bijna geen eten nodig.'],
+      ['Andere dieren vertrekken.', 'De boerenzwaluw vliegt in de herfst helemaal naar Afrika.', 'Daar is het warm en zijn er genoeg insecten.', 'In het voorjaar komt hij weer terug.'],
+      ['De derde groep blijft gewoon wakker.', 'Een eekhoorn verstopt in de herfst noten in de grond.', 'In de winter graaft hij ze weer op.', 'Veel dieren krijgen ook een dikkere vacht, zodat ze het minder koud hebben.', 'Zo komen ze de koude maanden door.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'schema', v: 'Vul het schema in: welke oplossing hoort bij welke alinea?',
+        vakken: ['Alinea 2', 'Alinea 3', 'Alinea 4'],
+        items: ['Slapen', 'Wegtrekken', 'Wakker blijven'],
+        hint: 'Lees de eerste zin van alinea 2, 3 en 4. Die zegt wat de dieren doen.',
+        uitleg: 'Alinea 2 gaat over dieren die slapen, alinea 3 over dieren die vertrekken en alinea 4 over dieren die wakker blijven.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 4 staat: "In de winter graaft hij ze weer op." Klik op het woord waar "ze" naar verwijst.',
+        ok: [[3, 1, 'noten']], al: 3,
+        hint: 'Wat heeft de eekhoorn in de herfst in de grond verstopt?',
+        uitleg: 'De eekhoorn verstopt noten. In de winter graaft hij die noten weer op. "ze" zijn dus de noten.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "beschut" in alinea 2?',
+        o: [{ t: 'Uit de wind en de kou', ok: 1 }, { t: 'Heel donker', f: 'eigen' }, { t: 'Vol met eten', f: 'eigen' }, { t: 'Ver weg in Afrika', f: 'verkeerdeplek' }],
+        bw: [1, 2], hint: 'Een dier dat maanden slaapt, wil het niet koud krijgen. Wat voor plekje zoekt het?',
+        uitleg: 'Een beschut plekje is een plek waar de wind en de kou niet goed bij kunnen. Daar slaapt een dier veilig.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'zin', v: 'Klik op de zin die zegt waarom de zwaluw naar Afrika vliegt.',
+        ok: [[2, 2]], al: 2,
+        hint: 'Wat is er in Afrika wat er in de winter hier niet is?',
+        uitleg: 'In Afrika is het warm en zijn er genoeg insecten. Dat is de reden dat de zwaluw daarheen vliegt.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Een eekhoorn houdt een winterslaap.', ok: 'niet', bw: [3, 0],
+        hint: 'In welke groep staat de eekhoorn?',
+        uitleg: 'De eekhoorn staat in de groep die wakker blijft. Hij graaft in de winter zijn noten op.' }
+    ] },
+
+  { id: 'dw-a2', thema: 'winter', band: 'A', nr: 2, titel: 'Een egel in diepe slaap',
+    al: [
+      ['In de herfst eet een egel zoveel als hij kan.', 'Hij zoekt slakken, regenwormen en kevers.', 'Zo legt hij een dikke laag vet aan.', 'Dat vet heeft hij nodig, want in de winter eet hij niets.'],
+      ['Als het kouder wordt, maakt de egel een nest van bladeren.', 'Vaak ligt dat onder een struik of in een hoop takken.', 'Daar rolt hij zich op en valt hij in een diepe slaap.'],
+      ['Tijdens zijn winterslaap is de egel heel koud.', 'Zijn hart klopt heel langzaam en hij ademt maar af en toe.', 'Zo gebruikt hij weinig energie en doet hij lang met zijn vet.'],
+      ['Vind je in de winter een egel in je tuin?', 'Laat hem dan met rust.', 'Als je hem wakker maakt, gebruikt hij veel energie.', 'Dan heeft hij misschien niet genoeg vet meer om de winter door te komen.']
+    ],
+    vragen: [
+      { vh: 'signaal', vorm: 'gat', v: 'Welk woord past op de lege plek in alinea 1?', plek: [0, 3], woord: 'want',
+        o: [{ t: 'want', ok: 1 }, { t: 'maar', f: 'signaal' }, { t: 'dus', f: 'signaal' }, { t: 'toen', f: 'signaal' }],
+        hint: 'Na de lege plek staat waarom de egel vet nodig heeft. Welk woord geeft een reden?',
+        uitleg: 'De egel heeft vet nodig, omdat hij in de winter niets eet. Dat is een reden, dus past "want".' },
+      { vh: 'woord', vorm: 'klik', doel: 'zin', v: 'Klik op de zin die laat zien wat een winterslaap is.',
+        ok: [[2, 1]], al: 2,
+        hint: 'Zoek in alinea 3 wat er met het lichaam van de egel gebeurt.',
+        uitleg: 'Bij een winterslaap klopt het hart heel langzaam en ademt het dier maar af en toe. Zo spaart het energie.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom eet een egel in de herfst zoveel?',
+        o: [{ t: 'Hij leeft in de winter van zijn vet.', ok: 1 }, { t: 'In de herfst zijn er geen slakken.', f: 'omgekeerd' }, { t: 'Hij wil groter worden dan andere egels.', f: 'eigen' }, { t: 'Hij heeft het koud.', f: 'eigen' }],
+        bw: [0, 3], hint: 'Wat eet de egel in de winter? Waar haalt hij dan zijn energie vandaan?',
+        uitleg: 'In de winter eet de egel niets. Hij leeft dan van het vet dat hij in de herfst heeft aangelegd.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 2 staat: "Daar rolt hij zich op". Klik op het woord waar "Daar" naar verwijst.',
+        ok: [[1, 0, 'nest']], al: 1,
+        hint: 'Wat maakt de egel als het kouder wordt?',
+        uitleg: 'De egel maakt een nest van bladeren. In dat nest rolt hij zich op. "Daar" is dus het nest.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Een egel maakt zijn nest van gras en veren.', ok: 'niet', bw: [1, 0],
+        hint: 'Lees de eerste zin van alinea 2. Waarvan is het nest gemaakt?',
+        uitleg: 'In alinea 2 staat dat de egel een nest van bladeren maakt. Gras en veren worden niet genoemd.' }
+    ] },
+
+  { id: 'dw-a3', thema: 'winter', band: 'A', nr: 3, titel: 'Help de vogels in de winter',
+    al: [
+      ['Bij vorst en sneeuw is het voor vogels lastig om eten te vinden.', 'Insecten zitten verstopt en de grond is hard.', 'Met een beetje hulp komen ze de winter beter door.'],
+      ['Je kunt vogels zaadjes, pinda’s of een vetbol geven.', 'Haal wel eerst het plastic netje van de vetbol af.', 'Vogels kunnen met hun pootjes in dat netje vast komen te zitten.', 'Brood is geen goed voer, want er zit weinig in wat vogels nodig hebben.'],
+      ['Ook water is belangrijk.', 'Als alles bevroren is, kunnen vogels nergens drinken.', 'Zet daarom een bakje water neer en ververs het elke dag.'],
+      ['Houd de voederplek schoon.', 'Vogels kunnen elkaar via vies voer ziek maken.', 'Maak het voederhuisje dus vaak schoon en gooi oud voer weg.']
+    ],
+    vragen: [
+      { vh: 'woord', vorm: 'mc', v: 'Wat is een voederplek?',
+        o: [{ t: 'Een plek waar je vogels eten geeft', ok: 1 }, { t: 'Een nest van een vogel', f: 'eigen' }, { t: 'Een bakje water', f: 'deel' }, { t: 'Een winkel met vogelvoer', f: 'eigen' }],
+        bw: [3, 2], hint: 'In het woord zit "voeder". Dat lijkt op "voer". Lees alinea 4.',
+        uitleg: 'Voederen betekent eten geven. Een voederplek is de plek waar vogels het voer vinden, zoals een voederhuisje.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'zin', v: 'Waarom moet je het netje van een vetbol halen? Klik op die zin.',
+        ok: [[1, 2]], al: 1,
+        hint: 'Kijk in alinea 2 naar de zin na het netje. Wat kan er met de pootjes gebeuren?',
+        uitleg: 'Vogels kunnen met hun pootjes in het netje vast komen te zitten. Daarom haal je het eraf.' },
+      { vh: 'infereren', vorm: 'wn', v: 'In een strenge winter is een bakje water extra belangrijk.', ok: 'waar', bw: [2, 1],
+        hint: 'Wat gebeurt er met plassen en sloten als het hard vriest?',
+        uitleg: 'Als alles bevroren is, kunnen vogels nergens drinken. Dan helpt een bakje water heel goed.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 2 staat: "want er zit weinig in". Klik op het woord waar "er" naar verwijst.',
+        ok: [[1, 3, 'brood']], al: 1,
+        hint: 'Over welk voer gaat de laatste zin van alinea 2?',
+        uitleg: '"er" verwijst naar brood. In brood zit weinig wat vogels nodig hebben.' },
+      { vh: 'bewaken', vorm: 'mc', v: 'Hoe vaak moet je het water verversen?',
+        o: [{ t: 'Elke dag', ok: 1 }, { t: 'Elke week', f: 'eigen' }, { t: 'Alleen als het vriest', f: 'deel' }, { t: 'Nooit', f: 'omgekeerd' }],
+        bw: [2, 2], hint: 'Zoek het woord "ververs" in alinea 3.',
+        uitleg: 'In alinea 3 staat: "Zet daarom een bakje water neer en ververs het elke dag."' }
+    ] },
+
+  // ---------- groep 7-8 ----------
+  { id: 'dw-b1', thema: 'winter', band: 'B', nr: 1, titel: 'Duizenden kilometers naar het zuiden',
+    al: [
+      ['Elk najaar verlaten miljoenen vogels Nederland.', 'Ze vliegen naar het zuiden, waar het warmer is en meer voedsel te vinden is.', 'Deze reis heet de vogeltrek.'],
+      ['Sommige vogels reizen opvallend ver.', 'Een boerenzwaluw vliegt van Nederland naar het zuiden van Afrika, een afstand van ongeveer tienduizend kilometer.', 'Onderweg vangt hij insecten in de lucht, zodat hij tijdens het vliegen kan eten.'],
+      ['Hoe vinden vogels de weg?', 'Wetenschappers denken dat ze verschillende hulpmiddelen combineren.', 'Overdag letten ze op de stand van de zon, en ’s nachts gebruiken sommige soorten de sterren.', 'Daarnaast kunnen veel vogels het magnetische veld van de aarde waarnemen, een soort ingebouwd kompas.'],
+      ['Het meest verbazingwekkend is de koekoek.', 'Jonge koekoeken worden opgevoed door andere vogels en hebben hun ouders nooit gezien.', 'Toch vinden ze in hun eerste najaar helemaal alleen de weg naar Afrika.', 'De route zit dus waarschijnlijk in hun aanleg.'],
+      ['De trek is wel gevaarlijk.', 'Vogels moeten over zeeën en woestijnen, en veel jonge vogels halen het eind niet.', 'Wie het wel haalt, komt in het voorjaar terug om te broeden.']
+    ],
+    vragen: [
+      { vh: 'woord', vorm: 'klik', doel: 'zin', v: 'Klik op de zin die uitlegt wat de vogeltrek is.',
+        ok: [[0, 1], [0, 2]], al: 0,
+        hint: 'Het woord "vogeltrek" staat in alinea 1. Welke reis wordt ermee bedoeld?',
+        uitleg: 'De vogeltrek is de reis van vogels naar het zuiden, waar het warmer is en meer voedsel is.' },
+      { vh: 'signaal', vorm: 'gat', v: 'Welk woord past op de lege plek in alinea 3?', plek: [2, 3], woord: 'Daarnaast',
+        o: [{ t: 'Daarnaast', ok: 1 }, { t: 'Daardoor', f: 'signaal' }, { t: 'Kortom', f: 'signaal' }, { t: 'Vroeger', f: 'signaal' }],
+        hint: 'Na zon en sterren volgt nog een hulpmiddel. Welk woord kondigt iets extra’s aan?',
+        uitleg: 'Het magnetische veld is een extra hulpmiddel naast zon en sterren. Voor een opsomming past "Daarnaast".' },
+      { vh: 'infereren', vorm: 'mc', v: 'Wat bedoelt de schrijver met "De route zit in hun aanleg"?',
+        o: [{ t: 'Ze weten de weg al vanaf hun geboorte, zonder dat iemand het ze leert.', ok: 1 }, { t: 'Ze hebben de route van hun ouders geleerd.', f: 'omgekeerd' }, { t: 'Ze volgen andere vogels naar Afrika.', f: 'eigen' }, { t: 'Ze hebben een kaart in hun nest.', f: 'letterlijk' }],
+        bw: [3, 2], hint: 'Hebben jonge koekoeken iemand die hun de weg wijst?',
+        uitleg: 'Jonge koekoeken hebben hun ouders nooit gezien en reizen alleen. Toch vinden ze de weg. Dat kennen ze dus van nature.' },
+      { vh: 'structuur', vorm: 'schema', v: 'Vul het schema in: waar gaat elk deel van de tekst over?',
+        vakken: ['Alinea 1 en 2', 'Alinea 3', 'Alinea 4', 'Alinea 5'],
+        items: ['Wat de vogeltrek is en hoe ver vogels reizen', 'Hoe vogels de weg vinden', 'Een vogel die zonder ouders de weg vindt', 'De gevaren van de reis'],
+        hint: 'Lees per deel de eerste zin. Die zegt vaak waar het stuk over gaat.',
+        uitleg: 'Eerst wordt de vogeltrek uitgelegd, dan hoe vogels de weg vinden, dan het voorbeeld van de koekoek en tot slot de gevaren.' },
+      { vh: 'verwijzen', vorm: 'mc', v: 'In alinea 4 staat: "Toch vinden ze de weg". Wie zijn "ze"?',
+        o: [{ t: 'De jonge koekoeken', ok: 1 }, { t: 'De ouders van de koekoeken', f: 'verwijs' }, { t: 'De andere vogels die ze opvoeden', f: 'verwijs' }, { t: 'De wetenschappers', f: 'verwijs' }],
+        bw: [3, 1], hint: 'Over wie gaat de zin vlak ervoor?',
+        uitleg: 'De zin ervoor gaat over jonge koekoeken. Zij vinden helemaal alleen de weg naar Afrika.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Alle vogels die vertrekken, komen in het voorjaar terug.', ok: 'niet', bw: [4, 1],
+        hint: 'Lees alinea 5. Halen alle vogels het eind?',
+        uitleg: 'In alinea 5 staat dat veel jonge vogels het eind niet halen. Dus niet alle vogels komen terug.' }
+    ] },
+
+  { id: 'dw-b2', thema: 'winter', band: 'B', nr: 2, titel: 'Winterslaap of winterrust?',
+    al: [
+      ['Veel mensen denken dat alle dieren die je in de winter niet ziet, een winterslaap houden.', 'Biologen maken echter onderscheid tussen een winterslaap en een winterrust.', 'Het verschil zit vooral in de lichaamstemperatuur.'],
+      ['Bij een echte winterslaap zakt de lichaamstemperatuur heel ver.', 'Een egel kan afkoelen tot een paar graden boven nul.', 'Zijn hart klopt dan heel langzaam en hij ademt maar af en toe.', 'Ook vleermuizen en hazelmuizen houden een winterslaap.'],
+      ['Bij een winterrust daalt de lichaamstemperatuur maar een paar graden.', 'Dieren in winterrust slapen veel, maar ze worden regelmatig wakker om te eten.', 'De das is daar een voorbeeld van.', 'Ook een bruine beer houdt een winterrust in zijn hol.'],
+      ['De eekhoorn houdt geen winterslaap en geen echte winterrust.', 'Bij guur weer blijft hij lang in zijn nest, maar op zachte dagen zoekt hij de voorraad op die hij in de herfst heeft verstopt.'],
+      ['Al deze manieren hebben hetzelfde doel: energie sparen in een tijd met weinig voedsel.', 'Hoe verder de temperatuur zakt, hoe minder energie een dier verbruikt.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'mc', v: 'Welke tekststructuur heeft deze tekst?',
+        o: [{ t: 'Een vergelijking tussen manieren van overwinteren', ok: 1 }, { t: 'Een verhaal in de volgorde van de tijd', f: 'structuur' }, { t: 'Een mening met argumenten', f: 'structuur' }, { t: 'Een probleem met één oplossing', f: 'structuur' }],
+        hint: 'Waar gaat alinea 2 over, en waar alinea 3? Wat doet de schrijver met die twee?',
+        uitleg: 'De schrijver zet winterslaap en winterrust naast elkaar en noemt het verschil. Dat is een vergelijking.' },
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik op de zin met een idee dat volgens de tekst niet klopt.',
+        ok: [[0, 0]], al: 0,
+        hint: 'Wat denken "veel mensen" volgens alinea 1?',
+        uitleg: 'Veel mensen denken dat alle dieren die je niet ziet een winterslaap houden. De tekst laat zien dat dat niet klopt.' },
+      { vh: 'signaal', vorm: 'gat', v: 'Welk woord past op de lege plek in alinea 1?', plek: [0, 1], woord: 'echter',
+        o: [{ t: 'echter', ok: 1 }, { t: 'bovendien', f: 'signaal' }, { t: 'daardoor', f: 'signaal' }, { t: 'vervolgens', f: 'signaal' }],
+        hint: 'Denken de biologen hetzelfde als veel mensen, of iets anders?',
+        uitleg: 'Veel mensen denken het één, biologen zien een verschil. Dat is een tegenstelling, dus past "echter".' },
+      { vh: 'structuur', vorm: 'schema', v: 'Vul het schema in: hoe overwintert elk dier?',
+        vakken: ['Egel', 'Das', 'Eekhoorn'],
+        items: ['Echte winterslaap', 'Winterrust', 'Geen winterslaap en geen echte winterrust'],
+        hint: 'Zoek elk dier op in de tekst. In welke alinea staat het?',
+        uitleg: 'De egel staat bij de echte winterslaap, de das bij de winterrust en de eekhoorn doet geen van beide.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Een egel verbruikt in de winter minder energie dan een das.', ok: 'waar', bw: [4, 1],
+        hint: 'Bij wie zakt de temperatuur het verst? Combineer dat met de laatste zin.',
+        uitleg: 'Bij de egel zakt de temperatuur veel verder dan bij de das. Hoe verder de temperatuur zakt, hoe minder energie een dier verbruikt.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "guur weer" in alinea 4?',
+        o: [{ t: 'Koud, nat en winderig weer', ok: 1 }, { t: 'Zonnig en zacht weer', f: 'omgekeerd' }, { t: 'Weer met mist', f: 'eigen' }, { t: 'Weer in de herfst', f: 'eigen' }],
+        bw: [3, 1], hint: 'De eekhoorn blijft dan in zijn nest. Op "zachte dagen" gaat hij wel naar buiten. Wat is het tegenovergestelde?',
+        uitleg: 'Guur weer is het tegenovergestelde van een zachte dag: koud, nat en winderig. Dan blijft de eekhoorn liever binnen.' }
+    ] },
+
+  { id: 'dw-b3', thema: 'winter', band: 'B', nr: 3, titel: 'Moeten we vogels voeren?',
+    al: [
+      ['In veel tuinen staat in de winter een voederhuisje.', 'Veel mensen vinden het leuk om te zien welke vogels erop afkomen.', 'Maar is dat eigenlijk wel goed voor de vogels?'],
+      ['Voorstanders vinden van wel.', 'Vooral bij strenge vorst en sneeuw vinden vogels weinig eten, en dan kan wat extra voer hun leven redden.', 'Bovendien leren kinderen en volwassenen zo de vogels in hun tuin kennen.'],
+      ['Er zijn ook nadelen.', 'Op een voederplek komen veel vogels dicht bij elkaar.', 'Daardoor kunnen ziektes zich snel verspreiden.', 'Een bekend voorbeeld is het Geel, een besmettelijke ziekte die vooral groenlingen treft.', 'Ook trekt een voederplek soms katten aan.', 'Die liggen er dan op de loer.'],
+      ['Deskundigen geven daarom een paar tips.', 'Maak de voederplek vaak schoon en zet hem af en toe op een andere plek.', 'Kies een plek waar katten niet makkelijk bij kunnen.', 'Geef ook geen brood, want daar zit weinig in wat vogels nodig hebben.'],
+      ['Ik vind dat je vogels gerust mag voeren, zolang je het goed doet.', 'Een schone voederplek doet meer goed dan kwaad.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'klik', doel: 'zin', v: 'Klik op de zin met de vraag waar de hele tekst over gaat.',
+        ok: [[0, 2]], al: 0,
+        hint: 'Zoek in alinea 1 een vraagzin.',
+        uitleg: 'De tekst gaat over de vraag: "Is dat eigenlijk wel goed voor de vogels?" Daarna volgen voor- en nadelen.' },
+      { vh: 'kritisch', vorm: 'mc', v: 'Welk argument geven de voorstanders?',
+        o: [{ t: 'Bij strenge vorst kan extra voer het leven van vogels redden.', ok: 1 }, { t: 'Ziektes kunnen zich snel verspreiden.', f: 'omgekeerd' }, { t: 'Een voederplek trekt katten aan.', f: 'omgekeerd' }, { t: 'In veel tuinen staat een voederhuisje.', f: 'deel' }],
+        bw: [1, 1], hint: 'Lees alinea 2. Waarom vinden de voorstanders voeren goed?',
+        uitleg: 'Voorstanders zeggen dat extra voer bij strenge vorst het leven van vogels kan redden. Ziektes en katten zijn nadelen.' },
+      { vh: 'signaal', vorm: 'gat', v: 'Welk woord past op de lege plek in alinea 3?', plek: [2, 2], woord: 'Daardoor',
+        o: [{ t: 'Daardoor', ok: 1 }, { t: 'Toch', f: 'signaal' }, { t: 'Bijvoorbeeld', f: 'signaal' }, { t: 'Vroeger', f: 'signaal' }],
+        hint: 'Komen ziektes doordat vogels dicht bij elkaar zitten, of ondanks dat?',
+        uitleg: 'Omdat veel vogels dicht bij elkaar komen, verspreiden ziektes zich snel. Dat is een gevolg, dus "Daardoor".' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 3 staat: "een besmettelijke ziekte die vooral groenlingen treft". Klik op het woord waar "die" naar verwijst.',
+        ok: [[2, 3, 'ziekte']], al: 2,
+        hint: 'Wat treft vooral groenlingen?',
+        uitleg: '"die" verwijst naar de ziekte: het Geel is een ziekte die vooral groenlingen treft.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Wie de voederplek vaak verplaatst, verkleint de kans dat vogels ziek worden.', ok: 'waar', bw: [3, 1],
+        hint: 'Waarom geven deskundigen tips? Lees alinea 3 en 4 samen.',
+        uitleg: 'Ziektes verspreiden zich via de voederplek. Schoonmaken en verplaatsen zijn tips om dat tegen te gaan.' },
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik op een zin waarin de schrijver een mening geeft.',
+        ok: [[4, 0], [4, 1]], al: 4,
+        hint: 'Zoek woorden als "ik vind".',
+        uitleg: '"Ik vind dat je vogels gerust mag voeren" is een mening. Ook "doet meer goed dan kwaad" is wat de schrijver vindt.' }
+    ] }
+);
+
 if (typeof module !== 'undefined') module.exports = { BL_THEMAS, BL_TEKSTEN, BL_MICRO };
