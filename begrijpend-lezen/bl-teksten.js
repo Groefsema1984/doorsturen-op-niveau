@@ -65,7 +65,7 @@ const BL_TEKSTEN = [
       { vh: 'bewaken', vorm: 'wn', v: 'Een bij danst in een rondje als het eten ver weg is.', ok: 'niet', bw: [2, 0],
         hint: 'Lees alinea 3 precies. Wanneer danst de bij in een rondje?',
         uitleg: 'In alinea 3 staat dat de bij in een rondje danst als het eten dichtbij is. Bij eten ver weg maakt ze een acht.' },
-      { vh: 'structuur', vorm: 'klik', doel: 'zin', v: 'Klik op de zin die zegt waarom de bij danst.',
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik op de zin die zegt waarom de bij danst.',
         ok: [[1, 2]], al: 1,
         hint: 'Zoek in alinea 2 wat de bij met haar dans wil doen.',
         uitleg: 'In alinea 2 staat: "Met die dans vertelt ze de andere bijen waar het eten is." Dat is het doel van de dans.' },
@@ -79,7 +79,7 @@ const BL_TEKSTEN = [
     al: [
       ['Bij het woord bij denk je meestal aan de honingbij.', 'Maar in Nederland leven ook heel veel wilde bijen.', 'Er zijn ongeveer 360 soorten.', 'De meeste wilde bijen wonen niet in een volk, maar alleen.'],
       ['Met veel wilde bijen gaat het niet goed.', 'Meer dan de helft van de soorten is in gevaar.', 'Ze vinden te weinig bloemen om van te eten.', 'Ook hebben ze te weinig plekken om een nest te maken.'],
-      ['Gelukkig kun je wilde bijen helpen.', 'Zaai bijvoorbeeld bloemen in je tuin of op je balkon.', 'Je kunt ook een bijenhotel ophangen.', 'Dat is een blok hout met gaatjes, of een bosje holle stengels.', 'In die gaatjes leggen bijen hun eitjes.'],
+      ['Gelukkig kun je wilde bijen helpen.', 'Zaai bijvoorbeeld bloemen in je tuin of op je balkon.', 'Je kunt ook een bijenhotel maken.', 'Dat is een blok hout met gaatjes, of een bosje holle stengels.', 'In die gaatjes leggen bijen hun eitjes.'],
       ['Een tuin vol tegels is voor een bij een woestijn.', 'Haal je een paar tegels weg, dan geef je de bijen weer een kans.']
     ],
     vragen: [
@@ -145,7 +145,7 @@ const BL_TEKSTEN = [
       ['Bestuiving werkt zo.', 'Veel bloemen hebben stuifmeel nodig van een andere bloem van dezelfde soort.', 'Als een bij nectar drinkt, blijft er stuifmeel aan haar harige lijf plakken.', 'Vliegt ze daarna naar de volgende bloem, dan laat ze daar een deel van dat stuifmeel achter.', 'Hierdoor kan die bloem uitgroeien tot een vrucht, zoals een appel of een peer.'],
       ['Ook andere insecten bestuiven bloemen, zoals zweefvliegen, vlinders en kevers.', 'Toch zijn bijen de belangrijkste bestuivers.', 'Ze bezoeken op één dag honderden bloemen en blijven tijdens een tocht vaak bij één soort bloem.'],
       ['Fruittelers weten hoe belangrijk dat is.', 'In het voorjaar zetten veel telers bijenkasten tussen hun appel- en perenbomen.', 'Zonder bestuivers zouden ze veel minder fruit oogsten.', 'Ook voor groenten zoals courgettes en pompoenen zijn bestuivers onmisbaar.'],
-      ['Niet alles wat we eten, hangt van bijen af.', 'Granen zoals tarwe en mais hebben geen bijen nodig.', 'Maar zonder bijen zou ons bord een stuk saaier en minder gezond zijn.']
+      ['Niet al ons eten is afhankelijk van bijen.', 'Granen zoals tarwe en mais hebben geen bijen nodig.', 'Maar zonder bijen zou ons bord een stuk saaier en minder gezond zijn.']
     ],
     vragen: [
       { vh: 'woord', vorm: 'mc', v: 'Wat betekent "bestuiving" in deze tekst?',
@@ -160,9 +160,9 @@ const BL_TEKSTEN = [
         hint: 'Zoek in alinea 3 wie de belangrijkste bestuivers zijn.',
         uitleg: 'In alinea 3 staat wel dat zweefvliegen ook bestuiven. Maar daarna staat: "Toch zijn bijen de belangrijkste bestuivers."' },
       { vh: 'structuur', vorm: 'mc', v: 'Wat is de functie van alinea 5?',
-        o: [{ t: 'Een beperking: niet al ons eten hangt van bijen af.', ok: 1 }, { t: 'Een voorbeeld van hoe bestuiving werkt.', f: 'structuur' }, { t: 'Een oorzaak van het verdwijnen van bijen.', f: 'eigen' }, { t: 'Een oproep om bijen te helpen.', f: 'eigen' }],
+        o: [{ t: 'Een beperking: niet al ons eten is afhankelijk van bijen.', ok: 1 }, { t: 'Een voorbeeld van hoe bestuiving werkt.', f: 'structuur' }, { t: 'Een oorzaak van het verdwijnen van bijen.', f: 'eigen' }, { t: 'Een oproep om bijen te helpen.', f: 'eigen' }],
         bw: [4, 0], hint: 'Lees de eerste zin van alinea 5. Maakt die het verhaal groter of juist kleiner?',
-        uitleg: 'Alinea 5 begint met "Niet alles wat we eten, hangt van bijen af." De schrijver nuanceert dus: hij geeft een beperking.' },
+        uitleg: 'Alinea 5 begint met "Niet al ons eten is afhankelijk van bijen." De schrijver nuanceert dus: hij geeft een beperking.' },
       { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 2 staat: "Vliegt ze daarna naar de volgende bloem". Klik op het woord waar "ze" naar verwijst.',
         ok: [[1, 2, 'bij']], al: 1,
         hint: 'Kijk in de zin vlak daarvoor. Wie drinkt daar nectar?',
@@ -241,7 +241,7 @@ const BL_TEKSTEN = [
     al: [
       ['In de nacht van 31 januari op 1 februari 1953 stormde het heel hard.', 'De wind blies het zeewater hoog op tegen de kust van Zeeland, Zuid-Holland en Noord-Brabant.', 'Veel mensen lagen te slapen.'],
       ['Op meer dan honderdvijftig plekken braken de dijken door.', 'Het water stroomde de dorpen in.', 'Mensen klommen op zolders en daken om zich te redden.', 'Sommigen moesten daar dagen wachten op hulp.'],
-      ['Bij deze watersnoodramp kwamen 1836 mensen om het leven.', 'Ook verdronken er heel veel koeien, paarden en andere dieren.', 'Duizenden huizen raakten zwaar beschadigd.'],
+      ['Bij deze watersnoodramp kwamen 1836 mensen om het leven.', 'Ook verdronken er heel veel koeien, paarden en andere dieren.', 'Tienduizenden huizen raakten beschadigd.'],
       ['Na de ramp wilde Nederland zoiets nooit meer meemaken.', 'Daarom werden de Deltawerken gebouwd.', 'Dat zijn grote dammen en stormvloedkeringen.', 'Een stormvloedkering is een soort enorme deur in het water.', 'Bij zware storm gaat die deur dicht.']
     ],
     vragen: [
@@ -535,7 +535,7 @@ BL_TEKSTEN.push(
   // ===================== VERKEER · groep 5-6 =====================
   { id: 'vk-a1', thema: 'verkeer', band: 'A', nr: 1, titel: 'Zien en gezien worden',
     al: [
-      ['In de winter is het vaak al donker als je uit school fietst.', 'Dan moet je fietslicht aan.', 'Voor op je fiets zit een wit of geel lampje.', 'Achter zit een rood lampje.'],
+      ['In de winter is het vaak al donker als je uit school fietst.', 'Dan moet je je fietslicht aanzetten.', 'Voor op je fiets zit een wit of geel lampje.', 'Achter zit een rood lampje.'],
       ['Licht helpt jou om de weg te zien.', 'Maar het belangrijkste is dat anderen jóú zien.', 'Een automobilist ziet een fietser zonder licht vaak pas als het te laat is.', 'Zet je licht dus ook aan als het schemert of mist.'],
       ['Ook reflectoren zijn belangrijk.', 'Dat zijn plaatjes die licht terugkaatsen.', 'Je hebt een rode reflector achter, gele reflectoren op je trappers en reflectie op je wielen.', 'Schijnt een koplamp op je fiets, dan lichten ze fel op.'],
       ['Controleer daarom elke week even of je lampjes het nog doen.', 'Zo kom je veilig thuis.']
@@ -567,7 +567,7 @@ BL_TEKSTEN.push(
       ['Op een kruispunt komen wegen bij elkaar.', 'Soms rijden er van twee kanten tegelijk mensen naartoe.', 'Wie mag er dan als eerste door?', 'Dat staat in de verkeersregels, zodat niemand hoeft te raden.'],
       ['Staan er geen borden en geen strepen op de weg, dan is het een gelijkwaardig kruispunt.', 'Daar geldt een simpele regel: verkeer van rechts gaat voor.', 'Komt er iemand van rechts, dan wacht jij dus.'],
       ['Vaak staan er wel witte driehoekjes op de weg.', 'Die heten haaientanden.', 'Wijzen de punten naar jou toe, dan moet jij iedereen voor laten gaan.', 'Het maakt dan niet uit van welke kant de ander komt.'],
-      ['Kijk op een kruispunt altijd links, rechts en nog een keer links.', 'Ook als je voorrang hebt, want niet iedereen let goed op.']
+      ['Kijk op een kruispunt altijd links, rechts en nog een keer links.', 'Doe dat ook als je voorrang hebt, want niet iedereen let goed op.']
     ],
     vragen: [
       { vh: 'woord', vorm: 'mc', v: 'Wat zijn haaientanden?',
@@ -632,7 +632,7 @@ BL_TEKSTEN.push(
       { vh: 'structuur', vorm: 'mc', v: 'Welke vraag beantwoordt deze tekst vooral?',
         o: [{ t: 'Waarom is een rotonde veiliger dan een kruispunt?', ok: 1 }, { t: 'Hoe bouw je een rotonde?', f: 'eigen' }, { t: 'Wie heeft voorrang op een kruispunt?', f: 'deel' }, { t: 'Hoeveel rotondes zijn er in Nederland?', f: 'eigen' }],
         hint: 'Kijk naar de titel en naar de laatste zin van alinea 1.',
-        uitleg: 'De titel en alinea 1 stellen de vraag. Alinea 2 en 3 geven twee redenen. Alinea 4 geeft nog een waarschuwing.' },
+        uitleg: 'De titel en alinea 1 stellen de vraag. Alinea 2 en 3 geven twee redenen. Alinea 4 geeft een waarschuwing en alinea 5 een nadeel.' },
       { vh: 'verwijzen', vorm: 'klik', doel: 'zin', v: 'Alinea 2 begint met "Dat komt". Klik op de zin waar "Dat" naar verwijst.',
         ok: [[0, 2]], al: 0,
         hint: '"Dat" wijst terug naar het einde van alinea 1.',
@@ -693,7 +693,7 @@ BL_TEKSTEN.push(
       ['Sommige gemeenten proberen daarom een schoolstraat uit.', 'Bij een schoolstraat mogen er rond het begin en het einde van de schooldag geen auto’s in de straat rijden.', 'Een hek of een paar vrijwilligers houden de straat dan vrij.'],
       ['Voorstanders zeggen dat kinderen zo veiliger en zelfstandiger naar school gaan.', 'Ook is de lucht bij de school schoner als er minder auto’s stationair draaien.'],
       ['Er is ook kritiek.', 'Bewoners van de straat kunnen hun eigen huis op die momenten niet met de auto bereiken.', 'En ouders die verder weg wonen, vrezen dat ze hun kind nu een eind verderop moeten afzetten, waar het ook druk wordt.'],
-      ['Of een schoolstraat werkt, hangt dus af van de plek.', 'Daarom kiezen gemeenten er vaak voor om het eerst een paar weken te proberen.', 'Pas daarna besluiten ze of de schoolstraat blijft.']
+      ['Of een schoolstraat werkt, verschilt dus per plek.', 'Daarom kiezen gemeenten er vaak voor om het eerst een paar weken te proberen.', 'Pas daarna besluiten ze of de schoolstraat mag blijven.']
     ],
     vragen: [
       { vh: 'woord', vorm: 'klik', doel: 'zin', v: 'Klik op de zin die uitlegt wat een schoolstraat is.',
@@ -707,7 +707,7 @@ BL_TEKSTEN.push(
       { vh: 'signaal', vorm: 'gat', v: 'Welk woord past op de lege plek in alinea 5?', plek: [4, 0], woord: 'dus',
         o: [{ t: 'dus', ok: 1 }, { t: 'nooit', f: 'signaal' }, { t: 'daarna', f: 'signaal' }, { t: 'vroeger', f: 'signaal' }],
         hint: 'Alinea 5 trekt een conclusie uit wat ervoor staat.',
-        uitleg: 'Er zijn voor- en tegenargumenten. De conclusie is dat het afhangt van de plek. Bij een conclusie past "dus".' },
+        uitleg: 'Er zijn voor- en tegenargumenten. De conclusie is dat het per plek verschilt. Bij een conclusie past "dus".' },
       { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik op een argument van de voorstanders.',
         ok: [[2, 0], [2, 1]], al: 2,
         hint: 'Zoek de alinea die met "Voorstanders" begint.',
@@ -773,14 +773,14 @@ BL_TEKSTEN.push(
 // Micro-teksten met de nieuwe vraagvormen: gatentekst (signaalwoorden) en ordenen (structuur).
 BL_MICRO.push(
   // ---------- band A ----------
-  { id: 'ma-gat-1', band: 'A', vh: 'signaal', al: [['Sem wilde graag buiten voetballen.', 'Maar het regende heel hard.', 'Daarom bleef hij binnen en ging hij tekenen.']],
-    q: { vorm: 'gat', v: 'Welk woord past op de lege plek?', plek: [0, 2], woord: 'Daarom',
-      o: [{ t: 'Daarom', ok: 1 }, { t: 'Toch', f: 'signaal' }, { t: 'Ook', f: 'signaal' }, { t: 'Want', f: 'signaal' }],
-      hint: 'Binnen blijven is een gevolg van de regen. Welk woord past bij een gevolg?', uitleg: 'Het regende hard. Het gevolg: Sem bleef binnen. Bij een gevolg past "Daarom".' } },
-  { id: 'ma-gat-2', band: 'A', vh: 'signaal', al: [['Een egel slaapt in de winter.', 'In de herfst eet hij heel veel, want hij moet genoeg vet hebben voor de lange winter.']],
-    q: { vorm: 'gat', v: 'Welk woord past op de lege plek?', plek: [0, 1], woord: 'want',
+  { id: 'ma-gat-1', band: 'A', vh: 'signaal', al: [['Het was heel koud buiten.', 'Daarom trok Fleur haar dikke jas aan.', 'Ze deed ook een muts op.']],
+    q: { vorm: 'gat', v: 'Welk woord past op de lege plek?', plek: [0, 1], woord: 'Daarom',
+      o: [{ t: 'Daarom', ok: 1 }, { t: 'Toch', f: 'signaal' }, { t: 'Want', f: 'signaal' }, { t: 'Maar', f: 'signaal' }],
+      hint: 'Fleur trekt een dikke jas aan. Komt dat door de kou, of gebeurt het ondanks de kou?', uitleg: 'Het was koud. Het gevolg: Fleur trok haar dikke jas aan. Bij een gevolg past "Daarom".' } },
+  { id: 'ma-gat-2', band: 'A', vh: 'signaal', al: [['Lars gaat vandaag vroeg naar bed, want morgen moet hij al om zes uur op.', 'Dan gaat hij met de klas op schoolreis.']],
+    q: { vorm: 'gat', v: 'Welk woord past op de lege plek?', plek: [0, 0], woord: 'want',
       o: [{ t: 'want', ok: 1 }, { t: 'maar', f: 'signaal' }, { t: 'toen', f: 'signaal' }, { t: 'of', f: 'signaal' }],
-      hint: 'Na de lege plek staat waarom de egel veel eet. Welk woord geeft een reden?', uitleg: 'De egel eet veel omdat hij vet nodig heeft. Dat is een reden, en bij een reden past "want".' } },
+      hint: 'Na de lege plek staat waarom Lars vroeg naar bed gaat. Welk woord geeft een reden?', uitleg: 'Lars gaat vroeg naar bed omdat hij morgen vroeg op moet. Dat is een reden, en bij een reden past "want".' } },
   { id: 'ma-gat-3', band: 'A', vh: 'signaal', al: [['Pinguïns zijn vogels.', 'Toch kunnen ze niet vliegen.', 'Ze zijn wel heel goede zwemmers.']],
     q: { vorm: 'gat', v: 'Welk woord past op de lege plek?', plek: [0, 1], woord: 'Toch',
       o: [{ t: 'Toch', ok: 1 }, { t: 'Daarom', f: 'signaal' }, { t: 'Daarna', f: 'signaal' }, { t: 'Ook', f: 'signaal' }],
@@ -788,9 +788,9 @@ BL_MICRO.push(
   { id: 'ma-ord-1', band: 'A', vh: 'structuur', al: [['Tim pakt een boterham uit de zak.', 'Hij smeert er boter op.', 'Daarna legt hij er een plak kaas op.', 'Tot slot eet hij de boterham lekker op.']],
     q: { vorm: 'orden', v: 'Zet de zinnen in de goede volgorde.',
       hint: 'Welke zin noemt Tim bij naam? Let daarna op woorden als "Daarna" en "Tot slot".', uitleg: 'Eerst pakt Tim de boterham, dan smeert hij boter, daarna komt de kaas en tot slot eet hij hem op.' } },
-  { id: 'ma-ord-2', band: 'A', vh: 'structuur', al: [['Een rups eet dagenlang bladeren.', 'Als hij groot genoeg is, maakt hij een pop.', 'In die pop verandert hij langzaam.', 'Na een tijdje kruipt er een vlinder uit.']],
+  { id: 'ma-ord-2', band: 'A', vh: 'structuur', al: [['Noor vond een klein katje in het park.', 'Het katje miauwde zielig en had honger.', 'Daarom nam Noor het mee naar huis.', 'Daar kreeg het een bakje kattenvoer.']],
     q: { vorm: 'orden', v: 'Zet de zinnen in de goede volgorde.',
-      hint: 'Wat komt er eerst: de rups, de pop of de vlinder?', uitleg: 'Eerst eet de rups, dan maakt hij een pop, in die pop verandert hij en tot slot komt er een vlinder uit.' } },
+      hint: 'In welke zin wordt het katje voor het eerst genoemd? Let daarna op "Daarom" en "Daar".', uitleg: 'Eerst vindt Noor het katje, dan zie je dat het honger heeft, daarom neemt ze het mee en thuis krijgt het eten.' } },
   // ---------- band B ----------
   { id: 'mb-gat-1', band: 'B', vh: 'signaal', al: [['Veel mensen denken dat een tomaat een groente is.', 'Biologen noemen een tomaat echter een vrucht, omdat er zaadjes in zitten.']],
     q: { vorm: 'gat', v: 'Welk woord past op de lege plek?', plek: [0, 1], woord: 'echter',
