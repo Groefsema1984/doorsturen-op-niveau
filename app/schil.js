@@ -132,7 +132,7 @@ function schilKerst(){
   const n = K && K.niv;
   return `<button class="s-kerst" id="sKerst">
     <span class="s-kerstboom" aria-hidden="true">${boomSvg()}</span>
-    <span class="s-kersttekst"><span class="on-label geel">Gratis · speciaal</span><b>Hoe is jouw kerstniveau?</b>
+    <span class="s-kersttekst"><span class="on-label geel">Gratis · speciaal</span><b>Wat is jouw kerstniveau?</b>
     <small>${n ? `Jouw kerstniveau: ${n} van 12. Train het omhoog!` : 'Tien vragen, op jouw niveau. Daarna train je je niveau omhoog.'}</small></span>
     <span class="s-pijl" aria-hidden="true">→</span></button>`;
 }

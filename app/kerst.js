@@ -53,7 +53,7 @@ function kerstAppTip(){
 function kerstIntro(){
   if (K.niv) return kerstUitslag();
   app(`<section class="k-held"><div class="k-boom" aria-hidden="true">${boomSvg()}</div>
-    <span class="on-label geel">Gratis · zonder account</span><h1>Hoe is jouw kerstniveau?</h1>
+    <span class="on-label geel">Gratis · zonder account</span><h1>Wat is jouw kerstniveau?</h1>
     <p>Tien vragen over kerst: de betekenis, de geschiedenis, tradities in de wereld, taal en een paar sommen. De vragen passen zich aan jou aan. Daarna weet je welk kerstniveau je hebt, van 1 tot 12. En dat kun je omhoog trainen.</p></section>
     <div class="k-kaart"><h2>Wie speelt er?</h2><p class="zacht">Dan beginnen we op een passend niveau.</p>
     <div class="k-start">${KERST_START.map((s, i) => `<button class="on-knop k-startknop" data-s="${i}">${esc(s.t)}</button>`).join('')}</div></div>${kerstVoet()}`);
@@ -172,7 +172,7 @@ function klaarTraining(){
   $('#kNieuw').onclick = () => startQuiz(K.niv || K.start || 5);
   $('#kMeer').onclick = () => kerstUitslag();
 }
-function deelTekst(){ return `Mijn kerstniveau is ${K.niv} (${KERST_NIVNAAM(K.niv)})! 🎄 Hoe is jouw kerstniveau? Doe gratis de kerstquiz van Op Niveau:` }
+function deelTekst(){ return `Mijn kerstniveau is ${K.niv} (${KERST_NIVNAAM(K.niv)})! 🎄 Wat is jouw kerstniveau? Doe gratis de kerstquiz van Op Niveau:` }
 const DEEL_URL = 'https://op-niveau.nl/kerst/';
 function kerstUitslag(oud){
   const n = K.niv, omhoog = oud && n > oud, mag = K.rondes > (K.klaarRonde || 0);
