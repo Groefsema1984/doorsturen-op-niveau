@@ -76,9 +76,9 @@ for (const t of BL_TEKSTEN) {
   if (!v.includes('klik')) fout(`${t.id}: geen klikvraag`);
 }
 // Een niveautoets is één rij vragen over meerdere teksten: ook over de tekstgrens heen nooit drie keuzevragen achter elkaar.
-for (const n of [...new Set(BL_TEKSTEN.filter(t => t.toets).map(t => t.toets))]) {
-  const v = BL_TEKSTEN.filter(t => t.toets === n).flatMap(t => t.vragen.map(q => q.vorm));
-  for (let i = 2; i < v.length; i++) if (isKeuze(v[i]) && isKeuze(v[i - 1]) && isKeuze(v[i - 2])) fout(`toets niveau ${n}: drie keuzevragen achter elkaar over de tekstgrens (vraag ${i - 1}-${i + 1})`);
+for (const [n, ver] of [...new Set(BL_TEKSTEN.filter(t => t.toets).map(t => t.toets + '|' + (t.versie || 1)))].map(x => x.split('|').map(Number))) {
+  const v = BL_TEKSTEN.filter(t => t.toets === n && (t.versie || 1) === ver).flatMap(t => t.vragen.map(q => q.vorm));
+  for (let i = 2; i < v.length; i++) if (isKeuze(v[i]) && isKeuze(v[i - 1]) && isKeuze(v[i - 2])) fout(`toets niveau ${n} versie ${ver}: drie keuzevragen achter elkaar over de tekstgrens (vraag ${i - 1}-${i + 1})`);
 }
 for (const m of BL_MICRO) {
   if (ids.has(m.id)) fout(`dubbel id ${m.id}`); ids.add(m.id);
@@ -103,7 +103,7 @@ for (let niv = 1; niv <= 6; niv++) {
   const ni = BL_TEKSTEN.filter(t => t.niv === niv && t.instap).reduce((a, t) => a + t.vragen.length, 0);
   klaar.push([`instaptoets niveau ${niv}: ${ni} van 5 vragen`, ni >= 5]);
   klaar.push([`niveau ${niv} (groep ${niv + 2}): ${n} van ${PER_NIVEAU} teksten`, n >= PER_NIVEAU]);
-  if (niv < 6) { const q = BL_TEKSTEN.filter(t => t.toets === niv).reduce((a, t) => a + t.vragen.length, 0); klaar.push([`toets niveau ${niv} -> ${niv + 1}: ${q} van ${TOETS_MIN} vragen`, q >= TOETS_MIN]) }
+  if (niv < 6) for (const ver of [1, 2]) { const q = BL_TEKSTEN.filter(t => t.toets === niv && (t.versie || 1) === ver).reduce((a, t) => a + t.vragen.length, 0); klaar.push([`toets niveau ${niv} -> ${niv + 1}, versie ${ver}: ${q} van ${TOETS_MIN} vragen`, q >= TOETS_MIN]) }
 }
 console.log('\nLanceerklaar:'); klaar.forEach(([r, ok]) => console.log(`  ${ok ? 'ok    ' : 'nog niet'} ${r}`));
 if (LANCERING) klaar.filter(k => !k[1]).forEach(k => fout(`lancering: ${k[0]}`));

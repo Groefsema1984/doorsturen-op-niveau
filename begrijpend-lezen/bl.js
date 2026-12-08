@@ -243,8 +243,11 @@ function startHerhaal(){
 // Niveautoets: ongeziene teksten op het volgende niveau, zonder hints. toets: n in de tekst = de toets om niveau n te verlaten.
 const BL_TOETS_GRENS = 0.8;
 function startToets(){
-  const rij = BL_TEKSTEN.filter(t => t.toets === B.niv).flatMap(t => t.vragen.map(q => ({ tekst: t, q })));
-  SES = { modus: 'toets', rij, i: 0, goed: 0, mis: [], vormen: [], extra: null };
+  // Twee versies per toets: wie het opnieuw probeert, krijgt de andere versie (dan kun je de antwoorden niet onthouden).
+  const pogingen = (B.toets || []).filter(x => x.niv === B.niv).length, versies = [...new Set(BL_TEKSTEN.filter(t => t.toets === B.niv).map(t => t.versie || 1))].sort();
+  const versie = versies[pogingen % versies.length];
+  const rij = BL_TEKSTEN.filter(t => t.toets === B.niv && (t.versie || 1) === versie).flatMap(t => t.vragen.map(q => ({ tekst: t, q })));
+  SES = { modus: 'toets', rij, i: 0, goed: 0, mis: [], vormen: [], extra: null, versie };
   volgende();
 }
 const kanToets = () => B.niv < BL_NIV_MAX && BL_TEKSTEN.some(t => t.toets === B.niv) && BL_TEKSTEN.filter(t => !t.toets && t.niv === B.niv && B.klaar[t.id] != null).length >= 3;
@@ -468,7 +471,7 @@ function klaar(){
 
 function toetsUitslag(s){
   const n = s.rij.length, gehaald = s.goed / n >= BL_TOETS_GRENS;
-  B.toets = (B.toets || []).concat({ d: new Date().toISOString().slice(0, 10), g: s.goed, n }).slice(-10);
+  B.toets = (B.toets || []).concat({ d: new Date().toISOString().slice(0, 10), g: s.goed, n, niv: B.niv, v: s.versie }).slice(-20);
   const was = B.niv;
   if (gehaald) { B.niv = Math.min(BL_NIV_MAX, B.niv + 1); B.hoogst = Math.max(B.hoogst || 0, B.niv) }
   s.mis.forEach(q => { const x = vhVan(q.vh); x.stap = 0; x.due = nu() + BL_RITME[0] * BL_DAG });   // wat misging, komt terug in het herhalen
