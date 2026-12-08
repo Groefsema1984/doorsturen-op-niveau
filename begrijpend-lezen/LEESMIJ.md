@@ -48,6 +48,13 @@ Feiten verkeer, gecontroleerd 7-12-2026:
 - Telefoon vasthouden op de fiets verboden sinds 1 juli 2019, ook bij stilstaan voor een stoplicht; houder mag: Staatsblad 2019, 237 en NOS 2252208. Voor automobilisten sinds 2002.
 - Gelijkwaardig kruispunt: verkeer van rechts gaat voor (RVV 1990 art. 15).
 
-## Volgende stappen (fase 3)
+## Fase 3 (8-12-2026, gebouwd)
 
-Structuurschema invullen, citeervragen (VO), groep 3-4 en VO, meer thema's (aansluitend op Topo, Geschiedenis en Natuur), een tegel op het startscherm en een koppeling met het ouderaccount.
+- **Schema invullen** (`vorm: 'schema'`, `vakken`, `items` in de goede volgorde): de tekst blijft staan; het kind tikt de kopjes aan in de volgorde van de vakken (per alinea, of oorzaak -> gevolgen). Zelfde bediening als ordenen.
+- **Thema De ruimte**: maan, zon, ISS (groep 5-6); Pluto, Mars, ruimteafval (groep 7-8).
+
+Feiten ruimte, gecontroleerd 8-12-2026: maan gemiddeld 384.000 km; zonlicht ruim 8 minuten, Proxima Centauri ruim 4 lichtjaar; meer dan een miljoen aardes in de zon, oppervlak ongeveer 5500 °C; ISS ongeveer 400 km hoog, rondje ongeveer 92 minuten (16 zonsopkomsten per dag); André Kuipers 2004 en 2011-2012 (193 dagen); IAU-definitie planeet 2006; Mars gemiddeld ongeveer -60 °C, reis ongeveer 7 maanden; ESA: tienduizenden stukken > 10 cm, meer dan een miljoen van 1-10 cm.
+
+## Volgende stappen (fase 4)
+
+Citeervragen (VO), groep 3-4 en VO, meer thema's (aansluitend op Topo, Geschiedenis en Natuur), een tegel op het startscherm en een koppeling met het ouderaccount.

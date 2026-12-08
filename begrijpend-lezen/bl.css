@@ -86,3 +86,9 @@
 .bl-toetskaart span{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:1.5rem;font-weight:800}
 .bl-links{text-align:left}
 .bl-links ul{margin:.4rem 0 0;padding-left:1.2rem}
+/* Schema invullen: vakken met een label, gevuld met de kopjes die het kind aantikt */
+.bl-schema{list-style:none;padding-left:0;margin:4px 0 14px}
+.bl-schema li{display:grid;grid-template-columns:minmax(84px,30%) 1fr;gap:10px;align-items:center;border:2px solid var(--on-vak-bg);background:#fff}
+.bl-schema li b{font-size:.85rem;color:var(--on-vak, #3949AB);text-transform:uppercase;letter-spacing:.03em}
+.bl-schema li.open span{color:var(--on-zacht);font-size:.9rem}
+.bl-schema li.goed{background:var(--on-goed-bg);border-color:transparent}

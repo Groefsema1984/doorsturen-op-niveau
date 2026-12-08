@@ -812,4 +812,203 @@ BL_MICRO.push(
       hint: 'Dit is een rij van oorzaak en gevolg. Welke zin is de eerste oorzaak?', uitleg: 'Het ijs smelt, daardoor jagen ijsberen slechter, het gevolg is te weinig eten en dan wordt hun aantal kleiner.' } }
 );
 
+// ===================== Fase 3 (8-12-2026): thema De ruimte, vraagvorm schema =====================
+BL_THEMAS.push({ id: 'ruimte', naam: 'De ruimte', ic: '🚀', zin: 'Wat is er te ontdekken boven onze hoofden?' });
+
+BL_TEKSTEN.push(
+  // ---------- groep 5-6 ----------
+  { id: 'ru-a1', thema: 'ruimte', band: 'A', nr: 1, titel: 'Onze buurman de maan',
+    al: [
+      ['De maan is het hemellichaam dat het dichtst bij de aarde staat.', 'Toch is hij gemiddeld ongeveer 384.000 kilometer van ons vandaan.', 'Hij draait in ongeveer een maand één keer om de aarde heen.'],
+      ['De maan geeft zelf geen licht.', 'Hij lijkt te stralen, maar dat komt door de zon.', 'Het zonlicht valt op de maan en kaatst terug naar ons.', 'Zo werkt de maan een beetje als een spiegel.'],
+      ['Soms zie je een ronde maan, soms maar een smal randje.', 'Dat komt doordat de maan om de aarde draait.', 'Wij zien daardoor steeds een ander stuk van de verlichte kant.', 'Die verschillende vormen heten schijngestalten.'],
+      ['Op de maan is geen lucht en dus ook geen wind of regen.', 'In 1969 liep Neil Armstrong als eerste mens op de maan.', 'De voetafdrukken van de astronauten staan er waarschijnlijk nog steeds.', 'Er is niets wat ze wegblaast.']
+    ],
+    vragen: [
+      { vh: 'woord', vorm: 'mc', v: 'Wat zijn schijngestalten?',
+        o: [{ t: 'De verschillende vormen waarin je de maan ziet', ok: 1 }, { t: 'De voetafdrukken op de maan', f: 'verkeerdeplek' }, { t: 'Het licht van de zon', f: 'deel' }, { t: 'De sterren rond de maan', f: 'eigen' }],
+        bw: [2, 3], hint: 'Lees alinea 3. Het woord staat in de laatste zin. Wat staat er vlak ervoor?',
+        uitleg: '"Die verschillende vormen heten schijngestalten." De vormen zijn de ronde maan, het smalle randje en alles daartussen.' },
+      { vh: 'signaal', vorm: 'gat', v: 'Welk woord past op de lege plek in alinea 1?', plek: [0, 1], woord: 'Toch',
+        o: [{ t: 'Toch', ok: 1 }, { t: 'Daarom', f: 'signaal' }, { t: 'Daarna', f: 'signaal' }, { t: 'Want', f: 'signaal' }],
+        hint: 'De maan staat het dichtst bij. Is 384.000 kilometer dan wat je verwacht, of juist niet?',
+        uitleg: 'Je verwacht dat iets wat dichtbij staat, niet zo ver weg is. Dat is een tegenstelling, dus past "Toch".' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 4 staat: "Er is niets wat ze wegblaast." Klik op het woord waar "ze" naar verwijst.',
+        ok: [[3, 2, 'voetafdrukken']], al: 3,
+        hint: 'Wat zou de wind kunnen wegblazen? Kijk in de zin vlak ervoor.',
+        uitleg: '"ze" verwijst naar de voetafdrukken. Die blijven liggen, want er is geen wind.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Een astronaut zet een vlag op de maan. Waarom wappert die niet?',
+        o: [{ t: 'Er is geen wind op de maan.', ok: 1 }, { t: 'De vlag is te zwaar.', f: 'eigen' }, { t: 'Het is er te donker.', f: 'eigen' }, { t: 'De maan geeft zelf geen licht.', f: 'verkeerdeplek' }],
+        bw: [3, 0], hint: 'Wat laat een vlag op aarde wapperen? Zoek in alinea 4 of dat op de maan ook is.',
+        uitleg: 'Een vlag wappert door de wind. Op de maan is geen lucht, dus ook geen wind.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'De maan maakt zelf licht, net als de zon.', ok: 'niet', bw: [1, 0],
+        hint: 'Lees de eerste zin van alinea 2.',
+        uitleg: 'In alinea 2 staat: "De maan geeft zelf geen licht." Het licht komt van de zon.' }
+    ] },
+
+  { id: 'ru-a2', thema: 'ruimte', band: 'A', nr: 2, titel: 'De zon is een ster',
+    al: [
+      ['Overdag zie je aan de hemel één grote, felle lamp: de zon.', 'Maar wist je dat de zon een ster is?', 'Hij is hetzelfde soort hemellichaam als de sterren die je ’s nachts ziet.'],
+      ['Waarom lijkt de zon dan zoveel groter en feller?', 'Dat komt doordat hij veel dichter bij ons staat dan de andere sterren.', 'Het licht van de zon doet er ruim acht minuten over om bij de aarde te komen.', 'Van de dichtstbijzijnde andere ster doet het licht er ruim vier jaar over.'],
+      ['De zon is enorm.', 'Er passen meer dan een miljoen aardes in.', 'Hij bestaat uit heet gas en is aan de buitenkant ongeveer 5500 graden.'],
+      ['Zonder de zon zou er geen leven op aarde zijn.', 'Planten hebben zonlicht nodig om te groeien, en mensen en dieren eten planten.', 'Kijk nooit recht in de zon, want dat is slecht voor je ogen.', 'Ook niet met een zonnebril op.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'schema', v: 'Vul het schema in: waar gaat elke alinea over?',
+        vakken: ['Alinea 1', 'Alinea 2', 'Alinea 3', 'Alinea 4'],
+        items: ['De zon is een ster', 'Waarom de zon groter lijkt dan andere sterren', 'Hoe groot en heet de zon is', 'Waarom de zon belangrijk is'],
+        hint: 'Lees steeds één alinea. Welk kopje past bij wat daar vooral staat?',
+        uitleg: 'Alinea 1 vertelt dat de zon een ster is, alinea 2 waarom hij groter lijkt, alinea 3 hoe groot en heet hij is en alinea 4 waarom we hem nodig hebben.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 2 staat: "doordat hij veel dichter bij ons staat". Klik op het woord waar "hij" naar verwijst.',
+        ok: [[1, 0, 'zon']], al: 1,
+        hint: 'Over welk hemellichaam gaat de vraag in de eerste zin van alinea 2?',
+        uitleg: '"hij" verwijst naar de zon. De zon staat veel dichter bij ons dan andere sterren.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Het licht van een ster aan de nachthemel is al jaren onderweg.', ok: 'waar', bw: [1, 3],
+        hint: 'Hoe lang doet het licht van de dichtstbijzijnde andere ster erover? En de rest staat nog verder weg.',
+        uitleg: 'Zelfs van de dichtstbijzijnde ster doet het licht er ruim vier jaar over. Andere sterren staan nog verder weg.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'zin', v: 'Waarom mag je niet in de zon kijken? Klik op die zin.',
+        ok: [[3, 2]], al: 3,
+        hint: 'Zoek een zin met het woord "want".',
+        uitleg: '"want dat is slecht voor je ogen" is de reden. Het woord "want" kondigt een reden aan.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "enorm" in alinea 3?',
+        o: [{ t: 'heel erg groot', ok: 1 }, { t: 'heel erg heet', f: 'verkeerdeplek' }, { t: 'heel ver weg', f: 'eigen' }, { t: 'heel fel', f: 'eigen' }],
+        bw: [2, 1], hint: 'Lees de zin na "De zon is enorm." Wat past er in de zon?',
+        uitleg: 'Er passen meer dan een miljoen aardes in de zon. Enorm betekent dus heel erg groot.' }
+    ] },
+
+  { id: 'ru-a3', thema: 'ruimte', band: 'A', nr: 3, titel: 'Wonen in de ruimte',
+    al: [
+      ['Op ongeveer 400 kilometer boven de aarde vliegt een groot ruimtestation.', 'Het heet het ISS.', 'Er wonen en werken steeds een paar astronauten, vaak een half jaar lang.'],
+      ['Het ISS gaat razendsnel.', 'In ongeveer anderhalf uur vliegt het één keer om de hele aarde.', 'Daardoor zien de astronauten elke dag zo’n zestien keer de zon opkomen.'],
+      ['In het ruimtestation lijkt alles gewichtloos.', 'Astronauten zweven door de gangen, en een pen die je loslaat, zweeft gewoon voor je neus.', 'Slapen doen ze in een slaapzak die aan de wand vastzit.', 'Anders drijven ze in hun slaap door het station.'],
+      ['Ook een Nederlander was er: André Kuipers.', 'Hij ging twee keer naar het ISS, in 2004 en in 2011.', 'Tijdens zijn tweede reis bleef hij ruim een half jaar.']
+    ],
+    vragen: [
+      { vh: 'woord', vorm: 'klik', doel: 'zin', v: 'Klik op de zin die laat zien wat gewichtloos betekent.',
+        ok: [[2, 1]], al: 2,
+        hint: 'Zoek in alinea 3 wat er met de astronauten en de pen gebeurt.',
+        uitleg: 'Gewichtloos betekent dat dingen niet vallen maar zweven, zoals de astronauten en de pen.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom zit de slaapzak vast aan de wand?',
+        o: [{ t: 'Anders zweeft de astronaut weg tijdens het slapen.', ok: 1 }, { t: 'Zo is het warmer.', f: 'eigen' }, { t: 'Zo ziet de astronaut de zon opkomen.', f: 'verkeerdeplek' }, { t: 'De wand is zacht.', f: 'eigen' }],
+        bw: [2, 3], hint: 'Lees de laatste zin van alinea 3. Wat gebeurt er als de slaapzak los zit?',
+        uitleg: 'Omdat alles zweeft, zou een astronaut in zijn slaap door het station drijven. Daarom zit de slaapzak vast.' },
+      { vh: 'signaal', vorm: 'gat', v: 'Welk woord past op de lege plek in alinea 2?', plek: [1, 2], woord: 'Daardoor',
+        o: [{ t: 'Daardoor', ok: 1 }, { t: 'Toch', f: 'signaal' }, { t: 'Vroeger', f: 'signaal' }, { t: 'Maar', f: 'signaal' }],
+        hint: 'Komen de zestien zonsopkomsten door de snelheid, of gebeuren ze ondanks de snelheid?',
+        uitleg: 'Omdat het ISS zo snel om de aarde gaat, zien de astronauten vaak de zon opkomen. Dat is een gevolg, dus "Daardoor".' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 4 staat: "Hij ging twee keer naar het ISS". Klik op het woord waar "Hij" naar verwijst.',
+        ok: [[3, 0, 'kuipers'], [3, 0, 'andré']], al: 3,
+        hint: 'Welke persoon wordt in de zin ervoor genoemd?',
+        uitleg: '"Hij" verwijst naar André Kuipers, de Nederlander uit de eerste zin van alinea 4.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Het ISS vliegt elke dag één keer om de aarde.', ok: 'niet', bw: [1, 1],
+        hint: 'Hoe lang doet het ISS over één rondje om de aarde?',
+        uitleg: 'Het ISS doet ongeveer anderhalf uur over één rondje. Op één dag gaat het dus vaak om de aarde.' }
+    ] },
+
+  // ---------- groep 7-8 ----------
+  { id: 'ru-b1', thema: 'ruimte', band: 'B', nr: 1, titel: 'Waarom Pluto geen planeet meer is',
+    al: [
+      ['Wie vroeger op school de planeten leerde, telde er negen.', 'De kleinste en verste was Pluto, ontdekt in 1930.', 'Tegenwoordig leer je maar acht planeten.', 'Wat is er met Pluto gebeurd?'],
+      ['In de jaren na 2000 vonden sterrenkundigen steeds meer hemellichamen die op Pluto leken.', 'Eén ervan, Eris, leek zelfs groter dan Pluto.', 'Moest Eris dan de tiende planeet worden?', 'En wat als er nog tientallen zouden volgen?'],
+      ['In 2006 legde de Internationale Astronomische Unie daarom vast wat een planeet precies is.', 'Een planeet draait om de zon, is zo zwaar dat hij rond is geworden, en heeft zijn baan schoongeveegd.', 'Dat laatste betekent dat hij met zijn zwaartekracht de meeste brokken rond zijn baan heeft opgeruimd.'],
+      ['Pluto draait om de zon en is rond.', 'Maar hij deelt zijn baan met heel veel andere ijsbrokken.', 'Daarom heet Pluto sinds 2006 een dwergplaneet.'],
+      ['Niet iedereen is het met die keuze eens.', 'Sommige sterrenkundigen vinden de regel over de baan te vaag.', 'Volgens hen is Pluto gewoon een planeet.', 'Voorlopig blijft het bij acht planeten.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'schema', v: 'Vul het schema in: waar gaat elk deel van de tekst over?',
+        vakken: ['Alinea 1', 'Alinea 2', 'Alinea 3 en 4', 'Alinea 5'],
+        items: ['De vraag wat er met Pluto is gebeurd', 'Er worden steeds meer hemellichamen zoals Pluto gevonden', 'De nieuwe regel en waarom Pluto niet voldoet', 'Niet iedereen is het met de keuze eens'],
+        hint: 'Lees per deel de eerste zin. Die vertelt vaak waar het stuk over gaat.',
+        uitleg: 'De tekst begint met een vraag, vertelt dan wat er ontdekt werd, legt de nieuwe regel uit en eindigt met de kritiek.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 2 staat: "Eén ervan, Eris". Klik op het woord waar "ervan" naar verwijst.',
+        ok: [[1, 0, 'hemellichamen']], al: 1,
+        hint: 'Eris is één van … wat? Kijk in de zin ervoor.',
+        uitleg: 'Eris is één van de hemellichamen die op Pluto leken. "ervan" verwijst naar die hemellichamen.' },
+      { vh: 'signaal', vorm: 'gat', v: 'Welk woord past op de lege plek in alinea 4?', plek: [3, 2], woord: 'Daarom',
+        o: [{ t: 'Daarom', ok: 1 }, { t: 'Toch', f: 'signaal' }, { t: 'Bovendien', f: 'signaal' }, { t: 'Vroeger', f: 'signaal' }],
+        hint: 'Pluto deelt zijn baan. Is "dwergplaneet" daar een gevolg van of juist een tegenstelling?',
+        uitleg: 'Omdat Pluto zijn baan niet heeft schoongeveegd, is hij geen planeet. Dat is een gevolg, dus "Daarom".' },
+      { vh: 'infereren', vorm: 'wn', v: 'Als Pluto zijn baan wel had schoongeveegd, was hij een planeet gebleven.', ok: 'waar', bw: [3, 1],
+        hint: 'Aan welke van de drie regels voldoet Pluto wel, en aan welke niet?',
+        uitleg: 'Pluto draait om de zon en is rond. Alleen de regel over de baan klopt niet. Zonder dat probleem was hij een planeet gebleven.' },
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik op een zin met de mening van de sterrenkundigen die het oneens zijn.',
+        ok: [[4, 1], [4, 2]], al: 4,
+        hint: 'Zoek in alinea 5 wat "sommige sterrenkundigen" vinden.',
+        uitleg: 'Zij vinden de regel te vaag en zien Pluto gewoon als planeet. Dat is een mening, geen feit.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat is een dwergplaneet volgens de tekst?',
+        o: [{ t: 'Een rond hemellichaam rond de zon dat zijn baan niet heeft schoongeveegd', ok: 1 }, { t: 'Een planeet die heel ver weg staat', f: 'eigen' }, { t: 'Een kleine ster', f: 'eigen' }, { t: 'Elk hemellichaam dat kleiner is dan de aarde', f: 'eigen' }],
+        bw: [3, 2], hint: 'Pluto is een dwergplaneet. Wat weet je uit alinea 4 over Pluto?',
+        uitleg: 'Pluto is rond en draait om de zon, maar deelt zijn baan met andere brokken. Zo’n hemellichaam heet een dwergplaneet.' }
+    ] },
+
+  { id: 'ru-b2', thema: 'ruimte', band: 'B', nr: 2, titel: 'Op reis naar Mars?',
+    al: [
+      ['Ruimtevaartorganisaties willen over een paar tientallen jaren mensen naar Mars sturen.', 'Dat klinkt spannend, maar zo’n reis is veel moeilijker dan een reis naar de maan.'],
+      ['Mars staat veel verder weg.', 'Naar de maan vlieg je in ongeveer drie dagen.', 'Een reis naar Mars duurt met de raketten van nu ongeveer zeven maanden, en terug net zo lang.', 'Onderweg moeten de astronauten alles bij zich hebben: eten, water en lucht.'],
+      ['Ook op Mars zelf is het zwaar leven.', 'Het is er gemiddeld ongeveer zestig graden onder nul.', 'De lucht is heel dun en bestaat vooral uit koolstofdioxide, dus je kunt er niet ademen.', 'Bovendien komt er veel straling op de grond, omdat Mars geen beschermend magnetisch veld heeft.'],
+      ['Voorstanders zeggen dat we veel kunnen leren van zo’n reis.', 'Misschien vinden we sporen van leven van lang geleden.', 'Tegenstanders vinden het te duur en te gevaarlijk.', 'Zij zeggen dat we dat geld beter op aarde kunnen gebruiken.'],
+      ['Ik vind dat we eerst robots moeten blijven sturen.', 'Die leren ons al veel, en niemand loopt gevaar.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'mc', v: 'Hoe is deze tekst opgebouwd?',
+        o: [{ t: 'Eerst de moeilijkheden, dan voor- en tegenstanders, dan een mening', ok: 1 }, { t: 'Eerst een mening, daarna alleen feiten', f: 'structuur' }, { t: 'In de volgorde van de tijd, van vroeger naar nu', f: 'structuur' }, { t: 'Een probleem met één oplossing', f: 'structuur' }],
+        hint: 'Kijk per alinea: feiten, argumenten of een mening?',
+        uitleg: 'Alinea 2 en 3 noemen de moeilijkheden, alinea 4 de voor- en tegenstanders, en alinea 5 de mening van de schrijver.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik op de zin die zegt hoe lang de reis naar Mars duurt.',
+        ok: [[1, 2]], al: 1,
+        hint: 'Zoek in alinea 2 een zin met een aantal maanden.',
+        uitleg: 'Een reis naar Mars duurt ongeveer zeven maanden, en terug net zo lang.' },
+      { vh: 'signaal', vorm: 'gat', v: 'Welk woord past op de lege plek in alinea 3?', plek: [2, 2], woord: 'dus',
+        o: [{ t: 'dus', ok: 1 }, { t: 'maar', f: 'signaal' }, { t: 'want', f: 'signaal' }, { t: 'toen', f: 'signaal' }],
+        hint: 'Kun je niet ademen door de dunne lucht, of is het andersom?',
+        uitleg: 'Omdat de lucht dun is en vooral uit koolstofdioxide bestaat, kun je er niet ademen. Dat is een gevolg, dus "dus".' },
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik op de zin waarin de schrijver een eigen mening geeft.',
+        ok: [[4, 0]], al: 4,
+        hint: 'Zoek een zin met "ik vind".',
+        uitleg: '"Ik vind dat we eerst robots moeten blijven sturen" is de mening van de schrijver.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Voor een reis naar Mars en terug ben je ruim een jaar weg.', ok: 'waar', bw: [1, 2],
+        hint: 'Tel de heenreis en de terugreis bij elkaar op.',
+        uitleg: 'Zeven maanden heen en zeven maanden terug is samen veertien maanden. Dat is meer dan een jaar.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "voorstanders" in alinea 4?',
+        o: [{ t: 'Mensen die vóór het plan zijn', ok: 1 }, { t: 'Mensen die vooraan staan', f: 'letterlijk' }, { t: 'Mensen die het plan te duur vinden', f: 'omgekeerd' }, { t: 'Astronauten die als eerste gaan', f: 'eigen' }],
+        bw: [3, 0], hint: 'Lees wat de voorstanders zeggen, en vergelijk dat met de tegenstanders.',
+        uitleg: 'Voorstanders zijn vóór de reis: zij noemen wat we ervan kunnen leren. Tegenstanders zijn ertegen.' }
+    ] },
+
+  { id: 'ru-b3', thema: 'ruimte', band: 'B', nr: 3, titel: 'Afval in de ruimte',
+    al: [
+      ['Sinds 1957 zijn er duizenden satellieten de ruimte in gestuurd.', 'Ze helpen ons bij het weerbericht, bij navigatie en bij tv en internet.', 'Maar veel satellieten die kapot of oud zijn, draaien nog steeds rond de aarde.'],
+      ['Samen met losse raketonderdelen en brokstukken vormen ze ruimteafval.', 'Volgens de Europese ruimtevaartorganisatie ESA cirkelen er tienduizenden stukken van meer dan tien centimeter om de aarde.', 'Van de stukjes tussen één en tien centimeter zijn er zelfs meer dan een miljoen.'],
+      ['Ruimteafval is gevaarlijk, omdat het heel snel gaat: soms wel 28.000 kilometer per uur.', 'Bij die snelheid kan zelfs een klein schroefje een satelliet kapotmaken.', 'Het ISS moet daarom af en toe uitwijken voor een rondvliegend brokstuk.'],
+      ['Het grootste gevaar is een kettingreactie.', 'Als twee stukken botsen, ontstaan er honderden nieuwe brokstukken.', 'Die kunnen weer andere satellieten raken.', 'Zo kan de ruimte rond de aarde zo vol raken dat er geen satellieten meer veilig kunnen vliegen.'],
+      ['Daarom bedenken ingenieurs oplossingen.', 'Nieuwe satellieten moeten aan het eind van hun werk naar beneden zakken en in de dampkring verbranden.', 'Ook wordt er gewerkt aan ruimteschepen die oud afval kunnen opruimen.']
+    ],
+    vragen: [
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 2 staat: "vormen ze ruimteafval". Klik in alinea 1 op het woord waar "ze" naar verwijst.',
+        ok: [[0, 2, 'satellieten']], al: 0,
+        hint: 'Wat draait er nog steeds rond de aarde terwijl het kapot of oud is?',
+        uitleg: '"ze" verwijst naar de kapotte en oude satellieten uit de laatste zin van alinea 1.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat bedoelt de schrijver met een kettingreactie?',
+        o: [{ t: 'Eén botsing zorgt voor steeds meer nieuwe botsingen.', ok: 1 }, { t: 'Satellieten die aan elkaar vastzitten.', f: 'letterlijk' }, { t: 'Een satelliet die in de dampkring verbrandt.', f: 'verkeerdeplek' }, { t: 'Een ruimteschip dat afval opruimt.', f: 'verkeerdeplek' }],
+        bw: [3, 1], hint: 'Lees alinea 4 helemaal. Wat gebeurt er na de eerste botsing?',
+        uitleg: 'Na een botsing ontstaan nieuwe brokstukken, die weer andere satellieten raken. Zo gaat het steeds verder, als schakels van een ketting.' },
+      { vh: 'signaal', vorm: 'gat', v: 'Welk woord past op de lege plek in alinea 3?', plek: [2, 2], woord: 'daarom',
+        o: [{ t: 'daarom', ok: 1 }, { t: 'echter', f: 'signaal' }, { t: 'eerst', f: 'signaal' }, { t: 'vroeger', f: 'signaal' }],
+        hint: 'Het ISS wijkt uit. Is dat een gevolg van het gevaar, of juist een tegenstelling?',
+        uitleg: 'Omdat zelfs een klein stukje schade kan doen, wijkt het ISS uit. Dat is een gevolg, dus "daarom".' },
+      { vh: 'structuur', vorm: 'schema', v: 'Vul het schema van de kettingreactie in alinea 4 in.',
+        vakken: ['Oorzaak', 'Gevolg 1', 'Gevolg 2', 'Gevolg 3'],
+        items: ['Twee stukken afval botsen', 'Er ontstaan honderden nieuwe brokstukken', 'Die raken weer andere satellieten', 'Er kunnen geen satellieten meer veilig vliegen'],
+        hint: 'Het begint met één gebeurtenis. Wat is daarvan het gevolg, en wat gebeurt er dan weer?',
+        uitleg: 'Een botsing geeft nieuwe brokstukken, die raken andere satellieten, en zo raakt de ruimte te vol om veilig te vliegen.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Een satelliet die na zijn werk in de dampkring verbrandt, wordt geen ruimteafval.', ok: 'waar', bw: [4, 1],
+        hint: 'Waarom moeten nieuwe satellieten volgens alinea 5 naar beneden zakken?',
+        uitleg: 'Wat verbrandt, blijft niet rond de aarde draaien. Daarom is dit een oplossing voor ruimteafval.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik op de zin die zegt hoeveel kleine stukjes ruimteafval er zijn.',
+        ok: [[1, 2]], al: 1,
+        hint: 'Zoek in alinea 2 naar stukjes van één tot tien centimeter.',
+        uitleg: 'Van de stukjes tussen één en tien centimeter zijn er meer dan een miljoen.' }
+    ] }
+);
+
 if (typeof module !== 'undefined') module.exports = { BL_THEMAS, BL_TEKSTEN, BL_MICRO };

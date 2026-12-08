@@ -21,6 +21,11 @@ function vraag(t, q, wie, band, toets){
     const goed = (q.o || []).filter(o => o.ok);
     if (goed.length !== 1 || goed[0].t !== q.woord) fout(`${wie}: precies één goed antwoord nodig, gelijk aan het gat-woord`);
     (q.o || []).filter(o => !o.ok).forEach(o => { if (!FOUT.includes(o.f)) fout(`${wie}: foute optie "${o.t}" zonder denkfout`) });
+  } else if (q.vorm === 'schema') {
+    if (!Array.isArray(q.vakken) || !Array.isArray(q.items) || q.vakken.length !== q.items.length) fout(`${wie}: schema heeft evenveel vakken als kopjes nodig`);
+    else if (q.items.length < 3 || q.items.length > 5) fout(`${wie}: schema met 3 tot 5 vakken`);
+    if (new Set(q.items || []).size !== (q.items || []).length) fout(`${wie}: dubbele kopjes in het schema`);
+    if (t.al.length < 2 && /alinea/i.test((q.vakken || []).join(' '))) fout(`${wie}: schema per alinea bij een tekst van één alinea`);
   } else if (q.vorm === 'orden') {
     if (t.al.length !== 1) fout(`${wie}: ordenen kan alleen met een tekst van één alinea`);
     else if (t.al[0].length < 3 || t.al[0].length > 6) fout(`${wie}: ordenen met 3 tot 6 zinnen`);

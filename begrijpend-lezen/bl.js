@@ -197,13 +197,14 @@ function vraagHtml(q){
   if (q.vorm === 'mc') { SES.volg = schud(q.o.map((_, i) => i)); return `<div class="k-opties" role="group" aria-labelledby="blV">${SES.volg.map(i => `<button class="k-optie" data-i="${i}">${esc(q.o[i].t)}</button>`).join('')}</div>` }
   if (q.vorm === 'wn') return `<p class="zacht klein">Klopt deze zin met de tekst?</p><div class="k-opties bl-drie" role="group" aria-labelledby="blV"><button class="k-optie" data-k="waar">Waar</button><button class="k-optie" data-k="niet">Niet waar</button><button class="k-optie" data-k="staat">Staat niet in de tekst</button></div>`;
   if (q.vorm === 'gat') { SES.volg = schud(q.o.map((_, i) => i)); return `<p class="zacht klein">Welk woord hoort op de lege plek in de tekst?</p><div class="k-opties bl-gatopties" role="group" aria-labelledby="blV">${SES.volg.map(i => `<button class="k-optie" data-i="${i}">${esc(q.o[i].t)}</button>`).join('')}</div>` }
+  if (q.vorm === 'schema') return `<ol class="bl-rij bl-schema" id="blRij" aria-live="polite"></ol><div class="k-opties" id="blPool">${SES.orden.map(i => `<button class="k-optie bl-zinknop" data-i="${i}">${esc(q.items[i])}</button>`).join('')}</div><button class="bl-link" id="blLeeg">Opnieuw beginnen</button><div class="k-knoppen"><button class="on-knop on-knop-vak" id="blCheck" disabled>Controleer het schema</button></div>`;
   if (q.vorm === 'orden') return `<div class="k-opties" id="blPool">${SES.orden.map(i => `<button class="k-optie bl-zinknop" data-i="${i}">${esc(SES.item.tekst.al[0][i])}</button>`).join('')}</div><button class="bl-link" id="blLeeg">Opnieuw beginnen</button><div class="k-knoppen"><button class="on-knop on-knop-vak" id="blCheck" disabled>Controleer de volgorde</button></div>`;
   return `<p class="bl-klikuitleg">👆 Klik in de tekst op ${q.doel === 'woord' ? 'het goede woord' : 'de goede zin'}.</p>`;
 }
 function toonVraag(item, isExtra){
   const { tekst, q } = item;
   SES.item = item; SES.poging = 0; SES.klaar = false; SES.isExtra = isExtra; SES.vormen.push(q.vorm);
-  if (q.vorm === 'orden') { SES.orden = schud(tekst.al[0].map((_, i) => i)); if (SES.orden.every((x, i) => x === i)) SES.orden.reverse(); SES.rijtje = [] }
+  if (isRij(q)) { SES.orden = schud(rijItems(q, tekst).map((_, i) => i)); if (SES.orden.every((x, i) => x === i)) SES.orden.reverse(); SES.rijtje = [] }
   const totaal = SES.rij.length, nr = SES.i + 1;
   const kop = isExtra ? 'Vergelijkbare opgave' : SES.modus === 'herhaal' ? `Herhalen · ${nr} van ${totaal}` : SES.modus === 'toets' ? `Niveautoets · ${nr} van ${totaal}` : `Vraag ${nr} van ${totaal}`;
   const stelling = q.vorm === 'wn' ? `<p class="bl-stelling">“${esc(q.v)}”</p>` : `<h3 id="blV" class="bl-vraag">${esc(q.v)}</h3>`;
@@ -226,18 +227,26 @@ function toonVraag(item, isExtra){
   if ($('#blVoorTekst')) $('#blVoorTekst').onclick = () => leesVoor(tekstPlat(tekst, q));
   if ($('#blVoorVraag')) $('#blVoorVraag').onclick = () => leesVoor(q.vorm === 'wn' ? 'Klopt deze zin met de tekst? ' + q.v : q.v + (q.o ? ' ' + SES.volg.map(i => q.o[i].t).join('. ') : ''));
   if (q.vorm === 'mc' || q.vorm === 'gat') $$('#blAntw .k-optie').forEach(b => b.onclick = () => antwoord(b, +b.dataset.i));
-  if (q.vorm === 'orden') koppelOrden(tekst);
+  if (isRij(q)) koppelOrden(tekst);
   if (q.vorm === 'wn') $$('#blAntw .k-optie').forEach(b => b.onclick = () => antwoord(b, b.dataset.k));
   if (q.vorm === 'klik') $$(q.doel === 'woord' ? '#blTekst .bl-w' : '#blTekst .bl-z.klikbaar').forEach(b => {
     b.onclick = () => antwoord(b, { a: +b.dataset.a, z: +b.dataset.z, w: b.dataset.w });
     b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); b.click() } };
   });
 }
+// Ordenen en schema delen dezelfde bediening: tik de stukken in de goede volgorde aan.
+// Ordenen: de zinnen van een korte tekst. Schema: korte kopjes bij de vakken van een schema (q.vakken), de tekst blijft gewoon staan.
+const isRij = q => q.vorm === 'orden' || q.vorm === 'schema';
+const rijItems = (q, tekst) => q.vorm === 'schema' ? q.items : tekst.al[0];
 function koppelOrden(tekst){
+  const q = SES.item.q, items = rijItems(q, tekst);
   const teken = () => {
-    $('#blRij').innerHTML = SES.rijtje.map(i => `<li>${esc(tekst.al[0][i])}</li>`).join('') || '<li class="leeg">Tik hieronder de zin aan die als eerste komt.</li>';
+    $('#blRij').innerHTML = q.vorm === 'schema'
+      ? q.vakken.map((v, n) => `<li class="${SES.rijtje[n] == null ? 'open' : ''}"><b>${esc(v)}</b><span>${SES.rijtje[n] == null ? (n === SES.rijtje.length ? 'Tik hieronder het passende kopje aan.' : '…') : esc(items[SES.rijtje[n]])}</span></li>`).join('')
+      : SES.rijtje.map(i => `<li>${esc(items[i])}</li>`).join('') || '<li class="leeg">Tik hieronder de zin aan die als eerste komt.</li>';
     $$('#blPool .k-optie').forEach(b => { b.disabled = SES.klaar || SES.rijtje.includes(+b.dataset.i) });
-    $('#blCheck').disabled = SES.klaar || SES.rijtje.length < tekst.al[0].length;
+    $('#blCheck').disabled = SES.klaar || SES.rijtje.length < items.length;
+    if (SES.klaar && SES.rijtje.length === items.length && SES.rijtje.every((x, i) => x === i)) $$('#blRij li').forEach(li => li.classList.add('goed'));
   };
   SES.tekenOrden = teken;
   $$('#blPool .k-optie').forEach(b => b.onclick = () => { if (SES.klaar) return; SES.rijtje.push(+b.dataset.i); teken() });
@@ -247,12 +256,13 @@ function koppelOrden(tekst){
 }
 function isGoed(q, k){
   if (q.vorm === 'mc' || q.vorm === 'gat') return !!q.o[k].ok;
-  if (q.vorm === 'orden') return k.every((x, i) => x === i);
+  if (isRij(q)) return k.every((x, i) => x === i);
   if (q.vorm === 'wn') return k === q.ok;
   return q.ok.some(o => o[0] === k.a && o[1] === k.z && (q.doel !== 'woord' || normWoord(o[2]) === k.w));
 }
 function foutTip(q, k){
   if (q.vorm === 'mc' || q.vorm === 'gat') return BL_FOUT[q.o[k].f] || '';
+  if (q.vorm === 'schema') { const n = k.findIndex((x, i) => x !== i); return n === 0 ? `Het eerste vak (${q.vakken[0]}) klopt nog niet.` : `De eerste ${n} ${n === 1 ? 'vak klopt' : 'vakken kloppen'}. Bij "${q.vakken[n]}" gaat het mis.` }
   if (q.vorm === 'orden') { const n = k.findIndex((x, i) => x !== i); return n === 0 ? 'De eerste zin klopt nog niet. Welke zin begint het verhaal?' : `De eerste ${n} ${n === 1 ? 'zin staat' : 'zinnen staan'} goed. Daarna gaat het mis.` }
   if (q.vorm === 'wn') {
     if (k === 'staat') return 'Het staat wél in de tekst. Zoek de zin erover.';
@@ -279,7 +289,7 @@ function antwoord(knop, k){
   SES.poging++;
   const goed = isGoed(q, k);
   if (q.vorm === 'gat' && goed && $('#blGat')) { $('#blGat').textContent = q.woord; $('#blGat').classList.add('gevuld') }
-  if (q.vorm === 'orden') return antwoordOrden(q, goed, k);
+  if (isRij(q)) return antwoordOrden(q, goed, k);
   if (SES.modus === 'toets') return antwoordToets(knop, q, goed);
   if (goed) {
     knop.classList.add('goed');
@@ -306,7 +316,7 @@ function antwoord(knop, k){
   afronden(false, vh, `<div class="k-fb fout"><b>Zo vind je het antwoord:</b><ol class="bl-stappen"><li><b>Zoek de plek.</b> ${esc(plek)}</li><li><b>Lees het verband.</b> ${esc(q.uitleg)}</li><li><b>Conclusie.</b> ${esc(conclusie)}</li></ol></div>`);
 }
 function antwoordOrden(q, goed, k){
-  const vh = q.vh || SES.item.tekst.vh, al = SES.item.tekst.al[0];
+  const vh = q.vh || SES.item.tekst.vh, al = rijItems(q, SES.item.tekst);
   if (SES.modus === 'toets') return antwoordToets($('#blCheck'), q, goed, al.join(' '));
   if (goed) return afronden(true, vh, `<div class="k-fb goed"><b>${SES.poging === 1 ? 'Goed zo!' : 'Nu goed!'}</b><p>${esc(q.uitleg)}</p></div>`);
   if (SES.poging === 1) {
@@ -314,6 +324,7 @@ function antwoordOrden(q, goed, k){
     SES.rijtje = []; SES.tekenOrden(); toonFb(); return;
   }
   SES.rijtje = al.map((_, i) => i); SES.klaar = true; SES.tekenOrden(); $$('#blRij li').forEach(li => li.classList.add('goed'));
+  if (q.vorm === 'schema') return afronden(false, vh, `<div class="k-fb fout"><b>Zo vul je het schema in:</b><ol class="bl-stappen"><li><b>Lees per stuk.</b> Lees steeds één alinea en vraag je af: waar gaat dit stuk vooral over?</li><li><b>Lees het verband.</b> ${esc(q.uitleg)}</li><li><b>Conclusie.</b> Het goede schema staat nu ingevuld.</li></ol></div>`);
   afronden(false, vh, `<div class="k-fb fout"><b>Zo vind je de volgorde:</b><ol class="bl-stappen"><li><b>Zoek het begin.</b> Welke zin kan als eerste staan, zonder dat je iets anders hoeft te weten?</li><li><b>Lees het verband.</b> ${esc(q.uitleg)}</li><li><b>Conclusie.</b> De goede volgorde staat nu bovenaan.</li></ol></div>`);
 }
 // Niveautoets: geen hints en geen tweede kans. Na elke vraag kort of het goed was; de uitleg komt bij de uitslag.
@@ -322,7 +333,7 @@ function antwoordToets(knop, q, goed, goedTekst){
   if (knop) knop.classList.add(goed ? 'goed' : 'fout');
   if (goed) SES.goed++; else SES.mis.push(q);
   $$('#blAntw .k-optie').forEach(e => { e.disabled = true }); $$('#blTekst [role="button"]').forEach(zetUit);
-  if (q.vorm === 'orden') { SES.klaar = true; SES.tekenOrden() }
+  if (isRij(q)) { SES.klaar = true; SES.tekenOrden() }
   $('#blFb').innerHTML = `<div class="k-fb ${goed ? 'goed' : 'fout'}"><b>${goed ? 'Goed.' : 'Dat is niet goed.'}</b></div>`; toonFb();
   const laatste = SES.i + 1 >= SES.rij.length;
   $('#blKnoppen').innerHTML = `<button class="on-knop on-knop-actie" id="blVerder">${laatste ? 'Bekijk je uitslag' : 'Volgende vraag →'}</button>`;
@@ -333,7 +344,7 @@ function afronden(goed, vh, fb){
   const telt = goed && SES.poging === 1, item = SES.item;
   $$('#blAntw .k-optie').forEach(e => { e.disabled = true });
   $$('#blTekst [role="button"]').forEach(zetUit);
-  if (SES.tekenOrden && SES.item.q.vorm === 'orden') SES.tekenOrden();
+  if (SES.tekenOrden && isRij(SES.item.q)) SES.tekenOrden();
   $('#blFb').innerHTML = fb; toonFb();
   if (item.micro || SES.isExtra) B.micro[item.tekst.id] = nu();
   if (SES.modus === 'herhaal' && !SES.isExtra) vhNaHerhaal(vh, telt);
