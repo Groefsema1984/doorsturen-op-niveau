@@ -293,7 +293,7 @@ function vraagHtml(q){
   if (q.vorm === 'gat') { SES.volg = schud(q.o.map((_, i) => i)); return `<p class="zacht klein">Welk woord hoort op de lege plek in de tekst?</p><div class="k-opties bl-gatopties" role="group" aria-labelledby="blV">${SES.volg.map(i => `<button class="k-optie" data-i="${i}">${esc(q.o[i].t)}</button>`).join('')}</div>` }
   if (q.vorm === 'schema') return `<ol class="bl-rij bl-schema" id="blRij" aria-live="polite"></ol><div class="k-opties" id="blPool">${SES.orden.map(i => `<button class="k-optie bl-zinknop" data-i="${i}">${esc(q.items[i])}</button>`).join('')}</div><button class="bl-link" id="blLeeg">Opnieuw beginnen</button><div class="k-knoppen"><button class="on-knop on-knop-vak" id="blCheck" disabled>Controleer het schema</button></div>`;
   if (q.vorm === 'orden') return `<div class="k-opties" id="blPool">${SES.orden.map(i => `<button class="k-optie bl-zinknop" data-i="${i}">${esc(SES.item.tekst.al[0][i])}</button>`).join('')}</div><button class="bl-link" id="blLeeg">Opnieuw beginnen</button><div class="k-knoppen"><button class="on-knop on-knop-vak" id="blCheck" disabled>Controleer de volgorde</button></div>`;
-  return `<p class="bl-klikuitleg">👆 Klik in de tekst op ${q.doel === 'woord' ? 'het goede woord' : 'de goede zin'}.</p>`;
+  return `<p class="bl-klikuitleg">👆 Tik of klik in de tekst hierboven op ${q.doel === 'woord' ? 'het goede woord' : 'de goede zin'}.</p>`;
 }
 function toonVraag(item, isExtra){
   const { tekst, q } = item;
