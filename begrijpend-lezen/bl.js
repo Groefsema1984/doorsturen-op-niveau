@@ -141,7 +141,7 @@ function thuis(){
     <p class="zacht klein bl-tip">Lees de teksten van een onderwerp op volgorde. Wat je in tekst 1 leert, helpt je bij tekst 2 en 3.</p>
     ${themas.length ? '' : `<div class="k-kaart"><p>De teksten voor groep ${groepVanNiv(B.niv)} zijn nog in de maak.</p></div>`}
     <div class="bl-themas">${themas.map(t => { const r = reeks(t), v = volgende(t), n = r.filter(x => B.klaar[x.id] != null).length;
-      return `<div class="bl-thema"><div class="bl-themakop"><span class="bl-ic" aria-hidden="true">${t.ic}</span><div><b>${esc(t.naam)}</b><small>${esc(t.zin)}</small></div></div>
+      return `<div class="bl-thema"><div class="bl-themakop"><span class="bl-ic" aria-hidden="true">${t.ic}</span><div><b>${esc(t.naam)}</b><small>${esc(isJong() && t.zinJong ? t.zinJong : t.zin)}</small></div></div>
         <ol class="bl-reeks">${r.map(x => `<li><button class="bl-tekstknop${B.klaar[x.id] != null ? ' klaar' : ''}${v === x ? ' nu' : ''}" data-t="${x.id}"><span class="bl-nr">${x.nr}</span><span>${esc(x.titel)}</span>${B.klaar[x.id] != null ? `<small>${B.klaar[x.id]}/${x.vragen.length} in één keer goed</small>` : ''}</button></li>`).join('')}</ol>
         <p class="zacht klein">${n} van de ${r.length} teksten gelezen</p></div>` }).join('')}</div>
     <h2 class="bl-tussen">Jouw leesvaardigheden</h2>

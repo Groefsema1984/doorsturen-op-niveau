@@ -1875,4 +1875,614 @@ BL_TEKSTEN.push(
     ] }
 );
 
+// ===================== Niveau 2 (groep 4), deel 1 =====================
+// Iets langere zinnen en teksten, 4 vragen per tekst, meerkeuze met 3 opties, gatentekst met makkelijke signaalwoorden.
+BL_THEMAS.push(
+  { id: 'zee', naam: 'Aan zee', ic: '🌊', zin: 'Wat vind je op het strand?' },
+  { id: 'dierentuin', naam: 'Naar de dierentuin', ic: '🦒', zin: 'Welke dieren ga jij bekijken?' },
+  { id: 'lichaam', naam: 'Je lijf', ic: '💪', zin: 'Hoe zorg je goed voor jezelf?' },
+  { id: 'bieb', naam: 'In de bibliotheek', ic: '📚', zin: 'Welk boek ga jij lenen?' }
+);
+
+BL_TEKSTEN.push(
+  // ---------- Aan zee ----------
+  { id: 'n2-zee-1', thema: 'zee', niv: 2, nr: 1, titel: 'Een dag naar het strand', pic: '🏖️',
+    al: [
+      ['Het is warm, dus Lotte gaat met papa naar het strand.', 'Ze neemt een emmer en een schep mee.', 'Papa neemt de koelbox mee.'],
+      ['Lotte bouwt een groot zandkasteel.', 'Ze maakt er een gracht omheen.', 'Ook zoekt ze mooie schelpen voor op de torens.'],
+      ['Dan komt de zee steeds dichterbij.', 'Een golf loopt in de gracht.', 'Nog een golf, en nog een.', 'Het kasteel zakt langzaam in elkaar.'],
+      ['Lotte vindt het niet erg.', '"Morgen bouw ik een nieuwe", zegt ze.']
+    ],
+    vragen: [
+      { vh: 'signaal', vorm: 'gat', v: 'Welk woord past op de lege plek?', plek: [0, 0], woord: 'dus',
+        o: [{ t: 'dus', ok: 1 }, { t: 'maar', f: 'signaal' }, { t: 'of', f: 'signaal' }],
+        hint: 'Het is warm. Wat is daarvan het gevolg?',
+        uitleg: 'Omdat het warm is, gaat Lotte naar het strand. Voor een gevolg past "dus".' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'Er staat: "Ze maakt er een gracht omheen." Waar maakt Lotte een gracht omheen? Klik op dat woord.',
+        ok: [[1, 0, 'zandkasteel']], al: 1,
+        hint: 'Lees de zin ervoor. Wat bouwt Lotte?',
+        uitleg: 'Lotte bouwt een zandkasteel. Om dat kasteel maakt ze een gracht.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom zakt het kasteel in elkaar?',
+        o: [{ t: 'De zee komt steeds dichterbij.', ok: 1 }, { t: 'Lotte stapt erop.', f: 'eigen' }, { t: 'Er liggen te veel schelpen op.', f: 'verkeerdeplek' }],
+        bw: [2, 0], hint: 'Wat loopt er in de gracht?',
+        uitleg: 'De zee komt steeds dichterbij. De golven lopen in de gracht. Daardoor zakt het kasteel in elkaar.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Lotte is verdrietig om haar kasteel.', ok: 'niet', bw: [3, 0],
+        hint: 'Lees het laatste stukje. Wat vindt Lotte ervan?',
+        uitleg: 'Er staat: "Lotte vindt het niet erg." Ze wil morgen een nieuwe bouwen.' }
+    ] },
+
+  { id: 'n2-zee-2', thema: 'zee', niv: 2, nr: 2, titel: 'De zeehond', pic: '🦭',
+    al: [
+      ['In de Waddenzee wonen veel zeehonden.', 'Ze zwemmen heel goed.', 'Onder water vangen ze vis.'],
+      ['Als het eb is, komt er zand boven het water.', 'Daar gaan de zeehonden graag liggen.', 'Ze rusten uit in de zon.'],
+      ['Een jonge zeehond heet een pup.', 'Soms ligt er een pup alleen op het strand.', 'Ga dan niet naar hem toe en raak hem niet aan.', 'Bel het zeehondencentrum.', 'Daar weten ze wat de pup nodig heeft.']
+    ],
+    vragen: [
+      { vh: 'woord', vorm: 'mc', v: 'Wat is een pup?',
+        o: [{ t: 'Een jonge zeehond', ok: 1 }, { t: 'Een soort vis', f: 'eigen' }, { t: 'Een stuk zand in de zee', f: 'verkeerdeplek' }],
+        bw: [2, 0], hint: 'Lees de eerste zin van het laatste stukje.',
+        uitleg: 'Er staat: "Een jonge zeehond heet een pup."' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'Er staat: "Daar gaan de zeehonden graag liggen." Waar is "daar"? Klik op dat woord.',
+        ok: [[1, 0, 'zand']], al: 1,
+        hint: 'Lees de zin ervoor. Wat komt er boven het water?',
+        uitleg: 'Bij eb komt er zand boven het water. Op dat zand gaan de zeehonden liggen.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Zie je een pup alleen? Dan moet je hem aaien.', ok: 'niet', bw: [2, 2],
+        hint: 'Wat moet je doen als je een pup alleen ziet?',
+        uitleg: 'Er staat: "Ga dan niet naar hem toe en raak hem niet aan." Je belt het zeehondencentrum.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Waar gaat het laatste stukje over?',
+        o: [{ t: 'Wat je doet als je een pup alleen ziet', ok: 1 }, { t: 'Hoe zeehonden vis vangen', f: 'verkeerdeplek' }, { t: 'Wanneer het eb is', f: 'verkeerdeplek' }],
+        hint: 'Lees het laatste stukje nog een keer. Over wie gaat het?',
+        uitleg: 'Het laatste stukje gaat over een pup die alleen ligt, en wat jij dan moet doen.' }
+    ] },
+
+  { id: 'n2-zee-3', thema: 'zee', niv: 2, nr: 3, titel: 'Een kaart uit Zeeland', pic: '📮', soort: 'brief',
+    al: [
+      ['Lieve oma,'],
+      ['We zijn op vakantie in Zeeland.', 'Ons huisje staat vlak bij de duinen.', 'Elke dag gaan we naar het strand.'],
+      ['Gisteren heb ik een krab gevangen.', 'Hij kneep in mijn vinger!', 'Toen heb ik hem snel teruggezet in het water.'],
+      ['Zaterdag komen we weer naar huis.', 'Ik neem een mooie schelp voor u mee.', 'Veel liefs van Daan']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'mc', v: 'Wat voor tekst is dit?',
+        o: [{ t: 'Een kaart aan oma', ok: 1 }, { t: 'Een tekst over krabben', f: 'deel' }, { t: 'Een uitnodiging voor een feest', f: 'eigen' }],
+        hint: 'Kijk naar het begin en het eind. Aan wie schrijft Daan?',
+        uitleg: 'Het begint met "Lieve oma" en eindigt met "Veel liefs van Daan". Daan stuurt oma een kaart.' },
+      { vh: 'infereren', vorm: 'klik', doel: 'zin', v: 'Waarom zet Daan de krab snel terug? Klik op die zin.',
+        ok: [[2, 1]], al: 2,
+        hint: 'Wat doet de krab met Daan?',
+        uitleg: 'De krab kneep in zijn vinger. Dat deed pijn, dus zette Daan hem snel terug.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Daan krijgt een schelp van oma.', ok: 'niet', bw: [3, 1],
+        hint: 'Wie neemt de schelp mee voor wie?',
+        uitleg: 'Daan schrijft: "Ik neem een mooie schelp voor u mee." Oma krijgt de schelp van Daan.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'Er staat: "Hij kneep in mijn vinger!" Wie is "hij"? Klik op dat woord.',
+        ok: [[2, 0, 'krab']], al: 2,
+        hint: 'Lees de zin ervoor. Wat heeft Daan gevangen?',
+        uitleg: 'Daan heeft een krab gevangen. Die krab kneep in zijn vinger.' }
+    ] },
+
+  // ---------- Naar de dierentuin ----------
+  { id: 'n2-dier-1', thema: 'dierentuin', niv: 2, nr: 1, titel: 'De giraf', pic: '🦒',
+    al: [
+      ['De giraf is het langste dier ter wereld.', 'Hij heeft lange poten en een heel lange nek.', 'Toch zitten er maar zeven botjes in zijn nek.', 'Dat zijn er net zo veel als in jouw nek!'],
+      ['Een giraf eet blaadjes van hoge bomen.', 'Andere dieren kunnen daar niet bij.', 'Zo heeft de giraf altijd genoeg eten.'],
+      ['Zijn tong is bijna een halve meter lang.', 'Daarmee trekt hij de blaadjes van de takken.']
+    ],
+    vragen: [
+      { vh: 'bewaken', vorm: 'wn', v: 'Een giraf heeft meer botjes in zijn nek dan jij.', ok: 'niet', bw: [0, 3],
+        hint: 'Lees de laatste zin van het eerste stukje.',
+        uitleg: 'Er staat dat het er net zo veel zijn als in jouw nek: zeven.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom heeft de giraf altijd genoeg eten?',
+        o: [{ t: 'Hij kan bij blaadjes waar andere dieren niet bij kunnen.', ok: 1 }, { t: 'Hij eet heel weinig.', f: 'eigen' }, { t: 'De verzorger geeft hem extra eten.', f: 'eigen' }],
+        bw: [1, 1], hint: 'Lees het tweede stukje. Wie kan er nog meer bij die hoge blaadjes?',
+        uitleg: 'Andere dieren kunnen niet bij de hoge blaadjes. Die blijven dus over voor de giraf.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'Er staat: "Daarmee trekt hij de blaadjes van de takken." Waarmee? Klik op dat woord.',
+        ok: [[2, 0, 'tong']], al: 2,
+        hint: 'Lees de zin ervoor. Wat is bijna een halve meter lang?',
+        uitleg: 'Met zijn lange tong trekt de giraf de blaadjes van de takken.' },
+      { vh: 'signaal', vorm: 'mc', v: 'Er staat: "Toch zitten er maar zeven botjes in zijn nek." Waarom staat er "toch"?',
+        o: [{ t: 'Je zou verwachten dat er meer botjes in zo\'n lange nek zitten.', ok: 1 }, { t: 'Er zitten heel veel botjes in.', f: 'omgekeerd' }, { t: 'De nek van een giraf is kort.', f: 'eigen' }],
+        bw: [0, 2], hint: 'Zijn nek is heel lang. Hoeveel botjes zou je dan denken?',
+        uitleg: 'Bij zo\'n lange nek denk je aan veel botjes. Het zijn er toch maar zeven. "Toch" laat zien dat het anders is dan je denkt.' }
+    ] },
+
+  { id: 'n2-dier-2', thema: 'dierentuin', niv: 2, nr: 2, titel: 'Waar is de pet van Joep?', pic: '🐒',
+    al: [
+      ['Joep en zijn zus Isa staan bij de apen.', 'Joep leunt over het hek.', 'Oei, zijn pet valt naar beneden!'],
+      ['Een kleine aap pakt de pet.', 'Hij zet hem op zijn eigen hoofd.', 'Alle mensen moeten lachen.'],
+      ['Joep vindt het niet grappig.', 'Isa gaat snel een verzorger halen.', 'De verzorger gaat het hok in met een banaan.', 'De aap laat de pet vallen en pakt de banaan.'],
+      ['Joep krijgt zijn pet terug.', 'Vanaf nu leunt hij niet meer over het hek.']
+    ],
+    vragen: [
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom neemt de verzorger een banaan mee?',
+        o: [{ t: 'Dan laat de aap de pet los.', ok: 1 }, { t: 'De verzorger heeft zelf honger.', f: 'eigen' }, { t: 'Joep wil een banaan.', f: 'verwijs' }],
+        bw: [2, 3], hint: 'Wat doet de aap als hij de banaan ziet?',
+        uitleg: 'De aap wil de banaan liever dan de pet. Hij laat de pet vallen en pakt de banaan.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'Er staat: "Hij zet hem op zijn eigen hoofd." Wat is "hem"? Klik op dat woord.',
+        ok: [[1, 0, 'pet']], al: 1,
+        hint: 'Lees de zin ervoor. Wat pakt de aap?',
+        uitleg: 'De aap pakt de pet. Die pet zet hij op zijn eigen hoofd.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Joep lacht om de aap met zijn pet.', ok: 'niet', bw: [2, 0],
+        hint: 'Lees het derde stukje. Wat vindt Joep ervan?',
+        uitleg: 'De andere mensen lachen. Maar er staat: "Joep vindt het niet grappig."' },
+      { vh: 'structuur', vorm: 'klik', doel: 'zin', v: 'Wat leert Joep ervan? Klik op die zin.',
+        ok: [[3, 1]], al: 3,
+        hint: 'Kijk in het laatste stukje. Wat doet Joep vanaf nu anders?',
+        uitleg: 'Joep leunt vanaf nu niet meer over het hek. Dat heeft hij geleerd.' }
+    ] },
+
+  { id: 'n2-dier-3', thema: 'dierentuin', niv: 2, nr: 3, titel: 'Regels in de dierentuin', pic: '📋',
+    al: [
+      ['In de dierentuin gelden een paar regels.', 'Zo blijven de mensen en de dieren veilig.'],
+      ['Geef de dieren geen eten.', 'Ze kunnen ziek worden van ons eten.', 'De verzorgers weten wat goed voor ze is.'],
+      ['Tik niet op het glas.', 'Daar schrikken de dieren van.'],
+      ['Blijf altijd achter het hek.', 'Gooi je afval in de afvalbak.', 'Dan heb je een fijne dag!']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'mc', v: 'Waarom is deze tekst geschreven?',
+        o: [{ t: 'Om te vertellen wat je wel en niet mag doen', ok: 1 }, { t: 'Om een grappig verhaal te vertellen', f: 'eigen' }, { t: 'Om te vertellen wat een aap eet', f: 'eigen' }],
+        hint: 'Lees de eerste zin. Wat staat er in deze tekst?',
+        uitleg: 'De tekst geeft regels voor de dierentuin. Hij vertelt wat je wel en niet mag doen.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'zin', v: 'Waarom mag je de dieren geen eten geven? Klik op die zin.',
+        ok: [[1, 1]], al: 1,
+        hint: 'Lees de zin na "Geef de dieren geen eten."',
+        uitleg: 'Ze kunnen ziek worden van ons eten. Daarom mag je ze niets geven.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'Er staat: "Daar schrikken de dieren van." Waarvan? Klik op dat woord.',
+        ok: [[2, 0, 'tik']], al: 2,
+        hint: 'Lees de zin ervoor. Wat mag je niet doen?',
+        uitleg: 'Je mag niet op het glas tikken. Van dat tikken schrikken de dieren.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Je mag over het hek klimmen.', ok: 'niet', bw: [3, 0],
+        hint: 'Lees het laatste stukje. Wat staat er over het hek?',
+        uitleg: 'Er staat: "Blijf altijd achter het hek." Ook niet als je een dier beter wilt zien.' }
+    ] },
+
+  // ---------- Je lijf ----------
+  { id: 'n2-lijf-1', thema: 'lichaam', niv: 2, nr: 1, titel: 'Je tanden', pic: '🦷',
+    al: [
+      ['Een klein kind heeft twintig tanden.', 'Dat zijn melktanden.'],
+      ['Als je ongeveer zes jaar bent, gaat er een tand wiebelen.', 'Na een tijdje valt hij eruit.', 'Op die plek komt een nieuwe tand.', 'Die nieuwe tand blijft je hele leven.'],
+      ['Daarom is het slim om goed te poetsen.', 'Poets twee keer per dag, elke keer twee minuten.', 'Dan blijven je tanden sterk en gezond.']
+    ],
+    vragen: [
+      { vh: 'bewaken', vorm: 'mc', v: 'Hoeveel melktanden heeft een klein kind?',
+        o: [{ t: 'Twintig', ok: 1 }, { t: 'Twee', f: 'verkeerdeplek' }, { t: 'Zes', f: 'verkeerdeplek' }],
+        bw: [0, 0], hint: 'Lees de eerste zin.',
+        uitleg: 'Er staat: "Een klein kind heeft twintig tanden." Twee en zes gaan over iets anders.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'Er staat: "Na een tijdje valt hij eruit." Wat is "hij"? Klik op dat woord.',
+        ok: [[1, 0, 'tand']], al: 1,
+        hint: 'Lees de zin ervoor. Wat gaat er wiebelen?',
+        uitleg: 'Er gaat een tand wiebelen. Die tand valt er na een tijdje uit.' },
+      { vh: 'signaal', vorm: 'gat', v: 'Welk woord past op de lege plek?', plek: [2, 0], woord: 'Daarom',
+        o: [{ t: 'Daarom', ok: 1 }, { t: 'Maar', f: 'signaal' }, { t: 'Of', f: 'signaal' }],
+        hint: 'Een nieuwe tand blijft je hele leven. Wat volgt daaruit?',
+        uitleg: 'Omdat je nieuwe tanden je hele leven blijven, moet je goed poetsen. Voor zo\'n reden past "Daarom".' },
+      { vh: 'infereren', vorm: 'wn', v: 'Een kind van drie heeft nog melktanden.', ok: 'waar', bw: [1, 0],
+        hint: 'Wanneer gaat de eerste tand wiebelen?',
+        uitleg: 'De eerste tand gaat wiebelen als je ongeveer zes bent. Een kind van drie heeft dus alleen nog melktanden.' }
+    ] },
+
+  { id: 'n2-lijf-2', thema: 'lichaam', niv: 2, nr: 2, titel: 'Een gat in mijn knie', pic: '🩹',
+    al: [
+      ['Mees fietst heel hard over de stoep.', 'Dan ziet hij een steen te laat.', 'Hij valt met zijn fiets op de grond.'],
+      ['Er zit een gat in zijn knie.', 'Er komt een beetje bloed uit.', 'Mees huilt.'],
+      ['Mama spoelt de knie schoon met water.', 'Daarna plakt ze er een pleister op.', 'Na een paar dagen zit er een korstje op.'],
+      ['"Niet aan pulken", zegt mama.', '"Onder het korstje maakt je lijf nieuwe huid."']
+    ],
+    vragen: [
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom valt Mees?',
+        o: [{ t: 'Hij fietst hard en ziet de steen te laat.', ok: 1 }, { t: 'Zijn fiets is kapot.', f: 'eigen' }, { t: 'Hij heeft een gat in zijn knie.', f: 'omgekeerd' }],
+        bw: [0, 1], hint: 'Lees het eerste stukje. Wat ziet Mees te laat?',
+        uitleg: 'Mees fietst hard en ziet de steen te laat. Daardoor valt hij. Het gat in zijn knie komt door de val.' },
+      { vh: 'structuur', vorm: 'klik', doel: 'zin', v: 'Wat doet mama eerst? Klik op die zin.',
+        ok: [[2, 0]], al: 2,
+        hint: 'Kijk in het derde stukje. Zoek het woord "Daarna". Wat gebeurt daarvoor?',
+        uitleg: 'Eerst spoelt mama de knie schoon. Daarna plakt ze er een pleister op.' },
+      { vh: 'woord', vorm: 'mc', v: 'Mama zegt: "Niet aan pulken." Wat bedoelt ze?',
+        o: [{ t: 'Niet met je vingers aan het korstje peuteren', ok: 1 }, { t: 'Niet meer fietsen', f: 'eigen' }, { t: 'Niet huilen', f: 'eigen' }],
+        bw: [3, 0], hint: 'Waar gaat het over? Over het korstje.',
+        uitleg: 'Pulken is met je vingers ergens aan peuteren. Mees moet het korstje laten zitten.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Onder het korstje groeit nieuwe huid.', ok: 'waar', bw: [3, 1],
+        hint: 'Lees wat mama als laatste zegt.',
+        uitleg: 'Mama zegt: "Onder het korstje maakt je lijf nieuwe huid."' }
+    ] },
+
+  { id: 'n2-lijf-3', thema: 'lichaam', niv: 2, nr: 3, titel: 'Zo was je je handen', pic: '🧼',
+    al: [
+      ['Op je handen zitten veel kleine beestjes.', 'Je ziet ze niet, maar ze kunnen je wel ziek maken.', 'Was daarom je handen na de wc en voor het eten.'],
+      ['Maak je handen nat.', 'Doe er zeep op.', 'Wrijf je handen goed over elkaar.', 'Vergeet je duimen niet!'],
+      ['Tel langzaam tot twintig.', 'Spoel dan de zeep eraf.', 'Droog je handen af met een schone handdoek.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'mc', v: 'Wat doe je eerst?',
+        o: [{ t: 'Je handen nat maken', ok: 1 }, { t: 'Tot twintig tellen', f: 'structuur' }, { t: 'Je handen afdrogen', f: 'structuur' }],
+        hint: 'Kijk naar het begin van het tweede stukje.',
+        uitleg: 'Eerst maak je je handen nat. Dan zeep, wrijven, tellen, afspoelen en afdrogen.' },
+      { vh: 'signaal', vorm: 'gat', v: 'Welk woord past op de lege plek?', plek: [0, 1], woord: 'maar',
+        o: [{ t: 'maar', ok: 1 }, { t: 'dus', f: 'signaal' }, { t: 'want', f: 'signaal' }],
+        hint: 'Je ziet ze niet. Toch kunnen ze je ziek maken. Wat voor woord past bij zo\'n tegenstelling?',
+        uitleg: 'Je ziet de beestjes niet, maar ze kunnen je wel ziek maken. Bij zo\'n tegenstelling past "maar".' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Wanneer moet je je handen wassen? Klik op die zin.',
+        ok: [[0, 2]], al: 0,
+        hint: 'Kijk in het eerste stukje. Zoek de woorden "na" en "voor".',
+        uitleg: 'Er staat: "Was daarom je handen na de wc en voor het eten."' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom tel je tot twintig?',
+        o: [{ t: 'Zo was je lang genoeg.', ok: 1 }, { t: 'Zo leer je tellen.', f: 'eigen' }, { t: 'Dan droogt de zeep.', f: 'eigen' }],
+        bw: [2, 0], hint: 'Wat doe je terwijl je telt? Wat gebeurt er dan met de beestjes?',
+        uitleg: 'Terwijl je telt, wrijf je je handen. Zo was je lang genoeg om de beestjes weg te krijgen.' }
+    ] },
+
+  // ---------- In de bibliotheek ----------
+  { id: 'n2-bieb-1', thema: 'bieb', niv: 2, nr: 1, titel: 'Een boek lenen', pic: '📖',
+    al: [
+      ['In de bibliotheek staan heel veel boeken.', 'Je mag ze lenen.', 'Voor kinderen is dat gratis.'],
+      ['Kies een boek uit de kast.', 'Neem het mee naar de scanner.', 'Scan eerst je pasje en dan het boek.', 'Nu mag je het boek mee naar huis nemen.'],
+      ['Thuis kun je het lekker lezen.', 'Na een paar weken breng je het boek terug.', 'Dan kun je meteen een nieuw boek kiezen!']
+    ],
+    vragen: [
+      { vh: 'bewaken', vorm: 'mc', v: 'Wat kost lenen voor een kind?',
+        o: [{ t: 'Niets, het is gratis.', ok: 1 }, { t: 'Een euro per boek.', f: 'eigen' }, { t: 'Dat staat er niet.', f: 'letterlijk' }],
+        bw: [0, 2], hint: 'Lees de laatste zin van het eerste stukje.',
+        uitleg: 'Er staat: "Voor kinderen is dat gratis." Gratis betekent dat het niets kost.' },
+      { vh: 'structuur', vorm: 'klik', doel: 'zin', v: 'Wat scan je eerst? Klik op die zin.',
+        ok: [[1, 2]], al: 1,
+        hint: 'Zoek in het tweede stukje de zin met "eerst".',
+        uitleg: 'Er staat: "Scan eerst je pasje en dan het boek." Eerst het pasje dus.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent lenen?',
+        o: [{ t: 'Iets een tijdje mogen hebben en dan terugbrengen', ok: 1 }, { t: 'Iets kopen in een winkel', f: 'eigen' }, { t: 'Iets aan een ander geven', f: 'omgekeerd' }],
+        bw: [2, 1], hint: 'Wat doe je na een paar weken met het boek?',
+        uitleg: 'Je neemt het boek mee en brengt het na een paar weken terug. Dat is lenen.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Zonder pasje kun je geen boek lenen.', ok: 'waar', bw: [1, 2],
+        hint: 'Wat scan je bij de scanner?',
+        uitleg: 'Bij de scanner scan je eerst je pasje. Je hebt het pasje dus nodig om te lenen.' }
+    ] },
+
+  { id: 'n2-bieb-2', thema: 'bieb', niv: 2, nr: 2, titel: 'Ravi zoekt een boek', pic: '🔍',
+    al: [
+      ['Ravi wil een boek over dino\'s.', 'Hij loopt langs alle kasten, maar hij ziet het niet.', 'Er zijn zo veel boeken!'],
+      ['Dan vraagt hij het aan de mevrouw van de bibliotheek.', 'Zij wijst naar een kast met een bordje.', 'Op het bordje staat een dino.', 'Daar staan alle boeken over dieren van vroeger.'],
+      ['Ravi kiest een dik boek met grote plaatjes.', 'Thuis leest hij het in één keer uit.', 'Morgen gaat hij een tweede boek halen.']
+    ],
+    vragen: [
+      { vh: 'infereren', vorm: 'mc', v: 'Hoe vindt Ravi het boek?',
+        o: [{ t: 'Heel leuk', ok: 1 }, { t: 'Saai', f: 'omgekeerd' }, { t: 'Te moeilijk', f: 'eigen' }],
+        bw: [2, 1], hint: 'Hij leest het in één keer uit. En wat wil hij morgen?',
+        uitleg: 'Ravi leest het boek in één keer uit en wil morgen nog een boek. Hij vindt het dus heel leuk.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'Er staat: "Zij wijst naar een kast met een bordje." Wie is "zij"? Klik op dat woord.',
+        ok: [[1, 0, 'mevrouw']], al: 1,
+        hint: 'Lees de zin ervoor. Aan wie vraagt Ravi het?',
+        uitleg: 'Ravi vraagt het aan de mevrouw van de bibliotheek. Zij wijst naar de kast.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Ravi vindt het boek meteen zelf.', ok: 'niet', bw: [0, 1],
+        hint: 'Lees het eerste en tweede stukje. Wie helpt Ravi?',
+        uitleg: 'Ravi ziet het boek eerst niet. De mevrouw van de bibliotheek helpt hem.' },
+      { vh: 'signaal', vorm: 'mc', v: 'Er staat: "Hij loopt langs alle kasten, maar hij ziet het niet." Wat laat "maar" zien?',
+        o: [{ t: 'Het gaat anders dan Ravi wil.', ok: 1 }, { t: 'Er komt nog iets bij.', f: 'signaal' }, { t: 'Het gebeurt daarna.', f: 'signaal' }],
+        bw: [0, 1], hint: 'Ravi zoekt. Vindt hij het boek?',
+        uitleg: 'Ravi zoekt het boek, maar hij vindt het niet. "Maar" laat zien dat het anders gaat dan hij wil.' }
+    ] },
+
+  { id: 'n2-bieb-3', thema: 'bieb', niv: 2, nr: 3, titel: 'Nieuws: een leesclub', pic: '📰',
+    al: [
+      ['De bibliotheek in Bergen start een leesclub voor kinderen.', 'De club is voor kinderen van zes tot negen jaar.'],
+      ['Elke woensdagmiddag komen de kinderen bij elkaar.', 'Ze lezen samen een boek.', 'Daarna praten ze erover.', 'Wat vond je spannend?', 'Wat vond je grappig?'],
+      ['Meedoen is gratis.', 'Je moet je wel eerst aanmelden bij de balie.', 'Er kunnen maar tien kinderen meedoen.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'mc', v: 'Waar gaat dit bericht over?',
+        o: [{ t: 'Een nieuwe leesclub voor kinderen', ok: 1 }, { t: 'Een boek over Bergen', f: 'eigen' }, { t: 'Hoe je een boek leent', f: 'eigen' }],
+        hint: 'Lees de eerste zin. Wat start de bibliotheek?',
+        uitleg: 'De bibliotheek start een leesclub voor kinderen. Daar gaat het hele bericht over.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Een kind van acht mag meedoen.', ok: 'waar', bw: [0, 1],
+        hint: 'Voor welke kinderen is de club?',
+        uitleg: 'De club is voor kinderen van zes tot negen jaar. Acht zit daartussen.' },
+      { vh: 'infereren', vorm: 'klik', doel: 'zin', v: 'Waarom moet je je snel aanmelden? Klik op die zin.',
+        ok: [[2, 2]], al: 2,
+        hint: 'Hoeveel kinderen kunnen er meedoen?',
+        uitleg: 'Er kunnen maar tien kinderen meedoen. Ben je te laat, dan is de club vol.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat is een balie?',
+        o: [{ t: 'Een soort tafel waar iemand je helpt', ok: 1 }, { t: 'Een kast vol boeken', f: 'eigen' }, { t: 'Een boek over een club', f: 'eigen' }],
+        bw: [2, 1], hint: 'Daar meld je je aan. Wie zit daar?',
+        uitleg: 'Een balie is een soort hoge tafel. Daar zit iemand die je helpt, bijvoorbeeld met aanmelden.' }
+    ] }
+);
+
+// ===================== Niveau 2 (groep 4), deel 2 =====================
+// Dezelfde thema's als in groep 5 en 7, maar op groep 4-niveau. zinJong = ondertitel voor groep 3 en 4.
+for (const [id, z] of [['verkeer', 'Hoe kom je veilig op school?'], ['ruimte', 'Wat zie je in de lucht?'], ['winter', 'Wat doen dieren als het koud is?'], ['bijen', 'Wat doet een bij de hele dag?']]) {
+  const t = BL_THEMAS.find(x => x.id === id); if (t) t.zinJong = z;
+}
+
+BL_TEKSTEN.push(
+  // ---------- Veilig in het verkeer ----------
+  { id: 'n2-vk-1', thema: 'verkeer', niv: 2, nr: 1, titel: 'Oversteken', pic: '🚸',
+    al: [
+      ['Wil je oversteken?', 'Zoek dan een veilige plek.', 'Een zebrapad is het best.'],
+      ['Blijf eerst op de stoep staan.', 'Kijk naar links, dan naar rechts en dan weer naar links.', 'Luister ook goed.', 'Hoor je een auto aankomen?', 'Wacht dan even.'],
+      ['Is de weg vrij?', 'Steek dan recht over.', 'Kijk onderweg ook nog even opzij.', 'Loop rustig door en ren niet.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'mc', v: 'Wat doe je eerst?',
+        o: [{ t: 'Op de stoep blijven staan', ok: 1 }, { t: 'Recht oversteken', f: 'structuur' }, { t: 'Rustig doorlopen', f: 'structuur' }],
+        hint: 'Kijk in het tweede stukje. Zoek het woord "eerst".',
+        uitleg: 'Eerst blijf je op de stoep staan. Daarna kijk en luister je. Pas als de weg vrij is, steek je over.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Welke kant op kijk je? Klik op die zin.',
+        ok: [[1, 1]], al: 1,
+        hint: 'Zoek de zin met links en rechts.',
+        uitleg: 'Je kijkt naar links, dan naar rechts en dan weer naar links.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat is een zebrapad?',
+        o: [{ t: 'Witte strepen op de weg waar je mag oversteken', ok: 1 }, { t: 'Een pad in de dierentuin', f: 'eigen' }, { t: 'Een fietspad naast de weg', f: 'eigen' }],
+        bw: [0, 2], hint: 'Een zebra heeft strepen. Waar zie je die strepen op straat?',
+        uitleg: 'Een zebrapad heeft witte strepen, net als een zebra. Daar steek je veilig over.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Je mag oversteken als je een auto hoort aankomen.', ok: 'niet', bw: [1, 4],
+        hint: 'Wat moet je doen als je een auto hoort?',
+        uitleg: 'Hoor je een auto? Dan wacht je even. Je steekt pas over als de weg vrij is.' }
+    ] },
+
+  { id: 'n2-vk-2', thema: 'verkeer', niv: 2, nr: 2, titel: 'Fien fietst naar school', pic: '🚲',
+    al: [
+      ['Fien is zeven jaar.', 'Vandaag fietst ze voor het eerst naar school.', 'Papa fietst achter haar.'],
+      ['Bij de hoek steekt Fien haar arm uit.', 'Zo weten de anderen dat ze afslaat.', 'Bij het stoplicht is het rood.', 'Fien stopt netjes.'],
+      ['Dan springt het licht op groen.', 'Fien fietst verder.', 'Bij school zet ze haar fiets in het rek.', '"Goed gedaan!" zegt papa.', 'Fien is trots.']
+    ],
+    vragen: [
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom fietst papa mee?',
+        o: [{ t: 'Fien fietst voor het eerst naar school.', ok: 1 }, { t: 'Papa moet ook naar school.', f: 'eigen' }, { t: 'De fiets van Fien is kapot.', f: 'eigen' }],
+        bw: [0, 1], hint: 'Lees het eerste stukje. Wat doet Fien vandaag voor het eerst?',
+        uitleg: 'Fien fietst voor het eerst naar school. Papa fietst mee om te kijken of het goed gaat.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'zin', v: 'Waarom steekt Fien haar arm uit? Klik op die zin.',
+        ok: [[1, 1]], al: 1,
+        hint: 'Zoek de zin die begint met "Zo".',
+        uitleg: 'Zo weten de anderen dat ze afslaat. Daarom steekt ze haar arm uit.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Fien fietst door het rode licht.', ok: 'niet', bw: [1, 3],
+        hint: 'Wat doet Fien bij het rode licht?',
+        uitleg: 'Er staat: "Fien stopt netjes." Ze fietst pas verder als het licht groen is.' },
+      { vh: 'woord', vorm: 'mc', v: 'Fien is "trots". Hoe voelt ze zich?',
+        o: [{ t: 'Blij omdat ze iets goed heeft gedaan', ok: 1 }, { t: 'Bang voor de auto\'s', f: 'eigen' }, { t: 'Boos op papa', f: 'eigen' }],
+        bw: [2, 4], hint: 'Wat zegt papa net daarvoor?',
+        uitleg: 'Papa zegt: "Goed gedaan!" Fien is blij dat het gelukt is. Dat is trots.' }
+    ] },
+
+  { id: 'n2-vk-3', thema: 'verkeer', niv: 2, nr: 3, titel: 'Het stoplicht', pic: '🚦',
+    al: [
+      ['Een stoplicht heeft drie kleuren: rood, oranje en groen.', 'Bij rood moet je stoppen.', 'Bij groen mag je rijden.', 'Bij oranje stop je als dat nog kan.'],
+      ['Voor mensen die lopen, is er een eigen stoplicht.', 'Daarop staat een poppetje.', 'Een rood poppetje staat stil.', 'Een groen poppetje loopt.'],
+      ['Soms zit er een knop bij het stoplicht.', 'Druk erop en wacht even.', 'Dan weet het stoplicht dat jij wilt oversteken.']
+    ],
+    vragen: [
+      { vh: 'bewaken', vorm: 'mc', v: 'Wat doe je bij een rood poppetje?',
+        o: [{ t: 'Stil blijven staan', ok: 1 }, { t: 'Snel oversteken', f: 'omgekeerd' }, { t: 'Op de knop springen', f: 'eigen' }],
+        bw: [1, 2], hint: 'Lees het tweede stukje. Wat doet het rode poppetje?',
+        uitleg: 'Een rood poppetje staat stil. Dan moet jij ook stil blijven staan.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'Er staat: "Druk erop en wacht even." Waarop druk je? Klik op dat woord.',
+        ok: [[2, 0, 'knop']], al: 2,
+        hint: 'Lees de zin ervoor. Wat zit er soms bij het stoplicht?',
+        uitleg: 'Bij het stoplicht zit soms een knop. Op die knop druk je.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Waar gaat het tweede stukje over?',
+        o: [{ t: 'Het stoplicht voor mensen die lopen', ok: 1 }, { t: 'De kleuren voor auto\'s', f: 'verkeerdeplek' }, { t: 'De knop bij het stoplicht', f: 'verkeerdeplek' }],
+        hint: 'Lees de eerste zin van het tweede stukje.',
+        uitleg: 'Het tweede stukje gaat over het stoplicht met een poppetje. Dat is voor mensen die lopen.' },
+      { vh: 'infereren', vorm: 'klik', doel: 'zin', v: 'Waarom druk je op de knop? Klik op die zin.',
+        ok: [[2, 2]], al: 2,
+        hint: 'Wat weet het stoplicht als jij op de knop drukt?',
+        uitleg: 'Als je drukt, weet het stoplicht dat jij wilt oversteken. Dan springt het poppetje op groen.' }
+    ] },
+
+  // ---------- De ruimte ----------
+  { id: 'n2-ru-1', thema: 'ruimte', niv: 2, nr: 1, titel: 'De maan', pic: '🌙',
+    al: [
+      ['\'s Nachts zie je vaak de maan.', 'Hij lijkt te schijnen, net als een lamp.', 'Toch geeft de maan zelf geen licht.'],
+      ['De zon schijnt op de maan.', 'De maan kaatst dat licht terug.', 'Daarom kunnen wij hem zien.'],
+      ['De maan draait rondjes om de aarde.', 'Eén rondje duurt bijna een maand.', 'Lang geleden zijn er mensen op de maan geweest.', 'Ze kwamen er met een raket.']
+    ],
+    vragen: [
+      { vh: 'signaal', vorm: 'gat', v: 'Welk woord past op de lege plek?', plek: [0, 2], woord: 'Toch',
+        o: [{ t: 'Toch', ok: 1 }, { t: 'Want', f: 'signaal' }, { t: 'Dus', f: 'signaal' }],
+        hint: 'De maan lijkt te schijnen. Maar geeft hij zelf licht?',
+        uitleg: 'De maan lijkt een lamp, maar hij geeft zelf geen licht. Dat is anders dan je denkt. Daar past "Toch".' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waar komt het licht van de maan vandaan?',
+        o: [{ t: 'Van de zon', ok: 1 }, { t: 'Van de maan zelf', f: 'omgekeerd' }, { t: 'Van de sterren', f: 'eigen' }],
+        bw: [1, 0], hint: 'Lees het tweede stukje. Wat schijnt er op de maan?',
+        uitleg: 'De zon schijnt op de maan, en de maan kaatst dat licht terug.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'Er staat: "Ze kwamen er met een raket." Wie zijn "ze"? Klik op dat woord.',
+        ok: [[2, 2, 'mensen']], al: 2,
+        hint: 'Lees de zin ervoor. Wie zijn er op de maan geweest?',
+        uitleg: 'Er zijn mensen op de maan geweest. Die mensen kwamen er met een raket.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'De maan draait in één week om de aarde.', ok: 'niet', bw: [2, 1],
+        hint: 'Hoe lang duurt één rondje?',
+        uitleg: 'Er staat: "Eén rondje duurt bijna een maand." Niet een week.' }
+    ] },
+
+  { id: 'n2-ru-2', thema: 'ruimte', niv: 2, nr: 2, titel: 'Sterren tellen', pic: '✨', soort: 'gedicht',
+    al: [
+      ['Ik lig in bed en kijk naar buiten.', 'De lucht is donker, zwart als inkt.', 'Daar zie ik één ster, en daar nog één.', 'Wat is het mooi hoe alles blinkt.'],
+      ['Ik tel tot tien, ik tel tot twintig.', 'Ik tel tot honderd, zo veel licht!', 'Maar dan word ik heel erg moe.', 'Mijn ogen gaan vanzelf dicht.'],
+      ['In mijn droom vlieg ik omhoog.', 'Ik pak een ster, zo klein en fijn.', 'Ik stop hem in mijn zak.', 'Wat zal het morgen gezellig zijn!']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'mc', v: 'Waarom is dit een gedicht?',
+        o: [{ t: 'Het heeft korte regels die rijmen.', ok: 1 }, { t: 'Het vertelt hoe je sterren telt.', f: 'eigen' }, { t: 'Het begint met "Lieve".', f: 'eigen' }],
+        hint: 'Zeg de laatste woorden hardop: inkt, blinkt. Licht, dicht.',
+        uitleg: 'Inkt en blinkt rijmen, licht en dicht ook. Korte regels die rijmen: dat is een gedicht.' },
+      { vh: 'woord', vorm: 'klik', doel: 'woord', v: 'Hoe zwart is de lucht? Klik op dat woord.',
+        ok: [[0, 1, 'inkt']], al: 0,
+        hint: 'Lees de tweede regel. "Zwart als ..."',
+        uitleg: 'De lucht is "zwart als inkt". Inkt is heel donker. Zo donker is de lucht.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Pakt het kind echt een ster?',
+        o: [{ t: 'Nee, dat droomt het.', ok: 1 }, { t: 'Ja, door het raam.', f: 'eigen' }, { t: 'Ja, met een raket.', f: 'eigen' }],
+        bw: [2, 0], hint: 'De ogen van het kind gaan dicht. Wat gebeurt er dan?',
+        uitleg: 'Het kind valt in slaap. Er staat: "In mijn droom vlieg ik omhoog." Het pakt de ster dus in een droom.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Het kind telt tot duizend.', ok: 'niet', bw: [1, 1],
+        hint: 'Tot hoeveel telt het kind?',
+        uitleg: 'Het kind telt tot tien, twintig en honderd. Dan wordt het moe.' }
+    ] },
+
+  { id: 'n2-ru-3', thema: 'ruimte', niv: 2, nr: 3, titel: 'Sam wil astronaut worden', pic: '👩‍🚀',
+    al: [
+      ['Sam wil later astronaut worden.', 'Een astronaut reist met een raket de ruimte in.'],
+      ['In de ruimte zweef je.', 'Je kunt niet gewoon lopen.', 'Daarom slapen astronauten in een slaapzak aan de muur.', 'Anders zweven ze weg!'],
+      ['Je moet ook heel lang oefenen.', 'Je leert alles over de raket.', 'Je moet sterk en gezond zijn.'],
+      ['Sam oefent nu al.', 'Ze zweeft door de kamer met haar armen wijd.', 'Haar broertje kijkt en lacht.']
+    ],
+    vragen: [
+      { vh: 'woord', vorm: 'mc', v: 'Wat is een astronaut?',
+        o: [{ t: 'Iemand die de ruimte in reist', ok: 1 }, { t: 'Iemand die raketten verkoopt', f: 'eigen' }, { t: 'Een soort ster', f: 'eigen' }],
+        bw: [0, 1], hint: 'Lees de tweede zin.',
+        uitleg: 'Een astronaut reist met een raket de ruimte in.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'zin', v: 'Waarom slapen astronauten aan de muur? Klik op die zin.',
+        ok: [[1, 3]], al: 1,
+        hint: 'Zoek de zin die begint met "Anders".',
+        uitleg: 'Anders zweven ze weg! Daarom zit de slaapzak vast aan de muur.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Sam zweeft echt door de kamer.', ok: 'niet', bw: [3, 1],
+        hint: 'Kan je in je eigen kamer echt zweven? Wat doet Sam?',
+        uitleg: 'Sam doet alsof. Ze oefent met haar armen wijd. Echt zweven kan alleen in de ruimte.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'Er staat: "Ze zweeft door de kamer." Wie is "ze"? Klik op dat woord.',
+        ok: [[3, 0, 'sam']], al: 3,
+        hint: 'Lees de zin ervoor. Wie oefent er nu al?',
+        uitleg: 'Sam oefent nu al. Zij zweeft door de kamer.' }
+    ] },
+
+  // ---------- Dieren in de winter ----------
+  { id: 'n2-dw-1', thema: 'winter', niv: 2, nr: 1, titel: 'Vogels helpen in de winter', pic: '🐦',
+    al: [
+      ['In de winter is het koud.', 'Vogels vinden dan weinig eten.', 'Jij kunt ze helpen.'],
+      ['Leg een vetbol in een voerbakje.', 'Zit de bol in een netje?', 'Haal het netje er dan eerst af.', 'Vogels kunnen met hun pootjes in het netje vast komen te zitten.'],
+      ['Zet ook een bakje water neer.', 'Als het vriest, kunnen vogels moeilijk drinken.', 'Ververs het water elke dag.']
+    ],
+    vragen: [
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom hebben vogels in de winter hulp nodig?',
+        o: [{ t: 'Ze vinden weinig eten.', ok: 1 }, { t: 'Ze kunnen niet meer vliegen.', f: 'eigen' }, { t: 'Ze hebben het te warm.', f: 'omgekeerd' }],
+        bw: [0, 1], hint: 'Lees het eerste stukje.',
+        uitleg: 'In de winter vinden vogels weinig eten. Daarom kun je ze helpen.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'zin', v: 'Waarom haal je het netje van de vetbol? Klik op die zin.',
+        ok: [[1, 3]], al: 1,
+        hint: 'Wat kan er met de pootjes van een vogel gebeuren?',
+        uitleg: 'Vogels kunnen met hun pootjes vast komen te zitten in het netje. Daarom haal je het eraf.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Je ververst het water één keer per week.', ok: 'niet', bw: [2, 2],
+        hint: 'Lees de laatste zin.',
+        uitleg: 'Er staat: "Ververs het water elke dag."' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent verversen?',
+        o: [{ t: 'Oud water weggooien en nieuw water erin doen', ok: 1 }, { t: 'Het water opdrinken', f: 'eigen' }, { t: 'Het water laten bevriezen', f: 'eigen' }],
+        bw: [2, 2], hint: 'In het woord zit "vers". Vers is nieuw.',
+        uitleg: 'Verversen is iets nieuws, vers, neerzetten. Je gooit het oude water weg en doet er schoon water in.' }
+    ] },
+
+  { id: 'n2-dw-2', thema: 'winter', niv: 2, nr: 2, titel: 'De ijsbeer', pic: '🐻‍❄️',
+    al: [
+      ['De ijsbeer woont waar het heel koud is.', 'Overal ligt ijs en sneeuw.', 'Toch heeft hij het niet koud.'],
+      ['Hij heeft een dikke vacht.', 'Onder zijn vacht zit een dikke laag vet.', 'Die houdt hem warm, net als een jas.'],
+      ['Zijn vacht ziet er wit uit.', 'Zo valt hij niet op in de sneeuw.', 'Hij kan dan dicht bij een zeehond komen.', 'Dat is zijn eten.']
+    ],
+    vragen: [
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'Er staat: "Die houdt hem warm." Wat is "die"? Klik op dat woord.',
+        ok: [[1, 1, 'vet']], al: 1,
+        hint: 'Lees de zin ervoor. Wat zit er onder zijn vacht?',
+        uitleg: 'Onder zijn vacht zit een dikke laag vet. Dat vet houdt hem warm.' },
+      { vh: 'infereren', vorm: 'klik', doel: 'zin', v: 'Waarom is een witte vacht handig? Klik op die zin.',
+        ok: [[2, 1]], al: 2, hint: 'Lees het laatste stukje. Wat gebeurt er in de witte sneeuw?',
+        uitleg: 'In de witte sneeuw valt een witte ijsbeer niet op. Zo kan hij dicht bij een zeehond komen.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Een ijsbeer eet zeehonden.', ok: 'waar', bw: [2, 3],
+        hint: 'Lees de laatste twee zinnen.',
+        uitleg: 'Hij komt dicht bij een zeehond. "Dat is zijn eten." De ijsbeer eet dus zeehonden.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Waar gaat het tweede stukje over?',
+        o: [{ t: 'Hoe de ijsbeer warm blijft', ok: 1 }, { t: 'Wat de ijsbeer eet', f: 'verkeerdeplek' }, { t: 'Waar de ijsbeer woont', f: 'verkeerdeplek' }],
+        hint: 'Lees het tweede stukje nog een keer. Wat is het laatste woord?',
+        uitleg: 'Het tweede stukje gaat over de vacht en het vet. Die houden de ijsbeer warm.' }
+    ] },
+
+  { id: 'n2-dw-3', thema: 'winter', niv: 2, nr: 3, titel: 'Waar is de kikker?', pic: '🐸',
+    al: [
+      ['In de zomer zag Noah elke dag een kikker bij de sloot.', 'Nu is het winter.', 'Noah zoekt en zoekt, maar hij ziet hem niet.'],
+      ['"Waar is de kikker gebleven?" vraagt hij aan opa.', 'Opa legt het uit.', '"Een kikker houdt winterrust.', 'Hij kruipt in de modder op de bodem van de sloot.', 'Daar blijft hij stil liggen tot het warmer wordt."'],
+      ['"Komt hij dan terug?" vraagt Noah.', '"Ja", zegt opa.', '"In de lente hoor je hem weer kwaken."']
+    ],
+    vragen: [
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom ziet Noah de kikker niet?',
+        o: [{ t: 'De kikker ligt in de modder.', ok: 1 }, { t: 'De kikker is verhuisd.', f: 'eigen' }, { t: 'Noah zoekt bij de verkeerde sloot.', f: 'eigen' }],
+        bw: [1, 3], hint: 'Wat vertelt opa?',
+        uitleg: 'De kikker houdt winterrust in de modder op de bodem. Daar kan Noah hem niet zien.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'Opa zegt: "Daar blijft hij stil liggen." Waar is "daar"? Klik op dat woord.',
+        ok: [[1, 3, 'modder']], al: 1,
+        hint: 'Lees de zin ervoor. Waar kruipt de kikker in?',
+        uitleg: 'De kikker kruipt in de modder. Daar, in de modder, blijft hij stil liggen.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'In de lente komt de kikker weer terug.', ok: 'waar', bw: [2, 2],
+        hint: 'Wat zegt opa aan het eind?',
+        uitleg: 'Opa zegt: "In de lente hoor je hem weer kwaken."' },
+      { vh: 'signaal', vorm: 'mc', v: 'Er staat: "Noah zoekt en zoekt, maar hij ziet hem niet." Wat laat "maar" zien?',
+        o: [{ t: 'Het zoeken lukt niet.', ok: 1 }, { t: 'Noah vindt de kikker.', f: 'omgekeerd' }, { t: 'Noah gaat naar huis.', f: 'eigen' }],
+        bw: [0, 2], hint: 'Noah zoekt heel goed. Wat gebeurt er dan toch?',
+        uitleg: 'Noah zoekt goed, maar hij vindt de kikker niet. "Maar" laat zien dat het anders gaat dan hij wil.' }
+    ] },
+
+  // ---------- Bijen ----------
+  { id: 'n2-bij-1', thema: 'bijen', niv: 2, nr: 1, titel: 'Wat doet een bij?', pic: '🐝',
+    al: [
+      ['Een bij vliegt van bloem naar bloem.', 'In elke bloem zit zoet sap.', 'Dat sap heet nectar.'],
+      ['De bij zuigt de nectar op.', 'Ze vliegt ermee naar huis.', 'Van de nectar maken de bijen honing.'],
+      ['Op de bloem blijft ook geel poeder aan de bij zitten.', 'Dat heet stuifmeel.', 'De bij neemt het mee naar de volgende bloem.', 'Zo helpt ze de bloemen om zaadjes te maken.']
+    ],
+    vragen: [
+      { vh: 'woord', vorm: 'mc', v: 'Wat is nectar?',
+        o: [{ t: 'Zoet sap in een bloem', ok: 1 }, { t: 'Geel poeder', f: 'verkeerdeplek' }, { t: 'Een soort bij', f: 'eigen' }],
+        bw: [0, 2], hint: 'Lees het eerste stukje.',
+        uitleg: 'In elke bloem zit zoet sap. Dat sap heet nectar. Het gele poeder is stuifmeel.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'Er staat: "Ze vliegt ermee naar huis." Wie is "ze"? Klik op dat woord.',
+        ok: [[1, 0, 'bij']], al: 1,
+        hint: 'Lees de zin ervoor. Wie zuigt de nectar op?',
+        uitleg: 'De bij zuigt de nectar op. Daarna vliegt de bij ermee naar huis.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Bijen maken honing van stuifmeel.', ok: 'niet', bw: [1, 2],
+        hint: 'Waarvan maken de bijen honing?',
+        uitleg: 'Er staat: "Van de nectar maken de bijen honing." Niet van stuifmeel.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Wat zou er gebeuren als er geen bijen meer waren?',
+        o: [{ t: 'Veel bloemen maken dan minder zaadjes.', ok: 1 }, { t: 'Er komen meer bloemen.', f: 'omgekeerd' }, { t: 'De bloemen worden geel.', f: 'eigen' }],
+        bw: [2, 3], hint: 'Lees de laatste zin. Waarmee helpt de bij de bloemen?',
+        uitleg: 'De bij helpt bloemen om zaadjes te maken. Zonder bijen gaat dat minder goed.' }
+    ] },
+
+  { id: 'n2-bij-2', thema: 'bijen', niv: 2, nr: 2, titel: 'Au, een bij!', pic: '😣',
+    al: [
+      ['Yara loopt op blote voeten door het gras.', 'Opeens voelt ze een prik in haar voet.', '"Au!" roept ze.', 'Ze is op een bij gaan staan.'],
+      ['Mama haalt de angel er voorzichtig uit.', 'Daarna doet ze een koud washandje op de voet.', 'Zo wordt de bult minder dik.'],
+      ['"Arme bij", zegt mama.', '"Een honingbij gaat dood als ze iemand steekt.', 'Ze deed het alleen omdat ze bang was."', 'Yara draagt voortaan slippers in het gras.']
+    ],
+    vragen: [
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom stak de bij Yara?',
+        o: [{ t: 'De bij was bang.', ok: 1 }, { t: 'De bij wilde Yara pesten.', f: 'eigen' }, { t: 'De bij had honger.', f: 'eigen' }],
+        bw: [2, 2], hint: 'Wat zegt mama aan het eind over de bij?',
+        uitleg: 'Mama zegt: "Ze deed het alleen omdat ze bang was." Yara stond op de bij.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'zin', v: 'Waarom doet mama een koud washandje op de voet? Klik op die zin.',
+        ok: [[1, 2]], al: 1,
+        hint: 'Zoek de zin die begint met "Zo".',
+        uitleg: 'Zo wordt de bult minder dik. Daarom doet mama er iets kouds op.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Een honingbij leeft verder als ze iemand steekt.', ok: 'niet', bw: [2, 1],
+        hint: 'Wat zegt mama over de honingbij?',
+        uitleg: 'Mama zegt: "Een honingbij gaat dood als ze iemand steekt."' },
+      { vh: 'structuur', vorm: 'klik', doel: 'zin', v: 'Wat doet Yara anders na deze dag? Klik op die zin.',
+        ok: [[2, 3]], al: 2,
+        hint: 'Kijk naar de laatste zin.',
+        uitleg: 'Yara draagt voortaan slippers in het gras. Zo stapt ze niet meer op een bij.' }
+    ] },
+
+  { id: 'n2-bij-3', thema: 'bijen', niv: 2, nr: 3, titel: 'Maak een bijenhotel', pic: '🏡',
+    al: [
+      ['Veel wilde bijen wonen niet in een kast.', 'Ze zoeken een gaatje om hun eitjes in te leggen.', 'Met een bijenhotel help je ze.'],
+      ['Pak een leeg blik.', 'Vraag een grote mens om de randen glad te maken.', 'Vul het blik met holle stengels of stukjes bamboe.', 'Duw ze er stevig in.'],
+      ['Zet je hotel op een zonnige plek.', 'Leg het een beetje schuin, zodat er geen regen in komt.', 'Kijk in de lente en de zomer of er gaatjes dicht zijn.', 'Dan woont er een bij!']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'mc', v: 'Wat voor tekst is dit?',
+        o: [{ t: 'Een tekst die zegt hoe je iets maakt', ok: 1 }, { t: 'Een verhaal over een bij', f: 'eigen' }, { t: 'Een gedicht', f: 'eigen' }],
+        hint: 'Kijk naar het begin van de zinnen in het tweede stukje: pak, vraag, vul, duw.',
+        uitleg: 'De tekst zegt stap voor stap wat je moet doen. Zo maak je een bijenhotel.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Waar zet je het bijenhotel neer? Klik op die zin.',
+        ok: [[2, 0]], al: 2,
+        hint: 'Zoek in het laatste stukje een zin met "plek".',
+        uitleg: 'Er staat: "Zet je hotel op een zonnige plek."' },
+      { vh: 'signaal', vorm: 'mc', v: 'Waarom leg je het blik een beetje schuin?',
+        o: [{ t: 'Zodat er geen regen in komt', ok: 1 }, { t: 'Zodat de bijen het beter zien', f: 'eigen' }, { t: 'Zodat het in de zon staat', f: 'verkeerdeplek' }],
+        bw: [2, 1], hint: 'Zoek in die zin het woord "zodat".',
+        uitleg: 'Er staat: "zodat er geen regen in komt". Na "zodat" komt het doel.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Een dicht gaatje laat zien dat er een bij woont.', ok: 'waar', bw: [2, 3],
+        hint: 'Lees de laatste twee zinnen.',
+        uitleg: 'Zijn er gaatjes dicht? Dan woont er een bij. Ze heeft haar eitjes erin gelegd en het gaatje dichtgemaakt.' }
+    ] }
+);
+
 if (typeof module !== 'undefined') module.exports = { BL_THEMAS, BL_TEKSTEN, BL_MICRO };
