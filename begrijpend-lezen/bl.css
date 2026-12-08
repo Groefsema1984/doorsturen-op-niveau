@@ -99,3 +99,4 @@
 [data-niv="1"] .bl-vraag,[data-niv="2"] .bl-vraag,[data-niv="1"] .bl-stelling,[data-niv="2"] .bl-stelling{font-size:1.25rem;line-height:1.5}
 [data-niv="1"] #blVoorTekst,[data-niv="2"] #blVoorTekst,[data-niv="1"] #blVoorVraag,[data-niv="2"] #blVoorVraag{font-size:1.05rem;background:var(--on-vak-bg);border-radius:999px;padding:8px 14px}
 [data-niv="1"] .k-optie,[data-niv="2"] .k-optie{font-size:1.12rem;min-height:56px}
+.bl-twee{grid-template-columns:1fr 1fr}.bl-twee .k-optie{text-align:center;font-weight:700}

@@ -33,6 +33,7 @@ function vraag(t, q, wie, niv, toets){
     if (t.al.length !== 1) fout(`${wie}: ordenen kan alleen met een tekst van één alinea`);
     else if (t.al[0].length < 3 || t.al[0].length > 6) fout(`${wie}: ordenen met 3 tot 6 zinnen`);
   } else if (q.vorm === 'mc') {
+    if (niv <= 2 && q.o.length > 3) let_op(`${wie}: groep 3-4 liever 3 opties`);
     if (q.o.filter(o => o.ok).length !== 1) fout(`${wie}: precies één goed antwoord nodig`);
     q.o.filter(o => !o.ok).forEach(o => { if (!FOUT.includes(o.f)) fout(`${wie}: foute optie "${o.t}" zonder denkfout`) });
     if (new Set(q.o.map(o => o.t)).size !== q.o.length) fout(`${wie}: dubbele opties`);
@@ -40,6 +41,7 @@ function vraag(t, q, wie, niv, toets){
   } else if (q.vorm === 'wn') {
     if (!['waar', 'niet', 'staat'].includes(q.ok)) fout(`${wie}: wn-antwoord onbekend`);
     if (q.ok !== 'staat' && !q.bw) fout(`${wie}: bewijszin ontbreekt`);
+    if (q.ok === 'staat' && niv <= 1) fout(`${wie}: groep 3 krijgt alleen waar of niet waar`);
     if (q.bw) plek(t, q.bw, wie);
   } else if (q.vorm === 'klik') {
     if (!['zin', 'woord'].includes(q.doel)) fout(`${wie}: doel moet zin of woord zijn`);
