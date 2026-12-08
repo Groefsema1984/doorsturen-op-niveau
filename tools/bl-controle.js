@@ -59,6 +59,7 @@ for (const t of BL_TEKSTEN) {
   if (ids.has(t.id)) fout(`dubbel id ${t.id}`); ids.add(t.id);
   if (!BL_THEMAS.some(x => x.id === t.thema) && !(t.toets && t.thema === 'toets')) fout(`${t.id}: onbekend thema`);
   if (!NORM[t.niv]) fout(`${t.id}: niv moet 1 tot en met 6 zijn`);
+  if (t.soort && !['gedicht', 'brief'].includes(t.soort)) fout(`${t.id}: onbekende soort ${t.soort} (gedicht of brief)`);
   if (t.toets && t.niv !== t.toets + 1) fout(`${t.id}: een toets om niveau ${t.toets} te verlaten, hoort op niveau ${t.toets + 1} geschreven te zijn`);
   if (NORM[t.niv]) {
     const m = maat(t), N = NORM[t.niv], wie = `${t.id} (niveau ${t.niv})`;

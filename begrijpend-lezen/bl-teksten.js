@@ -1573,4 +1573,306 @@ BL_MICRO.push(
       hint: 'Lees de laatste zin.', uitleg: 'Er staat: "De andere twee zijn wit."' } }
 );
 
+// ===================== Niveau 1 (groep 3), deel 2 =====================
+// Tekstsoorten: uitnodiging, instructie (spel, recept), gedicht, nieuwsbericht, informatief, verhalend.
+BL_THEMAS.push(
+  { id: 'feest', naam: 'Feest!', ic: '🎉', zin: 'Wie is er jarig?' },
+  { id: 'bos', naam: 'Dieren in het bos', ic: '🌳', zin: 'Wie woont er tussen de bomen?' },
+  { id: 'spelen', naam: 'Buiten spelen', ic: '⚽', zin: 'Wat gaan we vandaag doen?' },
+  { id: 'eten', naam: 'Eten en drinken', ic: '🍎', zin: 'Wat eten we vandaag?' }
+);
+
+BL_TEKSTEN.push(
+  // ---------- Feest! ----------
+  { id: 'n1-feest-1', thema: 'feest', niv: 1, nr: 1, titel: 'Een uitnodiging', pic: '💌', soort: 'brief',
+    al: [
+      ['Hoi Mila!', 'Ik word zes jaar.', 'Kom je op mijn feest?'],
+      ['Het feest is op zaterdag.', 'Je mag om twee uur komen.', 'Om vijf uur ga je weer naar huis.'],
+      ['We gaan taart eten.', 'En we doen spelletjes in de tuin.', 'Groetjes van Tim']
+    ],
+    vragen: [
+      { vh: 'bewaken', vorm: 'wn', v: 'Het feest is op zondag.', ok: 'niet', bw: [1, 0],
+        hint: 'Kijk in het tweede stukje. Welke dag is het feest?',
+        uitleg: 'Er staat: "Het feest is op zaterdag." Dus niet op zondag.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Wat voor tekst is dit?',
+        o: [{ t: 'Een uitnodiging voor een feest', ok: 1 }, { t: 'Een verhaal over een hond', f: 'eigen' }, { t: 'Een lijstje voor de winkel', f: 'eigen' }],
+        hint: 'Tim vraagt iets aan Mila. Wat vraagt hij?',
+        uitleg: 'Tim vraagt: "Kom je op mijn feest?" Hij nodigt Mila uit. Het is een uitnodiging.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'Wie schreef dit briefje? Klik op de naam.',
+        ok: [[2, 2, 'tim']], al: 2,
+        hint: 'Kijk helemaal onderaan. Daar staat de naam van wie het schreef.',
+        uitleg: 'Onderaan staat "Groetjes van Tim". Tim schreef het briefje aan Mila.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom geeft Tim een feest?',
+        o: [{ t: 'Tim is jarig.', ok: 1 }, { t: 'Mila is jarig.', f: 'verwijs' }, { t: 'Het is kerst.', f: 'eigen' }],
+        bw: [0, 1], hint: 'Lees de tweede zin. Wat gebeurt er met Tim?',
+        uitleg: 'Tim schrijft: "Ik word zes jaar." Hij is dus jarig. Daarom geeft hij een feest.' }
+    ] },
+
+  { id: 'n1-feest-2', thema: 'feest', niv: 1, nr: 2, titel: 'Taart voor oma', pic: '🎂',
+    al: [
+      ['Oma is jarig.', 'Lies bakt een taart voor haar.', 'Papa helpt een beetje.'],
+      ['Ze doen meel en eieren in een kom.', 'Lies roert heel hard.', 'Oeps, er valt meel op de vloer!'],
+      ['De taart gaat in de oven.', 'Het hele huis ruikt lekker.', 'Dan komt oma binnen.', '"Mmm, wat ruik ik?"']
+    ],
+    vragen: [
+      { vh: 'woord', vorm: 'mc', v: 'Lies roert. Wat doet ze?',
+        o: [{ t: 'Ze draait met een lepel door de kom.', ok: 1 }, { t: 'Ze zet de kom in de oven.', f: 'verkeerdeplek' }, { t: 'Ze proeft van de taart.', f: 'eigen' }],
+        bw: [1, 1], hint: 'Lies roert in de kom. Wat doe je dan met een lepel?',
+        uitleg: 'Roeren is met een lepel rondjes draaien door de kom. Zo komt alles goed door elkaar.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'Lies bakt een taart "voor haar". Wie is "haar"? Klik op dat woord.',
+        ok: [[0, 0, 'oma']], al: 0,
+        hint: 'Lees de zin ervoor. Over wie gaat die?',
+        uitleg: 'De zin ervoor is "Oma is jarig." De taart is dus voor oma.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Oma ruikt de taart.', ok: 'waar', bw: [2, 3],
+        hint: 'Wat zegt oma als ze binnenkomt?',
+        uitleg: 'Oma zegt: "Mmm, wat ruik ik?" Ze ruikt de taart in de oven.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Wat gebeurt er eerst?',
+        o: [{ t: 'Ze doen meel en eieren in een kom.', ok: 1 }, { t: 'De taart gaat in de oven.', f: 'structuur' }, { t: 'Oma komt binnen.', f: 'structuur' }],
+        hint: 'Lees het verhaal van boven naar beneden. Wat komt het eerst?',
+        uitleg: 'Eerst doen ze meel en eieren in de kom. Daarna gaat de taart in de oven. Pas dan komt oma.' }
+    ] },
+
+  { id: 'n1-feest-3', thema: 'feest', niv: 1, nr: 3, titel: 'Stoelendans', pic: '🪑',
+    al: [
+      ['Op een feest kun je stoelendans doen.', 'Zo doe je dat.'],
+      ['Zet de stoelen in een rij.', 'Er is één stoel minder dan kinderen.', 'Zet muziek aan.', 'Loop om de stoelen heen.'],
+      ['Stopt de muziek?', 'Ga dan snel zitten.', 'Heb je geen stoel?', 'Dan ben je af.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'mc', v: 'Wat voor tekst is dit?',
+        o: [{ t: 'Een tekst die zegt hoe je iets doet', ok: 1 }, { t: 'Een verhaal over een feest', f: 'eigen' }, { t: 'Een brief aan een vriend', f: 'eigen' }],
+        hint: 'Lees de tweede zin: "Zo doe je dat." Wat leer je van deze tekst?',
+        uitleg: 'De tekst zegt stap voor stap wat je moet doen. Zo leer je stoelendans spelen.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Er zijn net zo veel stoelen als kinderen.', ok: 'niet', bw: [1, 1],
+        hint: 'Lees de tweede zin van het tweede stukje.',
+        uitleg: 'Er staat: "Er is één stoel minder dan kinderen." Er zijn dus minder stoelen.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'woord', v: 'Wat zet je aan? Klik op dat woord.',
+        ok: [[1, 2, 'muziek']], al: 1,
+        hint: 'Zoek in het tweede stukje de zin met "aan".',
+        uitleg: 'Er staat: "Zet muziek aan." Je loopt rond zolang de muziek speelt.' },
+      { vh: 'infereren', vorm: 'mc', v: 'De muziek stopt. Hoeveel kinderen zijn er dan af?',
+        o: [{ t: 'Eén kind', ok: 1 }, { t: 'Geen enkel kind', f: 'eigen' }, { t: 'Alle kinderen', f: 'eigen' }],
+        bw: [1, 1], hint: 'Er is één stoel te weinig. Hoeveel kinderen hebben dan geen stoel?',
+        uitleg: 'Er is één stoel minder dan kinderen. Dus één kind heeft geen stoel. Dat kind is af.' }
+    ] },
+
+  // ---------- Dieren in het bos ----------
+  { id: 'n1-bos-1', thema: 'bos', niv: 1, nr: 1, titel: 'De eekhoorn', pic: '🐿️',
+    al: [
+      ['Een eekhoorn woont in een boom.', 'Hij is rood of bruin.', 'Hij heeft een dikke staart.'],
+      ['In de herfst zoekt hij nootjes.', 'Hij stopt ze in de grond.', 'Zo heeft hij eten in de winter.'],
+      ['Soms weet hij niet meer waar ze zijn.', 'Dan groeit er een nieuwe boom!']
+    ],
+    vragen: [
+      { vh: 'bewaken', vorm: 'mc', v: 'Wat stopt de eekhoorn in de grond?',
+        o: [{ t: 'Nootjes', ok: 1 }, { t: 'Blaadjes', f: 'eigen' }, { t: 'Takjes', f: 'eigen' }],
+        bw: [1, 0], hint: 'Kijk in het tweede stukje. Wat zoekt hij in de herfst?',
+        uitleg: 'In de herfst zoekt de eekhoorn nootjes. Die stopt hij in de grond.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'Er staat: "Hij is rood of bruin." Wie is "hij"? Klik op dat woord.',
+        ok: [[0, 0, 'eekhoorn']], al: 0,
+        hint: 'Lees de zin ervoor. Over welk dier gaat die?',
+        uitleg: 'De zin ervoor gaat over de eekhoorn. "Hij" is dus de eekhoorn.' },
+      { vh: 'infereren', vorm: 'wn', v: 'De eekhoorn vindt al zijn nootjes terug.', ok: 'niet', bw: [2, 0],
+        hint: 'Lees het laatste stukje. Weet hij altijd waar ze zijn?',
+        uitleg: 'Er staat: "Soms weet hij niet meer waar ze zijn." Hij vindt ze dus niet allemaal terug.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'zin', v: 'Waarom stopt de eekhoorn nootjes in de grond? Klik op die zin.',
+        ok: [[1, 2]], al: 1,
+        hint: 'Zoek de zin die begint met "Zo".',
+        uitleg: '"Zo heeft hij eten in de winter." Daarom bewaart hij de nootjes in de grond.' }
+    ] },
+
+  { id: 'n1-bos-2', thema: 'bos', niv: 1, nr: 2, titel: 'De egel', pic: '🦔',
+    al: [
+      ['Een egel loopt door het bos.', 'Hij heeft heel veel stekels.', 'Het is koud.'],
+      ['De egel maakt een nest van blaadjes.', 'Daar kruipt hij in.', 'Hij gaat lang slapen.'],
+      ['Pas in de lente wordt hij wakker.', 'Dan heeft hij veel honger.', 'Hij eet wormen en kevers.']
+    ],
+    vragen: [
+      { vh: 'woord', vorm: 'mc', v: 'Wat zijn stekels?',
+        o: [{ t: 'Scherpe punten op zijn rug', ok: 1 }, { t: 'Kleine pootjes', f: 'eigen' }, { t: 'Lange haren op zijn kop', f: 'eigen' }],
+        bw: [0, 1], hint: 'Denk aan een egel. Wat prikt er als je hem aanraakt?',
+        uitleg: 'Stekels zijn scherpe punten. Een egel heeft er heel veel op zijn rug.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'Er staat: "Daar kruipt hij in." Waar is "daar"? Klik op dat woord.',
+        ok: [[1, 0, 'nest']], al: 1,
+        hint: 'Lees de zin ervoor. Wat maakt de egel?',
+        uitleg: 'De egel maakt een nest van blaadjes. Daar kruipt hij in: in het nest.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom maakt de egel een nest?',
+        o: [{ t: 'Hij gaat de hele winter slapen.', ok: 1 }, { t: 'Hij gaat eieren leggen.', f: 'eigen' }, { t: 'Hij wil wormen vangen.', f: 'verkeerdeplek' }],
+        bw: [1, 2], hint: 'Het is koud. Wat gaat de egel in het nest doen?',
+        uitleg: 'Het is koud en de egel gaat lang slapen, tot de lente. Daarvoor maakt hij een warm nest.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'In de lente eet de egel blaadjes.', ok: 'niet', bw: [2, 2],
+        hint: 'Lees het laatste stukje. Wat eet de egel?',
+        uitleg: 'Er staat: "Hij eet wormen en kevers." De blaadjes zijn voor zijn nest.' }
+    ] },
+
+  { id: 'n1-bos-3', thema: 'bos', niv: 1, nr: 3, titel: 'Tik, tik, tik', pic: '🌲', soort: 'gedicht',
+    al: [
+      ['Tik, tik, tik, wat hoor ik daar?', 'Wie tikt er op de boom?', 'Is het een kabouter?', 'Of is het maar een droom?'],
+      ['Ik kijk omhoog, heel stil.', 'Daar zit een specht, zwart, wit en rood.', 'Hij tikt een gat met zijn snavel.', 'Daar maakt hij zijn nest, warm en groot.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'mc', v: 'Wat voor tekst is dit?',
+        o: [{ t: 'Een gedicht', ok: 1 }, { t: 'Een brief', f: 'eigen' }, { t: 'Een tekst die zegt hoe je iets doet', f: 'eigen' }],
+        hint: 'Zeg de laatste woorden hardop: boom, droom. Rood, groot. Wat hoor je?',
+        uitleg: 'Boom en droom rijmen. Rood en groot ook. Een tekst met rijm en korte regels is een gedicht.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'De specht tikt met zijn poot.', ok: 'niet', bw: [1, 2],
+        hint: 'Lees de derde regel van het tweede stukje. Waarmee tikt hij?',
+        uitleg: 'Er staat: "Hij tikt een gat met zijn snavel." Niet met zijn poot.' },
+      { vh: 'infereren', vorm: 'klik', doel: 'zin', v: 'Waarom tikt de specht een gat? Klik op die zin.',
+        ok: [[1, 3]], al: 1,
+        hint: 'Wat doet de specht met het gat?',
+        uitleg: 'In het gat maakt de specht zijn nest. Daarom tikt hij een gat in de boom.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat is een snavel?',
+        o: [{ t: 'De mond van een vogel', ok: 1 }, { t: 'De staart van een vogel', f: 'eigen' }, { t: 'Een soort boom', f: 'eigen' }],
+        bw: [1, 2], hint: 'Een vogel heeft geen lippen. Waarmee eet hij?',
+        uitleg: 'Een snavel is de harde mond van een vogel. Een specht tikt er ook mee.' }
+    ] },
+
+  // ---------- Buiten spelen ----------
+  { id: 'n1-spel-1', thema: 'spelen', niv: 1, nr: 1, titel: 'Tikkertje', pic: '🏃',
+    al: [
+      ['Tikkertje speel je met veel kinderen.', 'Eén kind is de tikker.'],
+      ['De tikker telt tot tien.', 'De andere kinderen rennen weg.', 'Dan rent de tikker achter ze aan.'],
+      ['Tikt de tikker jou?', 'Dan ben jij de tikker.', 'Nu moet jij gaan tikken!']
+    ],
+    vragen: [
+      { vh: 'bewaken', vorm: 'wn', v: 'De tikker telt tot twintig.', ok: 'niet', bw: [1, 0],
+        hint: 'Lees de eerste zin van het tweede stukje.',
+        uitleg: 'Er staat: "De tikker telt tot tien." Niet tot twintig.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Waarom lees je deze tekst?',
+        o: [{ t: 'Om te leren hoe je tikkertje speelt', ok: 1 }, { t: 'Om te lachen om een grap', f: 'eigen' }, { t: 'Om te weten hoe laat het is', f: 'eigen' }],
+        hint: 'Waar gaat elke zin over? Over een spel of over een grap?',
+        uitleg: 'De tekst legt stap voor stap uit hoe tikkertje gaat. Je leert er het spel van.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'De tikker rent "achter ze aan". Wie zijn "ze"? Klik op dat woord.',
+        ok: [[1, 1, 'kinderen']], al: 1,
+        hint: 'Lees de zin ervoor. Wie rennen er weg?',
+        uitleg: 'De andere kinderen rennen weg. De tikker rent achter die kinderen aan.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Wie wordt de nieuwe tikker?',
+        o: [{ t: 'Het kind dat getikt is', ok: 1 }, { t: 'Het kind dat het hardst rent', f: 'eigen' }, { t: 'Het kind dat tot tien telt', f: 'verwijs' }],
+        bw: [2, 1], hint: 'Lees het laatste stukje. Wat gebeurt er als jij getikt bent?',
+        uitleg: 'Tikt de tikker jou? Dan ben jij de tikker. Het kind dat getikt is, wordt de nieuwe tikker.' }
+    ] },
+
+  { id: 'n1-spel-2', thema: 'spelen', niv: 1, nr: 2, titel: 'De hut', pic: '⛺',
+    al: [
+      ['Mo en Fien bouwen een hut.', 'Ze pakken takken en een oud laken.', 'De hut wordt mooi.'],
+      ['Dan begint het te regenen.', 'Mo en Fien kruipen in de hut.', 'Drup, drup, drup.', 'Het laken wordt nat.'],
+      ['Mama roept: "Kom maar binnen!"', 'Er is warme chocomelk.', 'Morgen bouwen ze verder.']
+    ],
+    vragen: [
+      { vh: 'woord', vorm: 'mc', v: 'Wat is een laken?',
+        o: [{ t: 'Een groot doek voor op je bed', ok: 1 }, { t: 'Een dikke tak', f: 'verkeerdeplek' }, { t: 'Een soort jas', f: 'eigen' }],
+        bw: [0, 1], hint: 'Je slaapt eronder of erop. Het is van stof.',
+        uitleg: 'Een laken is een groot doek. Het ligt op je bed. Mo en Fien maken er een dak van.' },
+      { vh: 'infereren', vorm: 'klik', doel: 'zin', v: 'Waarom kruipen Mo en Fien in de hut? Klik op die zin.',
+        ok: [[1, 0]], al: 1,
+        hint: 'Wat gebeurt er net voordat ze in de hut kruipen?',
+        uitleg: 'Het begint te regenen. Daarom kruipen Mo en Fien in de hut.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Mo en Fien krijgen warme chocomelk.', ok: 'waar', bw: [2, 1],
+        hint: 'Lees het laatste stukje.',
+        uitleg: 'Er staat: "Er is warme chocomelk." Mama roept ze binnen en ze krijgen chocomelk.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Blijven Mo en Fien droog in de hut?',
+        o: [{ t: 'Nee, want het laken wordt nat.', ok: 1 }, { t: 'Ja, de hut is helemaal droog.', f: 'eigen' }, { t: 'Ja, want het is een oud laken.', f: 'signaal' }],
+        bw: [1, 3], hint: 'Drup, drup, drup. Wat gebeurt er met het laken?',
+        uitleg: 'Het laken wordt nat en het druppelt. De hut houdt de regen dus niet goed tegen.' }
+    ] },
+
+  { id: 'n1-spel-3', thema: 'spelen', niv: 1, nr: 3, titel: 'Nieuw: een speeltuin!', pic: '🛝',
+    al: [
+      ['In de straat van Sara is een nieuwe speeltuin.', 'Er is een glijbaan en een schommel.', 'Er is ook een rek om op te klimmen.'],
+      ['Zaterdag gaat hij open.', 'De burgemeester komt ook.', 'Zij knipt een lint door.'],
+      ['Daarna mogen alle kinderen spelen.', 'Sara gaat als eerste naar de glijbaan!', 'Wat gaat dat snel!']
+    ],
+    vragen: [
+      { vh: 'bewaken', vorm: 'mc', v: 'Wat is er in de nieuwe speeltuin?',
+        o: [{ t: 'Een glijbaan', ok: 1 }, { t: 'Een zwembad', f: 'eigen' }, { t: 'Een zandbak', f: 'eigen' }],
+        bw: [0, 1], hint: 'Lees het eerste stukje. Wat staat er in de speeltuin?',
+        uitleg: 'Er is een glijbaan, een schommel en een rek om op te klimmen. Een zwembad of zandbak staat er niet bij.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'Er staat: "Zij knipt een lint door." Wie is "zij"? Klik op dat woord.',
+        ok: [[1, 1, 'burgemeester']], al: 1,
+        hint: 'Lees de zin ervoor. Wie komt er ook?',
+        uitleg: 'De burgemeester komt ook. Zij knipt het lint door.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Sara wil graag in de speeltuin spelen.', ok: 'waar', bw: [2, 1],
+        hint: 'Wat doet Sara als de speeltuin open is?',
+        uitleg: 'Sara gaat als eerste naar de glijbaan. Ze wil dus graag spelen.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Waar gaat deze tekst over?',
+        o: [{ t: 'Er gaat een nieuwe speeltuin open.', ok: 1 }, { t: 'Sara is jarig.', f: 'eigen' }, { t: 'De burgemeester gaat verhuizen.', f: 'deel' }],
+        hint: 'Waar gaan alle stukjes over?',
+        uitleg: 'Alle stukjes gaan over de nieuwe speeltuin: wat erin staat en dat hij opengaat.' }
+    ] },
+
+  // ---------- Eten en drinken ----------
+  { id: 'n1-eten-1', thema: 'eten', niv: 1, nr: 1, titel: 'Een smoothie maken', pic: '🍓',
+    al: [
+      ['Wil je een smoothie maken?', 'Je hebt een banaan nodig.', 'Je hebt ook aardbeien en melk nodig.'],
+      ['Pel de banaan.', 'Breek hem in stukjes.', 'Doe de stukjes in de blender.'],
+      ['Doe de aardbeien en de melk erbij.', 'Vraag een grote mens om de blender aan te zetten.', 'Klaar! Drink het meteen op.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'mc', v: 'Wat doe je eerst?',
+        o: [{ t: 'De banaan pellen', ok: 1 }, { t: 'De blender aanzetten', f: 'structuur' }, { t: 'De melk erbij doen', f: 'structuur' }],
+        hint: 'Kijk in het tweede stukje. Wat staat er bovenaan?',
+        uitleg: 'Eerst pel je de banaan. Daarna doe je de rest erbij en pas dan gaat de blender aan.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Je hebt een sinaasappel nodig.', ok: 'niet', bw: [0, 2],
+        hint: 'Lees het eerste stukje. Wat heb je nodig?',
+        uitleg: 'Je hebt een banaan, aardbeien en melk nodig. Een sinaasappel staat er niet bij.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'Er staat: "Breek hem in stukjes." Wat is "hem"? Klik op dat woord.',
+        ok: [[1, 0, 'banaan']], al: 1,
+        hint: 'Lees de zin ervoor. Wat pel je?',
+        uitleg: 'Je pelt de banaan. Daarna breek je de banaan in stukjes.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat is pellen?',
+        o: [{ t: 'De schil eraf halen', ok: 1 }, { t: 'In stukjes breken', f: 'verkeerdeplek' }, { t: 'Heel hard roeren', f: 'eigen' }],
+        bw: [1, 0], hint: 'Een banaan heeft een gele schil. Wat doe je daar eerst mee?',
+        uitleg: 'Pellen is de schil eraf halen. Daarna kun je de banaan in stukjes breken.' }
+    ] },
+
+  { id: 'n1-eten-2', thema: 'eten', niv: 1, nr: 2, titel: 'Mag ik een snoepje?', pic: '🍬',
+    al: [
+      ['Jip staat bij de kast.', 'Daar ligt een zak snoep.', '"Mag ik een snoepje, mam?"'],
+      ['"Nee", zegt mama.', '"We gaan zo eten."', 'Jip is een beetje boos.'],
+      ['Na het eten krijgt Jip een appel.', 'Hij is rood en zoet.', '"Die is ook lekker!" zegt Jip.']
+    ],
+    vragen: [
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom mag Jip geen snoepje?',
+        o: [{ t: 'Ze gaan zo eten.', ok: 1 }, { t: 'Het snoep is op.', f: 'eigen' }, { t: 'Jip is boos.', f: 'omgekeerd' }],
+        bw: [1, 1], hint: 'Wat zegt mama na "Nee"?',
+        uitleg: 'Mama zegt: "We gaan zo eten." Daarom mag Jip nu geen snoepje. Jip is boos omdat hij er geen krijgt.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'Er staat: "Hij is rood en zoet." Wat is "hij"? Klik op dat woord.',
+        ok: [[2, 0, 'appel']], al: 2,
+        hint: 'Wat is rood en zoet? Lees de zin ervoor.',
+        uitleg: 'Jip krijgt een appel. De appel is rood en zoet.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Jip vindt de appel lekker.', ok: 'waar', bw: [2, 2],
+        hint: 'Wat zegt Jip aan het eind?',
+        uitleg: 'Jip zegt: "Die is ook lekker!" Hij vindt de appel dus lekker.' },
+      { vh: 'woord', vorm: 'mc', v: 'Jip is "een beetje boos". Wat betekent dat?',
+        o: [{ t: 'Hij is niet heel erg boos.', ok: 1 }, { t: 'Hij is heel erg boos.', f: 'omgekeerd' }, { t: 'Hij is blij.', f: 'eigen' }],
+        bw: [1, 2], hint: 'Een beetje is niet veel.',
+        uitleg: 'Een beetje boos is een klein beetje boos, niet heel erg.' }
+    ] },
+
+  { id: 'n1-eten-3', thema: 'eten', niv: 1, nr: 3, titel: 'Fruit', pic: '🍌',
+    al: [
+      ['Fruit is gezond.', 'Er zitten veel vitamines in.', 'Die heeft je lijf nodig.'],
+      ['Een appel groeit aan een boom.', 'Een aardbei groeit laag bij de grond.', 'Een banaan komt uit een warm land.'],
+      ['Eet dus elke dag fruit.', 'Dan blijf je fit!']
+    ],
+    vragen: [
+      { vh: 'bewaken', vorm: 'mc', v: 'Waar groeit een aardbei?',
+        o: [{ t: 'Laag bij de grond', ok: 1 }, { t: 'Aan een hoge boom', f: 'verkeerdeplek' }, { t: 'Alleen in een warm land', f: 'verkeerdeplek' }],
+        bw: [1, 1], hint: 'Lees het tweede stukje. Zoek het woord "aardbei".',
+        uitleg: 'Er staat: "Een aardbei groeit laag bij de grond." Een appel groeit aan een boom.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'Er staat: "Die heeft je lijf nodig." Wat is "die"? Klik op dat woord.',
+        ok: [[0, 1, 'vitamines']], al: 0,
+        hint: 'Lees de zin ervoor. Wat zit er in fruit?',
+        uitleg: 'In fruit zitten vitamines. Die vitamines heeft je lijf nodig.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Bananen groeien in een koud land.', ok: 'niet', bw: [1, 2],
+        hint: 'Waar komt een banaan vandaan?',
+        uitleg: 'Er staat: "Een banaan komt uit een warm land." Niet uit een koud land.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Wat wil de schrijver zeggen?',
+        o: [{ t: 'Eet elke dag fruit, want dat is gezond.', ok: 1 }, { t: 'Snoep is lekker.', f: 'eigen' }, { t: 'Een appel groeit aan een boom.', f: 'deel' }],
+        hint: 'Lees het laatste stukje. Wat moet je doen?',
+        uitleg: 'De schrijver vertelt dat fruit gezond is. Daarom zegt hij: eet elke dag fruit.' }
+    ] }
+);
+
 if (typeof module !== 'undefined') module.exports = { BL_THEMAS, BL_TEKSTEN, BL_MICRO };

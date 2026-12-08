@@ -180,10 +180,14 @@ function volgende(){
 // Tekst opbouwen: elke zin en (bij een woordvraag) elk woord is aan te klikken.
 function tekstHtml(tekst, q){
   const woorden = q.vorm === 'klik' && q.doel === 'woord', zinnen = q.vorm === 'klik' && q.doel === 'zin';
+  // Gedicht: elke regel op een eigen regel. Brief: aanhef en groet op een eigen regel.
+  const laatste = tekst.al.length - 1;
+  const regel = (a, i) => tekst.soort === 'gedicht' || (tekst.soort === 'brief' && ((a === 0 && i === 0) || (a === laatste && i === tekst.al[laatste].length - 1)));
   const zin = (z, a, i) => {
-    if (q.vorm === 'gat' && q.plek[0] === a && q.plek[1] === i) return `<span class="bl-z" data-a="${a}" data-z="${i}">${gatZin(z, q.woord)}</span> `;
+    const kl = 'bl-z' + (regel(a, i) ? ' bl-regel' : '');
+    if (q.vorm === 'gat' && q.plek[0] === a && q.plek[1] === i) return `<span class="${kl}" data-a="${a}" data-z="${i}">${gatZin(z, q.woord)}</span> `;
     const binnen = woorden ? z.split(/(\s+)/).map((w, j) => /\s/.test(w) || !w ? w : `<span class="bl-w" role="button" tabindex="0" data-a="${a}" data-z="${i}" data-w="${esc(normWoord(w))}">${esc(w)}</span>`).join('') : esc(z);
-    return zinnen ? `<span class="bl-z klikbaar" role="button" tabindex="0" data-a="${a}" data-z="${i}">${binnen}</span> ` : `<span class="bl-z" data-a="${a}" data-z="${i}">${binnen}</span> `;
+    return zinnen ? `<span class="${kl} klikbaar" role="button" tabindex="0" data-a="${a}" data-z="${i}">${binnen}</span> ` : `<span class="${kl}" data-a="${a}" data-z="${i}">${binnen}</span> `;
   };
   if (q.vorm === 'orden') return ordenTekstHtml(tekst);
   const meer = tekst.al.length > 1;

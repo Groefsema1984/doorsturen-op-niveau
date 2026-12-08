@@ -4,3 +4,4 @@ DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | De fiets is blauw. Alleen de b
 DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | Mijn fiets is blauw.
 DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | Voor op je fiets zit een wit of geel lampje.
 MORFOLOGIK_RULE_NL_NL | on-knop-rand | on-knop-rand donker
+NL_CHECKCASE_OMA | Oma | De zin ervoor is "Oma is jarig." De taart is dus voor oma.
