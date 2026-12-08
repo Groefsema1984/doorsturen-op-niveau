@@ -87,7 +87,7 @@ function kiesMicro(vh, vormen, nietId){
 }
 
 // ---------- tekenen ----------
-function app(html, breed){
+function app(html, breed){ stopVoorlezen();
   const m = document.getElementById('app');
   m.innerHTML = html;
   m.classList.toggle('breed', !!breed);
@@ -104,15 +104,17 @@ function voet(){ return `<p class="sterretje">* Je voortgang staat alleen op dit
 
 // ---------- voorlezen ----------
 let STEM = null;
-function kiesStem(){ try { const s = speechSynthesis.getVoices().filter(v => /^nl(-|_|$)/i.test(v.lang)); STEM = s.find(v => /nl-NL/i.test(v.lang)) || s[0] || null } catch (e) {} }
+// Stem Aoede (Google Chirp 3 HD) via de server van Op Niveau, zelfde stem als in de andere vakken (aoede.js).
+// Lukt dat niet (geen internet, oude browser), dan leest de Nederlandse stem van het apparaat die zin voor.
+function kiesStem(){ try { const s = speechSynthesis.getVoices().filter(v => /^nl(-|_|$)/i.test(v.lang) && !/belg|vlaams|flemish|ellen|arnaud|dena\b/i.test(v.name)); STEM = s.find(v => /nl-NL/i.test(v.lang)) || s[0] || null } catch (e) {} }
 if ('speechSynthesis' in window) { kiesStem(); speechSynthesis.onvoiceschanged = kiesStem }
+const leesTempo = () => B.niv <= 2 ? 0.8 : B.niv <= 4 ? 0.88 : 0.95;
 function leesVoor(tekst){
-  if (!('speechSynthesis' in window)) return;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(tekst); u.lang = 'nl-NL'; u.rate = B.niv <= 2 ? 0.8 : B.niv <= 4 ? 0.88 : 0.95; if (STEM) u.voice = STEM;
-  speechSynthesis.speak(u);
+  const t = leesTempo();
+  aoedeLees([{ taal: 'nl', t: tekst }], { tempo: t, aoedeTempo: Math.max(0.8, Math.min(1, t + 0.05)), stem: () => STEM });
 }
-const kanVoorlezen = () => 'speechSynthesis' in window;
+function stopVoorlezen(){ try { aoedeStop() } catch (e) {} }
+const kanVoorlezen = () => typeof Audio !== 'undefined' || 'speechSynthesis' in window;
 
 // ---------- schermen ----------
 function blStart(){
@@ -241,7 +243,8 @@ function ordenTekstHtml(tekst){
 // Platte tekst om voor te lezen (zonder het antwoord van een gatentekst).
 function tekstPlat(tekst, q){
   if (q.vorm === 'orden') return 'De zinnen staan door elkaar. ' + SES.orden.map(i => tekst.al[0][i]).join(' ');
-  return [tekst.titel || ''].concat(tekst.al.map((al, a) => al.map((z, i) => q.vorm === 'gat' && q.plek[0] === a && q.plek[1] === i ? z.replace(q.woord, '... leeg vakje ...') : z).join(' '))).join('. ');
+  const kop = tekst.titel ? (/[.!?]$/.test(tekst.titel) ? tekst.titel : tekst.titel + '.') : '';
+  return [kop].concat(tekst.al.map((al, a) => al.map((z, i) => q.vorm === 'gat' && q.plek[0] === a && q.plek[1] === i ? z.replace(q.woord, '... leeg vakje ...') : z).join(' '))).filter(Boolean).join(' ');
 }
 function vraagHtml(q){
   if (q.vorm === 'mc') { SES.volg = schud(q.o.map((_, i) => i)); return `<div class="k-opties" role="group" aria-labelledby="blV">${SES.volg.map(i => `<button class="k-optie" data-i="${i}">${esc(q.o[i].t)}</button>`).join('')}</div>` }
@@ -272,7 +275,7 @@ function toonVraag(item, isExtra){
         <div id="blAntw">${vraagHtml(q)}</div><div id="blFb"></div><div class="k-knoppen" id="blKnoppen"></div>
       </section>
     </div>${voet()}`, true);
-  $('#blStop').onclick = () => { if ('speechSynthesis' in window) speechSynthesis.cancel(); SES = null; thuis() };
+  $('#blStop').onclick = () => { stopVoorlezen(); SES = null; thuis() };
   $('#blInklap').onclick = () => { const t = $('#blTekst'), open = !t.hidden; t.hidden = open; $('#blInklap').textContent = open ? 'Tekst tonen' : 'Tekst verbergen'; $('#blInklap').setAttribute('aria-expanded', String(!open)) };
   if ($('#blVoorTekst')) $('#blVoorTekst').onclick = () => leesVoor(tekstPlat(tekst, q));
   if ($('#blVoorVraag')) $('#blVoorVraag').onclick = () => leesVoor(q.vorm === 'wn' ? 'Klopt deze zin met de tekst? ' + q.v : q.v + (q.o ? ' ' + SES.volg.map(i => q.o[i].t).join('. ') : ''));

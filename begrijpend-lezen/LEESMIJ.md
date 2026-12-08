@@ -148,3 +148,7 @@ Na het kiezen van de groep krijgt een kind de keuze: eerst de instaptoets, of me
 - De uitslag staat alleen in localStorage (B.instap), net als alle voortgang.
 
 Gecontroleerde feiten (instaptoets): gebroeders Wright 17 december 1903, Orville vloog 12 seconden en ongeveer 37 meter (120 voet); zout verlaagt het vriespunt van water, pekel, nadelen roest en bermen; limes langs de Rijn, Werelderfgoed UNESCO sinds 2021 (Neder-Germaanse Limes), Romeinse resten onder het Domplein (Utrecht).
+
+## Voorleesstem (8 december)
+
+Voorlezen gebruikt dezelfde stem als de andere vakken: Aoede (Google Chirp 3 HD) via de functie `stem` van de Op Niveau-server (`aoede.js`, kopie uit Taal op Niveau; bij een wijziging overal bijwerken). De app stuurt alleen de zin en de taal, nooit iets over het kind. Elke zin wordt één keer opgenomen en daarna uit de opslag gespeeld. Lukt dat niet, dan leest de Nederlandse stem van het apparaat die zin voor. Tempo: groep 3-4 0,8, groep 5-6 0,88, groep 7-8 0,95 (opname iets sneller afgespeeld, maximaal 1). De CSP van de pagina staat verbindingen en geluid van `pgdnappzbdlukhtjpkhk.supabase.co` toe.
