@@ -112,6 +112,7 @@ function blTestDicht(){
     ${(u.delen || []).length ? `<ul class="bl-testdelen">${u.delen.map(([d, w]) => `<li><span>${esc(d)}</span><b>${esc(w)}</b></li>`).join('')}</ul>` : ''}
     <p>Wil je verder oefenen op jouw niveau? Vraag je ouder of verzorger om Begrijpend Lezen te koppelen.</p>
     ${BL_APP ? '' : '<p class="zacht klein">Voor ouders: op <a href="https://op-niveau.nl/">op-niveau.nl</a> kunt u alle vakken 7 dagen gratis proberen.</p>'}
-    <div class="k-knoppen midden"><a class="on-knop on-knop-actie" id="blAlle" href="${esc(blStartUrl())}">← Alle vakken</a></div>
+    <div class="k-knoppen midden"><button class="on-knop on-knop-actie" id="blHebCode">Ik heb een koppelcode</button><a class="on-knop on-knop-rand donker" id="blAlle" href="${esc(blStartUrl())}">← Alle vakken</a></div>
     <p class="zacht klein">De gratis instaptoets kun je één keer per vak doen.</p></div>${voet()}`);
+  $('#blHebCode').onclick = () => { if (typeof blGzKoppelScherm === 'function') blGzKoppelScherm('') };
 }

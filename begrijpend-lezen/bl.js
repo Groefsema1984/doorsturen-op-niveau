@@ -50,7 +50,7 @@ const normWoord = s => String(s || '').toLowerCase().replace(/[’']/g, '’').r
 function blLeeg(){ return { v: 1, groep: 0, niv: 0, hoogst: 0, klaar: {}, vh: {}, micro: {}, dagen: [], toets: [] } }
 function blLaad(){ try { const x = JSON.parse(localStorage.getItem(BL_SLEUTEL) || 'null'); if (x && x.v === 1) { const b = Object.assign(blLeeg(), x); if (!b.niv && b.band) { b.niv = b.band === 'B' ? 5 : 3; b.hoogst = b.band === 'B' ? 5 : 0 } delete b.band; return b } } catch (e) {} return blLeeg() }
 let B = blLaad();
-function blBewaar(){ try { localStorage.setItem(BL_SLEUTEL, JSON.stringify(B)) } catch (e) {} }
+function blBewaar(){ B.upd = Date.now(); try { localStorage.setItem(BL_SLEUTEL, JSON.stringify(B)) } catch (e) {} if (typeof blGzVuil === 'function') blGzVuil() }
 let SES = null;
 
 // Een deelvaardigheid bijhouden: g/t = goed in één keer / totaal; stap = plek in het herhaalritme; due = wanneer herhalen.
@@ -102,7 +102,7 @@ function ring(pct, maat = 46){
   const c = maat / 2, r = c - 5, om = 2 * Math.PI * r, p = Math.max(0, Math.min(100, pct));
   return `<svg viewBox="0 0 ${maat} ${maat}" width="${maat}" height="${maat}" aria-hidden="true"><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="var(--on-ring)" stroke-width="6"/>${p > 0 ? `<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="var(--on-vak)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(om * p / 100).toFixed(1)} ${om.toFixed(1)}" transform="rotate(-90 ${c} ${c})"/>` : ''}<text x="${c}" y="${c}" text-anchor="middle" dominant-baseline="central" class="bl-ringpct">${p}%</text></svg>`;
 }
-function voet(){ return `<p class="sterretje">* Je voortgang staat alleen op dit apparaat. Er gaat niets naar ons toe.</p>` }
+function voet(){ return typeof blGekoppeld === 'function' && blGekoppeld() ? `<p class="sterretje">* Je voortgang wordt bewaard bij het account van je ouder of verzorger, zonder je naam. Zo ga je op elk apparaat verder.</p>` : `<p class="sterretje">* Je voortgang staat alleen op dit apparaat. Er gaat niets naar ons toe.</p>` }
 
 // ---------- voorlezen ----------
 let STEM = null;
@@ -158,6 +158,7 @@ const kanVoorlezen = () => typeof Audio !== 'undefined' || 'speechSynthesis' in 
 // ---------- schermen ----------
 function blStart(){
   laadOpnames();
+  if (typeof blGzStart === 'function' && blGzStart()) return;
   if (typeof blAppStart === 'function' && blAppStart()) return;
   if (!B.groep) return kiesGroep();
   thuis();
