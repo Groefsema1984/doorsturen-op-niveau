@@ -65,3 +65,24 @@ Feiten winter, gecontroleerd 8-12-2026: winterslaap (temperatuur tot een paar gr
 ## Volgende stappen (fase 4)
 
 Citeervragen (VO), groep 3-4 en VO, meer thema's (aansluitend op Topo, Geschiedenis en Natuur), een tegel op het startscherm en een koppeling met het ouderaccount.
+
+## Groep 3, 4 en 6 (8 december)
+
+Elk niveau heeft nu 24 teksten in 8 thema's. Nieuwe tekstsoorten: uitnodiging en kaart (`soort: 'brief'`), gedicht (`soort: 'gedicht'`, elke regel apart), recept en spelregels (instructie), nieuwsbericht en stappenplan.
+
+Gecontroleerde feiten (groep 3-6):
+- Egel: winterslaap in een nest van bladeren; eet o.a. kevers en wormen. Egel overdag in de winter = hulp nodig, geen melk geven (egelopvang).
+- Specht: hakt een nestholte in een boom. Eekhoorn: verstopt noten in de herfst, vergeten noten kunnen kiemen.
+- Melktanden: 20; wisselen vanaf ongeveer 6 jaar; 2x per dag 2 minuten poetsen. Handen wassen ongeveer 20 seconden.
+- Giraf: 7 nekwervels, tong ongeveer 45-50 cm. Honingbij sterft meestal na steken van een mens (weerhaak).
+- Vetbollen zonder netje, water verversen (Vogelbescherming). Bijenhotel: holle stengels/bamboe, zonnige plek.
+- Kraanwater: grondwater en oppervlaktewater (Rijn, Maas), duininfiltratie; gebruik bijna 130 liter per persoon per dag (Vewin).
+- Strandvlaggen: rood = zwemverbod, geel = gevaarlijk.
+- Hans Brinker: boek van Mary Mapes Dodge (1865); de jongen in het dijkverhaal heeft in het boek geen naam; beeld in Spaarndam (1950).
+- Verkeersborden: rond rood = verbod, rond blauw = gebod, driehoek = waarschuwing, omgekeerde driehoek = voorrang verlenen. Verkeersexamen in groep 7 (VVN), theorie + praktijk met fietscontrole.
+- Hommel: warmt op door trillen van de vliegspieren, volk van enkele honderden, alleen jonge koninginnen overwinteren.
+- Planeten: 8, Jupiter grootste. André Kuipers: 2004 (ongeveer 11 dagen) en december 2011 - juli 2012 (193 dagen) in het ISS. Perseïden in augustus.
+- Sneeuwhaas: wit in de winter, zwarte oorpuntjes; hermelijn in Nederland soms wit. Kolganzen/brandganzen overwinteren in Nederland, broeden o.a. in Siberië; V-vorm bespaart energie.
+- Hartslag kind in rust ongeveer 80-100 per minuut. Slaap 6-12 jaar: 9-12 uur. Gebroken arm: ongeveer 6 weken gips.
+- Klittenband: George de Mestral, 1941 wandeling, patent 1955. Post-it: Spencer Silver 1968, Art Fry 1974, te koop vanaf 1980. Gloeilamp: Edison 1879.
+- Beweegrichtlijn kinderen: elke dag minstens een uur (Gezondheidsraad 2017).
