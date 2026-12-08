@@ -138,3 +138,13 @@ Gecontroleerde feiten (toetsen):
 - Penicilline: Fleming 1928, Florey en Chain maakten het bruikbaar, Nobelprijs 1945.
 - Afsluitdijk: Lely (minister van Waterstaat in 1916), overstroming 1916, bouw 1927, gesloten 28 mei 1932, ongeveer 32 km, vismigratie bij de spuisluizen.
 - Vleermuizen: echolocatie, motten die zich laten vallen, sonar, klikkende blinde mensen; ongeveer 20 soorten in Nederland, alle beschermd.
+
+## Instaptoets (9 december)
+
+Na het kiezen van de groep krijgt een kind de keuze: eerst de instaptoets, of meteen beginnen. De instaptoets gebruikt per niveau één eigen tekst (instap-1 tot en met instap-6) met 5 vragen, zonder hints:
+- Tekst op het niveau van de groep. 4 of 5 goed: nog een tekst een niveau hoger. Daarop 4 of 5 goed: daar beginnen, anders op het eigen niveau.
+- 2 of minder goed op de eerste tekst: een niveau lager beginnen (niet onder groep 3). 3 goed: op het eigen niveau.
+- Nooit meer dan één niveau verschil; daarna gaat het verder met de niveautoetsen. Wat misging, komt meteen in het herhalen.
+- De uitslag staat alleen in localStorage (B.instap), net als alle voortgang.
+
+Gecontroleerde feiten (instaptoets): gebroeders Wright 17 december 1903, Orville vloog 12 seconden en ongeveer 37 meter (120 voet); zout verlaagt het vriespunt van water, pekel, nadelen roest en bermen; limes langs de Rijn, Werelderfgoed UNESCO sinds 2021 (Neder-Germaanse Limes), Romeinse resten onder het Domplein (Utrecht).

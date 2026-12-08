@@ -4934,4 +4934,139 @@ BL_TEKSTEN.push(
     ] }
 );
 
+// ===================== Instaptoets: één tekst per niveau, 5 vragen, geen hints =====================
+// Start op het niveau van de groep. 4 of 5 goed: nog een tekst een niveau hoger. 2 of minder: een niveau lager beginnen.
+BL_TEKSTEN.push(
+  { id: 'instap-1', thema: 'instap', niv: 1, instap: true, nr: 1, titel: 'De poes van Fien', pic: '🐱',
+    al: [
+      ['Fien heeft een poes.', 'De poes heet Mies.', 'Mies is wit met zwart.'],
+      ['Mies slaapt graag.', 'Ze ligt dan op het bed van Fien.', 'Maar als Fien met een bal speelt, is Mies snel wakker.'],
+      ['Mies rent naar de bal.', 'Ze tikt hem weg met haar poot.', 'Fien lacht.', 'Wat een gekke poes!']
+    ],
+    vragen: [
+      { vh: 'bewaken', vorm: 'wn', v: 'Mies is helemaal wit.', ok: 'niet', bw: [0, 2],
+        hint: '', uitleg: 'Er staat: "Mies is wit met zwart."' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'Wie is "Ze"? Klik op dat woord.',
+        ok: [[1, 0, 'mies']], al: 1, hint: '', uitleg: '"Ze" is Mies, de poes.' },
+      { vh: 'woord', vorm: 'mc', v: 'Waar slaapt Mies graag?',
+        o: [{ t: 'Op het bed van Fien', ok: 1 }, { t: 'In de tuin', f: 'eigen' }, { t: 'Op de bal', f: 'verkeerdeplek' }],
+        bw: [1, 1], hint: '', uitleg: 'Mies ligt graag op het bed van Fien.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'zin', v: 'Wanneer is Mies snel wakker? Klik op de zin.',
+        ok: [[1, 2]], al: 1, hint: '', uitleg: 'Als Fien met een bal speelt, is Mies snel wakker.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Hoe vindt Fien het spel?',
+        o: [{ t: 'Leuk', ok: 1 }, { t: 'Eng', f: 'eigen' }, { t: 'Saai', f: 'omgekeerd' }],
+        bw: [2, 2], hint: '', uitleg: 'Fien lacht. Ze vindt het dus leuk.' }
+    ] },
+
+  { id: 'instap-2', thema: 'instap', niv: 2, instap: true, nr: 1, titel: 'Vroeg op bij de bakker', pic: '🥖',
+    al: [
+      ['Bakker Ahmed staat elke dag om vier uur op.', 'Dan is het nog donker buiten.', 'Iedereen slaapt nog, maar Ahmed gaat aan het werk.'],
+      ['Eerst maakt hij het deeg.', 'Hij doet meel, water, zout en gist in een grote bak.', 'De machine kneedt alles door elkaar.', 'Daarna moet het deeg rusten.', 'Het wordt dan groter.'],
+      ['Om zes uur gaan de broden de oven in.', 'De hele winkel ruikt lekker.', 'Om zeven uur komen de eerste klanten.', 'Zij willen vers brood voor bij het ontbijt.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'klik', doel: 'zin', v: 'Wat doet Ahmed als eerste? Klik op de zin.',
+        ok: [[1, 0]], al: 1, hint: '', uitleg: 'Er staat: "Eerst maakt hij het deeg."' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Ahmed staat op als het al licht is.', ok: 'niet', bw: [0, 1],
+        hint: '', uitleg: 'Om vier uur is het nog donker buiten.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'Wie zijn "Zij" in het laatste stukje? Klik erop.',
+        ok: [[2, 2, 'klanten']], al: 2, hint: '', uitleg: '"Zij" zijn de klanten. Zij willen vers brood.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom staat Ahmed zo vroeg op?',
+        o: [{ t: 'Het brood moet klaar zijn als de klanten komen.', ok: 1 }, { t: 'Hij kan niet slapen.', f: 'eigen' }, { t: 'De oven is dan warm.', f: 'eigen' }],
+        bw: [2, 3], hint: '', uitleg: 'Het deeg moet rusten en bakken. Om zeven uur willen de klanten al vers brood.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat doet een machine die "kneedt"?',
+        o: [{ t: 'Hij mengt en drukt het deeg.', ok: 1 }, { t: 'Hij bakt het brood.', f: 'verkeerdeplek' }, { t: 'Hij snijdt het brood.', f: 'eigen' }],
+        bw: [1, 2], hint: '', uitleg: 'Kneden is het deeg goed door elkaar mengen en drukken.' }
+    ] },
+
+  { id: 'instap-3', thema: 'instap', niv: 3, instap: true, nr: 1, titel: 'Waarom vallen bladeren in de herfst?',
+    al: [
+      ['In de herfst worden veel bladeren geel, oranje of rood.', 'Daarna vallen ze van de bomen.', 'Maar waarom gebeurt dat eigenlijk?'],
+      ['In de zomer maakt een boom met zijn bladeren voedsel.', 'Daar heeft hij zonlicht en water voor nodig.', 'De groene kleur komt van een stof in het blad.', 'Die stof heet bladgroen.'],
+      ['In de winter is er weinig licht en is het koud.', 'Dan kan de boom geen voedsel meer maken.', 'Bovendien verliest hij via zijn bladeren veel water.', 'Daarom laat hij ze los.', 'Eerst haalt de boom nog nuttige stoffen uit het blad terug.', 'Zo verdwijnt het bladgroen, en zie je andere kleuren.'],
+      ['In de lente krijgt de boom nieuwe bladeren.', 'Dan begint alles opnieuw.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'klik', doel: 'zin', v: 'Klik op de vraag die de tekst beantwoordt.',
+        ok: [[0, 2]], al: 0, hint: '', uitleg: 'De tekst legt uit waarom bladeren in de herfst vallen.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat is bladgroen?',
+        o: [{ t: 'Een stof die het blad groen maakt', ok: 1 }, { t: 'Een soort boom', f: 'eigen' }, { t: 'Voedsel voor de boom', f: 'verkeerdeplek' }, { t: 'Een blad in de herfst', f: 'eigen' }],
+        bw: [1, 3], hint: '', uitleg: 'De groene kleur komt van een stof in het blad. Die stof heet bladgroen.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 3 staat: "Daarom laat hij ze los." Klik op het woord waar "ze" naar verwijst.',
+        ok: [[2, 2, 'bladeren']], al: 2, hint: '', uitleg: '"ze" verwijst naar de bladeren.' },
+      { vh: 'signaal', vorm: 'mc', v: 'Wat laat het woord "Bovendien" in alinea 3 zien?',
+        o: [{ t: 'Er komt nog een reden bij.', ok: 1 }, { t: 'Er komt een tegenstelling.', f: 'signaal' }, { t: 'Er komt een voorbeeld.', f: 'signaal' }, { t: 'Er komt een tijd.', f: 'signaal' }],
+        bw: [2, 2], hint: '', uitleg: 'Er is al een reden: de boom kan geen voedsel maken. "Bovendien" voegt een tweede reden toe.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Zonder bladgroen kun je de andere kleuren in het blad zien.', ok: 'waar', bw: [2, 5],
+        hint: '', uitleg: 'Het bladgroen verdwijnt, en dan zie je andere kleuren, zoals geel en oranje.' }
+    ] },
+
+  { id: 'instap-4', thema: 'instap', niv: 4, instap: true, nr: 1, titel: 'Twaalf seconden in de lucht',
+    al: [
+      ['Al eeuwenlang droomden mensen ervan om te vliegen zoals vogels.', 'Sommigen bouwden vleugels van veren en sprongen ermee van een toren.', 'Dat liep meestal slecht af.'],
+      ['De Amerikaanse broers Wilbur en Orville Wright pakten het anders aan.', 'Ze hadden een fietsenwinkel en waren handig met techniek.', 'Eerst deden ze jarenlang proeven met vliegers en zweefvliegtuigen.', 'Zo leerden ze hoe je een vliegtuig in balans houdt en bestuurt.'],
+      ['Op 17 december 1903 was het zover.', 'Orville lag op de onderste vleugel van hun vliegtuig, de Flyer.', 'Een kleine motor draaide de propellers rond.', 'Het toestel kwam los van de grond en vloog twaalf seconden lang.', 'Het legde ongeveer 37 meter af.', 'Dat lijkt weinig, maar het was de eerste keer dat een vliegtuig met een motor bestuurbaar door de lucht vloog.'],
+      ['Nu vliegen er elke dag duizenden vliegtuigen over de hele wereld.', 'Een vliegtuig is soms al langer dan die eerste vlucht.']
+    ],
+    vragen: [
+      { vh: 'signaal', vorm: 'klik', doel: 'zin', v: 'Klik op de zin die zegt hoe de broers zich voorbereidden.',
+        ok: [[1, 2]], al: 1, hint: '', uitleg: 'Eerst deden ze jarenlang proeven met vliegers en zweefvliegtuigen.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom vertelt de schrijver over mensen met vleugels van veren?',
+        o: [{ t: 'Om te laten zien dat vliegen niet makkelijk was', ok: 1 }, { t: 'Om uit te leggen hoe vogels vliegen', f: 'eigen' }, { t: 'Omdat de broers Wright dat ook deden', f: 'omgekeerd' }, { t: 'Omdat veren licht zijn', f: 'letterlijk' }],
+        bw: [0, 2], hint: '', uitleg: 'Die pogingen liepen slecht af. Zo zie je dat vliegen heel moeilijk was, en dat de broers het slimmer aanpakten.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 2 staat: "Ze hadden een fietsenwinkel". Klik op het woord waar "Ze" naar verwijst.',
+        ok: [[1, 0, 'broers']], al: 1, hint: '', uitleg: '"Ze" verwijst naar de broers Wilbur en Orville Wright.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'De eerste vlucht van de Flyer duurde ruim een minuut.', ok: 'niet', bw: [2, 3],
+        hint: '', uitleg: 'Het toestel vloog twaalf seconden lang.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "bestuurbaar" in alinea 3?',
+        o: [{ t: 'Je kunt kiezen welke kant het op gaat', ok: 1 }, { t: 'Heel snel', f: 'eigen' }, { t: 'Zonder motor', f: 'omgekeerd' }, { t: 'Met twee mensen erin', f: 'eigen' }],
+        bw: [2, 5], hint: '', uitleg: 'Iets is bestuurbaar als je het kunt besturen: jij bepaalt waar het heen gaat.' }
+    ] },
+
+  { id: 'instap-5', thema: 'instap', niv: 5, instap: true, nr: 1, titel: 'Zout op de weg',
+    al: [
+      ['Als het gaat vriezen, rijden er \'s avonds gele wagens over de wegen.', 'Ze strooien zout.', 'Daardoor kunnen we de volgende ochtend veilig naar school en naar ons werk.', 'Maar hoe werkt dat eigenlijk?'],
+      ['Gewoon water bevriest bij nul graden.', 'Zout water bevriest pas bij een lagere temperatuur.', 'Strooi je zout op een natte weg, dan lost het zout op in het water.', 'Zo ontstaat er zout water, dat niet zo snel bevriest.', 'Daarom wordt het minder glad.', 'Bij heel strenge vorst werkt zout wel minder goed.'],
+      ['Wegbeheerders strooien vaak al vóórdat het gaat vriezen.', 'Soms gebruiken ze pekel: water waarin al zout is opgelost.', 'Pekel blijft beter liggen dan droog zout, dat door auto\'s van de weg kan worden geblazen.', 'Je ziet pekel soms als natte strepen op de weg liggen.'],
+      ['Toch heeft strooien ook nadelen.', 'Zout kan bomen en planten langs de weg beschadigen.', 'Ook gaan auto\'s en bruggen sneller roesten.', 'Daarom proberen wegbeheerders niet meer te strooien dan nodig is.'],
+      ['Ik vind strooien toch een goed idee.', 'Een paar roestplekken zijn minder erg dan ongelukken op een gladde weg.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'klik', doel: 'zin', v: 'Klik op de vraag die de tekst wil beantwoorden.',
+        ok: [[0, 3]], al: 0, hint: '', uitleg: 'De tekst legt uit hoe strooien werkt: "Maar hoe werkt dat eigenlijk?"' },
+      { vh: 'infereren', vorm: 'wn', v: 'Bij min twee graden kan zout water nog vloeibaar zijn.', ok: 'waar', bw: [1, 1],
+        hint: '', uitleg: 'Zout water bevriest pas bij een lagere temperatuur dan nul graden. Bij min twee kan het dus nog vloeibaar zijn.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat is pekel?',
+        o: [{ t: 'Water waarin zout is opgelost', ok: 1 }, { t: 'Droog zout', f: 'omgekeerd' }, { t: 'Een gele strooiwagen', f: 'verkeerdeplek' }, { t: 'IJs op de weg', f: 'eigen' }],
+        bw: [2, 1], hint: '', uitleg: 'Na de dubbele punt staat de uitleg: pekel is water waarin al zout is opgelost.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 1 staat: "Ze strooien zout." Klik op het woord waar "Ze" naar verwijst.',
+        ok: [[0, 0, 'wagens']], al: 0, hint: '', uitleg: '"Ze" verwijst naar de gele wagens.' },
+      { vh: 'kritisch', vorm: 'mc', v: 'Welke zin is een mening en geen feit?',
+        o: [{ t: 'Een paar roestplekken zijn minder erg dan ongelukken op een gladde weg.', ok: 1 }, { t: 'Gewoon water bevriest bij nul graden.', f: 'kritisch' }, { t: 'Zout kan bomen en planten beschadigen.', f: 'kritisch' }, { t: 'Pekel blijft beter liggen dan droog zout.', f: 'kritisch' }],
+        bw: [4, 1], hint: '', uitleg: 'Of iets "minder erg" is, vindt de schrijver. Dat is een mening. De andere zinnen kun je controleren.' }
+    ] },
+
+  { id: 'instap-6', thema: 'instap', niv: 6, instap: true, nr: 1, titel: 'De Romeinen aan de Rijn',
+    al: [
+      ['Bijna tweeduizend jaar geleden liep er dwars door Nederland een grens.', 'Ten zuiden van de Rijn lag het enorme Romeinse Rijk.', 'Ten noorden ervan woonden volken die niet door de Romeinen werden bestuurd, zoals de Friezen.', 'De rivier vormde een natuurlijke grens.'],
+      ['Om die grens te bewaken, bouwden de Romeinen langs de rivier een lange rij forten en wachttorens.', 'Die verdedigingslinie noemen we de limes.', 'In de forten woonden soldaten, die met schepen over de Rijn patrouilleerden.', 'Rond de forten ontstonden dorpjes waar handelaren en ambachtslieden woonden.', 'Sommige van die plaatsen groeiden uit tot steden, zoals Utrecht en Nijmegen.', 'Veel soldaten kwamen trouwens niet uit Italië, maar uit andere delen van het rijk.'],
+      ['Hoe weten we dit allemaal?', 'Archeologen hebben op veel plekken resten gevonden, zoals funderingen van forten, munten, schoenen en zelfs complete schepen.', 'Daarnaast schreven Romeinse schrijvers over deze streek.', 'Die teksten moet je wel met enige voorzichtigheid lezen.', 'De Romeinen schreven vanuit hun eigen kant, en noemden de volken aan de overkant vaak wild of onbeschaafd.', 'Wat die volken zelf vonden, weten we niet, want zij lieten geen boeken na.'],
+      ['Sinds 2021 staat de limes in Nederland en Duitsland op de Werelderfgoedlijst van UNESCO.', 'Op sommige plekken kun je nog zien waar een fort stond, bijvoorbeeld door palen of lage muurtjes in het gras.', 'In Utrecht kun je bijvoorbeeld onder het Domplein resten van een Romeins fort bekijken.']
+    ],
+    vragen: [
+      { vh: 'woord', vorm: 'klik', doel: 'zin', v: 'Klik op de zin die uitlegt wat de limes was.',
+        ok: [[1, 0], [1, 1]], al: 1, hint: '', uitleg: 'De limes was de rij forten en wachttorens langs de Rijn: een verdedigingslinie.' },
+      { vh: 'kritisch', vorm: 'mc', v: 'Waarom moet je Romeinse teksten over de Friezen voorzichtig lezen?',
+        o: [{ t: 'De Romeinen schreven vanuit hun eigen kant.', ok: 1 }, { t: 'De teksten zijn heel oud en dus altijd fout.', f: 'kritisch' }, { t: 'De Friezen schreven betere boeken.', f: 'omgekeerd' }, { t: 'Archeologen hebben de teksten gevonden.', f: 'verkeerdeplek' }],
+        bw: [2, 4], hint: '', uitleg: 'De Romeinen keken door hun eigen bril en noemden de andere volken vaak wild. Hun teksten zijn dus niet neutraal.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 2 staat: "die met schepen over de Rijn patrouilleerden". Klik op het woord waar "die" naar verwijst.',
+        ok: [[1, 2, 'soldaten']], al: 1, hint: '', uitleg: '"die" verwijst naar de soldaten in de forten.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Wat is de functie van alinea 3?',
+        o: [{ t: 'Uitleggen hoe we iets over de limes weten', ok: 1 }, { t: 'Vertellen wat de limes was', f: 'structuur' }, { t: 'Vertellen hoe je de limes nu kunt bezoeken', f: 'structuur' }, { t: 'Uitleggen waarom de Romeinen vertrokken', f: 'eigen' }],
+        hint: '', uitleg: 'Alinea 3 begint met de vraag "Hoe weten we dit allemaal?" en noemt dan de vondsten en de teksten.' },
+      { vh: 'infereren', vorm: 'klik', doel: 'zin', v: 'Klik op de zin die laat zien dat de forten ook goed waren voor de handel.',
+        ok: [[1, 3]], al: 1, hint: '', uitleg: 'Rond de forten ontstonden dorpjes met handelaren en ambachtslieden. De soldaten waren hun klanten.' }
+    ] }
+);
+
 if (typeof module !== 'undefined') module.exports = { BL_THEMAS, BL_TEKSTEN, BL_MICRO };

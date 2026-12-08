@@ -57,7 +57,7 @@ function vraag(t, q, wie, niv, toets){
 }
 for (const t of BL_TEKSTEN) {
   if (ids.has(t.id)) fout(`dubbel id ${t.id}`); ids.add(t.id);
-  if (!BL_THEMAS.some(x => x.id === t.thema) && !(t.toets && t.thema === 'toets')) fout(`${t.id}: onbekend thema`);
+  if (!BL_THEMAS.some(x => x.id === t.thema) && !(t.toets && t.thema === 'toets') && !(t.instap && t.thema === 'instap')) fout(`${t.id}: onbekend thema`);
   if (!NORM[t.niv]) fout(`${t.id}: niv moet 1 tot en met 6 zijn`);
   if (t.soort && !['gedicht', 'brief'].includes(t.soort)) fout(`${t.id}: onbekende soort ${t.soort} (gedicht of brief)`);
   if (t.toets && t.niv !== t.toets + 1) fout(`${t.id}: een toets om niveau ${t.toets} te verlaten, hoort op niveau ${t.toets + 1} geschreven te zijn`);
@@ -70,7 +70,7 @@ for (const t of BL_TEKSTEN) {
     if (m.lix > N.lix[1]) meld(`${wie}: LIX ${m.lix} te moeilijk (max ${N.lix[1]})`);
     if (m.lix < N.lix[0]) let_op(`${wie}: LIX ${m.lix} aan de makkelijke kant (min ${N.lix[0]})`);
   }
-  t.vragen.forEach((q, i) => vraag(t, q, `${t.id} vraag ${i + 1}`, t.niv, t.toets));
+  t.vragen.forEach((q, i) => vraag(t, q, `${t.id} vraag ${i + 1}`, t.niv, t.toets || t.instap));
   const v = t.vragen.map(q => q.vorm);
   for (let i = 2; i < v.length; i++) if (isKeuze(v[i]) && isKeuze(v[i - 1]) && isKeuze(v[i - 2])) fout(`${t.id}: drie keuzevragen achter elkaar (vraag ${i - 1}-${i + 1})`);
   if (!v.includes('klik')) fout(`${t.id}: geen klikvraag`);
@@ -87,19 +87,21 @@ for (const m of BL_MICRO) {
   vraag(m, m.q, m.id, m.niv);
 }
 // Per niveau met teksten: genoeg korte oefenteksten (zelfde niveau of één ernaast) voor elke deelvaardigheid.
-const niveaus = [...new Set(BL_TEKSTEN.filter(t => !t.toets).map(t => t.niv))].sort();
+const niveaus = [...new Set(BL_TEKSTEN.filter(t => !t.toets && !t.instap).map(t => t.niv))].sort();
 for (const niv of niveaus) for (const vh of VH) {
   if (vh === 'kritisch' && niv < KRITISCH_VANAF) continue;
   const n = BL_MICRO.filter(m => m.vh === vh && Math.abs(m.niv - niv) <= 1).length;
   if (n < 3) fout(`te weinig korte teksten voor ${vh} rond niveau ${niv}: ${n} (minimaal 3)`);
-  const teksten = BL_TEKSTEN.filter(t => t.niv === niv && !t.toets).flatMap(t => t.vragen).filter(q => q.vh === vh).length;
+  const teksten = BL_TEKSTEN.filter(t => t.niv === niv && !t.toets && !t.instap).flatMap(t => t.vragen).filter(q => q.vh === vh).length;
   if (!teksten) let_op(`niveau ${niv}: geen vragen voor ${vh} in de lange teksten`);
 }
 for (const th of BL_THEMAS) for (const niv of niveaus) { const n = BL_TEKSTEN.filter(t => t.thema === th.id && t.niv === niv).length; if (n && n !== 3) let_op(`thema ${th.id} niveau ${niv}: ${n} teksten (verwacht 3)`) }
 // Lanceerklaar? Elk niveau 1-6 genoeg teksten, elke overgang een toets van minstens 15 vragen.
 const klaar = [];
 for (let niv = 1; niv <= 6; niv++) {
-  const n = BL_TEKSTEN.filter(t => t.niv === niv && !t.toets).length;
+  const n = BL_TEKSTEN.filter(t => t.niv === niv && !t.toets && !t.instap).length;
+  const ni = BL_TEKSTEN.filter(t => t.niv === niv && t.instap).reduce((a, t) => a + t.vragen.length, 0);
+  klaar.push([`instaptoets niveau ${niv}: ${ni} van 5 vragen`, ni >= 5]);
   klaar.push([`niveau ${niv} (groep ${niv + 2}): ${n} van ${PER_NIVEAU} teksten`, n >= PER_NIVEAU]);
   if (niv < 6) { const q = BL_TEKSTEN.filter(t => t.toets === niv).reduce((a, t) => a + t.vragen.length, 0); klaar.push([`toets niveau ${niv} -> ${niv + 1}: ${q} van ${TOETS_MIN} vragen`, q >= TOETS_MIN]) }
 }

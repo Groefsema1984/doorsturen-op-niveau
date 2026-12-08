@@ -125,7 +125,43 @@ function kiesGroep(){
     <div class="k-kaart"><h2>In welke groep zit je?</h2><p class="zacht">Dan krijg je teksten op jouw niveau.</p>
     <div class="k-start">${BL_GROEPEN.map(g => `<button class="on-knop k-startknop" data-g="${g}">Groep ${g}</button>`).join('')}</div>
     <p class="zacht klein">De middelbare school volgt later.</p></div>${voet()}`);
-  $$('[data-g]').forEach(b => b.onclick = () => { B.groep = +b.dataset.g; B.niv = Math.max(nivVanGroep(B.groep), B.hoogst || 0); blBewaar(); thuis() });
+  $$('[data-g]').forEach(b => b.onclick = () => { B.groep = +b.dataset.g; B.niv = Math.max(nivVanGroep(B.groep), B.hoogst || 0); blBewaar(); (B.instap && B.instap.g === B.groep) || !instapTekst(B.niv) ? thuis() : instapKeuze() });
+}
+// ---------- instaptoets ----------
+// Eén tekst op het niveau van de groep (5 vragen, geen hints). 4 of 5 goed: nog een tekst een niveau hoger;
+// 4 of 5 goed daarop: daar beginnen. 2 of minder op de eerste tekst: een niveau lager beginnen. Nooit meer dan één niveau verschil.
+const instapTekst = niv => BL_TEKSTEN.find(t => t.instap && t.niv === niv);
+function instapKeuze(){
+  app(`<div class="k-kaart k-midden bl-klaar"><span class="k-groot" aria-hidden="true">🧭</span>
+    <h1>Welk niveau past bij jou?</h1>
+    <p>Doe eerst de instaptoets. Je leest één of twee korte teksten en beantwoordt 5 of 10 vragen, zonder hints.</p>
+    <p class="zacht">Daarna weet je welke teksten het best bij je passen. Dat duurt ongeveer 5 minuten.</p>
+    <div class="k-knoppen midden"><button class="on-knop on-knop-actie" id="blInstap">Start de instaptoets</button><button class="on-knop on-knop-rand donker" id="blMeteen">Begin meteen bij groep ${B.groep}</button></div></div>${voet()}`);
+  $('#blInstap').onclick = () => startInstap(B.niv, 'a', []);
+  $('#blMeteen').onclick = () => { B.instap = { d: new Date().toISOString().slice(0, 10), g: B.groep, niv: B.niv, overgeslagen: true }; blBewaar(); thuis() };
+}
+function startInstap(niv, fase, mis){
+  const tekst = instapTekst(niv);
+  SES = { modus: 'toets', instap: { fase, niv, mis }, rij: tekst.vragen.map(q => ({ tekst, q })), i: 0, goed: 0, mis: [], vormen: [], extra: null };
+  volgende();
+}
+function instapVerder(s){
+  const { fase, niv } = s.instap, mis = s.instap.mis.concat(s.mis), start = nivVanGroep(B.groep);
+  if (fase === 'a' && s.goed >= 4 && instapTekst(niv + 1)) return startInstap(niv + 1, 'b', mis);
+  const uit = fase === 'b' ? (s.goed >= 4 ? niv : niv - 1) : s.goed <= 2 && niv > 1 ? niv - 1 : niv;
+  B.niv = uit; if (uit > start) B.hoogst = Math.max(B.hoogst || 0, uit);
+  B.instap = { d: new Date().toISOString().slice(0, 10), g: B.groep, niv: uit };
+  mis.forEach(q => { const x = vhVan(q.vh); x.stap = 0; x.due = nu() + BL_RITME[0] * BL_DAG });
+  blBewaar();
+  const tekst = uit > start ? `Knap! Je leest al teksten van groep ${groepVanNiv(uit)}. Daar ga je mee verder.`
+    : uit < start ? `Je begint met de teksten van groep ${groepVanNiv(uit)}. Zo bouw je het rustig op. Met de niveautoets ga je daarna weer een stap omhoog.`
+    : `De teksten van groep ${groepVanNiv(uit)} passen precies bij jou.`;
+  app(`<div class="k-kaart k-midden bl-klaar"><span class="k-groot" aria-hidden="true">🧭</span>
+    <h1>Instaptoets klaar</h1>
+    <p>${tekst}</p>
+    ${mis.length ? `<div class="k-fb fout bl-links"><b>Hier ga je mee oefenen:</b><ul>${[...new Set(mis.map(q => q.vh))].map(vh => `<li>${esc(BL_VH[vh].naam)}</li>`).join('')}</ul></div>` : ''}
+    <div class="k-knoppen midden"><button class="on-knop on-knop-actie" id="blThuis">Kies een onderwerp</button></div></div>${voet()}`);
+  $('#blThuis').onclick = thuis;
 }
 function thuis(){
   const her = teHerhalen();
@@ -220,7 +256,7 @@ function toonVraag(item, isExtra){
   SES.item = item; SES.poging = 0; SES.klaar = false; SES.isExtra = isExtra; SES.vormen.push(q.vorm);
   if (isRij(q)) { SES.orden = schud(rijItems(q, tekst).map((_, i) => i)); if (SES.orden.every((x, i) => x === i)) SES.orden.reverse(); SES.rijtje = [] }
   const totaal = SES.rij.length, nr = SES.i + 1;
-  const kop = isExtra ? 'Vergelijkbare opgave' : SES.modus === 'herhaal' ? `Herhalen · ${nr} van ${totaal}` : SES.modus === 'toets' ? `Niveautoets · ${nr} van ${totaal}` : `Vraag ${nr} van ${totaal}`;
+  const kop = isExtra ? 'Vergelijkbare opgave' : SES.modus === 'herhaal' ? `Herhalen · ${nr} van ${totaal}` : SES.modus === 'toets' ? `${SES.instap ? 'Instaptoets' : 'Niveautoets'} · ${nr} van ${totaal}` : `Vraag ${nr} van ${totaal}`;
   const stelling = q.vorm === 'wn' ? `<p class="bl-stelling">“${esc(jongTekst(q.v))}”</p>` : `<h3 id="blV" class="bl-vraag">${esc(jongTekst(q.v))}</h3>`;
   app(`<div class="k-vraagkop"><button class="k-stop" id="blStop">✕ Stoppen</button><span>${kop}</span></div>
     <div class="k-balk" aria-hidden="true"><i data-css="width:${100 * SES.i / totaal}%"></i></div>
@@ -354,7 +390,7 @@ function antwoordToets(knop, q, goed, goedTekst){
   if (isRij(q)) { SES.klaar = true; SES.tekenOrden() }
   $('#blFb').innerHTML = `<div class="k-fb ${goed ? 'goed' : 'fout'}"><b>${goed ? 'Goed.' : 'Dat is niet goed.'}</b></div>`; toonFb();
   const laatste = SES.i + 1 >= SES.rij.length;
-  $('#blKnoppen').innerHTML = `<button class="on-knop on-knop-actie" id="blVerder">${laatste ? 'Bekijk je uitslag' : 'Volgende vraag →'}</button>`;
+  $('#blKnoppen').innerHTML = `<button class="on-knop on-knop-actie" id="blVerder">${laatste ? (SES.instap ? 'Verder' : 'Bekijk je uitslag') : 'Volgende vraag →'}</button>`;
   $('#blVerder').onclick = () => { SES.i++; volgende() }; $('#blVerder').focus();
 }
 function afronden(goed, vh, fb){
@@ -381,6 +417,7 @@ function afronden(goed, vh, fb){
 }
 function klaar(){
   const s = SES; SES = null;
+  if (s.instap) return instapVerder(s);
   if (s.modus === 'toets') return toetsUitslag(s);
   if (s.modus === 'tekst') { B.klaar[s.tekst.id] = s.goed; blBewaar() }
   const n = s.rij.length, r = s.modus === 'tekst' ? BL_TEKSTEN.filter(x => x.thema === s.tekst.thema && x.niv === s.tekst.niv && !x.toets).sort((a, b) => a.nr - b.nr) : [];
