@@ -44,8 +44,8 @@ button{font:inherit}
 .s-ring{margin:0;display:flex;flex-direction:column;align-items:center;width:68px}
 .s-ring svg{width:44px;height:44px}
 .s-ring figcaption{font-size:.7rem;color:var(--on-zacht);text-align:center;line-height:1.2}
-.s-dlg{position:fixed;inset:0;z-index:50;background:rgba(12,29,72,.55);display:grid;place-items:center;padding:16px}
-.s-dlgin{background:var(--on-kaart);color:var(--on-ink);border-radius:16px;padding:22px 20px;max-width:420px;width:100%;text-align:center}
+.s-dlg{position:fixed;inset:0;z-index:50;background:rgba(12,29,72,.55);display:grid;padding:16px;overflow-y:auto;overscroll-behavior:contain}
+.s-dlgin{background:var(--on-kaart);color:var(--on-ink);border-radius:16px;padding:22px 20px;max-width:420px;width:100%;text-align:center;margin:auto}
 .s-dlgin h2{font-size:1.3rem;margin-bottom:8px}
 .s-dlgin p{margin:.4rem 0}
 .s-dlgknoppen{display:flex;flex-direction:column;gap:10px;margin-top:14px}
