@@ -75,6 +75,11 @@ for (const t of BL_TEKSTEN) {
   for (let i = 2; i < v.length; i++) if (isKeuze(v[i]) && isKeuze(v[i - 1]) && isKeuze(v[i - 2])) fout(`${t.id}: drie keuzevragen achter elkaar (vraag ${i - 1}-${i + 1})`);
   if (!v.includes('klik')) fout(`${t.id}: geen klikvraag`);
 }
+// Een niveautoets is één rij vragen over meerdere teksten: ook over de tekstgrens heen nooit drie keuzevragen achter elkaar.
+for (const n of [...new Set(BL_TEKSTEN.filter(t => t.toets).map(t => t.toets))]) {
+  const v = BL_TEKSTEN.filter(t => t.toets === n).flatMap(t => t.vragen.map(q => q.vorm));
+  for (let i = 2; i < v.length; i++) if (isKeuze(v[i]) && isKeuze(v[i - 1]) && isKeuze(v[i - 2])) fout(`toets niveau ${n}: drie keuzevragen achter elkaar over de tekstgrens (vraag ${i - 1}-${i + 1})`);
+}
 for (const m of BL_MICRO) {
   if (ids.has(m.id)) fout(`dubbel id ${m.id}`); ids.add(m.id);
   if (m.al.length !== 1) let_op(`${m.id}: korte tekst heeft meer dan één alinea`);

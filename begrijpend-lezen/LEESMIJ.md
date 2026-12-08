@@ -125,3 +125,16 @@ Gecontroleerde feiten (groep 5 en 7):
 - Ebbinghaus: vergeetcurve (1885), herhalen met groeiende tussenpozen, zelf overhoren werkt beter dan teruglezen, slaap helpt bij opslaan.
 - Vaccinatie: Edward Jenner 1796 (koepokken, melkmeisje, jongen James Phipps), Rijksvaccinatieprogramma sinds 1957, pokken wereldwijd uitgeroeid (1980).
 - Suiker: blikje gewone cola 33 cl ongeveer 35 gram (bijna 9 klontjes van 4 gram); suiker in sap van nature; advies Voedingscentrum: water, thee zonder suiker, melk.
+
+## Niveautoetsen per overgang (9 december)
+
+Elke overgang (groep 3→4 tot en met 7→8) heeft nu een niveautoets van 15 vragen over 3 nieuwe teksten op het volgende niveau, zonder hints. Grens 80% (12 van 15). De toets verschijnt na 3 gelezen teksten. De controle bewaakt ook over de tekstgrens heen dat er nooit drie keuzevragen achter elkaar komen. In groep 3-4 wordt "alinea" ook in de vraag zelf "stukje".
+
+Gecontroleerde feiten (toetsen):
+- Draisine: loopmachine van Karl Drais, 1817; veiligheidsfiets rond 1885, luchtband kort daarna (Dunlop 1888).
+- Kameel: bult bevat vet, geen water; kan meer dan een week zonder drinken en daarna in korte tijd circa 100 liter drinken.
+- Egel: 5000 tot 7000 stekels, nachtdier, winterslaap. Brandaris op Terschelling (1594), een van de oudste vuurtorens van Nederland.
+- Tulp: wild in Centraal-Azië, gekweekt in het Ottomaanse Rijk, Clusius Leiden 1593, tulpenmanie 1636-1637 (omvang van de schade omstreden, Goldgar 2007).
+- Penicilline: Fleming 1928, Florey en Chain maakten het bruikbaar, Nobelprijs 1945.
+- Afsluitdijk: Lely (minister van Waterstaat in 1916), overstroming 1916, bouw 1927, gesloten 28 mei 1932, ongeveer 32 km, vismigratie bij de spuisluizen.
+- Vleermuizen: echolocatie, motten die zich laten vallen, sonar, klikkende blinde mensen; ongeveer 20 soorten in Nederland, alle beschermd.

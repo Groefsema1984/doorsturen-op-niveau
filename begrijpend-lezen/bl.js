@@ -221,7 +221,7 @@ function toonVraag(item, isExtra){
   if (isRij(q)) { SES.orden = schud(rijItems(q, tekst).map((_, i) => i)); if (SES.orden.every((x, i) => x === i)) SES.orden.reverse(); SES.rijtje = [] }
   const totaal = SES.rij.length, nr = SES.i + 1;
   const kop = isExtra ? 'Vergelijkbare opgave' : SES.modus === 'herhaal' ? `Herhalen · ${nr} van ${totaal}` : SES.modus === 'toets' ? `Niveautoets · ${nr} van ${totaal}` : `Vraag ${nr} van ${totaal}`;
-  const stelling = q.vorm === 'wn' ? `<p class="bl-stelling">“${esc(q.v)}”</p>` : `<h3 id="blV" class="bl-vraag">${esc(q.v)}</h3>`;
+  const stelling = q.vorm === 'wn' ? `<p class="bl-stelling">“${esc(jongTekst(q.v))}”</p>` : `<h3 id="blV" class="bl-vraag">${esc(jongTekst(q.v))}</h3>`;
   app(`<div class="k-vraagkop"><button class="k-stop" id="blStop">✕ Stoppen</button><span>${kop}</span></div>
     <div class="k-balk" aria-hidden="true"><i data-css="width:${100 * SES.i / totaal}%"></i></div>
     <div class="bl-lees">
@@ -231,7 +231,7 @@ function toonVraag(item, isExtra){
       </section>
       <section class="bl-vraagvak k-kaart" aria-live="polite">
         <span class="k-cat">${esc(BL_VH[q.vh || tekst.vh].naam)}</span>
-        ${q.vorm === 'wn' ? `<h3 id="blV" class="bl-vraag">Waar, niet waar, of staat het niet in de tekst?</h3>` : ''}${stelling}
+        ${q.vorm === 'wn' ? `<h3 id="blV" class="bl-vraag">${B.niv <= 1 ? 'Waar of niet waar?' : 'Waar, niet waar, of staat het niet in de tekst?'}</h3>` : ''}${stelling}
         ${kanVoorlezen() ? `<button class="bl-link" id="blVoorVraag">🔊 Lees de vraag voor</button>` : ''}
         <div id="blAntw">${vraagHtml(q)}</div><div id="blFb"></div><div class="k-knoppen" id="blKnoppen"></div>
       </section>
@@ -275,6 +275,8 @@ function isGoed(q, k){
   return q.ok.some(o => o[0] === k.a && o[1] === k.z && (q.doel !== 'woord' || normWoord(o[2]) === k.w));
 }
 // Groep 3-4 kent het woord "alinea" nog niet: in de terugkoppeling heet het dan "stukje".
+// Ook in de vraag zelf (bijvoorbeeld in de niveautoets met teksten van een groep hoger).
+function jongTekst(s){ return isJong() ? String(s).replace(/alinea’s|alinea's/g, 'stukjes').replace(/Alinea/g, 'Stukje').replace(/alinea/g, 'stukje') : s }
 function zetFb(html){ $('#blFb').innerHTML = isJong() ? html.replace(/alinea’s|alinea's/g, 'stukjes').replace(/alinea/g, 'stukje') : html }
 function foutTip(q, k){
   if (q.vorm === 'mc' || q.vorm === 'gat') return BL_FOUT[q.o[k].f] || '';
