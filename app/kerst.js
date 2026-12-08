@@ -39,7 +39,9 @@ function kerstVoet(){ return winkelApp()
   ? `<p class="sterretje">* Je voortgang van de specials staat alleen op dit apparaat, in deze app. Verwijder je de app, dan begin je opnieuw. Er gaat niets naar ons toe.</p>`
   : `<p class="sterretje">* Je kerstniveau wordt alleen in deze browser op dit apparaat bewaard. Wis je de geschiedenis van de browser, of speel je op een ander apparaat, dan begin je weer bij het begin. Er gaat niets naar ons toe.</p>` }
 // Links naar de app in de winkels. Leeg = nog niet beschikbaar: dan staat er "binnenkort" en de uitleg voor het beginscherm.
-const KERST_WINKEL = { ios: 'https://apps.apple.com/nl/app/id6844096679', android: '' };
+// 8-12: de app staat nog niet in de Nederlandse App Store (de link gaf 'niet gevonden'). Pas invullen als de pagina in Nederland opent:
+// ios: 'https://apps.apple.com/nl/app/id6844096679'
+const KERST_WINKEL = { ios: '', android: '' };
 // Tip in de browser: blijf spelen in de app of zet de pagina op het beginscherm (niet in de winkel-app zelf)
 function kerstAppTip(){
   if (winkelApp()) return '';
