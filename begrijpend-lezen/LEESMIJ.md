@@ -108,3 +108,20 @@ Gecontroleerde feiten (groep 8):
 - Bewegingsonderwijs: sinds 1 augustus 2023 minimaal 2 lesuren per week (groep 3-8). Doping: WADA 1999, Dopingautoriteit; Armstrong 7 Tourzeges afgenomen in 2012.
 - Paralympisch: Ludwig Guttmann, Stoke Mandeville, 29 juli 1948 (16 deelnemers boogschieten), Rome 1960 (ongeveer 400 sporters, 23 landen).
 - Influencers: #reclame/#adv volgens de Reclamecode Social Media. Telefoons uit de klas: landelijke afspraak sinds 2024.
+
+## Groep 5 en 7 aangevuld (9 december)
+
+Groep 5 kreeg 9 teksten erbij (dierentuin, je lijf, uitvindingen), groep 7 ook 9 (Kritisch kijken, sport, je lijf). Daarmee hebben alle zes niveaus 24 teksten.
+
+Gecontroleerde feiten (groep 5 en 7):
+- Zebrastrepen: geen twee patronen gelijk; proeven met paarden in gestreepte dekens (Caro e.a., 2019): veel minder landende dazen. Verwarringstheorie is ouder en omstreden, daarom "misschien".
+- Skelet: volwassene ongeveer 206 botten, baby meer (botten groeien samen); dijbeen grootste, stijgbeugel kleinste bot.
+- Braille: Louis Braille (1809), blind na ongeluk in de werkplaats van zijn vader op 3-jarige leeftijd, schrift met zes puntjes bedacht rond zijn vijftiende.
+- Ijslolly: verhaal over Frank Epperson (1905, 11 jaar), daarom "Er gaat een verhaal rond". Pleister: Earle Dickson, rond 1920, Johnson & Johnson (Band-Aid).
+- Nepfoto's en AI: algemene kenmerken (handen, tekst, schaduwen), advies om bron en eerdere verschijning na te gaan.
+- Marathon: legende Marathon-Athene (niet bewezen), 1896 ongeveer 40 km, Londen 1908 Windsor-stadion 42,195 km, vaste afstand sinds 1921.
+- Spierpijn: niet door melkzuur (binnen een à twee uur weg), maar door kleine beschadigingen in spiervezels; pijn 24-48 uur later.
+- Elfstedentocht: bijna 200 km, ijs overal minstens 15 cm, laatste 4 januari 1997 (winnaar Henk Angenent); KNMI: kans neemt af door klimaatverandering.
+- Ebbinghaus: vergeetcurve (1885), herhalen met groeiende tussenpozen, zelf overhoren werkt beter dan teruglezen, slaap helpt bij opslaan.
+- Vaccinatie: Edward Jenner 1796 (koepokken, melkmeisje, jongen James Phipps), Rijksvaccinatieprogramma sinds 1957, pokken wereldwijd uitgeroeid (1980).
+- Suiker: blikje gewone cola 33 cl ongeveer 35 gram (bijna 9 klontjes van 4 gram); suiker in sap van nature; advies Voedingscentrum: water, thee zonder suiker, melk.
