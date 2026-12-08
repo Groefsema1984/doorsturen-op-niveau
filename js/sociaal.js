@@ -22,13 +22,13 @@ var OP_NIVEAU_WINKELS = {
   android: ''    // https://play.google.com/store/apps/details?id=nl.opniveau.app (na goedkeuring door Google)
 };
 
-/* De knoppen als HTML. Elke link opent in een nieuw tabblad; de naam staat in aria-label en title. */
+/* De knoppen als HTML, met de winkelknoppen erachter (als die er zijn). Elke link opent in een nieuw tabblad; de naam staat in aria-label en title. */
 function sociaalKnoppen() {
   var a = OP_NIVEAU_SOCIAAL.filter(function (s) { return s.url; }).map(function (s) {
     return '<a href="' + s.url + '" target="_blank" rel="noopener noreferrer" aria-label="Op Niveau op ' + s.naam + ' (opent in een nieuw tabblad)" title="' + s.naam + '">' +
       '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="' + s.pad + '"/></svg></a>';
   }).join('');
-  return a ? '<nav class="on-sociaal" aria-label="Op Niveau op sociale media">' + a + '</nav>' : '';
+  return (a ? '<nav class="on-sociaal" aria-label="Op Niveau op sociale media">' + a + '</nav>' : '') + winkelKnoppen();
 }
 
 /* Winkelknoppen (App Store, Google Play). Leeg als er nog geen adres is, of als we al in de app zitten
@@ -51,7 +51,7 @@ function winkelKnoppen() {
   if (typeof document === 'undefined') return;
   function vul() {
     var winkels = winkelKnoppen(), el = document.querySelectorAll('[data-sociaal]'), i;
-    for (i = 0; i < el.length; i++) if (!el[i].firstChild) el[i].outerHTML = sociaalKnoppen() + winkels;
+    for (i = 0; i < el.length; i++) if (!el[i].firstChild) el[i].outerHTML = sociaalKnoppen();
     el = document.querySelectorAll('[data-winkels]');
     for (i = 0; i < el.length; i++) if (!el[i].firstChild) el[i].innerHTML = winkels;
     if (!winkels) return;
