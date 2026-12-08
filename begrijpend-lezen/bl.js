@@ -43,6 +43,7 @@ const $$ = (q, r = document) => [...r.querySelectorAll(q)];
 const schud = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]] } return b };
 const isKeuze = v => v === 'mc' || v === 'wn' || v === 'gat';   // gatentekst: kiezen uit opties, telt mee in de afwisselregel
 const nu = () => Date.now();
+const blTestAan = () => typeof blTest === 'function' && blTest();   // gratis instaptoets vanaf het startscherm (bl-app.js)
 const normWoord = s => String(s || '').toLowerCase().replace(/[’']/g, '’').replace(/[^a-zà-ÿ’0-9-]/g, '');
 
 // ---------- opslag ----------
@@ -93,6 +94,7 @@ function app(html, breed){ stopVoorlezen();
   m.classList.toggle('breed', !!breed);
   m.dataset.niv = B.niv || '';
   m.querySelectorAll('[data-css]').forEach(el => { el.style.cssText = el.getAttribute('data-css') });
+  if (typeof blAppKop === 'function') blAppKop();
   window.scrollTo(0, 0);
   m.focus({ preventScroll: true });
 }
@@ -156,6 +158,7 @@ const kanVoorlezen = () => typeof Audio !== 'undefined' || 'speechSynthesis' in 
 // ---------- schermen ----------
 function blStart(){
   laadOpnames();
+  if (typeof blAppStart === 'function' && blAppStart()) return;
   if (!B.groep) return kiesGroep();
   thuis();
 }
@@ -165,7 +168,7 @@ function kiesGroep(){
     <div class="k-kaart"><h2>In welke groep zit je?</h2><p class="zacht">Dan krijg je teksten op jouw niveau.</p>
     <div class="k-start">${BL_GROEPEN.map(g => `<button class="on-knop k-startknop" data-g="${g}">Groep ${g}</button>`).join('')}</div>
     <p class="zacht klein">De middelbare school volgt later.</p></div>${voet()}`);
-  $$('[data-g]').forEach(b => b.onclick = () => { B.groep = +b.dataset.g; B.niv = Math.max(nivVanGroep(B.groep), B.hoogst || 0); blBewaar(); (B.instap && B.instap.g === B.groep) || !instapTekst(B.niv) ? thuis() : instapKeuze() });
+  $$('[data-g]').forEach(b => b.onclick = () => { B.groep = +b.dataset.g; B.niv = Math.max(nivVanGroep(B.groep), B.hoogst || 0); blBewaar(); (B.instap && B.instap.g === B.groep && !blTestAan()) || !instapTekst(B.niv) ? thuis() : instapKeuze() });
 }
 // ---------- instaptoets ----------
 // Eén tekst op het niveau van de groep (5 vragen, geen hints). 4 of 5 goed: nog een tekst een niveau hoger;
@@ -176,9 +179,9 @@ function instapKeuze(){
     <h1>Welk niveau past bij jou?</h1>
     <p>Doe eerst de instaptoets. Je leest één of twee korte teksten en beantwoordt 5 of 10 vragen, zonder hints.</p>
     <p class="zacht">Daarna weet je welke teksten het best bij je passen. Dat duurt ongeveer 5 minuten.</p>
-    <div class="k-knoppen midden"><button class="on-knop on-knop-actie" id="blInstap">Start de instaptoets</button><button class="on-knop on-knop-rand donker" id="blMeteen">Begin meteen bij groep ${B.groep}</button></div></div>${voet()}`);
+    <div class="k-knoppen midden"><button class="on-knop on-knop-actie" id="blInstap">Start de instaptoets</button>${blTestAan() ? '' : `<button class="on-knop on-knop-rand donker" id="blMeteen">Begin meteen bij groep ${B.groep}</button>`}</div></div>${voet()}`);
   $('#blInstap').onclick = () => startInstap(B.niv, 'a', []);
-  $('#blMeteen').onclick = () => { B.instap = { d: new Date().toISOString().slice(0, 10), g: B.groep, niv: B.niv, overgeslagen: true }; blBewaar(); thuis() };
+  if ($('#blMeteen')) $('#blMeteen').onclick = () => { B.instap = { d: new Date().toISOString().slice(0, 10), g: B.groep, niv: B.niv, overgeslagen: true }; blBewaar(); thuis() };
 }
 function startInstap(niv, fase, mis){
   const tekst = instapTekst(niv);
@@ -193,6 +196,7 @@ function instapVerder(s){
   B.instap = { d: new Date().toISOString().slice(0, 10), g: B.groep, niv: uit };
   mis.forEach(q => { const x = vhVan(q.vh); x.stap = 0; x.due = nu() + BL_RITME[0] * BL_DAG });
   blBewaar();
+  if (blTestAan() && blTestKlaar(uit, mis)) return;
   const tekst = uit > start ? `Knap! Je leest al teksten van groep ${groepVanNiv(uit)}. Daar ga je mee verder.`
     : uit < start ? `Je begint met de teksten van groep ${groepVanNiv(uit)}. Zo bouw je het rustig op. Met de niveautoets ga je daarna weer een stap omhoog.`
     : `De teksten van groep ${groepVanNiv(uit)} passen precies bij jou.`;
@@ -227,6 +231,7 @@ function thuis(){
   $$('[data-t]').forEach(b => b.onclick = () => startTekst(BL_TEKSTEN.find(x => x.id === b.dataset.t)));
   if ($('#blHerhaal')) $('#blHerhaal').onclick = startHerhaal;
   if ($('#blToets')) $('#blToets').onclick = startToets;
+  if (typeof blSlimBegin === 'function') blSlimBegin();
 }
 
 // ---------- een tekst lezen ----------
