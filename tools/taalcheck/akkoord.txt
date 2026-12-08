@@ -3,5 +3,20 @@
 DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | De fiets is blauw. Alleen de bel is rood.
 DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | Mijn fiets is blauw.
 DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | Voor op je fiets zit een wit of geel lampje.
+MORFOLOGIK_RULE_NL_NL | Kwolek | De collega wilde eerst niet, maar Kwolek bleef aandringen. Bij zo'n tegenstelling past "Maar".
+MORFOLOGIK_RULE_NL_NL | Kwolek | De collega wilde niet. Wat deed Kwolek daartegenover?
+MORFOLOGIK_RULE_NL_NL | Kwolek | De eerste twee zinnen vertellen wat Kwolek zei en vond. "Dankzij haar doorzettingsvermogen..." is wat de schrijver zelf concludeert.
+MORFOLOGIK_RULE_NL_NL | Kwolek | Kwolek zei later dat ze bijna niet had doorgezet.
+MORFOLOGIK_RULE_NL_NL | Kwolek | Maar Kwolek bleef aandringen, en uiteindelijk gaf hij toe.
+MORFOLOGIK_RULE_NL_NL | Kwolek | Twee zinnen zeggen wat Kwolek vond. Welke zin niet?
+MORFOLOGIK_RULE_NL_NL | Kwolek | Waarvoor zocht Kwolek eigenlijk een nieuwe vezel?
+MORFOLOGIK_RULE_NL_NL | Kwolek | Wat had er kunnen gebeuren als Kwolek níét had aangedrongen?
+MORFOLOGIK_RULE_NL_NL | boskikker | Als het gaat vriezen, kruipt de boskikker onder een laag dode bladeren.
+MORFOLOGIK_RULE_NL_NL | boskikker | Als organen langer goed blijven, kunnen ze vaker gebruikt worden om zieke mensen te helpen. Dat is waarom wetenschappers de boskikker bestuderen.
+MORFOLOGIK_RULE_NL_NL | boskikker | Een bevroren boskikker ademt nog heel langzaam.
+MORFOLOGIK_RULE_NL_NL | boskikker | In de bossen van Canada en het noorden van de Verenigde Staten leeft een bijzonder kikkertje: de boskikker.
+MORFOLOGIK_RULE_NL_NL | boskikker | In het voorjaar, als het warmer wordt, ontdooit de boskikker van binnen naar buiten.
+MORFOLOGIK_RULE_NL_NL | boskikker | Waarom willen wetenschappers weten hoe de boskikker dit doet?
+MORFOLOGIK_RULE_NL_NL | boskikker | Wetenschappers bestuderen de boskikker om te leren hoe je organen langer goed kunt bewaren.
 MORFOLOGIK_RULE_NL_NL | on-knop-rand | on-knop-rand donker
 NL_CHECKCASE_OMA | Oma | De zin ervoor is "Oma is jarig." De taart is dus voor oma.
