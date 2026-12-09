@@ -98,18 +98,19 @@ function blAppStart(){
 // Na de instaptoets in de testmodus: uitslag bewaren (alleen getallen) en het vak dichtdoen.
 function blTestKlaar(uit, mis){
   if (!blTest()) return false;
-  const zwak = new Set(mis.map(q => q.vh));
+  const zwak = new Set(mis.map(m => m.vh));
   const delen = BL_DELEN.filter(x => x.vh.some(k => k !== 'kritisch' || uit >= BL_KRITISCH_VANAF)).map(x => [x.naam, x.vh.some(k => zwak.has(k)) ? 'nog oefenen' : 'goed']);
   try { localStorage.setItem('opn-test-lezen', JSON.stringify({ n: uit, delen, t: Date.now() })) } catch (e) { }
-  blTestDicht();
+  blTestDicht(mis);
   return true;
 }
-function blTestDicht(){
+function blTestDicht(mis){
   const u = blTestUitslag() || {};
   app(`<div class="k-kaart k-midden bl-klaar"><span class="on-label">Gratis instaptoets</span>
     <h1>${u.t && Date.now() - u.t < 6e5 ? 'Je instaptoets is klaar!' : 'Je hebt de instaptoets al gedaan'}</h1>
     ${u.n ? `<div class="bl-testniv" aria-hidden="true">${u.n}</div><p><b>Jij leest op niveau ${u.n}</b>: de teksten van groep ${groepVanNiv(u.n)}.</p>` : ''}
     ${(u.delen || []).length ? `<ul class="bl-testdelen">${u.delen.map(([d, w]) => `<li><span>${esc(d)}</span><b>${esc(w)}</b></li>`).join('')}</ul>` : ''}
+    ${mis && typeof foutenHtml === 'function' ? foutenHtml(mis) : ''}
     <p>Wil je verder oefenen op jouw niveau? Vraag je ouder of verzorger om Begrijpend Lezen te koppelen.</p>
     ${BL_APP ? '' : '<p class="zacht klein">Voor ouders: op <a href="https://op-niveau.nl/">op-niveau.nl</a> kunt u alle vakken 7 dagen gratis proberen.</p>'}
     <div class="k-knoppen midden"><button class="on-knop on-knop-actie" id="blHebCode">Ik heb een koppelcode</button><a class="on-knop on-knop-rand donker" id="blAlle" href="${esc(blStartUrl())}">← Alle vakken</a></div>
