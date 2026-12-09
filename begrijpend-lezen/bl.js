@@ -293,7 +293,7 @@ function vraagHtml(q){
   if (q.vorm === 'gat') { SES.volg = schud(q.o.map((_, i) => i)); return `<p class="zacht klein">Welk woord hoort op de lege plek in de tekst?</p><div class="k-opties bl-gatopties" role="group" aria-labelledby="blV">${SES.volg.map(i => `<button class="k-optie" data-i="${i}">${esc(q.o[i].t)}</button>`).join('')}</div>` }
   if (q.vorm === 'schema') return `<ol class="bl-rij bl-schema" id="blRij" aria-live="polite"></ol><div class="k-opties" id="blPool">${SES.orden.map(i => `<button class="k-optie bl-zinknop" data-i="${i}">${esc(q.items[i])}</button>`).join('')}</div><button class="bl-link" id="blLeeg">Opnieuw beginnen</button><div class="k-knoppen"><button class="on-knop on-knop-vak" id="blCheck" disabled>Controleer het schema</button></div>`;
   if (q.vorm === 'orden') return `<div class="k-opties" id="blPool">${SES.orden.map(i => `<button class="k-optie bl-zinknop" data-i="${i}">${esc(SES.item.tekst.al[0][i])}</button>`).join('')}</div><button class="bl-link" id="blLeeg">Opnieuw beginnen</button><div class="k-knoppen"><button class="on-knop on-knop-vak" id="blCheck" disabled>Controleer de volgorde</button></div>`;
-  return `<p class="bl-klikuitleg">👆 Tik of klik in de tekst hierboven op ${q.doel === 'woord' ? 'het goede woord' : 'de goede zin'}.</p>`;
+  return `<p class="bl-klikuitleg"><span class="bl-hand" aria-hidden="true">👆</span><span>Tik in de tekst hierboven op ${q.doel === 'woord' ? 'het goede woord' : 'de goede zin'}.</span></p>`;
 }
 function toonVraag(item, isExtra){
   const { tekst, q } = item;
@@ -356,8 +356,16 @@ function isGoed(q, k){
 }
 // Groep 3-4 kent het woord "alinea" nog niet: in de terugkoppeling heet het dan "stukje".
 // Ook in de vraag zelf (bijvoorbeeld in de niveautoets met teksten van een groep hoger).
-function jongTekst(s){ return isJong() ? String(s).replace(/alinea’s|alinea's/g, 'stukjes').replace(/Alinea/g, 'Stukje').replace(/alinea/g, 'stukje') : s }
-function zetFb(html){ $('#blFb').innerHTML = isJong() ? html.replace(/alinea’s|alinea's/g, 'stukjes').replace(/alinea/g, 'stukje') : html }
+// Groep 3-4 leest "stukje" in plaats van "alinea". Let op het lidwoord: de alinea, maar het stukje.
+function naarStukje(s){
+  const H = w => w[0] === w[0].toUpperCase() ? w[0].toUpperCase() : '';
+  return String(s).replace(/alinea’s|alinea's/g, 'stukjes').replace(/Alinea’s|Alinea's/g, 'Stukjes')
+    .replace(/\b([Dd]e|[Dd]eze|[Dd]ie|[Ww]elke|[Ee]lke|[Ii]edere|[Ee]lke)(\s+(?:\w+e\s+)?)[Aa]linea\b/g, (m, lw, mid) => {
+      const n = { de: 'het', deze: 'dit', die: 'dat', welke: 'welk', elke: 'elk', iedere: 'ieder' }[lw.toLowerCase()];
+      return (H(lw) ? n[0].toUpperCase() + n.slice(1) : n) + mid.replace(/^(\s+)(\w+?)e(\s+)$/, (x, a, b, c) => b === 'ander' || b === 'zelfd' ? x : a + b + 'e' + c) + 'stukje' })
+    .replace(/([Ee]en) andere stukje/g, '$1 ander stukje').replace(/stukje die\b/g, 'stukje dat').replace(/Alinea/g, 'Stukje').replace(/alinea/g, 'stukje') }
+function jongTekst(s){ return isJong() ? naarStukje(s) : s }
+function zetFb(html){ $('#blFb').innerHTML = isJong() ? naarStukje(html) : html }
 function foutTip(q, k){
   if (q.vorm === 'mc' || q.vorm === 'gat') return BL_FOUT[q.o[k].f] || '';
   if (q.vorm === 'schema') { const n = k.findIndex((x, i) => x !== i); return n === 0 ? `Het eerste vak (${q.vakken[0]}) klopt nog niet.` : `De eerste ${n} ${n === 1 ? 'vak klopt' : 'vakken kloppen'}. Bij "${q.vakken[n]}" gaat het mis.` }

@@ -56,11 +56,14 @@
 .bl-z.fout,.bl-w.fout{background:var(--on-fout-bg);text-decoration:line-through;text-decoration-color:var(--on-fout)}
 .bl-vraagvak{margin-top:0;border-top:5px solid var(--on-vak)}
 .bl-vraagvak .k-cat{color:var(--on-vak)}
-.on-body .bl-vraag{font-size:1.15rem;margin:8px 0 10px;line-height:1.35}
-.bl-stelling{font-size:1.1rem;font-weight:600;background:var(--on-vak-bg);border-radius:10px;padding:10px 12px;margin:0 0 10px}
+.on-body .bl-vraag{font-size:1.3rem;margin:10px 0 14px;line-height:1.35;color:var(--on-ink);border-left:5px solid var(--on-vak);padding:2px 0 2px 12px}
+.bl-stelling{font-size:1.2rem;font-weight:700;background:var(--on-vak-bg);border-left:5px solid var(--on-vak);border-radius:10px;padding:12px 14px;margin:0 0 12px}
 .bl-drie{grid-template-columns:1fr}
 @media (min-width:480px){.bl-drie{grid-template-columns:1fr 1fr 1fr}.bl-drie .k-optie{text-align:center;font-weight:700}}
-.bl-klikuitleg{background:var(--on-vak-bg);border-left:4px solid var(--on-vak);border-radius:10px;padding:12px 14px;margin:0;font-weight:700;color:var(--on-ink)}
+.bl-klikuitleg{display:flex;gap:10px;align-items:center;background:var(--on-vak);color:var(--on-bg);border-radius:12px;padding:14px 16px;margin:4px 0 0;font-weight:700;font-size:1.05rem;line-height:1.35;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.bl-klikuitleg .bl-hand{font-size:1.6rem;display:inline-block;animation:bl-tik 1.4s ease-in-out infinite}
+@keyframes bl-tik{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.bl-klikuitleg .bl-hand{animation:none}}
 #blAntw .k-optie.goed:disabled,#blAntw .k-optie.fout:disabled{opacity:1}
 .bl-stappen{margin:.5rem 0 0;padding-left:1.2rem}
 .bl-stappen li{margin:.35rem 0}
@@ -96,7 +99,7 @@
 .bl-pic{font-size:3.2rem;line-height:1;text-align:center;margin:4px 0 6px}
 [data-niv="1"] .bl-al,[data-niv="2"] .bl-al{font-size:1.32rem;line-height:1.95;letter-spacing:.01em;word-spacing:.08em}
 [data-niv="1"] .bl-al{font-size:1.45rem}
-[data-niv="1"] .bl-vraag,[data-niv="2"] .bl-vraag,[data-niv="1"] .bl-stelling,[data-niv="2"] .bl-stelling{font-size:1.25rem;line-height:1.5}
+[data-niv="1"] .bl-vraag,[data-niv="2"] .bl-vraag,[data-niv="1"] .bl-stelling,[data-niv="2"] .bl-stelling{font-size:1.4rem;line-height:1.5}
 [data-niv="1"] #blVoorTekst,[data-niv="2"] #blVoorTekst,[data-niv="1"] #blVoorVraag,[data-niv="2"] #blVoorVraag{font-size:1.05rem;background:var(--on-vak-bg);border-radius:999px;padding:8px 14px}
 [data-niv="1"] .k-optie,[data-niv="2"] .k-optie{font-size:1.12rem;min-height:56px}
 .bl-twee{grid-template-columns:1fr 1fr}.bl-twee .k-optie{text-align:center;font-weight:700}
@@ -119,3 +122,4 @@
   :root:not([data-thema="licht"]) .bl-testdelen li{border-bottom-color:var(--on-lijn)}
 }
 :root[data-thema="donker"] [data-vak="lezen"]{--on-vak-bg:#1B2547}
+.on-body .bl-vraag:has(+ .bl-stelling){border-left:0;padding-left:0;font-size:1.15rem;margin-bottom:10px}
