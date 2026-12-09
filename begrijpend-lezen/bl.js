@@ -164,7 +164,7 @@ function blStart(){
   thuis();
 }
 function kiesGroep(){
-  app(`<section class="bl-held"><span class="on-label geel">Nieuw · proefversie</span><h1>Begrijpend lezen</h1>
+  app(`<section class="bl-held"><span class="on-label geel">Nieuw</span><h1>Begrijpend lezen</h1>
     <p>Lees korte, echte teksten over één onderwerp tegelijk. Bij elke vraag zoek je het bewijs in de tekst. Gaat het mis, dan krijg je eerst een hint en daarna uitleg in drie stappen.</p></section>
     <div class="k-kaart"><h2>In welke groep zit je?</h2><p class="zacht">Dan krijg je teksten op jouw niveau.</p>
     <div class="k-start">${BL_GROEPEN.map(g => `<button class="on-knop k-startknop" data-g="${g}">Groep ${g}</button>`).join('')}</div>
