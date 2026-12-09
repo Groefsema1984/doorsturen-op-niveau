@@ -237,3 +237,6 @@ tr.combi th,tr.combi td{color:var(--on-ink)}
 /* extra steun: dyslexiemodus en dyscalculiemodus */
 .steunlijst{margin:.2rem 0 0 1.1rem;padding:0;font-size:.95rem;color:var(--on-zacht)}
 .steunlijst li{margin:.25rem 0}
+
+/* Engels op Niveau (vijfde vak): paars, zoals in de app */
+[data-vak="engels"]{--on-vak:#6544B8;--on-vak-banner:#A98BF0;--on-vak-bg:#EFEAFB}
