@@ -99,6 +99,7 @@ button{font:inherit}
 .k-fb.goed{background:var(--on-goed-bg);border-left:5px solid var(--on-goed)}
 .k-fb.fout{background:var(--on-fout-bg);border-left:5px solid var(--on-fout)}
 .k-fb p{margin:.4rem 0 0}
+.k-fout{border-top:1px solid #E2E5EC;padding:10px 0}.k-fout summary{cursor:pointer;font-weight:600}.k-fout .k-fb{margin-top:8px}
 .k-bron{font-size:.8rem;color:var(--on-zacht)}
 .k-bron a{color:var(--on-zacht)}
 .k-knoppen{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}

@@ -136,10 +136,25 @@ function goedAntwoord(q){
   if (q.vorm === 'koppel') return q.paren.map(p => p[0] + ': ' + p[1]).join(' · ');
   return '';
 }
+function gegevenAntwoord(q){
+  if (q.vorm === 'mc') return SES.keuze == null ? '' : q.opties[SES.keuze];
+  if (q.vorm === 'wn') return SES.keuze == null ? '' : (SES.keuze === 1 ? 'Waar' : 'Niet waar');
+  if (q.vorm === 'invul' || q.vorm === 'getal') { const v = $('#kIn'); return v ? v.value.trim() : '' }
+  if (q.vorm === 'volgorde') return SES.rij.join(' → ');
+  if (q.vorm === 'koppel') return $$('.k-koppel select').map(x => q.paren[+x.dataset.i][0] + ': ' + (x.value || '–')).join(' · ');
+  return '';
+}
+// Lijst met fouten na een quiz of training: tik op een vraag voor je eigen antwoord, het goede antwoord en de uitleg
+function foutenLijst(log){
+  const f = (log || []).filter(x => !x.goed); if (!f.length) return '';
+  return `<div class="k-kaart k-fouten"><h2>Bekijk je fouten</h2><p class="zacht">Tik op een vraag om te zien wat het goede antwoord is en waarom.</p>
+    ${f.map(x => `<details class="k-fout"><summary>${esc(x.vraag)}</summary><div class="k-fb fout"><p>Jouw antwoord: <b>${esc(x.gegeven || '–')}</b></p><p>Goed antwoord: <b>${esc(x.juist)}</b></p><p>${esc(x.uitleg)}</p></div></details>`).join('')}</div>`;
+}
 function bronTekst(q){ const b = BRON[q.bron]; if (!b) return ''; return `<p class="k-bron">Bron: ${b.u ? `<a href="${esc(b.u)}" target="_blank" rel="noopener">${esc(b.n)}</a>` : esc(b.n)}</p>` }
 function controleer(){
   const q = SES.q; if (SES.klaar) return;
   const r = beoordeel(q);
+  if (SES.poging === 0 && r === false) SES.eerste = gegevenAntwoord(q);
   if (r === null) { $('#kFb').innerHTML = `<div class="k-fb">Kies of vul eerst een antwoord in.</div>`; return }
   SES.poging++;
   // training: bij de eerste fout eerst een hint en nog een kans
@@ -148,7 +163,7 @@ function controleer(){
   const telt = SES.poging === 1 && r;
   const x = K.cats[q.cat] || { g: 0, t: 0 }; x.t++; if (telt) x.g++; K.cats[q.cat] = x;
   if (!K.gezien.includes(q.id)) K.gezien.push(q.id);
-  SES.log.push({ id: q.id, niv: q.niv, goed: telt });
+  SES.log.push({ id: q.id, niv: q.niv, goed: telt, vraag: q.vraag, gegeven: SES.eerste || gegevenAntwoord(q), juist: goedAntwoord(q), uitleg: q.uitleg }); SES.eerste = '';
   if (telt) SES.goed++;
   SES.L = Math.max(1, Math.min(12, SES.L + (telt ? 1 : -1))); SES.Ls.push(SES.L);
   kBewaar();
@@ -162,27 +177,28 @@ function klaarQuiz(){
   const laatste = SES.Ls.slice(-5); let n = laatste.length ? Math.round(laatste.reduce((a, b) => a + b, 0) / laatste.length) : 1;
   if (!SES.goed) n = 1; n = Math.max(1, Math.min(12, n));
   const oud = K.niv; K.niv = n; K.best = Math.max(K.best || 0, n); K.quizzen++; K.klaarRonde = K.rondes; kBewaar();
-  SES = null; kerstUitslag(oud);
+  const log = SES.log; SES = null; kerstUitslag(oud, log);
 }
 function klaarTraining(){
-  const goed = SES.goed, n = SES.log.length, cat = SES.cat; K.rondes++; kBewaar(); SES = null;
+  const goed = SES.goed, n = SES.log.length, cat = SES.cat, log = SES.log; K.rondes++; kBewaar(); SES = null;
   const c = KERST_CATS.find(x => x.id === cat);
   app(`<div class="k-kaart k-midden"><span class="k-groot" aria-hidden="true">${c.ic}</span><h1>Training klaar</h1>
     <p>Je had er ${goed} van de ${n} in één keer goed bij ${esc(c.naam)}.</p>
     <p>Klaar voor een nieuwe quiz? Daarmee kan je kerstniveau omhoog.</p>
-    <div class="k-knoppen midden"><button class="on-knop on-knop-actie" id="kNieuw">Doe een nieuwe quiz</button><button class="on-knop on-knop-rand donker" id="kMeer">Nog een onderdeel trainen</button></div></div>${kerstVoet()}`);
+    <div class="k-knoppen midden"><button class="on-knop on-knop-actie" id="kNieuw">Doe een nieuwe quiz</button><button class="on-knop on-knop-rand donker" id="kMeer">Nog een onderdeel trainen</button></div></div>${foutenLijst(log)}${kerstVoet()}`);
   $('#kNieuw').onclick = () => startQuiz(K.niv || K.start || 5);
   $('#kMeer').onclick = () => kerstUitslag();
 }
 function deelTekst(){ return `Mijn kerstniveau is ${K.niv} (${KERST_NIVNAAM(K.niv)})! 🎄 Wat is jouw kerstniveau? Doe gratis de kerstquiz van Op Niveau:` }
 const DEEL_URL = 'https://op-niveau.nl/kerst/';
-function kerstUitslag(oud){
+function kerstUitslag(oud, log){
   const n = K.niv, omhoog = oud && n > oud, mag = K.rondes > (K.klaarRonde || 0);
   app(`<section class="k-uitslag"><span class="on-label geel">${omhoog ? 'Je bent gestegen!' : 'Jouw uitslag'}</span>
     <div class="k-niveau" aria-label="Kerstniveau ${n} van 12"><b>${n}</b><small>van 12</small></div>
     <h1>${esc(KERST_NIVNAAM(n))}</h1>
     <p>${omhoog ? `Van niveau ${oud} naar ${n}. Goed getraind!` : 'Dit is je kerstniveau. Train een onderdeel en doe daarna een nieuwe quiz om hoger te komen.'}</p>
     <div class="k-delen"><button class="on-knop on-knop-actie" id="kDeel">Deel je kerstniveau</button><a class="on-knop on-knop-rand" id="kWa" href="https://wa.me/?text=${encodeURIComponent(deelTekst() + ' ' + DEEL_URL)}" target="_blank" rel="noopener">Via WhatsApp</a></div></section>
+    ${foutenLijst(log)}
     <div class="k-kaart"><h2>Train een onderdeel</h2><p class="zacht">De cirkel laat zien hoeveel je goed had. Kies een onderdeel om te oefenen.</p>
     <div class="k-cats">${KERST_CATS.map(c => `<button class="k-catknop" data-c="${c.id}" data-css="--ck:${c.k}">${cirkel(catPct(c.id), c.k)}<span><b>${c.ic} ${esc(c.naam)}</b><small>${catPct(c.id)}% goed</small></span></button>`).join('')}</div>
     <div class="k-knoppen"><button class="on-knop ${mag ? 'on-knop-actie' : 'on-knop-rand donker'}" id="kNieuw" ${mag ? '' : 'disabled'}>Doe een nieuwe quiz</button>${mag ? '' : '<span class="zacht klein">Train eerst één onderdeel, daarna kun je een nieuwe quiz doen.</span>'}</div></div>
