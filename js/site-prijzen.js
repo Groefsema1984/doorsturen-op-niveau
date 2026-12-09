@@ -1,5 +1,5 @@
 // Rekenhulp op prijzen.html. © 2026 Op Niveau
-// Typen zit alleen in Compleet (alle vier, per jaar). Typen met minder apps = typcursus los, €39 eenmalig voor het hele gezin.
+// Typen zit alleen in Compleet (alle apps, per jaar). Typen met minder apps = typcursus los, €39 eenmalig voor het hele gezin.
 'use strict';
 (function () {
   const f = document.getElementById('rekenhulp');
@@ -8,7 +8,7 @@
   const maand = f.querySelector('input[name=plan][value=maand]'), jaar = f.querySelector('input[name=plan][value=jaar]');
   const DRIE = Object.keys(TARIEVEN.apps);
   const vak = v => f.querySelector('input[name=app][value=' + v + ']');
-  // Typen kan alleen los of in Compleet (alle vier). Zorg dat de vinkjes altijd een van die twee zijn.
+  // Typen kan alleen los of in Compleet (alle apps). Zorg dat de vinkjes altijd een van die twee zijn.
   function regelTypen(e) {
     const ty = vak('typen'), d = e && e.target;
     if (!ty || !d || d.name !== 'app') return;
@@ -51,21 +51,21 @@
       const r = gezinsprijs(apps, 'jaar', n);
       uit.innerHTML = '<span class="on-label">Compleet, totaal per jaar</span><span class="totaal on-cijfers">' + euro(r.totaal) + '</span>' +
         '<ul class="on-cijfers">' + regels(r) + '</ul>' +
-        '<p class="klein zacht">Rekenen, Taal, Topo en Typen. Compleet kan alleen per jaar. Alle vier de apps, ook Typen, kunt u meteen gebruiken.</p>' +
+        '<p class="klein zacht">Rekenen, Taal, Topo, Begrijpend Lezen en Typen. Compleet kan alleen per jaar. Alle vijf de apps, ook Typen, kunt u meteen gebruiken.</p>' +
         '<p class="klein zacht">De eerste ' + TARIEVEN.proefDagen + ' dagen zijn gratis.</p>';
       return;
     }
     let h = '';
     if (abo.length) {
       const r = gezinsprijs(abo, plan, n);
-      const combi = abo.length > 1 ? '<p class="klein zacht">' + (abo.length === 3 ? 'Alle drie' : 'Twee apps') + ': staffelkorting verwerkt.</p>' : '';
+      const combi = abo.length > 1 ? '<p class="klein zacht">' + (['', '', 'Twee apps', 'Drie apps', 'Vier apps'][abo.length] || abo.length + ' apps') + ': staffelkorting verwerkt.</p>' : '';
       h += '<span class="on-label">Totaal ' + per + '</span><span class="totaal on-cijfers">' + euro(r.totaal) + '</span>' +
         '<ul class="on-cijfers">' + regels(r) + '</ul>' + combi + '<p class="klein zacht">De eerste ' + TARIEVEN.proefDagen + ' dagen zijn gratis.</p>';
     }
     if (typen) {
       h += '<span class="on-label">Typcursus, eenmalig</span><span class="totaal on-cijfers">' + euro(TARIEVEN.typcursus) + '</span>' +
         '<p class="klein zacht">Eén keer betalen voor al uw kinderen, 2 jaar toegang. Geen abonnement.</p>';
-      h += '<p class="klein zacht">Wilt u Rekenen, Taal en Topo erbij? Dan neemt u alle vier in Compleet, voor ' + euro(TARIEVEN.compleet.jaar) + ' per kind per jaar.</p><p><button type="button" class="on-knop" id="naarCompleet">Bereken Compleet</button></p>';
+      h += '<p class="klein zacht">Wilt u de andere apps erbij? Dan neemt u alles in Compleet, voor ' + euro(TARIEVEN.compleet.jaar) + ' per kind per jaar.</p><p><button type="button" class="on-knop" id="naarCompleet">Bereken Compleet</button></p>';
     }
     uit.innerHTML = h;
     const nc = document.getElementById('naarCompleet');

@@ -4,7 +4,7 @@
 // - de voortgang (alleen B: niveau, gelezen teksten, vaardigheden; geen naam) gaat naar de server en terug naar andere apparaten.
 // Anoniem door ontwerp: de server kent alleen het kind-id en de bijnaam die de ouder koos.
 // BL_DICHT: bij de lancering op true. Dan is Begrijpend Lezen zonder koppeling dicht (de gratis instaptoets blijft kunnen).
-const BL_DICHT = false;
+const BL_DICHT = true;
 const BL_GZ = { url: typeof window !== 'undefined' && typeof window.GEZIN_URL === 'string' ? window.GEZIN_URL : 'https://pgdnappzbdlukhtjpkhk.supabase.co', app: 'lezen' };
 const blGzSchoon = c => String(c || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 12);
 const BL_GZ_LINK = (() => { try { return blGzSchoon(new URLSearchParams(location.search).get('koppel')) } catch (e) { return '' } })();
@@ -115,7 +115,7 @@ function blGzDicht(){
     <p>Lees korte, echte teksten op je eigen niveau. Bij elke vraag zoek je het bewijs in de tekst.</p>
     <p>Wil je verder oefenen? Vraag je ouder of verzorger om Begrijpend Lezen te koppelen.</p>
     ${BL_APP ? '' : '<p class="zacht klein">Voor ouders: op <a href="https://op-niveau.nl/">op-niveau.nl</a> kunt u alle vakken 7 dagen gratis proberen.</p>'}
-    <div class="k-knoppen midden"><button class="on-knop on-knop-actie" id="blHebCode">Ik heb een koppelcode</button><a class="on-knop on-knop-rand donker" href="${esc(blStartUrl())}">← Alle vakken</a></div></div>${voet()}`);
+    <div class="k-knoppen midden">${typeof blTestUitslag === 'function' && !blTestUitslag() ? '<a class="on-knop on-knop-actie" href="?test=1">Doe de gratis instaptoets</a>' : ''}<button class="on-knop ${typeof blTestUitslag === 'function' && !blTestUitslag() ? 'on-knop-rand donker' : 'on-knop-actie'}" id="blHebCode">Ik heb een koppelcode</button><a class="on-knop on-knop-rand donker" href="${esc(blStartUrl())}">← Alle vakken</a></div></div>${voet()}`);
   $('#blHebCode').onclick = () => blGzKoppelScherm('');
 }
 function blGzGesloten(){
@@ -124,6 +124,6 @@ function blGzGesloten(){
     <h1>${los ? 'Dit apparaat is ontkoppeld' : 'Begrijpend Lezen staat even dicht'}</h1>
     <p>${los ? 'Je ouder of verzorger heeft dit apparaat ontkoppeld.' : 'Het abonnement voor Begrijpend Lezen loopt nu niet.'} Je voortgang is niet weg: die staat bewaard.</p>
     <p>Vraag je ouder of verzorger om een nieuwe koppelcode.</p>
-    <div class="k-knoppen midden"><button class="on-knop on-knop-actie" id="blHebCode">Ik heb een koppelcode</button><a class="on-knop on-knop-rand donker" href="${esc(blStartUrl())}">← Alle vakken</a></div></div>${voet()}`);
+    <div class="k-knoppen midden">${typeof blTestUitslag === 'function' && !blTestUitslag() ? '<a class="on-knop on-knop-actie" href="?test=1">Doe de gratis instaptoets</a>' : ''}<button class="on-knop ${typeof blTestUitslag === 'function' && !blTestUitslag() ? 'on-knop-rand donker' : 'on-knop-actie'}" id="blHebCode">Ik heb een koppelcode</button><a class="on-knop on-knop-rand donker" href="${esc(blStartUrl())}">← Alle vakken</a></div></div>${voet()}`);
   $('#blHebCode').onclick = () => blGzKoppelScherm('');
 }
