@@ -1,0 +1,114 @@
+// Controle van de inhoud van Begrijpend lezen (begrijpend-lezen/bl-teksten.js).
+// node tools/bl-controle.js   -> rood (exit 1) bij fouten, waarschuwingen alleen ter info
+const path = require('path');
+const { BL_THEMAS, BL_TEKSTEN, BL_MICRO } = require(path.join(__dirname, '..', 'begrijpend-lezen', 'bl-teksten.js'));
+const { NORM, maat } = require(path.join(__dirname, 'bl-leesbaar.js'));
+const LANCERING = process.argv.includes('--lancering');   // strengere eisen: alles wat nodig is om live te gaan
+const KRITISCH_VANAF = 5, PER_NIVEAU = 24, TOETS_MIN = 15;
+const VH = ['woord', 'verwijzen', 'signaal', 'structuur', 'infereren', 'bewaken', 'kritisch'];
+const FOUT = ['eigen', 'deel', 'letterlijk', 'verwijs', 'signaal', 'omgekeerd', 'structuur', 'verkeerdeplek', 'kritisch'];
+const normWoord = s => String(s || '').toLowerCase().replace(/[’']/g, '’').replace(/[^a-zà-ÿ’0-9-]/g, '');
+const isKeuze = v => v === 'mc' || v === 'wn' || v === 'gat';
+let fouten = 0, waarsch = 0;
+const fout = m => { fouten++; console.log('FOUT  ' + m) };
+const let_op = m => { waarsch++; console.log('let op ' + m) };
+const ids = new Set();
+function plek(t, p, wie){ if (!Array.isArray(p) || !t.al[p[0]] || t.al[p[0]][p[1]] == null) { fout(`${wie}: plek ${JSON.stringify(p)} bestaat niet`); return false } return true }
+function vraag(t, q, wie, niv, toets){
+  const vh = q.vh || t.vh;
+  if (!VH.includes(vh)) fout(`${wie}: onbekende deelvaardigheid ${vh}`);
+  if (vh === 'kritisch' && niv < KRITISCH_VANAF) fout(`${wie}: feit/mening hoort pas vanaf groep 7`);
+  if (!q.v || (!toets && !q.hint) || !q.uitleg) fout(`${wie}: vraag, hint of uitleg ontbreekt`);
+  if (q.vorm === 'gat') {
+    if (plek(t, q.plek, wie)) { const z = t.al[q.plek[0]][q.plek[1]]; if (!q.woord || z.indexOf(q.woord) < 0) fout(`${wie}: gat-woord "${q.woord}" staat niet in die zin`); else if (z.indexOf(q.woord) !== z.lastIndexOf(q.woord)) fout(`${wie}: gat-woord "${q.woord}" staat meer dan eens in die zin`) }
+    const goed = (q.o || []).filter(o => o.ok);
+    if (goed.length !== 1 || goed[0].t !== q.woord) fout(`${wie}: precies één goed antwoord nodig, gelijk aan het gat-woord`);
+    (q.o || []).filter(o => !o.ok).forEach(o => { if (!FOUT.includes(o.f)) fout(`${wie}: foute optie "${o.t}" zonder denkfout`) });
+  } else if (q.vorm === 'schema') {
+    if (!Array.isArray(q.vakken) || !Array.isArray(q.items) || q.vakken.length !== q.items.length) fout(`${wie}: schema heeft evenveel vakken als kopjes nodig`);
+    else if (q.items.length < 3 || q.items.length > 5) fout(`${wie}: schema met 3 tot 5 vakken`);
+    if (new Set(q.items || []).size !== (q.items || []).length) fout(`${wie}: dubbele kopjes in het schema`);
+    if (t.al.length < 2 && /alinea/i.test((q.vakken || []).join(' '))) fout(`${wie}: schema per alinea bij een tekst van één alinea`);
+  } else if (q.vorm === 'orden') {
+    if (t.al.length !== 1) fout(`${wie}: ordenen kan alleen met een tekst van één alinea`);
+    else if (t.al[0].length < 3 || t.al[0].length > 6) fout(`${wie}: ordenen met 3 tot 6 zinnen`);
+  } else if (q.vorm === 'mc') {
+    if (niv <= 2 && q.o.length > 3) let_op(`${wie}: groep 3-4 liever 3 opties`);
+    if (q.o.filter(o => o.ok).length !== 1) fout(`${wie}: precies één goed antwoord nodig`);
+    q.o.filter(o => !o.ok).forEach(o => { if (!FOUT.includes(o.f)) fout(`${wie}: foute optie "${o.t}" zonder denkfout`) });
+    if (new Set(q.o.map(o => o.t)).size !== q.o.length) fout(`${wie}: dubbele opties`);
+    if (q.bw) plek(t, q.bw, wie);
+  } else if (q.vorm === 'wn') {
+    if (!['waar', 'niet', 'staat'].includes(q.ok)) fout(`${wie}: wn-antwoord onbekend`);
+    if (q.ok !== 'staat' && !q.bw) fout(`${wie}: bewijszin ontbreekt`);
+    if (q.ok === 'staat' && niv <= 1) fout(`${wie}: groep 3 krijgt alleen waar of niet waar`);
+    if (q.bw) plek(t, q.bw, wie);
+  } else if (q.vorm === 'klik') {
+    if (!['zin', 'woord'].includes(q.doel)) fout(`${wie}: doel moet zin of woord zijn`);
+    (q.ok || []).forEach(o => {
+      if (!plek(t, o, wie)) return;
+      if (q.doel === 'woord') { const ws = t.al[o[0]][o[1]].split(/\s+/).map(normWoord); if (!ws.includes(normWoord(o[2]))) fout(`${wie}: woord "${o[2]}" staat niet in die zin`) }
+    });
+    if (q.al != null && !t.al[q.al]) fout(`${wie}: alinea ${q.al} bestaat niet`);
+  } else fout(`${wie}: onbekende vorm ${q.vorm}`);
+  // leesniveau van de vraag (KWALITEIT.md punt 3): zinnen in de vraag niet te lang
+  const max = (NORM[niv] || NORM[6]).vraagzin;
+  String(q.v).replace(/"[^"]*"/g, 'X').split(/[.?!:]\s/).forEach(z => { const n = z.trim().split(/\s+/).filter(Boolean).length; if (n > max) let_op(`${wie}: vraagzin van ${n} woorden (richtlijn ${max}): ${z.trim()}`) });
+}
+for (const t of BL_TEKSTEN) {
+  if (ids.has(t.id)) fout(`dubbel id ${t.id}`); ids.add(t.id);
+  if (!BL_THEMAS.some(x => x.id === t.thema) && !(t.toets && t.thema === 'toets') && !(t.instap && t.thema === 'instap')) fout(`${t.id}: onbekend thema`);
+  if (!NORM[t.niv]) fout(`${t.id}: niv moet 1 tot en met 6 zijn`);
+  if (t.soort && !['gedicht', 'brief'].includes(t.soort)) fout(`${t.id}: onbekende soort ${t.soort} (gedicht of brief)`);
+  if (t.toets && t.niv !== t.toets + 1) fout(`${t.id}: een toets om niveau ${t.toets} te verlaten, hoort op niveau ${t.toets + 1} geschreven te zijn`);
+  if (NORM[t.niv]) {
+    const m = maat(t), N = NORM[t.niv], wie = `${t.id} (niveau ${t.niv})`;
+    const ernstig = m.zl > N.zl * 1.15 || m.lix > N.lix[1] * 1.15 || m.n < N.w[0] * 0.75 || m.n > N.w[1] * 1.25;
+    const meld = ernstig ? fout : let_op;
+    if (m.n < N.w[0] || m.n > N.w[1]) meld(`${wie}: ${m.n} woorden (richtlijn ${N.w[0]}-${N.w[1]})`);
+    if (m.zl > N.zl) meld(`${wie}: gemiddelde zinslengte ${m.zl} (max ${N.zl})`);
+    if (m.lix > N.lix[1]) meld(`${wie}: LIX ${m.lix} te moeilijk (max ${N.lix[1]})`);
+    if (m.lix < N.lix[0]) let_op(`${wie}: LIX ${m.lix} aan de makkelijke kant (min ${N.lix[0]})`);
+  }
+  t.vragen.forEach((q, i) => vraag(t, q, `${t.id} vraag ${i + 1}`, t.niv, t.toets || t.instap));
+  const v = t.vragen.map(q => q.vorm);
+  for (let i = 2; i < v.length; i++) if (isKeuze(v[i]) && isKeuze(v[i - 1]) && isKeuze(v[i - 2])) fout(`${t.id}: drie keuzevragen achter elkaar (vraag ${i - 1}-${i + 1})`);
+  if (!v.includes('klik')) fout(`${t.id}: geen klikvraag`);
+}
+// Een niveautoets is één rij vragen over meerdere teksten: ook over de tekstgrens heen nooit drie keuzevragen achter elkaar.
+for (const [n, ver] of [...new Set(BL_TEKSTEN.filter(t => t.toets).map(t => t.toets + '|' + (t.versie || 1)))].map(x => x.split('|').map(Number))) {
+  const v = BL_TEKSTEN.filter(t => t.toets === n && (t.versie || 1) === ver).flatMap(t => t.vragen.map(q => q.vorm));
+  for (let i = 2; i < v.length; i++) if (isKeuze(v[i]) && isKeuze(v[i - 1]) && isKeuze(v[i - 2])) fout(`toets niveau ${n} versie ${ver}: drie keuzevragen achter elkaar over de tekstgrens (vraag ${i - 1}-${i + 1})`);
+}
+for (const m of BL_MICRO) {
+  if (ids.has(m.id)) fout(`dubbel id ${m.id}`); ids.add(m.id);
+  if (m.al.length !== 1) let_op(`${m.id}: korte tekst heeft meer dan één alinea`);
+  if (!NORM[m.niv]) fout(`${m.id}: niv moet 1 tot en met 6 zijn`);
+  vraag(m, m.q, m.id, m.niv);
+}
+// Per niveau met teksten: genoeg korte oefenteksten (zelfde niveau of één ernaast) voor elke deelvaardigheid.
+const niveaus = [...new Set(BL_TEKSTEN.filter(t => !t.toets && !t.instap).map(t => t.niv))].sort();
+for (const niv of niveaus) for (const vh of VH) {
+  if (vh === 'kritisch' && niv < KRITISCH_VANAF) continue;
+  const n = BL_MICRO.filter(m => m.vh === vh && Math.abs(m.niv - niv) <= 1).length;
+  if (n < 3) fout(`te weinig korte teksten voor ${vh} rond niveau ${niv}: ${n} (minimaal 3)`);
+  const teksten = BL_TEKSTEN.filter(t => t.niv === niv && !t.toets && !t.instap).flatMap(t => t.vragen).filter(q => q.vh === vh).length;
+  if (!teksten) let_op(`niveau ${niv}: geen vragen voor ${vh} in de lange teksten`);
+}
+for (const th of BL_THEMAS) for (const niv of niveaus) { const n = BL_TEKSTEN.filter(t => t.thema === th.id && t.niv === niv).length; if (n && n !== 3) let_op(`thema ${th.id} niveau ${niv}: ${n} teksten (verwacht 3)`) }
+// Lanceerklaar? Elk niveau 1-6 genoeg teksten, elke overgang een toets van minstens 15 vragen.
+const klaar = [];
+for (let niv = 1; niv <= 6; niv++) {
+  const n = BL_TEKSTEN.filter(t => t.niv === niv && !t.toets && !t.instap).length;
+  const ni = BL_TEKSTEN.filter(t => t.niv === niv && t.instap).reduce((a, t) => a + t.vragen.length, 0);
+  klaar.push([`instaptoets niveau ${niv}: ${ni} van 5 vragen`, ni >= 5]);
+  klaar.push([`niveau ${niv} (groep ${niv + 2}): ${n} van ${PER_NIVEAU} teksten`, n >= PER_NIVEAU]);
+  if (niv < 6) for (const ver of [1, 2]) { const q = BL_TEKSTEN.filter(t => t.toets === niv && (t.versie || 1) === ver).reduce((a, t) => a + t.vragen.length, 0); klaar.push([`toets niveau ${niv} -> ${niv + 1}, versie ${ver}: ${q} van ${TOETS_MIN} vragen`, q >= TOETS_MIN]) }
+}
+console.log('\nLanceerklaar:'); klaar.forEach(([r, ok]) => console.log(`  ${ok ? 'ok    ' : 'nog niet'} ${r}`));
+if (LANCERING) klaar.filter(k => !k[1]).forEach(k => fout(`lancering: ${k[0]}`));
+const nv = BL_TEKSTEN.reduce((s, t) => s + t.vragen.length, 0);
+const vormen = {}; BL_TEKSTEN.flatMap(t => t.vragen).concat(BL_MICRO.map(m => m.q)).forEach(q => vormen[q.vorm] = (vormen[q.vorm] || 0) + 1);
+console.log(`\n${BL_TEKSTEN.length} teksten, ${nv} vragen, ${BL_MICRO.length} korte oefenteksten. Vormen: ${JSON.stringify(vormen)}`);
+console.log(`${fouten} fouten, ${waarsch} waarschuwingen`);
+process.exit(fouten ? 1 : 0);

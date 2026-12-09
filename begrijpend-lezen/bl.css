@@ -1,0 +1,125 @@
+/* Begrijpend lezen op Niveau · prikkelarm leesscherm */
+[data-vak="lezen"]{--on-vak:#3949AB;--on-vak-banner:#9FA8DA;--on-vak-bg:#ECEEF9}
+#app.breed{max-width:1180px}
+.bl-held{text-align:center;padding:6px 4px 0}
+.bl-held h1{font-size:1.8rem;margin:8px 0}
+.bl-kop{display:flex;align-items:flex-end;gap:10px;margin:4px 0 12px}
+.bl-kop h1{font-size:1.7rem}
+.bl-link{background:none;border:0;color:var(--on-vak);font-family:var(--on-kop);font-weight:700;font-size:.88rem;cursor:pointer;padding:8px 0;min-height:40px}
+.bl-kop .bl-link{margin-left:auto}
+.on-body .bl-tussen{font-size:1.15rem;margin:22px 0 6px}
+.bl-tip{margin:0 0 10px}
+.bl-herhaal{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;position:relative;cursor:pointer;border:0;border-radius:14px;padding:14px 44px 14px 16px;background:var(--on-vak);color:#fff}
+.bl-herhaal b{font-family:var(--on-kop);font-size:1.1rem}
+.bl-herhaal small{color:#E3E6F7}
+.bl-herhaal span{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:1.5rem;font-weight:800}
+.bl-themas{display:grid;gap:12px}
+@media (min-width:760px){.bl-themas{grid-template-columns:1fr 1fr}}
+.bl-thema{background:var(--on-kaart);border:1px solid var(--on-lijn);border-left:6px solid var(--on-vak);border-radius:14px;padding:14px}
+.bl-themakop{display:flex;gap:10px;align-items:center}
+.bl-themakop b{display:block;font-family:var(--on-kop);font-size:1.1rem}
+.bl-themakop small{color:var(--on-zacht);font-size:.85rem;line-height:1.35;display:block}
+.bl-ic{font-size:2rem;line-height:1}
+.bl-reeks{list-style:none;padding:0;margin:12px 0 6px;display:grid;gap:8px}
+.bl-tekstknop{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center;width:100%;text-align:left;background:var(--on-bg);border:2px solid var(--on-lijn);border-radius:12px;padding:10px 12px;cursor:pointer;color:var(--on-ink);min-height:52px}
+.bl-tekstknop:hover,.bl-tekstknop.nu{border-color:var(--on-vak)}
+.bl-tekstknop small{grid-column:2;color:var(--on-zacht);font-size:.78rem}
+.bl-tekstknop.klaar .bl-nr{background:var(--on-goed);color:#fff}
+.bl-nr{grid-row:span 2;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--on-vak-bg);color:var(--on-vak);font-family:var(--on-kop);font-weight:800}
+.bl-vhs{display:grid;gap:10px}
+@media (min-width:760px){.bl-vhs{grid-template-columns:1fr 1fr}}
+.bl-vh{display:flex;gap:12px;align-items:center;background:var(--on-kaart);border:1px solid var(--on-lijn);border-radius:12px;padding:10px 12px}
+.bl-vh b{display:block;font-family:var(--on-kop);font-size:.95rem}
+.bl-vh small{color:var(--on-zacht);font-size:.8rem;line-height:1.35;display:block}
+.bl-vh svg{flex:none}
+.bl-ringpct{font:700 11px var(--on-kop);fill:var(--on-ink)}
+
+/* leesscherm: telefoon = tekst boven, vraag onder; tablet en laptop = tekst links vast, vraag rechts */
+.bl-lees{display:grid;gap:14px;margin-top:12px}
+.bl-tekst{background:var(--on-kaart);border:1px solid var(--on-lijn);border-radius:14px;padding:14px 16px}
+.bl-tekstbalk{display:flex;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--on-lijn);margin:-4px 0 8px}
+.bl-inklap{margin-left:auto}
+.on-body .bl-titel{font-size:1.25rem;margin:4px 0 10px}
+.bl-al{font-size:1.06rem;line-height:1.75;margin:0 0 14px;max-width:68ch;padding:4px 6px 4px 34px;position:relative;border-radius:8px;transition:background .3s}
+.bl-tekst.micro .bl-al{padding-left:6px}
+.bl-alnr{position:absolute;left:4px;top:6px;width:22px;height:22px;border-radius:6px;background:var(--on-bg);color:var(--on-zacht);font:700 .75rem/22px var(--on-kop);text-align:center}
+.bl-al.licht{background:#FFF6D6;outline:2px solid var(--on-geel)}
+.bl-z{border-radius:4px;transition:background .3s}
+.bl-w,.bl-z.klikbaar{cursor:pointer}
+.bl-z.klikbaar{border-bottom:2px dotted #B8BED6}
+.bl-z.klikbaar:not(.uit):hover,.bl-w:not(.uit):hover{background:var(--on-vak-bg)}
+.bl-z.uit,.bl-w.uit{cursor:default}
+.bl-w{border-radius:4px;padding:0 1px}
+.bl-w:focus-visible,.bl-z.klikbaar:focus-visible{outline:3px solid var(--on-geel);outline-offset:1px}
+.bl-z.bewijs{background:#DCE4FB;box-shadow:0 0 0 2px #DCE4FB}
+.bl-z.goed,.bl-w.goed{background:var(--on-goed-bg);outline:2px solid var(--on-goed)}
+.bl-z.fout,.bl-w.fout{background:var(--on-fout-bg);text-decoration:line-through;text-decoration-color:var(--on-fout)}
+.bl-vraagvak{margin-top:0;border-top:5px solid var(--on-vak)}
+.bl-vraagvak .k-cat{color:var(--on-vak)}
+.on-body .bl-vraag{font-size:1.3rem;margin:10px 0 14px;line-height:1.35;color:var(--on-ink);border-left:5px solid var(--on-vak);padding:2px 0 2px 12px}
+.bl-stelling{font-size:1.2rem;font-weight:700;background:var(--on-vak-bg);border-left:5px solid var(--on-vak);border-radius:10px;padding:12px 14px;margin:0 0 12px}
+.bl-drie{grid-template-columns:1fr}
+@media (min-width:480px){.bl-drie{grid-template-columns:1fr 1fr 1fr}.bl-drie .k-optie{text-align:center;font-weight:700}}
+.bl-klikuitleg{display:flex;gap:10px;align-items:center;background:var(--on-vak);color:var(--on-bg);border-radius:12px;padding:14px 16px;margin:4px 0 0;font-weight:700;font-size:1.05rem;line-height:1.35;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.bl-klikuitleg .bl-hand{font-size:1.6rem;display:inline-block;animation:bl-tik 1.4s ease-in-out infinite}
+@keyframes bl-tik{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.bl-klikuitleg .bl-hand{animation:none}}
+#blAntw .k-optie.goed:disabled,#blAntw .k-optie.fout:disabled{opacity:1}
+.bl-stappen{margin:.5rem 0 0;padding-left:1.2rem}
+.bl-stappen li{margin:.35rem 0}
+@media (min-width:900px){
+  .bl-lees{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}
+  .bl-tekst{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+  .bl-inklap{display:none}
+}
+.bl-klaar h1{margin:6px 0}
+
+/* gatentekst, ordenen, niveautoets */
+.bl-gat{display:inline-block;min-width:5.5em;border-bottom:3px solid var(--on-vak);background:var(--on-vak-bg);border-radius:4px 4px 0 0;padding:0 .3em;text-align:center;color:var(--on-zacht);font-weight:700}
+.bl-gat.gevuld{color:var(--on-ink);background:var(--on-goed-bg);border-color:var(--on-goed)}
+.bl-gatopties{grid-template-columns:1fr 1fr}
+.bl-rij{margin:6px 0 0;padding-left:1.6rem;display:grid;gap:8px}
+.bl-rij li{background:var(--on-vak-bg);border-radius:10px;padding:8px 10px;line-height:1.5}
+.bl-rij li.leeg{background:none;color:var(--on-zacht);list-style:none;margin-left:-1.6rem;font-size:.9rem}
+.bl-rij li.goed{background:var(--on-goed-bg)}
+.bl-zinknop{font-size:.98rem;line-height:1.45}
+.bl-toetskaart{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;position:relative;cursor:pointer;border:2px solid var(--on-geel);border-radius:14px;padding:12px 44px 12px 16px;background:#FFF8E1;color:var(--on-ink);margin-top:10px}
+.bl-toetskaart b{font-family:var(--on-kop);font-size:1.05rem}
+.bl-toetskaart small{color:var(--on-zacht)}
+.bl-toetskaart span{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:1.5rem;font-weight:800}
+.bl-links{text-align:left}
+.bl-links ul{margin:.4rem 0 0;padding-left:1.2rem}
+/* Schema invullen: vakken met een label, gevuld met de kopjes die het kind aantikt */
+.bl-schema{list-style:none;padding-left:0;margin:4px 0 14px}
+.bl-schema li{display:grid;grid-template-columns:minmax(84px,30%) 1fr;gap:10px;align-items:center;border:2px solid var(--on-vak-bg);background:#fff}
+.bl-schema li b{font-size:.85rem;color:var(--on-vak, #3949AB);text-transform:uppercase;letter-spacing:.03em}
+.bl-schema li.open span{color:var(--on-zacht);font-size:.9rem}
+.bl-schema li.goed{background:var(--on-goed-bg);border-color:transparent}
+/* Groep 3-4 (niveau 1-2): grotere letter, meer ruimte, voorlezen opvallend, plaatje bij de tekst */
+.bl-pic{font-size:3.2rem;line-height:1;text-align:center;margin:4px 0 6px}
+[data-niv="1"] .bl-al,[data-niv="2"] .bl-al{font-size:1.32rem;line-height:1.95;letter-spacing:.01em;word-spacing:.08em}
+[data-niv="1"] .bl-al{font-size:1.45rem}
+[data-niv="1"] .bl-vraag,[data-niv="2"] .bl-vraag,[data-niv="1"] .bl-stelling,[data-niv="2"] .bl-stelling{font-size:1.4rem;line-height:1.5}
+[data-niv="1"] #blVoorTekst,[data-niv="2"] #blVoorTekst,[data-niv="1"] #blVoorVraag,[data-niv="2"] #blVoorVraag{font-size:1.05rem;background:var(--on-vak-bg);border-radius:999px;padding:8px 14px}
+[data-niv="1"] .k-optie,[data-niv="2"] .k-optie{font-size:1.12rem;min-height:56px}
+.bl-twee{grid-template-columns:1fr 1fr}.bl-twee .k-optie{text-align:center;font-weight:700}
+.bl-z.bl-regel{display:block}
+.bl-z.bl-regel{padding-left:1.2em;text-indent:-1.2em;line-height:1.5;margin-bottom:.25em}
+/* Slimme Start (vanaf het startscherm): klokje rechtsboven */
+.bl-slim{position:fixed;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:61;background:#F28C28;color:#0C1D48;font:700 15px/1.2 system-ui,sans-serif;padding:12px 16px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);max-width:70vw;pointer-events:none;opacity:.94}
+.bl-slim.klaar{pointer-events:auto;opacity:1}
+/* gratis instaptoets: uitslag */
+.bl-testniv{display:inline-grid;place-items:center;width:110px;height:110px;border-radius:50%;border:10px solid #F28C28;font:800 40px/1 system-ui,sans-serif;margin:8px auto 4px}
+.bl-testdelen{list-style:none;padding:0;margin:14px auto;max-width:360px;text-align:left}
+.bl-testdelen li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid rgba(12,29,72,.12)}
+/* Donkere modus van de telefoon: lichte vlakken donker maken, anders valt lichte tekst weg op wit */
+@media (prefers-color-scheme:dark){
+  :root:not([data-thema="licht"]) [data-vak="lezen"]{--on-vak-bg:#1B2547}
+  :root:not([data-thema="licht"]) .bl-al.licht{background:#2E2712}
+  :root:not([data-thema="licht"]) .bl-z.bewijs{background:#24366E;box-shadow:0 0 0 2px #24366E}
+  :root:not([data-thema="licht"]) .bl-toetskaart{background:#2E2712}
+  :root:not([data-thema="licht"]) .bl-schema li{background:var(--on-kaart)}
+  :root:not([data-thema="licht"]) .bl-testdelen li{border-bottom-color:var(--on-lijn)}
+}
+:root[data-thema="donker"] [data-vak="lezen"]{--on-vak-bg:#1B2547}
+.on-body .bl-vraag:has(+ .bl-stelling){border-left:0;padding-left:0;font-size:1.15rem;margin-bottom:10px}

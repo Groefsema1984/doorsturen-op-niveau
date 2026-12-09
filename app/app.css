@@ -156,6 +156,7 @@ button{font:inherit}
 .s-uitleg ul{padding-left:1.1rem;margin:.6rem 0}
 .s-uitleg li{margin:.45rem 0;line-height:1.45}
 @media (min-width:760px){#app.breed{max-width:980px}.s-vakken{grid-template-columns:1fr 1fr;gap:20px}
+  .s-vakken>.s-vak:last-child:nth-child(odd){grid-column:1/-1}
  .s-vak{padding:22px 22px 18px;border-radius:18px;border-left-width:8px}.s-vakkop{gap:16px}.s-vakkop b{font-size:1.5rem}.s-vakkop small{font-size:.95rem}
  .s-ic{width:76px;height:76px;border-radius:18px}.s-ringen{margin-top:18px;gap:8px 14px}.s-ring{width:84px}.s-ring svg{width:60px;height:60px}.s-ring figcaption{font-size:.82rem}.s-ringen.vijf{gap:6px}.s-ringen.vijf .s-ring{width:74px}.s-ringen.vijf .s-ring svg{width:54px;height:54px}.s-ringen.vijf .s-ring figcaption{font-size:.74rem}
  .s-slimgroot{padding:18px 22px}.s-slimtekst b{font-size:1.45rem}.s-slimvak{font-size:.95rem}}

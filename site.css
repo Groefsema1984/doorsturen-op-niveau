@@ -176,6 +176,7 @@ tr.combi{background:var(--on-vak-bg)}
 
 /* Typen op Niveau (vierde vak): roze, zoals in de app */
 [data-vak="typen"]{--on-vak:#B23A6E;--on-vak-banner:#F48FB8;--on-vak-bg:#FBEAF2}
+[data-vak="lezen"]{--on-vak:#3949AB;--on-vak-banner:#9FA8DA;--on-vak-bg:#ECEEF9}
 .b-typen{background:#F48FB8}
 .keus label.uit{opacity:.45;cursor:not-allowed}
 .uitkomst hr{border:0;border-top:1px solid var(--on-lijn);margin:.9rem 0}
