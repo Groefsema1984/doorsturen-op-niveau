@@ -44,6 +44,8 @@ button{font:inherit}
 .s-ring{margin:0;display:flex;flex-direction:column;align-items:center;width:68px}
 .s-ring svg{width:44px;height:44px}
 .s-ring figcaption{font-size:.7rem;color:var(--on-zacht);text-align:center;line-height:1.2}
+/* vak met vijf onderdelen (Engels): ringen iets smaller, zodat ze op één regel passen */
+.s-ringen.vijf{flex-wrap:nowrap;gap:4px}.s-ringen.vijf .s-ring{width:58px}.s-ringen.vijf .s-ring figcaption{font-size:.64rem}
 .s-dlg{position:fixed;inset:0;z-index:50;background:rgba(12,29,72,.55);display:grid;padding:16px;overflow-y:auto;overscroll-behavior:contain}
 .s-dlgin{background:var(--on-kaart);color:var(--on-ink);border-radius:16px;padding:22px 20px;max-width:420px;width:100%;text-align:center;margin:auto}
 .s-dlgin h2{font-size:1.3rem;margin-bottom:8px}
@@ -154,8 +156,9 @@ button{font:inherit}
 .s-uitleg ul{padding-left:1.1rem;margin:.6rem 0}
 .s-uitleg li{margin:.45rem 0;line-height:1.45}
 @media (min-width:760px){#app.breed{max-width:980px}.s-vakken{grid-template-columns:1fr 1fr;gap:20px}
+  .s-vakken>.s-vak:last-child:nth-child(odd){grid-column:1/-1}
  .s-vak{padding:22px 22px 18px;border-radius:18px;border-left-width:8px}.s-vakkop{gap:16px}.s-vakkop b{font-size:1.5rem}.s-vakkop small{font-size:.95rem}
- .s-ic{width:76px;height:76px;border-radius:18px}.s-ringen{margin-top:18px;gap:8px 14px}.s-ring{width:84px}.s-ring svg{width:60px;height:60px}.s-ring figcaption{font-size:.82rem}
+ .s-ic{width:76px;height:76px;border-radius:18px}.s-ringen{margin-top:18px;gap:8px 14px}.s-ring{width:84px}.s-ring svg{width:60px;height:60px}.s-ring figcaption{font-size:.82rem}.s-ringen.vijf{gap:6px}.s-ringen.vijf .s-ring{width:74px}.s-ringen.vijf .s-ring svg{width:54px;height:54px}.s-ringen.vijf .s-ring figcaption{font-size:.74rem}
  .s-slimgroot{padding:18px 22px}.s-slimtekst b{font-size:1.45rem}.s-slimvak{font-size:.95rem}}
 /* Donkere modus van de telefoon: lichte vlakken donker maken, anders valt lichte tekst weg op wit */
 @media (prefers-color-scheme:dark){
