@@ -197,7 +197,8 @@ function kerstUitslag(oud, log){
     <div class="k-niveau" aria-label="Kerstniveau ${n} van 12"><b>${n}</b><small>van 12</small></div>
     <h1>${esc(KERST_NIVNAAM(n))}</h1>
     <p>${omhoog ? `Van niveau ${oud} naar ${n}. Goed getraind!` : 'Dit is je kerstniveau. Train een onderdeel en doe daarna een nieuwe quiz om hoger te komen.'}</p>
-    <div class="k-delen"><button class="on-knop on-knop-actie" id="kDeel">Deel je kerstniveau</button><a class="on-knop on-knop-rand" id="kWa" href="https://wa.me/?text=${encodeURIComponent(deelTekst() + ' ' + DEEL_URL)}" target="_blank" rel="noopener">Via WhatsApp</a></div></section>
+    <div class="k-delen"><button class="on-knop on-knop-actie" id="kDeel">Deel je kerstniveau</button><a class="on-knop on-knop-rand" id="kWa" href="https://wa.me/?text=${encodeURIComponent(deelTekst() + ' ' + DEEL_URL)}" target="_blank" rel="noopener">WhatsApp</a><a class="on-knop on-knop-rand" id="kFb" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(DEEL_URL)}" target="_blank" rel="noopener">Facebook</a><button class="on-knop on-knop-rand" id="kIg">Instagram</button><button class="on-knop on-knop-rand" id="kTt">TikTok</button></div>
+    <p class="zacht klein k-deeluitleg">Bij Instagram en TikTok maken we een plaatje van je kerstniveau. Kies daarna Instagram of TikTok, of zet het plaatje in je foto's en plaats het zelf.</p></section>
     ${foutenLijst(log)}
     <div class="k-kaart"><h2>Train een onderdeel</h2><p class="zacht">De cirkel laat zien hoeveel je goed had. Kies een onderdeel om te oefenen.</p>
     <div class="k-cats">${KERST_CATS.map(c => `<button class="k-catknop" data-c="${c.id}" data-css="--ck:${c.k}">${cirkel(catPct(c.id), c.k)}<span><b>${c.ic} ${esc(c.naam)}</b><small>${catPct(c.id)}% goed</small></span></button>`).join('')}</div>
@@ -212,7 +213,32 @@ function kerstUitslag(oud, log){
     if (navigator.share) { try { await navigator.share({ title: 'Kerst op Niveau', text: t, url: DEEL_URL }); return } catch (e) { if (e && e.name === 'AbortError') return } }
     try { await navigator.clipboard.writeText(t + ' ' + DEEL_URL); melding('Gekopieerd! Plak het in een bericht.') } catch (e) { melding(t + ' ' + DEEL_URL) }
   };
+  $('#kIg').onclick = () => deelPlaatje('Instagram');
+  $('#kTt').onclick = () => deelPlaatje('TikTok');
   $('#kWis').onclick = () => { if (!$('#kWis').dataset.zeker) { $('#kWis').dataset.zeker = '1'; $('#kWis').textContent = 'Weet je het zeker? Tik nog een keer om alles te wissen'; return } K = { v: 1, niv: 0, best: 0, start: 0, cats: {}, gezien: [], quizzen: 0, rondes: 0 }; kBewaar(); kerstIntro() };
+}
+// Deelplaatje (1080x1920, staand voor verhalen) met het kerstniveau; delen via het deelmenu van de telefoon, anders downloaden
+function maakPlaatje(){
+  const n = K.niv, c = document.createElement('canvas'); c.width = 1080; c.height = 1920; const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, 1080, 1920); g.addColorStop(0, '#0C1D48'); g.addColorStop(1, '#16307A'); x.fillStyle = g; x.fillRect(0, 0, 1080, 1920);
+  x.fillStyle = 'rgba(255,255,255,.06)'; for (let i = 0; i < 1080; i += 60) x.fillRect(i, 0, 2, 1920); for (let j = 0; j < 1920; j += 60) x.fillRect(0, j, 1080, 2);
+  x.textAlign = 'center'; x.fillStyle = '#F7C948'; x.font = '800 54px Montserrat, sans-serif'; x.fillText('WAT IS JOUW KERSTNIVEAU?', 540, 360);
+  x.beginPath(); x.arc(540, 820, 300, 0, Math.PI * 2); x.fillStyle = '#2E7D4F'; x.fill(); x.lineWidth = 24; x.strokeStyle = '#F7C948'; x.stroke();
+  x.fillStyle = '#fff'; x.font = '800 300px Montserrat, sans-serif'; x.fillText(String(n), 540, 920); x.font = '600 60px Montserrat, sans-serif'; x.fillText('van 12', 540, 1020);
+  x.font = '800 92px Montserrat, sans-serif'; x.fillText(KERST_NIVNAAM(n), 540, 1300);
+  x.fillStyle = '#C9D2EA'; x.font = '500 54px Lexend, sans-serif'; x.fillText('Doe ook de gratis kerstquiz:', 540, 1500);
+  x.fillStyle = '#F28C28'; x.font = '800 76px Montserrat, sans-serif'; x.fillText('op-niveau.nl/kerst', 540, 1610);
+  return new Promise(r => c.toBlob(r, 'image/png'));
+}
+async function deelPlaatje(waar){
+  let blob; try { blob = await maakPlaatje() } catch (e) { blob = null }
+  if (!blob) { melding('Het plaatje maken lukte niet. Deel je kerstniveau met de knop hierboven.'); return }
+  const f = new File([blob], 'mijn-kerstniveau.png', { type: 'image/png' });
+  if (navigator.canShare && navigator.canShare({ files: [f] })) {
+    try { await navigator.share({ files: [f], text: deelTekst() + ' ' + DEEL_URL }); return } catch (e) { if (e && e.name === 'AbortError') return }
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'mijn-kerstniveau.png'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove() }, 2000);
+  melding(`Het plaatje is opgeslagen. Open ${waar} en plaats het in je verhaal of bericht.`);
 }
 function melding(t){ const m = document.createElement('div'); m.className = 'k-melding'; m.setAttribute('role', 'status'); m.textContent = t; document.body.appendChild(m); setTimeout(() => m.remove(), 3500) }
 function boomSvg(){
