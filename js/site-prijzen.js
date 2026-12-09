@@ -51,14 +51,14 @@
       const r = gezinsprijs(apps, 'jaar', n);
       uit.innerHTML = '<span class="on-label">Compleet, totaal per jaar</span><span class="totaal on-cijfers">' + euro(r.totaal) + '</span>' +
         '<ul class="on-cijfers">' + regels(r) + '</ul>' +
-        '<p class="klein zacht">Rekenen, Taal, Topo, Begrijpend Lezen en Typen. Compleet kan alleen per jaar. Alle vijf de apps, ook Typen, kunt u meteen gebruiken.</p>' +
+        '<p class="klein zacht">Rekenen, Taal, Topo, Engels, Begrijpend Lezen en Typen. Compleet kan alleen per jaar. Alle zes de apps, ook Typen, kunt u meteen gebruiken.</p>' +
         '<p class="klein zacht">De eerste ' + TARIEVEN.proefDagen + ' dagen zijn gratis.</p>';
       return;
     }
     let h = '';
     if (abo.length) {
       const r = gezinsprijs(abo, plan, n);
-      const combi = abo.length > 1 ? '<p class="klein zacht">' + (['', '', 'Twee apps', 'Drie apps', 'Vier apps'][abo.length] || abo.length + ' apps') + ': staffelkorting verwerkt.</p>' : '';
+      const combi = abo.length > 1 ? '<p class="klein zacht">' + (['', '', 'Twee apps', 'Drie apps', 'Vier apps', 'Alle vijf'][abo.length] || abo.length + ' apps') + ': staffelkorting verwerkt.</p>' : '';
       h += '<span class="on-label">Totaal ' + per + '</span><span class="totaal on-cijfers">' + euro(r.totaal) + '</span>' +
         '<ul class="on-cijfers">' + regels(r) + '</ul>' + combi + '<p class="klein zacht">De eerste ' + TARIEVEN.proefDagen + ' dagen zijn gratis.</p>';
     }
