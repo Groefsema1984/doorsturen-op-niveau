@@ -130,8 +130,8 @@ function schilUitleg(){
   $('#sDlgDicht').onclick = schilSluit;
   $('#sDlgDicht').focus();
 }
-// Jaaroverzicht 2026: de tegel staat er vanaf 15 december (eerder alleen via ?nj=1 of #nieuwjaar, om te bekijken)
-const NJ_VANAF = new Date(2026, 11, 15);
+// Jaaroverzicht 2026: de tegel staat er vanaf 20 december (eerder alleen via ?nj=1 of #nieuwjaar, om te bekijken)
+const NJ_VANAF = new Date(2026, 11, 20);
 function schilNieuwjaar(){
   if (!(SPECIALS.nieuwjaar.vragen.length && (new Date() >= NJ_VANAF || /[?&](nj=1|van=nieuwjaar)/.test(location.search)))) return '';
   const n = kLaad(SPECIALS.nieuwjaar.sleutel).niv;

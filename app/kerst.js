@@ -24,7 +24,7 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&a
 const $ = (q, r = document) => r.querySelector(q);
 const $$ = (q, r = document) => [...r.querySelectorAll(q)];
 const schud = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]] } return b };
-const kies = v => v === 'mc' || v === 'wn';
+const kies = v => v === 'mc' || v === 'wn' || v === 'plaatje';
 
 function kLaad(sl){ try { const x = JSON.parse(localStorage.getItem(sl || SP.sleutel) || 'null'); if (x && x.v === 1) return x } catch (e) {} return { v: 1, niv: 0, best: 0, start: 0, cats: {}, gezien: [], quizzen: 0, rondes: 0 } }
 let K = kLaad();
@@ -105,20 +105,33 @@ function volgende(){
   toonVraag(q);
 }
 function toonVraag(q){
+  stopLezen();
   const c = SP.cats.find(x => x.id === q.cat);
   const kop = SES.modus !== 'train' ? `Vraag ${SES.i + 1} van ${SES.n}` : `Training ${esc(c.naam)} · ${SES.i + 1} van ${SES.n}`;
   app(`<div class="k-vraagkop"><button class="k-stop" id="kStop">✕ Stoppen</button><span>${kop}</span></div>
     <div class="k-balk" aria-hidden="true"><i data-css="width:${100 * SES.i / SES.n}%"></i></div>
-    <div class="k-kaart k-vraag" data-css="--ck:${c.k}"><span class="k-cat">${c.ic} ${esc(c.naam)}</span>
+    <div class="k-kaart k-vraag" data-css="--ck:${c.k}"><div class="k-vraagboven"><span class="k-cat">${c.ic} ${esc(c.naam)}</span>${kanLezen() ? '<button class="k-lees" id="kLees" aria-label="Lees de vraag voor">🔊 Lees voor</button>' : ''}</div>
     ${q.beeld ? `<img class="k-beeld" src="${SP.id}/${esc(q.beeld)}" alt="${esc(q.alt || '')}" width="300" height="200">` : ''}<h2 id="kVraag">${esc(q.vraag)}</h2><div id="kAntw">${antwoordVak(q)}</div><div id="kFb" aria-live="polite"></div>
     <div class="k-knoppen" id="kKnoppen"><button class="on-knop on-knop-actie" id="kCheck">Controleer</button></div></div>${kerstVoet()}`);
   document.body.classList.toggle('k-klas', SES.modus === 'klas');
   $('#kStop').onclick = () => { SES = null; document.body.classList.remove('k-klas'); kerstIntro() };
   $('#kCheck').onclick = controleer;
   koppelInvoer(q);
+  if (kanLezen()) { $('#kLees').onclick = () => leesVoor(voorleesVraag(q)); if (K.start && K.start <= 2 && SES.modus !== 'klas') leesVoor(voorleesVraag(q)) }
+}
+// Voorlezen met Aoede (zelfde stem en server als de vakken, begrijpend-lezen/aoede.js). Groep 3 tot en met 5: vanzelf voorlezen.
+const kanLezen = () => typeof aoedeLees === 'function';
+function leesVoor(t){ if (kanLezen()) aoedeLees([{ taal: 'nl', t: [].concat(t).join(' ') }]) }
+function stopLezen(){ if (typeof aoedeStop === 'function') aoedeStop() }
+function voorleesVraag(q){
+  const punt = t => /[.!?]$/.test(t) ? t : t + '.';
+  if (q.vorm === 'wn') return ['Waar of niet waar?', punt(q.vraag)];
+  if (q.vorm === 'mc') return [punt(q.vraag)].concat(SES.volg.map(i => punt(q.opties[i])));
+  return [punt(q.vraag)];
 }
 function antwoordVak(q){
   if (q.vorm === 'mc') { SES.volg = schud(q.opties.map((_, i) => i)); return `<div class="k-opties" role="radiogroup" aria-labelledby="kVraag">${SES.volg.map(i => `<button class="k-optie" role="radio" aria-checked="false" data-i="${i}">${esc(q.opties[i])}</button>`).join('')}</div>` }
+  if (q.vorm === 'plaatje') { SES.volg = schud(q.opties.map((_, i) => i)); return `<div class="k-opties k-plaatjes" role="radiogroup" aria-labelledby="kVraag">${SES.volg.map(i => `<button class="k-optie k-plaatje" role="radio" aria-checked="false" data-i="${i}"><img src="${SP.id}/${esc(q.opties[i])}" alt="${esc(q.alts[i])}" width="120" height="120"></button>`).join('')}</div>` }
   if (q.vorm === 'wn') return `<div class="k-opties twee" role="radiogroup" aria-labelledby="kVraag"><button class="k-optie" role="radio" aria-checked="false" data-i="1">Waar</button><button class="k-optie" role="radio" aria-checked="false" data-i="0">Niet waar</button></div>`;
   if (q.vorm === 'invul') return `<input class="k-invoer" id="kIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-labelledby="kVraag" placeholder="Typ je antwoord">`;
   if (q.vorm === 'getal') return `<div class="k-getal"><input class="k-invoer" id="kIn" type="text" inputmode="decimal" autocomplete="off" aria-labelledby="kVraag" placeholder="Je antwoord">${q.eenheid ? `<span>${esc(q.eenheid)}</span>` : ''}</div>`;
@@ -138,15 +151,15 @@ function koppelInvoer(q){
 }
 const norm = s => String(s || '').toLowerCase().normalize('NFC').replace(/[.,!?;:'"()]/g, ' ').replace(/\s+/g, ' ').trim();
 function getalVan(s, q){
-  let t = String(s || '').trim().toLowerCase().replace(/€|%|km\/u|cm³|cm3|kwh|minuten|minuut|min|jaar|cm|gram|meter|uur|\s/g, '');
+  let t = String(s || '').trim().toLowerCase().replace(/€|%|°c|°|graden|procent|dagen|km\/u|cm³|cm3|kwh|minuten|minuut|min|jaar|cm|gram|meter|uur|\s/g, '');
   if (q.eenheid === 'uur') t = t.replace(/[:.]00$/, '');
   const br = t.match(/^(-?\d+)\/(\d+)$/); if (br) return +br[1] / +br[2];
-  t = t.replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.');
+  t = t.replace(/[−–]/g, '-').replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.');
   return t === '' || isNaN(+t) ? null : +t;
 }
 // antwoord beoordelen: true, false of null (nog niets ingevuld)
 function beoordeel(q){
-  if (q.vorm === 'mc') return SES.keuze == null ? null : SES.keuze === q.antw;
+  if (q.vorm === 'mc' || q.vorm === 'plaatje') return SES.keuze == null ? null : SES.keuze === q.antw;
   if (q.vorm === 'wn') return SES.keuze == null ? null : (SES.keuze === 1) === q.antw;
   if (q.vorm === 'invul') { const v = norm($('#kIn').value); return v ? q.antw.map(norm).includes(v) : null }
   if (q.vorm === 'getal') { const v = getalVan($('#kIn').value, q); return v == null ? null : Math.abs(v - q.antw) <= (q.marge || 1e-9) }
@@ -156,6 +169,7 @@ function beoordeel(q){
 }
 function goedAntwoord(q){
   if (q.vorm === 'mc') return q.opties[q.antw];
+  if (q.vorm === 'plaatje') return q.alts[q.antw];
   if (q.vorm === 'wn') return q.antw ? 'Waar' : 'Niet waar';
   if (q.vorm === 'invul') return q.antw[0];
   if (q.vorm === 'getal') return String(q.antw).replace('.', ',') + (q.eenheid ? ' ' + q.eenheid : '');
@@ -165,6 +179,7 @@ function goedAntwoord(q){
 }
 function gegevenAntwoord(q){
   if (q.vorm === 'mc') return SES.keuze == null ? '' : q.opties[SES.keuze];
+  if (q.vorm === 'plaatje') return SES.keuze == null ? '' : q.alts[SES.keuze];
   if (q.vorm === 'wn') return SES.keuze == null ? '' : (SES.keuze === 1 ? 'Waar' : 'Niet waar');
   if (q.vorm === 'invul' || q.vorm === 'getal') { const v = $('#kIn'); return v ? v.value.trim() : '' }
   if (q.vorm === 'volgorde') return SES.rij.join(' → ');
@@ -195,12 +210,13 @@ function controleer(){
   SES.L = Math.max(1, Math.min(12, SES.L + (telt ? 1 : -1))); SES.Ls.push(SES.L);
   kBewaar();
   $$('#kAntw button, #kAntw input, #kAntw select').forEach(e => e.disabled = true);
-  if (q.vorm === 'mc' || q.vorm === 'wn') $$('.k-opties .k-optie').forEach(b => { const i = +b.dataset.i; const juist = q.vorm === 'mc' ? i === q.antw : (i === 1) === q.antw; if (juist) b.classList.add('goed'); else if (b.classList.contains('kies')) b.classList.add('fout') });
+  if (q.vorm === 'mc' || q.vorm === 'wn' || q.vorm === 'plaatje') $$('.k-opties .k-optie').forEach(b => { const i = +b.dataset.i; const juist = q.vorm !== 'wn' ? i === q.antw : (i === 1) === q.antw; if (juist) b.classList.add('goed'); else if (b.classList.contains('kies')) b.classList.add('fout') });
   $('#kFb').innerHTML = `<div class="k-fb ${r ? 'goed' : 'fout'}"><b>${r ? (telt ? 'Goed zo!' : 'Nu goed!') : 'Helaas, dit is het goede antwoord: ' + esc(goedAntwoord(q))}</b><p>${esc(q.uitleg)}</p>${bronTekst(q)}</div>`;
   $('#kKnoppen').innerHTML = `<button class="on-knop on-knop-actie" id="kVerder">${SES.i + 1 >= SES.n ? 'Bekijk je uitslag' : 'Volgende vraag →'}</button>`;
   $('#kVerder').onclick = () => { SES.i++; volgende() }; $('#kVerder').focus();
+  if (kanLezen()) { const lb = document.createElement('button'); lb.className = 'k-lees'; lb.textContent = '🔊 Lees de uitleg voor'; lb.onclick = () => leesVoor([r ? (telt ? 'Goed zo!' : 'Nu goed!') : 'Het goede antwoord is: ' + goedAntwoord(q) + '.', q.uitleg]); $('#kFb .k-fb').appendChild(lb) }
 }
-function klaarSessie(){ document.body.classList.remove('k-klas'); return SES.modus === 'quiz' ? klaarQuiz() : SES.modus === 'klas' ? klaarKlas() : klaarTraining() }
+function klaarSessie(){ stopLezen(); document.body.classList.remove('k-klas'); return SES.modus === 'quiz' ? klaarQuiz() : SES.modus === 'klas' ? klaarKlas() : klaarTraining() }
 function klaarKlas(){
   const goed = SES.goed, n = SES.log.length, log = SES.log; SES = null;
   app(`<div class="k-kaart k-midden"><span class="k-groot" aria-hidden="true">${SP.emoji}</span><h1>Klaar!</h1>

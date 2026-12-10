@@ -1,22 +1,75 @@
 # Goedgekeurde taalcheck-meldingen: nagekeken, geen fout (bijv. eigennaam, vakterm of bewust foute zin in een oefening).
 # Elke regel: regel | gemarkeerd woord | tekst
+DD | dd | Het woord is kerstavonddiner, met dd in het midden: kerstavond + diner.
+DER | der | De koning der koningen
 DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | De fiets is blauw. Alleen de bel is rood.
 DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | Mijn fiets is blauw.
 DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | Voor op je fiets zit een wit of geel lampje.
 EEN_PAAR_DOET | Een paar roestplekken zijn | Een paar roestplekken zijn minder erg dan ongelukken op een gladde weg.
+EEN_VAN_DE_MAN | best | Bing Crosby zong "White Christmas" in 1942. Het is een van de best verkochte liedjes ooit.
 KOMMA_AANHALING | , " | "De eerste" zijn de bijen, "de laatste" zijn de wespen.
+LICHT_AMANDELGEUR | fout krijg | Vond je het leuk om op je eigen niveau te oefenen? Zo werkt Op Niveau ook voor rekenen, taal, topo, Engels, begrijpend lezen en typen: bij een fout krijg je uit
+MORFOLOGIK_RULE_NL_NL | -letje | Bij bal komt er -letje achter.
+MORFOLOGIK_RULE_NL_NL | -pje | Het verkleinwoord is kerstboompje. Na een m schrijf je -pje: boom, boompje.
+MORFOLOGIK_RULE_NL_NL | -pje | Na een m komt er -pje achter.
 MORFOLOGIK_RULE_NL_NL | Bangaranga | "Bangaranga" van Dara uit Bulgarije won. Euphoria (2012), Arcade (2019) en Tattoo (2023) wonnen eerder.
 MORFOLOGIK_RULE_NL_NL | Bangaranga | Bulgarije won, met zangeres Dara en het lied "Bangaranga". Het was de eerste keer dat Bulgarije won.
+MORFOLOGIK_RULE_NL_NL | Befana | Encyclopaedia Britannica, Befana
+MORFOLOGIK_RULE_NL_NL | Befana | La Befana
+MORFOLOGIK_RULE_NL_NL | Befana | La Befana is een heks op een bezem.
+MORFOLOGIK_RULE_NL_NL | Befana | La Befana komt in Italië pas in de nacht voor Driekoningen. Ded Moroz betekent Grootvader Vorst.
+MORFOLOGIK_RULE_NL_NL | Birthday | Happy Birthday
+MORFOLOGIK_RULE_NL_NL | Britannica | Britannica Kids, Las Posadas
+MORFOLOGIK_RULE_NL_NL | Buon | Buon Natale
+MORFOLOGIK_RULE_NL_NL | Buon | Feliz Navidad is Spaans, Joyeux Noël Frans, Buon Natale Italiaans en God Jul Zweeds.
+MORFOLOGIK_RULE_NL_NL | Bûche | Bûche betekent blok hout.
+MORFOLOGIK_RULE_NL_NL | Bûche | Bûche de Noël
 MORFOLOGIK_RULE_NL_NL | Chain | Florey en Chain ontdekten hoe je genoeg penicilline kon maken. Fleming deed het dus niet alleen.
 MORFOLOGIK_RULE_NL_NL | Chain | In 1945 kregen Fleming, Florey en Chain samen de Nobelprijs.
+MORFOLOGIK_RULE_NL_NL | Christkind | In Italië brengt de heks La Befana cadeaus op 6 januari, in Rusland Ded Moroz (Vadertje Vorst) met oud en nieuw, in delen van Duitsland het Christkind en in Spa
+MORFOLOGIK_RULE_NL_NL | Christkindelsmärik | Dresden heeft de Striezelmarkt (sinds 1434), Neurenberg de Christkindlesmarkt, Straatsburg de Christkindelsmärik en Wenen de markt op het Rathausplatz.
+MORFOLOGIK_RULE_NL_NL | Christkindlesmarkt | Dresden heeft de Striezelmarkt (sinds 1434), Neurenberg de Christkindlesmarkt, Straatsburg de Christkindelsmärik en Wenen de markt op het Rathausplatz.
+MORFOLOGIK_RULE_NL_NL | Christkindlmarkt | Christkindlmarkt op het Rathausplatz
+MORFOLOGIK_RULE_NL_NL | Ded | Ded Moroz
+MORFOLOGIK_RULE_NL_NL | Ded | Ded Moroz brengt dan de cadeaus, bij de boom voor nieuwjaar.
+MORFOLOGIK_RULE_NL_NL | Ded | Engeland: Father Christmas. Frankrijk: Père Noël. Italië: La Befana, een oude vrouw op een bezem. Rusland: Ded Moroz, Grootvader Vorst.
+MORFOLOGIK_RULE_NL_NL | Ded | In Italië brengt de heks La Befana cadeaus op 6 januari, in Rusland Ded Moroz (Vadertje Vorst) met oud en nieuw, in delen van Duitsland het Christkind en in Spa
+MORFOLOGIK_RULE_NL_NL | Ded | In Rusland brengt Ded Moroz de cadeaus met oud en nieuw. Kerst zelf viert de orthodoxe kerk op 7 januari.
+MORFOLOGIK_RULE_NL_NL | Ded | La Befana komt in Italië pas in de nacht voor Driekoningen. Ded Moroz betekent Grootvader Vorst.
 MORFOLOGIK_RULE_NL_NL | Dyslexiemodus | Dyslexiemodus en dyscalculiemodus inbegrepen. Bij elk abonnement, zonder meerprijs. Wat houdt het in?
+MORFOLOGIK_RULE_NL_NL | Día | In Spanje brengen de Drie Koningen in de nacht naar 6 januari de cadeaus. Die dag heet daar Día de Reyes.
 MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Ebbinghaus ontdekte ook hoe je het vergeten tegengaat: door te herhalen.
 MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Omdat Ebbinghaus de toets maakte
 MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Omdat Ebbinghaus ook Engels leerde
 MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Waarom noemt de schrijver het onderzoek van Ebbinghaus?
 MORFOLOGIK_RULE_NL_NL | Eikepage | Eikepage 14, 1906 DT Limmen
+MORFOLOGIK_RULE_NL_NL | Enfant | Il est né, le divin Enfant
+MORFOLOGIK_RULE_NL_NL | Ethiopisch-orthodoxe | Klopt. De Ethiopisch-orthodoxe kerk viert kerst (Genna) op 7 januari.
 MORFOLOGIK_RULE_NL_NL | Florey | Florey en Chain ontdekten hoe je genoeg penicilline kon maken. Fleming deed het dus niet alleen.
 MORFOLOGIK_RULE_NL_NL | Florey | In 1945 kregen Fleming, Florey en Chain samen de Nobelprijs.
+MORFOLOGIK_RULE_NL_NL | Frohe | Engels: Merry Christmas. Duits: Frohe Weihnachten. Frans: Joyeux Noël. Spaans: Feliz Navidad.
+MORFOLOGIK_RULE_NL_NL | Frohe | Frohe Weihnachten
+MORFOLOGIK_RULE_NL_NL | Frohe | In het Duits heet kerst Weihnachten. Vrolijk kerstfeest is "Frohe Weihnachten".
+MORFOLOGIK_RULE_NL_NL | Genna | Klopt. De Ethiopisch-orthodoxe kerk viert kerst (Genna) op 7 januari.
+MORFOLOGIK_RULE_NL_NL | Gesellschaft | Stille Nacht Gesellschaft (Oostenrijk)
+MORFOLOGIK_RULE_NL_NL | Gingerbread | Gingerbread man
+MORFOLOGIK_RULE_NL_NL | Greccio | 1223 Greccio, 1818 "Stille Nacht", 1843 de eerste kerstkaart, 1914 het kerstbestand.
+MORFOLOGIK_RULE_NL_NL | Greccio | Franciscus van Assisi maakt een kerststal in Greccio (1223)
+MORFOLOGIK_RULE_NL_NL | Greccio | Volgens de overlevering liet Franciscus van Assisi in 1223 in Greccio de geboorte naspelen met een voederbak, een os en een ezel. Daarom geldt hij als bedenker 
+MORFOLOGIK_RULE_NL_NL | Greccio | Wie zette volgens de overlevering in 1223 in het Italiaanse Greccio een kerststal neer met echte dieren?
+MORFOLOGIK_RULE_NL_NL | Grinch | De Grinch
+MORFOLOGIK_RULE_NL_NL | Grinch | In "How the Grinch Stole Christmas!" van Dr. Seuss wil de groene Grinch kerst stelen van de inwoners van Whoville.
+MORFOLOGIK_RULE_NL_NL | Harper’s | Hij tekende voor het tijdschrift Harper’s Weekly.
+MORFOLOGIK_RULE_NL_NL | Harper’s | Thomas Nast tekende de Kerstman vanaf 1863 in Harper’s Weekly. Zijn tekeningen bepaalden voor een groot deel hoe de Kerstman eruitziet.
+MORFOLOGIK_RULE_NL_NL | Il | Il est né, le divin Enfant
+MORFOLOGIK_RULE_NL_NL | Il | Uit Oostenrijk komt "Stille Nacht". Uit de Verenigde Staten komt "Jingle Bells". Uit Duitsland komt "O Tannenbaum" en uit Frankrijk "Il est né".
+MORFOLOGIK_RULE_NL_NL | Jólabókaflóð | In IJsland krijgen veel mensen op kerstavond een boek. Ze lezen de avond. Dat heet de Jólabókaflóð, de kerstboekenvloed.
+MORFOLOGIK_RULE_NL_NL | Jólabókaflóð | In welk land is het een gewoonte om op kerstavond een boek cadeau te geven en de avond te lezen (Jólabókaflóð)?
+MORFOLOGIK_RULE_NL_NL | Jólasveinar | Klopt. In IJsland komen in de verhalen in de dertien nachten voor kerst de Jólasveinar (Yule Lads). Kinderen zetten hun schoen in de vensterbank.
+MORFOLOGIK_RULE_NL_NL | Kiritimati | De naam "Kiritimati" (Christmaseiland in Kiribati) komt van het Engelse woord Christmas.
+MORFOLOGIK_RULE_NL_NL | Kiritimati | Encyclopaedia Britannica, Kiritimati
+MORFOLOGIK_RULE_NL_NL | Kiritimati | Kiritimati (Kiribati) is in december 13 uur later dan Nederland. Als het daar 00.00 uur is op eerste kerstdag, hoe laat is het dan in Nederland op kerstavond? T
+MORFOLOGIK_RULE_NL_NL | Kiritimati | Waar. James Cook zag het eiland op kerstavond 1777 en noemde het Christmas Island. In de taal van Kiribati werd dat Kiritimati.
 MORFOLOGIK_RULE_NL_NL | Kwolek | De collega wilde eerst niet, maar Kwolek bleef aandringen. Bij zo'n tegenstelling past "Maar".
 MORFOLOGIK_RULE_NL_NL | Kwolek | De collega wilde niet. Wat deed Kwolek daartegenover?
 MORFOLOGIK_RULE_NL_NL | Kwolek | De eerste twee zinnen vertellen wat Kwolek zei en vond. "Dankzij haar doorzettingsvermogen..." is wat de schrijver zelf concludeert.
@@ -25,16 +78,98 @@ MORFOLOGIK_RULE_NL_NL | Kwolek | Maar Kwolek bleef aandringen, en uiteindelijk g
 MORFOLOGIK_RULE_NL_NL | Kwolek | Twee zinnen zeggen wat Kwolek vond. Welke zin niet?
 MORFOLOGIK_RULE_NL_NL | Kwolek | Waarvoor zocht Kwolek eigenlijk een nieuwe vezel?
 MORFOLOGIK_RULE_NL_NL | Kwolek | Wat had er kunnen gebeuren als Kwolek níét had aangedrongen?
+MORFOLOGIK_RULE_NL_NL | Lads | In IJsland brengen in de verhalen dertien "Yule Lads" in de dagen voor kerst iets kleins in de schoen.
+MORFOLOGIK_RULE_NL_NL | Lads | Klopt. In IJsland komen in de verhalen in de dertien nachten voor kerst de Jólasveinar (Yule Lads). Kinderen zetten hun schoen in de vensterbank.
+MORFOLOGIK_RULE_NL_NL | Lexend | 500 54px Lexend, sans-serif
+MORFOLOGIK_RULE_NL_NL | Line-eilanden | Een deel van Kiribati (de Line-eilanden) heeft tijdzone UTC+14, de vroegste ter wereld. Daar begint 25 december het eerst.
+MORFOLOGIK_RULE_NL_NL | Luciafeest | De vlag van Zweden is blauw met een geel kruis. Op het Luciafeest draagt een meisje een krans met kaarsjes op haar hoofd.
+MORFOLOGIK_RULE_NL_NL | Luciafeest | Engeland: Boxing Day. Australië: kerst in de zomer. Zweden: het Luciafeest. Spanje: cadeautjes op Driekoningen.
+MORFOLOGIK_RULE_NL_NL | Luciafeest | Het Luciafeest is op 13 december. Een meisje met een krans met kaarsjes op het hoofd loopt dan voorop in een optocht.
+MORFOLOGIK_RULE_NL_NL | Luciafeest | Het Luciafeest is vóór kerst, de orthodoxe kerst ná Driekoningen.
+MORFOLOGIK_RULE_NL_NL | Luciafeest | Op 13 december is in Zweden het Luciafeest, met kaarsjes en liedjes. Welke vlag is van Zweden?
 MORFOLOGIK_RULE_NL_NL | Mandeville | In het ziekenhuis van Stoke Mandeville liet hij zijn patiënten sporten: boogschieten, basketbal in een rolstoel en tafeltennis.
 MORFOLOGIK_RULE_NL_NL | Naré | Armenië won met Naré en het lied "BOO!". Spanje werd tweede en Frankrijk derde.
 MORFOLOGIK_RULE_NL_NL | Naré | De zangeres heet Naré.
+MORFOLOGIK_RULE_NL_NL | Navidad | Engels: Merry Christmas. Duits: Frohe Weihnachten. Frans: Joyeux Noël. Spaans: Feliz Navidad.
+MORFOLOGIK_RULE_NL_NL | Navidad | Feliz Navidad
+MORFOLOGIK_RULE_NL_NL | Navidad | Feliz Navidad is Spaans, Joyeux Noël Frans, Buon Natale Italiaans en God Jul Zweeds.
+MORFOLOGIK_RULE_NL_NL | Navidad | Het Spaanse Navidad komt van hetzelfde woord.
+MORFOLOGIK_RULE_NL_NL | Navidad | In het Spaans zeg je "Feliz Navidad".
+MORFOLOGIK_RULE_NL_NL | Navidad | Navidad lijkt op het Spaanse woord voor geboorte.
+MORFOLOGIK_RULE_NL_NL | Navidad | Noël komt van het Latijnse natalis (dies natalis = geboortedag). Ook Navidad en Natale komen daarvan.
+MORFOLOGIK_RULE_NL_NL | Nazaret | In Nazaret komt Gabriël bij Maria, in Bethlehem wordt Jezus geboren, in Jeruzalem vragen de wijzen de weg en naar Egypte vlucht het gezin voor Herodes.
+MORFOLOGIK_RULE_NL_NL | Nazaret | Maria woonde in Nazaret, in Galilea. Jezus werd later in Bethlehem geboren.
+MORFOLOGIK_RULE_NL_NL | Nazaret | Na de dood van Herodes kwam het gezin terug uit Egypte en ging in Nazaret in Galilea wonen.
+MORFOLOGIK_RULE_NL_NL | Nazaret | Volgens de Bijbel werd Jezus geboren in Bethlehem. Hij groeide later op in Nazaret.
+MORFOLOGIK_RULE_NL_NL | Niveau-app | De Op Niveau-app komt binnenkort in de App Store en Google Play. Tot die tijd zet je deze pagina op je beginscherm, dan werkt hij als een app.
+MORFOLOGIK_RULE_NL_NL | Nordmann-den | De Nordmann-den (Nordmannspar) is de populairste kerstboom. Hij verliest weinig naalden. Eik, berk en wilg zijn loofbomen.
+MORFOLOGIK_RULE_NL_NL | Nordmann-den | De Nordmann-den groeit van nature in het gebied rond de Kaukasus.
+MORFOLOGIK_RULE_NL_NL | Nordmann-den | Encyclopaedia Britannica, Nordmann-den
+MORFOLOGIK_RULE_NL_NL | Nordmann-den | Klopt. De Nordmann-den groeit van nature in de Kaukasus en rond de Zwarte Zee. Hij is genoemd naar de bioloog Alexander von Nordmann.
+MORFOLOGIK_RULE_NL_NL | Nordmannspar | De Nordmann-den (Nordmannspar) is de populairste kerstboom. Hij verliest weinig naalden. Eik, berk en wilg zijn loofbomen.
+MORFOLOGIK_RULE_NL_NL | Oudfranse | Het Oudfranse carole was iets wat je met elkaar deed in een kring.
+MORFOLOGIK_RULE_NL_NL | Oudgermaans | Kerst komt van Christus (Grieks: de gezalfde), Noël van het Latijnse natalis, Yule van een Oudgermaans midwinterfeest en Messias uit het Hebreeuws.
+MORFOLOGIK_RULE_NL_NL | Panettone | De vlag van Italië is groen, wit en rood. Panettone komt uit Milaan, in Italië.
+MORFOLOGIK_RULE_NL_NL | Panettone | Panettone komt uit Milaan in Italië. Het is een hoog, luchtig brood met rozijnen en sukade.
 MORFOLOGIK_RULE_NL_NL | Penicillium | Die naam komt van de naam van de schimmel: Penicillium.
+MORFOLOGIK_RULE_NL_NL | Posadas | Britannica Kids, Las Posadas
+MORFOLOGIK_RULE_NL_NL | Posadas | In welk land gaan mensen in de dagen voor kerst langs de huizen bij Las Posadas, om de zoektocht van Jozef en Maria na te spelen?
+MORFOLOGIK_RULE_NL_NL | Posadas | Klopt. In Mexico hoort de piñata bij de feesten van Las Posadas, in de negen dagen voor kerst.
+MORFOLOGIK_RULE_NL_NL | Posadas | Las Posadas is een traditie uit Mexico, van 16 tot 24 december. Mensen spelen na hoe Jozef en Maria een slaapplek zochten.
+MORFOLOGIK_RULE_NL_NL | Père | De Kerstman heet in Frankrijk Père Noël. Dat betekent letterlijk "vader kerst".
+MORFOLOGIK_RULE_NL_NL | Père | Engeland: Father Christmas. Frankrijk: Père Noël. Italië: La Befana, een oude vrouw op een bezem. Rusland: Ded Moroz, Grootvader Vorst.
+MORFOLOGIK_RULE_NL_NL | Père | In Frankrijk heet de Kerstman Père ...
+MORFOLOGIK_RULE_NL_NL | Père | Père Noël
+MORFOLOGIK_RULE_NL_NL | Quirinius | Lucas schrijft dat de volkstelling gebeurde toen Quirinius gouverneur van Syrië was. Augustus was toen de keizer in Rome.
+MORFOLOGIK_RULE_NL_NL | Rathausplatz | Christkindlmarkt op het Rathausplatz
+MORFOLOGIK_RULE_NL_NL | Rathausplatz | Dresden heeft de Striezelmarkt (sinds 1434), Neurenberg de Christkindlesmarkt, Straatsburg de Christkindelsmärik en Wenen de markt op het Rathausplatz.
+MORFOLOGIK_RULE_NL_NL | Reindeer | Encyclopaedia Britannica, Rudolph the Red-Nosed Reindeer
+MORFOLOGIK_RULE_NL_NL | Salzach | Het ligt vlak bij Salzburg, aan de rivier de Salzach.
+MORFOLOGIK_RULE_NL_NL | Saturnalia | De Romeinen vierden in december het feest Saturnalia.
+MORFOLOGIK_RULE_NL_NL | Saturnalia | Encyclopaedia Britannica, Saturnalia
+MORFOLOGIK_RULE_NL_NL | Saturnalia | Klopt. Saturnalia was een Romeins feest in december, met feestmaaltijden en cadeautjes.
+MORFOLOGIK_RULE_NL_NL | Stole | In "How the Grinch Stole Christmas!" van Dr. Seuss wil de groene Grinch kerst stelen van de inwoners van Whoville.
+MORFOLOGIK_RULE_NL_NL | Striezelmarkt | De Striezelmarkt is genoemd naar een soort stol.
+MORFOLOGIK_RULE_NL_NL | Striezelmarkt | Dresden heeft de Striezelmarkt (sinds 1434), Neurenberg de Christkindlesmarkt, Straatsburg de Christkindelsmärik en Wenen de markt op het Rathausplatz.
+MORFOLOGIK_RULE_NL_NL | Sveriges | Sveriges Television (SVT)
+MORFOLOGIK_RULE_NL_NL | Television | Sveriges Television (SVT)
+MORFOLOGIK_RULE_NL_NL | Thank | Thank you
+MORFOLOGIK_RULE_NL_NL | Timeanddate | Timeanddate, zonnewende in december
+MORFOLOGIK_RULE_NL_NL | Tió | De Tió de Nadal is een houtblok met een gezicht en een dekentje. Kinderen "voeren" het in december. Met kerst slaan ze erop en zingen ze, en dan "geeft" het sno
+MORFOLOGIK_RULE_NL_NL | Tió | Wat is de Tió de Nadal, een gewoonte in Catalonië (Spanje)?
 MORFOLOGIK_RULE_NL_NL | Topo-overhoring | Topo-overhoring oefenen
 MORFOLOGIK_RULE_NL_NL | Vondelkerk | Brand in de toren van de Vondelkerk, Amsterdam (1 januari 2026)
 MORFOLOGIK_RULE_NL_NL | Vondelkerk | Het ging om de Vondelkerk in Amsterdam, bij het Vondelpark.
 MORFOLOGIK_RULE_NL_NL | Wavre | FIH, WK hockey 2026 (Amstelveen en Wavre)
 MORFOLOGIK_RULE_NL_NL | Wavre | Klopt. Het wereldkampioenschap hockey was in Amstelveen in Nederland en in Wavre in België.
+MORFOLOGIK_RULE_NL_NL | Weekly | Hij tekende voor het tijdschrift Harper’s Weekly.
+MORFOLOGIK_RULE_NL_NL | Weekly | Thomas Nast tekende de Kerstman vanaf 1863 in Harper’s Weekly. Zijn tekeningen bepaalden voor een groot deel hoe de Kerstman eruitziet.
+MORFOLOGIK_RULE_NL_NL | Weihnachten | Engels: Merry Christmas. Duits: Frohe Weihnachten. Frans: Joyeux Noël. Spaans: Feliz Navidad.
+MORFOLOGIK_RULE_NL_NL | Weihnachten | Frohe Weihnachten
+MORFOLOGIK_RULE_NL_NL | Weihnachten | In het Duits heet kerst Weihnachten. Vrolijk kerstfeest is "Frohe Weihnachten".
+MORFOLOGIK_RULE_NL_NL | Weihnachten | Weihnachten lijkt op het Nederlandse woord "wijden".
+MORFOLOGIK_RULE_NL_NL | Weihnachtsmarkt | Klopt. In bijna elke Duitse stad is in december een kerstmarkt, een Weihnachtsmarkt.
+MORFOLOGIK_RULE_NL_NL | Weihnachtsmarkt | Ze heten daar Weihnachtsmarkt.
+MORFOLOGIK_RULE_NL_NL | Weihnachtsoratorium | Bach schreef het Weihnachtsoratorium, Händel de Messiah, Tsjaikovski De Notenkraker en Dickens het boek A Christmas Carol.
+MORFOLOGIK_RULE_NL_NL | Weihnachtsoratorium | Bach schrijft het Weihnachtsoratorium
+MORFOLOGIK_RULE_NL_NL | Weihnachtsoratorium | Bach-Archiv Leipzig, Weihnachtsoratorium
+MORFOLOGIK_RULE_NL_NL | Weihnachtsoratorium | Johann Sebastian Bach schreef het Weihnachtsoratorium voor de kerstdagen van 1734 in Leipzig.
+MORFOLOGIK_RULE_NL_NL | Weihnachtsoratorium | Welke Duitse componist schreef het Weihnachtsoratorium (Kerstoratorium) in 1734?
+MORFOLOGIK_RULE_NL_NL | Whoville | In "How the Grinch Stole Christmas!" van Dr. Seuss wil de groene Grinch kerst stelen van de inwoners van Whoville.
+MORFOLOGIK_RULE_NL_NL | Wigilia | In Polen is de Wigilia, het diner op kerstavond, het belangrijkste. Vaak begint het als de eerste ster te zien is.
+MORFOLOGIK_RULE_NL_NL | Xmas | Advent: Latijn adventus. Kerstmis: Christus + mis. Santa Claus: Sinterklaas. Xmas: de X is de Griekse chi.
+MORFOLOGIK_RULE_NL_NL | Xmas | De X is de Griekse letter chi. In het Grieks begint Christus (Christos) met die letter. Xmas is dus gewoon een afkorting van Christmas.
+MORFOLOGIK_RULE_NL_NL | Xmas | Merriam-Webster, Xmas
+MORFOLOGIK_RULE_NL_NL | Xmas | Waar staat de X in "Xmas" voor?
+MORFOLOGIK_RULE_NL_NL | Yule | In IJsland brengen in de verhalen dertien "Yule Lads" in de dagen voor kerst iets kleins in de schoen.
+MORFOLOGIK_RULE_NL_NL | Yule | Kerst komt van Christus (Grieks: de gezalfde), Noël van het Latijnse natalis, Yule van een Oudgermaans midwinterfeest en Messias uit het Hebreeuws.
+MORFOLOGIK_RULE_NL_NL | Yule | Klopt. In IJsland komen in de verhalen in de dertien nachten voor kerst de Jólasveinar (Yule Lads). Kinderen zetten hun schoen in de vensterbank.
+MORFOLOGIK_RULE_NL_NL | Yule | Waar komt het Engelse woord "Yule" (oud woord voor de kersttijd) vandaan?
+MORFOLOGIK_RULE_NL_NL | Yule | Yule komt van een oud Germaans feest rond midwinter. Het Scandinavische Jul en het Nederlandse joelfeest zijn verwant.
 MORFOLOGIK_RULE_NL_NL | Zonnedal | In Dierenpark Zonnedal is vorige week een olifantje geboren.
+MORFOLOGIK_RULE_NL_NL | adventus | Advent komt van het Latijnse adventus, dat komst of aankomst betekent.
+MORFOLOGIK_RULE_NL_NL | adventus | Advent komt van het Latijnse adventus: komst. In de advent wachten christenen op de komst van Jezus.
+MORFOLOGIK_RULE_NL_NL | adventus | Advent: Latijn adventus. Kerstmis: Christus + mis. Santa Claus: Sinterklaas. Xmas: de X is de Griekse chi.
 MORFOLOGIK_RULE_NL_NL | boskikker | Als het gaat vriezen, kruipt de boskikker onder een laag dode bladeren.
 MORFOLOGIK_RULE_NL_NL | boskikker | Als organen langer goed blijven, kunnen ze vaker gebruikt worden om zieke mensen te helpen. Dat is waarom wetenschappers de boskikker bestuderen.
 MORFOLOGIK_RULE_NL_NL | boskikker | Een bevroren boskikker ademt nog heel langzaam.
@@ -42,32 +177,94 @@ MORFOLOGIK_RULE_NL_NL | boskikker | In de bossen van Canada en het noorden van d
 MORFOLOGIK_RULE_NL_NL | boskikker | In het voorjaar, als het warmer wordt, ontdooit de boskikker van binnen naar buiten.
 MORFOLOGIK_RULE_NL_NL | boskikker | Waarom willen wetenschappers weten hoe de boskikker dit doet?
 MORFOLOGIK_RULE_NL_NL | boskikker | Wetenschappers bestuderen de boskikker om te leren hoe je organen langer goed kunt bewaren.
+MORFOLOGIK_RULE_NL_NL | bûche | In Frankrijk eten veel mensen met kerst een "bûche de Noël", een taart in de vorm van een boomstam.
+MORFOLOGIK_RULE_NL_NL | bûche | Italië: panettone. Frankrijk: bûche de Noël. Duitsland: Stollen. Engeland: Christmas pudding.
+MORFOLOGIK_RULE_NL_NL | bûche | Klopt. Een bûche de Noël is een opgerolde cake die eruitziet als een houtblok.
+MORFOLOGIK_RULE_NL_NL | carole | Het Oudfranse carole was iets wat je met elkaar deed in een kring.
+MORFOLOGIK_RULE_NL_NL | christmas | In Engeland eten veel mensen kalkoen en daarna Christmas pudding. Aan tafel trekken ze christmas crackers open.
+MORFOLOGIK_RULE_NL_NL | christmas | In welk land eten veel mensen met kerst een kalkoen met pudding toe, en trekken ze aan christmas crackers?
+MORFOLOGIK_RULE_NL_NL | die-nee | Klopt. Diner komt uit het Frans (dîner). Daarom spreek je het uit als "die-nee".
+MORFOLOGIK_RULE_NL_NL | divin | Il est né, le divin Enfant
 MORFOLOGIK_RULE_NL_NL | draisine | Mensen noemden hem ook wel een draisine.
 MORFOLOGIK_RULE_NL_NL | dyscalculiemodus | Dyslexie- en dyscalculiemodus
 MORFOLOGIK_RULE_NL_NL | dyscalculiemodus | Dyslexiemodus en dyscalculiemodus inbegrepen. Bij elk abonnement, zonder meerprijs. Wat houdt het in?
 MORFOLOGIK_RULE_NL_NL | dyscalculiemodus | Is er hulp voor kinderen met dyslexie of dyscalculie? Ja. In uw account zet u per kind de dyslexiemodus of de dyscalculiemodus aan. Dan wordt er onder meer voor
 MORFOLOGIK_RULE_NL_NL | dyscalculiemodus | 🧩 Dyslexie- en dyscalculiemodus
 MORFOLOGIK_RULE_NL_NL | dyslexiemodus | Is er hulp voor kinderen met dyslexie of dyscalculie? Ja. In uw account zet u per kind de dyslexiemodus of de dyscalculiemodus aan. Dan wordt er onder meer voor
+MORFOLOGIK_RULE_NL_NL | dîner | Klopt. Diner komt uit het Frans (dîner). Daarom spreek je het uit als "die-nee".
+MORFOLOGIK_RULE_NL_NL | excelsis | Engelen zingen in het kerstverhaal "Gloria in excelsis Deo". Wat betekent "gloria"?
+MORFOLOGIK_RULE_NL_NL | excelsis | Gloria is Latijn voor eer. "Gloria in excelsis Deo" betekent: eer aan God in de hoge.
+MORFOLOGIK_RULE_NL_NL | flóð | Het woord flóð betekent vloed: een boekenvloed.
+MORFOLOGIK_RULE_NL_NL | iulius | Van het Latijnse iulius (juli)
+MORFOLOGIK_RULE_NL_NL | k-r-a-n-s | Zeg het woord langzaam: k-r-a-n-s.
 MORFOLOGIK_RULE_NL_NL | kabinet-Jetten | Het kabinet-Jetten had een meerderheid in de Tweede Kamer.
 MORFOLOGIK_RULE_NL_NL | kabinet-Jetten | Niet waar. Het kabinet-Jetten is een minderheidskabinet: de partijen hebben samen minder dan 76 zetels.
 MORFOLOGIK_RULE_NL_NL | kabinet-Jetten | Rijksoverheid, kabinet-Jetten beëdigd
+MORFOLOGIK_RULE_NL_NL | le | Il est né, le divin Enfant
 MORFOLOGIK_RULE_NL_NL | mierenweg | Zo ontstaat er een echte mierenweg.
+MORFOLOGIK_RULE_NL_NL | natalis | Kerst komt van Christus (Grieks: de gezalfde), Noël van het Latijnse natalis, Yule van een Oudgermaans midwinterfeest en Messias uit het Hebreeuws.
+MORFOLOGIK_RULE_NL_NL | natalis | Latijn (natalis)
+MORFOLOGIK_RULE_NL_NL | natalis | Noël komt van het Latijnse natalis (dies natalis = geboortedag). Ook Navidad en Natale komen daarvan.
+MORFOLOGIK_RULE_NL_NL | natalis | Van het Latijnse natalis: geboorte
+MORFOLOGIK_RULE_NL_NL | nouvel | Van het Franse nouvel: nieuw
+MORFOLOGIK_RULE_NL_NL | né | Il est né, le divin Enfant
+MORFOLOGIK_RULE_NL_NL | né | Uit Oostenrijk komt "Stille Nacht". Uit de Verenigde Staten komt "Jingle Bells". Uit Duitsland komt "O Tannenbaum" en uit Frankrijk "Il est né".
 MORFOLOGIK_RULE_NL_NL | on-knop-rand | on-knop-rand donker
+MORFOLOGIK_RULE_NL_NL | panettone | Encyclopaedia Britannica, panettone
+MORFOLOGIK_RULE_NL_NL | panettone | In Italië eten veel mensen met kerst panettone, een zoet brood. Welke vlag is van Italië?
+MORFOLOGIK_RULE_NL_NL | panettone | In welk land wordt met kerst vaak een "panettone" gegeten, een hoge cake met rozijnen?
+MORFOLOGIK_RULE_NL_NL | panettone | Italië: panettone. Frankrijk: bûche de Noël. Duitsland: Stollen. Engeland: Christmas pudding.
+MORFOLOGIK_RULE_NL_NL | parol | Een parol is een lantaarn in de vorm van een ster. Hij stelt de ster van Bethlehem voor. De Filipijnen hebben een van de langste kersttijden ter wereld.
+MORFOLOGIK_RULE_NL_NL | parols | Waarom zie je in de Filipijnen in december overal grote, verlichte sterren (parols)?
 MORFOLOGIK_RULE_NL_NL | pop's | Zijn eigen kinderen noemden ze "pop's sicle": de ijsjes van papa.
 MORFOLOGIK_RULE_NL_NL | pop's | Zijn kinderen noemden de ijsjes "pop's sicle": de ijsjes van papa. Zo ontstond de naam popsicle.
 MORFOLOGIK_RULE_NL_NL | popsicle | Daarom heet een ijslolly in Amerika nog steeds een popsicle.
 MORFOLOGIK_RULE_NL_NL | popsicle | Klik op de zin die uitlegt waar de naam popsicle vandaan komt.
 MORFOLOGIK_RULE_NL_NL | popsicle | Zijn kinderen noemden de ijsjes "pop's sicle": de ijsjes van papa. Zo ontstond de naam popsicle.
 MORFOLOGIK_RULE_NL_NL | prefers-reduced-motion | (prefers-reduced-motion: reduce)
+MORFOLOGIK_RULE_NL_NL | père | père noël
 MORFOLOGIK_RULE_NL_NL | reduce | (prefers-reduced-motion: reduce)
 MORFOLOGIK_RULE_NL_NL | rekenapp | Op Niveau is gemaakt door Sander, docent en vader. Hoe een rekenapp voor zijn dochter uitgroeide tot Op Niveau.
+MORFOLOGIK_RULE_NL_NL | s-t-e-r | Zeg het langzaam: s-t-e-r.
+MORFOLOGIK_RULE_NL_NL | s-t-e-r | Zeg het woord langzaam: s-t-e-r.
+MORFOLOGIK_RULE_NL_NL | sans-serif | 500 54px Lexend, sans-serif
+MORFOLOGIK_RULE_NL_NL | sans-serif | 600 60px Montserrat, sans-serif
+MORFOLOGIK_RULE_NL_NL | sans-serif | 800 300px Montserrat, sans-serif
+MORFOLOGIK_RULE_NL_NL | sans-serif | 800 54px Montserrat, sans-serif
+MORFOLOGIK_RULE_NL_NL | sans-serif | 800 76px Montserrat, sans-serif
+MORFOLOGIK_RULE_NL_NL | sans-serif | 800 92px Montserrat, sans-serif
 MORFOLOGIK_RULE_NL_NL | sicle | Zijn eigen kinderen noemden ze "pop's sicle": de ijsjes van papa.
 MORFOLOGIK_RULE_NL_NL | sicle | Zijn kinderen noemden de ijsjes "pop's sicle": de ijsjes van papa. Zo ontstond de naam popsicle.
+MORFOLOGIK_RULE_NL_NL | stocking | Het woord stocking is Engels.
+MORFOLOGIK_RULE_NL_NL | stocking | In Engeland en Amerika hangen kinderen een grote sok op, de stocking. Father Christmas of Santa stopt er in de verhalen cadeautjes in.
+MORFOLOGIK_RULE_NL_NL | stockings | In welk land zetten kinderen met kerst vaak hun sokken klaar voor cadeautjes, de "stockings"?
+MORFOLOGIK_RULE_NL_NL | the | Encyclopaedia Britannica, Rudolph the Red-Nosed Reindeer
+MORFOLOGIK_RULE_NL_NL | the | In "How the Grinch Stole Christmas!" van Dr. Seuss wil de groene Grinch kerst stelen van de inwoners van Whoville.
 MORFOLOGIK_RULE_NL_NL | topo-overhoring | Mijn oudste dochter is gek op rekenen en gaat met veel plezier naar school, maar vond bij rekenen te weinig uitdaging. Daarom creëerde ik voor haar een oplossin
 MORFOLOGIK_RULE_NL_NL | tussengesprek | Na zes weken een tussengesprek en aan het eind een evaluatie, met de cijfers uit het dashboard.
+MORFOLOGIK_RULE_NL_NL | vänner | Klopt. Sinds 1960 zendt de Zweedse tv op kerstavond om 15.00 uur "Kalle Anka och hans vänner önskar God Jul" uit. Miljoenen Zweden kijken.
+MORFOLOGIK_RULE_NL_NL | you | Thank you
+MORFOLOGIK_RULE_NL_NL | önskar | Klopt. Sinds 1960 zendt de Zweedse tv op kerstavond om 15.00 uur "Kalle Anka och hans vänner önskar God Jul" uit. Miljoenen Zweden kijken.
+NL_CHECKCASE_ANNO_DOMINI | Anno Domini | Encyclopaedia Britannica, Anno Domini
+NL_CHECKCASE_DR_ | Dr. | Encyclopaedia Britannica, Dr. Seuss
+NL_CHECKCASE_DR_ | Dr. | In "How the Grinch Stole Christmas!" van Dr. Seuss wil de groene Grinch kerst stelen van de inwoners van Whoville.
+NL_CHECKCASE_DR_ | Dr. | Over welke figuur gaat het boek van Dr. Seuss uit 1957 dat kerst wil stelen?
 NL_CHECKCASE_OMA | Oma | De zin ervoor is "Oma is jarig." De taart is dus voor oma.
+NL_CHECKCASE_OMA | Oma | Wij vieren Kerst bij Opa en Oma.
+NL_CHECKCASE_OPA | Opa | Wij vieren Kerst bij Opa en Oma.
 NL_CHECKCASE_PAPA | Papa | Er staat: "Papa mag het niet weten."
 NL_SIMPLE_REPLACE_FRYSLÂN | Fryslân | Dokkum ligt in Friesland (Fryslân). Het is een van de elf steden van de Elfstedentocht.
 NL_SIMPLE_REPLACE_PAARD_EN_WAGEN_ | paard en wagen. | De trein was veel sneller dan paard en wagen.
+NL_SIMPLE_REPLACE_ST_ | st. | Het is een schuur voor dieren. Het woord begint met st.
+SINT_X | st achter | Het woord is kerststal: kerst + stal. Je schrijft twee keer st achter elkaar.
 STAM_DING | kan dingen | Een mier kan dingen dragen die vele keren zwaarder zijn dan zijzelf.
+T | t | Je schrijft kerstkaart aan elkaar: kerst + kaart. Kaart eindigt op een t (de kaarten).
+T | t | Kerstversiering is kerst + versiering, aan elkaar. De t van kerst blijft staan.
+T | t | Ster heeft 4 klanken: s, t, e, r.
+T | t | Ster schrijf je s, t, e, r.
+VEEL_DAGEN | 1440 minuten | Een etmaal is 24 uur = 1440 minuten.
 VLAKBIJ | dichterbij | De sirene komt dichterbij en de lichten zijn in haar straat. Je kunt concluderen dat de brandweer daar moest zijn.
+WEEKDAGEN_MAANDEN | Augustus | De volkstelling van Augustus
+XXXYJE | : -er | Het klinkt aan het eind hetzelfde: -er.
+XXXYJE | op -er | Ster en ver rijmen: ze eindigen allebei op -er.
+_24_UURS | 24-uursnotatie | In december is het in Sydney (Australië) 10 uur later dan in Nederland. In Sydney is het precies 00:00 uur op 25 december. Hoe laat is het dan in Nederland? Gee
