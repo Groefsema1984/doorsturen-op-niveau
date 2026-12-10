@@ -289,7 +289,8 @@ function startTekst(tekst, direct){
   if (!direct && tekst.nr === 1 && BL_VOORKENNIS[tekst.thema] && !(B.vk || {})[tekst.thema + tekst.niv]) return voorkennis(tekst);
   if (!direct) return leesEerst(tekst);
   const rij = tekst.vragen.map(q => ({ tekst, q }));
-  if (tekst.struct && tekst.niv >= 3) { const sq = structVraag(tekst), p = sq ? plekVoorKeuze(rij.map(x => x.q.vorm)) : -1; if (p >= 0) rij.splice(p, 0, { tekst, q: sq }) }
+  const heeftOpbouw = tekst.vragen.some(q => q.vorm === 'mc' && q.vh === 'structuur' && /structuur|opbouw|opgebouwd/i.test(q.v));   // dan is de schemavraag dubbel
+  if (tekst.struct && tekst.niv >= 3 && !heeftOpbouw && tekst.soort !== 'twee') { const sq = structVraag(tekst), p = sq ? plekVoorKeuze(rij.map(x => x.q.vorm)) : -1; if (p >= 0) rij.splice(p, 0, { tekst, q: sq }) }
   // Bij één keuzevraag per tekst (vanaf groep 4) vraagt de app: hoe zeker ben je? Zo leer je je eigen begrip bewaken.
   const keuzes = rij.map((x, i) => isKeuze(x.q.vorm) ? i : -1).filter(i => i >= 0);
   SES = { modus: 'tekst', tekst, rij, i: 0, goed: 0, vormen: [], extra: null, kalI: B.niv >= 2 && keuzes.length >= 2 ? keuzes[1] : -1 };
@@ -359,7 +360,10 @@ function tekstHtml(tekst, q){
   const woorden = q.vorm === 'klik' && q.doel === 'woord', zinnen = q.vorm === 'klik' && q.doel === 'zin';
   // Gedicht: elke regel op een eigen regel. Brief: aanhef en groet op een eigen regel.
   const laatste = tekst.al.length - 1;
-  const regel = (a, i) => tekst.soort === 'gedicht' || tekst.begin || (tekst.soort === 'brief' && ((a === 0 && i === 0) || (a === laatste && i === tekst.al[laatste].length - 1)));
+  // Brief en e-mail: aanhef en groet op een eigen regel. Bij twee mails (delen) geldt dat per mail.
+  const begint = (tekst.delen || [{ van: 0 }]).map(d => d.van), post = tekst.soort === 'brief' || tekst.soort === 'mail';
+  const deelVan = a => (tekst.delen || []).filter(d => d.van <= a).pop() || {};   // een gedicht als een van twee teksten
+  const regel = (a, i) => tekst.soort === 'gedicht' || deelVan(a).soort === 'gedicht' || tekst.begin || (post && ((i === 0 && begint.includes(a)) || (i === tekst.al[a].length - 1 && (a === laatste || begint.includes(a + 1)))));
   const zin = (z, a, i) => {
     const kl = 'bl-z' + (regel(a, i) ? ' bl-regel' : '');
     if (q.vorm === 'gat' && q.plek[0] === a && q.plek[1] === i) return `<span class="${kl}" data-a="${a}" data-z="${i}">${gatZin(z, q.woord)}</span> `;

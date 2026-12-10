@@ -108,7 +108,7 @@ for (const niv of niveaus) for (const vh of VH) {
   const teksten = BL_TEKSTEN.filter(t => t.niv === niv && !t.toets && !t.instap).flatMap(t => t.vragen).filter(q => q.vh === vh).length;
   if (!teksten) let_op(`niveau ${niv}: geen vragen voor ${vh} in de lange teksten`);
 }
-for (const th of BL_THEMAS) for (const niv of niveaus) { const n = BL_TEKSTEN.filter(t => t.thema === th.id && t.niv === niv).length; if (n && n !== 3) let_op(`thema ${th.id} niveau ${niv}: ${n} teksten (verwacht 3)`) }
+for (const th of BL_THEMAS) for (const niv of niveaus) { const n = BL_TEKSTEN.filter(t => t.thema === th.id && t.niv === niv).length; if (n && n !== 3 && n < 6) let_op(`thema ${th.id} niveau ${niv}: ${n} teksten (verwacht 3, of een leesreeks van 6 of meer)`) }
 // Lanceerklaar? Elk niveau 1-6 genoeg teksten, elke overgang een toets van minstens 15 vragen.
 const klaar = [];
 // Raadbaarheid (verbeterplan 10-12-2026): het goede antwoord mag niet vaak het langste zijn,
