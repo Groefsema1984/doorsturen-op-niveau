@@ -62,7 +62,7 @@ for (const t of BL_TEKSTEN) {
   if (t.soort && !['gedicht', 'brief'].includes(t.soort)) fout(`${t.id}: onbekende soort ${t.soort} (gedicht of brief)`);
   if (t.toets && t.niv !== t.toets + 1) fout(`${t.id}: een toets om niveau ${t.toets} te verlaten, hoort op niveau ${t.toets + 1} geschreven te zijn`);
   if (NORM[t.niv]) {
-    const m = maat(t), N = NORM[t.niv], wie = `${t.id} (niveau ${t.niv})`;
+    const m = maat(t), N = t.begin ? { w: [10, 40], zl: 6, lix: [0, 15], vraagzin: 8 } : NORM[t.niv], wie = `${t.id} (niveau ${t.niv})`;
     const ernstig = m.zl > N.zl * 1.15 || m.lix > N.lix[1] * 1.15 || m.n < N.w[0] * 0.75 || m.n > N.w[1] * 1.25;
     const meld = ernstig ? fout : let_op;
     if (m.n < N.w[0] || m.n > N.w[1]) meld(`${wie}: ${m.n} woorden (richtlijn ${N.w[0]}-${N.w[1]})`);
@@ -107,6 +107,11 @@ for (let niv = 1; niv <= 6; niv++) {
 }
 console.log('\nLanceerklaar:'); klaar.forEach(([r, ok]) => console.log(`  ${ok ? 'ok    ' : 'nog niet'} ${r}`));
 if (LANCERING) klaar.filter(k => !k[1]).forEach(k => fout(`lancering: ${k[0]}`));
+// afspraak alle vakken: nooit drie keuzevragen (meerkeuze, waar/niet waar, gat) achter elkaar, ook niet over teksten van één toets heen
+{ const keuze = v => ['mc', 'wn', 'gat'].includes(v);
+  const rijen = BL_TEKSTEN.map(t => [t.id, t.vragen.map(q => q.vorm)]);
+  const toetsen = {}; BL_TEKSTEN.filter(t => t.toets).forEach(t => { const k = t.toets + '/' + (t.versie || 1); (toetsen[k] = toetsen[k] || []).push(...t.vragen.map(q => q.vorm)) });
+  rijen.concat(Object.entries(toetsen).map(([k, v]) => ['toets ' + k, v])).forEach(([wie, v]) => { for (let i = 2; i < v.length; i++) if (keuze(v[i]) && keuze(v[i - 1]) && keuze(v[i - 2])) { fout(`${wie}: drie keuzevragen achter elkaar (${v.join(',')})`); break } }) }
 const nv = BL_TEKSTEN.reduce((s, t) => s + t.vragen.length, 0);
 const vormen = {}; BL_TEKSTEN.flatMap(t => t.vragen).concat(BL_MICRO.map(m => m.q)).forEach(q => vormen[q.vorm] = (vormen[q.vorm] || 0) + 1);
 console.log(`\n${BL_TEKSTEN.length} teksten, ${nv} vragen, ${BL_MICRO.length} korte oefenteksten. Vormen: ${JSON.stringify(vormen)}`);

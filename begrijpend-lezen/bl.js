@@ -180,23 +180,28 @@ function kiesGroep(){
 // ---------- instaptoets ----------
 // Eén tekst op het niveau van de groep (5 vragen, geen hints). 4 of 5 goed: nog een tekst een niveau hoger;
 // 4 of 5 goed daarop: daar beginnen. 2 of minder op de eerste tekst: een niveau lager beginnen. Nooit meer dan één niveau verschil.
-const instapTekst = niv => BL_TEKSTEN.find(t => t.instap && t.niv === niv);
+const instapTekst = niv => BL_TEKSTEN.find(t => t.instap && !t.begin && t.niv === niv);
+// Begin groep 3: eerst een heel korte tekst (instap-0). 4 of 5 goed: door naar de gewone tekst van groep 3.
+const instapBegin = () => BL_TEKSTEN.find(t => t.instap && t.begin);
+const startMetBegin = () => B.niv === 1 && B.groep === 3 && !!instapBegin();
 function instapKeuze(){
   app(`<div class="k-kaart k-midden bl-klaar"><span class="k-groot" aria-hidden="true">🧭</span>
     <h1>Welk niveau past bij jou?</h1>
     <p>Doe eerst de instaptoets. Je leest één of twee korte teksten en beantwoordt 5 of 10 vragen, zonder hints. Aan het eind zie je wat goed ging en kun je je fouten bekijken.</p>
     <p class="zacht">Daarna weet je welke teksten het best bij je passen. Dat duurt ongeveer 5 minuten.</p>
     <div class="k-knoppen midden"><button class="on-knop on-knop-actie" id="blInstap">Start de instaptoets</button>${blTestAan() ? '' : `<button class="on-knop on-knop-rand donker" id="blMeteen">Begin meteen bij groep ${B.groep}</button>`}</div></div>${voet()}`);
-  $('#blInstap').onclick = () => startInstap(B.niv, 'a', []);
+  $('#blInstap').onclick = () => startMetBegin() ? startInstap(1, 'begin', []) : startInstap(B.niv, 'a', []);
   if ($('#blMeteen')) $('#blMeteen').onclick = () => { B.instap = { d: new Date().toISOString().slice(0, 10), g: B.groep, niv: B.niv, overgeslagen: true }; blBewaar(); thuis() };
 }
 function startInstap(niv, fase, mis, tel){
-  const tekst = instapTekst(niv);
+  const tekst = fase === 'begin' ? instapBegin() : instapTekst(niv);
   SES = { modus: 'toets', instap: Object.assign({ fase, niv, mis }, tel), res: [], rij: tekst.vragen.map(q => ({ tekst, q })), i: 0, goed: 0, mis: [], vormen: [], extra: null };
   volgende();
 }
 function instapVerder(s){
   const { fase, niv } = s.instap, mis = s.instap.mis.concat(s.mis), start = nivVanGroep(B.groep);
+  if (fase === 'begin' && s.goed >= 4) return startInstap(1, 'a', mis, { vorige: s.goed, vorigeN: s.rij.length });
+  B.begin = fase === 'begin';
   if (fase === 'a' && s.goed >= 4 && instapTekst(niv + 1)) return startInstap(niv + 1, 'b', mis, { vorige: s.goed, vorigeN: s.rij.length });
   const uit = fase === 'b' ? (s.goed >= 4 ? niv : niv - 1) : s.goed <= 2 && niv > 1 ? niv - 1 : niv;
   B.niv = uit; if (uit > start) B.hoogst = Math.max(B.hoogst || 0, uit);
@@ -204,7 +209,8 @@ function instapVerder(s){
   mis.forEach(m => { const x = vhVan(m.vh); x.stap = 0; x.due = nu() + BL_RITME[0] * BL_DAG });
   blBewaar();
   if (blTestAan() && blTestKlaar(uit, mis)) return;
-  const tekst = uit > start ? `Knap! Je leest al teksten van groep ${groepVanNiv(uit)}. Daar ga je mee verder.`
+  const tekst = B.begin ? 'Je begint met de eerste zinnen: korte teksten om rustig te leren lezen. Gaat dat goed, dan lees je daarna de andere teksten van groep 3.'
+    : uit > start ? `Knap! Je leest al teksten van groep ${groepVanNiv(uit)}. Daar ga je mee verder.`
     : uit < start ? `Je begint met de teksten van groep ${groepVanNiv(uit)}. Zo bouw je het rustig op. Met de niveautoets ga je daarna weer een stap omhoog.`
     : `De teksten van groep ${groepVanNiv(uit)} passen precies bij jou.`;
   app(`<div class="k-kaart k-midden bl-klaar"><span class="k-groot" aria-hidden="true">🧭</span>
@@ -275,7 +281,7 @@ function tekstHtml(tekst, q){
   const woorden = q.vorm === 'klik' && q.doel === 'woord', zinnen = q.vorm === 'klik' && q.doel === 'zin';
   // Gedicht: elke regel op een eigen regel. Brief: aanhef en groet op een eigen regel.
   const laatste = tekst.al.length - 1;
-  const regel = (a, i) => tekst.soort === 'gedicht' || (tekst.soort === 'brief' && ((a === 0 && i === 0) || (a === laatste && i === tekst.al[laatste].length - 1)));
+  const regel = (a, i) => tekst.soort === 'gedicht' || tekst.begin || (tekst.soort === 'brief' && ((a === 0 && i === 0) || (a === laatste && i === tekst.al[laatste].length - 1)));
   const zin = (z, a, i) => {
     const kl = 'bl-z' + (regel(a, i) ? ' bl-regel' : '');
     if (q.vorm === 'gat' && q.plek[0] === a && q.plek[1] === i) return `<span class="${kl}" data-a="${a}" data-z="${i}">${gatZin(z, q.woord)}</span> `;

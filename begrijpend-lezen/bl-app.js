@@ -60,7 +60,7 @@ function blSlimBegin(){
 }
 // De eerste nog niet gelezen tekst op dit niveau: liefst verder in een onderwerp waar je al aan begonnen bent.
 function blVolgendeTekst(){
-  const rij = BL_TEKSTEN.filter(t => !t.toets && !t.instap && t.niv === B.niv).sort((a, b) => a.nr - b.nr);
+  const rij = BL_TEKSTEN.filter(t => !t.toets && !t.instap && t.niv === B.niv).sort((a, b) => ((b.begin ? 1 : 0) - (a.begin ? 1 : 0)) || a.nr - b.nr);   // eerste zinnen (begin groep 3) eerst
   const open = rij.filter(t => B.klaar[t.id] == null);
   const bezig = open.find(t => rij.some(x => x.thema === t.thema && B.klaar[x.id] != null));
   return bezig || open[0] || null;
