@@ -59,6 +59,7 @@ const BL_BB_NIV = { 13: 10, 14: 11, 15: 10, 16: 11, 17: 12 };
 const BL_BB_NAAM = { 13: 'havo 4', 14: 'havo 5', 15: 'vwo 4', 16: 'vwo 5', 17: 'vwo 6' };
 const nivKlaar = n => BL_TEKSTEN.filter(t => t.niv === n && !t.toets && !t.instap).length >= 24;
 const bovenbouwOpen = () => BL_BOVENBOUW.filter(g => nivKlaar(BL_BB_NIV[g]));
+const lijstNamen = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' en ' + l[l.length - 1];
 // De klassen verschijnen pas in het keuzemenu als niveau 7-9 helemaal gevuld is (24 teksten per niveau).
 const voKlaar = () => [7, 8, 9].every(n => BL_TEKSTEN.filter(t => t.niv === n && !t.toets && !t.instap).length >= 24);
 const naamGroep = g => g <= 8 ? `groep ${g}` : g === 12 ? 'klas 4 vmbo' : BL_BB_NAAM[g] || `klas ${g - 8}`;
@@ -213,7 +214,7 @@ function kiesGroep(){
     <select id="blGroepKies" class="bl-kies"><option value="" disabled ${B.groep ? '' : 'selected'}>${voKlaar() ? 'Kies je groep of klas…' : 'Kies je groep…'}</option><optgroup label="Basisschool">${BL_GROEPEN.map(g => `<option value="${g}"${g === B.groep ? ' selected' : ''}>Groep ${g}</option>`).join('')}</optgroup>${voKlaar() ? `<optgroup label="Middelbare school">${BL_KLASSEN.map(g => `<option value="${g}"${g === B.groep ? ' selected' : ''}>${hoofd(naamGroep(g))}</option>`).join('')}</optgroup>` : ''}${voKlaar() && bovenbouwOpen().length ? `<optgroup label="Havo en vwo, bovenbouw">${bovenbouwOpen().map(g => `<option value="${g}"${g === B.groep ? ' selected' : ''}>${hoofd(naamGroep(g))}</option>`).join('')}</optgroup>` : ''}</select>
     <p class="k-fb fout" id="blGroepFout" role="alert" hidden>Kies eerst je groep.</p>
     <div class="k-knoppen"><button class="on-knop on-knop-actie" id="blGroepOk">Verder</button></div>
-    ${!voKlaar() ? '<p class="zacht klein">De middelbare school volgt later.</p>' : bovenbouwOpen().length < BL_BOVENBOUW.length ? `<p class="zacht klein">${bovenbouwOpen().length ? 'Vwo 6 volgt later.' : 'Havo en vwo vanaf klas 4 volgen later.'}</p>` : ''}</div>${voet()}`);
+    ${!voKlaar() ? '<p class="zacht klein">De middelbare school volgt later.</p>' : bovenbouwOpen().length < BL_BOVENBOUW.length ? `<p class="zacht klein">${bovenbouwOpen().length ? hoofd(lijstNamen(BL_BOVENBOUW.filter(g => !bovenbouwOpen().includes(g)).map(naamGroep))) + ' volgen later.' : 'Havo en vwo vanaf klas 4 volgen later.'}</p>` : ''}</div>${voet()}`);
   $('#blGroepOk').onclick = () => {
     const g = +$('#blGroepKies').value; if (!g) { $('#blGroepFout').hidden = false; $('#blGroepKies').focus(); return }
     B.groep = g; B.niv = Math.max(nivVanGroep(B.groep), B.hoogst || 0); blBewaar(); (B.instap && B.instap.g === B.groep && !blTestAan()) || !instapTekst(B.niv) ? thuis() : instapKeuze() };
