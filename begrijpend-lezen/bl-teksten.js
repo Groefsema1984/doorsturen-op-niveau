@@ -9471,4 +9471,245 @@ BL_TEKSTEN.push(
     ] }
 );
 
+BL_THEMAS.push({ id: 'toekomst', naam: 'Techniek en toekomst', ic: '🤖', zin: 'Chatbots, robots en het werk van later.' });
+BL_VOORKENNIS.toekomst = { v: ['Heb jij weleens een chatbot een vraag gesteld? Wat viel je op?', 'Welk werk zou een robot later van mensen kunnen overnemen?'], w: [['de kunstmatige intelligentie', 'computerprogramma\'s die dingen kunnen die lijken op denken, zoals teksten schrijven of beelden herkennen'], ['de chatbot', 'een computerprogramma waarmee je een gesprek kunt voeren door te typen'], ['de technologie', 'alle technische uitvindingen en hulpmiddelen die mensen gebruiken'], ['de robot', 'een machine die zelfstandig taken kan uitvoeren']] };
+
+BL_TEKSTEN.push(
+  { id: 'v9-tk-1', thema: 'toekomst', niv: 9, nr: 1, titel: 'Hoe slim is een chatbot eigenlijk?', struct: 'oorzaak',
+    sam: 'Een chatbot voorspelt welke woorden goed op elkaar volgen; daardoor klinken antwoorden overtuigend, maar ze kunnen ook fout zijn, dus moet je ze altijd controleren.',
+    al: [
+      ['Je typt een vraag, en binnen een paar seconden geeft een chatbot een keurig antwoord.', 'Het lijkt alsof er een slimme persoon aan de andere kant zit.', 'Toch werkt een chatbot heel anders dan een menselijk brein.', 'Wie dat begrijpt, kan er veel verstandiger mee omgaan.', 'Daarom leggen we hier uit hoe zo\'n programma ongeveer werkt, en waar je op moet letten.'],
+      ['Een chatbot is een vorm van kunstmatige intelligentie.', 'Het programma is getraind met enorme hoeveelheden tekst van internet, uit boeken en uit andere bronnen.', 'Daardoor heeft het geleerd welke woorden vaak op elkaar volgen.', 'Als jij een vraag stelt, voorspelt de chatbot steeds welk woord het beste past, en daarna het volgende woord, en zo verder.', 'Begrijpen wat de woorden betekenen, zoals een mens dat doet, kan hij niet.'],
+      ['Doordat de chatbot zo veel tekst heeft gezien, klinken zijn antwoorden meestal vloeiend en overtuigend.', 'Maar overtuigend is niet hetzelfde als waar.', 'Een chatbot controleert niet of iets klopt, zoals een journalist of wetenschapper dat zou doen.', 'Daardoor kan hij met grote stelligheid een fout antwoord geven, of zelfs een bron noemen die helemaal niet bestaat.'],
+      ['Bovendien weet een chatbot niet altijd wat er recent is gebeurd.', 'Hij kent alleen de teksten waarmee hij is getraind, tenzij hij ook op internet kan zoeken.', 'Ook kunnen vooroordelen uit die teksten in de antwoorden terechtkomen, omdat de chatbot nu eenmaal leert van wat mensen hebben geschreven.'],
+      ['Betekent dit dat je chatbots beter niet kunt gebruiken?', 'Nee, ze kunnen heel handig zijn, bijvoorbeeld om een moeilijke tekst eenvoudiger uit te leggen of om ideeën te bedenken voor een werkstuk.', 'Maar gebruik ze als hulpmiddel, niet als waarheid.', 'Controleer belangrijke informatie altijd in een betrouwbare bron, en vraag bij twijfel je docent om advies.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'schema', v: 'Zet in het schema hoe een chatbot leert en een antwoord maakt.',
+        vakken: ['Stap 1', 'Stap 2', 'Stap 3'],
+        items: ['Het programma wordt getraind met heel veel tekst.', 'Het leert welke woorden vaak op elkaar volgen.', 'Het voorspelt bij jouw vraag steeds het volgende woord.'],
+        hint: 'Lees alinea 2 van begin tot eind. In welke volgorde gebeurt het?',
+        uitleg: 'Eerst wordt de chatbot getraind met tekst. Daardoor leert hij welke woorden op elkaar volgen. Bij jouw vraag voorspelt hij dan steeds het volgende woord.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Een chatbot controleert zijn antwoorden net zoals een journalist dat doet.', ok: 'niet', bw: [2, 2],
+        hint: 'Lees de derde zin van alinea 3.',
+        uitleg: 'Een chatbot controleert niet of iets klopt, zoals een journalist dat wel zou doen.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom kan een chatbot een bron noemen die niet bestaat?',
+        o: [{ t: 'Hij voorspelt woorden die passen, zonder te controleren of ze kloppen.', ok: 1 }, { t: 'Hij wil de gebruiker expres voor de gek houden, omdat hij zo is geprogrammeerd door de makers.', f: 'eigen' }, { t: 'Hij heeft geen internet.', f: 'deel' }, { t: 'De bron is net verwijderd.', f: 'eigen' }],
+        bw: [2, 3], hint: 'Lees alinea 2 en 3. Hoe maakt een chatbot een antwoord?',
+        uitleg: 'Een chatbot voorspelt welke woorden goed passen. Een bronvermelding die er echt uitziet, past goed, ook als die bron niet bestaat.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 4 op het woord waarmee de schrijver nog een nadeel toevoegt.',
+        ok: [[3, 0, 'Bovendien']], al: 3,
+        hint: 'Zoek een signaalwoord van opsomming aan het begin van de alinea.',
+        uitleg: '"Bovendien" voegt een nieuw nadeel toe aan de nadelen uit alinea 3.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "met grote stelligheid" in alinea 3?',
+        o: [{ t: 'Alsof hij heel zeker is', ok: 1 }, { t: 'Met een heel harde stem, zodat iedereen in de klas het kan horen', f: 'letterlijk' }, { t: 'Heel snel', f: 'eigen' }, { t: 'Met twijfel', f: 'omgekeerd' }],
+        bw: [2, 3], hint: 'Klinkt een fout antwoord van een chatbot twijfelend of juist zeker?',
+        uitleg: 'Met grote stelligheid betekent: heel zeker. De chatbot doet alsof hij zeker is, ook als het antwoord fout is.' },
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 5 op de zin met het belangrijkste advies van de schrijver.',
+        ok: [[4, 2]], al: 4,
+        hint: 'Zoek een korte zin met "hulpmiddel".',
+        uitleg: 'Het belangrijkste advies is: gebruik chatbots als hulpmiddel, niet als waarheid.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'De meeste leerlingen gebruiken een chatbot voor hun huiswerk.', ok: 'staat',
+        hint: 'Staat er hoeveel leerlingen een chatbot gebruiken?',
+        uitleg: 'De tekst zegt niets over hoeveel leerlingen een chatbot gebruiken.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v9-tk-2', thema: 'toekomst', niv: 9, nr: 2, soort: 'nieuws', titel: 'Robot helpt mee in verpleeghuis', struct: 'tijd',
+    sam: 'Een verpleeghuis test een robot die drinken rondbrengt en bewoners aan activiteiten herinnert; medewerkers houden meer tijd over voor persoonlijk contact, maar niet iedereen is enthousiast.',
+    al: [
+      ['In een verpleeghuis in het oosten van het land rijdt sinds deze maand een robot door de gangen.', 'De robot brengt drinken rond, herinnert bewoners aan activiteiten en speelt muziek of spelletjes met wie dat wil.', 'Het verpleeghuis test de robot een half jaar lang.', 'Het is een van de eerste verpleeghuizen in de regio die zo\'n proef doet.'],
+      ['Aanleiding voor de proef is het tekort aan personeel in de zorg.', 'Verzorgenden hebben het druk, en daardoor blijft er weinig tijd over voor een praatje of een wandeling met bewoners.', 'De directeur hoopt dat de robot eenvoudige taken kan overnemen.', '"Zo houden onze medewerkers meer tijd over voor het werk waar echt een mens voor nodig is", zegt ze.'],
+      ['De eerste weken waren wennen.', 'Sommige bewoners schrokken van de pratende machine, en één bewoonster dacht dat er iemand in verstopt zat.', 'Inmiddels hebben veel bewoners de robot een naam gegeven: Bram.', 'Vooral de muziekquiz is populair, en er wordt hardop meegezongen met liedjes van vroeger.', 'Een verzorgende vertelt dat sommige bewoners die zelden praten, ineens enthousiast reageren als de robot een bekend liedje laat horen.'],
+      ['Toch is niet iedereen enthousiast.', 'Een familielid van een bewoner vindt het "een treurige ontwikkeling", omdat ouderen volgens hem echte aandacht nodig hebben, geen machine.', 'Ook een deel van het personeel is kritisch.', 'Zij zijn bang dat de robot op den duur wordt gebruikt om te bezuinigen op medewerkers.'],
+      ['De directeur begrijpt die zorgen, maar benadrukt dat de robot geen verzorgende vervangt.', 'Na het halfjaar wordt samen met bewoners, familie en personeel bekeken of de proef wordt voortgezet.', 'Ook onderzoekers van een hogeschool volgen de proef, om te zien wat de robot betekent voor het welzijn van de bewoners.', 'De resultaten van dat onderzoek worden volgend jaar gepresenteerd.']
+    ],
+    vragen: [
+      { vh: 'bewaken', vorm: 'mc', v: 'Wat is de aanleiding voor de proef met de robot?',
+        o: [{ t: 'Er is te weinig personeel in de zorg.', ok: 1 }, { t: 'De bewoners vroegen zelf om een robot die muziek en spelletjes kan spelen.', f: 'eigen' }, { t: 'De robot was gratis.', f: 'eigen' }, { t: 'Onderzoekers wilden een robot testen.', f: 'verkeerdeplek' }],
+        bw: [1, 0], hint: 'Lees de eerste zin van alinea 2.',
+        uitleg: 'De aanleiding is het tekort aan personeel in de zorg.' },
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 4 op de zin waarin een familielid kritiek geeft.',
+        ok: [[3, 1]], al: 3,
+        hint: 'Zoek de zin met "een treurige ontwikkeling".',
+        uitleg: 'Het familielid vindt het een treurige ontwikkeling, omdat ouderen echte aandacht nodig hebben.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Het personeel is bang dat er door de robot later minder medewerkers nodig zijn.', ok: 'waar', bw: [3, 3],
+        hint: 'Lees de laatste zin van alinea 4.',
+        uitleg: 'Het personeel is bang dat de robot wordt gebruikt om te bezuinigen op medewerkers.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "op den duur" in alinea 4?',
+        o: [{ t: 'Na langere tijd', ok: 1 }, { t: 'Als het heel duur wordt voor het verpleeghuis om medewerkers te betalen', f: 'letterlijk' }, { t: 'Meteen', f: 'omgekeerd' }, { t: 'Soms', f: 'eigen' }],
+        bw: [3, 3], hint: 'Is het personeel bang voor nu, of voor later?',
+        uitleg: 'Op den duur betekent: na verloop van tijd, later.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 3 op het woord dat laat zien dat de situatie na een tijdje veranderde.',
+        ok: [[2, 2, 'Inmiddels']], al: 2,
+        hint: 'Zoek een tijdwoord aan het begin van een zin.',
+        uitleg: '"Inmiddels" laat zien dat de bewoners nu, na een tijdje, gewend zijn aan de robot.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Na het halfjaar beslist de directeur alleen of de proef doorgaat.', ok: 'niet', bw: [4, 1],
+        hint: 'Lees de tweede zin van de laatste alinea.',
+        uitleg: 'Dat wordt samen met bewoners, familie en personeel bekeken.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'De robot heeft het verpleeghuis meer dan honderdduizend euro gekost.', ok: 'staat',
+        hint: 'Noemt de tekst wat de robot kost?',
+        uitleg: 'De tekst zegt niets over de kosten van de robot.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v9-tk-3', thema: 'toekomst', niv: 9, nr: 3, soort: 'instructie', titel: 'Bouw een zonne-oven', struct: 'opsomming',
+    sam: 'Met een kartonnen doos, aluminiumfolie, zwart papier en doorzichtige folie bouw je een zonne-oven die zonlicht opvangt en vasthoudt, zodat je er een marshmallow in kunt laten smelten.',
+    al: [
+      ['Zonlicht bevat veel energie.', 'Met een paar eenvoudige materialen kun je die energie opvangen en gebruiken om eten te verwarmen.', 'In sommige landen koken mensen elke dag op zo\'n zonne-oven, omdat hout of gas daar duur of schaars is.', 'Met deze instructie bouw je zelf een kleine versie.'],
+      ['Je hebt nodig: een pizzadoos of een andere platte kartonnen doos met een klep, aluminiumfolie, zwart papier, doorzichtige plasticfolie, plakband, een schaar, een liniaal en een stokje.', 'Vraag een volwassene om te helpen bij het snijden.'],
+      ['Stap 1: teken op de klep van de doos een vierkant, ongeveer drie centimeter van de randen.', 'Snijd drie zijden van dat vierkant los, zodat je een flap krijgt die je omhoog kunt zetten.', 'Bekleed de binnenkant van die flap met aluminiumfolie, met de glanzende kant naar boven.', 'Die folie werkt als een spiegel: hij weerkaatst het zonlicht naar binnen.'],
+      ['Stap 2: leg zwart papier op de bodem van de doos.', 'Zwarte oppervlakken nemen namelijk veel meer warmte op dan lichte.', 'Stap 3: plak plasticfolie over de opening in de klep, zodat de doos goed is afgesloten.', 'Het zonlicht kan erdoorheen, maar de warme lucht kan er moeilijk uit.'],
+      ['Stap 4: zet de oven op een zonnige dag buiten neer, met de flap naar de zon gericht.', 'Zet de flap vast met het stokje, in een hoek waarbij het zonlicht recht de doos in valt.', 'Leg een marshmallow of een stukje chocola op het zwarte papier en wacht geduldig.', 'Na een tijdje zie je het smelten.'],
+      ['Let op: de binnenkant kan behoorlijk warm worden.', 'Pak je eten daarom voorzichtig uit de oven, het liefst met een tang of een ovenwant.', 'Probeer ook eens wat er gebeurt als je de oven op een bewolkte dag gebruikt, of zonder aluminiumfolie.', 'Zo ontdek je welk onderdeel het belangrijkst is.']
+    ],
+    vragen: [
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom leg je zwart papier op de bodem en geen wit papier?',
+        o: [{ t: 'Zwart neemt meer warmte op.', ok: 1 }, { t: 'Op zwart papier zie je de marshmallow veel beter liggen als die smelt in de oven.', f: 'eigen' }, { t: 'Wit papier gaat branden.', f: 'eigen' }, { t: 'Zwart papier weerkaatst het zonlicht.', f: 'omgekeerd' }],
+        bw: [3, 1], hint: 'Lees de tweede zin van alinea 4.',
+        uitleg: 'Zwarte oppervlakken nemen meer warmte op dan lichte. Daardoor wordt de oven warmer.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Je snijdt alle vier de zijden van het vierkant los.', ok: 'niet', bw: [2, 1],
+        hint: 'Lees de tweede zin van alinea 3.',
+        uitleg: 'Je snijdt maar drie zijden los, zodat je een flap krijgt die vast blijft zitten.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 3 op de zin die uitlegt waarvoor de aluminiumfolie dient.',
+        ok: [[2, 3]], al: 2,
+        hint: 'Zoek de zin met het woord "spiegel".',
+        uitleg: 'De folie werkt als een spiegel: hij weerkaatst het zonlicht naar binnen.' },
+      { vh: 'signaal', vorm: 'gat', v: 'Welk woord past op de lege plek in alinea 4?', plek: [3, 1], woord: 'namelijk',
+        o: [{ t: 'namelijk', ok: 1 }, { t: 'daarom', f: 'signaal' }, { t: 'toch', f: 'signaal' }, { t: 'eerst', f: 'signaal' }],
+        hint: 'Deze zin legt uit waarom je zwart papier gebruikt.',
+        uitleg: '"Namelijk" geeft een reden of uitleg bij de zin ervoor.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 4 staat "Het zonlicht kan erdoorheen". Klik in de zin ervoor op het woord waar "erdoorheen" over gaat.',
+        ok: [[3, 2, 'plasticfolie']], al: 3,
+        hint: 'Waar kan het zonlicht doorheen? Kijk naar de zin van stap 3.',
+        uitleg: 'Het zonlicht kan door de plasticfolie heen, maar de warme lucht kan er moeilijk uit.' },
+      { vh: 'kritisch', vorm: 'mc', v: 'Waarom stelt de schrijver voor om de oven ook zonder folie te proberen?',
+        o: [{ t: 'Om te onderzoeken welk onderdeel het belangrijkst is', ok: 1 }, { t: 'Omdat aluminiumfolie gevaarlijk kan zijn als de oven in de volle zon staat', f: 'eigen' }, { t: 'Omdat folie duur is', f: 'eigen' }, { t: 'Om de oven sneller te maken', f: 'omgekeerd' }],
+        bw: [5, 3], hint: 'Lees de laatste zin van de tekst.',
+        uitleg: 'Door een onderdeel weg te laten, ontdek je welk onderdeel het belangrijkst is. Zo doe je een klein onderzoek.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'In een zonne-oven kun je binnen tien minuten een pizza bakken.', ok: 'staat',
+        hint: 'Staat er hoelang het duurt of wat je kunt bakken?',
+        uitleg: 'De tekst noemt een marshmallow of chocola, maar zegt niets over pizza of over tien minuten.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v9-tk-4', thema: 'toekomst', niv: 9, nr: 4, soort: 'tabel', titel: 'Waarvoor gebruiken leerlingen kunstmatige intelligentie?', struct: 'vergelijking',
+    sam: 'Een school vroeg 300 leerlingen waarvoor ze kunstmatige intelligentie gebruiken; vooral voor uitleg en ideeën, maar ook voor het maken van opdrachten, wat de school zorgen baart.',
+    al: [
+      ['Kunstmatige intelligentie is in korte tijd een vast onderdeel geworden van het leven van veel scholieren.', 'Een middelbare school wilde weten hoe haar leerlingen het gebruiken.', 'Daarom vulden 300 leerlingen uit verschillende klassen anoniem een vragenlijst in.', 'Ze mochten meerdere antwoorden geven.', 'Op die manier hoopte de school eerlijke antwoorden te krijgen, ook van leerlingen die het gebruik liever verzwijgen.'],
+      ['Uit de antwoorden blijkt dat de meeste leerlingen kunstmatige intelligentie gebruiken om iets uitgelegd te krijgen.', 'Ze vragen bijvoorbeeld om een moeilijke rekensom stap voor stap toe te lichten, of om een begrip uit de geschiedenisles eenvoudiger te omschrijven.', 'Ook gebruiken veel leerlingen het om ideeën te bedenken, bijvoorbeeld voor een presentatie of een werkstuk.', 'Ruim een derde laat er bovendien teksten mee verbeteren, bijvoorbeeld op spelling of zinsbouw.'],
+      ['Er is ook een minder positieve uitkomst.', 'Een flink deel van de leerlingen zegt kunstmatige intelligentie te gebruiken om een opdracht helemaal te laten maken.', 'Volgens de school is dat een probleem, omdat leerlingen dan niet zelf oefenen.', 'Wie een tekst laat schrijven, leert zelf niet schrijven.', 'Bovendien is het oneerlijk tegenover leerlingen die hun opdracht wel zelf maken.'],
+      ['De school wil het gebruik niet verbieden.', 'Leerlingen krijgen vanaf volgend jaar lessen over hoe je kunstmatige intelligentie verstandig gebruikt.', 'Daarin leren ze ook antwoorden te controleren, en te herkennen wanneer een chatbot iets verzint.', 'Daarnaast gaan docenten vaker opdrachten in de klas laten maken, zodat ze kunnen zien wat leerlingen zelf kunnen.'],
+      ['Een opvallend resultaat staat onderaan de tabel.', 'Dat getal had de school zelf niet verwacht.', 'Bijna een op de vijf leerlingen gebruikt kunstmatige intelligentie helemaal niet voor school.', 'Sommigen zeggen dat ze het niet vertrouwen, anderen weten niet goed hoe het werkt.', 'Ook voor hen zijn de nieuwe lessen bedoeld, zodat iedereen dezelfde kansen krijgt.']
+    ],
+    tabel: { titel: 'Waarvoor gebruiken 300 leerlingen kunstmatige intelligentie? (in procenten)', kop: ['Gebruik', 'Percentage leerlingen'], rijen: [['Uitleg krijgen', '64'], ['Ideeën bedenken', '51'], ['Teksten verbeteren', '38'], ['Een opdracht helemaal laten maken', '27'], ['Niet voor school', '19']], bron: 'Vragenlijst van een middelbare school (voorbeeld)' },
+    vragen: [
+      { vh: 'bewaken', vorm: 'mc', v: 'Waarvoor gebruiken de meeste leerlingen kunstmatige intelligentie?',
+        o: [{ t: 'Uitleg krijgen', ok: 1 }, { t: 'Een opdracht helemaal laten maken zonder er zelf iets aan te doen', f: 'verkeerdeplek' }, { t: 'Ideeën bedenken', f: 'deel' }, { t: 'Teksten verbeteren', f: 'deel' }],
+        hint: 'Zoek het hoogste percentage in de tabel.',
+        uitleg: '64 procent gebruikt het om uitleg te krijgen. Dat is het hoogste percentage.' },
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 3 op de zin die uitlegt waarom de school een probleem ziet.',
+        ok: [[2, 2]], al: 2,
+        hint: 'Zoek de zin met "omdat".',
+        uitleg: 'Volgens de school leren leerlingen niet zelf oefenen als ze een opdracht helemaal laten maken.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Ruim een kwart van de leerlingen laat weleens een opdracht helemaal maken.', ok: 'waar', bw: [2, 1],
+        hint: 'Kijk in de tabel bij "Een opdracht helemaal laten maken".',
+        uitleg: 'Het gaat om 27 procent. Dat is ruim een kwart.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "anoniem" in alinea 1?',
+        o: [{ t: 'Zonder je naam erbij', ok: 1 }, { t: 'Samen met de hele klas tegelijk in het lokaal tijdens de les', f: 'eigen' }, { t: 'Op de computer', f: 'eigen' }, { t: 'Verplicht', f: 'eigen' }],
+        bw: [0, 2], hint: 'Waarom zouden leerlingen eerlijker antwoorden als niemand weet wie wat invult?',
+        uitleg: 'Anoniem betekent: zonder dat bekend is wie het heeft ingevuld.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 4 op het woord waarmee de schrijver een extra maatregel aankondigt.',
+        ok: [[3, 3, 'Daarnaast']], al: 3,
+        hint: 'Zoek een signaalwoord van opsomming aan het begin van de laatste zin.',
+        uitleg: '"Daarnaast" voegt een tweede maatregel toe: meer opdrachten in de klas.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'De school gaat kunstmatige intelligentie verbieden.', ok: 'niet', bw: [3, 0],
+        hint: 'Lees de eerste zin van alinea 4.',
+        uitleg: 'De school wil het gebruik niet verbieden, maar leerlingen leren er verstandig mee om te gaan.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Leerlingen uit de eerste klas gebruiken kunstmatige intelligentie minder dan oudere leerlingen.', ok: 'staat',
+        hint: 'Maakt de tekst onderscheid tussen klassen?',
+        uitleg: 'De tekst vergelijkt de klassen niet met elkaar.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v9-tk-5', thema: 'toekomst', niv: 9, nr: 5, soort: 'column', titel: 'Een robot nam mijn baan niet over', struct: 'betoog',
+    sam: 'De schrijver, een automonteur, vindt dat jongeren niet bang hoeven te zijn dat technologie al het werk overneemt, maar wel moeten blijven leren; zijn eigen vak veranderde, maar verdween niet.',
+    al: [
+      ['Toen ik dertig jaar geleden automonteur werd, zei mijn oom: "Over tien jaar doen computers jouw werk."', 'Ik ben nog steeds monteur.', 'Wel is mijn werk compleet veranderd.', 'Vroeger sleutelde ik vooral aan motoren, nu sluit ik eerst een laptop aan om te zien welke storing een auto heeft.'],
+      ['Ik lees vaak dat robots en kunstmatige intelligentie straks al ons werk overnemen.', 'Ik vind dat jongeren daar niet bang voor hoeven te zijn.', 'De geschiedenis laat zien dat technologie werk vooral verandert.', 'Toen er machines in fabrieken kwamen, verdwenen er banen, maar er ontstonden ook nieuwe, bijvoorbeeld voor mensen die die machines ontwierpen, bouwden en onderhielden.', 'Hetzelfde gebeurde toen computers op kantoren verschenen.'],
+      ['Natuurlijk verdwijnen sommige taken echt.', 'Bij veel nieuwe auto\'s hoeft niemand meer handmatig de bandenspanning te controleren: dat meet de auto zelf.', 'Maar er is ook nieuw werk bij gekomen.', 'Elektrische auto\'s hebben accu\'s en software die je moet begrijpen, en daarvoor zoeken garages dringend goed opgeleide monteurs.'],
+      ['Wat jongeren wel moeten doen, is blijven leren.', 'Ik heb de afgelopen jaren meer cursussen gevolgd dan in mijn hele opleiding.', 'Dat was niet altijd leuk, maar zonder die kennis kon ik mijn werk nu niet meer doen.', 'Wie nieuwsgierig blijft, hoeft niet bang te zijn voor de toekomst.', 'Mijn jongere collega\'s leren trouwens vaak sneller dan ik, en van hen steek ik ook veel op.'],
+      ['Mijn advies aan jongeren: kies een vak dat je leuk vindt, ook als het technisch is.', 'Mensen die met hun handen én met hun hoofd werken, zijn juist nu hard nodig.', 'Denk aan monteurs, installateurs, elektriciens en technici in de zorg.', 'En als iemand zegt dat computers jouw werk straks overnemen, denk dan aan mij.', 'Ik sta na dertig jaar nog steeds met plezier in de garage.']
+    ],
+    vragen: [
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom vertelt de schrijver wat zijn oom dertig jaar geleden zei?',
+        o: [{ t: 'Om te laten zien dat zo\'n voorspelling niet uitkwam', ok: 1 }, { t: 'Om te laten zien dat zijn oom veel verstand had van computers en auto\'s', f: 'omgekeerd' }, { t: 'Om te vertellen hoe hij monteur werd', f: 'deel' }, { t: 'Omdat zijn oom ook monteur was', f: 'eigen' }],
+        bw: [0, 1], hint: 'Lees de tweede zin van alinea 1. Is de schrijver nog monteur?',
+        uitleg: 'Zijn oom voorspelde dat computers het werk zouden overnemen. Maar de schrijver is nog steeds monteur. De voorspelling kwam dus niet uit.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Het werk van de schrijver is in dertig jaar nauwelijks veranderd.', ok: 'niet', bw: [0, 2],
+        hint: 'Lees de derde zin van alinea 1.',
+        uitleg: 'Zijn werk is volgens hemzelf compleet veranderd.' },
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 2 op de zin met de mening van de schrijver.',
+        ok: [[1, 1]], al: 1,
+        hint: 'Zoek de zin die begint met "Ik vind".',
+        uitleg: 'De schrijver vindt dat jongeren niet bang hoeven te zijn dat robots hun werk overnemen.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "handmatig" in alinea 3?',
+        o: [{ t: 'Met de hand, zonder automatisch hulpmiddel', ok: 1 }, { t: 'Met een kleine maat die past bij de banden van een auto', f: 'letterlijk' }, { t: 'Heel precies', f: 'deel' }, { t: 'Met een computer', f: 'omgekeerd' }],
+        bw: [2, 1], hint: 'Wat doet de auto nu zelf, en hoe ging dat vroeger?',
+        uitleg: 'Handmatig betekent: met de hand. Nu meet de auto de bandenspanning automatisch.' },
+      { vh: 'kritisch', vorm: 'wn', v: 'De schrijver gebruikt vooral zijn eigen ervaring als argument.', ok: 'waar', bw: [3, 1],
+        hint: 'Waar komen de meeste voorbeelden in de tekst vandaan?',
+        uitleg: 'De schrijver vertelt vooral over zijn eigen werk in de garage en zijn eigen cursussen.' },
+      { vh: 'structuur', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 3 op de zin waarin de schrijver toegeeft dat sommige taken verdwijnen.',
+        ok: [[2, 0]], al: 2,
+        hint: 'Zoek de zin die begint met "Natuurlijk".',
+        uitleg: 'Met "Natuurlijk verdwijnen sommige taken echt" geeft de schrijver toe dat er ook iets verloren gaat.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'De garage van de schrijver heeft een robot gekocht.', ok: 'staat',
+        hint: 'Vertelt de schrijver iets over een robot in zijn garage?',
+        uitleg: 'De tekst zegt niet dat de garage een robot heeft gekocht.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v9-tk-6', thema: 'toekomst', niv: 9, nr: 6, soort: 'twee', titel: 'Zelfrijdende auto\'s: droom of gevaar?', struct: 'vergelijking',
+    sam: 'Tekst A is een enthousiaste reclame voor zelfrijdende auto\'s; tekst B noemt de voordelen, maar ook de problemen die nog niet zijn opgelost, zoals wie verantwoordelijk is bij een ongeluk.',
+    delen: [
+      { van: 0, naam: 'Tekst A', titel: 'Laat de auto het werk doen', bron: 'Reclame van een autofabrikant' },
+      { van: 2, naam: 'Tekst B', titel: 'Zelfrijdende auto\'s: nog niet zo ver', bron: 'Uitleg in een tijdschrift over techniek' }
+    ],
+    al: [
+      ['Stel je voor: je stapt in, zegt waar je naartoe wilt, en de auto doet de rest.', 'Geen file-stress meer, geen fouten door vermoeidheid.', 'Met slimme camera\'s en sensoren ziet onze auto meer dan een mens ooit kan zien.', 'Onze nieuwste auto rijdt al grote stukken zelfstandig over de snelweg.', 'De toekomst is begonnen, en jij kunt erbij zijn.'],
+      ['Ontspan, lees een boek of kijk een serie terwijl je auto je veilig naar je bestemming brengt.', 'Reserveer vandaag nog een proefrit bij de dealer in jouw buurt.', 'Ervaar zelf hoe ontspannen en comfortabel autorijden kan zijn.'],
+      ['Zelfrijdende auto\'s zijn al jaren een belangrijk onderwerp in de techniek.', 'Voorstanders verwachten dat ze het verkeer veiliger maken, omdat een computer niet moe wordt en niet op zijn telefoon kijkt.', 'Ook zouden ze mensen die zelf niet kunnen rijden, meer vrijheid kunnen geven.', 'Denk aan ouderen die slecht zien, of mensen met een lichamelijke beperking.', 'Daarnaast kunnen zelfrijdende auto\'s zuiniger rijden, omdat ze rustiger optrekken en remmen.'],
+      ['Toch zijn er nog grote problemen.', 'De meeste auto\'s die nu te koop zijn, rijden niet volledig zelfstandig: de bestuurder moet blijven opletten en zo nodig ingrijpen.', 'Een boek lezen of een serie kijken achter het stuur is in zo\'n auto dus niet toegestaan.', 'Bovendien hebben de systemen soms moeite met onverwachte situaties, zoals wegwerkzaamheden, slecht weer of een overstekend kind.'],
+      ['Ook is nog niet duidelijk wie verantwoordelijk is als een zelfrijdende auto een ongeluk veroorzaakt.', 'Is dat de bestuurder, de fabrikant of de maker van de software?', 'Daarover worden in Europa nog nieuwe regels gemaakt.', 'Volgens deskundigen duurt het daarom nog jaren voordat je echt kunt achteroverleunen terwijl de auto rijdt.', 'Tot die tijd blijft de belangrijkste veiligheidsvoorziening in de auto gewoon een oplettende bestuurder.']
+    ],
+    vragen: [
+      { vh: 'kritisch', vorm: 'mc', v: 'Welke belofte uit tekst A wordt in tekst B tegengesproken?',
+        o: [{ t: 'Dat je tijdens het rijden een boek kunt lezen', ok: 1 }, { t: 'Dat de auto grote stukken over de snelweg rijdt terwijl jij als bestuurder blijft opletten', f: 'deel' }, { t: 'Dat je een proefrit kunt maken', f: 'eigen' }, { t: 'Dat een computer niet moe wordt', f: 'verkeerdeplek' }],
+        hint: 'Lees de derde zin van alinea 4.',
+        uitleg: 'Tekst A zegt dat je een boek kunt lezen. Volgens tekst B moet de bestuurder blijven opletten en mag je dat niet.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in tekst B op de zin met situaties waarmee de systemen moeite hebben.',
+        ok: [[3, 3]], al: 3,
+        hint: 'Zoek de zin met "wegwerkzaamheden".',
+        uitleg: 'De systemen hebben moeite met onverwachte situaties, zoals wegwerkzaamheden, slecht weer of een overstekend kind.' },
+      { vh: 'kritisch', vorm: 'wn', v: 'Tekst A noemt alleen voordelen van zelfrijdende auto\'s.', ok: 'waar', bw: [0, 1],
+        hint: 'Staat er in tekst A ergens een nadeel of probleem?',
+        uitleg: 'Tekst A is reclame. Er staan alleen voordelen in, geen nadelen.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "ingrijpen" in alinea 4?',
+        o: [{ t: 'Zelf de besturing overnemen', ok: 1 }, { t: 'Met je handen iets uit de auto pakken terwijl die rijdt', f: 'letterlijk' }, { t: 'Uitstappen', f: 'eigen' }, { t: 'Een ongeluk melden', f: 'eigen' }],
+        bw: [3, 1], hint: 'Wat moet een bestuurder doen als de auto een fout maakt?',
+        uitleg: 'Ingrijpen betekent hier: zelf actie ondernemen en de besturing overnemen.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 3 staat "omdat een computer niet moe wordt". Klik in die zin op het woord dat zegt wat volgens voorstanders veiliger wordt.',
+        ok: [[2, 1, 'verkeer']], al: 2,
+        hint: 'Wat maken zelfrijdende auto\'s volgens voorstanders veiliger?',
+        uitleg: 'Voorstanders verwachten dat het verkeer veiliger wordt.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Volgens tekst B kun je over een paar maanden al veilig achteroverleunen in een zelfrijdende auto.', ok: 'niet', bw: [4, 3],
+        hint: 'Lees de laatste zin van tekst B.',
+        uitleg: 'Volgens deskundigen duurt dat nog jaren.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'In Nederland rijden al duizenden zelfrijdende taxi\'s.', ok: 'staat',
+        hint: 'Staat er iets over taxi\'s in Nederland?',
+        uitleg: 'De tekst zegt niets over zelfrijdende taxi\'s in Nederland.' }
+    ] }
+);
+
 if (typeof module !== 'undefined') module.exports = { BL_THEMAS, BL_TEKSTEN, BL_MICRO, BL_VOORKENNIS, BL_VOORDOEN };
