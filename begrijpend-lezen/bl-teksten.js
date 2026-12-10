@@ -1310,7 +1310,7 @@ BL_TEKSTEN.push(
         ok: [[0, 0, 'bram'], [0, 0, 'hond']], al: 0,
         hint: 'Lees de zin voor "Hij is klein en bruin."',
         uitleg: '"Hij" is Bram, de hond. Over hem gaat de zin ervoor.' },
-      { vh: 'infereren', vorm: 'mc', v: 'Hoe vindt Sam Bram?',
+      { vh: 'infereren', vorm: 'mc', v: 'Hoe komt Sam erachter waar Bram is?',
         o: [{ t: 'Sam hoort Bram blaffen.', ok: 1 }, { t: 'Sam ziet Bram in de tuin.', f: 'verkeerdeplek' }, { t: 'Bram komt zelf naar Sam.', f: 'eigen' }],
         bw: [2, 1], hint: 'Wat hoort Sam in het laatste stukje?',
         uitleg: 'Sam hoort "Waf! Waf!". Dat is Bram die blaft. Zo vindt Sam hem in de kast.' },
@@ -2079,7 +2079,7 @@ BL_TEKSTEN.push(
       { vh: 'bewaken', vorm: 'wn', v: 'Joep lacht om de aap met zijn pet.', ok: 'niet', bw: [2, 0],
         hint: 'Lees het derde stukje. Wat vindt Joep ervan?',
         uitleg: 'De andere mensen lachen. Maar er staat: "Joep vindt het niet grappig."' },
-      { vh: 'structuur', vorm: 'klik', doel: 'zin', v: 'Wat leert Joep ervan? Klik op die zin.',
+      { vh: 'infereren', vorm: 'klik', doel: 'zin', v: 'Wat leert Joep ervan? Klik op die zin.',
         ok: [[3, 1]], al: 3,
         hint: 'Kijk in het laatste stukje. Wat doet Joep vanaf nu anders?',
         uitleg: 'Joep leunt vanaf nu niet meer over het hek. Dat heeft hij geleerd.' }
@@ -2578,7 +2578,7 @@ BL_TEKSTEN.push(
         hint: 'Lees per alinea de eerste zin. Die zegt vaak waar de alinea over gaat.',
         uitleg: 'Alinea 1 beschrijft de hommel, alinea 2 legt het opwarmen uit, alinea 3 gaat over het nest en alinea 4 over de winter.' },
       { vh: 'signaal', vorm: 'klik', doel: 'zin', v: 'Waarom zie je hommels al op koude dagen? Klik op de zin met de oorzaak.',
-        ok: [[1, 2]], al: 1,
+        ok: [[1, 1], [1, 2]], al: 1,
         hint: 'In alinea 2 staat "Dat komt doordat". Wat doen hommels om warm te worden?',
         uitleg: 'Hommels laten de spieren in hun borststuk trillen. Zo warmen ze zichzelf op en kunnen ze ook bij kou vliegen.' },
       { vh: 'bewaken', vorm: 'wn', v: 'In een hommelnest wonen meestal maar een paar honderd hommels.', ok: 'waar', bw: [2, 1],
@@ -3096,7 +3096,7 @@ BL_TEKSTEN.push(
         bw: [0, 0], hint: 'Lees de eerste zin.',
         uitleg: 'Er staat: "ongeveer negen tot twaalf uur slaap". Het "uur" uit alinea 4 gaat over je scherm.' },
       { vh: 'signaal', vorm: 'klik', doel: 'zin', v: 'Waarom onthoud je dingen beter na een goede nacht? Klik op de zin met de reden.',
-        ok: [[1, 1]], al: 1,
+        ok: [[1, 0], [1, 1]], al: 1,
         hint: 'In alinea 2 staat "Daardoor". De reden staat in de zin ervoor.',
         uitleg: 'Je hersenen bewaren tijdens het slapen wat je hebt geleerd. Daardoor onthoud je het beter.' },
       { vh: 'woord', vorm: 'mc', v: 'Wat betekent "je concentreren"?',
@@ -4131,7 +4131,7 @@ BL_TEKSTEN.push(
         o: [{ t: 'Om te laten zien dat ook zij echte sporters zijn', ok: 1 }, { t: 'Omdat er die dag geen andere sport was', f: 'eigen' }, { t: 'Omdat zijn patiënten die dag naar de Olympische Spelen wilden kijken', f: 'eigen' }, { t: 'Omdat het toevallig zo uitkwam', f: 'eigen' }],
         bw: [2, 0], hint: 'Wat vond Guttmann van sport voor zijn patiënten? Wat zegt het als je op dezelfde dag een wedstrijd houdt?',
         uitleg: 'Guttmann geloofde in zijn patiënten. Door dezelfde dag te kiezen, liet hij zien dat hun sport net zo goed telt. De tekst zegt dit niet letterlijk; je leidt het af.' },
-      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'In alinea 2 staat wat Guttmann vond. Klik op die zin.',
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'In alinea 2 staat wat sport volgens Guttmann de patiënten gaf. Klik op die zin.',
         ok: [[1, 2]], al: 1,
         hint: 'Zoek de zin die begint met "Volgens Guttmann".',
         uitleg: '"Volgens Guttmann gaf sport hun niet alleen sterkere armen, maar ook weer zelfvertrouwen en plezier." Dat is wat Guttmann vond.' },
@@ -4573,7 +4573,7 @@ BL_TEKSTEN.push(
       { vh: 'kritisch', vorm: 'mc', v: 'Welke bron kun je volgens de tekst het best vertrouwen?',
         o: [{ t: 'De site van een bekende nieuwsorganisatie', ok: 1 }, { t: 'Een onbekend account met veel volgers', f: 'kritisch' }, { t: 'Een foto die veel mensen delen', f: 'kritisch' }, { t: 'Een appje van een klasgenoot die het ook gehoord heeft', f: 'kritisch' }],
         bw: [3, 1], hint: 'Lees alinea 4. Waar moet je op letten?',
-        uitleg: 'Een bekende nieuwsorganisatie controleert foto\'s voordat ze die plaatst. Bij een onbekend account weet je niet wie erachter zit.' }
+        uitleg: 'In alinea 4 staat dat je moet kijken wie de foto heeft geplaatst: een bekende nieuwsorganisatie of een onbekend account. Bij een onbekend account weet je niet wie erachter zit. Dat veel mensen iets delen, zegt niets over of het klopt.' }
     ] },
 
   { id: 'n5-med-2', thema: 'media', niv: 5, nr: 2, titel: 'Waarom je blijft scrollen',
