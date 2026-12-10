@@ -41,7 +41,7 @@ const BL_STRUCT = {
 };
 // Foute keuzes per structuur: duidelijk andere opbouwen, zodat er één goed antwoord is.
 const BL_STRUCT_AFL = { opsomming: ['tijd', 'betoog', 'vergelijking'], tijd: ['betoog', 'vergelijking', 'probleem'], oorzaak: ['tijd', 'betoog', 'vergelijking'], probleem: ['tijd', 'vergelijking', 'betoog'], vergelijking: ['tijd', 'oorzaak', 'probleem'], betoog: ['tijd', 'opsomming', 'oorzaak'] };
-const BL_SOORT = { betoog: 'Betoog', column: 'Column', nieuws: 'Nieuwsbericht', instructie: 'Instructie', brief: 'Brief', mail: 'E-mail', gedicht: 'Gedicht', interview: 'Interview', tabel: 'Tekst met tabel', verhaal: 'Verhaal', twee: 'Twee teksten' };
+const BL_SOORT = { betoog: 'Betoog', column: 'Column', nieuws: 'Nieuwsbericht', instructie: 'Instructie', brief: 'Brief', mail: 'E-mail', gedicht: 'Gedicht', interview: 'Interview', tabel: 'Tekst met tabel', verhaal: 'Verhaal', twee: 'Twee teksten', beschouwing: 'Beschouwing' };
 // Boekentips om te lenen in de bibliotheek: bekende kinderboeken, per twee groepen.
 const BL_BOEKEN = {
   jong: [['Jip en Janneke', 'Annie M.G. Schmidt', 'Korte verhaaltjes om samen of zelf te lezen.'], ['Kikker', 'Max Velthuijs', 'Prentenboeken over Kikker en zijn vrienden.'], ['Dikkie Dik', 'Jet Boeke', 'Korte verhalen over een grote rode kat.'], ['Nijntje', 'Dick Bruna', 'Om voor te lezen en daarna zelf te lezen.']],

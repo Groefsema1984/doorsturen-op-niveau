@@ -59,7 +59,7 @@ for (const t of BL_TEKSTEN) {
   if (ids.has(t.id)) fout(`dubbel id ${t.id}`); ids.add(t.id);
   if (!BL_THEMAS.some(x => x.id === t.thema) && !(t.toets && t.thema === 'toets') && !(t.instap && t.thema === 'instap')) fout(`${t.id}: onbekend thema`);
   if (!NORM[t.niv]) fout(`${t.id}: niv moet 1 tot en met ${Math.max(...Object.keys(NORM).map(Number))} zijn`);
-  const SOORTEN = ['betoog', 'column', 'nieuws', 'instructie', 'brief', 'mail', 'gedicht', 'interview', 'tabel', 'verhaal', 'twee'];   // zelfde als BL_SOORT in bl.js
+  const SOORTEN = ['betoog', 'column', 'nieuws', 'instructie', 'brief', 'mail', 'gedicht', 'interview', 'tabel', 'verhaal', 'twee', 'beschouwing'];   // zelfde als BL_SOORT in bl.js
   if (t.soort && !SOORTEN.includes(t.soort)) fout(`${t.id}: onbekende soort ${t.soort} (${SOORTEN.join(', ')})`);
   const STRUCT = ['opsomming', 'tijd', 'oorzaak', 'probleem', 'vergelijking', 'betoog'];   // zelfde als BL_STRUCT in bl.js
   if (t.niv >= 3 && !t.toets && !t.instap && !t.begin) {
