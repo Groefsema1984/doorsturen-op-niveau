@@ -66,6 +66,7 @@ MORFOLOGIK_RULE_NL_NL | examenbegrip | 📝 Oefenexamen lezen vmboDrie teksten e
 MORFOLOGIK_RULE_NL_NL | factcheckorganisaties | Ze gebruikten het oordeel van onafhankelijke factcheckorganisaties om te bepalen welke verhalen waar en welke onwaar waren.
 MORFOLOGIK_RULE_NL_NL | factcheckorganisaties | Ze gebruikten het oordeel van onafhankelijke factcheckorganisaties.
 MORFOLOGIK_RULE_NL_NL | factcheckorganisaties | Zoek de zin over factcheckorganisaties.
+MORFOLOGIK_RULE_NL_NL | klassenapp | Als ik mijn leerlingen vraag hoe hun weekend was, krijg ik in de klassenapp een duim, een lachend gezichtje of hooguit "ff chillen".
 MORFOLOGIK_RULE_NL_NL | mierenweg | Zo ontstaat er een echte mierenweg.
 MORFOLOGIK_RULE_NL_NL | nekbotjes | Een giraf heeft net zo veel nekbotjes als jij.
 MORFOLOGIK_RULE_NL_NL | on-knop-rand | on-knop-rand donker
@@ -84,9 +85,11 @@ MORFOLOGIK_RULE_NL_NL | sicle | Zijn kinderen noemden de ijsjes "pop's sicle": d
 MORFOLOGIK_RULE_NL_NL | tuinkersonderzoek | Het tuinkersonderzoek van klas 2C
 MORFOLOGIK_RULE_NL_NL | uitgiftedag | Op de uitgiftedag zorgen ze ervoor dat iedereen zijn pakket krijgt.
 MORFOLOGIK_RULE_NL_NL | Óf | Óf we verbieden alle auto's in de binnenstad, óf de lucht wordt zo vies dat niemand er meer kan wonen.
+NL_CHECKCASE_DE_TELEGRAAF | de telegraaf | Dat gebeurde bij de telegraaf, bij de sms en nu bij emoji.
 NL_CHECKCASE_OMA | Oma | De zin ervoor is "Oma is jarig." De taart is dus voor oma.
 NL_CHECKCASE_OPA | Opa | In alinea 2 staat: "Opa keek me aan alsof ik had voorgesteld om zelf de koeien te gaan melken." Wat bedoelt de schrijver?
 NL_CHECKCASE_PAPA | Papa | Er staat: "Papa mag het niet weten."
+NL_SIMPLE_REPLACE_FF | ff | Als ik mijn leerlingen vraag hoe hun weekend was, krijg ik in de klassenapp een duim, een lachend gezichtje of hooguit "ff chillen".
 NL_SIMPLE_REPLACE_PAARD_EN_WAGEN_ | paard en wagen. | De trein was veel sneller dan paard en wagen.
 NL_SIMPLE_REPLACE_PAARD_EN_WAGEN_ | paard en wagen. | Er volgt een tegenstelling met paard en wagen.
 RECHTERLIJK | Rechterlijk | Wetgevend: wetten maken. Uitvoerend: wetten uitvoeren. Rechterlijk: oordelen of de wet is overtreden.
