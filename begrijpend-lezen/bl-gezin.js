@@ -15,12 +15,16 @@ const BL_GZ_TERUG = (() => { try {
   if (/^https:\/\/op-niveau\.nl\/[^\s<>"']*$/.test(t)) sessionStorage.setItem('opn-terug', t);
   return sessionStorage.getItem('opn-terug') || '';
 } catch (e) { return '' } })();
+// Op school (?school=KU): inloggen met het kaartje van school, dezelfde code als bij Rekenen en Taal (functie school?app=lezen).
+// Dan komt Begrijpend Lezen in het leerlingdossier van de leerkracht (alleen getallen: niveau, procent, oefendagen).
+const BL_SCHOOL = (() => { try { const s = new URLSearchParams(location.search).get('school') || ''; return /^[A-Za-z]{2}$/.test(s) ? s.toUpperCase() : '' } catch (e) { return '' } })();
 const blGzAan = () => !!BL_GZ.url;
 const blGekoppeld = () => !!(B && B.gezin && B.gezin.id);
 const blToegang = () => !blGekoppeld() || !B.gezin.toegang || B.gezin.toegang.ok !== false;
 
-async function blGzPost(d){
-  const r = await fetch(BL_GZ.url.replace(/\/$/, '') + '/functions/v1/app?app=' + BL_GZ.app, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+async function blGzPost(d, viaSchool){
+  const functie = viaSchool || (B && B.gezin && B.gezin.via === 'school') ? 'school' : 'app';
+  const r = await fetch(BL_GZ.url.replace(/\/$/, '') + '/functions/v1/' + functie + '?app=' + BL_GZ.app, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
   let j = {}; try { j = await r.json() } catch (e) { }
   if (!r.ok || j.fout) { const f = new Error(j.fout || j.error || ('Fout ' + r.status)); f.status = r.status; throw f }
   return j;
@@ -37,6 +41,11 @@ function blGzNeemOver(staat){
   try { localStorage.setItem(BL_SLEUTEL, JSON.stringify(B)) } catch (e) { }
 }
 const blGzVerstuur = () => { const o = Object.assign({}, B); delete o.gezin; return o };
+// kleine samenvatting voor het leerlingdossier (zelfde vorm als de andere vakken): niveau, procent, onderdelen, herhalen, oefendagen
+function blDossierVak(){
+  const v = typeof blVoortgang === 'function' ? blVoortgang() : null; if (!v) return null;
+  return { n: v.n, p: Math.round(v.p), d: v.d.map(x => Math.max(0, Math.min(100, Math.round(x)))), h: Math.min(999, v.h), od: (B.dagen || []).length };
+}
 function blGzStand(t){ if (t && B.gezin) B.gezin.toegang = { ok: !!t.ok, tot: t.tot ? +new Date(t.tot) || t.tot : 0, status: t.status || '' } }
 
 async function blKoppel(code){
@@ -46,6 +55,15 @@ async function blKoppel(code){
   if (j.staat) blGzNeemOver(j.staat);
   blGzStand(j.toegang); B.upd = Date.now(); blBewaar();
   try { history.replaceState(null, '', location.pathname + location.hash) } catch (e) { }
+  return j;
+}
+
+async function blSchoolInloggen(code){
+  const j = await blGzPost({ actie: 'activeer', code }, true);
+  B.gezin = { id: j.id, code: j.code, naam: '', via: 'school', school: String(j.school || ''), nr: String(j.naam || '') };
+  const g = /(\d)/.exec(String(j.klas || '')); if (!B.groep && g && +g[1] >= 3 && +g[1] <= 8) { B.groep = +g[1]; B.niv = Math.max(nivVanGroep(B.groep), B.hoogst || 0) }
+  if (j.staat) blGzNeemOver(j.staat);
+  B.upd = Date.now(); blBewaar();
   return j;
 }
 
@@ -59,7 +77,8 @@ async function blGzSync(){
   if (!blGekoppeld() || _blGzBezig || (typeof navigator !== 'undefined' && navigator.onLine === false)) return;
   _blGzBezig = true;
   try {
-    const j = await blGzPost({ actie: 'sync2', id: B.gezin.id, code: B.gezin.code, staat: blGzVerstuur(), events: [] });
+    const vak = blDossierVak();
+    const j = await blGzPost(Object.assign({ actie: 'sync2', id: B.gezin.id, code: B.gezin.code, staat: blGzVerstuur(), events: [] }, vak ? { vak } : {}));
     blGzStand(j.toegang);
     if (j.staat) blGzNeemOver(j.staat);
     try { localStorage.setItem(BL_SLEUTEL, JSON.stringify(B)) } catch (e) { }
@@ -73,6 +92,7 @@ if (typeof document !== 'undefined') document.addEventListener('visibilitychange
 // true: dit scherm is overgenomen (koppelen, of dicht zonder koppeling)
 function blGzStart(){
   if (!blGzAan()) return false;
+  if (BL_SCHOOL && !(B.gezin && B.gezin.via === 'school')) { blSchoolScherm(); return true }
   if (BL_GZ_LINK) { blGzKoppelScherm(BL_GZ_LINK); return true }
   if (BL_GZ_TYPEN && blGekoppeld() && BL_GZ_TERUG) { try { sessionStorage.removeItem('opn-terug') } catch (e) { } location.replace(BL_GZ_TERUG); return true }   // al gekoppeld: meteen terug naar de app
   if (BL_GZ_TYPEN) { blGzKoppelScherm(''); return true }
@@ -108,6 +128,24 @@ function blGzKoppelScherm(code){
     }
   };
   if (code) setTimeout(() => f.requestSubmit ? f.requestSubmit() : f.onsubmit(new Event('submit')), 0);
+}
+function blSchoolScherm(){
+  app(`<div class="k-kaart k-midden bl-klaar"><span class="k-groot" aria-hidden="true">🏫</span>
+    <h1>Inloggen met je kaartje</h1>
+    <p>Typ de inlogcode van je kaartje van school. Het is dezelfde code als bij Rekenen en Taal.</p>
+    <form id="blSchoolForm" class="bl-koppel"><label class="zacht klein" for="blSCode">Inlogcode</label>
+      <input id="blSCode" class="k-invoer" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" placeholder="ABCDE-FGHJK" maxlength="15">
+      <p class="k-fb fout" id="blSchoolFout" role="alert" hidden></p>
+      <div class="k-knoppen midden"><button class="on-knop on-knop-actie" id="blSchoolKnop">Inloggen</button></div></form></div>${voet()}`);
+  const f = $('#blSchoolForm'), fout = $('#blSchoolFout');
+  f.onsubmit = async e => {
+    e.preventDefault();
+    const c = String($('#blSCode').value || '').toUpperCase().replace(/[^A-Z0-9-]/g, '');
+    if (c.replace(/-/g, '').length < 10) { fout.textContent = 'Een inlogcode heeft 10 tekens, bijvoorbeeld ABCDE-FGHJK.'; fout.hidden = false; return }
+    $('#blSchoolKnop').disabled = true; fout.hidden = true;
+    try { await blSchoolInloggen(c); B.groep ? thuis() : kiesGroep() }
+    catch (x) { fout.textContent = x.status === 429 ? 'Even te vaak geprobeerd. Wacht een kwartier en probeer het dan opnieuw.' : (x.message && !/^Fout \d|fetch/i.test(x.message) ? x.message : 'Inloggen lukt nu niet. Probeer het straks opnieuw.'); fout.hidden = false; $('#blSchoolKnop').disabled = false }
+  };
 }
 function blGzDicht(){
   app(`<div class="k-kaart k-midden bl-klaar"><span class="k-groot" aria-hidden="true">📚</span>
