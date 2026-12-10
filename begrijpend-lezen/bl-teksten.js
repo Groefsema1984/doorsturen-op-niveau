@@ -6972,4 +6972,245 @@ BL_TEKSTEN.push(
     ] }
 );
 
+BL_THEMAS.push({ id: 'geld', naam: 'Geld en werk', ic: '💶', zin: 'Bijbaan, sparen, budget en slim omgaan met geld.' });
+BL_VOORKENNIS.geld = { v: ['Wat zou jij kopen als je zelf geld verdiende?', 'Waarom zouden er regels zijn voor jongeren die werken?'], w: [['de inkomsten', 'het geld dat je binnenkrijgt'], ['de uitgaven', 'het geld dat je uitgeeft'], ['het budget', 'een overzicht van wat je binnenkrijgt en uitgeeft'], ['het minimumloon', 'het laagste loon dat een werkgever mag betalen']] };
+
+BL_TEKSTEN.push(
+  { id: 'v7-ge-1', thema: 'geld', niv: 7, nr: 1, titel: 'Een bijbaan op je dertiende', struct: 'opsomming',
+    sam: 'Voor jongeren van dertien en veertien gelden strenge regels over het soort werk en de werktijden; vanaf vijftien mag je meer en heb je recht op het minimumjeugdloon.',
+    al: [
+      ['Veel jongeren willen graag hun eigen geld verdienen.', 'Een bijbaan lijkt dan een goed idee.', 'Maar wist je dat er voor jongeren onder de vijftien strenge regels gelden?', 'De overheid wil zo voorkomen dat werk ten koste gaat van school, sport en rust.'],
+      ['De eerste regel gaat over het soort werk.', 'Als je dertien of veertien bent, mag je alleen licht werk doen.', 'Denk aan vakken vullen in de supermarkt of folders bezorgen.', 'Zwaar werk, werk met gevaarlijke machines of werk in een fabriek is verboden.', 'Ook kleine klusjes rond het huis en in de buurt mogen, zoals oppassen of een auto wassen.'],
+      ['De tweede regel gaat over de tijd.', 'Je mag alleen werken tussen zeven uur ’s ochtends en zeven uur ’s avonds.', 'Op een schooldag mag je hooguit twee uur werken, en dan alleen klusjes rond het huis en in de buurt.', 'In een schoolweek mag je in totaal niet meer dan twaalf uur werken.'],
+      ['Op een vrije dag, zoals de zaterdag, mag je langer werken: maximaal zeven uur.', 'In de vakantie mag je in een week tot vijfendertig uur werken.', 'Dat mag je wel maar vier weken per jaar doen.', 'Zo blijft er genoeg tijd over om echt vakantie te hebben.'],
+      ['Vanaf je vijftiende verandert er veel.', 'Je mag dan meer soorten werk doen.', 'Bovendien heb je vanaf die leeftijd recht op het minimumjeugdloon.', 'Dat is het laagste loon dat een werkgever je mag betalen.', 'Onder de vijftien is er geen wettelijk minimumloon, dus een werkgever kan je dan minder betalen.']
+    ],
+    vragen: [
+      { vh: 'bewaken', vorm: 'mc', v: 'Waarom zijn er volgens alinea 1 regels voor jonge werkers?',
+        o: [{ t: 'Werk mag niet ten koste gaan van school en rust.', ok: 1 }, { t: 'Werkgevers willen liever geen jonge werknemers hebben.', f: 'eigen' }, { t: 'Jongeren verdienen anders veel te veel geld met hun werk.', f: 'eigen' }, { t: 'Alle bijbanen zijn gevaarlijk voor jongeren onder de achttien.', f: 'eigen' }],
+        bw: [0, 3], hint: 'Lees de laatste zin van alinea 1. Wat wil de overheid voorkomen?',
+        uitleg: 'De overheid wil voorkomen dat werk ten koste gaat van school, sport en rust. Daarom zijn er regels.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 2 op de zin die zegt welk werk je met dertien níét mag doen.',
+        ok: [[1, 3]], al: 1,
+        hint: 'Zoek het woord "verboden".',
+        uitleg: 'Zwaar werk, werk met gevaarlijke machines en werk in een fabriek zijn verboden.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Daan is dertien. Hij mag op een woensdagmiddag na school twee uur vakken vullen in de supermarkt.', ok: 'niet', bw: [2, 2],
+        hint: 'Lees alinea 3. Welk werk mag je op een schooldag doen?',
+        uitleg: 'Op een schooldag mag je met dertien alleen klusjes rond het huis en in de buurt doen. Vakken vullen mag Daan alleen op een vrije dag.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 5 op het woord dat aangeeft dat er nog iets bij komt.',
+        ok: [[4, 2, 'Bovendien']], al: 4,
+        hint: 'Zoek een woord met de betekenis "en ook nog".',
+        uitleg: '"Bovendien" betekent "en ook nog". Je mag meer soorten werk doen, en je krijgt ook nog recht op het minimumjeugdloon.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat is het "minimumjeugdloon"?',
+        o: [{ t: 'Het laagste loon dat je mag krijgen', ok: 1 }, { t: 'Het loon dat alle jongeren precies krijgen', f: 'eigen' }, { t: 'Het zakgeld dat je van je ouders krijgt', f: 'eigen' }, { t: 'Een extra beloning als je heel hard hebt gewerkt', f: 'eigen' }],
+        bw: [4, 3], hint: 'De zin na het woord legt uit wat het is.',
+        uitleg: 'De tekst legt het zelf uit: het is het laagste loon dat een werkgever je mag betalen.' },
+      { vh: 'structuur', vorm: 'schema', v: 'Vul het schema in: waar gaat elke alinea over?',
+        vakken: ['Alinea 2', 'Alinea 3', 'Alinea 5'],
+        items: ['Het soort werk', 'De werktijden op schooldagen', 'Wat er verandert vanaf vijftien'],
+        hint: 'Lees steeds de eerste zin van de alinea.', uitleg: 'Alinea 2 begint met "De eerste regel gaat over het soort werk", alinea 3 met "De tweede regel gaat over de tijd" en alinea 5 met "Vanaf je vijftiende verandert er veel".' },
+      { vh: 'bewaken', vorm: 'wn', v: 'De meeste jongeren van dertien hebben een bijbaan.', ok: 'staat',
+        hint: 'Zoek in de tekst hoeveel jongeren een bijbaan hebben.',
+        uitleg: 'De tekst zegt dat veel jongeren geld willen verdienen, maar niet hoeveel er echt een bijbaan hebben.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v7-ge-2', thema: 'geld', niv: 7, nr: 2, soort: 'column', titel: 'Sparen is saai (of toch niet?)', struct: 'betoog',
+    sam: 'De schrijver vond sparen eerst saai, maar door te sparen voor een fiets ontdekte hij dat sparen je leert vooruitdenken en keuzes maken.',
+    al: [
+      ['Mijn oma zegt altijd: "Wie wat bewaart, die heeft wat."', 'Vroeger vond ik dat een ouderwetse en saaie spreuk.', 'Waarom zou je geld in een spaarpot stoppen als je er ook meteen iets leuks van kunt kopen?'],
+      ['Toch ben ik van gedachten veranderd.', 'Vorig jaar wilde ik heel graag een nieuwe fiets.', 'Ik kreeg elke week zakgeld, maar dat gaf ik steeds meteen uit aan snoep en kleine dingen.', 'Elke keer dacht ik: volgende week begin ik echt met sparen.', 'Na een half jaar had ik nog steeds niets opzij gezet.', 'Steeds weer verdween mijn zakgeld aan dingen die ik een week later alweer vergeten was.'],
+      ['Toen bedacht ik een spaarplan.', 'Ik zette elke week de helft van mijn zakgeld apart, op een spaarrekening.', 'Daarnaast verdiende ik wat extra met het uitlaten van de hond van de buren.', 'Na negen maanden had ik genoeg geld voor de fiets.', 'Ik was nog nooit zo trots op iets wat ik had gekocht.', 'Bovendien wist ik nu precies hoeveel moeite zo’n fiets eigenlijk kost.'],
+      ['Sommige vrienden zeggen dat sparen voor jongeren geen zin heeft.', 'De rente op een spaarrekening is immers heel laag.', 'Dat klopt wel, maar daar gaat het niet om.', 'Sparen leert je vooruitdenken en keuzes maken.', 'Dat heb je later ook nodig, als je zelf je huur en je boodschappen moet betalen.'],
+      ['Ik zeg niet dat je nooit iets leuks mag kopen.', 'Maar probeer eens een deel van je geld apart te zetten.', 'Mijn oma had gelijk, ook al wilde ik dat vroeger niet horen.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'mc', v: 'Wat doet de schrijver vooral in alinea 2 en 3?',
+        o: [{ t: 'Een eigen ervaring vertellen', ok: 1 }, { t: 'Een tegenargument weerleggen', f: 'structuur' }, { t: 'Uitleggen hoe rente bij een bank precies werkt', f: 'verkeerdeplek' }, { t: 'Zijn vrienden om advies vragen', f: 'eigen' }],
+        hint: 'Over wie gaan alinea 2 en 3? Wat is er gebeurd?',
+        uitleg: 'In alinea 2 en 3 vertelt de schrijver wat hij zelf heeft meegemaakt: hoe hij spaarde voor een fiets.' },
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 4 op de zin met het belangrijkste argument van de schrijver voor sparen.',
+        ok: [[3, 3]], al: 3,
+        hint: 'Waarom is sparen volgens de schrijver wél zinvol?',
+        uitleg: '"Sparen leert je vooruitdenken en keuzes maken." Dat is waarom sparen volgens de schrijver zin heeft.' },
+      { vh: 'infereren', vorm: 'wn', v: 'De schrijver denkt nu anders over de spreuk van zijn oma dan vroeger.', ok: 'waar', bw: [4, 2],
+        hint: 'Vergelijk alinea 1 met de laatste zin van de tekst.',
+        uitleg: 'Vroeger vond hij de spreuk saai. Aan het eind zegt hij dat zijn oma gelijk had.' },
+      { vh: 'signaal', vorm: 'gat', v: 'Welk woord past op de lege plek in alinea 4?', plek: [3, 2], woord: 'maar',
+        o: [{ t: 'maar', ok: 1 }, { t: 'want', f: 'signaal' }, { t: 'dus', f: 'signaal' }, { t: 'omdat', f: 'signaal' }],
+        hint: 'De schrijver geeft zijn vrienden eerst gelijk. Zegt hij daarna iets wat daartegenin gaat?',
+        uitleg: 'De rente is laag, dat klopt. Maar volgens de schrijver gaat het daar niet om. Dat is een tegenstelling, dus past "maar".' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 4 staat "daar gaat het niet om". Klik in de zin ervoor op het woord waar het volgens de schrijver níét om gaat.',
+        ok: [[3, 1, 'rente']], al: 3,
+        hint: 'Wat noemen de vrienden als reden om niet te sparen?',
+        uitleg: 'De vrienden zeggen dat de rente laag is. Volgens de schrijver gaat het bij sparen niet om de rente.' },
+      { vh: 'kritisch', vorm: 'mc', v: 'Welk tegenargument noemt de schrijver?',
+        o: [{ t: 'De rente op sparen is laag.', ok: 1 }, { t: 'Een fiets is veel te duur voor jongeren.', f: 'eigen' }, { t: 'Zakgeld is bedoeld om snoep van te kopen.', f: 'eigen' }, { t: 'Oma’s hebben ouderwetse ideeën over geld.', f: 'eigen' }],
+        bw: [3, 1], hint: 'Een tegenargument is wat iemand met een andere mening zegt. Lees het begin van alinea 4.',
+        uitleg: 'De vrienden vinden sparen zinloos, omdat de rente op een spaarrekening laag is. Dat is het tegenargument.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'De schrijver kreeg tien euro per week voor het uitlaten van de hond.', ok: 'staat',
+        hint: 'Zoek in alinea 3 hoeveel de schrijver verdiende.',
+        uitleg: 'Er staat alleen dat hij "wat extra" verdiende. Hoeveel dat was, staat er niet.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v7-ge-3', thema: 'geld', niv: 7, nr: 3, soort: 'tabel', titel: 'Het budget van Noor', struct: 'probleem',
+    sam: 'Noor krijgt kleedgeld en had in het begin te weinig over, maar met een budget houdt ze nu overzicht en zet ze elke maand geld opzij.',
+    al: [
+      ['Noor is veertien en zit in de tweede klas.', 'Sinds dit schooljaar krijgt ze niet alleen zakgeld, maar ook kleedgeld.', 'Daarvan moet ze zelf haar kleding en schoenen kopen.', 'Haar ouders vinden dat ze zo leert om met geld om te gaan.', 'Elke maand krijgt ze het geld in één keer op haar bankrekening.'],
+      ['In het begin ging het mis.', 'In de eerste maand kocht Noor in één keer een dure trui.', 'Daarna had ze geen geld meer voor nieuwe sportschoenen, terwijl haar oude schoenen kapot waren.', 'Ze moest drie weken wachten voordat ze nieuwe kon kopen.'],
+      ['Daarom maakte ze samen met haar vader een budget.', 'Een budget is een overzicht van wat je elke maand binnenkrijgt en wat je uitgeeft.', 'Bovenaan staan de inkomsten, daaronder de uitgaven.', 'Zo ziet Noor in één oogopslag of ze genoeg overhoudt.', 'Haar vader helpt haar alleen nog als ze daar zelf om vraagt.'],
+      ['Noor zet elke maand ook een bedrag opzij.', 'Dat spaargeld is voor grote aankopen, zoals een winterjas, en voor onverwachte kosten.', 'Als haar fiets een lekke band heeft, hoeft ze nu niet meer bij haar ouders aan te kloppen.', 'Ze vindt het fijn dat ze daar nu zelf over kan beslissen.'],
+      ['Het Nibud, een organisatie die mensen advies geeft over geld, vindt kleedgeld een goede manier om te oefenen.', 'Het raadt aan om klein te beginnen, bijvoorbeeld alleen met geld voor sokken en ondergoed.', 'Gaat dat goed, dan kunnen ouders het bedrag langzaam groter maken.', 'Zo leren kinderen stap voor stap om zelf verstandige keuzes te maken.']
+    ],
+    tabel: { titel: 'Het budget van Noor (per maand)', kop: ['Post', 'Bedrag'], rijen: [['Inkomsten: zakgeld', '€ 25'], ['Inkomsten: kleedgeld', '€ 40'], ['Inkomsten: oppassen', '€ 30'], ['Uitgaven: telefoonabonnement', '€ 10'], ['Uitgaven: kleding en schoenen', '€ 35'], ['Uitgaven: eten en drinken buiten de deur', '€ 20'], ['Opzij zetten', '€ 25']], bron: 'Voorbeeldbudget' },
+    vragen: [
+      { vh: 'bewaken', vorm: 'mc', v: 'Hoeveel geld krijgt Noor volgens de tabel in totaal per maand binnen?',
+        o: [{ t: '€ 95', ok: 1 }, { t: '€ 65', f: 'deel' }, { t: '€ 40', f: 'deel' }, { t: '€ 90', f: 'verkeerdeplek' }],
+        hint: 'Tel alle inkomsten bij elkaar op.',
+        uitleg: 'Zakgeld € 25 + kleedgeld € 40 + oppassen € 30 = € 95.' },
+      { vh: 'woord', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 3 op de zin die uitlegt wat een budget is.',
+        ok: [[2, 1]], al: 2,
+        hint: 'Zoek de zin die begint met "Een budget is".',
+        uitleg: '"Een budget is een overzicht van wat je elke maand binnenkrijgt en wat je uitgeeft."' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Bij een lekke band hoeft Noor nu niet meer om geld te vragen.', ok: 'waar', bw: [3, 2],
+        hint: 'Lees alinea 4. Waarvoor is het geld dat Noor opzij zet?',
+        uitleg: 'Noor zet elke maand geld opzij voor onverwachte kosten. Daarom hoeft ze bij een lekke band niet meer bij haar ouders aan te kloppen.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom ging het in de eerste maand mis?',
+        o: [{ t: 'Ze gaf veel tegelijk uit.', ok: 1 }, { t: 'Ze kreeg te weinig kleedgeld van haar ouders.', f: 'eigen' }, { t: 'Haar schoenen waren al heel lang kapot.', f: 'deel' }, { t: 'Ze vergat haar telefoonabonnement te betalen.', f: 'eigen' }],
+        bw: [1, 1], hint: 'Wat kocht Noor in de eerste maand, en wat gebeurde er daarna?',
+        uitleg: 'Ze kocht in één keer een dure trui. Daarna had ze geen geld meer voor schoenen.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 3 op het woord dat een gevolg aankondigt.',
+        ok: [[2, 0, 'Daarom']], al: 2,
+        hint: 'Het budget kwam er na wat er misging. Zoek het signaalwoord.',
+        uitleg: 'Het ging mis met de trui en de schoenen. "Daarom" maakte Noor een budget. Daarom kondigt een gevolg aan.' },
+      { vh: 'bewaken', vorm: 'mc', v: 'Waaraan geeft Noor volgens de tabel het meeste geld uit?',
+        o: [{ t: 'Kleding en schoenen', ok: 1 }, { t: 'Haar telefoonabonnement', f: 'deel' }, { t: 'Eten en drinken buiten de deur', f: 'deel' }, { t: 'Het telefoonabonnement van haar zus', f: 'eigen' }],
+        hint: 'Kijk in de tabel bij de uitgaven. Welk bedrag is het hoogst?',
+        uitleg: 'Kleding en schoenen kosten € 35. Dat is meer dan het telefoonabonnement (€ 10) en eten en drinken (€ 20).' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Noor krijgt meer kleedgeld dan de meeste kinderen van haar leeftijd.', ok: 'staat',
+        hint: 'Zoek in de tekst of Noor wordt vergeleken met andere kinderen.',
+        uitleg: 'De tekst vertelt hoeveel kleedgeld Noor krijgt, maar niet hoeveel andere kinderen krijgen.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v7-ge-4', thema: 'geld', niv: 7, nr: 4, titel: 'Nu kopen, later betalen', struct: 'probleem',
+    sam: 'Achteraf betalen voelt handig, maar eigenlijk leen je geld en raak je makkelijk het overzicht kwijt; koop daarom alleen wat je nu al kunt betalen.',
+    al: [
+      ['Je ziet een paar sneakers in een webwinkel.', 'Bij het afrekenen staat er een knop: "Nu kopen, later betalen."', 'Handig, denk je.', 'Je krijgt de schoenen meteen en betaalt pas over een paar weken.', 'Maar achter die handige knop zit een risico.'],
+      ['Bij achteraf betalen betaal je de winkel niet zelf.', 'Een betaalbedrijf betaalt de winkel voor je.', 'Jij moet dat bedrijf daarna binnen een paar weken terugbetalen.', 'Eigenlijk leen je dus geld, ook al voelt het niet zo.', 'Het betaalbedrijf krijgt daarvoor zelf geld van de winkel.'],
+      ['Het probleem is dat je makkelijk het overzicht kwijtraakt.', 'Je koopt hier iets en daar iets, en al die rekeningen komen later tegelijk binnen.', 'Wie dan niet op tijd betaalt, krijgt een herinnering en daarna vaak extra kosten.', 'Zo kan een kleine aankoop flink duurder worden.', 'Bij een paar aankopen tegelijk loopt dat bedrag snel op.'],
+      ['Om achteraf te betalen moet je meestal minstens achttien jaar zijn.', 'Toch gebruiken ook jongere tieners het soms, bijvoorbeeld via het account van een ouder of een oudere broer of zus.', 'Deskundigen maken zich daar zorgen over.', 'Ze zijn bang dat jongeren er zo aan wennen om dingen te kopen die ze nog niet kunnen betalen.'],
+      ['Hoe voorkom je problemen?', 'Koop alleen iets als je het geld nu al hebt.', 'Schrijf op wat je nog moet betalen en wanneer.', 'En vraag jezelf af: zou ik dit ook kopen als ik meteen moest betalen?', 'Is het antwoord nee, dan kun je het beter laten liggen.']
+    ],
+    vragen: [
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 2 op de zin die zegt wat achteraf betalen eigenlijk is.',
+        ok: [[1, 3]], al: 1,
+        hint: 'Zoek het woord "eigenlijk".',
+        uitleg: '"Eigenlijk leen je dus geld, ook al voelt het niet zo." Het betaalbedrijf betaalt voor je, en jij betaalt het later terug.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "het overzicht kwijtraken" in alinea 3?',
+        o: [{ t: 'Niet meer weten wat je moet betalen', ok: 1 }, { t: 'Je bankpas of je telefoon verliezen', f: 'letterlijk' }, { t: 'Geen zin meer hebben om te winkelen', f: 'eigen' }, { t: 'Een rekening per ongeluk twee keer betalen', f: 'eigen' }],
+        bw: [2, 1], hint: 'Lees de zin erna. Wat gebeurt er met al die rekeningen?',
+        uitleg: 'Je koopt hier en daar iets, en de rekeningen komen later tegelijk. Dan weet je niet meer goed wat je nog moet betalen.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Bij achteraf betalen betaal je na een paar weken zelf aan de winkel.', ok: 'niet', bw: [1, 2],
+        hint: 'Lees alinea 2. Aan wie betaal je terug?',
+        uitleg: 'Het betaalbedrijf betaalt de winkel. Jij betaalt daarna het betaalbedrijf terug, niet de winkel.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 3 op het woord dat zegt dat er iets na een herinnering gebeurt.',
+        ok: [[2, 2, 'daarna']], al: 2,
+        hint: 'Wat gebeurt er eerst, en wat komt erna? Zoek een tijdwoord.',
+        uitleg: 'Eerst krijg je een herinnering, "daarna" vaak extra kosten. "Daarna" geeft de volgorde aan.' },
+      { vh: 'kritisch', vorm: 'mc', v: 'Wat wil de schrijver vooral met deze tekst?',
+        o: [{ t: 'Lezers waarschuwen voor een risico', ok: 1 }, { t: 'Lezers overhalen om sneakers te kopen', f: 'omgekeerd' }, { t: 'Uitleggen hoe je zelf een webwinkel begint', f: 'eigen' }, { t: 'Laten zien dat betaalbedrijven verboden moeten worden', f: 'eigen' }],
+        hint: 'Kijk naar het eind van alinea 1 en naar de tips in de laatste alinea.',
+        uitleg: 'De schrijver noemt het risico van achteraf betalen en geeft tips om problemen te voorkomen. Het doel is waarschuwen.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in de laatste alinea op de vraag die je jezelf kunt stellen voordat je iets koopt.',
+        ok: [[4, 3]], al: 4,
+        hint: 'Zoek een zin met een vraagteken, maar niet de eerste zin van de alinea.',
+        uitleg: '"Zou ik dit ook kopen als ik meteen moest betalen?" Met die vraag kun je controleren of je iets echt wilt.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Webwinkels verkopen meer als klanten achteraf kunnen betalen.', ok: 'staat',
+        hint: 'Zoek in de tekst wat achteraf betalen voor de webwinkel betekent.',
+        uitleg: 'De tekst gaat over wat achteraf betalen voor jou betekent. Of webwinkels er meer door verkopen, staat er niet.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v7-ge-5', thema: 'geld', niv: 7, nr: 5, soort: 'interview', titel: '"Ik bak taarten voor verjaardagen"', struct: 'tijd',
+    sam: 'Lotte (15) bakt taarten voor verjaardagen; ze begon klein, leerde van fouten en zegt dat je met een eigen klus ook leert plannen en met klanten omgaan.',
+    al: [
+      ['Lotte is vijftien en zit in de derde klas.', 'In het weekend bakt ze taarten voor verjaardagen van buren en bekenden.', 'Ze doet dat al drie jaar, naast school en hockey.', 'Voor de schoolkrant vroegen we haar hoe ze daarmee begon.'],
+      ['Hoe kwam je op het idee?', '"Ik bakte al jaren graag, gewoon voor mezelf.', 'Op mijn twaalfde maakte ik een taart voor de verjaardag van mijn buurvrouw.', 'Een week later belde haar dochter of ik er ook een voor haar feestje kon maken.', 'Toen dacht ik: misschien kan ik hier wat mee verdienen."'],
+      ['Ging alles meteen goed?', '"Nee, zeker niet.', 'Mijn eerste taart voor een klant was in de zon gezet en zakte helemaal in.', 'Ik heb toen een nieuwe gebakken en die niet laten betalen.', 'Sindsdien vraag ik altijd waar en wanneer het feest is.', 'Een taart met slagroom kan echt niet lang buiten staan."'],
+      ['Wat verdien je eraan?', '"Minder dan je denkt.', 'Van het geld dat ik krijg, gaat een groot deel naar boter, eieren en suiker.', 'Ik heb uitgerekend dat ik per uur ongeveer drie euro overhoud.', 'Voor een bijbaan zou ik meer krijgen, maar dit vind ik veel leuker.', 'Wel wil ik mijn prijzen binnenkort een beetje verhogen."'],
+      ['Wat heb je er vooral van geleerd?', '"Plannen.', 'Als ik op zaterdag een taart moet leveren, moet ik mijn huiswerk dus eerder af hebben.', 'En ik heb geleerd om met klanten te praten.', 'Vroeger vond ik dat eng, nu bel ik gewoon op.', 'Dat had ik op school nooit zo goed geleerd."']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'schema', v: 'Vul het schema in: waar gaat elk antwoord van Lotte over?',
+        vakken: ['Alinea 2', 'Alinea 3', 'Alinea 5'],
+        items: ['Hoe Lotte begon', 'Wat er misging', 'Wat Lotte heeft geleerd'],
+        hint: 'Lees steeds de vraag aan het begin van de alinea.', uitleg: 'Elke alinea begint met een vraag. Alinea 2 vraagt hoe ze op het idee kwam, alinea 3 of alles meteen goed ging, en alinea 5 wat ze ervan heeft geleerd.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Lotte liet de klant de ingezakte taart toch betalen.', ok: 'niet', bw: [2, 3],
+        hint: 'Lees alinea 3. Wat deed Lotte na de ingezakte taart?',
+        uitleg: 'Lotte bakte een nieuwe taart en liet die niet betalen.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 2 staat "of ik er ook een voor haar feestje kon maken". Klik in de zin op het woord waarmee "haar" bedoeld wordt.',
+        ok: [[1, 3, 'dochter']], al: 1,
+        hint: 'Wie belde Lotte op? Voor wiens feestje was de taart?',
+        uitleg: 'De dochter van de buurvrouw belde. "Haar feestje" is het feestje van die dochter.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom vraagt Lotte nu altijd waar en wanneer het feest is?',
+        o: [{ t: 'Zo kan ze voorkomen dat een taart smelt.', ok: 1 }, { t: 'Dan kan ze zelf ook naar het feest toe gaan.', f: 'eigen' }, { t: 'Ze wil weten hoeveel gasten er op het feest komen.', f: 'eigen' }, { t: 'De klant moet dan van tevoren betalen.', f: 'eigen' }],
+        bw: [2, 2], hint: 'Wat ging er mis bij haar eerste taart voor een klant?',
+        uitleg: 'Haar eerste taart zakte in doordat hij in de zon stond. Als ze weet waar en wanneer het feest is, kan ze daar rekening mee houden.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 4 op de zin die zegt waarom Lotte geen gewone bijbaan neemt.',
+        ok: [[3, 4]], al: 3,
+        hint: 'Lotte verdient minder dan bij een bijbaan. Waarom doet ze het toch?',
+        uitleg: '"Voor een bijbaan zou ik meer krijgen, maar dit vind ik veel leuker." Ze kiest voor het bakken omdat ze het leuker vindt.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Lotte houdt per uur minder over dan ze bij een bijbaan zou verdienen.', ok: 'waar', bw: [3, 4],
+        hint: 'Lees de laatste twee zinnen van alinea 4.',
+        uitleg: 'Ze houdt ongeveer drie euro per uur over. Bij een bijbaan zou ze meer krijgen, zegt ze zelf.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Lotte wil later een eigen bakkerij beginnen.', ok: 'staat',
+        hint: 'Zoek in het interview wat Lotte later wil worden.',
+        uitleg: 'Lotte vertelt wat ze nu doet en wat ze heeft geleerd. Over later zegt ze niets.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v7-ge-6', thema: 'geld', niv: 7, nr: 6, soort: 'twee', titel: 'Snel geld verdienen?', struct: 'vergelijking',
+    sam: 'Tekst A belooft snel geld als je je bankpas uitleent; tekst B legt uit dat je dan een geldezel bent, met grote gevolgen zoals een geblokkeerde rekening en straf.',
+    delen: [
+      { van: 0, naam: 'Tekst A', titel: 'Snel €300 verdienen!', bron: 'Bericht op sociale media van een onbekend account' },
+      { van: 2, naam: 'Tekst B', titel: 'Word geen geldezel', bron: 'Uitleg gebaseerd op informatie van banken en de politie' }
+    ],
+    al: [
+      ['Wil jij ook snel geld verdienen?', 'Leen je bankpas één dag aan ons uit en krijg €300!', 'Er wordt alleen wat geld op je rekening gezet en weer afgehaald.', 'Helemaal veilig en legaal, honderden jongeren deden je al voor.', 'Ook jij kunt dit weekend al rijk zijn.'],
+      ['Stuur ons snel een berichtje, want we hebben nog maar een paar plekken over!', 'Je pas krijg je dezelfde dag terug.', 'Geen gedoe en niemand komt erachter.'],
+      ['Criminelen zoeken vaak jongeren die hun bankpas of hun rekening willen uitlenen.', 'Ze zetten dan geld op jouw rekening dat ze bij anderen hebben gestolen, en halen het er meteen weer af.', 'Zo is het voor de politie moeilijk te zien waar het geld vandaan komt.', 'Wie zijn rekening hiervoor uitleent, heet een geldezel.', 'Criminelen benaderen jongeren vaak via sociale media, op school of op straat.'],
+      ['Een geldezel is zelf ook strafbaar, ook als je niet wist waar het geld vandaan kwam.', 'De bank blokkeert je rekening meteen.', 'Die blokkade wordt centraal geregistreerd, zodat je ook bij een andere bank geen rekening meer kunt openen.', 'Bovendien moet je het verdwenen geld vaak zelf terugbetalen.', 'Zonder bankrekening is het daarna lastig om bijvoorbeeld een bijbaan te nemen of je telefoonabonnement te betalen.'],
+      ['Krijg je zo’n bericht?', 'Reageer dan niet en vertel het aan iemand die je vertrouwt.', 'Een bankpas en je pincode zijn alleen voor jou bedoeld.', 'Heb je al meegedaan?', 'Neem dan meteen contact op met je bank of de politie.']
+    ],
+    vragen: [
+      { vh: 'kritisch', vorm: 'mc', v: 'Waarom is tekst A niet te vertrouwen?',
+        o: [{ t: 'Het is een truc van criminelen.', ok: 1 }, { t: 'Je pas krijg je pas na een week terug.', f: 'deel' }, { t: 'Er staat geen bedrag in het bericht.', f: 'omgekeerd' }, { t: 'Het bericht is geschreven door de bank.', f: 'eigen' }],
+        bw: [2, 0], hint: 'Lees tekst B. Wie zoeken jongeren die hun bankpas willen uitlenen?',
+        uitleg: 'Tekst B legt uit dat criminelen zo jongeren zoeken om gestolen geld via hun rekening te laten lopen. Tekst A is precies zo’n bericht.' },
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in tekst A op de zin die volgens tekst B niet klopt.',
+        ok: [[0, 3]], al: 0,
+        hint: 'Wat zegt tekst A over veilig en legaal? Wat zegt tekst B over strafbaar?',
+        uitleg: 'Tekst A zegt dat het "veilig en legaal" is. Volgens tekst B is een geldezel juist strafbaar.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Een geldezel kan na een blokkade gewoon een rekening bij een andere bank openen.', ok: 'niet', bw: [3, 2],
+        hint: 'Lees alinea 4. Wat gebeurt er met de blokkade?',
+        uitleg: 'De blokkade wordt centraal geregistreerd. Daardoor kun je ook bij een andere bank geen rekening meer openen.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat is een "geldezel"?',
+        o: [{ t: 'Iemand die zijn rekening uitleent', ok: 1 }, { t: 'Iemand die veel geld op een spaarrekening zet', f: 'eigen' }, { t: 'Een dier dat vroeger geld vervoerde', f: 'letterlijk' }, { t: 'Een medewerker van de bank', f: 'eigen' }],
+        bw: [2, 3], hint: 'De laatste zin van alinea 3 legt het uit.',
+        uitleg: 'Wie zijn rekening uitleent zodat criminelen er geld over laten lopen, heet een geldezel.' },
+      { vh: 'infereren', vorm: 'klik', doel: 'zin', v: 'Klik in tekst A op de zin die je haast probeert te geven.',
+        ok: [[1, 0]], al: 1,
+        hint: 'Zoek een zin die zegt dat je niet moet wachten.',
+        uitleg: '"Stuur ons snel een berichtje, want we hebben nog maar een paar plekken over!" Zo willen ze dat je reageert zonder na te denken.' },
+      { vh: 'verwijzen', vorm: 'wn', v: 'In alinea 4 verwijst "Die blokkade" naar het blokkeren van je bankrekening.', ok: 'waar', bw: [3, 1],
+        hint: 'Wat wordt er in de zin ervoor geblokkeerd?',
+        uitleg: 'In de zin ervoor staat dat de bank je rekening blokkeert. "Die blokkade" gaat daarover.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Het account uit tekst A heeft al eerder jongeren opgelicht.', ok: 'staat',
+        hint: 'Staat er in tekst B iets over dit account?',
+        uitleg: 'Tekst A zegt dat honderden jongeren het al deden, maar of dat klopt en wat er met hen gebeurde, staat nergens.' }
+    ] }
+);
+
 if (typeof module !== 'undefined') module.exports = { BL_THEMAS, BL_TEKSTEN, BL_MICRO, BL_VOORKENNIS, BL_VOORDOEN };
