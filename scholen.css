@@ -1,0 +1,142 @@
+/* Scholenpagina op-niveau.nl (10-12-2026), in de stijl van de nieuwe voorpagina.
+   Alleen klassen met sc-; kop, voettekst en held komen uit op-niveau.css, site.css en voorpagina.css. */
+.sc section{padding:3.4rem 0 0}
+.sc-kop{max-width:760px;margin-bottom:1.6rem}
+.sc-kop h2{font-size:clamp(1.55rem,3.2vw,2.3rem);line-height:1.15;margin:.4rem 0 .5rem}
+.sc-kop p{color:var(--on-zacht);font-size:1.08rem;margin:0}
+.sc-kaart{background:var(--on-kaart);border:1px solid var(--on-lijn);border-radius:20px;box-shadow:var(--on-schaduw)}
+.sc-v{list-style:none;padding:0;margin:.8rem 0 0}
+.sc-v li{margin:.45rem 0;padding-left:1.5rem;position:relative;font-size:.98rem}
+.sc-v li::before{content:"✓";position:absolute;left:0;color:var(--on-turkoois);font-weight:800}
+.sc-x li::before{content:"✕";color:#C0453A}
+.sc-label{display:inline-block;font:700 .7rem var(--on-kop);letter-spacing:.1em;text-transform:uppercase;padding:.3rem .7rem;border-radius:999px}
+.sc-l-o{background:#FDEBDC;color:#9C4A10}.sc-l-t{background:#E3F6F3;color:#0E6B63}.sc-l-p{background:#EEE8FB;color:#5A3AAE}
+
+.sc .vp-held{grid-template-columns:1fr 1fr}
+@media (max-width:960px){.sc .vp-held{grid-template-columns:1fr}}
+/* held: dashboard in een laptoprand */
+.sc-scherm{position:relative;margin:0 0 2rem;justify-self:stretch}
+.sc-scherm .lt{background:#0a1230;border-radius:16px;padding:9px;box-shadow:0 28px 60px -18px rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.1)}
+.sc-scherm img{display:block;width:100%;height:auto;border-radius:9px}
+.sc-zweef{position:absolute;left:-28px;bottom:-26px;background:#fff;color:var(--on-ink);border-radius:16px;padding:.8rem 1rem;box-shadow:0 18px 40px rgba(0,0,0,.3);max-width:250px;font-size:.85rem}
+.sc-zweef b{display:block;font-family:var(--on-kop);font-size:.95rem}
+.sc-zweef span{color:var(--on-zacht)}
+
+/* cijfers */
+.sc-cijfers{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.sc-cijfer{padding:1.3rem;text-align:center}
+.sc-cijfer b{display:block;font:800 2.5rem/1 var(--on-kop);color:var(--on-navy)}
+.sc-cijfer span{display:block;color:var(--on-zacht);font-size:.93rem;margin-top:.5rem}
+
+/* rollen */
+.sc-rollen{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.sc-rol{overflow:hidden;display:flex;flex-direction:column}
+.sc-rol img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--on-lijn)}
+.sc-rol .in{padding:1.2rem 1.35rem 1.4rem}
+.sc-rol h3{font-size:1.3rem;margin:.55rem 0 .4rem}
+.sc-rol p{color:var(--on-zacht);margin:0;font-size:.98rem}
+
+/* schoollicentie */
+.sc-licentie{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:center;padding:2.2rem}
+.sc-licentie h2{font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.15;margin:.4rem 0 .6rem}
+.sc-licentie>div>p{color:var(--on-zacht);font-size:1.05rem;margin:0}
+.sc-route{list-style:none;padding:0;margin:0;display:grid;gap:.75rem}
+.sc-route li{display:flex;gap:.85rem;align-items:flex-start;background:var(--on-bg);border:1px solid var(--on-lijn);border-radius:16px;padding:.9rem 1rem}
+.sc-route .n{flex:none;width:2rem;height:2rem;border-radius:50%;color:#fff;display:grid;place-items:center;font:800 .95rem var(--on-kop)}
+.sc-route b{font-family:var(--on-kop);display:block}
+.sc-route span.t{color:var(--on-zacht);font-size:.95rem}
+
+/* uniek */
+.sc-uniek{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.sc-punt{padding:1.3rem}
+.sc-punt .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.35rem;margin-bottom:.6rem}
+.sc-punt h3{font-size:1.08rem;margin:0 0 .35rem}
+.sc-punt p{font-size:.95rem;color:var(--on-zacht);margin:0}
+
+/* kwaliteitsdashboard */
+.sc-kwaliteit{background:linear-gradient(120deg,var(--on-navy),#1D3282);color:#fff;border-radius:26px;padding:2.6rem;display:grid;grid-template-columns:1fr 1.05fr;gap:2.4rem;align-items:center}
+.sc-kwaliteit h2{color:#fff;font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.15;margin:.4rem 0 .7rem}
+.sc-kwaliteit p{color:#DCE3F5;margin:0}
+.sc-kwaliteit .sc-v li{color:#fff}
+.sc-kw-cijfers{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.sc-kw-cijfers div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:1rem 1.1rem}
+.sc-kw-cijfers b{display:block;font:800 1.9rem/1.1 var(--on-kop);color:var(--on-geel)}
+.sc-kw-cijfers span{font-size:.88rem;color:#DCE3F5}
+.sc-kw-cijfers small{grid-column:1/-1;font-size:.78rem;color:#B8C2DE}
+
+/* op maat */
+.sc-maat{display:grid;grid-template-columns:1.1fr .9fr;gap:2.4rem;align-items:center}
+.sc-stap{list-style:none;counter-reset:s;padding:0;margin:1rem 0 0}
+.sc-stap li{counter-increment:s;display:flex;gap:.75rem;margin:.7rem 0}
+.sc-stap li::before{content:counter(s);flex:none;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--on-navy);color:#fff;display:grid;place-items:center;font:800 .9rem var(--on-kop)}
+.sc-mock{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin:0}
+.sc-mock .app{border-radius:16px;overflow:hidden;border:1px solid var(--on-lijn);background:#fff;box-shadow:var(--on-schaduw)}
+.sc-mock .bk{padding:.85rem;color:#fff;font:800 .9rem var(--on-kop);min-height:4.2rem}
+.sc-mock .bk small{display:block;font-weight:700;opacity:.85;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase}
+.sc-mock .bd{padding:.85rem;font-size:.8rem;color:var(--on-zacht)}
+.sc-mock .bd b{display:block;color:var(--on-ink);font:800 1rem var(--on-kop);margin-bottom:.4rem}
+.sc-mock .vr{display:inline-block;margin-top:.6rem;padding:.4rem .7rem;border-radius:9px;font:800 .75rem var(--on-kop);color:#fff}
+.sc-mock figcaption{grid-column:1/-1;font-size:.85rem;color:var(--on-zacht);text-align:center}
+
+/* privacy */
+.sc-privacy{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.sc-privacy>div{padding:1.4rem}
+.sc-privacy h3{font-size:1.15rem;margin:0 0 .2rem}
+
+/* starten */
+.sc-starten{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.sc-starten>div{padding:1.3rem}
+.sc-starten .nr{display:inline-grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:50%;color:#fff;font:800 .95rem var(--on-kop);margin-bottom:.6rem}
+.sc-starten h3{font-size:1.08rem;margin:0 0 .35rem}
+.sc-starten p{font-size:.95rem;color:var(--on-zacht);margin:0}
+
+/* vakken */
+.sc-vakken{display:grid;grid-template-columns:repeat(6,1fr);gap:.85rem}
+.sc-vak{padding:1.1rem .7rem;text-align:center;border-top:5px solid var(--c)}
+.sc-vak img{width:54px;height:54px;border-radius:14px}
+.sc-vak h3{font-size:.98rem;margin:.5rem 0 0}
+.sc-binnenkort{margin:1rem 0 0;color:var(--on-zacht)}
+.sc-binnenkort b{font-family:var(--on-kop);color:var(--on-ink)}
+
+/* afsluiter */
+.sc-slot{background:linear-gradient(120deg,var(--on-navy),#22348A);color:#fff;border-radius:26px;padding:2.5rem 2.8rem;display:flex;gap:1.6rem;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:3.4rem}
+.sc-slot h2{color:#fff;font-size:clamp(1.5rem,3vw,2.1rem);margin:.4rem 0 .5rem}
+.sc-slot p{color:#DCE3F5;margin:0;max-width:560px}
+.sc .vp-knoppen{margin-top:0}
+
+@media (max-width:960px){
+  .sc-licentie,.sc-kwaliteit,.sc-maat,.sc-privacy{grid-template-columns:1fr}
+  .sc-rollen,.sc-uniek,.sc-starten{grid-template-columns:1fr 1fr}
+  .sc-vakken{grid-template-columns:repeat(3,1fr)}
+  .sc-cijfers{grid-template-columns:1fr 1fr}
+  .sc-zweef{left:12px}
+}
+@media (max-width:600px){
+  .sc-rollen,.sc-uniek,.sc-starten,.sc-mock{grid-template-columns:1fr}
+  .sc-cijfer b{font-size:2rem}
+  .sc-licentie,.sc-kwaliteit,.sc-slot{padding:1.6rem 1.2rem}
+  .sc-zweef{position:static;margin-top:.8rem;max-width:none}
+}
+
+/* hulpklassen (CSP staat geen inline style toe) */
+.sc-s0{--c:#127F76}
+.sc-s1{--c:#6544B8}
+.sc-s2{--c:#9A6B00}
+.sc-s3{--c:#B03B6A}
+.sc-s4{--c:#B0436E}
+.sc-s5{--c:#C8651A}
+.sc-s6{background:#2E7D4F}
+.sc-s7{background:#E3F6F3}
+.sc-s8{background:#E6F0FB}
+.sc-s9{background:#E8F5EC}
+.sc-s10{background:#EEE8FB}
+.sc-s11{background:#FDEBDC}
+.sc-s12{background:#FFF4D6}
+.sc-s13{background:var(--on-navy)}
+.sc-s14{background:var(--on-oranje)}
+.sc-s15{background:var(--on-paars)}
+.sc-s16{background:var(--on-turkoois)}
+.sc-s17{color:var(--on-zacht);margin:0}
+.sc-s18{color:var(--on-zacht);margin:1rem 0 0}
+.sc-s19{font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.15;margin:.4rem 0 .6rem}
+.sc-s20{margin-top:0}
