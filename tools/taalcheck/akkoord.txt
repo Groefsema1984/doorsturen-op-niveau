@@ -8,6 +8,7 @@ EEN_PAAR_DOET | Een paar jongens bekladden | Een paar jongens bekladden een bush
 EEN_PAAR_DOET | Een paar leerlingen lopen | Een paar leerlingen lopen, omdat ze vlak bij de school wonen.
 EEN_PAAR_DOET | Een paar roestplekken zijn | Een paar roestplekken zijn minder erg dan ongelukken op een gladde weg.
 HET_JE_DIE | die | "Ze" verwijst naar de vapes, ook de vapes met een smaakje die verboden zijn.
+JIJ_LOOP | ze ziek | Opa noemt zijn twee zusjes alleen. Of ze ziek werden, schrijft hij niet.
 KOMMA_AANHALING | , " | "De eerste" zijn de bijen, "de laatste" zijn de wespen.
 LICHT_AMANDELGEUR | bericht echt | Hoe weet je of een bericht echt is?
 MORFOLOGIK_RULE_NL_NL | Artemis-astronauten | De eerste Artemis-astronauten landen in 2030 op de maan.
@@ -20,6 +21,7 @@ MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Omdat Ebbinghaus de toets maakte
 MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Omdat Ebbinghaus ook Engels leerde
 MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Waarom noemt de schrijver het onderzoek van Ebbinghaus?
 MORFOLOGIK_RULE_NL_NL | Epperson | Frank Epperson liet per ongeluk limonade met een stokje buiten bevriezen, en zo ontstond de ijslolly.
+MORFOLOGIK_RULE_NL_NL | Eratosthenes | Rond 240 voor Christus berekende de Griek Eratosthenes zelfs hoe groot de aarde ongeveer is.
 MORFOLOGIK_RULE_NL_NL | Florey | Florey en Chain ontdekten hoe je genoeg penicilline kon maken. Fleming deed het dus niet alleen.
 MORFOLOGIK_RULE_NL_NL | Florey | In 1945 kregen Fleming, Florey en Chain samen de Nobelprijs.
 MORFOLOGIK_RULE_NL_NL | Katniss | Katniss moet overleven in een wrede wedstrijd.

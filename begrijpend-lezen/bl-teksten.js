@@ -8258,4 +8258,245 @@ BL_TEKSTEN.push(
     ] }
 );
 
+BL_THEMAS.push({ id: 'verleden', naam: 'Het verleden dichtbij', ic: '🏛️', zin: 'Gebeurtenissen uit de geschiedenis die je nog steeds terugziet.' });
+BL_VOORKENNIS.verleden = { v: ['Welke gebeurtenis uit de geschiedenis van Nederland ken jij?', 'Waarom zouden we stilstaan bij dingen die lang geleden zijn gebeurd?'], w: [['herdenken', 'samen stilstaan bij iets wat vroeger is gebeurd'], ['de bezetting', 'de tijd dat een ander land de baas was in jouw land'], ['de bron', 'waar informatie vandaan komt'], ['de getuige', 'iemand die iets zelf heeft meegemaakt']] };
+
+BL_TEKSTEN.push(
+  { id: 'v8-ve-1', thema: 'verleden', niv: 8, nr: 1, titel: 'De nacht dat het water kwam', struct: 'tijd',
+    sam: 'In de nacht van 31 januari op 1 februari 1953 braken in Zuidwest-Nederland de dijken door een zware storm; 1836 mensen kwamen om, en daarna werden de Deltawerken gebouwd.',
+    al: [
+      ['Op zaterdag 31 januari 1953 stormde het hevig boven de Noordzee.', 'Tegelijk was het springtij: het water stond toch al extra hoog.', 'De wind blies het zeewater met enorme kracht tegen de kust van Zeeland, Zuid-Holland en Noord-Brabant.', 'Veel mensen gingen die avond gewoon naar bed, zonder te weten wat er ging gebeuren.'],
+      ['In de nacht begonnen de dijken op tientallen plekken te bezwijken.', 'Het water stroomde de polders in, waar mensen in lage huizen sliepen.', 'Telefoon en radio werkten op veel plekken niet, dus waarschuwen was bijna onmogelijk.', 'Wie wakker werd, vluchtte naar zolder of naar het dak.', 'Sommige mensen moesten daar dagenlang wachten op hulp, in de kou en zonder eten.'],
+      ['De ramp was enorm.', 'In Nederland kwamen 1836 mensen om het leven.', 'Ook verdronken tienduizenden koeien, paarden en varkens.', 'Ongeveer honderdduizend mensen moesten hun huis verlaten.', 'Uit binnen- en buitenland kwam hulp: soldaten, vrijwilligers en helikopters uit andere landen hielpen bij het redden en opruimen.'],
+      ['Na de ramp besloot de regering dat zoiets nooit meer mocht gebeuren.', 'Daarom kwam er een groot plan: de Deltawerken.', 'Zeearmen werden afgesloten met dammen, en de dijken werden hoger en sterker gemaakt.', 'Het bekendste onderdeel is de Oosterscheldekering, die in 1986 klaar was.', 'Die heeft grote schuiven die alleen bij storm dichtgaan, zodat de natuur erachter zoveel mogelijk behouden blijft.'],
+      ['Elk jaar rond 1 februari wordt de ramp in Zeeland herdacht.', 'Er zijn ook nog mensen die de nacht zelf hebben meegemaakt.', 'Hun verhalen herinneren ons eraan hoe kwetsbaar een land onder de zeespiegel is.', 'Zo blijft de ramp een les voor de toekomst.']
+    ],
+    vragen: [
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom was de storm in 1953 extra gevaarlijk?',
+        o: [{ t: 'Het was ook springtij.', ok: 1 }, { t: 'De dijken waren net helemaal opnieuw gebouwd.', f: 'eigen' }, { t: 'Het was midden op de dag, toen iedereen aan het werk was.', f: 'omgekeerd' }, { t: 'De Oosterscheldekering stond open.', f: 'eigen' }],
+        bw: [0, 1], hint: 'Lees de tweede zin van alinea 1.',
+        uitleg: 'Tegelijk met de storm was het springtij, dus het water stond al extra hoog.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 2 op de zin die uitlegt waarom mensen niet gewaarschuwd konden worden.',
+        ok: [[1, 2]], al: 1,
+        hint: 'Wat werkte er niet?',
+        uitleg: '"Telefoon en radio werkten op veel plekken niet, dus waarschuwen was bijna onmogelijk."' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Bij de ramp kwamen in Nederland meer dan duizend mensen om.', ok: 'waar', bw: [2, 1],
+        hint: 'Lees alinea 3.',
+        uitleg: 'Er kwamen 1836 mensen om. Dat is meer dan duizend.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 4 op het woord dat een gevolg van het besluit aankondigt.',
+        ok: [[3, 1, 'Daarom']], al: 3,
+        hint: 'De regering besloot dat zoiets nooit meer mocht gebeuren. Wat kwam er daardoor?',
+        uitleg: 'Omdat de regering een nieuwe ramp wilde voorkomen, kwamen "daarom" de Deltawerken.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "bezwijken" in alinea 2?',
+        o: [{ t: 'Kapotgaan', ok: 1 }, { t: 'Hoger gemaakt worden met zandzakken', f: 'omgekeerd' }, { t: 'Overstromen door regen', f: 'eigen' }, { t: 'Gewaarschuwd worden', f: 'verkeerdeplek' }],
+        bw: [1, 1], hint: 'Wat gebeurde er nadat de dijken bezweken?',
+        uitleg: 'Na het bezwijken stroomde het water de polders in. De dijken gingen dus kapot.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 4 staat "Die heeft grote schuiven". Klik op het woord waarnaar "Die" verwijst.',
+        ok: [[3, 3, 'Oosterscheldekering']], al: 3,
+        hint: 'Welk bouwwerk wordt in de zin ervoor genoemd?',
+        uitleg: '"Die" verwijst naar de Oosterscheldekering.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'In 1953 waren er al plannen voor de Oosterscheldekering.', ok: 'staat',
+        hint: 'Staat er in de tekst iets over plannen van vóór de ramp?',
+        uitleg: 'De tekst vertelt alleen dat de Deltawerken na de ramp kwamen. Of er al eerder plannen waren, staat er niet.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v8-ve-2', thema: 'verleden', niv: 8, nr: 2, titel: 'Stil op 4 mei, feest op 5 mei', struct: 'vergelijking',
+    sam: 'Op 4 mei herdenken we de slachtoffers van oorlogen met twee minuten stilte; op 5 mei vieren we de bevrijding van 1945 en staan we stil bij vrijheid.',
+    al: [
+      ['Elk jaar staan twee dagen in mei in het teken van de Tweede Wereldoorlog.', 'Ze liggen vlak na elkaar, maar ze zijn heel verschillend.', 'De ene dag is stil en ernstig, de andere vrolijk.', 'Samen vertellen ze één verhaal: over het verlies van vrijheid en het terugkrijgen ervan.'],
+      ['Op 4 mei is het Nationale Dodenherdenking.', 'Dan herdenken we alle Nederlanders die zijn omgekomen in de Tweede Wereldoorlog, en in oorlogen en vredesmissies daarna.', 'Om acht uur ’s avonds is het in heel Nederland twee minuten stil.', 'Treinen en bussen staan stil, en op veel plekken wordt de vlag halfstok gehesen.', 'In Amsterdam leggen de koning en de koningin een krans bij het Nationaal Monument op de Dam.'],
+      ['Op 5 mei is het Bevrijdingsdag.', 'Op 5 mei 1945 tekenden de Duitse bevelhebbers in Wageningen de overgave van hun troepen in Nederland.', 'Na vijf jaar bezetting was het land weer vrij.', 'Nu zijn er op die dag bevrijdingsfestivals in het hele land, met muziek en optredens.', 'Ook worden er op veel plekken bevrijdingsvuren ontstoken.'],
+      ['Waarom vieren we de bevrijding nog steeds, na zoveel jaren?', 'Vrijheid lijkt vanzelfsprekend, maar dat is het niet.', 'In veel landen kunnen mensen nog steeds niet zeggen wat ze denken of gaan waar ze willen.', 'Bevrijdingsdag herinnert ons eraan dat we zuinig moeten zijn op onze vrijheid.'],
+      ['Steeds minder mensen hebben de oorlog zelf meegemaakt.', 'Daarom vinden veel scholen het belangrijk dat leerlingen erover leren.', 'Sommige klassen adopteren een oorlogsmonument in hun buurt en zorgen dat het netjes blijft.', 'Zo blijft de herinnering levend, ook als er geen getuigen meer zijn.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'mc', v: 'Hoe is deze tekst vooral opgebouwd?',
+        o: [{ t: 'Als een vergelijking tussen twee dagen', ok: 1 }, { t: 'Als een verhaal over één soldaat in de oorlog', f: 'structuur' }, { t: 'Als een probleem en een oplossing', f: 'structuur' }, { t: 'Als een instructie', f: 'structuur' }],
+        hint: 'Lees alinea 1. Wat wordt er naast elkaar gezet?',
+        uitleg: 'De tekst zet 4 mei en 5 mei naast elkaar: wat er gebeurt en waarom. Het is een vergelijking.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Op 4 mei herdenken we alleen de mensen die in de Tweede Wereldoorlog zijn omgekomen.', ok: 'niet', bw: [1, 1],
+        hint: 'Lees de tweede zin van alinea 2 helemaal.',
+        uitleg: 'We herdenken ook de Nederlanders die zijn omgekomen in oorlogen en vredesmissies daarna.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 3 op de zin die zegt wat er op 5 mei 1945 gebeurde.',
+        ok: [[2, 1]], al: 2,
+        hint: 'Zoek het jaartal 1945.',
+        uitleg: '"Op 5 mei 1945 tekenden de Duitse bevelhebbers in Wageningen de overgave van hun troepen in Nederland."' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "vanzelfsprekend" in alinea 4?',
+        o: [{ t: 'Gewoon en normaal', ok: 1 }, { t: 'Iets wat je hardop tegen jezelf zegt', f: 'letterlijk' }, { t: 'Heel gevaarlijk', f: 'eigen' }, { t: 'Moeilijk te begrijpen', f: 'eigen' }],
+        bw: [3, 1], hint: 'Lees de zin verder: "maar dat is het niet." Wat denken we vaak over vrijheid?',
+        uitleg: 'We denken vaak dat vrijheid gewoon is, iets wat er altijd is. Maar de schrijver zegt dat dat niet zo is.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 5 op het woord dat een gevolg aankondigt.',
+        ok: [[4, 1, 'Daarom']], al: 4,
+        hint: 'Er zijn steeds minder getuigen. Wat is daar het gevolg van?',
+        uitleg: 'Steeds minder mensen hebben de oorlog meegemaakt. "Daarom" vinden scholen het belangrijk dat leerlingen erover leren.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Een klas die een monument adopteert, helpt om de oorlog niet te vergeten.', ok: 'waar', bw: [4, 3],
+        hint: 'Lees de laatste zin van de tekst.',
+        uitleg: 'Door voor een monument te zorgen, blijft de herinnering levend. Zo wordt de oorlog niet vergeten.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Op 5 mei is iedereen in Nederland vrij van school of werk.', ok: 'staat',
+        hint: 'Staat er in de tekst iets over vrij zijn van school of werk?',
+        uitleg: 'De tekst vertelt over festivals op 5 mei, maar niet of iedereen dan vrij is.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v8-ve-3', thema: 'verleden', niv: 8, nr: 3, titel: 'Keti Koti: de ketenen verbroken', struct: 'oorzaak',
+    sam: 'Nederland verdiende eeuwenlang aan slavernij; op 1 juli 1863 werd die in Suriname en op de Antillen afgeschaft, wat op Keti Koti wordt herdacht en gevierd.',
+    al: [
+      ['Op 1 juli is het Keti Koti.', 'Die woorden komen uit het Sranantongo, een taal uit Suriname, en betekenen "verbroken ketenen".', 'Op deze dag wordt herdacht en gevierd dat de slavernij in Suriname en op de Nederlandse Antillen werd afgeschaft.', 'Dat gebeurde op 1 juli 1863.'],
+      ['Eeuwenlang verdienden Nederlandse handelaren geld aan slavernij.', 'Schepen voeren naar Afrika, waar mensen werden gekocht en ontvoerd.', 'Ze werden onder vreselijke omstandigheden over de oceaan gebracht naar plantages in Suriname en op de Caribische eilanden.', 'Daar moesten ze zonder loon werken, bijvoorbeeld op suiker- en koffieplantages.', 'Veel van de opbrengst kwam terecht in Nederland.', 'Hun kinderen werden ook als slaaf geboren.'],
+      ['Uiteindelijk kwam er een einde aan, ook door verzet van tot slaaf gemaakte mensen zelf.', 'In andere landen was de slavernij toen al eerder afgeschaft, en ook in Nederland groeide de kritiek.', 'Toch waren de mensen in 1863 nog niet echt vrij.', 'Ze moesten nog tien jaar lang onder staatstoezicht verder werken op de plantages.', 'Pas in 1873 konden ze echt zelf kiezen waar ze werkten.'],
+      ['De gevolgen van de slavernij zijn nog steeds te merken.', 'Veel nakomelingen voelen het onrecht nog altijd.', 'In 2022 bood de Nederlandse regering officieel excuses aan voor het slavernijverleden.', 'Een jaar later, op Keti Koti 2023, deed koning Willem-Alexander dat ook.', 'Ook op scholen wordt er steeds vaker aandacht aan besteed.'],
+      ['Op Keti Koti zijn er in veel steden herdenkingen en feesten.', 'Mensen dragen traditionele kleding, er is muziek en er wordt samen gegeten.', 'Zo is het een dag van herdenken én van vieren: van verdriet om het verleden en blijdschap om de vrijheid.']
+    ],
+    vragen: [
+      { vh: 'bewaken', vorm: 'wn', v: 'Na 1 juli 1863 konden de mensen meteen zelf kiezen waar ze werkten.', ok: 'niet', bw: [2, 3],
+        hint: 'Lees alinea 3. Wat gebeurde er na 1863?',
+        uitleg: 'Ze moesten nog tien jaar onder staatstoezicht werken op de plantages. Pas in 1873 konden ze zelf kiezen.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom is Keti Koti volgens de tekst een dag van herdenken én vieren?',
+        o: [{ t: 'Er is verdriet en blijdschap.', ok: 1 }, { t: 'De koning hield er in 2023 een toespraak tijdens een groot feest.', f: 'deel' }, { t: 'Er wordt alleen gegeten en gedanst.', f: 'deel' }, { t: 'Het is op dezelfde dag als Bevrijdingsdag.', f: 'eigen' }],
+        bw: [4, 2], hint: 'Lees de laatste zin van de tekst.',
+        uitleg: 'Het is een dag van verdriet om het verleden en blijdschap om de vrijheid. Daarom wordt er herdacht én gevierd.' },
+      { vh: 'woord', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 1 op de zin die uitlegt wat "Keti Koti" betekent.',
+        ok: [[0, 1]], al: 0,
+        hint: 'Zoek de zin met aanhalingstekens.',
+        uitleg: 'Keti Koti betekent "verbroken ketenen". Dat staat in de tweede zin.' },
+      { vh: 'verwijzen', vorm: 'mc', v: 'Naar wie verwijst "Ze" aan het begin van de derde zin van alinea 2?',
+        o: [{ t: 'De gekochte en ontvoerde mensen', ok: 1 }, { t: 'De Nederlandse handelaren die met hun schepen naar Afrika voeren', f: 'verwijs' }, { t: 'De schepen', f: 'verwijs' }, { t: 'De plantage-eigenaren', f: 'eigen' }],
+        bw: [1, 2], hint: 'Wie werden over de oceaan gebracht?',
+        uitleg: '"Ze" verwijst naar de mensen die in Afrika werden gekocht en ontvoerd.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'De regering bood eerder excuses aan dan de koning.', ok: 'waar', bw: [3, 3],
+        hint: 'Lees alinea 4. In welk jaar deed de regering het, en in welk jaar de koning?',
+        uitleg: 'De regering bood in 2022 excuses aan, de koning een jaar later, in 2023.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 3 op het woord dat een tegenstelling aankondigt.',
+        ok: [[2, 2, 'Toch']], al: 2,
+        hint: 'De slavernij werd afgeschaft. Maar waren de mensen echt vrij?',
+        uitleg: 'De slavernij werd afgeschaft. "Toch" waren de mensen nog niet echt vrij. Dat is een tegenstelling.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'In 1863 woonden er in Suriname meer mensen dan in Nederland.', ok: 'staat',
+        hint: 'Staat er iets over het aantal inwoners?',
+        uitleg: 'De tekst zegt niets over hoeveel mensen er in Suriname of Nederland woonden.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v8-ve-4', thema: 'verleden', niv: 8, nr: 4, soort: 'tabel', titel: 'Steeds ouder', struct: 'oorzaak',
+    sam: 'Nederlanders worden veel ouder dan vroeger, vooral doordat veel minder kinderen jong sterven, dankzij schoon water, betere hygiëne, vaccins en betere zorg.',
+    al: [
+      ['Een baby die vandaag in Nederland wordt geboren, wordt naar verwachting ruim tachtig jaar oud.', 'Rond 1900 lag dat getal veel lager.', 'Betekent dat dat mensen toen allemaal jong stierven?', 'Niet helemaal: het zit iets ingewikkelder.', 'De tabel hieronder laat zien hoe de levensverwachting is veranderd.'],
+      ['Het getal in de tabel heet de levensverwachting bij geboorte.', 'Dat is de gemiddelde leeftijd die een pasgeboren baby zal bereiken.', 'Rond 1900 stierven er veel kinderen voor hun vijfde verjaardag, vooral aan infecties.', 'Al die jonge sterfgevallen maakten het gemiddelde veel lager.', 'Wie de kindertijd wel overleefde, kon toen ook best zestig of zeventig worden.', 'Zulke getallen moet je dus altijd goed lezen.'],
+      ['In de twintigste eeuw veranderde er veel.', 'Steden kregen schoon drinkwater en riolering, zodat ziektes zich minder snel verspreidden.', 'Mensen gingen hun handen wassen en hun huizen beter schoonhouden.', 'Daarna kwamen er vaccins en medicijnen tegen infecties, zoals antibiotica.', 'Ook kwamen er consultatiebureaus, waar artsen baby’s regelmatig controleerden.'],
+      ['Door al die veranderingen stierven er veel minder kinderen.', 'Ook volwassenen werden ouder, dankzij betere voeding, veiliger werk en betere zorg in ziekenhuizen.', 'De grootste sprong in de tabel zit tussen 1900 en 1950.', 'Na 1950 ging het nog steeds omhoog, maar minder snel.'],
+      ['Dat we steeds ouder worden, is goed nieuws.', 'Toch brengt het ook uitdagingen met zich mee.', 'Er zijn steeds meer ouderen die zorg nodig hebben, terwijl er niet genoeg zorgmedewerkers zijn.', 'Hoe we dat oplossen, is een van de grote vragen voor de toekomst.', 'Bij zulke getallen is het ook belangrijk om te kijken wat de bron is, zoals het CBS.']
+    ],
+    tabel: { titel: 'Levensverwachting bij geboorte in Nederland (ongeveer)', kop: ['Jaar', 'Levensverwachting'], rijen: [['1900', '50 jaar'], ['1950', '72 jaar'], ['2000', '78 jaar'], ['2024', '82 jaar']], bron: 'Afgeronde cijfers gebaseerd op het CBS' },
+    vragen: [
+      { vh: 'bewaken', vorm: 'mc', v: 'Hoeveel jaar steeg de levensverwachting tussen 1900 en 1950?',
+        o: [{ t: '22 jaar', ok: 1 }, { t: '6 jaar', f: 'verkeerdeplek' }, { t: '32 jaar', f: 'verkeerdeplek' }, { t: '72 jaar', f: 'deel' }],
+        hint: 'Trek de twee getallen uit de tabel van elkaar af.',
+        uitleg: '72 − 50 = 22 jaar.' },
+      { vh: 'woord', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 2 op de zin die uitlegt wat levensverwachting betekent.',
+        ok: [[1, 1]], al: 1,
+        hint: 'Zoek de zin direct na het woord "levensverwachting".',
+        uitleg: '"Dat is de gemiddelde leeftijd die een pasgeboren baby zal bereiken."' },
+      { vh: 'kritisch', vorm: 'wn', v: 'Rond 1900 werden bijna alle volwassenen niet ouder dan vijftig.', ok: 'niet', bw: [1, 4],
+        hint: 'Lees de laatste zin van alinea 2.',
+        uitleg: 'Wie de kindertijd overleefde, kon ook best zestig of zeventig worden. Het gemiddelde was laag door de vele kinderen die jong stierven.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom hielp riolering tegen ziektes?',
+        o: [{ t: 'Ziektes verspreidden zich minder.', ok: 1 }, { t: 'Mensen kregen daardoor meer en ook beter eten.', f: 'eigen' }, { t: 'Er kwamen meer ziekenhuizen.', f: 'eigen' }, { t: 'Kinderen hoefden niet meer te werken.', f: 'eigen' }],
+        bw: [2, 1], hint: 'Lees de tweede zin van alinea 3.',
+        uitleg: 'Met schoon water en riolering verspreidden ziektes zich minder snel.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 5 op het woord dat een tegenstelling aankondigt.',
+        ok: [[4, 1, 'Toch']], al: 4,
+        hint: 'Ouder worden is goed nieuws. Maar wat brengt het ook mee?',
+        uitleg: 'Het is goed nieuws. "Toch" brengt het ook uitdagingen mee. Dat is een tegenstelling.' },
+      { vh: 'structuur', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 4 op de zin die je ook in de tabel kunt controleren.',
+        ok: [[3, 2]], al: 3,
+        hint: 'Welke zin gaat over getallen of jaren?',
+        uitleg: '"De grootste sprong in de tabel zit tussen 1900 en 1950." In de tabel zie je dat: 22 jaar erbij.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'In 2050 wordt de levensverwachting negentig jaar.', ok: 'staat',
+        hint: 'Staat er een voorspelling voor de toekomst in de tabel of de tekst?',
+        uitleg: 'De tabel gaat tot 2024. Over 2050 staat niets.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v8-ve-5', thema: 'verleden', niv: 8, nr: 5, soort: 'brief', titel: 'Een brief van opa over de Hongerwinter', struct: 'tijd',
+    sam: 'Opa schrijft zijn kleinkind over de Hongerwinter van 1944-1945: weinig eten, tulpenbollen en suikerbieten, lange tochten naar boeren en de voedseldroppings van april 1945.',
+    al: [
+      ['Lieve Mila,'],
+      ['Je vroeg me laatst voor je werkstuk hoe het was in de oorlog.', 'Ik was toen negen jaar en woonde met mijn ouders en twee zusjes in Leiden.', 'Ik zal je vertellen over de winter van 1944 op 1945, die later de Hongerwinter werd genoemd.', 'Het is een verdrietig verhaal, maar het is belangrijk dat jullie het blijven onthouden.'],
+      ['In het zuiden van Nederland was de oorlog in het najaar van 1944 al voorbij.', 'Maar wij in het westen woonden nog in bezet gebied.', 'Er kwam bijna geen eten meer naar de steden, en het werd een strenge winter.', 'Er was geen gas en geen elektriciteit.', 'Mijn vader zaagde de traptreden van de zolder in stukken om de kachel te kunnen stoken.', 'Ook de scholen gingen dicht, omdat er geen brandstof meer was.'],
+      ['Het eten was op de bon, maar met de bonnen kon je bijna niets meer krijgen.', 'Mijn moeder kookte soep van suikerbieten en bakte koekjes van tulpenbollen.', 'Ze smaakten afschuwelijk bitter, maar we aten alles dankbaar op.', 'Mijn vader fietste op een fiets zonder banden naar boeren in de buurt, om sieraden te ruilen voor aardappels.', 'Soms kwam hij na drie dagen uitgeput en met lege tassen terug.'],
+      ['Eind april 1945 hoorden we ineens vliegtuigen, heel laag boven de stad.', 'Ze lieten geen bommen vallen, maar voedselpakketten.', 'Iedereen rende opgewonden naar buiten en zwaaide met lakens en handdoeken.', 'Ik zal nooit vergeten hoe heerlijk dat eerste witte brood smaakte.'],
+      ['Duizenden mensen hebben die verschrikkelijke winter niet overleefd.', 'Daarom gooi ik nog steeds nooit eten weg.', 'Ik hoop dat jij altijd genoeg te eten zult hebben.'],
+      ['Heel veel liefs,', 'Opa Kees']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'mc', v: 'Waarom schrijft opa deze brief?',
+        o: [{ t: 'Mila vroeg ernaar voor haar werkstuk.', ok: 1 }, { t: 'Hij wil haar uitnodigen om bij hem te komen eten.', f: 'eigen' }, { t: 'Hij is jarig en bedankt haar voor een cadeau.', f: 'eigen' }, { t: 'Hij wil haar leren tulpenbollen te koken.', f: 'eigen' }],
+        bw: [1, 0], hint: 'Lees de eerste zin na de aanhef.',
+        uitleg: 'Mila vroeg voor haar werkstuk hoe het was in de oorlog. Daarom schrijft opa haar.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 3 op de zin die laat zien hoe opa’s vader de kachel brandend hield.',
+        ok: [[2, 4]], al: 2,
+        hint: 'Wat deed zijn vader met de trap?',
+        uitleg: '"Mijn vader zaagde de traptreden van de zolder in stukken om de kachel te kunnen stoken."' },
+      { vh: 'bewaken', vorm: 'wn', v: 'In het najaar van 1944 was heel Nederland al bevrijd.', ok: 'niet', bw: [2, 1],
+        hint: 'Lees de eerste twee zinnen van alinea 3.',
+        uitleg: 'Alleen het zuiden was bevrijd. In het westen, waar opa woonde, was het nog bezet gebied.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "op de bon" in alinea 4?',
+        o: [{ t: 'Je mocht maar een beetje kopen.', ok: 1 }, { t: 'Je kon alles kopen met een kassabon.', f: 'letterlijk' }, { t: 'Eten was gratis voor iedereen in de stad.', f: 'omgekeerd' }, { t: 'Je moest het eten zelf verbouwen.', f: 'eigen' }],
+        bw: [3, 0], hint: 'Wat kon je met de bonnen krijgen?',
+        uitleg: 'Eten op de bon betekent: je mocht maar een kleine hoeveelheid kopen, met een bon van de overheid. In de Hongerwinter was zelfs dat er bijna niet.' },
+      { vh: 'infereren', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 4 op de zin die laat zien dat ruilen niet altijd lukte.',
+        ok: [[3, 4]], al: 3,
+        hint: 'Kwam zijn vader altijd met eten terug?',
+        uitleg: '"Soms kwam hij na drie dagen met lege tassen terug." Dan had hij dus niets kunnen ruilen.' },
+      { vh: 'kritisch', vorm: 'wn', v: 'Opa’s gewoonte om geen eten weg te gooien heeft te maken met de Hongerwinter.', ok: 'waar', bw: [5, 1],
+        hint: 'Lees de laatste alinea voor de groet.',
+        uitleg: 'Opa schrijft dat duizenden mensen de winter niet overleefden. "Daarom" gooit hij nog steeds nooit eten weg.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'De zusjes van opa werden ziek tijdens de Hongerwinter.', ok: 'staat',
+        hint: 'Schrijft opa iets over zijn zusjes, behalve dat hij ze had?',
+        uitleg: 'Opa noemt zijn twee zusjes alleen. Of ze ziek werden, schrijft hij niet.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v8-ve-6', thema: 'verleden', niv: 8, nr: 6, soort: 'twee', titel: 'Wist Columbus als eerste dat de aarde rond is?', struct: 'vergelijking',
+    sam: 'Tekst A zegt dat Columbus bewees dat de aarde rond is; volgens tekst B wisten geleerden dat al sinds de Grieken en vergiste Columbus zich juist in de grootte.',
+    delen: [
+      { van: 0, naam: 'Tekst A', titel: 'Wist je dat?', bron: 'Bericht op een website met "leuke weetjes"' },
+      { van: 2, naam: 'Tekst B', titel: 'Een misverstand over Columbus', bron: 'Uitleg gebaseerd op informatie van historici' }
+    ],
+    al: [
+      ['In de middeleeuwen dacht iedereen dat de aarde plat was.', 'Mensen waren bang dat je van de rand af zou vallen als je te ver weg zeilde.', 'Tot Christoffel Columbus in 1492 met zijn schepen vertrok en bewees dat de aarde rond is!', 'Iedereen lachte hem uit, maar hij zette toch door.'],
+      ['Zo zie je maar: één dappere ontdekker kan de hele wereld veranderen.', 'Deel dit weetje met je vrienden!', 'Wist jij dit al?'],
+      ['Het verhaal dat mensen in de middeleeuwen dachten dat de aarde plat was, klopt niet.', 'Al in de vierde eeuw voor Christus schreef de Griekse geleerde Aristoteles dat de aarde rond moest zijn.', 'Hij zag bijvoorbeeld dat de schaduw van de aarde op de maan bij een maansverduistering altijd rond is.', 'Ook zag hij dat je bij een reis naar het zuiden andere sterren ziet.'],
+      ['Rond 240 voor Christus berekende de Griek Eratosthenes zelfs hoe groot de aarde ongeveer is.', 'Daarvoor vergeleek hij de schaduwen van de zon in twee verschillende steden.', 'Zijn uitkomst zat er verrassend dicht bij.', 'Geleerden in de middeleeuwen kenden zijn werk en wisten dus ook dat de aarde rond is.'],
+      ['Columbus wilde naar Azië varen door naar het westen te gaan.', 'Veel geleerden waren daar tegen, maar niet omdat ze dachten dat hij van de aarde zou vallen.', 'Ze dachten juist dat de reis veel te lang was.', 'Daarin hadden zij gelijk: Columbus had de aarde veel te klein ingeschat.', 'Dat hij niet omkwam, kwam doordat hij onderweg een werelddeel tegenkwam waarvan hij het bestaan niet kende: Amerika.', 'Het verhaal over de platte aarde is dus vooral een fabel die veel later is ontstaan.']
+    ],
+    vragen: [
+      { vh: 'bewaken', vorm: 'mc', v: 'Hoe zag Aristoteles dat de aarde rond is?',
+        o: [{ t: 'Aan de schaduw op de maan', ok: 1 }, { t: 'Door zelf rond de hele aarde te varen met een schip', f: 'eigen' }, { t: 'Door schaduwen in twee steden', f: 'verkeerdeplek' }, { t: 'Door een kaart van Columbus', f: 'eigen' }],
+        bw: [2, 2], hint: 'Lees de laatste zin van alinea 3.',
+        uitleg: 'Aristoteles zag dat de schaduw van de aarde op de maan bij een maansverduistering altijd rond is.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Volgens tekst B waren geleerden tegen de reis, omdat Columbus van de aarde zou vallen.', ok: 'niet', bw: [4, 2],
+        hint: 'Lees alinea 5. Waarom waren de geleerden tegen?',
+        uitleg: 'Ze waren tegen omdat ze dachten dat de reis veel te lang was, niet omdat ze bang waren om van de aarde te vallen.' },
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in tekst A op de eerste zin die volgens tekst B niet klopt.',
+        ok: [[0, 0]], al: 0,
+        hint: 'Lees de eerste zin van tekst B. Welke bewering uit tekst A wordt daar tegengesproken?',
+        uitleg: 'Tekst A begint met: "In de middeleeuwen dacht iedereen dat de aarde plat was." Volgens tekst B klopt dat niet.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom kwam Columbus niet om op zijn reis?',
+        o: [{ t: 'Hij kwam onderweg Amerika tegen.', ok: 1 }, { t: 'Hij had zijn reis heel precies berekend en uitgemeten.', f: 'omgekeerd' }, { t: 'De aarde was kleiner dan de geleerden dachten.', f: 'omgekeerd' }, { t: 'Hij keerde halverwege om.', f: 'eigen' }],
+        bw: [4, 4], hint: 'Lees de laatste zin van tekst B.',
+        uitleg: 'Columbus had de aarde te klein ingeschat. Hij overleefde doordat hij onderweg Amerika tegenkwam.' },
+      { vh: 'kritisch', vorm: 'wn', v: 'Tekst A is een betrouwbare bron voor een werkstuk over Columbus.', ok: 'niet', bw: [2, 0],
+        hint: 'Vergelijk de bron van tekst A met wat tekst B zegt.',
+        uitleg: 'Tekst A komt van een website met "leuke weetjes" en klopt volgens historici niet. Voor een werkstuk is dat geen betrouwbare bron.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 5 staat "Daarin hadden zij gelijk". Klik in die zin op het woord waarnaar "zij" verwijst.',
+        ok: [[4, 1, 'geleerden']], al: 4,
+        hint: 'Wie dachten dat de reis te lang was?',
+        uitleg: '"Zij" verwijst naar de geleerden die tegen de reis waren.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Columbus wist na zijn reis dat hij in Amerika was.', ok: 'staat',
+        hint: 'Staat er in tekst B wat Columbus zelf dacht na zijn reis?',
+        uitleg: 'Er staat dat hij een werelddeel tegenkwam waarvan hij het bestaan niet kende. Wat hij daarna dacht, staat er niet.' }
+    ] }
+);
+
 if (typeof module !== 'undefined') module.exports = { BL_THEMAS, BL_TEKSTEN, BL_MICRO, BL_VOORKENNIS, BL_VOORDOEN };
