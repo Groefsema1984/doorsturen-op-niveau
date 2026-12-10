@@ -8740,4 +8740,249 @@ BL_TEKSTEN.push(
     ] }
 );
 
+BL_THEMAS.push({ id: 'stage', naam: 'Stage en werk', ic: '🧰', zin: 'Stage lopen, solliciteren en ontdekken wat bij je past.' });
+BL_VOORKENNIS.stage = { v: ['Welk beroep lijkt jou leuk, en waarom?', 'Wat zou je op een stageplek willen leren?'], w: [['de stage', 'een periode waarin je meewerkt bij een bedrijf om het vak te leren'], ['de sollicitatie', 'het vragen om een baan of stageplek, vaak met een brief en een gesprek'], ['de vaardigheid', 'iets wat je kunt doordat je het hebt geoefend'], ['de stagebegeleider', 'de persoon die jou tijdens je stage helpt en beoordeelt']] };
+
+BL_TEKSTEN.push(
+  { id: 'v9-st-1', thema: 'stage', niv: 9, nr: 1, soort: 'instructie', titel: 'Haal alles uit je stage', struct: 'opsomming',
+    sam: 'Een stage leer je het meest van als je je goed voorbereidt, vragen stelt, afspraken nakomt, je werk bijhoudt in een logboek en aan het einde om feedback vraagt.',
+    al: [
+      ['In de derde of vierde klas van het vmbo loop je bijna altijd een stage.', 'Je werkt dan een paar weken mee bij een bedrijf of instelling die past bij je profiel.', 'Voor veel leerlingen is dat de eerste echte kennismaking met een beroep.', 'Een stage is spannend, maar met deze vijf tips haal je er het meeste uit.', 'Daarnaast ontdek je tijdens een stage welke werkzaamheden je wel en niet aanspreken, en dat helpt je bij het kiezen van een vervolgopleiding.'],
+      ['Tip 1: bereid je goed voor.', 'Zoek vooraf op wat het bedrijf precies doet en hoe je er met het openbaar vervoer of de fiets komt.', 'Vraag ook welke kleding er wordt verwacht.', 'In een keuken draag je andere kleding dan in een kantoor of een kinderdagverblijf.', 'Plan je reisroute alvast een keer van tevoren, zodat je op de eerste werkdag niet verrast wordt door omleidingen of vertragingen.'],
+      ['Tip 2: stel vragen.', 'Niemand verwacht dat je op de eerste dag alles al weet.', 'Toch durven veel stagiairs niets te vragen, omdat ze bang zijn om dom over te komen.', 'Het tegenovergestelde is waar: wie vragen stelt, laat zien dat hij of zij interesse heeft.', 'Bovendien onthoud je informatie veel beter als je zelf een vraag hebt gesteld dan wanneer iemand je ongevraagd iets uitlegt.'],
+      ['Tip 3: kom je afspraken na.', 'Wees op tijd, en meld je af als je ziek bent, zo vroeg mogelijk en bij de juiste persoon.', 'Dat lijkt vanzelfsprekend, maar juist op dit punt gaat het vaak mis.', 'Een bedrijf rekent op je, ook al ben je nog maar een leerling.'],
+      ['Tip 4: houd een logboek bij.', 'Schrijf elke dag kort op wat je hebt gedaan en wat je hebt geleerd.', 'Dat helpt je later bij je stageverslag, en je ziet zelf hoeveel vaardigheden je erbij krijgt.', 'Noteer ook wat je moeilijk vond, zodat je daar met je stagebegeleider over kunt praten.', 'Misschien wil je stagebegeleider jouw logboek ook lezen bij de beoordeling.'],
+      ['Tip 5: vraag om feedback.', 'Vraag aan het einde van je stage wat er goed ging en wat beter kan.', 'Zo weet je waaraan je kunt werken, en misschien hoor je dat je echt talent hebt voor dit beroep.', 'Bedank het bedrijf ook voor de kans die je hebt gekregen.', 'Een enthousiaste beoordeling van je stagebegeleider kan je later bovendien helpen bij een sollicitatie.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'schema', v: 'Zet elke tip op het juiste moment in het schema.',
+        vakken: ['Vóór de stage', 'Tijdens de stage', 'Aan het einde'],
+        items: ['Opzoeken wat het bedrijf doet', 'Elke dag een logboek bijhouden', 'Vragen wat er goed ging en wat beter kan'],
+        hint: 'Kijk bij elke tip wanneer je hem gebruikt: voordat je begint, terwijl je werkt of als je klaar bent.',
+        uitleg: 'Je bereidt je vóór de stage voor, je houdt tijdens de stage een logboek bij en aan het einde vraag je om feedback.' },
+      { vh: 'kritisch', vorm: 'mc', v: 'Wat wil de schrijver vooral bereiken met deze tekst?',
+        o: [{ t: 'Leerlingen helpen meer te leren van hun stage', ok: 1 }, { t: 'Leerlingen overtuigen om een bepaald beroep te kiezen dat goed betaalt', f: 'eigen' }, { t: 'Bedrijven uitleggen hoe ze stagiairs moeten begeleiden', f: 'omgekeerd' }, { t: 'Vertellen hoe een stage verliep', f: 'structuur' }],
+        bw: [0, 3], hint: 'Lees de laatste zin van alinea 1.',
+        uitleg: 'De schrijver geeft vijf tips, zodat je het meeste uit je stage haalt. De tekst wil dus vooral helpen.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 2 staat "In een keuken draag je andere kleding". Klik in de zin ervoor op het woord waar dit over gaat.',
+        ok: [[1, 2, 'kleding']], al: 1,
+        hint: 'Over welk woord uit de vorige zin gaat het voorbeeld van de keuken?',
+        uitleg: 'Het voorbeeld van de keuken laat zien welke kleding er wordt verwacht. Het gaat dus over "kleding".' },
+      { vh: 'infereren', vorm: 'wn', v: 'Volgens de schrijver maken stagiairs vaak fouten bij het afmelden en op tijd komen.', ok: 'waar', bw: [3, 2],
+        hint: 'Lees alinea 4. Waar gaat het "vaak mis"?',
+        uitleg: 'Er staat dat het "juist op dit punt" vaak misgaat: bij op tijd komen en je afmelden.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "vanzelfsprekend" in alinea 4?',
+        o: [{ t: 'Zo logisch dat je het niet hoeft te zeggen', ok: 1 }, { t: 'Iets wat je hardop tegen jezelf zegt', f: 'letterlijk' }, { t: 'Moeilijk om te doen', f: 'omgekeerd' }, { t: 'Afgesproken', f: 'deel' }],
+        bw: [3, 2], hint: 'De schrijver zegt dat het zo lijkt, "maar" dat het toch vaak misgaat.',
+        uitleg: 'Vanzelfsprekend betekent: zo logisch dat iedereen het weet. Toch gaat het vaak mis, zegt de schrijver.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 3 op het woord waarmee de schrijver een tegenstelling begint.',
+        ok: [[2, 2, 'Toch']], al: 2,
+        hint: 'Niemand verwacht dat je alles weet. Wat doen veel stagiairs desondanks?',
+        uitleg: '"Toch" geeft een tegenstelling aan: niemand verwacht dat je alles weet, maar veel stagiairs durven niets te vragen.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Elke leerling krijgt aan het einde van de stage een cijfer van het bedrijf.', ok: 'staat',
+        hint: 'Staat er iets over een cijfer van het bedrijf?',
+        uitleg: 'De tekst zegt dat je om feedback kunt vragen, maar niet dat het bedrijf een cijfer geeft.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v9-st-2', thema: 'stage', niv: 9, nr: 2, soort: 'brief', titel: 'Een sollicitatiebrief voor een stage', struct: 'opsomming',
+    sam: 'Daan solliciteert met een brief naar een stageplek bij een fietsenwinkel; hij vertelt waarom hij juist daar wil werken, wat hij al kan en wat hij wil leren.',
+    al: [
+      ['Geachte heer Bakker,'],
+      ['Via mijn mentor hoorde ik dat uw fietsenwinkel elk jaar een stagiair van onze school aanneemt.', 'Ik zit in de derde klas van het vmbo, in het profiel Mobiliteit en transport.', 'Graag wil ik in maart en april bij u stage lopen.', 'Op de open dag van uw winkel in oktober heb ik al kort met een van uw monteurs gesproken, en dat maakte mij erg nieuwsgierig.'],
+      ['Ik kies voor uw winkel, omdat ik al jaren aan fietsen sleutel.', 'Thuis repareer ik de fietsen van mijn broertjes en van buren.', 'Een band plakken, remmen afstellen en een ketting vervangen kan ik inmiddels zonder hulp.', 'Op school werk ik bovendien graag met mijn handen, en mijn docent praktijk zegt dat ik nauwkeurig werk.', 'Vorige zomer heb ik zelfs een oude racefiets van mijn opa helemaal opgeknapt en opnieuw gespoten.'],
+      ['Toch weet ik nog lang niet alles.', 'Elektrische fietsen worden steeds belangrijker, en daar heb ik nog weinig ervaring mee.', 'Bij u hoop ik te leren hoe je een accu test en storingen opspoort met een computer.', 'Ook wil ik leren hoe je klanten goed helpt en advies geeft bij de aankoop van een nieuwe fiets.', 'Ik begrijp dat klantvriendelijkheid in een winkel minstens zo belangrijk is als technische kennis.'],
+      ['Ik ben betrouwbaar en altijd op tijd.', 'Bij de supermarkt waar ik op zaterdag vakken vul, ben ik in twee jaar nooit te laat gekomen.', 'Mijn leidinggevende daar wil u graag meer over mij vertellen.', 'Daarnaast kan ik goed samenwerken met collega\'s, ook als het druk is.'],
+      ['Ik zou het fijn vinden om op gesprek te komen, zodat ik mezelf beter kan voorstellen.', 'U kunt mij bereiken via de stagecoördinator van mijn school.', 'Bij deze sollicitatiebrief stuur ik ook mijn cv mee.'],
+      ['Met vriendelijke groet,', 'Daan']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'mc', v: 'Waarover gaat alinea 4 (die begint met "Toch weet ik nog lang niet alles")?',
+        o: [{ t: 'Wat Daan op de stage nog wil leren', ok: 1 }, { t: 'Wat Daan al kan met fietsen en waarom hij nauwkeurig werkt', f: 'verkeerdeplek' }, { t: 'Waarom Daan betrouwbaar is', f: 'verkeerdeplek' }, { t: 'Hoe je een accu test', f: 'deel' }],
+        bw: [3, 2], hint: 'Lees de eerste en de derde zin van die alinea.',
+        uitleg: 'In die alinea vertelt Daan wat hij nog niet kan en wat hij bij de fietsenwinkel wil leren.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik op de zin waarin Daan bewijst dat hij altijd op tijd is.',
+        ok: [[4, 1]], al: 4,
+        hint: 'Zoek een voorbeeld uit zijn bijbaan.',
+        uitleg: 'Daan schrijft dat hij bij de supermarkt in twee jaar nooit te laat is gekomen. Dat is zijn bewijs.' },
+      { vh: 'kritisch', vorm: 'wn', v: 'Daan noemt een voorbeeld om te laten zien dat hij betrouwbaar is.', ok: 'waar', bw: [4, 1],
+        hint: 'Lees alinea 5. Zegt hij alleen dat hij betrouwbaar is, of geeft hij ook een voorbeeld?',
+        uitleg: 'Daan zegt niet alleen dat hij betrouwbaar is. Hij geeft ook een voorbeeld: hij kwam in twee jaar nooit te laat.' },
+      { vh: 'signaal', vorm: 'gat', v: 'Welk woord past op de lege plek in alinea 3?', plek: [2, 0], woord: 'omdat',
+        o: [{ t: 'omdat', ok: 1 }, { t: 'hoewel', f: 'signaal' }, { t: 'zodat', f: 'signaal' }, { t: 'waardoor', f: 'signaal' }],
+        hint: 'Daan geeft hier een reden waarom hij voor deze winkel kiest.',
+        uitleg: '"Omdat" geeft een reden aan: Daan kiest voor de winkel, omdat hij al jaren aan fietsen sleutelt.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 4 staat "daar heb ik nog weinig ervaring mee". Klik in die zin op het woord waarnaar "daar" verwijst.',
+        ok: [[3, 1, 'fietsen']], al: 3,
+        hint: 'Waarmee heeft Daan nog weinig ervaring? Kijk naar het begin van de zin.',
+        uitleg: '"Daar" verwijst naar elektrische fietsen. Daar heeft Daan nog weinig ervaring mee.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Daan heeft nog nooit eerder een bijbaan gehad.', ok: 'niet', bw: [4, 1],
+        hint: 'Wat doet Daan op zaterdag?',
+        uitleg: 'Daan vult op zaterdag vakken bij een supermarkt. Hij heeft dus wel een bijbaan.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom vertelt Daan dat hij thuis fietsen van buren repareert?',
+        o: [{ t: 'Om te laten zien dat hij al ervaring heeft', ok: 1 }, { t: 'Om uit te leggen dat hij eigenlijk geen tijd heeft voor een stage bij een winkel', f: 'eigen' }, { t: 'Omdat de buren bij de winkel werken', f: 'eigen' }, { t: 'Om te zeggen dat hij elektrische fietsen kent', f: 'omgekeerd' }],
+        bw: [2, 1], hint: 'Lees alinea 3. Wat wil Daan meneer Bakker duidelijk maken?',
+        uitleg: 'Daan wil laten zien dat hij al veel kan. Daarom noemt hij wat hij thuis al repareert.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v9-st-3', thema: 'stage', niv: 9, nr: 3, soort: 'interview', titel: '"Ik dacht dat ik alleen met dieren zou knuffelen"', struct: 'tijd',
+    sam: 'Sara liep stage bij een dierenartspraktijk; ze had een verkeerd beeld van het werk, leerde veel over schoonmaken en klanten en weet nu zeker welke opleiding ze wil doen.',
+    al: [
+      ['Sara (15) zit in de vierde klas van het vmbo, in het profiel Groen.', 'Ze liep twee weken stage bij een dierenartspraktijk.', 'Wij spraken haar over haar ervaringen, over de verrassingen onderweg en over haar plannen voor de toekomst.'],
+      ['Waarom koos je voor een stageplek bij een dierenarts?', '"Ik ben gek op dieren, en thuis hebben we twee katten en een konijn.', 'Ik dacht dat ik de hele dag met puppy\'s zou knuffelen.', 'Dat bleek wel een beetje anders te zijn.', 'In werkelijkheid bestaat het werk vooral uit verzorgen, schoonmaken, administratie bijhouden en eigenaren geruststellen."'],
+      ['Hoe verliep je allereerste werkdag in de praktijk?', '"Best vermoeiend, eerlijk gezegd.', 'Ik moest vooral schoonmaken: kooien, de behandeltafel, instrumenten en de vloer van de wachtkamer.', 'Alles moet in een praktijk heel goed worden ontsmet, anders verspreiden ziektes zich snel.', 'Pas later begreep ik waarom dat zo belangrijk is.', 'Na een week voelde ik spierpijn in mijn armen, maar ik merkte ook dat de medewerkers mijn hulp waardeerden."'],
+      ['Wat vond je het mooiste moment?', '"In de tweede week mocht ik kijken bij een operatie aan een hond.', 'Ik was bang dat ik misselijk zou worden, maar het was juist superinteressant.', 'De dierenarts legde elke stap uit, en ik mocht de hond daarna helpen wakker worden.', 'Achteraf vond ik het knap hoe geconcentreerd en kalm iedereen in de operatiekamer bleef werken."'],
+      ['En wat vond je het moeilijkste onderdeel van je stage?', '"Dat er ook dieren doodgaan.', 'Een oude kat moest worden ingeslapen, en de eigenaar was erg verdrietig.', 'Mijn stagebegeleider liet zien hoe je dan rustig en vriendelijk met mensen praat.', 'Ik wist niet dat je in dit werk zo veel met mensen te maken hebt."'],
+      ['Weet je nu wat je later wilt?', '"Ja, ik ga na de zomer naar het mbo, de opleiding dierenartsassistent.', 'Door de stage weet ik nu wat het werk echt inhoudt, en ik wil het nog steeds.', 'Dat had ik zonder deze twee weken nooit zo zeker geweten.', 'Ik raad iedere leerling aan om een stageplek te kiezen in een richting die je echt interesseert."']
+    ],
+    vragen: [
+      { vh: 'infereren', vorm: 'mc', v: 'Welk beeld had Sara vóór haar stage van het werk?',
+        o: [{ t: 'Ze dacht dat het werk vooral leuk en knuffelig zou zijn.', ok: 1 }, { t: 'Ze dacht dat ze vooral zou moeten schoonmaken in de praktijk.', f: 'omgekeerd' }, { t: 'Ze dacht dat het werk niet bij haar zou passen.', f: 'eigen' }, { t: 'Ze dacht dat ze bij operaties zou helpen.', f: 'verkeerdeplek' }],
+        bw: [1, 2], hint: 'Lees het antwoord in alinea 2.',
+        uitleg: 'Sara dacht dat ze de hele dag met puppy\'s zou knuffelen. Dat bleek anders te zijn.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 3 op de zin die uitlegt waarom schoonmaken zo belangrijk is.',
+        ok: [[2, 3]], al: 2,
+        hint: 'Zoek de zin met het woord "anders".',
+        uitleg: 'Alles moet worden ontsmet, anders verspreiden ziektes zich snel. Dat is de reden.' },
+      { vh: 'woord', vorm: 'wn', v: '"Ontsmet" betekent hier: zo schoongemaakt dat er geen ziektekiemen meer op zitten.', ok: 'waar', bw: [2, 3],
+        hint: 'Waarom moet alles worden ontsmet?',
+        uitleg: 'Er staat dat ziektes zich anders snel verspreiden. Ontsmetten betekent dus: de ziektekiemen weghalen.' },
+      { vh: 'structuur', vorm: 'mc', v: 'In welke volgorde vertelt Sara over haar stage?',
+        o: [{ t: 'Verwachting, eerste dag, hoogtepunt, moeilijk moment, toekomst', ok: 1 }, { t: 'Toekomst, eerste dag, verwachting, moeilijk moment, hoogtepunt van de stage', f: 'structuur' }, { t: 'Eerste dag, verwachting, toekomst', f: 'structuur' }, { t: 'Alleen de goede en slechte punten', f: 'deel' }],
+        hint: 'Lees de vragen van de interviewer achter elkaar.',
+        uitleg: 'Het interview volgt de tijd: wat ze verwachtte, de eerste dag, het mooiste moment, het moeilijkste moment en wat ze later wil.' },
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 5 op de zin waaruit blijkt dat Sara iets nieuws ontdekte over het beroep.',
+        ok: [[4, 4]], al: 4,
+        hint: 'Zoek de zin die begint met "Ik wist niet".',
+        uitleg: 'Sara wist niet dat je in dit werk zo veel met mensen te maken hebt. Dat ontdekte ze tijdens haar stage.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Sara werd misselijk toen ze bij de operatie keek.', ok: 'niet', bw: [3, 2],
+        hint: 'Lees alinea 4. Wat vond Sara van de operatie?',
+        uitleg: 'Sara was bang dat ze misselijk zou worden, maar ze vond het juist superinteressant.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Sara mag na haar stage een bijbaan bij de dierenartspraktijk krijgen.', ok: 'staat',
+        hint: 'Staat er iets over een bijbaan na de stage?',
+        uitleg: 'Er staat dat Sara naar het mbo gaat, maar niets over een bijbaan bij de praktijk.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v9-st-4', thema: 'stage', niv: 9, nr: 4, soort: 'tabel', titel: 'Hoe vonden leerlingen hun stage?', struct: 'vergelijking',
+    sam: 'Een school vroeg 120 leerlingen naar hun stage; de meesten waren tevreden, maar veel leerlingen vonden dat ze te weinig zelf mochten doen en te weinig begeleiding kregen.',
+    al: [
+      ['Na de stageperiode vulden 120 leerlingen uit de derde klas van een vmbo-school een vragenlijst in.', 'De school wilde weten hoe tevreden ze waren en wat er beter kon.', 'De belangrijkste uitkomsten staan in de tabel.', 'Bij elke uitspraak konden de leerlingen kiezen uit twee antwoorden: eens of oneens.'],
+      ['Het goede nieuws: de meeste leerlingen kijken positief terug.', 'Bijna negen op de tien vonden dat ze iets hadden geleerd.', 'Ook voelden de meesten zich welkom bij het bedrijf, en de collega\'s waren volgens hen vriendelijk en behulpzaam.', 'Verschillende leerlingen schreven erbij dat ze zich na een paar dagen echt onderdeel van het team voelden.'],
+      ['Er zijn ook minder positieve uitkomsten.', 'Ruim een derde van de leerlingen vond dat ze te weinig zelf mochten doen.', 'Sommigen stonden vooral te kijken, of kregen alleen eenvoudige klusjes zoals opruimen en koffie zetten.', 'Ook over de begeleiding was niet iedereen tevreden: niet alle leerlingen hadden op hun stageplek een vast aanspreekpunt.', 'Opvallend is verder dat minder dan de helft later in hetzelfde beroep wil werken.', 'Volgens de stagecoördinator is dat geen slecht teken: ook ontdekken wat je niet wilt, is waardevol.'],
+      ['De school wil daarom met de bedrijven afspraken maken.', 'Elke stagiair moet een vaste stagebegeleider krijgen, en er komt een lijst met taken die leerlingen in elk geval zelf mogen doen.', 'Volgend jaar wordt opnieuw gevraagd hoe tevreden de leerlingen zijn, zodat de school kan zien of de afspraken werken.', 'Bedrijven die zulke afspraken niet willen maken, krijgen voortaan geen stagiairs meer van de school.'],
+      ['Wel waarschuwt de stagecoördinator dat de cijfers niet voor alle scholen gelden.', 'Het gaat om één school en één groep leerlingen, en elke stageplek is anders.', 'Toch geven de antwoorden een goed beeld van wat leerlingen belangrijk vinden.', 'Andere scholen kunnen de vragenlijst wel gebruiken om zelf te onderzoeken hoe het bij hen gaat.']
+    ],
+    tabel: { titel: 'Antwoorden van 120 leerlingen (in procenten)', kop: ['Uitspraak', 'Eens', 'Oneens'], rijen: [['Ik heb veel geleerd.', '88', '12'], ['Ik voelde me welkom.', '82', '18'], ['Ik mocht genoeg zelf doen.', '61', '39'], ['Ik had een vaste begeleider.', '70', '30'], ['Ik wil later in dit beroep werken.', '45', '55']], bron: 'Vragenlijst van een vmbo-school (voorbeeld)' },
+    vragen: [
+      { vh: 'bewaken', vorm: 'mc', v: 'Over welke uitspraak waren de leerlingen het minst vaak eens?',
+        o: [{ t: 'Ik wil later in dit beroep werken.', ok: 1 }, { t: 'Ik mocht genoeg zelf doen.', f: 'deel' }, { t: 'Ik had een vaste begeleider op mijn stageplek bij het bedrijf.', f: 'deel' }, { t: 'Ik voelde me welkom.', f: 'omgekeerd' }],
+        hint: 'Kijk in de tabel naar de kolom "Eens". Welk getal is het laagst?',
+        uitleg: 'Maar 45 procent wil later in dit beroep werken. Dat is het laagste getal in de kolom "Eens".' },
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 5 op de zin die zegt waarom de cijfers niet voor elke school gelden.',
+        ok: [[4, 1]], al: 4,
+        hint: 'Zoek de zin die uitlegt om welke groep het gaat.',
+        uitleg: 'Het gaat om één school en één groep leerlingen. Daarom gelden de cijfers niet voor alle scholen.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Volgens de tabel had bijna een op de drie leerlingen geen vaste begeleider.', ok: 'waar', bw: [2, 3],
+        hint: 'Kijk in de tabel bij "Ik had een vaste begeleider". Hoeveel procent is het oneens?',
+        uitleg: '30 procent was het oneens. Dat is bijna een op de drie leerlingen.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat is "een vast aanspreekpunt" in alinea 3?',
+        o: [{ t: 'Een persoon bij wie je altijd terechtkunt', ok: 1 }, { t: 'Een vaste plek waar je elke dag moet werken tijdens de stage', f: 'letterlijk' }, { t: 'Een vragenlijst over de stage', f: 'verkeerdeplek' }, { t: 'Een regel van het bedrijf', f: 'eigen' }],
+        bw: [2, 3], hint: 'Het gaat hier over de begeleiding. Wat had niet elke leerling?',
+        uitleg: 'Een aanspreekpunt is iemand die je kunt aanspreken met vragen. Vast betekent: steeds dezelfde persoon.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 4 op het woord dat een gevolg aankondigt.',
+        ok: [[3, 0, 'daarom']], al: 3,
+        hint: 'Zoek een signaalwoord van oorzaak en gevolg in de eerste zin.',
+        uitleg: '"Daarom" laat zien dat de school afspraken maakt als gevolg van de minder positieve uitkomsten.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Meer dan de helft van de leerlingen vond dat ze te weinig zelf mochten doen.', ok: 'niet', bw: [2, 1],
+        hint: 'Lees de tweede zin van alinea 3 en kijk in de tabel.',
+        uitleg: 'Het was ruim een derde (39 procent), niet meer dan de helft.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'De leerlingen die het zwaarst werk deden, waren het meest tevreden.', ok: 'staat',
+        hint: 'Staat er iets over zwaar werk en tevredenheid?',
+        uitleg: 'De tekst zegt niets over het verband tussen zwaar werk en tevredenheid.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v9-st-5', thema: 'stage', niv: 9, nr: 5, soort: 'column', titel: 'Kiezen op je vijftiende? Veel te vroeg!', struct: 'betoog',
+    sam: 'De schrijver vindt dat vmbo-leerlingen te jong een richting moeten kiezen, geeft daar redenen voor, noemt een tegenargument en stelt voor dat leerlingen langer mogen proeven aan beroepen.',
+    al: [
+      ['Mijn neef is vijftien en zit in de derde klas van het vmbo.', 'Vorig jaar moest hij een profiel kiezen, en dit jaar alweer nadenken over een opleiding op het mbo.', 'Hij heeft geen idee, en eerlijk gezegd vind ik dat heel normaal.', 'Ik vind dat we leerlingen veel te vroeg laten kiezen.', 'Op die leeftijd weten de meeste jongeren nog helemaal niet welke richting ze uit willen.'],
+      ['Ten eerste veranderen jongeren in een paar jaar enorm.', 'Wat je op je veertiende leuk vindt, kan op je zeventiende heel anders zijn.', 'Ik dacht zelf jarenlang dat ik kok wilde worden, tot ik een keer in een drukke restaurantkeuken stond en het daar verschrikkelijk vond.', 'Interesses en talenten ontwikkelen zich bij tieners voortdurend, en dat hoort nu eenmaal bij opgroeien.'],
+      ['Ten tweede ken je op die leeftijd nog maar weinig beroepen.', 'De meeste kinderen kennen het werk van hun ouders, van de juf en van de mensen in de winkel.', 'Maar er zijn honderden beroepen waarvan ze nog nooit hebben gehoord.', 'Hoe kun je dan een verstandige keuze maken?', 'Bovendien ontstaan er steeds nieuwe beroepen, bijvoorbeeld in de technologie en de duurzame energie.'],
+      ['Natuurlijk zeggen sommigen dat vroeg kiezen ook voordelen heeft.', 'Leerlingen die al weten wat ze willen, kunnen sneller beginnen aan hun vak.', 'Dat is waar, maar dat geldt maar voor een klein deel van de leerlingen.', 'De rest kiest maar wat, en stopt later met een opleiding die niet bij hen past.'],
+      ['Wat mij betreft mogen leerlingen daarom langer proeven aan verschillende beroepen.', 'Geef ze meer korte stages, ook buiten hun profiel.', 'Laat ze een dag meelopen met een timmerman, een verpleegkundige en een programmeur.', 'Pas dan kunnen ze echt ontdekken wat bij hen past.', 'Dat kost scholen en bedrijven misschien extra tijd, maar het voorkomt veel verkeerde keuzes en teleurstellingen.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'mc', v: 'Wat doet de schrijver in alinea 4?',
+        o: [{ t: 'Hij noemt een tegenargument en reageert daarop.', ok: 1 }, { t: 'Hij geeft een derde argument voor zijn mening over het kiezen van een profiel.', f: 'structuur' }, { t: 'Hij geeft een oplossing.', f: 'verkeerdeplek' }, { t: 'Hij vertelt over zijn neef.', f: 'verkeerdeplek' }],
+        bw: [3, 0], hint: 'Wie zegt dat vroeg kiezen voordelen heeft: de schrijver of anderen?',
+        uitleg: 'In alinea 4 noemt de schrijver wat anderen vinden (een tegenargument). Daarna legt hij uit waarom hij het daar niet helemaal mee eens is.' },
+      { vh: 'kritisch', vorm: 'wn', v: 'Het verhaal over de restaurantkeuken is een voorbeeld uit het leven van de schrijver zelf.', ok: 'waar', bw: [1, 2],
+        hint: 'Lees de laatste zin van alinea 2. Over wie gaat het?',
+        uitleg: 'De schrijver vertelt: "Ik dacht zelf jarenlang dat ik kok wilde worden." Het is dus zijn eigen ervaring.' },
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 1 op de zin met de mening van de schrijver.',
+        ok: [[0, 3]], al: 0,
+        hint: 'Zoek de zin die begint met "Ik vind".',
+        uitleg: 'De mening van de schrijver is: leerlingen moeten veel te vroeg kiezen.' },
+      { vh: 'signaal', vorm: 'gat', v: 'Welk woord past op de lege plek in alinea 3?', plek: [2, 2], woord: 'Maar',
+        o: [{ t: 'Maar', ok: 1 }, { t: 'Want', f: 'signaal' }, { t: 'Dus', f: 'signaal' }, { t: 'Daarna', f: 'signaal' }],
+        hint: 'Kinderen kennen een paar beroepen. Wat staat daar tegenover?',
+        uitleg: '"Maar" geeft een tegenstelling: kinderen kennen een paar beroepen, maar er zijn er honderden die ze niet kennen.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom noemt de schrijver een timmerman, een verpleegkundige en een programmeur?',
+        o: [{ t: 'Als voorbeelden van heel verschillende beroepen', ok: 1 }, { t: 'Omdat dat de beroepen zijn met de meeste vacatures in Nederland', f: 'eigen' }, { t: 'Omdat zijn neef die beroepen wil', f: 'eigen' }, { t: 'Omdat leerlingen die beroepen al kennen', f: 'omgekeerd' }],
+        bw: [4, 2], hint: 'Wat wil de schrijver dat leerlingen doen in alinea 5?',
+        uitleg: 'De schrijver wil dat leerlingen aan veel verschillende beroepen proeven. De drie beroepen zijn voorbeelden die heel verschillend zijn.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 4 staat "dat geldt maar voor een klein deel". Klik in de zin ervoor op wie "dat" vooral betreft.',
+        ok: [[3, 1, 'Leerlingen']], al: 3,
+        hint: 'Voor wie is vroeg kiezen een voordeel?',
+        uitleg: '"Dat" gaat over leerlingen die al weten wat ze willen. Zij hebben voordeel van vroeg kiezen.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Volgens de schrijver stopt de helft van de mbo-studenten met hun opleiding.', ok: 'staat',
+        hint: 'Noemt de schrijver een getal of percentage?',
+        uitleg: 'De schrijver zegt dat sommige leerlingen later stoppen, maar noemt geen getal.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v9-st-6', thema: 'stage', niv: 9, nr: 6, soort: 'twee', titel: 'Een bijbaan met een mooie belofte', struct: 'vergelijking',
+    sam: 'Tekst A is een advertentie voor een bijbaan met veel beloftes; tekst B legt uit welke regels er gelden voor jongeren met een bijbaan en waar je op moet letten.',
+    delen: [
+      { van: 0, naam: 'Tekst A', titel: 'Bijbaan! Verdien snel veel geld', bron: 'Advertentie op sociale media' },
+      { van: 2, naam: 'Tekst B', titel: 'Een bijbaan op je vijftiende: dit moet je weten', bron: 'Uitleg gebaseerd op informatie van de Rijksoverheid' }
+    ],
+    al: [
+      ['Ben jij vijftien jaar of ouder en wil je snel veel geld verdienen?', 'Wij zoeken enthousiaste jongeren om folders rond te brengen en klanten te werven aan de deur.', 'Je werkt wanneer je wilt, ook \'s avonds laat en in het weekend.', 'Onze beste medewerkers verdienen honderden euro\'s per week, en dat kan jij ook!'],
+      ['Geen ervaring nodig, wij leren je alles wat je moet weten!', 'Je krijgt betaald per klant die je binnenhaalt, dus hoe harder je werkt, hoe meer je verdient.', 'Stuur ons snel een bericht met je naam, je adres en een kopie van je identiteitsbewijs.'],
+      ['Een bijbaan is een mooie manier om geld te verdienen en ervaring op te doen.', 'Maar voor jongeren gelden in Nederland strenge regels, om te zorgen dat werk niet ten koste gaat van school, gezondheid en rust.', 'Zo mag je als vijftienjarige niet zomaar \'s avonds laat werken.', 'Je mag in elk geval niet na zeven uur \'s avonds aan het werk zijn.', 'Tijdens schoolweken mag je bovendien maar een beperkt aantal uren per week werken.'],
+      ['Ook heb je recht op een loon.', 'Voor jongeren geldt een minimumjeugdloon, dat per leeftijd verschilt.', 'Word je alleen betaald per verkochte klant, dan kan het gebeuren dat je uren werkt en bijna niets verdient.', 'Wees daarom voorzichtig met beloftes over snel veel geld.', 'Een eerlijke werkgever vertelt je vooraf duidelijk wat je per uur verdient.'],
+      ['Geef bovendien nooit zomaar een kopie van je identiteitsbewijs aan een onbekend bedrijf.', 'Criminelen kunnen met die gegevens fraude plegen, bijvoorbeeld door op jouw naam iets te kopen.', 'Een betrouwbare werkgever vraagt je pas om een kopie als je echt bent aangenomen en een contract hebt getekend.', 'Twijfel je over een bijbaan, vraag het dan eerst aan je ouders of een mentor.']
+    ],
+    vragen: [
+      { vh: 'kritisch', vorm: 'mc', v: 'Welke belofte uit tekst A botst met de regels uit tekst B?',
+        o: [{ t: 'Dat je ook \'s avonds laat mag werken', ok: 1 }, { t: 'Dat je geen ervaring nodig hebt voor het rondbrengen van folders', f: 'deel' }, { t: 'Dat je folders rondbrengt', f: 'deel' }, { t: 'Dat je vijftien jaar of ouder moet zijn', f: 'eigen' }],
+        hint: 'Lees in tekst B wat er staat over \'s avonds werken.',
+        uitleg: 'In tekst A staat dat je ook \'s avonds laat werkt. Volgens tekst B mag een vijftienjarige niet na zeven uur \'s avonds werken.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in tekst B op de zin die uitlegt waarom betaling per klant riskant is.',
+        ok: [[3, 2]], al: 3,
+        hint: 'Zoek de zin die zegt wat er kan gebeuren als je per klant wordt betaald.',
+        uitleg: 'Als je alleen per klant wordt betaald, kun je uren werken en bijna niets verdienen.' },
+      { vh: 'woord', vorm: 'wn', v: '"Ten koste gaan van" betekent hier: slecht zijn voor.', ok: 'waar', bw: [2, 1],
+        hint: 'De regels moeten ervoor zorgen dat werk niet slecht is voor school, gezondheid en rust.',
+        uitleg: 'Als werk ten koste gaat van school, lijdt school eronder. Het betekent dus: slecht zijn voor.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Wat is volgens tekst B een teken dat een werkgever te vertrouwen is?',
+        o: [{ t: 'Hij vraagt pas om je identiteitsbewijs als je bent aangenomen.', ok: 1 }, { t: 'Hij belooft dat je snel veel geld verdient als je hard genoeg werkt.', f: 'omgekeerd' }, { t: 'Hij vraagt geen ervaring.', f: 'eigen' }, { t: 'Hij laat je werken wanneer je wilt.', f: 'omgekeerd' }],
+        bw: [4, 2], hint: 'Lees de derde zin van de laatste alinea.',
+        uitleg: 'Een betrouwbare werkgever vraagt pas om een kopie als je echt bent aangenomen.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In tekst B staat "die gegevens". Klik in de zin ervoor op het woord waarnaar dit verwijst.',
+        ok: [[4, 0, 'identiteitsbewijs']], al: 4,
+        hint: 'Welke gegevens kunnen criminelen gebruiken? Kijk naar het einde van de vorige zin.',
+        uitleg: '"Die gegevens" zijn de gegevens op je identiteitsbewijs.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Volgens tekst B verdienen alle jongeren hetzelfde minimumloon.', ok: 'niet', bw: [3, 1],
+        hint: 'Lees de tweede zin van alinea 4.',
+        uitleg: 'Het minimumjeugdloon verschilt per leeftijd.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Het bedrijf uit tekst A is door de politie opgepakt.', ok: 'staat',
+        hint: 'Staat er iets over de politie?',
+        uitleg: 'De tekst waarschuwt voor criminelen, maar zegt niets over dit bedrijf en de politie.' }
+    ] }
+);
+
 if (typeof module !== 'undefined') module.exports = { BL_THEMAS, BL_TEKSTEN, BL_MICRO, BL_VOORKENNIS, BL_VOORDOEN };
