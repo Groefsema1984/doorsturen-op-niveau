@@ -321,6 +321,156 @@
   jo('B.10.3', JO, [['De welvaart in Nederland groeide sterk na de Tweede Wereldoorlog.', true], ['In 1957 kwam de AOW, een pensioen voor iedereen vanaf 65 jaar.', true], ['De Koude Oorlog eindigde met een kernoorlog.', false]],
     'De Koude Oorlog eindigde zonder kernoorlog, met de val van de Muur in 1989 en het uiteenvallen van de Sovjet-Unie in 1991.');
 
+
+  // ===== Bronnen, tijdbalken en redeneervragen op toetsniveau =====
+  // Tekstbronnen zijn echte historische teksten, vrij vertaald of in eigen woorden samengevat.
+  let nr = 0;
+  const ABCD = ['A', 'B', 'C', 'D'];
+  const fig = (spec, alt) => Object.assign({ id: 'gs-' + String(++nr).padStart(3, '0'), alt }, spec);
+  const lt = (ld, niv, v, goed, f, uitleg) => V.push({ soort: 'mc', ld, niv, v, goed, opties: ABCD.slice(), vast: true, fig: f, uitleg });
+  const bmc = (ld, niv, bron, v, goed, fout, uitleg) => mc(ld, niv, v, goed, fout, uitleg, { bron });
+
+  // Tijdbalken
+  const TV = [{ van: 1500, tot: 1600, naam: 'ontdekkers' }, { van: 1600, tot: 1700, naam: 'regenten' }, { van: 1700, tot: 1800, naam: 'pruiken' }, { van: 1800, tot: 1900, naam: 'burgers' }, { van: 1900, tot: 1950, naam: 'oorlogen' }, { van: 1950, tot: 2000, naam: 'tv' }];
+  let tb = fig({ grafiek: 'tijdbalk', van: 1500, tot: 2000, stap: 100, vakken: TV, merk: [{ jaar: 1568, l: 'A' }, { jaar: 1648, l: 'B' }, { jaar: 1795, l: 'C' }, { jaar: 1848, l: 'D' }] },
+    'Tijdbalk van 1500 tot 2000 met de tijdvakken en vier momenten, aangegeven met de letters A tot en met D.');
+  lt('A.2', 'b', 'Welke letter op de tijdbalk geeft het begin van de Opstand tegen Spanje aan?', 'A', tb,
+    'De Opstand begon in 1568 (A) met de Slag bij Heiligerlee. In 1648 (B) erkende Spanje de Republiek bij de Vrede van Münster.');
+  lt('A.2', 't', 'Welke letter geeft het jaar aan waarin Thorbecke een nieuwe grondwet schreef, met ministeriële verantwoordelijkheid?', 'D', tb,
+    'De grondwet van 1848 (D) maakte de ministers verantwoordelijk tegenover het parlement in plaats van de koning.');
+  lt('A.3', 't', 'Welke letter geeft het einde van de Republiek aan, toen de Bataafse Republiek werd uitgeroepen?', 'C', tb,
+    'In 1795 (C) vluchtte stadhouder Willem V naar Engeland en riepen de patriotten met Franse hulp de Bataafse Republiek uit.');
+  tb = fig({ grafiek: 'tijdbalk', van: -3000, tot: 1000, stap: 500, merk: [{ jaar: -2100, l: 'A' }, { jaar: -753, l: 'B' }, { jaar: 476, l: 'C' }, { jaar: 800, l: 'D' }] },
+    'Tijdbalk van 3000 voor Christus tot 1000 na Christus met vier momenten, aangegeven met de letters A tot en met D.');
+  lt('A.2', 't', 'Volgens de overlevering werd Rome gesticht in 753 v.C. Welke letter geeft dat jaar aan?', 'B', tb,
+    'Voor Christus tel je terug vanaf het jaar 0. 753 v.C. ligt dus tussen 1000 v.C. en 500 v.C. (B).');
+  lt('A.3', 't', 'Welke letter geeft de kroning van Karel de Grote tot keizer aan?', 'D', tb,
+    'Karel de Grote werd in 800 (D) in Rome door de paus tot keizer gekroond, in de tijd van monniken en ridders.');
+  lt('A.3', 'v', 'Welke letter geeft het einde van het West-Romeinse Rijk aan, de traditionele overgang van oudheid naar middeleeuwen?', 'C', tb,
+    'In 476 (C) werd de laatste West-Romeinse keizer afgezet. Dat jaar geldt traditioneel als het begin van de middeleeuwen.');
+  tb = fig({ grafiek: 'tijdbalk', van: 1900, tot: 2000, stap: 10, merk: [{ jaar: 1914, l: 'A' }, { jaar: 1929, l: 'B' }, { jaar: 1940, l: 'C' }, { jaar: 1989, l: 'D' }] },
+    'Tijdbalk van 1900 tot 2000 met vier momenten, aangegeven met de letters A tot en met D.');
+  lt('A.2', 'b', 'Welke letter geeft de Duitse inval in Nederland aan?', 'C', tb,
+    'Op 10 mei 1940 (C) viel Duitsland Nederland binnen. Na vijf dagen capituleerde het Nederlandse leger.');
+  lt('B.9.1', 't', 'Welke letter geeft de beurskrach in New York aan, het begin van de economische crisis van de jaren dertig?', 'B', tb,
+    'In oktober 1929 (B) stortten de aandelenkoersen in New York in. De crisis verspreidde zich over de hele wereld.');
+  lt('B.10.2', 't', 'Welke letter geeft de val van de Berlijnse Muur aan, het begin van het einde van de Koude Oorlog?', 'D', tb,
+    'In november 1989 (D) ging de Berlijnse Muur open. Twee jaar later viel de Sovjet-Unie uit elkaar.');
+
+  // Bronvragen (echte bronnen, vrij vertaald of in eigen woorden)
+  const plakkaat = 'Uit het Plakkaat van Verlatinghe (1581), in eigen woorden: een vorst is er voor zijn onderdanen. Als hij hen als slaven behandelt en hun vrijheden afneemt, mogen zij hem afzweren en een andere vorst kiezen.';
+  bmc('B.5.3', 't', plakkaat, 'Wat deden de opstandige gewesten met deze bron?', 'Ze zwoeren Filips II af als hun vorst.', ['Ze erkenden Filips II opnieuw als hun koning.', 'Ze sloten vrede met Spanje.', 'Ze kozen Willem van Oranje tot koning.'],
+    'Met het Plakkaat van Verlatinghe zwoeren de Staten-Generaal in 1581 koning Filips II af. Ze zochten eerst een nieuwe vorst, maar werden uiteindelijk een republiek.');
+  bmc('A.1', 'v', plakkaat, 'Hoe probeerden de schrijvers het afzweren van hun koning te rechtvaardigen?', 'Ze stelden dat de koning zelf zijn plichten had geschonden.', ['Ze stelden dat de koning geen katholiek meer was.', 'Ze stelden dat de paus het had bevolen.', 'Ze stelden dat de koning te jong was om te regeren.'],
+    'De schrijvers draaiden het om: niet zij waren ongehoorzaam, maar de koning had als tiran zijn plicht verzaakt.');
+  const rechten = 'Uit de Verklaring van de rechten van de mens en de burger (Frankrijk, 1789), vrij vertaald: “De mensen worden vrij en gelijk in rechten geboren en blijven dat.”';
+  bmc('B.7.3', 't', rechten, 'Bij welke ideeën sluit deze bron aan?', 'De ideeën van de Verlichting', ['De ideeën van het absolutisme', 'De ideeën van de Reformatie', 'De ideeën van het nationaalsocialisme'],
+    'Verlichtingsdenkers zoals Rousseau en Montesquieu vonden dat iedereen gelijke rechten heeft. Het absolutisme ging juist uit van de onbeperkte macht van de vorst.');
+  bmc('B.7.4', 't', rechten, 'Tegen welke situatie in Frankrijk was deze tekst vooral gericht?', 'De voorrechten van adel en geestelijkheid', ['De macht van de arbeiders in de fabrieken', 'De slavernij in de Nederlandse koloniën', 'De bezetting van Frankrijk door Duitsland'],
+    'Vóór 1789 betaalden adel en geestelijkheid bijna geen belasting en hadden ze veel voorrechten. De derde stand eiste gelijkheid.');
+  const havelaar = 'Uit Max Havelaar (Multatuli, 1860), in eigen woorden: de Javaanse boeren moeten op bevel van hun hoofden suiker en koffie verbouwen voor de Nederlanders, terwijl ze zelf honger lijden.';
+  bmc('B.8.6', 't', havelaar, 'Welk systeem bekritiseert Multatuli in deze bron?', 'Het cultuurstelsel', ['De slavenhandel', 'Het leenstelsel', 'Het handelskapitalisme van de VOC'],
+    'Onder het cultuurstelsel (vanaf 1830) moesten Javaanse boeren een deel van hun grond gebruiken voor producten voor de Europese markt. Nederland verdiende er veel aan.');
+  bmc('A.1', 't', havelaar, 'Multatuli was zelf ambtenaar op Java geweest. Wat zegt dat over deze bron?', 'Hij kende de situatie uit eigen ervaring, maar was ook boos en dus niet neutraal.', ['Hij kende de situatie niet en de bron is daarom onbruikbaar.', 'Een roman is altijd verzonnen, dus de bron zegt niets.', 'Omdat hij ambtenaar was, is de bron volledig objectief.'],
+    'Een ooggetuige is waardevol, maar ook iemand met een standpunt. Multatuli wilde de lezer overtuigen, dus vergelijk je zijn verhaal met andere bronnen.');
+  const staking = 'Uit een pamflet dat op 25 februari 1941 in Amsterdam werd verspreid: “Staakt! Staakt! Staakt! … Protesteert tegen de afschuwelijke Jodenvervolging!”';
+  bmc('B.9.4', 'b', staking, 'Bij welke gebeurtenis hoort dit pamflet?', 'De Februaristaking', ['De Hongerwinter', 'De Spoorwegstaking van 1944', 'De april-meistakingen van 1943'],
+    'Na de eerste razzia’s op Joodse mannen in Amsterdam legden tienduizenden mensen op 25 en 26 februari 1941 het werk neer.');
+  bmc('B.9.3', 't', staking, 'Wat laat deze bron zien over Nederland in de oorlog?', 'Er was ook openlijk verzet tegen de Jodenvervolging.', ['Alle Nederlanders werkten mee met de bezetter.', 'De bezetter liet de Joden in Nederland met rust.', 'De staking werd door de Duitsers georganiseerd.'],
+    'De Februaristaking was het enige grote openlijke protest in bezet Europa tegen de Jodenvervolging. De Duitsers sloegen de staking hard neer.');
+  const ijzer = 'Winston Churchill in een toespraak in 1946, vrij vertaald: “Van Stettin aan de Oostzee tot Triëst aan de Adriatische Zee is een ijzeren gordijn neergedaald over het continent.”';
+  bmc('B.10.2', 't', ijzer, 'Wat bedoelde Churchill met het ijzeren gordijn?', 'De scheiding tussen het communistische Oost-Europa en het democratische West-Europa', ['De muur die in 1946 dwars door Berlijn werd gebouwd', 'De nieuwe grens tussen Frankrijk en Duitsland', 'Het verbod op handel met de Verenigde Staten'],
+    'Churchill bedoelde de grens tussen het gebied van de Sovjet-Unie en het Westen. De Berlijnse Muur werd pas in 1961 gebouwd.');
+  const drees = 'Een bekende uitdrukking uit de jaren vijftig: oudere mensen zeggen dat ze “van Drees trekken”.';
+  bmc('B.10.3', 'b', drees, 'Wat bedoelden ouderen met “van Drees trekken”?', 'Ze kregen een uitkering van de staat voor hun oude dag.', ['Ze kregen een prijs van de koningin.', 'Ze mochten gratis met de trein reizen.', 'Ze moesten belasting betalen aan minister Drees.'],
+    'Onder minister-president Drees kwam er in 1947 een noodwet voor ouderen en in 1957 de AOW. Iedereen vanaf 65 kreeg een uitkering.');
+  const indie = 'Een spreuk die vanaf 1914 in Nederland bekend werd: “Indië verloren, rampspoed geboren.”';
+  bmc('B.10.1', 't', indie, 'Wat drukt deze spreuk uit?', 'Veel Nederlanders vonden dat Nederland Indië nodig had voor zijn welvaart.', ['Nederlanders wilden Indië zo snel mogelijk onafhankelijk maken.', 'Indië had Nederland vooral geld gekost.', 'De Indonesische nationalisten wilden bij Nederland blijven.'],
+    'De kolonie leverde veel op. Daarom vreesden veel Nederlanders voor de economie toen Indonesië onafhankelijk wilde worden.');
+  const luther = 'Maarten Luther, 1517, in eigen woorden: niet de aflaat, maar alleen het geloof en Gods genade redden de mens. Een aflaat kopen heeft geen zin.';
+  bmc('B.5.2', 't', luther, 'Tegen welke gewoonte van de katholieke kerk was deze kritiek gericht?', 'Het verkopen van vergeving van zonden', ['Het vieren van Pasen en Kerstmis', 'Het lezen van de Bijbel in het Latijn', 'Het bouwen van kloosters op het platteland'],
+    'Met een aflaat kon je je straf voor zonden verminderen. De kerk verkocht ze om geld op te halen, onder andere voor de Sint-Pieter in Rome.');
+  const kinderwet = 'Uit het Kinderwetje van Van Houten (1874), in eigen woorden: kinderen onder de twaalf jaar mogen niet meer in fabrieken werken.';
+  bmc('B.8.4', 't', kinderwet, 'Waarom was deze wet maar een eerste stap?', 'Kinderen mochten nog wel op het land en in de huishouding werken.', ['De wet gold alleen voor kinderen van rijke ouders.', 'Kinderen moesten nu nog langer in de fabriek werken.', 'De wet werd al na één jaar weer afgeschaft.'],
+    'De wet verbood alleen fabrieksarbeid. Werk in de landbouw en thuis bleef toegestaan. Pas met de leerplichtwet van 1900 moesten kinderen naar school.');
+  const proclamatie = 'Uit de proclamatie van 17 augustus 1945, vrij vertaald: “Wij, het volk van Indonesië, verklaren hierbij de onafhankelijkheid van Indonesië.” Ondertekend door Soekarno en Hatta.';
+  bmc('B.10.1', 'b', proclamatie, 'Hoe reageerde Nederland eerst op deze verklaring?', 'Nederland stuurde soldaten om het gezag te herstellen.', ['Nederland erkende Indonesië dezelfde dag.', 'Nederland verkocht Indonesië aan Japan.', 'Nederland gaf Indonesië meteen een eigen koning.'],
+    'Nederland zette troepen in, de zogenoemde politionele acties. Pas in december 1949 droeg Nederland de soevereiniteit over.');
+  const handvest = 'Uit de wet van 1863 voor Suriname en de Antillen, in eigen woorden: de slavernij wordt op 1 juli afgeschaft. De vrijgemaakte mensen moeten nog tien jaar onder staatstoezicht werken.';
+  bmc('B.7.2', 'v', handvest, 'Wat laat deze bron zien over de afschaffing van de slavernij door Nederland?', 'Ook na 1863 waren de mensen nog niet echt vrij.', ['De slavenhouders kregen een straf voor de slavernij.', 'De slaafgemaakten kregen een vergoeding van de staat.', 'Nederland was het eerste land dat de slavernij afschafte.'],
+    'Slavenhouders kregen een vergoeding, de slaafgemaakten niet. Door het staatstoezicht moesten de meesten nog tot 1873 op de plantages werken.');
+  const aletta = 'Aletta Jacobs vroeg in 1883 aan het gemeentebestuur van Amsterdam om op de lijst van kiezers te komen. Ze voerde aan dat de wet alleen “ingezetenen” met genoeg inkomen noemde, en niet zei dat het om mannen moest gaan.';
+  bmc('B.8.5', 't', aletta, 'Wat was het gevolg van deze actie van Aletta Jacobs?', 'De grondwet werd aangepast, zodat alleen mannen kiesrecht hadden.', ['Vrouwen kregen in 1884 kiesrecht.', 'Aletta Jacobs werd gekozen in de Tweede Kamer.', 'Het kiesrecht werd voor iedereen afgeschaft.'],
+    'Haar verzoek werd afgewezen en in 1887 schreef de grondwet expliciet voor dat alleen mannen mochten stemmen. Vrouwen kregen passief kiesrecht in 1917 en actief kiesrecht in 1919.');
+
+  // Oorzaak en gevolg, continuïteit en verandering, redeneren
+  mc('B.1.1', 't', 'Waarom hadden jagers-verzamelaars maar weinig spullen?', 'Ze trokken steeds verder en moesten alles kunnen meenemen.', ['Ze mochten van hun leider niets bezitten.', 'Er was nog geen materiaal om iets van te maken.', 'Ze ruilden alles direct voor graan.'],
+    'Wie steeds verhuist, kan alleen meenemen wat hij kan dragen. Pas boeren in vaste dorpen gingen bezit verzamelen, zoals huizen, vee en voorraden.');
+  mc('B.1.2', 't', 'Wat was een belangrijk gevolg van de landbouwrevolutie?', 'Er ontstonden vaste dorpen en er kwam bezit en handel.', ['Mensen gingen weer rondtrekken.', 'Er waren minder mensen nodig om voedsel te maken, dus kwamen er fabrieken.', 'Iedereen werd even rijk.'],
+    'Boeren bleven bij hun akkers wonen. Er kwamen voedseloverschotten, bezit, ruilhandel en verschil tussen rijk en arm.');
+  mc('B.2.1', 'b', 'Welk idee uit het oude Griekenland gebruiken we nog steeds?', 'Democratie: burgers beslissen mee over hun stad.', ['Absolutisme: één vorst heeft alle macht.', 'Het leenstelsel: land in ruil voor trouw.', 'Het cultuurstelsel: verplichte teelt van gewassen.'],
+    'In Athene mochten vrije mannen meebeslissen in de volksvergadering. Vrouwen, slaven en buitenlanders mochten dat niet.');
+  mc('B.2.3', 't', 'Wat veranderde er voor de christenen in het Romeinse Rijk onder keizer Constantijn?', 'Ze mochten hun geloof voortaan vrij uitoefenen.', ['Ze werden harder vervolgd dan ooit.', 'Ze moesten de Romeinse goden gaan aanbidden.', 'Ze moesten het rijk verlaten.'],
+    'In 313 gaf Constantijn de christenen vrijheid van godsdienst. Aan het eind van de vierde eeuw werd het christendom de staatsgodsdienst.');
+  mc('B.3.1', 't', 'Hoe probeerden missionarissen als Willibrord en Bonifatius de Friezen te bekeren?', 'Ze preekten, doopten mensen en bouwden kerken en kloosters, met steun van de Frankische koningen.', ['Ze vertaalden de Koran in het Fries.', 'Ze lieten de Friezen kiezen tussen het christendom en de islam.', 'Ze kwamen met een leger uit Rome.'],
+    'Willibrord werd bisschop van Utrecht. Bonifatius werd in 754 bij Dokkum vermoord. De bekering ging vaak samen met de uitbreiding van het Frankische rijk.');
+  mc('B.3.2', 'b', 'In welke stad ontving Mohammed volgens de islam zijn eerste openbaringen?', 'Mekka', ['Jeruzalem', 'Bagdad', 'Constantinopel'],
+    'Rond 610 kreeg Mohammed in een grot bij Mekka zijn eerste openbaringen. In 622 trok hij naar Medina: het begin van de islamitische jaartelling.');
+  mc('B.3.3', 't', 'Hoe kwam de islam in Spanje terecht?', 'Islamitische legers staken in 711 vanuit Noord-Afrika over.', ['Kooplieden uit de Hanze brachten hem mee.', 'Karel de Grote verspreidde hem.', 'Kruisvaarders namen hem mee terug.'],
+    'Binnen honderd jaar na Mohammed verspreidde de islam zich van Arabië tot Spanje. In Al-Andalus bloeiden wetenschap en cultuur.');
+  mc('B.3.4', 't', 'Waarom was het hofstelsel nodig in de vroege middeleeuwen?', 'Er was weinig handel, dus moest een domein zelf alles maken wat het nodig had.', ['De steden waren te druk om in te wonen.', 'De koning wilde dat iedereen in de stad ging wonen.', 'De boeren wilden graag horig worden.'],
+    'Na de val van het Romeinse Rijk was er weinig handel en geld. Een hof moest dus zelfvoorzienend zijn: een autarkische economie.');
+  mc('B.4.1', 't', 'Waarom ontstonden veel steden op kruispunten van wegen en rivieren?', 'Daar kwamen kooplieden langs om te handelen.', ['Daar was de grond het vruchtbaarst voor graan.', 'Daar woonden de meeste ridders.', 'Daar mochten volgens de kerk alleen steden staan.'],
+    'Vanaf ongeveer 1000 groeide de handel. Op plekken waar kooplieden samenkwamen, zoals bij een brug of haven, ontstonden markten en steden.');
+  mc('B.4.3', 't', 'Wat deden de Bourgondische hertogen om hun gebieden meer tot één staat te maken?', 'Ze stelden centrale instellingen in, zoals de Staten-Generaal.', ['Ze schaften alle belastingen af.', 'Ze gaven elke stad een eigen koning.', 'Ze lieten de gewesten oorlog met elkaar voeren.'],
+    'Filips de Goede riep in 1464 de eerste Staten-Generaal bijeen. Met één bestuur, belasting en rechtspraak groeiden de gewesten naar elkaar toe.');
+  mc('B.5.1', 't', 'Waarom zochten de Portugezen in de vijftiende eeuw een zeeroute naar Azië?', 'Om specerijen te kopen zonder tussenhandelaren in het Midden-Oosten.', ['Om de Noordpool te ontdekken.', 'Om slaafgemaakten naar Amerika te brengen.', 'Om de Hanzesteden te veroveren.'],
+    'Specerijen kwamen via Arabische en Venetiaanse handelaren naar Europa en waren duur. Rechtstreeks handelen leverde veel meer op.');
+  mc('B.6.2', 't', 'Wie hadden in de steden van de Republiek de macht?', 'De regenten, rijke kooplieden uit een kleine groep families', ['De adel, die het land bezat', 'De stadhouder alleen', 'Alle inwoners van de stad'],
+    'Regenten zaten in de vroedschap en kozen elkaar. Zo bleef de macht in handen van een kleine groep rijke families.');
+  mc('B.6.3', 't', 'Waarin was de Republiek anders dan de meeste landen in Europa in de zeventiende eeuw?', 'Er was geen koning en de gewesten waren grotendeels zelfstandig.', ['Alle burgers mochten stemmen.', 'De katholieke kerk was er de staatskerk.', 'De stadhouder had absolute macht.'],
+    'De Republiek was een statenbond van zeven gewesten. In de meeste andere landen regeerde een vorst.');
+  mc('B.7.1', 't', 'Welke Nederlandse compagnie had in de zeventiende eeuw het alleenrecht op de handel op West-Afrika en Amerika, ook in slaafgemaakten?', 'De West-Indische Compagnie (WIC)', ['De Verenigde Oost-Indische Compagnie (VOC)', 'De Hanze', 'De Nederlandsche Handel-Maatschappij'],
+    'De WIC (1621) handelde op het Atlantische gebied. Nederland vervoerde honderdduizenden slaafgemaakte Afrikanen naar Amerika.');
+  mc('B.8.1', 't', 'Wat veranderde er door de grondwet van 1848?', 'De ministers werden verantwoordelijk tegenover het parlement in plaats van de koning.', ['Alle mannen en vrouwen kregen kiesrecht.', 'De koning kreeg meer macht.', 'Nederland werd een republiek.'],
+    'Door de ministeriële verantwoordelijkheid ligt de politieke macht bij de ministers en het parlement. De koning is onschendbaar.');
+  mc('B.8.2', 't', 'Wat betekent het dat Nederland een parlementair stelsel heeft?', 'Een kabinet kan alleen regeren als het steun heeft van een meerderheid in het parlement.', ['Het parlement wordt benoemd door de koning.', 'De minister-president wordt rechtstreeks door het volk gekozen.', 'Het parlement mag geen wetten wijzigen.'],
+    'Sinds 1868 geldt de vertrouwensregel: als de Tweede Kamer het vertrouwen in een minister opzegt, moet die aftreden.');
+  mc('B.8.3', 'b', 'Wat maakte de stoommachine mogelijk?', 'Fabrieken konden overal staan en veel meer produceren.', ['Mensen konden voor het eerst elektriciteit gebruiken.', 'Schepen konden voor het eerst de oceaan oversteken.', 'Boeren hoefden geen paarden meer te houden.'],
+    'Fabrieken waren niet langer afhankelijk van wind of stromend water. Ook treinen en stoomschepen maakten vervoer sneller en goedkoper.');
+  mc('B.8.7', 't', 'Waarom wilden Europese landen rond 1900 koloniën in Afrika en Azië?', 'Ze hadden grondstoffen nodig voor hun fabrieken en nieuwe markten om te verkopen.', ['Ze wilden de mensen daar kiesrecht geven.', 'Ze hadden te weinig inwoners in eigen land.', 'Ze wilden af van hun eigen industrie.'],
+    'De industrie had rubber, katoen, olie en metalen nodig. Koloniën leverden grondstoffen en waren tegelijk een markt voor Europese producten.');
+  mc('B.9.2', 't', 'Welk kenmerk hoort bij het nationaalsocialisme?', 'Een leider met alle macht en het idee dat het eigen volk beter is dan andere volken', ['Vrije verkiezingen en meerdere partijen', 'Gelijke rechten voor alle mensen', 'Samenwerking met andere landen in de Volkenbond'],
+    'Hitler had als Führer alle macht. Andere partijen werden verboden en Joden en andere groepen werden vervolgd.');
+  mc('A.4', 't', 'Wat is een gevolg van de uitvinding van de boekdrukkunst rond 1450?', 'Nieuwe ideeën, zoals die van Luther, verspreidden zich snel.', ['Monniken gingen meer boeken met de hand overschrijven.', 'Boeken werden duurder en zeldzamer.', 'Mensen lazen minder dan in de middeleeuwen.'],
+    'Gedrukte boeken en pamfletten waren goedkoper en snel te maken. Daardoor verspreidde de Reformatie zich veel sneller.');
+  mc('A.4', 'v', 'Welke uitspraak noemt een oorzaak van de Gouden Eeuw van de Republiek?', 'Na de Val van Antwerpen in 1585 trokken veel rijke kooplieden naar Amsterdam.', ['In de Gouden Eeuw werden veel mooie schilderijen gemaakt.', 'De VOC werd in 1799 opgeheven.', 'Amsterdam groeide in de zeventiende eeuw sterk.'],
+    'Kooplieden en vakmensen uit de Zuidelijke Nederlanden brachten geld, kennis en handelscontacten mee. De andere zinnen beschrijven de Gouden Eeuw of iets wat later gebeurde.');
+  mc('A.5', 't', 'Wat is een voorbeeld van continuïteit tussen de Republiek en Nederland nu?', 'Er is nog steeds een Staten-Generaal.', ['Nederland heeft nog steeds een stadhouder.', 'De VOC bestaat nog steeds.', 'Er wordt nog steeds met guldens betaald.'],
+    'De naam Staten-Generaal bestaat al sinds de Bourgondiërs. Nu is het de naam voor de Eerste en Tweede Kamer samen.');
+  mc('A.5', 't', 'Wat is een belangrijke verandering in Nederland sinds de jaren zestig?', 'De verzuiling nam af: mensen leefden minder in hun eigen zuil.', ['Vrouwen kregen in de jaren zestig voor het eerst kiesrecht.', 'De koning kreeg weer meer macht.', 'Nederland werd weer een land van boeren.'],
+    'Kerken liepen leeg, de televisie bracht nieuwe ideeën en jongeren gingen hun eigen weg. Vrouwen hadden al sinds 1919 kiesrecht.');
+  vo('A.2', 'Zet deze gebeurtenissen in de goede volgorde, van vroeg naar laat.', ['Karel de Grote wordt keizer', 'De Beeldenstorm', 'De Vrede van Münster', 'De Franse Revolutie'],
+    '800, 1566, 1648 en 1789.');
+  vo('A.3', 'Zet deze tijdvakken in de goede volgorde.', ['Tijd van monniken en ridders', 'Tijd van steden en staten', 'Tijd van ontdekkers en hervormers', 'Tijd van regenten en vorsten'],
+    'Monniken en ridders (500–1000), steden en staten (1000–1500), ontdekkers en hervormers (1500–1600), regenten en vorsten (1600–1700).');
+  vo('B.9.4', 'Zet deze gebeurtenissen uit de Tweede Wereldoorlog in Nederland in de goede volgorde.', ['Bombardement op Rotterdam', 'Februaristaking', 'Hongerwinter', 'Bevrijding'],
+    'Mei 1940, februari 1941, winter 1944–1945 en mei 1945.');
+  jo('B.9.3', JO, [['Joden moesten vanaf 1942 in Nederland een gele ster dragen.', true], ['Via Westerbork werden Joden naar vernietigingskampen in Polen gebracht.', true], ['Van de Joden in Nederland overleefde de meerderheid de oorlog.', false]],
+    'Van de ongeveer 140.000 Joden in Nederland werden er ruim 100.000 vermoord. Dat is een groter deel dan in veel andere West-Europese landen.');
+  jo('B.6.1', JO, [['De VOC kreeg van de Staten-Generaal het alleenrecht op de handel in Azië.', true], ['Ook gewone burgers konden aandelen in de VOC kopen.', true], ['De VOC handelde vooral in graan uit de Oostzee.', false]],
+    'De VOC (1602) handelde in specerijen, textiel en thee uit Azië. De graanhandel met de Oostzee heette de moedernegotie.');
+  jo('B.4.2', JO, [['Floris V gaf steden stadsrechten, zodat ze hem steunden tegen de adel.', true], ['Een stad met stadsrechten mocht vaak een eigen markt houden en eigen belasting heffen.', true], ['Floris V was koning van de Nederlanden.', false]],
+    'Floris V was graaf van Holland. Steden kregen rechten in ruil voor geld en steun, en werden zo zelfstandiger.');
+  jo('B.10.3', JO, [['In de jaren zestig kwamen er gastarbeiders uit onder andere Turkije en Marokko naar Nederland.', true], ['De pil maakte het voor vrouwen makkelijker om zelf te bepalen wanneer ze kinderen kregen.', true], ['In de jaren zestig nam het aantal kerkgangers sterk toe.', false]],
+    'De jaren zestig waren een tijd van ontzuiling, welvaart en emancipatie. Het aantal kerkgangers daalde juist.');
+  mc('B.2.2', 'b', 'Welke stad ontstond bij een Romeins fort aan de limes?', 'Utrecht', ['Amsterdam', 'Rotterdam', 'Groningen'],
+    'Utrecht begon rond het jaar 50 als het Romeinse fort Traiectum, bij een oversteekplaats over de Rijn.');
+  mc('B.2.2', 'v', 'Hoe beïnvloedden de Romeinen de Germanen langs de limes?', 'Door handel namen Germanen Romeinse producten, munten en gewoonten over.', ['De Germanen moesten allemaal Latijn spreken.', 'De Romeinen lieten de Germanen met rust en er was geen contact.', 'De Germanen werden allemaal christen.'],
+    'Over de grens heen werd gehandeld. Germanen dienden ook in het Romeinse leger. Zo kwamen bijvoorbeeld Latijnse woorden als muur (murus) in onze taal.');
+  mc('B.6.4', 't', 'Welke uitspraak past bij het absolutisme?', '“De staat, dat ben ik.”', ['“Alle mensen zijn gelijk voor de wet.”', '“Geen belasting zonder vertegenwoordiging.”', '“De macht ligt bij het volk.”'],
+    'Deze uitspraak wordt toegeschreven aan Lodewijk XIV van Frankrijk. Een absolute vorst had alle macht en hoefde aan niemand verantwoording af te leggen.');
+
   window.TT = {
     vak: 'geschiedenis', vakNaam: 'geschiedenis', sleutel: 'pabo-gs-v1', groepWoord: 'vaardigheid of tijdvak',
     domeinen: { A: 'A. Historische vaardigheden', B: 'B. De tien tijdvakken' },

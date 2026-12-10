@@ -90,3 +90,15 @@
 .p-jorij div{display:flex;gap:.4rem}
 .p-blok.gekozen{border-color:var(--on-ink);background:var(--p-bg2);font-weight:600}
 .p-blok:disabled{cursor:default}
+
+/* Figuren en tabellen bij toetsvragen */
+.p-fig { margin: 0 0 1rem; }
+.p-fig img { display: block; width: 100%; max-width: 560px; height: auto; border: 1px solid #d8dbe3; border-radius: 8px; background: #fff; }
+.p-bijschrift { font-size: .85rem; color: #5a6072; margin: .35rem 0 0; }
+.p-tabelwrap { overflow-x: auto; margin: 0 0 1rem; }
+.p-tabel { border-collapse: collapse; font-size: .95rem; min-width: 60%; background: #fff; color: #222; }
+.p-tabel caption { text-align: left; font-weight: 700; padding: 0 0 .4rem; color: inherit; }
+.p-tabel th, .p-tabel td { border: 1px solid #cfd3dc; padding: .35rem .6rem; text-align: left; }
+.p-tabel thead th { background: #eef1f6; }
+.p-tabel td { text-align: right; }
+@media (prefers-color-scheme: dark) { .p-fig img { border-color: #3a4257; } }

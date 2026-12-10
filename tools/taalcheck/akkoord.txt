@@ -19,6 +19,7 @@ MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Waarom noemt de schrijver het onderzoek van
 MORFOLOGIK_RULE_NL_NL | Florey | Florey en Chain ontdekten hoe je genoeg penicilline kon maken. Fleming deed het dus niet alleen.
 MORFOLOGIK_RULE_NL_NL | Florey | In 1945 kregen Fleming, Florey en Chain samen de Nobelprijs.
 MORFOLOGIK_RULE_NL_NL | Hatta | Soekarno en Hatta waren leiders van de nationalistische beweging. Soekarno werd de eerste president.
+MORFOLOGIK_RULE_NL_NL | Hatta | Uit de proclamatie van 17 augustus 1945, vrij vertaald: “Wij, het volk van Indonesië, verklaren hierbij de onafhankelijkheid van Indonesië.” Ondertekend door So
 MORFOLOGIK_RULE_NL_NL | Hefboomwet | Hefboomwet: 30 × 2 = 60. Dus 40 × afstand = 60, en de afstand is 60 : 40 = 1,5 m. Het zwaardere kind zit dichter bij het draaipunt.
 MORFOLOGIK_RULE_NL_NL | Heutsz | Van Heutsz
 MORFOLOGIK_RULE_NL_NL | Kongogebied | Het tropisch regenwoud ligt rond de evenaar, bijvoorbeeld in het Amazonegebied, het Kongogebied en Indonesië.
@@ -33,7 +34,10 @@ MORFOLOGIK_RULE_NL_NL | Kwolek | Wat had er kunnen gebeuren als Kwolek níét ha
 MORFOLOGIK_RULE_NL_NL | Mandeville | In het ziekenhuis van Stoke Mandeville liet hij zijn patiënten sporten: boogschieten, basketbal in een rolstoel en tafeltennis.
 MORFOLOGIK_RULE_NL_NL | Noviomagus | Nijmegen heette bij de Romeinen Noviomagus. De hoofdstad van het Romeinse Rijk was Rome.
 MORFOLOGIK_RULE_NL_NL | Penicillium | Die naam komt van de naam van de schimmel: Penicillium.
+MORFOLOGIK_RULE_NL_NL | Traiectum | Utrecht begon rond het jaar 50 als het Romeinse fort Traiectum, bij een oversteekplaats over de Rijn.
+MORFOLOGIK_RULE_NL_NL | Varanasi | De Ganges (D) in India is voor hindoes een heilige rivier. In Varanasi baden pelgrims in het water.
 MORFOLOGIK_RULE_NL_NL | Zonnedal | In Dierenpark Zonnedal is vorige week een olifantje geboren.
+MORFOLOGIK_RULE_NL_NL | april-meistakingen | De april-meistakingen van 1943
 MORFOLOGIK_RULE_NL_NL | boskikker | Als het gaat vriezen, kruipt de boskikker onder een laag dode bladeren.
 MORFOLOGIK_RULE_NL_NL | boskikker | Als organen langer goed blijven, kunnen ze vaker gebruikt worden om zieke mensen te helpen. Dat is waarom wetenschappers de boskikker bestuderen.
 MORFOLOGIK_RULE_NL_NL | boskikker | Een bevroren boskikker ademt nog heel langzaam.
@@ -43,7 +47,9 @@ MORFOLOGIK_RULE_NL_NL | boskikker | Waarom willen wetenschappers weten hoe de bo
 MORFOLOGIK_RULE_NL_NL | boskikker | Wetenschappers bestuderen de boskikker om te leren hoe je organen langer goed kunt bewaren.
 MORFOLOGIK_RULE_NL_NL | draisine | Mensen noemden hem ook wel een draisine.
 MORFOLOGIK_RULE_NL_NL | hefboomwet | Dit is de hefboomwet: kracht × arm aan de ene kant = kracht × arm aan de andere kant. Een langere arm betekent een kleinere kracht.
+MORFOLOGIK_RULE_NL_NL | hefboomwet | Dit is de hefboomwet: kracht × arm aan de ene kant is gelijk aan kracht × arm aan de andere kant. Een lange arm geeft een kleine kracht.
 MORFOLOGIK_RULE_NL_NL | mierenweg | Zo ontstaat er een echte mierenweg.
+MORFOLOGIK_RULE_NL_NL | murus | Over de grens heen werd gehandeld. Germanen dienden ook in het Romeinse leger. Zo kwamen bijvoorbeeld Latijnse woorden als muur (murus) in onze taal.
 MORFOLOGIK_RULE_NL_NL | murus | Veel Nederlandse woorden komen uit het Latijn, zoals muur (murus).
 MORFOLOGIK_RULE_NL_NL | on-knop-rand | on-knop-rand donker
 MORFOLOGIK_RULE_NL_NL | pop's | Zijn eigen kinderen noemden ze "pop's sicle": de ijsjes van papa.

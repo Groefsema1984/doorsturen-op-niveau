@@ -280,6 +280,319 @@
   jo('B.8.3', JO, [['Zonder dijken en duinen zou ongeveer 60 procent van Nederland regelmatig kunnen overstromen.', true], ['De Oosterscheldekering staat altijd dicht.', false], ['De Maeslantkering beschermt Rotterdam tegen hoogwater vanuit zee.', true]],
     'De Oosterscheldekering gaat alleen dicht bij storm. Zo blijft het getij in de Oosterschelde bestaan voor natuur en visserij.');
 
+
+  // ===== Vragen met kaarten, grafieken en tabellen (topografie in context) =====
+  // Bij een kaartvraag met letters blijft de volgorde A, B, C, D vast staan (vast: true).
+  let nr = 0;
+  const fig = (spec, alt, bijschrift) => Object.assign({ id: 'ak-' + String(++nr).padStart(3, '0'), alt }, bijschrift ? { bijschrift } : {}, spec);
+  const ABCD = ['A', 'B', 'C', 'D'];
+  const lt = (ld, niv, v, goed, f, uitleg) => V.push({ soort: 'mc', ld, niv, v, goed, opties: ABCD.slice(), vast: true, fig: f, uitleg });
+  const kaart = (k, merk, alt, extra) => fig(Object.assign({ kaart: k, merk: merk.map((id, i) => ({ id, l: ABCD[i] })) }, extra || {}), alt);
+  const NL4 = 'Kaart van Nederland met vier plekken, aangegeven met de letters A tot en met D.';
+  const EU4 = 'Kaart van Europa met vier plekken, aangegeven met de letters A tot en met D.';
+  const W4 = 'Wereldkaart met vier plekken, aangegeven met de letters A tot en met D.';
+
+  // Nederland
+  let k = kaart('nl', ['plaats:Rotterdam', 'plaats:Amsterdam', 'plaats:Eindhoven', 'plaats:Groningen'], NL4);
+  lt('B.3.2', 'b', 'Op de kaart zijn vier steden aangegeven. Welke letter geeft de stad met de grootste zeehaven van Europa aan?', 'A', k,
+    'Rotterdam (A) ligt aan de monding van Rijn en Maas. Via de Nieuwe Waterweg kunnen de grootste schepen de haven in.');
+  lt('B.3.2', 't', 'Welke letter geeft de stad aan die het centrum is van de hightechindustrie in Nederland (Brainport)?', 'C', k,
+    'Rond Eindhoven (C) zitten veel technologiebedrijven, zoals ASML en Philips, en de Technische Universiteit.');
+  k = kaart('nl', ['prov:Flevoland', 'prov:Drenthe', 'prov:Zeeland', 'prov:Limburg'], 'Kaart van Nederland met vier provincies gekleurd en aangegeven met de letters A tot en met D.');
+  lt('B.1.8', 'b', 'Welke provincie bestaat bijna helemaal uit land dat in de twintigste eeuw is drooggelegd?', 'A', k,
+    'Flevoland (A) bestaat uit polders in het IJsselmeer, drooggelegd tussen 1942 en 1968. Het is de jongste provincie.');
+  lt('B.1.7', 't', 'In welke provincie vind je heuvels van kalksteen, het hoogste deel van Nederland?', 'D', k,
+    'In Zuid-Limburg (D) ligt het heuvelland, met de Vaalserberg van 322 meter.');
+  lt('B.1.7', 't', 'In welke provincie liggen veel hunebedden op de zandgronden?', 'B', k,
+    'De hunebedden liggen vooral op de Hondsrug in Drenthe (B). Ze zijn gebouwd van zwerfstenen die in de ijstijd zijn meegevoerd.');
+  k = kaart('nl', ['nl:Veluwe', 'nl:Noordoostpolder', 'nl:Biesbosch', 'nl:Twente'], NL4);
+  lt('B.1.8', 't', 'In welk gebied liggen stuwwallen uit de ijstijd, nu met bossen en heide?', 'A', k,
+    'Het landijs duwde in de voorlaatste ijstijd zand en grind omhoog tot stuwwallen. De Veluwe (A) is daar het grootste voorbeeld van.');
+  lt('B.1.8', 't', 'Welk gebied is een zoetwatergetijdengebied met kreken en wilgenbossen, ontstaan na een stormvloed in 1421?', 'C', k,
+    'Door de Sint-Elisabethsvloed van 1421 overstroomde een groot gebied. Zo ontstond de Biesbosch (C).');
+  k = kaart('nl', ['nl:Westerschelde', 'nl:Oosterschelde', 'nl:IJsselmeer', 'nl:Waddenzee'], 'Kaart van Nederland met vier wateren gekleurd en aangegeven met de letters A tot en met D.');
+  lt('B.8.3', 't', 'In welk water staat een stormvloedkering die meestal openstaat, zodat eb en vloed blijven bestaan?', 'B', k,
+    'De Oosterscheldekering (B) gaat alleen dicht bij storm. Zo bleef het zoute getijdengebied met zijn natuur en visserij bestaan.');
+  lt('B.8.2', 't', 'Welk water is een groot zoetwatermeer, dat ontstond toen de Afsluitdijk werd aangelegd?', 'C', k,
+    'Na de Afsluitdijk (1932) werd de Zuiderzee het IJsselmeer (C). Het is nu een grote voorraad zoet water.');
+  lt('B.1.7', 't', 'Welk water is een getijdengebied dat bij eb voor een deel droogvalt en op de Werelderfgoedlijst staat?', 'D', k,
+    'De Waddenzee (D) ligt tussen de Waddeneilanden en de vaste wal. Bij eb vallen de wadplaten droog.');
+  k = kaart('nl', ['nl:Waal', 'nl:IJssel', 'nl:Maas', 'nl:Noordzeekanaal'], 'Kaart van Nederland met vier wateren in het rood, aangegeven met de letters A tot en met D.');
+  lt('B.8.4', 'v', 'Door welke rivier stroomt het meeste Rijnwater naar zee?', 'A', k,
+    'Bij Pannerden splitst de Rijn. Ongeveer twee derde van het water gaat via de Waal (A) naar zee.');
+  lt('A.2.2', 't', 'Welke verbinding gaf de haven van Amsterdam een directe vaarweg naar de Noordzee?', 'D', k,
+    'Het Noordzeekanaal (D), geopend in 1876, loopt van Amsterdam naar IJmuiden.');
+  lt('B.8.4', 't', 'Welke rivier komt uit Frankrijk en wordt vooral door regenwater gevoed, waardoor de waterstand sterk kan wisselen?', 'C', k,
+    'De Maas (C) ontspringt in Frankrijk. Omdat ze bijna alleen regenwater krijgt, is ze na veel regen hoog en in droge zomers laag.');
+  k = kaart('nl', ['plaats:Vaals', 'plaats:Lobith', 'plaats:Ter Apel', 'plaats:Sluis'], NL4);
+  lt('B.8.4', 't', 'Bij welke plaats stroomt de Rijn Nederland binnen?', 'B', k,
+    'Bij Lobith (B) komt de Rijn Nederland binnen. Daar wordt ook de hoeveelheid Rijnwater gemeten.');
+  lt('B.5.1', 't', 'Bij welke plaats komen de grenzen van Nederland, België en Duitsland samen?', 'A', k,
+    'Het Drielandenpunt ligt op de Vaalserberg bij Vaals (A), in het uiterste zuidoosten van Nederland.');
+  k = kaart('nl', ['plaats:Urk', 'plaats:Lelystad', 'plaats:Almere', 'plaats:Emmeloord'], NL4, { zoom: 0.35 });
+  lt('B.1.8', 't', 'Welke plaats was vroeger een eiland in de Zuiderzee?', 'A', k,
+    'Urk (A) lag als eiland in de Zuiderzee. Door de aanleg van de Noordoostpolder is het met het vasteland verbonden.');
+  k = kaart('nl', ['plaats:Lisse', 'plaats:Gouda', 'plaats:Kinderdijk', 'plaats:Naaldwijk'], NL4, { zoom: 0.35 });
+  lt('B.1.9', 't', 'Rond welke plaats liggen bollenvelden op de zandgrond achter de duinen?', 'A', k,
+    'De bollenstreek rond Lisse (A) ligt op oude strandwallen. Die kalkrijke zandgrond is goed voor bloembollen.');
+  lt('B.1.9', 't', 'Rond welke plaats staan heel veel kassen voor groente en bloemen?', 'D', k,
+    'Naaldwijk (D) ligt in het Westland, het grootste kassengebied van Nederland, dicht bij de haven van Rotterdam.');
+  lt('B.8.3', 't', 'Bij welke plaats staan negentien molens die vroeger een polder droog hielden en op de Werelderfgoedlijst staan?', 'C', k,
+    'De molens van Kinderdijk (C) pompten water uit de lage polders naar de rivier.');
+  k = kaart('nl', ['plaats:Enschede', 'plaats:Nijmegen', 'plaats:Deventer', 'plaats:Zwolle'], NL4, { zoom: 0.3 });
+  lt('B.3.1', 't', 'Welke stad ligt in Twente en was lange tijd een centrum van de textielindustrie?', 'A', k,
+    'Enschede (A) en andere Twentse steden hadden veel textielfabrieken. Rond 1970 sloten die bijna allemaal, omdat produceren in lagelonenlanden goedkoper was.');
+  lt('A.2.6', 't', 'Welke stad ligt aan de Waal en geldt als de oudste stad van Nederland?', 'B', k,
+    'Nijmegen (B) ontstond bij een Romeinse legerplaats aan de Waal.');
+  k = kaart('nl', ['nl:Texel', 'nl:Vlieland', 'nl:Terschelling', 'nl:Ameland'], 'Kaart van Noord-Nederland met vier Waddeneilanden gekleurd en aangegeven met de letters A tot en met D.', { zoom: 0.15, ook: ['plaats:Den Helder'] });
+  lt('A.2.6', 'b', 'Welk Waddeneiland is het grootste en ligt vlak bij Den Helder?', 'A', k,
+    'Texel (A) is het grootste Waddeneiland. De veerboot vaart vanuit Den Helder.');
+  k = kaart('nl', ['prov:Groningen', 'prov:Friesland', 'prov:Overijssel', 'prov:Noord-Brabant'], 'Kaart van Nederland met vier provincies gekleurd en aangegeven met de letters A tot en met D.');
+  lt('B.7.1', 'b', 'In welke provincie ligt het grote aardgasveld waar door de gaswinning aardbevingen ontstonden?', 'A', k,
+    'Het Groningenveld (A) was het grootste gasveld van Europa. Door de bodemdaling en aardbevingen is de winning in 2024 definitief gestopt.');
+  lt('B.5.4', 't', 'In welke provincie is naast het Nederlands nog een officiële taal erkend?', 'B', k,
+    'In Friesland (B) is het Fries een officiële taal. Op school en in de gemeente mag je Fries gebruiken.');
+
+  // Bevolkingsdichtheid per provincie (gekleurde kaart met legenda)
+  const DICHT = { hoog: '#b5452b', mid: '#e8956b', laag: '#f7dcc6' };
+  const dicht = fig({ kaart: 'nl', vlakken: [
+    ...['Zuid-Holland', 'Noord-Holland', 'Utrecht'].map(n => ({ id: 'prov:' + n, kleur: DICHT.hoog })),
+    ...['Noord-Brabant', 'Limburg', 'Gelderland'].map(n => ({ id: 'prov:' + n, kleur: DICHT.mid })),
+    ...['Overijssel', 'Flevoland', 'Groningen', 'Friesland', 'Drenthe', 'Zeeland'].map(n => ({ id: 'prov:' + n, kleur: DICHT.laag }))],
+    legendaTitel: 'Inwoners per km²', legenda: [[DICHT.hoog, 'meer dan 900'], [DICHT.mid, '400 tot 900'], [DICHT.laag, 'minder dan 400']] },
+    'Kaart van Nederland met de bevolkingsdichtheid per provincie in drie klassen.', 'Bevolkingsdichtheid per provincie (afgerond, 2023)');
+  V.push({ soort: 'mc', ld: 'A.3.2', niv: 'b', v: 'Welke uitspraak beschrijft het patroon op de kaart het best?', goed: 'De dichtstbevolkte provincies liggen in het westen.', opties: ['De dichtstbevolkte provincies liggen in het westen.', 'De dichtstbevolkte provincies liggen aan de grens.', 'Het noorden is dichter bevolkt dan het zuiden.', 'Alle provincies aan zee zijn dun bevolkt.'], fig: dicht,
+    uitleg: 'Zuid-Holland, Noord-Holland en Utrecht vormen samen grotendeels de Randstad. Zeeland ligt ook aan zee, maar is dun bevolkt.' });
+  V.push({ soort: 'mc', ld: 'A.3.3', niv: 't', v: 'Hoe verklaar je het patroon op de kaart het best?', goed: 'In het westen liggen de grote steden met veel werk, havens en voorzieningen.', opties: ['In het westen liggen de grote steden met veel werk, havens en voorzieningen.', 'In het westen is de grond hoger en dus veiliger om te wonen.', 'In het oosten is het klimaat te koud voor veel mensen.', 'In het oosten mag de overheid geen nieuwe huizen bouwen.'], fig: dicht,
+    uitleg: 'Mensen wonen waar werk is. Door de handel en de havens groeiden de steden in het westen al vanaf de Gouden Eeuw.' });
+  V.push({ soort: 'mc', ld: 'A.3.1', niv: 't', v: 'Welke provincie zit volgens de kaart in dezelfde klasse als Noord-Brabant?', goed: 'Gelderland', opties: ['Gelderland', 'Overijssel', 'Utrecht', 'Zeeland'], fig: dicht,
+    uitleg: 'Noord-Brabant, Limburg en Gelderland hebben de middelste kleur: 400 tot 900 inwoners per km².' });
+
+  // Europa
+  k = kaart('eu', ['rivier:Rijn', 'rivier:Donau', 'rivier:Rhône', 'rivier:Elbe'], 'Kaart van Europa met vier rivieren in het rood, aangegeven met de letters A tot en met D.', { zoom: 0.15 });
+  lt('B.3.2', 't', 'Welke rivier stroomt van de Alpen naar de Noordzee en is de drukste binnenvaartroute van Europa?', 'A', k,
+    'De Rijn (A) verbindt Zwitserland, Duitsland en Nederland met de Noordzee. Veel goederen gaan per binnenvaartschip van Rotterdam naar het Ruhrgebied.');
+  lt('A.2.6', 't', 'Welke rivier stroomt door tien landen en mondt uit in de Zwarte Zee?', 'B', k,
+    'De Donau (B) ontspringt in Duitsland en stroomt onder andere langs Wenen, Bratislava, Boedapest en Belgrado.');
+  lt('A.2.6', 'v', 'Welke rivier stroomt via Lyon naar de Middellandse Zee?', 'C', k,
+    'De Rhône (C) komt uit de Zwitserse Alpen, stroomt door het Meer van Genève en via Lyon naar de Middellandse Zee.');
+  k = kaart('eu', ['berg:Alpen', 'berg:Pyreneeën', 'berg:Karpaten', 'berg:Scandinavisch Hoogland'], 'Kaart van Europa met vier gebergten gekleurd en aangegeven met de letters A tot en met D.');
+  lt('B.5.1', 'b', 'Welk gebergte vormt een natuurlijke grens tussen Frankrijk en Spanje?', 'B', k,
+    'De Pyreneeën (B) liggen tussen Frankrijk en Spanje. Een gebergte, rivier of zee als grens heet een natuurlijke grens.');
+  lt('B.6.4', 't', 'Welk gebergte is het hoogste van Europa en ontstond doordat de Afrikaanse plaat tegen de Euraziatische plaat drukt?', 'A', k,
+    'De Alpen (A) zijn een jong plooiingsgebergte. De Mont Blanc is met ruim 4800 meter de hoogste top.');
+  lt('B.6.2', 't', 'In welk gebergte vind je aan de kust veel fjorden, uitgeschuurd door gletsjers in de ijstijd?', 'D', k,
+    'Gletsjers schuurden in de ijstijd diepe dalen uit in het Scandinavisch Hoogland (D). Later liep de zee erin: de fjorden van Noorwegen.');
+  k = kaart('eu', ['plaats:Frankfurt', 'plaats:Brussel', 'plaats:Straatsburg', 'plaats:Genève'], EU4, { zoom: 0.4 });
+  lt('B.5.3', 't', 'In welke stad heeft het Europees Parlement zijn officiële zetel?', 'C', k,
+    'De officiële zetel van het Europees Parlement is Straatsburg (C). Veel vergaderingen en het werk van de commissies zijn in Brussel.');
+  lt('B.5.3', 'b', 'In welke stad heeft de Europese Commissie haar hoofdkantoor?', 'B', k,
+    'Brussel (B) wordt vaak de hoofdstad van Europa genoemd. Daar zitten de Europese Commissie en de Raad van de EU.');
+  k = kaart('eu', ['land:Noorwegen', 'land:Zwitserland', 'land:Verenigd Koninkrijk', 'land:Polen'], 'Kaart van Europa met vier landen gekleurd en aangegeven met de letters A tot en met D.');
+  lt('B.5.3', 't', 'Welk van deze vier landen is lid van de Europese Unie?', 'D', k,
+    'Polen (D) is sinds 2004 lid. Noorwegen en Zwitserland zijn nooit lid geworden, en het Verenigd Koninkrijk verliet de EU in 2020.');
+  k = kaart('eu', ['land:België', 'land:Zwitserland', 'land:Portugal', 'land:Oostenrijk'], 'Kaart van Europa met vier landen gekleurd en aangegeven met de letters A tot en met D.');
+  lt('B.5.4', 'b', 'In welk land is Nederlands een van de officiële talen?', 'A', k,
+    'In België (A) zijn Nederlands, Frans en Duits officiële talen. In Vlaanderen spreken de mensen Nederlands.');
+  lt('B.5.4', 't', 'In welk land zijn er vier officiële talen: Duits, Frans, Italiaans en Reto-Romaans?', 'B', k,
+    'Zwitserland (B) heeft vier landstalen. Welke taal je spreekt, hangt af van het deel van het land waar je woont.');
+  k = kaart('eu', ['plaats:Essen', 'plaats:München', 'plaats:Hamburg', 'plaats:Berlijn'], EU4, { zoom: 0.3 });
+  lt('B.3.2', 't', 'Welke stad ligt in het Ruhrgebied, vroeger het grootste steenkool- en staalgebied van Europa?', 'A', k,
+    'Essen (A) ligt in het Ruhrgebied. Door de steenkool ontstonden daar in de negentiende eeuw veel mijnen en staalfabrieken.');
+  lt('B.3.2', 't', 'Welke stad heeft de grootste zeehaven van Duitsland, aan de Elbe?', 'C', k,
+    'Hamburg (C) ligt ongeveer honderd kilometer landinwaarts aan de Elbe, maar zeeschepen kunnen de stad bereiken.');
+  k = kaart('eu', ['plaats:Athene', 'plaats:Oslo', 'plaats:Warschau', 'plaats:Dublin'], EU4);
+  lt('B.1.4', 't', 'Welke stad heeft een Middellandse Zeeklimaat?', 'A', k,
+    'Athene (A) heeft hete, droge zomers en zachte, natte winters: een Middellandse Zeeklimaat.');
+  lt('B.1.3', 'v', 'Welke stad heeft het grootste verschil in temperatuur tussen zomer en winter, omdat ze het verst van de oceaan ligt?', 'C', k,
+    'Warschau (C) ligt midden op het vasteland. Daar is het klimaat meer een landklimaat, met koude winters en warme zomers.');
+  k = kaart('eu', ['plaats:Napels', 'plaats:Wenen', 'plaats:Lyon', 'plaats:Krakau'], EU4);
+  lt('B.6.3', 't', 'Bij welke stad ligt een actieve vulkaan?', 'A', k,
+    'Bij Napels (A) ligt de Vesuvius. In het jaar 79 begroef een uitbarsting de Romeinse stad Pompeii.');
+
+  // Wereld
+  k = kaart('wereld', ['gebied:Sahara', 'gebied:Amazonegebied', 'berg:Himalaya', 'gebied:Siberië'], 'Wereldkaart met vier gebieden gekleurd en aangegeven met de letters A tot en met D.');
+  lt('B.1.4', 'b', 'Welk gebied heeft een tropisch regenwoudklimaat?', 'B', k,
+    'Het Amazonegebied (B) ligt rond de evenaar. Het is er het hele jaar warm en het regent veel.');
+  lt('B.6.4', 't', 'Welk gebergte ontstond doordat de Indische plaat tegen de Euraziatische plaat botst?', 'C', k,
+    'De Himalaya (C) wordt nog steeds iets hoger, omdat India naar het noorden blijft schuiven.');
+  lt('B.1.3', 't', 'In welk gebied is het droog doordat er rond de keerkring vaak hoge luchtdruk ligt?', 'A', k,
+    'Bij de Sahara (A) daalt lucht. Dalende lucht warmt op en vormt geen wolken, dus valt er bijna geen regen.');
+  lt('B.1.4', 't', 'Welk gebied heeft vooral naaldbos (taiga) en strenge winters?', 'D', k,
+    'Siberië (D) ligt ver van zee en ver naar het noorden. Daar groeit vooral naaldbos en de winters zijn erg koud.');
+  k = kaart('wereld', ['rivier:Nijl', 'rivier:Amazone', 'rivier:Mississippi', 'rivier:Ganges'], 'Wereldkaart met vier rivieren in het rood, aangegeven met de letters A tot en met D.');
+  lt('A.3.3', 't', 'Langs welke rivier wonen bijna alle mensen van een woestijnland, omdat er verder geen water is?', 'A', k,
+    'In Egypte wonen bijna alle mensen langs de Nijl (A) en in de Nijldelta. Daar is water voor de landbouw.');
+  lt('B.8.1', 't', 'Welke rivier voert verreweg het meeste water naar zee?', 'B', k,
+    'De Amazone (B) stroomt door het regenwoud, waar het veel regent. Geen andere rivier voert ook maar half zoveel water af.');
+  lt('B.5.4', 't', 'Langs welke rivier liggen plaatsen die heilig zijn voor hindoes?', 'D', k,
+    'De Ganges (D) in India is voor hindoes een heilige rivier. In Varanasi baden pelgrims in het water.');
+  k = kaart('wereld', ['land:India', 'land:China', 'land:Nigeria', 'land:Brazilië'], 'Wereldkaart met vier landen gekleurd en aangegeven met de letters A tot en met D.');
+  lt('B.2.1', 't', 'Welk land heeft sinds 2023 de meeste inwoners van de wereld?', 'A', k,
+    'India (A) heeft China in 2023 ingehaald. Beide landen hebben ruim 1,4 miljard inwoners.');
+  lt('B.2.2', 'v', 'Welk land heeft het snelst groeiende aantal inwoners, omdat er veel kinderen per vrouw worden geboren?', 'C', k,
+    'In Nigeria (C) krijgen vrouwen gemiddeld meer dan vier kinderen. China en Brazilië zitten al in de laatste fase van de demografische transitie.');
+  lt('B.5.4', 'b', 'In welk land is Portugees de officiële taal?', 'D', k,
+    'Brazilië (D) was een kolonie van Portugal. In de rest van Zuid-Amerika wordt vooral Spaans gesproken.');
+  k = kaart('wereld', ['land:Indonesië', 'land:Thailand', 'land:Italië', 'land:Suriname'], 'Wereldkaart met vier landen gekleurd en aangegeven met de letters A tot en met D.');
+  lt('B.5.4', 't', 'In welk land wonen de meeste moslims van de wereld?', 'A', k,
+    'Indonesië (A) heeft ruim 270 miljoen inwoners, van wie de grote meerderheid moslim is.');
+  lt('B.5.4', 't', 'In welk land is het boeddhisme de grootste godsdienst?', 'B', k,
+    'In Thailand (B) is ruim negen op de tien inwoners boeddhist. Je ziet er overal tempels en monniken.');
+  lt('B.5.2', 'b', 'In welk land is Nederlands de officiële taal, door de koloniale geschiedenis?', 'D', k,
+    'Suriname (D) was tot 1975 een Nederlandse kolonie. Nederlands is er nog steeds de officiële taal.');
+  k = kaart('wereld', ['land:Japan', 'land:Australië', 'land:Egypte', 'land:Brazilië'], 'Wereldkaart met vier landen gekleurd en aangegeven met de letters A tot en met D.');
+  lt('B.6.4', 'b', 'Welk land ligt op de grens van platen en heeft daardoor veel aardbevingen en vulkanen?', 'A', k,
+    'Japan (A) ligt aan de Ring van Vuur rond de Stille Oceaan. Daar schuiven platen onder elkaar.');
+  k = kaart('wereld', ['land:Mali', 'land:Zuid-Afrika', 'land:Marokko', 'land:Egypte'], 'Wereldkaart met vier landen gekleurd en aangegeven met de letters A tot en met D.');
+  lt('B.4.1', 't', 'Welk land ligt in de Sahel, waar droogte en woestijnvorming grote problemen zijn?', 'A', k,
+    'De Sahel is de droge strook ten zuiden van de Sahara. Mali (A) ligt er voor een groot deel in.');
+  k = kaart('wereld', ['plaats:Sjanghai', 'plaats:Dubai', 'plaats:Lagos', 'plaats:Mumbai'], W4);
+  lt('B.3.3', 't', 'Welke stad heeft de grootste containerhaven van de wereld?', 'A', k,
+    'Sjanghai (A) ligt aan de monding van de Jangtsekiang. Veel producten uit Chinese fabrieken gaan daar de wereld over.');
+
+  // Klimaatgrafieken (gemiddelden per maand, afgerond)
+  const KG = 'Klimaatgrafiek met de gemiddelde temperatuur per maand als lijn en de neerslag per maand als staven.';
+  const kg = (titel, temp, neerslag) => fig({ grafiek: 'klimaat', titel, temp, neerslag }, KG);
+  const kP = kg('Plaats P', [3, 4, 7, 10, 13, 16, 18, 18, 15, 11, 7, 4], [70, 58, 57, 41, 57, 65, 78, 82, 77, 80, 79, 80]);
+  const kQ = kg('Plaats Q', [-6, -6, -1, 7, 13, 17, 19, 17, 11, 5, -1, -5], [53, 44, 39, 37, 61, 77, 84, 82, 68, 71, 55, 52]);
+  const kR = kg('Plaats R', [14, 15, 18, 21, 25, 28, 29, 29, 27, 24, 19, 16], [5, 4, 4, 1, 0, 0, 0, 0, 0, 1, 3, 6]);
+  const kS = kg('Plaats S', [26, 27, 28, 28, 28, 28, 28, 28, 28, 28, 27, 26], [240, 160, 180, 170, 170, 160, 160, 170, 160, 190, 260, 300]);
+  const kT = kg('Plaats T', [8, 9, 11, 14, 18, 22, 25, 25, 22, 17, 13, 9], [70, 70, 60, 70, 50, 35, 20, 30, 75, 100, 110, 85]);
+  const kU = kg('Plaats U', [24, 25, 27, 29, 30, 29, 28, 28, 28, 29, 28, 26], [1, 0, 0, 1, 15, 520, 840, 580, 350, 90, 15, 5]);
+  const kV = kg('Plaats V', [23, 23, 22, 19, 16, 14, 13, 14, 16, 18, 20, 22], [100, 120, 130, 125, 120, 130, 100, 80, 70, 75, 85, 75]);
+  const kmc = (ld, niv, v, goed, fout, f, uitleg) => mc(ld, niv, v, goed, fout, uitleg, { fig: f });
+  kmc('B.1.2', 't', 'Bij welk klimaat hoort deze klimaatgrafiek?', 'Gematigd zeeklimaat', ['Landklimaat', 'Middellandse Zeeklimaat', 'Steppeklimaat'], kP,
+    'Zachte winters (boven 0 °C), koele zomers en neerslag in alle maanden: een gematigd zeeklimaat, zoals in Nederland.');
+  kmc('B.1.2', 't', 'Bij welk klimaat hoort deze klimaatgrafiek?', 'Landklimaat', ['Gematigd zeeklimaat', 'Poolklimaat', 'Woestijnklimaat'], kQ,
+    'De winters zijn ver onder 0 °C en de zomers warm. Dat grote verschil past bij een landklimaat, ver van zee.');
+  kmc('A.3.1', 't', 'Hoeveel scheelt de temperatuur ongeveer tussen de warmste en de koudste maand?', 'Ongeveer 25 °C', ['Ongeveer 13 °C', 'Ongeveer 19 °C', 'Ongeveer 6 °C'], kQ,
+    'De warmste maand is juli met ongeveer 19 °C, de koudste januari met ongeveer −6 °C. Het verschil is dus ongeveer 25 °C.');
+  kmc('B.1.2', 'b', 'Bij welk klimaat hoort deze klimaatgrafiek?', 'Woestijnklimaat', ['Savanneklimaat', 'Middellandse Zeeklimaat', 'Tropisch regenwoudklimaat'], kR,
+    'Er valt bijna geen neerslag en het is warm: een woestijnklimaat, zoals in Egypte.');
+  kmc('B.1.2', 'b', 'Bij welk klimaat hoort deze klimaatgrafiek?', 'Tropisch regenwoudklimaat', ['Moessonklimaat', 'Savanneklimaat', 'Gematigd zeeklimaat'], kS,
+    'Elke maand ongeveer 27 °C en in elke maand veel regen: een tropisch regenwoudklimaat, dicht bij de evenaar.');
+  kmc('A.3.1', 't', 'Wat valt op aan de temperatuur in deze grafiek?', 'Die is het hele jaar bijna even hoog.', ['Die is in de zomer veel hoger dan in de winter.', 'Die zakt in de winter onder het vriespunt.', 'Die is het hoogst in de maanden met de minste regen.'], kS,
+    'De lijn is bijna vlak: het verschil tussen de warmste en de koudste maand is maar ongeveer 2 °C. Dat past bij een plaats bij de evenaar.');
+  kmc('B.1.2', 't', 'Bij welk klimaat hoort deze klimaatgrafiek?', 'Middellandse Zeeklimaat', ['Gematigd zeeklimaat', 'Woestijnklimaat', 'Moessonklimaat'], kT,
+    'Warme, droge zomers en zachte winters met de meeste regen in de herfst en winter: een Middellandse Zeeklimaat.');
+  kmc('B.1.6', 't', 'In welke periode valt er bij deze plaats de meeste neerslag, en waardoor komt dat?', 'Van juni tot september, door de natte zomermoesson vanaf zee', ['Van december tot maart, door stormen vanaf de oceaan', 'Het hele jaar evenveel, door de hoge temperatuur', 'Van juni tot september, door droge wind uit het binnenland'], kU,
+    'In de zomer waait vochtige lucht vanaf de Indische Oceaan landinwaarts: de moesson. In de winter waait de wind van het land af en is het droog.');
+  kmc('B.1.1', 'v', 'Ligt plaats V op het noordelijk of op het zuidelijk halfrond?', 'Zuidelijk halfrond, want het is in januari het warmst.', ['Noordelijk halfrond, want het is in juli het warmst.', 'Zuidelijk halfrond, want er valt veel regen in maart.', 'Noordelijk halfrond, want het vriest nooit.'], kV,
+    'Op het zuidelijk halfrond zijn de seizoenen omgekeerd: daar is het zomer in december, januari en februari.');
+
+  // Bevolkingspiramides
+  const pir = fig({ grafiek: 'piramide', titels: ['Land P', 'Land Q'], reeksen: [
+    { man: [8, 7.5, 7, 6.5, 5.5, 4.5, 3.8, 3.2, 2.6, 2.1, 1.7, 1.3, 1, 0.7, 0.5, 0.3, 0.2], vrouw: [7.8, 7.3, 6.9, 6.4, 5.5, 4.6, 3.9, 3.3, 2.7, 2.2, 1.8, 1.4, 1.1, 0.8, 0.6, 0.4, 0.3] },
+    { man: [2.3, 2.5, 2.7, 2.9, 3.1, 3, 3, 3.1, 3.2, 3.4, 3.7, 3.8, 3.6, 3.3, 2.9, 2.2, 2], vrouw: [2.2, 2.4, 2.6, 2.8, 3, 3, 3, 3.1, 3.2, 3.4, 3.7, 3.8, 3.7, 3.5, 3.2, 2.6, 3] }] },
+    'Twee bevolkingspiramides. Land P heeft een brede basis en een smalle top. Land Q is onder smal en in het midden en boven breed.', 'Opbouw van de bevolking naar leeftijd (groepen van 5 jaar)');
+  V.push({ soort: 'mc', ld: 'B.2.2', niv: 't', v: 'Welk land is waarschijnlijk een arm land met een snel groeiende bevolking?', goed: 'Land P, want er zijn veel kinderen en weinig ouderen.', opties: ['Land P, want er zijn veel kinderen en weinig ouderen.', 'Land Q, want er zijn veel ouderen en weinig kinderen.', 'Land P, want er zijn meer vrouwen dan mannen.', 'Land Q, want de piramide is in het midden het breedst.'], fig: pir,
+    uitleg: 'Een brede basis betekent veel geboorten. Een smalle top betekent dat weinig mensen oud worden. Dat past bij een arm land.' });
+  V.push({ soort: 'mc', ld: 'B.2.2', niv: 't', v: 'Wat laat de piramide van land Q zien?', goed: 'Vergrijzing en ontgroening', opties: ['Vergrijzing en ontgroening', 'Een geboortegolf', 'Een hoge kindersterfte', 'Veel jonge migranten'], fig: pir,
+    uitleg: 'Er worden weinig kinderen geboren (ontgroening) en er zijn veel ouderen (vergrijzing), zoals in Nederland en Japan.' });
+  V.push({ soort: 'mc', ld: 'B.2.2', niv: 'v', v: 'In welke fase van de demografische transitie zit land Q waarschijnlijk?', goed: 'De laatste fase: geboorte en sterfte zijn allebei laag.', opties: ['De laatste fase: geboorte en sterfte zijn allebei laag.', 'De eerste fase: geboorte en sterfte zijn allebei hoog.', 'De tweede fase: de sterfte daalt, de geboorte blijft hoog.', 'De derde fase: de geboorte stijgt weer snel.'], fig: pir,
+    uitleg: 'Weinig kinderen en veel ouderen: de geboorte is laag en mensen worden oud, dus ook de sterfte is laag.' });
+
+  // Lijngrafieken
+  const wb = fig({ grafiek: 'lijn', titel: 'Wereldbevolking', x: [1800, 1850, 1900, 1950, 2000, 2020], reeksen: [{ naam: 'wereld', y: [1, 1.2, 1.6, 2.5, 6.1, 7.8] }], yMax: 8, yStap: 1, eenheid: 'miljard' },
+    'Lijngrafiek van de wereldbevolking van 1800 tot 2020, van 1 miljard naar bijna 8 miljard.', 'Afgeronde schattingen van de Verenigde Naties');
+  V.push({ soort: 'mc', ld: 'B.2.2', niv: 'b', v: 'In welke periode groeide de wereldbevolking het snelst?', goed: '1950–2000', opties: ['1950–2000', '1800–1850', '1850–1900', '1900–1950'], fig: wb,
+    uitleg: 'Tussen 1950 en 2000 kwamen er ongeveer 3,6 miljard mensen bij. Door betere voeding, medicijnen en schoon water daalde de sterfte, terwijl er nog veel kinderen werden geboren.' });
+  V.push({ soort: 'mc', ld: 'A.3.1', niv: 't', v: 'Hoeveel keer zo groot werd de wereldbevolking ongeveer tussen 1900 en 2000?', goed: 'Bijna 4 keer zo groot', opties: ['Bijna 4 keer zo groot', 'Ongeveer 2 keer zo groot', 'Ongeveer 6 keer zo groot', 'Ongeveer 10 keer zo groot'], fig: wb,
+    uitleg: 'In 1900 ongeveer 1,6 miljard en in 2000 ongeveer 6,1 miljard. 6,1 : 1,6 is ongeveer 3,8.' });
+  const st = fig({ grafiek: 'lijn', titel: 'Deel van de wereldbevolking dat in steden woont', x: [1950, 1975, 2000, 2020], reeksen: [{ naam: 'stad', y: [30, 38, 47, 56] }], yMax: 70, yStap: 10, eenheid: '%' },
+    'Lijngrafiek: het deel van de wereldbevolking in steden stijgt van 30 procent in 1950 naar 56 procent in 2020.', 'Afgeronde cijfers van de Verenigde Naties');
+  V.push({ soort: 'mc', ld: 'B.2.3', niv: 't', v: 'Wanneer woonden er volgens de grafiek voor het eerst meer mensen in steden dan op het platteland?', goed: 'Tussen 2000 en 2020', opties: ['Tussen 2000 en 2020', 'Tussen 1950 en 1975', 'Tussen 1975 en 2000', 'Na 2020'], fig: st,
+    uitleg: 'Meer dan de helft is boven 50%. In 2000 was het 47% en in 2020 56%, dus het omslagpunt ligt daartussen (rond 2007).' });
+  V.push({ soort: 'mc', ld: 'B.2.3', niv: 'b', v: 'Hoe heet het proces dat de grafiek laat zien?', goed: 'Urbanisatie', opties: ['Urbanisatie', 'Suburbanisatie', 'Vergrijzing', 'Emigratie'], fig: st,
+    uitleg: 'Urbanisatie betekent dat een steeds groter deel van de bevolking in steden woont.' });
+  const nlb = fig({ grafiek: 'lijn', titel: 'Inwoners van Nederland', x: [1900, 1950, 1975, 2000, 2024], reeksen: [{ naam: 'Nederland', y: [5.1, 10, 13.6, 15.9, 17.9] }], yMax: 20, yStap: 5, eenheid: 'miljoen' },
+    'Lijngrafiek: Nederland groeit van 5,1 miljoen inwoners in 1900 naar 17,9 miljoen in 2024.', 'Afgeronde cijfers van het CBS');
+  V.push({ soort: 'mc', ld: 'B.2.2', niv: 'v', v: 'In welke periode groeide de bevolking van Nederland per jaar het snelst?', goed: '1950–1975', opties: ['1950–1975', '1900–1950', '1975–2000', '2000–2024'], fig: nlb,
+    uitleg: 'Van 1950 tot 1975 kwamen er 3,6 miljoen mensen bij in 25 jaar, ongeveer 144.000 per jaar. Dat kwam door de geboortegolf na de Tweede Wereldoorlog.' });
+
+  // Tabellen
+  const sect = { titel: 'Werkende bevolking per sector (in procenten)', kop: ['Land', 'Landbouw en visserij', 'Industrie', 'Diensten'], rijen: [['Land K', '65', '10', '25'], ['Land L', '2', '17', '81']] };
+  V.push({ soort: 'mc', ld: 'B.4.1', niv: 't', v: 'Wat kun je uit de tabel afleiden?', goed: 'Land K is waarschijnlijk arm, want de meeste mensen werken in de landbouw.', opties: ['Land K is waarschijnlijk arm, want de meeste mensen werken in de landbouw.', 'Land L is waarschijnlijk arm, want er werken weinig mensen in de industrie.', 'Land K heeft meer fabrieken dan land L.', 'In land L is er geen landbouw.'], tabel: sect,
+    uitleg: 'In arme landen werken de meeste mensen in de landbouw. In rijke landen werkt het grootste deel in de dienstverlening, zoals in Nederland.' });
+  V.push({ soort: 'mc', ld: 'B.3.1', niv: 't', v: 'In welke sector werkt in land L het grootste deel van de mensen?', goed: 'In de tertiaire en quartaire sector', opties: ['In de tertiaire en quartaire sector', 'In de primaire sector', 'In de secundaire sector', 'In de industrie en de landbouw samen'], tabel: sect,
+    uitleg: '81% werkt in de diensten. Commerciële diensten zijn de tertiaire sector, niet-commerciële diensten de quartaire sector.' });
+  const ontw = { titel: 'Drie landen vergeleken', kop: ['Land', 'Inkomen per inwoner per jaar', 'Levensverwachting', 'Kinderen per vrouw'], rijen: [['Land A', '€ 900', '62 jaar', '4,8'], ['Land B', '€ 11.000', '75 jaar', '2,0'], ['Land C', '€ 52.000', '82 jaar', '1,5']] };
+  V.push({ soort: 'mc', ld: 'B.4.1', niv: 'b', v: 'Welk land heeft volgens de tabel de hoogste ontwikkeling?', goed: 'Land C', opties: ['Land C', 'Land A', 'Land B', 'Dat kun je niet zeggen'], tabel: ontw,
+    uitleg: 'Land C heeft het hoogste inkomen en de hoogste levensverwachting. Een hoge ontwikkeling gaat meestal samen met weinig kinderen per vrouw.' });
+  V.push({ soort: 'mc', ld: 'B.2.2', niv: 't', v: 'Waarom krijgen vrouwen in land A gemiddeld veel meer kinderen dan in land C?', goed: 'Kinderen helpen mee op het land en zorgen later voor hun ouders.', opties: ['Kinderen helpen mee op het land en zorgen later voor hun ouders.', 'In land A zijn de huizen groter dan in land C.', 'In land A hoeven kinderen niet naar school.', 'De mensen in land A worden ouder.'], tabel: ontw,
+    uitleg: 'In arme landen zijn kinderen nodig als arbeidskracht en als oudedagsvoorziening. Ook sterven er meer jonge kinderen, en is er minder anticonceptie.' });
+  V.push({ soort: 'mc', ld: 'B.2.2', niv: 't', v: 'Met hoeveel inwoners groeide deze gemeente in één jaar?', goed: '500', opties: ['500', '200', '1100', '3500'],
+    tabel: { titel: 'Een gemeente in één jaar', kop: ['', 'Aantal'], rijen: [['Geboren', '1200'], ['Overleden', '1000'], ['Komen wonen (immigratie)', '800'], ['Gaan weg (emigratie)', '500']] },
+    uitleg: 'Natuurlijke groei: 1200 − 1000 = 200. Migratiesaldo: 800 − 500 = 300. Samen groeit de gemeente met 500 inwoners.' });
+  V.push({ soort: 'mc', ld: 'B.7.1', niv: 't', v: 'Welk deel van de elektriciteit in land M komt uit duurzame (hernieuwbare) bronnen?', goed: '25%', opties: ['25%', '30%', '15%', '55%'],
+    tabel: { titel: 'Elektriciteit in land M (in procenten)', kop: ['Bron', 'Deel'], rijen: [['Steenkool', '40'], ['Aardgas', '30'], ['Wind', '15'], ['Zon', '10'], ['Kernenergie', '5']] },
+    uitleg: 'Wind en zon zijn hernieuwbaar: 15 + 10 = 25%. Kernenergie stoot geen CO₂ uit, maar uranium raakt op. Het is dus geen hernieuwbare bron.' });
+
+  // Hoogtelijnen en schaal
+  const hl = fig({ grafiek: 'hoogte', titel: 'Kaart met hoogtelijnen', steil: 'oost', punten: [{ x: 196, y: 175, l: 'A' }, { x: 380, y: 292, l: 'B' }] },
+    'Kaart met hoogtelijnen van 10 tot 50 meter rond een heuvel. Aan de oostkant liggen de lijnen dicht bij elkaar, aan de westkant ver uit elkaar. Punt A ligt binnen de bovenste lijn, punt B buiten alle lijnen.');
+  V.push({ soort: 'mc', ld: 'A.3.1', niv: 't', v: 'Aan welke kant is deze heuvel het steilst?', goed: 'Aan de oostkant', opties: ['Aan de oostkant', 'Aan de westkant', 'Aan de noordkant', 'Overal even steil'], fig: hl,
+    uitleg: 'Waar hoogtelijnen dicht bij elkaar liggen, stijgt het land over een korte afstand veel: daar is de helling steil.' });
+  V.push({ soort: 'mc', ld: 'A.3.1', niv: 'b', v: 'Hoe hoog ligt punt A?', goed: 'Hoger dan 50 meter', opties: ['Hoger dan 50 meter', 'Tussen 40 en 50 meter', 'Lager dan 10 meter', 'Precies 30 meter'], fig: hl,
+    uitleg: 'Punt A ligt binnen de hoogtelijn van 50 meter, op de top van de heuvel. Het ligt dus hoger dan 50 meter.' });
+  mc('A.3.1', 't', 'Op een kaart met schaal 1 : 250.000 meet je 6 cm tussen twee steden. Hoe ver is dat in werkelijkheid?', '15 km', ['1,5 km', '150 km', '25 km'],
+    '1 cm is 250.000 cm = 2,5 km. 6 × 2,5 km = 15 km.');
+  mc('A.3.1', 'v', 'Twee steden liggen 30 km uit elkaar. Op de kaart is dat 6 cm. Wat is de schaal van de kaart?', '1 : 500.000', ['1 : 50.000', '1 : 5.000.000', '1 : 180.000'],
+    '30 km = 3.000.000 cm. 3.000.000 : 6 = 500.000. Dus 1 cm op de kaart is 500.000 cm in het echt.');
+
+  // Redeneren en toepassen
+  mc('B.2.3', 't', 'Waarom bouwde de overheid in de jaren zeventig groeikernen zoals Almere, Zoetermeer en Purmerend?', 'Voor gezinnen die de stad uit wilden, met werk nog dichtbij', ['Om de grote steden te laten groeien in de hoogte', 'Om boeren uit de polders meer landbouwgrond te geven', 'Om de bevolking in de grote steden snel te laten stijgen'],
+    'Veel gezinnen wilden ruimer en groener wonen (suburbanisatie). Groeikernen dicht bij de grote steden moesten voorkomen dat het hele platteland werd volgebouwd.');
+  mc('B.2.4', 't', 'Wat is een gevolg van gentrificatie in een oude stadswijk?', 'Huizen worden duurder, waardoor mensen met weinig geld vertrekken.', ['Huizen worden goedkoper, waardoor er meer studenten komen.', 'Het aantal winkels in de wijk wordt steeds kleiner.', 'Er komen minder mensen met een hoog inkomen wonen.'],
+    'Bij gentrificatie trekken mensen met een hoger inkomen naar een oude wijk. De wijk wordt opgeknapt, maar de huren en prijzen stijgen.');
+  mc('B.2.4', 't', 'Waarom is het in de zomer in een stad vaak een paar graden warmer dan op het platteland?', 'Steen en asfalt houden warmte vast en er is weinig groen.', ['In de stad schijnt de zon langer dan op het platteland.', 'Steden liggen meestal lager dan het platteland.', 'In de stad waait er vaker een warme wind.'],
+    'Dit heet het hitte-eilandeffect. Meer bomen, groene daken en water helpen om de stad koeler te maken.');
+  mc('B.3.3', 'b', 'Waarom waren containers zo belangrijk voor de globalisering?', 'Ze maakten vervoer over lange afstanden goedkoop en snel.', ['Ze zorgden ervoor dat schepen minder vaak hoefden te varen.', 'Ze zorgden ervoor dat producten in eigen land werden gemaakt.', 'Ze maakten het vervoer per vliegtuig overbodig.'],
+    'Een container past op een schip, trein en vrachtwagen zonder overladen van losse spullen. Daardoor werd het goedkoop om producten aan de andere kant van de wereld te maken.');
+  mc('B.3.1', 'b', 'Een fabriek maakt chips van aardappelen. In welke sector werkt deze fabriek?', 'De secundaire sector', ['De primaire sector', 'De tertiaire sector', 'De quartaire sector'],
+    'De boer die de aardappelen teelt, werkt in de primaire sector. De fabriek die ze verwerkt tot een product hoort bij de secundaire sector.');
+  mc('B.1.6', 'b', 'Welk weer hoort meestal bij een hogedrukgebied in de zomer?', 'Droog, zonnig en warm weer', ['Veel wolken en regen', 'Harde wind en onweer', 'Mist en motregen de hele dag'],
+    'Bij hoge luchtdruk daalt de lucht. Daardoor ontstaan weinig wolken. In de zomer betekent dat zon en warmte, in de winter vaak vorst.');
+  mc('B.1.6', 't', 'Waarom waait het aan de kust vaak harder dan verder landinwaarts?', 'Boven zee remt niets de wind af, boven land wel.', ['Aan de kust is de luchtdruk altijd laag.', 'De zee maakt de lucht warmer.', 'Landinwaarts liggen de hoogste bergen van Nederland.'],
+    'Gebouwen, bomen en heuvels zorgen voor wrijving en remmen de wind af. Boven het vlakke water gebeurt dat bijna niet.');
+  mc('B.1.5', 't', 'Wat verwacht het KNMI door klimaatverandering voor het weer in Nederland?', 'Vaker droge zomers en vaker zware regenbuien', ['Strengere winters met meer sneeuw', 'Een lagere zeespiegel langs de kust', 'Minder water in de rivieren in de winter'],
+    'Het KNMI verwacht warmere en drogere zomers, hevigere buien en een stijgende zeespiegel.');
+  mc('B.1.5', 't', 'Waarom stijgt de zeespiegel als de aarde opwarmt?', 'Landijs smelt en warmer zeewater zet uit.', ['Er valt meer regen boven de oceanen.', 'Rivieren voeren meer zand naar zee.', 'Drijvend zee-ijs smelt en neemt meer ruimte in.'],
+    'Smeltende gletsjers en ijskappen op land brengen extra water in zee, en warm water neemt meer ruimte in. Smeltend drijvend zee-ijs verhoogt de zeespiegel bijna niet.');
+  mc('B.6.3', 't', 'Waarom vallen er bij een even sterke aardbeving in een arm land vaak meer doden dan in een rijk land?', 'Huizen zijn minder stevig gebouwd en er is minder hulp.', ['De aardbevingen in arme landen duren altijd langer.', 'In arme landen wonen de mensen dichter bij vulkanen.', 'In rijke landen zijn de aardbevingen minder diep.'],
+    'Rijke landen bouwen aardbevingsbestendig en hebben goede hulpdiensten. Daardoor zijn de gevolgen van dezelfde beving veel kleiner.');
+  mc('B.6.2', 't', 'Hoe ontstaat een delta?', 'Een rivier zet zand en klei af waar ze langzaam de zee in stroomt.', ['De zee slijt een baai uit in de kust.', 'Een gletsjer duwt zand op tot een eiland.', 'Een rivier slijt een diep dal uit in de bergen.'],
+    'Bij de monding gaat het water langzamer stromen. Dan zakt het meegevoerde zand en slib naar de bodem en groeit er nieuw land aan.');
+  vo('B.8.1', 'Zet de stappen van de waterkringloop in de goede volgorde, te beginnen bij de zee.', ['Water verdampt uit de zee.', 'Waterdamp koelt af en condenseert tot wolken.', 'Het water valt als regen of sneeuw.', 'Het water stroomt via rivieren terug naar zee.'],
+    'Door de zon verdampt water. Hoger in de lucht koelt het af tot wolken, die neerslag geven. Via de grond en rivieren gaat het water terug naar zee.');
+  mc('B.8.2', 'b', 'Welk deel van al het water op aarde is zoet water?', 'Ongeveer 3 procent', ['Ongeveer 30 procent', 'Ongeveer de helft', 'Ongeveer 70 procent'],
+    'Bijna al het water is zout zeewater. Van het zoete water zit het grootste deel in ijs en gletsjers.');
+  mc('B.8.5', 't', 'Waarom is schoon drinkwater de belangrijkste maatregel tegen een ziekte als cholera?', 'Cholera verspreidt zich via water dat vervuild is met poep.', ['Cholera verspreidt zich alleen via muggenbeten.', 'Met schoon water hoeven mensen niet meer te eten.', 'Cholera komt alleen voor in heel koude gebieden.'],
+    'Waar riolering en waterzuivering ontbreken, komen ziekteverwekkers in het drinkwater. Schoon water en riolering voorkomen dat.');
+  mc('B.7.2', 'b', 'Welk verband zie je meestal tussen welvaart en energiegebruik?', 'Hoe rijker een land, hoe meer energie per inwoner.', ['Hoe armer een land, hoe meer energie per inwoner.', 'Rijke landen gebruiken alleen duurzame energie.', 'Er is geen enkel verband.'],
+    'In rijke landen hebben mensen meer apparaten, auto’s en verwarming, en is er veel industrie. Ook reizen ze meer.');
+  jo('B.5.1', JO, [['De rechte grenzen in Afrika zijn vaak getrokken door Europese koloniale machten.', true], ['Een rivier kan een natuurlijke grens zijn.', true], ['Binnen de Schengenzone zijn er bij elke grens vaste paspoortcontroles.', false]],
+    'In Afrika verdeelden Europese landen rond 1885 het continent, vaak met rechte lijnen. Binnen de Schengenzone kun je meestal zonder controle de grens over.');
+  mc('B.5.2', 't', 'Veel inwoners van Catalonië willen meer zelfstandigheid of zelfs onafhankelijkheid van Spanje. Wat is daarvan een belangrijke reden?', 'Ze hebben een eigen taal en cultuur en voelen zich vooral Catalaan.', ['Catalonië is het armste deel van Spanje.', 'Catalonië ligt op een ander continent dan de rest van Spanje.', 'In Catalonië is Spaans verboden.'],
+    'Een eigen taal, geschiedenis en cultuur geven een sterke regionale identiteit. Catalonië is juist een van de rijkste regio’s van Spanje.');
+  mc('A.2.5', 'v', 'In veel Nederlandse veenweidegebieden daalt de bodem. Welke algemene regel verklaart dat?', 'Als veen droog komt te liggen, klinkt het in en verteert het.', ['Als de zeespiegel stijgt, zakt het land erachter mee.', 'Zandgrond zakt altijd weg als er koeien op lopen.', 'Klei zwelt op als het regent, en krimpt in de zomer.'],
+    'Om er landbouw te kunnen doen, wordt het grondwater laag gehouden. Het veen droogt uit, klinkt in en verteert. Zo daalt de bodem langzaam.');
+  vo('B.2.3', 'Zet deze ontwikkelingen in Nederlandse steden in de volgorde waarin ze vooral plaatsvonden.', ['Urbanisatie: mensen trekken van het platteland naar de stad.', 'Suburbanisatie: gezinnen verhuizen naar groene wijken buiten de stad.', 'Re-urbanisatie: mensen kiezen weer voor wonen in de stad.'],
+    'Rond 1900 groeiden de steden door de industrie. Na 1960 trokken veel gezinnen naar de randen. Sinds de jaren negentig wordt de stad weer populair.');
+  vo('B.2.2', 'Zet de fasen van de demografische transitie in de goede volgorde.', ['Geboorte en sterfte zijn allebei hoog.', 'De sterfte daalt, de geboorte blijft hoog.', 'Ook de geboorte daalt.', 'Geboorte en sterfte zijn allebei laag.'],
+    'Eerst daalt de sterfte door betere voeding en zorg. Pas later krijgen gezinnen minder kinderen. In fase 2 en 3 groeit de bevolking het snelst.');
+  mc('A.1.1', 't', 'Je wilt weten hoe hoog de zeespiegel bij Zeeland in 2100 kan staan. Welke bron gebruik je het best?', 'De klimaatscenario’s van het KNMI', ['Een reisgids over de Zeeuwse stranden', 'Een getijdentabel van vorige week', 'Een kaart met de grenzen van de gemeenten'],
+    'Bij een voorspellende vraag heb je een betrouwbare bron nodig die naar de toekomst kijkt. Het KNMI maakt scenario’s voor het klimaat in Nederland.');
+  mc('A.2.1', 't', 'Wat is een belangrijk verschil tussen Nederland in 1950 en nu?', 'Veel minder mensen werken nu in de landbouw.', ['Nu wonen er minder mensen in de steden.', 'Nu werken er meer mensen in de landbouw.', 'Toen was het land dichter bevolkt dan nu.'],
+    'Rond 1950 werkte nog een flink deel van de mensen in de landbouw, nu ongeveer twee procent. Door machines kan een boer veel meer land bewerken.');
+  jo('B.1.7', JO, [['Het zeekleilandschap ligt vooral in het noorden en het zuidwesten van Nederland.', true], ['Het rivierenland bestaat uit oeverwallen met zand en komgronden met klei.', true], ['Het veenweidelandschap ligt vooral op de hoge zandgronden in het oosten.', false]],
+    'Veenweidegebieden liggen vooral in het westen en noorden, bijvoorbeeld in het Groene Hart. De zandgronden liggen in het oosten en zuiden.');
+  jo('B.3.3', JO, [['Door globalisering worden veel producten in verschillende landen gemaakt.', true], ['Een multinational heeft vestigingen in meerdere landen.', true], ['Globalisering zorgt ervoor dat alle landen even rijk worden.', false]],
+    'Een telefoon wordt bijvoorbeeld in de Verenigde Staten ontworpen en in China in elkaar gezet, met onderdelen uit veel landen. Niet iedereen profiteert evenveel.');
+  jo('B.4.1', JO, [['In arme landen werkt vaak een groot deel van de bevolking in de landbouw.', true], ['De levensverwachting is in rijke landen meestal hoger dan in arme landen.', true], ['In arme landen is het aantal kinderen per vrouw meestal lager dan in rijke landen.', false]],
+    'In arme landen worden juist meer kinderen per vrouw geboren. Kinderen helpen mee en zorgen later voor hun ouders.');
+
   window.TT = {
     vak: 'aardrijkskunde', vakNaam: 'aardrijkskunde', sleutel: 'pabo-ak-v1', groepWoord: 'onderdeel',
     domeinen: { A: 'A. Geografische vaardigheden', B: 'B. De acht kernthema’s' },

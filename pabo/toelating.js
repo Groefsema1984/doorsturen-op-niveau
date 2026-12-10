@@ -44,7 +44,7 @@
     return v;
   }
   function antwoordVak(q) {
-    if (q.soort === 'mc') return `<div class="p-opties">${q.opties.map((o, i) => `<button type="button" class="p-optie" data-i="${i}"><span class="p-letter">${'ABCD'[i]}</span> ${esc(o)}</button>`).join('')}</div>`;
+    if (q.soort === 'mc') return `<div class="p-opties">${q.opties.map((o, i) => `<button type="button" class="p-optie" data-i="${i}">${q.vast && o === 'ABCD'[i] ? `<span class="p-letter">${o}</span> <span class="zacht">op de ${q.fig && q.fig.grafiek ? 'figuur' : 'kaart'}</span>` : `<span class="p-letter">${'ABCD'[i]}</span> ${esc(o)}`}</button>`).join('')}</div>`;
     if (q.soort === 'volgorde') return `<p class="zacht p-tip">Tik de blokjes aan in de goede volgorde. Tik een geplaatst blokje aan om het terug te zetten.</p><ol class="p-rij" id="pRij"></ol><div class="p-pool" id="pPool"></div>`;
     return `<div class="p-jo">${q.stellingen.map((s, i) => `<div class="p-jorij"><p>${esc(s[0])}</p><div role="group" aria-label="Stelling ${i + 1}"><button type="button" class="p-blok" data-s="${i}" data-w="1">Juist</button><button type="button" class="p-blok" data-s="${i}" data-w="0">Onjuist</button></div></div>`).join('')}</div>`;
   }
@@ -86,7 +86,10 @@
     if (q.soort === 'volgorde') return inv.map(i => q.items[i]).join(' → ');
     return inv.map((x, i) => `${i + 1} ${x ? 'juist' : 'onjuist'}`).join(', ');
   }
-  const bron = q => q.bron ? `<blockquote class="p-bron">${esc(q.bron)}</blockquote>` : '';
+  // Bij een vraag kan een tekstbron, een figuur (kaart of grafiek, als SVG in pabo/fig/) en een tabel horen.
+  const tabel = tb => `<div class="p-tabelwrap"><table class="p-tabel">${tb.titel ? `<caption>${esc(tb.titel)}</caption>` : ''}<thead><tr>${tb.kop.map(k => `<th scope="col">${esc(k)}</th>`).join('')}</tr></thead><tbody>${tb.rijen.map(r => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table>${tb.bron ? `<p class="p-bijschrift">Bron: ${esc(tb.bron)}</p>` : ''}</div>`;
+  const bron = q => (q.fig ? `<figure class="p-fig"><img src="../fig/${q.fig.id}.svg" alt="${esc(q.fig.alt)}">${q.fig.bijschrift ? `<figcaption class="p-bijschrift">${esc(q.fig.bijschrift)}</figcaption>` : ''}</figure>` : '')
+    + (q.tabel ? tabel(q.tabel) : '') + (q.bron ? `<blockquote class="p-bron">${esc(q.bron)}</blockquote>` : '');
   function vraagHtml(q, kop, knoppen) {
     return `<div class="p-kaart">
       <div class="p-kop">${kop}</div>
