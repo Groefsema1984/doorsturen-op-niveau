@@ -9712,4 +9712,188 @@ BL_TEKSTEN.push(
     ] }
 );
 
+BL_TEKSTEN.push(
+  { id: 'toets-67-1', thema: 'toets', niv: 7, toets: 6, nr: 1, titel: 'Waarom gapen we?', struct: 'oorzaak',
+    al: [
+      ['Iedereen gaapt, gemiddeld een paar keer per dag.', 'Ook dieren doen het, van honden tot vissen.', 'Toch weten wetenschappers nog steeds niet precies waarom we gapen.', 'Er bestaan verschillende verklaringen.', 'In deze tekst lees je welke verklaringen wetenschappers hebben onderzocht, en welke ze nu het meest waarschijnlijk vinden.'],
+      ['Lange tijd dacht men dat we gapen omdat we te weinig zuurstof in ons bloed hebben.', 'Door diep in te ademen, zou je lichaam extra zuurstof binnenkrijgen.', 'Uit onderzoek bleek echter dat mensen niet vaker gaan gapen als ze lucht met minder zuurstof inademen.', 'Die verklaring wordt daarom door de meeste onderzoekers niet meer geloofd.'],
+      ['Een nieuwere verklaring is dat gapen je hersenen afkoelt.', 'Bij een gaap stroomt er koele lucht naar binnen, en het bloed naar je hoofd stroomt sneller.', 'Warme hersenen werken minder goed, en een gaap zou ze weer wat frisser maken.', 'Dat past bij het feit dat we vaak gapen als we moe zijn of ons vervelen.', 'Ook gapen veel mensen vlak voordat ze iets spannends gaan doen, zoals een sporter voor een wedstrijd.'],
+      ['Het meest opvallende aan gapen is dat het besmettelijk is.', 'Zie je iemand gapen, dan is de kans groot dat je zelf ook gaat gapen.', 'Soms gebeurt dat zelfs als je er alleen over leest.', 'Onderzoekers denken dat dit te maken heeft met inleven: we nemen onbewust het gedrag over van mensen om ons heen.'],
+      ['Heb je tijdens het lezen van deze tekst al gegaapt?', 'Dan weet je nu hoe dat komt.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'mc', v: 'Wat doet de schrijver in alinea 2 en 3?',
+        o: [{ t: 'Hij geeft twee verklaringen voor gapen.', ok: 1 }, { t: 'Hij legt uit waarom gapen bij mensen en dieren besmettelijk is.', f: 'verkeerdeplek' }, { t: 'Hij vertelt hoe vaak dieren gapen.', f: 'deel' }, { t: 'Hij geeft zijn mening.', f: 'structuur' }],
+        hint: '',
+        uitleg: 'Alinea 2 noemt de oude verklaring (te weinig zuurstof), alinea 3 een nieuwere (de hersenen afkoelen).' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 2 op de zin die laat zien dat de oude verklaring niet klopt.',
+        ok: [[1, 2]], al: 1, hint: '',
+        uitleg: 'Mensen gaan niet vaker gapen als ze lucht met minder zuurstof inademen. Dus is te weinig zuurstof niet de oorzaak.' },
+      { vh: 'infereren', vorm: 'wn', v: 'De schrijver denkt dat je door deze tekst zelf kunt gaan gapen.', ok: 'waar', bw: [4, 0], hint: '',
+        uitleg: 'Gapen kan al besmettelijk zijn als je erover leest. Daarom vraagt de schrijver aan het eind of jij al hebt gegaapt.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 1 op het woord dat een tegenstelling aangeeft.',
+        ok: [[0, 2, 'Toch']], al: 0, hint: '',
+        uitleg: '"Toch" geeft een tegenstelling: iedereen gaapt, maar toch weten we niet waarom.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "inleven" in alinea 4?',
+        o: [{ t: 'Je voorstellen hoe een ander zich voelt', ok: 1 }, { t: 'Langer leven doordat je je gezondheid goed in de gaten houdt', f: 'letterlijk' }, { t: 'Iets heel goed onthouden', f: 'eigen' }, { t: 'Diep inademen', f: 'verkeerdeplek' }],
+        bw: [3, 3], hint: '',
+        uitleg: 'Inleven betekent: je verplaatsen in een ander. Daardoor neem je ongemerkt het gedrag van een ander over.' }
+    ] },
+  { id: 'toets-67-2', thema: 'toets', niv: 7, toets: 6, nr: 2, titel: 'Ook in de pauze zonder telefoon', struct: 'betoog',
+    al: [
+      ['Sinds 2024 mogen mobiele telefoons op de meeste middelbare scholen niet meer mee de klas in.', 'Leerlingen bewaren hun telefoon in hun tas of in een kluisje.', 'Veel docenten merken dat leerlingen zich in de les beter concentreren.', 'Ik vind dat scholen nog een stap verder moeten gaan: ook in de pauze hoort de telefoon weg te blijven.'],
+      ['Mijn eerste argument is dat leerlingen dan meer met elkaar praten.', 'Nu zitten veel leerlingen in de pauze naast elkaar, maar ieder kijkt naar een eigen scherm.', 'Zonder telefoon ga je vanzelf een gesprek aan, of je doet samen een spelletje.', 'Op scholen die het al hebben geprobeerd, zie je in de pauze weer leerlingen die tafeltennissen, voetballen of gewoon met elkaar kletsen.'],
+      ['Daarnaast zorgt een telefoonvrije pauze voor rust.', 'Wie tussen de lessen door berichten leest, neemt de spanning van de groepsapp mee de klas in.', 'Een echte pauze geeft je hoofd de kans om even uit te rusten.', 'Daardoor begin je de volgende les weer fris en uitgerust, in plaats van met je gedachten nog bij een bericht.'],
+      ['Sommige leerlingen zeggen dat ze hun telefoon nodig hebben om hun ouders te bereiken.', 'Dat begrijp ik, maar in een noodgeval kan dat altijd via de administratie van de school.', 'Een paar uur zonder telefoon is bovendien niet gevaarlijk.'],
+      ['Laten we het dus gewoon een maand proberen.', 'Ik weet zeker dat we dan allemaal merken hoeveel gezelliger en rustiger een pauze kan zijn.']
+    ],
+    vragen: [
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 1 op de zin met het standpunt van de schrijver.',
+        ok: [[0, 3]], al: 0, hint: '',
+        uitleg: 'Het standpunt is: ook in de pauze hoort de telefoon weg te blijven.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Wat staat er in alinea 4?',
+        o: [{ t: 'Een tegenargument en een reactie daarop', ok: 1 }, { t: 'Het belangrijkste argument van de schrijver voor een telefoonvrije pauze', f: 'structuur' }, { t: 'Een voorbeeld uit de les', f: 'eigen' }, { t: 'De conclusie', f: 'verkeerdeplek' }],
+        bw: [3, 0], hint: '',
+        uitleg: 'Sommige leerlingen zeggen dat ze hun ouders moeten kunnen bereiken. De schrijver reageert daarop: dat kan via de administratie.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Volgens de schrijver concentreren leerlingen zich slechter sinds de telefoon uit de klas is.', ok: 'niet', bw: [0, 2], hint: '',
+        uitleg: 'Docenten merken juist dat leerlingen zich beter concentreren.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 4 staat "Dat begrijp ik". Klik in de zin ervoor op het woord waar leerlingen hun telefoon voor nodig hebben.',
+        ok: [[3, 0, 'ouders']], al: 3, hint: '',
+        uitleg: '"Dat" gaat over leerlingen die hun ouders willen kunnen bereiken.' },
+      { vh: 'signaal', vorm: 'mc', v: 'Welke functie heeft "Daarnaast" aan het begin van alinea 3?',
+        o: [{ t: 'Er komt nog een argument bij.', ok: 1 }, { t: 'Er komt een tegenstelling met het argument van de alinea ervoor.', f: 'signaal' }, { t: 'Er komt een voorbeeld.', f: 'signaal' }, { t: 'Er komt een conclusie.', f: 'signaal' }],
+        bw: [2, 0], hint: '',
+        uitleg: '"Daarnaast" voegt iets toe: na het eerste argument komt een tweede argument.' }
+    ] },
+  { id: 'toets-67-3', thema: 'toets', niv: 7, toets: 6, nr: 3, titel: 'Een fiets zonder trappers', struct: 'tijd',
+    al: [
+      ['In Nederland zijn meer fietsen dan mensen.', 'Toch bestaat de fiets nog maar ongeveer tweehonderd jaar.', 'De allereerste versie leek nauwelijks op de fiets die jij gebruikt.', 'Hoe kwamen we van een houten loopmachine bij de moderne fiets met versnellingen en remmen?'],
+      ['In 1817 bouwde de Duitser Karl Drais een houten loopmachine.', 'Die had twee wielen en een stuur, maar geen trappers.', 'Je zat erop en zette je af met je voeten, zoals kleine kinderen nu op een loopfiets doen.', 'Op een goede weg ging dat sneller dan wandelen.', 'Toch was het geen succes, want de meeste wegen waren toen nog vol kuilen en modder.'],
+      ['Later kwamen er trappers bij, eerst direct aan het voorwiel.', 'Om sneller te kunnen gaan, maakten fabrikanten dat voorwiel steeds groter.', 'Zo ontstond de hoge bi, met een enorm voorwiel en een klein achterwiel.', 'Die was snel, maar ook gevaarlijk: wie remde of tegen een steen reed, viel met zijn hoofd naar voren.', 'Vooral jonge, sportieve mannen durfden erop te rijden.'],
+      ['Aan het einde van de negentiende eeuw kwam de veiligheidsfiets.', 'Deze had twee wielen van gelijke grootte en een ketting die het achterwiel aandreef.', 'Ook kreeg hij luchtbanden, waardoor fietsen veel comfortabeler werd.', 'Die fiets is de basis van bijna alle fietsen van nu.', 'Sindsdien is er wel veel verbeterd, zoals versnellingen, verlichting en lichtere materialen.', 'Maar wie een oude veiligheidsfiets naast een moderne fiets zet, ziet meteen dat ze familie van elkaar zijn.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 3 op het woord dat laat zien dat de tijd verder gaat.',
+        ok: [[2, 0, 'Later']], al: 2, hint: '',
+        uitleg: '"Later" laat zien dat deze alinea na de loopmachine van 1817 komt.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom heette de fiets met gelijke wielen een "veiligheidsfiets"?',
+        o: [{ t: 'Je viel er minder makkelijk mee voorover dan met de hoge bi.', ok: 1 }, { t: 'Hij had een ketting die het voorwiel aandreef, zodat je harder kon remmen.', f: 'omgekeerd' }, { t: 'Hij was van hout gemaakt.', f: 'verkeerdeplek' }, { t: 'Hij had geen trappers.', f: 'verkeerdeplek' }],
+        bw: [2, 3], hint: '',
+        uitleg: 'Met de hoge bi viel je makkelijk voorover. Een fiets met gelijke wielen was daarom veel veiliger.' },
+      { vh: 'woord', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 4 op het woord dat betekent: lekker zittend, zonder last.',
+        ok: [[3, 2, 'comfortabeler']], al: 3, hint: '',
+        uitleg: 'Door luchtbanden werd fietsen "comfortabeler": prettiger en met minder schokken.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'De loopmachine van Karl Drais had al trappers aan het voorwiel.', ok: 'niet', bw: [1, 1], hint: '',
+        uitleg: 'De loopmachine had geen trappers. Je zette je af met je voeten.' },
+      { vh: 'kritisch', vorm: 'mc', v: 'Waarom vergelijkt de schrijver de loopmachine met een loopfiets voor kleine kinderen?',
+        o: [{ t: 'Zo kun je je beter voorstellen hoe de loopmachine werkte.', ok: 1 }, { t: 'Omdat de eerste loopmachines vooral voor kleine kinderen waren gemaakt', f: 'eigen' }, { t: 'Om te laten zien dat de loopmachine gevaarlijk was', f: 'verkeerdeplek' }, { t: 'Omdat Karl Drais kinderen had', f: 'eigen' }],
+        bw: [1, 2], hint: '',
+        uitleg: 'Bijna iedereen kent een loopfiets. Met die vergelijking snap je meteen hoe je op de loopmachine vooruitkwam.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'toets2-67-1', thema: 'toets', niv: 7, toets: 6, versie: 2, nr: 1, titel: 'Hoe ontstaat onweer?', struct: 'oorzaak',
+    al: [
+      ['Op een warme zomerdag kan het ineens donker worden, en dan begint het te onweren.', 'Maar hoe ontstaat zo\'n onweersbui eigenlijk?', 'En waarom zie je eerst de bliksem en hoor je pas later de donder?'],
+      ['Onweer begint met warme, vochtige lucht die snel opstijgt.', 'Hoog in de lucht is het koud, waardoor het vocht verandert in waterdruppels en ijskristallen.', 'Zo groeit er een enorme, hoge wolk.', 'In die wolk botsen ijsdeeltjes voortdurend tegen elkaar.', 'Daardoor raakt de wolk elektrisch geladen.', 'Je kunt het vergelijken met een ballon die je over je haar wrijft: ook die wordt elektrisch geladen, maar dan veel minder sterk.'],
+      ['Als de lading groot genoeg is, springt er een vonk over: de bliksem.', 'Een bliksemflits is extreem heet.', 'De lucht eromheen zet daardoor in een fractie van een seconde uit, en dat hoor je als een harde knal: de donder.'],
+      ['Licht gaat veel sneller dan geluid.', 'Daarom zie je de bliksem eerder dan je de donder hoort.', 'Tel je de seconden tussen flits en knal en deel je dat getal door drie, dan weet je ongeveer hoeveel kilometer de bui van je af is.', 'Wordt het aantal seconden steeds kleiner, dan komt de bui dichterbij.'],
+      ['Zit je buiten tijdens onweer, zoek dan een gebouw of een auto op.', 'Ga nooit onder een losse boom staan, want bliksem slaat vaak in op hoge punten.', 'Ook zwemmen in open water is tijdens onweer gevaarlijk, omdat water elektriciteit goed geleidt.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'mc', v: 'Hoe is alinea 2 opgebouwd?',
+        o: [{ t: 'Als een reeks van oorzaken en gevolgen', ok: 1 }, { t: 'Als een vergelijking tussen warme lucht en koude lucht hoog in de wolk', f: 'structuur' }, { t: 'Als een probleem met een oplossing', f: 'structuur' }, { t: 'Als een mening met argumenten', f: 'structuur' }],
+        hint: '',
+        uitleg: 'Steeds leidt het ene tot het andere: warme lucht stijgt, het vocht bevriest, ijsdeeltjes botsen en daardoor raakt de wolk geladen.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 3 op de zin die uitlegt hoe de donder ontstaat.',
+        ok: [[2, 2]], al: 2, hint: '',
+        uitleg: 'De lucht zet razendsnel uit door de hitte van de bliksem. Dat hoor je als de donder.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Je telt tussen flits en knal zes seconden. De bui is dan ongeveer twee kilometer van je af.', ok: 'waar', bw: [3, 2], hint: '',
+        uitleg: 'Zes seconden gedeeld door drie is twee. De bui is dus ongeveer twee kilometer weg.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 2 staat "In die wolk". Klik in de zin ervoor op het woord waarnaar "die wolk" verwijst.',
+        ok: [[1, 2, 'wolk']], al: 1, hint: '',
+        uitleg: '"Die wolk" verwijst naar de enorme, hoge wolk uit de zin ervoor.' },
+      { vh: 'signaal', vorm: 'mc', v: 'Wat geeft "want" in de laatste zin aan?',
+        o: [{ t: 'Een reden', ok: 1 }, { t: 'Een tegenstelling met het advies uit de zin daarvoor', f: 'signaal' }, { t: 'Een voorbeeld', f: 'signaal' }, { t: 'Een volgorde', f: 'signaal' }],
+        bw: [4, 1], hint: '',
+        uitleg: '"Want" geeft de reden waarom je niet onder een boom moet staan: bliksem slaat vaak in op hoge punten.' }
+    ] },
+  { id: 'toets2-67-2', thema: 'toets', niv: 7, toets: 6, versie: 2, nr: 2, titel: 'Huiswerk? Liever in de les', struct: 'betoog',
+    al: [
+      ['Na een lange schooldag moet ik thuis vaak nog een uur huiswerk maken.', 'Mijn ouders kunnen me daar niet altijd mee helpen, en soms snap ik de opdracht niet eens.', 'Ik vind dat scholen huiswerk zo veel mogelijk in de les moeten laten maken.', 'Daar heb ik verschillende goede redenen voor, die ik hieronder uitleg.'],
+      ['In de les kun je meteen een vraag stellen als je iets niet begrijpt.', 'Thuis blijf je dan zitten met een fout die je steeds opnieuw maakt.', 'Bovendien heeft niet iedereen thuis een rustige plek om te werken.', 'Leerlingen met een kleine kamer of veel broertjes en zusjes hebben dan een achterstand.', 'Ook leerlingen die naast school een bijbaan hebben of thuis moeten helpen, komen vaak niet aan hun huiswerk toe.', 'Zij halen dan lagere cijfers, terwijl ze misschien net zo slim zijn als hun klasgenoten.'],
+      ['Tegenstanders zeggen dat je van huiswerk leert om zelfstandig te werken.', 'Dat is waar, en daarom hoeft huiswerk niet helemaal te verdwijnen.', 'Leren voor een toets kun je prima thuis doen.', 'Maar nieuwe opdrachten horen in de klas, waar een docent kan helpen.', 'Op sommige scholen werkt dat al zo, en daar zijn leerlingen en docenten erg tevreden over.'],
+      ['Zo krijgt iedereen dezelfde kansen.', 'Of je nu thuis hulp hebt of niet.', 'En hebben we \'s avonds ook nog tijd om te sporten of om gewoon even niets te doen.', 'Ook dat is belangrijk om de volgende dag weer goed te kunnen leren.']
+    ],
+    vragen: [
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 1 op de zin met de mening van de schrijver.',
+        ok: [[0, 2]], al: 0, hint: '',
+        uitleg: 'De schrijver vindt dat huiswerk zo veel mogelijk in de les gemaakt moet worden.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom zijn leerlingen zonder rustige plek thuis volgens de schrijver in het nadeel?',
+        o: [{ t: 'Ze kunnen thuis minder goed werken.', ok: 1 }, { t: 'Ze hebben thuis geen computer om hun huiswerk op te maken en in te leveren.', f: 'eigen' }, { t: 'Ze hebben meer huiswerk.', f: 'eigen' }, { t: 'Hun docent helpt hen niet.', f: 'eigen' }],
+        bw: [1, 3], hint: '',
+        uitleg: 'Zonder rustige plek kun je thuis lastig je huiswerk maken. Daardoor krijg je een achterstand.' },
+      { vh: 'kritisch', vorm: 'wn', v: 'De schrijver vindt dat al het huiswerk moet verdwijnen.', ok: 'niet', bw: [2, 1], hint: '',
+        uitleg: 'De schrijver zegt dat huiswerk niet helemaal hoeft te verdwijnen. Leren voor een toets kan thuis.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 2 op het woord waarmee de schrijver een extra argument toevoegt.',
+        ok: [[1, 2, 'Bovendien']], al: 1, hint: '',
+        uitleg: '"Bovendien" voegt een argument toe: niet iedereen heeft een rustige plek.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "zelfstandig werken" in alinea 3?',
+        o: [{ t: 'Werken zonder dat iemand je helpt', ok: 1 }, { t: 'Werken terwijl je staat in plaats van zit aan een bureau of tafel', f: 'letterlijk' }, { t: 'Werken in een groep', f: 'omgekeerd' }, { t: 'Werken voor geld', f: 'eigen' }],
+        bw: [2, 0], hint: '',
+        uitleg: 'Zelfstandig werken betekent: zelf je werk doen, zonder hulp van een ander.' }
+    ] },
+  { id: 'toets2-67-3', thema: 'toets', niv: 7, toets: 6, versie: 2, nr: 3, titel: 'Afval op de hoogste berg', struct: 'probleem',
+    al: [
+      ['De Mount Everest is met bijna 8850 meter de hoogste berg ter wereld.', 'Elk jaar proberen honderden klimmers de top te bereiken.', 'Maar al die bezoekers laten iets achter: afval.', 'Daarom wordt de berg soms de hoogste vuilnisbelt ter wereld genoemd.'],
+      ['Op de hellingen liggen lege zuurstofflessen, kapotte tenten, verpakkingen en touwen.', 'Ook liggen er resten van eten en kookgerei die klimmers hebben achtergelaten om lichter te kunnen lopen.', 'In de kou vergaat bijna niets, dus het afval blijft jarenlang liggen.', 'Ook het smeltwater van de berg raakt vervuild, en dat water gebruiken mensen in de dorpen eronder.', 'Daarnaast is het afval een gevaar voor de dieren die in het gebied leven, en het bederft het mooie uitzicht voor nieuwe bezoekers.'],
+      ['De regering van Nepal heeft daarom regels ingesteld.', 'Klimmers betalen een borg, die ze alleen terugkrijgen als ze hun afval mee naar beneden nemen.', 'Daarnaast halen gidsen en vrijwilligers elk jaar tonnen afval van de berg.', 'Dat is zwaar werk, want al het afval moet op de rug van dragers of met helikopters naar beneden worden gebracht.'],
+      ['Toch is het probleem nog niet opgelost.', 'Hoog op de berg is opruimen zwaar en gevaarlijk, omdat er weinig zuurstof is.', 'Sommige mensen vinden daarom dat er minder klimmers per jaar toegelaten moeten worden.', 'Anderen zijn het daar niet mee eens, omdat veel inwoners van Nepal geld verdienen als gids of drager.', 'Minder klimmers betekent voor hen minder werk en dus minder inkomen voor hun gezin.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 1 op de zin die het probleem van de tekst noemt.',
+        ok: [[0, 2]], al: 0, hint: '',
+        uitleg: 'Het probleem is dat bezoekers afval achterlaten.' },
+      { vh: 'bewaken', vorm: 'mc', v: 'Wanneer krijgt een klimmer zijn borg terug?',
+        o: [{ t: 'Als hij zijn afval mee naar beneden neemt', ok: 1 }, { t: 'Als hij de top van de berg heeft bereikt en veilig is teruggekomen', f: 'eigen' }, { t: 'Als hij een gids meeneemt', f: 'eigen' }, { t: 'Als hij vrijwilliger wordt', f: 'verkeerdeplek' }],
+        bw: [2, 1], hint: '',
+        uitleg: 'Klimmers krijgen de borg alleen terug als ze hun afval mee naar beneden nemen.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 2 staat "en dat water gebruiken mensen". Klik in die zin op het woord waarnaar "dat water" verwijst.',
+        ok: [[1, 3, 'smeltwater']], al: 1, hint: '',
+        uitleg: '"Dat water" is het smeltwater van de berg.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Ook mensen die nooit de berg op gaan, hebben last van het afval.', ok: 'waar', bw: [1, 3], hint: '',
+        uitleg: 'Het smeltwater raakt vervuild, en dat water gebruiken mensen in de dorpen onder de berg.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat is "een borg" in alinea 3?',
+        o: [{ t: 'Geld dat je terugkrijgt als je je aan de afspraak houdt', ok: 1 }, { t: 'Een stevige tent waarin klimmers kunnen slapen als het onderweg stormt', f: 'eigen' }, { t: 'Een boete', f: 'deel' }, { t: 'Een vergunning', f: 'deel' }],
+        bw: [2, 1], hint: '',
+        uitleg: 'Een borg is geld dat je vooraf betaalt en terugkrijgt als je je aan de afspraak houdt.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'instap-7', thema: 'instap', niv: 7, instap: true, nr: 1, titel: 'Waarom tieners laat naar bed gaan', struct: 'oorzaak',
+    al: [
+      ['Veel ouders klagen dat hun puber \'s avonds niet naar bed wil en \'s ochtends niet uit bed komt.', 'Ze denken vaak dat het aan de telefoon ligt, of aan luiheid.', 'Maar er is ook een biologische verklaring.', 'Daarmee wordt bedoeld dat er in het lichaam van tieners iets verandert, waar ze zelf weinig aan kunnen doen.'],
+      ['Iedereen heeft een biologische klok, die bepaalt wanneer je moe wordt.', 'Die klok gebruikt onder andere het hormoon melatonine, dat je slaperig maakt.', 'Tijdens de puberteit wordt dat hormoon later op de avond aangemaakt.', 'Daardoor worden tieners pas laat moe, ook als ze geen scherm gebruiken.', 'Wetenschappers zien dit verschijnsel bij jongeren in landen over de hele wereld, ook in gezinnen zonder smartphones.'],
+      ['Toch hebben tieners veel slaap nodig, volgens deskundigen ongeveer acht tot tien uur per nacht.', 'Omdat school vroeg begint, slapen veel van hen te kort.', 'Wie te weinig slaapt, kan zich slechter concentreren en wordt sneller prikkelbaar.', 'Ook onthoud je de lesstof minder goed, want tijdens je slaap slaan je hersenen nieuwe informatie op.'],
+      ['Wat kun je zelf doen?', 'Gelukkig zijn er een paar eenvoudige tips.', 'Leg je telefoon een uur voor het slapen weg, want het licht van een scherm remt de aanmaak van melatonine nog extra.', 'Ga ook in het weekend niet veel later naar bed dan door de week, zodat je klok niet steeds verschuift.', 'Sommige scholen laten de lessen daarom wat later beginnen, zodat leerlingen beter uitgerust in de klas zitten.']
+    ],
+    vragen: [
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 1 op de zin die laat zien dat ouders niet het hele verhaal kennen.',
+        ok: [[0, 2]], al: 0, hint: '',
+        uitleg: 'Ouders denken aan de telefoon of luiheid, maar er is ook een biologische verklaring.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Wat is de belangrijkste oorzaak die de tekst noemt?',
+        o: [{ t: 'Het slaaphormoon wordt in de puberteit later aangemaakt.', ok: 1 }, { t: 'Tieners kijken \'s avonds te lang naar het scherm van hun telefoon in bed.', f: 'deel' }, { t: 'Tieners zijn lui.', f: 'omgekeerd' }, { t: 'School begint te vroeg.', f: 'verkeerdeplek' }],
+        bw: [1, 2], hint: '',
+        uitleg: 'In de puberteit wordt melatonine later aangemaakt. Daardoor worden tieners pas laat moe.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 2 staat "Die klok gebruikt onder andere het hormoon melatonine". Klik in de zin ervoor op het woord waarnaar "Die klok" verwijst.',
+        ok: [[1, 0, 'klok']], al: 1, hint: '',
+        uitleg: '"Die klok" verwijst naar de biologische klok.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Volgens de tekst hebben tieners minder slaap nodig dan volwassenen.', ok: 'staat', hint: '',
+        uitleg: 'De tekst noemt hoeveel slaap tieners nodig hebben, maar vergelijkt dat niet met volwassenen.' },
+      { vh: 'infereren', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 4 op de zin waaruit blijkt dat schermen het slaapprobleem nog groter maken.',
+        ok: [[3, 1]], al: 3, hint: '',
+        uitleg: 'Het licht van een scherm remt de aanmaak van melatonine nog extra.' }
+    ] }
+);
+
 if (typeof module !== 'undefined') module.exports = { BL_THEMAS, BL_TEKSTEN, BL_MICRO, BL_VOORKENNIS, BL_VOORDOEN };
