@@ -1,7 +1,7 @@
 // Controle van de inhoud van Begrijpend lezen (begrijpend-lezen/bl-teksten.js).
 // node tools/bl-controle.js   -> rood (exit 1) bij fouten, waarschuwingen alleen ter info
 const path = require('path');
-const { BL_THEMAS, BL_TEKSTEN, BL_MICRO } = require(path.join(__dirname, '..', 'begrijpend-lezen', 'bl-teksten.js'));
+const { BL_THEMAS, BL_TEKSTEN, BL_MICRO, BL_VOORKENNIS = {}, BL_VOORDOEN = [] } = require(path.join(__dirname, '..', 'begrijpend-lezen', 'bl-teksten.js'));
 const { NORM, maat } = require(path.join(__dirname, 'bl-leesbaar.js'));
 const LANCERING = process.argv.includes('--lancering');   // strengere eisen: alles wat nodig is om live te gaan
 const KRITISCH_VANAF = 5, PER_NIVEAU = 24, TOETS_MIN = 15;
@@ -59,10 +59,23 @@ for (const t of BL_TEKSTEN) {
   if (ids.has(t.id)) fout(`dubbel id ${t.id}`); ids.add(t.id);
   if (!BL_THEMAS.some(x => x.id === t.thema) && !(t.toets && t.thema === 'toets') && !(t.instap && t.thema === 'instap')) fout(`${t.id}: onbekend thema`);
   if (!NORM[t.niv]) fout(`${t.id}: niv moet 1 tot en met 6 zijn`);
-  if (t.soort && !['gedicht', 'brief'].includes(t.soort)) fout(`${t.id}: onbekende soort ${t.soort} (gedicht of brief)`);
+  const SOORTEN = ['betoog', 'column', 'nieuws', 'instructie', 'brief', 'mail', 'gedicht', 'interview', 'tabel', 'verhaal', 'twee'];   // zelfde als BL_SOORT in bl.js
+  if (t.soort && !SOORTEN.includes(t.soort)) fout(`${t.id}: onbekende soort ${t.soort} (${SOORTEN.join(', ')})`);
+  const STRUCT = ['opsomming', 'tijd', 'oorzaak', 'probleem', 'vergelijking', 'betoog'];   // zelfde als BL_STRUCT in bl.js
+  if (t.niv >= 3 && !t.toets && !t.instap && !t.begin) {
+    if (!STRUCT.includes(t.struct)) fout(`${t.id}: struct ontbreekt of onbekend (${STRUCT.join(', ')})`);
+    if (!t.sam) fout(`${t.id}: sam (voorbeeldsamenvatting in één zin) ontbreekt`);
+    else { const n = t.sam.split(/\s+/).length; if (n > 32) let_op(`${t.id}: voorbeeldsamenvatting van ${n} woorden (richtlijn max 32)`); if ((t.sam.match(/[.?!](\s|$)/g) || []).length > 1) fout(`${t.id}: voorbeeldsamenvatting is meer dan één zin`) }
+  }
+  if (t.lang && t.niv < 5) fout(`${t.id}: lange teksten (lang: true) alleen op niveau 5 en 6`);
+  if (t.delen) {
+    if (!t.delen.length || t.delen[0].van !== 0) fout(`${t.id}: delen moet beginnen bij alinea 0`);
+    t.delen.forEach((d, i) => { if (!d.naam || !d.titel) fout(`${t.id}: deel ${i + 1} mist naam of titel`); if (d.van >= t.al.length || (i && d.van <= t.delen[i - 1].van)) fout(`${t.id}: deel ${i + 1} begint op een verkeerde alinea`) });
+  }
+  if (t.tabel) { const tb = t.tabel; if (!tb.kop || !tb.rijen || tb.rijen.some(r => r.length !== tb.kop.length)) fout(`${t.id}: tabel heeft rijen die niet passen bij de kop`) }
   if (t.toets && t.niv !== t.toets + 1) fout(`${t.id}: een toets om niveau ${t.toets} te verlaten, hoort op niveau ${t.toets + 1} geschreven te zijn`);
   if (NORM[t.niv]) {
-    const m = maat(t), N = t.begin ? { w: [10, 40], zl: 6, lix: [0, 15], vraagzin: 8 } : NORM[t.niv], wie = `${t.id} (niveau ${t.niv})`;
+    const m = maat(t), N = t.begin ? { w: [10, 40], zl: 6, lix: [0, 15], vraagzin: 8 } : t.lang ? Object.assign({}, NORM[t.niv], { w: [330, 520] }) : NORM[t.niv], wie = `${t.id} (niveau ${t.niv})`;
     const ernstig = m.zl > N.zl * 1.15 || m.lix > N.lix[1] * 1.15 || m.n < N.w[0] * 0.75 || m.n > N.w[1] * 1.25;
     const meld = ernstig ? fout : let_op;
     if (m.n < N.w[0] || m.n > N.w[1]) meld(`${wie}: ${m.n} woorden (richtlijn ${N.w[0]}-${N.w[1]})`);
@@ -111,6 +124,16 @@ for (const niv of niveaus) {
     if (niv >= 3 && tel('staat') / wn.length < 0.2) fout(`niveau ${niv}: "staat niet in de tekst" maar ${tel('staat')} keer (minstens 20%)`);
   }
 }
+
+// Voorkennis per thema (wat weet je al? + themawoorden) en uitgewerkte voorbeelden (voordoen, samen, zelf)
+for (const th of new Set(BL_TEKSTEN.filter(t => !t.toets && !t.instap && !t.begin).map(t => t.thema))) {
+  const vk = BL_VOORKENNIS[th];
+  if (!vk) { fout(`thema ${th}: geen voorkennis (BL_VOORKENNIS)`); continue }
+  if (!vk.v || vk.v.length < 2) fout(`thema ${th}: minstens 2 voorkennisvragen`);
+  if (!vk.w || vk.w.length < 2) fout(`thema ${th}: minstens 2 themawoorden`);
+  (vk.w || []).forEach(([w]) => { const n = BL_TEKSTEN.filter(t => t.thema === th && JSON.stringify(t.al).toLowerCase().includes(w.replace(/^(de|het) /, '').toLowerCase().slice(0, 5))).length; if (!n) let_op(`thema ${th}: themawoord "${w}" komt in geen enkele tekst voor`) });
+}
+BL_VOORDOEN.forEach((v, i) => { if (!v.vh || !v.v || !v.antwoord || !v.al || !v.stappen || v.stappen.length < 3) fout(`voordoen ${i + 1} (${v.vh}): onvolledig`) });
 for (let niv = 1; niv <= 6; niv++) {
   const n = BL_TEKSTEN.filter(t => t.niv === niv && !t.toets && !t.instap).length;
   const ni = BL_TEKSTEN.filter(t => t.niv === niv && t.instap).reduce((a, t) => a + t.vragen.length, 0);
