@@ -14,7 +14,11 @@ const NORM = {
   // middelbare school, vmbo-niveau 2F (fase 1 VO)
   7: { w: [240, 460], zl: 15, lix: [24, 50], vraagzin: 17 },
   8: { w: [260, 540], zl: 16, lix: [27, 52], vraagzin: 17 },
-  9: { w: [290, 620], zl: 17, lix: [30, 55], vraagzin: 18 }
+  9: { w: [290, 620], zl: 17, lix: [30, 55], vraagzin: 18 },
+  // havo en vwo bovenbouw: 3F (10-11) en 4F (12)
+  10: { w: [340, 720], zl: 18, lix: [34, 58], vraagzin: 19 },
+  11: { w: [380, 800], zl: 19, lix: [37, 60], vraagzin: 20 },
+  12: { w: [420, 900], zl: 20, lix: [40, 63], vraagzin: 20 }
 };
 const klinkers = /[aeiouyàáâäèéêëìíîïòóôöùúûü]+/g;
 const lettergrepen = w => { const m = w.toLowerCase().replace(/[^a-zà-ÿ]/g, '').match(klinkers); return Math.max(1, m ? m.length : 1) };
