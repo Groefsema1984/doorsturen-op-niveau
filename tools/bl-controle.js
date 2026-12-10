@@ -98,6 +98,19 @@ for (const niv of niveaus) for (const vh of VH) {
 for (const th of BL_THEMAS) for (const niv of niveaus) { const n = BL_TEKSTEN.filter(t => t.thema === th.id && t.niv === niv).length; if (n && n !== 3) let_op(`thema ${th.id} niveau ${niv}: ${n} teksten (verwacht 3)`) }
 // Lanceerklaar? Elk niveau 1-6 genoeg teksten, elke overgang een toets van minstens 15 vragen.
 const klaar = [];
+// Raadbaarheid (verbeterplan 10-12-2026): het goede antwoord mag niet vaak het langste zijn,
+// en bij waar / niet waar / staat niet in de tekst moet elk antwoord geregeld voorkomen.
+for (const niv of niveaus) {
+  const mc = [...BL_TEKSTEN.filter(t => t.niv === niv).flatMap(t => t.vragen), ...BL_MICRO.filter(m => m.niv === niv).map(m => m.q)].filter(q => q && q.vorm === 'mc');
+  const langste = mc.filter(q => { const l = q.o.map(o => o.t.length), g = q.o.findIndex(o => o.ok), mx = Math.max(...l); return l[g] === mx && l.filter(x => x === mx).length === 1 }).length;
+  if (mc.length && langste / mc.length > 0.35) fout(`niveau ${niv}: bij ${Math.round(100 * langste / mc.length)}% van de meerkeuzevragen is het goede antwoord het langste (max 35%)`);
+  const wn = [...BL_TEKSTEN.filter(t => t.niv === niv).flatMap(t => t.vragen), ...BL_MICRO.filter(m => m.niv === niv).map(m => m.q)].filter(q => q && q.vorm === 'wn');
+  const tel = k => wn.filter(q => q.ok === k).length;
+  if (wn.length >= 10) {
+    if (tel('waar') / wn.length < 0.25 || tel('niet') / wn.length < 0.25) fout(`niveau ${niv}: waar ${tel('waar')} en niet waar ${tel('niet')} uit balans (elk minstens 25%)`);
+    if (niv >= 3 && tel('staat') / wn.length < 0.2) fout(`niveau ${niv}: "staat niet in de tekst" maar ${tel('staat')} keer (minstens 20%)`);
+  }
+}
 for (let niv = 1; niv <= 6; niv++) {
   const n = BL_TEKSTEN.filter(t => t.niv === niv && !t.toets && !t.instap).length;
   const ni = BL_TEKSTEN.filter(t => t.niv === niv && t.instap).reduce((a, t) => a + t.vragen.length, 0);
