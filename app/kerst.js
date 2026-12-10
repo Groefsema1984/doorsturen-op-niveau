@@ -117,11 +117,32 @@ function toonVraag(q){
   $('#kStop').onclick = () => { SES = null; document.body.classList.remove('k-klas'); kerstIntro() };
   $('#kCheck').onclick = controleer;
   koppelInvoer(q);
-  if (kanLezen()) { $('#kLees').onclick = () => leesVoor(voorleesVraag(q)); if (K.start && K.start <= 2 && SES.modus !== 'klas') leesVoor(voorleesVraag(q)) }
+  if (kanLezen()) $('#kLees').onclick = () => leesVoor(voorleesVraag(q));
 }
-// Voorlezen met Aoede (zelfde stem en server als de vakken, begrijpend-lezen/aoede.js). Groep 3 tot en met 5: vanzelf voorlezen.
-const kanLezen = () => typeof aoedeLees === 'function';
-function leesVoor(t){ if (kanLezen()) aoedeLees([{ taal: 'nl', t: [].concat(t).join(' ') }]) }
+// Voorlezen alleen met Aoede (zelfde stem en server als de vakken, begrijpend-lezen/aoede.js), alleen als je op de knop tikt.
+// Nooit de stem van het apparaat (Sander 10-12): lukt een zin niet, dan stopt het voorlezen met een korte melding.
+const kanLezen = () => typeof aoedeUrl === 'function' && typeof aoedeSpeel === 'function';
+async function leesVoor(t){
+  if (!kanLezen()) return;
+  stopLezen(); aoedeOntgrendel(); const beurt = AOEDE.beurt; AOEDE.bezig = true;
+  const rij = aoedeZinnen([].concat(t).join(' '));
+  rij.slice(0, 3).forEach(z => aoedeUrl(z, 'nl'));
+  aoedeBalkStart(rij.reduce((n, z) => n + z.length, 0));
+  for (let i = 0; i < rij.length; i++) {
+    if (beurt !== AOEDE.beurt) return;
+    if (rij[i + 3]) aoedeUrl(rij[i + 3], 'nl');
+    let url = null;
+    for (let x = 0; x < 3 && !url && !AOEDE.vol && beurt === AOEDE.beurt; x++) url = await aoedeUrl(rij[i], 'nl');   // een nieuwe zin opnemen duurt soms even
+    if (beurt !== AOEDE.beurt) return;
+    aoedeBalkZin(rij[i].length, true);
+    if (!url || !(await aoedeSpeel(url, 1) || (beurt === AOEDE.beurt && await aoedeSpeel(url, 1)))) {
+      if (beurt === AOEDE.beurt) { AOEDE.bezig = false; aoedeBalkStop(false); melding('Voorlezen lukt nu even niet. Probeer het straks nog eens.') }
+      return;
+    }
+    aoedeBalkZinKlaar();
+  }
+  if (beurt === AOEDE.beurt) { AOEDE.bezig = false; aoedeBalkStop(true) }
+}
 function stopLezen(){ if (typeof aoedeStop === 'function') aoedeStop() }
 function voorleesVraag(q){
   const punt = t => /[.!?]$/.test(t) ? t : t + '.';
