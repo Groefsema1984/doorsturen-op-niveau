@@ -152,3 +152,20 @@ Gecontroleerde feiten (instaptoets): gebroeders Wright 17 december 1903, Orville
 ## Voorleesstem (8 december)
 
 Voorlezen gebruikt dezelfde stem als de andere vakken: Aoede (Google Chirp 3 HD) via de functie `stem` van de Op Niveau-server (`aoede.js`, kopie uit Taal op Niveau; bij een wijziging overal bijwerken). De app stuurt alleen de zin en de taal, nooit iets over het kind. Elke zin wordt één keer opgenomen en daarna uit de opslag gespeeld. Lukt dat niet, dan leest de Nederlandse stem van het apparaat die zin voor. Tempo: groep 3-4 0,8, groep 5-6 0,88, groep 7-8 0,95 (opname iets sneller afgespeeld, maximaal 1). De CSP van de pagina staat verbindingen en geluid van `pgdnappzbdlukhtjpkhk.supabase.co` toe.
+
+## Verbeterplan neerlandicus en didacticus (10 december)
+
+Review en literatuur: https://claude.ai/artifact/C6ykmv2TvQBaAQhcvYPtSA. Alle tien punten zijn uitgevoerd.
+
+1. **Geen lengte-aanwijzing meer.** Het goede antwoord is niet meer vaak het langste. `bl-controle.js` meldt een fout als dat per niveau bij meer dan 35% van de meerkeuzevragen zo is.
+2. **Waar, niet waar, staat niet in de tekst.** Vanaf groep 4 is er een derde knop: "staat niet in de tekst". Per niveau zijn de drie in balans; de controle bewaakt dat (waar en niet waar elk minstens 25%, vanaf groep 5 "staat niet" minstens 20%).
+3. **Fouten uit de review hersteld.** Twee goede antwoorden bij klikvragen zijn opgelost; `tools/bl-klikscan.js` zoekt naar zinnen die ook goed zouden kunnen zijn.
+4. **Samenvatten en zelf een vraag bedenken** na elke tekst, om en om (Graham en Hebert 2010; Rosenshine e.a. 1996). Groep 3-4 vertelt het na. Elke tekst van groep 5-8 heeft een voorbeeldsamenvatting (`sam`). Wat het kind schrijft, wordt niet bewaard of verstuurd.
+5. **Meer tekstsoorten.** Label per tekst (`soort`): betoog, column, nieuws, instructie, brief, e-mail, interview, tekst met tabel, verhaal, twee teksten. Groep 7-8 heeft lange teksten van 330-520 woorden (`lang: true`).
+6. **Voorkennis en leesreeksen.** Bij de eerste tekst van een onderwerp: "Wat weet je al?" en themawoorden (`BL_VOORKENNIS`). Daarna eerst de hele tekst lezen, pas dan de vragen. Per niveau is één onderwerp een leesreeks van zes teksten (kennis opbouwen, Hwang e.a. 2022).
+7. **Tekststructuur met vaste schema's** (`struct`, `BL_STRUCT`): opsomming, tijdsvolgorde, oorzaak-gevolg, probleem-oplossing, vergelijking, betoog (Hebert e.a. 2016). Bij elke tekst van groep 5-8 vraagt de app welk schema past.
+8. **Zeker of gok?** Eén keer per tekst schat het kind in hoe zeker het is, vóór de feedback. Het overzicht laat zien hoe vaak de inschatting klopte.
+9. **Twee teksten vergelijken** (groep 7-8, soort `twee`, veld `delen`): afzender, doel, bron en tegenstrijdigheid (Bråten e.a. 2011; Primor en Katzir 2018).
+10. **Leesplezier:** vrije leestekst zonder vragen (iets onder het eigen niveau, met 👍/👎) en boekentips per leeftijd.
+
+Extra: **Zo doe je dat** (`BL_VOORDOEN`): per vaardigheid doet een goede lezer het hardop voor in vier denkstappen, dan oefen je samen (met de tip erbij) en dan zelf (directe instructie, Okkinga e.a. 2018).
