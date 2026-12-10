@@ -28,6 +28,9 @@ MORFOLOGIK_RULE_NL_NL | Eratosthenes | Rond 240 voor Christus berekende de Griek
 MORFOLOGIK_RULE_NL_NL | Examenbegrip | Examenbegrip · 3 van 3
 MORFOLOGIK_RULE_NL_NL | Florey | Florey en Chain ontdekten hoe je genoeg penicilline kon maken. Fleming deed het dus niet alleen.
 MORFOLOGIK_RULE_NL_NL | Florey | In 1945 kregen Fleming, Florey en Chain samen de Nobelprijs.
+MORFOLOGIK_RULE_NL_NL | Jiankui | In 2018 maakte de Chinese onderzoeker He Jiankui bekend dat er een tweeling was geboren van wie hij het DNA als embryo had aangepast.
+MORFOLOGIK_RULE_NL_NL | Jiankui | Volgens de schrijver heeft de tweeling van He Jiankui later gezondheidsproblemen gekregen.
+MORFOLOGIK_RULE_NL_NL | Jiankui | Waarom begint de schrijver met het verhaal van He Jiankui?
 MORFOLOGIK_RULE_NL_NL | Katniss | Katniss moet overleven in een wrede wedstrijd.
 MORFOLOGIK_RULE_NL_NL | Kwolek | De collega wilde eerst niet, maar Kwolek bleef aandringen. Bij zo'n tegenstelling past "Maar".
 MORFOLOGIK_RULE_NL_NL | Kwolek | De collega wilde niet. Wat deed Kwolek daartegenover?
