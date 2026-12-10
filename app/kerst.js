@@ -31,6 +31,8 @@ let K = kLaad();
 function kBewaar(){ if (SES && SES.modus === 'klas') return; try { localStorage.setItem(SP.sleutel, JSON.stringify(K)) } catch (e) {} }
 let SES = null;
 // Wissel van special (kerst, nieuwjaar): andere vragen en een eigen voortgang op dit apparaat
+// Plaatjes van deze special alvast ophalen (klein, samen een paar tientallen kB), zodat ze er meteen staan
+function laadPlaatjes(){ if (SP.geladen) return; SP.geladen = true; const f = new Set(); SP.vragen.forEach(q => { if (q.beeld) f.add(q.beeld); if (q.vorm === 'plaatje') q.opties.forEach(o => f.add(o)) }); f.forEach(n => { const i = new Image(); i.src = SP.id + '/' + n }) }
 function kiesSpecial(id){ const x = SPECIALS[id] || SPECIALS.kerst; if (x !== SP) { SP = x; K = kLaad(); SES = null } }
 // Kinderversie en klassikaal: alleen vragen die voor de basisschool geschreven zijn
 const spVragen = () => (K.kind || (SES && SES.modus === 'klas')) ? SP.vragen.filter(q => q.kind) : SP.vragen;
@@ -83,16 +85,19 @@ function kerstIntro(){
   const kl = $('#kKlas'); if (kl) kl.onclick = startKlas;
 }
 function startQuiz(L){
+  laadPlaatjes();
   const cats = schud([1, 2, 3, 4, 5, 6]).concat(schud([1, 2, 3, 4, 5, 6]).slice(0, 4));
   SES = { modus: 'quiz', cats, n: 10, i: 0, L, Ls: [], goed: 0, gebruikt: [], vormen: [], log: [] };
   volgende();
 }
 function startKlas(){
+  laadPlaatjes();
   const cats = schud([1, 2, 3, 4, 5, 6]).concat(schud([1, 2, 3, 4, 5, 6]).slice(0, 4));
   SES = { modus: 'klas', cats, n: 10, i: 0, L: 3, Ls: [], goed: 0, gebruikt: [], vormen: [], log: [] };
   volgende();
 }
 function startTraining(cat){
+  laadPlaatjes();
   SES = { modus: 'train', cat, n: 6, i: 0, L: K.niv || K.start || 5, Ls: [], goed: 0, gebruikt: [], vormen: [], log: [] };
   volgende();
 }
