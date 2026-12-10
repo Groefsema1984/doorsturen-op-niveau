@@ -12,9 +12,9 @@ const NORM = {
   5: { w: [170, 330], zl: 13, lix: [20, 41], vraagzin: 15 },
   6: { w: [220, 420], zl: 15, lix: [26, 48], vraagzin: 16 },
   // middelbare school, vmbo-niveau 2F (fase 1 VO)
-  7: { w: [280, 520], zl: 15, lix: [28, 50], vraagzin: 17 },
-  8: { w: [330, 600], zl: 16, lix: [30, 52], vraagzin: 17 },
-  9: { w: [380, 700], zl: 17, lix: [32, 55], vraagzin: 18 }
+  7: { w: [240, 460], zl: 15, lix: [24, 50], vraagzin: 17 },
+  8: { w: [280, 540], zl: 16, lix: [27, 52], vraagzin: 17 },
+  9: { w: [320, 620], zl: 17, lix: [30, 55], vraagzin: 18 }
 };
 const klinkers = /[aeiouyàáâäèéêëìíîïòóôöùúûü]+/g;
 const lettergrepen = w => { const m = w.toLowerCase().replace(/[^a-zà-ÿ]/g, '').match(klinkers); return Math.max(1, m ? m.length : 1) };
