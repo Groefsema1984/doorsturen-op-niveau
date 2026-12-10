@@ -8425,7 +8425,7 @@ BL_TEKSTEN.push(
       ['In het zuiden van Nederland was de oorlog in het najaar van 1944 al voorbij.', 'Maar wij in het westen woonden nog in bezet gebied.', 'Er kwam bijna geen eten meer naar de steden, en het werd een strenge winter.', 'Er was geen gas en geen elektriciteit.', 'Mijn vader zaagde de traptreden van de zolder in stukken om de kachel te kunnen stoken.', 'Ook de scholen gingen dicht, omdat er geen brandstof meer was.'],
       ['Het eten was op de bon, maar met de bonnen kon je bijna niets meer krijgen.', 'Mijn moeder kookte soep van suikerbieten en bakte koekjes van tulpenbollen.', 'Ze smaakten afschuwelijk bitter, maar we aten alles dankbaar op.', 'Mijn vader fietste op een fiets zonder banden naar boeren in de buurt, om sieraden te ruilen voor aardappels.', 'Soms kwam hij na drie dagen uitgeput en met lege tassen terug.'],
       ['Eind april 1945 hoorden we ineens vliegtuigen, heel laag boven de stad.', 'Ze lieten geen bommen vallen, maar voedselpakketten.', 'Iedereen rende opgewonden naar buiten en zwaaide met lakens en handdoeken.', 'Ik zal nooit vergeten hoe heerlijk dat eerste witte brood smaakte.'],
-      ['Duizenden mensen hebben die verschrikkelijke winter niet overleefd.', 'Daarom gooi ik nog steeds nooit eten weg.', 'Ik hoop dat jij altijd genoeg te eten zult hebben.'],
+      ['Duizenden mensen hebben die verschrikkelijke winter niet overleefd.', 'Daarom gooi ik nog steeds nooit eten weg.', 'Ik hoop dat jij altijd voldoende voedsel zult hebben.'],
       ['Heel veel liefs,', 'Opa Kees']
     ],
     vragen: [
@@ -8496,6 +8496,247 @@ BL_TEKSTEN.push(
       { vh: 'bewaken', vorm: 'wn', v: 'Columbus wist na zijn reis dat hij in Amerika was.', ok: 'staat',
         hint: 'Staat er in tekst B wat Columbus zelf dacht na zijn reis?',
         uitleg: 'Er staat dat hij een werelddeel tegenkwam waarvan hij het bestaan niet kende. Wat hij daarna dacht, staat er niet.' }
+    ] }
+);
+
+BL_THEMAS.push({ id: 'natuur', naam: 'Natuur in Nederland', ic: '🦊', zin: 'Wilde dieren, bossen en wat de natuur nodig heeft.' });
+BL_VOORKENNIS.natuur = { v: ['Welk wild dier heb jij weleens gezien in Nederland?', 'Wat kun jij zelf doen voor de natuur in je buurt?'], w: [['het leefgebied', 'de plek waar een dier of plant leeft en alles vindt wat het nodig heeft'], ['beschermd', 'zo dat je het niet mag doden, vangen of beschadigen'], ['de biodiversiteit', 'de rijkdom aan verschillende soorten planten en dieren'], ['het ecosysteem', 'alle planten en dieren in een gebied die van elkaar afhankelijk zijn']] };
+
+BL_TEKSTEN.push(
+  { id: 'v8-na-1', thema: 'natuur', niv: 8, nr: 1, titel: 'De wolf is terug', struct: 'probleem',
+    sam: 'De wolf leeft sinds een paar jaar weer in Nederland; dat is goed voor de natuur, maar wolven doden ook schapen, dus zoeken boeren en overheid naar manieren om dieren te beschermen.',
+    al: [
+      ['Meer dan honderd jaar lang kwamen er in Nederland geen wilde wolven voor.', 'Ze waren uitgeroeid, omdat mensen ze gevaarlijk vonden en ze hun vee doodden.', 'Maar in 2015 liep er voor het eerst weer een wolf door ons land, vanuit Duitsland.', 'Inmiddels wonen er op verschillende plekken vaste groepen, zoals op de Veluwe.'],
+      ['Voor de natuur is de terugkeer van de wolf goed nieuws.', 'Wolven jagen vooral op herten, reeën en wilde zwijnen.', 'Daardoor worden die dieren minder talrijk en voorzichtiger, waardoor jonge boompjes meer kans krijgen om te groeien.', 'Zo helpt de wolf het hele ecosysteem in evenwicht te houden.', 'Een gezond ecosysteem met veel soorten noem je ook: een grote biodiversiteit.'],
+      ['Toch zorgt de wolf ook voor problemen.', 'Een schaap in een wei is voor een wolf een makkelijke prooi.', 'Sinds de wolf terug is, worden er elk jaar honderden schapen en andere dieren doodgebeten.', 'Veel boeren en schapenhouders maken zich daarom grote zorgen.', 'Sommige mensen zijn ook bang om in het bos te wandelen, al vallen wolven in Europa bijna nooit mensen aan.'],
+      ['Hoe kunnen mens en wolf samenleven?', 'Een veelgebruikte oplossing is een hoog elektrisch hek rond de wei.', 'De provincies betalen een deel van zulke hekken.', 'Ook krijgen boeren geld als een wolf toch een van hun dieren doodt.', 'Daarnaast wordt er gekeken naar wolven die vaak dicht bij mensen komen: die kunnen worden weggejaagd.'],
+      ['De wolf is in Nederland een beschermd dier.', 'Je mag hem dus niet zomaar doden.', 'Wie er een ziet, kan dat het best melden, zodat onderzoekers weten waar de wolven leven.', 'Zie je er een van dichtbij, blijf dan rustig, maak jezelf groot en loop langzaam weg.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'schema', v: 'Vul het schema in: waar gaat elke alinea over?',
+        vakken: ['Alinea 2', 'Alinea 3', 'Alinea 4'],
+        items: ['Waarom de wolf goed is voor de natuur', 'Welke problemen de wolf geeft', 'Hoe mens en wolf kunnen samenleven'],
+        hint: 'Lees steeds de eerste zin van de alinea.',
+        uitleg: 'Alinea 2 begint met "goed nieuws", alinea 3 met "Toch zorgt de wolf ook voor problemen" en alinea 4 met de vraag hoe mens en wolf kunnen samenleven.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'De eerste wolf die in 2015 Nederland in liep, kwam uit België.', ok: 'niet', bw: [0, 2],
+        hint: 'Lees de derde zin van alinea 1.',
+        uitleg: 'De wolf kwam vanuit Duitsland.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Hoe helpt de wolf jonge boompjes?',
+        o: [{ t: 'Er zijn minder dieren die ze opeten.', ok: 1 }, { t: 'Wolven graven gaten waarin zaadjes goed kunnen groeien.', f: 'eigen' }, { t: 'Wolven eten de bladeren van oude bomen.', f: 'eigen' }, { t: 'Boeren planten bomen als hek tegen de wolf.', f: 'verkeerdeplek' }],
+        bw: [1, 2], hint: 'Lees alinea 2. Wat gebeurt er met de herten en reeën?',
+        uitleg: 'Wolven jagen op herten, reeën en zwijnen. Daardoor zijn er minder van die dieren en worden ze voorzichtiger. Dan worden er minder jonge boompjes opgegeten.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 3 op het woord dat een tegenstelling met alinea 2 aankondigt.',
+        ok: [[2, 0, 'Toch']], al: 2,
+        hint: 'Alinea 2 noemt het goede nieuws. Welk woord laat zien dat er ook iets anders is?',
+        uitleg: 'Na het goede nieuws komt met "Toch" een tegenstelling: de wolf zorgt ook voor problemen.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "talrijk" in alinea 2?',
+        o: [{ t: 'Met veel', ok: 1 }, { t: 'Heel gevaarlijk voor mensen', f: 'eigen' }, { t: 'Wild en schuw', f: 'deel' }, { t: 'Rijk aan voedsel', f: 'letterlijk' }],
+        bw: [1, 2], hint: 'Als de wolf jaagt, zijn er daarna meer of minder herten?',
+        uitleg: 'Door de wolf worden herten en reeën "minder talrijk": er zijn er minder van. Talrijk betekent dus: met veel.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 5 op de zin over wat je doet bij een wolf dichtbij.',
+        ok: [[4, 3]], al: 4,
+        hint: 'Zoek de zin die begint met "Zie je er een".',
+        uitleg: 'Blijf rustig, maak jezelf groot en loop langzaam weg.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Er leven nu meer dan honderd wolven in Nederland.', ok: 'staat',
+        hint: 'Staat er in de tekst hoeveel wolven er in Nederland zijn?',
+        uitleg: 'De tekst zegt dat er vaste groepen wonen, maar niet hoeveel wolven er zijn.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v8-na-2', thema: 'natuur', niv: 8, nr: 2, titel: 'Te veel van het goede', struct: 'oorzaak',
+    sam: 'Stikstof is nodig voor planten, maar te veel stikstof uit landbouw, verkeer en industrie zorgt dat een paar soorten alles overwoekeren en zeldzame planten en dieren verdwijnen.',
+    al: [
+      ['Stikstof is een stof die overal om ons heen is.', 'Ongeveer driekwart van de lucht bestaat eruit.', 'In die vorm is het onschadelijk.', 'Maar door wat mensen doen, komen er ook stikstofverbindingen in de lucht, zoals ammoniak en stikstofoxiden.', 'Die dalen neer op de grond en in de natuur.', 'Daar werken ze als een soort extra mest, ook op plekken waar niemand dat wil.'],
+      ['Planten hebben stikstof nodig om te groeien.', 'Boeren gebruiken het daarom als mest op hun land.', 'Maar in natuurgebieden kan te veel stikstof veel schade doen.', 'Sommige planten, zoals gras en brandnetels, groeien er juist heel hard van.', 'Ze overwoekeren dan planten die van een arme bodem houden, zoals heide en zeldzame bloemen.', 'Zo verliezen veel dieren en planten hun leefgebied.'],
+      ['Daardoor verandert het hele gebied.', 'Een paarse heide wordt langzaam een groen grasveld.', 'Insecten die afhankelijk zijn van de heideplanten, verdwijnen.', 'En met de insecten verdwijnen ook de vogels die ervan leven.', 'Zo raakt het ecosysteem uit balans.'],
+      ['Waar komt al die stikstof vandaan?', 'Het grootste deel in Nederland komt uit de landbouw, vooral uit de mest van koeien, varkens en kippen.', 'Ook het verkeer, de industrie en de bouw stoten stikstof uit.', 'Een deel waait bovendien vanuit het buitenland naar ons toe.', 'Omgekeerd waait er ook stikstof uit Nederland naar andere landen.'],
+      ['Het probleem oplossen is lastig.', 'Minder stikstof betekent dat boeren, bedrijven en automobilisten iets moeten veranderen.', 'Daarover wordt in de politiek al jaren gediscussieerd.', 'Iedereen is het er wel over eens dat de natuur bescherming nodig heeft, maar niet over de manier waarop.', 'Sommigen willen minder dieren op boerderijen, anderen zoeken het liever in nieuwe technieken en schonere stallen.', 'Zeker is dat het nog jaren zal duren voordat de natuur zich helemaal heeft hersteld.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'mc', v: 'Welke vraag beantwoordt alinea 4?',
+        o: [{ t: 'Waar komt stikstof vandaan?', ok: 1 }, { t: 'Waarom groeien gras en brandnetels zo hard in een natuurgebied?', f: 'verkeerdeplek' }, { t: 'Hoe lossen we het stikstofprobleem op?', f: 'verkeerdeplek' }, { t: 'Waarom is stikstof onschadelijk?', f: 'verkeerdeplek' }],
+        bw: [3, 0], hint: 'Lees de eerste zin van alinea 4.',
+        uitleg: 'Alinea 4 begint met de vraag "Waar komt al die stikstof vandaan?" en geeft daar antwoord op.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Stikstof is altijd schadelijk, in welke vorm dan ook.', ok: 'niet', bw: [0, 2],
+        hint: 'Lees alinea 1. Is de stikstof in de lucht schadelijk?',
+        uitleg: 'De stikstof waaruit driekwart van de lucht bestaat, is onschadelijk. Het gaat om de stikstofverbindingen die door mensen in de lucht komen.' },
+      { vh: 'infereren', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 3 op de zin die laat zien dat ook vogels last hebben.',
+        ok: [[2, 3]], al: 2,
+        hint: 'Waarvan leven de vogels?',
+        uitleg: '"En met de insecten verdwijnen ook de vogels die ervan leven." Zonder insecten hebben die vogels geen eten.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "overwoekeren" in alinea 2?',
+        o: [{ t: 'Zo hard groeien dat er voor andere planten geen plek is', ok: 1 }, { t: 'Water geven aan andere planten', f: 'eigen' }, { t: 'Langzaam doodgaan', f: 'omgekeerd' }, { t: 'Paars kleuren', f: 'verkeerdeplek' }],
+        bw: [1, 3], hint: 'Gras en brandnetels groeien hard. Wat gebeurt er dan met de heide?',
+        uitleg: 'Gras en brandnetels groeien zo hard dat ze de heide en zeldzame bloemen wegdrukken. Dat is overwoekeren.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 3 op het woord waarmee een gevolg begint.',
+        ok: [[2, 0, 'Daardoor']], al: 2,
+        hint: 'Gras overwoekert de heide. Wat is het gevolg?',
+        uitleg: 'Doordat gras de heide overwoekert, verandert het hele gebied. "Daardoor" kondigt dat gevolg aan.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Volgens de tekst komt niet alle stikstof in Nederland uit eigen land.', ok: 'waar', bw: [3, 3],
+        hint: 'Lees de laatste zin van alinea 4.',
+        uitleg: 'Een deel waait vanuit het buitenland naar ons toe.' },
+      { vh: 'kritisch', vorm: 'mc', v: 'Waarover zijn mensen het volgens de laatste alinea níét eens?',
+        o: [{ t: 'Hoe de natuur beschermd moet worden', ok: 1 }, { t: 'Of de natuur bescherming nodig heeft', f: 'omgekeerd' }, { t: 'Of stikstof uit de lucht komt', f: 'eigen' }, { t: 'Of heide paars is', f: 'eigen' }],
+        bw: [4, 3], hint: 'Lees de laatste zin van de tekst goed.',
+        uitleg: 'Iedereen vindt dat de natuur bescherming nodig heeft, maar ze zijn het niet eens over de manier waarop.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v8-na-3', thema: 'natuur', niv: 8, soort: 'instructie', nr: 3, titel: 'Bouw een insectenhotel', struct: 'tijd',
+    sam: 'Met een houten kist, holle stengels, geboord hout en dennenappels bouw je een insectenhotel; zet het op een zonnige, droge plek met bloemen in de buurt.',
+    al: [
+      ['Wilde bijen, lieveheersbeestjes en gaasvliegen zijn nuttige insecten.', 'Ze bestuiven bloemen of eten bladluizen op.', 'Maar in een nette tuin met tegels vinden ze weinig plekken om te wonen.', 'Met een insectenhotel geef je ze een schuilplaats.', 'Zo bouw je er zelf een.'],
+      ['Je hebt nodig: een houten kistje zonder deksel, holle stengels van bamboe of riet, een blok hard hout, dennenappels, een boor en een zaag.', 'Gebruik geen geverfd of behandeld hout, want de stoffen daarin kunnen schadelijk zijn voor insecten.'],
+      ['Stap 1: zaag de stengels op de diepte van je kistje.', 'Let op dat de stengels aan één kant dicht zijn, bijvoorbeeld door een knoop in de bamboe.', 'Stap 2: boor gaatjes in het blok hout, van verschillende groottes.', 'Boor niet helemaal door het hout heen, want bijen willen een gang met een dichte achterkant.'],
+      ['Stap 3: vul het kistje.', 'Leg de stengels en het blok hout er stevig in, zodat ze niet kunnen verschuiven.', 'Gebruik de dennenappels om de lege ruimtes op te vullen.', 'Daarin kruipen in de winter bijvoorbeeld lieveheersbeestjes.', 'Je kunt ook wat stro of droge bladeren gebruiken, als je die ergens stevig vastzet.'],
+      ['Stap 4: kies een goede plek.', 'Zet of maak het hotel vast op ongeveer een meter hoogte, op een plek waar de zon in de ochtend op schijnt.', 'Zorg dat het niet nat kan regenen, bijvoorbeeld door het onder een dakje te zetten.', 'Belangrijk is ook dat er bloemen in de buurt zijn, want zonder eten blijven de bewoners niet.', 'Met een beetje geluk zie je in het voorjaar de eerste wilde bijen af en aan vliegen.']
+    ],
+    vragen: [
+      { vh: 'bewaken', vorm: 'mc', v: 'Waarom moet je volgens de tekst geen geverfd hout gebruiken?',
+        o: [{ t: 'Het kan schadelijk zijn.', ok: 1 }, { t: 'Het is moeilijker om er gaatjes in te boren met een boor.', f: 'eigen' }, { t: 'Insecten houden niet van kleuren.', f: 'eigen' }, { t: 'Het rot sneller weg in de regen.', f: 'eigen' }],
+        bw: [1, 1], hint: 'Lees de laatste zin van alinea 2.',
+        uitleg: 'De stoffen in geverfd of behandeld hout kunnen schadelijk zijn voor insecten.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Je moet de gaatjes helemaal door het blok hout heen boren.', ok: 'niet', bw: [2, 3],
+        hint: 'Lees de laatste zin van alinea 3.',
+        uitleg: 'Je moet juist niet helemaal doorboren, want bijen willen een gang met een dichte achterkant.' },
+      { vh: 'structuur', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 1 op de zin die zegt waarom insecten een hotel nodig hebben.',
+        ok: [[0, 2]], al: 0,
+        hint: 'Wat vinden insecten niet in een nette tuin?',
+        uitleg: '"Maar in een nette tuin met tegels vinden ze weinig plekken om te wonen." Daarom is een insectenhotel handig.' },
+      { vh: 'signaal', vorm: 'gat', v: 'Welk woord past op de lege plek in alinea 5?', plek: [4, 3], woord: 'want',
+        o: [{ t: 'want', ok: 1 }, { t: 'maar', f: 'signaal' }, { t: 'dus', f: 'signaal' }, { t: 'toen', f: 'signaal' }],
+        hint: 'Het tweede deel van de zin geeft de reden waarom bloemen belangrijk zijn.',
+        uitleg: 'Bloemen zijn belangrijk. De reden: zonder eten blijven de bewoners niet. Een reden kondig je aan met "want".' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 4 staat "Daarin kruipen in de winter lieveheersbeestjes". Klik in de zin ervoor op het woord waarnaar "Daarin" verwijst.',
+        ok: [[3, 2, 'dennenappels']], al: 3,
+        hint: 'Waarin kruipen de lieveheersbeestjes?',
+        uitleg: '"Daarin" verwijst naar de dennenappels.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom zet je het hotel op een plek met ochtendzon?',
+        o: [{ t: 'Insecten worden er warm en actief van.', ok: 1 }, { t: 'Dan kun je zelf de insecten goed fotograferen.', f: 'eigen' }, { t: 'Dan droogt het hout sneller na de regen.', f: 'deel' }, { t: 'Dan zie je het hotel van ver.', f: 'eigen' }],
+        bw: [4, 1], hint: 'Insecten zijn koudbloedig: ze hebben warmte van buiten nodig. Wat doet de zon in de ochtend?',
+        uitleg: 'Insecten hebben warmte nodig om actief te worden. De ochtendzon warmt het hotel op, zodat de bewoners op tijd op pad kunnen.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'In een insectenhotel komen ook wespen wonen.', ok: 'staat',
+        hint: 'Worden wespen genoemd in de tekst?',
+        uitleg: 'De tekst noemt wilde bijen, lieveheersbeestjes en gaasvliegen. Over wespen staat er niets.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v8-na-4', thema: 'natuur', niv: 8, nr: 4, soort: 'tabel', titel: 'Vogels tellen in de schooltuin', struct: 'vergelijking',
+    sam: 'Klas 2B telde een halfuur lang de vogels in de schooltuin, voor en na het plaatsen van een voedertafel en nestkastjes; daarna zagen ze meer vogels en meer soorten.',
+    al: [
+      ['In januari deed klas 2B mee aan een vogeltelling.', 'Een halfuur lang keken de leerlingen in de schooltuin welke vogels ze zagen, en hoeveel.', 'Ze schreven alles op in een tabel.', 'De tuin bestond toen vooral uit tegels, een grasveldje en twee bomen.', 'Veel vogels kwamen er niet: er was weinig te eten en nauwelijks een plek om te schuilen.'],
+      ['Daarna maakte de klas een plan om de tuin vogelvriendelijker te maken.', 'Ze plantten struiken met bessen en zetten een voedertafel neer.', 'Ook bevestigden ze nestkastjes voor koolmezen en pimpelmezen aan de muur.', 'Een groepje leerlingen zorgde elke ochtend voor vers water in een ondiepe schaal.', 'Ook haalden ze een deel van de tegels weg, zodat er ruimte kwam voor bloemen en planten.'],
+      ['Een jaar later telde de klas opnieuw, in dezelfde maand en ook een halfuur lang.', 'Het resultaat staat in de tabel.', 'Er kwamen duidelijk meer vogels op de tuin af, en ook een soort die ze de eerste keer niet hadden gezien: de roodborst.', 'Alleen het aantal eksters bleef hetzelfde.'],
+      ['De leerlingen waren trots op het resultaat.', 'Toch vond de docent dat ze voorzichtig moesten zijn met hun conclusie.', 'Eén telling van een halfuur zegt niet alles.', 'Misschien was het de tweede keer toevallig mooier weer, waardoor er meer vogels actief waren.', 'Ook kan het zijn dat er in de buurt iets anders was veranderd, bijvoorbeeld een nieuwe tuin bij de buren.'],
+      ['Daarom wil de klas voortaan elke maand tellen.', 'Zo kunnen ze beter zien of de veranderingen in de tuin echt helpen.', 'De resultaten sturen ze ook door naar een natuurorganisatie, die de cijfers van scholen uit het hele land verzamelt.', 'Hoe meer scholen meedoen, hoe betrouwbaarder het beeld wordt van de vogels in Nederland.']
+    ],
+    tabel: { titel: 'Getelde vogels in een halfuur', kop: ['Vogel', 'Januari vorig jaar', 'Januari dit jaar'], rijen: [['Huismus', '6', '11'], ['Koolmees', '2', '5'], ['Merel', '3', '4'], ['Ekster', '2', '2'], ['Roodborst', '0', '1']], bron: 'Telling van klas 2B (voorbeeld)' },
+    vragen: [
+      { vh: 'bewaken', vorm: 'mc', v: 'Bij welke vogel was de groei het grootst?',
+        o: [{ t: 'Huismus', ok: 1 }, { t: 'Koolmees', f: 'deel' }, { t: 'Roodborst', f: 'deel' }, { t: 'Merel', f: 'deel' }],
+        hint: 'Bereken voor elke vogel het verschil tussen de twee tellingen.',
+        uitleg: 'De huismus ging van 6 naar 11: vijf meer. Dat is het grootste verschil.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 3 op de zin die laat zien dat de telling eerlijk is.',
+        ok: [[2, 0]], al: 2,
+        hint: 'Wat bleef hetzelfde bij de tweede telling?',
+        uitleg: 'De klas telde in dezelfde maand en ook een halfuur lang. Zo kun je de tellingen eerlijk vergelijken.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Bij de eerste telling zag de klas geen roodborst.', ok: 'waar', bw: [2, 2],
+        hint: 'Kijk in de tabel of lees alinea 3.',
+        uitleg: 'De roodborst was een soort die ze de eerste keer niet hadden gezien. In de tabel staat bij januari vorig jaar een 0.' },
+      { vh: 'kritisch', vorm: 'mc', v: 'Waarom wil de docent dat de klas voorzichtig is met de conclusie?',
+        o: [{ t: 'Eén telling zegt niet alles.', ok: 1 }, { t: 'De leerlingen hadden de vogels verkeerd herkend in de tuin.', f: 'eigen' }, { t: 'Er kwamen juist minder vogels.', f: 'omgekeerd' }, { t: 'Eksters zijn moeilijk te tellen.', f: 'deel' }],
+        bw: [3, 2], hint: 'Lees alinea 4.',
+        uitleg: 'Eén telling van een halfuur zegt niet alles. Misschien was het toevallig mooier weer.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 5 op het woord dat een gevolg aankondigt.',
+        ok: [[4, 0, 'Daarom']], al: 4,
+        hint: 'Eén telling zegt niet alles. Wat doet de klas daarom?',
+        uitleg: '"Daarom" wil de klas voortaan elke maand tellen. Dat is het gevolg van wat de docent zei.' },
+      { vh: 'woord', vorm: 'wn', v: 'Een "vogelvriendelijke" tuin is een tuin waar vogels graag komen.', ok: 'waar', bw: [1, 0],
+        hint: 'Wat deed de klas om de tuin vogelvriendelijker te maken?',
+        uitleg: 'Met bessen, een voedertafel, nestkastjes en water maakte de klas de tuin aantrekkelijk voor vogels. Dat is vogelvriendelijk.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Na een jaar woonden er koolmezen in de nestkastjes.', ok: 'staat',
+        hint: 'Staat er of de nestkastjes bewoond zijn?',
+        uitleg: 'Er staat dat de klas nestkastjes plaatste en meer koolmezen telde, maar niet of er koolmezen in de kastjes wonen.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v8-na-5', thema: 'natuur', niv: 8, nr: 5, soort: 'interview', titel: '"Een dode boom zit vol leven"', struct: 'oorzaak',
+    sam: 'Boswachter Anouk legt uit dat dode bomen blijven liggen omdat ze voedsel en woonruimte bieden aan insecten, paddenstoelen en vogels, wat het bos gezonder maakt.',
+    al: [
+      ['Wie door een bos wandelt, ziet soms omgevallen bomen liggen die niemand opruimt.', 'Slordig?', 'Nee, zegt boswachter Anouk Visser.', 'Wij vroegen haar waarom dode bomen zo belangrijk zijn.', 'Ze werkt in een groot natuurgebied in de provincie Gelderland en vertelt er graag over.'],
+      ['Waarom ruimt u dode bomen niet op?', '"Omdat een dode boom eigenlijk vol leven zit.', 'Als een boom doodgaat, komen er eerst kevers en andere insecten op af.', 'Die leggen hun eitjes in het zachte hout.', 'Daarna volgen paddenstoelen, die het hout langzaam afbreken.', 'Samen zorgen ze ervoor dat er van een stevige stam na tientallen jaren alleen nog zachte, kruimelige resten over zijn."'],
+      ['Wie heeft er nog meer iets aan?', '"Heel veel dieren.', 'Spechten zoeken in het dode hout naar larven en hakken er nestholen in.', 'Als de specht weg is, gebruiken uilen, vleermuizen of mezen die holen weer.', 'Een staande dode boom is voor sommige soorten dus een soort flatgebouw.', 'Ook zeldzame kevers, mossen en korstmossen vinden er een veilige woonplek."'],
+      ['Is het niet gevaarlijk?', '"Langs paden en wegen halen we bomen die kunnen omvallen wel weg.', 'Veiligheid gaat altijd voor.', 'Maar diep in het bos laten we ze staan of liggen.', 'Ik raad wandelaars wel aan om bij harde wind niet het bos in te gaan.', 'Dan kunnen er onverwacht takken naar beneden vallen."'],
+      ['Wat gebeurt er met het hout als het helemaal is vergaan?', '"Dan is het aarde geworden, vol voedingsstoffen.', 'Daarop groeien weer nieuwe bomen.', 'Zo is een bos een kringloop: niets gaat verloren.', 'Vroeger dachten we dat een net bos een gezond bos was, maar nu weten we dat het andersom is.', 'Een rommelig bos met omgevallen stammen heeft juist een grotere biodiversiteit."']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'mc', v: 'Hoe is deze tekst opgebouwd?',
+        o: [{ t: 'Als vragen met antwoorden', ok: 1 }, { t: 'Als een verhaal over één wandeling door het bos met de boswachter', f: 'structuur' }, { t: 'Als een lijst met regels', f: 'structuur' }, { t: 'Als een mening van de schrijver', f: 'structuur' }],
+        hint: 'Kijk naar het begin van alinea 2 tot en met 5.',
+        uitleg: 'Elke alinea begint met een vraag aan de boswachter, en daarna volgt haar antwoord. Het is een interview.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 2 op de zin over wie als eerste bij een dode boom komen.',
+        ok: [[1, 2]], al: 1,
+        hint: 'Zoek het woord "eerst".',
+        uitleg: '"Als een boom doodgaat, komen er eerst kevers en andere insecten op af."' },
+      { vh: 'bewaken', vorm: 'wn', v: 'De boswachter laat ook bomen langs de paden staan als ze kunnen omvallen.', ok: 'niet', bw: [3, 1],
+        hint: 'Lees alinea 4.',
+        uitleg: 'Langs paden en wegen halen ze bomen die kunnen omvallen wel weg. Veiligheid gaat voor.' },
+      { vh: 'woord', vorm: 'mc', v: 'Waarom noemt de boswachter een dode boom "een soort flatgebouw"?',
+        o: [{ t: 'Er wonen veel dieren in.', ok: 1 }, { t: 'De boom is net zo hoog als een flat met tien verdiepingen.', f: 'letterlijk' }, { t: 'Mensen kunnen erin klimmen.', f: 'eigen' }, { t: 'Hij staat in de stad.', f: 'eigen' }],
+        bw: [2, 3], hint: 'Wie gebruiken de holen in de boom?',
+        uitleg: 'Spechten, uilen, vleermuizen en mezen wonen in de holen. Net als in een flat wonen er veel bewoners boven elkaar.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 2 staat "Die leggen hun eitjes in het zachte hout". Klik in de zin ervoor op het woord waarnaar "Die" verwijst.',
+        ok: [[1, 2, 'kevers']], al: 1,
+        hint: 'Wie komen er als eerste op de dode boom af?',
+        uitleg: '"Die" verwijst naar de kevers en andere insecten.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Volgens de boswachter is een netjes opgeruimd bos minder gezond.', ok: 'waar', bw: [4, 4],
+        hint: 'Lees de laatste zin van het interview.',
+        uitleg: 'Vroeger dacht men dat een net bos een gezond bos was. Nu weten ze dat het andersom is: een opgeruimd bos is minder gezond.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Anouk Visser werkt al twintig jaar als boswachter.', ok: 'staat',
+        hint: 'Staat er hoe lang ze al boswachter is?',
+        uitleg: 'Er staat niet hoe lang Anouk Visser al boswachter is.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v8-na-6', thema: 'natuur', niv: 8, nr: 6, soort: 'twee', titel: 'Een reekalfje alleen in het gras', struct: 'vergelijking',
+    sam: 'Tekst A vertelt dat iemand een alleen liggend reekalfje mee naar huis nam; tekst B legt uit dat de moeder het reekalfje bewust alleen laat en dat je het nooit moet aanraken.',
+    delen: [
+      { van: 0, naam: 'Tekst A', titel: 'Reetje gered!', bron: 'Bericht van een wandelaar op sociale media' },
+      { van: 2, naam: 'Tekst B', titel: 'Jong dier gevonden?', bron: 'Uitleg gebaseerd op informatie van natuurorganisaties' }
+    ],
+    al: [
+      ['Vandaag vond ik tijdens het wandelen een piepklein reetje in het hoge gras.', 'Het lag helemaal alleen en bewoog bijna niet.', 'Ik heb een uur gewacht, maar er kwam geen moeder.', 'Toen heb ik het in mijn jas gewikkeld en mee naar huis genomen.', 'Mijn buurvrouw vond het ook ontzettend zielig voor het kleine beestje.'],
+      ['Het drinkt nu gewone melk uit een flesje van mijn kleine zusje.', 'Wat een geluk dat ik er was!', 'Wie weet hoe ik het verder moet verzorgen?'],
+      ['In het voorjaar worden er veel reekalfjes geboren.', 'De moeder laat haar jong de eerste weken vaak urenlang alleen in het gras liggen.', 'Dat doet ze expres, om haar jong te beschermen tegen roofdieren.', 'Een jong reekalfje heeft bijna geen geur, en door stil te liggen valt het niet op voor vossen en honden.', 'De moeder blijft in de buurt en komt een paar keer per dag terug om het te laten drinken.', 'Wandelaars die denken dat het jong verlaten is, vergissen zich daarom heel vaak.', 'Een moeder die mensen in de buurt ziet, durft bovendien niet terug te komen, ook niet na een uur.'],
+      ['Vind je een reekalfje, raak het dan nooit aan.', 'Als het naar mensen ruikt, kan de moeder het verlaten.', 'Neem het ook niet mee, want een reekalfje overleeft het zelden bij mensen thuis.', 'Koemelk is bovendien slecht voor jonge reeën.', 'Hun maag is niet geschikt voor de voedingsstoffen in gewone melk van een supermarkt.'],
+      ['Lijkt een jong dier echt in nood, omdat het gewond is of omdat je zeker weet dat de moeder dood is?', 'Bel dan een dierenambulance of een opvangcentrum voor wilde dieren.', 'Zij weten precies welke verzorging en voeding het gewonde dier nodig heeft.', 'Deskundige verzorgers kunnen het jonge dier later ook weer voorzichtig terugbrengen naar de natuur.', 'Houd ook je hond aan de lijn in gebieden waar in het voorjaar reekalfjes liggen.']
+    ],
+    vragen: [
+      { vh: 'kritisch', vorm: 'mc', v: 'Wat deed de wandelaar uit tekst A volgens tekst B fout?',
+        o: [{ t: 'Het reekalfje aanraken en meenemen', ok: 1 }, { t: 'Een uur wachten tot de moeder terug zou komen bij het reetje', f: 'deel' }, { t: 'Gaan wandelen in het voorjaar', f: 'eigen' }, { t: 'Een dierenambulance bellen', f: 'omgekeerd' }],
+        bw: [3, 0], hint: 'Lees alinea 4. Wat mag je nooit doen?',
+        uitleg: 'Volgens tekst B moet je een reekalfje nooit aanraken en niet meenemen. De wandelaar deed allebei.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in tekst B op de zin die zegt dat de moeder haar jong expres alleen laat.',
+        ok: [[2, 2], [2, 1]], al: 2,
+        hint: 'Zoek het woord "expres".',
+        uitleg: '"Dat doet ze expres, om haar jong te beschermen tegen roofdieren." De moeder laat haar jong bewust alleen liggen.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Dat de wandelaar een uur geen moeder zag, bewijst niet dat het reekalfje verlaten was.', ok: 'waar', bw: [2, 4],
+        hint: 'Hoe vaak komt de moeder terug volgens tekst B?',
+        uitleg: 'De moeder komt maar een paar keer per dag terug. Een uur wachten is dus te kort om te weten of het jong echt verlaten is.' },
+      { vh: 'bewaken', vorm: 'mc', v: 'Waarom valt een reekalfje dat stil ligt niet op voor vossen?',
+        o: [{ t: 'Het heeft bijna geen geur.', ok: 1 }, { t: 'De moeder ligt er de hele dag naast om het te beschermen.', f: 'omgekeerd' }, { t: 'Vossen jagen alleen ’s nachts.', f: 'eigen' }, { t: 'Het is bruin, net als de grond.', f: 'eigen' }],
+        bw: [2, 3], hint: 'Lees de vierde zin van alinea 3.',
+        uitleg: 'Een jong reekalfje heeft bijna geen geur. Door stil te liggen valt het niet op.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 4 op het woord dat nog een reden aankondigt.',
+        ok: [[3, 3, 'bovendien']], al: 3,
+        hint: 'Zoek een woord met de betekenis "en ook nog".',
+        uitleg: '"Bovendien" kondigt nog een reden aan: koemelk is slecht voor jonge reeën.' },
+      { vh: 'verwijzen', vorm: 'wn', v: 'In alinea 5 verwijst "Zij" naar de dierenambulance en het opvangcentrum.', ok: 'waar', bw: [4, 2],
+        hint: 'Wie worden in de zin ervoor genoemd?',
+        uitleg: '"Zij weten wat het dier nodig heeft." "Zij" zijn de dierenambulance en het opvangcentrum.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Het reetje uit tekst A is inmiddels terug bij zijn moeder.', ok: 'staat',
+        hint: 'Staat er wat er later met het reetje gebeurde?',
+        uitleg: 'Tekst A vertelt alleen dat het reetje bij de wandelaar thuis is. Wat er daarna gebeurde, staat nergens.' }
     ] }
 );
 
