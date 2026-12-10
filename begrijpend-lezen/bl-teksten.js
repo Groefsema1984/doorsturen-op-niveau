@@ -9226,4 +9226,249 @@ BL_TEKSTEN.push(
     ] }
 );
 
+BL_THEMAS.push({ id: 'samen', naam: 'Samen leven', ic: '🤝', zin: 'Vrijwilligers, buren en zorgen voor elkaar.' });
+BL_VOORKENNIS.samen = { v: ['Heb jij weleens iets gedaan om een ander te helpen, zonder dat je ervoor betaald kreeg?', 'Wat maakt een buurt een fijne plek om te wonen?'], w: [['de vrijwilliger', 'iemand die werk doet zonder er geld voor te krijgen'], ['de mantelzorger', 'iemand die zorgt voor een ziek familielid of een vriend'], ['de samenleving', 'alle mensen in een land, die samen leven en regels delen'], ['de jongerenwerker', 'iemand die werkt met jongeren in een buurt en helpt bij activiteiten en problemen']] };
+
+BL_TEKSTEN.push(
+  { id: 'v9-sa-1', thema: 'samen', niv: 9, nr: 1, titel: 'Waarom zou je vrijwilligerswerk doen?', struct: 'opsomming',
+    sam: 'Miljoenen Nederlanders doen vrijwilligerswerk; het helpt anderen, maar ook jezelf: je leert vaardigheden, ontmoet nieuwe mensen en het staat goed op je cv.',
+    al: [
+      ['In Nederland doen miljoenen mensen vrijwilligerswerk.', 'Ze trainen een voetbalteam, lezen voor aan ouderen of helpen bij de voedselbank.', 'Zonder hen zouden veel sportclubs, buurthuizen en evenementen niet kunnen bestaan.', 'Toch denken veel jongeren dat vrijwilligerswerk niets voor hen is: saai, voor oudere mensen, en je verdient er niets mee.', 'Er zijn echter goede redenen om het wél te proberen.'],
+      ['De eerste reden ligt voor de hand: je helpt een ander.', 'Een oudere buurvrouw die wekelijks bezoek krijgt, voelt zich minder eenzaam.', 'Kinderen die door jou leren zwemmen of voetballen, hebben er later plezier van.', 'Wie iets voor een ander doet, merkt bovendien vaak dat het een goed gevoel geeft.'],
+      ['Ten tweede leer je er zelf veel van.', 'Je oefent met samenwerken, plannen en verantwoordelijkheid nemen.', 'Als je bijvoorbeeld een groep kinderen begeleidt, moet je overzicht houden en duidelijk uitleggen wat de bedoeling is.', 'Dat zijn vaardigheden die je later in elk beroep goed kunt gebruiken.'],
+      ['Een derde voordeel is dat je nieuwe mensen ontmoet.', 'Bij vrijwilligerswerk kom je in contact met mensen van verschillende leeftijden en achtergronden, die je anders misschien nooit zou spreken.', 'Zo bouw je een netwerk op, en dat kan later van pas komen als je een stage of baan zoekt.'],
+      ['Ten slotte staat vrijwilligerswerk goed op je cv.', 'Werkgevers en opleidingen zien eraan dat je je inzet voor anderen en dat je betrouwbaar bent.', 'Een paar jaar lang, tot 2014, was een maatschappelijke stage voor alle middelbare scholieren zelfs verplicht.', 'Tegenwoordig mogen scholen zelf kiezen of ze die aanbieden.'],
+      ['Wil je beginnen?', 'Kijk dan eens bij een vrijwilligerscentrale in je gemeente, of vraag bij je eigen sportclub wat je kunt doen.', 'Begin klein, bijvoorbeeld met een paar uur per maand, zodat het goed te combineren is met school.', 'Merk je dat het bevalt, dan kun je je taken altijd nog uitbreiden.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'schema', v: 'Zet bij elk voordeel het voorbeeld uit de tekst.',
+        vakken: ['Je helpt een ander', 'Je leert er zelf van', 'Je ontmoet nieuwe mensen'],
+        items: ['Een oudere buurvrouw voelt zich minder eenzaam.', 'Je oefent met plannen en overzicht houden.', 'Je bouwt een netwerk op.'],
+        hint: 'Elk voordeel heeft een eigen alinea. Lees de voorbeelden in die alinea.',
+        uitleg: 'Alinea 2 gaat over anderen helpen, alinea 3 over wat je zelf leert en alinea 4 over nieuwe mensen ontmoeten.' },
+      { vh: 'kritisch', vorm: 'mc', v: 'Welk vooroordeel over vrijwilligerswerk noemt de schrijver?',
+        o: [{ t: 'Dat het alleen iets voor oudere mensen is', ok: 1 }, { t: 'Dat vrijwilligers vaak niet betrouwbaar zijn bij het werk dat ze moeten doen', f: 'omgekeerd' }, { t: 'Dat je er een netwerk mee opbouwt', f: 'verkeerdeplek' }, { t: 'Dat het verplicht is', f: 'verkeerdeplek' }],
+        bw: [0, 3], hint: 'Lees de vierde zin van alinea 1. Wat denken veel jongeren?',
+        uitleg: 'Veel jongeren denken dat vrijwilligerswerk saai is en voor oudere mensen. Dat is een vooroordeel.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 5 op de woorden waarmee de schrijver het laatste voordeel aankondigt.',
+        ok: [[4, 0, 'Ten'], [4, 0, 'slotte']], al: 4,
+        hint: 'Welke woorden laten zien dat dit het laatste punt is?',
+        uitleg: '"Ten slotte" kondigt het laatste punt van een opsomming aan.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Middelbare scholen moeten vandaag de dag allemaal een maatschappelijke stage aanbieden.', ok: 'niet', bw: [4, 3],
+        hint: 'Lees de laatste twee zinnen van alinea 5.',
+        uitleg: 'De stage was tot 2014 verplicht. Tegenwoordig mogen scholen zelf kiezen.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "van pas komen" in alinea 4?',
+        o: [{ t: 'Handig zijn', ok: 1 }, { t: 'Op het juiste moment voorbijkomen als je op straat loopt', f: 'letterlijk' }, { t: 'Moeilijk worden', f: 'omgekeerd' }, { t: 'Geld opleveren', f: 'eigen' }],
+        bw: [3, 2], hint: 'Wat heb je aan een netwerk als je een baan zoekt?',
+        uitleg: 'Als iets van pas komt, is het handig of nuttig. Een netwerk is handig als je een stage of baan zoekt.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 1 staat "Zonder hen". Klik in de zin ervoor op het woord dat zegt wie "hen" zijn.',
+        ok: [[0, 0, 'mensen']], al: 0,
+        hint: 'Wie trainen voetbalteams en lezen voor aan ouderen? Kijk naar de eerste zin.',
+        uitleg: '"Hen" verwijst naar de mensen die vrijwilligerswerk doen.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Jongeren doen vaker vrijwilligerswerk dan ouderen.', ok: 'staat',
+        hint: 'Vergelijkt de tekst jongeren en ouderen?',
+        uitleg: 'De tekst vergelijkt niet hoeveel jongeren en ouderen vrijwilligerswerk doen.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v9-sa-2', thema: 'samen', niv: 9, nr: 2, soort: 'nieuws', titel: 'Leerlingen bouwen moestuin voor buurthuis', struct: 'tijd',
+    sam: 'Leerlingen van een vmbo-school bouwden in een half jaar een moestuin bij een buurthuis; buurtbewoners oogsten nu samen groente en koken er één keer per maand mee.',
+    al: [
+      ['Waar vorig jaar nog een verwaarloosd grasveld lag naast buurthuis De Linde, staan nu bakken vol tomaten, sla en courgettes.', 'De moestuin is gebouwd door leerlingen van het profiel Groen van een vmbo-school in de buurt.', 'Zaterdag werd hij feestelijk geopend.', 'Wethouders, buurtbewoners en ouders van leerlingen kwamen kijken naar het resultaat van maandenlang werk.'],
+      ['Het idee ontstond vorig najaar.', 'De coördinator van het buurthuis zocht een manier om meer bewoners met elkaar in contact te brengen.', 'Ze nam contact op met de school, die meteen enthousiast was.', 'Voor de leerlingen was het een mooie praktijkopdracht, waarbij ze konden laten zien wat ze op school hadden geleerd.'],
+      ['In de winter maakten de leerlingen een ontwerp.', 'Ze berekenden hoeveel zonlicht elke plek kreeg en kozen groenten die passen bij de grond en het seizoen.', 'In het voorjaar timmerden ze de bakken en legden ze paden aan, zodat ook mensen in een rolstoel bij de planten kunnen.', 'Buurtbewoners hielpen mee met zaaien en water geven.', 'Een plaatselijke bouwmarkt schonk het hout, en een tuincentrum leverde gratis potgrond en zaden.'],
+      ['Inmiddels is de tuin een ontmoetingsplek geworden.', 'Eén keer per maand koken bewoners samen een maaltijd met de groente uit eigen tuin.', '"Ik woon hier twintig jaar en kende bijna niemand", vertelt een buurtbewoner van tachtig.', '"Nu drink ik elke week koffie met mensen die ik eerst alleen van gezicht kende."'],
+      ['De leerlingen zijn trots op het resultaat.', 'Ze blijven de tuin het komende schooljaar onderhouden, samen met een vaste groep vrijwilligers uit de buurt.', 'De school wil het project volgend jaar herhalen bij een ander buurthuis, en ook andere scholen hebben al belangstelling getoond.', 'Volgens de docent hebben de leerlingen niet alleen geleerd hoe je een moestuin aanlegt, maar ook hoe je samenwerkt met opdrachtgevers en bewoners.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'mc', v: 'Hoe is dit nieuwsbericht opgebouwd?',
+        o: [{ t: 'Eerst het nieuws, dan hoe het zo gekomen is, daarna het resultaat', ok: 1 }, { t: 'Eerst een probleem, dan meerdere mogelijke oplossingen voor het grasveld bij het buurthuis', f: 'structuur' }, { t: 'Eerst een mening, dan argumenten', f: 'structuur' }, { t: 'Alleen een beschrijving van de tuin', f: 'deel' }],
+        hint: 'Lees de eerste zin van elke alinea.',
+        uitleg: 'Een nieuwsbericht begint met het belangrijkste nieuws. Daarna lees je hoe het idee ontstond, hoe de tuin werd gebouwd en wat het opleverde.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 2 op de zin die vertelt waarom het buurthuis een moestuin wilde.',
+        ok: [[1, 1]], al: 1,
+        hint: 'Wat zocht de coördinator van het buurthuis?',
+        uitleg: 'De coördinator zocht een manier om meer bewoners met elkaar in contact te brengen.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Het doel van het buurthuis is volgens de tekst bereikt.', ok: 'waar', bw: [3, 0],
+        hint: 'Wat wilde het buurthuis? En wat is de tuin nu geworden?',
+        uitleg: 'Het buurthuis wilde bewoners met elkaar in contact brengen. De tuin is nu een ontmoetingsplek, dus dat is gelukt.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "verwaarloosd" in alinea 1?',
+        o: [{ t: 'Er werd niet voor gezorgd.', ok: 1 }, { t: 'Het was heel groot en lag midden in de buurt naast het buurthuis.', f: 'eigen' }, { t: 'Het was net nieuw aangelegd.', f: 'omgekeerd' }, { t: 'Er stonden groenten op.', f: 'verkeerdeplek' }],
+        bw: [0, 0], hint: 'Hoe zag het grasveld eruit voordat de leerlingen aan de slag gingen?',
+        uitleg: 'Verwaarloosd betekent: er werd niet goed voor gezorgd. Het grasveld werd dus niet onderhouden.' },
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 4 op de zin waarin een bewoner vertelt hoe het vroeger was.',
+        ok: [[3, 2]], al: 3,
+        hint: 'Zoek het citaat waarin iemand zegt hoelang hij of zij hier al woont.',
+        uitleg: 'De buurtbewoner vertelt dat ze hier twintig jaar woonde en bijna niemand kende.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Na dit schooljaar zorgen de leerlingen niet meer voor de tuin.', ok: 'niet', bw: [4, 1],
+        hint: 'Lees de tweede zin van alinea 5.',
+        uitleg: 'De leerlingen blijven de tuin het komende schooljaar onderhouden.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'De gemeente heeft de moestuin betaald.', ok: 'staat',
+        hint: 'Staat er wie de tuin heeft betaald?',
+        uitleg: 'De tekst zegt niets over wie de tuin heeft betaald.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v9-sa-3', thema: 'samen', niv: 9, nr: 3, soort: 'interview', titel: '"Mijn vrienden weten niet hoe het thuis is"', struct: 'probleem',
+    sam: 'Noah (16) zorgt naast school voor zijn moeder, die een chronische ziekte heeft; hij vertelt wat dat betekent, wat moeilijk is en wat hem helpt.',
+    al: [
+      ['Noah is zestien en zit in de vierde klas van het vmbo.', 'Naast school zorgt hij voor zijn moeder, die een chronische ziekte heeft.', 'Daarmee is hij een jonge mantelzorger, net als veel andere jongeren in Nederland.', 'Wij vroegen hem hoe hij zijn schoolwerk en de zorgtaken combineert.'],
+      ['Welke taken neem jij thuis allemaal op je?', '"Op slechte dagen kan mijn moeder bijna niets zelfstandig doen.', 'Dan doe ik de boodschappen, kook ik en help ik mijn zusje met haar huiswerk.', 'Soms moet ik ook \'s nachts opstaan, als mijn moeder pijn heeft.', 'Dat is gewoon normaal geworden, zo gaat het bij ons al jaren.', 'Daarnaast houd ik de medicijnen van mijn moeder bij en regel ik soms afspraken met de huisarts of de apotheek."'],
+      ['Merken je docenten en klasgenoten daar iets van op school?', '"Ja, ik ben vaak vermoeid, en mijn huiswerk is regelmatig niet helemaal af.', 'Een paar docenten dachten eerst dat ik gewoon lui en ongemotiveerd was.', 'Ik durfde lang niet te vertellen wat er thuis aan de hand was, omdat ik niet zielig gevonden wilde worden.', 'Pas toen mijn mentor doorvroeg, heb ik het verteld.', 'Achteraf had ik dat veel eerder moeten doen, want daarna begrepen de docenten waarom mijn resultaten tegenvielen."'],
+      ['Wat veranderde er nadat je het aan je mentor had verteld?', '"Eigenlijk veranderde er ontzettend veel.', 'Ik mag nu soms later beginnen met een toets, en mijn mentor checkt elke week even hoe het gaat.', 'Via school kwam ik ook bij een groep met andere jonge mantelzorgers terecht.', 'Daar hoef ik niets uit te leggen: iedereen snapt het meteen.', 'We praten over onze ervaringen, maar we doen ook gewoon leuke activiteiten, zoals bowlen of samen koken."'],
+      ['Weten je vrienden eigenlijk wat er bij jullie thuis speelt?', '"Mijn beste vriend weet het wel, maar de rest van mijn vriendengroep niet.', 'Ze vragen soms waarom ik nooit mee kan naar de stad of naar verjaardagsfeestjes.', 'Ik zeg dan dat ik geen tijd heb, wat ook waar is.', 'Misschien vertel ik het later aan meer vrienden, als ik daar klaar voor ben."'],
+      ['Wat zou je tegen andere jonge mantelzorgers willen zeggen?', '"Vertel het aan een volwassene op school die je vertrouwt, bijvoorbeeld je mentor.', 'Ik dacht jarenlang dat ik alles alleen moest oplossen, maar dat klopt helemaal niet.', 'Hulp vragen is niet zwak, het is juist slim.', 'Bovendien zijn er organisaties die jonge mantelzorgers ondersteunen, ook met informatie en gesprekken."']
+    ],
+    vragen: [
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom vertelde Noah lange tijd niets op school?',
+        o: [{ t: 'Hij wilde niet dat mensen medelijden met hem kregen.', ok: 1 }, { t: 'Hij dacht dat de docenten hem toch niet zouden geloven als hij het vertelde.', f: 'eigen' }, { t: 'Zijn moeder wilde het niet.', f: 'eigen' }, { t: 'Hij vond het niet belangrijk.', f: 'omgekeerd' }],
+        bw: [2, 3], hint: 'Lees de derde zin van Noahs antwoord in alinea 3.',
+        uitleg: 'Noah wilde niet zielig gevonden worden. Hij wilde dus niet dat mensen medelijden met hem kregen.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 4 op de zin die vertelt waarom de groep met andere mantelzorgers hem helpt.',
+        ok: [[3, 4]], al: 3,
+        hint: 'Wat hoeft Noah in die groep niet te doen?',
+        uitleg: 'In de groep hoeft Noah niets uit te leggen, omdat iedereen het meteen snapt.' },
+      { vh: 'woord', vorm: 'wn', v: 'Een "chronische" ziekte is een ziekte die lang duurt en vaak niet overgaat.', ok: 'waar', bw: [1, 4],
+        hint: 'Noah zegt dat het bij hen "al jaren" zo gaat.',
+        uitleg: 'Een chronische ziekte duurt lang. Bij Noah thuis gaat het al jaren zo.' },
+      { vh: 'kritisch', vorm: 'mc', v: 'Wat is de belangrijkste boodschap van Noah aan andere jonge mantelzorgers?',
+        o: [{ t: 'Vraag om hulp bij iemand die je vertrouwt.', ok: 1 }, { t: 'Vertel het aan al je vrienden, zodat ze weten waarom je nooit mee kunt.', f: 'omgekeerd' }, { t: 'Stop met school.', f: 'eigen' }, { t: 'Zorg dat je nooit moe bent.', f: 'eigen' }],
+        bw: [5, 1], hint: 'Lees het laatste antwoord van Noah.',
+        uitleg: 'Noah zegt: vertel het aan een volwassene op school die je vertrouwt. Hulp vragen is slim.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 1 staat "Daarmee is hij een jonge mantelzorger". Klik in de zin ervoor op wie Noah zorgt.',
+        ok: [[0, 1, 'moeder']], al: 0,
+        hint: 'Voor wie zorgt Noah naast school?',
+        uitleg: 'Noah zorgt voor zijn moeder. Daarom is hij een jonge mantelzorger.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Al Noahs vrienden weten dat hij voor zijn moeder zorgt.', ok: 'niet', bw: [4, 1],
+        hint: 'Lees het antwoord in alinea 5.',
+        uitleg: 'Alleen zijn beste vriend weet het. De rest niet.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 3 op het woord dat aangeeft dat Noah het pas laat vertelde.',
+        ok: [[2, 4, 'Pas']], al: 2,
+        hint: 'Zoek een tijdwoord in de laatste zin van alinea 3.',
+        uitleg: '"Pas" laat zien dat het lang duurde voordat Noah het vertelde: pas toen zijn mentor doorvroeg.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Noahs vader woont niet meer bij het gezin.', ok: 'staat',
+        hint: 'Noemt Noah zijn vader?',
+        uitleg: 'Noah vertelt niets over zijn vader.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v9-sa-4', thema: 'samen', niv: 9, nr: 4, soort: 'betoog', titel: 'Maak de maatschappelijke stage weer verplicht', struct: 'betoog',
+    sam: 'De schrijver vindt dat elke scholier weer een verplichte maatschappelijke stage moet lopen, omdat jongeren dan de samenleving beter leren kennen; hij weerlegt het argument dat er geen tijd voor is.',
+    al: [
+      ['Tot 2014 moesten alle leerlingen op de middelbare school een maatschappelijke stage lopen.', 'Ze hielpen bijvoorbeeld in een verzorgingshuis, bij een sportclub of in de natuur.', 'Daarna werd de verplichting afgeschaft, en nu bieden lang niet alle scholen zo\'n stage meer aan.', 'Volgens mij was dat een vergissing: de maatschappelijke stage moet terugkomen.'],
+      ['Mijn belangrijkste argument is dat jongeren zo de samenleving leren kennen.', 'Veel jongeren komen vooral in aanraking met mensen die op hen lijken: leeftijdsgenoten uit dezelfde buurt, met dezelfde interesses.', 'Tijdens een maatschappelijke stage ontmoet je mensen die je anders nooit zou spreken, zoals ouderen met dementie of mensen met een beperking.', 'Daardoor leer je begrijpen dat niet iedereen hetzelfde leven heeft als jij.', 'Dat begrip is belangrijk in een samenleving waarin mensen steeds vaker langs elkaar heen leven.'],
+      ['Daarnaast ontdekken jongeren tijdens zo\'n stage soms waar hun talenten liggen.', 'Een leerling die nooit aan de zorg had gedacht, merkt misschien dat ze goed is in het geruststellen van mensen.', 'In een tijd waarin er grote tekorten zijn aan mensen in de zorg en het onderwijs, kan dat heel waardevol zijn.', 'Sommige leerlingen kiezen na hun stage zelfs bewust voor een opleiding in die richting.'],
+      ['Tegenstanders zeggen dat leerlingen al genoeg te doen hebben.', 'Ze hebben huiswerk, toetsen, een bijbaan en vaak ook een sport.', 'Dat begrijp ik, maar een maatschappelijke stage hoeft niet lang te duren.', 'Dertig uur verdeeld over een heel schooljaar is minder dan één uur per week.', 'Dat moet voor bijna iedereen te doen zijn.'],
+      ['Ik roep de politiek daarom op om de maatschappelijke stage opnieuw verplicht te maken.', 'Investeer in begeleiding, zodat scholen en organisaties het goed kunnen organiseren.', 'Want een samenleving werkt alleen als mensen ook iets voor elkaar over hebben.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'mc', v: 'Wat doet de schrijver in alinea 4?',
+        o: [{ t: 'Hij noemt een tegenargument en weerlegt het.', ok: 1 }, { t: 'Hij geeft zijn belangrijkste argument voor een verplichte maatschappelijke stage op school.', f: 'verkeerdeplek' }, { t: 'Hij geeft een samenvatting.', f: 'structuur' }, { t: 'Hij vertelt over zijn eigen stage.', f: 'eigen' }],
+        bw: [3, 0], hint: 'Wie zeggen dat leerlingen genoeg te doen hebben?',
+        uitleg: 'De schrijver noemt wat tegenstanders zeggen, en laat daarna zien dat de stage maar weinig tijd kost.' },
+      { vh: 'infereren', vorm: 'wn', v: 'De schrijver vindt dat een maatschappelijke stage kan helpen tegen tekorten in de zorg.', ok: 'waar', bw: [2, 2],
+        hint: 'Lees alinea 3.',
+        uitleg: 'Leerlingen ontdekken soms dat ze talent hebben voor de zorg. In een tijd van tekorten is dat waardevol, vindt de schrijver.' },
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 1 op de zin met het standpunt van de schrijver.',
+        ok: [[0, 3]], al: 0,
+        hint: 'Zoek de zin die begint met "Volgens mij".',
+        uitleg: 'Het standpunt is: de maatschappelijke stage moet terugkomen.' },
+      { vh: 'signaal', vorm: 'gat', v: 'Welk woord past op de lege plek in alinea 3?', plek: [2, 0], woord: 'Daarnaast',
+        o: [{ t: 'Daarnaast', ok: 1 }, { t: 'Daarom', f: 'signaal' }, { t: 'Toch', f: 'signaal' }, { t: 'Vroeger', f: 'signaal' }],
+        hint: 'De schrijver noemt hier een tweede argument.',
+        uitleg: '"Daarnaast" voegt een argument toe aan het argument uit alinea 2.' },
+      { vh: 'kritisch', vorm: 'mc', v: 'Hoe maakt de schrijver duidelijk dat de stage weinig tijd kost?',
+        o: [{ t: 'Hij rekent uit dat het minder dan één uur per week is.', ok: 1 }, { t: 'Hij vertelt dat leerlingen genoeg vrije tijd hebben naast hun huiswerk en hun bijbaan.', f: 'omgekeerd' }, { t: 'Hij zegt dat de stage een week duurt.', f: 'eigen' }, { t: 'Hij noemt een onderzoek.', f: 'eigen' }],
+        bw: [3, 3], hint: 'Lees de vierde zin van alinea 4.',
+        uitleg: 'Dertig uur over een heel schooljaar is minder dan één uur per week. Met die berekening laat de schrijver zien dat het weinig tijd kost.' },
+      { vh: 'woord', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 5 op het woord dat betekent: geld en tijd stoppen in iets.',
+        ok: [[4, 1, 'Investeer']], al: 4,
+        hint: 'Zoek het eerste woord van de tweede zin.',
+        uitleg: '"Investeren" betekent: geld of tijd ergens in stoppen, zodat het later iets oplevert.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'De schrijver heeft zelf een maatschappelijke stage gelopen.', ok: 'staat',
+        hint: 'Vertelt de schrijver iets over zichzelf als scholier?',
+        uitleg: 'De schrijver vertelt niet of hij zelf een maatschappelijke stage heeft gelopen.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v9-sa-5', thema: 'samen', niv: 9, nr: 5, soort: 'tabel', titel: 'Wat doen jongeren voor een ander?', struct: 'vergelijking',
+    sam: 'Een klas vroeg 200 leerlingen wat ze het afgelopen jaar voor anderen deden; de meesten hielpen familie of buren, maar weinig leerlingen deden vast vrijwilligerswerk.',
+    al: [
+      ['Klas 4C wilde voor een praktijkopdracht weten hoeveel jongeren iets doen voor een ander.', 'Ze maakten een vragenlijst en lieten die invullen door 200 leerlingen uit de bovenbouw van hun school.', 'De vraag was: wat heb je het afgelopen jaar gedaan om iemand te helpen, zonder dat je ervoor betaald kreeg?', 'Leerlingen mochten meer dan één antwoord aankruisen.', 'De vragenlijst was anoniem, zodat niemand zich verplicht voelde om een sociaal wenselijk antwoord te geven.'],
+      ['De uitkomsten verrasten de leerlingen van klas 4C behoorlijk.', 'Bijna iedereen bleek wel iets voor een ander te doen, alleen noemden de meeste leerlingen dat zelf geen vrijwilligerswerk.', 'Het vaakst ging het om hulp aan familie, zoals oppassen op een broertje of zusje of boodschappen doen voor opa en oma.', 'Ook buren werden vaak geholpen, bijvoorbeeld met de hond uitlaten of de tuin bijhouden.', 'Ruim een kwart van de leerlingen had bovendien geld ingezameld voor een goed doel, bijvoorbeeld met een sponsorloop.'],
+      ['Vast vrijwilligerswerk, met elke week of maand een vaste taak bij een organisatie, kwam veel minder voor.', 'Leerlingen die het wel deden, werkten vooral bij hun eigen sportclub, bijvoorbeeld als trainer van een jeugdteam of als scheidsrechter.', 'Als reden waarom ze geen vast vrijwilligerswerk deden, noemden de meeste leerlingen dat ze geen tijd hadden of niet wisten waar ze moesten beginnen.'],
+      ['De klas trekt een voorzichtige conclusie: jongeren willen best helpen, maar zien het niet altijd als vrijwilligerswerk.', 'Bovendien weten veel leerlingen niet welke mogelijkheden er zijn.', 'Daarom organiseert de klas in het voorjaar een markt op school, waar organisaties uit de buurt zich kunnen voorstellen.', 'Zo hopen ze dat meer leerlingen ontdekken welk vrijwilligerswerk bij hen past.', 'Volgend jaar willen ze dezelfde vragenlijst opnieuw afnemen, om te zien of er iets is veranderd.']
+    ],
+    tabel: { titel: 'Wat deden 200 leerlingen voor een ander? (aantal leerlingen)', kop: ['Soort hulp', 'Aantal leerlingen'], rijen: [['Familie helpen', '162'], ['Buren helpen', '94'], ['Geld inzamelen voor een goed doel', '58'], ['Vast vrijwilligerswerk', '31'], ['Niets', '12']], bron: 'Onderzoek van klas 4C (voorbeeld)' },
+    vragen: [
+      { vh: 'bewaken', vorm: 'mc', v: 'Hoeveel leerlingen deden vast vrijwilligerswerk?',
+        o: [{ t: '31', ok: 1 }, { t: '58, want ze zamelden geld in voor een goed doel', f: 'verkeerdeplek' }, { t: '94', f: 'verkeerdeplek' }, { t: '12', f: 'verkeerdeplek' }],
+        hint: 'Zoek de rij "Vast vrijwilligerswerk" in de tabel.',
+        uitleg: 'In de tabel staat dat 31 leerlingen vast vrijwilligerswerk deden.' },
+      { vh: 'infereren', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 1 op de zin die verklaart waarom de getallen samen meer dan 200 zijn.',
+        ok: [[0, 3]], al: 0,
+        hint: 'Mochten leerlingen één of meer antwoorden geven?',
+        uitleg: 'Leerlingen mochten meer dan één antwoord aankruisen. Daarom zijn de getallen samen meer dan 200.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Volgens de tabel hielpen meer leerlingen hun familie dan hun buren.', ok: 'waar', bw: [1, 2],
+        hint: 'Vergelijk de getallen bij "Familie helpen" en "Buren helpen".',
+        uitleg: '162 leerlingen hielpen familie en 94 leerlingen hielpen buren. Dat zijn er dus meer bij familie.' },
+      { vh: 'kritisch', vorm: 'mc', v: 'Waarom noemt de klas haar conclusie "voorzichtig"?',
+        o: [{ t: 'Omdat het onderzoek maar op één school is gedaan', ok: 1 }, { t: 'Omdat de leerlingen bang waren dat andere scholen het niet met hen eens zouden zijn', f: 'eigen' }, { t: 'Omdat de vragenlijst geheim was', f: 'eigen' }, { t: 'Omdat bijna niemand meedeed', f: 'omgekeerd' }],
+        bw: [0, 1], hint: 'Bij wie werd de vragenlijst afgenomen?',
+        uitleg: 'Het onderzoek ging over 200 leerlingen van één school. Je kunt dan niet zomaar iets zeggen over alle jongeren.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 4 op het woord dat aankondigt dat er een gevolg komt.',
+        ok: [[3, 2, 'Daarom']], al: 3,
+        hint: 'Zoek een signaalwoord aan het begin van de derde zin.',
+        uitleg: '"Daarom" laat zien dat de markt een gevolg is van de uitkomsten.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Leerlingen met vast vrijwilligerswerk deden dat vooral bij de voedselbank.', ok: 'niet', bw: [2, 1],
+        hint: 'Lees de tweede zin van alinea 3.',
+        uitleg: 'Ze werkten vooral bij hun eigen sportclub.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Meisjes deden vaker vrijwilligerswerk dan jongens.', ok: 'staat',
+        hint: 'Maakt de tekst verschil tussen meisjes en jongens?',
+        uitleg: 'De tekst zegt niets over verschillen tussen meisjes en jongens.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v9-sa-6', thema: 'samen', niv: 9, nr: 6, soort: 'twee', titel: 'Jongeren op het pleintje', struct: 'vergelijking',
+    sam: 'In tekst A klaagt een bewoner over lawaai van jongeren op een pleintje; in tekst B legt een jongerenwerker uit waarom jongeren daar zijn en hoe bewoners en jongeren afspraken kunnen maken.',
+    delen: [
+      { van: 0, naam: 'Tekst A', titel: 'Elke avond herrie', bron: 'Bericht van een bewoner in de buurtapp' },
+      { van: 2, naam: 'Tekst B', titel: 'Praat met elkaar, niet over elkaar', bron: 'Reactie van een jongerenwerker in de wijkkrant' }
+    ],
+    al: [
+      ['Ik ben het echt helemaal zat.', 'Elke avond zitten er jongeren op het pleintje bij de speeltuin, tot na elf uur.', 'Ze draaien harde muziek, schreeuwen en laten hun afval liggen.', 'Mijn kinderen kunnen er niet van slapen.', 'Gisteren lag er zelfs een kapotte fles in de zandbak waar de kleintjes spelen.'],
+      ['Waarom doet niemand in deze wijk hier eens iets aan?', 'Ik vind dat de gemeente camera\'s moet plaatsen, of dat de politie er vaker langs moet rijden.', 'Die jongeren horen daar gewoon niet.', 'Ik heb al meerdere keren een klacht ingediend bij de gemeente, maar er gebeurt helemaal niets.'],
+      ['Ik begrijp dat bewoners last hebben van geluid en afval.', 'Toch wil ik ook de andere kant laten zien.', 'Jongeren zoeken een plek waar ze samen kunnen zijn, zonder dat er volwassenen naast hen staan.', 'In veel wijken is zo\'n plek er niet: het buurthuis is \'s avonds dicht, en voor een café hebben ze geen geld.', 'Het pleintje is dan de enige plek die overblijft.', 'Dat betekent niet dat overlast acceptabel is, maar het verklaart wel waarom ze daar elke avond te vinden zijn.'],
+      ['Camera\'s en politie lossen het probleem meestal niet op.', 'De jongeren verhuizen dan naar een andere plek, en daar begint hetzelfde verhaal opnieuw.', 'Wat wel helpt, is met elkaar praten.', 'In een wijk vlakbij hebben bewoners en jongeren samen afspraken gemaakt: na tien uur geen muziek meer, en elke avond ruimen de jongeren hun afval op.', 'Sindsdien zijn de klachten flink gedaald.'],
+      ['Ik nodig bewoners en jongeren uit voor een gesprek in het buurthuis.', 'Niet om elkaar de schuld te geven, maar om samen te zoeken naar een oplossing waar iedereen mee kan leven.', 'Want de jongeren van nu zijn ook de buren van morgen.']
+    ],
+    vragen: [
+      { vh: 'kritisch', vorm: 'mc', v: 'Wat is het belangrijkste verschil tussen de oplossing van tekst A en die van tekst B?',
+        o: [{ t: 'A wil toezicht en controle, B wil een gesprek.', ok: 1 }, { t: 'A wil dat de jongeren met de bewoners gaan praten over afspraken, B wil camera\'s.', f: 'omgekeerd' }, { t: 'A wil een nieuw buurthuis, B wil politie.', f: 'eigen' }, { t: 'Er is geen verschil.', f: 'eigen' }],
+        hint: 'Wat stelt de bewoner voor in alinea 2? En wat stelt de jongerenwerker voor in de laatste alinea?',
+        uitleg: 'De bewoner wil camera\'s en meer politie. De jongerenwerker wil dat bewoners en jongeren met elkaar praten.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in tekst B op de zin die uitlegt waarom camera\'s niet helpen.',
+        ok: [[3, 1]], al: 3,
+        hint: 'Wat doen de jongeren als er camera\'s komen?',
+        uitleg: 'De jongeren verhuizen naar een andere plek, en daar begint hetzelfde verhaal opnieuw.' },
+      { vh: 'infereren', vorm: 'wn', v: 'De jongerenwerker vindt de klachten van de bewoner begrijpelijk.', ok: 'waar', bw: [2, 0],
+        hint: 'Lees de eerste zin van tekst B.',
+        uitleg: 'De jongerenwerker schrijft: "Ik begrijp dat bewoners last hebben van geluid en afval."' },
+      { vh: 'kritisch', vorm: 'mc', v: 'Welk bewijs geeft de jongerenwerker dat praten helpt?',
+        o: [{ t: 'Een voorbeeld uit een wijk vlakbij', ok: 1 }, { t: 'Een groot landelijk onderzoek naar jongeren en overlast in Nederlandse wijken', f: 'eigen' }, { t: 'Een uitspraak van de politie', f: 'eigen' }, { t: 'Zijn eigen jeugd', f: 'eigen' }],
+        bw: [3, 3], hint: 'Lees de vierde en vijfde zin van alinea 4.',
+        uitleg: 'De jongerenwerker vertelt over een wijk in de buurt, waar afspraken hebben geholpen. Dat is één voorbeeld, geen groot onderzoek.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 4 staat "en daar begint hetzelfde verhaal opnieuw". Klik in die zin op de plek waarnaar "daar" verwijst.',
+        ok: [[3, 1, 'plek']], al: 3,
+        hint: 'Waar gaan de jongeren naartoe?',
+        uitleg: '"Daar" verwijst naar de andere plek waar de jongeren naartoe gaan.' },
+      { vh: 'woord', vorm: 'wn', v: '"Ik ben het zat" betekent hier: ik heb er genoeg van.', ok: 'waar', bw: [0, 0],
+        hint: 'Hoe voelt de bewoner zich over het lawaai?',
+        uitleg: 'Wie iets zat is, heeft er genoeg van. De bewoner ergert zich aan het lawaai.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'De bewoner uit tekst A heeft zelf met de jongeren gepraat.', ok: 'staat',
+        hint: 'Vertelt de bewoner of hij of zij met de jongeren heeft gepraat?',
+        uitleg: 'De bewoner vertelt niet of er een gesprek met de jongeren is geweest.' }
+    ] }
+);
+
 if (typeof module !== 'undefined') module.exports = { BL_THEMAS, BL_TEKSTEN, BL_MICRO, BL_VOORKENNIS, BL_VOORDOEN };
