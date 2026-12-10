@@ -4,6 +4,7 @@ DER | der | Bovendien bleek dat bepaalde pigmenten in de loop der eeuwen van kle
 DEZE_WASMIDDEL | die | Lees alinea 4. Is de schrijver het met de waarschuwing eens, of spreekt hij die tegen?
 DE_ONVERWACHT | de vape | Iemand blaast het uit en geeft de vape door aan een vriend.
 DIKKEN_MAN | overlevenden hogere | Omdat er veel minder arbeiders waren, konden de overlevenden hogere lonen vragen.
+DUTCH_WRONG_WORD_IN_CONTEXT_BREIN_BRIJN | brein | Een eerste oorzaak ligt in de manier waarop ons brein werkt.
 DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | De fiets is blauw. Alleen de bel is rood.
 DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | Mijn fiets is blauw.
 DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | Voor op je fiets zit een wit of geel lampje.
@@ -21,8 +22,11 @@ LICHT_AMANDELGEUR | bericht echt | Hoe weet je of een bericht echt is?
 LICHT_AMANDELGEUR | bericht leest | Wie een bericht leest over een nieuw verband, doet er dus goed aan om kritisch te blijven.
 MORFOLOGIK_RULE_NL_NL | Anchrit | In 2011 introduceerden de bestuurskundigen Mark Bovens en Anchrit Wille de term diplomademocratie om te beschrijven hoe sterk hoogopgeleiden het politieke leven
 MORFOLOGIK_RULE_NL_NL | Artemis-astronauten | De eerste Artemis-astronauten landen in 2030 op de maan.
+MORFOLOGIK_RULE_NL_NL | Chain | 1928 Fleming, rond 1940 Florey en Chain, 1944 Normandië en 1945 de Nobelprijs.
+MORFOLOGIK_RULE_NL_NL | Chain | Florey en Chain maken de stof zuiver
 MORFOLOGIK_RULE_NL_NL | Chain | Florey en Chain ontdekten hoe je genoeg penicilline kon maken. Fleming deed het dus niet alleen.
 MORFOLOGIK_RULE_NL_NL | Chain | In 1945 kregen Fleming, Florey en Chain samen de Nobelprijs.
+MORFOLOGIK_RULE_NL_NL | Chain | In 1945 ontvingen Fleming, Florey en Chain samen de Nobelprijs voor de Geneeskunde.
 MORFOLOGIK_RULE_NL_NL | Dambisa | De Zambiaanse econoom Dambisa Moyo betoogde in 2009 dat jarenlange hulp in sommige Afrikaanse landen corruptie in de hand heeft gewerkt en regeringen afhankelij
 MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Ebbinghaus leerde ook zelf Engelse woordjes.
 MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Ebbinghaus ontdekte ook hoe je het vergeten tegengaat: door te herhalen.
@@ -33,8 +37,11 @@ MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Waarom noemt de schrijver het onderzoek van
 MORFOLOGIK_RULE_NL_NL | Epperson | Frank Epperson liet per ongeluk limonade met een stokje buiten bevriezen, en zo ontstond de ijslolly.
 MORFOLOGIK_RULE_NL_NL | Eratosthenes | Rond 240 voor Christus berekende de Griek Eratosthenes zelfs hoe groot de aarde ongeveer is.
 MORFOLOGIK_RULE_NL_NL | Examenbegrip | Examenbegrip · 3 van 3
+MORFOLOGIK_RULE_NL_NL | Florey | 1928 Fleming, rond 1940 Florey en Chain, 1944 Normandië en 1945 de Nobelprijs.
+MORFOLOGIK_RULE_NL_NL | Florey | Florey en Chain maken de stof zuiver
 MORFOLOGIK_RULE_NL_NL | Florey | Florey en Chain ontdekten hoe je genoeg penicilline kon maken. Fleming deed het dus niet alleen.
 MORFOLOGIK_RULE_NL_NL | Florey | In 1945 kregen Fleming, Florey en Chain samen de Nobelprijs.
+MORFOLOGIK_RULE_NL_NL | Florey | In 1945 ontvingen Fleming, Florey en Chain samen de Nobelprijs voor de Geneeskunde.
 MORFOLOGIK_RULE_NL_NL | Jiankui | In 2018 maakte de Chinese onderzoeker He Jiankui bekend dat er een tweeling was geboren van wie hij het DNA als embryo had aangepast.
 MORFOLOGIK_RULE_NL_NL | Jiankui | Volgens de schrijver heeft de tweeling van He Jiankui later gezondheidsproblemen gekregen.
 MORFOLOGIK_RULE_NL_NL | Jiankui | Waarom begint de schrijver met het verhaal van He Jiankui?
@@ -78,6 +85,7 @@ MORFOLOGIK_RULE_NL_NL | compatibilisme | Deze opvatting heet compatibilisme, omd
 MORFOLOGIK_RULE_NL_NL | compatibilisme | Het compatibilisme verenigt vrijheid en determinisme: het brengt ze samen.
 MORFOLOGIK_RULE_NL_NL | diertgens | Hij noemde ze "diertgens".
 MORFOLOGIK_RULE_NL_NL | diertgens | In alinea 3 staat "Hij noemde ze diertgens". Klik in de zin ervoor op het woord waarnaar "ze" verwijst.
+MORFOLOGIK_RULE_NL_NL | dodenstrook | De Muur werd in de jaren daarna steeds verder versterkt met wachttorens, prikkeldraad en een zwaarbewaakte strook die de dodenstrook werd genoemd.
 MORFOLOGIK_RULE_NL_NL | draisine | Mensen noemden hem ook wel een draisine.
 MORFOLOGIK_RULE_NL_NL | examenbegrip | Bij elk examenbegrip had je drie kwart of meer goed. Knap gelezen!
 MORFOLOGIK_RULE_NL_NL | examenbegrip | Hieronder zie je per examenbegrip hoe het ging. Oefen eerst de begrippen met een oranje rand.
@@ -94,6 +102,7 @@ MORFOLOGIK_RULE_NL_NL | on-knop-rand | on-knop-rand donker
 MORFOLOGIK_RULE_NL_NL | orgaan-op-een-chip | "Zulke methoden" zijn de orgaantjes uit menselijke cellen en de orgaan-op-een-chip.
 MORFOLOGIK_RULE_NL_NL | orgaan-op-een-chip | Onderzoekers kweken tegenwoordig minuscule orgaantjes uit menselijke cellen, en met een zogenoemde orgaan-op-een-chip kunnen ze nabootsen hoe een menselijk orga
 MORFOLOGIK_RULE_NL_NL | pannakooi | Daarom vragen wij u om op het grasveld aan de Lindelaan een sportveldje met hekken eromheen te maken, een zogenoemde Cruyff Court of pannakooi.
+MORFOLOGIK_RULE_NL_NL | plas-drasgebieden | Op plekken waar het waterpeil in het voorjaar hoog wordt gehouden, de zogenoemde plas-drasgebieden, vinden de vogels veel voedsel.
 MORFOLOGIK_RULE_NL_NL | pop's | Zijn eigen kinderen noemden ze "pop's sicle": de ijsjes van papa.
 MORFOLOGIK_RULE_NL_NL | pop's | Zijn kinderen noemden de ijsjes "pop's sicle": de ijsjes van papa. Zo ontstond de naam popsicle.
 MORFOLOGIK_RULE_NL_NL | popsicle | Daarom heet een ijslolly in Amerika nog steeds een popsicle.
