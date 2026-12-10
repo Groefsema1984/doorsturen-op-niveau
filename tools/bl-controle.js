@@ -139,7 +139,7 @@ for (let niv = 1; niv <= NIV_LAATST; niv++) {
   const n = BL_TEKSTEN.filter(t => t.niv === niv && !t.toets && !t.instap).length;
   const ni = BL_TEKSTEN.filter(t => t.niv === niv && t.instap).reduce((a, t) => a + t.vragen.length, 0);
   klaar.push([`instaptoets niveau ${niv}: ${ni} van 5 vragen`, ni >= 5]);
-  klaar.push([`niveau ${niv} (${niv <= 6 ? 'groep ' + (niv + 2) : 'klas ' + (niv - 6)}): ${n} van ${PER_NIVEAU} teksten`, n >= PER_NIVEAU]);
+  klaar.push([`niveau ${niv} (${niv <= 6 ? 'groep ' + (niv + 2) : niv <= 9 ? 'klas ' + (niv - 6) : ['havo 4 en vwo 4', 'havo 5 en vwo 5', 'vwo 6'][niv - 10]}): ${n} van ${PER_NIVEAU} teksten`, n >= PER_NIVEAU]);
   if (niv < NIV_LAATST) for (const ver of [1, 2]) { const q = BL_TEKSTEN.filter(t => t.toets === niv && (t.versie || 1) === ver).reduce((a, t) => a + t.vragen.length, 0); klaar.push([`toets niveau ${niv} -> ${niv + 1}, versie ${ver}: ${q} van ${TOETS_MIN} vragen`, q >= TOETS_MIN]) }
 }
 console.log('\nLanceerklaar:'); klaar.forEach(([r, ok]) => console.log(`  ${ok ? 'ok    ' : 'nog niet'} ${r}`));
