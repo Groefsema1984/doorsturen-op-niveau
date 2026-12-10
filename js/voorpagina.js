@@ -55,7 +55,7 @@
   }
 
   // Telefoon: vaste knop onderin zodra de grote knoppen uit beeld zijn.
-  var plak = document.querySelector('.vp-plak'), held = document.querySelector('.vp-knoppen');
+  var plak = document.querySelector('.vp-plak'), held = document.querySelector('.vp-held .vp-knoppen') || document.querySelector('header.on-banner');
   if (plak && held && 'IntersectionObserver' in window) {
     new IntersectionObserver(function (items) {
       plak.classList.toggle('zichtbaar', !items[0].isIntersecting && items[0].boundingClientRect.top < 0);
