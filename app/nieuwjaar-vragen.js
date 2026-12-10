@@ -52,7 +52,7 @@ const NJ_VRAGEN = [
   { id: 's03', cat: 1, niv: 2, kind: true, vorm: 'wn', vraag: 'Femke Kok won goud op de 500 meter schaatsen.', antw: true,
     hint: 'Femke Kok is een sprinter: zij is heel snel op de korte afstand.', uitleg: 'Klopt. Femke Kok won op 15 februari de 500 meter, de kortste afstand bij het schaatsen.', bron: 'ow26' },
   { id: 's04', cat: 1, niv: 3, kind: true, vorm: 'mc', vraag: 'Xandra Velzeboer won twee keer goud. In welke sport?', opties: ['Shorttrack', 'Skiën', 'Curling', 'IJshockey'], antw: 0,
-    hint: 'Je schaatst dan met z\'n allen op een kleine baan met scherpe bochten.', uitleg: 'Xandra Velzeboer won goud op de 500 meter en de 1000 meter shorttrack.', bron: 'ow26' },
+    hint: 'Je schaatst dan met een groep tegelijk op een kleine baan met scherpe bochten.', uitleg: 'Xandra Velzeboer won goud op de 500 meter en de 1000 meter shorttrack.', bron: 'ow26' },
   { id: 's05', cat: 1, niv: 3, kind: true, vorm: 'mc', vraag: 'Welk land werd in 2026 wereldkampioen voetbal bij de mannen?', beeld: 'spanje.svg', alt: 'Een vlag met drie banen: rood, een brede gele baan, en weer rood.', opties: ['Spanje', 'Argentinië', 'Frankrijk', 'Brazilië'], antw: 0,
     hint: 'Kijk naar de vlag: rood, geel, rood.', uitleg: 'Spanje won de finale van Argentinië met 1-0, na verlenging. Dat was op 19 juli in New Jersey in de Verenigde Staten.', bron: 'wkfinale' },
   { id: 's06', cat: 1, niv: 2, kind: true, vorm: 'wn', vraag: 'Het Nederlands elftal speelde de finale van het WK voetbal.', antw: false,
