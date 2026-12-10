@@ -48,6 +48,8 @@ MORFOLOGIK_RULE_NL_NL | boskikker | In het voorjaar, als het warmer wordt, ontdo
 MORFOLOGIK_RULE_NL_NL | boskikker | Lees alinea 1. Waar leeft de boskikker?
 MORFOLOGIK_RULE_NL_NL | boskikker | Waarom willen wetenschappers weten hoe de boskikker dit doet?
 MORFOLOGIK_RULE_NL_NL | boskikker | Wetenschappers bestuderen de boskikker om te leren hoe je organen langer goed kunt bewaren.
+MORFOLOGIK_RULE_NL_NL | diertgens | Hij noemde ze "diertgens".
+MORFOLOGIK_RULE_NL_NL | diertgens | In alinea 3 staat "Hij noemde ze diertgens". Klik in de zin ervoor op het woord waarnaar "ze" verwijst.
 MORFOLOGIK_RULE_NL_NL | draisine | Mensen noemden hem ook wel een draisine.
 MORFOLOGIK_RULE_NL_NL | mierenweg | Zo ontstaat er een echte mierenweg.
 MORFOLOGIK_RULE_NL_NL | nekbotjes | Een giraf heeft net zo veel nekbotjes als jij.
@@ -60,6 +62,7 @@ MORFOLOGIK_RULE_NL_NL | popsicle | Klik op de zin die uitlegt waar de naam popsi
 MORFOLOGIK_RULE_NL_NL | popsicle | Zijn kinderen noemden de ijsjes "pop's sicle": de ijsjes van papa. Zo ontstond de naam popsicle.
 MORFOLOGIK_RULE_NL_NL | sicle | Zijn eigen kinderen noemden ze "pop's sicle": de ijsjes van papa.
 MORFOLOGIK_RULE_NL_NL | sicle | Zijn kinderen noemden de ijsjes "pop's sicle": de ijsjes van papa. Zo ontstond de naam popsicle.
+MORFOLOGIK_RULE_NL_NL | tuinkersonderzoek | Het tuinkersonderzoek van klas 2C
 NL_CHECKCASE_OMA | Oma | De zin ervoor is "Oma is jarig." De taart is dus voor oma.
 NL_CHECKCASE_PAPA | Papa | Er staat: "Papa mag het niet weten."
 NL_SIMPLE_REPLACE_PAARD_EN_WAGEN_ | paard en wagen. | De trein was veel sneller dan paard en wagen.

@@ -13,8 +13,8 @@ const NORM = {
   6: { w: [220, 420], zl: 15, lix: [26, 48], vraagzin: 16 },
   // middelbare school, vmbo-niveau 2F (fase 1 VO)
   7: { w: [240, 460], zl: 15, lix: [24, 50], vraagzin: 17 },
-  8: { w: [280, 540], zl: 16, lix: [27, 52], vraagzin: 17 },
-  9: { w: [320, 620], zl: 17, lix: [30, 55], vraagzin: 18 }
+  8: { w: [260, 540], zl: 16, lix: [27, 52], vraagzin: 17 },
+  9: { w: [290, 620], zl: 17, lix: [30, 55], vraagzin: 18 }
 };
 const klinkers = /[aeiouyàáâäèéêëìíîïòóôöùúûü]+/g;
 const lettergrepen = w => { const m = w.toLowerCase().replace(/[^a-zà-ÿ]/g, '').match(klinkers); return Math.max(1, m ? m.length : 1) };

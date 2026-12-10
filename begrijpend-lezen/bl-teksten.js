@@ -7699,4 +7699,320 @@ BL_TEKSTEN.push(
     ] }
 );
 
+// ===================== Middelbare school, niveau 8 (klas 2, vmbo 2F) =====================
+BL_THEMAS.push({ id: 'wetenschap', naam: 'Wetenschap en techniek', ic: '🔬', zin: 'Hoe onderzoekers werken, en hoe je fabels van feiten onderscheidt.' });
+BL_VOORKENNIS.wetenschap = { v: ['Welke uitvinding vind jij de belangrijkste ooit, en waarom?', 'Hoe kun je controleren of iets wat je online leest echt waar is?'], w: [['het experiment', 'een proef om iets uit te zoeken'], ['de hypothese', 'een verwachting die je met onderzoek controleert'], ['de bacterie', 'een heel klein levend wezentje dat je alleen met een microscoop ziet'], ['betrouwbaar', 'zo dat je erop kunt vertrouwen']] };
+
+BL_TEKSTEN.push(
+  { id: 'v8-we-1', thema: 'wetenschap', niv: 8, nr: 1, titel: 'Hoe een vaccin je lichaam traint', struct: 'oorzaak',
+    sam: 'Een vaccin laat je afweer kennismaken met een onschadelijk deel of een verzwakte vorm van een ziekteverwekker, zodat je lichaam de echte ziekte later snel herkent en bestrijdt.',
+    al: [
+      ['Elke dag krijgt je lichaam te maken met bacteriën en virussen.', 'De meeste ruim je op zonder dat je er iets van merkt, dankzij je afweersysteem.', 'Maar sommige ziekteverwekkers zijn zo gevaarlijk dat je er flink ziek van kunt worden voordat je afweer ze heeft verslagen.', 'Daarvoor bestaan vaccins.'],
+      ['Je afweersysteem werkt als een leger dat vijanden moet herkennen.', 'Komt er een nieuwe ziekteverwekker binnen, dan duurt het een paar dagen voordat je lichaam de juiste afweerstoffen heeft gemaakt.', 'In die tijd kan de ziekteverwekker zich flink vermenigvuldigen.', 'Bij een gevaarlijke ziekte, zoals mazelen, ben je dan al ernstig ziek.', 'Bij sommige ziektes kan dat zelfs levensgevaarlijk zijn.'],
+      ['Een vaccin zorgt ervoor dat je afweer de vijand alvast leert kennen.', 'In het vaccin zit een verzwakte of dode vorm van de ziekteverwekker, of alleen een klein, onschadelijk stukje ervan.', 'Je wordt daar niet echt ziek van, maar je afweersysteem reageert wel.', 'Het maakt afweerstoffen en onthoudt hoe de ziekteverwekker eruitziet.'],
+      ['Komt de echte ziekteverwekker later binnen, dan herkent je lichaam hem meteen.', 'Je afweer kan dan zo snel reageren dat je niet of veel minder ziek wordt.', 'Na een prik heb je soms een dag een zere arm of een beetje koorts.', 'Dat is een teken dat je afweersysteem aan het oefenen is.'],
+      ['Vaccins beschermen niet alleen jou, maar ook de mensen om je heen.', 'Als bijna iedereen is ingeënt, kan een ziekte zich moeilijk verspreiden.', 'Zo worden ook baby’s en zieke mensen beschermd die zelf nog niet ingeënt kunnen worden.', 'In Nederland krijgen kinderen daarom via het Rijksvaccinatieprogramma gratis vaccinaties tegen een aantal gevaarlijke ziektes.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'mc', v: 'Wat is de hoofdgedachte van de tekst?',
+        o: [{ t: 'Een vaccin leert je afweer een ziekte herkennen.', ok: 1 }, { t: 'Mazelen is een van de gevaarlijkste ziektes die er bestaan.', f: 'deel' }, { t: 'Na een prik heb je vaak een zere arm en een beetje koorts.', f: 'deel' }, { t: 'Je afweersysteem ruimt alle bacteriën en virussen vanzelf op.', f: 'omgekeerd' }],
+        hint: 'Waar gaat de hele tekst over, niet alleen één alinea?',
+        uitleg: 'De tekst legt uit hoe een vaccin je afweer traint, zodat je lichaam de echte ziekte later snel herkent.' },
+      { vh: 'woord', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 2 op de zin met een vergelijking die uitlegt wat het afweersysteem doet.',
+        ok: [[1, 0]], al: 1,
+        hint: 'Zoek het woord "als".',
+        uitleg: '"Je afweersysteem werkt als een leger dat vijanden moet herkennen." Het afweersysteem wordt vergeleken met een leger.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'In een vaccin zit altijd de complete, levende ziekteverwekker.', ok: 'niet', bw: [2, 1],
+        hint: 'Lees alinea 3. Wat zit er in een vaccin?',
+        uitleg: 'In een vaccin zit een verzwakte of dode vorm, of alleen een klein onschadelijk stukje van de ziekteverwekker.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom is een zere arm na een prik volgens de tekst geen reden tot zorg?',
+        o: [{ t: 'Het laat zien dat je afweer oefent.', ok: 1 }, { t: 'Het betekent dat je de ziekte al gehad hebt.', f: 'eigen' }, { t: 'De arm is dan beter beschermd tegen een val.', f: 'eigen' }, { t: 'De prik was verkeerd gezet en moet opnieuw.', f: 'eigen' }],
+        bw: [3, 3], hint: 'Lees de laatste zin van alinea 4.',
+        uitleg: 'Een zere arm of wat koorts is een teken dat je afweersysteem aan het oefenen is.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 4 staat "dan herkent je lichaam hem meteen". Klik in die zin op het woord waarnaar "hem" verwijst.',
+        ok: [[3, 0, 'ziekteverwekker']], al: 3,
+        hint: 'Wat komt er later binnen?',
+        uitleg: '"Hem" verwijst naar de echte ziekteverwekker.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Vaccins helpen ook mensen die zelf niet ingeënt kunnen worden.', ok: 'waar', bw: [4, 2],
+        hint: 'Lees alinea 5.',
+        uitleg: 'Als bijna iedereen is ingeënt, verspreidt een ziekte zich moeilijk. Zo worden ook baby’s en zieke mensen beschermd.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Het vaccin tegen mazelen werd in Nederland uitgevonden.', ok: 'staat',
+        hint: 'Zoek in de tekst wie het vaccin tegen mazelen heeft uitgevonden.',
+        uitleg: 'De tekst noemt mazelen als voorbeeld, maar zegt niets over wie het vaccin heeft uitgevonden.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v8-we-2', thema: 'wetenschap', niv: 8, nr: 2, titel: 'Een chatbot weet niet wat waar is', struct: 'vergelijking',
+    sam: 'Een AI-chatbot voorspelt welke woorden goed bij elkaar passen; dat werkt vaak verrassend goed, maar de chatbot kan ook overtuigend onzin vertellen, dus moet je zelf blijven controleren.',
+    al: [
+      ['Je typt een vraag, en binnen een paar seconden geeft een chatbot je een keurig antwoord.', 'Het lijkt alsof er een slimme leraar aan de andere kant zit.', 'Toch werkt zo’n programma heel anders dan een mens.', 'Wie dat begrijpt, kan er beter mee omgaan.', 'Want ook al lijkt een chatbot alles te weten, hij denkt niet zoals jij.'],
+      ['Een chatbot is getraind met een enorme hoeveelheid tekst van internet, uit boeken en uit andere bronnen.', 'Daaruit heeft hij geleerd welke woorden vaak na elkaar komen.', 'Als jij een vraag stelt, voorspelt hij steeds welk woord het beste past.', 'Zo bouwt hij woord voor woord een antwoord op dat heel natuurlijk klinkt.'],
+      ['Dat werkt vaak verrassend goed.', 'Een chatbot kan in een paar tellen een tekst samenvatten, een recept bedenken of een lastige som stap voor stap uitleggen.', 'Voor veel klusjes is hij daarom een handige hulp.', 'Hij wordt nooit moe en geeft altijd antwoord, hoe vaak je ook vraagt.', 'Ook kan hij je helpen om ideeën te bedenken voor een werkstuk.'],
+      ['Maar een chatbot weet niet echt wat waar is.', 'Hij kiest woorden die goed klinken, niet woorden die gecontroleerd zijn.', 'Daardoor kan hij heel zeker iets beweren wat helemaal niet klopt, zoals een verzonnen jaartal of een boek dat niet bestaat.', 'Onderzoekers noemen dat "hallucineren".', 'Het lastige is dat je dat aan de toon van het antwoord niet kunt zien.'],
+      ['Gebruik een chatbot dus gerust als hulpje, maar niet als enige bron.', 'Controleer belangrijke feiten altijd op een betrouwbare website of in je schoolboek.', 'En gebruik hem niet om je huiswerk te laten maken: dan leer je er zelf niets van.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'schema', v: 'Vul het schema in: waar gaat elke alinea over?',
+        vakken: ['Alinea 2', 'Alinea 3', 'Alinea 4'],
+        items: ['Hoe een chatbot werkt', 'Waar een chatbot goed in is', 'Wat het nadeel is'],
+        hint: 'Lees de eerste zin van elke alinea.',
+        uitleg: 'Alinea 2 legt uit hoe een chatbot een antwoord opbouwt, alinea 3 noemt wat er goed aan is en alinea 4 begint met "Maar": het nadeel.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Een chatbot zoekt bij elke vraag het antwoord op in een betrouwbare encyclopedie.', ok: 'niet', bw: [1, 2],
+        hint: 'Lees alinea 2. Hoe maakt een chatbot een antwoord?',
+        uitleg: 'Een chatbot voorspelt woord voor woord welk woord het beste past. Hij zoekt het antwoord niet op.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "hallucineren" in deze tekst?',
+        o: [{ t: 'Iets verzinnen alsof het waar is', ok: 1 }, { t: 'Heel snel een lang antwoord geven op een vraag', f: 'eigen' }, { t: 'Een plaatje maken bij een vraag', f: 'eigen' }, { t: 'Een fout direct zelf verbeteren', f: 'omgekeerd' }],
+        bw: [3, 2], hint: 'Lees de zin voor het woord. Wat doet de chatbot daar?',
+        uitleg: 'De chatbot beweert heel zeker iets wat niet klopt, zoals een verzonnen jaartal. Dat noemen onderzoekers hallucineren.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 4 op het woord dat een gevolg aankondigt.',
+        ok: [[3, 2, 'Daardoor']], al: 3,
+        hint: 'De chatbot kiest woorden die goed klinken. Wat gebeurt er daardoor?',
+        uitleg: 'Hij kiest woorden die goed klinken. "Daardoor" kan hij iets beweren wat niet klopt.' },
+      { vh: 'kritisch', vorm: 'mc', v: 'Welk advies geeft de schrijver?',
+        o: [{ t: 'Gebruik een chatbot, maar controleer de feiten.', ok: 1 }, { t: 'Gebruik nooit een chatbot, want hij maakt altijd fouten in zijn antwoorden.', f: 'omgekeerd' }, { t: 'Laat een chatbot je huiswerk maken als je weinig tijd hebt.', f: 'omgekeerd' }, { t: 'Vraag een chatbot alleen om recepten en sommen.', f: 'deel' }],
+        bw: [4, 1], hint: 'Lees de laatste alinea.',
+        uitleg: 'Je mag een chatbot als hulpje gebruiken, maar je moet belangrijke feiten altijd controleren in een betrouwbare bron.' },
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 5 op de reden om je huiswerk niet door een chatbot te laten maken.',
+        ok: [[4, 2]], al: 4,
+        hint: 'Zoek de zin met het woord "huiswerk".',
+        uitleg: '"Dan leer je er zelf niets van." Dat is de reden die de schrijver geeft.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Chatbots worden elk jaar betrouwbaarder.', ok: 'staat',
+        hint: 'Zoek in de tekst iets over hoe chatbots veranderen.',
+        uitleg: 'De tekst zegt niets over of chatbots beter of slechter worden.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v8-we-3', thema: 'wetenschap', niv: 8, nr: 3, soort: 'instructie', titel: 'Zo doe je een eerlijk experiment', struct: 'tijd',
+    sam: 'Een eerlijk experiment begin je met een onderzoeksvraag en een hypothese; je verandert maar één ding, houdt de rest gelijk, herhaalt de proef en trekt dan pas een conclusie.',
+    al: [
+      ['Groeit tuinkers beter in het licht of in het donker?', 'Zo’n vraag kun je zelf onderzoeken met een experiment.', 'Maar dan moet het wel een eerlijk experiment zijn.', 'Anders weet je aan het eind niet waardoor je uitkomst komt.', 'Volg daarom deze stappen.'],
+      ['Stap 1: stel een duidelijke onderzoeksvraag.', 'Bijvoorbeeld: groeit tuinkers in een week hoger in het licht dan in het donker?', 'Stap 2: schrijf je hypothese op.', 'Dat is wat je verwacht, bijvoorbeeld: "Tuinkers groeit in het licht hoger, want planten hebben licht nodig."', 'Een goede hypothese kun je met je experiment controleren.'],
+      ['Stap 3: verander maar één ding.', 'Zet het ene bakje in het licht en het andere in een donkere kast.', 'Alles wat je níét onderzoekt, moet gelijk blijven: dezelfde soort zaadjes, dezelfde hoeveelheid water en dezelfde temperatuur.', 'Geef je het ene bakje meer water, dan weet je later niet of het verschil door het licht of door het water komt.'],
+      ['Stap 4: meet zorgvuldig en herhaal de proef.', 'Meet elke dag de hoogte van de plantjes en schrijf het op in een tabel.', 'Gebruik liefst meer bakjes per groep, want één bakje kan toevallig mislukken.', 'Hoe vaker je iets meet, hoe betrouwbaarder je uitkomst.', 'Een foto per dag helpt ook om het verschil later te laten zien.'],
+      ['Stap 5: trek een conclusie.', 'Kijk of je resultaten je hypothese bevestigen of juist niet.', 'Ook een hypothese die niet klopt, is een nuttige uitkomst: je hebt dan iets nieuws ontdekt.', 'Schrijf ten slotte op wat je de volgende keer anders of beter zou doen.', 'Zo leren onderzoekers van elk experiment, ook van een experiment dat mislukt.']
+    ],
+    vragen: [
+      { vh: 'bewaken', vorm: 'mc', v: 'Welke regel is volgens stap 3 het belangrijkst?',
+        o: [{ t: 'Verander maar één ding tegelijk.', ok: 1 }, { t: 'Gebruik altijd zaadjes van de duurste soort tuinkers.', f: 'eigen' }, { t: 'Zet de bakjes allebei in een warme kast.', f: 'omgekeerd' }, { t: 'Geef het bakje in het licht extra water.', f: 'omgekeerd' }],
+        bw: [2, 0], hint: 'Lees de eerste zin van alinea 3.',
+        uitleg: 'Je verandert maar één ding, en houdt de rest gelijk. Alleen zo weet je waardoor een verschil komt.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Als je het ene bakje meer water geeft, is je experiment niet meer eerlijk.', ok: 'waar', bw: [2, 3],
+        hint: 'Lees de laatste zin van alinea 3.',
+        uitleg: 'Dan weet je niet of het verschil door het licht of door het water komt. Het experiment is dus niet eerlijk.' },
+      { vh: 'woord', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 2 op de zin die uitlegt wat een hypothese is.',
+        ok: [[1, 3]], al: 1,
+        hint: 'Zoek de zin direct na stap 2.',
+        uitleg: '"Dat is wat je verwacht." Een hypothese is je verwachting, die je met het experiment controleert.' },
+      { vh: 'signaal', vorm: 'gat', v: 'Welk woord past op de lege plek in alinea 4?', plek: [3, 2], woord: 'want',
+        o: [{ t: 'want', ok: 1 }, { t: 'maar', f: 'signaal' }, { t: 'dus', f: 'signaal' }, { t: 'toen', f: 'signaal' }],
+        hint: 'Het tweede deel van de zin geeft de reden voor meer bakjes.',
+        uitleg: 'Je gebruikt meer bakjes. De reden: één bakje kan toevallig mislukken. Een reden kondig je aan met "want".' },
+      { vh: 'kritisch', vorm: 'mc', v: 'Milan meet één bakje tuinkers maar één keer. Wat is het probleem?',
+        o: [{ t: 'Zijn uitkomst is minder betrouwbaar.', ok: 1 }, { t: 'Tuinkers groeit dan niet meer verder in het bakje.', f: 'eigen' }, { t: 'Hij heeft dan geen hypothese meer nodig.', f: 'eigen' }, { t: 'Zijn proef duurt dan veel te lang.', f: 'omgekeerd' }],
+        bw: [3, 3], hint: 'Lees de laatste twee zinnen van alinea 4.',
+        uitleg: 'Eén bakje kan toevallig mislukken, en hoe vaker je meet, hoe betrouwbaarder je uitkomst. Met één meting is de uitkomst dus niet betrouwbaar.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 5 op de zin die zegt dat een verkeerde verwachting ook iets oplevert.',
+        ok: [[4, 2]], al: 4,
+        hint: 'Zoek de zin over een hypothese die niet klopt.',
+        uitleg: '"Ook een hypothese die niet klopt, is een nuttige uitkomst: je hebt dan iets nieuws ontdekt."' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Tuinkers groeit in het donker niet.', ok: 'staat',
+        hint: 'Staat de uitkomst van het experiment in de tekst?',
+        uitleg: 'De tekst legt uit hoe je het experiment doet, maar geeft de uitkomst niet.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v8-we-4', thema: 'wetenschap', niv: 8, nr: 4, soort: 'tabel', titel: 'Het tuinkersonderzoek van klas 2C', struct: 'vergelijking',
+    sam: 'Klas 2C onderzocht tuinkers in licht en donker; in het donker werden de plantjes hoger maar bleek en slap, in het licht lager maar groen en stevig.',
+    al: [
+      ['Klas 2C deed het experiment uit de les: groeit tuinkers beter in het licht of in het donker?', 'De leerlingen zetten vier bakjes in de vensterbank en vier bakjes in een donkere kast.', 'Alle bakjes kregen dezelfde zaadjes, evenveel water en stonden in hetzelfde lokaal.', 'Na zeven dagen maten ze de gemiddelde hoogte van de plantjes.', 'Elke dag gaven ze de bakjes een klein scheutje water.'],
+      ['De hypothese van de klas was dat de plantjes in het licht het hoogst zouden worden.', 'Maar de uitkomst was anders dan ze dachten.', 'De plantjes in de kast waren gemiddeld hoger, zoals je in de tabel kunt zien.', 'Toch zagen ze er niet gezond uit: ze waren bleekgeel, dun en slap.'],
+      ['De docent legde uit hoe dat komt.', 'Een plant die geen licht krijgt, gaat zo snel mogelijk de hoogte in, op zoek naar licht.', 'Daarbij gebruikt hij de voedingsstoffen die nog in het zaadje zitten.', 'Groen wordt hij pas als er licht op valt, want het groene bladgroen heeft licht nodig om te ontstaan.', 'Daarom waren de plantjes in de kast zo bleek.'],
+      ['De plantjes in de vensterbank groeiden minder hoog, maar ze waren groen en stevig.', 'Met hun groene blaadjes kunnen ze met behulp van licht zelf voedsel maken.', 'Dat heet fotosynthese.', 'Op de lange duur kunnen alleen deze plantjes blijven groeien.'],
+      ['De klas trok daarom een voorzichtige conclusie.', 'Hoog groeien betekent niet altijd goed groeien.', 'Wie wil weten welke plant het gezondst is, moet niet alleen naar de hoogte kijken.', 'Volgende keer willen ze daarom ook de kleur en het gewicht van de plantjes meten.']
+    ],
+    tabel: { titel: 'Gemiddelde hoogte na 7 dagen (4 bakjes per groep)', kop: ['Groep', 'Hoogte', 'Kleur'], rijen: [['In de vensterbank (licht)', '4,1 cm', 'groen'], ['In de kast (donker)', '6,3 cm', 'bleekgeel']], bron: 'Meetresultaten van klas 2C (voorbeeld)' },
+    vragen: [
+      { vh: 'bewaken', vorm: 'mc', v: 'Hoeveel hoger waren de plantjes in de kast volgens de tabel?',
+        o: [{ t: '2,2 cm', ok: 1 }, { t: '4,1 cm', f: 'deel' }, { t: '6,3 cm', f: 'deel' }, { t: '10,4 cm', f: 'eigen' }],
+        hint: 'Trek de twee hoogtes van elkaar af.',
+        uitleg: '6,3 cm − 4,1 cm = 2,2 cm.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'De uitkomst van het experiment klopte met de hypothese van de klas.', ok: 'niet', bw: [1, 1],
+        hint: 'Lees alinea 2. Wat was de hypothese en wat was de uitkomst?',
+        uitleg: 'De klas verwachtte dat de plantjes in het licht het hoogst werden. Maar de plantjes in de kast waren hoger.' },
+      { vh: 'structuur', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 3 op de zin die zegt waarom een plant in het donker hoog wordt.',
+        ok: [[2, 1]], al: 2,
+        hint: 'Waar is de plant naar op zoek?',
+        uitleg: '"Een plant die geen licht krijgt, gaat zo snel mogelijk de hoogte in, op zoek naar licht."' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat is "fotosynthese"?',
+        o: [{ t: 'Met licht voedsel maken', ok: 1 }, { t: 'Een foto maken van een plant die groeit', f: 'letterlijk' }, { t: 'De hoogte van een plant meten', f: 'eigen' }, { t: 'Een plant water geven in de vensterbank', f: 'eigen' }],
+        bw: [3, 1], hint: 'Lees de zin vóór het woord.',
+        uitleg: 'Planten kunnen met hun groene blaadjes en licht zelf voedsel maken. Dat heet fotosynthese.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 4 op het woord dat zegt waar "deze plantjes" staan.',
+        ok: [[3, 0, 'vensterbank']], al: 3,
+        hint: 'Over welke plantjes gaat alinea 4?',
+        uitleg: '"Deze plantjes" zijn de plantjes in de vensterbank: zij kunnen zelf voedsel maken.' },
+      { vh: 'kritisch', vorm: 'mc', v: 'Waarom noemt de klas de conclusie "voorzichtig"?',
+        o: [{ t: 'Ze hebben alleen de hoogte gemeten.', ok: 1 }, { t: 'De docent was het niet met de klas eens.', f: 'eigen' }, { t: 'Er waren te veel bakjes om goed te meten.', f: 'omgekeerd' }, { t: 'De plantjes in de vensterbank waren doodgegaan.', f: 'omgekeerd' }],
+        bw: [4, 3], hint: 'Wat willen ze de volgende keer anders doen?',
+        uitleg: 'Ze hebben alleen naar de hoogte gekeken. De volgende keer willen ze ook kleur en gewicht meten. Daarom zijn ze voorzichtig met hun conclusie.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Na drie weken waren de plantjes in de kast doodgegaan.', ok: 'staat',
+        hint: 'Hoe lang duurde het experiment?',
+        uitleg: 'De klas mat na zeven dagen. Wat er na drie weken gebeurde, staat niet in de tekst.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v8-we-5', thema: 'wetenschap', niv: 8, nr: 5, titel: 'De man die als eerste bacteriën zag', struct: 'tijd',
+    sam: 'Antoni van Leeuwenhoek, een lakenkoopman uit Delft, maakte in de zeventiende eeuw zelf sterke lenzen en was de eerste die bacteriën en andere kleine diertjes zag.',
+    al: [
+      ['Antoni van Leeuwenhoek werd in 1632 geboren in Delft.', 'Hij ging niet naar de universiteit en sprak geen Latijn, de taal van de geleerden in die tijd.', 'Hij verdiende zijn geld als lakenkoopman: hij verkocht stoffen.', 'Om de kwaliteit van de draden te controleren, gebruikte hij een vergrootglas.'],
+      ['Dat vergrootglas bracht hem op een idee.', 'Van Leeuwenhoek ging zelf lenzen slijpen en blazen, piepklein en heel zuiver.', 'Hij bouwde er eenvoudige microscopen mee, niet groter dan een hand.', 'Zijn beste lenzen vergrootten meer dan tweehonderd keer, veel sterker dan andere microscopen uit die tijd.', 'Hoe hij zijn beste lenzen precies maakte, hield hij geheim.'],
+      ['Rond 1674 bekeek hij een druppel water uit een meertje.', 'Tot zijn verbazing krioelde het daarin van de kleine beestjes.', 'Hij noemde ze "diertgens".', 'Later vond hij ze ook in de tandplak tussen zijn eigen tanden.', 'Wat hij zag, waren onder meer bacteriën: Van Leeuwenhoek was de eerste mens die ze ooit had gezien.'],
+      ['Hij schreef brieven over zijn ontdekkingen aan de Royal Society, een beroemde club van geleerden in Londen.', 'Eerst geloofden de Engelsen hem niet.', 'Hoe kon een koopman zonder opleiding iets ontdekken wat zij nooit hadden gezien?', 'Pas toen ze zijn proeven zelf hadden herhaald, waren ze overtuigd.', 'Later werd hij zelfs lid van de Royal Society.'],
+      ['Van Leeuwenhoek werd negentig jaar oud en bleef tot zijn dood onderzoek doen.', 'Hij wordt vaak de vader van de microbiologie genoemd: de wetenschap van heel kleine levende wezens.', 'Zijn verhaal laat zien dat je geen diploma nodig hebt om nieuwsgierig te zijn.', 'Je hebt vooral geduld nodig, en de moed om goed te kijken.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'mc', v: 'Hoe is deze tekst opgebouwd?',
+        o: [{ t: 'In de volgorde van zijn leven', ok: 1 }, { t: 'Eerst een probleem en daarna een oplossing voor dat probleem', f: 'structuur' }, { t: 'Als een mening met argumenten', f: 'structuur' }, { t: 'Als een vergelijking tussen twee geleerden', f: 'structuur' }],
+        hint: 'Kijk naar de jaartallen en de volgorde van de alinea’s.',
+        uitleg: 'De tekst begint bij zijn geboorte in 1632 en eindigt bij zijn dood. De gebeurtenissen staan in de volgorde van de tijd.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 1 op de zin die uitlegt waarom Van Leeuwenhoek een vergrootglas gebruikte.',
+        ok: [[0, 3]], al: 0,
+        hint: 'Zoek de zin met "Om ... te".',
+        uitleg: '"Om de kwaliteit van de draden te controleren, gebruikte hij een vergrootglas." Dat is het doel.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Van Leeuwenhoek had in Leiden gestudeerd.', ok: 'niet', bw: [0, 1],
+        hint: 'Lees alinea 1. Ging hij naar de universiteit?',
+        uitleg: 'Van Leeuwenhoek ging niet naar de universiteit. Hij was lakenkoopman.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom geloofden de Engelse geleerden hem eerst niet?',
+        o: [{ t: 'Hij had geen opleiding.', ok: 1 }, { t: 'Zijn brieven waren in het Latijn geschreven.', f: 'omgekeerd' }, { t: 'Hij had zelf nooit een microscoop gebruikt.', f: 'omgekeerd' }, { t: 'Zijn lenzen waren van slechte kwaliteit.', f: 'omgekeerd' }],
+        bw: [3, 2], hint: 'Lees de vraag die de Engelsen zich stelden in alinea 4.',
+        uitleg: 'Ze vroegen zich af hoe een koopman zonder opleiding iets kon ontdekken wat zij nooit hadden gezien.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 3 staat "Hij noemde ze diertgens". Klik in de zin ervoor op het woord waarnaar "ze" verwijst.',
+        ok: [[2, 1, 'beestjes']], al: 2,
+        hint: 'Waarvan krioelde het in de druppel water?',
+        uitleg: '"Ze" verwijst naar de kleine beestjes in de druppel water.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'De Royal Society werd pas overtuigd toen de leden zijn proeven zelf hadden herhaald.', ok: 'waar', bw: [3, 3],
+        hint: 'Lees de laatste zin van alinea 4.',
+        uitleg: 'Pas toen ze zijn proeven zelf hadden herhaald, waren ze overtuigd.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Van Leeuwenhoek verdiende later veel geld met zijn microscopen.', ok: 'staat',
+        hint: 'Zoek in de tekst of hij zijn microscopen verkocht.',
+        uitleg: 'Er staat niet dat hij geld verdiende met zijn microscopen.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v8-we-6', thema: 'wetenschap', niv: 8, nr: 6, soort: 'twee', titel: 'Gebruik je maar tien procent van je hersenen?', struct: 'vergelijking',
+    sam: 'Tekst A beweert dat je maar tien procent van je hersenen gebruikt; tekst B legt uit dat hersenscans laten zien dat je alle delen gebruikt, en dat het een fabel is.',
+    delen: [
+      { van: 0, naam: 'Tekst A', titel: 'Ontdek je verborgen brein!', bron: 'Bericht op een website die een hersentraining verkoopt' },
+      { van: 2, naam: 'Tekst B', titel: 'Een hardnekkige fabel', bron: 'Uitleg gebaseerd op informatie van hersenonderzoekers' }
+    ],
+    al: [
+      ['Wist je dat je maar tien procent van je hersenen gebruikt?', 'De andere negentig procent ligt gewoon stil.', 'Stel je voor wat je zou kunnen als je dat deel ook zou gebruiken!', 'Met onze hersentraining van vijftien minuten per dag maak je jouw verborgen brein wakker.'],
+      ['Duizenden mensen gingen je voor en werden slimmer, sneller en creatiever.', 'Probeer het nu zeven dagen gratis.', 'Je zult versteld staan van het resultaat!'],
+      ['Het idee dat we maar tien procent van onze hersenen gebruiken, hoor je vaak.', 'Het komt voor in films, in reclames en op internet.', 'Toch is het een fabel: een verhaal dat niet klopt, maar wel steeds opnieuw wordt verteld.', 'Niemand weet precies waar het vandaan komt.', 'Misschien klinkt het gewoon spannend, en daarom vertellen mensen het graag door.'],
+      ['Met hersenscans kunnen onderzoekers zien welke delen van het brein actief zijn.', 'Die scans laten zien dat je in de loop van een dag vrijwel alle delen van je hersenen gebruikt.', 'Ook als je slaapt, zijn er delen aan het werk.', 'Bovendien heeft bijna elk deel een eigen taak, zoals zien, praten of bewegen.', 'Raakt een klein stukje beschadigd, bijvoorbeeld door een ongeluk, dan merk je dat vaak meteen.', 'Een deel dat niets zou doen, bestaat dus eigenlijk niet.'],
+      ['Je hersenen kunnen wel slimmer worden door te leren en te oefenen.', 'Daarvoor heb je geen dure training nodig: lezen, sporten, genoeg slapen en nieuwe dingen proberen helpen al.', 'Wees dus kritisch als iemand je belooft dat je met zijn product je "verborgen brein" kunt wekken.', 'Echte wetenschap laat zien hoe iets is onderzocht, en wie dat heeft gedaan.']
+    ],
+    vragen: [
+      { vh: 'kritisch', vorm: 'mc', v: 'Waarom vertelt tekst A het verhaal over tien procent?',
+        o: [{ t: 'Om een training te verkopen', ok: 1 }, { t: 'Om uit te leggen hoe hersenscans werken bij onderzoekers', f: 'verkeerdeplek' }, { t: 'Om te waarschuwen tegen fabels op internet', f: 'omgekeerd' }, { t: 'Om lezers aan te raden genoeg te slapen', f: 'verkeerdeplek' }],
+        hint: 'Kijk naar de bron van tekst A en naar de laatste zin.',
+        uitleg: 'Tekst A komt van een website die een hersentraining verkoopt. Het verhaal moet je overhalen om de training te proberen.' },
+      { vh: 'woord', vorm: 'klik', doel: 'zin', v: 'Klik in tekst B op de zin die uitlegt wat een fabel is.',
+        ok: [[2, 2]], al: 2,
+        hint: 'Zoek het woord "fabel" en de uitleg erachter.',
+        uitleg: '"Toch is het een fabel: een verhaal dat niet klopt, maar wel steeds opnieuw wordt verteld."' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Volgens tekst B zijn je hersenen tijdens je slaap helemaal stil.', ok: 'niet', bw: [3, 2],
+        hint: 'Lees alinea 4.',
+        uitleg: 'Ook als je slaapt, zijn er delen van je hersenen aan het werk.' },
+      { vh: 'kritisch', vorm: 'mc', v: 'Welk bewijs geeft tekst B tegen de fabel over tien procent?',
+        o: [{ t: 'Scans tonen dat alle delen werken.', ok: 1 }, { t: 'Duizenden mensen werden slimmer door een hersentraining.', f: 'verkeerdeplek' }, { t: 'De fabel komt vaak voor in films en reclames.', f: 'deel' }, { t: 'Niemand weet waar het verhaal vandaan komt.', f: 'deel' }],
+        bw: [3, 1], hint: 'Lees alinea 4. Wat laten de onderzoekers zien?',
+        uitleg: 'Hersenscans laten zien dat je in de loop van een dag vrijwel alle delen van je hersenen gebruikt.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 4 op het woord dat nog een argument tegen de fabel aankondigt.',
+        ok: [[3, 3, 'Bovendien']], al: 3,
+        hint: 'Zoek een woord met de betekenis "en ook nog".',
+        uitleg: 'De scans zijn het eerste argument. "Bovendien" kondigt het volgende aan: elk deel heeft een eigen taak.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Volgens tekst B kun je je hersenen ook zonder dure training beter laten werken.', ok: 'waar', bw: [4, 1],
+        hint: 'Lees de laatste alinea.',
+        uitleg: 'Lezen, sporten, genoeg slapen en nieuwe dingen proberen helpen al. Daarvoor heb je geen dure training nodig.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Mensen die de training van tekst A deden, werden echt slimmer.', ok: 'staat',
+        hint: 'Wie beweert dat? Staat er bewijs bij?',
+        uitleg: 'Alleen de verkoper zegt dat. Er staat geen bewijs of onderzoek bij, dus je weet niet of het klopt.' }
+    ] }
+);
+
+BL_MICRO.push(
+  // ===== korte oefenteksten middelbare school (niveau 8, dekken ook niveau 7 en 9) =====
+  // woord
+  { id: 'm8-woord-1', niv: 8, vh: 'woord', al: [['De burgemeester noemde de brand in het centrum een ingrijpende gebeurtenis.', 'Tientallen gezinnen moesten hun huis verlaten en een winkelstraat bleef maanden dicht.', 'Nog jaren later praten bewoners erover.']],
+    q: { vorm: 'mc', v: 'Wat betekent "ingrijpend" hier?', o: [{ t: 'Met grote gevolgen', ok: 1 }, { t: 'Snel voorbij en vergeten', f: 'omgekeerd' }, { t: 'Gevaarlijk voor de brandweer en de politie', f: 'eigen' }, { t: 'Midden in het centrum', f: 'verkeerdeplek' }],
+      bw: [0, 1], hint: 'Wat gebeurde er door de brand? Lees zin 2 en 3.', uitleg: 'Gezinnen moesten weg, een straat was maanden dicht en mensen praten er jaren later nog over. De brand had dus grote gevolgen.' } },
+  { id: 'm8-woord-2', niv: 8, vh: 'woord', al: [['Het nieuwe medicijn lijkt te werken, maar de resultaten zijn nog voorlopig.', 'Het onderzoek is pas bij veertig mensen gedaan.', 'Pas na een groot onderzoek met duizenden patiënten weten artsen het zeker.']],
+    q: { vorm: 'klik', doel: 'zin', v: 'Klik op de zin die laat zien waarom de resultaten "voorlopig" zijn.', ok: [[0, 1]], al: 0,
+      hint: 'Waarom weten de artsen het nog niet zeker?', uitleg: 'Het onderzoek is pas bij veertig mensen gedaan. Daarom is de uitkomst nog niet definitief: voorlopig.' } },
+  { id: 'm8-woord-3', niv: 8, vh: 'woord', al: [['Lisa is erg veelzijdig.', 'Ze speelt piano in een band, zit in het eerste team van de hockeyclub en maakt de mooiste tekeningen van de klas.', 'Ook in wiskunde haalt ze hoge cijfers.']],
+    q: { vorm: 'mc', v: 'Wat betekent "veelzijdig"?', o: [{ t: 'Goed in veel verschillende dingen', ok: 1 }, { t: 'Altijd heel druk met huiswerk en school', f: 'eigen' }, { t: 'Lang en sportief', f: 'letterlijk' }, { t: 'Alleen goed in muziek', f: 'deel' }],
+      bw: [0, 1], hint: 'Wat kan Lisa allemaal?', uitleg: 'Lisa is goed in muziek, sport, tekenen en wiskunde. Iemand die in veel verschillende dingen goed is, is veelzijdig.' } },
+  // verwijzen
+  { id: 'm8-verw-1', niv: 8, vh: 'verwijzen', al: [['De gemeente wil een nieuw fietspad aanleggen langs het kanaal.', 'Omwonenden zijn daar niet blij mee, omdat er dan bomen moeten worden gekapt.', 'Zij hebben een petitie gestart met al meer dan duizend handtekeningen.']],
+    q: { vorm: 'mc', v: 'Naar wie verwijst "Zij" in de laatste zin?', o: [{ t: 'De omwonenden', ok: 1 }, { t: 'De gemeente', f: 'verwijs' }, { t: 'De bomen langs het kanaal', f: 'verwijs' }, { t: 'De fietsers', f: 'eigen' }],
+      bw: [0, 1], hint: 'Wie zijn er niet blij met het plan?', uitleg: 'De omwonenden zijn niet blij met het fietspad. Zij zijn de petitie gestart.' } },
+  { id: 'm8-verw-2', niv: 8, vh: 'verwijzen', al: [['Onderzoekers vonden op de bodem van de Noordzee resten van een oud bos.', 'De bomen stonden er duizenden jaren geleden, toen het gebied nog droog land was.', 'Die ontdekking laat zien hoe sterk de zeespiegel sindsdien is gestegen.']],
+    q: { vorm: 'klik', doel: 'zin', v: 'Klik op de zin waarnaar "Die ontdekking" verwijst.', ok: [[0, 0]], al: 0,
+      hint: 'Wat hebben de onderzoekers ontdekt?', uitleg: '"Die ontdekking" verwijst naar het vinden van de resten van een oud bos op de bodem van de Noordzee.' } },
+  { id: 'm8-verw-3', niv: 8, vh: 'verwijzen', al: [['Veel jongeren willen na school een bijbaan.', 'Toch vinden werkgevers het soms lastig om hen aan te nemen.', 'Dat komt doordat er voor jongeren onder de achttien strengere regels gelden.']],
+    q: { vorm: 'wn', v: '"hen" in zin 2 verwijst naar de werkgevers.', ok: 'niet', bw: [0, 1],
+      hint: 'Wie willen de werkgevers aannemen?', uitleg: '"Hen" verwijst naar de jongeren. De werkgevers vinden het lastig om jongeren aan te nemen.' } },
+  // signaal
+  { id: 'm8-sign-1', niv: 8, vh: 'signaal', al: [['De school heeft dit jaar een nieuwe kantine gekregen.', 'Leerlingen kunnen er nu warme maaltijden kopen.', 'Desondanks nemen de meeste leerlingen nog steeds brood van huis mee.']],
+    q: { vorm: 'mc', v: 'Welk verband geeft "Desondanks" aan?', o: [{ t: 'Een tegenstelling', ok: 1 }, { t: 'Een oorzaak', f: 'signaal' }, { t: 'Een opsomming', f: 'signaal' }, { t: 'Een volgorde in tijd', f: 'signaal' }],
+      bw: [0, 2], hint: 'Zou je verwachten dat leerlingen brood blijven meenemen?', uitleg: '"Desondanks" betekent: toch, ook al is er iets anders. Er is een nieuwe kantine, maar leerlingen nemen toch brood mee. Dat is een tegenstelling.' } },
+  { id: 'm8-sign-2', niv: 8, vh: 'signaal', al: [['Het regende die zomer wekenlang bijna niet.', 'Hierdoor stond het water in veel sloten heel laag.', 'Boeren mochten hun land op sommige plekken tijdelijk niet meer besproeien.']],
+    q: { vorm: 'klik', doel: 'woord', v: 'Klik op het woord dat een gevolg aankondigt.', ok: [[0, 1, 'Hierdoor']], al: 0,
+      hint: 'Wat gebeurde er doordat het niet regende?', uitleg: '"Hierdoor" kondigt een gevolg aan: door de droogte stond het water in de sloten laag.' } },
+  { id: 'm8-sign-3', niv: 8, vh: 'signaal', al: [['Een elektrische auto stoot zelf geen uitlaatgassen uit.', 'Bovendien is hij stiller dan een auto op benzine.', 'Daar staat tegenover dat hij duurder is om te kopen.']],
+    q: { vorm: 'mc', v: 'Wat kondigen de woorden "Daar staat tegenover" aan?', o: [{ t: 'Een nadeel', ok: 1 }, { t: 'Nog een voordeel van de auto', f: 'signaal' }, { t: 'Een voorbeeld', f: 'signaal' }, { t: 'De oorzaak van de stilte', f: 'signaal' }],
+      bw: [0, 2], hint: 'De eerste twee zinnen noemen voordelen. Wat volgt er daarna?', uitleg: 'Na twee voordelen komt met "Daar staat tegenover" een nadeel: de auto is duurder.' } },
+  // structuur
+  { id: 'm8-str-1', niv: 8, vh: 'structuur', al: [['Steeds meer jongeren hebben last van stress over school.', 'Ze slapen slecht en piekeren over toetsen.', 'Scholen proberen daarom te helpen, bijvoorbeeld met een vast aanspreekpunt en minder toetsen in dezelfde week.']],
+    q: { vorm: 'mc', v: 'Welke opbouw heeft deze korte tekst?', o: [{ t: 'Probleem en oplossing', ok: 1 }, { t: 'Een verhaal in tijdsvolgorde', f: 'structuur' }, { t: 'Een vergelijking tussen twee scholen', f: 'structuur' }, { t: 'Een mening met argumenten', f: 'structuur' }],
+      hint: 'Wat staat er in de eerste twee zinnen, en wat in de laatste?', uitleg: 'Eerst wordt het probleem genoemd (stress), daarna wat scholen eraan doen (de oplossing).' } },
+  { id: 'm8-str-2', niv: 8, vh: 'structuur', al: [['Een kat en een hond zijn allebei populaire huisdieren.', 'Een hond moet je elke dag een paar keer uitlaten, terwijl een kat zelf naar buiten gaat.', 'Een hond is meestal makkelijker te trainen dan een kat.']],
+    q: { vorm: 'klik', doel: 'zin', v: 'Klik op de zin die een verschil noemt én een signaalwoord van vergelijking heeft.', ok: [[0, 1]], al: 0,
+      hint: 'Zoek het woord "terwijl".', uitleg: '"Terwijl" zet de hond en de kat tegenover elkaar. Zo zie je dat het een vergelijking is.' } },
+  { id: 'm8-str-3', niv: 8, vh: 'structuur', al: [['Eerst week je de bonen een nacht in water.', 'Daarna kook je ze ongeveer een uur, tot ze zacht zijn.', 'Tot slot maak je ze op smaak met kruiden en een beetje zout.']],
+    q: { vorm: 'wn', v: 'Deze tekst is opgebouwd als een tijdsvolgorde.', ok: 'waar', bw: [0, 1],
+      hint: 'Kijk naar de woorden "Eerst", "Daarna" en "Tot slot".', uitleg: 'De stappen staan na elkaar, met signaalwoorden als "Eerst", "Daarna" en "Tot slot". Dat is een tijdsvolgorde.' } },
+  // infereren
+  { id: 'm8-inf-1', niv: 8, vh: 'infereren', al: [['Sem kwam doornat het lokaal binnen.', 'Zijn jas droop en zijn schoenen piepten bij elke stap.', 'Hij gooide zijn tas op de grond en mopperde iets over vergeten paraplu’s.']],
+    q: { vorm: 'mc', v: 'Wat kun je uit de tekst afleiden?', o: [{ t: 'Het regent buiten hard.', ok: 1 }, { t: 'Sem is in een sloot gevallen op weg naar school.', f: 'eigen' }, { t: 'Sem heeft nieuwe schoenen gekocht.', f: 'letterlijk' }, { t: 'Sem is blij dat hij op school is.', f: 'omgekeerd' }],
+      bw: [0, 2], hint: 'Waarover moppert Sem?', uitleg: 'Sem is doornat en moppert over een vergeten paraplu. Je kunt dus afleiden dat het buiten hard regent.' } },
+  { id: 'm8-inf-2', niv: 8, vh: 'infereren', al: [['Toen de uitslag van de verkiezingen bekend werd, juichte de helft van de zaal.', 'De andere helft bleef stil zitten en keek naar de grond.', 'Een paar mensen liepen meteen naar de uitgang.']],
+    q: { vorm: 'wn', v: 'Niet iedereen in de zaal was blij met de uitslag.', ok: 'waar', bw: [0, 1],
+      hint: 'Wat deed de andere helft van de zaal?', uitleg: 'De ene helft juichte, de andere helft keek stil naar de grond en sommigen liepen weg. Niet iedereen was dus blij.' } },
+  { id: 'm8-inf-3', niv: 8, vh: 'infereren', al: [['De koelkast van de snackbar was in het weekend kapotgegaan.', 'Toen de eigenaar maandagochtend binnenkwam, rook hij meteen een vieze lucht.', 'Hij pakte een grote vuilniszak en begon de koelkast leeg te halen.']],
+    q: { vorm: 'klik', doel: 'zin', v: 'Klik op de zin waaruit je kunt afleiden dat het eten bedorven was.', ok: [[0, 1]], al: 0,
+      hint: 'Wat merkte de eigenaar toen hij binnenkwam?', uitleg: 'De eigenaar rook meteen een vieze lucht. Daaruit kun je afleiden dat het eten in de kapotte koelkast bedorven was.' } },
+  // bewaken
+  { id: 'm8-bew-1', niv: 8, vh: 'bewaken', al: [['De bibliotheek is vanaf 1 maart op zondag gesloten.', 'Op de andere dagen blijven de openingstijden hetzelfde.', 'Boeken inleveren kan op zondag wel via de inleverbus bij de ingang.']],
+    q: { vorm: 'wn', v: 'Vanaf 1 maart kun je op zondag geen boeken meer inleveren.', ok: 'niet', bw: [0, 2],
+      hint: 'Lees de laatste zin goed.', uitleg: 'De bibliotheek is dicht, maar je kunt op zondag wel boeken inleveren via de inleverbus.' } },
+  { id: 'm8-bew-2', niv: 8, vh: 'bewaken', al: [['In de klas van Yara zitten 28 leerlingen.', 'Bij de laatste toets haalden 21 leerlingen een voldoende.', 'De docent was tevreden, maar wil de stof toch nog een keer uitleggen.']],
+    q: { vorm: 'mc', v: 'Hoeveel leerlingen haalden een onvoldoende?', o: [{ t: '7', ok: 1 }, { t: '21', f: 'deel' }, { t: '28', f: 'deel' }, { t: '49', f: 'eigen' }],
+      bw: [0, 1], hint: 'Trek het aantal voldoendes af van het totaal.', uitleg: '28 − 21 = 7 leerlingen haalden een onvoldoende.' } },
+  { id: 'm8-bew-3', niv: 8, vh: 'bewaken', al: [['Het museum organiseert in de herfstvakantie een speurtocht voor kinderen.', 'Kinderen tot twaalf jaar mogen gratis naar binnen.', 'Voor de speurtocht moet je je wel van tevoren aanmelden.']],
+    q: { vorm: 'wn', v: 'Tijdens de speurtocht krijgen kinderen een prijs.', ok: 'staat',
+      hint: 'Zoek in de tekst iets over een prijs.', uitleg: 'Er staat niets over een prijs. Dat kun je dus niet weten.' } },
+  // kritisch
+  { id: 'm8-krit-1', niv: 8, vh: 'kritisch', al: [['Volgens een onderzoek van het merk FrisSap drinkt negen op de tien sporters na het trainen sap.', 'Sap is dus de beste sportdrank die er is.', 'Probeer FrisSap nu met korting!']],
+    q: { vorm: 'mc', v: 'Waarom is dit onderzoek niet zo betrouwbaar?', o: [{ t: 'Het is gedaan door de verkoper.', ok: 1 }, { t: 'Er worden geen sporters genoemd met hun naam en club.', f: 'eigen' }, { t: 'Sap is altijd ongezond.', f: 'eigen' }, { t: 'Negen op de tien is te weinig.', f: 'eigen' }],
+      bw: [0, 0], hint: 'Wie heeft het onderzoek laten doen?', uitleg: 'Het onderzoek is gedaan door FrisSap zelf. Dat merk heeft er belang bij dat jij sap koopt.' } },
+  { id: 'm8-krit-2', niv: 8, vh: 'kritisch', al: [['Het stadion is gebouwd in 1998.', 'Er passen ruim twintigduizend toeschouwers in.', 'Het is het gezelligste stadion van Nederland.']],
+    q: { vorm: 'klik', doel: 'zin', v: 'Klik op de zin met een mening.', ok: [[0, 2]], al: 0,
+      hint: 'Welke zin kun je niet controleren?', uitleg: '"Het gezelligste stadion" is een mening. Het bouwjaar en het aantal plaatsen zijn feiten die je kunt nagaan.' } },
+  { id: 'm8-krit-3', niv: 8, vh: 'kritisch', al: [['"Iedereen in mijn klas heeft al een nieuwe telefoon", zei Daan tegen zijn moeder.', '"Ik ben echt de enige zonder."', 'Zijn moeder vroeg welke klasgenoten dan precies een nieuwe telefoon hadden, en Daan kon er drie noemen.']],
+    q: { vorm: 'wn', v: 'Daan overdrijft om zijn moeder over te halen.', ok: 'waar', bw: [0, 2],
+      hint: 'Hoeveel klasgenoten kon Daan echt noemen?', uitleg: 'Daan zegt "iedereen", maar hij kan er maar drie noemen. Hij overdrijft dus om een nieuwe telefoon te krijgen.' } }
+);
+
 if (typeof module !== 'undefined') module.exports = { BL_THEMAS, BL_TEKSTEN, BL_MICRO, BL_VOORKENNIS, BL_VOORDOEN };
