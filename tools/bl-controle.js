@@ -58,7 +58,7 @@ function vraag(t, q, wie, niv, toets){
 for (const t of BL_TEKSTEN) {
   if (ids.has(t.id)) fout(`dubbel id ${t.id}`); ids.add(t.id);
   if (!BL_THEMAS.some(x => x.id === t.thema) && !(t.toets && t.thema === 'toets') && !(t.instap && t.thema === 'instap')) fout(`${t.id}: onbekend thema`);
-  if (!NORM[t.niv]) fout(`${t.id}: niv moet 1 tot en met 6 zijn`);
+  if (!NORM[t.niv]) fout(`${t.id}: niv moet 1 tot en met ${Math.max(...Object.keys(NORM).map(Number))} zijn`);
   const SOORTEN = ['betoog', 'column', 'nieuws', 'instructie', 'brief', 'mail', 'gedicht', 'interview', 'tabel', 'verhaal', 'twee'];   // zelfde als BL_SOORT in bl.js
   if (t.soort && !SOORTEN.includes(t.soort)) fout(`${t.id}: onbekende soort ${t.soort} (${SOORTEN.join(', ')})`);
   const STRUCT = ['opsomming', 'tijd', 'oorzaak', 'probleem', 'vergelijking', 'betoog'];   // zelfde als BL_STRUCT in bl.js
@@ -96,7 +96,7 @@ for (const [n, ver] of [...new Set(BL_TEKSTEN.filter(t => t.toets).map(t => t.to
 for (const m of BL_MICRO) {
   if (ids.has(m.id)) fout(`dubbel id ${m.id}`); ids.add(m.id);
   if (m.al.length !== 1) let_op(`${m.id}: korte tekst heeft meer dan één alinea`);
-  if (!NORM[m.niv]) fout(`${m.id}: niv moet 1 tot en met 6 zijn`);
+  if (!NORM[m.niv]) fout(`${m.id}: niv moet 1 tot en met ${Math.max(...Object.keys(NORM).map(Number))} zijn`);
   vraag(m, m.q, m.id, m.niv);
 }
 // Per niveau met teksten: genoeg korte oefenteksten (zelfde niveau of één ernaast) voor elke deelvaardigheid.
@@ -134,12 +134,13 @@ for (const th of new Set(BL_TEKSTEN.filter(t => !t.toets && !t.instap && !t.begi
   (vk.w || []).forEach(([w]) => { const n = BL_TEKSTEN.filter(t => t.thema === th && JSON.stringify(t.al).toLowerCase().includes(w.replace(/^(de|het) /, '').toLowerCase().slice(0, 5))).length; if (!n) let_op(`thema ${th}: themawoord "${w}" komt in geen enkele tekst voor`) });
 }
 BL_VOORDOEN.forEach((v, i) => { if (!v.vh || !v.v || !v.antwoord || !v.al || !v.stappen || v.stappen.length < 3) fout(`voordoen ${i + 1} (${v.vh}): onvolledig`) });
-for (let niv = 1; niv <= 6; niv++) {
+const NIV_LAATST = Math.max(6, ...BL_TEKSTEN.filter(t => !t.toets && !t.instap).map(t => t.niv));   // VO telt mee zodra er teksten zijn
+for (let niv = 1; niv <= NIV_LAATST; niv++) {
   const n = BL_TEKSTEN.filter(t => t.niv === niv && !t.toets && !t.instap).length;
   const ni = BL_TEKSTEN.filter(t => t.niv === niv && t.instap).reduce((a, t) => a + t.vragen.length, 0);
   klaar.push([`instaptoets niveau ${niv}: ${ni} van 5 vragen`, ni >= 5]);
-  klaar.push([`niveau ${niv} (groep ${niv + 2}): ${n} van ${PER_NIVEAU} teksten`, n >= PER_NIVEAU]);
-  if (niv < 6) for (const ver of [1, 2]) { const q = BL_TEKSTEN.filter(t => t.toets === niv && (t.versie || 1) === ver).reduce((a, t) => a + t.vragen.length, 0); klaar.push([`toets niveau ${niv} -> ${niv + 1}, versie ${ver}: ${q} van ${TOETS_MIN} vragen`, q >= TOETS_MIN]) }
+  klaar.push([`niveau ${niv} (${niv <= 6 ? 'groep ' + (niv + 2) : 'klas ' + (niv - 6)}): ${n} van ${PER_NIVEAU} teksten`, n >= PER_NIVEAU]);
+  if (niv < NIV_LAATST) for (const ver of [1, 2]) { const q = BL_TEKSTEN.filter(t => t.toets === niv && (t.versie || 1) === ver).reduce((a, t) => a + t.vragen.length, 0); klaar.push([`toets niveau ${niv} -> ${niv + 1}, versie ${ver}: ${q} van ${TOETS_MIN} vragen`, q >= TOETS_MIN]) }
 }
 console.log('\nLanceerklaar:'); klaar.forEach(([r, ok]) => console.log(`  ${ok ? 'ok    ' : 'nog niet'} ${r}`));
 if (LANCERING) klaar.filter(k => !k[1]).forEach(k => fout(`lancering: ${k[0]}`));

@@ -46,12 +46,21 @@ const BL_SOORT = { betoog: 'Betoog', column: 'Column', nieuws: 'Nieuwsbericht', 
 const BL_BOEKEN = {
   jong: [['Jip en Janneke', 'Annie M.G. Schmidt', 'Korte verhaaltjes om samen of zelf te lezen.'], ['Kikker', 'Max Velthuijs', 'Prentenboeken over Kikker en zijn vrienden.'], ['Dikkie Dik', 'Jet Boeke', 'Korte verhalen over een grote rode kat.'], ['Nijntje', 'Dick Bruna', 'Om voor te lezen en daarna zelf te lezen.']],
   midden: [['Dolfje Weerwolfje', 'Paul van Loon', 'Spannend en grappig over een kleine weerwolf.'], ['Pluk van de Petteflet', 'Annie M.G. Schmidt', 'Pluk woont in een torenkamer en beleeft van alles.'], ['Mees Kees', 'Mirjam Oldenhave', 'Over een meester die anders is dan anderen.'], ['De Gorgels', 'Jochem Myjer', 'Over kleine wezentjes die kinderen beschermen.']],
-  oud: [['Koning van Katoren', 'Jan Terlouw', 'Stach moet zeven opdrachten volbrengen om koning te worden.'], ['Oorlogswinter', 'Jan Terlouw', 'Michiel in de laatste winter van de Tweede Wereldoorlog.'], ['Kruistocht in spijkerbroek', 'Thea Beckman', 'Dolf reist per ongeluk naar de middeleeuwen.'], ['Het leven van een Loser', 'Jeff Kinney', 'Het grappige dagboek van Greg.']]
+  oud: [['Koning van Katoren', 'Jan Terlouw', 'Stach moet zeven opdrachten volbrengen om koning te worden.'], ['Oorlogswinter', 'Jan Terlouw', 'Michiel in de laatste winter van de Tweede Wereldoorlog.'], ['Kruistocht in spijkerbroek', 'Thea Beckman', 'Dolf reist per ongeluk naar de middeleeuwen.'], ['Het leven van een Loser', 'Jeff Kinney', 'Het grappige dagboek van Greg.']],
+  vo: [['Oorlogsgeheimen', 'Jacques Vriens', 'Tuur ontdekt in de oorlog een geheim over zijn vriendin Maartje.'], ['Het boek van alle dingen', 'Guus Kuijer', 'Thomas ziet dingen die anderen niet zien, in een streng gelovig gezin.'], ['De jongen in de gestreepte pyjama', 'John Boyne', 'Een vriendschap aan twee kanten van een prikkeldraad.'], ['Wonder', 'R.J. Palacio', 'August gaat voor het eerst naar een gewone school.'], ['De Hongerspelen', 'Suzanne Collins', 'Katniss moet overleven in een wrede wedstrijd.'], ['Het Achterhuis', 'Anne Frank', 'Het dagboek van Anne in de onderduik.']]
 };
 const BL_GROEPEN = [3, 4, 5, 6, 7, 8];
-const BL_NIV_MAX = 6;                       // middelbare school volgt later als niveau 7-12
+// Middelbare school (fase 1 VO, vmbo-niveau 2F): klas 1 = 9, klas 2 = 10, klas 3 = 11, klas 4 vmbo = 12. Havo/vwo bovenbouw volgt.
+const BL_KLASSEN = [9, 10, 11, 12];
+// De klassen verschijnen pas in het keuzemenu als niveau 7-9 helemaal gevuld is (24 teksten per niveau).
+const voKlaar = () => [7, 8, 9].every(n => BL_TEKSTEN.filter(t => t.niv === n && !t.toets && !t.instap).length >= 24);
+const naamGroep = g => g <= 8 ? `groep ${g}` : g === 12 ? 'klas 4 vmbo' : `klas ${g - 8}`;
+const naamNiv = n => n <= 6 ? `groep ${n + 2}` : n === 9 ? 'klas 3 en 4 vmbo' : `klas ${n - 6}`;
+const hoofd = t => t.charAt(0).toUpperCase() + t.slice(1);
+const isVO = () => B.niv >= 7;
+const BL_NIV_MAX = 9;                       // niveau 7-9 = vmbo (2F); havo en vwo volgen als niveau 10-12
 const groepVanNiv = n => n + 2;
-const nivVanGroep = g => g - 2;
+const nivVanGroep = g => Math.min(g - 2, BL_NIV_MAX);
 const BL_KRITISCH_VANAF = 5;              // feit en mening vanaf groep 7
 const isJong = () => B.niv <= 2;          // groep 3-4: grote letter, voorlezen voorop, geen "alinea" in de uitleg
 
@@ -190,12 +199,12 @@ function blStart(){
 function kiesGroep(){
   app(`<section class="bl-held"><span class="on-label geel">Nieuw</span><h1>Begrijpend lezen</h1>
     <p>Lees korte, echte teksten over één onderwerp tegelijk. Bij elke vraag zoek je het bewijs in de tekst. Gaat het mis, dan krijg je eerst een hint en daarna uitleg in drie stappen.</p></section>
-    <div class="k-kaart"><h2>In welke groep zit je?</h2><p class="zacht">Dan krijg je teksten op jouw niveau.</p>
+    <div class="k-kaart"><h2>${voKlaar() ? 'In welke groep of klas zit je?' : 'In welke groep zit je?'}</h2><p class="zacht">Dan krijg je teksten op jouw niveau.</p>
     <label class="bl-kieslabel" for="blGroepKies">Groep</label>
-    <select id="blGroepKies" class="bl-kies"><option value="" disabled ${B.groep ? '' : 'selected'}>Kies je groep…</option><optgroup label="Basisschool">${BL_GROEPEN.map(g => `<option value="${g}"${g === B.groep ? ' selected' : ''}>Groep ${g}</option>`).join('')}</optgroup></select>
+    <select id="blGroepKies" class="bl-kies"><option value="" disabled ${B.groep ? '' : 'selected'}>${voKlaar() ? 'Kies je groep of klas…' : 'Kies je groep…'}</option><optgroup label="Basisschool">${BL_GROEPEN.map(g => `<option value="${g}"${g === B.groep ? ' selected' : ''}>Groep ${g}</option>`).join('')}</optgroup>${voKlaar() ? `<optgroup label="Middelbare school">${BL_KLASSEN.map(g => `<option value="${g}"${g === B.groep ? ' selected' : ''}>${hoofd(naamGroep(g))}</option>`).join('')}</optgroup>` : ''}</select>
     <p class="k-fb fout" id="blGroepFout" role="alert" hidden>Kies eerst je groep.</p>
     <div class="k-knoppen"><button class="on-knop on-knop-actie" id="blGroepOk">Verder</button></div>
-    <p class="zacht klein">De middelbare school volgt later.</p></div>${voet()}`);
+    ${voKlaar() ? '<p class="zacht klein">Havo en vwo vanaf klas 4 volgen later.</p>' : '<p class="zacht klein">De middelbare school volgt later.</p>'}</div>${voet()}`);
   $('#blGroepOk').onclick = () => {
     const g = +$('#blGroepKies').value; if (!g) { $('#blGroepFout').hidden = false; $('#blGroepKies').focus(); return }
     B.groep = g; B.niv = Math.max(nivVanGroep(B.groep), B.hoogst || 0); blBewaar(); (B.instap && B.instap.g === B.groep && !blTestAan()) || !instapTekst(B.niv) ? thuis() : instapKeuze() };
@@ -234,9 +243,9 @@ function instapVerder(s){
   blBewaar();
   if (blTestAan() && blTestKlaar(uit, mis)) return;
   const tekst = B.begin ? 'Je begint met de eerste zinnen: korte teksten om rustig te leren lezen. Gaat dat goed, dan lees je daarna de andere teksten van groep 3.'
-    : uit > start ? `Knap! Je leest al teksten van groep ${groepVanNiv(uit)}. Daar ga je mee verder.`
-    : uit < start ? `Je begint met de teksten van groep ${groepVanNiv(uit)}. Zo bouw je het rustig op. Met de niveautoets ga je daarna weer een stap omhoog.`
-    : `De teksten van groep ${groepVanNiv(uit)} passen precies bij jou.`;
+    : uit > start ? `Knap! Je leest al teksten van ${naamNiv(uit)}. Daar ga je mee verder.`
+    : uit < start ? `Je begint met de teksten van ${naamNiv(uit)}. Zo bouw je het rustig op. Met de niveautoets ga je daarna weer een stap omhoog.`
+    : `De teksten van ${naamNiv(uit)} passen precies bij jou.`;
   app(`<div class="k-kaart k-midden bl-klaar"><span class="k-groot" aria-hidden="true">🧭</span>
     <h1>Instaptoets klaar</h1>
     <p>${tekst}</p>
@@ -249,16 +258,16 @@ function instapVerder(s){
 function thuis(){
   const her = teHerhalen();
   const reeks = t => BL_TEKSTEN.filter(x => !x.toets && x.thema === t.id && x.niv === B.niv).sort((a, b) => a.nr - b.nr);
-  const niveau = groepVanNiv(B.niv) !== B.groep ? ` · leesniveau groep ${groepVanNiv(B.niv)}` : '';
+  const niveau = B.niv !== nivVanGroep(B.groep) ? ` · leesniveau ${naamNiv(B.niv)}` : '';
   const themas = BL_THEMAS.filter(t => reeks(t).length);
   const volgende = t => reeks(t).find(x => B.klaar[x.id] == null) || null;
-  app(`<div class="bl-kop"><div><span class="on-label">Groep ${B.groep}${niveau}</span><h1>Begrijpend lezen</h1></div>
+  app(`<div class="bl-kop"><div><span class="on-label">${hoofd(naamGroep(B.groep))}${niveau}</span><h1>Begrijpend lezen</h1></div>
       <button class="bl-link" id="blGroep">Andere groep</button></div>
     ${her.length ? `<button class="bl-herhaal" id="blHerhaal"><b>Herhalen · ${her.length} ${her.length === 1 ? 'vaardigheid' : 'vaardigheden'}</b><small>Korte nieuwe teksten om vast te houden wat je hebt geleerd.</small><span aria-hidden="true">→</span></button>` : ''}
-    ${kanToets() ? `<button class="bl-toetskaart" id="blToets"><b>🏅 Niveautoets</b><small>Klaar voor de teksten van groep ${groepVanNiv(B.niv + 1)}? Lees nieuwe teksten, zonder hints.</small><span aria-hidden="true">→</span></button>` : ''}
+    ${kanToets() ? `<button class="bl-toetskaart" id="blToets"><b>🏅 Niveautoets</b><small>Klaar voor de teksten van ${naamNiv(B.niv + 1)}? Lees nieuwe teksten, zonder hints.</small><span aria-hidden="true">→</span></button>` : ''}
     <h2 class="bl-tussen">Kies een onderwerp</h2>
     <p class="zacht klein bl-tip">Lees de teksten van een onderwerp op volgorde. Wat je in tekst 1 leert, helpt je bij tekst 2 en 3.</p>
-    ${themas.length ? '' : `<div class="k-kaart"><p>De teksten voor groep ${groepVanNiv(B.niv)} zijn nog in de maak.</p></div>`}
+    ${themas.length ? '' : `<div class="k-kaart"><p>De teksten voor ${naamNiv(B.niv)} zijn nog in de maak.</p></div>`}
     <div class="bl-themas">${themas.map(t => { const r = reeks(t), v = volgende(t), n = r.filter(x => B.klaar[x.id] != null).length;
       return `<div class="bl-thema"><div class="bl-themakop"><span class="bl-ic" aria-hidden="true">${t.ic}</span><div><b>${esc(t.naam)}</b><small>${esc(isJong() && t.zinJong ? t.zinJong : t.zin)}</small></div></div>
         <ol class="bl-reeks">${r.map(x => `<li><button class="bl-tekstknop${B.klaar[x.id] != null ? ' klaar' : ''}${v === x ? ' nu' : ''}" data-t="${x.id}"><span class="bl-nr">${x.nr}</span><span>${esc(x.titel)}</span>${B.klaar[x.id] != null ? `<small>${B.klaar[x.id]}/${x.vragen.length} in één keer goed</small>` : ''}</button></li>`).join('')}</ol>
@@ -733,8 +742,8 @@ function vrijeTekst(){
   $('#blNogEen').onclick = vrijeTekst; $('#blThuis').onclick = thuis;
 }
 function boekentips(){
-  const band = B.groep <= 4 ? 'jong' : B.groep <= 6 ? 'midden' : 'oud';
-  app(`<div class="k-kaart"><span class="on-label">Groep ${B.groep}</span><h1>Boekentips</h1>
+  const band = B.groep <= 4 ? 'jong' : B.groep <= 6 ? 'midden' : B.groep <= 8 ? 'oud' : 'vo';
+  app(`<div class="k-kaart"><span class="on-label">${hoofd(naamGroep(B.groep))}</span><h1>Boekentips</h1>
     <p>Lezen wordt makkelijker en leuker als je veel leest. Deze boeken kun je lenen in de bibliotheek.</p>
     <ul class="bl-boeken">${BL_BOEKEN[band].map(([t, a, z]) => `<li><b>${esc(t)}</b> <span class="zacht">van ${esc(a)}</span><small>${esc(z)}</small></li>`).join('')}</ul>
     <p class="zacht klein">Tip: kies een boek dat je zelf leuk lijkt. Vind je het na een paar bladzijden saai? Dan mag je een ander kiezen. Vraag in de bibliotheek ook naar boeken over je favoriete onderwerp.</p>
@@ -751,7 +760,7 @@ function toetsUitslag(s){
   app(`<div class="k-kaart k-midden bl-klaar"><span class="k-groot" aria-hidden="true">${gehaald ? '🏅' : '📖'}</span>
     <h1>${gehaald ? 'Niveautoets gehaald!' : 'Nog even oefenen'}</h1>
     <p>Je had er <b>${s.goed} van de ${n}</b> goed. Nodig: ${Math.ceil(BL_TOETS_GRENS * n)}.</p>
-    <p class="zacht">${gehaald ? `Vanaf nu lees je de teksten van groep ${groepVanNiv(B.niv)}.${B.niv === BL_KRITISCH_VANAF && was < BL_KRITISCH_VANAF ? ' Je oefent er ook met feit en mening.' : ''}` : 'Lees nog een paar teksten en herhaal wat lastig was. Daarna kun je de toets opnieuw doen.'}</p>
+    <p class="zacht">${gehaald ? `Vanaf nu lees je de teksten van ${naamNiv(B.niv)}.${B.niv === BL_KRITISCH_VANAF && was < BL_KRITISCH_VANAF ? ' Je oefent er ook met feit en mening.' : ''}` : 'Lees nog een paar teksten en herhaal wat lastig was. Daarna kun je de toets opnieuw doen.'}</p>
     ${foutenHtml(s.mis)}
     <div class="k-knoppen midden"><button class="on-knop on-knop-actie" id="blThuis">Naar het overzicht</button></div></div>${voet()}`);
   $('#blThuis').onclick = thuis;

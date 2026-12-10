@@ -51,7 +51,9 @@ function blGzStand(t){ if (t && B.gezin) B.gezin.toegang = { ok: !!t.ok, tot: t.
 async function blKoppel(code){
   const j = await blGzPost({ actie: 'koppel', code });
   B.gezin = { id: j.id, code: j.code, naam: j.naam || '' };
-  const g = /(\d)/.exec(String(j.klas || '')); if (!B.groep && g && +g[1] >= 3 && +g[1] <= 8) { B.groep = +g[1]; B.niv = Math.max(nivVanGroep(B.groep), B.hoogst || 0) }
+  const k = String(j.klas || ''), g = /(\d)/.exec(k), vo = /klas|brug|vmbo|havo|vwo/i.test(k);
+  const gr = g ? (vo ? Math.min(+g[1] + 8, 12) : +g[1]) : 0;
+  if (!B.groep && gr >= 3 && gr <= (voKlaar() ? 12 : 8)) { B.groep = gr; B.niv = Math.max(nivVanGroep(B.groep), B.hoogst || 0) }
   if (j.staat) blGzNeemOver(j.staat);
   blGzStand(j.toegang); B.upd = Date.now(); blBewaar();
   try { history.replaceState(null, '', location.pathname + location.hash) } catch (e) { }
