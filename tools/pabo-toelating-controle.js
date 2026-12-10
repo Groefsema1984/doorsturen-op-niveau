@@ -1,0 +1,43 @@
+#!/usr/bin/env node
+// Controle van de vragenbanken voor de toelatingstoetsen van Pabo op Niveau (pabo/tt-*.js).
+// Controleert per vak: elk leerdoel bestaat en heeft vragen, meerkeuzevragen hebben 4 verschillende antwoorden,
+// elke vraag heeft uitleg, geen dubbele vragen, en er zijn genoeg meerkeuzevragen voor de instaptoets en de proeftoets (60).
+'use strict';
+const path = require('path');
+let fouten = 0;
+const fout = m => { console.log('FOUT: ' + m); fouten++; };
+for (const vak of ['aardrijkskunde', 'geschiedenis', 'natuur-en-techniek']) {
+  global.window = {};
+  delete require.cache[require.resolve(path.resolve('pabo/tt-' + vak + '.js'))];
+  require(path.resolve('pabo/tt-' + vak + '.js'));
+  const T = window.TT, groep = ld => ld.split('.').slice(0, 2).join('.');
+  const ids = new Set(T.groepen.map(g => g.id)), gezien = new Set(), tel = {};
+  T.vragen.forEach((q, i) => {
+    const w = `${vak} vraag ${i + 1} (${q.ld})`;
+    if (!T.doelen[q.ld]) fout(`${w}: onbekend leerdoel`);
+    if (!ids.has(groep(q.ld))) fout(`${w}: onbekende groep`);
+    if (!q.v || !q.uitleg) fout(`${w}: vraag of uitleg ontbreekt`);
+    const sleutel = JSON.stringify([q.v, q.bron, q.stellingen, q.items]);
+    if (gezien.has(sleutel)) fout(`${w}: dubbele vraag`); gezien.add(sleutel);
+    if (q.soort === 'mc') {
+      if (q.opties.length !== 4 || new Set(q.opties).size !== 4) fout(`${w}: meerkeuze moet 4 verschillende antwoorden hebben`);
+      if (q.opties[0] !== q.goed) fout(`${w}: eerste antwoord moet het goede zijn`);
+    } else if (q.soort === 'volgorde') { if (!(q.items.length >= 3)) fout(`${w}: volgorde te kort`); }
+    else if (q.soort === 'jo') { if (!q.stellingen.length || q.stellingen.some(s => typeof s[1] !== 'boolean')) fout(`${w}: stellingen fout`); }
+    else fout(`${w}: onbekende soort ${q.soort}`);
+    const g = groep(q.ld); tel[g] = tel[g] || { mc: 0, alle: 0 }; tel[g].alle++; if (q.soort === 'mc') tel[g].mc++;
+  });
+  for (const d of Object.keys(T.doelen)) if (!T.vragen.some(q => q.ld === d)) fout(`${vak}: leerdoel ${d} heeft geen vragen`);
+  const som = o => Object.values(o).reduce((a, b) => a + b, 0);
+  if (som(T.proef) !== 60) fout(`${vak}: proeftoets heeft ${som(T.proef)} vragen in plaats van 60`);
+  if (som(T.instap) !== 20) fout(`${vak}: instaptoets heeft ${som(T.instap)} vragen in plaats van 20`);
+  for (const g of T.groepen) {
+    const t = tel[g.id] || { mc: 0, alle: 0 };
+    if (t.mc < (T.proef[g.id] || 0)) fout(`${vak} ${g.id}: ${t.mc} meerkeuzevragen, proeftoets vraagt er ${T.proef[g.id]}`);
+    if (t.alle < (T.instap[g.id] || 0)) fout(`${vak} ${g.id}: te weinig vragen voor de instaptoets`);
+    if (t.alle < 5) fout(`${vak} ${g.id}: minder dan 5 vragen om te oefenen`);
+  }
+  console.log(`${vak}: ${T.vragen.length} vragen, ${T.groepen.length} onderdelen, ${Object.keys(T.doelen).length} leerdoelen`);
+}
+if (fouten) { console.log(`${fouten} fout(en)`); process.exit(1); }
+console.log('Alle vragenbanken in orde.');

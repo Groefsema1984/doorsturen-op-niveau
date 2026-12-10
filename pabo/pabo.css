@@ -81,3 +81,12 @@
 .p-klein{font-size:.9rem}
 .p-sectie{padding-top:1.6rem!important}
 .br{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle}
+/* toelatingstoetsen (aardrijkskunde, geschiedenis, natuur en techniek) */
+.p-letter{display:inline-grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--p-bg2);font-weight:700;font-size:.85rem;margin-right:.45rem}
+.p-bron{margin:.2rem 0 .9rem;padding:.7rem 1rem;border-left:4px solid var(--on-turkoois);background:var(--p-bg2);border-radius:0 var(--on-radius-klein) var(--on-radius-klein) 0;font-style:italic;line-height:1.6}
+.p-jo{display:grid;gap:.6rem;margin:.6rem 0 .2rem}
+.p-jorij{display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap;border:1px solid var(--on-lijn);border-radius:var(--on-radius-klein);padding:.55rem .8rem}
+.p-jorij p{margin:0;flex:1 1 16rem;line-height:1.5}
+.p-jorij div{display:flex;gap:.4rem}
+.p-blok.gekozen{border-color:var(--on-ink);background:var(--p-bg2);font-weight:600}
+.p-blok:disabled{cursor:default}
