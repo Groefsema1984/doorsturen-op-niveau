@@ -9896,4 +9896,192 @@ BL_TEKSTEN.push(
     ] }
 );
 
+BL_TEKSTEN.push(
+  { id: 'toets-78-1', thema: 'toets', niv: 8, toets: 7, nr: 1, titel: 'Waarom is een flamingo roze?', struct: 'oorzaak',
+    al: [
+      ['Flamingo\'s zijn misschien wel de bekendste roze dieren ter wereld.', 'Toch worden ze niet roze geboren.', 'Een jonge flamingo is grijs of wit, en pas na een paar jaar krijgt hij zijn opvallende kleur.', 'Hoe kan dat?', 'Het antwoord is verrassend eenvoudig, en het heeft alles te maken met wat een flamingo eet.'],
+      ['Het antwoord zit in hun voedsel.', 'Flamingo\'s eten vooral kleine kreeftjes en algen, die ze met hun snavel uit het water zeven.', 'In dat voedsel zitten kleurstoffen die carotenoïden heten.', 'Dezelfde stoffen geven ook wortels en tomaten hun kleur.', 'Het lichaam van de flamingo verwerkt die kleurstoffen en slaat ze op in de veren, de huid en de snavel.'],
+      ['Hoe meer van die kleurstoffen een flamingo binnenkrijgt, hoe feller hij wordt.', 'Daarom verschilt de kleur per gebied: in meren met veel algen zijn de vogels donkerroze of zelfs rood.', 'Krijgt een flamingo minder van dat voedsel, dan verbleekt hij langzaam weer.', 'In dierentuinen krijgen flamingo\'s daarom speciaal voer met extra kleurstoffen, anders zouden ze na een tijdje bijna wit worden.'],
+      ['De kleur is voor flamingo\'s ook belangrijk bij het vinden van een partner.', 'Een felle kleur laat zien dat een vogel gezond is en genoeg te eten vindt.', 'Onderzoekers zagen dat flamingo\'s in de broedtijd soms extra kleur aanbrengen, door een kleurstof uit een klier bij hun staart over hun veren te wrijven.', 'Zo maken ze zichzelf mooier voor een partner.'],
+      ['Een flamingo is dus eigenlijk wat hij eet.', 'Zonder kreeftjes en algen zou hij een heel gewone, witte vogel zijn.', 'Dat geldt trouwens ook voor sommige andere dieren, zoals zalm, waarvan het vlees roze kleurt door wat de vis eet.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'mc', v: 'Welke alinea legt de oorzaak van de roze kleur uit?',
+        o: [{ t: 'Alinea 2', ok: 1 }, { t: 'Alinea 4, waarin het gaat over het vinden van een partner', f: 'structuur' }, { t: 'Alinea 1', f: 'structuur' }, { t: 'Alinea 5', f: 'structuur' }],
+        hint: '',
+        uitleg: 'Alinea 2 legt uit dat de kleur uit het voedsel komt: kreeftjes en algen met carotenoïden.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 3 op de zin die uitlegt waarom dierentuinen speciaal voer geven.',
+        ok: [[2, 3]], al: 2, hint: '',
+        uitleg: 'Zonder extra kleurstoffen zouden flamingo\'s in een dierentuin na een tijdje bijna wit worden.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Een felroze flamingo vindt waarschijnlijk makkelijker een partner dan een bleke flamingo.', ok: 'waar', bw: [3, 1], hint: '',
+        uitleg: 'Een felle kleur laat zien dat een vogel gezond is. Dat maakt hem aantrekkelijker als partner.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 2 staat "Dezelfde stoffen". Klik in de zin ervoor op het woord waarnaar dit verwijst.',
+        ok: [[1, 2, 'carotenoïden']], al: 1, hint: '',
+        uitleg: '"Dezelfde stoffen" zijn de carotenoïden, de kleurstoffen uit het voedsel.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "verbleken" in alinea 3?',
+        o: [{ t: 'Lichter van kleur worden', ok: 1 }, { t: 'Bang worden en wegvluchten van andere vogels in het meer', f: 'eigen' }, { t: 'Feller van kleur worden', f: 'omgekeerd' }, { t: 'Ziek worden', f: 'deel' }],
+        bw: [2, 2], hint: '',
+        uitleg: 'Verbleken betekent: bleker of lichter worden. De flamingo verliest zijn kleur.' }
+    ] },
+  { id: 'toets-78-2', thema: 'toets', niv: 8, toets: 7, nr: 2, titel: 'Eén dag per week zonder vlees', struct: 'betoog',
+    al: [
+      ['In onze schoolkantine kun je elke dag kiezen uit broodjes met ham, kipburgers en saucijzenbroodjes.', 'Een vegetarische keuze is er bijna nooit.', 'Leerlingen die geen vlees eten, moeten het doen met een kaasbroodje of een zakje chips.', 'Ik vind dat de kantine minstens één dag per week alleen gerechten zonder vlees moet verkopen.'],
+      ['Mijn belangrijkste argument gaat over het klimaat.', 'Voor de productie van vlees zijn veel land, water en voer nodig, en koeien stoten bovendien broeikasgassen uit.', 'Als een hele school één dag per week geen vlees eet, scheelt dat dus echt iets.', 'Bovendien leren leerlingen zo dat een maaltijd zonder vlees ook lekker kan zijn.'],
+      ['Een tweede argument is gezondheid.', 'Veel snacks in onze kantine zijn vet en zout.', 'Een vleesvrije dag geeft de kantine de kans om nieuwe, gezondere gerechten te proberen, zoals wraps met falafel of soep met linzen.', 'Wie weet worden die zo populair dat ze ook op andere dagen op het menu komen.', 'Op andere scholen is dat precies zo gegaan.'],
+      ['Sommige leerlingen zeggen dat ze zelf willen bepalen wat ze eten.', 'Dat snap ik, maar het gaat maar om één dag.', 'Wie per se vlees wil, kan die dag een eigen broodje meenemen.', 'Dat kost weinig moeite.', 'De andere vier dagen blijft alles gewoon hetzelfde.', 'Niemand wordt dus iets verboden, er komt alleen iets nieuws bij.'],
+      ['Laten we het een half jaar proberen en daarna aan alle leerlingen vragen wat ze ervan vinden.', 'Ik denk dat veel mensen positief verrast zullen zijn.', 'En misschien kiezen ze daarna ook thuis vaker voor een maaltijd zonder vlees.']
+    ],
+    vragen: [
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 1 op de zin met het standpunt van de schrijver.',
+        ok: [[0, 2]], al: 0, hint: '',
+        uitleg: 'De schrijver vindt dat de kantine minstens één dag per week alleen gerechten zonder vlees moet verkopen.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Welk argument noemt de schrijver het belangrijkst?',
+        o: [{ t: 'Het klimaat', ok: 1 }, { t: 'De gezondheid van leerlingen die vaak vette en zoute snacks in de kantine kopen', f: 'verkeerdeplek' }, { t: 'De prijs', f: 'eigen' }, { t: 'De keuzevrijheid', f: 'omgekeerd' }],
+        bw: [1, 0], hint: '',
+        uitleg: 'De schrijver begint alinea 2 met: "Mijn belangrijkste argument gaat over het klimaat."' },
+      { vh: 'kritisch', vorm: 'wn', v: 'De schrijver reageert in alinea 4 op een tegenargument.', ok: 'waar', bw: [3, 0], hint: '',
+        uitleg: 'Sommige leerlingen willen zelf bepalen wat ze eten. De schrijver reageert daarop: het gaat maar om één dag.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 2 op het woord waarmee de schrijver nog een voordeel toevoegt.',
+        ok: [[1, 3, 'Bovendien']], al: 1, hint: '',
+        uitleg: '"Bovendien" voegt een voordeel toe: leerlingen leren dat eten zonder vlees ook lekker is.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom wil de schrijver na een half jaar de leerlingen om hun mening vragen?',
+        o: [{ t: 'Om te zien of het plan werkt en bevalt', ok: 1 }, { t: 'Om te bewijzen dat de leerlingen die per se vlees willen eten ongelijk hadden', f: 'eigen' }, { t: 'Omdat de kantine dat eist', f: 'eigen' }, { t: 'Om het plan meteen te stoppen', f: 'omgekeerd' }],
+        bw: [4, 0], hint: '',
+        uitleg: 'Door het te proberen en daarna te vragen, kun je zien of de vleesvrije dag bevalt.' }
+    ] },
+  { id: 'toets-78-3', thema: 'toets', niv: 8, toets: 7, nr: 3, titel: 'Van werkbroek tot modeartikel', struct: 'tijd',
+    al: [
+      ['Bijna iedereen heeft er wel een in de kast: een spijkerbroek.', 'Toch was die broek ooit helemaal niet bedoeld om mooi te zijn.', 'Het is een verhaal over goudzoekers, een kleermaker en een slimme uitvinding.', 'Het begint ruim honderdvijftig jaar geleden, in Amerika.'],
+      ['In de negentiende eeuw trokken duizenden mensen naar het westen van Amerika om goud te zoeken.', 'Ze werkten in mijnen en in rivieren, en hun broeken scheurden snel.', 'Een kleermaker, Jacob Davis, bedacht een oplossing: hij zette de zwakke plekken van een broek vast met kleine metalen knopjes, klinknagels.', 'Daardoor scheurden de zakken niet meer zo snel uit.'],
+      ['Davis had alleen geen geld om zijn uitvinding te laten beschermen.', 'Daarom vroeg hij hulp aan Levi Strauss, een handelaar bij wie hij stevige stof kocht.', 'In 1873 kregen ze samen een octrooi op de broek met klinknagels.', 'De blauwe werkbroek werd een groot succes bij mijnwerkers, boeren en cowboys.', 'Ze was stevig, goedkoop en ging jarenlang mee.'],
+      ['Pas veel later werd de spijkerbroek ook een modeartikel.', 'In de jaren vijftig van de twintigste eeuw droegen filmsterren hem in films over stoere jongeren.', 'Daardoor wilden steeds meer tieners er ook een, tot ergernis van veel ouders en scholen.', 'Een spijkerbroek stond toen voor vrijheid en een beetje rebellie.', 'Op sommige scholen was het zelfs verboden om er een te dragen.'],
+      ['Tegenwoordig draagt iedereen een spijkerbroek, van kleuters tot grootouders.', 'Van rebellie is weinig meer over.', 'Maar wie goed kijkt, ziet op veel broeken nog steeds de kleine klinknagels van Jacob Davis.', 'Zo herinnert elke spijkerbroek ons nog aan de goudzoekers van toen.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 4 op het woord dat laat zien dat er veel tijd voorbij is gegaan.',
+        ok: [[3, 0, 'later']], al: 3, hint: '',
+        uitleg: '"Pas veel later" laat zien dat er een flinke tijd zit tussen de werkbroek en het modeartikel.' },
+      { vh: 'bewaken', vorm: 'mc', v: 'Welk probleem loste Jacob Davis op?',
+        o: [{ t: 'Broeken van werklui scheurden snel.', ok: 1 }, { t: 'Goudzoekers konden geen goud vinden in de mijnen en de rivieren in het westen.', f: 'eigen' }, { t: 'Spijkerbroeken waren te duur.', f: 'eigen' }, { t: 'Er was geen blauwe stof.', f: 'eigen' }],
+        bw: [1, 1], hint: '',
+        uitleg: 'De broeken van goudzoekers scheurden snel. Met klinknagels maakte Davis ze steviger.' },
+      { vh: 'woord', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 3 op het woord dat betekent: het recht dat alleen jij een uitvinding mag maken.',
+        ok: [[2, 2, 'octrooi']], al: 2, hint: '',
+        uitleg: 'Een octrooi beschermt een uitvinding: alleen de uitvinder mag die maken of verkopen.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Ouders en scholen waren in de jaren vijftig blij dat tieners spijkerbroeken droegen.', ok: 'niet', bw: [3, 2], hint: '',
+        uitleg: 'Er staat dat tieners spijkerbroeken wilden "tot ergernis van veel ouders en scholen". Ze waren dus niet blij.' },
+      { vh: 'verwijzen', vorm: 'mc', v: 'Wie is "hij" in de zin "bij wie hij stevige stof kocht" in alinea 3?',
+        o: [{ t: 'Jacob Davis', ok: 1 }, { t: 'Levi Strauss, de handelaar die de stevige stof aan de kleermaker verkocht', f: 'verwijs' }, { t: 'Een goudzoeker', f: 'verwijs' }, { t: 'Een filmster', f: 'verwijs' }],
+        bw: [2, 1], hint: '',
+        uitleg: 'Davis kocht stof bij Levi Strauss. "Hij" is dus Jacob Davis.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'toets2-78-1', thema: 'toets', niv: 8, toets: 7, versie: 2, nr: 1, titel: 'Hoe beschermt een vaccin je?', struct: 'oorzaak',
+    al: [
+      ['Je lichaam wordt elke dag aangevallen door bacteriën en virussen.', 'Meestal merk je daar niets van, omdat je afweersysteem ze opruimt.', 'Maar sommige ziekteverwekkers zijn zo gevaarlijk dat je er erg ziek van kunt worden voordat je lichaam ze heeft verslagen.', 'Daar helpt een vaccin tegen.', 'Maar hoe werkt zo\'n prik eigenlijk precies?'],
+      ['Om te begrijpen hoe een vaccin werkt, moet je eerst weten hoe je afweersysteem leert.', 'Als je voor het eerst ziek wordt van een bepaald virus, duurt het een paar dagen voordat je lichaam de juiste afweerstoffen heeft gemaakt.', 'Daarna onthoudt je afweersysteem hoe dat virus eruitziet.', 'Komt hetzelfde virus later terug, dan kan je lichaam veel sneller reageren.', 'Vaak word je dan helemaal niet meer ziek.', 'Of je wordt veel minder ziek dan de eerste keer.'],
+      ['Een vaccin maakt slim gebruik van dat geheugen.', 'Het bevat een verzwakte of onschadelijke versie van de ziekteverwekker, of alleen een klein stukje ervan.', 'Daar word je niet ziek van, maar je afweersysteem leert er wel van.', 'Zo ben je beschermd voordat je de echte ziekteverwekker ooit tegenkomt.', 'Je lichaam is dan als het ware al getraind.'],
+      ['Soms heb je na een prik een dag last van een zere arm of een beetje koorts.', 'Dat is een teken dat je afweersysteem aan het werk is.', 'Bij sommige vaccins is na een paar jaar een nieuwe prik nodig, omdat het geheugen van je afweersysteem langzaam minder wordt.'],
+      ['Als veel mensen zijn ingeënt, kan een ziekte zich bovendien moeilijk verspreiden.', 'Daardoor worden ook mensen beschermd die zelf geen vaccin kunnen krijgen, zoals heel jonge baby\'s.', 'Dat noemen deskundigen groepsbescherming.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'mc', v: 'Waarom legt de schrijver in alinea 2 eerst uit hoe het afweersysteem leert?',
+        o: [{ t: 'Omdat je dat moet weten om te snappen hoe een vaccin werkt', ok: 1 }, { t: 'Omdat hij wil laten zien dat je zonder vaccin nooit ziek wordt van een virus of een bacterie', f: 'omgekeerd' }, { t: 'Omdat het een ander onderwerp is', f: 'structuur' }, { t: 'Om de tekst langer te maken', f: 'eigen' }],
+        bw: [1, 0], hint: '',
+        uitleg: 'Een vaccin maakt gebruik van het geheugen van je afweersysteem. Daarom moet je eerst weten hoe dat geheugen werkt.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 3 op de zin die zegt wat er in een vaccin zit.',
+        ok: [[2, 1]], al: 2, hint: '',
+        uitleg: 'Een vaccin bevat een verzwakte of onschadelijke versie van de ziekteverwekker, of een klein stukje ervan.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Een zere arm na een prik betekent dat het vaccin niet werkt.', ok: 'niet', bw: [3, 1], hint: '',
+        uitleg: 'Een zere arm is juist een teken dat je afweersysteem aan het werk is.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 3 staat "Een vaccin maakt slim gebruik van dat geheugen". Klik in alinea 2 op het woord waar "dat geheugen" bij hoort.',
+        ok: [[1, 2, 'afweersysteem']], al: 1, hint: '',
+        uitleg: 'Het gaat om het geheugen van je afweersysteem: het onthoudt hoe een virus eruitziet.' },
+      { vh: 'kritisch', vorm: 'mc', v: 'Wat wil de schrijver met de laatste alinea duidelijk maken?',
+        o: [{ t: 'Inenten beschermt ook anderen.', ok: 1 }, { t: 'Heel jonge baby\'s hebben geen afweersysteem en worden daarom vaker ziek dan anderen.', f: 'eigen' }, { t: 'Vaccins zijn gevaarlijk.', f: 'omgekeerd' }, { t: 'Je hebt maar één prik nodig.', f: 'verkeerdeplek' }],
+        bw: [4, 1], hint: '',
+        uitleg: 'Als veel mensen zijn ingeënt, worden ook mensen beschermd die zelf geen vaccin kunnen krijgen.' }
+    ] },
+  { id: 'toets2-78-2', thema: 'toets', niv: 8, toets: 7, versie: 2, nr: 2, titel: 'Gratis met de bus naar school', struct: 'betoog',
+    al: [
+      ['Elke ochtend fiets ik twaalf kilometer naar school, ook als het regent of hard waait.', 'Een busabonnement kunnen mijn ouders niet betalen.', 'Ik vind dat scholieren gratis met het openbaar vervoer naar school moeten kunnen reizen.', 'Dat zou voor duizenden leerlingen in Nederland een groot verschil maken.'],
+      ['Mijn eerste argument is dat het eerlijker is.', 'Studenten van het mbo, het hbo en de universiteit krijgen in Nederland een studentenreisproduct, waarmee ze goedkoop of gratis reizen.', 'Scholieren op de middelbare school krijgen dat niet, terwijl zij vaak ook ver moeten reizen.', 'Vooral leerlingen op het platteland zijn de dupe, omdat de dichtstbijzijnde school daar soms ver weg is.'],
+      ['Daarnaast is het goed voor het milieu en de veiligheid.', 'Nu brengen veel ouders hun kinderen met de auto naar school, vooral als het slecht weer is.', 'Dat zorgt voor drukte en gevaarlijke situaties bij het schoolplein.', 'Als scholieren gratis met de bus kunnen, laten meer ouders de auto staan.', 'Dat levert schonere lucht en rustigere straten rond de school op.'],
+      ['Tegenstanders vinden het te duur.', 'Zij vinden dat ouders zelf moeten betalen voor het vervoer van hun kinderen.', 'Natuurlijk kost het geld, maar daar staat tegenover dat er minder files en minder ongelukken zijn.', 'Bovendien hoeven leerlingen dan niet meer te kiezen voor de dichtstbijzijnde school, als een school verderop beter bij hen past.', 'Dat komt hun schoolprestaties ten goede.'],
+      ['Ik roep de politiek daarom op om dit goed te onderzoeken.', 'Elke leerling verdient een eerlijke kans om veilig op school te komen.', 'Waar je ook woont en hoeveel geld je ouders ook verdienen.']
+    ],
+    vragen: [
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 1 op de zin met het standpunt van de schrijver.',
+        ok: [[0, 2]], al: 0, hint: '',
+        uitleg: 'Het standpunt is: scholieren moeten gratis met het openbaar vervoer naar school kunnen reizen.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom zijn vooral leerlingen op het platteland de dupe?',
+        o: [{ t: 'Hun school ligt vaak verder weg.', ok: 1 }, { t: 'Er rijden op het platteland helemaal geen bussen tussen de dorpen en de stad.', f: 'eigen' }, { t: 'Zij hebben geen fiets.', f: 'eigen' }, { t: 'Zij krijgen een studentenreisproduct.', f: 'verkeerdeplek' }],
+        bw: [1, 3], hint: '',
+        uitleg: 'Op het platteland is de dichtstbijzijnde school soms ver weg. Die leerlingen moeten dus ver reizen.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Volgens de schrijver krijgen middelbare scholieren al een studentenreisproduct.', ok: 'niet', bw: [1, 2], hint: '',
+        uitleg: 'Studenten van mbo, hbo en universiteit krijgen dat wel, scholieren op de middelbare school niet.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 4 op het woord waarmee de schrijver nog een argument toevoegt.',
+        ok: [[3, 3, 'Bovendien']], al: 3, hint: '',
+        uitleg: '"Bovendien" voegt een extra voordeel toe: leerlingen kunnen de school kiezen die het best bij hen past.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "de dupe zijn" in alinea 2?',
+        o: [{ t: 'Er nadeel van hebben', ok: 1 }, { t: 'Als eerste aan de beurt zijn bij het instappen in de bus', f: 'eigen' }, { t: 'Er voordeel van hebben', f: 'omgekeerd' }, { t: 'Er niets van merken', f: 'eigen' }],
+        bw: [1, 3], hint: '',
+        uitleg: 'Wie de dupe is, heeft er last of nadeel van.' }
+    ] },
+  { id: 'toets2-78-3', thema: 'toets', niv: 8, toets: 7, versie: 2, nr: 3, titel: 'Te veel licht in de nacht', struct: 'probleem',
+    al: [
+      ['Kijk op een heldere nacht omhoog in een stad, en je ziet maar een paar sterren.', 'Ga je naar een donker natuurgebied, dan zie je er ineens duizenden.', 'Het verschil komt door lichtvervuiling: het kunstlicht van lantaarnpalen, kassen, reclameborden en gebouwen.', 'Al dat licht straalt omhoog en maakt de lucht boven steden en dorpen lichter.'],
+      ['Nederland is een van de landen met de meeste lichtvervuiling ter wereld.', 'Op veel plekken wordt het \'s nachts nooit meer echt donker.', 'Dat is niet alleen jammer voor wie naar de sterren wil kijken.', 'Sterrenkundigen moeten met hun telescopen steeds verder weg om nog goed te kunnen waarnemen.', 'Ook voor dieren heeft het grote gevolgen.'],
+      ['Veel dieren zijn juist \'s nachts actief.', 'Nachtvlinders vliegen urenlang rond een lamp in plaats van bloemen te bestuiven, en worden zo een makkelijke prooi.', 'Trekvogels gebruiken de sterren om de weg te vinden en raken door fel licht soms de weg kwijt.', 'Vleermuizen mijden verlichte plekken, waardoor ze minder plekken overhouden om te jagen.'],
+      ['Gelukkig is lichtvervuiling een probleem dat je vrij makkelijk kunt verminderen.', 'Gemeenten kiezen steeds vaker voor lampen die alleen naar beneden schijnen, of die \'s nachts gedimd worden.', 'Kassen moeten hun licht afschermen met doeken, zodat het niet naar buiten lekt.', 'En thuis kun je zelf de buitenlamp uitzetten als je die niet nodig hebt.', 'Of je kiest voor een lamp met een bewegingsmelder, die alleen aangaat als er iemand langsloopt.'],
+      ['Een donkere nacht is goed voor de natuur.', 'Ook mensen slapen beter als het \'s nachts echt donker is.', 'En wie weet zie je dan vanuit je eigen tuin weer de Melkweg.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 4 op de zin waarmee de oplossingen beginnen.',
+        ok: [[3, 0]], al: 3, hint: '',
+        uitleg: 'Met "Gelukkig is lichtvervuiling een probleem dat je vrij makkelijk kunt verminderen" begint het deel over oplossingen.' },
+      { vh: 'bewaken', vorm: 'mc', v: 'Waarom raken trekvogels door fel licht soms de weg kwijt?',
+        o: [{ t: 'Ze gebruiken de sterren om de weg te vinden.', ok: 1 }, { t: 'Ze vliegen urenlang rond een lamp in plaats van naar hun nest in het bos te gaan.', f: 'verkeerdeplek' }, { t: 'Ze worden verblind door kassen.', f: 'deel' }, { t: 'Ze zijn bang voor vleermuizen.', f: 'eigen' }],
+        bw: [2, 2], hint: '',
+        uitleg: 'Trekvogels vinden de weg met behulp van de sterren. Door kunstlicht zien ze die minder goed.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 3 staat "waardoor ze minder plekken overhouden". Klik in die zin op het woord waarnaar "ze" verwijst.',
+        ok: [[2, 3, 'Vleermuizen']], al: 2, hint: '',
+        uitleg: '"Ze" verwijst naar de vleermuizen, die verlichte plekken mijden.' },
+      { vh: 'infereren', vorm: 'wn', v: 'In een donker natuurgebied zijn er meer sterren dan boven een stad.', ok: 'niet', bw: [0, 2], hint: '',
+        uitleg: 'Er zijn niet meer sterren. Je ziet er alleen meer, omdat er geen kunstlicht is dat ze overstraalt.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "gedimd" in alinea 4?',
+        o: [{ t: 'Minder fel gemaakt', ok: 1 }, { t: 'Helemaal vervangen door een nieuwe lamp die alleen naar beneden schijnt', f: 'deel' }, { t: 'Feller gemaakt', f: 'omgekeerd' }, { t: 'Gekleurd', f: 'eigen' }],
+        bw: [3, 1], hint: '',
+        uitleg: 'Een lamp dimmen betekent: hem minder fel laten schijnen.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'instap-8', thema: 'instap', niv: 8, instap: true, nr: 1, titel: 'Waarom we graag griezelen', struct: 'oorzaak',
+    al: [
+      ['In een spookhuis gillen bezoekers het uit, en toch staan ze er urenlang voor in de rij.', 'Horrorfilms zijn razend populair, en ook in achtbanen zoeken mensen expres de angst op.', 'Waarom vinden we het eigenlijk leuk om bang te zijn?', 'Wetenschappers hebben daar verschillende verklaringen voor gevonden.'],
+      ['Wanneer je schrikt, maakt je lichaam het hormoon adrenaline aan.', 'Je hart gaat sneller kloppen, je ademt sneller en je spieren spannen zich aan.', 'Zo is je lichaam klaar om te vluchten of te vechten.', 'Dat reageren gebeurt automatisch, nog voordat je goed hebt nagedacht.', 'Bij onze voorouders was dat van levensbelang, bijvoorbeeld als er een wild dier opdook.'],
+      ['In een spookhuis weten je hersenen tegelijk dat er geen echt gevaar is.', 'Je lichaam schrikt, maar je verstand zegt: dit is maar spel.', 'Juist die combinatie maakt griezelen spannend en leuk.', 'Na afloop voelen veel mensen zich opgelucht en zelfs blij, omdat de spanning wegvloeit.', 'Sommigen willen daarna meteen nog een keer naar binnen.'],
+      ['Onderzoekers denken dat griezelen ook een soort oefening is.', 'In een veilige situatie ervaar je wat angst met je doet, en leer je ermee om te gaan.', 'Bovendien beleef je het vaak samen, en wie samen heeft gegild, voelt zich daarna vaak meer met elkaar verbonden.'],
+      ['Toch vindt lang niet iedereen griezelen even leuk.', 'Sommige mensen raken echt van slag van een enge film, en hebben er nachten later nog last van.', 'Griezelen is dus alleen leuk als je zelf kiest hoe ver je gaat.', 'Niemand hoeft zich te schamen als hij een enge film liever niet ziet.']
+    ],
+    vragen: [
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 3 op de zin die uitlegt waarom griezelen leuk is.',
+        ok: [[2, 2]], al: 2, hint: '',
+        uitleg: 'Juist de combinatie van een lichaam dat schrikt en een verstand dat weet dat het spel is, maakt griezelen leuk.' },
+      { vh: 'bewaken', vorm: 'mc', v: 'Wat doet adrenaline met je lichaam?',
+        o: [{ t: 'Het maakt je klaar om te vluchten of te vechten.', ok: 1 }, { t: 'Het zorgt ervoor dat je na afloop rustig en ontspannen in slaap valt.', f: 'omgekeerd' }, { t: 'Het laat je verstand nadenken.', f: 'eigen' }, { t: 'Het maakt je bang voor films.', f: 'eigen' }],
+        bw: [1, 2], hint: '',
+        uitleg: 'Door adrenaline gaan je hart en ademhaling sneller. Zo is je lichaam klaar om te vluchten of te vechten.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 3 staat "Juist die combinatie". Klik in de zin ervoor op het woord dat zegt wat je lichaam doet.',
+        ok: [[2, 1, 'schrikt']], al: 2, hint: '',
+        uitleg: 'De combinatie is: je lichaam schrikt, maar je verstand weet dat het spel is.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Volgens de tekst kun je griezelen het best samen met anderen doen.', ok: 'staat', hint: '',
+        uitleg: 'De tekst zegt dat samen griezelen je verbindt, maar niet dat het zo het best is.' },
+      { vh: 'woord', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 5 op het woord uit de uitdrukking voor: erg overstuur raken.',
+        ok: [[4, 1, 'slag']], al: 4, hint: '',
+        uitleg: '"Van slag raken" betekent: erg overstuur of in de war raken.' }
+    ] }
+);
+
 if (typeof module !== 'undefined') module.exports = { BL_THEMAS, BL_TEKSTEN, BL_MICRO, BL_VOORKENNIS, BL_VOORDOEN };
