@@ -8985,4 +8985,245 @@ BL_TEKSTEN.push(
     ] }
 );
 
+BL_THEMAS.push({ id: 'consument', naam: 'Slim kopen', ic: '🛒', zin: 'Online bestellen, achteraf betalen en niet in de val lopen.' });
+BL_VOORKENNIS.consument = { v: ['Wat heb jij voor het laatst online gekocht?', 'Hoe weet je of een webshop te vertrouwen is?'], w: [['de consument', 'iemand die producten of diensten koopt voor zichzelf'], ['de bedenktijd', 'de periode waarin je een aankoop nog mag terugsturen'], ['het abonnement', 'een afspraak waarbij je regelmatig betaalt voor iets, bijvoorbeeld elke maand'], ['de voorwaarden', 'de regels die bij een aankoop of abonnement horen']] };
+
+BL_TEKSTEN.push(
+  { id: 'v9-co-1', thema: 'consument', niv: 9, nr: 1, soort: 'instructie', titel: 'Spijt van je online aankoop?', struct: 'opsomming',
+    sam: 'Bij online kopen heb je meestal veertien dagen bedenktijd; je mag het product zonder reden terugsturen, maar er zijn uitzonderingen en soms betaal je zelf de verzendkosten.',
+    al: [
+      ['Je hebt online een jas besteld, maar als hij thuis aankomt, valt hij tegen.', 'De kleur is anders dan op de foto en de mouwen zijn te lang.', 'Gelukkig heb je als consument in de hele Europese Unie recht op bedenktijd.', 'Hieronder lees je hoe dat werkt en waar je op moet letten.'],
+      ['De bedenktijd duurt veertien dagen.', 'Die termijn begint niet op het moment dat je bestelt, maar op de dag dat je het product ontvangt.', 'Binnen die periode mag je de webshop laten weten dat je de aankoop ongedaan maakt.', 'Je hoeft daarvoor geen reden te geven: ook als je gewoon van gedachten bent veranderd, mag je het product terugsturen.'],
+      ['Daarna heb je nog eens veertien dagen om het product daadwerkelijk terug te sturen.', 'De webshop moet je het aankoopbedrag binnen veertien dagen terugbetalen, inclusief de standaardverzendkosten van de heenzending.', 'Wel mag de winkel je laten betalen voor het terugsturen, als dat duidelijk in de voorwaarden staat.', 'Lees die voorwaarden dus altijd voordat je iets bestelt.'],
+      ['Let op: de bedenktijd geldt niet voor alles.', 'Producten die speciaal voor jou zijn gemaakt, zoals een shirt met je eigen naam erop, kun je meestal niet terugsturen.', 'Hetzelfde geldt voor dingen die snel bederven, zoals verse bloemen of eten.', 'Ook verzegelde producten die je om hygiënische redenen niet terug kunt geven, zoals oordopjes, vallen erbuiten als je de verpakking hebt geopend.'],
+      ['Mag je een product dan helemaal niet uitproberen?', 'Jawel, maar alleen zoals je dat ook in een gewone winkel zou doen.', 'Een jas mag je passen, maar niet een middag dragen tijdens het fietsen.', 'Als je het product meer gebruikt dan nodig is om het te bekijken, mag de webshop een deel van het geld inhouden.'],
+      ['De bedenktijd geldt alleen bij aankopen op afstand, zoals via internet of de telefoon.', 'Koop je iets in een gewone winkel, dan heb je geen wettelijk recht om het terug te brengen.', 'Veel winkels laten het toch toe, maar dat doen ze uit klantvriendelijkheid en niet omdat het moet.']
+    ],
+    vragen: [
+      { vh: 'bewaken', vorm: 'wn', v: 'De bedenktijd begint op de dag dat je het product bestelt.', ok: 'niet', bw: [1, 1],
+        hint: 'Lees de tweede zin van alinea 2.',
+        uitleg: 'De bedenktijd begint op de dag dat je het product ontvangt, niet op de dag dat je bestelt.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Lisa bestelt een telefoonhoesje met haar eigen foto erop. Mag ze het terugsturen?',
+        o: [{ t: 'Meestal niet, want het is speciaal voor haar gemaakt.', ok: 1 }, { t: 'Ja, want binnen veertien dagen mag je alles terugsturen zonder dat je een reden geeft.', f: 'deel' }, { t: 'Ja, maar alleen in een gewone winkel.', f: 'omgekeerd' }, { t: 'Nee, want hoesjes bederven snel.', f: 'verkeerdeplek' }],
+        bw: [3, 1], hint: 'Lees alinea 4. Voor welke producten geldt de bedenktijd niet?',
+        uitleg: 'Een hoesje met haar eigen foto is speciaal voor Lisa gemaakt. Zulke producten kun je meestal niet terugsturen.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 3 op het woord waarmee een beperking op de regel ervoor begint.',
+        ok: [[2, 2, 'Wel']], al: 2,
+        hint: 'De webshop moet terugbetalen. Welk woord leidt daarna een "maar" in?',
+        uitleg: '"Wel" beperkt de regel ervoor: de webshop betaalt terug, maar je moet soms zelf het terugsturen betalen.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "de aankoop ongedaan maken" in alinea 2?',
+        o: [{ t: 'De koop terugdraaien', ok: 1 }, { t: 'Het product kapotmaken zodat je het niet meer kunt gebruiken', f: 'letterlijk' }, { t: 'Het product niet betalen', f: 'deel' }, { t: 'Een klacht indienen', f: 'eigen' }],
+        bw: [1, 2], hint: 'Wat wil je bereiken als je het product terugstuurt?',
+        uitleg: 'Iets ongedaan maken betekent: doen alsof het niet gebeurd is. Je draait de koop dus terug.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 5 op de zin die zegt wanneer de webshop geld mag inhouden.',
+        ok: [[4, 3]], al: 4,
+        hint: 'Zoek de zin met het woord "inhouden".',
+        uitleg: 'Als je het product meer gebruikt dan nodig is om het te bekijken, mag de webshop een deel van het geld inhouden.' },
+      { vh: 'kritisch', vorm: 'wn', v: 'Een winkel in de stad die kleding terugneemt, doet dat volgens de tekst uit klantvriendelijkheid.', ok: 'waar', bw: [5, 2],
+        hint: 'Lees de laatste alinea.',
+        uitleg: 'In een gewone winkel heb je geen wettelijk recht op terugbrengen. Winkels die het toch doen, doen dat uit klantvriendelijkheid.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'De meeste mensen sturen kleding terug omdat de maat niet goed is.', ok: 'staat',
+        hint: 'Staat er in de tekst waarom de meeste mensen kleding terugsturen?',
+        uitleg: 'De tekst geeft een voorbeeld van een jas die niet goed past, maar zegt niet waarom de meeste mensen iets terugsturen.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v9-co-2', thema: 'consument', niv: 9, nr: 2, titel: 'Nu kopen, later betalen', struct: 'probleem',
+    sam: 'Achteraf betalen lijkt handig en gratis, maar wie te laat betaalt, krijgt extra kosten en kan schulden opbouwen; de tekst geeft tips om dat te voorkomen.',
+    al: [
+      ['Bij veel webshops kun je kiezen voor achteraf betalen.', 'Je bestelt vandaag een paar sneakers, en pas over een paar weken hoef je te betalen.', 'Dat klinkt aantrekkelijk, en voor jongeren is het een populaire betaalmethode.', 'Toch waarschuwen deskundigen voor de gevolgen.'],
+      ['Het grootste gevaar is dat je het overzicht verliest.', 'Omdat je niet direct betaalt, voelt een aankoop minder als een uitgave.', 'Je bestelt hier iets en daar iets, en na een maand moet je ineens vijf rekeningen tegelijk betalen.', 'Dan blijkt er vaak niet genoeg geld op je rekening te staan.'],
+      ['Wie te laat betaalt, krijgt meestal eerst een herinnering.', 'Blijft betaling daarna uit, dan kan het bedrijf extra kosten in rekening brengen.', 'Uiteindelijk kan de rekening worden doorgestuurd naar een incassobureau.', 'Zo kan een aankoop van vijftig euro uitgroeien tot een veel hoger bedrag, en een schuld die je jarenlang meedraagt.'],
+      ['Waarom bieden webshops achteraf betalen eigenlijk aan?', 'Uit onderzoek blijkt dat klanten meer kopen en duurdere producten kiezen als ze niet meteen hoeven te betalen.', 'Voor de winkel is het dus een manier om de verkoop te verhogen.', 'Het betaalbedrijf verdient bovendien aan de vergoedingen die winkels betalen, en aan de extra kosten voor klanten die te laat betalen.'],
+      ['Betekent dit dat je nooit achteraf moet betalen?', 'Nee, het kan handig zijn, bijvoorbeeld als je kleding wilt passen voordat je betaalt.', 'Maar bestel alleen als je het geld nu al hebt.', 'Zet de betaaldatum direct in je agenda, en betaal liever meteen zodra je hebt besloten wat je houdt.'],
+      ['Ben je minderjarig, dan kun je bij veel aanbieders niet eens achteraf betalen.', 'De meeste betaalbedrijven vragen namelijk dat je minstens achttien jaar bent.', 'Lukt het je toch, bijvoorbeeld met de gegevens van je ouders, dan zijn zij verantwoordelijk voor de betaling.', 'Overleg dus altijd eerst thuis.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'schema', v: 'Zet de stappen in het schema in de goede volgorde.',
+        vakken: ['Eerst', 'Daarna', 'Uiteindelijk'],
+        items: ['Je krijgt een herinnering.', 'Het bedrijf rekent extra kosten.', 'Een incassobureau stuurt de rekening.'],
+        hint: 'Lees alinea 3 en let op de woorden "eerst", "daarna" en "uiteindelijk".',
+        uitleg: 'Eerst krijg je een herinnering, daarna komen er extra kosten en uiteindelijk kan een incassobureau de rekening sturen.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom voelt een aankoop met achteraf betalen minder als een uitgave?',
+        o: [{ t: 'Omdat het geld niet meteen van je rekening gaat', ok: 1 }, { t: 'Omdat de producten bij achteraf betalen goedkoper zijn dan bij gewoon betalen', f: 'eigen' }, { t: 'Omdat je ouders betalen', f: 'verkeerdeplek' }, { t: 'Omdat je het product kunt terugsturen', f: 'eigen' }],
+        bw: [1, 1], hint: 'Lees de tweede zin van alinea 2.',
+        uitleg: 'Je betaalt niet direct. Daardoor merk je niet meteen dat er geld van je rekening gaat.' },
+      { vh: 'kritisch', vorm: 'wn', v: 'Volgens de tekst heeft ook het betaalbedrijf er belang bij dat klanten te laat betalen.', ok: 'waar', bw: [3, 3],
+        hint: 'Lees de laatste zin van alinea 4. Waaraan verdient het betaalbedrijf?',
+        uitleg: 'Het betaalbedrijf verdient ook aan de extra kosten voor klanten die te laat betalen.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 6 staat "dan zijn zij verantwoordelijk". Klik in die zin op het woord waarnaar "zij" verwijst.',
+        ok: [[5, 2, 'ouders']], al: 5,
+        hint: 'Wie zijn er verantwoordelijk als hun gegevens worden gebruikt?',
+        uitleg: '"Zij" verwijst naar je ouders. Als hun gegevens worden gebruikt, moeten zij betalen.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "het overzicht verliezen" in alinea 2?',
+        o: [{ t: 'Niet meer weten hoeveel je moet betalen', ok: 1 }, { t: 'Je bestelling kwijtraken voordat die thuis wordt bezorgd', f: 'letterlijk' }, { t: 'Geen geld meer hebben', f: 'deel' }, { t: 'Te veel kopen', f: 'deel' }],
+        bw: [1, 0], hint: 'Lees de rest van alinea 2. Wat gebeurt er na een maand?',
+        uitleg: 'Na een maand blijkt dat je vijf rekeningen moet betalen. Je wist dus niet meer hoeveel je moest betalen: je was het overzicht kwijt.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 1 op het woord dat aankondigt dat er ook een nadeel komt.',
+        ok: [[0, 3, 'Toch']], al: 0,
+        hint: 'Na "Dat klinkt aantrekkelijk" volgt een tegenstelling.',
+        uitleg: '"Toch" laat zien dat er na het voordeel een nadeel komt: deskundigen waarschuwen.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Een op de vijf jongeren heeft een schuld door achteraf betalen.', ok: 'staat',
+        hint: 'Noemt de tekst een getal over jongeren met schulden?',
+        uitleg: 'De tekst waarschuwt voor schulden, maar noemt geen getal.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v9-co-3', thema: 'consument', niv: 9, nr: 3, soort: 'tabel', titel: 'Groot pak, kleine prijs?', struct: 'vergelijking',
+    sam: 'Een grote verpakking is niet altijd voordeliger; door de prijs per kilo te vergelijken zie je wat echt het goedkoopst is, zoals blijkt uit een vergelijking van muesli.',
+    al: [
+      ['In de supermarkt lijkt een grote verpakking vaak de slimste keuze.', 'Je krijgt meer, dus het zal per gram wel goedkoper zijn.', 'Maar dat is lang niet altijd zo.', 'Supermarkten weten dat klanten dit denken, en daar maken ze soms gebruik van.', 'Ze zetten grote verpakkingen bijvoorbeeld op ooghoogte, of met een opvallend bordje erbij, terwijl de kleinere verpakking per kilo voordeliger is.'],
+      ['Wil je weten wat echt het voordeligst is, kijk dan naar de prijs per kilo of per liter.', 'Die staat in Nederland verplicht op het prijskaartje bij het schap, meestal in kleine letters onder de gewone prijs.', 'Daarmee kun je producten van verschillende grootte eerlijk met elkaar vergelijken.', 'Een rekenmachine heb je dus niet nodig.', 'Let wel op dat je dezelfde eenheid vergelijkt: soms staat de prijs per kilo en soms per honderd gram vermeld.'],
+      ['Leerlingen van een vmbo-klas zochten het uit bij muesli.', 'Ze noteerden de prijzen van vier verpakkingen van hetzelfde merk en dezelfde smaak.', 'In de tabel zie je de resultaten.', 'Het grootste pak bleek niet het goedkoopst per kilo te zijn: het middelgrote pak in de aanbieding was voordeliger.'],
+      ['Ook aanbiedingen zijn niet altijd zo gunstig als ze lijken.', 'Bij "twee halen, één betalen" bespaar je alleen als je het tweede product ook echt gebruikt.', 'Gooi je de helft weg omdat het over de datum is, dan heb je eigenlijk niets bespaard.', 'Bovendien koop je door aanbiedingen soms dingen die je helemaal niet van plan was te kopen.'],
+      ['De conclusie van de klas: vergelijk altijd de prijs per kilo, en koop niet meer dan je nodig hebt.', 'Met deze twee eenvoudige regels kan een gezin per jaar een flink bedrag besparen.', 'De leerlingen willen hun onderzoek nu herhalen bij andere producten, zoals wasmiddel en frisdrank.', 'Hun resultaten willen ze delen met de ouders, via de nieuwsbrief van de school.']
+    ],
+    tabel: { titel: 'Muesli: prijs per verpakking en per kilo', kop: ['Verpakking', 'Prijs', 'Prijs per kilo'], rijen: [['375 gram', '€ 2,25', '€ 6,00'], ['750 gram', '€ 3,90', '€ 5,20'], ['750 gram (aanbieding)', '€ 3,30', '€ 4,40'], ['1500 gram', '€ 7,50', '€ 5,00']], bron: 'Onderzoek van een vmbo-klas (voorbeeld)' },
+    vragen: [
+      { vh: 'bewaken', vorm: 'mc', v: 'Welke verpakking is volgens de tabel het voordeligst?',
+        o: [{ t: '750 gram (aanbieding)', ok: 1 }, { t: '1500 gram, want dat is de grootste verpakking', f: 'eigen' }, { t: '375 gram', f: 'omgekeerd' }, { t: '750 gram', f: 'deel' }],
+        hint: 'Kijk in de kolom "Prijs per kilo". Welk bedrag is het laagst?',
+        uitleg: 'De aanbieding van 750 gram kost € 4,40 per kilo. Dat is het laagste bedrag.' },
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 1 op de zin die laat zien dat winkels slim inspelen op wat klanten denken.',
+        ok: [[0, 3]], al: 0,
+        hint: 'Zoek de zin waarin "supermarkten" iets weten.',
+        uitleg: 'Supermarkten weten dat klanten denken dat groot goedkoper is, en daar maken ze soms gebruik van.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Het pak van 1500 gram is per kilo duurder dan het pak van 750 gram in de aanbieding.', ok: 'waar', bw: [2, 3],
+        hint: 'Vergelijk de prijs per kilo van die twee pakken in de tabel.',
+        uitleg: 'Het grote pak kost € 5,00 per kilo, de aanbieding € 4,40. Het grote pak is dus duurder per kilo.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat is "het schap" in alinea 2?',
+        o: [{ t: 'De plank in de winkel waarop producten staan', ok: 1 }, { t: 'Het etiket dat op de verpakking van het product zelf is geplakt', f: 'verkeerdeplek' }, { t: 'De kassa', f: 'eigen' }, { t: 'De folder met aanbiedingen', f: 'eigen' }],
+        bw: [1, 1], hint: 'Waar zit het prijskaartje in een supermarkt?',
+        uitleg: 'Een schap is een plank in de winkel. Het prijskaartje zit aan de rand van die plank.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 4 op het woord dat aankondigt dat er nog een nadeel van aanbiedingen komt.',
+        ok: [[3, 3, 'Bovendien']], al: 3,
+        hint: 'Zoek een signaalwoord van opsomming aan het begin van een zin.',
+        uitleg: '"Bovendien" voegt een extra punt toe: je koopt door aanbiedingen soms dingen die je niet nodig hebt.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Bij "twee halen, één betalen" bespaar je volgens de tekst altijd geld.', ok: 'niet', bw: [3, 1],
+        hint: 'Lees de tweede zin van alinea 4.',
+        uitleg: 'Je bespaart alleen als je het tweede product ook echt gebruikt.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Bij wasmiddel is de grootste verpakking ook niet de goedkoopste.', ok: 'staat',
+        hint: 'Heeft de klas wasmiddel al onderzocht?',
+        uitleg: 'De klas wil wasmiddel nog onderzoeken. Er staat dus nog niets over in de tekst.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v9-co-4', thema: 'consument', niv: 9, nr: 4, soort: 'column', titel: 'Betaal je voor de schoen of voor het logo?', struct: 'betoog',
+    sam: 'De schrijver vindt dat jongeren te veel betalen voor merkkleding, omdat je vooral voor reclame en het logo betaalt; toch begrijpt hij dat jongeren erbij willen horen.',
+    al: [
+      ['Op mijn school draagt bijna iedereen dezelfde witte sneakers van een bekend merk.', 'Ze kosten meer dan honderd euro.', 'Een paar witte sneakers zonder logo, uit dezelfde soort fabriek, kost een derde daarvan.', 'Toch zou bijna niemand in mijn klas met die goedkopere schoenen naar school durven.', 'Wie het toch doet, krijgt grote kans op opmerkingen in de gang of in de groepsapp.'],
+      ['Ik vind dat we veel te veel geld uitgeven aan merkkleding.', 'Want waar betaal je eigenlijk voor?', 'Voor een groot deel niet voor de stof of het werk, maar voor de reclame.', 'Grote merken geven miljoenen uit aan reclamecampagnes, beroemde sporters en influencers.', 'Die kosten betaal jij, elke keer dat je een paar schoenen koopt.'],
+      ['Merkfans zeggen vaak dat merkkleding van betere kwaliteit is.', 'Soms is dat zo, maar zeker niet altijd.', 'Consumentenorganisaties testen regelmatig kleding en schoenen, en dan blijkt een goedkoper product soms net zo stevig te zijn als een duur merk.', 'De prijs zegt dus niet automatisch iets over de kwaliteit.', 'Bovendien worden veel goedkope en dure schoenen in dezelfde landen gemaakt, door arbeiders die daar vaak maar weinig voor verdienen.'],
+      ['Toch snap ik heel goed waarom jongeren merkkleding willen.', 'Niemand wil worden uitgelachen omdat hij er anders uitziet.', 'Kleding laat zien bij welke groep je hoort, en dat is op je vijftiende ontzettend belangrijk.', 'Het probleem zit dus niet bij de jongeren zelf, maar bij een cultuur waarin een logo bepaalt of je meetelt.'],
+      ['Wat kunnen we eraan doen?', 'Misschien moeten we gewoon vaker eerlijk tegen elkaar zeggen wat iets kost en waarom we het kopen.', 'En wie durft, kan eens een week zonder logo naar school gaan.', 'Ik denk dat we dan ontdekken dat vrienden je niet om je schoenen kiezen.', 'En misschien houden we dan geld over voor dingen die echt belangrijk zijn.']
+    ],
+    vragen: [
+      { vh: 'kritisch', vorm: 'mc', v: 'Wat is de belangrijkste mening van de schrijver?',
+        o: [{ t: 'We geven te veel geld uit aan merkkleding.', ok: 1 }, { t: 'Merkkleding is altijd van slechtere kwaliteit dan kleding zonder logo uit een andere fabriek.', f: 'omgekeerd' }, { t: 'Jongeren moeten geen witte sneakers dragen.', f: 'deel' }, { t: 'Reclame zou verboden moeten worden.', f: 'eigen' }],
+        bw: [1, 0], hint: 'Zoek de zin die begint met "Ik vind".',
+        uitleg: 'De schrijver vindt dat we veel te veel geld uitgeven aan merkkleding.' },
+      { vh: 'structuur', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 3 op de zin met het tegenargument van merkfans.',
+        ok: [[2, 0]], al: 2,
+        hint: 'Wat zeggen merkfans volgens de schrijver?',
+        uitleg: 'Merkfans zeggen dat merkkleding van betere kwaliteit is. Dat is een argument tegen de mening van de schrijver.' },
+      { vh: 'kritisch', vorm: 'wn', v: 'De schrijver geeft de jongeren zelf de schuld van het probleem.', ok: 'niet', bw: [3, 3],
+        hint: 'Lees de laatste zin van alinea 4.',
+        uitleg: 'Volgens de schrijver zit het probleem niet bij de jongeren zelf, maar bij de cultuur.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom noemt de schrijver dat de goedkope schoenen uit dezelfde soort fabriek komen?',
+        o: [{ t: 'Om te laten zien dat het verschil vooral in het logo zit', ok: 1 }, { t: 'Om te laten zien dat alle fabrieken in de wereld even goede schoenen maken', f: 'eigen' }, { t: 'Om reclame te maken voor goedkope schoenen', f: 'eigen' }, { t: 'Om te vertellen waar hij zijn schoenen koopt', f: 'eigen' }],
+        bw: [0, 2], hint: 'Als de schoenen op dezelfde manier worden gemaakt, wat is dan het verschil?',
+        uitleg: 'Als de schoenen op dezelfde manier worden gemaakt, betaal je bij het merk vooral voor het logo. Dat wil de schrijver laten zien.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 2 staat "Die kosten betaal jij". Klik in de zin ervoor op het woord dat laat zien om welke kosten het gaat.',
+        ok: [[1, 3, 'reclamecampagnes']], al: 1,
+        hint: 'Waaraan geven grote merken miljoenen uit?',
+        uitleg: '"Die kosten" zijn de kosten van reclamecampagnes, beroemde sporters en influencers.' },
+      { vh: 'woord', vorm: 'wn', v: '"Meetellen" in alinea 4 betekent hier: erbij horen en belangrijk gevonden worden.', ok: 'waar', bw: [3, 3],
+        hint: 'Het gaat over erbij horen. Wat betekent het als een logo bepaalt of je meetelt?',
+        uitleg: 'Meetellen betekent hier: erbij horen. De schrijver vindt het jammer dat een logo daarover beslist.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'De schrijver draagt zelf nooit merkkleding.', ok: 'staat',
+        hint: 'Vertelt de schrijver wat hij zelf draagt?',
+        uitleg: 'De schrijver vertelt niet wat hij zelf draagt.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v9-co-5', thema: 'consument', niv: 9, nr: 5, soort: 'verhaal', titel: 'Te mooi om waar te zijn', struct: 'tijd',
+    sam: 'Jesse bestelt dure sneakers voor een heel lage prijs bij een onbekende webshop, betaalt vooraf en krijgt nooit iets; achteraf ziet hij alle waarschuwingssignalen.',
+    al: [
+      ['Al maanden spaarde Jesse voor de nieuwe sneakers die al zijn vrienden hadden.', 'In de winkel kostten ze honderdtachtig euro, en hij had pas honderd euro bij elkaar.', 'Op een avond zag hij op sociale media een advertentie: dezelfde sneakers voor maar zestig euro.', 'Zijn hart sloeg over.', 'Zestig euro kon hij makkelijk betalen, en dan hield hij zelfs nog geld over voor een nieuw shirt.'],
+      ['De webshop zag er professioneel uit, met mooie foto\'s en een klok die aftelde: "Nog maar twee uur geldig!"', 'Jesse twijfelde even, maar de tijd liep door.', 'Hij koos zijn maat en ging naar de kassa.', 'Daar kon hij alleen via een overboeking vooraf betalen, en dat vond hij een beetje vreemd.', 'Toch maakte hij het geld over, bang om de aanbieding te missen.'],
+      ['Er kwam een bevestigingsmail, en daarna niets meer.', 'Na een week stuurde Jesse een bericht via het contactformulier, maar hij kreeg geen antwoord.', 'Toen hij de website opnieuw wilde bekijken, bestond die niet meer.', 'Zijn zestig euro was weg.', 'Hij durfde het eerst aan niemand te vertellen, omdat hij zich ontzettend dom voelde.'],
+      ['Samen met zijn moeder zocht Jesse later uit wat er mis was gegaan.', 'Ze ontdekten dat de webshop pas drie weken bestond en geen adres of telefoonnummer vermeldde.', 'De positieve beoordelingen op de site bleken nep te zijn, en op andere websites stonden juist waarschuwingen van gedupeerden.', 'Zijn moeder hielp hem om aangifte te doen bij de politie.'],
+      ['Jesse schaamde zich eerst, maar besloot daarna zijn verhaal te vertellen aan zijn klas.', '"Ik dacht dat dit mij nooit zou overkomen", zei hij.', '"Maar die klok zorgde ervoor dat ik niet meer goed nadacht."', 'Zijn mentor vroeg de klas wat Jesse anders had kunnen doen, en samen maakten ze een lijst met waarschuwingssignalen.']
+    ],
+    vragen: [
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom zette de webshop een klok op de site die aftelde?',
+        o: [{ t: 'Om klanten onder druk te zetten zodat ze snel kopen', ok: 1 }, { t: 'Om te laten zien hoelang het duurt voordat de schoenen bij de klant thuis worden bezorgd', f: 'eigen' }, { t: 'Omdat de schoenen bijna uitverkocht waren', f: 'letterlijk' }, { t: 'Om de website professioneel te laten lijken', f: 'deel' }],
+        bw: [4, 2], hint: 'Wat zegt Jesse in alinea 5 over de klok?',
+        uitleg: 'De klok moest haast veroorzaken. Jesse zegt zelf dat hij daardoor niet meer goed nadacht.' },
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 2 op de zin met een waarschuwingssignaal dat Jesse zelf al merkte.',
+        ok: [[1, 3]], al: 1,
+        hint: 'Welk deel van het betalen vond Jesse vreemd?',
+        uitleg: 'Jesse kon alleen vooraf betalen via een overboeking, en dat vond hij vreemd. Dat was een waarschuwingssignaal.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Jesse kreeg na een week een antwoord van de webshop.', ok: 'niet', bw: [2, 1],
+        hint: 'Lees de tweede zin van alinea 3.',
+        uitleg: 'Jesse kreeg geen antwoord op zijn bericht.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wie zijn "gedupeerden" in alinea 4?',
+        o: [{ t: 'Mensen die ook zijn opgelicht', ok: 1 }, { t: 'Mensen die de webshop hebben gemaakt om anderen geld afhandig te maken', f: 'omgekeerd' }, { t: 'Mensen die bij de politie werken', f: 'eigen' }, { t: 'Mensen die positieve beoordelingen schrijven', f: 'verkeerdeplek' }],
+        bw: [3, 2], hint: 'Wie schrijven er waarschuwingen over een nepwebshop?',
+        uitleg: 'Gedupeerden zijn mensen die schade hebben geleden. Hier zijn het mensen die ook zijn opgelicht door de webshop.' },
+      { vh: 'structuur', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 4 op het woord dat laat zien dat dit stuk later in de tijd speelt.',
+        ok: [[3, 0, 'later']], al: 3,
+        hint: 'Zoek een tijdwoord in de eerste zin.',
+        uitleg: '"Later" laat zien dat Jesse en zijn moeder pas na de oplichting gingen uitzoeken wat er mis was.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Een webshop zonder adres en telefoonnummer is een reden om voorzichtig te zijn.', ok: 'waar', bw: [3, 1],
+        hint: 'Wat ontdekten Jesse en zijn moeder over de webshop?',
+        uitleg: 'De webshop vermeldde geen adres of telefoonnummer. Dat was een van de signalen dat er iets mis was.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Jesse heeft zijn geld via de politie teruggekregen.', ok: 'staat',
+        hint: 'Staat er wat er na de aangifte gebeurde?',
+        uitleg: 'Er staat dat Jesse aangifte deed, maar niet of hij zijn geld terugkreeg.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v9-co-6', thema: 'consument', niv: 9, nr: 6, soort: 'twee', titel: 'Een maand gratis?', struct: 'vergelijking',
+    sam: 'Tekst A is een reclame voor een gratis proefmaand van een muziekdienst; tekst B legt uit dat zo\'n proefperiode vaak automatisch een betaald abonnement wordt en hoe je opzegt.',
+    delen: [
+      { van: 0, naam: 'Tekst A', titel: 'Probeer nu een maand gratis!', bron: 'Reclame in een app' },
+      { van: 2, naam: 'Tekst B', titel: 'Gratis proberen: lees de kleine letters', bron: 'Uitleg gebaseerd op informatie van consumentenorganisaties' }
+    ],
+    al: [
+      ['Luister onbeperkt naar meer dan honderd miljoen nummers, zonder reclame en ook zonder internet.', 'Probeer onze muziekdienst nu een maand helemaal gratis.', 'Je kunt op elk moment stoppen.', 'Duizenden tevreden luisteraars in heel Nederland gingen je al voor.'],
+      ['Meld je vandaag aan met je e-mailadres en je betaalgegevens, en begin meteen met luisteren.', 'Na de gratis maand betaal je maar € 11,99 per maand.', 'Ontdek nieuwe artiesten, maak je eigen afspeellijsten en deel ze met vrienden.'],
+      ['Veel diensten bieden een gratis proefperiode aan.', 'Dat is een eerlijke manier om iets uit te proberen, maar er zit vaak een addertje onder het gras.', 'Om je aan te melden, moet je namelijk meestal je betaalgegevens invullen.', 'Doe je na de proefperiode niets, dan loopt het abonnement automatisch door en wordt er elke maand geld afgeschreven.', 'In de reclame staat dat vaak alleen in kleine letters, of helemaal onderaan de pagina.'],
+      ['Bedrijven rekenen er eigenlijk op dat een deel van de klanten vergeet op te zeggen.', 'Iemand die een paar maanden niet oplet, betaalt zo ongemerkt tientallen euro\'s.', 'Juist daarom vragen ze je betaalgegevens al voordat je hebt besloten of je de dienst wilt houden.', 'Voor jongeren met een eigen bankrekening kan dat vervelend uitpakken, omdat het bedrag soms pas weken later opvalt.'],
+      ['Wil je zo\'n proefperiode toch gebruiken, zet dan meteen een herinnering in je telefoon, een paar dagen voor het einde.', 'Beslis dan bewust of je wilt betalen.', 'Opzeggen moet volgens de wet net zo makkelijk zijn als aanmelden: kon je je online aanmelden, dan moet je ook online kunnen opzeggen.', 'Bewaar altijd de bevestiging van je opzegging, zodat je kunt bewijzen dat je op tijd was.', 'Twijfel je of een aanbieding eerlijk is, vraag dan iemand thuis om mee te lezen.']
+    ],
+    vragen: [
+      { vh: 'kritisch', vorm: 'mc', v: 'Welke informatie staat in tekst B maar niet duidelijk in tekst A?',
+        o: [{ t: 'Dat het abonnement automatisch doorloopt als je niets doet', ok: 1 }, { t: 'Dat je honderd miljoen nummers kunt luisteren zonder reclame en zonder internet', f: 'verkeerdeplek' }, { t: 'Dat je betaalgegevens moet invullen', f: 'deel' }, { t: 'Dat de eerste maand gratis is', f: 'verkeerdeplek' }],
+        hint: 'Lees de laatste zin van alinea 3. Staat dat ook duidelijk in de reclame?',
+        uitleg: 'Tekst A zegt niet duidelijk dat het abonnement vanzelf doorloopt. Tekst B legt dat wel uit.' },
+      { vh: 'woord', vorm: 'klik', doel: 'zin', v: 'Klik in tekst B op de zin met de uitdrukking die "een verborgen nadeel" betekent.',
+        ok: [[2, 1]], al: 2,
+        hint: 'Zoek een uitdrukking met een dier erin.',
+        uitleg: '"Er zit een addertje onder het gras" betekent: er is een verborgen nadeel.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Volgens tekst B is het voor het bedrijf gunstig als klanten vergeten op te zeggen.', ok: 'waar', bw: [3, 0],
+        hint: 'Lees de eerste zin van alinea 4.',
+        uitleg: 'Bedrijven rekenen erop dat een deel van de klanten vergeet op te zeggen. Dat levert ze geld op.' },
+      { vh: 'bewaken', vorm: 'mc', v: 'Wat raadt tekst B aan om te doen als je een proefperiode begint?',
+        o: [{ t: 'Meteen een herinnering zetten voor vlak voor het einde', ok: 1 }, { t: 'Nooit je e-mailadres invullen bij het aanmelden voor een gratis proefperiode', f: 'eigen' }, { t: 'Direct opzeggen', f: 'eigen' }, { t: 'Je bankrekening blokkeren', f: 'eigen' }],
+        bw: [4, 0], hint: 'Lees de eerste zin van de laatste alinea.',
+        uitleg: 'Tekst B raadt aan om meteen een herinnering te zetten, een paar dagen voor het einde van de proefperiode.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 4 staat "Juist daarom vragen ze je betaalgegevens". Klik in de eerste zin van die alinea op het woord waar "ze" naar verwijst.',
+        ok: [[3, 0, 'Bedrijven']], al: 3,
+        hint: 'Wie vragen je betaalgegevens?',
+        uitleg: '"Ze" verwijst naar de bedrijven die een proefperiode aanbieden.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Volgens tekst B mag een bedrijf eisen dat je per brief opzegt, ook na online aanmelden.', ok: 'niet', bw: [4, 2],
+        hint: 'Lees de derde zin van alinea 5.',
+        uitleg: 'Kon je je online aanmelden, dan moet je ook online kunnen opzeggen.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'De muziekdienst uit tekst A wordt elk jaar duurder.', ok: 'staat',
+        hint: 'Staat er iets over prijsverhogingen?',
+        uitleg: 'Tekst A noemt de prijs na de gratis maand, maar niets over prijsverhogingen.' }
+    ] }
+);
+
 if (typeof module !== 'undefined') module.exports = { BL_THEMAS, BL_TEKSTEN, BL_MICRO, BL_VOORKENNIS, BL_VOORDOEN };
