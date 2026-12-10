@@ -1,5 +1,6 @@
 # Goedgekeurde taalcheck-meldingen: nagekeken, geen fout (bijv. eigennaam, vakterm of bewust foute zin in een oefening).
 # Elke regel: regel | gemarkeerd woord | tekst
+DER | der | Bovendien bleek dat bepaalde pigmenten in de loop der eeuwen van kleur zijn veranderd, waardoor het schilderij er nu anders uitziet dan Rembrandt het bedoelde.
 DEZE_WASMIDDEL | die | Lees alinea 4. Is de schrijver het met de waarschuwing eens, of spreekt hij die tegen?
 DE_ONVERWACHT | de vape | Iemand blaast het uit en geeft de vape door aan een vriend.
 DIKKEN_MAN | overlevenden hogere | Omdat er veel minder arbeiders waren, konden de overlevenden hogere lonen vragen.
@@ -8,6 +9,7 @@ DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | Mijn fiets is blauw.
 DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | Voor op je fiets zit een wit of geel lampje.
 ECHTER_2 | Echter" | "Echter" zet de computer, die vooraf geprogrammeerd moet worden, tegenover de mens die in een flits reageert.
 ECHTER_2 | Echter" | "Echter" zet de kritiek van andere onderzoekers tegenover de conclusie dat de hersenen beslissen.
+ECHTER_2 | Echter" | "Echter" zet de verdwenen zekerheid tegenover de eeuwenlange eenvoud.
 ECHTER_2 | Echter" | Alinea 2 zegt dat een beetje inflatie normaal is. "Echter" geeft aan dat het soms anders gaat.
 EEN_PAAR_DOET | Een paar jongens bekladden | Een paar jongens bekladden een bushokje met verf.
 EEN_PAAR_DOET | Een paar leerlingen lopen | Een paar leerlingen lopen, omdat ze vlak bij de school wonen.
@@ -110,6 +112,7 @@ RECHTERLIJK | Rechterlijk | Wetgevend: wetten maken. Uitvoerend: wetten uitvoere
 SAMENSTELLING_EIGENNAAM | Deliveroo werknemers | De Hoge Raad besliste in 2023 dat maaltijdbezorgers van Deliveroo werknemers zijn en geen zelfstandigen, wat gevolgen kan hebben voor andere platformbedrijven.
 STAM_DING | kan dingen | Een mier kan dingen dragen die vele keren zwaarder zijn dan zijzelf.
 STRAAT_HL | marktplein | In dezelfde periode organiseerde de gemeente voor het eerst een grote vuurwerkshow op het marktplein.
+STRAAT_HL | middenweg | Alinea 2: de canon als gedeeld erfgoed. Alinea 3: vrije keuze voor leesplezier. Alinea 5: de middenweg.
 STRAAT_HL | middenweg | Alinea 2: determinisme. Alinea 3: de vrije wil. Alinea 5: compatibilisme, de middenweg.
 VLAKBIJ | dichtbij | De maan staat dichtbij, geeft zelf geen licht en heeft geen lucht, en in 1969 liep er de eerste mens op.
 VLAKBIJ | dichterbij | De sirene komt dichterbij en de lichten zijn in haar straat. Je kunt concluderen dat de brandweer daar moest zijn.
