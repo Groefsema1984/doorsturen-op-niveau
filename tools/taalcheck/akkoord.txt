@@ -36,6 +36,7 @@ MORFOLOGIK_RULE_NL_NL | Ded | Engeland: Father Christmas. Frankrijk: Père Noël
 MORFOLOGIK_RULE_NL_NL | Ded | In Italië brengt de heks La Befana cadeaus op 6 januari, in Rusland Ded Moroz (Vadertje Vorst) met oud en nieuw, in delen van Duitsland het Christkind en in Spa
 MORFOLOGIK_RULE_NL_NL | Ded | In Rusland brengt Ded Moroz de cadeaus met oud en nieuw. Kerst zelf viert de orthodoxe kerk op 7 januari.
 MORFOLOGIK_RULE_NL_NL | Ded | La Befana komt in Italië pas in de nacht voor Driekoningen. Ded Moroz betekent Grootvader Vorst.
+MORFOLOGIK_RULE_NL_NL | Dunlosky | Dunlosky e.a. (2013), Improving students' learning with effective learning techniques: psychologicalscience.org
 MORFOLOGIK_RULE_NL_NL | Dyslexiemodus | Dyslexiemodus en dyscalculiemodus inbegrepen. Bij elk abonnement, zonder meerprijs. Wat houdt het in?
 MORFOLOGIK_RULE_NL_NL | Día | In Spanje brengen de Drie Koningen in de nacht naar 6 januari de cadeaus. Die dag heet daar Día de Reyes.
 MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Ebbinghaus ontdekte ook hoe je het vergeten tegengaat: door te herhalen.
@@ -63,6 +64,7 @@ MORFOLOGIK_RULE_NL_NL | Harper’s | Hij tekende voor het tijdschrift Harper’s
 MORFOLOGIK_RULE_NL_NL | Harper’s | Thomas Nast tekende de Kerstman vanaf 1863 in Harper’s Weekly. Zijn tekeningen bepaalden voor een groot deel hoe de Kerstman eruitziet.
 MORFOLOGIK_RULE_NL_NL | Il | Il est né, le divin Enfant
 MORFOLOGIK_RULE_NL_NL | Il | Uit Oostenrijk komt "Stille Nacht". Uit de Verenigde Staten komt "Jingle Bells". Uit Duitsland komt "O Tannenbaum" en uit Frankrijk "Il est né".
+MORFOLOGIK_RULE_NL_NL | Instruction | Rosenshine (2012), Principles of Instruction: aft.org
 MORFOLOGIK_RULE_NL_NL | Jólabókaflóð | In IJsland krijgen veel mensen op kerstavond een boek. Ze lezen de avond. Dat heet de Jólabókaflóð, de kerstboekenvloed.
 MORFOLOGIK_RULE_NL_NL | Jólabókaflóð | In welk land is het een gewoonte om op kerstavond een boek cadeau te geven en de avond te lezen (Jólabókaflóð)?
 MORFOLOGIK_RULE_NL_NL | Jólasveinar | Klopt. In IJsland komen in de verhalen in de dertien nachten voor kerst de Jólasveinar (Yule Lads). Kinderen zetten hun schoen in de vensterbank.
@@ -116,6 +118,7 @@ MORFOLOGIK_RULE_NL_NL | Posadas | Britannica Kids, Las Posadas
 MORFOLOGIK_RULE_NL_NL | Posadas | In welk land gaan mensen in de dagen voor kerst langs de huizen bij Las Posadas, om de zoektocht van Jozef en Maria na te spelen?
 MORFOLOGIK_RULE_NL_NL | Posadas | Klopt. In Mexico hoort de piñata bij de feesten van Las Posadas, in de negen dagen voor kerst.
 MORFOLOGIK_RULE_NL_NL | Posadas | Las Posadas is een traditie uit Mexico, van 16 tot 24 december. Mensen spelen na hoe Jozef en Maria een slaapplek zochten.
+MORFOLOGIK_RULE_NL_NL | Principles | Rosenshine (2012), Principles of Instruction: aft.org
 MORFOLOGIK_RULE_NL_NL | Père | De Kerstman heet in Frankrijk Père Noël. Dat betekent letterlijk "vader kerst".
 MORFOLOGIK_RULE_NL_NL | Père | Engeland: Father Christmas. Frankrijk: Père Noël. Italië: La Befana, een oude vrouw op een bezem. Rusland: Ded Moroz, Grootvader Vorst.
 MORFOLOGIK_RULE_NL_NL | Père | In Frankrijk heet de Kerstman Père ...
@@ -124,6 +127,7 @@ MORFOLOGIK_RULE_NL_NL | Quirinius | Lucas schrijft dat de volkstelling gebeurde 
 MORFOLOGIK_RULE_NL_NL | Rathausplatz | Christkindlmarkt op het Rathausplatz
 MORFOLOGIK_RULE_NL_NL | Rathausplatz | Dresden heeft de Striezelmarkt (sinds 1434), Neurenberg de Christkindlesmarkt, Straatsburg de Christkindelsmärik en Wenen de markt op het Rathausplatz.
 MORFOLOGIK_RULE_NL_NL | Reindeer | Encyclopaedia Britannica, Rudolph the Red-Nosed Reindeer
+MORFOLOGIK_RULE_NL_NL | Rosenshine | Rosenshine (2012), Principles of Instruction: aft.org
 MORFOLOGIK_RULE_NL_NL | Salzach | Het ligt vlak bij Salzburg, aan de rivier de Salzach.
 MORFOLOGIK_RULE_NL_NL | Saturnalia | De Romeinen vierden in december het feest Saturnalia.
 MORFOLOGIK_RULE_NL_NL | Saturnalia | Encyclopaedia Britannica, Saturnalia
@@ -132,6 +136,7 @@ MORFOLOGIK_RULE_NL_NL | Stole | In "How the Grinch Stole Christmas!" van Dr. Seu
 MORFOLOGIK_RULE_NL_NL | Striezelmarkt | De Striezelmarkt is genoemd naar een soort stol.
 MORFOLOGIK_RULE_NL_NL | Striezelmarkt | Dresden heeft de Striezelmarkt (sinds 1434), Neurenberg de Christkindlesmarkt, Straatsburg de Christkindelsmärik en Wenen de markt op het Rathausplatz.
 MORFOLOGIK_RULE_NL_NL | Sveriges | Sveriges Television (SVT)
+MORFOLOGIK_RULE_NL_NL | Sweller | Kirschner, Sweller en Clark (2006), Why minimal guidance during instruction does not work: caseresources.hsph.harvard.edu
 MORFOLOGIK_RULE_NL_NL | Television | Sveriges Television (SVT)
 MORFOLOGIK_RULE_NL_NL | Thank | Thank you
 MORFOLOGIK_RULE_NL_NL | Timeanddate | Timeanddate, zonnewende in december
@@ -181,6 +186,7 @@ MORFOLOGIK_RULE_NL_NL | bûche | In Frankrijk eten veel mensen met kerst een "b�
 MORFOLOGIK_RULE_NL_NL | bûche | Italië: panettone. Frankrijk: bûche de Noël. Duitsland: Stollen. Engeland: Christmas pudding.
 MORFOLOGIK_RULE_NL_NL | bûche | Klopt. Een bûche de Noël is een opgerolde cake die eruitziet als een houtblok.
 MORFOLOGIK_RULE_NL_NL | carole | Het Oudfranse carole was iets wat je met elkaar deed in een kring.
+MORFOLOGIK_RULE_NL_NL | caseresources | Kirschner, Sweller en Clark (2006), Why minimal guidance during instruction does not work: caseresources.hsph.harvard.edu
 MORFOLOGIK_RULE_NL_NL | christmas | In Engeland eten veel mensen kalkoen en daarna Christmas pudding. Aan tafel trekken ze christmas crackers open.
 MORFOLOGIK_RULE_NL_NL | christmas | In welk land eten veel mensen met kerst een kalkoen met pudding toe, en trekken ze aan christmas crackers?
 MORFOLOGIK_RULE_NL_NL | die-nee | Klopt. Diner komt uit het Frans (dîner). Daarom spreek je het uit als "die-nee".

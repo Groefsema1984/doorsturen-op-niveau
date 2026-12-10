@@ -191,3 +191,8 @@ a.vp-deur:hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(12,
 .vp-keuze-noot{grid-column:1/-1;margin:.2rem 0 0;color:var(--on-zacht)}
 .vp-keuze-noot a{font-family:var(--on-kop);font-weight:700}
 @media (max-width:760px){.vp-keuze{grid-template-columns:1fr}}
+/* Wetenschapspagina en link vanaf de voorpagina */
+.vp-waarom-link{text-align:center;margin:18px 0 0;font-weight:700}
+.verhaal .bronnen{font-size:.9rem;line-height:1.5;padding-left:1.4em}
+.verhaal .bronnen li{margin:0 0 6px}
+.verhaal sup a{text-decoration:none;font-size:.75em}
