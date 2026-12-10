@@ -7456,4 +7456,247 @@ BL_TEKSTEN.push(
     ] }
 );
 
+BL_THEMAS.push({ id: 'gezond', naam: 'Gezond leven', ic: '🍎', zin: 'Slapen, eten, bewegen en kritisch kijken naar wat je wordt aangeraden.' });
+BL_VOORKENNIS.gezond = { v: ['Hoeveel uur slaap jij meestal op een schooldag?', 'Wat vind jij een gezonde lunch?'], w: [['de puberteit', 'de tijd waarin je lichaam van kind naar volwassene verandert'], ['het hormoon', 'een stof in je lichaam die iets regelt, zoals slaap of groei'], ['de voedingsstoffen', 'de stoffen in eten die je lichaam nodig heeft'], ['verslavend', 'zo dat je er moeilijk mee kunt stoppen']] };
+
+BL_TEKSTEN.push(
+  { id: 'v7-gz-1', thema: 'gezond', niv: 7, nr: 1, titel: 'Waarom pubers ’s avonds niet moe zijn', struct: 'oorzaak',
+    sam: 'In de puberteit maakt je lichaam het slaaphormoon later aan, waardoor je later moe wordt; schermen maken dat erger, terwijl je juist veel slaap nodig hebt.',
+    al: [
+      ['Veel ouders klagen dat hun puberkind ’s avonds niet naar bed wil.', 'En ’s ochtends komt dat kind bijna niet uit bed.', 'Is dat luiheid?', 'Volgens slaaponderzoekers niet.', 'Er gebeurt in de puberteit iets in je lichaam waardoor je later moe wordt.'],
+      ['Je lichaam heeft een soort klok die bepaalt wanneer je slaap krijgt.', 'Als het donker wordt, maakt je lichaam het hormoon melatonine aan.', 'Dat hormoon zorgt ervoor dat je slaperig wordt.', 'Bij kinderen gebeurt dat vroeg op de avond.', 'In de puberteit verschuift die klok: het slaaphormoon komt later, soms wel een of twee uur.'],
+      ['Schermen maken het nog moeilijker.', 'Het licht van een telefoon of laptop lijkt voor je lichaam op daglicht.', 'Daardoor maakt je lichaam minder melatonine aan.', 'Bovendien houden spannende filmpjes, games en berichten je hoofd wakker.', 'Wie tot laat op zijn telefoon kijkt, valt dus vaak nog later in slaap.'],
+      ['Toch heb je als tiener juist veel slaap nodig.', 'Deskundigen raden voor jongeren tussen de dertien en achttien jaar acht tot tien uur slaap per nacht aan.', 'In je slaap verwerkt je brein wat je overdag hebt geleerd.', 'Wie te weinig slaapt, kan zich slechter concentreren en wordt sneller chagrijnig.'],
+      ['Wat kun je doen?', 'Leg je telefoon een uur voor het slapen weg, het liefst buiten je slaapkamer.', 'Probeer elke dag op ongeveer dezelfde tijd naar bed te gaan, ook in het weekend.', 'En ga overdag naar buiten: daglicht helpt je klok om op tijd te blijven.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'mc', v: 'Welke vraag beantwoordt deze tekst vooral?',
+        o: [{ t: 'Waarom pubers later moe worden', ok: 1 }, { t: 'Hoe je zelf een goede wekker kiest voor school', f: 'eigen' }, { t: 'Welke games het spannendst zijn om te spelen', f: 'eigen' }, { t: 'Waarom ouders altijd boos worden op hun kinderen', f: 'deel' }],
+        hint: 'Kijk naar de titel en de laatste zin van alinea 1.',
+        uitleg: 'De tekst legt uit dat er in de puberteit iets verandert waardoor je later moe wordt, en wat je eraan kunt doen.' },
+      { vh: 'woord', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 2 op de naam van het slaaphormoon.',
+        ok: [[1, 1, 'melatonine']], al: 1,
+        hint: 'Zoek het woord na "het hormoon".',
+        uitleg: 'Het slaaphormoon heet melatonine. Het zorgt ervoor dat je slaperig wordt.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'In de puberteit komt het slaaphormoon later op de avond dan bij kinderen.', ok: 'waar', bw: [1, 4],
+        hint: 'Lees de laatste zin van alinea 2.',
+        uitleg: 'In de puberteit verschuift de klok: het slaaphormoon komt later, soms een of twee uur.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 3 op het woord dat aangeeft dat er een tweede reden bij komt.',
+        ok: [[2, 3, 'Bovendien']], al: 2,
+        hint: 'De eerste reden is het licht. Welk woord kondigt de volgende reden aan?',
+        uitleg: 'Het licht van een scherm is de eerste reden. "Bovendien" kondigt de tweede aan: spannende filmpjes en berichten houden je hoofd wakker.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom is het slim om je telefoon buiten je slaapkamer te leggen?',
+        o: [{ t: 'Dan word je minder wakker gehouden.', ok: 1 }, { t: 'Dan raakt de batterij van je telefoon minder snel leeg.', f: 'eigen' }, { t: 'Dan kunnen je ouders je berichten niet lezen.', f: 'eigen' }, { t: 'Dan hoor je je wekker de volgende ochtend niet.', f: 'omgekeerd' }],
+        bw: [4, 1], hint: 'Kijk terug naar alinea 3. Wat doen schermen met je slaap?',
+        uitleg: 'Het licht en de spannende berichten van je telefoon houden je wakker. Ligt de telefoon niet naast je, dan heb je daar minder last van.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 4 op de zin die zegt hoeveel slaap jongeren nodig hebben.',
+        ok: [[3, 1]], al: 3,
+        hint: 'Zoek een zin met een aantal uren.',
+        uitleg: 'Deskundigen raden jongeren van dertien tot achttien jaar acht tot tien uur slaap per nacht aan.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'De meeste pubers slapen minder dan acht uur per nacht.', ok: 'staat',
+        hint: 'Zoek in de tekst hoeveel pubers echt slapen.',
+        uitleg: 'De tekst zegt hoeveel slaap jongeren nodig hebben, maar niet hoeveel ze echt slapen.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v7-gz-2', thema: 'gezond', niv: 7, nr: 2, soort: 'instructie', titel: 'Een gezonde lunch in vier stappen', struct: 'tijd',
+    sam: 'Met de Schijf van Vijf maak je in vier stappen een gezonde lunch: kies volkoren brood, iets erop, groente of fruit en water.',
+    al: [
+      ['Een goede lunch geeft je energie voor de rest van de schooldag.', 'Maar wat is eigenlijk een gezonde lunch?', 'Het Voedingscentrum gebruikt daarvoor de Schijf van Vijf.', 'Dat is een cirkel met vijf vakken, die laat zien wat je elke dag nodig hebt.', 'Met deze vier stappen maak je zelf een lunch die bij de Schijf van Vijf past.'],
+      ['Stap 1: kies je brood.', 'Volkoren brood is de beste keus, want het zit vol vezels.', 'Vezels zorgen ervoor dat je langer een vol gevoel hebt.', 'Witbrood is veel minder voedzaam, en na een uur heb je vaak alweer trek.'],
+      ['Stap 2: kies wat er op je brood komt.', 'Goede keuzes zijn bijvoorbeeld kaas met minder vet, pindakaas zonder toegevoegde suiker of zout, of een gekookt ei.', 'Gebruik niet te veel hagelslag of chocopasta, want daar zit veel suiker in.', 'Smeer een beetje halvarine op je brood, dan krijg je ook goede vetten binnen.'],
+      ['Stap 3: neem groente of fruit mee.', 'Denk aan een appel, een paar snoeptomaatjes of wat stukjes komkommer.', 'Die kun je makkelijk in een bakje meenemen, en zo krijg je ook vitamines binnen.', 'Groente en fruit bevatten bovendien veel vezels en weinig calorieën.'],
+      ['Stap 4: drink water.', 'Neem een flesje mee dat je op school weer kunt vullen.', 'Frisdrank en sap bevatten veel suiker, ook als ze gezond lijken.', 'Water is gratis, en je dorst is er net zo goed mee weg.', 'Met deze vier stappen heb je een lunch die je de hele middag op de been houdt.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'mc', v: 'Wat is het doel van deze tekst?',
+        o: [{ t: 'Uitleggen hoe je een gezonde lunch maakt', ok: 1 }, { t: 'Lezers overhalen om alleen nog maar volkoren brood en fruit te eten', f: 'eigen' }, { t: 'Vertellen wat de schrijver zelf elke dag eet', f: 'eigen' }, { t: 'Uitleggen hoe het Voedingscentrum werkt', f: 'deel' }],
+        hint: 'Kijk naar de titel en de laatste zin van alinea 1.',
+        uitleg: 'De tekst is een instructie: in vier stappen leer je hoe je een gezonde lunch maakt.' },
+      { vh: 'woord', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 1 op de zin die uitlegt wat de Schijf van Vijf is.',
+        ok: [[0, 3]], al: 0,
+        hint: 'Zoek de zin direct na de eerste keer dat de Schijf van Vijf genoemd wordt.',
+        uitleg: '"Dat is een cirkel met vijf vakken, die laat zien wat je elke dag nodig hebt."' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Volgens de tekst kun je beter witbrood dan volkoren brood nemen.', ok: 'niet', bw: [1, 1],
+        hint: 'Lees stap 1.',
+        uitleg: 'Volkoren brood is de beste keus, omdat het vol vezels zit. Witbrood is minder voedzaam.' },
+      { vh: 'signaal', vorm: 'gat', v: 'Welk woord past op de lege plek in alinea 2?', plek: [1, 1], woord: 'want',
+        o: [{ t: 'want', ok: 1 }, { t: 'maar', f: 'signaal' }, { t: 'dus', f: 'signaal' }, { t: 'toen', f: 'signaal' }],
+        hint: 'Het tweede deel van de zin geeft de reden waarom volkoren brood de beste keus is.',
+        uitleg: 'Het zit vol vezels: dat is de reden. Een reden kondig je aan met "want".' },
+      { vh: 'infereren', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 5 op de zin die zegt waarom sap minder gezond is dan het lijkt.',
+        ok: [[4, 2]], al: 4,
+        hint: 'Wat zit er in sap volgens de tekst?',
+        uitleg: '"Frisdrank en sap bevatten veel suiker, ook als ze gezond lijken."' },
+      { vh: 'bewaken', vorm: 'mc', v: 'Wat hoort volgens de tekst níét bij een gezonde lunch?',
+        o: [{ t: 'Veel chocopasta', ok: 1 }, { t: 'Een gekookt ei op volkoren brood', f: 'deel' }, { t: 'Een bakje met snoeptomaatjes', f: 'deel' }, { t: 'Een flesje met water', f: 'deel' }],
+        hint: 'Lees stap 2 nog eens. Wat moet je niet te veel gebruiken?',
+        uitleg: 'In chocopasta zit veel suiker. Daarom moet je daar niet te veel van gebruiken.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Op elke school staat een kraan waar je je flesje gratis kunt vullen.', ok: 'staat',
+        hint: 'Zoek in de tekst of er iets over kranen op school staat.',
+        uitleg: 'Er staat dat je je flesje op school kunt vullen, maar niet dat elke school een kraan heeft.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v7-gz-3', thema: 'gezond', niv: 7, nr: 3, soort: 'tabel', titel: 'Hoeveel suiker drink je?', struct: 'vergelijking',
+    sam: 'In veel drankjes zit meer suiker dan je denkt; met water, thee zonder suiker of melk drink je gezonder.',
+    al: [
+      ['Op een warme dag heb je zin in iets lekkers en kouds.', 'Veel jongeren kiezen dan voor frisdrank, sap of een energiedrankje.', 'Maar weet jij hoeveel suiker daarin zit?', 'In de tabel staat hoeveel suikerklontjes er ongeveer in verschillende drankjes zitten.', 'Een suikerklontje weegt ongeveer vier gram.', 'Sommige getallen zullen je verbazen.'],
+      ['Een blikje gewone cola bevat ongeveer negen suikerklontjes.', 'Dat is meer dan de meeste mensen denken.', 'Een glas sinaasappelsap klinkt gezond, maar ook daarin zit veel suiker.', 'Die suiker komt uit het fruit zelf, maar voor je tanden maakt dat weinig verschil.', 'Een energiedrankje zit met zeven klontjes ook niet ver van de cola af.'],
+      ['Te veel suiker is niet goed voor je lichaam.', 'Het is slecht voor je tanden en je kunt er te zwaar door worden.', 'Bovendien geeft suiker je maar heel even energie.', 'Na een tijdje voel je je juist slapper dan daarvoor.', 'Daardoor krijg je vaak snel weer zin in iets zoets.'],
+      ['Het Voedingscentrum raadt aan om vooral water, thee of koffie zonder suiker te drinken.', 'Ook halfvolle en magere melk passen in de Schijf van Vijf.', 'Wil je toch iets met smaak?', 'Doe dan een schijfje citroen of een paar blaadjes munt in je water.', 'Zo krijg je toch een frisse smaak, zonder suiker.'],
+      ['Je hoeft niet nooit meer iets zoets te drinken.', 'Maar het helpt als je weet wat je drinkt.', 'Kijk daarom eens op het etiket van je favoriete drankje.', 'Bij "suikers" staat hoeveel gram suiker erin zit.', 'Deel dat getal door vier, dan weet je hoeveel klontjes het zijn.']
+    ],
+    tabel: { titel: 'Suiker in drankjes (ongeveer)', kop: ['Drankje', 'Suikerklontjes (4 gram)'], rijen: [['Water (glas)', '0'], ['Cola (blikje, 330 ml)', '9'], ['Energiedrank (blikje, 250 ml)', '7'], ['Sinaasappelsap (glas, 250 ml)', '5'], ['Chocolademelk (glas, 250 ml)', '5']], bron: 'Voorbeeldberekening op basis van etiketten' },
+    vragen: [
+      { vh: 'bewaken', vorm: 'mc', v: 'In welk drankje uit de tabel zitten de meeste suikerklontjes?',
+        o: [{ t: 'Cola', ok: 1 }, { t: 'Energiedrank', f: 'deel' }, { t: 'Sinaasappelsap', f: 'deel' }, { t: 'Chocolademelk', f: 'deel' }],
+        hint: 'Zoek in de tabel het hoogste getal.',
+        uitleg: 'In een blikje cola zitten ongeveer negen suikerklontjes. Dat is het meest in de tabel.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 1 op de zin die zegt hoeveel een suikerklontje weegt.',
+        ok: [[0, 4]], al: 0,
+        hint: 'Zoek een zin met een gewicht in grammen.',
+        uitleg: '"Een suikerklontje weegt ongeveer vier gram."' },
+      { vh: 'bewaken', vorm: 'wn', v: 'In sinaasappelsap zit geen suiker, omdat het van fruit is gemaakt.', ok: 'niet', bw: [1, 3],
+        hint: 'Lees alinea 2. Waar komt de suiker in sap vandaan?',
+        uitleg: 'Ook in sap zit veel suiker. Die komt uit het fruit zelf.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 3 op het woord dat nog een nadeel van suiker aankondigt.',
+        ok: [[2, 2, 'Bovendien']], al: 2,
+        hint: 'Zoek een woord met de betekenis "en ook nog".',
+        uitleg: 'Suiker is slecht voor je tanden en je gewicht. "Bovendien" geeft het nog een nadeel: de energie duurt maar kort.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Sanne drinkt elke dag twee blikjes cola. Hoeveel suikerklontjes zijn dat ongeveer?',
+        o: [{ t: '18', ok: 1 }, { t: '9', f: 'deel' }, { t: '14', f: 'eigen' }, { t: '36', f: 'eigen' }],
+        hint: 'Kijk in de tabel hoeveel klontjes er in één blikje zitten.',
+        uitleg: 'In één blikje zitten ongeveer negen klontjes. Twee blikjes is dus ongeveer 2 × 9 = 18 klontjes.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Volgens de tekst kun je op het etiket zien hoeveel suiker er in een drankje zit.', ok: 'waar', bw: [4, 3],
+        hint: 'Lees de laatste alinea.',
+        uitleg: 'Bij "suikers" op het etiket staat hoeveel gram suiker erin zit.' },
+      { vh: 'woord', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 3 op het woord dat het tegenovergestelde is van "met veel energie".',
+        ok: [[2, 3, 'slapper']], al: 2,
+        hint: 'Hoe voel je je na een tijdje, als de suiker op is?',
+        uitleg: 'Na een tijdje voel je je "slapper": je hebt juist minder energie.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v7-gz-4', thema: 'gezond', niv: 7, nr: 4, soort: 'column', titel: 'Een vape is geen snoepje', struct: 'betoog',
+    sam: 'De schrijver vindt dat jongeren niet moeten vapen, omdat nicotine snel verslavend is en slecht voor je longen, ook al lijkt een vape onschuldig.',
+    al: [
+      ['Op het schoolplein zie ik het steeds vaker: een wolkje met een zoete geur.', 'Iemand blaast het uit en geeft de vape door aan een vriend.', 'Het ziet er vrolijk uit, met die felle kleuren.', 'Maar ik vind dat we moeten ophouden te doen alsof vapen onschuldig is.'],
+      ['In de meeste vapes zit nicotine.', 'Dat is dezelfde stof als in sigaretten, en hij is erg verslavend.', 'Jonge hersenen zijn nog in ontwikkeling en raken daardoor extra snel gewend aan nicotine.', 'Wie op zijn dertiende begint, wil vaak na een paar weken al niet meer zonder.'],
+      ['Daarnaast is vapen slecht voor je longen.', 'Je ademt kleine druppeltjes in met allerlei stoffen, waarvan sommige schadelijk zijn.', 'Jongeren die vapen, hebben vaker last van hoesten en zijn sneller buiten adem bij het sporten.', 'Wat de stoffen op lange termijn met je lichaam doen, weten onderzoekers nog niet precies.'],
+      ['Sommige leerlingen zeggen dat vapen minder erg is dan roken.', 'Misschien is dat voor een volwassen roker die wil stoppen zo.', 'Maar voor iemand die nooit heeft gerookt, is dat geen goede reden om ermee te beginnen.', 'Je wordt er alleen maar afhankelijk van.'],
+      ['Niet voor niets mogen winkels in Nederland geen vapes verkopen aan jongeren onder de achttien.', 'Sinds 2024 zijn ook vapes met een smaakje, zoals aardbei of kauwgom, verboden.', 'Toch komen ze via vrienden of internet nog vaak op school terecht.', 'Daarom zeg ik: laat je niet verleiden door een leuk kleurtje.', 'Een vape is geen snoepje.']
+    ],
+    vragen: [
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 1 op de zin met het standpunt van de schrijver.',
+        ok: [[0, 3]], al: 0,
+        hint: 'Zoek de zin met "ik vind".',
+        uitleg: '"Maar ik vind dat we moeten ophouden te doen alsof vapen onschuldig is." Dat is het standpunt.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Wat is het eerste argument van de schrijver?',
+        o: [{ t: 'Nicotine is erg verslavend.', ok: 1 }, { t: 'Vapen is slecht voor je longen en conditie.', f: 'deel' }, { t: 'Vapes hebben vrolijke en felle kleuren.', f: 'eigen' }, { t: 'Vapen is minder erg dan echte sigaretten roken.', f: 'omgekeerd' }],
+        bw: [1, 1], hint: 'Lees alinea 2. Waarover gaat het eerste argument?',
+        uitleg: 'Het eerste argument staat in alinea 2: in vapes zit nicotine, en die is erg verslavend.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 3 op het woord dat een tweede argument aankondigt.',
+        ok: [[2, 0, 'Daarnaast']], al: 2,
+        hint: 'Zoek een woord met de betekenis "en ook nog".',
+        uitleg: '"Daarnaast" laat zien dat er na de nicotine nog een argument komt: vapen is slecht voor je longen.' },
+      { vh: 'kritisch', vorm: 'wn', v: 'De schrijver vindt vapen voor iedereen even erg als roken.', ok: 'niet', bw: [3, 1],
+        hint: 'Lees alinea 4. Wat zegt de schrijver over een volwassen roker die wil stoppen?',
+        uitleg: 'De schrijver zegt dat vapen voor een volwassen roker die wil stoppen misschien minder erg is. Alleen voor iemand die nooit heeft gerookt, is het geen goede reden om te beginnen.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "afhankelijk" in alinea 4?',
+        o: [{ t: 'Je kunt niet meer zonder.', ok: 1 }, { t: 'Je hebt er geen last meer van.', f: 'omgekeerd' }, { t: 'Je mag het alleen met toestemming van je ouders.', f: 'eigen' }, { t: 'Je deelt het altijd met je vrienden.', f: 'eigen' }],
+        bw: [3, 3], hint: 'Kijk terug naar alinea 2. Wat gebeurt er als je verslaafd raakt?',
+        uitleg: 'Als je afhankelijk bent van nicotine, kun je er niet meer zonder. Dat is hetzelfde als verslaafd zijn.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 5 staat "Toch komen ze ... nog vaak op school terecht". Klik in de zin ervoor op het woord waarnaar "ze" verwijst.',
+        ok: [[4, 1, 'vapes']], al: 4,
+        hint: 'Wat komt er via vrienden of internet op school terecht?',
+        uitleg: '"Ze" verwijst naar de vapes, ook de vapes met een smaakje die verboden zijn.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Op de school van de schrijver zijn vapes in het hele gebouw verboden.', ok: 'staat',
+        hint: 'Zoek in de tekst wat de regels van de school zijn.',
+        uitleg: 'De tekst noemt de regels voor winkels in Nederland, maar niet de regels van de school van de schrijver.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v7-gz-5', thema: 'gezond', niv: 7, nr: 5, soort: 'verhaal', titel: 'Wakker om drie uur', struct: 'tijd',
+    sam: 'Jesse slaapt slecht doordat hij ’s nachts op zijn telefoon kijkt; na een slechte toets legt hij zijn telefoon in de gang en voelt hij zich na een paar weken beter.',
+    al: [
+      ['Het is drie uur ’s nachts als Jesse nog steeds naar het licht van zijn telefoon ligt te staren.', 'Nog één filmpje, denkt hij, en daarna nog één, en nog één.', 'Om half vier legt hij de telefoon eindelijk weg, maar slapen lukt niet meer.', 'Zijn hoofd zit vol met beelden en geluiden.'],
+      ['De volgende ochtend gaat de wekker om zeven uur.', 'Jesse drukt de wekker driemaal uit.', 'Op de fiets naar school vallen zijn ogen bijna dicht, en bij het eerste uur wiskunde zakt zijn hoofd steeds naar beneden.', 'Als de toets wordt uitgedeeld, staren de sommen hem aan alsof ze in een andere taal zijn geschreven.', 'Zelfs bij gymnastiek is hij langzamer dan normaal.'],
+      ['Een week later krijgt hij zijn cijfer terug: een 3,8.', 'Jesse schrikt enorm van dat onvoldoende cijfer.', 'Hij had best geleerd, maar hij kon zich bij de toets gewoon niet concentreren.', 'Thuis vertelt hij het aan zijn moeder.', 'Ze kijkt hem aan en zegt niets, maar Jesse weet precies wat ze denkt.'],
+      ['Die avond doet hij iets wat hij nog nooit heeft gedaan.', 'Om tien uur legt hij zijn telefoon op het kastje in de gang.', 'In bed voelt het ongewoon stil zonder meldingen.', 'Hij pakt een stripboek, leest een paar bladzijden en voor hij het weet, slaapt hij.'],
+      ['De eerste week is lastig, want hij is bang dat hij iets mist.', 'Maar na een paar weken merkt Jesse het verschil.', 'Hij komt makkelijker uit bed en in de les let hij beter op.', 'Bij de volgende toets wiskunde haalt hij een 6,9.', 'Zijn telefoon ligt nog steeds elke avond in de gang.', 'Zijn wiskundeleraar complimenteert hem zelfs met zijn concentratie.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'schema', v: 'Vul het schema in: waar gaat elke alinea over?',
+        vakken: ['Alinea 1', 'Alinea 3', 'Alinea 4'],
+        items: ['Jesse kijkt tot diep in de nacht filmpjes.', 'Jesse krijgt een slecht cijfer.', 'Jesse legt zijn telefoon in de gang.'],
+        hint: 'Lees de eerste zinnen van elke alinea.',
+        uitleg: 'In alinea 1 kijkt Jesse tot half vier filmpjes, in alinea 3 krijgt hij een 3,8 en in alinea 4 legt hij zijn telefoon in de gang.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom zegt de moeder van Jesse niets?',
+        o: [{ t: 'Jesse weet zelf al wat er misging.', ok: 1 }, { t: 'Ze is te moe om te praten na haar werk.', f: 'eigen' }, { t: 'Ze heeft niet gehoord wat Jesse zei.', f: 'eigen' }, { t: 'Ze vindt een 3,8 eigenlijk best een goed cijfer.', f: 'omgekeerd' }],
+        bw: [2, 4], hint: 'Lees de laatste zin van alinea 3. Wat weet Jesse precies?',
+        uitleg: 'Jesse weet precies wat zijn moeder denkt: dat hij te laat op zijn telefoon zat. Ze hoeft het dus niet te zeggen.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Jesse had niet geleerd voor de eerste toets wiskunde.', ok: 'niet', bw: [2, 2],
+        hint: 'Lees alinea 3. Wat zegt Jesse over leren?',
+        uitleg: 'Jesse had best geleerd. Hij kon zich alleen niet concentreren, omdat hij te weinig had geslapen.' },
+      { vh: 'woord', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 2 op de zin die laat zien dat Jesse niets van de toets begrijpt.',
+        ok: [[1, 3]], al: 1,
+        hint: 'Zoek een vergelijking met een andere taal.',
+        uitleg: 'De sommen staren hem aan "alsof ze in een andere taal zijn geschreven". Zo laat de schrijver zien dat Jesse er niets van snapt.' },
+      { vh: 'signaal', vorm: 'gat', v: 'Welk woord past op de lege plek in alinea 5?', plek: [4, 0], woord: 'want',
+        o: [{ t: 'want', ok: 1 }, { t: 'maar', f: 'signaal' }, { t: 'dus', f: 'signaal' }, { t: 'toen', f: 'signaal' }],
+        hint: 'Waarom is de eerste week lastig? Het tweede deel van de zin geeft de reden.',
+        uitleg: 'De eerste week is lastig. De reden is dat hij bang is iets te missen. Een reden kondig je aan met "want".' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in de laatste alinea op de zin die laat zien dat Jesse volhoudt.',
+        ok: [[4, 4]], al: 4,
+        hint: 'Waar ligt zijn telefoon nu elke avond?',
+        uitleg: '"Zijn telefoon ligt nog steeds elke avond in de gang." Jesse is er dus niet mee gestopt.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'De moeder van Jesse heeft hem gezegd dat hij zijn telefoon in de gang moet leggen.', ok: 'staat',
+        hint: 'Lees alinea 3 en 4. Wie bedenkt het plan?',
+        uitleg: 'Er staat niet dat zijn moeder dat heeft gezegd. Je weet alleen dat Jesse het die avond doet.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v7-gz-6', thema: 'gezond', niv: 7, nr: 6, soort: 'twee', titel: 'Sterker met een shake?', struct: 'vergelijking',
+    sam: 'Tekst A belooft dat je met een eiwitshake snel spieren krijgt; tekst B legt uit dat de meeste jongeren genoeg eiwit eten en dat spieren groeien door trainen en rust.',
+    delen: [
+      { van: 0, naam: 'Tekst A', titel: 'Word sterker in twee weken!', bron: 'Reclame op sociale media van het merk MegaSpier' },
+      { van: 2, naam: 'Tekst B', titel: 'Heb je extra eiwit nodig?', bron: 'Uitleg gebaseerd op informatie van het Voedingscentrum' }
+    ],
+    al: [
+      ['Wil jij ook stevige spieren?', 'Met de MegaSpier-shake zie je al binnen twee weken resultaat!', 'Onze shake zit boordevol eiwit, precies wat je spieren nodig hebben.', 'Topsporters gebruiken hem elke dag.', 'Je merkt het verschil meteen bij het sporten.'],
+      ['Bestel nu twee bussen en krijg de derde gratis!', 'Geschikt voor iedereen vanaf twaalf jaar.', 'Want waarom zou je wachten?', 'Op is op!'],
+      ['Eiwit is een voedingsstof die je lichaam nodig heeft om spieren te bouwen en te herstellen.', 'Je vindt eiwit in vlees, vis, eieren, melk, kaas, peulvruchten en noten.', 'De meeste mensen in Nederland krijgen met gewone maaltijden al genoeg eiwit binnen.', 'Dat geldt ook voor jongeren die sporten.', 'Ook brood en aardappelen bevatten een beetje eiwit.'],
+      ['Spieren worden niet sterker doordat je veel eiwit eet.', 'Ze groeien vooral door te trainen en daarna goed te rusten.', 'Extra eiwit dat je lichaam niet nodig heeft, maakt je dus niet sterker.', 'Bovendien zijn eiwitshakes vaak duur, en er zit soms ook veel suiker in.', 'Wie een shake drinkt in plaats van een maaltijd, mist bovendien andere belangrijke voedingsstoffen.'],
+      ['Een shake is dus niet nodig.', 'Een boterham met kaas of een schaaltje kwark na het sporten werkt net zo goed.', 'Twijfel je of je genoeg eet?', 'Vraag het dan aan een diëtist of aan je huisarts, en niet aan een reclame.', 'Die kunnen samen met jou bekijken wat jouw lichaam echt nodig heeft.', 'Gezond eten, genoeg slapen en regelmatig trainen: dat is het beste recept voor sterke spieren.']
+    ],
+    vragen: [
+      { vh: 'kritisch', vorm: 'mc', v: 'Waarom is tekst A minder betrouwbaar dan tekst B?',
+        o: [{ t: 'Het merk wil de shake verkopen.', ok: 1 }, { t: 'Tekst A is veel korter dan tekst B.', f: 'eigen' }, { t: 'In tekst A staat niets over eiwit of spieren.', f: 'omgekeerd' }, { t: 'Tekst A is geschreven voor topsporters.', f: 'eigen' }],
+        hint: 'Kijk bij de bron van elke tekst. Wie heeft tekst A gemaakt, en waarom?',
+        uitleg: 'Tekst A is reclame van het merk MegaSpier. Dat merk wil vooral zijn shakes verkopen. Tekst B is gebaseerd op het Voedingscentrum, dat niets verkoopt.' },
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in tekst B op de zin die laat zien dat tekst A niet klopt.',
+        ok: [[3, 0], [3, 2]], al: 3,
+        hint: 'Tekst A belooft sterkere spieren door eiwit. Wat zegt tekst B daarover?',
+        uitleg: '"Spieren worden niet sterker doordat je veel eiwit eet." Extra eiwit maakt je dus niet sterker, zoals tekst A belooft.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Volgens tekst B krijgen de meeste jongeren die sporten te weinig eiwit binnen.', ok: 'niet', bw: [2, 3],
+        hint: 'Lees de laatste twee zinnen van alinea 3.',
+        uitleg: 'De meeste mensen krijgen met gewone maaltijden al genoeg eiwit binnen. Dat geldt ook voor jongeren die sporten.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat is een "diëtist"?',
+        o: [{ t: 'Een deskundige op het gebied van eten', ok: 1 }, { t: 'Iemand die shakes verkoopt in een sportschool', f: 'eigen' }, { t: 'Een trainer die je helpt met sporten', f: 'eigen' }, { t: 'Een topsporter die reclame maakt', f: 'eigen' }],
+        bw: [4, 3], hint: 'De schrijver noemt de diëtist samen met de huisarts. Bij welke vraag kan een diëtist je helpen?',
+        uitleg: 'Je vraagt een diëtist om advies als je twijfelt of je genoeg eet. Een diëtist is dus een deskundige op het gebied van eten.' },
+      { vh: 'infereren', vorm: 'klik', doel: 'zin', v: 'Klik in tekst A op de zin die je haast probeert te geven.',
+        ok: [[1, 2], [1, 0]], al: 1,
+        hint: 'Zoek een zin die zegt dat je niet moet wachten.',
+        uitleg: '"Want waarom zou je wachten?" En met "Bestel nu" wil het merk dat je meteen koopt, zonder na te denken.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Volgens tekst B zit er in eiwitshakes soms veel suiker.', ok: 'waar', bw: [3, 3],
+        hint: 'Lees de laatste zin van alinea 4.',
+        uitleg: 'Eiwitshakes zijn vaak duur, en er zit soms ook veel suiker in.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Topsporters gebruiken echt elke dag de MegaSpier-shake.', ok: 'staat',
+        hint: 'Wie zegt dat topsporters de shake gebruiken? Kun je dat controleren?',
+        uitleg: 'Alleen de reclame zegt dit. Er staat geen bewijs of naam van een topsporter bij, dus je weet niet of het klopt.' }
+    ] }
+);
+
 if (typeof module !== 'undefined') module.exports = { BL_THEMAS, BL_TEKSTEN, BL_MICRO, BL_VOORKENNIS, BL_VOORDOEN };
