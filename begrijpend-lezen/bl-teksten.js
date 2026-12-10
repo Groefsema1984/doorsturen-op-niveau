@@ -11528,4 +11528,186 @@ BL_TEKSTEN.push(
     ] }
 );
 
+BL_TEKSTEN.push(
+  { id: 'toets-910-1', thema: 'toets', niv: 10, toets: 9, nr: 1, titel: 'Een dijk dwars door de zee', struct: 'tijd',
+    al: [
+      ['Wie over de Afsluitdijk rijdt, ziet aan de ene kant de Waddenzee en aan de andere kant het IJsselmeer.', 'Toch was dat IJsselmeer nog geen honderd jaar geleden een binnenzee: de Zuiderzee.', 'Die zee stond in open verbinding met de Noordzee, en bij storm kon het water ver landinwaarts komen.', 'De bouw van de dijk veranderde het landschap van Nederland ingrijpend.', 'Ook het leven van duizenden vissers zou er voorgoed door veranderen.'],
+      ['Al in de zeventiende eeuw bedachten ingenieurs plannen om de Zuiderzee af te sluiten.', 'Die plannen bleven eeuwenlang op papier staan, omdat de techniek nog niet ver genoeg was en het werk onbetaalbaar leek.', 'Aan het eind van de negentiende eeuw maakte ingenieur Cornelis Lely een uitgewerkt ontwerp.', 'Ook toen vonden veel politici het project te duur en te riskant.', 'Er moest immers een dijk van tientallen kilometers lang in open zee worden aangelegd, en zoiets had nog nooit iemand gedaan.'],
+      ['In januari 1916 sloeg het noodlot toe.', 'Tijdens een zware storm braken op verschillende plaatsen rond de Zuiderzee de dijken door, en grote delen van het land kwamen onder water te staan.', 'Bovendien was er in dezelfde periode door de Eerste Wereldoorlog een tekort aan voedsel.', 'Die twee gebeurtenissen overtuigden het parlement: in 1918 werd de Zuiderzeewet aangenomen.', 'Lely was toen minister en kon zijn eigen plan eindelijk uitvoeren.', 'Hij overleed in 1929 en heeft de voltooiing van de dijk dus niet meer meegemaakt.'],
+      ['Het werk begon in 1927.', 'Duizenden arbeiders stortten met schepen en kranen keileem en zand in zee, en verstevigden de dijk met basalt.', 'Op 28 mei 1932 werd het laatste gat gedicht.', 'Van de zee was een meer geworden, dat door het water uit de IJssel langzaam zoet werd.', 'Een jaar later werd de weg over de dijk geopend voor het verkeer.'],
+      ['De Afsluitdijk is ruim dertig kilometer lang en beschermt sindsdien een groot deel van Nederland tegen overstromingen.', 'Achter de dijk werden bovendien nieuwe polders drooggelegd, zoals de Noordoostpolder en Flevoland, waar nu boeren werken en mensen wonen.', 'Voor de vissers op de Zuiderzee was de afsluiting echter een ramp, omdat de zoutwatervis verdween.', 'Zo heeft een groot bouwwerk bijna altijd winnaars en verliezers.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'mc', v: 'Hoe is deze tekst vooral opgebouwd?',
+        o: [{ t: 'In de volgorde van de tijd', ok: 1 }, { t: 'Als betoog met argumenten en een tegenargument', f: 'structuur' }, { t: 'Als vergelijking tussen twee dijken in Nederland', f: 'structuur' }, { t: 'Als instructie in stappen', f: 'structuur' }],
+        hint: '',
+        uitleg: 'De tekst loopt van de zeventiende eeuw via 1916, 1918, 1927 en 1932 naar nu.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 3 op de zin die vertelt wat het parlement uiteindelijk besloot.',
+        ok: [[2, 3]], al: 2, hint: '',
+        uitleg: 'In 1918 werd de Zuiderzeewet aangenomen.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Zonder de storm van 1916 was de Zuiderzeewet misschien niet al in 1918 aangenomen.', ok: 'waar', bw: [2, 3], hint: '',
+        uitleg: 'De storm en het voedseltekort overtuigden het parlement. Daarvoor vonden politici het plan te duur en te riskant.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 5 op het woord dat aangeeft dat er ook een nadeel was.',
+        ok: [[4, 2, 'echter']], al: 4, hint: '',
+        uitleg: '"Voor de vissers was de afsluiting echter een ramp": na de voordelen volgt een nadeel.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "het noodlot sloeg toe" (alinea 3)?',
+        o: [{ t: 'Er gebeurde een ramp', ok: 1 }, { t: 'Iemand werd geslagen', f: 'letterlijk' }, { t: 'Er werd een belangrijk besluit genomen', f: 'verkeerdeplek' }, { t: 'Het weer werd juist beter', f: 'omgekeerd' }],
+        hint: '',
+        uitleg: 'In de zinnen erna staat dat de dijken doorbraken en het land onder water liep: een ramp.' }
+    ] },
+  { id: 'toets-910-2', thema: 'toets', niv: 10, toets: 9, nr: 2, titel: 'Stop met het verzetten van de klok', struct: 'betoog',
+    al: [
+      ['Twee keer per jaar zet half Europa de klok een uur vooruit of achteruit.', 'Op de maandag na de overgang naar zomertijd zitten veel leerlingen en werknemers gapend aan hun tafel.', 'Ik vind dat we moeten stoppen met dat heen en weer schuiven van de tijd.', 'Eén vaste tijd voor het hele jaar is beter voor onze gezondheid en ons humeur.', 'Hieronder leg ik uit waarom die verandering volgens mij al veel te lang op zich laat wachten.'],
+      ['Mijn eerste argument is dat ons lichaam niet zomaar een uur kan verspringen.', 'Onze biologische klok wordt vooral geregeld door daglicht, en die laat zich niet in één nacht verzetten.', 'Veel mensen slapen daardoor na de overgang een paar dagen slechter.', 'Volgens slaaponderzoekers duurt het soms wel een week voordat je weer helemaal in je ritme zit.', 'Wie slaperig is, is bovendien minder alert, bijvoorbeeld in het verkeer.'],
+      ['Daarnaast is de oorspronkelijke reden voor de zomertijd grotendeels verdwenen.', 'In Nederland werd de zomertijd in 1977 ingevoerd om energie te besparen, omdat mensen dan minder lang de lampen aan hoefden te hebben.', 'Tegenwoordig gebruiken we zuinige ledlampen, en de besparing is zo klein dat je die nauwelijks kunt meten.', 'Een maatregel die bijna vijftig jaar oud is, verdient dus een nieuwe beoordeling.'],
+      ['Voorstanders van de zomertijd wijzen erop dat het in de zomer \'s avonds langer licht is.', 'Dat is fijn voor wie na het werk wil sporten of op een terras wil zitten.', 'Maar ook met één vaste tijd blijven de zomeravonden lang en licht, alleen iets minder lang dan nu.', 'Dat kleine verlies weegt niet op tegen twee keer per jaar een verstoorde nachtrust voor miljoenen mensen.'],
+      ['Het Europees Parlement stemde in 2019 al voor het afschaffen van het verzetten van de klok.', 'Omdat de Europese landen het niet eens werden over welke tijd dan zou gelden, is er sindsdien niets veranderd.', 'Ik roep de Nederlandse regering daarom op om in Europa aan te dringen op een besluit, zodat we eindelijk van dit gedoe af zijn.', 'Het wordt tijd dat ons land daarin het voortouw neemt.']
+    ],
+    vragen: [
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 1 op de zin met het standpunt van de schrijver.',
+        ok: [[0, 2]], al: 0, hint: '',
+        uitleg: 'De schrijver vindt dat we moeten stoppen met het verzetten van de klok.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Volgens de schrijver bespaart de zomertijd tegenwoordig nog steeds veel energie.', ok: 'niet', bw: [2, 2], hint: '',
+        uitleg: 'Door zuinige ledlampen is de besparing zo klein dat je die nauwelijks kunt meten.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 4 op het woord waarmee de schrijver het tegenargument weerlegt.',
+        ok: [[3, 2, 'Maar']], al: 3, hint: '',
+        uitleg: '"Maar ook met één vaste tijd blijven de zomeravonden lang en licht": zo spreekt de schrijver het tegenargument tegen.' },
+      { vh: 'kritisch', vorm: 'mc', v: 'Welke uitspraak is een tegenargument dat de schrijver noemt?',
+        o: [{ t: 'In de zomer is het \'s avonds langer licht', ok: 1 }, { t: 'Je slaapt na de overgang een paar dagen slechter', f: 'omgekeerd' }, { t: 'Ledlampen zijn zuiniger dan vroegere lampen', f: 'verkeerdeplek' }, { t: 'Europese landen zijn het niet met elkaar eens', f: 'verkeerdeplek' }],
+        hint: '',
+        uitleg: 'Voorstanders van de zomertijd zeggen dat het in de zomer \'s avonds langer licht is. Dat is een tegenargument.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 2 in de tweede zin op het woord waar "die" naar verwijst.',
+        ok: [[1, 1, 'klok']], al: 1, hint: '',
+        uitleg: '"Die laat zich niet in één nacht verzetten": dat gaat over onze biologische klok.' }
+    ] },
+  { id: 'toets-910-3', thema: 'toets', niv: 10, toets: 9, nr: 3, titel: 'Zonder bijen geen appels', struct: 'probleem',
+    al: [
+      ['Bij bijen denken de meeste mensen aan honing.', 'Toch is honing lang niet het belangrijkste wat bijen ons opleveren.', 'Veel planten kunnen alleen vruchten en zaden vormen als stuifmeel van de ene bloem naar de andere wordt gebracht.', 'Dat heet bestuiving, en bijen zijn daarin de belangrijkste helpers.', 'Zonder die hulp zouden veel planten zich niet kunnen voortplanten.'],
+      ['Ongeveer driekwart van de belangrijkste voedselgewassen in de wereld is in meer of mindere mate afhankelijk van bestuivers.', 'Denk aan appels, peren, aardbeien en tomaten.', 'Zonder bijen zouden die gewassen veel minder opbrengen, en zou ons eten duurder en eentoniger worden.', 'Ook veel wilde planten, zoals klavers en bloemen in de berm, hebben bijen nodig.', 'Bijen zijn dus niet alleen belangrijk voor ons eten, maar ook voor de natuur.'],
+      ['Nederland telt ruim driehonderdvijftig soorten bijen.', 'De honingbij, die door imkers wordt gehouden, is daar maar één van.', 'De andere soorten zijn wilde bijen, zoals hommels en zandbijen, die vaak alleen leven en geen honing maken.', 'Ruim de helft van die wilde soorten staat op de Rode Lijst, een overzicht van planten en dieren die in ons land bedreigd zijn.', 'Sommige soorten zijn zelfs al helemaal uit Nederland verdwenen, en van andere soorten zijn nog maar een paar kleine groepjes over.'],
+      ['Er zijn verschillende oorzaken voor die achteruitgang.', 'Bijen vinden steeds minder bloemen, omdat bermen vaak worden gemaaid en akkers en tuinen eentoniger zijn geworden.', 'Ook bestrijdingsmiddelen tegen insecten kunnen bijen verzwakken.', 'Bovendien veranderen planten door klimaatverandering soms van bloeitijd, waardoor bijen en bloemen elkaar mislopen.', 'Vaak werken die oorzaken samen, waardoor het voor wetenschappers lastig is om precies te zeggen welke het zwaarst weegt.'],
+      ['Gelukkig kan iedereen iets doen.', 'Steeds meer gemeenten maaien hun bermen minder vaak, zodat er meer bloemen kunnen groeien.', 'In je eigen tuin of op je balkon kun je bloeiende planten neerzetten en een stukje gras laten staan.', 'Ook een bijenhotel, een blok hout met gaatjes, kan wilde bijen helpen om een plek te vinden voor hun eitjes.', 'Zo help je de bijen, en de bijen helpen ons.']
+    ],
+    vragen: [
+      { vh: 'woord', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 1 op de zin die uitlegt wat bestuiving is.',
+        ok: [[0, 2]], al: 0, hint: '',
+        uitleg: 'Bestuiving: stuifmeel wordt van de ene bloem naar de andere gebracht.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Alle bijensoorten in Nederland maken honing.', ok: 'niet', bw: [2, 2], hint: '',
+        uitleg: 'Wilde bijen leven vaak alleen en maken geen honing.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Hoe is deze tekst opgebouwd?',
+        o: [{ t: 'Belang, probleem, oorzaken, oplossingen', ok: 1 }, { t: 'Standpunt, argumenten, tegenargument', f: 'structuur' }, { t: 'Een verhaal over één imker in de volgorde van de tijd', f: 'structuur' }, { t: 'Een vergelijking tussen honingbijen en hommels', f: 'deel' }],
+        hint: '',
+        uitleg: 'Eerst waarom bijen belangrijk zijn, dan dat ze bedreigd worden, daarna de oorzaken en wat je kunt doen.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 4 op het woord dat nog een oorzaak toevoegt.',
+        ok: [[3, 3, 'Bovendien']], al: 3, hint: '',
+        uitleg: '"Bovendien" voegt aan de andere oorzaken de klimaatverandering toe.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Met "de bijen helpen ons" bedoelt de schrijver vooral dat bijen honing voor ons maken.', ok: 'niet', bw: [0, 1], hint: '',
+        uitleg: 'Volgens de tekst is honing lang niet het belangrijkste. Bijen helpen ons vooral door bestuiving van gewassen.' }
+    ] },
+  { id: 'toets2-910-1', thema: 'toets', niv: 10, toets: 9, versie: 2, nr: 1, titel: 'Waarom Nederland zakt', struct: 'oorzaak',
+    al: [
+      ['Een groot deel van Nederland ligt onder de zeespiegel.', 'Dat weet bijna iedereen, maar minder bekend is dat de bodem op veel plaatsen nog steeds verder daalt.', 'Die bodemdaling heeft verschillende oorzaken, en sommige daarvan hebben mensen zelf in de hand.', 'Wie begrijpt hoe dat werkt, snapt ook waarom het zo lastig is om er iets aan te doen.'],
+      ['De belangrijkste oorzaak ligt in het westen en noorden van het land, waar de bodem voor een groot deel uit veen bestaat.', 'Veen is ontstaan uit plantenresten die duizenden jaren in het water lagen en daardoor niet konden vergaan.', 'Om het land geschikt te maken voor koeien en akkers, pompen boeren en waterschappen het grondwater omlaag.', 'Zodra het veen droog komt te liggen, komt er zuurstof bij en gaat het alsnog rotten.', 'Daardoor klinkt de bodem in, in sommige veenweidegebieden ongeveer een centimeter per jaar.'],
+      ['Ook gaswinning zorgt voor bodemdaling.', 'In Groningen werd vanaf de jaren zestig van de vorige eeuw veel aardgas uit de diepe ondergrond gehaald.', 'Daardoor zakte de bodem daar langzaam, en ontstonden er bovendien aardbevingen die huizen beschadigden.', 'Inmiddels is de gaswinning in Groningen gestopt, maar de schade aan huizen wordt nog altijd hersteld.'],
+      ['Bodemdaling lijkt een traag probleem, maar de gevolgen zijn groot.', 'Huizen die niet op palen staan, kunnen scheuren krijgen als de grond onder hen ongelijk zakt.', 'Wegen en leidingen moeten vaker worden hersteld.', 'Bovendien komt het land steeds lager te liggen ten opzichte van het water, waardoor de kans op wateroverlast toeneemt.', 'Daarnaast komt er bij het rotten van veen veel koolstofdioxide vrij, wat bijdraagt aan klimaatverandering.'],
+      ['Een oplossing is het grondwater in veengebieden weer hoger zetten.', 'Dan blijft het veen nat en stopt het rotten grotendeels.', 'Voor veel boeren betekent dat wel dat ze anders moeten gaan werken, bijvoorbeeld met gewassen die tegen natte grond kunnen.', 'Zo moet Nederland kiezen tussen een droge bodem voor de landbouw nu en een stevige bodem voor later.', 'Over die lastige keuze wordt in de politiek, bij de waterschappen en tussen boeren onderling nog volop gediscussieerd.']
+    ],
+    vragen: [
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 2 op de zin die uitlegt waarom droog veen gaat rotten.',
+        ok: [[1, 3]], al: 1, hint: '',
+        uitleg: 'Zodra het veen droog komt te liggen, komt er zuurstof bij en gaat het alsnog rotten.' },
+      { vh: 'structuur', vorm: 'schema', v: 'Zet de oorzaak en de gevolgen in de goede volgorde.',
+        vakken: ['Oorzaak', 'Gevolg 1', 'Gevolg 2'],
+        items: ['Het grondwater wordt omlaag gepompt', 'Het veen komt droog te liggen en gaat rotten', 'De bodem daalt'],
+        hint: '',
+        uitleg: 'Door het wegpompen van water droogt het veen uit. Het rot, en daardoor zakt de bodem.' },
+      { vh: 'kritisch', vorm: 'wn', v: 'Volgens de tekst is gaswinning in heel Nederland de belangrijkste oorzaak van bodemdaling.', ok: 'niet', bw: [1, 0], hint: '',
+        uitleg: 'De belangrijkste oorzaak is het uitdrogen van veen. Gaswinning is een oorzaak in Groningen.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in de eerste zin van alinea 4 op het woord dat een tegenstelling aangeeft.',
+        ok: [[3, 0, 'maar']], al: 3, hint: '',
+        uitleg: '"Bodemdaling lijkt een traag probleem, maar de gevolgen zijn groot."' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom is het hoger zetten van het grondwater volgens de tekst niet zomaar te regelen?',
+        o: [{ t: 'Boeren moeten dan anders gaan werken', ok: 1 }, { t: 'Er is in Nederland te weinig water beschikbaar om de sloten te vullen', f: 'eigen' }, { t: 'Het veen gaat dan juist sneller rotten', f: 'omgekeerd' }, { t: 'De huizen in Groningen gaan dan scheuren', f: 'verkeerdeplek' }],
+        hint: '',
+        uitleg: 'Een hogere grondwaterstand betekent voor veel boeren dat ze anders moeten werken.' }
+    ] },
+  { id: 'toets2-910-2', thema: 'toets', niv: 10, toets: 9, versie: 2, nr: 2, titel: 'Geen reclame meer voor snoep', struct: 'betoog',
+    al: [
+      ['Wie op zijn telefoon door filmpjes scrolt, krijgt om de paar minuten een reclame te zien.', 'Heel vaak gaat het om frisdrank, chips, snoep of hamburgers.', 'Kinderen jonger dan dertien zijn al enigszins beschermd, want bedrijven hebben afgesproken dat ze ongezond eten niet op hen richten.', 'Ik vind dat die regel moet gelden voor alle jongeren tot achttien jaar.'],
+      ['Mijn eerste argument is dat reclame werkt, ook bij tieners.', 'Bedrijven geven niet voor niets miljoenen euro\'s uit aan advertenties.', 'Wie steeds beelden ziet van ijskoude frisdrank of knapperige friet, krijgt daar vanzelf zin in.', 'Tieners denken vaak dat ze zelf bepalen wat ze eten, maar ze worden meer beïnvloed dan ze beseffen.', 'Onderzoekers wijzen er bovendien op dat jongeren die veel reclame voor snoep zien, er ook vaker zelf om vragen of het kopen.'],
+      ['Daarnaast is reclame tegenwoordig veel moeilijker te herkennen dan vroeger.', 'Een influencer die enthousiast een nieuwe smaak chips proeft, lijkt gewoon iets leuks te delen.', 'Dat er geld voor is betaald, zie je vaak alleen aan een klein woordje in de beschrijving.', 'Jongeren kunnen zich daardoor moeilijk tegen zulke boodschappen wapenen.', 'Zulke filmpjes verschijnen bovendien midden tussen berichten van vrienden, waardoor ze extra betrouwbaar lijken.'],
+      ['Tegenstanders zeggen dat jongeren van vijftien of zestien heus zelf kunnen kiezen wat ze kopen.', 'Ouders en scholen zouden hun moeten leren om kritisch naar reclame te kijken.', 'Natuurlijk is dat belangrijk, maar kennis alleen is niet genoeg.', 'Ook volwassenen die weten dat reclame hen probeert te verleiden, laten zich er toch door beïnvloeden.', 'Een verbod maakt het voor iedereen makkelijker, omdat de verleiding dan simpelweg minder vaak voorbijkomt.'],
+      ['Gezond eten is voor jongeren al lastig genoeg in een omgeving vol verleiding.', 'Daarom roep ik de regering op om reclame voor ongezond eten gericht op jongeren onder de achttien te verbieden.', 'Zo krijgen jongeren meer ruimte om zelf een bewuste en gezonde keuze te maken.', 'Een snack af en toe blijft natuurlijk gewoon mogelijk, ook voor wie jonger is dan achttien, alleen worden jongeren er niet meer de hele dag toe aangezet.']
+    ],
+    vragen: [
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 1 op de zin met het standpunt van de schrijver.',
+        ok: [[0, 3]], al: 0, hint: '',
+        uitleg: 'De schrijver vindt dat de regel voor alle jongeren tot achttien moet gelden.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "zich wapenen tegen" in alinea 3?',
+        o: [{ t: 'Zich beschermen tegen', ok: 1 }, { t: 'Een wapen kopen', f: 'letterlijk' }, { t: 'Zich laten overhalen door', f: 'omgekeerd' }, { t: 'Reclame maken voor', f: 'eigen' }],
+        hint: '',
+        uitleg: 'Jongeren kunnen zich moeilijk beschermen tegen verborgen reclameboodschappen.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'Klik in de eerste zin van alinea 4 op het woord waar "hun" in de tweede zin naar verwijst.',
+        ok: [[3, 0, 'jongeren']], al: 3, hint: '',
+        uitleg: 'Ouders en scholen moeten de jongeren leren om kritisch naar reclame te kijken.' },
+      { vh: 'kritisch', vorm: 'wn', v: 'De schrijver vindt het niet belangrijk dat jongeren leren om kritisch naar reclame te kijken.', ok: 'niet', bw: [3, 2], hint: '',
+        uitleg: 'De schrijver noemt het belangrijk, maar vindt het niet genoeg.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 3 op de zin die laat zien hoe je reclame van een influencer kunt herkennen.',
+        ok: [[2, 2]], al: 2, hint: '',
+        uitleg: 'Dat er geld voor is betaald, zie je vaak alleen aan een klein woordje in de beschrijving.' }
+    ] },
+  { id: 'toets2-910-3', thema: 'toets', niv: 10, toets: 9, versie: 2, nr: 3, titel: 'Hoe het internet begon', struct: 'tijd',
+    al: [
+      ['Voor de meeste jongeren is het internet net zo gewoon als stromend water.', 'Toch is het nog niet zo oud.', 'Het ontstond in stappen, en de mensen die eraan werkten, hadden geen idee hoe groot hun uitvinding zou worden.', 'Het verhaal van het internet laat zien hoe een idee van een paar onderzoekers de hele wereld kan veranderen.'],
+      ['Het begon eind jaren zestig in de Verenigde Staten.', 'Het Amerikaanse ministerie van Defensie betaalde onderzoek naar een netwerk waarmee computers op verschillende plaatsen met elkaar konden communiceren.', 'In 1969 werden de eerste computers van vier universiteiten met elkaar verbonden.', 'Dat netwerk heette ARPANET en werd vooral gebruikt door wetenschappers, die er berichten en bestanden mee uitwisselden.', 'Het allereerste bericht kwam overigens slechts half aan, omdat het systeem na een paar letters vastliep.'],
+      ['In de jaren zeventig en tachtig groeide het netwerk langzaam.', 'Er kwamen afspraken over hoe computers gegevens naar elkaar moeten sturen, zodat ook verschillende netwerken met elkaar konden worden verbonden.', 'Zo ontstond een netwerk van netwerken: het internet.', 'Toch bleef het lange tijd een zaak van universiteiten en onderzoekers, omdat je er veel technische kennis voor nodig had.'],
+      ['De grote doorbraak kwam van de Britse onderzoeker Tim Berners-Lee.', 'Hij werkte bij het Europese onderzoekscentrum CERN in Zwitserland en bedacht in 1989 een systeem om documenten via het internet aan elkaar te koppelen.', 'Met één klik op een link kon je zo naar een andere pagina gaan.', 'Dat systeem noemde hij het world wide web, en in 1991 ging de eerste website online.'],
+      ['Berners-Lee vroeg geen geld voor zijn uitvinding, en CERN stelde het web in 1993 vrij beschikbaar voor iedereen.', 'Daardoor kon iedereen websites maken zonder ervoor te betalen.', 'Binnen een paar jaar kwamen er miljoenen pagina\'s bij, en veranderde het internet van een netwerk voor geleerden in iets voor de hele wereld.', 'Het web dat jij elke dag gebruikt, bestaat dus pas iets meer dan dertig jaar.', 'Wat er de komende dertig jaar bijkomt, kan niemand voorspellen, maar dat het internet nog flink zal veranderen, staat wel vast.']
+    ],
+    vragen: [
+      { vh: 'bewaken', vorm: 'wn', v: 'Het internet en het world wide web zijn volgens de tekst hetzelfde.', ok: 'niet', bw: [3, 3], hint: '',
+        uitleg: 'Het internet is een netwerk van netwerken. Het web is een systeem dat later is bedacht om pagina\'s via het internet aan elkaar te koppelen.' },
+      { vh: 'woord', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 3 op de zin die uitlegt wat het internet eigenlijk is.',
+        ok: [[2, 2]], al: 2, hint: '',
+        uitleg: 'Het internet is een netwerk van netwerken.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom groeide het web na 1993 zo snel?',
+        o: [{ t: 'Iedereen mocht het gratis gebruiken', ok: 1 }, { t: 'Het ministerie van Defensie betaalde voor elke nieuwe website een vast bedrag', f: 'verkeerdeplek' }, { t: 'Er was geen technische kennis meer nodig om computers te bouwen', f: 'eigen' }, { t: 'Er kwamen minder universiteiten', f: 'eigen' }],
+        hint: '',
+        uitleg: 'CERN stelde het web vrij beschikbaar. Daardoor kon iedereen zonder te betalen websites maken.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 3 op het woord dat een tegenstelling aangeeft in de laatste zin.',
+        ok: [[2, 3, 'Toch']], al: 2, hint: '',
+        uitleg: '"Toch bleef het lange tijd een zaak van universiteiten": ondanks de groei was het nog niet voor iedereen.' },
+      { vh: 'structuur', vorm: 'schema', v: 'Zet de gebeurtenissen in de goede volgorde.',
+        vakken: ['Eerst', 'Daarna', 'Daarna', 'Als laatste'],
+        items: ['Vier universiteiten worden verbonden', 'Berners-Lee bedenkt het web', 'De eerste website gaat online', 'CERN stelt het web vrij beschikbaar'],
+        hint: '',
+        uitleg: '1969 ARPANET, 1989 het web bedacht, 1991 eerste website, 1993 vrij beschikbaar.' }
+    ] },
+  { id: 'instap-10', thema: 'instap', niv: 10, instap: true, nr: 1, titel: 'De wolf is terug', struct: 'probleem',
+    al: [
+      ['Ruim honderd jaar lang leefden er geen wolven in Nederland.', 'Boeren en jagers hadden ze in de negentiende eeuw uitgeroeid, omdat ze schapen en ander vee doodden.', 'In 2015 werd er voor het eerst weer een wolf in ons land gezien, en een paar jaar later vestigden de eerste wolven zich op de Veluwe.', 'In 2019 werden daar voor het eerst sinds lange tijd weer welpen geboren.', 'Inmiddels leven er in verschillende provincies wolvenroedels, en hun aantal groeit nog elk jaar.'],
+      ['De wolven kwamen niet uit een dierentuin, maar liepen zelf vanuit Duitsland en Polen ons land binnen.', 'Daar wordt de wolf al jaren streng beschermd, waardoor het aantal dieren sterk is gegroeid.', 'Jonge wolven verlaten op een gegeven moment hun roedel en zoeken een eigen gebied, soms honderden kilometers verderop.', 'Een gezonde volwassen wolf kan in één nacht tientallen kilometers afleggen, waardoor zo\'n tocht naar Nederland niet uitzonderlijk is.'],
+      ['Natuurbeschermers zijn erg blij met de terugkeer van dit roofdier.', 'Wolven jagen vooral op herten en wilde zwijnen, en houden zo het aantal van die dieren in toom.', 'Daardoor krijgen jonge bomen en planten meer kans om te groeien.', 'Bovendien ruimen wolven zieke en zwakke dieren op, wat het hele ecosysteem gezonder kan maken.', 'Volgens hen hoort de wolf gewoon bij een gezonde natuur.'],
+      ['Schapenhouders zijn veel minder enthousiast.', 'Een wolf maakt geen onderscheid tussen een wild dier en een schaap in de wei, en op sommige plaatsen worden regelmatig schapen gedood.', 'De overheid vergoedt de schade en helpt boeren met hogere hekken met stroomdraad.', 'Toch vinden veel schapenhouders dat niet genoeg, omdat het verlies van hun dieren ook emotioneel zwaar is.'],
+      ['Ook sommige bewoners van dorpen in de buurt maken zich zorgen, vooral nu wolven af en toe dicht bij huizen en wandelpaden opduiken.', 'Deskundigen benadrukken dat wolven mensen normaal gesproken mijden, maar dat je ze nooit moet voeren.', 'Een wolf die gewend raakt aan eten van mensen, kan brutaal worden.', 'Hoe we in een dichtbevolkt land als Nederland samenleven met de wolf, is daarom een vraag waar nog lang over gediscussieerd zal worden.']
+    ],
+    vragen: [
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 2 op de zin die vertelt waar de wolven vandaan kwamen.',
+        ok: [[1, 0]], al: 1, hint: '',
+        uitleg: 'De wolven liepen zelf vanuit Duitsland en Polen ons land binnen.' },
+      { vh: 'kritisch', vorm: 'mc', v: 'Welk argument van natuurbeschermers staat in de tekst?',
+        o: [{ t: 'Wolven houden het aantal herten en zwijnen in toom', ok: 1 }, { t: 'Wolven vallen bijna nooit schapen in de wei aan', f: 'omgekeerd' }, { t: 'De overheid vergoedt alle schade', f: 'verkeerdeplek' }, { t: 'Wolven komen uit de dierentuin', f: 'omgekeerd' }],
+        hint: '',
+        uitleg: 'Natuurbeschermers zeggen dat wolven het aantal herten en wilde zwijnen in toom houden.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 4 op het woord dat laat zien dat de hulp niet alles oplost.',
+        ok: [[3, 3, 'Toch']], al: 3, hint: '',
+        uitleg: '"Toch vinden veel schapenhouders dat niet genoeg."' },
+      { vh: 'woord', vorm: 'wn', v: 'Met "in toom houden" bedoelt de schrijver dat wolven het aantal herten en zwijnen beperken.', ok: 'waar', bw: [2, 1], hint: '',
+        uitleg: 'Iets in toom houden betekent: zorgen dat het niet te groot wordt.' },
+      { vh: 'infereren', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 5 op de zin die uitlegt waarom je een wolf nooit moet voeren.',
+        ok: [[4, 2]], al: 4, hint: '',
+        uitleg: 'Een wolf die gewend raakt aan eten van mensen, kan brutaal worden.' }
+    ] }
+);
+
 if (typeof module !== 'undefined') module.exports = { BL_THEMAS, BL_TEKSTEN, BL_MICRO, BL_VOORKENNIS, BL_VOORDOEN, BL_BEGRIPPEN, BL_EXAMEN };
