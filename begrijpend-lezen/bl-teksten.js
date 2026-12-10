@@ -10084,4 +10084,192 @@ BL_TEKSTEN.push(
     ] }
 );
 
+BL_TEKSTEN.push(
+  { id: 'toets-89-1', thema: 'toets', niv: 9, toets: 8, nr: 1, titel: 'Plastic dat je niet ziet', struct: 'probleem',
+    al: [
+      ['Een plastic flesje dat in zee belandt, verdwijnt nooit helemaal.', 'Door zon, zout water en golven valt het langzaam uit elkaar in steeds kleinere stukjes.', 'Deeltjes kleiner dan vijf millimeter heten microplastics.', 'Ze zijn zo klein dat je de meeste niet eens met het blote oog kunt zien.', 'Juist daardoor zijn ze zo moeilijk op te ruimen.'],
+      ['Microplastics komen niet alleen van afval in zee.', 'Ze ontstaan ook bij het wassen van kleding van kunststof, zoals fleecetruien, waarbij kleine vezels met het waswater wegspoelen.', 'Ook autobanden slijten op de weg, en dat stof komt via regenwater in sloten en rivieren terecht.', 'Inmiddels worden microplastics overal gevonden: in de oceaan, in bodems, op bergtoppen en zelfs in sneeuw op de Noordpool.'],
+      ['Dieren krijgen de deeltjes binnen met hun voedsel.', 'Vissen, schelpdieren en vogels zien ze aan voor eten, of slikken ze ongemerkt in.', 'Via de voedselketen kunnen microplastics zo ook bij mensen terechtkomen.', 'Onderzoekers hebben ze aangetroffen in drinkwater, in zout en in menselijk bloed.', 'Hoe ze precies in het bloed terechtkomen, wordt nog onderzocht.'],
+      ['Wat microplastics precies met onze gezondheid doen, is nog niet duidelijk.', 'Daar wordt op dit moment veel onderzoek naar gedaan.', 'Wel maken wetenschappers zich zorgen, omdat de hoeveelheid plastic in het milieu nog elk jaar toeneemt en de deeltjes er niet meer uit te halen zijn.'],
+      ['De belangrijkste oplossing is daarom: voorkomen dat plastic in het milieu komt.', 'Overheden verbieden steeds vaker plastic producten voor eenmalig gebruik, zoals rietjes en bestek.', 'Fabrikanten werken aan wasmachines met een filter dat vezels opvangt.', 'En zelf kun je helpen door minder wegwerpplastic te gebruiken en afval altijd in de juiste bak te gooien.', 'Ook kleding van natuurlijke materialen, zoals katoen of wol, laat bij het wassen minder plastic vezels los.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'mc', v: 'Hoe is deze tekst opgebouwd?',
+        o: [{ t: 'Probleem, oorzaken, gevolgen, onzekerheid, oplossingen', ok: 1 }, { t: 'Mening, argumenten, tegenargument en een oproep aan de lezers om minder plastic te kopen', f: 'structuur' }, { t: 'Een verhaal in de volgorde van de tijd', f: 'structuur' }, { t: 'Een vergelijking van twee soorten plastic', f: 'structuur' }],
+        hint: '',
+        uitleg: 'De tekst legt uit wat microplastics zijn, waar ze vandaan komen, wat de gevolgen zijn, wat nog onbekend is en wat de oplossingen zijn.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 2 op de zin die laat zien dat ook verkeer microplastics veroorzaakt.',
+        ok: [[1, 2]], al: 1, hint: '',
+        uitleg: 'Autobanden slijten op de weg, en dat stof komt in het water terecht.' },
+      { vh: 'kritisch', vorm: 'wn', v: 'Volgens de tekst is bewezen dat microplastics mensen ziek maken.', ok: 'niet', bw: [3, 0], hint: '',
+        uitleg: 'Wat microplastics met onze gezondheid doen, is nog niet duidelijk. Het is dus niet bewezen.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 3 staat "zien ze aan voor eten". Klik in de zin ervoor op het woord waarnaar "ze" verwijst.',
+        ok: [[2, 0, 'deeltjes']], al: 2, hint: '',
+        uitleg: 'Vissen, schelpdieren en vogels zien de deeltjes aan voor eten. "Ze" verwijst dus naar de deeltjes microplastic.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom is voorkomen volgens de tekst de belangrijkste oplossing?',
+        o: [{ t: 'Microplastics zijn niet meer uit het milieu te halen.', ok: 1 }, { t: 'Opruimen van plastic afval in zee is verboden door overheden in veel landen.', f: 'eigen' }, { t: 'Plastic is goedkoop.', f: 'eigen' }, { t: 'Er is al genoeg onderzoek gedaan.', f: 'omgekeerd' }],
+        bw: [3, 2], hint: '',
+        uitleg: 'De deeltjes zijn niet meer uit het milieu te halen. Daarom is het belangrijk dat er geen nieuw plastic bijkomt.' }
+    ] },
+  { id: 'toets-89-2', thema: 'toets', niv: 9, toets: 8, nr: 2, titel: 'Laat jongeren vanaf zestien stemmen', struct: 'betoog',
+    al: [
+      ['In Nederland mag je pas stemmen als je achttien bent.', 'Toch gaan veel besluiten van de politiek juist over jongeren: over onderwijs, het klimaat, woningen en de toekomst van het land.', 'Ik vind dat jongeren daarom al vanaf zestien jaar moeten mogen stemmen.', 'Hieronder leg ik uit waarom dat volgens mij goed zou zijn voor jongeren én voor de democratie.'],
+      ['Mijn eerste argument is dat zestienjarigen al veel verantwoordelijkheid dragen.', 'Ze mogen werken en belasting betalen, ze kiezen een opleiding en sommigen wonen al op kamers.', 'Het is vreemd dat ze wel moeten meebetalen aan de staat, maar niet mogen meebeslissen over hoe het geld wordt besteed.', 'Bovendien merken zij de gevolgen van politieke keuzes vaak het langst, omdat ze nog een heel leven voor zich hebben.'],
+      ['Een tweede argument is dat jongeren die vroeg leren stemmen, vaker blijven stemmen.', 'Wie op zestien nog thuis woont en op school uitleg krijgt over politiek, gaat makkelijker naar het stembureau.', 'Op je achttiende verhuis je vaak of begin je aan een studie, en dan schiet stemmen er sneller bij in.', 'In Oostenrijk, waar jongeren al sinds 2007 vanaf zestien mogen stemmen, is daar veel onderzoek naar gedaan.'],
+      ['Tegenstanders zeggen dat zestienjarigen nog niet genoeg weten van politiek.', 'Maar dat geldt ook voor veel volwassenen, en die mogen gewoon stemmen.', 'Bovendien kunnen scholen jongeren goed voorbereiden, bijvoorbeeld met lessen burgerschap en debatten in de klas.', 'Kennis is dus geen reden om een hele groep uit te sluiten.', 'Wie mag stemmen, gaat zich vaak juist meer verdiepen in de politiek.'],
+      ['Ik roep de politiek daarom op om de stemleeftijd te verlagen.', 'Laat jongeren meepraten over de toekomst die van hen is.', 'Want een democratie wordt sterker als zo veel mogelijk mensen meedoen, ook de jongste generatie.']
+    ],
+    vragen: [
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 1 op de zin met het standpunt van de schrijver.',
+        ok: [[0, 2]], al: 0, hint: '',
+        uitleg: 'De schrijver vindt dat jongeren al vanaf zestien jaar moeten mogen stemmen.' },
+      { vh: 'kritisch', vorm: 'mc', v: 'Hoe reageert de schrijver op het argument dat zestienjarigen te weinig weten van politiek?',
+        o: [{ t: 'Ook veel volwassenen weten weinig, en scholen kunnen jongeren voorbereiden.', ok: 1 }, { t: 'Hij geeft toe dat jongeren te weinig weten en stelt voor om de stemleeftijd te laten zoals hij is.', f: 'omgekeerd' }, { t: 'Hij zegt dat jongeren meer weten dan volwassenen.', f: 'eigen' }, { t: 'Hij gaat er niet op in.', f: 'eigen' }],
+        bw: [3, 1], hint: '',
+        uitleg: 'De schrijver zegt dat ook veel volwassenen weinig weten, en dat scholen jongeren goed kunnen voorbereiden.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'In Oostenrijk mogen zestienjarigen stemmen.', ok: 'waar', bw: [2, 3], hint: '',
+        uitleg: 'In Oostenrijk mogen jongeren al sinds 2007 vanaf zestien jaar stemmen.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 4 op het woord waarmee de schrijver een extra argument tegen de tegenstanders geeft.',
+        ok: [[3, 2, 'Bovendien']], al: 3, hint: '',
+        uitleg: '"Bovendien" voegt een extra punt toe: scholen kunnen jongeren goed voorbereiden.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "er schiet iets bij in" in alinea 3?',
+        o: [{ t: 'Je vergeet het of komt er niet aan toe.', ok: 1 }, { t: 'Je doet het juist extra vaak, omdat je meer vrije tijd hebt als student.', f: 'omgekeerd' }, { t: 'Je schiet raak.', f: 'letterlijk' }, { t: 'Je hebt er geen zin in.', f: 'deel' }],
+        bw: [2, 2], hint: '',
+        uitleg: 'Als er iets bij inschiet, komt het er niet van. Je vergeet het of hebt er geen tijd voor.' }
+    ] },
+  { id: 'toets-89-3', thema: 'toets', niv: 9, toets: 8, nr: 3, titel: 'Stoom tussen Amsterdam en Haarlem', struct: 'tijd',
+    al: [
+      ['Wie nu met de trein van Amsterdam naar Haarlem reist, is er binnen een kwartier.', 'Bijna tweehonderd jaar geleden bestond die verbinding nog niet eens.', 'Mensen reisden toen met de trekschuit, een boot die door een paard over het water werd getrokken, of met de koets.', 'Een reis van Amsterdam naar Haarlem kostte met de trekschuit al gauw een paar uur.'],
+      ['Op 20 september 1839 reed de eerste trein van Nederland tussen Amsterdam en Haarlem.', 'De locomotief heette De Arend en werd aangedreven door stoom.', 'Veel mensen kwamen kijken, en sommigen waren bang dat ze van de hoge snelheid ziek zouden worden.', 'De trein reed zo\'n veertig kilometer per uur, wat voor die tijd razendsnel was.', 'Kranten schreven uitgebreid over de feestelijke eerste rit, en al snel wilden duizenden mensen zelf een keer meerijden.'],
+      ['In de jaren daarna werd het spoorwegnet snel uitgebreid.', 'Steden die aan het spoor kwamen te liggen, groeiden, omdat handelaren hun goederen veel sneller konden vervoeren.', 'Plaatsen die geen station kregen, raakten soms juist achter.', 'Ook werd het voor gewone mensen mogelijk om voor werk of familiebezoek naar een andere stad te reizen.'],
+      ['De trein veranderde zelfs de manier waarop Nederlanders over tijd dachten.', 'Vroeger had elke stad zijn eigen tijd, die werd afgelezen aan de zon.', 'Voor een dienstregeling was dat onhandig: een trein kon niet op tijd vertrekken als elke stad een andere klok had.', 'Daarom werd uiteindelijk in het hele land dezelfde tijd ingevoerd.', 'Zo bepaalde de trein mee hoe laat het in Nederland was.'],
+      ['Tegenwoordig rijden er dagelijks duizenden treinen door Nederland.', 'Maar het begon allemaal met één stoomlocomotief op een traject van nog geen twintig kilometer.', 'Een kopie van De Arend is nog steeds te bewonderen in het Spoorwegmuseum in Utrecht.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 3 op de zin die laat zien dat het spoor ook nadelen had.',
+        ok: [[2, 2]], al: 2, hint: '',
+        uitleg: 'Plaatsen die geen station kregen, raakten soms achter. Dat was een nadeel.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom was één tijd voor het hele land nodig?',
+        o: [{ t: 'Anders kon een dienstregeling niet goed werken.', ok: 1 }, { t: 'Omdat de zon niet in elke stad op hetzelfde moment opkwam en onderging.', f: 'deel' }, { t: 'Omdat de koning dat wilde.', f: 'eigen' }, { t: 'Omdat de trein dan sneller reed.', f: 'eigen' }],
+        bw: [3, 2], hint: '',
+        uitleg: 'Als elke stad een andere klok had, kon een trein niet op tijd vertrekken volgens een dienstregeling.' },
+      { vh: 'woord', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 2 op het woord dat betekent: heel erg snel.',
+        ok: [[1, 3, 'razendsnel']], al: 1, hint: '',
+        uitleg: '"Razendsnel" betekent: heel erg snel.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'De eerste trein van Nederland reed van Amsterdam naar Utrecht.', ok: 'niet', bw: [1, 0], hint: '',
+        uitleg: 'De eerste trein reed tussen Amsterdam en Haarlem.' },
+      { vh: 'verwijzen', vorm: 'mc', v: 'Waarnaar verwijst "die" in "die werd afgelezen aan de zon" in alinea 4?',
+        o: [{ t: 'De eigen tijd van een stad', ok: 1 }, { t: 'De dienstregeling van de trein die tussen de verschillende steden reed', f: 'verwijs' }, { t: 'De stad', f: 'verwijs' }, { t: 'De klok', f: 'verwijs' }],
+        bw: [3, 1], hint: '',
+        uitleg: 'Elke stad had zijn eigen tijd, en die tijd werd afgelezen aan de zon.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'toets2-89-1', thema: 'toets', niv: 9, toets: 8, versie: 2, nr: 1, titel: 'Een extra dag in februari', struct: 'oorzaak',
+    al: [
+      ['Om de vier jaar heeft februari 29 dagen in plaats van 28.', 'Zo\'n jaar heet een schrikkeljaar.', 'Maar waarom is die extra dag eigenlijk nodig?', 'Het antwoord heeft te maken met de beweging van de aarde om de zon.', 'Sterrenkundigen hebben daar eeuwenlang over nagedacht en ingewikkelde berekeningen voor gemaakt.'],
+      ['Een jaar is de tijd die de aarde nodig heeft om één keer rond de zon te draaien.', 'Dat duurt niet precies 365 dagen, maar ongeveer 365 dagen en zes uur.', 'Die zes uur lijken weinig, maar na vier jaar zijn ze samen een hele dag.', 'Zonder extra dag zou de kalender langzaam gaan schuiven ten opzichte van de seizoenen.', 'Na een paar eeuwen zou het dan midden in de zomer op de kalender winter zijn.'],
+      ['Al in de tijd van de Romeinen werd dit probleem opgelost.', 'Julius Caesar voerde een kalender in met om de vier jaar een extra dag.', 'Maar ook die oplossing was niet helemaal precies, omdat een jaar net iets korter is dan 365 dagen en zes uur.', 'In de loop van de eeuwen liep de kalender daardoor toch een paar dagen uit de pas.'],
+      ['In 1582 werd daarom een verbeterde kalender ingevoerd, die we nu nog steeds gebruiken.', 'Daarin is een eeuwjaar, zoals 1900 of 2100, alleen een schrikkeljaar als het deelbaar is door 400.', 'Het jaar 2000 was dus wel een schrikkeljaar, maar 1900 niet.', 'Met die regel klopt de kalender veel beter met de seizoenen.', 'Pas over ongeveer drieduizend jaar loopt hij weer een hele dag achter.'],
+      ['Mensen die op 29 februari jarig zijn, hebben maar eens in de vier jaar echt verjaardag.', 'In de andere jaren vieren de meesten hun feest op 28 februari of 1 maart.', 'Wie op die bijzondere datum geboren is, kan dus vier jaar wachten op een echte verjaardag.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'mc', v: 'Wat doet de schrijver in alinea 3 en 4?',
+        o: [{ t: 'Hij vertelt hoe het probleem in de loop van de tijd is opgelost.', ok: 1 }, { t: 'Hij legt uit waarom mensen die op 29 februari jarig zijn hun verjaardag missen.', f: 'verkeerdeplek' }, { t: 'Hij geeft zijn mening over de kalender.', f: 'structuur' }, { t: 'Hij vergelijkt de aarde met andere planeten.', f: 'eigen' }],
+        hint: '',
+        uitleg: 'Alinea 3 gaat over de oplossing van de Romeinen, alinea 4 over de verbeterde kalender van 1582.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 2 op de zin die zegt wat er zonder schrikkeldag zou gebeuren.',
+        ok: [[1, 3]], al: 1, hint: '',
+        uitleg: 'Zonder extra dag zou de kalender langzaam gaan schuiven ten opzichte van de seizoenen.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Het jaar 2100 wordt geen schrikkeljaar.', ok: 'waar', bw: [3, 1], hint: '',
+        uitleg: '2100 is een eeuwjaar en niet deelbaar door 400. Het wordt dus geen schrikkeljaar.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 4 op het woord dat laat zien dat de nieuwe kalender een gevolg was.',
+        ok: [[3, 0, 'daarom']], al: 3, hint: '',
+        uitleg: '"Daarom" laat zien dat de verbeterde kalender werd ingevoerd omdat de oude uit de pas liep.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "uit de pas lopen" in alinea 3?',
+        o: [{ t: 'Niet meer gelijk lopen met iets anders', ok: 1 }, { t: 'Een paspoort kwijtraken tijdens een lange reis naar het buitenland', f: 'letterlijk' }, { t: 'Sneller gaan', f: 'deel' }, { t: 'Stoppen', f: 'eigen' }],
+        bw: [2, 3], hint: '',
+        uitleg: 'Uit de pas lopen betekent: niet meer gelijk lopen. De kalender liep niet meer gelijk met de seizoenen.' }
+    ] },
+  { id: 'toets2-89-2', thema: 'toets', niv: 9, toets: 8, versie: 2, nr: 2, titel: 'Weg met de cijfers in de onderbouw', struct: 'betoog',
+    al: [
+      ['Een 5,4 voor een toets geschiedenis.', 'Wat zegt dat cijfer eigenlijk?', 'Weet je nu wat je goed deed en wat je moet verbeteren?', 'Volgens mij niet.', 'Ik vind dat scholen in de eerste twee klassen beter kunnen stoppen met cijfers, en in plaats daarvan uitgebreide feedback moeten geven.'],
+      ['Mijn belangrijkste argument is dat je van feedback meer leert dan van een getal.', 'Een docent die opschrijft dat je de oorzaken goed kent, maar de gevolgen door elkaar haalt, geeft je een duidelijke opdracht voor de volgende keer.', 'Een cijfer vertelt alleen hoe goed je het deed, niet hoe je beter wordt.', 'Veel leerlingen kijken bovendien alleen naar het cijfer en lezen de opmerkingen van de docent niet eens.'],
+      ['Daarnaast zorgen cijfers voor veel stress.', 'Veel leerlingen leren vooral voor het cijfer, en vergeten de stof daarna weer.', 'Sommigen durven geen fouten meer te maken, terwijl je juist van fouten veel leert.', 'Zonder cijfers kun je je richten op wat je echt wilt leren.', 'Ook leerlingen die het moeilijk hebben, raken dan minder snel ontmoedigd door een rij onvoldoendes.'],
+      ['Tegenstanders vinden dat leerlingen zonder cijfers niet weten waar ze staan.', 'Dat is een terecht punt.', 'Ook ouders willen graag weten hoe het met hun kind gaat.', 'Daarom moeten docenten wel duidelijk aangeven of je op koers ligt, bijvoorbeeld met een korte beoordeling als onvoldoende, voldoende of goed.', 'In de bovenbouw, als het examen dichterbij komt, kunnen cijfers dan alsnog worden ingevoerd.'],
+      ['Een paar scholen in Nederland werken al zo.', 'Leerlingen en docenten zijn daar over het algemeen enthousiast over de nieuwe aanpak.', 'Laten we van hun ervaringen leren, in plaats van alles te blijven doen zoals het altijd ging.', 'Want school is er om te leren, niet om cijfers te verzamelen.']
+    ],
+    vragen: [
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 1 op de zin met het standpunt van de schrijver.',
+        ok: [[0, 4]], al: 0, hint: '',
+        uitleg: 'De schrijver vindt dat scholen in de eerste twee klassen beter kunnen stoppen met cijfers.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom begint de schrijver met een cijfer en een paar vragen?',
+        o: [{ t: 'Om de lezer meteen aan het denken te zetten', ok: 1 }, { t: 'Omdat de schrijver zelf een onvoldoende voor zijn toets geschiedenis had gehaald', f: 'eigen' }, { t: 'Om uit te leggen hoe je een cijfer berekent', f: 'eigen' }, { t: 'Om te laten zien dat cijfers duidelijk zijn', f: 'omgekeerd' }],
+        bw: [0, 1], hint: '',
+        uitleg: 'Met de vragen zet de schrijver de lezer aan het denken: wat zegt zo\'n cijfer eigenlijk?' },
+      { vh: 'kritisch', vorm: 'wn', v: 'De schrijver vindt het argument van de tegenstanders helemaal onzin.', ok: 'niet', bw: [3, 1], hint: '',
+        uitleg: 'De schrijver noemt het een "terecht punt" en past zijn voorstel daarop aan.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 3 op het woord waarmee de schrijver een tweede argument begint.',
+        ok: [[2, 0, 'Daarnaast']], al: 2, hint: '',
+        uitleg: '"Daarnaast" laat zien dat er een tweede argument komt: cijfers zorgen voor stress.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "op koers liggen" in alinea 4?',
+        o: [{ t: 'Goed op weg zijn naar je doel', ok: 1 }, { t: 'Op een boot zitten die naar een andere stad of een ander land vaart', f: 'letterlijk' }, { t: 'Achterlopen', f: 'omgekeerd' }, { t: 'Een cursus volgen', f: 'eigen' }],
+        bw: [3, 3], hint: '',
+        uitleg: 'Op koers liggen betekent: de goede kant op gaan, goed op weg zijn.' }
+    ] },
+  { id: 'toets2-89-3', thema: 'toets', niv: 9, toets: 8, versie: 2, nr: 3, titel: 'Gezocht: vakmensen', struct: 'probleem',
+    al: [
+      ['Wie een nieuwe badkamer wil, een kapotte cv-ketel heeft of zonnepanelen wil laten plaatsen, moet vaak lang wachten.', 'Er zijn in Nederland namelijk te weinig vakmensen, zoals installateurs, elektriciens en loodgieters.', 'Bedrijven zoeken soms maanden naar een nieuwe collega.', 'Sommige bedrijven moeten zelfs opdrachten weigeren, omdat ze niet genoeg mensen hebben om het werk uit te voeren.'],
+      ['Een belangrijke oorzaak is dat veel ervaren vakmensen met pensioen gaan.', 'Er komen niet genoeg jongeren voor in de plaats.', 'Veel jongeren en hun ouders denken dat een opleiding op het mbo minder waard is dan een studie aan de universiteit.', 'Daarnaast is er juist meer werk bij gekomen, bijvoorbeeld doordat huizen duurzamer moeten worden met warmtepompen, isolatie en zonnepanelen.'],
+      ['Het tekort heeft grote gevolgen.', 'Mensen wachten langer op reparaties, en de prijzen gaan omhoog.', 'Een kapotte verwarming in de winter is dan extra vervelend.', 'Ook kunnen plannen om huizen duurzamer te maken minder snel worden uitgevoerd.', 'Zonder genoeg vakmensen komen die plannen zelfs in gevaar.', 'Ook bij bouwprojecten voor nieuwe woningen ontstaat vertraging, terwijl er juist een groot tekort aan huizen is.'],
+      ['Om meer jongeren te interesseren, laten bedrijven en scholen zien hoe afwisselend het werk is.', 'Leerlingen kunnen op het vmbo al kennismaken met techniek, en veel bedrijven bieden betaalde leerbanen aan, waarbij je werkt en tegelijk een opleiding volgt.', 'Ook proberen bedrijven meer meisjes te bereiken, omdat zij nog maar weinig voor een technisch vak kiezen.', 'Daarvoor organiseren ze bijvoorbeeld speciale techniekdagen op scholen, waar meisjes zelf aan de slag gaan.'],
+      ['Vakmensen zijn hard nodig, en dat zal de komende jaren niet veranderen.', 'Wie handig is en graag problemen oplost, heeft in dit werk dus goede kansen.', 'Bovendien verdienen ervaren vakmensen vaak een goed salaris, en sommigen beginnen later een eigen bedrijf.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 2 op de zin die de eerste oorzaak van het tekort noemt.',
+        ok: [[1, 0]], al: 1, hint: '',
+        uitleg: 'De eerste oorzaak is dat veel ervaren vakmensen met pensioen gaan.' },
+      { vh: 'bewaken', vorm: 'mc', v: 'Wat is een leerbaan volgens de tekst?',
+        o: [{ t: 'Werken en tegelijk een opleiding volgen', ok: 1 }, { t: 'Een korte cursus over techniek die leerlingen op de basisschool volgen bij een bedrijf', f: 'eigen' }, { t: 'Een stage zonder loon', f: 'omgekeerd' }, { t: 'Een baan als docent', f: 'eigen' }],
+        bw: [3, 1], hint: '',
+        uitleg: 'Bij een leerbaan werk je en volg je tegelijk een opleiding. Je wordt ervoor betaald.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 4 staat "omdat zij nog maar weinig voor een technisch vak kiezen". Klik in die zin op het woord waarnaar "zij" verwijst.',
+        ok: [[3, 2, 'meisjes']], al: 3, hint: '',
+        uitleg: '"Zij" verwijst naar de meisjes die bedrijven willen bereiken.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Door het tekort aan vakmensen worden reparaties duurder.', ok: 'waar', bw: [2, 1], hint: '',
+        uitleg: 'Er staat dat mensen langer wachten en dat de prijzen omhooggaan.' },
+      { vh: 'kritisch', vorm: 'mc', v: 'Voor wie is de laatste zin van de tekst vooral bedoeld?',
+        o: [{ t: 'Voor jongeren die nog een beroep moeten kiezen', ok: 1 }, { t: 'Voor mensen die al jaren als installateur werken en bijna met pensioen gaan', f: 'omgekeerd' }, { t: 'Voor de overheid', f: 'eigen' }, { t: 'Voor mensen die een badkamer willen', f: 'verkeerdeplek' }],
+        bw: [4, 1], hint: '',
+        uitleg: 'De laatste zin spreekt jou aan: wie handig is, heeft goede kansen. Hij is bedoeld voor jongeren die nog moeten kiezen.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'instap-9', thema: 'instap', niv: 9, instap: true, nr: 1, titel: 'Zo onthoud je meer van wat je leert', struct: 'opsomming',
+    al: [
+      ['Veel leerlingen leren de avond voor een toets urenlang dezelfde bladzijden.', 'Ze lezen de stof drie of vier keer door, en hebben het gevoel dat ze het goed kennen.', 'Een week later zijn ze het grootste deel weer vergeten.', 'Uit onderzoek naar het geheugen blijkt dat het veel slimmer kan.', 'Hieronder lees je vier tips die je meteen kunt gebruiken bij je volgende toets.'],
+      ['De eerste tip is: spreid je leerwerk.', 'Wie drie keer twintig minuten leert, verdeeld over een paar dagen, onthoudt meer dan wie één uur achter elkaar leert.', 'Je hersenen krijgen dan tussendoor de kans om de informatie op te slaan.', 'Elke keer dat je de stof terughaalt, wordt het spoor in je geheugen sterker.', 'Plan daarom al ruim voor de toets een paar korte leermomenten in je agenda.'],
+      ['De tweede tip is: overhoor jezelf.', 'Nog een keer lezen voelt prettig, maar je leert er weinig van.', 'Probeer in plaats daarvan zonder boek op te schrijven wat je nog weet, of laat iemand je vragen stellen.', 'Dat kost meer moeite, en juist die moeite zorgt ervoor dat je het beter onthoudt.'],
+      ['Ten derde helpt het om de stof uit te leggen aan een ander.', 'Als je iets in je eigen woorden moet vertellen, merk je meteen wat je nog niet goed begrijpt.', 'Bovendien maak je verbanden met wat je al wist, waardoor de nieuwe kennis steviger blijft zitten.', 'Je kunt bijvoorbeeld een ouder, een broer of een klasgenoot vragen om naar jouw uitleg te luisteren.'],
+      ['Vergeet ten slotte niet om goed te slapen.', 'Tijdens je slaap verwerken je hersenen wat je overdag hebt geleerd.', 'Wie de nacht voor een toets doorhaalt, gooit dus een deel van zijn leerwerk weg.', 'Een goede nachtrust is daarom net zo belangrijk als het leren zelf.']
+    ],
+    vragen: [
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 1 op de zin die laat zien waarop de tips gebaseerd zijn.',
+        ok: [[0, 3]], al: 0, hint: '',
+        uitleg: 'De tips zijn gebaseerd op onderzoek naar het geheugen.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom leer je volgens de tekst weinig van de stof nog een keer lezen?',
+        o: [{ t: 'Het kost weinig moeite, dus onthoud je het minder goed.', ok: 1 }, { t: 'Omdat je dan niet genoeg tijd overhoudt om goed te slapen voor de toets van de volgende dag', f: 'verkeerdeplek' }, { t: 'Omdat het boek fouten bevat.', f: 'eigen' }, { t: 'Omdat je dan te snel leest.', f: 'eigen' }],
+        bw: [2, 3], hint: '',
+        uitleg: 'Overhoren kost meer moeite, en juist die moeite zorgt dat je het onthoudt. Lezen kost weinig moeite.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 4 op de woorden waarmee de derde tip wordt aangekondigd.',
+        ok: [[3, 0, 'Ten'], [3, 0, 'derde']], al: 3, hint: '',
+        uitleg: '"Ten derde" laat zien dat dit de derde tip is.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Volgens de tekst onthoud je meer van één uur achter elkaar leren dan van drie keer twintig minuten.', ok: 'niet', bw: [1, 1], hint: '',
+        uitleg: 'Het is andersom: wie het leren spreidt over een paar dagen, onthoudt meer.' },
+      { vh: 'woord', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 5 op het woord dat betekent: de hele nacht wakker blijven.',
+        ok: [[4, 2, 'doorhaalt']], al: 4, hint: '',
+        uitleg: 'De nacht doorhalen betekent: de hele nacht niet slapen.' }
+    ] }
+);
+
 if (typeof module !== 'undefined') module.exports = { BL_THEMAS, BL_TEKSTEN, BL_MICRO, BL_VOORKENNIS, BL_VOORDOEN };
