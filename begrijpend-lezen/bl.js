@@ -138,19 +138,23 @@ async function leesVoor(stukken){
   aoedeStop(); aoedeOntgrendel(); laadOpnames(); const beurt = AOEDE.beurt; AOEDE.bezig = true;
   const t = leesTempo(), rij = voorleesZinnen(stukken), eigen = z => BL_OPNAMES && BL_OPNAMES.has(zinSleutel(z));
   rij.slice(0, 3).forEach(z => { if (!eigen(z)) aoedeUrl(z, 'nl') });
+  aoedeBalkStart(rij.reduce((n, z) => n + z.length, 0));
   for (let i = 0; i < rij.length; i++) {
     if (beurt !== AOEDE.beurt) return;
     if (rij[i + 3] && !eigen(rij[i + 3])) aoedeUrl(rij[i + 3], 'nl');
     const z = rij[i];
-    if (eigen(z) && await aoedeSpeel('stem/nl/' + zinSleutel(z) + '.mp3', 1)) continue;
+    aoedeBalkZin(z.length, true);
+    if (eigen(z) && await aoedeSpeel('stem/nl/' + zinSleutel(z) + '.mp3', 1)) { aoedeBalkZinKlaar(); continue }
     if (beurt !== AOEDE.beurt) return;
     const url = await aoedeUrl(z, 'nl');
     if (beurt !== AOEDE.beurt) return;
-    if (url && await aoedeSpeel(url, Math.max(0.8, Math.min(1, t + 0.05)))) continue;
+    if (url && await aoedeSpeel(url, Math.max(0.8, Math.min(1, t + 0.05)))) { aoedeBalkZinKlaar(); continue }
     if (beurt !== AOEDE.beurt) return;
+    aoedeBalkZin(z.length, false, t);
     await aoedeApparaat(z, 'nl', t, STEM);
+    aoedeBalkZinKlaar();
   }
-  if (beurt === AOEDE.beurt) AOEDE.bezig = false;
+  if (beurt === AOEDE.beurt) { AOEDE.bezig = false; aoedeBalkStop(true) }
 }
 function stopVoorlezen(){ try { aoedeStop() } catch (e) {} }
 const kanVoorlezen = () => typeof Audio !== 'undefined' || 'speechSynthesis' in window;
