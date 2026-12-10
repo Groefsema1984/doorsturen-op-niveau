@@ -168,3 +168,13 @@ button{font:inherit}
   :root:not([data-thema="licht"]) .k-tip{background:#2E2712;border-color:#5C4A1A}
   :root:not([data-thema="licht"]) .app-terug a,:root:not([data-thema="licht"]) .k-opnieuw,:root:not([data-thema="licht"]) .k-brug a,:root:not([data-thema="licht"]) .s-watis{color:#A9BEF5}
 }
+/* Jaaroverzicht 2026: eigen kleur op het startscherm, plaatjes bij vragen en de klassikale stand (digibord) */
+.s-nieuwjaar{background:linear-gradient(125deg,#2A1B5E,#4B2FA0 55%,#0C1D48);margin-bottom:12px}
+.s-nieuwjaar .s-kersttekst small{color:#DCD4F5}
+.k-beeld{display:block;width:100%;max-width:300px;height:auto;margin:10px auto 4px;border-radius:12px}
+.k-klaskaart{border-left:6px solid var(--on-paars)}
+body.k-klas main#app{max-width:1100px}
+body.k-klas .k-vraag h2{font-size:clamp(1.6rem,3.2vw,2.4rem)}
+body.k-klas .k-optie,body.k-klas .k-invoer,body.k-klas .k-paar,body.k-klas .k-fb{font-size:clamp(1.15rem,2.2vw,1.6rem)}
+body.k-klas .k-optie{min-height:72px}
+body.k-klas .k-beeld{max-width:420px}

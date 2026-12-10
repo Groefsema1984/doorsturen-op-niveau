@@ -30,7 +30,7 @@ const SITE = /^https?:$/.test(location.protocol) && !winkelApp() ? '..' : 'https
 // Alles tekenen in <main>. Inline style-attributen mogen niet (CSP), dus kleuren gaan via data-css.
 function app(html){
   const m = document.getElementById('app');
-  const terug = location.hash === '#kerst' ? `<p class="app-terug"><a href="./">← Alle vakken</a></p>` : '';
+  const terug = /^#(kerst|nieuwjaar)$/.test(location.hash) ? `<p class="app-terug"><a href="./">← Alle vakken</a></p>` : '';
   m.innerHTML = terug + html;
   m.classList.toggle('breed', html.indexOf('s-vakken') > -1);   // startscherm: op een tablet of laptop de vakken in een ruit
   m.querySelectorAll('[data-css]').forEach(el => { el.style.cssText = el.getAttribute('data-css') });
@@ -130,8 +130,19 @@ function schilUitleg(){
   $('#sDlgDicht').onclick = schilSluit;
   $('#sDlgDicht').focus();
 }
+// Jaaroverzicht 2026: de tegel staat er vanaf 15 december (eerder alleen via ?nj=1 of #nieuwjaar, om te bekijken)
+const NJ_VANAF = new Date(2026, 11, 15);
+function schilNieuwjaar(){
+  if (!(SPECIALS.nieuwjaar.vragen.length && (new Date() >= NJ_VANAF || /[?&](nj=1|van=nieuwjaar)/.test(location.search)))) return '';
+  const n = kLaad(SPECIALS.nieuwjaar.sleutel).niv;
+  return `<button class="s-kerst s-nieuwjaar" id="sNieuwjaar">
+    <span class="s-kerstboom" aria-hidden="true">${vuurwerkSvg()}</span>
+    <span class="s-kersttekst"><span class="on-label geel">Gratis · jaaroverzicht</span><b>Hoe goed ken jij 2026?</b>
+    <small>${n ? `Jouw nieuwsniveau: ${n} van 12. Train het omhoog!` : 'Tien vragen over het jaar 2026. Ook samen in de klas te spelen.'}</small></span>
+    <span class="s-pijl" aria-hidden="true">→</span></button>`;
+}
 function schilKerst(){
-  const n = K && K.niv;
+  const n = kLaad(SPECIALS.kerst.sleutel).niv;
   return `<button class="s-kerst" id="sKerst">
     <span class="s-kerstboom" aria-hidden="true">${boomSvg()}</span>
     <span class="s-kersttekst"><span class="on-label geel">Gratis · speciaal</span><b>Wat is jouw kerstniveau?</b>
@@ -154,10 +165,11 @@ function schilGekoppeld(){
 }
 function schilScherm(){
   schilGekoppeld();
-  const van = /[?&]van=kerst/.test(location.search), OPEN = schilOpen(), VG = schilVoortgang();
+  const van = /[?&]van=kerst/.test(location.search), vanNj = /[?&]van=nieuwjaar/.test(location.search), OPEN = schilOpen(), VG = schilVoortgang();
   if (schilSlimVerder(OPEN)) return;
   app(`<section class="s-welkom"><h1>Alle vakken</h1><p class="zacht">Kies wat je wilt doen.</p></section>
     ${schilSlimBlok(OPEN, VG)}
+    <div class="${vanNj ? 's-uitgelicht' : ''}">${schilNieuwjaar()}</div>
     <div class="${van ? 's-uitgelicht' : ''}">${schilKerst()}</div>
     <h2 class="s-tussen">Vakken</h2>
     <div class="s-vakken">${SCHIL_VAKKEN.map(v => { const open = !!OPEN[v.id], g = open ? VG[v.id] : null; return `<div class="s-vak${open ? ' open' : ''}" data-css="--vk:${v.k}">
@@ -167,6 +179,7 @@ function schilScherm(){
       ${open ? `<a class="s-slimvak" href="${esc(schilVakUrl(OPEN[v.id], true))}">${schilKlokSvg()}Slimme Start · 15 min</a>` : ''}</div>` }).join('')}</div>
     ${kerstVoet()}`);
   $('#sKerst').onclick = () => { location.hash = 'kerst' };
+  const nj = $('#sNieuwjaar'); if (nj) nj.onclick = () => { location.hash = 'nieuwjaar' };
   const w = $('#sWatIs'); if (w) w.onclick = schilUitleg;
   const g = $('#sSlimGroot'); if (g) g.onclick = () => { try { localStorage.setItem('opn-slimplan', JSON.stringify({ v: g.dataset.twee, tot: Date.now() + 3 * 3600000 })) } catch (e) {} };
   $$('.s-vakknop').forEach(b => b.onclick = () => { const u = OPEN[b.dataset.v]; if (u) location.href = schilVakUrl(u, false); else schilDicht(b.dataset.v) });
@@ -210,7 +223,9 @@ function schilOpening(){
 if (winkelApp()) { const a = document.querySelector('.app-site'); if (a) a.hidden = true; document.documentElement.classList.add('winkel') }
 function route(){
   schilSluit();
-  if (location.hash === '#kerst') { if (!SES) kerstIntro() } else { SES = null; schilScherm() }
+  const sp = /^#(kerst|nieuwjaar)$/.exec(location.hash);
+  document.body.classList.remove('k-klas');
+  if (sp) { kiesSpecial(sp[1]); if (!SES) kerstIntro() } else { SES = null; kiesSpecial('kerst'); schilScherm() }
 }
 window.addEventListener('hashchange', route);
 // In de winkel-app: een koppellink opniveau://koppel#n=...&rekenen=... opent de koppelpagina in de app.

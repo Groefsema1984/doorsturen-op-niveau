@@ -5,6 +5,8 @@ DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | Mijn fiets is blauw.
 DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | Voor op je fiets zit een wit of geel lampje.
 EEN_PAAR_DOET | Een paar roestplekken zijn | Een paar roestplekken zijn minder erg dan ongelukken op een gladde weg.
 KOMMA_AANHALING | , " | "De eerste" zijn de bijen, "de laatste" zijn de wespen.
+MORFOLOGIK_RULE_NL_NL | Bangaranga | "Bangaranga" van Dara uit Bulgarije won. Euphoria (2012), Arcade (2019) en Tattoo (2023) wonnen eerder.
+MORFOLOGIK_RULE_NL_NL | Bangaranga | Bulgarije won, met zangeres Dara en het lied "Bangaranga". Het was de eerste keer dat Bulgarije won.
 MORFOLOGIK_RULE_NL_NL | Chain | Florey en Chain ontdekten hoe je genoeg penicilline kon maken. Fleming deed het dus niet alleen.
 MORFOLOGIK_RULE_NL_NL | Chain | In 1945 kregen Fleming, Florey en Chain samen de Nobelprijs.
 MORFOLOGIK_RULE_NL_NL | Dyslexiemodus | Dyslexiemodus en dyscalculiemodus inbegrepen. Bij elk abonnement, zonder meerprijs. Wat houdt het in?
@@ -24,8 +26,14 @@ MORFOLOGIK_RULE_NL_NL | Kwolek | Twee zinnen zeggen wat Kwolek vond. Welke zin n
 MORFOLOGIK_RULE_NL_NL | Kwolek | Waarvoor zocht Kwolek eigenlijk een nieuwe vezel?
 MORFOLOGIK_RULE_NL_NL | Kwolek | Wat had er kunnen gebeuren als Kwolek níét had aangedrongen?
 MORFOLOGIK_RULE_NL_NL | Mandeville | In het ziekenhuis van Stoke Mandeville liet hij zijn patiënten sporten: boogschieten, basketbal in een rolstoel en tafeltennis.
+MORFOLOGIK_RULE_NL_NL | Naré | Armenië won met Naré en het lied "BOO!". Spanje werd tweede en Frankrijk derde.
+MORFOLOGIK_RULE_NL_NL | Naré | De zangeres heet Naré.
 MORFOLOGIK_RULE_NL_NL | Penicillium | Die naam komt van de naam van de schimmel: Penicillium.
 MORFOLOGIK_RULE_NL_NL | Topo-overhoring | Topo-overhoring oefenen
+MORFOLOGIK_RULE_NL_NL | Vondelkerk | Brand in de toren van de Vondelkerk, Amsterdam (1 januari 2026)
+MORFOLOGIK_RULE_NL_NL | Vondelkerk | Het ging om de Vondelkerk in Amsterdam, bij het Vondelpark.
+MORFOLOGIK_RULE_NL_NL | Wavre | FIH, WK hockey 2026 (Amstelveen en Wavre)
+MORFOLOGIK_RULE_NL_NL | Wavre | Klopt. Het wereldkampioenschap hockey was in Amstelveen in Nederland en in Wavre in België.
 MORFOLOGIK_RULE_NL_NL | Zonnedal | In Dierenpark Zonnedal is vorige week een olifantje geboren.
 MORFOLOGIK_RULE_NL_NL | boskikker | Als het gaat vriezen, kruipt de boskikker onder een laag dode bladeren.
 MORFOLOGIK_RULE_NL_NL | boskikker | Als organen langer goed blijven, kunnen ze vaker gebruikt worden om zieke mensen te helpen. Dat is waarom wetenschappers de boskikker bestuderen.
@@ -40,6 +48,9 @@ MORFOLOGIK_RULE_NL_NL | dyscalculiemodus | Dyslexiemodus en dyscalculiemodus inb
 MORFOLOGIK_RULE_NL_NL | dyscalculiemodus | Is er hulp voor kinderen met dyslexie of dyscalculie? Ja. In uw account zet u per kind de dyslexiemodus of de dyscalculiemodus aan. Dan wordt er onder meer voor
 MORFOLOGIK_RULE_NL_NL | dyscalculiemodus | 🧩 Dyslexie- en dyscalculiemodus
 MORFOLOGIK_RULE_NL_NL | dyslexiemodus | Is er hulp voor kinderen met dyslexie of dyscalculie? Ja. In uw account zet u per kind de dyslexiemodus of de dyscalculiemodus aan. Dan wordt er onder meer voor
+MORFOLOGIK_RULE_NL_NL | kabinet-Jetten | Het kabinet-Jetten had een meerderheid in de Tweede Kamer.
+MORFOLOGIK_RULE_NL_NL | kabinet-Jetten | Niet waar. Het kabinet-Jetten is een minderheidskabinet: de partijen hebben samen minder dan 76 zetels.
+MORFOLOGIK_RULE_NL_NL | kabinet-Jetten | Rijksoverheid, kabinet-Jetten beëdigd
 MORFOLOGIK_RULE_NL_NL | mierenweg | Zo ontstaat er een echte mierenweg.
 MORFOLOGIK_RULE_NL_NL | on-knop-rand | on-knop-rand donker
 MORFOLOGIK_RULE_NL_NL | pop's | Zijn eigen kinderen noemden ze "pop's sicle": de ijsjes van papa.
@@ -56,6 +67,7 @@ MORFOLOGIK_RULE_NL_NL | topo-overhoring | Mijn oudste dochter is gek op rekenen 
 MORFOLOGIK_RULE_NL_NL | tussengesprek | Na zes weken een tussengesprek en aan het eind een evaluatie, met de cijfers uit het dashboard.
 NL_CHECKCASE_OMA | Oma | De zin ervoor is "Oma is jarig." De taart is dus voor oma.
 NL_CHECKCASE_PAPA | Papa | Er staat: "Papa mag het niet weten."
+NL_SIMPLE_REPLACE_FRYSLÂN | Fryslân | Dokkum ligt in Friesland (Fryslân). Het is een van de elf steden van de Elfstedentocht.
 NL_SIMPLE_REPLACE_PAARD_EN_WAGEN_ | paard en wagen. | De trein was veel sneller dan paard en wagen.
 STAM_DING | kan dingen | Een mier kan dingen dragen die vele keren zwaarder zijn dan zijzelf.
 VLAKBIJ | dichterbij | De sirene komt dichterbij en de lichten zijn in haar straat. Je kunt concluderen dat de brandweer daar moest zijn.
