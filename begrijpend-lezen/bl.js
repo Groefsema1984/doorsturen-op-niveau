@@ -30,6 +30,24 @@ const BL_FOUT = {
   verkeerdeplek: 'Dat staat in een ander deel van de tekst. Kijk in de alinea waar de vraag over gaat.',
   kritisch: 'Een feit kun je controleren. Een mening is wat iemand ervan vindt.'
 };
+// Tekststructuren met een vast plaatje (verbeterplan 10-12-2026). Elke tekst van groep 5-8 heeft er één (veld struct).
+const BL_STRUCT = {
+  opsomming:    { naam: 'Opsomming',             ic: '• • •',     kort: 'een paar dingen na elkaar',      uitleg: 'De tekst noemt een paar dingen, kenmerken of tips na elkaar. Signaalwoorden: ook, bovendien, ten eerste.' },
+  tijd:         { naam: 'Tijdsvolgorde',         ic: '1 → 2 → 3', kort: 'eerst, daarna, tot slot',        uitleg: 'De tekst vertelt wat er na elkaar gebeurt, of welke stappen je na elkaar zet. Signaalwoorden: eerst, daarna, later, in 1953.' },
+  oorzaak:      { naam: 'Oorzaak en gevolg',     ic: 'A ⇒ B',     kort: 'waardoor iets gebeurt',          uitleg: 'De tekst legt uit waardoor iets gebeurt of hoe iets werkt. Signaalwoorden: doordat, daardoor, omdat, dus.' },
+  probleem:     { naam: 'Probleem en oplossing', ic: '? → !',     kort: 'wat er mis is en wat helpt',     uitleg: 'De tekst beschrijft een probleem en daarna wat je eraan kunt doen. Signaalwoorden: het probleem is, daarom, een oplossing.' },
+  vergelijking: { naam: 'Vergelijking',          ic: 'A ⇄ B',     kort: 'verschillen of voor- en nadelen', uitleg: 'De tekst zet dingen naast elkaar: overeenkomsten en verschillen, of voor- en nadelen. Signaalwoorden: maar, terwijl, net als, aan de andere kant.' },
+  betoog:       { naam: 'Mening met argumenten', ic: '! + 1 2 3', kort: 'de schrijver wil je overtuigen', uitleg: 'De schrijver geeft een mening en probeert je met argumenten te overtuigen. Signaalwoorden: ik vind, daarom, kortom.' }
+};
+// Foute keuzes per structuur: duidelijk andere opbouwen, zodat er één goed antwoord is.
+const BL_STRUCT_AFL = { opsomming: ['tijd', 'betoog', 'vergelijking'], tijd: ['betoog', 'vergelijking', 'probleem'], oorzaak: ['tijd', 'betoog', 'vergelijking'], probleem: ['tijd', 'vergelijking', 'betoog'], vergelijking: ['tijd', 'oorzaak', 'probleem'], betoog: ['tijd', 'opsomming', 'oorzaak'] };
+const BL_SOORT = { betoog: 'Betoog', column: 'Column', nieuws: 'Nieuwsbericht', instructie: 'Instructie', brief: 'Brief', mail: 'E-mail', gedicht: 'Gedicht', interview: 'Interview', tabel: 'Tekst met tabel', verhaal: 'Verhaal', twee: 'Twee teksten' };
+// Boekentips om te lenen in de bibliotheek: bekende kinderboeken, per twee groepen.
+const BL_BOEKEN = {
+  jong: [['Jip en Janneke', 'Annie M.G. Schmidt', 'Korte verhaaltjes om samen of zelf te lezen.'], ['Kikker', 'Max Velthuijs', 'Prentenboeken over Kikker en zijn vrienden.'], ['Dikkie Dik', 'Jet Boeke', 'Korte verhalen over een grote rode kat.'], ['Nijntje', 'Dick Bruna', 'Om voor te lezen en daarna zelf te lezen.']],
+  midden: [['Dolfje Weerwolfje', 'Paul van Loon', 'Spannend en grappig over een kleine weerwolf.'], ['Pluk van de Petteflet', 'Annie M.G. Schmidt', 'Pluk woont in een torenkamer en beleeft van alles.'], ['Mees Kees', 'Mirjam Oldenhave', 'Over een meester die anders is dan anderen.'], ['De Gorgels', 'Jochem Myjer', 'Over kleine wezentjes die kinderen beschermen.']],
+  oud: [['Koning van Katoren', 'Jan Terlouw', 'Stach moet zeven opdrachten volbrengen om koning te worden.'], ['Oorlogswinter', 'Jan Terlouw', 'Michiel in de laatste winter van de Tweede Wereldoorlog.'], ['Kruistocht in spijkerbroek', 'Thea Beckman', 'Dolf reist per ongeluk naar de middeleeuwen.'], ['Het leven van een Loser', 'Jeff Kinney', 'Het grappige dagboek van Greg.']]
+};
 const BL_GROEPEN = [3, 4, 5, 6, 7, 8];
 const BL_NIV_MAX = 6;                       // middelbare school volgt later als niveau 7-12
 const groepVanNiv = n => n + 2;
@@ -126,7 +144,9 @@ const voorleesZinnen = stukken => stukken.flatMap(t => aoedeZinnen(t)).map(z => 
 function voorleesTekst(tekst, q, orden){
   if (q.vorm === 'orden') return ['De zinnen staan door elkaar.'].concat((orden || tekst.al[0].map((_, i) => i)).map(i => tekst.al[0][i]));
   const kop = tekst.titel ? (/[.!?]$/.test(tekst.titel) ? tekst.titel : tekst.titel + '.') : '';
-  return [kop].concat(tekst.al.flatMap((al, a) => al.map((z, i) => q.vorm === 'gat' && q.plek[0] === a && q.plek[1] === i ? z.replace(q.woord, 'leeg vakje') : z))).filter(Boolean);
+  const deel = a => { const d = (tekst.delen || []).find(x => x.van === a); return d ? [`${d.naam}: ${d.titel}.`] : [] };
+  const tabel = tekst.tabel ? [tekst.tabel.titel ? tekst.tabel.titel + '.' : 'Tabel.'].concat(tekst.tabel.rijen.map(r => r.map((c, i) => `${tekst.tabel.kop[i]}: ${c}`).join(', ') + '.')) : [];
+  return [kop].concat(tekst.al.flatMap((al, a) => deel(a).concat(al.map((z, i) => q.vorm === 'gat' && q.plek[0] === a && q.plek[1] === i ? z.replace(q.woord, 'leeg vakje') : z))), tabel).filter(Boolean);
 }
 // Wat de knop "Lees de vraag voor" voorleest: de vraag en daarna elke keuze als eigen zin.
 function voorleesVraag(q, volg){
@@ -243,6 +263,12 @@ function thuis(){
       return `<div class="bl-thema"><div class="bl-themakop"><span class="bl-ic" aria-hidden="true">${t.ic}</span><div><b>${esc(t.naam)}</b><small>${esc(isJong() && t.zinJong ? t.zinJong : t.zin)}</small></div></div>
         <ol class="bl-reeks">${r.map(x => `<li><button class="bl-tekstknop${B.klaar[x.id] != null ? ' klaar' : ''}${v === x ? ' nu' : ''}" data-t="${x.id}"><span class="bl-nr">${x.nr}</span><span>${esc(x.titel)}</span>${B.klaar[x.id] != null ? `<small>${B.klaar[x.id]}/${x.vragen.length} in één keer goed</small>` : ''}</button></li>`).join('')}</ol>
         <p class="zacht klein">${n} van de ${r.length} teksten gelezen</p></div>` }).join('')}</div>
+    <h2 class="bl-tussen">Zo doe je dat</h2>
+    <p class="zacht klein bl-tip">Kijk hoe een goede lezer het aanpakt. Daarna oefen je samen, en dan zelf.</p>
+    <div class="bl-strats">${vhOpen().filter(k => BL_VOORDOEN.some(x => x.vh === k)).map(k => `<button class="bl-strat" data-s="${k}"><b>${BL_VH[k].naam}</b><small>Voordoen, samen, zelf</small></button>`).join('')}</div>
+    <h2 class="bl-tussen">Lezen voor je plezier</h2>
+    <div class="bl-plezier"><button class="bl-pleziertje" id="blVrij"><b>📚 Vrije leestekst</b><small>Een tekst zonder vragen. Gewoon lekker lezen.</small></button><button class="bl-pleziertje" id="blBoeken"><b>💡 Boekentips</b><small>Leuke boeken om te lenen in de bibliotheek.</small></button></div>
+    ${inschatHtml()}
     <h2 class="bl-tussen">Jouw leesvaardigheden</h2>
     <div class="bl-vhs">${vhOpen().map(k => `<div class="bl-vh">${ring(vhPct(k))}<div><b>${BL_VH[k].naam}</b><small>${BL_VH[k].uitleg}</small></div></div>`).join('')}</div>
     ${voet()}`);
@@ -250,13 +276,62 @@ function thuis(){
   $$('[data-t]').forEach(b => b.onclick = () => startTekst(BL_TEKSTEN.find(x => x.id === b.dataset.t)));
   if ($('#blHerhaal')) $('#blHerhaal').onclick = startHerhaal;
   if ($('#blToets')) $('#blToets').onclick = startToets;
+  $$('[data-s]').forEach(b => b.onclick = () => startVoordoen(b.dataset.s));
+  $('#blVrij').onclick = vrijeTekst;
+  $('#blBoeken').onclick = boekentips;
   if (typeof blSlimBegin === 'function') blSlimBegin();
 }
 
 // ---------- een tekst lezen ----------
-function startTekst(tekst){
-  SES = { modus: 'tekst', tekst, rij: tekst.vragen.map(q => ({ tekst, q })), i: 0, goed: 0, vormen: [], extra: null };
+// Eerst (bij de eerste tekst van een onderwerp) even nadenken over wat je al weet, dan de hele tekst rustig lezen,
+// en pas dan de vragen. Lezen op een scherm gaat beter zonder haast en als je de tekst eerst helemaal leest.
+function startTekst(tekst, direct){
+  if (!direct && tekst.nr === 1 && BL_VOORKENNIS[tekst.thema] && !(B.vk || {})[tekst.thema + tekst.niv]) return voorkennis(tekst);
+  if (!direct) return leesEerst(tekst);
+  const rij = tekst.vragen.map(q => ({ tekst, q }));
+  const heeftOpbouw = tekst.vragen.some(q => q.vorm === 'mc' && q.vh === 'structuur' && /structuur|opbouw|opgebouwd/i.test(q.v));   // dan is de schemavraag dubbel
+  if (tekst.struct && tekst.niv >= 3 && !heeftOpbouw && tekst.soort !== 'twee') { const sq = structVraag(tekst), p = sq ? plekVoorKeuze(rij.map(x => x.q.vorm)) : -1; if (p >= 0) rij.splice(p, 0, { tekst, q: sq }) }
+  // Bij één keuzevraag per tekst (vanaf groep 4) vraagt de app: hoe zeker ben je? Zo leer je je eigen begrip bewaken.
+  const keuzes = rij.map((x, i) => isKeuze(x.q.vorm) ? i : -1).filter(i => i >= 0);
+  SES = { modus: 'tekst', tekst, rij, i: 0, goed: 0, vormen: [], extra: null, kalI: B.niv >= 2 && keuzes.length >= 2 ? keuzes[1] : -1 };
   volgende();
+}
+function plekVoorKeuze(vormen){
+  for (let p = vormen.length; p >= 1; p--) { const n = vormen.slice(); n.splice(p, 0, 'mc'); let ok = true; for (let i = 2; i < n.length; i++) if (isKeuze(n[i]) && isKeuze(n[i - 1]) && isKeuze(n[i - 2])) ok = false; if (ok) return p }
+  return -1;
+}
+function structVraag(t){
+  const s = BL_STRUCT[t.struct]; if (!s) return null;
+  const o = [t.struct].concat(BL_STRUCT_AFL[t.struct]).map(k => Object.assign({ t: `${BL_STRUCT[k].ic}   ${BL_STRUCT[k].naam}: ${BL_STRUCT[k].kort}` }, k === t.struct ? { ok: 1 } : { f: 'structuur' }));
+  return { vh: 'structuur', vorm: 'mc', struct: true, v: 'Welk schema past het best bij de opbouw van de hele tekst?', o,
+    hint: 'Lees de eerste zin van elke alinea. Hoe horen de stukken bij elkaar?', uitleg: s.uitleg };
+}
+function voorkennis(tekst){
+  const th = BL_THEMAS.find(t => t.id === tekst.thema) || {}, vk = BL_VOORKENNIS[tekst.thema];
+  app(`<div class="k-kaart bl-vk"><span class="k-groot" aria-hidden="true">${th.ic || '💭'}</span>
+    <span class="on-label">${esc(th.naam || '')}</span>
+    <h1>Wat weet je al?</h1>
+    <p>${isJong() ? 'Denk even na voordat je gaat lezen. Wat je al weet, helpt je om het stukje te snappen.' : 'Denk eerst na over wat je al weet over dit onderwerp. Dan begrijp je de tekst beter. Je hoeft niets op te schrijven.'}</p>
+    <ul class="bl-vkvragen">${vk.v.map(v => `<li>${esc(v)}</li>`).join('')}</ul>
+    <h2 class="bl-tussen">Woorden die je gaat tegenkomen</h2>
+    <dl class="bl-woorden">${vk.w.map(([w, u]) => `<div><dt>${esc(w)}</dt><dd>${esc(u)}</dd></div>`).join('')}</dl>
+    <div class="k-knoppen"><button class="on-knop on-knop-actie" id="blVkVerder">Ga lezen →</button></div></div>${voet()}`);
+  $('#blVkVerder').onclick = () => { B.vk = Object.assign({}, B.vk, { [tekst.thema + tekst.niv]: 1 }); blBewaar(); leesEerst(tekst) };
+}
+function leesEerst(tekst){
+  const eerste = B.klaar[tekst.id] == null;
+  const tip = isJong() ? 'Lees het stukje rustig. Daarna komen de vragen. Je mag dan altijd terugkijken.'
+    : `${eerste ? 'Kijk eerst naar de titel: waar denk je dat de tekst over gaat? Lees dan of je gelijk had. ' : ''}Lees de hele tekst rustig, er is geen haast. Bij de vragen mag je altijd terugkijken.`;
+  app(`<div class="k-vraagkop"><button class="k-stop" id="blStop">✕ Stoppen</button><span>Eerst lezen</span></div>
+    <div class="bl-leesvak"><p class="bl-leestip"><span aria-hidden="true">📖</span> ${esc(tip)}</p>
+      <section class="bl-tekst" aria-label="Leestekst">
+        <div class="bl-tekstbalk">${kanVoorlezen() ? `<button class="bl-link" id="blVoorTekst">🔊 Lees de tekst voor</button>` : ''}</div>
+        <div id="blTekst">${tekstHtml(tekst, {})}</div>
+      </section>
+      <div class="k-knoppen"><button class="on-knop on-knop-actie" id="blNaarVragen">Ik heb de tekst gelezen →</button></div></div>${voet()}`, true);
+  $('#blStop').onclick = () => { stopVoorlezen(); thuis() };
+  if ($('#blVoorTekst')) $('#blVoorTekst').onclick = () => leesVoor(voorleesTekst(tekst, {}));
+  $('#blNaarVragen').onclick = () => startTekst(tekst, true);
 }
 function startHerhaal(){
   const her = schud(teHerhalen()).slice(0, 5), vormen = [], rij = [];
@@ -285,7 +360,10 @@ function tekstHtml(tekst, q){
   const woorden = q.vorm === 'klik' && q.doel === 'woord', zinnen = q.vorm === 'klik' && q.doel === 'zin';
   // Gedicht: elke regel op een eigen regel. Brief: aanhef en groet op een eigen regel.
   const laatste = tekst.al.length - 1;
-  const regel = (a, i) => tekst.soort === 'gedicht' || tekst.begin || (tekst.soort === 'brief' && ((a === 0 && i === 0) || (a === laatste && i === tekst.al[laatste].length - 1)));
+  // Brief en e-mail: aanhef en groet op een eigen regel. Bij twee mails (delen) geldt dat per mail.
+  const begint = (tekst.delen || [{ van: 0 }]).map(d => d.van), post = tekst.soort === 'brief' || tekst.soort === 'mail';
+  const deelVan = a => (tekst.delen || []).filter(d => d.van <= a).pop() || {};   // een gedicht als een van twee teksten
+  const regel = (a, i) => tekst.soort === 'gedicht' || deelVan(a).soort === 'gedicht' || tekst.begin || (post && ((i === 0 && begint.includes(a)) || (i === tekst.al[a].length - 1 && (a === laatste || begint.includes(a + 1)))));
   const zin = (z, a, i) => {
     const kl = 'bl-z' + (regel(a, i) ? ' bl-regel' : '');
     if (q.vorm === 'gat' && q.plek[0] === a && q.plek[1] === i) return `<span class="${kl}" data-a="${a}" data-z="${i}">${gatZin(z, q.woord)}</span> `;
@@ -294,7 +372,15 @@ function tekstHtml(tekst, q){
   };
   if (q.vorm === 'orden') return ordenTekstHtml(tekst);
   const meer = tekst.al.length > 1;
-  return `${tekst.pic ? `<div class="bl-pic" aria-hidden="true">${tekst.pic}</div>` : ''}${tekst.titel ? `<h2 class="bl-titel">${esc(tekst.titel)}</h2>` : ''}${tekst.al.map((al, a) => `<p class="bl-al" data-a="${a}">${meer ? `<span class="bl-alnr" aria-label="Alinea ${a + 1}">${a + 1}</span>` : ''}${al.map((z, i) => zin(z, a, i)).join('')}</p>`).join('')}`;
+  // Twee teksten over hetzelfde onderwerp (veld delen): een kop met titel en bron boven elk deel.
+  const deel = a => { const d = (tekst.delen || []).find(x => x.van === a); return d ? `<h3 class="bl-deel"><span>${esc(d.naam)}</span> ${esc(d.titel)}${d.bron ? `<small>${esc(d.bron)}</small>` : ''}</h3>` : '' };
+  const soort = BL_SOORT[tekst.soort] && !tekst.begin ? `<span class="bl-soort">${esc(BL_SOORT[tekst.soort])}</span>` : '';
+  return `${tekst.pic ? `<div class="bl-pic" aria-hidden="true">${tekst.pic}</div>` : ''}${soort}${tekst.titel ? `<h2 class="bl-titel">${esc(tekst.titel)}</h2>` : ''}${tekst.al.map((al, a) => `${deel(a)}<p class="bl-al" data-a="${a}">${meer ? `<span class="bl-alnr" aria-label="Alinea ${a + 1}">${a + 1}</span>` : ''}${al.map((z, i) => zin(z, a, i)).join('')}</p>`).join('')}${tabelHtml(tekst.tabel)}`;
+}
+// Een tabel bij de tekst (veld tabel: { titel, kop: [...], rijen: [[...], ...] }).
+function tabelHtml(tb){
+  if (!tb) return '';
+  return `<div class="bl-tabelvak"><table class="bl-tabel">${tb.titel ? `<caption>${esc(tb.titel)}</caption>` : ''}<thead><tr>${tb.kop.map(k => `<th scope="col">${esc(k)}</th>`).join('')}</tr></thead><tbody>${tb.rijen.map(r => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table>${tb.bron ? `<p class="zacht klein">${esc(tb.bron)}</p>` : ''}</div>`;
 }
 // Gatentekst: het signaalwoord is uit de zin gehaald en wordt een leeg vakje.
 function gatZin(z, woord){
@@ -318,7 +404,7 @@ function toonVraag(item, isExtra){
   SES.item = item; SES.poging = 0; SES.klaar = false; SES.isExtra = isExtra; SES.keuze = null; SES.vormen.push(q.vorm); SES.res = SES.res || [];
   if (isRij(q)) { SES.orden = schud(rijItems(q, tekst).map((_, i) => i)); if (SES.orden.every((x, i) => x === i)) SES.orden.reverse(); SES.rijtje = [] }
   const totaal = SES.rij.length, nr = SES.i + 1;
-  const kop = isExtra ? 'Vergelijkbare opgave' : SES.modus === 'herhaal' ? `Herhalen · ${nr} van ${totaal}` : SES.modus === 'toets' ? `${SES.instap ? 'Instaptoets' : 'Niveautoets'} · ${nr} van ${totaal}` : `Vraag ${nr} van ${totaal}`;
+  const kop = isExtra ? 'Vergelijkbare opgave' : SES.modus === 'strategie' ? (item.samen ? 'Stap 2 · Samen' : 'Stap 3 · Zelf') : SES.modus === 'herhaal' ? `Herhalen · ${nr} van ${totaal}` : SES.modus === 'toets' ? `${SES.instap ? 'Instaptoets' : 'Niveautoets'} · ${nr} van ${totaal}` : `Vraag ${nr} van ${totaal}`;
   const stelling = q.vorm === 'wn' ? `<p class="bl-stelling">“${esc(jongTekst(q.v))}”</p>` : `<h3 id="blV" class="bl-vraag">${esc(jongTekst(q.v))}</h3>`;
   app(`<div class="k-vraagkop"><button class="k-stop" id="blStop">✕ Stoppen</button><span>${kop}</span></div>
     <div class="bl-stippen" aria-hidden="true">${SES.rij.map((_, n) => `<i class="${n < SES.res.length ? (SES.res[n] ? 'g' : 'f') : n === SES.i ? 'nu' : ''}"></i>`).join('')}</div>
@@ -335,6 +421,7 @@ function toonVraag(item, isExtra){
       </section>
     </div>${voet()}`, true);
   $('#blStop').onclick = () => { stopVoorlezen(); SES = null; thuis() };
+  if (item.samen) $('#blFb').innerHTML = `<div class="k-fb bl-samen"><b>Samen:</b> ${esc(jongTekst(q.hint))}</div>`;
   $('#blInklap').onclick = () => { const t = $('#blTekst'), open = !t.hidden; t.hidden = open; $('#blInklap').textContent = open ? 'Tekst tonen' : 'Tekst verbergen'; $('#blInklap').setAttribute('aria-expanded', String(!open)) };
   if ($('#blVoorTekst')) $('#blVoorTekst').onclick = () => leesVoor(voorleesTekst(tekst, q, SES.orden));
   if ($('#blVoorVraag')) $('#blVoorVraag').onclick = () => leesVoor(voorleesVraag(q, q.o ? SES.volg : null));
@@ -411,21 +498,23 @@ function antwoord(knop, k){
   if (SES.klaar || knop.disabled || knop.classList.contains('uit')) return;
   const { q } = SES.item, vh = q.vh || SES.item.tekst.vh;
   if (SES.modus === 'toets' && !isRij(q)) return kiesToets(knop, k);
+  if (SES.modus === 'tekst' && !SES.isExtra && SES.i === SES.kalI && SES.poging === 0 && !SES.kal && isKeuze(q.vorm)) return vraagZeker(knop, k);
   SES.poging++;
   const goed = isGoed(q, k);
+  if (SES.kal && !SES.kalKlaar) { SES.kalKlaar = true; const sl = SES.kal[0] + (goed ? 'g' : 'f'); B.kal = Object.assign({}, B.kal); B.kal[sl] = (B.kal[sl] || 0) + 1; SES.kalFb = BL_KAL[sl] }
   if (q.vorm === 'gat' && goed && $('#blGat')) { $('#blGat').textContent = q.woord; $('#blGat').classList.add('gevuld') }
   if (isRij(q)) return antwoordOrden(q, goed, k);
   if (goed) {
     knop.classList.add('goed');
     const b = bewijs(q); if (b) licht(`#blTekst .bl-z[data-a="${b[0]}"][data-z="${b[1]}"]`, 'bewijs');
-    afronden(true, vh, `<div class="k-fb goed"><b>${SES.poging === 1 ? 'Goed zo!' : 'Nu goed!'}</b><p>${esc(q.uitleg)}</p></div>`);
+    afronden(true, vh, `${kalFb()}<div class="k-fb goed"><b>${SES.poging === 1 ? 'Goed zo!' : 'Nu goed!'}</b><p>${esc(q.uitleg)}</p></div>`);
     return;
   }
   knop.classList.add('fout'); zetUit(knop);
   toonFb();
   if (SES.poging === 1) {
     const a = alineaVan(q); if (a != null) licht(`#blTekst .bl-al[data-a="${a}"]`, 'licht');
-    zetFb(`<div class="k-fb fout"><b>Nog niet goed. Probeer het nog een keer.</b><p>${esc(foutTip(q, k))}</p><p><b>Tip:</b> ${esc(q.hint)}</p></div>`);
+    zetFb(`${kalFb()}<div class="k-fb fout"><b>Nog niet goed. Probeer het nog een keer.</b><p>${esc(foutTip(q, k))}</p><p><b>Tip:</b> ${esc(q.hint)}</p></div>`);
     return;
   }
   // tweede fout: uitleg in drie stappen, bewijs oplichten, goede antwoord tonen
@@ -438,6 +527,25 @@ function antwoord(knop, k){
   const plek = a != null && SES.item.tekst.al.length > 1 ? `De vraag gaat over alinea ${a + 1}. Die licht op in de tekst.` : 'Lees de tekst nog eens. Het belangrijke stuk licht op.';
   const conclusie = q.vorm === 'klik' ? `Het goede antwoord is groen gemaakt in de tekst.` : `Het goede antwoord is: "${goedAntwoordTekst(q).replace(/\.$/, '')}".`;
   afronden(false, vh, `<div class="k-fb fout"><b>Zo vind je het antwoord:</b><ol class="bl-stappen"><li><b>Zoek de plek.</b> ${esc(plek)}</li><li><b>Lees het verband.</b> ${esc(q.uitleg)}</li><li><b>Conclusie.</b> ${esc(conclusie)}</li></ol></div>`);
+}
+// Zeker of gok? Eén keer per tekst schat het kind in hoe zeker het is, voordat het hoort of het goed is.
+const BL_KAL = {
+  zg: 'Je was zeker, en het klopte. Goed ingeschat!',
+  zf: 'Je was zeker, maar het klopte niet. Kijk bij zo’n vraag nog één keer naar het bewijs voordat je kiest.',
+  gg: 'Je twijfelde, maar het was goed. Als je het bewijs in de tekst vindt, mag je op jezelf vertrouwen.',
+  gf: 'Je twijfelde, en dat klopte. Goed dat je het merkte! Zoek bij twijfel de zin in de tekst die het bewijst.'
+};
+function vraagZeker(knop, k){
+  $$('#blAntw .gekozen').forEach(e => e.classList.remove('gekozen')); knop.classList.add('gekozen');
+  zetFb(`<div class="k-fb bl-zeker"><b>Hoe zeker ben je van je antwoord?</b><p class="zacht klein">Goede lezers merken zelf of ze het bewijs in de tekst hebben gevonden.</p><div class="k-knoppen"><button class="on-knop on-knop-vak" id="blZeker">Zeker, ik heb het bewijs</button><button class="on-knop on-knop-rand donker" id="blGok">Ik twijfel</button></div></div>`);
+  const kies = z => { SES.kal = z; knop.classList.remove('gekozen'); antwoord(knop, k) };
+  $('#blZeker').onclick = () => kies('zeker'); $('#blGok').onclick = () => kies('gok');
+  toonFb();
+}
+function kalFb(){ const t = SES.kalFb; SES.kalFb = null; return t ? `<p class="bl-kal">${esc(t)}</p>` : '' }
+function inschatHtml(){
+  const k = B.kal || {}, g = (k.zg || 0) + (k.gf || 0), n = g + (k.zf || 0) + (k.gg || 0);
+  return n >= 3 ? `<p class="bl-kalthuis"><b>Zelf inschatten:</b> je schatte jezelf ${g} van de ${n} keer goed in.${k.zf > g / 2 ? ' Tip: ben je zeker, kijk dan nog één keer naar het bewijs.' : ''}</p>` : '';
 }
 function antwoordOrden(q, goed, k){
   const vh = q.vh || SES.item.tekst.vh, al = rijItems(q, SES.item.tekst);
@@ -524,7 +632,47 @@ function afronden(goed, vh, fb){
   $('#blVerder').onclick = () => { if (!SES.isExtra) SES.i++; volgende() };
   ($('#blExtra') || $('#blVerder')).focus();
 }
+// Na de tekst: schrijven over wat je las. Om en om de tekst samenvatten in één zin en zelf een vraag bedenken.
+// Groep 3-4 vertelt het na. Wat het kind schrijft, wordt niet bewaard of verstuurd.
+function schrijf(){
+  const t = SES.tekst, n = B.schrijf || 0, verder = tel => { SES.geschreven = true; if (tel) { B.schrijf = n + 1; blBewaar() } klaar() };
+  if (isJong()) {
+    app(`<div class="k-kaart k-midden bl-klaar"><span class="k-groot" aria-hidden="true">🗣️</span><h1>Vertel het na</h1>
+      <p>Vertel aan iemand thuis of in de klas waar het stukje over ging. Twee of drie zinnen is genoeg.</p>
+      <p class="zacht">Begin zo: “Het ging over …”</p>
+      <div class="k-knoppen midden"><button class="on-knop on-knop-actie" id="blVerteld">Ik heb het verteld</button><button class="on-knop on-knop-rand donker" id="blSlaOver">Sla over</button></div></div>${voet()}`);
+    $('#blVerteld').onclick = () => verder(true); $('#blSlaOver').onclick = () => verder(false); return;
+  }
+  const sam = !!t.sam && n % 2 === 0;
+  const voorbeelden = t.vragen.filter(q => q.vorm === 'mc' && (q.vh === 'infereren' || q.vh === 'structuur')).slice(0, 2);
+  app(`<div class="k-vraagkop"><button class="k-stop" id="blSlaOver">Sla over</button><span>${sam ? 'Samenvatten' : 'Zelf een vraag bedenken'}</span></div>
+    <div class="bl-lees">
+      <section class="bl-tekst" aria-label="Leestekst"><div class="bl-tekstbalk"><button class="bl-link bl-inklap" id="blInklap" aria-expanded="true">Tekst verbergen</button></div><div id="blTekst">${tekstHtml(t, {})}</div></section>
+      <section class="bl-vraagvak k-kaart"><span class="k-cat">${sam ? 'Samenvatten' : 'Vragen stellen'}</span>
+        <h3 class="bl-vraag" id="blV">${sam ? 'Vat de hele tekst samen in één zin.' : 'Bedenk zelf een goede vraag over de tekst.'}</h3>
+        <p class="zacht klein">${sam ? 'Schrijf op waar de tekst vooral over gaat. Laat details weg.' : 'Het antwoord moet in de tekst staan, of je moet het kunnen afleiden. Een vraag met Waarom of Hoe is vaak het sterkst.'}</p>
+        <label class="bl-kieslabel" for="blSchrijf">Jouw ${sam ? 'zin' : 'vraag'}</label>
+        <textarea id="blSchrijf" class="bl-schrijf" rows="3" maxlength="300" autocomplete="off"></textarea>
+        <p class="sterretje">* Wat je schrijft, blijft alleen op dit scherm. Het wordt niet bewaard of verstuurd.</p>
+        <div id="blFb"></div><div class="k-knoppen" id="blKnoppen"><button class="on-knop on-knop-actie" id="blVergelijk">Vergelijk</button></div>
+      </section></div>${voet()}`, true);
+  $('#blSlaOver').onclick = () => verder(false);
+  $('#blInklap').onclick = () => { const x = $('#blTekst'), open = !x.hidden; x.hidden = open; $('#blInklap').textContent = open ? 'Tekst tonen' : 'Tekst verbergen' };
+  $('#blVergelijk').onclick = () => {
+    const w = $('#blSchrijf').value.trim().split(/\s+/).filter(Boolean).length;
+    if (w < 4) { $('#blFb').innerHTML = `<div class="k-fb fout"><p>Schrijf eerst een hele ${sam ? 'zin' : 'vraag'} van minstens vier woorden.</p></div>`; $('#blSchrijf').focus(); return }
+    $('#blSchrijf').readOnly = true;
+    const lijst = (sam ? ['Mijn zin noemt het onderwerp van de hele tekst.', 'Mijn zin noemt het belangrijkste, niet een detail.', 'Het is één korte zin.'] : ['Het antwoord staat in de tekst, of je kunt het afleiden.', 'De vraag gaat over iets belangrijks uit de tekst.', 'Iemand anders kan de vraag beantwoorden zonder te raden.'])
+      .map((x, i) => `<label class="bl-check"><input type="checkbox" id="blC${i}"> ${esc(x)}</label>`).join('');
+    $('#blFb').innerHTML = sam
+      ? `<div class="k-fb goed"><b>Vergelijk met ons voorbeeld:</b><p>“${esc(t.sam)}”</p></div><div class="bl-checks"><p><b>Kijk zelf naar jouw zin:</b></p>${lijst}</div>`
+      : `<div class="k-fb goed"><b>Kijk zelf naar jouw vraag:</b></div><div class="bl-checks">${lijst}</div>${voorbeelden.length ? `<div class="bl-checks"><p><b>Zo stelden wij vragen bij deze tekst:</b></p><ul>${voorbeelden.map(q => `<li>${esc(q.v)}</li>`).join('')}</ul></div>` : ''}`;
+    $('#blKnoppen').innerHTML = `<button class="on-knop on-knop-actie" id="blSchrijfKlaar">Klaar, bekijk je resultaat</button>`;
+    $('#blSchrijfKlaar').onclick = () => verder(true); toonFb();
+  };
+}
 function klaar(){
+  if (SES.modus === 'tekst' && !SES.geschreven) return schrijf();
   const s = SES; SES = null;
   if (s.instap) return instapVerder(s);
   if (s.modus === 'toets') return toetsUitslag(s);
@@ -532,7 +680,7 @@ function klaar(){
   const n = s.rij.length, r = s.modus === 'tekst' ? BL_TEKSTEN.filter(x => x.thema === s.tekst.thema && x.niv === s.tekst.niv && !x.toets).sort((a, b) => a.nr - b.nr) : [];
   const verder = s.modus === 'tekst' ? r.find(x => x.nr > s.tekst.nr && B.klaar[x.id] == null) : null;
   app(`<div class="k-kaart k-midden bl-klaar"><span class="k-groot" aria-hidden="true">${s.goed === n ? '🌟' : '📖'}</span>
-    <h1>${s.modus === 'herhaal' ? 'Herhaling klaar' : 'Tekst uitgelezen'}</h1>
+    <h1>${s.modus === 'herhaal' ? 'Herhaling klaar' : s.modus === 'strategie' ? 'Goed geoefend!' : 'Tekst uitgelezen'}</h1>
     <p>Je had er <b>${s.goed} van de ${n}</b> in één keer goed.</p>
     <p class="zacht">${s.goed === n ? 'Knap gelezen! Je hebt overal het bewijs gevonden.' : 'Wat nog lastig was, komt later terug in een korte nieuwe tekst. Zo onthoud je het beter.'}</p>
     <div class="k-knoppen midden">${verder ? `<button class="on-knop on-knop-actie" id="blDoor">Lees tekst ${verder.nr}: ${esc(verder.titel)}</button>` : ''}<button class="on-knop ${verder ? 'on-knop-rand donker' : 'on-knop-actie'}" id="blThuis">Naar het overzicht</button></div></div>${voet()}`);
@@ -540,6 +688,59 @@ function klaar(){
   $('#blThuis').onclick = thuis;
 }
 
+// Zo doe je dat: eerst voordoen (een goede lezer denkt hardop, stap voor stap), dan samen (een korte tekst met de tip
+// er al bij), dan zelf (een korte tekst zonder tip).
+function startVoordoen(vh){
+  const vd = BL_VOORDOEN.find(x => x.vh === vh && !!x.jong === isJong()) || BL_VOORDOEN.find(x => x.vh === vh);
+  const tekst = { titel: '', al: vd.al }; let stap = 0;
+  const teken = () => {
+    const laatste = stap >= vd.stappen.length - 1;
+    app(`<div class="k-vraagkop"><button class="k-stop" id="blStop">✕ Stoppen</button><span>Zo doe je dat · ${esc(BL_VH[vh].naam)}</span></div>
+      <div class="bl-lees">
+        <section class="bl-tekst micro" aria-label="Leestekst"><div class="bl-tekstbalk">${kanVoorlezen() ? `<button class="bl-link" id="blVoorTekst">🔊 Lees de tekst voor</button>` : ''}</div><div id="blTekst">${tekstHtml(tekst, {})}</div></section>
+        <section class="bl-vraagvak k-kaart" aria-live="polite"><span class="k-cat">Stap 1 van 3 · Kijk hoe een goede lezer het doet</span>
+          <h3 class="bl-vraag" id="blV">${esc(jongTekst(vd.v))}</h3>
+          <ol class="bl-denk">${vd.stappen.slice(0, stap + 1).map(x => `<li>${esc(jongTekst(x))}</li>`).join('')}</ol>
+          ${laatste ? `<div class="k-fb goed"><b>Antwoord: ${esc(vd.antwoord)}</b></div>` : ''}
+          <div class="k-knoppen">${laatste ? `<button class="on-knop on-knop-actie" id="blSamen">Stap 2: samen oefenen →</button>` : `<button class="on-knop on-knop-actie" id="blStap">Volgende denkstap →</button>`}</div>
+        </section></div>${voet()}`, true);
+    $('#blStop').onclick = () => { stopVoorlezen(); thuis() };
+    if ($('#blVoorTekst')) $('#blVoorTekst').onclick = () => leesVoor(voorleesTekst(tekst, {}));
+    if ($('#blStap')) $('#blStap').onclick = () => { stap++; teken(); $('#blStap, #blSamen').focus() };
+    if ($('#blSamen')) $('#blSamen').onclick = () => startSamen(vh);
+  };
+  teken();
+}
+function startSamen(vh){
+  const m1 = kiesMicro(vh, []), m2 = kiesMicro(vh, [m1.q.vorm], m1.id);
+  SES = { modus: 'strategie', vh, rij: [{ tekst: m1, q: m1.q, micro: true, samen: true }, { tekst: m2, q: m2.q, micro: true }], i: 0, goed: 0, vormen: [], extra: null };
+  volgende();
+}
+// Lezen voor je plezier: een tekst zonder vragen, iets onder het eigen niveau (lekker vlot lezen), en boekentips.
+function vrijeTekst(){
+  const bij = n => BL_TEKSTEN.filter(t => !t.toets && !t.instap && !t.begin && t.niv === n);
+  const gelezen = B.vrij || [], kand = bij(Math.max(1, B.niv - 1)).concat(B.niv > 1 ? [] : bij(1));
+  const t = schud(kand.filter(x => !gelezen.includes(x.id))).concat(schud(kand))[0];
+  B.vrij = gelezen.filter(x => x !== t.id).concat(t.id).slice(-60); blBewaar();
+  app(`<div class="k-vraagkop"><button class="k-stop" id="blStop">✕ Stoppen</button><span>Lezen voor je plezier</span></div>
+    <div class="bl-leesvak"><p class="bl-leestip"><span aria-hidden="true">📚</span> Geen vragen dit keer. Lees rustig, en kijk of je de tekst leuk vindt.</p>
+      <section class="bl-tekst" aria-label="Leestekst"><div class="bl-tekstbalk">${kanVoorlezen() ? `<button class="bl-link" id="blVoorTekst">🔊 Lees de tekst voor</button>` : ''}</div><div id="blTekst">${tekstHtml(t, {})}</div></section>
+      <div class="k-kaart k-midden"><p><b>Vond je dit een leuke tekst?</b></p><div class="k-knoppen midden"><button class="on-knop on-knop-rand donker" data-leuk="1">👍 Leuk</button><button class="on-knop on-knop-rand donker" data-leuk="-1">👎 Niet zo</button></div>
+      <div class="k-knoppen midden"><button class="on-knop on-knop-actie" id="blNogEen">Nog een tekst</button><button class="on-knop on-knop-rand donker" id="blThuis">Naar het overzicht</button></div></div></div>${voet()}`, true);
+  $('#blStop').onclick = () => { stopVoorlezen(); thuis() };
+  if ($('#blVoorTekst')) $('#blVoorTekst').onclick = () => leesVoor(voorleesTekst(t, {}));
+  $$('[data-leuk]').forEach(b => b.onclick = () => { B.leuk = Object.assign({}, B.leuk, { [t.id]: +b.dataset.leuk }); blBewaar(); $$('[data-leuk]').forEach(x => { x.disabled = true; x.classList.toggle('gekozen', x === b) }) });
+  $('#blNogEen').onclick = vrijeTekst; $('#blThuis').onclick = thuis;
+}
+function boekentips(){
+  const band = B.groep <= 4 ? 'jong' : B.groep <= 6 ? 'midden' : 'oud';
+  app(`<div class="k-kaart"><span class="on-label">Groep ${B.groep}</span><h1>Boekentips</h1>
+    <p>Lezen wordt makkelijker en leuker als je veel leest. Deze boeken kun je lenen in de bibliotheek.</p>
+    <ul class="bl-boeken">${BL_BOEKEN[band].map(([t, a, z]) => `<li><b>${esc(t)}</b> <span class="zacht">van ${esc(a)}</span><small>${esc(z)}</small></li>`).join('')}</ul>
+    <p class="zacht klein">Tip: kies een boek dat je zelf leuk lijkt. Vind je het na een paar bladzijden saai? Dan mag je een ander kiezen. Vraag in de bibliotheek ook naar boeken over je favoriete onderwerp.</p>
+    <div class="k-knoppen"><button class="on-knop on-knop-actie" id="blThuis">Naar het overzicht</button></div></div>${voet()}`);
+  $('#blThuis').onclick = thuis;
+}
 function toetsUitslag(s){
   const n = s.rij.length, gehaald = s.goed / n >= BL_TOETS_GRENS;
   B.toets = (B.toets || []).concat({ d: new Date().toISOString().slice(0, 10), g: s.goed, n, niv: B.niv, v: s.versie }).slice(-20);
