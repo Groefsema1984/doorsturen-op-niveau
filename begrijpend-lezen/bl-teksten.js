@@ -8015,4 +8015,247 @@ BL_MICRO.push(
       hint: 'Hoeveel klasgenoten kon Daan echt noemen?', uitleg: 'Daan zegt "iedereen", maar hij kan er maar drie noemen. Hij overdrijft dus om een nieuwe telefoon te krijgen.' } }
 );
 
+BL_THEMAS.push({ id: 'recht', naam: 'Recht en democratie', ic: '⚖️', zin: 'Wetten, rechten en hoe jij mee kunt praten.' });
+BL_VOORKENNIS.recht = { v: ['Welke regel op school zou jij willen veranderen, en hoe zou je dat aanpakken?', 'Wat weet je al over de Tweede Kamer?'], w: [['de wet', 'een regel die voor iedereen in het land geldt'], ['de democratie', 'een land waarin het volk via verkiezingen meebeslist'], ['het kiesrecht', 'het recht om te stemmen bij verkiezingen'], ['strafbaar', 'verboden volgens de wet, zodat je er straf voor kunt krijgen']] };
+
+BL_TEKSTEN.push(
+  { id: 'v8-re-1', thema: 'recht', niv: 8, nr: 1, titel: 'Van idee tot wet', struct: 'tijd',
+    sam: 'Een wetsvoorstel krijgt eerst advies van de Raad van State, wordt daarna besproken en aangenomen door de Tweede en de Eerste Kamer, en wordt pas wet na ondertekening en publicatie.',
+    al: [
+      ['In Nederland gelden duizenden wetten, van de regels in het verkeer tot de leeftijd waarop je alcohol mag kopen.', 'Maar hoe komt zo’n wet eigenlijk tot stand?', 'Dat gaat in een aantal vaste stappen, en dat kan soms jaren duren.', 'Zo wordt een nieuwe wet zorgvuldig gecontroleerd voordat hij gaat gelden.'],
+      ['Het begint met een wetsvoorstel.', 'Meestal schrijft een minister dat, maar ook een lid van de Tweede Kamer kan een wetsvoorstel indienen.', 'Daarna geeft de Raad van State advies.', 'Die raad kijkt of het voorstel goed in elkaar zit en of het past bij de andere wetten en de Grondwet.', 'Dat advies is openbaar, zodat iedereen kan lezen wat de raad ervan vindt.'],
+      ['Vervolgens gaat het voorstel naar de Tweede Kamer.', 'De Kamerleden bespreken het in een debat en kunnen het voorstel ook veranderen.', 'Zo’n wijziging heet een amendement.', 'Aan het eind stemmen ze: als de meerderheid voor is, is het voorstel aangenomen in de Tweede Kamer.', 'Bij een gelijk aantal stemmen voor en tegen is een voorstel niet aangenomen.'],
+      ['Daarna is de Eerste Kamer aan de beurt.', 'Die controleert vooral of de wet goed uitvoerbaar is en niet in strijd is met andere regels.', 'De Eerste Kamer kan het voorstel niet meer veranderen.', 'Ze kan alleen voor of tegen stemmen.', 'Stemt ze tegen, dan gaat de wet niet door.'],
+      ['Is ook de Eerste Kamer akkoord, dan ondertekenen de koning en de minister de wet.', 'Tot slot wordt de wet gepubliceerd in het Staatsblad, zodat iedereen hem kan lezen.', 'Vanaf de datum die in de wet staat, moet iedereen zich eraan houden.', 'Zo wordt een idee uiteindelijk een regel voor het hele land.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'mc', v: 'Hoe is deze tekst vooral opgebouwd?',
+        o: [{ t: 'Als stappen in de tijd', ok: 1 }, { t: 'Als een vergelijking tussen de Eerste en Tweede Kamer', f: 'structuur' }, { t: 'Als een mening met argumenten', f: 'structuur' }, { t: 'Als een probleem met een oplossing', f: 'structuur' }],
+        hint: 'Let op de woorden "Daarna", "Vervolgens" en "Tot slot".',
+        uitleg: 'De tekst beschrijft de stappen van idee tot wet in de volgorde waarin ze gebeuren. Signaalwoorden als "Daarna" en "Tot slot" laten dat zien.' },
+      { vh: 'woord', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 3 op de zin die uitlegt wat een amendement is.',
+        ok: [[2, 2], [2, 1]], al: 2,
+        hint: 'Zoek het woord "amendement" en kijk naar de zin ervoor.',
+        uitleg: 'Kamerleden kunnen het voorstel veranderen. "Zo’n wijziging heet een amendement."' },
+      { vh: 'bewaken', vorm: 'wn', v: 'De Eerste Kamer kan een wetsvoorstel nog veranderen.', ok: 'niet', bw: [3, 2],
+        hint: 'Lees alinea 4.',
+        uitleg: 'De Eerste Kamer kan het voorstel niet meer veranderen. Ze kan alleen voor of tegen stemmen.' },
+      { vh: 'structuur', vorm: 'schema', v: 'Zet de stappen in het schema in de goede volgorde.',
+        vakken: ['Stap 1', 'Stap 2', 'Stap 3', 'Stap 4'],
+        items: ['Advies van de Raad van State', 'Stemming in de Tweede Kamer', 'Stemming in de Eerste Kamer', 'Publicatie in het Staatsblad'],
+        hint: 'Volg de tekst van alinea 2 tot en met alinea 5.',
+        uitleg: 'Eerst geeft de Raad van State advies, dan stemt de Tweede Kamer, daarna de Eerste Kamer en tot slot wordt de wet gepubliceerd.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 2 staat "Die raad kijkt of het voorstel goed in elkaar zit". Klik op de naam van "die raad".',
+        ok: [[1, 2, 'Raad']], al: 1,
+        hint: 'Welke raad wordt in de zin ervoor genoemd?',
+        uitleg: '"Die raad" is de Raad van State, die advies geeft over het wetsvoorstel.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom wordt een wet gepubliceerd in het Staatsblad?',
+        o: [{ t: 'Dan kan iedereen hem lezen.', ok: 1 }, { t: 'Dan kan de Eerste Kamer hem nog veranderen.', f: 'omgekeerd' }, { t: 'Dan weet de koning dat hij moet tekenen.', f: 'verkeerdeplek' }, { t: 'Dan geldt hij alleen voor ministers.', f: 'eigen' }],
+        bw: [4, 1], hint: 'Lees de tweede zin van alinea 5.',
+        uitleg: 'De wet wordt gepubliceerd, zodat iedereen hem kan lezen. Je moet je er immers aan houden.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Elk jaar stemt de Eerste Kamer tegen een paar wetsvoorstellen.', ok: 'staat',
+        hint: 'Zoek in de tekst hoe vaak de Eerste Kamer tegenstemt.',
+        uitleg: 'De tekst zegt dat de Eerste Kamer kan tegenstemmen, maar niet hoe vaak dat gebeurt.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v8-re-2', thema: 'recht', niv: 8, nr: 2, titel: 'Wat als je de fout in gaat?', struct: 'opsomming',
+    sam: 'Vanaf twaalf jaar kun je worden gestraft; voor jongeren geldt het jeugdstrafrecht, met bij lichte feiten een Halt-straf en bij ernstige feiten een taakstraf of jeugddetentie.',
+    al: [
+      ['Een paar jongens bekladden een bushokje met verf.', 'Een meisje steelt een lipgloss in de drogist.', 'Wat gebeurt er als de politie zulke jongeren betrapt?', 'Dat ligt aan een paar dingen: hoe oud ze zijn en hoe ernstig het is.'],
+      ['In Nederland kun je vanaf twaalf jaar worden gestraft voor een strafbaar feit.', 'Ben je jonger dan twaalf, dan krijg je geen straf, maar praat de politie meestal wel met je ouders.', 'Voor jongeren van twaalf tot achttien geldt het jeugdstrafrecht.', 'Daarin staat niet alleen straffen centraal, maar ook leren van wat je fout hebt gedaan.'],
+      ['Bij lichte feiten, zoals vandalisme of een kleine winkeldiefstal, kan de politie je naar Halt sturen.', 'Je moet dan bijvoorbeeld de schade herstellen, je excuses aanbieden of een opdracht doen.', 'Een Halt-straf duurt hooguit twintig uur.', 'Maak je hem goed af, dan krijg je geen strafblad.', 'Ook je ouders worden er meestal bij betrokken.'],
+      ['Bij ernstigere feiten komt de zaak bij de kinderrechter.', 'Die kan bijvoorbeeld een taakstraf geven: je moet dan onbetaald werken of een leerstraf volgen.', 'Bij heel ernstige feiten kan een jongere ook jeugddetentie krijgen.', 'Hij of zij zit dan in een justitiële jeugdinrichting, waar ook gewoon les wordt gegeven.', 'Zo kunnen jongeren er toch verder met hun opleiding.'],
+      ['Een strafblad kan grote gevolgen hebben.', 'Wie een strafblad heeft, krijgt soms geen Verklaring Omtrent het Gedrag.', 'Zo’n verklaring heb je nodig voor veel banen en stages, bijvoorbeeld in de kinderopvang of de zorg.', 'Een domme actie op je vijftiende kan zo nog jaren later invloed hebben.', 'Denk dus goed na voordat je iets doet waar je later spijt van krijgt.']
+    ],
+    vragen: [
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 2 op de zin die zegt vanaf welke leeftijd je kunt worden gestraft.',
+        ok: [[1, 0]], al: 1,
+        hint: 'Zoek een zin met een leeftijd.',
+        uitleg: '"In Nederland kun je vanaf twaalf jaar worden gestraft voor een strafbaar feit."' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Een kind van elf dat iets steelt, krijgt een Halt-straf.', ok: 'niet', bw: [1, 1],
+        hint: 'Lees de tweede zin van alinea 2.',
+        uitleg: 'Ben je jonger dan twaalf, dan krijg je geen straf. Halt is pas vanaf twaalf jaar.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat is een "strafblad"?',
+        o: [{ t: 'Een lijst van je veroordelingen', ok: 1 }, { t: 'Een formulier dat je invult bij de politie als je aangifte doet', f: 'eigen' }, { t: 'Een blad met de regels van Halt', f: 'verkeerdeplek' }, { t: 'Een brief met excuses aan de winkel', f: 'verkeerdeplek' }],
+        bw: [4, 1], hint: 'Wat gebeurt er als je een strafblad hebt? Lees alinea 5.',
+        uitleg: 'Op een strafblad staat dat je bent veroordeeld. Daardoor krijg je soms geen Verklaring Omtrent het Gedrag.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 5 op het woord dat een voorbeeld aankondigt.',
+        ok: [[4, 2, 'bijvoorbeeld']], al: 4,
+        hint: 'Zoek een woord dat je gebruikt als je iets noemt om het duidelijk te maken.',
+        uitleg: '"Bijvoorbeeld" kondigt voorbeelden aan: de kinderopvang en de zorg.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom is het slim om een Halt-straf goed af te maken?',
+        o: [{ t: 'Dan krijg je geen strafblad.', ok: 1 }, { t: 'Dan mag je daarna gratis bij de drogist winkelen.', f: 'eigen' }, { t: 'Dan hoeft de politie niets aan je ouders te vertellen.', f: 'eigen' }, { t: 'Dan word je meteen naar de kinderrechter gestuurd.', f: 'omgekeerd' }],
+        bw: [2, 3], hint: 'Lees de laatste zin van alinea 3.',
+        uitleg: 'Maak je een Halt-straf goed af, dan krijg je geen strafblad. Dat scheelt later veel problemen.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 4 staat "Die kan bijvoorbeeld een taakstraf geven". Klik op het woord waarnaar "Die" verwijst.',
+        ok: [[3, 0, 'kinderrechter']], al: 3,
+        hint: 'Wie kan een straf geven? Kijk in de zin ervoor.',
+        uitleg: '"Die" verwijst naar de kinderrechter.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'De jongens die het bushokje bekladden, kregen een Halt-straf.', ok: 'staat',
+        hint: 'Wordt in de tekst verteld wat er met deze jongens gebeurde?',
+        uitleg: 'De jongens zijn een voorbeeld. Wat er echt met hen gebeurde, staat er niet.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v8-re-3', thema: 'recht', niv: 8, nr: 3, soort: 'betoog', titel: 'Laat jongeren van zestien stemmen', struct: 'betoog',
+    sam: 'De schrijver vindt dat jongeren vanaf zestien moeten mogen stemmen, omdat beslissingen hen raken en ze vroeg leren stemmen; het tegenargument dat ze te jong zijn, vindt hij niet sterk.',
+    al: [
+      ['In Nederland mag je stemmen voor de Tweede Kamer als je achttien bent.', 'Daarvoor heb je geen stem, ook al gaan veel besluiten juist over jouw toekomst.', 'Ik vind dat dat moet veranderen.', 'Jongeren van zestien en zeventien moeten ook mogen stemmen.', 'Het kiesrecht moet dus naar zestien jaar.'],
+      ['Ten eerste gaan veel besluiten van de politiek over jongeren.', 'Denk aan het onderwijs, het klimaat en de huizen waarin wij later moeten wonen.', 'Het is vreemd dat de groep die het langst met die besluiten moet leven, niet mag meebeslissen.', 'Wij merken de gevolgen van die keuzes nog vele jaren.'],
+      ['Ten tweede leer je stemmen het best als je jong bent.', 'Op je zestiende zit je meestal nog op school.', 'Daar kun je in de les leren hoe verkiezingen werken en wat de partijen willen.', 'Wie zo voor het eerst stemt, blijft dat later vaker doen.', 'Op je achttiende ben je juist vaak druk met een nieuwe opleiding of een nieuwe woonplaats.'],
+      ['Tegenstanders zeggen dat jongeren van zestien nog te jong zijn om goed na te denken over politiek.', 'Maar ook volwassenen stemmen niet altijd na lang nadenken.', 'Bovendien mag je op je zestiende al heel wat: je mag bijvoorbeeld werken en belasting betalen.', 'Dan is het niet logisch dat je niet mag meepraten over hoe dat geld wordt besteed.'],
+      ['In Oostenrijk mogen jongeren al sinds 2007 vanaf zestien stemmen.', 'Daar is de democratie niet ingestort.', 'Laten we het in Nederland ook proberen, te beginnen bij de gemeenteraadsverkiezingen.', 'Geef jongeren een stem: het gaat tenslotte over hun toekomst.', 'Ik ben benieuwd of de politiek dat aandurft.']
+    ],
+    vragen: [
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 1 op de zin met het standpunt van de schrijver.',
+        ok: [[0, 3], [0, 2]], al: 0,
+        hint: 'Wat vindt de schrijver dat er moet veranderen?',
+        uitleg: '"Jongeren van zestien en zeventien moeten ook mogen stemmen." Dat is het standpunt. De zin ervoor kondigt het aan.' },
+      { vh: 'structuur', vorm: 'schema', v: 'Vul het schema in: wat staat er in elke alinea?',
+        vakken: ['Alinea 2', 'Alinea 3', 'Alinea 4'],
+        items: ['Eerste argument', 'Tweede argument', 'Tegenargument en weerlegging'],
+        hint: 'Zoek "Ten eerste", "Ten tweede" en "Tegenstanders zeggen".',
+        uitleg: 'Alinea 2 begint met "Ten eerste", alinea 3 met "Ten tweede" en alinea 4 noemt wat tegenstanders zeggen en waarom de schrijver dat niet sterk vindt.' },
+      { vh: 'kritisch', vorm: 'mc', v: 'Welk argument geeft de schrijver in alinea 4 tegen de tegenstanders?',
+        o: [{ t: 'Ook volwassenen denken niet altijd lang na.', ok: 1 }, { t: 'Jongeren van zestien zitten nog op school en kunnen daar in de les leren over verkiezingen.', f: 'verkeerdeplek' }, { t: 'In Oostenrijk mag het al sinds 2007.', f: 'verkeerdeplek' }, { t: 'Besluiten gaan vaak over het klimaat.', f: 'verkeerdeplek' }],
+        bw: [3, 1], hint: 'Lees de zin na "Maar" in alinea 4.',
+        uitleg: 'De schrijver zegt: "Maar ook volwassenen stemmen niet altijd na lang nadenken." Daarmee gaat hij in tegen het argument dat jongeren te jong zijn.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'De schrijver wil dat jongeren meteen ook voor de Tweede Kamer mogen stemmen.', ok: 'niet', bw: [4, 2],
+        hint: 'Lees de laatste alinea. Waar wil de schrijver mee beginnen?',
+        uitleg: 'De schrijver wil beginnen bij de gemeenteraadsverkiezingen, niet meteen bij de Tweede Kamer.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 4 op het woord dat nog een argument aankondigt.',
+        ok: [[3, 2, 'Bovendien']], al: 3,
+        hint: 'Zoek een woord met de betekenis "en ook nog".',
+        uitleg: '"Bovendien" kondigt een extra argument aan: op je zestiende mag je al werken en belasting betalen.' },
+      { vh: 'infereren', vorm: 'wn', v: 'De schrijver gebruikt Oostenrijk om te laten zien dat stemmen vanaf zestien kan werken.', ok: 'waar', bw: [4, 1],
+        hint: 'Wat zegt de schrijver over de democratie in Oostenrijk?',
+        uitleg: 'In Oostenrijk stemmen jongeren al jaren vanaf zestien, en de democratie is daar niet ingestort. Dat gebruikt de schrijver als voorbeeld dat het kan.' },
+      { vh: 'bewaken', vorm: 'mc', v: 'Wat zegt de schrijver over jongeren die op hun achttiende voor het eerst stemmen?',
+        o: [{ t: 'Ze zijn dan vaak druk met andere dingen.', ok: 1 }, { t: 'Ze stemmen altijd op dezelfde partij als hun ouders.', f: 'eigen' }, { t: 'Ze weten meer van politiek dan zestienjarigen.', f: 'omgekeerd' }, { t: 'Ze mogen dan pas belasting betalen.', f: 'eigen' }],
+        bw: [2, 4], hint: 'Lees de laatste zin van alinea 3.',
+        uitleg: 'Op je achttiende ben je vaak druk met een nieuwe opleiding of woonplaats. Daarom is dat volgens de schrijver geen handig moment om te leren stemmen.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v8-re-4', thema: 'recht', niv: 8, nr: 4, soort: 'tabel', titel: 'Verkiezingen voor de leerlingenraad', struct: 'vergelijking',
+    sam: 'Bij de verkiezing voor de leerlingenraad kregen vier kandidaten stemmen; de twee met de meeste stemmen kwamen erin, maar de opkomst was laag, en de raad wil daar iets aan doen.',
+    al: [
+      ['Elk jaar kiezen de leerlingen van het Delta College twee nieuwe leden voor de leerlingenraad.', 'De leerlingenraad praat mee met de schoolleiding over dingen als de kantine, het rooster en de regels voor telefoons.', 'Dit jaar waren er vier kandidaten.', 'Iedere kandidaat mocht een week campagne voeren met posters en een filmpje.', 'Fatima maakte zelfs een filmpje met haar plannen voor een stiltelokaal.'],
+      ['De verkiezing ging net als bij echte verkiezingen.', 'Elke leerling kreeg één stem, en stemmen was geheim.', 'Je kreeg een briefje, kleurde één vakje rood en deed het briefje in een dichte doos.', 'Na de laatste les telden twee docenten en twee leerlingen samen de stemmen.', 'Ongeldige briefjes, met meer dan één rood vakje, telden niet mee.'],
+      ['De uitslag staat in de tabel.', 'Fatima en Bram kregen de meeste stemmen en zitten nu in de raad.', 'Het verschil tussen Bram en Lucas was maar heel klein.', 'Lucas mag daarom als reserve bij de vergaderingen komen.', 'Noa, de jongste kandidaat, kreeg de minste stemmen.'],
+      ['Toch was niet iedereen tevreden.', 'Op school zitten 600 leerlingen, maar er werden maar 300 stemmen uitgebracht.', 'De opkomst was dus maar vijftig procent.', 'Veel leerlingen zeiden dat ze de kandidaten niet kenden of dat ze de verkiezing waren vergeten.', 'Sommigen vonden het ook niet belangrijk wie er in de raad komt.'],
+      ['De nieuwe leerlingenraad wil daarom volgend jaar een debat organiseren in de aula.', 'Dan kunnen alle kandidaten vertellen wat ze willen veranderen.', 'Ook komt er een stemhokje in elke klas, zodat stemmen makkelijker wordt.', 'Zo hopen ze dat meer leerlingen hun stem laten horen.', 'Dan wordt de leerlingenraad echt van iedereen.']
+    ],
+    tabel: { titel: 'Uitslag verkiezing leerlingenraad', kop: ['Kandidaat', 'Klas', 'Stemmen'], rijen: [['Fatima', '3B', '104'], ['Bram', '2A', '78'], ['Lucas', '4C', '74'], ['Noa', '1D', '44']], bron: 'Delta College (voorbeeld)' },
+    vragen: [
+      { vh: 'bewaken', vorm: 'mc', v: 'Hoeveel stemmen scheelden Bram en Lucas?',
+        o: [{ t: '4', ok: 1 }, { t: '26', f: 'deel' }, { t: '30', f: 'eigen' }, { t: '74', f: 'deel' }],
+        hint: 'Trek het aantal stemmen van Lucas af van dat van Bram.',
+        uitleg: 'Bram kreeg 78 stemmen en Lucas 74. Het verschil is 78 − 74 = 4.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 2 op de zin die laat zien dat stemmen geheim was.',
+        ok: [[1, 2], [1, 1]], al: 1,
+        hint: 'Wat deed je met het briefje?',
+        uitleg: 'Je kleurde een vakje en deed het briefje in een dichte doos. Zo kon niemand zien wat je stemde.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Alle leerlingen van de school hebben gestemd.', ok: 'niet', bw: [3, 1],
+        hint: 'Lees alinea 4. Hoeveel stemmen werden er uitgebracht?',
+        uitleg: 'Er zitten 600 leerlingen op school, maar er werden maar 300 stemmen uitgebracht.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat is de "opkomst" bij een verkiezing?',
+        o: [{ t: 'Het deel van de mensen dat stemt', ok: 1 }, { t: 'Het aantal kandidaten dat meedoet aan de verkiezing', f: 'eigen' }, { t: 'De dag waarop de uitslag bekend wordt', f: 'eigen' }, { t: 'Het aantal stemmen voor de winnaar', f: 'deel' }],
+        bw: [3, 2], hint: 'Lees de zin ervoor. 300 van de 600 leerlingen stemden.',
+        uitleg: 'De helft van de leerlingen stemde. De opkomst is het deel van de mensen dat echt komt stemmen.' },
+      { vh: 'infereren', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 3 op de zin die verklaart waarom Lucas reserve is.',
+        ok: [[2, 2]], al: 2,
+        hint: 'Kijk naar het verschil tussen Bram en Lucas.',
+        uitleg: 'Het verschil tussen Bram en Lucas was maar heel klein. Daarom mag Lucas als reserve bij de vergaderingen komen.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Wat beschrijft de laatste alinea?',
+        o: [{ t: 'Een oplossing voor de lage opkomst', ok: 1 }, { t: 'De uitslag van de verkiezing per kandidaat en per klas', f: 'verkeerdeplek' }, { t: 'Hoe het tellen van de stemmen ging', f: 'verkeerdeplek' }, { t: 'Wat de leerlingenraad doet', f: 'verkeerdeplek' }],
+        hint: 'Alinea 4 noemt een probleem. Wat volgt er daarna?',
+        uitleg: 'Na het probleem van de lage opkomst beschrijft de laatste alinea wat de raad eraan wil doen: een debat en een stemhokje in elke klas.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Noa wil volgend jaar opnieuw meedoen aan de verkiezing.', ok: 'staat',
+        hint: 'Staat er iets over de plannen van Noa?',
+        uitleg: 'Noa staat alleen in de tabel. Wat zij volgend jaar wil, staat nergens.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v8-re-5', thema: 'recht', niv: 8, nr: 5, titel: 'Rechten voor ieder kind', struct: 'opsomming',
+    sam: 'In het Kinderrechtenverdrag staan rechten voor alle kinderen onder de achttien, zoals het recht op onderwijs, op je eigen mening en op privacy; Nederland moet zich daaraan houden.',
+    al: [
+      ['In 1989 spraken bijna alle landen van de wereld af dat kinderen eigen rechten hebben.', 'Ze schreven die op in het Internationaal Verdrag inzake de Rechten van het Kind, ook wel het Kinderrechtenverdrag genoemd.', 'Nederland doet sinds 1995 mee.', 'Het verdrag geldt voor iedereen onder de achttien jaar.', 'Het is het verdrag waar de meeste landen ter wereld aan meedoen.'],
+      ['Een van de bekendste rechten is het recht op onderwijs.', 'Elk kind moet naar school kunnen gaan, en de basisschool moet voor iedereen gratis zijn.', 'In Nederland lijkt dat vanzelfsprekend.', 'Maar wereldwijd gaan nog steeds miljoenen kinderen niet naar school, bijvoorbeeld omdat ze moeten werken of omdat er oorlog is.'],
+      ['Daarnaast heb je het recht om je mening te geven.', 'Gaat een beslissing over jou, dan moeten volwassenen naar je luisteren.', 'Dat betekent niet dat jij altijd je zin krijgt.', 'Wel moet er serieus rekening worden gehouden met wat jij vindt, bijvoorbeeld als ouders gaan scheiden.', 'Ook op school kun je meepraten, bijvoorbeeld via de leerlingenraad.'],
+      ['Ook heb je recht op privacy.', 'Niemand mag zomaar je post lezen, je dagboek openen of foto’s van je online zetten.', 'Bovendien moet je worden beschermd tegen geweld, pesten en uitbuiting.', 'Kinderen met een beperking hebben recht op extra zorg, zodat ze zo goed mogelijk mee kunnen doen.', 'Ook moet de overheid zorgen dat kinderen gezond kunnen opgroeien.'],
+      ['Wie controleert of landen zich aan het verdrag houden?', 'Dat doet het VN-Kinderrechtencomité.', 'Landen moeten regelmatig een rapport sturen over hoe het met de kinderen gaat.', 'Het comité geeft daarna adviezen, ook aan Nederland.', 'Zo worden de rechten van kinderen ook in de toekomst goed bewaakt.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'mc', v: 'Wat doen alinea 2, 3 en 4 vooral?',
+        o: [{ t: 'Rechten van kinderen opsommen', ok: 1 }, { t: 'Vertellen hoe het verdrag in 1989 precies werd geschreven', f: 'verkeerdeplek' }, { t: 'Landen met elkaar vergelijken', f: 'structuur' }, { t: 'Uitleggen hoe een rapport werkt', f: 'verkeerdeplek' }],
+        hint: 'Kijk naar de eerste zin van alinea 2, 3 en 4.',
+        uitleg: 'Elke alinea noemt een of meer rechten: onderwijs, je mening geven en privacy. Het is een opsomming.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Het recht om je mening te geven betekent dat je altijd je zin krijgt.', ok: 'niet', bw: [2, 2],
+        hint: 'Lees alinea 3.',
+        uitleg: 'Volwassenen moeten naar je luisteren, maar dat betekent niet dat je altijd je zin krijgt.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 3 op het woord dat een nieuw recht aankondigt.',
+        ok: [[2, 0, 'Daarnaast']], al: 2,
+        hint: 'Zoek een woord met de betekenis "en ook nog".',
+        uitleg: '"Daarnaast" kondigt het volgende recht aan: het recht om je mening te geven.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Welk recht wordt geschonden als iemand zonder te vragen een foto van jou online zet?',
+        o: [{ t: 'Het recht op privacy', ok: 1 }, { t: 'Het recht op onderwijs en een gratis basisschool', f: 'verkeerdeplek' }, { t: 'Het recht op extra zorg', f: 'verkeerdeplek' }, { t: 'Het recht om te stemmen', f: 'eigen' }],
+        bw: [3, 1], hint: 'Lees alinea 4.',
+        uitleg: 'Niemand mag zomaar foto’s van je online zetten. Dat hoort bij het recht op privacy.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 5 staat "Dat doet het VN-Kinderrechtencomité". Klik in de zin ervoor op het woord dat zegt wat het comité doet.',
+        ok: [[4, 0, 'controleert']], al: 4,
+        hint: 'Wat is de vraag in de zin ervoor?',
+        uitleg: '"Dat" verwijst naar het controleren of landen zich aan het verdrag houden.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Ook Nederland krijgt adviezen van het VN-Kinderrechtencomité.', ok: 'waar', bw: [4, 3],
+        hint: 'Lees de laatste zin van de tekst.',
+        uitleg: 'Het comité geeft adviezen aan landen, "ook aan Nederland".' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Nederland krijgt van het comité altijd een goed rapport.', ok: 'staat',
+        hint: 'Staat er in de tekst wat het comité van Nederland vindt?',
+        uitleg: 'Er staat alleen dat het comité ook Nederland adviezen geeft. Wat het van Nederland vindt, staat er niet.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v8-re-6', thema: 'recht', niv: 8, nr: 6, soort: 'twee', titel: 'Met een petitie de wet veranderen?', struct: 'vergelijking',
+    sam: 'Tekst A belooft dat 40.000 handtekeningen de zomervakantie langer maken; tekst B legt uit dat de Tweede Kamer een burgerinitiatief dan alleen moet bespreken, en niet hoeft in te voeren.',
+    delen: [
+      { van: 0, naam: 'Tekst A', titel: 'Tien weken zomervakantie!', bron: 'Oproep op sociale media van de actie Langer Vrij' },
+      { van: 2, naam: 'Tekst B', titel: 'Wat is een burgerinitiatief?', bron: 'Uitleg gebaseerd op de website van de Tweede Kamer' }
+    ],
+    al: [
+      ['Vind jij zes weken zomervakantie ook veel te kort?', 'Teken dan nu onze petitie voor tien weken zomervakantie!', 'Als we 40.000 handtekeningen halen, moet de Tweede Kamer het invoeren.', 'Dan is het vanaf volgend jaar echt geregeld.', 'Je kunt dan veel langer naar het strand, op vakantie of gewoon lekker uitslapen.'],
+      ['Deel deze oproep met al je vrienden.', 'Hoe meer handtekeningen, hoe sneller we winnen!', 'Tekenen kost maar tien seconden van je tijd.'],
+      ['Wil je dat de politiek iets aan een probleem doet, dan kun je een burgerinitiatief starten.', 'Daarvoor heb je minstens 40.000 handtekeningen nodig van mensen die mogen stemmen.', 'Lukt dat, dan komt jouw onderwerp op de agenda van de Tweede Kamer.', 'Je kunt de handtekeningen op papier of online verzamelen.', 'Het onderwerp moet wel gaan over iets waarover de Tweede Kamer iets te zeggen heeft.', 'Ook mag de Kamer er in de afgelopen twee jaar niet al over hebben gestemd.'],
+      ['De Kamer moet het burgerinitiatief dan bespreken.', 'Soms nodigt ze de indieners uit om hun plan te komen toelichten.', 'Daarna beslist de Kamer zelf wat ze ermee doet.', 'Ze kan bijvoorbeeld de regering vragen om een nieuwe regel te maken, maar ze kan het plan ook afwijzen.', 'Het plan wordt door de bespreking wel bekend bij veel mensen.'],
+      ['Een burgerinitiatief is dus een manier om je stem te laten horen.', 'Het is geen garantie dat er iets verandert.', 'Wil je echt invloed, zorg dan voor goede argumenten en zoek steun bij politieke partijen.', 'Lees bij een oproep dus altijd goed wat er precies beloofd wordt.', 'En controleer de regels zelf op de website van de Tweede Kamer.']
+    ],
+    vragen: [
+      { vh: 'bewaken', vorm: 'mc', v: 'Wat moet de Tweede Kamer doen met een burgerinitiatief?',
+        o: [{ t: 'Het bespreken', ok: 1 }, { t: 'Het binnen een jaar invoeren als wet voor het hele land', f: 'omgekeerd' }, { t: 'Het doorsturen naar de koning', f: 'eigen' }, { t: 'Het altijd afwijzen', f: 'omgekeerd' }],
+        bw: [3, 0], hint: 'Lees de eerste zin van alinea 4.',
+        uitleg: 'De Kamer moet het burgerinitiatief bespreken. Daarna beslist ze zelf wat ze ermee doet.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Volgens tekst B mag iedereen, ook een kind van twaalf, een burgerinitiatief ondertekenen.', ok: 'niet', bw: [2, 1],
+        hint: 'Lees de tweede zin van alinea 3. Van wie moeten de handtekeningen zijn?',
+        uitleg: 'De handtekeningen moeten komen van mensen die mogen stemmen. Een kind van twaalf mag nog niet stemmen.' },
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in tekst A op de zin die volgens tekst B niet klopt.',
+        ok: [[0, 2]], al: 0,
+        hint: 'Wat moet de Tweede Kamer volgens tekst A doen? En volgens tekst B?',
+        uitleg: 'Tekst A zegt dat de Kamer het plan moet invoeren. Volgens tekst B moet de Kamer het alleen bespreken, en kan ze het ook afwijzen.' },
+      { vh: 'kritisch', vorm: 'mc', v: 'Waarom gebruikt tekst A woorden als "echt geregeld" en "hoe sneller we winnen"?',
+        o: [{ t: 'Om mensen over te halen te tekenen', ok: 1 }, { t: 'Om eerlijk uit te leggen hoe een burgerinitiatief werkt', f: 'omgekeerd' }, { t: 'Om de Tweede Kamer te bedanken', f: 'eigen' }, { t: 'Om te waarschuwen voor nepberichten', f: 'omgekeerd' }],
+        hint: 'Wat wil de actie Langer Vrij bereiken?',
+        uitleg: 'De actie wil zoveel mogelijk handtekeningen. Door te doen alsof het zeker lukt, willen ze mensen overhalen om te tekenen.' },
+      { vh: 'verwijzen', vorm: 'wn', v: 'In alinea 4 verwijst "ze" in de derde zin naar de indieners.', ok: 'niet', bw: [3, 2],
+        hint: 'Wie beslist er?',
+        uitleg: '"Ze" verwijst naar de Kamer. De Kamer beslist wat ze met het burgerinitiatief doet.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in tekst B op de zin die zegt dat een burgerinitiatief niets zeker maakt.',
+        ok: [[4, 1]], al: 4,
+        hint: 'Zoek het woord "garantie".',
+        uitleg: '"Het is geen garantie dat er iets verandert." Het is dus niet zeker dat er iets verandert.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'De actie Langer Vrij heeft al 40.000 handtekeningen.', ok: 'staat',
+        hint: 'Staat er hoeveel handtekeningen de actie al heeft?',
+        uitleg: 'De actie wil 40.000 handtekeningen halen, maar je weet niet hoeveel ze er al hebben.' }
+    ] }
+);
+
 if (typeof module !== 'undefined') module.exports = { BL_THEMAS, BL_TEKSTEN, BL_MICRO, BL_VOORKENNIS, BL_VOORDOEN };
