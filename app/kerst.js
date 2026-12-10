@@ -197,8 +197,8 @@ function kerstUitslag(oud, log){
     <div class="k-niveau" aria-label="Kerstniveau ${n} van 12"><b>${n}</b><small>van 12</small></div>
     <h1>${esc(KERST_NIVNAAM(n))}</h1>
     <p>${omhoog ? `Van niveau ${oud} naar ${n}. Goed getraind!` : 'Dit is je kerstniveau. Train een onderdeel en doe daarna een nieuwe quiz om hoger te komen.'}</p>
-    <div class="k-delen"><button class="on-knop on-knop-actie" id="kDeel">Deel je kerstniveau</button><a class="on-knop on-knop-rand" id="kWa" href="https://wa.me/?text=${encodeURIComponent(deelTekst() + ' ' + DEEL_URL)}" target="_blank" rel="noopener">WhatsApp</a><a class="on-knop on-knop-rand" id="kFb" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(DEEL_URL)}" target="_blank" rel="noopener">Facebook</a><button class="on-knop on-knop-rand" id="kIg">Instagram</button><button class="on-knop on-knop-rand" id="kTt">TikTok</button></div>
-    <p class="zacht klein k-deeluitleg">Bij Instagram en TikTok maken we een plaatje van je kerstniveau. Kies daarna Instagram of TikTok, of zet het plaatje in je foto's en plaats het zelf.</p></section>
+    <div class="k-delen"><button class="on-knop on-knop-actie" id="kDeel">Deel je kerstniveau</button>${winkelApp() ? '<button class="on-knop on-knop-rand" id="kPl">Deel als plaatje</button></div>' : `<a class="on-knop on-knop-rand" id="kWa" href="https://wa.me/?text=${encodeURIComponent(deelTekst() + ' ' + DEEL_URL)}" target="_blank" rel="noopener">WhatsApp</a><a class="on-knop on-knop-rand" id="kFb" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(DEEL_URL)}" target="_blank" rel="noopener">Facebook</a><button class="on-knop on-knop-rand" id="kIg">Instagram</button><button class="on-knop on-knop-rand" id="kTt">TikTok</button></div>
+    <p class="zacht klein k-deeluitleg">Bij Instagram en TikTok maken we een plaatje van je kerstniveau. Kies daarna Instagram of TikTok, of zet het plaatje in je foto's en plaats het zelf.</p>`}</section>
     ${foutenLijst(log)}
     <div class="k-kaart"><h2>Train een onderdeel</h2><p class="zacht">De cirkel laat zien hoeveel je goed had. Kies een onderdeel om te oefenen.</p>
     <div class="k-cats">${KERST_CATS.map(c => `<button class="k-catknop" data-c="${c.id}" data-css="--ck:${c.k}">${cirkel(catPct(c.id), c.k)}<span><b>${c.ic} ${esc(c.naam)}</b><small>${catPct(c.id)}% goed</small></span></button>`).join('')}</div>
@@ -213,8 +213,8 @@ function kerstUitslag(oud, log){
     if (navigator.share) { try { await navigator.share({ title: 'Kerst op Niveau', text: t, url: DEEL_URL }); return } catch (e) { if (e && e.name === 'AbortError') return } }
     try { await navigator.clipboard.writeText(t + ' ' + DEEL_URL); melding('Gekopieerd! Plak het in een bericht.') } catch (e) { melding(t + ' ' + DEEL_URL) }
   };
-  $('#kIg').onclick = () => deelPlaatje('Instagram');
-  $('#kTt').onclick = () => deelPlaatje('TikTok');
+  const kn = (id, f) => { const e = $(id); if (e) e.onclick = f };
+  kn('#kIg', () => deelPlaatje('Instagram')); kn('#kTt', () => deelPlaatje('TikTok')); kn('#kPl', () => deelPlaatje(''));
   $('#kWis').onclick = () => { if (!$('#kWis').dataset.zeker) { $('#kWis').dataset.zeker = '1'; $('#kWis').textContent = 'Weet je het zeker? Tik nog een keer om alles te wissen'; return } K = { v: 1, niv: 0, best: 0, start: 0, cats: {}, gezien: [], quizzen: 0, rondes: 0 }; kBewaar(); kerstIntro() };
 }
 // Deelplaatje (1080x1920, staand voor verhalen) met het kerstniveau; delen via het deelmenu van de telefoon, anders downloaden
@@ -238,7 +238,7 @@ async function deelPlaatje(waar){
     try { await navigator.share({ files: [f], text: deelTekst() + ' ' + DEEL_URL }); return } catch (e) { if (e && e.name === 'AbortError') return }
   }
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'mijn-kerstniveau.png'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove() }, 2000);
-  melding(`Het plaatje is opgeslagen. Open ${waar} en plaats het in je verhaal of bericht.`);
+  melding(waar ? `Het plaatje is opgeslagen. Open ${waar} en plaats het in je verhaal of bericht.` : 'Het plaatje is opgeslagen bij je downloads.');
 }
 function melding(t){ const m = document.createElement('div'); m.className = 'k-melding'; m.setAttribute('role', 'status'); m.textContent = t; document.body.appendChild(m); setTimeout(() => m.remove(), 3500) }
 function boomSvg(){

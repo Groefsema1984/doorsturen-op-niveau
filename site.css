@@ -241,3 +241,7 @@ tr.combi th,tr.combi td{color:var(--on-ink)}
 
 /* Engels op Niveau (vijfde vak): paars, zoals in de app */
 [data-vak="engels"]{--on-vak:#6544B8;--on-vak-banner:#A98BF0;--on-vak-bg:#EFEAFB}
+.bespaar{display:inline-block;font-weight:600;color:var(--on-ink);background:var(--on-goed-bg);border-radius:var(--on-radius-klein);padding:.1rem .45rem;margin-top:.2rem}
+.vakmenu{display:inline-flex;align-items:center;gap:.4rem;margin:.35rem 0 .15rem;flex-wrap:wrap}
+#tabelVak,.vakselect{font:inherit;font-size:1rem;padding:.45rem 2rem .45rem .7rem;border:1px solid var(--on-lijn);border-radius:var(--on-radius-klein);background:var(--on-kaart);color:var(--on-ink);min-height:44px}
+.vakselect{width:100%;max-width:20rem}
