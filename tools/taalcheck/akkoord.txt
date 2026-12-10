@@ -9,6 +9,7 @@ EEN_PAAR_DOET | Een paar roestplekken zijn | Een paar roestplekken zijn minder e
 EEN_VAN_DE_MAN | best | Bing Crosby zong "White Christmas" in 1942. Het is een van de best verkochte liedjes ooit.
 KOMMA_AANHALING | , " | "De eerste" zijn de bijen, "de laatste" zijn de wespen.
 LICHT_AMANDELGEUR | fout krijg | Vond je het leuk om op je eigen niveau te oefenen? Zo werkt Op Niveau ook voor rekenen, taal, topo, Engels, begrijpend lezen en typen: bij een fout krijg je uit
+MORFOLOGIK_RULE_NL_NL | -eau | Het meervoud van cadeau is cadeaus. Woorden op -eau krijgen gewoon een s.
 MORFOLOGIK_RULE_NL_NL | -letje | Bij bal komt er -letje achter.
 MORFOLOGIK_RULE_NL_NL | -pje | Het verkleinwoord is kerstboompje. Na een m schrijf je -pje: boom, boompje.
 MORFOLOGIK_RULE_NL_NL | -pje | Na een m komt er -pje achter.
@@ -243,6 +244,7 @@ MORFOLOGIK_RULE_NL_NL | sicle | Zijn eigen kinderen noemden ze "pop's sicle": de
 MORFOLOGIK_RULE_NL_NL | sicle | Zijn kinderen noemden de ijsjes "pop's sicle": de ijsjes van papa. Zo ontstond de naam popsicle.
 MORFOLOGIK_RULE_NL_NL | stocking | Het woord stocking is Engels.
 MORFOLOGIK_RULE_NL_NL | stocking | In Engeland en Amerika hangen kinderen een grote sok op, de stocking. Father Christmas of Santa stopt er in de verhalen cadeautjes in.
+MORFOLOGIK_RULE_NL_NL | stocking | In Engeland en Amerika maken kinderen een grote sok vast aan de schoorsteenmantel of het bed: de stocking. Father Christmas of Santa stopt er in de verhalen cad
 MORFOLOGIK_RULE_NL_NL | stockings | In welk land zetten kinderen met kerst vaak hun sokken klaar voor cadeautjes, de "stockings"?
 MORFOLOGIK_RULE_NL_NL | the | Encyclopaedia Britannica, Rudolph the Red-Nosed Reindeer
 MORFOLOGIK_RULE_NL_NL | the | In "How the Grinch Stole Christmas!" van Dr. Seuss wil de groene Grinch kerst stelen van de inwoners van Whoville.

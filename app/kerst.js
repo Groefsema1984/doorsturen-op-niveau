@@ -226,7 +226,7 @@ function controleer(){
   if (r === null) { $('#kFb').innerHTML = `<div class="k-fb">Kies of vul eerst een antwoord in.</div>`; return }
   SES.poging++;
   // training: bij de eerste fout eerst een hint en nog een kans
-  if (!r && SES.modus !== 'quiz' && SES.poging === 1) { $('#kFb').innerHTML = `<div class="k-fb fout"><b>Nog niet goed.</b> Tip: ${esc(q.hint)}</div>`; return }
+  if (!r && (SES.modus !== 'quiz' || K.kind || (K.start && K.start <= 2)) && SES.poging === 1) { $('#kFb').innerHTML = `<div class="k-fb fout"><b>Nog niet goed.</b> Tip: ${esc(q.hint)}</div>`; return }
   SES.klaar = true;
   const telt = SES.poging === 1 && r;
   if (SES.modus !== 'klas') { const x = K.cats[q.cat] || { g: 0, t: 0 }; x.t++; if (telt) x.g++; K.cats[q.cat] = x;
