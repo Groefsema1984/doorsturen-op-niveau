@@ -5615,4 +5615,60 @@ BL_MICRO.push(
       bw: [0, 2], hint: 'Wie heeft de reclame gemaakt, en wat wil die?', uitleg: 'De maker verdient aan het sap. Daarom vertelt de reclame alleen de goede kant.' } }
 );
 
+// ---------- Begin groep 3: eerste zinnen ----------
+// Voor kinderen die net leren lezen: één of twee stukjes met heel korte zinnen en klankzuivere woorden.
+// De instaptoets van groep 3 begint met instap-0; wie daar 4 of 5 goed heeft, gaat door naar instap-1.
+BL_THEMAS.unshift({ id: 'eerste', naam: 'Eerste zinnen', ic: '🔤', zin: 'Korte zinnen lezen en snappen wat er staat.', zinJong: 'Lees een paar korte zinnen.' });
+BL_TEKSTEN.push(
+  { id: 'n1-eerste-1', thema: 'eerste', niv: 1, nr: 1, begin: true, titel: 'De vis', pic: '🐟',
+    al: [['Ik zie een vis.', 'De vis is rood.', 'De vis zit in de kom.']],
+    vragen: [
+      { vh: 'woord', vorm: 'mc', v: 'Welke kleur heeft de vis?',
+        o: [{ t: 'Rood', ok: 1 }, { t: 'Blauw', f: 'eigen' }, { t: 'Geel', f: 'eigen' }],
+        bw: [0, 1], hint: 'Lees de tweede zin.', uitleg: 'Er staat: "De vis is rood."' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'woord', v: 'Waar zit de vis? Klik op dat woord.',
+        ok: [[0, 2, 'kom']], al: 0, hint: 'Lees de laatste zin.', uitleg: 'De vis zit in de kom.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'De vis is blauw.', ok: 'niet', bw: [0, 1],
+        hint: 'Welke kleur staat er in de tekst?', uitleg: 'Er staat: "De vis is rood." De vis is dus niet blauw.' }
+    ] },
+  { id: 'n1-eerste-2', thema: 'eerste', niv: 1, nr: 2, begin: true, titel: 'Sam en de bal', pic: '⚽',
+    al: [['Sam heeft een bal.', 'Hij gooit de bal hoog.', 'De bal valt in de boom.']],
+    vragen: [
+      { vh: 'bewaken', vorm: 'wn', v: 'Sam heeft een bal.', ok: 'waar', bw: [0, 0],
+        hint: 'Lees de eerste zin.', uitleg: 'Er staat: "Sam heeft een bal."' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'Wie is "Hij"? Klik op dat woord.',
+        ok: [[0, 0, 'sam']], al: 0, hint: 'Wie staat er in de zin ervoor?', uitleg: '"Hij" is Sam. Over hem gaat de zin ervoor.' },
+      { vh: 'woord', vorm: 'mc', v: 'Waar valt de bal?',
+        o: [{ t: 'In de boom', ok: 1 }, { t: 'In het water', f: 'eigen' }, { t: 'Op het dak', f: 'eigen' }],
+        bw: [0, 2], hint: 'Lees de laatste zin.', uitleg: 'De bal valt in de boom.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Wat doet Sam met de bal? Klik op de zin.',
+        ok: [[0, 1]], al: 0, hint: 'Zoek de zin met "gooit".', uitleg: 'Sam gooit de bal hoog.' }
+    ] },
+  { id: 'n1-eerste-3', thema: 'eerste', niv: 1, nr: 3, begin: true, titel: 'De maan', pic: '🌙',
+    al: [['Het is nacht.', 'Mama en ik kijken naar de maan.', 'De maan is rond en wit.'], ['Ik ben moe.', 'Ik ga naar bed.']],
+    vragen: [
+      { vh: 'woord', vorm: 'mc', v: 'Wanneer kijken ze naar de maan?',
+        o: [{ t: 'In de nacht', ok: 1 }, { t: 'In de ochtend', f: 'omgekeerd' }, { t: 'Op school', f: 'eigen' }],
+        bw: [0, 0], hint: 'Lees de eerste zin.', uitleg: 'Er staat: "Het is nacht."' },
+      { vh: 'bewaken', vorm: 'wn', v: 'De maan is rond.', ok: 'waar', bw: [0, 2],
+        hint: 'Hoe ziet de maan eruit?', uitleg: 'Er staat: "De maan is rond en wit."' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'woord', v: 'Waar gaat het kind naartoe? Klik op dat woord.',
+        ok: [[1, 1, 'bed']], al: 1, hint: 'Lees het laatste stukje.', uitleg: 'Het kind gaat naar bed.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom gaat het kind naar bed?',
+        o: [{ t: 'Het kind is moe.', ok: 1 }, { t: 'Het is ochtend.', f: 'omgekeerd' }, { t: 'Mama is boos.', f: 'eigen' }],
+        bw: [1, 0], hint: 'Lees de zin vóór "Ik ga naar bed."', uitleg: 'Het kind zegt: "Ik ben moe." Daarom gaat het naar bed.' }
+    ] },
+  { id: 'instap-0', thema: 'instap', niv: 1, instap: true, begin: true, nr: 1, titel: 'De kip', pic: '🐔',
+    al: [['Dit is een kip.', 'De kip is bruin.', 'Ze legt een ei.'], ['Het ei is wit.', 'Tim pakt het ei.']],
+    vragen: [
+      { vh: 'bewaken', vorm: 'wn', v: 'De kip is wit.', ok: 'niet', bw: [0, 1], hint: '', uitleg: 'Er staat: "De kip is bruin."' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'Wie is "Ze"? Klik op dat woord.', ok: [[0, 0, 'kip']], al: 0, hint: '', uitleg: '"Ze" is de kip.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat legt de kip?',
+        o: [{ t: 'Een ei', ok: 1 }, { t: 'Een bal', f: 'eigen' }, { t: 'Een veer', f: 'eigen' }], bw: [0, 2], hint: '', uitleg: 'Er staat: "Ze legt een ei."' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'woord', v: 'Wie pakt het ei? Klik op dat woord.', ok: [[1, 1, 'tim']], al: 1, hint: '', uitleg: 'Tim pakt het ei.' },
+      { vh: 'woord', vorm: 'mc', v: 'Welke kleur heeft het ei?',
+        o: [{ t: 'Wit', ok: 1 }, { t: 'Bruin', f: 'verkeerdeplek' }, { t: 'Geel', f: 'eigen' }], bw: [1, 0], hint: '', uitleg: 'Er staat: "Het ei is wit." Bruin is de kip.' }
+    ] }
+);
+
 if (typeof module !== 'undefined') module.exports = { BL_THEMAS, BL_TEKSTEN, BL_MICRO };
