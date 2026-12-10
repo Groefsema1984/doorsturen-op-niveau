@@ -7213,4 +7213,247 @@ BL_TEKSTEN.push(
     ] }
 );
 
+BL_THEMAS.push({ id: 'klimaat', naam: 'Klimaat en energie', ic: '🌍', zin: 'Hoe het klimaat verandert en wat we eraan doen.' });
+BL_VOORKENNIS.klimaat = { v: ['Wat weet je al over het klimaat en de opwarming van de aarde?', 'Wat doe jij thuis om energie te besparen?'], w: [['het klimaat', 'het gemiddelde weer in een gebied over een lange tijd'], ['de uitstoot', 'de stoffen die bijvoorbeeld een auto of fabriek de lucht in blaast'], ['fossiele brandstoffen', 'kolen, olie en aardgas'], ['duurzaam', 'zo dat het later ook nog kan, zonder de aarde uit te putten']] };
+
+BL_TEKSTEN.push(
+  { id: 'v7-kl-1', thema: 'klimaat', niv: 7, nr: 1, titel: 'Een deken om de aarde', struct: 'oorzaak',
+    sam: 'Broeikasgassen houden warmte vast; doordat we fossiele brandstoffen verbranden, komt er meer CO₂ in de lucht en wordt de aarde warmer.',
+    al: [
+      ['Zonder lucht om de aarde heen zou het hier ijskoud zijn.', 'De gemiddelde temperatuur zou dan ongeveer achttien graden onder nul zijn.', 'Nu is het gemiddeld zo’n vijftien graden boven nul.', 'Dat verschil komt door het broeikaseffect.', 'Zonder dat effect zou er op aarde waarschijnlijk geen leven mogelijk zijn.'],
+      ['Het broeikaseffect werkt een beetje als een deken.', 'De zon verwarmt het aardoppervlak.', 'De aarde geeft die warmte daarna weer af aan de lucht.', 'Een deel van de warmte gaat terug de ruimte in, maar een deel wordt vastgehouden door bepaalde gassen in de lucht.', 'Die gassen heten broeikasgassen, en de bekendste is koolstofdioxide, ofwel CO₂.'],
+      ['Het broeikaseffect is dus eigenlijk heel nuttig.', 'Het probleem is dat de deken steeds dikker wordt.', 'Sinds ongeveer 1850 verbranden mensen op grote schaal kolen, olie en aardgas: de fossiele brandstoffen.', 'Daarbij komt veel CO₂ vrij.', 'Hoe meer CO₂ er in de lucht zit, hoe meer warmte er wordt vastgehouden.'],
+      ['Daardoor is de aarde nu gemiddeld al ruim een graad warmer dan rond 1850.', 'Dat lijkt weinig, maar de gevolgen zijn groot.', 'Er komen vaker hittegolven en zware regenbuien voor.', 'Gletsjers en ijskappen smelten, waardoor de zeespiegel stijgt.', 'Ook dieren en planten krijgen het moeilijker, omdat hun leefgebied verandert.'],
+      ['Om de opwarming te beperken, willen landen veel minder CO₂ uitstoten.', 'Dat kan bijvoorbeeld door stroom te maken met zon en wind in plaats van met kolen en gas.', 'Ook zuiniger omgaan met energie helpt.', 'Hoe sneller dat lukt, hoe kleiner de gevolgen worden.', 'Zulke duurzaam opgewekte energie raakt bovendien nooit op.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'mc', v: 'Wat legt alinea 2 vooral uit?',
+        o: [{ t: 'Hoe het broeikaseffect werkt', ok: 1 }, { t: 'Waarom gletsjers en ijskappen steeds kleiner worden', f: 'verkeerdeplek' }, { t: 'Hoe je zelf energie kunt besparen', f: 'verkeerdeplek' }, { t: 'Hoe koud het op de maan is', f: 'eigen' }],
+        hint: 'Lees de eerste zin van alinea 2 en kijk waar de rest van de alinea over gaat.',
+        uitleg: 'Alinea 2 vergelijkt het broeikaseffect met een deken en legt stap voor stap uit hoe warmte wordt vastgehouden.' },
+      { vh: 'woord', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 2 op het woord dat een ander woord is voor CO₂.',
+        ok: [[1, 4, 'koolstofdioxide']], al: 1,
+        hint: 'Zoek in de laatste zin van alinea 2 het woord vlak voor "ofwel CO₂".',
+        uitleg: '"Koolstofdioxide, ofwel CO₂." Het woord "ofwel" laat zien dat beide hetzelfde betekenen.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Zonder broeikaseffect zou de aarde veel kouder zijn dan nu.', ok: 'waar', bw: [0, 1],
+        hint: 'Lees alinea 1. Hoe warm zou het zonder lucht om de aarde zijn?',
+        uitleg: 'Zonder het broeikaseffect zou het gemiddeld achttien graden onder nul zijn. Nu is het vijftien graden boven nul.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 4 op het woord waarmee een gevolg begint.',
+        ok: [[3, 0, 'Daardoor']], al: 3,
+        hint: 'Wat is het gevolg van meer CO₂ in de lucht? Zoek het signaalwoord aan het begin van de alinea.',
+        uitleg: 'Er komt meer CO₂ in de lucht. "Daardoor" is de aarde warmer geworden. Daardoor kondigt een gevolg aan.' },
+      { vh: 'kritisch', vorm: 'mc', v: 'Waarom zegt de schrijver dat het broeikaseffect "eigenlijk heel nuttig" is?',
+        o: [{ t: 'Zonder broeikaseffect was het hier ijskoud.', ok: 1 }, { t: 'Het broeikaseffect zorgt voor meer regen in de zomer.', f: 'verkeerdeplek' }, { t: 'Door het broeikaseffect smelten de gletsjers langzamer.', f: 'omgekeerd' }, { t: 'Planten groeien beter als er veel hittegolven zijn.', f: 'eigen' }],
+        bw: [2, 0], hint: 'Kijk terug naar alinea 1.',
+        uitleg: 'Dankzij het broeikaseffect is het gemiddeld vijftien graden boven nul, in plaats van achttien graden onder nul.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 3 staat "de deken steeds dikker wordt". Klik in alinea 2 op het woord voor wat de deken eigenlijk is.',
+        ok: [[1, 4, 'broeikasgassen']], al: 1,
+        hint: 'Wat houdt de warmte vast, net als een deken?',
+        uitleg: 'De deken staat voor de broeikasgassen. Hoe meer broeikasgassen, hoe dikker de deken.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Nederland stoot meer CO₂ uit dan de meeste andere landen.', ok: 'staat',
+        hint: 'Zoek in de tekst of Nederland met andere landen wordt vergeleken.',
+        uitleg: 'De tekst gaat over de hele aarde. Over de uitstoot van Nederland staat niets.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v7-kl-2', thema: 'klimaat', niv: 7, nr: 2, soort: 'instructie', titel: 'Energie besparen in vijf stappen', struct: 'opsomming',
+    sam: 'Met vijf eenvoudige stappen, van korter douchen tot apparaten echt uitzetten, bespaar je thuis energie en geld.',
+    al: [
+      ['Energie besparen hoeft niet moeilijk te zijn.', 'Met een paar kleine aanpassingen gebruik je thuis al veel minder.', 'Dat is goed voor het klimaat, en het scheelt ook nog geld op de energierekening.', 'Begin vandaag met deze vijf stappen.'],
+      ['Stap 1: douche korter.', 'Voor een warme douche moet water worden verwarmd, en dat kost veel energie.', 'Zet een wekker op je telefoon of kies een liedje van vijf minuten.', 'Als het liedje afgelopen is, stop je met douchen.', 'Wie elke dag vijf minuten korter doucht, bespaart in een jaar heel wat warm water.'],
+      ['Stap 2: zet de verwarming een graad lager.', 'Trek liever een trui aan in plaats van de verwarming hoger te zetten.', 'Doe ook de deuren dicht van kamers waar niemand is.', 'Zo blijft de warmte in de kamer waar je zit.', 'Een graad lager merk je nauwelijks, maar het scheelt wel energie.'],
+      ['Stap 3: zet apparaten helemaal uit.', 'Een televisie of spelcomputer op stand-by gebruikt nog steeds stroom.', 'Gebruik een stekkerdoos met een knop, zodat je alles in één keer uitzet.', 'Stap 4: haal je oplader uit het stopcontact als je telefoon vol is.', 'Een volle telefoon hoeft niet de hele nacht aan de lader.'],
+      ['Stap 5: doe het licht uit als je een kamer verlaat.', 'Gebruik waar het kan ledlampen, want die zijn veel zuiniger dan ouderwetse gloeilampen.', 'Vraag je ouders of je samen kunt kijken naar de energierekening.', 'Dan zie je na een paar maanden of jullie echt minder zijn gaan gebruiken.', 'Zo zie je dat kleine stappen samen een groot verschil maken.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 1 op de zin die zegt wat je in deze tekst gaat lezen.',
+        ok: [[0, 3]], al: 0,
+        hint: 'Zoek de zin die de stappen aankondigt.',
+        uitleg: '"Begin vandaag met deze vijf stappen." Die zin vertelt dat er vijf stappen volgen.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Een spelcomputer op stand-by gebruikt geen stroom meer.', ok: 'niet', bw: [3, 1],
+        hint: 'Lees alinea 4.',
+        uitleg: 'Een apparaat op stand-by gebruikt nog steeds stroom. Daarom moet je het helemaal uitzetten.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom helpt een liedje van vijf minuten bij stap 1?',
+        o: [{ t: 'Je weet dan wanneer je moet stoppen.', ok: 1 }, { t: 'Muziek maakt het water in de douche sneller warm.', f: 'eigen' }, { t: 'Je telefoon gebruikt dan minder stroom tijdens het douchen.', f: 'eigen' }, { t: 'Je kunt dan sneller je haar wassen.', f: 'eigen' }],
+        bw: [1, 3], hint: 'Wat doe je als het liedje afgelopen is?',
+        uitleg: 'Als het liedje afgelopen is, stop je met douchen. Zo houd je de douche kort.' },
+      { vh: 'structuur', vorm: 'klik', doel: 'zin', v: 'Eén stap staat niet aan het begin van een alinea. Klik op die stap.',
+        ok: [[3, 3]], al: 3,
+        hint: 'Kijk goed naar alinea 4. Staat daar meer dan één stap?',
+        uitleg: 'Stap 4 staat aan het eind van alinea 4: "haal je oplader uit het stopcontact als je telefoon vol is".' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "zuiniger" in alinea 5?',
+        o: [{ t: 'Ze gebruiken minder stroom.', ok: 1 }, { t: 'Ze geven veel feller licht.', f: 'eigen' }, { t: 'Ze zijn goedkoper in de winkel.', f: 'eigen' }, { t: 'Ze gaan minder snel stuk.', f: 'eigen' }],
+        bw: [4, 1], hint: 'Ledlampen zijn zuiniger. Waar gaat de hele tekst over?',
+        uitleg: 'De tekst gaat over energie besparen. Zuiniger betekent hier: ze gebruiken minder energie voor hetzelfde licht.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 3 op de zin die zegt waarom je de deuren dicht moet doen.',
+        ok: [[2, 3]], al: 2,
+        hint: 'Lees stap 2. Wat gebeurt er met de warmte als de deuren dicht zijn?',
+        uitleg: 'Doe de deuren dicht van kamers waar niemand is. "Zo blijft de warmte in de kamer waar je zit."' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Met deze vijf stappen bespaar je per jaar honderd euro.', ok: 'staat',
+        hint: 'Zoek in de tekst een bedrag.',
+        uitleg: 'De tekst zegt dat besparen geld scheelt, maar niet hoeveel.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v7-kl-3', thema: 'klimaat', niv: 7, nr: 3, soort: 'tabel', titel: 'Hoe komt klas 1B naar school?', struct: 'vergelijking',
+    sam: 'Klas 1B onderzocht hoe leerlingen naar school komen; de meesten fietsen, en de klas wil dat meer leerlingen die dichtbij wonen de fiets nemen.',
+    al: [
+      ['Voor het vak aardrijkskunde deed klas 1B een klein onderzoek.', 'Ze wilden weten hoe de leerlingen van de klas naar school komen.', 'Iedereen vulde op een maandag een vragenlijst in.', 'De uitkomst staat in de tabel hieronder.', 'Zo konden ze zien welk vervoer het meest gebruikt wordt.'],
+      ['De fiets is veruit het populairst.', 'Meer dan de helft van de klas fietst elke dag naar school, ook als het regent.', 'Een paar leerlingen lopen, omdat ze vlak bij de school wonen.', 'De bus wordt vooral gebruikt door leerlingen uit de dorpen verderop.'],
+      ['Toch worden er ook vier leerlingen met de auto gebracht.', 'Twee van hen wonen minder dan drie kilometer van school.', 'De klas rekende uit dat die twee samen per week ongeveer zestig kilometer met de auto rijden.', 'Dat is heen en terug, vijf dagen lang.', 'Op de fiets duurt zo’n rit ongeveer een kwartier.'],
+      ['Een auto stoot per kilometer veel meer CO₂ uit dan een bus of een trein, gerekend per persoon.', 'Fietsen en lopen stoten helemaal geen CO₂ uit.', 'Bovendien is bewegen gezond en word je er wakker van voor de les.', 'Voor de klas was dat een belangrijke reden om iets te doen.'],
+      ['De klas heeft een voorstel gemaakt voor de schoolleiding.', 'Ze willen een fietsmaatje voor leerlingen die niet graag alleen fietsen.', 'Twee leerlingen uit dezelfde buurt fietsen dan samen naar school.', 'Zo hopen ze dat er na de zomervakantie minder auto’s voor de school stoppen.', 'Ook willen ze vragen om meer overdekte fietsenrekken bij de ingang.']
+    ],
+    tabel: { titel: 'Zo komen de 28 leerlingen van klas 1B naar school', kop: ['Vervoer', 'Aantal leerlingen'], rijen: [['Fiets', '16'], ['Bus', '5'], ['Lopen', '3'], ['Auto (gebracht)', '4']], bron: 'Onderzoek van klas 1B (voorbeeld)' },
+    vragen: [
+      { vh: 'bewaken', vorm: 'mc', v: 'Hoeveel leerlingen gaan volgens de tabel níét met de fiets naar school?',
+        o: [{ t: '12', ok: 1 }, { t: '16', f: 'omgekeerd' }, { t: '4', f: 'deel' }, { t: '9', f: 'deel' }],
+        hint: 'Tel de bus, lopen en de auto bij elkaar op. Of: 28 min het aantal fietsers.',
+        uitleg: '5 + 3 + 4 = 12. Of: 28 − 16 = 12.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 2 op de zin die zegt wie vooral de bus nemen.',
+        ok: [[1, 3]], al: 1,
+        hint: 'Zoek het woord "bus".',
+        uitleg: '"De bus wordt vooral gebruikt door leerlingen uit de dorpen verderop."' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Alle leerlingen die met de auto komen, wonen dicht bij school.', ok: 'niet', bw: [2, 1],
+        hint: 'Lees alinea 3. Hoeveel van de vier wonen dichtbij?',
+        uitleg: 'Er komen vier leerlingen met de auto. Slechts twee van hen wonen minder dan drie kilometer van school.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Voor welke leerlingen is het fietsmaatje vooral bedoeld?',
+        o: [{ t: 'Wie niet graag alleen fietst', ok: 1 }, { t: 'Wie in een dorp ver van school woont', f: 'eigen' }, { t: 'Wie altijd met de bus naar school gaat', f: 'eigen' }, { t: 'Wie geen eigen fiets heeft', f: 'eigen' }],
+        bw: [4, 1], hint: 'Lees alinea 5.',
+        uitleg: 'Het fietsmaatje is voor leerlingen die niet graag alleen fietsen. Zij fietsen dan samen met iemand uit hun buurt.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 4 op het woord dat aangeeft dat er nog een voordeel bij komt.',
+        ok: [[3, 2, 'Bovendien']], al: 3,
+        hint: 'Zoek een woord met de betekenis "en ook nog".',
+        uitleg: 'Fietsen stoot geen CO₂ uit. "Bovendien" is bewegen gezond. Dat is een extra voordeel.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom rekende de klas uit hoeveel kilometer twee leerlingen met de auto rijden?',
+        o: [{ t: 'Om te laten zien hoeveel dat is', ok: 1 }, { t: 'Om de benzine aan de ouders terug te betalen', f: 'eigen' }, { t: 'Om te bewijzen dat de bus vaak te laat komt', f: 'eigen' }, { t: 'Om de snelste route naar school te vinden', f: 'eigen' }],
+        bw: [2, 2], hint: 'De twee leerlingen wonen dichtbij. Wat wil de klas met het onderzoek bereiken?',
+        uitleg: 'Zestig kilometer per week voor een korte afstand is veel. Zo laat de klas zien dat het slim is om die afstand te fietsen.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Na de zomervakantie kwamen er echt minder leerlingen met de auto.', ok: 'staat',
+        hint: 'Lees het eind van de tekst. Weet de klas al of het plan werkt?',
+        uitleg: 'De klas hoopt dat er minder auto’s komen. Of dat gelukt is, staat er niet.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v7-kl-4', thema: 'klimaat', niv: 7, nr: 4, soort: 'betoog', titel: 'Eén dag per week geen vlees in de kantine', struct: 'betoog',
+    sam: 'De leerlingenraad wil één vleesvrije dag in de kantine, omdat dat goed is voor het klimaat en leerlingen nieuwe gerechten leren kennen; wie toch vlees wil, kan het meenemen.',
+    al: [
+      ['In onze schoolkantine liggen elke dag broodjes met ham, kipburgers en frikandellen.', 'Een broodje zonder vlees is vaak al snel uitverkocht.', 'Wij, de leerlingenraad, vinden dat het anders moet.', 'Wij stellen voor dat de kantine op woensdag geen vlees verkoopt.', 'Zo wordt onze school een stukje duurzamer.'],
+      ['Ons eerste argument is het klimaat.', 'Voor de productie van vlees, vooral van rundvlees, komen veel broeikasgassen vrij.', 'Koeien stoten bijvoorbeeld methaan uit, en voor hun voer is veel land nodig.', 'Als je een dag minder vlees eet, help je dus het klimaat een klein beetje.', 'Een plantaardige lunch zorgt voor veel minder uitstoot.'],
+      ['Ons tweede argument is dat leerlingen zo nieuwe dingen leren eten.', 'Veel leerlingen hebben nog nooit een wrap met falafel of een linzensoep geproefd.', 'Op woensdag kunnen ze dat zonder risico proberen.', 'Wie weet vinden ze het lekkerder dan ze dachten.', 'Zo wordt de kantine ook voor vegetarische leerlingen leuker.'],
+      ['Sommige leerlingen zeggen dat de school niet mag bepalen wat zij eten.', 'Dat begrijpen we.', 'Maar niemand wordt gedwongen: wie toch vlees wil, kan zelf een broodje van huis meenemen.', 'Het gaat alleen om wat de kantine verkoopt, één dag per week.', 'Op de andere vier dagen blijft er gewoon vlees te koop.'],
+      ['Daarom vragen wij de schoolleiding om het na de kerstvakantie een half jaar te proberen.', 'Daarna kunnen we samen bekijken of het bevalt.', 'Wij willen graag zelf meedenken over het menu, zodat er iets lekkers op tafel komt.', 'Wij verwachten dat veel leerlingen positief verrast zullen zijn.']
+    ],
+    vragen: [
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 1 op de zin met het standpunt van de leerlingenraad.',
+        ok: [[0, 3], [0, 2]], al: 0,
+        hint: 'Wat willen de schrijvers precies veranderen?',
+        uitleg: '"Wij stellen voor dat de kantine op woensdag geen vlees verkoopt." Dat is het standpunt. De zin ervoor zegt het al in het algemeen.' },
+      { vh: 'structuur', vorm: 'schema', v: 'Vul het schema in: wat staat er in elke alinea?',
+        vakken: ['Alinea 2', 'Alinea 3', 'Alinea 4'],
+        items: ['Eerste argument', 'Tweede argument', 'Tegenargument en weerlegging'],
+        hint: 'Zoek de woorden "eerste", "tweede" en "Sommige leerlingen zeggen".',
+        uitleg: 'Alinea 2 geeft het eerste argument (klimaat), alinea 3 het tweede (nieuwe dingen eten). Alinea 4 noemt een tegenargument en weerlegt het.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "gedwongen" in alinea 4?',
+        o: [{ t: 'Verplicht om iets te doen', ok: 1 }, { t: 'Gevraagd om mee te helpen in de kantine', f: 'eigen' }, { t: 'Beloond met een gratis lunch', f: 'eigen' }, { t: 'Gewaarschuwd voor iets wat gevaarlijk is', f: 'eigen' }],
+        bw: [3, 2], hint: 'Lees de rest van de zin. Wie toch vlees wil, kan zelf iets meenemen.',
+        uitleg: 'Niemand wordt gedwongen: je mag zelf vlees meenemen. Gedwongen betekent dus: verplicht.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Volgens de leerlingenraad mag je op woensdag geen vlees van huis meenemen.', ok: 'niet', bw: [3, 2],
+        hint: 'Lees alinea 4.',
+        uitleg: 'Wie toch vlees wil, kan zelf een broodje van huis meenemen. Het gaat alleen om wat de kantine verkoopt.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 4 op het woord dat een tegenstelling aankondigt.',
+        ok: [[3, 2, 'Maar']], al: 3,
+        hint: 'De schrijvers begrijpen het tegenargument. Welk woord laat zien dat ze het er toch niet mee eens zijn?',
+        uitleg: '"Dat begrijpen we. Maar niemand wordt gedwongen." Met "Maar" gaan de schrijvers tegen het argument in.' },
+      { vh: 'kritisch', vorm: 'wn', v: 'De leerlingenraad wil dat de vleesvrije dag eerst een tijd wordt uitgeprobeerd.', ok: 'waar', bw: [4, 0],
+        hint: 'Lees de laatste alinea.',
+        uitleg: 'De raad vraagt om het een half jaar te proberen en daarna samen te bekijken of het bevalt.' },
+      { vh: 'bewaken', vorm: 'mc', v: 'Welk argument geeft de leerlingenraad níét?',
+        o: [{ t: 'Vlees is duur voor de school.', ok: 1 }, { t: 'Minder vlees eten helpt het klimaat.', f: 'deel' }, { t: 'Leerlingen leren nieuwe gerechten kennen.', f: 'deel' }, { t: 'Niemand moet iets wat hij niet wil.', f: 'deel' }],
+        hint: 'Zoek elk antwoord op in de tekst. Welk antwoord staat er niet?',
+        uitleg: 'Het klimaat, nieuwe gerechten en dat niemand gedwongen wordt, staan allemaal in de tekst. Over de prijs van vlees staat niets.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v7-kl-5', thema: 'klimaat', niv: 7, nr: 5, soort: 'nieuws', titel: 'Hoe houdt Nederland straks droge voeten?', struct: 'probleem',
+    sam: 'Door de opwarming stijgt de zeespiegel; Nederland versterkt daarom dijken en duinen en geeft rivieren meer ruimte, en denkt na over de lange termijn.',
+    al: [
+      ['Ongeveer een kwart van Nederland ligt onder de zeespiegel.', 'Zonder dijken en duinen zou meer dan de helft van ons land kunnen overstromen.', 'Door de opwarming van de aarde stijgt de zeespiegel.', 'Hoe houden we straks droge voeten?'],
+      ['Langs de Nederlandse kust is de zee in de vorige eeuw ongeveer twintig centimeter gestegen.', 'Volgens het KNMI gaat dat de komende tijd sneller.', 'Hoeveel precies, ligt vooral aan de hoeveelheid broeikasgassen die er nog wordt uitgestoten.', 'Bij veel uitstoot kan de zee aan het eind van deze eeuw ongeveer een meter hoger staan dan nu.', 'Daarom moeten de plannen nu al klaarliggen.'],
+      ['Om ons daartegen te beschermen, is er het Deltaprogramma.', 'Daarin werken het Rijk, provincies, gemeenten en waterschappen samen.', 'Ze versterken dijken en spuiten zand op de stranden, zodat de duinen breed en sterk blijven.', 'Ook krijgen rivieren op sommige plekken meer ruimte, zodat ze bij veel regen niet overstromen.', 'Zo kan het water bij hoogwater veilig weg.', 'Dat werk is nooit helemaal af, want het klimaat blijft veranderen.'],
+      ['Maar wat als de zee nog veel verder stijgt?', 'Daarover denken onderzoekers nu al na.', 'Sommigen stellen voor om in laaggelegen gebieden minder nieuwe huizen te bouwen.', 'Anderen willen nog hogere dijken, of nieuwe eilanden voor de kust.', 'Welke keuze het beste is, weet nog niemand.'],
+      ['Eén ding is zeker: Nederland heeft veel ervaring met water.', 'Na de watersnoodramp van 1953 werden de Deltawerken gebouwd.', 'Die kennis wordt nu gebruikt om ook de toekomst veilig te maken.', 'Andere landen komen daarom regelmatig kijken hoe Nederland het water aanpakt.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 1 op de vraag waar de hele tekst over gaat.',
+        ok: [[0, 3]], al: 0,
+        hint: 'Zoek een zin met een vraagteken.',
+        uitleg: '"Hoe houden we straks droge voeten?" Daar geeft de rest van de tekst antwoord op.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Volgens het KNMI blijft de zeespiegel even snel stijgen als in de vorige eeuw.', ok: 'niet', bw: [1, 1],
+        hint: 'Lees de tweede zin van alinea 2.',
+        uitleg: 'Volgens het KNMI gaat het stijgen de komende tijd sneller.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Wat bepaalt vooral hoe hoog de zee aan het eind van deze eeuw staat?',
+        o: [{ t: 'Van de uitstoot van broeikasgassen', ok: 1 }, { t: 'Van hoeveel zand er op de stranden ligt', f: 'verkeerdeplek' }, { t: 'Van het aantal nieuwe huizen in Nederland', f: 'verkeerdeplek' }, { t: 'Van hoe vaak het in de zomer regent', f: 'eigen' }],
+        bw: [1, 2], hint: 'Lees alinea 2.',
+        uitleg: 'Hoeveel de zee stijgt, ligt vooral aan hoeveel broeikasgassen er nog worden uitgestoten.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 3 staat "Daarin werken ... samen". Klik in de zin ervoor op het woord waarnaar "Daarin" verwijst.',
+        ok: [[2, 0, 'Deltaprogramma']], al: 2,
+        hint: 'Waarin werken het Rijk, provincies, gemeenten en waterschappen samen?',
+        uitleg: '"Daarin" verwijst naar het Deltaprogramma.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "droge voeten houden" in deze tekst?',
+        o: [{ t: 'Niet overstromen', ok: 1 }, { t: 'Altijd laarzen dragen bij regen', f: 'letterlijk' }, { t: 'Minder water drinken in de zomer', f: 'eigen' }, { t: 'Geen zwembaden meer bouwen', f: 'eigen' }],
+        bw: [0, 3], hint: 'Het is beeldspraak. Waar gaat de tekst over?',
+        uitleg: 'De tekst gaat over bescherming tegen de zee en de rivieren. "Droge voeten houden" betekent: ervoor zorgen dat het land niet onder water loopt.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 4 op het woord dat een ander idee van onderzoekers aankondigt.',
+        ok: [[3, 3, 'Anderen']], al: 3,
+        hint: 'Na "Sommigen" volgt nog een groep onderzoekers met een ander plan.',
+        uitleg: '"Sommigen" willen minder huizen bouwen en "Anderen" willen hogere dijken of nieuwe eilanden. Zo zie je dat er verschillende ideeën zijn.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'De Deltawerken worden binnenkort helemaal vernieuwd.', ok: 'staat',
+        hint: 'Zoek in de tekst wat er nu met de Deltawerken gebeurt.',
+        uitleg: 'De tekst zegt dat de Deltawerken na 1953 zijn gebouwd en dat de kennis nu wordt gebruikt. Of ze vernieuwd worden, staat er niet.' }
+    ] }
+);
+BL_TEKSTEN.push(
+  { id: 'v7-kl-6', thema: 'klimaat', niv: 7, nr: 6, soort: 'twee', titel: 'Koud, dus geen opwarming?', struct: 'vergelijking',
+    sam: 'Tekst A ziet een koude dag als bewijs dat de aarde niet opwarmt; tekst B legt uit dat weer en klimaat verschillen en dat je voor klimaat naar dertig jaar kijkt.',
+    delen: [
+      { van: 0, naam: 'Tekst A', titel: 'Opwarming? Mooi niet!', bron: 'Reactie van gebruiker Weerman77 op een forum' },
+      { van: 2, naam: 'Tekst B', titel: 'Weer is niet hetzelfde als klimaat', bron: 'Uitleg gebaseerd op informatie van het KNMI' }
+    ],
+    al: [
+      ['Vanochtend was het min acht graden en moest ik een halfuur mijn autoruiten krabben.', 'En dan zeggen ze dat de aarde opwarmt!', 'Ik geloof er niks van.', 'Mijn buurman zegt het ook al jaren.'],
+      ['Vorige winter hebben we zelfs nog geschaatst.', 'Als het echt warmer werd, was dat toch niet meer gelukt?', 'Al die verhalen over het klimaat zijn gewoon overdreven.', 'En deze zomer heeft het wekenlang geregend.', 'Ze willen ons gewoon bang maken.'],
+      ['Weer en klimaat worden vaak door elkaar gehaald, maar ze betekenen iets anders.', 'Het weer is hoe het buiten is op één dag of in één week: zonnig, koud, regenachtig of stormachtig.', 'Het weer kan van dag tot dag flink verschillen.', 'Morgen kan het dus heel anders zijn dan vandaag.'],
+      ['Het klimaat is het gemiddelde weer in een gebied over een lange periode.', 'Meteorologen kijken daarvoor meestal naar dertig jaar.', 'Zo zie je wat normaal is voor een plek, en of dat verandert.', 'In Nederland is het gemiddeld een stuk warmer geworden dan honderd jaar geleden.', 'Dat blijkt uit metingen die al sinds 1901 in De Bilt worden gedaan.'],
+      ['Een koude dag zegt dus niets over het klimaat.', 'Ook in een warmer klimaat kan het nog flink vriezen, alleen gebeurt dat minder vaak.', 'Wil je weten of het klimaat verandert, kijk dan niet naar één dag, maar naar heel veel jaren tegelijk.', 'Dan zie je dat strenge winters steeds zeldzamer worden en warme zomers vaker voorkomen.', 'Meteorologen noemen dat een trend.']
+    ],
+    vragen: [
+      { vh: 'kritisch', vorm: 'mc', v: 'Wat is de fout in de redenering van tekst A?',
+        o: [{ t: 'Eén koude dag zegt niets over het klimaat.', ok: 1 }, { t: 'Het was vanochtend in werkelijkheid helemaal niet koud.', f: 'eigen' }, { t: 'Schaatsen is in Nederland al jaren verboden op natuurijs.', f: 'eigen' }, { t: 'De schrijver heeft geen auto met een ruitverwarming.', f: 'eigen' }],
+        bw: [4, 0], hint: 'Lees de eerste zin van de laatste alinea van tekst B.',
+        uitleg: 'Tekst A gebruikt één koude dag en één winter als bewijs. Volgens tekst B zegt één dag niets over het klimaat: daarvoor moet je naar heel veel jaren kijken.' },
+      { vh: 'woord', vorm: 'klik', doel: 'zin', v: 'Klik in tekst B op de zin die uitlegt wat het klimaat is.',
+        ok: [[3, 0]], al: 3,
+        hint: 'Zoek de zin die begint met "Het klimaat is".',
+        uitleg: '"Het klimaat is het gemiddelde weer in een gebied over een lange periode."' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Volgens tekst B kan het in een warmer klimaat nooit meer vriezen.', ok: 'niet', bw: [4, 1],
+        hint: 'Lees de tweede zin van de laatste alinea.',
+        uitleg: 'Ook in een warmer klimaat kan het nog flink vriezen. Het gebeurt alleen minder vaak.' },
+      { vh: 'bewaken', vorm: 'mc', v: 'Naar hoeveel jaar kijken meteorologen meestal voor het klimaat?',
+        o: [{ t: 'Dertig', ok: 1 }, { t: 'Eén', f: 'eigen' }, { t: 'Honderd', f: 'verkeerdeplek' }, { t: 'Tien', f: 'eigen' }],
+        bw: [3, 1], hint: 'Lees de tweede zin van alinea 4.',
+        uitleg: 'Meteorologen kijken meestal naar dertig jaar.' },
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in tekst A op de zin die de schrijver als bewijs gebruikt, naast de koude ochtend.',
+        ok: [[1, 0]], al: 1,
+        hint: 'Wat gebeurde er vorige winter?',
+        uitleg: '"Vorige winter hebben we zelfs nog geschaatst." Ook dat is maar één winter, en zegt dus weinig over het klimaat.' },
+      { vh: 'verwijzen', vorm: 'wn', v: 'In alinea 4 verwijst "daarvoor" naar het bepalen van het klimaat.', ok: 'waar', bw: [3, 1],
+        hint: 'Lees de zin ervoor. Waarvoor kijken meteorologen naar dertig jaar?',
+        uitleg: 'Om het klimaat (het gemiddelde weer over lange tijd) te bepalen, kijken meteorologen meestal naar dertig jaar.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Weerman77 werkt zelf als meteoroloog.', ok: 'staat',
+        hint: 'Wat weet je over de schrijver van tekst A?',
+        uitleg: 'Van Weerman77 weet je alleen dat die persoon op een forum schrijft. Of het een meteoroloog is, staat nergens. Een naam als "Weerman" zegt daar niets over.' }
+    ] }
+);
+
 if (typeof module !== 'undefined') module.exports = { BL_THEMAS, BL_TEKSTEN, BL_MICRO, BL_VOORKENNIS, BL_VOORDOEN };
