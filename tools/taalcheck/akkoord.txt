@@ -13,6 +13,7 @@ HET_JE_DIE | die | "Ze" verwijst naar de vapes, ook de vapes met een smaakje die
 JIJ_LOOP | ze ziek | Opa noemt zijn twee zusjes alleen. Of ze ziek werden, schrijft hij niet.
 KOMMA_AANHALING | , " | "De eerste" zijn de bijen, "de laatste" zijn de wespen.
 LICHT_AMANDELGEUR | bericht echt | Hoe weet je of een bericht echt is?
+LICHT_AMANDELGEUR | bericht leest | Wie een bericht leest over een nieuw verband, doet er dus goed aan om kritisch te blijven.
 MORFOLOGIK_RULE_NL_NL | Artemis-astronauten | De eerste Artemis-astronauten landen in 2030 op de maan.
 MORFOLOGIK_RULE_NL_NL | Chain | Florey en Chain ontdekten hoe je genoeg penicilline kon maken. Fleming deed het dus niet alleen.
 MORFOLOGIK_RULE_NL_NL | Chain | In 1945 kregen Fleming, Florey en Chain samen de Nobelprijs.
@@ -68,6 +69,8 @@ MORFOLOGIK_RULE_NL_NL | factcheckorganisaties | Zoek de zin over factcheckorgani
 MORFOLOGIK_RULE_NL_NL | mierenweg | Zo ontstaat er een echte mierenweg.
 MORFOLOGIK_RULE_NL_NL | nekbotjes | Een giraf heeft net zo veel nekbotjes als jij.
 MORFOLOGIK_RULE_NL_NL | on-knop-rand | on-knop-rand donker
+MORFOLOGIK_RULE_NL_NL | orgaan-op-een-chip | "Zulke methoden" zijn de orgaantjes uit menselijke cellen en de orgaan-op-een-chip.
+MORFOLOGIK_RULE_NL_NL | orgaan-op-een-chip | Onderzoekers kweken tegenwoordig minuscule orgaantjes uit menselijke cellen, en met een zogenoemde orgaan-op-een-chip kunnen ze nabootsen hoe een menselijk orga
 MORFOLOGIK_RULE_NL_NL | pannakooi | Daarom vragen wij u om op het grasveld aan de Lindelaan een sportveldje met hekken eromheen te maken, een zogenoemde Cruyff Court of pannakooi.
 MORFOLOGIK_RULE_NL_NL | pop's | Zijn eigen kinderen noemden ze "pop's sicle": de ijsjes van papa.
 MORFOLOGIK_RULE_NL_NL | pop's | Zijn kinderen noemden de ijsjes "pop's sicle": de ijsjes van papa. Zo ontstond de naam popsicle.
