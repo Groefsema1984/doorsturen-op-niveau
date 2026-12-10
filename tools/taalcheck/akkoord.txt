@@ -23,6 +23,7 @@ MORFOLOGIK_RULE_NL_NL | Anchrit | In 2011 introduceerden de bestuurskundigen Mar
 MORFOLOGIK_RULE_NL_NL | Artemis-astronauten | De eerste Artemis-astronauten landen in 2030 op de maan.
 MORFOLOGIK_RULE_NL_NL | Chain | Florey en Chain ontdekten hoe je genoeg penicilline kon maken. Fleming deed het dus niet alleen.
 MORFOLOGIK_RULE_NL_NL | Chain | In 1945 kregen Fleming, Florey en Chain samen de Nobelprijs.
+MORFOLOGIK_RULE_NL_NL | Dambisa | De Zambiaanse econoom Dambisa Moyo betoogde in 2009 dat jarenlange hulp in sommige Afrikaanse landen corruptie in de hand heeft gewerkt en regeringen afhankelij
 MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Ebbinghaus leerde ook zelf Engelse woordjes.
 MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Ebbinghaus ontdekte ook hoe je het vergeten tegengaat: door te herhalen.
 MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Lees alinea 2. Wat leerde Ebbinghaus?
@@ -51,8 +52,12 @@ MORFOLOGIK_RULE_NL_NL | Kwolek | Wat had er kunnen gebeuren als Kwolek níét ha
 MORFOLOGIK_RULE_NL_NL | Libet | Om uit te leggen hoe het onderzoek van Libet precies werkte
 MORFOLOGIK_RULE_NL_NL | Libet | Volgens de tekst bewijst het onderzoek van Libet dat mensen geen vrije wil hebben.
 MORFOLOGIK_RULE_NL_NL | Mandeville | In het ziekenhuis van Stoke Mandeville liet hij zijn patiënten sporten: boogschieten, basketbal in een rolstoel en tafeltennis.
+MORFOLOGIK_RULE_NL_NL | Moyo | De Zambiaanse econoom Dambisa Moyo betoogde in 2009 dat jarenlange hulp in sommige Afrikaanse landen corruptie in de hand heeft gewerkt en regeringen afhankelij
 MORFOLOGIK_RULE_NL_NL | Penicillium | Die naam komt van de naam van de schimmel: Penicillium.
 MORFOLOGIK_RULE_NL_NL | Pheidippides | De boodschapper uit de legende heette Pheidippides.
+MORFOLOGIK_RULE_NL_NL | Pushfactor | Pushfactor die steeds belangrijker wordt
+MORFOLOGIK_RULE_NL_NL | Pushfactoren | Pushfactoren duwen mensen weg, pullfactoren trekken ze aan. Over welke oorzaak gaat alinea 5?
+MORFOLOGIK_RULE_NL_NL | Pushfactoren | Pushfactoren zijn omstandigheden die mensen uit hun land wegduwen, zoals oorlog, vervolging, armoede of natuurrampen.
 MORFOLOGIK_RULE_NL_NL | Zonnedal | In Dierenpark Zonnedal is een olifantje geboren, en kinderen mogen een naam bedenken.
 MORFOLOGIK_RULE_NL_NL | Zonnedal | In Dierenpark Zonnedal is vorige week een olifantje geboren.
 MORFOLOGIK_RULE_NL_NL | belplek | "Daarvoor kan de school een vaste belplek of een computer in de mediatheek regelen." Zo weerlegt de schrijver het tegenargument.
