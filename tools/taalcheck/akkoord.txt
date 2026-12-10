@@ -23,6 +23,7 @@ MORFOLOGIK_RULE_NL_NL | Kwolek | Waarvoor zocht Kwolek eigenlijk een nieuwe veze
 MORFOLOGIK_RULE_NL_NL | Kwolek | Wat had er kunnen gebeuren als Kwolek níét had aangedrongen?
 MORFOLOGIK_RULE_NL_NL | Mandeville | In het ziekenhuis van Stoke Mandeville liet hij zijn patiënten sporten: boogschieten, basketbal in een rolstoel en tafeltennis.
 MORFOLOGIK_RULE_NL_NL | Penicillium | Die naam komt van de naam van de schimmel: Penicillium.
+MORFOLOGIK_RULE_NL_NL | Topo-overhoring | Topo-overhoring oefenen
 MORFOLOGIK_RULE_NL_NL | Zonnedal | In Dierenpark Zonnedal is vorige week een olifantje geboren.
 MORFOLOGIK_RULE_NL_NL | boskikker | Als het gaat vriezen, kruipt de boskikker onder een laag dode bladeren.
 MORFOLOGIK_RULE_NL_NL | boskikker | Als organen langer goed blijven, kunnen ze vaker gebruikt worden om zieke mensen te helpen. Dat is waarom wetenschappers de boskikker bestuderen.
@@ -32,6 +33,9 @@ MORFOLOGIK_RULE_NL_NL | boskikker | In het voorjaar, als het warmer wordt, ontdo
 MORFOLOGIK_RULE_NL_NL | boskikker | Waarom willen wetenschappers weten hoe de boskikker dit doet?
 MORFOLOGIK_RULE_NL_NL | boskikker | Wetenschappers bestuderen de boskikker om te leren hoe je organen langer goed kunt bewaren.
 MORFOLOGIK_RULE_NL_NL | draisine | Mensen noemden hem ook wel een draisine.
+MORFOLOGIK_RULE_NL_NL | dyscalculiemodus | Is er hulp voor kinderen met dyslexie of dyscalculie? Ja. In uw account zet u per kind de dyslexiemodus of de dyscalculiemodus aan. Dan wordt er onder meer voor
+MORFOLOGIK_RULE_NL_NL | dyscalculiemodus | 🧩 Dyslexie- en dyscalculiemodus
+MORFOLOGIK_RULE_NL_NL | dyslexiemodus | Is er hulp voor kinderen met dyslexie of dyscalculie? Ja. In uw account zet u per kind de dyslexiemodus of de dyscalculiemodus aan. Dan wordt er onder meer voor
 MORFOLOGIK_RULE_NL_NL | mierenweg | Zo ontstaat er een echte mierenweg.
 MORFOLOGIK_RULE_NL_NL | on-knop-rand | on-knop-rand donker
 MORFOLOGIK_RULE_NL_NL | pop's | Zijn eigen kinderen noemden ze "pop's sicle": de ijsjes van papa.
@@ -39,6 +43,8 @@ MORFOLOGIK_RULE_NL_NL | pop's | Zijn kinderen noemden de ijsjes "pop's sicle": d
 MORFOLOGIK_RULE_NL_NL | popsicle | Daarom heet een ijslolly in Amerika nog steeds een popsicle.
 MORFOLOGIK_RULE_NL_NL | popsicle | Klik op de zin die uitlegt waar de naam popsicle vandaan komt.
 MORFOLOGIK_RULE_NL_NL | popsicle | Zijn kinderen noemden de ijsjes "pop's sicle": de ijsjes van papa. Zo ontstond de naam popsicle.
+MORFOLOGIK_RULE_NL_NL | prefers-reduced-motion | (prefers-reduced-motion: reduce)
+MORFOLOGIK_RULE_NL_NL | reduce | (prefers-reduced-motion: reduce)
 MORFOLOGIK_RULE_NL_NL | sicle | Zijn eigen kinderen noemden ze "pop's sicle": de ijsjes van papa.
 MORFOLOGIK_RULE_NL_NL | sicle | Zijn kinderen noemden de ijsjes "pop's sicle": de ijsjes van papa. Zo ontstond de naam popsicle.
 NL_CHECKCASE_OMA | Oma | De zin ervoor is "Oma is jarig." De taart is dus voor oma.
