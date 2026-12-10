@@ -22,6 +22,7 @@ MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Omdat Ebbinghaus ook Engels leerde
 MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Waarom noemt de schrijver het onderzoek van Ebbinghaus?
 MORFOLOGIK_RULE_NL_NL | Epperson | Frank Epperson liet per ongeluk limonade met een stokje buiten bevriezen, en zo ontstond de ijslolly.
 MORFOLOGIK_RULE_NL_NL | Eratosthenes | Rond 240 voor Christus berekende de Griek Eratosthenes zelfs hoe groot de aarde ongeveer is.
+MORFOLOGIK_RULE_NL_NL | Examenbegrip | Examenbegrip · 3 van 3
 MORFOLOGIK_RULE_NL_NL | Florey | Florey en Chain ontdekten hoe je genoeg penicilline kon maken. Fleming deed het dus niet alleen.
 MORFOLOGIK_RULE_NL_NL | Florey | In 1945 kregen Fleming, Florey en Chain samen de Nobelprijs.
 MORFOLOGIK_RULE_NL_NL | Katniss | Katniss moet overleven in een wrede wedstrijd.
@@ -40,6 +41,8 @@ MORFOLOGIK_RULE_NL_NL | Penicillium | Die naam komt van de naam van de schimmel:
 MORFOLOGIK_RULE_NL_NL | Pheidippides | De boodschapper uit de legende heette Pheidippides.
 MORFOLOGIK_RULE_NL_NL | Zonnedal | In Dierenpark Zonnedal is een olifantje geboren, en kinderen mogen een naam bedenken.
 MORFOLOGIK_RULE_NL_NL | Zonnedal | In Dierenpark Zonnedal is vorige week een olifantje geboren.
+MORFOLOGIK_RULE_NL_NL | belplek | "Daarvoor kan de school een vaste belplek of een computer in de mediatheek regelen." Zo weerlegt de schrijver het tegenargument.
+MORFOLOGIK_RULE_NL_NL | belplek | Daarvoor kan de school een vaste belplek of een computer in de mediatheek regelen.
 MORFOLOGIK_RULE_NL_NL | boskikker | Als het gaat vriezen, kruipt de boskikker onder een laag dode bladeren.
 MORFOLOGIK_RULE_NL_NL | boskikker | Als organen langer goed blijven, kunnen ze vaker gebruikt worden om zieke mensen te helpen. Dat is waarom wetenschappers de boskikker bestuderen.
 MORFOLOGIK_RULE_NL_NL | boskikker | De boskikker leeft ook in Nederland.
@@ -54,6 +57,9 @@ MORFOLOGIK_RULE_NL_NL | boskikker | Wetenschappers bestuderen de boskikker om te
 MORFOLOGIK_RULE_NL_NL | diertgens | Hij noemde ze "diertgens".
 MORFOLOGIK_RULE_NL_NL | diertgens | In alinea 3 staat "Hij noemde ze diertgens". Klik in de zin ervoor op het woord waarnaar "ze" verwijst.
 MORFOLOGIK_RULE_NL_NL | draisine | Mensen noemden hem ook wel een draisine.
+MORFOLOGIK_RULE_NL_NL | examenbegrip | Bij elk examenbegrip had je drie kwart of meer goed. Knap gelezen!
+MORFOLOGIK_RULE_NL_NL | examenbegrip | Hieronder zie je per examenbegrip hoe het ging. Oefen eerst de begrippen met een oranje rand.
+MORFOLOGIK_RULE_NL_NL | examenbegrip | 📝 Oefenexamen lezen vmboDrie teksten en 18 vragen, zoals op het centraal examen. Daarna zie je per examenbegrip hoe het ging.→
 MORFOLOGIK_RULE_NL_NL | mierenweg | Zo ontstaat er een echte mierenweg.
 MORFOLOGIK_RULE_NL_NL | nekbotjes | Een giraf heeft net zo veel nekbotjes als jij.
 MORFOLOGIK_RULE_NL_NL | on-knop-rand | on-knop-rand donker
@@ -63,10 +69,13 @@ MORFOLOGIK_RULE_NL_NL | pop's | Zijn kinderen noemden de ijsjes "pop's sicle": d
 MORFOLOGIK_RULE_NL_NL | popsicle | Daarom heet een ijslolly in Amerika nog steeds een popsicle.
 MORFOLOGIK_RULE_NL_NL | popsicle | Klik op de zin die uitlegt waar de naam popsicle vandaan komt.
 MORFOLOGIK_RULE_NL_NL | popsicle | Zijn kinderen noemden de ijsjes "pop's sicle": de ijsjes van papa. Zo ontstond de naam popsicle.
+MORFOLOGIK_RULE_NL_NL | schoolapp | Dat kan via een berichtje in de schoolapp of door even langs te lopen bij lokaal 1.12.
 MORFOLOGIK_RULE_NL_NL | sicle | Zijn eigen kinderen noemden ze "pop's sicle": de ijsjes van papa.
 MORFOLOGIK_RULE_NL_NL | sicle | Zijn kinderen noemden de ijsjes "pop's sicle": de ijsjes van papa. Zo ontstond de naam popsicle.
 MORFOLOGIK_RULE_NL_NL | tuinkersonderzoek | Het tuinkersonderzoek van klas 2C
+MORFOLOGIK_RULE_NL_NL | uitgiftedag | Op de uitgiftedag zorgen ze ervoor dat iedereen zijn pakket krijgt.
 NL_CHECKCASE_OMA | Oma | De zin ervoor is "Oma is jarig." De taart is dus voor oma.
+NL_CHECKCASE_OPA | Opa | In alinea 2 staat: "Opa keek me aan alsof ik had voorgesteld om zelf de koeien te gaan melken." Wat bedoelt de schrijver?
 NL_CHECKCASE_PAPA | Papa | Er staat: "Papa mag het niet weten."
 NL_SIMPLE_REPLACE_PAARD_EN_WAGEN_ | paard en wagen. | De trein was veel sneller dan paard en wagen.
 NL_SIMPLE_REPLACE_PAARD_EN_WAGEN_ | paard en wagen. | Er volgt een tegenstelling met paard en wagen.

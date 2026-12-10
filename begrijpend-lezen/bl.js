@@ -265,6 +265,7 @@ function thuis(){
       <button class="bl-link" id="blGroep">Andere groep</button></div>
     ${her.length ? `<button class="bl-herhaal" id="blHerhaal"><b>Herhalen · ${her.length} ${her.length === 1 ? 'vaardigheid' : 'vaardigheden'}</b><small>Korte nieuwe teksten om vast te houden wat je hebt geleerd.</small><span aria-hidden="true">→</span></button>` : ''}
     ${kanToets() ? `<button class="bl-toetskaart" id="blToets"><b>🏅 Niveautoets</b><small>Klaar voor de teksten van ${naamNiv(B.niv + 1)}? Lees nieuwe teksten, zonder hints.</small><span aria-hidden="true">→</span></button>` : ''}
+    ${examenOpen() ? `<button class="bl-toetskaart" id="blExamen"><b>📝 Oefenexamen lezen vmbo</b><small>Drie teksten en 18 vragen, zoals op het centraal examen. Daarna zie je per examenbegrip hoe het ging.</small><span aria-hidden="true">→</span></button>` : ''}
     <h2 class="bl-tussen">Kies een onderwerp</h2>
     <p class="zacht klein bl-tip">Lees de teksten van een onderwerp op volgorde. Wat je in tekst 1 leert, helpt je bij tekst 2 en 3.</p>
     ${themas.length ? '' : `<div class="k-kaart"><p>De teksten voor ${naamNiv(B.niv)} zijn nog in de maak.</p></div>`}
@@ -275,6 +276,9 @@ function thuis(){
     <h2 class="bl-tussen">Zo doe je dat</h2>
     <p class="zacht klein bl-tip">Kijk hoe een goede lezer het aanpakt. Daarna oefen je samen, en dan zelf.</p>
     <div class="bl-strats">${vhOpen().filter(k => BL_VOORDOEN.some(x => x.vh === k)).map(k => `<button class="bl-strat" data-s="${k}"><b>${BL_VH[k].naam}</b><small>Voordoen, samen, zelf</small></button>`).join('')}</div>
+    ${begrippenOpen() ? `<h2 class="bl-tussen">Examenbegrippen</h2>
+    <p class="zacht klein bl-tip">Deze woorden kom je tegen in toetsen en op het examen. Lees de uitleg, kijk naar het voorbeeld en oefen met een korte tekst.</p>
+    <div class="bl-strats">${BL_BEGRIPPEN.map(b => `<button class="bl-strat" data-b="${b.id}"><b>${b.ic} ${esc(b.naam)}</b><small>${(B.begrip || {})[b.id] != null ? `Geoefend: ${B.begrip[b.id]} van ${b.oefen.vragen.length} in één keer goed` : esc(b.kort)}</small></button>`).join('')}</div>` : ''}
     <h2 class="bl-tussen">Lezen voor je plezier</h2>
     <div class="bl-plezier"><button class="bl-pleziertje" id="blVrij"><b>📚 Vrije leestekst</b><small>Een tekst zonder vragen. Gewoon lekker lezen.</small></button><button class="bl-pleziertje" id="blBoeken"><b>💡 Boekentips</b><small>Leuke boeken om te lenen in de bibliotheek.</small></button></div>
     ${inschatHtml()}
@@ -286,6 +290,8 @@ function thuis(){
   if ($('#blHerhaal')) $('#blHerhaal').onclick = startHerhaal;
   if ($('#blToets')) $('#blToets').onclick = startToets;
   $$('[data-s]').forEach(b => b.onclick = () => startVoordoen(b.dataset.s));
+  $$('[data-b]').forEach(b => b.onclick = () => startBegrip(b.dataset.b));
+  if ($('#blExamen')) $('#blExamen').onclick = examenUitleg;
   $('#blVrij').onclick = vrijeTekst;
   $('#blBoeken').onclick = boekentips;
   if (typeof blSlimBegin === 'function') blSlimBegin();
@@ -383,7 +389,7 @@ function tekstHtml(tekst, q){
   const meer = tekst.al.length > 1;
   // Twee teksten over hetzelfde onderwerp (veld delen): een kop met titel en bron boven elk deel.
   const deel = a => { const d = (tekst.delen || []).find(x => x.van === a); return d ? `<h3 class="bl-deel"><span>${esc(d.naam)}</span> ${esc(d.titel)}${d.bron ? `<small>${esc(d.bron)}</small>` : ''}</h3>` : '' };
-  const soort = BL_SOORT[tekst.soort] && !tekst.begin ? `<span class="bl-soort">${esc(BL_SOORT[tekst.soort])}</span>` : '';
+  const soortNaam = tekst.label || (!tekst.begin && BL_SOORT[tekst.soort]), soort = soortNaam ? `<span class="bl-soort">${esc(soortNaam)}</span>` : '';
   return `${tekst.pic ? `<div class="bl-pic" aria-hidden="true">${tekst.pic}</div>` : ''}${soort}${tekst.titel ? `<h2 class="bl-titel">${esc(tekst.titel)}</h2>` : ''}${tekst.al.map((al, a) => `${deel(a)}<p class="bl-al" data-a="${a}">${meer ? `<span class="bl-alnr" aria-label="Alinea ${a + 1}">${a + 1}</span>` : ''}${al.map((z, i) => zin(z, a, i)).join('')}</p>`).join('')}${tabelHtml(tekst.tabel)}`;
 }
 // Een tabel bij de tekst (veld tabel: { titel, kop: [...], rijen: [[...], ...] }).
@@ -413,7 +419,7 @@ function toonVraag(item, isExtra){
   SES.item = item; SES.poging = 0; SES.klaar = false; SES.isExtra = isExtra; SES.keuze = null; SES.vormen.push(q.vorm); SES.res = SES.res || [];
   if (isRij(q)) { SES.orden = schud(rijItems(q, tekst).map((_, i) => i)); if (SES.orden.every((x, i) => x === i)) SES.orden.reverse(); SES.rijtje = [] }
   const totaal = SES.rij.length, nr = SES.i + 1;
-  const kop = isExtra ? 'Vergelijkbare opgave' : SES.modus === 'strategie' ? (item.samen ? 'Stap 2 · Samen' : 'Stap 3 · Zelf') : SES.modus === 'herhaal' ? `Herhalen · ${nr} van ${totaal}` : SES.modus === 'toets' ? `${SES.instap ? 'Instaptoets' : 'Niveautoets'} · ${nr} van ${totaal}` : `Vraag ${nr} van ${totaal}`;
+  const kop = isExtra ? 'Vergelijkbare opgave' : SES.modus === 'strategie' ? (item.samen ? 'Stap 2 · Samen' : 'Stap 3 · Zelf') : SES.modus === 'herhaal' ? `Herhalen · ${nr} van ${totaal}` : SES.modus === 'toets' ? `${SES.examen ? 'Oefenexamen' : SES.instap ? 'Instaptoets' : 'Niveautoets'} · ${nr} van ${totaal}` : SES.modus === 'begrip' ? `Examenbegrip · ${nr} van ${totaal}` : `Vraag ${nr} van ${totaal}`;
   const stelling = q.vorm === 'wn' ? `<p class="bl-stelling">“${esc(jongTekst(q.v))}”</p>` : `<h3 id="blV" class="bl-vraag">${esc(jongTekst(q.v))}</h3>`;
   app(`<div class="k-vraagkop"><button class="k-stop" id="blStop">✕ Stoppen</button><span>${kop}</span></div>
     <div class="bl-stippen" aria-hidden="true">${SES.rij.map((_, n) => `<i class="${n < SES.res.length ? (SES.res[n] ? 'g' : 'f') : n === SES.i ? 'nu' : ''}"></i>`).join('')}</div>
@@ -684,12 +690,14 @@ function klaar(){
   if (SES.modus === 'tekst' && !SES.geschreven) return schrijf();
   const s = SES; SES = null;
   if (s.instap) return instapVerder(s);
+  if (s.examen) return examenUitslag(s);
   if (s.modus === 'toets') return toetsUitslag(s);
+  if (s.modus === 'begrip') { B.begrip = Object.assign({}, B.begrip, { [s.begrip]: s.goed }); blBewaar() }
   if (s.modus === 'tekst') { B.klaar[s.tekst.id] = s.goed; blBewaar() }
   const n = s.rij.length, r = s.modus === 'tekst' ? BL_TEKSTEN.filter(x => x.thema === s.tekst.thema && x.niv === s.tekst.niv && !x.toets).sort((a, b) => a.nr - b.nr) : [];
   const verder = s.modus === 'tekst' ? r.find(x => x.nr > s.tekst.nr && B.klaar[x.id] == null) : null;
   app(`<div class="k-kaart k-midden bl-klaar"><span class="k-groot" aria-hidden="true">${s.goed === n ? '🌟' : '📖'}</span>
-    <h1>${s.modus === 'herhaal' ? 'Herhaling klaar' : s.modus === 'strategie' ? 'Goed geoefend!' : 'Tekst uitgelezen'}</h1>
+    <h1>${s.modus === 'herhaal' ? 'Herhaling klaar' : s.modus === 'strategie' || s.modus === 'begrip' ? 'Goed geoefend!' : 'Tekst uitgelezen'}</h1>
     <p>Je had er <b>${s.goed} van de ${n}</b> in één keer goed.</p>
     <p class="zacht">${s.goed === n ? 'Knap gelezen! Je hebt overal het bewijs gevonden.' : 'Wat nog lastig was, komt later terug in een korte nieuwe tekst. Zo onthoud je het beter.'}</p>
     <div class="k-knoppen midden">${verder ? `<button class="on-knop on-knop-actie" id="blDoor">Lees tekst ${verder.nr}: ${esc(verder.titel)}</button>` : ''}<button class="on-knop ${verder ? 'on-knop-rand donker' : 'on-knop-actie'}" id="blThuis">Naar het overzicht</button></div></div>${voet()}`);
@@ -748,6 +756,70 @@ function boekentips(){
     <ul class="bl-boeken">${BL_BOEKEN[band].map(([t, a, z]) => `<li><b>${esc(t)}</b> <span class="zacht">van ${esc(a)}</span><small>${esc(z)}</small></li>`).join('')}</ul>
     <p class="zacht klein">Tip: kies een boek dat je zelf leuk lijkt. Vind je het na een paar bladzijden saai? Dan mag je een ander kiezen. Vraag in de bibliotheek ook naar boeken over je favoriete onderwerp.</p>
     <div class="k-knoppen"><button class="on-knop on-knop-actie" id="blThuis">Naar het overzicht</button></div></div>${voet()}`);
+  $('#blThuis').onclick = thuis;
+}
+// ---------- examenbegrippen en oefenexamen (voortgezet onderwijs) ----------
+// Examenbegrippen vanaf klas 1. Het oefenexamen vanaf klas 3 vmbo (of leesniveau 9): de teksten zijn op het niveau van het centraal examen.
+const heeftBegrippen = () => typeof BL_BEGRIPPEN !== 'undefined' && BL_BEGRIPPEN.length > 0;
+const begrippenOpen = () => heeftBegrippen() && (B.groep >= 9 || B.niv >= 7);
+const examenOpen = () => heeftBegrippen() && typeof BL_EXAMEN !== 'undefined' && BL_EXAMEN.length > 0 && (B.groep >= 11 || B.niv >= 9);
+const begripVan = id => BL_BEGRIPPEN.find(b => b.id === id);
+// Uitleg, een lijstje met de vaktermen en een voorbeeld waarin een goede lezer hardop denkt. Daarna zelf oefenen met hints.
+function startBegrip(id){
+  const b = begripVan(id), vd = b.voorbeeld, tekst = { titel: '', al: vd.al }; let stap = -1;
+  const teken = () => {
+    const laatste = stap >= vd.stappen.length - 1;
+    app(`<div class="k-vraagkop"><button class="k-stop" id="blStop">✕ Stoppen</button><span>Examenbegrip · ${esc(b.naam)}</span></div>
+      <div class="k-kaart bl-begrip"><span class="on-label">${b.ic} Examenbegrip</span><h1>${esc(b.naam)}</h1>
+        ${b.uitleg.map(x => `<p>${esc(x)}</p>`).join('')}
+        <dl class="bl-begriplijst">${b.lijst.map(([t, u]) => `<div><dt>${esc(t)}</dt><dd>${esc(u)}</dd></div>`).join('')}</dl></div>
+      <h2 class="bl-tussen">Zo doe je dat</h2>
+      <div class="bl-lees">
+        <section class="bl-tekst micro" aria-label="Voorbeeldtekst"><div id="blTekst">${tekstHtml(tekst, {})}</div></section>
+        <section class="bl-vraagvak k-kaart" aria-live="polite"><span class="k-cat">Kijk hoe een goede lezer het doet</span>
+          <h3 class="bl-vraag" id="blV">${esc(vd.v)}</h3>
+          <ol class="bl-denk">${vd.stappen.slice(0, stap + 1).map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+          ${laatste ? `<div class="k-fb goed"><b>Antwoord: ${esc(vd.antwoord)}</b></div>` : ''}
+          <div class="k-knoppen">${laatste ? `<button class="on-knop on-knop-actie" id="blOefen">Oefen zelf: ${esc(b.oefen.titel)} →</button>` : `<button class="on-knop on-knop-actie" id="blStap">${stap < 0 ? 'Laat zien hoe je het aanpakt →' : 'Volgende denkstap →'}</button>`}</div>
+        </section></div>${voet()}`, true);
+    $('#blStop').onclick = thuis;
+    if ($('#blStap')) $('#blStap').onclick = () => { stap++; teken(); ($('#blStap') || $('#blOefen')).focus() };
+    if ($('#blOefen')) $('#blOefen').onclick = () => { SES = { modus: 'begrip', begrip: b.id, tekst: b.oefen, rij: b.oefen.vragen.map(q => ({ tekst: b.oefen, q })), i: 0, goed: 0, vormen: [], extra: null }; volgende() };
+  };
+  teken();
+}
+// Oefenexamen: eerst een korte uitleg over de aanpak, dan drie teksten zonder hints. Wie het opnieuw doet, krijgt het andere examen.
+function examenUitleg(){
+  const nrs = [...new Set(BL_EXAMEN.map(t => t.examen))].sort(), nr = nrs[(B.examen || []).length % nrs.length];
+  const teksten = BL_EXAMEN.filter(t => t.examen === nr).sort((a, b) => a.nr - b.nr), n = teksten.reduce((a, t) => a + t.vragen.length, 0);
+  app(`<div class="k-kaart"><span class="on-label">Oefenexamen ${nr} · lezen vmbo</span><h1>Zo pak je een examentekst aan</h1>
+    <p>Je leest ${teksten.length} teksten en beantwoordt ${n} vragen, zonder hints. Je kunt nog wisselen van antwoord tot je op Volgende tikt.</p>
+    <ol class="bl-stappen"><li><b>Oriënteer je.</b> Lees de titel, de soort tekst en de eerste en laatste alinea. Waar gaat het over, en wat wil de schrijver?</li>
+      <li><b>Lees de vraag eerst.</b> Staat er een alinea in de vraag? Lees die alinea dan nog een keer precies.</li>
+      <li><b>Zoek het bewijs.</b> Kies pas een antwoord als je de zin in de tekst hebt gevonden die het bewijst.</li>
+      <li><b>Let op signaalwoorden.</b> Woorden als daarom, maar, bovendien en dus laten zien hoe zinnen en alinea's met elkaar te maken hebben.</li></ol>
+    <ul class="bl-boeken">${teksten.map(t => `<li><b>${esc(t.titel)}</b><small>${esc(t.label)} · ${t.vragen.length} vragen</small></li>`).join('')}</ul>
+    <div class="k-knoppen"><button class="on-knop on-knop-actie" id="blStart">Start het oefenexamen</button><button class="on-knop on-knop-rand donker" id="blThuis">Terug</button></div></div>${voet()}`);
+  $('#blStart').onclick = () => { SES = { modus: 'toets', examen: nr, rij: teksten.flatMap(t => t.vragen.map(q => ({ tekst: t, q }))), i: 0, goed: 0, mis: [], vormen: [], extra: null, res: [] }; volgende() };
+  $('#blThuis').onclick = thuis;
+}
+// Uitslag per examenbegrip, met een knop naar de uitleg van elk begrip. Het niveau verandert niet: dit is oefenen voor het examen.
+function examenUitslag(s){
+  const n = s.rij.length, per = {};
+  s.rij.forEach((r, i) => { const k = r.q.begrip; per[k] = per[k] || { g: 0, n: 0 }; per[k].n++; if (s.res[i]) per[k].g++ });
+  B.examen = (B.examen || []).concat({ d: new Date().toISOString().slice(0, 10), nr: s.examen, g: s.goed, n }).slice(-20);
+  s.mis.forEach(m => { const x = vhVan(m.vh); x.stap = 0; x.due = nu() + BL_RITME[0] * BL_DAG });   // wat misging, komt terug in het herhalen
+  blBewaar();
+  const rijen = BL_BEGRIPPEN.filter(b => per[b.id]).map(b => { const p = per[b.id]; return { b, p, zwak: p.g / p.n < 0.75 } });
+  const zwak = rijen.filter(r => r.zwak);
+  app(`<div class="k-kaart k-midden bl-klaar"><span class="k-groot" aria-hidden="true">📝</span>
+    <h1>Oefenexamen ${s.examen} klaar</h1>
+    <p>Je had er <b>${s.goed} van de ${n}</b> goed.</p>
+    <p class="zacht">${zwak.length ? 'Hieronder zie je per examenbegrip hoe het ging. Oefen eerst de begrippen met een oranje rand.' : 'Bij elk examenbegrip had je drie kwart of meer goed. Knap gelezen!'}</p>
+    <div class="bl-strats bl-examenbegrippen">${rijen.map(({ b, p, zwak }) => `<button class="bl-strat${zwak ? ' zwak' : ''}" data-b="${b.id}"><b>${b.ic} ${esc(b.naam)}</b><small>${p.g} van de ${p.n} goed${zwak ? ' · oefen dit begrip' : ''}</small></button>`).join('')}</div>
+    ${foutenHtml(s.mis)}
+    <div class="k-knoppen midden"><button class="on-knop on-knop-actie" id="blThuis">Naar het overzicht</button></div></div>${voet()}`);
+  $$('[data-b]').forEach(x => x.onclick = () => startBegrip(x.dataset.b));
   $('#blThuis').onclick = thuis;
 }
 function toetsUitslag(s){
