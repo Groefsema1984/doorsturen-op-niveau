@@ -251,8 +251,8 @@ tr.combi th,tr.combi td{color:var(--on-ink)}
 #tabelVak,.vakselect{font:inherit;font-size:1rem;padding:.45rem 2rem .45rem .7rem;border:1px solid var(--on-lijn);border-radius:var(--on-radius-klein);background:var(--on-kaart);color:var(--on-ink);min-height:44px}
 .vakselect{width:100%;max-width:20rem}
 /* Socials bovenin de banner: klein, rustig; op smalle schermen alleen onderaan */
-.on-sociaal.on-sociaal-kop{display:inline-flex;align-items:center;gap:.3rem;margin:0;padding:0}
-.on-balk .on-rechts:has(.on-sociaal-kop){gap:.75rem}
-.on-sociaal.on-sociaal-kop a{width:30px;height:30px;padding:0;color:#DCE3F5;border:1px solid rgba(220,227,245,.35);border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.on-sociaal.on-sociaal-kop{display:inline-flex;align-items:center;gap:.25rem;margin:0;padding:0}
+.on-balk .on-rechts:has(.on-sociaal-kop){gap:.7rem}
+.on-sociaal.on-sociaal-kop a{width:28px;height:28px;padding:0;color:#DCE3F5;border:1px solid rgba(220,227,245,.35);border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
 .on-sociaal.on-sociaal-kop a:hover{background:rgba(220,227,245,.12)}
 @media (max-width:1099px){.on-sociaal.on-sociaal-kop{display:none}}
