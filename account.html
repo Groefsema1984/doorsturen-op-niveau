@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://*.supabase.co https://topoopniveau.nl; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>Inloggen · Op Niveau</title>
-<link rel="stylesheet" href="stijl.css?v=14">
+<link rel="stylesheet" href="stijl.css?v=16">
 <link rel="icon" href="huisstijl/logo/icoon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0C1D48">
 <script src="js/winkel.js"></script>
@@ -44,21 +44,23 @@
           <label class="pakket app-w" data-toon="woordjes"><input type="radio" name="kPakket" value="woordjes"><span><b>Alleen Woordjes</b><span class="prijs" data-prijs="woordjes"></span><span class="zacht klein">Woordjes op Niveau (middelbare school)</span></span></label>
           <label class="pakket app-e" data-toon="engels"><input type="radio" name="kPakket" value="engels"><span><b>Alleen Engels</b><span class="prijs" data-prijs="engels"></span><span class="zacht klein">Engels op Niveau (groep 3 tot vwo)</span></span></label>
           <label class="pakket app-g" data-toon="geschiedenis"><input type="radio" name="kPakket" value="geschiedenis"><span><b>Alleen Geschiedenis</b><span class="prijs" data-prijs="geschiedenis"></span><span class="zacht klein">Geschiedenis op Niveau (groep 5 tot klas 3)</span></span></label>
+          <label class="pakket app-v" data-toon="verkeer"><input type="radio" name="kPakket" value="verkeer"><span><b>Alleen Verkeer</b><span class="prijs" data-prijs="verkeer"></span><span class="zacht klein">Verkeer op Niveau (groep 3 tot klas 4)</span></span></label>
           <label class="pakket app-o" data-toon="topo"><input type="radio" name="kPakket" value="topo"><span><b>Alleen Topo</b><span class="prijs" data-prijs="topo"></span><span class="zacht klein">Topo op Niveau (groep 4 tot de brugklas)</span></span></label>
           <label class="pakket app-ty" data-toon="typen"><input type="radio" name="kPakket" value="typen"><span><b>Alleen Typen</b><span class="prijs" data-prijs="typen"></span><span class="zacht klein">Typen op Niveau (groep 5 tot volwassen)</span></span></label>
           <label class="pakket app-c" data-toon="compleet"><input type="radio" name="kPakket" value="compleet"><span><b>Compleet</b><span class="prijs" data-prijs="compleet"></span><span class="zacht klein">Alle vakken, ook Typen. Nieuwe vakken komen er vanzelf bij.</span></span></label>
           <label class="pakket app-nt" data-toon="natuur"><input type="radio" name="kPakket" value="natuur"><span><b>Alleen Natuur &amp; Techniek</b><span class="prijs" data-prijs="natuur"></span><span class="zacht klein">Natuur &amp; Techniek op Niveau (groep 3 tot klas 3)</span></span></label>
           <label class="pakket app-b" data-toon="burgerschap"><input type="radio" name="kPakket" value="burgerschap"><span><b>Alleen Burgerschap</b><span class="prijs" data-prijs="burgerschap"></span><span class="zacht klein">Burgerschap op Niveau (groep 5 tot maatschappijleer)</span></span></label>
-          <label class="pakket app-l" data-toon="lezen"><input type="radio" name="kPakket" value="lezen"><span><b>Alleen Begrijpend Lezen</b><span class="prijs" data-prijs="lezen"></span><span class="zacht klein">Begrijpend Lezen op Niveau (groep 3 tot groep 8)</span></span></label>
+          <label class="pakket app-l" data-toon="lezen"><input type="radio" name="kPakket" value="lezen"><span><b>Alleen Begrijpend Lezen</b><span class="prijs" data-prijs="lezen"></span><span class="zacht klein">Begrijpend Lezen op Niveau (groep 3 tot en met 6 vwo)</span></span></label>
         </div>
         <label class="vink mt1" id="kExtraRij" data-toon="woordjes"><input type="checkbox" name="kExtra" value="woordjes"> <span><b>Woordjes op Niveau erbij</b> <span class="zacht klein" id="kExtraPrijs" data-extraprijs></span><br><span class="zacht klein">Woordjes Engels, Duits, Frans en Spaans leren voor de middelbare school.</span></span></label>
         <label class="vink mt1" id="kExtraRijEngels" data-toon="engels"><input type="checkbox" name="kExtra" value="engels"> <span><b>Engels op Niveau erbij</b> <span class="zacht klein" data-extraprijs></span><br><span class="zacht klein">Engels luisteren, lezen, grammatica en spreken op het eigen niveau, van groep 3 tot het eindexamen.</span></span></label>
         <label class="vink mt1" id="kExtraRijGeschiedenis" data-toon="geschiedenis"><input type="checkbox" name="kExtra" value="geschiedenis"> <span><b>Geschiedenis op Niveau erbij</b> <span class="zacht klein" data-extraprijs></span><br><span class="zacht klein">De tien tijdvakken en de Canon van Nederland, van groep 5 tot klas 3.</span></span></label>
+        <label class="vink mt1" id="kExtraRijVerkeer" data-toon="verkeer"><input type="checkbox" name="kExtra" value="verkeer"> <span><b>Verkeer op Niveau erbij</b> <span class="zacht klein" data-extraprijs></span><br><span class="zacht klein">Lopen, fietsen, verkeersborden en voorrang, met filmpjes en oefenexamens, van groep 3 tot klas 4.</span></span></label>
         <label class="vink mt1" id="kExtraRijTopo" data-toon="topo"><input type="checkbox" name="kExtra" value="topo"> <span><b>Topo op Niveau erbij</b> <span class="zacht klein" data-extraprijs></span><br><span class="zacht klein">Topografie van Nederland, Europa en de wereld op een echte kaart, van groep 4 tot de brugklas.</span></span></label>
         <label class="vink mt1" id="kExtraRijTypen" data-toon="typen"><input type="checkbox" name="kExtra" value="typen"> <span><b>Typen op Niveau erbij</b> <span class="zacht klein" data-extraprijs></span><br><span class="zacht klein">Blind typen met tien vingers, van de thuisrij tot het typdiploma, van groep 5 tot volwassen.</span></span></label>
         <label class="vink mt1" id="kExtraRijNatuur" data-toon="natuur"><input type="checkbox" name="kExtra" value="natuur"> <span><b>Natuur &amp; Techniek op Niveau erbij</b> <span class="zacht klein" data-extraprijs></span><br><span class="zacht klein">Lichaam, dieren en planten, stoffen, energie, aarde en techniek, met proefjes</span></span></label>
         <label class="vink mt1" id="kExtraRijBurgerschap" data-toon="burgerschap"><input type="checkbox" name="kExtra" value="burgerschap"> <span><b>Burgerschap op Niveau erbij</b> <span class="zacht klein" data-extraprijs></span><br><span class="zacht klein">Democratie, rechtsstaat, grondrechten, samenleven, geld en mediawijsheid, van groep 5 tot maatschappijleer.</span></span></label>
-        <label class="vink mt1" id="kExtraRijLezen" data-toon="lezen"><input type="checkbox" name="kExtra" value="lezen"> <span><b>Begrijpend Lezen op Niveau erbij</b> <span class="zacht klein" data-extraprijs></span><br><span class="zacht klein">Korte echte teksten per onderwerp, het bewijs zoeken in de tekst en slim herhalen, van groep 3 tot groep 8.</span></span></label>
+        <label class="vink mt1" id="kExtraRijLezen" data-toon="lezen"><input type="checkbox" name="kExtra" value="lezen"> <span><b>Begrijpend Lezen op Niveau erbij</b> <span class="zacht klein" data-extraprijs></span><br><span class="zacht klein">Korte echte teksten per onderwerp, het bewijs zoeken in de tekst en slim herhalen, van groep 3 tot en met 6 vwo, met oefenexamens voor vmbo, havo en vwo.</span></span></label>
         <h2 class="stapkop mt2"><b>2</b> Per maand of per jaar</h2>
         <div class="schakel" role="radiogroup" aria-label="Betalen">
           <label><input type="radio" name="kPlan" value="maand" checked><span>Per maand</span></label>
@@ -211,14 +213,14 @@
   </section>
 </main>
 <footer class="on-onder"><div class="on-in"><img class="voetmerk" src="huisstijl/logo/woordmerk-algemeen-licht.svg" alt="Op Niveau" width="139" height="34"><span>© 2026 Op Niveau</span><nav class="voetlinks" aria-label="Onderaan"><a href="prijzen.html">Prijzen</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="voorwaarden.html">Voorwaarden</a></nav><span data-sociaal></span></div></footer>
-<script src="js/sociaal.js"></script>
+<script src="js/sociaal.js?v=5"></script>
 <script src="config.js"></script>
 <script src="vendor/supabase-2.49.4.js"></script>
 <script src="js/gedeeld.js?v=8"></script>
 <script src="js/tarieven.js?v=7"></script><script src="js/toon.js?v=2"></script>
 <script src="vendor/qrcode-generator-1.4.4.js"></script>
-<script src="js/portaal.js?v=24"></script>
+<script src="js/portaal.js?v=29"></script>
 <script src="js/aanmelden.js?v=4"></script>
-<script src="js/prijzen.js?v=9"></script>
+<script src="js/prijzen.js?v=13"></script>
 </body>
 </html>

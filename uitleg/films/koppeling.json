@@ -1,0 +1,203 @@
+{
+ "_uitleg": "Welke uitlegfilm hoort bij welk leerdoel (id uit de app). Film = uitleg/films/<vak>/<id>.mp4 (+ .vtt, -poster.jpg) op op-niveau.nl. Taal: aanvullen door thread 2.",
+ "rekenen": {
+  "g3-splitsen": [
+   "G01.splitsen",
+   "G01.huisje"
+  ],
+  "g3-erbij-eraf": [
+   "G01.erbij10",
+   "G01.eraf10",
+   "G01.bus"
+  ],
+  "g3-getallenlijn-20": [
+   "G01.lijn20",
+   "G01.tellen"
+  ],
+  "g3-over-tien": [
+   "G01.plusmin",
+   "G02.over10",
+   "G02.onder10"
+  ],
+  "g3-geld": [
+   "M01.geld"
+  ],
+  "g4-tientallen": [
+   "G02.honderdveld",
+   "G01.buren",
+   "G02.vlek100"
+  ],
+  "g4-plus-tot-100": [
+   "G02.tot100",
+   "G02.blokjes"
+  ],
+  "g4-keer": [
+   "V01.groepjes",
+   "V02.groepjeskeer"
+  ],
+  "g4-tafel-van-5": [
+   "G02.tafels"
+  ],
+  "g4-klok": [
+   "M01.klok",
+   "M02.digitaal"
+  ],
+  "g5-delen": [
+   "V01.eerlijk",
+   "V02.keerverdelen",
+   "G03.rest"
+  ],
+  "g5-tot-1000": [
+   "G02.tot1000",
+   "G03.plaatswaarde"
+  ],
+  "g5-kwartier": [
+   "M02.klok"
+  ],
+  "g5-plus-tot-1000": [
+   "G03.aanvullen"
+  ],
+  "g5-afronden": [
+   "G1.afronden"
+  ],
+  "g5-meter-centimeter": [
+   "M02.meter",
+   "M02.meten"
+  ],
+  "g6-breuken": [
+   "G03.breuk",
+   "X3.pizza"
+  ],
+  "g6-kommagetallen": [
+   "G04.kommageld",
+   "G03.wisselgeld"
+  ],
+  "g6-cijferen-plus": [
+   "G03.cijferen"
+  ],
+  "g6-keer-splitsen": [
+   "G03.splitskeer",
+   "G03.keer"
+  ],
+  "g6-staafgrafiek": [
+   "B02.staaf",
+   "B03.staaf",
+   "B04.staaf"
+  ],
+  "g6-schatten": [
+   "X7.schatten"
+  ],
+  "g7-procenten": [
+   "V1.procent",
+   "V04.korting"
+  ],
+  "g7-breuken-vergelijken": [
+   "G03.breukvergelijk",
+   "G07.ordenen"
+  ],
+  "g7-delen-happen": [
+   "G04.deelsom",
+   "G2.delenrest"
+  ],
+  "g7-metriek": [
+   "M1.eenheden",
+   "M04.eenheden",
+   "M05.omrekenen"
+  ],
+  "g7-negatieve-getallen": [
+   "G04.negatief",
+   "G05.negatief",
+   "G06.rood"
+  ],
+  "g7-gemiddelde": [
+   "B04.gemiddelde",
+   "B05.gemiddelde",
+   "B2.gemiddelde"
+  ],
+  "g8-verhoudingstabel": [
+   "V03.tabel",
+   "V1.vtabel",
+   "V2.vtabel"
+  ],
+  "g8-procent-van": [
+   "V2.procent",
+   "V06.procentvan"
+  ],
+  "g8-komma-schuiven": [
+   "G2.kommakeer",
+   "M2.eenheden"
+  ],
+  "g8-omtrek-oppervlakte": [
+   "M1.rechthoek",
+   "M03.omtrek",
+   "M04.opp"
+  ],
+  "g8-schaal": [
+   "V2.schaal",
+   "V04.schaal",
+   "V05.schaal"
+  ],
+  "g8-inhoud": [
+   "M04.liter",
+   "M03.flessen",
+   "M2.inhoud"
+  ]
+ },
+ "taal": {
+  "t3-hakken-plakken": [
+   "S0.hakken",
+   "S0.plakken"
+  ],
+  "t4-d-of-t": [
+   "S2.dteind"
+  ],
+  "t4-ei-ij": [
+   "S2.eiij"
+  ],
+  "t4-ng-nk": [
+   "S2.ngnk"
+  ],
+  "t4-meervoud": [
+   "Z2.meervoud"
+  ],
+  "t5-ramen": [
+   "S5.regels"
+  ],
+  "t5-katten": [
+   "S5.regels"
+  ],
+  "t3-lang-kort": [
+   "S1.klanken"
+  ],
+  "t3-twee-letters": [
+   "S1.klankgroepen",
+   "L0.letters4",
+   "L0.letters6",
+   "L0.letters7"
+  ],
+  "t3-zin": [
+   "Z1.zin",
+   "S1.leestekens"
+  ],
+  "t6-persoonsvorm": [
+   "Z3.pv",
+   "Z4.pv"
+  ],
+  "t6-tegenwoordige-tijd": [
+   "S4.ww-tt"
+  ],
+  "t7-kofschip": [
+   "S5.ww-vt"
+  ],
+  "t7-voltooid-deelwoord": [
+   "S5.ww-vd",
+   "S6.ww-bn"
+  ],
+  "t8-wordt": [
+   "S4.ww-d"
+  ],
+  "t8-aanhalingstekens": [
+   "S4.leestekens"
+  ]
+ }
+}

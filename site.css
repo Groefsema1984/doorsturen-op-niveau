@@ -5,6 +5,11 @@ html{scroll-behavior:smooth}
 .on-body{font-size:17px}
 img{max-width:100%;height:auto}
 a{color:var(--on-vak)}
+/* Leesbaar contrast (WCAG AA, 4,5:1) op licht: tekst en links in donkerder oranje/goud; knoppen met donkere letters op oranje */
+:root{--on-rekenen:#A84E00;--on-topo:#875D00;--on-vak:#A84E00}
+@media (prefers-color-scheme:dark){:root:not([data-thema="licht"]){--on-vak:var(--on-oranje)}}
+:root[data-thema="donker"]{--on-vak:var(--on-vak-banner)}
+.on-knop.on-knop-actie,.on-knop.on-knop-actie:visited,.on-knop.on-knop-actie:hover{color:#1B1206}
 .wrap{max-width:1120px;margin:0 auto;padding:0 max(16px,1.5rem)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
@@ -161,6 +166,8 @@ tr.combi{background:var(--on-vak-bg)}
 .on-winkel b{font-size:18px;font-weight:700}
 .on-winkel:hover{background:#13285A;color:#fff}
 .on-winkel:focus-visible{outline:2px solid #F7C948;outline-offset:2px}
+.on-winkel.on-winkel-straks{background:transparent;color:inherit;border:1px dashed currentColor;cursor:default}
+.on-winkel.on-winkel-straks:hover{background:transparent;color:inherit}
 .winkelrij{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin-top:1rem}
 .winkelrij>span:first-child{font-weight:600}
 @media print{.on-winkels{display:none}}
@@ -215,6 +222,8 @@ tr.combi th,tr.combi td{color:var(--on-ink)}
 .verhaal .intro{font-size:1.2rem;font-weight:600}
 .verhaal .onder{font-style:italic;color:var(--on-zacht);margin-top:1.8rem}
 .verhaal .knoppen{margin-top:2rem}
+.verhaal h3{font-size:1.1rem;margin:1.4rem 0 .4rem}
+.verhaal figcaption{font-size:.92rem;color:var(--on-zacht);margin-top:.6rem}
 
 /* scholenpagina */
 @media (min-width:1100px){.stappen.vier{grid-template-columns:repeat(4,1fr)}}
@@ -241,3 +250,46 @@ tr.combi th,tr.combi td{color:var(--on-ink)}
 
 /* Engels op Niveau (vijfde vak): paars, zoals in de app */
 [data-vak="engels"]{--on-vak:#6544B8;--on-vak-banner:#A98BF0;--on-vak-bg:#EFEAFB}
+.bespaar{display:inline-block;font-weight:600;color:var(--on-ink);background:var(--on-goed-bg);border-radius:var(--on-radius-klein);padding:.1rem .45rem;margin-top:.2rem}
+.vakmenu{display:inline-flex;align-items:center;gap:.4rem;margin:.35rem 0 .15rem;flex-wrap:wrap}
+#tabelVak,.vakselect{font:inherit;font-size:1rem;padding:.45rem 2rem .45rem .7rem;border:1px solid var(--on-lijn);border-radius:var(--on-radius-klein);background:var(--on-kaart);color:var(--on-ink);min-height:44px}
+.vakselect{width:100%;max-width:20rem}
+/* Socials bovenin, in het menu naast "Voor scholen": in de eigen merkkleuren (vierkantje met witte vorm) */
+.on-sociaal.on-sociaal-kop{display:inline-flex;align-items:center;gap:.35rem;margin:0 0 0 .7rem;padding:0;flex-wrap:nowrap}
+.on-sociaal.on-sociaal-kop a{width:30px;height:30px;padding:0;color:#fff;border:0;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;transition:transform .15s,filter .15s}
+.on-sociaal.on-sociaal-kop a:hover{transform:translateY(-1px);filter:brightness(1.1)}
+.on-sociaal.on-sociaal-kop svg{width:17px;height:17px}
+.on-sociaal-kop .on-s-instagram{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
+.on-sociaal-kop .on-s-facebook{background:#1877F2}
+.on-sociaal-kop .on-s-tiktok{background:#000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.on-sociaal-kop .on-s-linkedin{background:#0A66C2}
+.on-sociaal-kop .on-s-youtube{background:#FF0000}
+@media (max-width:640px){.on-sociaal.on-sociaal-kop{display:none}}
+@media (min-width:641px) and (max-width:1099px){.on-sociaal.on-sociaal-kop{gap:.25rem;margin-left:.35rem}.on-sociaal.on-sociaal-kop a{width:26px;height:26px;border-radius:7px}.on-sociaal.on-sociaal-kop svg{width:15px;height:15px}}
+/* tablet: menu op één regel */
+@media (min-width:641px) and (max-width:1099px){
+  .on-balk{gap:.6rem .8rem}
+  .on-balk .on-tab{padding:.4rem .45rem;font-size:.86rem}
+  .on-balk .on-woordmerk{height:38px}
+  .on-balk .on-rechts{gap:.8rem}
+  .on-balk .on-knop-actie{padding:.55rem .9rem;font-size:.9rem}
+}
+/* telefoon: menu op één regel (schuift als het niet past) */
+@media (max-width:640px){
+  .on-balk nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0;margin:0 -.4rem}
+  .on-balk nav::-webkit-scrollbar{display:none}
+  .on-balk nav .on-tab{white-space:nowrap;padding:.3rem .4rem;font-size:.78rem}
+}
+/* Lichte kop onder de navy balk (stijl voorpagina 11-12) */
+.licht-held{background:linear-gradient(180deg,#FFF6EA 0%,#FFFDF9 100%);color:var(--on-ink);position:relative;overflow:hidden}
+.licht-held .on-label,.licht-held .on-label.geel{color:#B4570F}
+.licht-held h1{color:var(--on-navy)}
+.licht-held h1 span{color:#B4570F}
+.licht-held .lead{color:#33405F}
+.licht-held .on-knop-rand{color:var(--on-navy);border-color:var(--on-navy)}
+.licht-held .vp-vink{color:#33405F}
+.licht-held .vp-vink li::before{color:#13897C}
+.licht-held a:not(.on-knop){color:#B4570F}
+.vp-golf{height:8px;background:linear-gradient(90deg,#F28C28,#F7C948,#22B8A7,#7B55D6)}
+.on-banner:not(:has(.held)):not(:has(.vp-held)){padding-bottom:0}
+.licht-held .vp-held h1 span,.licht-held h1 span{color:#B4570F}

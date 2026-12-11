@@ -8,14 +8,12 @@ const SCHIL_VAKKEN = [
   { id: 'topo', naam: 'Topo', k: '#9A6B00', ic: '🗺️', url: 'https://topoopniveau.nl/', delen: ['Nederland', 'Europa', 'Wereld'] },
   { id: 'typen', naam: 'Typen', k: '#B23A6E', ic: '⌨️', url: 'https://typenopniveau.nl/', delen: ['Toetsen', 'Vlot typen', 'Voor school'] },
   { id: 'engels', naam: 'Engels', k: '#6544B8', ic: '💬', url: 'https://engelsopniveau.nl/', delen: ['Luisteren', 'Woorden', 'Lezen', 'Grammatica', 'Spreken'] },
-  { id: 'lezen', naam: 'Begrijpend Lezen', k: '#2F6BC4', ic: '📚', url: 'https://op-niveau.nl/begrijpend-lezen/', delen: ['Woorden', 'Opbouw', 'Afleiden', 'Kritisch'] }
+  { id: 'lezen', naam: 'Begrijpend Lezen', k: '#2F6BC4', ic: '📚', url: 'https://op-niveau.nl/begrijpend-lezen/', delen: ['Woorden', 'Opbouw', 'Afleiden', 'Kritisch'] },
+  { id: 'natuur', naam: 'Natuur & Techniek', k: '#2F7D45', ic: '🌱', url: 'https://natuurentechniekopniveau.nl/', delen: ['Mens', 'Natuur', 'Stoffen', 'Energie', 'Aarde', 'Techniek'] },
+  { id: 'burgerschap', naam: 'Burgerschap', k: '#B03A48', ic: '🗳️', url: 'https://burgerschapopniveau.nl/', delen: ['Democratie', 'Rechtsstaat', 'Waarden', 'Samenleven', 'Meedoen en geld', 'Media'] },
+  { id: 'verkeer', naam: 'Verkeer', k: '#B73A3A', ic: '🚦', url: 'https://verkeeropniveau.nl/', delen: ['Lopen', 'Fietsen', 'Borden', 'Voorrang', 'Veilig', 'Brommer'] },
+  { id: 'geschiedenis', naam: 'Geschiedenis', k: '#8A4B2A', ic: '📜', url: 'https://geschiedenisopniveau.nl/', delen: ['Tijd', 'Tijdvakken', 'Canon', 'Begrippen', 'Bronnen', 'Verbanden'] }
 ];
-// Alleen voor de testlink (raw.githack.com): de vakken uit hun testversie halen, niet van de live sites.
-if (location.hostname === 'raw.githack.com') {
-  const T = 'https://raw.githack.com/Groefsema1984/', B = '/claude/slimme-start-uitleg-1796648495/index.html';
-  const R = { rekenen: 'RekenenopNiveau', taal: 'TaalopNiveau', topo: 'TopoopNiveau', typen: 'TypenopNiveau' };
-  SCHIL_VAKKEN.forEach(v => { v.url = v.id === 'lezen' ? T + 'doorsturen-op-niveau/claude/project-thread-4wvrw6/begrijpend-lezen/index.html' : T + R[v.id] + B });
-}
 // In de winkel-app (App Store, Google Play) staat nergens een link om te kopen; in de browser wel.
 function winkelApp(){
   try {
@@ -30,7 +28,7 @@ const SITE = /^https?:$/.test(location.protocol) && !winkelApp() ? '..' : 'https
 // Alles tekenen in <main>. Inline style-attributen mogen niet (CSP), dus kleuren gaan via data-css.
 function app(html){
   const m = document.getElementById('app');
-  const terug = location.hash === '#kerst' ? `<p class="app-terug"><a href="./">← Alle vakken</a></p>` : '';
+  const terug = /^#(kerst|nieuwjaar)$/.test(location.hash) ? `<p class="app-terug"><a href="./">← Alle vakken</a></p>` : '';
   m.innerHTML = terug + html;
   m.classList.toggle('breed', html.indexOf('s-vakken') > -1);   // startscherm: op een tablet of laptop de vakken in een ruit
   m.querySelectorAll('[data-css]').forEach(el => { el.style.cssText = el.getAttribute('data-css') });
@@ -70,8 +68,15 @@ function schilNiveau(g){
 }
 // Adres van een vak, met Slimme Start (?slim=15) of gewoon. In de browser met ?schil=1, zodat het vak de weg terug kent.
 function schilVakUrl(u, slim){
-  const extra = [slim ? 'slim=15' : '', winkelApp() && location.hostname !== 'raw.githack.com' ? '' : 'schil=1'].filter(Boolean).join('&');
-  return extra ? u + (u.indexOf('?') > -1 ? '&' : '?') + extra : u;
+  const extra = [slim ? 'slim=15' : '', winkelApp() ? '' : 'schil=1'].filter(Boolean).join('&');
+  return (extra ? u + (u.indexOf('?') > -1 ? '&' : '?') + extra : u) + schilMakerHash(u);
+}
+// Makerstoegang: geef de (al gecontroleerde) code door aan vakken met master.js; het vak haalt hem meteen uit het adres
+function schilMakerHash(u){
+  if (!schilMaker()) return '';
+  const v = SCHIL_VAKKEN.find(x => u.indexOf(x.url) === 0);
+  let c = ''; try { c = localStorage.getItem('opn-maker-code') || '' } catch (e) {}
+  return v && c && SCHIL_MASTER_VAKKEN.includes(v.id) ? '#gsm=' + encodeURIComponent(c) : '';
 }
 // Slimme Start voor alle vakken: 10 minuten herhalen in het vak waar het meeste klaarstaat om te herhalen,
 // daarna 10 minuten nieuwe stof in een ander vak (het vak waarin het langst niet is geoefend). Eén vak open: beide delen daarin.
@@ -130,19 +135,91 @@ function schilUitleg(){
   $('#sDlgDicht').onclick = schilSluit;
   $('#sDlgDicht').focus();
 }
+// Jaaroverzicht 2026: de tegel staat er vanaf 20 december (eerder alleen via ?nj=1 of #nieuwjaar, om te bekijken)
+const NJ_VANAF = new Date(2026, 11, 20);
+function schilNieuwjaar(){
+  if (!(SPECIALS.nieuwjaar.vragen.length && (new Date() >= NJ_VANAF || /[?&](nj=1|van=nieuwjaar)/.test(location.search)))) return '';
+  const n = kLaad(SPECIALS.nieuwjaar.sleutel).niv;
+  return `<button class="s-kerst s-nieuwjaar" id="sNieuwjaar">
+    <span class="s-kerstboom" aria-hidden="true">${vuurwerkSvg()}</span>
+    <span class="s-kersttekst"><span class="on-label geel">Gratis · jaaroverzicht</span><b>Hoe goed ken jij 2026?</b>
+    <small>${n ? `Jouw nieuwsniveau: ${n} van 12. Train het omhoog!` : 'Tien vragen over het jaar 2026. Ook samen in de klas te spelen.'}</small></span>
+    <span class="s-pijl" aria-hidden="true">→</span></button>`;
+}
+// Privacybelofte voor kinderen (Code voor Kinderrechten, beginsel 4: uitleg die een kind begrijpt)
+function schilPrivacy(){
+  schilSluit();
+  const d = document.createElement('div'); d.id = 'sDlg'; d.className = 's-dlg';
+  d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'sDlgKop');
+  d.innerHTML = `<div class="s-dlgin s-uitleg">
+    <h2 id="sDlgKop">Wat gebeurt er met jouw gegevens?</h2>
+    <ul>
+      <li>We vragen niet je echte naam, je e-mailadres of je school. Je kiest zelf een bijnaam.</li>
+      <li>We onthouden alleen wat je goed en fout doet. Zo krijg je vragen op jouw niveau.</li>
+      <li>Er is geen reclame. We geven niets door aan andere bedrijven.</li>
+      <li>Alleen je ouder kan zien hoe het gaat. Oefen je op school, dan ziet je juf of meester het ook.</li>
+      <li>Je ouder kan alles wissen met één knop.</li>
+    </ul>
+    <div class="s-dlgknoppen"><button class="on-knop on-knop-actie" id="sDlgDicht">Begrepen</button></div></div>`;
+  d.addEventListener('click', e => { if (e.target === d) schilSluit() });
+  document.body.appendChild(d);
+  $('#sDlgDicht').onclick = schilSluit;
+  $('#sDlgDicht').focus();
+}
 function schilKerst(){
-  const n = K && K.niv;
+  const n = kLaad(SPECIALS.kerst.sleutel).niv;
   return `<button class="s-kerst" id="sKerst">
     <span class="s-kerstboom" aria-hidden="true">${boomSvg()}</span>
     <span class="s-kersttekst"><span class="on-label geel">Gratis · speciaal</span><b>Wat is jouw kerstniveau?</b>
     <small>${n ? `Jouw kerstniveau: ${n} van 12. Train het omhoog!` : 'Tien vragen, op jouw niveau. Daarna train je je niveau omhoog.'}</small></span>
     <span class="s-pijl" aria-hidden="true">→</span></button>`;
 }
+// ===== Makerstoegang (alleen voor de maker van Op Niveau) =====
+// Tik vijf keer op "Alle vakken" en typ de master-code. In de app staat alleen een PBKDF2-hash (zelfde als master.js in de vakken).
+// Daarna staan op dit apparaat alle tegels open en krijgt elk vak met master.js de code mee (#gsm=), zodat ook daar alles open is.
+const SCHIL_MASTER = { zout:'53f9cf2edac16f4de9305d71fdc2f092', rondes:310000, hash:'41f70387e1bb11cb9e56b02b26b86c39e4dff6f9023a4f742132232142dabbea' };
+async function schilMasterCheck(code){
+  try {
+    const c = String(code || '').trim().toLowerCase(); if (!c || !(window.crypto && crypto.subtle)) return false;
+    const zout = new Uint8Array(SCHIL_MASTER.zout.match(/../g).map(h => parseInt(h, 16)));
+    const sl = await crypto.subtle.importKey('raw', new TextEncoder().encode(c), 'PBKDF2', false, ['deriveBits']);
+    const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: zout, iterations: SCHIL_MASTER.rondes }, sl, 256);
+    return [...new Uint8Array(bits)].map(b => b.toString(16).padStart(2, '0')).join('') === SCHIL_MASTER.hash;
+  } catch (e) { return false }
+}
+// Vakken met master.js: die krijgen de code mee in het adres (#gsm=) en zetten dan zelf alles open
+const SCHIL_MASTER_VAKKEN = ['rekenen', 'taal', 'topo', 'engels', 'geschiedenis', 'natuur', 'burgerschap'];
+const schilMaker = () => { try { return localStorage.getItem('opn-maker') === '1' && !!localStorage.getItem('opn-maker-code') } catch (e) { return false } };
+function schilMakerVraag(){
+  schilSluit();
+  const d = document.createElement('div'); d.id = 'sDlg'; d.className = 's-dlg';
+  d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'sDlgKop');
+  d.innerHTML = schilMaker()
+    ? `<div class="s-dlgin"><h2 id="sDlgKop">Makerstoegang staat aan</h2><p>Alle vakken staan open op dit apparaat.</p>
+      <div class="s-dlgknoppen"><button class="on-knop on-knop-rand donker" id="sMakerUit">Makerstoegang uitzetten</button><button class="k-opnieuw" id="sDlgDicht">Terug</button></div></div>`
+    : `<div class="s-dlgin"><h2 id="sDlgKop">Makerstoegang</h2><p><label for="sMakerCode">Code</label></p>
+      <p><input id="sMakerCode" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" class="s-makercode"></p><p class="zacht" id="sMakerMelding" role="status"></p>
+      <div class="s-dlgknoppen"><button class="on-knop on-knop-actie" id="sMakerOk">Open alles</button><button class="k-opnieuw" id="sDlgDicht">Terug</button></div></div>`;
+  d.addEventListener('click', e => { if (e.target === d) schilSluit() });
+  document.body.appendChild(d);
+  $('#sDlgDicht').onclick = schilSluit;
+  const uit = $('#sMakerUit');
+  if (uit) { uit.onclick = () => { try { localStorage.removeItem('opn-maker'); localStorage.removeItem('opn-maker-code') } catch (e) {} schilSluit(); schilScherm() }; uit.focus(); return }
+  const inv = $('#sMakerCode'), ok = $('#sMakerOk');
+  const doe = async () => {
+    ok.disabled = true; $('#sMakerMelding').textContent = 'Even controleren…';
+    if (await schilMasterCheck(inv.value)) { try { localStorage.setItem('opn-maker', '1'); localStorage.setItem('opn-maker-code', String(inv.value).trim().toLowerCase()) } catch (e) {} schilSluit(); schilScherm(); melding('Alle vakken staan open') }
+    else { ok.disabled = false; inv.value = ''; $('#sMakerMelding').textContent = 'Die code klopt niet.'; inv.focus() }
+  };
+  ok.onclick = doe; inv.onkeydown = e => { if (e.key === 'Enter') doe() };
+  inv.focus();
+}
 // Vakken die in de app gekoppeld zijn (koppel.html zet ze klaar): { rekenen: 'https://rekenenopniveau.nl/', ... }
 function schilOpen(){
   try {
     const v = JSON.parse(localStorage.getItem('opn-vakken') || '{}') || {}, o = {};
     for (const k in v) if (/^https:\/\/[a-z0-9.-]+\.nl\/[^\s"'<>]*$/.test(v[k])) o[k] = v[k];
+    if (schilMaker()) for (const x of SCHIL_VAKKEN) if (!o[x.id]) o[x.id] = x.url;
     return o;
   } catch (e) { return {} }
 }
@@ -154,19 +231,24 @@ function schilGekoppeld(){
 }
 function schilScherm(){
   schilGekoppeld();
-  const van = /[?&]van=kerst/.test(location.search), OPEN = schilOpen(), VG = schilVoortgang();
+  const van = /[?&]van=kerst/.test(location.search), vanNj = /[?&]van=nieuwjaar/.test(location.search), OPEN = schilOpen(), VG = schilVoortgang();
   if (schilSlimVerder(OPEN)) return;
-  app(`<section class="s-welkom"><h1>Alle vakken</h1><p class="zacht">Kies wat je wilt doen.</p></section>
+  app(`<section class="s-welkom"><h1 id="sKop">Alle vakken</h1><p class="zacht">Kies wat je wilt doen.</p></section>
     ${schilSlimBlok(OPEN, VG)}
+    <div class="${vanNj ? 's-uitgelicht' : ''}">${schilNieuwjaar()}</div>
     <div class="${van ? 's-uitgelicht' : ''}">${schilKerst()}</div>
     <h2 class="s-tussen">Vakken</h2>
     <div class="s-vakken">${SCHIL_VAKKEN.map(v => { const open = !!OPEN[v.id], g = open ? VG[v.id] : null; return `<div class="s-vak${open ? ' open' : ''}" data-css="--vk:${v.k}">
       <button class="s-vakknop" data-v="${v.id}"><span class="s-vakkop"><img class="s-ic" src="../huisstijl/logo/vak/${v.id}.svg?v=3" alt="" width="48" height="48"><span><b>${esc(v.naam)}</b><small>${open ? schilNiveau(g) : '<svg class="s-slot" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="2.5" y="7" width="11" height="8" rx="2" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg> ' + (VG[v.id] && VG[v.id].n && v.id !== 'typen' ? `Instaptoets: niveau ${VG[v.id].n}` : v.id === 'typen' ? 'Gratis proefles' : 'Gratis instaptoets')}</small></span>${open ? '<span class="s-pijl" aria-hidden="true">→</span>' : ''}</span>
       ${g && g.n < 12 ? `<span class="s-balk" aria-hidden="true"><i data-css="width:${Math.round(g.p)}%"></i></span>` : ''}
-      <span class="s-ringen${v.delen.length > 4 ? ' vijf' : ''}">${v.delen.map((d, i) => schilRing(d, i, open, g ? g.d[i] : undefined)).join('')}</span></button>
+      <span class="s-ringen${v.delen.length > 5 ? ' vijf zes' : v.delen.length > 4 ? ' vijf' : ''}">${v.delen.map((d, i) => schilRing(d, i, open, g ? g.d[i] : undefined)).join('')}</span></button>
       ${open ? `<a class="s-slimvak" href="${esc(schilVakUrl(OPEN[v.id], true))}">${schilKlokSvg()}Slimme Start · 15 min</a>` : ''}</div>` }).join('')}</div>
+    <p class="s-privacy"><button class="s-watis" id="sPrivacy">Wat gebeurt er met jouw gegevens?</button></p>
     ${kerstVoet()}`);
+  $('#sPrivacy').onclick = schilPrivacy;
+  let tik = 0, tikT = 0; $('#sKop').onclick = () => { const nu = Date.now(); tik = nu - tikT < 800 ? tik + 1 : 1; tikT = nu; if (tik >= 5) { tik = 0; schilMakerVraag() } };
   $('#sKerst').onclick = () => { location.hash = 'kerst' };
+  const nj = $('#sNieuwjaar'); if (nj) nj.onclick = () => { location.hash = 'nieuwjaar' };
   const w = $('#sWatIs'); if (w) w.onclick = schilUitleg;
   const g = $('#sSlimGroot'); if (g) g.onclick = () => { try { localStorage.setItem('opn-slimplan', JSON.stringify({ v: g.dataset.twee, tot: Date.now() + 3 * 3600000 })) } catch (e) {} };
   $$('.s-vakknop').forEach(b => b.onclick = () => { const u = OPEN[b.dataset.v]; if (u) location.href = schilVakUrl(u, false); else schilDicht(b.dataset.v) });
@@ -210,7 +292,9 @@ function schilOpening(){
 if (winkelApp()) { const a = document.querySelector('.app-site'); if (a) a.hidden = true; document.documentElement.classList.add('winkel') }
 function route(){
   schilSluit();
-  if (location.hash === '#kerst') { if (!SES) kerstIntro() } else { SES = null; schilScherm() }
+  const sp = /^#(kerst|nieuwjaar)$/.exec(location.hash);
+  document.body.classList.remove('k-klas');
+  if (sp) { kiesSpecial(sp[1]); if (!SES) kerstIntro() } else { SES = null; kiesSpecial('kerst'); schilScherm() }
 }
 window.addEventListener('hashchange', route);
 // In de winkel-app: een koppellink opniveau://koppel#n=...&rekenen=... opent de koppelpagina in de app.

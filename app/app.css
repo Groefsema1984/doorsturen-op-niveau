@@ -151,6 +151,7 @@ button{font:inherit}
 .s-slimtekst{display:flex;flex-direction:column;gap:4px;flex:1}
 .s-slimtekst b{font-family:var(--on-kop);font-size:1.25rem;line-height:1.2}
 .s-slimtekst small{font-size:.9rem;line-height:1.35}
+.s-privacy{text-align:center;margin:1.2rem 0 0}
 .s-watis{background:none;border:0;padding:.5rem .2rem;margin-top:4px;color:var(--on-navy-2);font-weight:700;text-decoration:underline;cursor:pointer;min-height:40px}
 .s-uitleg{text-align:left;max-width:520px;max-height:calc(100vh - 32px);overflow:auto}
 .s-uitleg h2{text-align:center}
@@ -168,3 +169,33 @@ button{font:inherit}
   :root:not([data-thema="licht"]) .k-tip{background:#2E2712;border-color:#5C4A1A}
   :root:not([data-thema="licht"]) .app-terug a,:root:not([data-thema="licht"]) .k-opnieuw,:root:not([data-thema="licht"]) .k-brug a,:root:not([data-thema="licht"]) .s-watis{color:#A9BEF5}
 }
+/* Jaaroverzicht 2026: eigen kleur op het startscherm, plaatjes bij vragen en de klassikale stand (digibord) */
+.s-nieuwjaar{background:linear-gradient(125deg,#2A1B5E,#4B2FA0 55%,#0C1D48);margin-bottom:12px}
+.s-nieuwjaar .s-kersttekst small{color:#DCD4F5}
+.k-beeld{display:block;width:100%;max-width:300px;height:auto;margin:10px auto 4px;border-radius:12px}
+.k-klaskaart{border-left:6px solid var(--on-paars)}
+body.k-klas main#app{max-width:1100px}
+body.k-klas .k-vraag h2{font-size:clamp(1.6rem,3.2vw,2.4rem)}
+body.k-klas .k-optie,body.k-klas .k-invoer,body.k-klas .k-paar,body.k-klas .k-fb{font-size:clamp(1.15rem,2.2vw,1.6rem)}
+body.k-klas .k-optie{min-height:72px}
+body.k-klas .k-beeld{max-width:420px}
+/* Kerstquiz: plaatjes als antwoord, voorleesknop en meeloopbalk (Aoede) */
+.k-vraagboven{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.k-lees{background:var(--on-kaart);border:2px solid var(--on-lijn);border-radius:99px;padding:6px 12px;font:inherit;font-size:.88rem;font-weight:700;color:var(--on-ink);cursor:pointer;min-height:40px}
+.k-lees:focus-visible{outline:3px solid var(--on-geel);outline-offset:2px}
+.k-fb .k-lees{margin-top:8px}
+.k-plaatjes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.k-plaatje{display:flex;align-items:center;justify-content:center;padding:8px}
+.k-plaatje img{width:100%;max-width:120px;height:auto}
+.luisterbalk{height:8px;max-width:420px;margin:-4px 0 14px;border-radius:99px;background:rgba(12,29,72,.12);overflow:hidden;opacity:.55;transition:opacity .3s}
+.luisterbalk.aan{opacity:1}
+.luisterbalk>span{display:block;height:100%;width:0;border-radius:inherit;background:#F28C28}
+.luisterbalk.vast{position:fixed;left:0;right:0;top:0;max-width:none;height:6px;margin:0;border-radius:0;z-index:9999;opacity:0;pointer-events:none}
+.luisterbalk.vast.aan{opacity:1}
+.s-ringen.zes{flex-wrap:wrap;justify-content:flex-start;row-gap:8px}.s-ringen.zes .s-ring{width:31%}
+/* Kerstquiz: vraag met filmpje */
+.k-film{position:relative;max-width:360px;margin:10px auto 4px}
+.k-film video{display:block;width:100%;height:auto;border-radius:12px;background:#0B1430;cursor:pointer}
+.k-filmknop{display:block;margin:6px auto 0;border:0;background:none;color:var(--on-tekst,#1B2B4B);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;min-height:44px}
+body.k-klas .k-film{max-width:520px}
+.s-makercode{width:100%;font:inherit;font-size:18px;padding:10px 12px;border:2px solid #c9cfdb;border-radius:10px;box-sizing:border-box}

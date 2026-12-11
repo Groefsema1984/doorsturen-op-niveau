@@ -16,7 +16,9 @@
   const par = new URLSearchParams(location.search);
   const EEN = DEMO_VAKKEN[par.get('vak')] ? par.get('vak') : null;
   const WINKEL = /OpNiveauApp/.test(navigator.userAgent) || par.get('winkel') === '1';
-  const VAKKEN = EEN ? [EEN] : ['rekenen', 'taal', 'topo'];
+  let VAKKEN = EEN ? [EEN] : ['rekenen', 'taal', 'topo'];
+  const RONDE = !EEN && typeof DEMO_RONDE === 'object';
+  const vakInfo = v => DEMO_VAKKEN[v] || DEMO_VAKKEN_EXTRA[v];
   const PER_VAK = EEN ? 4 : 3;
   const doos = $('#demo');
   let S = null;
@@ -26,7 +28,7 @@
   // ---------- start ----------
   function start() {
     zetVak(EEN);
-    const wat = EEN ? `${PER_VAK} vragen ${DEMO_VAKKEN[EEN].naam}` : `${PER_VAK * VAKKEN.length} vragen: Rekenen, Taal en Topo`;
+    const wat = EEN ? `${PER_VAK} vragen ${DEMO_VAKKEN[EEN].naam}` : RONDE ? '10 vragen uit verschillende vakken' : `${PER_VAK * VAKKEN.length} vragen: Rekenen, Taal en Topo`;
     doos.innerHTML = `<div class="d-kaart d-start">
       <h2>In welke groep zit uw kind?</h2>
       <p class="zacht">Dan krijgt uw kind ${esc(wat)} die passen bij de groep. Het duurt een paar minuten.</p>
@@ -37,7 +39,10 @@
 
   function begin(groep) {
     const lijst = [];
-    for (const vak of VAKKEN) DEMO_VRAGEN[vak][groep].slice(0, PER_VAK).forEach(q => lijst.push({ vak, q }));
+    if (RONDE) {
+      DEMO_RONDE[groep].forEach(([vak, n]) => lijst.push({ vak, q: n === undefined ? DEMO_EXTRA[vak][groep] : DEMO_VRAGEN[vak][groep][n], film: DEMO_FILMS[`${vak}-${groep}-${n}`] }));
+      VAKKEN = lijst.map(x => x.vak).filter((v, i, a) => a.indexOf(v) === i);
+    } else for (const vak of VAKKEN) DEMO_VRAGEN[vak][groep].slice(0, PER_VAK).forEach(q => lijst.push({ vak, q }));
     S = { groep, lijst, i: 0, goed: 0, perVak: {}, uit: [] };
     toon();
     doos.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -53,7 +58,7 @@
     S.poging = 0; S.klaar = false; S.fase = null; S.kaartKeus = null; S.svg = null;
     zetVak(vak);
     doos.innerHTML = `<div class="d-kaart d-vraag${q.vorm === 'kaart' ? ' d-kaartvraag' : ''}">
-      <div class="d-kop"><img class="d-wm" src="../huisstijl/logo/${DEMO_VAKKEN[vak].wm}" alt="${esc(DEMO_VAKKEN[vak].naam)} op Niveau" width="150" height="36"><span class="d-teller"><span class="d-demo">Demo</span><span class="zacht">Vraag ${S.i + 1} van ${S.lijst.length}</span></span></div>
+      <div class="d-kop">${kopVak(vak)}<span class="d-teller">${vak !== 'topo' ? `<span class="d-nivchip">Niveau ${START_NIV[S.groep]}</span>` : ''}<span class="d-demo">Demo</span><span class="zacht">Vraag ${S.i + 1} van ${S.lijst.length}</span></span></div>
       <div class="on-voortgang" aria-hidden="true"><i></i></div>
       <h2 id="dVraag" tabindex="-1">${esc(q.vraag)}</h2>
       ${TIP[q.vorm] ? `<p class="zacht d-tip">${TIP[q.vorm]}</p>` : ''}
@@ -72,6 +77,16 @@
     if (S.i > 0) (inp || $('#dVraag')).focus({ preventScroll: true });
   }
 
+  function kopVak(vak) {
+    const v = vakInfo(vak);
+    return v.wm ? `<img class="d-wm" src="../huisstijl/logo/${v.wm}" alt="${esc(v.naam)} op Niveau" width="150" height="36">`
+      : `<span class="d-vakkop"><img src="../huisstijl/logo/vak/${v.icoon}.svg" alt="" width="34" height="34"><b>${esc(v.naam)}</b></span>`;
+  }
+  function filmBlok(f) {
+    const b = `../media/uitlegfilmpjes/${f}`;
+    return `<div class="d-film"><p><b>In de app hoort hier een uitlegfilmpje bij.</b> Kort, met ondertiteling. Kijk maar:</p>
+      <video controls playsinline preload="none" poster="${b}-poster.jpg"><source src="${b}.mp4" type="video/mp4"><track kind="subtitles" srclang="nl" label="Nederlands" src="${b}.vtt" default>Uw browser kan dit filmpje niet afspelen.</video></div>`;
+  }
   function invoerVak(plek) { return `<label class="d-invul breed"><span class="vh">Jouw antwoord</span><input id="dInvoer" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(plek || 'Typ hier je antwoord')}"></label>`; }
   function antwoordVak(q) {
     if (q.vorm === 'mc') {
@@ -286,7 +301,8 @@
 
   function klaar(html) {
     S.klaar = true; S.fase = null;
-    $('#dFb').innerHTML = html;
+    const f = S.lijst[S.i].film;
+    $('#dFb').innerHTML = html + (f ? filmBlok(f) : '');
     const kaart = $('.d-vraag'); if (kaart) kaart.classList.add('klaar');
     $$('.on-optie, .d-kop-knop, .d-blok', doos).forEach(b => b.disabled = true);
     const inp = $('#dInvoer'); if (inp) inp.readOnly = true;
@@ -305,7 +321,7 @@
   function niveauBlok(vak) {
     const idx = S.lijst.map((x, i) => i).filter(i => S.lijst[i].vak === vak);
     const alles = idx.every(i => S.uit[i] === 'goed');
-    const naam = esc(DEMO_VAKKEN[vak].naam);
+    const naam = esc(vakInfo(vak).naam);
     if (vak === 'topo') {
       // Topo werkt met kaarten van grof naar fijn, niet met 12 niveaus
       const tekst = alles
