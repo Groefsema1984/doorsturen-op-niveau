@@ -405,7 +405,14 @@ function tekstHtml(tekst, q){
 // Een tabel bij de tekst (veld tabel: { titel, kop: [...], rijen: [[...], ...] }).
 function tabelHtml(tb){
   if (!tb) return '';
+  if (tb.grafiek === 'staaf') return staafHtml(tb);
   return `<div class="bl-tabelvak"><table class="bl-tabel">${tb.titel ? `<caption>${esc(tb.titel)}</caption>` : ''}<thead><tr>${tb.kop.map(k => `<th scope="col">${esc(k)}</th>`).join('')}</tr></thead><tbody>${tb.rijen.map(r => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table>${tb.bron ? `<p class="zacht klein">${esc(tb.bron)}</p>` : ''}</div>`;
+}
+// Staafdiagram (tabel met grafiek: 'staaf'). De lengte gaat via klassen b1-b50 (stappen van 2%), want de CSP staat geen inline style toe. De eerste kolom is de naam, de tweede het getal (Nederlandse notatie, zoals 17.200 of 2,7).
+const getalNl = c => parseFloat(String(c).replace(/\./g, '').replace(',', '.')) || 0;
+function staafHtml(tb){
+  const max = Math.max(...tb.rijen.map(r => getalNl(r[1])));
+  return `<figure class="bl-tabelvak bl-staaf">${tb.titel ? `<figcaption>${esc(tb.titel)}</figcaption>` : ''}<p class="zacht klein">${esc(tb.kop[1])}</p><ul>${tb.rijen.map(r => `<li><span class="bl-staafnaam">${esc(r[0])}</span><span class="bl-staafbalk"><i class="b${Math.max(1, Math.round(getalNl(r[1]) / max * 50))}"></i></span><b>${esc(r[1])}</b></li>`).join('')}</ul>${tb.bron ? `<p class="zacht klein">${esc(tb.bron)}</p>` : ''}</figure>`;
 }
 // Gatentekst: het signaalwoord is uit de zin gehaald en wordt een leeg vakje.
 function gatZin(z, woord){
