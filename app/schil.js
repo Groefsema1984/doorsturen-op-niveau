@@ -170,7 +170,7 @@ function schilKerst(){
 // ===== Makerstoegang (alleen voor de maker van Op Niveau) =====
 // Tik vijf keer op "Alle vakken" en typ de master-code. In de app staat alleen een PBKDF2-hash (zelfde als master.js in de vakken).
 // Daarna staan op dit apparaat alle tegels open; een vak opent met #docent, waar je de code één keer per vak intypt.
-const SCHIL_MASTER = { zout:'cd0ea45b5a7fc373660cf7e7f7a0a674', rondes:310000, hash:'7edf4482ebf8427da9021ae98b87919051721583c9256b03bd2612738a856c68' };
+const SCHIL_MASTER = { zout:'53f9cf2edac16f4de9305d71fdc2f092', rondes:310000, hash:'41f70387e1bb11cb9e56b02b26b86c39e4dff6f9023a4f742132232142dabbea' };
 async function schilMasterCheck(code){
   try {
     const c = String(code || '').trim().toLowerCase(); if (!c || !(window.crypto && crypto.subtle)) return false;
