@@ -24,6 +24,7 @@
     const d = lees(), e = d.g[q.groep] || { g: 0, f: 0, laatste: [], fout: [] };
     goed ? e.g++ : e.f++; e.laatste = (e.laatste || []).concat(goed ? 1 : 0).slice(-8);
     const fout = new Set(e.fout || []); goed ? fout.delete(q.nr) : fout.add(q.nr); e.fout = [...fout].slice(-30);
+    if (window.PH) PH.plan(e, goed, 5);
     d.g[q.groep] = e; bewaar(d);
   }
   function status(id) {
@@ -104,6 +105,10 @@
   const uitlegHtml = q => `<div class="p-fb uitleg"><b>Het goede antwoord: ${esc(antwoordTekst(q))}</b><p>${esc(q.uitleg)}</p><p class="zacht p-klein">Leerdoel ${esc(q.ld)}: ${esc(T.doelen[q.ld] || '')}</p></div>`;
 
   // ---------- menu ----------
+  function herhaalKnop(lijst) {
+    const n = window.PH ? PH.teHerhalen(lijst).length : 0;
+    return n ? `<p class="p-herhaal"><a class="on-knop on-knop-actie" href="#herhaal">Herhaal vandaag ${n} ${n === 1 ? 'onderdeel' : 'onderdelen'}</a> <span class="zacht">Kort ophalen wat je eerder oefende, zodat je het onthoudt.</span></p>` : '';
+  }
   function menu() {
     S = null;
     const d = lees();
@@ -114,8 +119,9 @@
         <a class="p-keuze" href="#oefenen"><b>Oefenen per ${esc(T.groepWoord)}</b><span>${T.vragen.length} vragen bij alle leerdoelen, met uitleg bij elk antwoord.</span></a>
         <a class="p-keuze" href="#proef"><b>Proeftoets</b><span>60 meerkeuzevragen, net als de echte toets. Uitslag per onderdeel.</span></a>
       </div>
+      ${herhaalKnop(d.g)}
       ${d.instap ? `<p class="p-voet">Je laatste instaptoets: ${Math.round(d.instap.totaal * 100)}% goed. <a href="#oefenen">Bekijk je onderdelen</a>.</p>` : ''}
-      <p class="p-voet">Je voortgang blijft alleen op dit apparaat. We vragen geen naam en geen e-mailadres.</p>
+      <p class="p-voet"><a href="../voortgang/">Mijn voortgang over alle toetsen van de pabo</a>. Je voortgang blijft alleen op dit apparaat. We vragen geen naam en geen e-mailadres.</p>
     </div>`;
   }
 
@@ -262,6 +268,7 @@
     const h = location.hash.slice(1);
     if (h === 'instap' || h === 'proef') startToets(h);
     else if (h === 'oefenen') oefenOverzicht();
+    else if (h === 'herhaal' && window.PH && PH.teHerhalen(lees().g).length) oefen(PH.teHerhalen(lees().g));
     else menu();
     doos.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }

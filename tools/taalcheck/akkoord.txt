@@ -69,6 +69,7 @@ MORFOLOGIK_RULE_NL_NL | x-coördinaat | Naar rechts verandert de x-coördinaat, 
 NL_CHECKCASE_DE_TELEGRAAF | De telegraaf | De telegraaf
 NL_CHECKCASE_DE_TELEGRAAF | De telegraaf | De telegraaf, waarmee schepen berichten stuurden
 NL_CHECKCASE_OMA | Oma | De zin ervoor is "Oma is jarig." De taart is dus voor oma.
+NL_CHECKCASE_PABO | Pabo | Mijn voortgang · Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Rekentoets pabo oefenen · gratis instaptoets en proeftoets · Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Toelatingstoets aardrijkskunde pabo oefenen · gratis instaptoets en proeftoets · Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Toelatingstoets geschiedenis pabo oefenen · gratis instaptoets en proeftoets · Pabo op Niveau

@@ -102,3 +102,15 @@
 .p-tabel thead th { background: #eef1f6; }
 .p-tabel td { text-align: right; }
 @media (prefers-color-scheme: dark) { .p-fig img { border-color: #3a4257; } }
+/* Mijn voortgang en herhalen */
+.p-herhaal{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;margin:1rem 0 0}
+.p-vg-kop{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+.p-vg-kop h2{margin-bottom:.3rem}
+.p-vg-balk{display:flex;height:.8rem;border-radius:999px;overflow:hidden;background:var(--on-lijn);margin:.8rem 0 .5rem}
+.p-vg-balk span{display:block;min-width:4px}
+.p-vg-balk .groen{background:var(--on-goed)}.p-vg-balk .oranje{background:var(--on-oranje)}.p-vg-balk .rood{background:var(--on-fout)}.p-vg-balk .leeg{background:var(--on-lijn)}
+.p-vg-tel{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;font-size:.9rem;color:var(--on-zacht);margin:.2rem 0 .8rem}
+.p-vg-lijst{list-style:none;padding:0;margin:.6rem 0 0}
+.p-vg-lijst li{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px solid var(--on-lijn);font-size:.95rem}
+.p-vg-lijst small{color:var(--on-zacht);white-space:nowrap}
+.p-vg details summary{cursor:pointer;font-weight:600}

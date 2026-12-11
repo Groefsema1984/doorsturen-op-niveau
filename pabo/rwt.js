@@ -19,6 +19,7 @@
   function noteer(id, goed) {
     const d = lees(), e = d.et[id] || { g: 0, f: 0, reeks: 0, laatste: [] };
     goed ? e.g++ : e.f++; e.reeks = goed ? e.reeks + 1 : 0; e.laatste = (e.laatste || []).concat(goed ? 1 : 0).slice(-6);
+    if (window.PH) PH.plan(e, goed, 4);
     d.et[id] = e; bewaar(d);
   }
   function status(id) {
@@ -113,6 +114,10 @@
   function stopKlok() { if (klokId) clearInterval(klokId); klokId = null; }
 
   // ---------- menu ----------
+  function herhaalKnop(lijst) {
+    const n = window.PH ? PH.teHerhalen(lijst).length : 0;
+    return n ? `<p class="p-herhaal"><a class="on-knop on-knop-actie" href="#herhaal">Herhaal vandaag ${n} ${n === 1 ? 'onderdeel' : 'onderdelen'}</a> <span class="zacht">Kort ophalen wat je eerder oefende, zodat je het onthoudt.</span></p>` : '';
+  }
   function menu() {
     stopKlok(); S = null;
     const d = lees();
@@ -124,8 +129,9 @@
         <a class="p-keuze" href="#tempo"><b>Hoofdrekenen op tempo</b><span>10 sommen, 1 minuut per som, zonder rekenmachine. Net als deel 1 van de toets.</span></a>
         <a class="p-keuze" href="#proef"><b>Proeftoets</b><span>55 opgaven in 2 uur, in twee delen, zonder terugbladeren. Uitslag per domein.</span></a>
       </div>
+      ${herhaalKnop(d.et)}
       ${d.instap ? `<p class="p-voet">Je laatste instaptoets: ${Math.round(d.instap.totaal * 100)}% goed. <a href="#oefenen">Bekijk je onderdelen</a>.</p>` : ''}
-      <p class="p-voet">Je voortgang blijft alleen op dit apparaat. We vragen geen naam en geen e-mailadres.</p>
+      <p class="p-voet"><a href="../voortgang/">Mijn voortgang over alle toetsen van de pabo</a>. Je voortgang blijft alleen op dit apparaat. We vragen geen naam en geen e-mailadres.</p>
     </div>`;
   }
 
@@ -270,6 +276,7 @@
     if (S && S.toets && S.modus && h !== S.modus) stopKlok();
     if (h === 'instap' || h === 'tempo' || h === 'proef') startToets(h);
     else if (h === 'oefenen') oefenOverzicht();
+    else if (h === 'herhaal' && window.PH && PH.teHerhalen(lees().et).length) oefen(PH.teHerhalen(lees().et));
     else menu();
     doos.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
