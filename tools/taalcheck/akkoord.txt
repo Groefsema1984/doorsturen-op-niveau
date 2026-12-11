@@ -108,6 +108,9 @@ MORFOLOGIK_RULE_NL_NL | Katniss | Katniss moet overleven in een wrede wedstrijd.
 MORFOLOGIK_RULE_NL_NL | Kiritimati | De naam "Kiritimati" (Christmaseiland in Kiribati) komt van het Engelse woord Christmas.
 MORFOLOGIK_RULE_NL_NL | Kiritimati | Encyclopaedia Britannica, Kiritimati
 MORFOLOGIK_RULE_NL_NL | Kiritimati | Kiritimati (Kiribati) is in december 13 uur later dan Nederland. Als het daar 00.00 uur is op eerste kerstdag, hoe laat is het dan in Nederland op kerstavond? T
+MORFOLOGIK_RULE_NL_NL | Kiritimati | Kijk het filmpje. Op Kiritimati (UTC+14) begint kerst als een van de eerste plekken ter wereld. Hoe laat is het dan in Nederland (UTC+1)? Geef alleen het uur, b
+MORFOLOGIK_RULE_NL_NL | Kiritimati | Kiritimati (Kiribati) is in december 13 uur later dan Nederland. Als het daar 00.00 uur is op eerste kerstdag, hoe laat is het dan in Nederland op kerstavond? T
+MORFOLOGIK_RULE_NL_NL | Kiritimati | Kiritimati loopt 13 uur voor op Nederland. Middernacht min 13 uur is 11.00 uur. In Nederland is het dan 24 december, 11 uur ’s ochtends.
 MORFOLOGIK_RULE_NL_NL | Kiritimati | Waar. James Cook zag het eiland op kerstavond 1777 en noemde het Christmas Island. In de taal van Kiribati werd dat Kiritimati.
 MORFOLOGIK_RULE_NL_NL | Kwolek | De collega wilde eerst niet, maar Kwolek bleef aandringen. Bij zo'n tegenstelling past "Maar".
 MORFOLOGIK_RULE_NL_NL | Kwolek | De collega wilde niet. Wat deed Kwolek daartegenover?
@@ -148,6 +151,7 @@ MORFOLOGIK_RULE_NL_NL | Nazaret | Na de dood van Herodes kwam het gezin terug ui
 MORFOLOGIK_RULE_NL_NL | Nazaret | Volgens de Bijbel werd Jezus geboren in Bethlehem. Hij groeide later op in Nazaret.
 MORFOLOGIK_RULE_NL_NL | Nemecek | Poore en Nemecek (2018), wereldwijd gemiddelde
 MORFOLOGIK_RULE_NL_NL | Niveau-app | De Op Niveau-app komt binnenkort in de App Store en Google Play. Tot die tijd zet je deze pagina op je beginscherm, dan werkt hij als een app.
+MORFOLOGIK_RULE_NL_NL | Nochebuena | In dat land heet de plant flor de Nochebuena: bloem van de kerstnacht.
 MORFOLOGIK_RULE_NL_NL | Nordmann-den | De Nordmann-den (Nordmannspar) is de populairste kerstboom. Hij verliest weinig naalden. Eik, berk en wilg zijn loofbomen.
 MORFOLOGIK_RULE_NL_NL | Nordmann-den | De Nordmann-den groeit van nature in het gebied rond de Kaukasus.
 MORFOLOGIK_RULE_NL_NL | Nordmann-den | Encyclopaedia Britannica, Nordmann-den
@@ -212,8 +216,11 @@ MORFOLOGIK_RULE_NL_NL | Weihnachtsoratorium | Welke Duitse componist schreef het
 MORFOLOGIK_RULE_NL_NL | Whoville | In "How the Grinch Stole Christmas!" van Dr. Seuss wil de groene Grinch kerst stelen van de inwoners van Whoville.
 MORFOLOGIK_RULE_NL_NL | Wigilia | In Polen is de Wigilia, het diner op kerstavond, het belangrijkste. Vaak begint het als de eerste ster te zien is.
 MORFOLOGIK_RULE_NL_NL | Xmas | Advent: Latijn adventus. Kerstmis: Christus + mis. Santa Claus: Sinterklaas. Xmas: de X is de Griekse chi.
+MORFOLOGIK_RULE_NL_NL | Xmas | Christus is in het Grieks Χριστός. De eerste letter, chi, lijkt op onze X. Xmas is dus geen nieuwe afkorting: de X staat al heel lang voor Christus.
 MORFOLOGIK_RULE_NL_NL | Xmas | De X is de Griekse letter chi. In het Grieks begint Christus (Christos) met die letter. Xmas is dus gewoon een afkorting van Christmas.
+MORFOLOGIK_RULE_NL_NL | Xmas | Het woord Xmas, met een gele X.
 MORFOLOGIK_RULE_NL_NL | Xmas | Merriam-Webster, Xmas
+MORFOLOGIK_RULE_NL_NL | Xmas | Waar komt de X in Xmas vandaan?
 MORFOLOGIK_RULE_NL_NL | Xmas | Waar staat de X in "Xmas" voor?
 MORFOLOGIK_RULE_NL_NL | Yule | In IJsland brengen in de verhalen dertien "Yule Lads" in de dagen voor kerst iets kleins in de schoen.
 MORFOLOGIK_RULE_NL_NL | Yule | Kerst komt van Christus (Grieks: de gezalfde), Noël van het Latijnse natalis, Yule van een Oudgermaans midwinterfeest en Messias uit het Hebreeuws.

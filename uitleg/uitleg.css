@@ -1,0 +1,17 @@
+.uitleg{max-width:1120px;margin:0 auto;padding:2rem 1rem 3.5rem}
+.ul-vakken{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px}
+.ul-vak{display:flex;flex-direction:column;gap:4px;padding:20px 22px;border-radius:var(--on-radius,14px);background:#fff;box-shadow:var(--on-schaduw);text-decoration:none;color:inherit}
+.ul-vak b{font-size:1.25rem}.ul-vak span{color:var(--on-zacht)}
+a.ul-vak:hover{outline:3px solid #F7C948}
+.ul-straks{opacity:.6;box-shadow:none;border:1px dashed #c9cfdb;background:transparent}
+.ul-groepen{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1rem}
+.ul-groepen a{padding:8px 16px;border-radius:999px;background:#fff;box-shadow:var(--on-schaduw);text-decoration:none;font-weight:600;color:inherit}
+.uitleg h2{font-size:1.35rem;margin:2rem 0 .8rem;scroll-margin-top:1rem}
+.ul-rek{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px}
+.ul-film{margin:0;background:#fff;border-radius:var(--on-radius,14px);overflow:hidden;box-shadow:var(--on-schaduw)}
+.ul-film video{display:block;width:100%;aspect-ratio:16/9;background:#0C1D48}
+.ul-film figcaption{padding:10px 14px 12px;font-weight:600}
+.ul-terug{margin-top:2rem}
+.ul-vaknaam{display:block;font-size:.85rem;font-weight:700;color:var(--on-zacht);text-transform:uppercase;letter-spacing:.04em}
+.ul-leeg{aspect-ratio:16/9;display:grid;place-items:center;background:#e7eaf1;color:var(--on-zacht);font-weight:600}
+.ul-uitleg{max-width:720px;margin:2.5rem auto 0}.ul-uitleg li{margin:0 0 .5rem;line-height:1.6}
