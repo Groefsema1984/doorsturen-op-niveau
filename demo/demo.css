@@ -63,7 +63,7 @@
 .d-info-raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem}
 .d-info-raster h3{margin:.1rem 0 .4rem}
 .d-info-raster p{margin:.3rem 0}
-@media (prefers-color-scheme:dark){.d-fb.hint{background:#3A3218;color:#F5ECD0}}
+@media (prefers-color-scheme:dark){:root:not([data-thema="licht"]) .d-fb.hint{background:#3A3218;color:#F5ECD0}}
 /* koppelen */
 .d-tip{font-size:.9rem;margin:-.2rem 0 .7rem}
 .d-koppel{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
@@ -120,7 +120,7 @@
 .d-tijdlijn li{display:flex;flex-direction:column;align-items:center;gap:.3rem;font-size:.74rem;text-align:center;position:relative;white-space:nowrap}
 .d-tijdlijn i{width:16px;height:16px;border-radius:50%;background:var(--on-kaart);border:3px solid var(--on-goed)}
 .d-slot{margin-top:1rem}
-@media (prefers-color-scheme:dark){.d-herhaal.fout{background:#3A3218;color:#F5ECD0}}
+@media (prefers-color-scheme:dark){:root:not([data-thema="licht"]) .d-herhaal.fout{background:#3A3218;color:#F5ECD0}}
 @media (prefers-reduced-motion:reduce){.d-niv-balk i.erbij{transition:none}}
 /* rondleiding van 10 vragen (11-12) */
 [data-vak="natuur"]{--on-vak:#2A7040;--on-vak-bg:#E8F4EC}

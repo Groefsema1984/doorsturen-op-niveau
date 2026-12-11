@@ -293,3 +293,11 @@ tr.combi th,tr.combi td{color:var(--on-ink)}
 .vp-golf{height:8px;background:linear-gradient(90deg,#F28C28,#F7C948,#22B8A7,#7B55D6)}
 .on-banner:not(:has(.held)):not(:has(.vp-held)){padding-bottom:0}
 .licht-held .vp-held h1 span,.licht-held h1 span{color:#B4570F}
+/* Prijzentabel (feedback 11-12): Compleet in blauw, kopregel wit */
+thead th{background:var(--on-kaart)}
+tr.combi-blauw,.tabel-wrap tbody tr.combi-blauw{background:var(--on-navy)}
+tr.combi-blauw th,tr.combi-blauw td,tr.combi-blauw .zacht{color:#fff}
+tr.combi-blauw .status.ok{background:var(--on-geel);color:var(--on-navy)}
+tr.combi-blauw .stip-combi{background:linear-gradient(90deg,var(--on-oranje) 50%,var(--on-turkoois) 50%)!important}
+tr.combi-blauw a,tr.combi-blauw .bedrag a{color:#fff}
+tr.combi-blauw .status.ok{padding:.1rem .45rem;border-radius:6px}

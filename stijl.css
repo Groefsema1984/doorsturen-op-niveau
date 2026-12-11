@@ -2,7 +2,7 @@
 @font-face{font-family:Lexend;src:url(huisstijl/fonts/lexend-latin.woff2) format('woff2');font-weight:300 700;font-display:swap}
 @font-face{font-family:Montserrat;src:url(huisstijl/fonts/montserrat-latin.woff2) format('woff2');font-weight:600 800;font-display:swap}
 :root{--navy:#0C1D48;--navy2:#16307A;--oranje:#F28C28;--knop:#B4570F;--ink:#17213C;--zacht:#5B6478;--lijn:#E2E5EC;--bg:#F5F6F9;--kaart:#fff;--groen:#2E8B57;--rood:#C2453D;--taal:#127F76;--topo:#9A6B00;--rekenen:#C8651A;--kop:Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--ink:#E8EBF3;--zacht:#A3ABC0;--lijn:#26304D;--bg:#0E1530;--kaart:#151E3D;--knop:#F28C28;--groen:#5FC38E;--rood:#F08A80;--taal:#22B8A7;--topo:#F7C948;--rekenen:#F28C28;color-scheme:dark}}
+@media (prefers-color-scheme:dark){:root:not([data-thema="licht"]){--ink:#E8EBF3;--zacht:#A3ABC0;--lijn:#26304D;--bg:#0E1530;--kaart:#151E3D;--knop:#F28C28;--groen:#5FC38E;--rood:#F08A80;--taal:#22B8A7;--topo:#F7C948;--rekenen:#F28C28;color-scheme:dark}}
 *{box-sizing:border-box}
 body{margin:0;font:17px/1.6 Lexend,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
 a{color:var(--knop)}

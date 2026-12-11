@@ -142,3 +142,27 @@
 .sc-s18{color:var(--on-zacht);margin:1rem 0 0}
 .sc-s19{font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.15;margin:.4rem 0 .6rem}
 .sc-s20{margin-top:0}
+
+/* ---------- feedback 11-12: blauwe blokken, uitgelijnde vinkjes, tien vakken ---------- */
+.licht-held .vp-vink{display:grid;grid-template-columns:repeat(2,max-content);gap:.45rem 1.8rem}
+@media (max-width:640px){.licht-held .vp-vink{grid-template-columns:1fr 1fr}}
+.sc-blauw{background:linear-gradient(120deg,var(--on-navy),#1D3282);color:#fff;border-radius:26px;padding:2.6rem}
+.sc-blauw h2,.sc-blauw h3,.sc-blauw b{color:#fff}
+.sc-blauw p,.sc-blauw .sc-kop p,.sc-blauw li{color:#DCE3F5}
+.sc-blauw .on-label{color:var(--on-geel)}
+.sc-blauw .sc-stap li::before{background:var(--on-geel);color:var(--on-navy)}
+.sc-blauw .sc-mock figcaption{color:#DCE3F5}
+.sc-blauw .sc-mock .bd b{color:var(--on-navy)}
+.sc-blauw .sc-mock .bd{color:#4A5674}
+.sc-blauw .sc-v li::before{color:#6FE0D2}
+.sc-blauw .sc-x li::before{color:#FF9A8F}
+.sc-blauw .sc-privacy .sc-kaart{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);box-shadow:none}
+.sc-blauw .sc-privacy .sc-kaart h3{color:#fff}
+.sc-vakken-blauw{grid-template-columns:repeat(5,1fr)}
+.sc-vakken-blauw .sc-vak{background:var(--on-navy);border:0;border-top:0;color:#fff}
+.sc-vakken-blauw .sc-vak h3{color:#fff}
+@media (max-width:900px){.sc-vakken-blauw{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.sc-blauw{padding:1.6rem 1.2rem}.sc-vakken-blauw{grid-template-columns:1fr 1fr}}
+section.sc-blauw.sc-blok{padding:2.6rem;margin:2.4rem 0}
+.sc-maat.sc-blauw{margin-bottom:2.4rem}
+@media (max-width:640px){section.sc-blauw.sc-blok{padding:1.6rem 1.2rem}}
