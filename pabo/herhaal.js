@@ -19,5 +19,17 @@
   }
   // Onderdelen die vandaag (of eerder) aan de beurt zijn.
   const teHerhalen = (lijst, nu) => { const v = dag(nu); return Object.keys(lijst || {}).filter(id => lijst[id].herhaal && lijst[id].herhaal <= v); };
-  W.PH = { STAPPEN, dag, plus, plan, teHerhalen, opNiveau };
+  // Toegang: alleen de instaptoetsen zijn open. Volledige toegang (oefenen, proeftoets, tempo, herhalen) komt met de licentie.
+  // Testen: ?alles=1 zet alles open op dit apparaat, ?alles=0 zet het weer dicht.
+  let alles = false;
+  try {
+    const q = new URLSearchParams(W.location ? W.location.search : '').get('alles');
+    if (q === '1') W.localStorage.setItem('pabo-alles', '1'); else if (q === '0') W.localStorage.removeItem('pabo-alles');
+    alles = W.localStorage.getItem('pabo-alles') === '1';
+  } catch (e) { /* geen opslag: dicht */ }
+  const DICHT = ['oefenen', 'proef', 'tempo', 'herhaal'];
+  const slot = (wat, aanvragen) => `<div class="p-kaart p-slot"><span class="p-label">Binnenkort</span><h2 tabindex="-1" id="pVraag">${wat} is nog niet open</h2>
+    <p>Op dit moment is alleen de gratis instaptoets open. Oefenen met uitleg, herhalen en de proeftoets komen binnenkort beschikbaar met volledige toegang.</p>
+    <div class="p-knoppen"><a class="on-knop on-knop-actie" href="#instap">Doe de gratis instaptoets</a><a class="on-knop on-knop-rand" href="${aanvragen}">Zo krijg je volledige toegang</a></div></div>`;
+  W.PH = { STAPPEN, dag, plus, plan, teHerhalen, opNiveau, alles, DICHT, slot };
 })(typeof window !== 'undefined' ? window : globalThis);

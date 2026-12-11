@@ -1,6 +1,5 @@
 /* Pabo op Niveau: rustige, volwassen oefenomgeving voor de reken- en wiskundetoets */
 :root{--p-bg2:#EEF1F8}
-@media (prefers-color-scheme:dark){:root:not([data-thema="licht"]){--p-bg2:#1B2547}}
 .held-klein{padding-bottom:2.2rem}
 .zacht{color:var(--on-zacht)}
 .p-doos{max-width:820px;margin:0 auto;scroll-margin-top:12px}
@@ -75,7 +74,6 @@
 .p-faq details{border-bottom:1px solid var(--on-lijn);padding:.8rem 0}
 .p-faq summary{cursor:pointer;font-weight:600}
 .p-faq p{line-height:1.65}
-@media (prefers-color-scheme:dark){.p-fb.hint{background:#3A3218;color:#F5ECD0}}
 .p-tip{font-size:.88rem;margin:.3rem 0 0}
 .p-mt{margin-top:.6rem}
 .p-klein{font-size:.9rem}
@@ -101,7 +99,6 @@
 .p-tabel th, .p-tabel td { border: 1px solid #cfd3dc; padding: .35rem .6rem; text-align: left; }
 .p-tabel thead th { background: #eef1f6; }
 .p-tabel td { text-align: right; }
-@media (prefers-color-scheme: dark) { .p-fig img { border-color: #3a4257; } }
 /* Mijn voortgang en herhalen */
 .p-herhaal{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;margin:1rem 0 0}
 .p-vg-kop{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
@@ -118,7 +115,7 @@
 /* ===== Pabo-stijl (11-12, versie 2): stijlvol en warm, voor aankomende leerkrachten =====
    Basis: Op Niveau-boven- en onderkant. Eigen accent (petrolblauw), elke toets een eigen kleur,
    een markeerstift-streep in de koppen, warme papierkleur in de tweede sectie. De oefenschermen blijven strak.
-   Donker: neutraal grijs in plaats van blauw, met hoog contrast. */
+   Altijd licht, ook als het apparaat in donkere modus staat (Sander 11-12: donker was slecht leesbaar). */
 body.pabo{--p-accent:#1F5F8B;--p-accent-donker:#174A6E;--p-accent-bg:#E8F0F6;--p-papier:#FBF7F0;--p-marker:#F7C948;
   --p-rek:#D9702A;--p-ak:#1E8A79;--p-gs:#B0503A;--p-nt:#4E7D36;--p-vak:var(--p-accent);
   --on-vak:var(--p-accent);--on-radius:10px;--on-radius-klein:6px;--on-bg:#F7F8FA}
@@ -194,17 +191,6 @@ body.pabo .p-stip.oranje,body.pabo .p-vg-balk .oranje{background:#D9A23A}
 .p-cta p{margin:0;color:var(--on-banner-tekst)}
 .p-cta .on-knop-actie{background:var(--p-marker);border-color:var(--p-marker);color:#1B1206}
 /* donker: neutraal grijs, geen blauwe waas */
-@media (prefers-color-scheme:dark){body.pabo:not([data-thema="licht"]){
-  --on-bg:#131416;--on-kaart:#1C1D20;--on-ink:#F1F1F2;--on-zacht:#C2C4C9;--on-lijn:#34363B;--on-ring:#2A2C30;
-  --on-goed-bg:#17301F;--on-fout-bg:#3A1D1D;--p-bg2:#26282C;--p-accent:#86BDE3;--p-accent-donker:#A9D0EC;--p-accent-bg:#22303B;--p-papier:#1A1918;
-  --p-rek:#F0995A;--p-ak:#4CC0AC;--p-gs:#E08A73;--p-nt:#8FC06F}
-  body.pabo:not([data-thema="licht"]) .on-banner,body.pabo:not([data-thema="licht"]) .p-cta{background:#1C1D20}
-  body.pabo:not([data-thema="licht"]) .on-onder{background:#1C1D20}
-  body.pabo:not([data-thema="licht"]) .on-knop-actie,body.pabo:not([data-thema="licht"]) .on-knop-vak{color:#111}
-  body.pabo:not([data-thema="licht"]) .p-papier{border-color:#2A2928}
-  body.pabo:not([data-thema="licht"]) .p-toets .p-badge,body.pabo:not([data-thema="licht"]) .p-stappen div::before{color:#111}
-  body.pabo:not([data-thema="licht"]) .p-fb.hint{color:var(--on-ink)}
-}
 .p-hero .held::after{display:none}
 .p-hero::after{content:"";position:absolute;right:max(16px,3vw);top:4.5rem;width:220px;height:220px;border-radius:50%;background:conic-gradient(var(--p-rek) 0 25%,var(--p-ak) 0 50%,var(--p-gs) 0 75%,var(--p-nt) 0);opacity:.22;pointer-events:none}
 .p-hero{position:relative}
@@ -212,4 +198,7 @@ body.pabo .p-toets h3{color:var(--on-ink)}
 body.pabo .p-cta .on-knop-actie{background:var(--p-marker);border-color:var(--p-marker);color:#1B1206}
 body.pabo .p-cta a:not(.on-knop){color:#FCE6A4}
 @media (max-width:860px){.p-hero::after{display:none}}
-@media (prefers-color-scheme:dark){body.pabo:not([data-thema="licht"]) .p-marker{background:linear-gradient(transparent 66%,rgba(247,201,72,.4) 66%,rgba(247,201,72,.4) 92%,transparent 92%)}}
+/* alleen instaptoetsen open */
+.p-keuze.dicht{opacity:.6;border-style:dashed;border-left-style:solid}
+.p-keuze.dicht b::after{content:"Binnenkort";margin-left:.6rem;font-family:var(--on-tekst);font-weight:600;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:var(--on-zacht);border:1px solid var(--on-lijn);border-radius:4px;padding:.05rem .4rem;vertical-align:middle}
+.p-slot h2{margin-top:.6rem}
