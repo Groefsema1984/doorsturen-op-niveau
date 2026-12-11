@@ -108,7 +108,7 @@ function blTestDicht(mis){
   const u = blTestUitslag() || {};
   app(`<div class="k-kaart k-midden bl-klaar"><span class="on-label">Gratis instaptoets</span>
     <h1>${u.t && Date.now() - u.t < 6e5 ? 'Je instaptoets is klaar!' : 'Je hebt de instaptoets al gedaan'}</h1>
-    ${u.n ? `<div class="bl-testniv" aria-hidden="true">${u.n}</div><p><b>Jij leest op niveau ${u.n}</b>: de teksten van groep ${groepVanNiv(u.n)}.</p>` : ''}
+    ${u.n ? `<div class="bl-testniv" aria-hidden="true">${u.n}</div><p><b>Jij leest op niveau ${u.n}</b>: de teksten van ${naamNiv(u.n)}.</p>` : ''}
     ${(u.delen || []).length ? `<ul class="bl-testdelen">${u.delen.map(([d, w]) => `<li><span>${esc(d)}</span><b>${esc(w)}</b></li>`).join('')}</ul>` : ''}
     ${mis && typeof foutenHtml === 'function' ? foutenHtml(mis) : ''}
     <p>Wil je verder oefenen op jouw niveau? Vraag je ouder of verzorger om Begrijpend Lezen te koppelen.</p>

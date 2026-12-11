@@ -10,7 +10,8 @@ for (const f of ['aoede.js', 'bl-teksten.js', 'bl.js']) vm.runInContext(fs.readF
 const uit = vm.runInContext(`(() => {
   const m = new Map();
   const voeg = (stukken, niv) => voorleesZinnen(stukken).forEach(z => { const k = zinSleutel(z), o = m.get(k); if (!o) m.set(k, { k, t: z, niv }); else if (niv < o.niv) o.niv = niv; });
-  const bronnen = BL_TEKSTEN.map(t => ({ t, rij: t.vragen })).concat(BL_MICRO.map(t => ({ t, rij: [t.q] })));
+  const bronnen = BL_TEKSTEN.map(t => ({ t, rij: t.vragen })).concat(BL_MICRO.map(t => ({ t, rij: [t.q] })))
+    .concat(BL_EXAMEN.map(t => ({ t, rij: t.vragen })), BL_BEGRIPPEN.map(b => ({ t: b.oefen, rij: b.oefen.vragen })));   // oefenexamens en oefenteksten bij de examenbegrippen
   for (const { t, rij } of bronnen) for (const q of rij) { voeg(voorleesTekst(t, q), t.niv); voeg(voorleesVraag(q), t.niv); }
   return [...m.values()].sort((a, b) => a.niv - b.niv || a.t.localeCompare(b.t));
 })()`, ctx);

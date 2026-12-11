@@ -151,6 +151,7 @@ button{font:inherit}
 .s-slimtekst{display:flex;flex-direction:column;gap:4px;flex:1}
 .s-slimtekst b{font-family:var(--on-kop);font-size:1.25rem;line-height:1.2}
 .s-slimtekst small{font-size:.9rem;line-height:1.35}
+.s-privacy{text-align:center;margin:1.2rem 0 0}
 .s-watis{background:none;border:0;padding:.5rem .2rem;margin-top:4px;color:var(--on-navy-2);font-weight:700;text-decoration:underline;cursor:pointer;min-height:40px}
 .s-uitleg{text-align:left;max-width:520px;max-height:calc(100vh - 32px);overflow:auto}
 .s-uitleg h2{text-align:center}
@@ -191,3 +192,4 @@ body.k-klas .k-beeld{max-width:420px}
 .luisterbalk>span{display:block;height:100%;width:0;border-radius:inherit;background:#F28C28}
 .luisterbalk.vast{position:fixed;left:0;right:0;top:0;max-width:none;height:6px;margin:0;border-radius:0;z-index:9999;opacity:0;pointer-events:none}
 .luisterbalk.vast.aan{opacity:1}
+.s-ringen.zes{flex-wrap:wrap;justify-content:flex-start;row-gap:8px}.s-ringen.zes .s-ring{width:31%}

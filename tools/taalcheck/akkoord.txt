@@ -2,9 +2,20 @@
 # Elke regel: regel | gemarkeerd woord | tekst
 DD | dd | Het woord is kerstavonddiner, met dd in het midden: kerstavond + diner.
 DER | der | De koning der koningen
+DER | der | Bovendien bleek dat bepaalde pigmenten in de loop der eeuwen van kleur zijn veranderd, waardoor het schilderij er nu anders uitziet dan Rembrandt het bedoelde.
+DEZE_WASMIDDEL | die | Lees alinea 4. Is de schrijver het met de waarschuwing eens, of spreekt hij die tegen?
+DE_ONVERWACHT | de vape | Iemand blaast het uit en geeft de vape door aan een vriend.
+DIKKEN_MAN | overlevenden hogere | Omdat er veel minder arbeiders waren, konden de overlevenden hogere lonen vragen.
+DUTCH_WRONG_WORD_IN_CONTEXT_BREIN_BRIJN | brein | Een eerste oorzaak ligt in de manier waarop ons brein werkt.
 DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | De fiets is blauw. Alleen de bel is rood.
 DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | Mijn fiets is blauw.
 DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | Voor op je fiets zit een wit of geel lampje.
+ECHTER_2 | Echter" | "Echter" zet de computer, die vooraf geprogrammeerd moet worden, tegenover de mens die in een flits reageert.
+ECHTER_2 | Echter" | "Echter" zet de kritiek van andere onderzoekers tegenover de conclusie dat de hersenen beslissen.
+ECHTER_2 | Echter" | "Echter" zet de verdwenen zekerheid tegenover de eeuwenlange eenvoud.
+ECHTER_2 | Echter" | Alinea 2 zegt dat een beetje inflatie normaal is. "Echter" geeft aan dat het soms anders gaat.
+EEN_PAAR_DOET | Een paar jongens bekladden | Een paar jongens bekladden een bushokje met verf.
+EEN_PAAR_DOET | Een paar leerlingen lopen | Een paar leerlingen lopen, omdat ze vlak bij de school wonen.
 EEN_PAAR_DOET | Een paar roestplekken zijn | Een paar roestplekken zijn minder erg dan ongelukken op een gladde weg.
 EEN_VAN_DE_MAN | best | Bing Crosby zong "White Christmas" in 1942. Het is een van de best verkochte liedjes ooit.
 KOMMA_AANHALING | , " | "De eerste" zijn de bijen, "de laatste" zijn de wespen.
@@ -41,7 +52,19 @@ MORFOLOGIK_RULE_NL_NL | Ded | La Befana komt in Italië pas in de nacht voor Dri
 MORFOLOGIK_RULE_NL_NL | Dunlosky | Dunlosky e.a. (2013), Improving students' learning with effective learning techniques: psychologicalscience.org
 MORFOLOGIK_RULE_NL_NL | Dyslexiemodus | Dyslexiemodus en dyscalculiemodus inbegrepen. Bij elk abonnement, zonder meerprijs. Wat houdt het in?
 MORFOLOGIK_RULE_NL_NL | Día | In Spanje brengen de Drie Koningen in de nacht naar 6 januari de cadeaus. Die dag heet daar Día de Reyes.
+HET_JE_DIE | die | "Ze" verwijst naar de vapes, ook de vapes met een smaakje die verboden zijn.
+JIJ_LOOP | ze ziek | Opa noemt zijn twee zusjes alleen. Of ze ziek werden, schrijft hij niet.
+LICHT_AMANDELGEUR | bericht echt | Hoe weet je of een bericht echt is?
+LICHT_AMANDELGEUR | bericht leest | Wie een bericht leest over een nieuw verband, doet er dus goed aan om kritisch te blijven.
+MORFOLOGIK_RULE_NL_NL | Anchrit | In 2011 introduceerden de bestuurskundigen Mark Bovens en Anchrit Wille de term diplomademocratie om te beschrijven hoe sterk hoogopgeleiden het politieke leven
+MORFOLOGIK_RULE_NL_NL | Artemis-astronauten | De eerste Artemis-astronauten landen in 2030 op de maan.
+MORFOLOGIK_RULE_NL_NL | Chain | 1928 Fleming, rond 1940 Florey en Chain, 1944 Normandië en 1945 de Nobelprijs.
+MORFOLOGIK_RULE_NL_NL | Chain | Florey en Chain maken de stof zuiver
+MORFOLOGIK_RULE_NL_NL | Chain | In 1945 ontvingen Fleming, Florey en Chain samen de Nobelprijs voor de Geneeskunde.
+MORFOLOGIK_RULE_NL_NL | Dambisa | De Zambiaanse econoom Dambisa Moyo betoogde in 2009 dat jarenlange hulp in sommige Afrikaanse landen corruptie in de hand heeft gewerkt en regeringen afhankelij
+MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Ebbinghaus leerde ook zelf Engelse woordjes.
 MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Ebbinghaus ontdekte ook hoe je het vergeten tegengaat: door te herhalen.
+MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Lees alinea 2. Wat leerde Ebbinghaus?
 MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Omdat Ebbinghaus de toets maakte
 MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Omdat Ebbinghaus ook Engels leerde
 MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Waarom noemt de schrijver het onderzoek van Ebbinghaus?
@@ -74,11 +97,23 @@ MORFOLOGIK_RULE_NL_NL | Kiritimati | De naam "Kiritimati" (Christmaseiland in Ki
 MORFOLOGIK_RULE_NL_NL | Kiritimati | Encyclopaedia Britannica, Kiritimati
 MORFOLOGIK_RULE_NL_NL | Kiritimati | Kiritimati (Kiribati) is in december 13 uur later dan Nederland. Als het daar 00.00 uur is op eerste kerstdag, hoe laat is het dan in Nederland op kerstavond? T
 MORFOLOGIK_RULE_NL_NL | Kiritimati | Waar. James Cook zag het eiland op kerstavond 1777 en noemde het Christmas Island. In de taal van Kiribati werd dat Kiritimati.
+MORFOLOGIK_RULE_NL_NL | Epperson | Frank Epperson liet per ongeluk limonade met een stokje buiten bevriezen, en zo ontstond de ijslolly.
+MORFOLOGIK_RULE_NL_NL | Eratosthenes | Rond 240 voor Christus berekende de Griek Eratosthenes zelfs hoe groot de aarde ongeveer is.
+MORFOLOGIK_RULE_NL_NL | Examenbegrip | Examenbegrip · 3 van 3
+MORFOLOGIK_RULE_NL_NL | Florey | 1928 Fleming, rond 1940 Florey en Chain, 1944 Normandië en 1945 de Nobelprijs.
+MORFOLOGIK_RULE_NL_NL | Florey | Florey en Chain maken de stof zuiver
+MORFOLOGIK_RULE_NL_NL | Florey | In 1945 ontvingen Fleming, Florey en Chain samen de Nobelprijs voor de Geneeskunde.
+MORFOLOGIK_RULE_NL_NL | Jiankui | In 2018 maakte de Chinese onderzoeker He Jiankui bekend dat er een tweeling was geboren van wie hij het DNA als embryo had aangepast.
+MORFOLOGIK_RULE_NL_NL | Jiankui | Volgens de schrijver heeft de tweeling van He Jiankui later gezondheidsproblemen gekregen.
+MORFOLOGIK_RULE_NL_NL | Jiankui | Waarom begint de schrijver met het verhaal van He Jiankui?
+MORFOLOGIK_RULE_NL_NL | Katniss | Katniss moet overleven in een wrede wedstrijd.
 MORFOLOGIK_RULE_NL_NL | Kwolek | De collega wilde eerst niet, maar Kwolek bleef aandringen. Bij zo'n tegenstelling past "Maar".
 MORFOLOGIK_RULE_NL_NL | Kwolek | De collega wilde niet. Wat deed Kwolek daartegenover?
 MORFOLOGIK_RULE_NL_NL | Kwolek | De eerste twee zinnen vertellen wat Kwolek zei en vond. "Dankzij haar doorzettingsvermogen..." is wat de schrijver zelf concludeert.
+MORFOLOGIK_RULE_NL_NL | Kwolek | De tekst vertelt hoe kevlar ontstond en waarvoor het wordt gebruikt. Over wat Kwolek verdiende, staat niets.
 MORFOLOGIK_RULE_NL_NL | Kwolek | Kwolek zei later dat ze bijna niet had doorgezet.
 MORFOLOGIK_RULE_NL_NL | Kwolek | Maar Kwolek bleef aandringen, en uiteindelijk gaf hij toe.
+MORFOLOGIK_RULE_NL_NL | Kwolek | Staat er in de tekst iets over geld voor Kwolek?
 MORFOLOGIK_RULE_NL_NL | Kwolek | Twee zinnen zeggen wat Kwolek vond. Welke zin niet?
 MORFOLOGIK_RULE_NL_NL | Kwolek | Waarvoor zocht Kwolek eigenlijk een nieuwe vezel?
 MORFOLOGIK_RULE_NL_NL | Kwolek | Wat had er kunnen gebeuren als Kwolek níét had aangedrongen?
@@ -178,11 +213,27 @@ MORFOLOGIK_RULE_NL_NL | Zonnedal | In Dierenpark Zonnedal is vorige week een oli
 MORFOLOGIK_RULE_NL_NL | adventus | Advent komt van het Latijnse adventus, dat komst of aankomst betekent.
 MORFOLOGIK_RULE_NL_NL | adventus | Advent komt van het Latijnse adventus: komst. In de advent wachten christenen op de komst van Jezus.
 MORFOLOGIK_RULE_NL_NL | adventus | Advent: Latijn adventus. Kerstmis: Christus + mis. Santa Claus: Sinterklaas. Xmas: de X is de Griekse chi.
+MORFOLOGIK_RULE_NL_NL | Libet | Om uit te leggen hoe het onderzoek van Libet precies werkte
+MORFOLOGIK_RULE_NL_NL | Libet | Volgens de tekst bewijst het onderzoek van Libet dat mensen geen vrije wil hebben.
+MORFOLOGIK_RULE_NL_NL | Moyo | De Zambiaanse econoom Dambisa Moyo betoogde in 2009 dat jarenlange hulp in sommige Afrikaanse landen corruptie in de hand heeft gewerkt en regeringen afhankelij
+MORFOLOGIK_RULE_NL_NL | Nemecek | Poore en Nemecek (2018), wereldwijd gemiddelde
+MORFOLOGIK_RULE_NL_NL | Pheidippides | De boodschapper uit de legende heette Pheidippides.
+MORFOLOGIK_RULE_NL_NL | Poore | Poore en Nemecek (2018), wereldwijd gemiddelde
+MORFOLOGIK_RULE_NL_NL | Pushfactor | Pushfactor die steeds belangrijker wordt
+MORFOLOGIK_RULE_NL_NL | Pushfactoren | Pushfactoren duwen mensen weg, pullfactoren trekken ze aan. Over welke oorzaak gaat alinea 5?
+MORFOLOGIK_RULE_NL_NL | Pushfactoren | Pushfactoren zijn omstandigheden die mensen uit hun land wegduwen, zoals oorlog, vervolging, armoede of natuurrampen.
+MORFOLOGIK_RULE_NL_NL | Zonnedal | In Dierenpark Zonnedal is een olifantje geboren, en kinderen mogen een naam bedenken.
+MORFOLOGIK_RULE_NL_NL | belplek | "Daarvoor kan de school een vaste belplek of een computer in de mediatheek regelen." Zo weerlegt de schrijver het tegenargument.
+MORFOLOGIK_RULE_NL_NL | belplek | Daarvoor kan de school een vaste belplek of een computer in de mediatheek regelen.
 MORFOLOGIK_RULE_NL_NL | boskikker | Als het gaat vriezen, kruipt de boskikker onder een laag dode bladeren.
 MORFOLOGIK_RULE_NL_NL | boskikker | Als organen langer goed blijven, kunnen ze vaker gebruikt worden om zieke mensen te helpen. Dat is waarom wetenschappers de boskikker bestuderen.
+MORFOLOGIK_RULE_NL_NL | boskikker | De boskikker leeft ook in Nederland.
+MORFOLOGIK_RULE_NL_NL | boskikker | De boskikker overleeft bevriezen doordat suiker in zijn cellen werkt als antivries.
 MORFOLOGIK_RULE_NL_NL | boskikker | Een bevroren boskikker ademt nog heel langzaam.
+MORFOLOGIK_RULE_NL_NL | boskikker | Er staat dat de boskikker in Canada en het noorden van de Verenigde Staten leeft. Over Nederland staat niets.
 MORFOLOGIK_RULE_NL_NL | boskikker | In de bossen van Canada en het noorden van de Verenigde Staten leeft een bijzonder kikkertje: de boskikker.
 MORFOLOGIK_RULE_NL_NL | boskikker | In het voorjaar, als het warmer wordt, ontdooit de boskikker van binnen naar buiten.
+MORFOLOGIK_RULE_NL_NL | boskikker | Lees alinea 1. Waar leeft de boskikker?
 MORFOLOGIK_RULE_NL_NL | boskikker | Waarom willen wetenschappers weten hoe de boskikker dit doet?
 MORFOLOGIK_RULE_NL_NL | boskikker | Wetenschappers bestuderen de boskikker om te leren hoe je organen langer goed kunt bewaren.
 MORFOLOGIK_RULE_NL_NL | bûche | In Frankrijk eten veel mensen met kerst een "bûche de Noël", een taart in de vorm van een boomstam.
@@ -225,6 +276,29 @@ MORFOLOGIK_RULE_NL_NL | panettone | In welk land wordt met kerst vaak een "panet
 MORFOLOGIK_RULE_NL_NL | panettone | Italië: panettone. Frankrijk: bûche de Noël. Duitsland: Stollen. Engeland: Christmas pudding.
 MORFOLOGIK_RULE_NL_NL | parol | Een parol is een lantaarn in de vorm van een ster. Hij stelt de ster van Bethlehem voor. De Filipijnen hebben een van de langste kersttijden ter wereld.
 MORFOLOGIK_RULE_NL_NL | parols | Waarom zie je in de Filipijnen in december overal grote, verlichte sterren (parols)?
+MORFOLOGIK_RULE_NL_NL | compatibilisme | Alinea 2: determinisme. Alinea 3: de vrije wil. Alinea 5: compatibilisme, de middenweg.
+MORFOLOGIK_RULE_NL_NL | compatibilisme | Deze opvatting heet compatibilisme, omdat ze vrijheid en determinisme met elkaar verenigt.
+MORFOLOGIK_RULE_NL_NL | compatibilisme | Het compatibilisme verenigt vrijheid en determinisme: het brengt ze samen.
+MORFOLOGIK_RULE_NL_NL | diertgens | Hij noemde ze "diertgens".
+MORFOLOGIK_RULE_NL_NL | diertgens | In alinea 3 staat "Hij noemde ze diertgens". Klik in de zin ervoor op het woord waarnaar "ze" verwijst.
+MORFOLOGIK_RULE_NL_NL | dodenstrook | De Muur werd in de jaren daarna steeds verder versterkt met wachttorens, prikkeldraad en een zwaarbewaakte strook die de dodenstrook werd genoemd.
+MORFOLOGIK_RULE_NL_NL | examenbegrip | Bij elk examenbegrip had je drie kwart of meer goed. Knap gelezen!
+MORFOLOGIK_RULE_NL_NL | examenbegrip | Hieronder zie je per examenbegrip hoe het ging. Oefen eerst de begrippen met een oranje rand.
+MORFOLOGIK_RULE_NL_NL | examenbegrip | 📝 Oefenexamen lezen 3Drie teksten en 18 vragen, zoals op het centraal examen. Daarna zie je per examenbegrip hoe het ging.→
+MORFOLOGIK_RULE_NL_NL | examenbegrip | 📝 Oefenexamen lezen vmboDrie teksten en 18 vragen, zoals op het centraal examen. Daarna zie je per examenbegrip hoe het ging.→
+MORFOLOGIK_RULE_NL_NL | factcheckorganisaties | Ze gebruikten het oordeel van onafhankelijke factcheckorganisaties om te bepalen welke verhalen waar en welke onwaar waren.
+MORFOLOGIK_RULE_NL_NL | factcheckorganisaties | Ze gebruikten het oordeel van onafhankelijke factcheckorganisaties.
+MORFOLOGIK_RULE_NL_NL | factcheckorganisaties | Zoek de zin over factcheckorganisaties.
+MORFOLOGIK_RULE_NL_NL | gokkersfout | De gokkersfout is niet alleen een grappig rekenraadsel.
+MORFOLOGIK_RULE_NL_NL | gokkersfout | Deze denkfout heet de gokkersfout.
+MORFOLOGIK_RULE_NL_NL | klassenapp | Als ik mijn leerlingen vraag hoe hun weekend was, krijg ik in de klassenapp een duim, een lachend gezichtje of hooguit "ff chillen".
+MORFOLOGIK_RULE_NL_NL | nekbotjes | Een giraf heeft net zo veel nekbotjes als jij.
+MORFOLOGIK_RULE_NL_NL | ng | Groep 4 4 filmpjes Uw browser kan dit filmpje niet afspelen. d of t aan het eind Uw browser kan dit filmpje niet afspelen. ei of ij Uw browser kan dit filmpje n
+MORFOLOGIK_RULE_NL_NL | nk | Groep 4 4 filmpjes Uw browser kan dit filmpje niet afspelen. d of t aan het eind Uw browser kan dit filmpje niet afspelen. ei of ij Uw browser kan dit filmpje n
+MORFOLOGIK_RULE_NL_NL | orgaan-op-een-chip | "Zulke methoden" zijn de orgaantjes uit menselijke cellen en de orgaan-op-een-chip.
+MORFOLOGIK_RULE_NL_NL | orgaan-op-een-chip | Onderzoekers kweken tegenwoordig minuscule orgaantjes uit menselijke cellen, en met een zogenoemde orgaan-op-een-chip kunnen ze nabootsen hoe een menselijk orga
+MORFOLOGIK_RULE_NL_NL | pannakooi | Daarom vragen wij u om op het grasveld aan de Lindelaan een sportveldje met hekken eromheen te maken, een zogenoemde Cruyff Court of pannakooi.
+MORFOLOGIK_RULE_NL_NL | plas-drasgebieden | Op plekken waar het waterpeil in het voorjaar hoog wordt gehouden, de zogenoemde plas-drasgebieden, vinden de vogels veel voedsel.
 MORFOLOGIK_RULE_NL_NL | pop's | Zijn eigen kinderen noemden ze "pop's sicle": de ijsjes van papa.
 MORFOLOGIK_RULE_NL_NL | pop's | Zijn kinderen noemden de ijsjes "pop's sicle": de ijsjes van papa. Zo ontstond de naam popsicle.
 MORFOLOGIK_RULE_NL_NL | popsicle | Daarom heet een ijslolly in Amerika nog steeds een popsicle.
@@ -278,3 +352,23 @@ WEEKDAGEN_MAANDEN | Augustus | De volkstelling van Augustus
 XXXYJE | : -er | Het klinkt aan het eind hetzelfde: -er.
 XXXYJE | op -er | Ster en ver rijmen: ze eindigen allebei op -er.
 _24_UURS | 24-uursnotatie | In december is het in Sydney (Australië) 10 uur later dan in Nederland. In Sydney is het precies 00:00 uur op 25 december. Hoe laat is het dan in Nederland? Gee
+MORFOLOGIK_RULE_NL_NL | schoolapp | Dat kan via een berichtje in de schoolapp of door even langs te lopen bij lokaal 1.12.
+MORFOLOGIK_RULE_NL_NL | schoonmaakplatforms | Toch is de uitspraak belangrijk voor andere bedrijven die via een app werk verdelen, zoals taxi- en schoonmaakplatforms.
+MORFOLOGIK_RULE_NL_NL | tuinkersonderzoek | Het tuinkersonderzoek van klas 2C
+MORFOLOGIK_RULE_NL_NL | uitgiftedag | Op de uitgiftedag zorgen ze ervoor dat iedereen zijn pakket krijgt.
+MORFOLOGIK_RULE_NL_NL | Óf | Je doet alsof er maar twee keuzes zijn, terwijl er meer zijn. "Óf je doet mee, óf je bent tegen ons."
+MORFOLOGIK_RULE_NL_NL | Óf | Óf we verbieden alle auto's in de binnenstad, óf de lucht wordt zo vies dat niemand er meer kan wonen.
+NL_CHECKCASE_DE_TELEGRAAF | de telegraaf | Dat gebeurde bij de telegraaf, bij de sms en nu bij emoji.
+NL_CHECKCASE_OPA | Opa | In alinea 2 staat: "Opa keek me aan alsof ik had voorgesteld om zelf de koeien te gaan melken." Wat bedoelt de schrijver?
+NL_SIMPLE_REPLACE_FF | ff | Als ik mijn leerlingen vraag hoe hun weekend was, krijg ik in de klassenapp een duim, een lachend gezichtje of hooguit "ff chillen".
+NL_SIMPLE_REPLACE_PAARD_EN_WAGEN_ | paard en wagen. | Er volgt een tegenstelling met paard en wagen.
+RECHTERLIJK | Rechterlijk | Wetgevend: wetten maken. Uitvoerend: wetten uitvoeren. Rechterlijk: oordelen of de wet is overtreden.
+SAMENSTELLING_EIGENNAAM | Deliveroo werknemers | De Hoge Raad besliste in 2023 dat maaltijdbezorgers van Deliveroo werknemers zijn en geen zelfstandigen, wat gevolgen kan hebben voor andere platformbedrijven.
+STRAAT_HL | marktplein | In dezelfde periode organiseerde de gemeente voor het eerst een grote vuurwerkshow op het marktplein.
+STRAAT_HL | middenweg | Alinea 2: de canon als gedeeld erfgoed. Alinea 3: vrije keuze voor leesplezier. Alinea 5: de middenweg.
+STRAAT_HL | middenweg | Alinea 2: determinisme. Alinea 3: de vrije wil. Alinea 5: compatibilisme, de middenweg.
+T | t | Groep 4 4 filmpjes Uw browser kan dit filmpje niet afspelen. d of t aan het eind Uw browser kan dit filmpje niet afspelen. ei of ij Uw browser kan dit filmpje n
+T | t | Groep 6 2 filmpjes Uw browser kan dit filmpje niet afspelen. De persoonsvorm vinden Uw browser kan dit filmpje niet afspelen. Stam en stam plus t
+VLAKBIJ | dichtbij | De maan staat dichtbij, geeft zelf geen licht en heeft geen lucht, en in 1969 liep er de eerste mens op.
+WERD_VERWAARLOOST | zijn minst sterk verkleint | "Of op zijn minst sterk verkleint": de schrijver zou ook tevreden zijn als het verschil kleiner wordt.
+WERD_VERWAARLOOST | zijn minst sterk verkleint | Het wordt tijd dat de politiek het jeugdloon afschaft, of op zijn minst sterk verkleint.

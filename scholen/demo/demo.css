@@ -1,0 +1,22 @@
+/* Demopagina voor scholen (promotiepakket) */
+.dm-invoer label{display:block;margin-bottom:.5rem}
+.dm-invoer .rij{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.dm-invoer input{font:inherit;font-size:1.35rem;letter-spacing:.12em;text-transform:uppercase;padding:.55rem .8rem;border:2px solid #CDD3DF;border-radius:12px;width:12.5em;max-width:100%}
+.dm-invoer input:focus{outline:3px solid #22B8A7;border-color:#22B8A7}
+.dm-vakken{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem;margin:1.2rem 0}
+.dm-vak{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.4rem;padding:1.1rem .8rem;border:1px solid #E2E5EC;border-radius:16px;background:#fff;color:#0C1D48;text-decoration:none}
+.dm-vak:hover,.dm-vak:focus{border-color:#22B8A7;box-shadow:0 0 0 2px #22B8A7}
+.dm-vak small{color:#5B6478}
+.dm-vak.dicht{opacity:.55}
+.dm-twee{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+@media (max-width:760px){.dm-twee{grid-template-columns:1fr}}
+.dm-film{margin:0}
+.dm-film video{width:100%;border-radius:12px;background:#000;display:block;aspect-ratio:16/9}
+.dm-film figcaption{margin-top:.45rem;font-size:.92rem;color:#5B6478}
+.dm-films{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;padding:1rem 0 .4rem}
+.dm-groep{border-top:1px solid #E2E5EC;padding:.7rem 0}
+.dm-groep summary{cursor:pointer;font-weight:700;color:#0C1D48;font-size:1.1rem}
+.dm-groep summary small{font-weight:400;color:#5B6478;margin-left:.5rem}
+.dm-tussen{margin-top:2rem}
+.dm-tussen h3{margin:0 0 .4rem}
+.dm-plaatje{width:100%;height:auto;border-radius:12px;border:1px solid #E2E5EC}
