@@ -32,17 +32,20 @@ function kBewaar(){ if (SES && SES.modus === 'klas') return; try { localStorage.
 let SES = null;
 // Wissel van special (kerst, nieuwjaar): andere vragen en een eigen voortgang op dit apparaat
 // Plaatjes van deze special alvast ophalen (klein, samen een paar tientallen kB), zodat ze er meteen staan
-function laadPlaatjes(){ if (SP.geladen) return; SP.geladen = true; const f = new Set(); SP.vragen.forEach(q => { if (q.beeld) f.add(q.beeld); if (q.vorm === 'plaatje') q.opties.forEach(o => f.add(o)) }); f.forEach(n => { const i = new Image(); i.src = SP.id + '/' + n }) }
+function laadPlaatjes(){ if (SP.geladen) return; SP.geladen = true; const f = new Set(); SP.vragen.forEach(q => { if (q.beeld) f.add(q.beeld); if (q.film) f.add(q.film + '.jpg'); if (q.vorm === 'plaatje') q.opties.forEach(o => f.add(o)) }); f.forEach(n => { const i = new Image(); i.src = SP.id + '/' + n }) }
 function kiesSpecial(id){ const x = SPECIALS[id] || SPECIALS.kerst; if (x !== SP) { SP = x; K = kLaad(); SES = null } }
 // Kinderversie en klassikaal: alleen vragen die voor de basisschool geschreven zijn
 // Kinderset: alleen als de special vragen met kind: true heeft (nieuwjaar). Kerst kiest voor kinderen op niveau.
 const spVragen = () => (K.kind || (SES && SES.modus === 'klas')) && SP.vragen.some(q => q.kind) ? SP.vragen.filter(q => q.kind) : SP.vragen;
 
 // ---------- vragen kiezen ----------
-function kiesVraag(L, cat, gebruikt, vormen){
+// Soort: 'beeld' = vraag met een plaatje, 'film' = vraag met een filmpje (Sander 11-12: per quiz 4 plaatjes en 2 filmpjes)
+const isBeeld = q => !q.film && (q.vorm === 'plaatje' || !!q.beeld);
+function kiesVraag(L, cat, gebruikt, vormen, soort){
   const twee = vormen.length >= 2 && kies(vormen[vormen.length - 1]) && kies(vormen[vormen.length - 2]);  // nooit 3x meerkeuze achter elkaar
-  let kand = spVragen().filter(q => !gebruikt.includes(q.id) && (!cat || q.cat === cat) && !(twee && kies(q.vorm)));
-  if (!kand.length) kand = spVragen().filter(q => !gebruikt.includes(q.id) && (!cat || q.cat === cat));
+  const past = q => !soort || (soort === 'film' ? !!q.film : soort === 'geenfilm' ? !q.film : isBeeld(q));
+  let kand = spVragen().filter(q => !gebruikt.includes(q.id) && (!cat || q.cat === cat) && past(q) && !(twee && kies(q.vorm)));
+  if (!kand.length) kand = spVragen().filter(q => !gebruikt.includes(q.id) && (!cat || q.cat === cat) && past(q));
   if (!kand.length) return null;
   const score = q => Math.abs(q.niv - L) + (K.gezien.includes(q.id) ? 1.5 : 0) + Math.random() * 0.9;
   return kand.map(q => [score(q), q]).sort((a, b) => a[0] - b[0])[0][1];
@@ -105,7 +108,9 @@ function startTraining(cat){
 function volgende(){
   if (SES.i >= SES.n) return klaarSessie();
   const cat = SES.modus === 'train' ? SES.cat : SES.cats[SES.i];
-  const q = kiesVraag(SES.L, cat, SES.gebruikt, SES.vormen) || kiesVraag(SES.L, 0, SES.gebruikt, SES.vormen);
+  // Vaste plekken in de quiz van tien: vraag 2, 5, 7 en 9 met een plaatje, vraag 4 en 8 met een filmpje (categorie mag dan wisselen)
+  const soort = SES.modus !== 'train' && SP.id === 'kerst' ? ({ 1: 'beeld', 4: 'beeld', 6: 'beeld', 8: 'beeld', 3: 'film', 7: 'film' })[SES.i] : '';
+  const q = (soort && kiesVraag(SES.L, 0, SES.gebruikt, SES.vormen, soort)) || kiesVraag(SES.L, cat, SES.gebruikt, SES.vormen, SES.modus !== 'train' && SP.id === 'kerst' ? 'geenfilm' : '') || kiesVraag(SES.L, 0, SES.gebruikt, SES.vormen, '');
   if (!q) return klaarSessie();
   SES.q = q; SES.poging = 0; SES.klaar = false; SES.gebruikt.push(q.id); SES.vormen.push(q.vorm);
   toonVraag(q);
@@ -117,12 +122,13 @@ function toonVraag(q){
   app(`<div class="k-vraagkop"><button class="k-stop" id="kStop">✕ Stoppen</button><span>${kop}</span></div>
     <div class="k-balk" aria-hidden="true"><i data-css="width:${100 * SES.i / SES.n}%"></i></div>
     <div class="k-kaart k-vraag" data-css="--ck:${c.k}"><div class="k-vraagboven"><span class="k-cat">${c.ic} ${esc(c.naam)}</span>${kanLezen() ? '<button class="k-lees" id="kLees" aria-label="Lees de vraag voor">🔊 Lees voor</button>' : ''}</div>
-    ${q.beeld ? `<img class="k-beeld" src="${SP.id}/${esc(q.beeld)}" alt="${esc(q.alt || '')}" width="300" height="200">` : ''}<h2 id="kVraag">${esc(q.vraag)}</h2><div id="kAntw">${antwoordVak(q)}</div><div id="kFb" aria-live="polite"></div>
+    ${q.beeld ? `<img class="k-beeld" src="${SP.id}/${esc(q.beeld)}" alt="${esc(q.alt || '')}" width="300" height="200">` : ''}${q.film ? `<div class="k-film"><video id="kFilm" src="${SP.id}/${esc(q.film)}.mp4" poster="${SP.id}/${esc(q.film)}.jpg" playsinline muted autoplay preload="auto" aria-label="${esc(q.alt || 'Filmpje bij de vraag')}"></video><button class="k-filmknop" id="kFilmOpnieuw" type="button">↻ Bekijk opnieuw</button></div>` : ''}<h2 id="kVraag">${esc(q.vraag)}</h2><div id="kAntw">${antwoordVak(q)}</div><div id="kFb" aria-live="polite"></div>
     <div class="k-knoppen" id="kKnoppen"><button class="on-knop on-knop-actie" id="kCheck">Controleer</button></div></div>${kerstVoet()}`);
   document.body.classList.toggle('k-klas', SES.modus === 'klas');
   $('#kStop').onclick = () => { SES = null; document.body.classList.remove('k-klas'); kerstIntro() };
   $('#kCheck').onclick = controleer;
   koppelInvoer(q);
+  const fv = $('#kFilm'); if (fv) { const sp = () => { fv.currentTime = 0; const p = fv.play(); if (p && p.catch) p.catch(() => {}) }; $('#kFilmOpnieuw').onclick = sp; fv.onclick = sp }
   if (kanLezen()) $('#kLees').onclick = () => leesVoor(voorleesVraag(q));
 }
 // Voorlezen alleen met Aoede (zelfde stem en server als de vakken, begrijpend-lezen/aoede.js), alleen als je op de knop tikt.

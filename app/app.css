@@ -193,3 +193,8 @@ body.k-klas .k-beeld{max-width:420px}
 .luisterbalk.vast{position:fixed;left:0;right:0;top:0;max-width:none;height:6px;margin:0;border-radius:0;z-index:9999;opacity:0;pointer-events:none}
 .luisterbalk.vast.aan{opacity:1}
 .s-ringen.zes{flex-wrap:wrap;justify-content:flex-start;row-gap:8px}.s-ringen.zes .s-ring{width:31%}
+/* Kerstquiz: vraag met filmpje */
+.k-film{position:relative;max-width:360px;margin:10px auto 4px}
+.k-film video{display:block;width:100%;height:auto;border-radius:12px;background:#0B1430;cursor:pointer}
+.k-filmknop{display:block;margin:6px auto 0;border:0;background:none;color:var(--on-tekst,#1B2B4B);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;min-height:44px}
+body.k-klas .k-film{max-width:520px}
