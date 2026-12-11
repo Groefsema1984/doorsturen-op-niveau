@@ -70,6 +70,7 @@ MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Lees alinea 2. Wat leerde Ebbinghaus?
 MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Omdat Ebbinghaus de toets maakte
 MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Omdat Ebbinghaus ook Engels leerde
 MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Waarom noemt de schrijver het onderzoek van Ebbinghaus?
+MORFOLOGIK_RULE_NL_NL | Eikepage | Aan: Op Niveau, Eikepage 14, 1906 DT Limmen, info@op-niveau.nl
 MORFOLOGIK_RULE_NL_NL | Eikepage | Eikepage 14, 1906 DT Limmen
 MORFOLOGIK_RULE_NL_NL | Enfant | Il est né, le divin Enfant
 MORFOLOGIK_RULE_NL_NL | Epperson | Frank Epperson liet per ongeluk limonade met een stokje buiten bevriezen, en zo ontstond de ijslolly.
@@ -107,7 +108,6 @@ MORFOLOGIK_RULE_NL_NL | Jólasveinar | Klopt. In IJsland komen in de verhalen in
 MORFOLOGIK_RULE_NL_NL | Katniss | Katniss moet overleven in een wrede wedstrijd.
 MORFOLOGIK_RULE_NL_NL | Kiritimati | De naam "Kiritimati" (Christmaseiland in Kiribati) komt van het Engelse woord Christmas.
 MORFOLOGIK_RULE_NL_NL | Kiritimati | Encyclopaedia Britannica, Kiritimati
-MORFOLOGIK_RULE_NL_NL | Kiritimati | Kiritimati (Kiribati) is in december 13 uur later dan Nederland. Als het daar 00.00 uur is op eerste kerstdag, hoe laat is het dan in Nederland op kerstavond? T
 MORFOLOGIK_RULE_NL_NL | Kiritimati | Kijk het filmpje. Op Kiritimati (UTC+14) begint kerst als een van de eerste plekken ter wereld. Hoe laat is het dan in Nederland (UTC+1)? Geef alleen het uur, b
 MORFOLOGIK_RULE_NL_NL | Kiritimati | Kiritimati (Kiribati) is in december 13 uur later dan Nederland. Als het daar 00.00 uur is op eerste kerstdag, hoe laat is het dan in Nederland op kerstavond? T
 MORFOLOGIK_RULE_NL_NL | Kiritimati | Kiritimati loopt 13 uur voor op Nederland. Middernacht min 13 uur is 11.00 uur. In Nederland is het dan 24 december, 11 uur ’s ochtends.
@@ -360,6 +360,10 @@ NL_CHECKCASE_OMA | Oma | De zin ervoor is "Oma is jarig." De taart is dus voor o
 NL_CHECKCASE_OMA | Oma | Wij vieren Kerst bij Opa en Oma.
 NL_CHECKCASE_OPA | Opa | In alinea 2 staat: "Opa keek me aan alsof ik had voorgesteld om zelf de koeien te gaan melken." Wat bedoelt de schrijver?
 NL_CHECKCASE_OPA | Opa | Wij vieren Kerst bij Opa en Oma.
+NL_CHECKCASE_PABO | Pabo | Geen garantie op slagen: Pabo op Niveau helpt u oefenen, maar we garanderen niet dat u de toets haalt.
+NL_CHECKCASE_PABO | Pabo | Niet van Cito of de pabo: Pabo op Niveau is niet verbonden aan Cito, de pabo's of de overheid. De oefenvragen zijn eigen werk. Welke toets u moet maken en wanne
+NL_CHECKCASE_PABO | Pabo | Pabo op Niveau (op-niveau.nl/pabo) is een oefensite voor de rekentoets van de pabo (RWT) en de toelatingstoetsen aardrijkskunde, geschiedenis en natuur en techn
+NL_CHECKCASE_PABO | Pabo | Versie 11 december 2026 (Compleet of één vak). Deze voorwaarden gelden voor het thuisabonnement op de apps van Op Niveau, voor de losse typcursus Typen op Nivea
 NL_CHECKCASE_PAPA | Papa | Er staat: "Papa mag het niet weten."
 NL_SIMPLE_REPLACE_FF | ff | Als ik mijn leerlingen vraag hoe hun weekend was, krijg ik in de klassenapp een duim, een lachend gezichtje of hooguit "ff chillen".
 NL_SIMPLE_REPLACE_FRYSLÂN | Fryslân | Dokkum ligt in Friesland (Fryslân). Het is een van de elf steden van de Elfstedentocht.
