@@ -278,3 +278,16 @@ tr.combi th,tr.combi td{color:var(--on-ink)}
   .on-balk nav::-webkit-scrollbar{display:none}
   .on-balk nav .on-tab{white-space:nowrap;padding:.3rem .4rem;font-size:.78rem}
 }
+/* Lichte kop onder de navy balk (stijl voorpagina 11-12) */
+.licht-held{background:linear-gradient(180deg,#FFF6EA 0%,#FFFDF9 100%);color:var(--on-ink);position:relative;overflow:hidden}
+.licht-held .on-label,.licht-held .on-label.geel{color:#B4570F}
+.licht-held h1{color:var(--on-navy)}
+.licht-held h1 span{color:#B4570F}
+.licht-held .lead{color:#33405F}
+.licht-held .on-knop-rand{color:var(--on-navy);border-color:var(--on-navy)}
+.licht-held .vp-vink{color:#33405F}
+.licht-held .vp-vink li::before{color:#13897C}
+.licht-held a:not(.on-knop){color:#B4570F}
+.vp-golf{height:8px;background:linear-gradient(90deg,#F28C28,#F7C948,#22B8A7,#7B55D6)}
+.on-banner:not(:has(.held)):not(:has(.vp-held)){padding-bottom:0}
+.licht-held .vp-held h1 span,.licht-held h1 span{color:#B4570F}
