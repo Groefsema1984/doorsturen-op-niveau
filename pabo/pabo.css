@@ -116,7 +116,7 @@
    Navy kop met eigen woordmerk "Pabo op Niveau", geel als accent, warme ondergrond, witte kaarten,
    een eigen kleur per toets. De oefenschermen blijven strak. Altijd licht. */
 body.pabo{--p-navy:#0C1D48;--p-geel:#F7C948;--p-geel-d:#C9A12E;--p-acc:#1F5F8B;--p-acc-bg:#E8F0F6;--p-bg:#F7F5F0;--p-zacht:#5B6577;
-  --p-rek:#D9702A;--p-ak:#1E8A79;--p-gs:#B0503A;--p-nt:#4E7D36;--p-vak:var(--p-acc);
+  --p-rek:#B85A1C;--p-ak:#17796A;--p-gs:#B0503A;--p-nt:#4E7D36;--p-vak:var(--p-acc);
   --on-vak:var(--p-acc);--on-radius:14px;--on-radius-klein:8px;--on-bg:var(--p-bg);background:var(--p-bg)}
 body.pabo.pabo-rek{--p-vak:var(--p-rek)}body.pabo.pabo-ak{--p-vak:var(--p-ak)}body.pabo.pabo-gs{--p-vak:var(--p-gs)}body.pabo.pabo-nt{--p-vak:var(--p-nt)}
 body.pabo a{color:var(--p-acc)}
@@ -200,7 +200,7 @@ body.pabo .p-stip.oranje,body.pabo .p-vg-balk .oranje{background:#D9A23A}
 @media (max-width:900px){.p-toetsen{grid-template-columns:repeat(2,minmax(0,1fr))}.p-held,.p-proef{grid-template-columns:1fr;gap:2rem}.p-band{grid-template-columns:1fr;padding:2rem}}
 @media (max-width:640px){.p-toetsen,.p-stap,body.pabo .p-faq{grid-template-columns:1fr}.p-held{padding-top:1.4rem!important;padding-bottom:3rem!important}.p-balk{flex-wrap:nowrap}}
 /* alleen instaptoetsen open */
-.p-keuze.dicht{opacity:.6;border-style:dashed;border-left-style:solid}
+.p-keuze.dicht{opacity:1;background:#FBFAF7;border-style:dashed;border-left-style:solid}
 .p-keuze.dicht b::after{content:"🔒 Volledige toegang";margin-left:.6rem;font-family:var(--on-tekst);font-weight:600;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:var(--on-zacht);border:1px solid var(--on-lijn);border-radius:4px;padding:.05rem .4rem;vertical-align:middle}
 .p-slot h2{margin-top:.6rem}
 .p-uv-tip{color:#1B2433}

@@ -125,7 +125,7 @@
     'Tijdens de winterslaap dalen de lichaamstemperatuur en de hartslag sterk. Zo komt de egel de winter door op zijn vetvoorraad.');
   mc('B.3.3', 'b', 'Welke factor is een biotische factor waaraan een dier zich moet aanpassen?', 'De aanwezigheid van roofdieren', ['De temperatuur in de winter', 'De hoeveelheid regen per jaar', 'De zuurgraad van de bodem'],
     'Biotische factoren zijn levende factoren, zoals roofdieren, prooien en concurrenten. De andere drie zijn abiotisch.');
-  mc('B.3.2', 'b', 'Het mannetje van de driedoornige stekelbaars krijgt in de paartijd een rode buik. Waarvoor dient dit?', 'Om vrouwtjes te lokken en andere mannetjes af te schrikken', ['Om zich te verstoppen tussen de planten', 'Om warmte van de zon vast te houden', 'Om in troebel water voedsel te vinden'],
+  mc('B.3.2', 'b', 'Het mannetje van de driedoornige stekelbaars krijgt in de paartijd een rode buik. Waarvoor dient dit?', 'Om vrouwtjes te lokken en andere mannetjes af te schrikken', ['Om zich tussen de waterplanten te verstoppen voor vijanden', 'Om in de paartijd extra warmte van de zon op te vangen', 'Om in troebel water makkelijker voedsel te kunnen vinden'],
     'Dit is gedrag dat bij de voortplanting hoort. De rode kleur is een signaal voor soortgenoten.');
   jo('B.3.1', JO, [['Hormonen worden via het bloed door het lichaam vervoerd.', true], ['Zenuwen geven signalen sneller door dan hormonen.', true], ['Een reflex moet je eerst lang oefenen.', false]],
     'Een reflex is aangeboren en gaat vanzelf. Zenuwsignalen zijn binnen een fractie van een seconde op hun plek, hormonen werken trager maar langer.');
@@ -155,7 +155,7 @@
     'Een zwangerschap duurt ongeveer 40 weken, gerekend vanaf de eerste dag van de laatste menstruatie. Dat is ruim 9 maanden.');
   mc('B.5.1', 'b', 'Wat is de functie van de placenta?', 'Uitwisselen van stoffen tussen het bloed van moeder en kind', ['Het kind beschermen tegen stoten van buitenaf', 'Het kind al in de baarmoeder met de longen laten ademen', 'Melk maken voor het kind na de geboorte'],
     'Via de navelstreng en de placenta krijgt het kind voedsel en zuurstof. Het vruchtwater beschermt het kind tegen stoten.');
-  mc('B.5.2', 'b', 'Wat heeft een zaadje nodig om te ontkiemen?', 'Water, zuurstof en een geschikte temperatuur', ['Licht en mest in de grond', 'Alleen licht en verder niets', 'Koolstofdioxide en zand'],
+  mc('B.5.2', 'b', 'Wat heeft een zaadje nodig om te ontkiemen?', 'Water, zuurstof en een geschikte temperatuur', ['Licht, mest en voedingsstoffen uit de grond', 'Licht, water en een warme, droge plek', 'Koolstofdioxide, zonlicht en zand'],
     'De meeste zaden ontkiemen ook in het donker: ze teren eerst op hun eigen reservevoedsel. Licht hebben ze pas nodig als er blaadjes zijn.');
   vo('B.5.3', 'Zet de levenscyclus van een vlinder in de goede volgorde.', ['Eitje', 'Rups', 'Pop', 'Vlinder'],
     'Een vlinder heeft een volledige gedaanteverwisseling: ei, larve (rups), pop en volwassen dier.');
@@ -356,7 +356,7 @@
     'Grafiek: de temperatuur stijgt van −20 °C naar 0 °C, blijft van minuut 2 tot 6 op 0 °C, stijgt dan naar 100 °C en blijft daarna op 100 °C.') };
   fmc('B.6.3', 't', 'Wat gebeurt er tussen minuut 2 en minuut 6?', 'Het ijs smelt; de temperatuur blijft 0 °C.', ['Het water kookt; de temperatuur blijft gelijk.', 'Er wordt geen warmte meer toegevoegd.', 'Het ijs wordt kouder.'], smelt,
     'Tijdens het smelten gaat alle warmte naar het losmaken van de moleculen uit hun vaste plek in het ijs. Daarom blijft de temperatuur gelijk tot al het ijs gesmolten is.');
-  fmc('B.6.4', 'v', 'Na minuut 10 blijft de temperatuur 100 °C, terwijl er nog steeds wordt verwarmd. Hoe verklaar je dat met het molecuulmodel?', 'De energie wordt gebruikt om moleculen los van elkaar te maken: het water verdampt.', ['De moleculen gaan steeds langzamer bewegen.', 'De moleculen worden zelf groter.', 'Er komen nieuwe moleculen bij uit de lucht.'], smelt,
+  fmc('B.6.4', 'v', 'Na minuut 10 blijft de temperatuur 100 °C, terwijl er nog steeds wordt verwarmd. Hoe verklaar je dat met het molecuulmodel?', 'De energie wordt gebruikt om moleculen los van elkaar te maken: het water verdampt.', ['De moleculen bewegen steeds langzamer, dus de temperatuur stijgt niet.', 'De moleculen worden zelf groter en nemen zo de warmte op.', 'Er komen nieuwe moleculen uit de lucht bij die de warmte opnemen.'], smelt,
     'Bij het koken krijgen moleculen genoeg energie om uit de vloeistof te ontsnappen. De temperatuur stijgt pas weer als al het water verdampt is.');
 
   // Proeven en tabellen
@@ -393,9 +393,9 @@
     'Geluidsniveau meet je met een decibelmeter. Een thermometer meet temperatuur, een krachtmeter kracht.');
 
   // Biologie: vorm en functie, systemen, ontwikkeling
-  mc('B.1.2', 't', 'Waarom hebben de longen heel veel kleine longblaasjes?', 'Zo is het oppervlak groot en kan er veel zuurstof in het bloed komen.', ['Zo kunnen de longen veel lucht lang vasthouden.', 'Zo wordt de lucht in de longen warm gemaakt.', 'Zo kan er meer voedsel in het bloed komen.'],
+  mc('B.1.2', 't', 'Waarom hebben de longen heel veel kleine longblaasjes?', 'Zo is het oppervlak groot en kan er veel zuurstof in het bloed komen.', ['Zo kunnen de longen veel lucht lang vasthouden voor later.', 'Zo wordt de ingeademde lucht snel warm en vochtig gemaakt.', 'Zo kan er via de longen ook veel voedsel in het bloed komen.'],
     'Alle longblaasjes samen hebben een oppervlak van tientallen vierkante meters. Daardoor kan de gaswisseling snel gaan.');
-  mc('B.1.2', 't', 'Waarom hebben plantenwortels veel wortelharen?', 'Ze vergroten het oppervlak, zodat de plant meer water kan opnemen.', ['Ze beschermen de wortel tegen insecten.', 'Ze maken suiker met behulp van zonlicht.', 'Ze houden de plant warm in de winter.'],
+  mc('B.1.2', 't', 'Waarom hebben plantenwortels veel wortelharen?', 'Ze vergroten het oppervlak, zodat de plant meer water kan opnemen.', ['Ze beschermen de wortel tegen insecten en schimmels in de grond.', 'Ze maken onder de grond suiker met behulp van een beetje licht.', 'Ze houden de wortel in de winter warm, zodat hij niet bevriest.'],
     'Ook hier past de vorm bij de functie: hoe groter het oppervlak, hoe meer water en mineralen de plant kan opnemen.');
   mc('B.2.4', 'b', 'Waarom werken spieren altijd in paren, zoals de biceps en de triceps?', 'Een spier kan alleen trekken, niet duwen.', ['Eén spier is te zwak voor een arm.', 'De ene spier rust altijd terwijl de andere werkt.', 'Zo kunnen de botten niet breken.'],
     'De biceps trekt je onderarm omhoog. Om hem weer te strekken, moet de triceps aan de andere kant trekken.');
@@ -403,9 +403,9 @@
     'Een kogelgewricht kan alle kanten op, zoals de schouder en de heup. Knie, elleboog en vingers zijn scharniergewrichten.');
   mc('B.2.6', 't', 'In een sloot komt veel mest terecht. Wat gebeurt er dan vaak?', 'Algen groeien hard, het zuurstofgehalte daalt en vissen gaan dood.', ['Er komen meer vissen, want er is meer voedsel.', 'Het water wordt helderder door de mest.', 'Er verandert niets, want mest is natuurlijk.'],
     'Mest bevat veel voedingsstoffen. Algen groeien explosief en sterven af. Bij het afbreken daarvan gebruiken bacteriën veel zuurstof, zodat vissen stikken.');
-  mc('B.2.6', 'v', 'Waarom is een ecosysteem met veel verschillende soorten meestal stabieler?', 'Als één soort verdwijnt, zijn er andere soorten die de rol kunnen overnemen.', ['Veel soorten eten elkaar sneller op.', 'Bij veel soorten is er minder voedsel voor iedereen.', 'Veel soorten zorgen voor meer regen.'],
+  mc('B.2.6', 'v', 'Waarom is een ecosysteem met veel verschillende soorten meestal stabieler?', 'Als één soort verdwijnt, zijn er andere soorten die de rol kunnen overnemen.', ['Met veel soorten eten de dieren elkaar sneller op, dus blijft het klein.', 'Bij veel soorten is er minder voedsel, dus groeien er minder dieren.', 'Veel soorten planten zorgen samen voor meer regen in het gebied.'],
     'In een voedselweb met veel verbindingen kan een rover ander voedsel zoeken als één prooisoort wegvalt.');
-  mc('B.5.2', 'b', 'Wat heeft een zaadje nodig om te kiemen?', 'Water, zuurstof en een geschikte temperatuur', ['Licht, mest en aarde', 'Alleen licht en water', 'Kooldioxide en zonlicht'],
+  mc('B.5.2', 'b', 'Wat heeft een zaadje nodig om te kiemen?', 'Water, zuurstof en een geschikte temperatuur', ['Licht, mest en vruchtbare aarde', 'Alleen licht en een beetje water', 'Kooldioxide, zonlicht en zand'],
     'Een zaadje heeft eigen voedsel bij zich. Licht is pas nodig als het kiemplantje bladeren heeft en zelf aan fotosynthese gaat doen.');
   vo('B.5.3', 'Zet de levenscyclus van de kikker in de goede volgorde.', ['Eitjes (kikkerdril)', 'Kikkervisje met kieuwen', 'Kikkervisje met poten', 'Jonge kikker'],
     'Een kikker heeft een gedaanteverwisseling. Het kikkervisje leeft in het water en ademt met kieuwen. De kikker ademt met longen en door zijn huid.');
@@ -415,7 +415,7 @@
     'De andere vogels broeden het koekoeksei uit en voeren het jong, ook als het veel groter wordt dan zij zelf.');
   mc('B.5.5', 't', 'Een eeneiige tweeling groeit apart op. Als volwassenen zijn ze niet precies even lang. Hoe komt dat?', 'Ook de omgeving, zoals voeding, bepaalt hoe je je ontwikkelt.', ['Eeneiige tweelingen hebben verschillende genen.', 'De lengte wordt alleen door de omgeving bepaald.', 'Een van beiden heeft een chromosoom minder.'],
     'Eeneiige tweelingen hebben dezelfde genen (aanleg). Verschillen ontstaan door de omgeving, zoals voeding, ziekte en beweging.');
-  mc('B.5.6', 'v', 'Bacteriën worden ongevoelig voor een antibioticum als mensen het te vaak gebruiken. Hoe past dat bij evolutie?', 'De paar bacteriën die toevallig ongevoelig zijn, overleven en vermenigvuldigen zich.', ['De bacteriën leren het antibioticum te verdragen.', 'Het antibioticum verandert vanzelf in een vitamine.', 'De bacteriën worden groter en sterker.'],
+  mc('B.5.6', 'v', 'Bacteriën worden ongevoelig voor een antibioticum als mensen het te vaak gebruiken. Hoe past dat bij evolutie?', 'De paar bacteriën die toevallig ongevoelig zijn, overleven en vermenigvuldigen zich.', ['De bacteriën leren het antibioticum te verdragen en geven dat door.', 'Het antibioticum verandert in het lichaam vanzelf in een vitamine.', 'De bacteriën worden door het antibioticum groter en sterker.'],
     'Dit is natuurlijke selectie: door variatie zijn sommige bacteriën toevallig resistent. Die blijven over en geven die eigenschap door.');
 
   // Materialen, energie, elektriciteit, licht, krachten
@@ -423,7 +423,7 @@
     'De bodem moet de warmte doorgeven aan het eten. Het handvat moet koel blijven, zodat je je niet brandt.');
   mc('B.6.2', 't', 'Waarom zijn veel fietsframes van aluminium?', 'Aluminium is licht, sterk en roest niet.', ['Aluminium is het goedkoopste metaal.', 'Aluminium is magnetisch.', 'Aluminium buigt makkelijk, dus het frame veert mee.'],
     'Bij een fiets telt het gewicht. Aluminium heeft een lage dichtheid en is toch stevig.');
-  mc('B.6.5', 't', 'Hoe scheid je zand uit zout water, zodat je daarna ook het zout overhoudt?', 'Eerst filtreren, daarna het water laten verdampen', ['Eerst indampen, daarna bezinken', 'Alleen filtreren', 'Alleen een magneet gebruiken'],
+  mc('B.6.5', 't', 'Hoe scheid je zand uit zout water, zodat je daarna ook het zout overhoudt?', 'Eerst filtreren, daarna het water laten verdampen', ['Eerst indampen, daarna het zand laten bezinken', 'Alleen filtreren, dan blijft het zout op het filter', 'Een magneet gebruiken en daarna het water koken'],
     'Zand blijft in het filter achter. Het zout is opgelost en gaat door het filter. Als het water verdampt, blijft het zout over.');
   mc('B.7.1', 'b', 'Welke energiebron is niet duurzaam?', 'Aardgas', ['Zonne-energie', 'Windenergie', 'Waterkracht'],
     'Aardgas is een fossiele brandstof: de voorraad raakt op en bij verbranden komt CO₂ vrij.');
@@ -435,7 +435,7 @@
     'Meer windingen en een grotere stroom geven een sterker magnetisch veld. Een ijzeren kern maakt het veld nog sterker.');
   mc('B.7.7', 'b', 'Waarom wijst een kompasnaald naar het noorden?', 'De aarde gedraagt zich als een grote magneet.', ['De naald wordt door de zon aangetrokken.', 'Aan de Noordpool staat een grote ijzeren paal.', 'De wind draait de naald altijd naar het noorden.'],
     'De kompasnaald is een klein magneetje dat zich richt naar het magnetisch veld van de aarde.');
-  mc('B.7.8', 't', 'Wat is het verschil tussen een broodrooster met een tijdknop en een cv-ketel met een thermostaat?', 'De thermostaat meet de temperatuur en past de verwarming aan; de broodrooster doet dat niet.', ['De broodrooster meet hoe bruin het brood is.', 'De thermostaat werkt alleen met een tijdknop.', 'Er is geen verschil: allebei zijn het regelsystemen.'],
+  mc('B.7.8', 't', 'Wat is het verschil tussen een broodrooster met een tijdknop en een cv-ketel met een thermostaat?', 'De thermostaat meet de temperatuur en past de verwarming aan; de broodrooster doet dat niet.', ['De broodrooster meet hoe bruin het brood is en stopt dan vanzelf.', 'De thermostaat werkt alleen met een vaste tijd, net als de tijdknop.', 'Er is geen verschil: allebei meten ze iets en sturen ze zichzelf bij.'],
     'Bij sturen gaat een apparaat aan en uit zonder te meten (broodrooster met tijd). Bij regelen meet een sensor en wordt er bijgestuurd: terugkoppeling.');
   mc('B.7.8', 'b', 'Welk onderdeel van een regelsysteem is de sensor bij een automatische deur?', 'De bewegingsmelder', ['De motor die de deur opent', 'De deur zelf', 'De stroomkabel'],
     'Een regelsysteem heeft een sensor (meet), een verwerker (beslist) en een actuator (doet iets, zoals de motor).');
@@ -449,9 +449,9 @@
     'Een bolle lens maakt van een voorwerp dat ver weg is een klein, omgekeerd beeld vlak achter de lens.');
   mc('B.9.3', 'b', 'Waarom schiet je naar voren als een bus hard remt?', 'Je lichaam wil met dezelfde snelheid doorgaan.', ['De bus duwt je naar voren.', 'De lucht in de bus duwt je naar voren.', 'Je wordt zwaarder als de bus remt.'],
     'Dit heet traagheid. Zonder kracht verandert je snelheid niet. Een gordel levert de kracht die jou afremt.');
-  mc('B.9.3', 't', 'Wat is nodig om met de fiets een bocht te maken?', 'Een kracht naar het midden van de bocht, geleverd door de wrijving van de banden', ['Een kracht naar de buitenkant van de bocht', 'Helemaal geen kracht als je even hard blijft fietsen', 'Een kracht naar achteren, door te remmen'],
+  mc('B.9.3', 't', 'Wat is nodig om met de fiets een bocht te maken?', 'Een kracht naar het midden van de bocht, geleverd door de wrijving van de banden', ['Een kracht naar de buitenkant van de bocht, die je naar buiten duwt', 'Helemaal geen kracht, zolang je even hard blijft doorfietsen', 'Een kracht naar achteren, die je krijgt door in de bocht te remmen'],
     'Van richting veranderen vraagt om een resulterende kracht. Op een glad wegdek is er te weinig wrijving en glijd je rechtdoor.');
-  mc('B.9.2', 't', 'Een auto rijdt op de snelweg met een constante snelheid van 100 km/h. Wat weet je dan over de krachten op de auto?', 'De resulterende kracht is nul: de motorkracht is even groot als de wrijving.', ['De motorkracht is groter dan de wrijving.', 'Er werken helemaal geen krachten op de auto.', 'De wrijving is groter dan de motorkracht.'],
+  mc('B.9.2', 't', 'Een auto rijdt op de snelweg met een constante snelheid van 100 km/h. Wat weet je dan over de krachten op de auto?', 'De resulterende kracht is nul: de motorkracht is even groot als de wrijving.', ['De motorkracht is groter dan de wrijving, anders zou de auto stoppen.', 'Er werken helemaal geen krachten op de auto, want hij versnelt niet.', 'De wrijving is groter dan de motorkracht, want de auto versnelt niet.'],
     'Bij een constante snelheid heffen de krachten elkaar op. De motor moet wel blijven duwen, anders remmen de luchtweerstand en de rolweerstand de auto af.');
   mc('B.9.6', 't', 'Waarom zie je in kranen en bruggen veel driehoeken?', 'Een driehoek verandert niet van vorm als je erop duwt.', ['Driehoeken gebruiken het meeste materiaal.', 'Driehoeken zijn mooier om te zien.', 'In een driehoek kan de wind beter doorwaaien.'],
     'Een vierkant van staven kan scheef worden geduwd. Een driehoek is een stabiele vorm. Daarom maak je constructies stevig met schoren.');
@@ -480,7 +480,7 @@
   vo('A.1.1', 'Zet de fasen van de onderzoekscyclus in de goede volgorde.', ['Een vraag bedenken over iets wat je opvalt', 'Een verwachting (hypothese) opschrijven', 'Het experiment opzetten en uitvoeren', 'De resultaten verwerken en een conclusie trekken', 'Presenteren en terugkijken'],
     'Eerst verwonder je je en stel je een vraag. Dan voorspel je, test je eerlijk, trek je een conclusie en laat je zien wat je hebt ontdekt.');
   mc('A.1.1', 't', 'Je wilt weten of een plant sneller groeit bij meer licht. Welke onderzoeksmethode past het best?',
-    'Een experiment met planten die alleen verschillen in de hoeveelheid licht', ['Een enquête onder tuinders', 'In een boek opzoeken hoe hoog de plant wordt', 'Eén plant een week lang bekijken'],
+    'Een experiment met planten die alleen verschillen in de hoeveelheid licht', ['Een enquête onder tuinders over hoe hun planten groeien', 'In een boek opzoeken hoe hoog deze plant meestal wordt', 'Eén plant een week lang in het licht bekijken en meten'],
     'Bij een eerlijk experiment verander je maar één ding (de hoeveelheid licht) en houd je de rest gelijk: zelfde soort, water, potgrond en temperatuur.');
   mc('A.2.2', 't', 'Je ontwerpt een drinkbeker voor peuters. Welke eis gaat over de vorm, en niet over het materiaal?',
     'De beker mag niet omvallen als hij op tafel staat.', ['De beker mag niet breken als hij valt.', 'De beker moet in de vaatwasser kunnen.', 'De beker mag geen schadelijke stoffen afgeven.'],
@@ -489,7 +489,7 @@
     'Karton en plakband', ['Staal', 'Beton', 'Glas'],
     'Een eerste prototype moet snel te maken en makkelijk aan te passen zijn. Karton is daar ideaal voor.');
   mc('A.3.2', 't', 'Je moet een rond gat van 8 mm in een houten plankje maken. Welk gereedschap kies je?',
-    'Een boormachine met een houtboor van 8 mm', ['Een figuurzaag', 'Een vijl', 'Een hamer en een spijker'],
+    'Een boormachine met een houtboor van 8 mm', ['Een figuurzaag met een fijn zaagblad voor hout', 'Een ronde vijl waarmee je het gat uitvijlt', 'Een hamer en een spijker, en daarna een vijl'],
     'Een boor maakt een recht, rond gat van precies de goede maat. Met een figuurzaag zaag je bochten en figuren uit.');
   mc('B.1.1', 't', 'Welk celonderdeel hebben plantencellen wel en dierlijke cellen niet?',
     'Een celwand', ['Een celkern', 'Een celmembraan', 'Cytoplasma'],
@@ -498,10 +498,10 @@
     'Zo kunnen stoffen makkelijk tussen het bloed en de cellen worden uitgewisseld.', ['Zo kan het bloed er met hoge druk doorheen stromen.', 'Zo kunnen de haarvaten makkelijk uitrekken bij sporten.', 'Zo blijft het bloed in de haarvaten warm.'],
     'Vorm past bij functie: door een wand van één cellaag dik gaan zuurstof, voedingsstoffen en afvalstoffen snel naar en uit de cellen. Hoge druk zit juist in de slagaders, die dikke, stevige wanden hebben.');
   mc('B.1.3', 'b', 'Een walvis is een zoogdier en geen vis. Welk kenmerk laat dat zien?',
-    'Hij ademt met longen en zoogt zijn jongen.', ['Hij leeft in zee.', 'Hij heeft vinnen.', 'Hij eet plankton of vis.'],
+    'Hij ademt met longen en zoogt zijn jongen.', ['Hij leeft in zee en zwemt met zijn staart.', 'Hij heeft vinnen en een gladde huid.', 'Hij eet plankton of kleine visjes.'],
     'Bij het indelen kijk je naar kenmerken als ademhaling en voortplanting, niet naar waar een dier leeft.');
   mc('B.2.1', 't', 'Waarom is fotosynthese ook voor dieren onmisbaar?',
-    'Planten maken er voedsel (glucose) en zuurstof mee, en daar leven dieren van.', ['Planten nemen er zuurstof mee op uit de lucht.', 'Fotosynthese maakt de bodem vruchtbaar.', 'Planten maken er water mee.'],
+    'Planten maken er voedsel (glucose) en zuurstof mee, en daar leven dieren van.', ['Planten nemen er zuurstof mee op, zodat de lucht schoon blijft.', 'Fotosynthese maakt de bodem vruchtbaar, zodat er meer gras groeit.', 'Planten maken er water mee, en dat water drinken de dieren.'],
     'Bij fotosynthese maken planten met licht, water en koolstofdioxide glucose en zuurstof. Elke voedselketen begint bij planten.');
   mc('B.2.3', 'b', 'Welke voedingsstof is vooral nodig voor groei en herstel van het lichaam?',
     'Eiwitten', ['Koolhydraten', 'Vetten', 'Vezels'],
@@ -510,10 +510,10 @@
     'Vezels zorgen voor een goede darmwerking.', ['Vezels leveren de meeste energie.', 'Vezels maken je botten sterk.', 'Vezels vervoeren zuurstof in het bloed.'],
     'Vezels uit volkorenproducten, groente en fruit worden niet verteerd, maar houden de darmen goed werkend.');
   mc('B.2.4', 't', 'Waarom werken spieren bij een gewricht in paren, zoals de biceps en de triceps?',
-    'Een spier kan alleen trekken door samen te trekken, niet duwen.', ['Een spier wordt anders te snel moe.', 'Een spier kan alleen duwen.', 'Zo kan het bot sneller groeien.'],
+    'Een spier kan alleen trekken door samen te trekken, niet duwen.', ['Een spier wordt anders te snel moe en moet dan rusten.', 'Een spier kan alleen duwen, dus de andere moet trekken.', 'Zo kan het bot tussen de spieren sneller groeien.'],
     'De biceps buigt je arm, de triceps strekt hem weer. Elke spier trekt in één richting.');
   mc('B.2.5', 'b', 'Hoe helpt een vaccinatie je lichaam?',
-    'Je afweersysteem maakt alvast antistoffen, zodat het de ziekteverwekker later snel herkent.', ['Het vaccin doodt alle bacteriën in je lichaam.', 'Het vaccin werkt als een antibioticum tegen virussen.', 'Je kunt daarna nooit meer ziek worden.'],
+    'Je afweersysteem maakt alvast antistoffen, zodat het de ziekteverwekker later snel herkent.', ['Het vaccin doodt meteen alle bacteriën en virussen in je lichaam.', 'Het vaccin werkt als een antibioticum dat virussen in je bloed doodt.', 'Je kunt daarna nooit meer ziek worden, ook niet van andere ziektes.'],
     'Een vaccin bevat een onschadelijke vorm of een stukje van de ziekteverwekker. Je lichaam leert die herkennen.');
   mc('B.3.2', 't', 'Een egel houdt in de winter een winterslaap. Waarom?',
     'In de winter is er weinig voedsel, en zo bespaart hij energie.', ['In de winter is het te licht om te jagen.', 'Hij moet dan zijn jongen verzorgen.', 'Egels kunnen niet tegen sneeuw op hun stekels.'],
@@ -522,7 +522,7 @@
     'De cactus verdampt minder water.', ['De cactus vangt meer zonlicht op.', 'De cactus groeit er sneller door.', 'De cactus maakt er meer zaden mee.'],
     'Grote, platte bladeren verliezen veel water. Stekels hebben een klein oppervlak en beschermen de plant ook tegen dieren.');
   mc('B.4.1', 'b', 'Wat is bestuiving bij planten?',
-    'Stuifmeel komt op de stamper van een bloem terecht.', ['Een zaadje valt op de grond.', 'De plant krijgt water van de regen.', 'De bloem gaat open in de zon.'],
+    'Stuifmeel komt op de stamper van een bloem terecht.', ['Een zaadje valt uit de vrucht op de grond.', 'De plant krijgt via de bladeren water van de regen.', 'De bloem gaat in de ochtend open in de zon.'],
     'Insecten of de wind brengen stuifmeel naar de stamper. Daarna kan de bevruchting plaatsvinden.');
   mc('B.4.2', 't', 'Kikkers leggen hun eitjes in het water, waar ze buiten het lichaam worden bevrucht. Hoe heet dat?',
     'Uitwendige bevruchting', ['Inwendige bevruchting', 'Ongeslachtelijke voortplanting', 'Bestuiving'],
@@ -531,7 +531,7 @@
     '23', ['46', '92', '12'],
     'Geslachtscellen hebben de helft van de chromosomen. Bij de bevruchting komen 23 van de moeder en 23 van de vader samen: weer 46.');
   mc('B.5.1', 'b', 'Hoe krijgt een ongeboren baby voedsel en zuurstof?',
-    'Via de placenta en de navelstreng, uit het bloed van de moeder', ['Via de eigen longen', 'Door vruchtwater te drinken', 'Via de maag van de moeder'],
+    'Via de placenta en de navelstreng, uit het bloed van de moeder', ['Via de eigen longen, die al in de buik ademen', 'Door vruchtwater te drinken en te verteren', 'Via een buisje vanuit de maag van de moeder'],
     'In de placenta gaan voedingsstoffen en zuurstof van het bloed van de moeder naar het bloed van de baby. De longen werken pas na de geboorte.');
   mc('B.5.1', 'b', 'Waar nestelt een bevruchte eicel zich bij de mens?',
     'In het baarmoederslijmvlies', ['In de eierstok', 'In de eileider', 'In de vagina'],
@@ -539,7 +539,7 @@
   vo('B.5.2', 'Zet de ontwikkeling van een boon in de goede volgorde.', ['Het zaad neemt water op en zwelt', 'Het worteltje komt naar buiten', 'Het stengeltje met de eerste blaadjes groeit omhoog', 'De plant krijgt bloemen', 'Er groeien peulen met nieuwe zaden'],
     'Eerst kiemt het zaad: het zwelt en maakt een wortel. Daarna groeit de plant, bloeit hij en vormt hij nieuwe zaden.');
   mc('B.5.2', 't', 'Een boon kiemt ook in het donker, maar het kiemplantje groeit daarna slecht. Waarom?',
-    'Voor het kiemen gebruikt het zaad zijn eigen voedselvoorraad; daarna heeft de plant licht nodig voor fotosynthese.', ['Zaden hebben licht nodig om water op te nemen.', 'In het donker is het te koud.', 'In het donker is er geen zuurstof.'],
+    'Het kiemen gaat op de eigen voedselvoorraad; daarna is licht nodig voor fotosynthese.', ['Zaden hebben licht nodig om water uit de grond op te nemen.', 'In het donker is het te koud, waardoor de plant langzaam groeit.', 'In het donker is er geen zuurstof, dus kan de plant niet ademen.'],
     'Het zaad bevat reservevoedsel. Als dat op is, moet de plant zelf voedsel maken, en daarvoor is licht nodig.');
   vo('B.5.3', 'Zet de ontwikkeling van een kikker in de goede volgorde.', ['Eitjes (kikkerdril)', 'Kikkervisje met kieuwen', 'Kikkervisje met pootjes', 'Jonge kikker met een staartje', 'Volwassen kikker'],
     'Een kikker maakt een gedaanteverwisseling door: van waterdier met kieuwen naar landdier met longen.');
@@ -547,7 +547,7 @@
     'De bruine kikker', ['De koolmees', 'De kat', 'De pinguïn'],
     'De bruine kikker legt veel eitjes en laat ze achter. Vogels en zoogdieren zorgen voor hun jongen en krijgen er minder.');
   mc('B.5.5', 't', 'Een eeneiige tweeling heeft dezelfde erfelijke aanleg. Toch is de een als volwassene 4 cm langer. Wat is de beste verklaring?',
-    'Ook omgevingsfactoren, zoals voeding en ziekte, bepalen hoe lang je wordt.', ['Eeneiige tweelingen hebben verschillende genen.', 'Lengte is helemaal niet erfelijk.', 'De langste heeft meer chromosomen.'],
+    'Ook omgevingsfactoren, zoals voeding en ziekte, bepalen hoe lang je wordt.', ['Eeneiige tweelingen hebben toch een beetje verschillende genen.', 'Lengte is helemaal niet erfelijk, dus het is puur toeval.', 'De langste van de twee heeft meer chromosomen gekregen.'],
     'Aanleg en omgeving werken samen. De aanleg geeft de mogelijkheden, de omgeving bepaalt mee wat ervan terechtkomt.');
   jo('B.5.5', JO, [['Je oogkleur is vooral erfelijk bepaald.', true], ['Een spier die je traint, wordt sterker: dat is een invloed van de omgeving.', true], ['Wat je in je leven leert, geef je via je genen door aan je kinderen.', false]],
     'Aangeleerde eigenschappen worden niet erfelijk doorgegeven. Een getrainde spier of een geleerde taal zit niet in je geslachtscellen.');
@@ -563,7 +563,7 @@
     'Condenseren: waterdamp wordt water', ['Verdampen: water wordt waterdamp', 'Stollen: water wordt ijs', 'Smelten: ijs wordt water'],
     'Warme waterdamp raakt de koude spiegel, koelt af en wordt weer vloeibaar water: kleine druppeltjes. Waterdamp zelf is onzichtbaar.');
   mc('B.6.4', 't', 'Waarom zet een stof meestal uit als hij warmer wordt?',
-    'De moleculen bewegen sneller en komen gemiddeld verder van elkaar.', ['De moleculen worden groter.', 'Er komen moleculen bij.', 'De moleculen worden lichter.'],
+    'De moleculen bewegen sneller en komen gemiddeld verder van elkaar.', ['De moleculen worden zelf groter als ze warm worden.', 'Er komen bij verwarmen extra moleculen bij in de stof.', 'De moleculen worden lichter en stijgen daardoor op.'],
     'De moleculen zelf veranderen niet. Ze bewegen alleen heftiger en hebben daardoor meer ruimte nodig.');
   jo('B.7.1', 'Duurzame en fossiele energie. Klopt het?', [
     ['Zonne-energie raakt op menselijke tijdschaal niet op.', true],
@@ -578,13 +578,13 @@
     'Die wordt in de remmen omgezet in warmte.', ['Die verdwijnt.', 'Die wordt omgezet in elektrische energie.', 'Die wordt opgeslagen in de banden.'],
     'Energie gaat nooit verloren, maar wordt omgezet. Voel maar aan een velg na een lange afdaling: die is warm.');
   mc('B.7.3', 't', 'Waarom voelt een metalen leuning in de winter kouder aan dan een houten leuning, terwijl ze even koud zijn?',
-    'Metaal geleidt warmte goed en voert de warmte van je hand snel af.', ['Metaal is altijd kouder dan hout.', 'Hout maakt zelf warmte.', 'Metaal trekt kou aan.'],
+    'Metaal geleidt warmte goed en voert de warmte van je hand snel af.', ['Metaal is altijd kouder dan hout, ook bij dezelfde temperatuur.', 'Hout maakt zelf een beetje warmte, metaal doet dat niet.', 'Metaal trekt de kou aan en geeft die door aan je hand.'],
     'Beide hebben dezelfde temperatuur. Je voelt hoe snel warmte uit je hand wegstroomt, en dat gaat bij een goede geleider zoals metaal veel sneller. Kou is geen stof die je aantrekt.');
   mc('B.7.5', 'b', 'Je wrijft een ballon over je haar. Daarna blijft de ballon tegen de muur plakken. Hoe komt dat?',
-    'De ballon is elektrisch geladen door het wrijven.', ['De ballon is magnetisch geworden.', 'Er zit lijm op de ballon.', 'De ballon is warm geworden.'],
+    'De ballon is elektrisch geladen door het wrijven.', ['De ballon is door het wrijven magnetisch geworden.', 'Er is door het wrijven een kleverig laagje op de ballon gekomen.', 'De ballon is door het wrijven warm geworden.'],
     'Bij wrijven gaan er elektronen van je haar naar de ballon. Dat heet statische elektriciteit.');
   mc('B.7.7', 't', 'Hoe kun je een elektromagneet sterker maken?',
-    'Meer windingen om de kern of een grotere stroom', ['Een kern van plastic gebruiken', 'Minder windingen om de kern', 'De stroom uitzetten'],
+    'Meer windingen om de kern of een grotere stroom', ['Een kern van plastic in plaats van ijzer gebruiken', 'Minder windingen om de kern en een dunnere draad', 'De stroom kleiner maken en de kern weghalen'],
     'Hoe meer windingen en hoe groter de stroom, hoe sterker het magnetisch veld. Een kern van ijzer versterkt het nog meer.');
   mc('B.7.8', 't', 'Een thermostaat zet de verwarming aan als het te koud is en uit als het warm genoeg is. Wat voor systeem is dit?',
     'Een regelsysteem met terugkoppeling', ['Een stuursysteem zonder sensor', 'Een energiebron', 'Een parallelschakeling'],
@@ -593,7 +593,7 @@
     '4 meter', ['2 meter', '1 meter', '8 meter'],
     'Het spiegelbeeld staat even ver achter de spiegel als jij ervoor staat: 2 m + 2 m = 4 m.');
   mc('B.8.3', 't', 'Waarom zie je een tomaat als rood?',
-    'De tomaat weerkaatst rood licht en neemt de andere kleuren op.', ['De tomaat maakt zelf rood licht.', 'De tomaat neemt rood licht op.', 'De tomaat weerkaatst alle kleuren.'],
+    'De tomaat weerkaatst rood licht en neemt de andere kleuren op.', ['De tomaat maakt zelf rood licht, net als een lamp.', 'De tomaat neemt rood licht op en weerkaatst de rest.', 'De tomaat weerkaatst alle kleuren licht evenveel.'],
     'Wit licht bestaat uit alle kleuren. Een voorwerp heeft de kleur van het licht dat het weerkaatst.');
   mc('B.8.3', 'b', 'Welke drie kleuren licht zijn de primaire kleuren?',
     'Rood, groen en blauw', ['Rood, geel en blauw', 'Geel, cyaan en magenta', 'Wit, zwart en grijs'],
@@ -608,13 +608,13 @@
     'Een vergroot, rechtopstaand beeld', ['Een verkleind, omgekeerd beeld', 'Een vergroot, omgekeerd beeld', 'Helemaal geen beeld'],
     'Binnen het brandpunt geeft een bolle lens een vergroot, rechtopstaand beeld. Verder weg wordt het beeld omgekeerd.');
   mc('B.9.2', 't', 'Een auto rijdt met constante snelheid rechtdoor. Wat weet je over de krachten op de auto?',
-    'De resulterende kracht is nul: de motorkracht is even groot als de wrijving.', ['De motorkracht is groter dan de wrijving.', 'Er werken geen krachten op de auto.', 'De zwaartekracht is groter dan de motorkracht.'],
+    'De resulterende kracht is nul: de motorkracht is even groot als de wrijving.', ['De motorkracht is groter dan de wrijving, anders zou hij afremmen.', 'Er werken geen krachten op de auto, omdat zijn snelheid gelijk blijft.', 'De zwaartekracht is groter dan de motorkracht, dus hij blijft rijden.'],
     'Bij een constante snelheid heffen de krachten elkaar op. Is de motorkracht groter, dan versnelt de auto.');
   mc('B.9.3', 'b', 'Een fietser rijdt met gelijke snelheid door een bocht. Is er dan een resulterende kracht?',
     'Ja, want de richting van de beweging verandert.', ['Nee, want de snelheid blijft gelijk.', 'Nee, want de fietser trapt niet harder.', 'Ja, maar alleen als hij remt.'],
     'Voor een verandering van richting is ook een kracht nodig. In een bocht levert de wrijving van de banden met de weg die kracht.');
   mc('B.9.6', 't', 'Waarom zie je in hijskranen en hoogspanningsmasten veel driehoeken?',
-    'Een driehoek is een stevige vorm die niet scheef kan worden getrokken.', ['Driehoeken zijn lichter dan rechthoeken.', 'Driehoeken hebben geen bouten nodig.', 'Driehoeken vangen minder wind.'],
+    'Een driehoek is een stevige vorm die niet scheef kan worden getrokken.', ['Driehoeken zijn lichter dan rechthoeken van hetzelfde staal.', 'Driehoeken hebben geen bouten of lassen nodig om vast te zitten.', 'Driehoeken vangen minder wind, zodat de mast niet omwaait.'],
     'Een rechthoek kan scheef worden gedrukt tot een parallellogram. Een driehoek houdt zijn vorm.');
   mc('B.9.7', 't', 'Een kastdeur moet open en dicht kunnen. Welke verbinding past daarbij?',
     'Een scharnier', ['Lijm', 'Een spijker', 'Een lasnaad'],
@@ -673,7 +673,7 @@
   const suiker = { tabel: { titel: 'Hoeveel suiker lost op in 100 g water?', kop: ['Temperatuur van het water', 'Suiker die oplost'], rijen: [['20 °C', '204 g'], ['40 °C', '238 g'], ['60 °C', '287 g'], ['80 °C', '362 g']] } };
   fmc('B.6.5', 't', 'Welke conclusie past bij de tabel?', 'Hoe warmer het water, hoe meer suiker erin oplost.', ['Suiker lost alleen op in warm water.', 'Bij 80 °C lost er twee keer zoveel suiker op als bij 20 °C.', 'De temperatuur heeft geen invloed.'], suiker,
     'De hoeveelheid stijgt van 204 g naar 362 g. Dat is meer, maar geen twee keer zoveel (dat zou 408 g zijn).');
-  fmc('B.6.5', 'v', 'In 100 g water van 60 °C is 287 g suiker opgelost. Het water koelt af tot 20 °C. Wat gebeurt er?', 'Er komt ongeveer 83 g suiker als kristallen uit de oplossing.', ['Alle suiker blijft opgelost.', 'Alle suiker komt als kristallen terug.', 'Het water verdampt tot er 204 g over is.'], suiker,
+  fmc('B.6.5', 'v', 'In 100 g water van 60 °C is 287 g suiker opgelost. Het water koelt af tot 20 °C. Wat gebeurt er?', 'Er komt ongeveer 83 g suiker als kristallen uit de oplossing.', ['Alle 287 g suiker blijft opgelost in het afgekoelde water.', 'Alle suiker komt als kristallen terug op de bodem.', 'Het water verdampt tot er nog 204 g oplossing over is.'], suiker,
     'Bij 20 °C kan er maar 204 g opgelost blijven. 287 − 204 = 83 g kristalliseert uit.');
 
   const smelt2 = { tabel: { titel: 'Smeltpunt en kookpunt', kop: ['Stof', 'Smeltpunt', 'Kookpunt'], rijen: [['water', '0 °C', '100 °C'], ['alcohol', '−114 °C', '78 °C'], ['kwik', '−39 °C', '357 °C'], ['ijzer', '1538 °C', '2862 °C']] } };
