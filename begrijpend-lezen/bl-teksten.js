@@ -13465,7 +13465,7 @@ BL_TEKSTEN.push(
       { vh: 'kritisch', vorm: 'wn', v: 'Daan noemt de naam van de organisatie waarvoor hij werkt.', ok: 'staat',
         hint: 'Staat er in alinea 1 een naam van een organisatie?', uitleg: 'Er staat alleen dat het een internationale noodhulporganisatie is. De naam staat er niet.' }
     ] },
-  { id: 'h12-we-6', tabel: { titel: 'Watervoetafdruk: liter water per kilo product (wereldwijd gemiddelde)', kop: ['Product', 'Liter water per kilo'], rijen: [['Chocolade', '17.200'], ['Rundvlees', '15.400'], ['Rijst', '2.500'], ['Brood', '1.600'], ['Aardappelen', '290'], ['Tomaten', '210']], bron: 'Water Footprint Network (Mekonnen en Hoekstra)' }, thema: 'wereld', niv: 12, nr: 6, soort: 'beschouwing', titel: 'Strijd om water', struct: 'probleem',
+  { id: 'h12-we-6', tabel: { grafiek: 'staaf', titel: 'Watervoetafdruk: liter water per kilo product (wereldwijd gemiddelde)', kop: ['Product', 'Liter water per kilo'], rijen: [['Chocolade', '17.200'], ['Rundvlees', '15.400'], ['Rijst', '2.500'], ['Brood', '1.600'], ['Aardappelen', '290'], ['Tomaten', '210']], bron: 'Water Footprint Network (Mekonnen en Hoekstra)' }, thema: 'wereld', niv: 12, nr: 6, soort: 'beschouwing', titel: 'Strijd om water', struct: 'probleem',
     sam: 'Door bevolkingsgroei, landbouw en klimaatverandering wordt zoet water schaarser en ontstaan spanningen tussen landen, zoals rond de Nijl; afspraken en zuiniger watergebruik kunnen helpen.',
     al: [
       ['Water lijkt in Nederland eerder een probleem omdat er te veel van is dan te weinig.', 'Toch is zoet water wereldwijd een van de kostbaarste hulpbronnen.', 'Slechts een heel klein deel van al het water op aarde is zoet en makkelijk bereikbaar, en de vraag ernaar groeit snel.', 'Daardoor ontstaan op steeds meer plaatsen spanningen over de vraag wie hoeveel water mag gebruiken.', 'Volgens de Verenigde Naties heeft een groot deel van de wereldbevolking nog altijd geen toegang tot veilig drinkwater.'],
@@ -13820,6 +13820,34 @@ BL_BEGRIPPEN.push(
         { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik op de zin waarin de schrijver het schema voorbeelden gebruikt.',
           ok: [[2, 1]], al: 2, hint: 'Zoek een zin over een andere school.',
           uitleg: 'De basisschool in de wijk is een voorbeeld dat laat zien wat een groen plein oplevert.' }
+      ] } }
+);
+
+// Examenbegrip samenvatten (havo/vwo): kern per alinea, hoofd- en bijzaken, de best passende samenvatting kiezen.
+BL_BEGRIPPEN.push(
+  { id: 'samenvatten', vanaf: 10, naam: 'Samenvatten', ic: '📝', kort: 'Wat is de kern, en wat laat je weg?',
+    uitleg: ['Een samenvatting geeft in je eigen woorden de belangrijkste informatie uit een tekst. Voorbeelden, details en herhalingen laat je weg.', 'Op het examen moet je vaak kiezen welke samenvatting het best bij een tekst past, of de kern van een alinea in een paar woorden zeggen. Werk alinea voor alinea: zoek de kernzin en vraag je af wat de schrijver in dat stuk vooral wil zeggen.'],
+    lijst: [['Kernzin', 'De zin die zegt waar een alinea vooral over gaat. Vaak is dat de eerste of de laatste zin.'], ['Hoofdzaak en bijzaak', 'Een hoofdzaak heb je nodig om de tekst te begrijpen. Een bijzaak is een voorbeeld, een detail of een herhaling: die laat je weg.'], ['Signaalwoorden', 'Woorden als "dus", "kortom" en "daarom" wijzen vaak op een conclusie. Die hoort meestal in de samenvatting.'], ['Eigen woorden', 'Schrijf niet zin voor zin over, maar zeg de kern korter en in je eigen woorden.'], ['Volgorde', 'Houd de volgorde van de tekst aan. Zo blijft het verband tussen de stukken duidelijk.']],
+    voorbeeld: { al: [['Bedrijven in de techniek komen veel vakmensen tekort.', 'Zo zoekt het installatiebedrijf van Sems oom al maanden een nieuwe elektricien.', 'Daardoor hebben leerlingen met een technische opleiding goede kansen.', 'Kortom: wie een technisch vak leert, vindt vaak snel werk.']],
+      v: 'Welke zinnen horen in een korte samenvatting?', antwoord: 'Zin 1, 3 en 4. Zin 2 is een voorbeeld, en dus een bijzaak.',
+      stappen: ['Ik lees de hele tekst en vraag me af: wat wil de schrijver vooral zeggen? Dat technische vakmensen makkelijk werk vinden.', 'Zin 1 noemt het probleem: er zijn te weinig vakmensen. Die heb ik nodig.', 'Zin 2 begint met "Zo" en gaat over één bedrijf. Dat is een voorbeeld. Zonder die zin snap je de tekst ook: het is een bijzaak.', 'Zin 3 en 4 geven het gevolg en de conclusie ("Kortom"). Die horen erin. Mijn samenvatting: er zijn te weinig technische vakmensen, dus wie een technisch vak leert, vindt snel werk.'] },
+    oefen: { id: 'eb-samenvatten', titel: 'De bibliotheek van nu', niv: 10, al: [['Bibliotheken zijn allang niet meer alleen plekken waar je boeken leent.', 'In veel bibliotheken kun je tegenwoordig ook studeren, een cursus volgen of hulp krijgen bij het invullen van formulieren.', 'Zo is de bibliotheek een ontmoetingsplek voor de hele buurt geworden.'], ['Die verandering heeft een duidelijke reden.', 'Steeds meer mensen lezen op een telefoon of e-reader, waardoor er minder papieren boeken worden geleend.', 'Om bezoekers te blijven trekken, moesten bibliotheken dus iets nieuws bedenken.'], ['Niet iedereen is blij met de nieuwe koers.', 'Sommige vaste bezoekers missen de rust van vroeger, nu er vaker activiteiten en groepen zijn.', 'Een gepensioneerde lezer vertelde dat hij zijn krant tegenwoordig liever thuis leest.'], ['Toch komen er door de activiteiten ook mensen die vroeger nooit kwamen, zoals jongeren die er na school hun huiswerk maken.', 'Kortom: de bibliotheek verandert van een boekenkast in een plek waar je kunt leren en elkaar kunt ontmoeten.']],
+      vragen: [
+        { vh: 'structuur', vorm: 'schema', v: 'Kies bij elke alinea de zin die de kern het best samenvat.',
+          vakken: ['Alinea 1', 'Alinea 2', 'Alinea 3', 'Alinea 4'],
+          items: ['De bibliotheek is meer dan een plek om boeken te lenen', 'Er worden minder boeken geleend, dus moest de bibliotheek veranderen', 'Niet alle vaste bezoekers zijn blij met de verandering', 'De nieuwe bibliotheek trekt ook nieuwe bezoekers'],
+          hint: 'Lees per alinea de eerste en de laatste zin. Waar gaat dat stuk vooral over?',
+          uitleg: 'Alinea 1 gaat over wat je nu allemaal in de bibliotheek kunt doen, alinea 2 over de reden van de verandering, alinea 3 over de kritiek en alinea 4 over de nieuwe bezoekers.' },
+        { vh: 'structuur', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 3 op de zin die een bijzaak is: een voorbeeld dat je in een samenvatting weglaat.',
+          ok: [[2, 2]], al: 2, hint: 'Welke zin gaat over één persoon?',
+          uitleg: 'De gepensioneerde lezer is een voorbeeld bij de kritiek. De kern (niet iedereen is blij) staat in de eerste zin.' },
+        { vh: 'structuur', vorm: 'mc', v: 'Welke samenvatting past het best bij de hele tekst?',
+          o: [{ t: 'Omdat er minder boeken worden geleend, is de bibliotheek een plek geworden om te leren en elkaar te ontmoeten. Niet iedereen is daar blij mee, maar er komen ook nieuwe bezoekers.', ok: 1 }, { t: 'Bibliotheken lenen steeds minder boeken uit. Daarom gaan ze binnenkort dicht, al vinden veel vaste bezoekers en gepensioneerde lezers dat erg jammer.', f: 'eigen' }, { t: 'Een gepensioneerde lezer leest zijn krant tegenwoordig liever thuis, omdat de bibliotheek te druk is geworden met activiteiten, cursussen en groepen jongeren.', f: 'deel' }, { t: 'In de bibliotheek kun je tegenwoordig studeren, een cursus volgen en hulp krijgen bij formulieren, en na school kun je er ook rustig je huiswerk maken.', f: 'deel' }],
+          hint: 'Een goede samenvatting noemt de kern van álle alinea\'s, niet één detail.',
+          uitleg: 'Alleen de eerste samenvatting noemt de kern van alle vier de alinea\'s: de verandering, de reden, de kritiek en de nieuwe bezoekers. De andere gaan over één deel of zeggen iets wat niet in de tekst staat.' },
+        { vh: 'structuur', vorm: 'wn', v: 'In een korte samenvatting van deze tekst hoort de gepensioneerde lezer uit alinea 3.', ok: 'niet', bw: [2, 2],
+          hint: 'Is die lezer een hoofdzaak of een voorbeeld?',
+          uitleg: 'De gepensioneerde lezer is een voorbeeld, dus een bijzaak. In een korte samenvatting laat je hem weg.' }
       ] } }
 );
 

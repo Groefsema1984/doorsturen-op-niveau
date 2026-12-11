@@ -42,7 +42,7 @@
     }
     const per = plan === 'jaar' ? 'per jaar' : 'per maand', r = gezinsprijs(keuze, plan, n);
     const uitleg = keuze === 'compleet'
-      ? 'Alle vakken: Rekenen, Taal, Topo, Engels, Begrijpend Lezen en Typen. Nieuwe vakken komen er vanzelf bij.'
+      ? 'Alle vakken: Rekenen, Taal, Begrijpend Lezen, Engels, Topo, Typen, Natuur & Techniek, Geschiedenis, Verkeer en Burgerschap. Nieuwe vakken komen er vanzelf bij.'
       : 'Alleen ' + TARIEVEN.apps[keuze] + '. Wilt u meer dan één vak? Kies dan Compleet.';
     uit.innerHTML = '<span class="on-label">' + (keuze === 'compleet' ? 'Compleet, totaal ' : 'Totaal ') + per + '</span><span class="totaal on-cijfers">' + euro(r.totaal) + '</span>' +
       '<ul class="on-cijfers">' + regels(r) + '</ul><p class="klein zacht">' + uitleg + '</p>' +

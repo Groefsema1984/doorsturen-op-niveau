@@ -8,7 +8,11 @@ const SCHIL_VAKKEN = [
   { id: 'topo', naam: 'Topo', k: '#9A6B00', ic: '🗺️', url: 'https://topoopniveau.nl/', delen: ['Nederland', 'Europa', 'Wereld'] },
   { id: 'typen', naam: 'Typen', k: '#B23A6E', ic: '⌨️', url: 'https://typenopniveau.nl/', delen: ['Toetsen', 'Vlot typen', 'Voor school'] },
   { id: 'engels', naam: 'Engels', k: '#6544B8', ic: '💬', url: 'https://engelsopniveau.nl/', delen: ['Luisteren', 'Woorden', 'Lezen', 'Grammatica', 'Spreken'] },
-  { id: 'lezen', naam: 'Begrijpend Lezen', k: '#2F6BC4', ic: '📚', url: 'https://op-niveau.nl/begrijpend-lezen/', delen: ['Woorden', 'Opbouw', 'Afleiden', 'Kritisch'] }
+  { id: 'lezen', naam: 'Begrijpend Lezen', k: '#2F6BC4', ic: '📚', url: 'https://op-niveau.nl/begrijpend-lezen/', delen: ['Woorden', 'Opbouw', 'Afleiden', 'Kritisch'] },
+  { id: 'natuur', naam: 'Natuur & Techniek', k: '#2F7D45', ic: '🌱', url: 'https://natuurentechniekopniveau.nl/', delen: ['Mens', 'Natuur', 'Stoffen', 'Energie', 'Aarde', 'Techniek'] },
+  { id: 'burgerschap', naam: 'Burgerschap', k: '#B03A48', ic: '🗳️', url: 'https://burgerschapopniveau.nl/', delen: ['Democratie', 'Rechtsstaat', 'Waarden', 'Samenleven', 'Meedoen en geld', 'Media'] },
+  { id: 'verkeer', naam: 'Verkeer', k: '#B73A3A', ic: '🚦', url: 'https://verkeeropniveau.nl/', delen: ['Lopen', 'Fietsen', 'Borden', 'Voorrang', 'Veilig', 'Brommer'] },
+  { id: 'geschiedenis', naam: 'Geschiedenis', k: '#8A4B2A', ic: '📜', url: 'https://geschiedenisopniveau.nl/', delen: ['Tijd', 'Tijdvakken', 'Canon', 'Begrippen', 'Bronnen', 'Verbanden'] }
 ];
 // In de winkel-app (App Store, Google Play) staat nergens een link om te kopen; in de browser wel.
 function winkelApp(){
@@ -24,7 +28,7 @@ const SITE = /^https?:$/.test(location.protocol) && !winkelApp() ? '..' : 'https
 // Alles tekenen in <main>. Inline style-attributen mogen niet (CSP), dus kleuren gaan via data-css.
 function app(html){
   const m = document.getElementById('app');
-  const terug = location.hash === '#kerst' ? `<p class="app-terug"><a href="./">← Alle vakken</a></p>` : '';
+  const terug = /^#(kerst|nieuwjaar)$/.test(location.hash) ? `<p class="app-terug"><a href="./">← Alle vakken</a></p>` : '';
   m.innerHTML = terug + html;
   m.classList.toggle('breed', html.indexOf('s-vakken') > -1);   // startscherm: op een tablet of laptop de vakken in een ruit
   m.querySelectorAll('[data-css]').forEach(el => { el.style.cssText = el.getAttribute('data-css') });
@@ -124,6 +128,17 @@ function schilUitleg(){
   $('#sDlgDicht').onclick = schilSluit;
   $('#sDlgDicht').focus();
 }
+// Jaaroverzicht 2026: de tegel staat er vanaf 20 december (eerder alleen via ?nj=1 of #nieuwjaar, om te bekijken)
+const NJ_VANAF = new Date(2026, 11, 20);
+function schilNieuwjaar(){
+  if (!(SPECIALS.nieuwjaar.vragen.length && (new Date() >= NJ_VANAF || /[?&](nj=1|van=nieuwjaar)/.test(location.search)))) return '';
+  const n = kLaad(SPECIALS.nieuwjaar.sleutel).niv;
+  return `<button class="s-kerst s-nieuwjaar" id="sNieuwjaar">
+    <span class="s-kerstboom" aria-hidden="true">${vuurwerkSvg()}</span>
+    <span class="s-kersttekst"><span class="on-label geel">Gratis · jaaroverzicht</span><b>Hoe goed ken jij 2026?</b>
+    <small>${n ? `Jouw nieuwsniveau: ${n} van 12. Train het omhoog!` : 'Tien vragen over het jaar 2026. Ook samen in de klas te spelen.'}</small></span>
+    <span class="s-pijl" aria-hidden="true">→</span></button>`;
+}
 // Privacybelofte voor kinderen (Code voor Kinderrechten, beginsel 4: uitleg die een kind begrijpt)
 function schilPrivacy(){
   schilSluit();
@@ -145,7 +160,7 @@ function schilPrivacy(){
   $('#sDlgDicht').focus();
 }
 function schilKerst(){
-  const n = K && K.niv;
+  const n = kLaad(SPECIALS.kerst.sleutel).niv;
   return `<button class="s-kerst" id="sKerst">
     <span class="s-kerstboom" aria-hidden="true">${boomSvg()}</span>
     <span class="s-kersttekst"><span class="on-label geel">Gratis · speciaal</span><b>Wat is jouw kerstniveau?</b>
@@ -168,21 +183,23 @@ function schilGekoppeld(){
 }
 function schilScherm(){
   schilGekoppeld();
-  const van = /[?&]van=kerst/.test(location.search), OPEN = schilOpen(), VG = schilVoortgang();
+  const van = /[?&]van=kerst/.test(location.search), vanNj = /[?&]van=nieuwjaar/.test(location.search), OPEN = schilOpen(), VG = schilVoortgang();
   if (schilSlimVerder(OPEN)) return;
   app(`<section class="s-welkom"><h1>Alle vakken</h1><p class="zacht">Kies wat je wilt doen.</p></section>
     ${schilSlimBlok(OPEN, VG)}
+    <div class="${vanNj ? 's-uitgelicht' : ''}">${schilNieuwjaar()}</div>
     <div class="${van ? 's-uitgelicht' : ''}">${schilKerst()}</div>
     <h2 class="s-tussen">Vakken</h2>
     <div class="s-vakken">${SCHIL_VAKKEN.map(v => { const open = !!OPEN[v.id], g = open ? VG[v.id] : null; return `<div class="s-vak${open ? ' open' : ''}" data-css="--vk:${v.k}">
       <button class="s-vakknop" data-v="${v.id}"><span class="s-vakkop"><img class="s-ic" src="../huisstijl/logo/vak/${v.id}.svg?v=3" alt="" width="48" height="48"><span><b>${esc(v.naam)}</b><small>${open ? schilNiveau(g) : '<svg class="s-slot" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="2.5" y="7" width="11" height="8" rx="2" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg> ' + (VG[v.id] && VG[v.id].n && v.id !== 'typen' ? `Instaptoets: niveau ${VG[v.id].n}` : v.id === 'typen' ? 'Gratis proefles' : 'Gratis instaptoets')}</small></span>${open ? '<span class="s-pijl" aria-hidden="true">→</span>' : ''}</span>
       ${g && g.n < 12 ? `<span class="s-balk" aria-hidden="true"><i data-css="width:${Math.round(g.p)}%"></i></span>` : ''}
-      <span class="s-ringen${v.delen.length > 4 ? ' vijf' : ''}">${v.delen.map((d, i) => schilRing(d, i, open, g ? g.d[i] : undefined)).join('')}</span></button>
+      <span class="s-ringen${v.delen.length > 5 ? ' vijf zes' : v.delen.length > 4 ? ' vijf' : ''}">${v.delen.map((d, i) => schilRing(d, i, open, g ? g.d[i] : undefined)).join('')}</span></button>
       ${open ? `<a class="s-slimvak" href="${esc(schilVakUrl(OPEN[v.id], true))}">${schilKlokSvg()}Slimme Start · 15 min</a>` : ''}</div>` }).join('')}</div>
     <p class="s-privacy"><button class="s-watis" id="sPrivacy">Wat gebeurt er met jouw gegevens?</button></p>
     ${kerstVoet()}`);
   $('#sPrivacy').onclick = schilPrivacy;
   $('#sKerst').onclick = () => { location.hash = 'kerst' };
+  const nj = $('#sNieuwjaar'); if (nj) nj.onclick = () => { location.hash = 'nieuwjaar' };
   const w = $('#sWatIs'); if (w) w.onclick = schilUitleg;
   const g = $('#sSlimGroot'); if (g) g.onclick = () => { try { localStorage.setItem('opn-slimplan', JSON.stringify({ v: g.dataset.twee, tot: Date.now() + 3 * 3600000 })) } catch (e) {} };
   $$('.s-vakknop').forEach(b => b.onclick = () => { const u = OPEN[b.dataset.v]; if (u) location.href = schilVakUrl(u, false); else schilDicht(b.dataset.v) });
@@ -226,7 +243,9 @@ function schilOpening(){
 if (winkelApp()) { const a = document.querySelector('.app-site'); if (a) a.hidden = true; document.documentElement.classList.add('winkel') }
 function route(){
   schilSluit();
-  if (location.hash === '#kerst') { if (!SES) kerstIntro() } else { SES = null; schilScherm() }
+  const sp = /^#(kerst|nieuwjaar)$/.exec(location.hash);
+  document.body.classList.remove('k-klas');
+  if (sp) { kiesSpecial(sp[1]); if (!SES) kerstIntro() } else { SES = null; kiesSpecial('kerst'); schilScherm() }
 }
 window.addEventListener('hashchange', route);
 // In de winkel-app: een koppellink opniveau://koppel#n=...&rekenen=... opent de koppelpagina in de app.
