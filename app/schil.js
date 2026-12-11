@@ -10,12 +10,6 @@ const SCHIL_VAKKEN = [
   { id: 'engels', naam: 'Engels', k: '#6544B8', ic: '💬', url: 'https://engelsopniveau.nl/', delen: ['Luisteren', 'Woorden', 'Lezen', 'Grammatica', 'Spreken'] },
   { id: 'lezen', naam: 'Begrijpend Lezen', k: '#2F6BC4', ic: '📚', url: 'https://op-niveau.nl/begrijpend-lezen/', delen: ['Woorden', 'Opbouw', 'Afleiden', 'Kritisch'] }
 ];
-// Alleen voor de testlink (raw.githack.com): de vakken uit hun testversie halen, niet van de live sites.
-if (location.hostname === 'raw.githack.com') {
-  const T = 'https://raw.githack.com/Groefsema1984/', B = '/claude/slimme-start-uitleg-1796648495/index.html';
-  const R = { rekenen: 'RekenenopNiveau', taal: 'TaalopNiveau', topo: 'TopoopNiveau', typen: 'TypenopNiveau' };
-  SCHIL_VAKKEN.forEach(v => { v.url = v.id === 'lezen' ? T + 'doorsturen-op-niveau/claude/project-thread-4wvrw6/begrijpend-lezen/index.html' : T + R[v.id] + B });
-}
 // In de winkel-app (App Store, Google Play) staat nergens een link om te kopen; in de browser wel.
 function winkelApp(){
   try {
@@ -70,7 +64,7 @@ function schilNiveau(g){
 }
 // Adres van een vak, met Slimme Start (?slim=15) of gewoon. In de browser met ?schil=1, zodat het vak de weg terug kent.
 function schilVakUrl(u, slim){
-  const extra = [slim ? 'slim=15' : '', winkelApp() && location.hostname !== 'raw.githack.com' ? '' : 'schil=1'].filter(Boolean).join('&');
+  const extra = [slim ? 'slim=15' : '', winkelApp() ? '' : 'schil=1'].filter(Boolean).join('&');
   return extra ? u + (u.indexOf('?') > -1 ? '&' : '?') + extra : u;
 }
 // Slimme Start voor alle vakken: 10 minuten herhalen in het vak waar het meeste klaarstaat om te herhalen,
