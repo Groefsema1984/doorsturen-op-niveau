@@ -36,7 +36,10 @@ function laadPlaatjes(){ if (SP.geladen) return; SP.geladen = true; const f = ne
 function kiesSpecial(id){ const x = SPECIALS[id] || SPECIALS.kerst; if (x !== SP) { SP = x; K = kLaad(); SES = null } }
 // Kinderversie en klassikaal: alleen vragen die voor de basisschool geschreven zijn
 // Kinderset: alleen als de special vragen met kind: true heeft (nieuwjaar). Kerst kiest voor kinderen op niveau.
-const spVragen = () => (K.kind || (SES && SES.modus === 'klas')) && SP.vragen.some(q => q.kind) ? SP.vragen.filter(q => q.kind) : SP.vragen;
+// Proefstand (11-12): vaste plekken voor plaatjes en filmpjes alleen met ?beeld=1 (blijft onthouden op dit apparaat), ?beeld=0 zet het uit.
+// Zonder proefstand doen de filmpjesvragen niet mee. Weg te halen zodra Sander het op op-niveau.nl goedkeurt.
+const KERST_BEELD = (() => { try { const m = /[?&]beeld=([01])/.exec(location.search); if (m) localStorage.setItem('kerst-beeld', m[1]); return localStorage.getItem('kerst-beeld') === '1' } catch (e) { return false } })();
+const spVragen = () => { const v = (K.kind || (SES && SES.modus === 'klas')) && SP.vragen.some(q => q.kind) ? SP.vragen.filter(q => q.kind) : SP.vragen; return KERST_BEELD ? v : v.filter(q => !q.film) };
 
 // ---------- vragen kiezen ----------
 // Soort: 'beeld' = vraag met een plaatje, 'film' = vraag met een filmpje (Sander 11-12: per quiz 4 plaatjes en 2 filmpjes)
@@ -109,8 +112,8 @@ function volgende(){
   if (SES.i >= SES.n) return klaarSessie();
   const cat = SES.modus === 'train' ? SES.cat : SES.cats[SES.i];
   // Vaste plekken in de quiz van tien: vraag 2, 5, 7 en 9 met een plaatje, vraag 4 en 8 met een filmpje (categorie mag dan wisselen)
-  const soort = SES.modus !== 'train' && SP.id === 'kerst' ? ({ 1: 'beeld', 4: 'beeld', 6: 'beeld', 8: 'beeld', 3: 'film', 7: 'film' })[SES.i] : '';
-  const q = (soort && kiesVraag(SES.L, 0, SES.gebruikt, SES.vormen, soort)) || kiesVraag(SES.L, cat, SES.gebruikt, SES.vormen, SES.modus !== 'train' && SP.id === 'kerst' ? 'geenfilm' : '') || kiesVraag(SES.L, 0, SES.gebruikt, SES.vormen, '');
+  const soort = KERST_BEELD && SES.modus !== 'train' && SP.id === 'kerst' ? ({ 1: 'beeld', 4: 'beeld', 6: 'beeld', 8: 'beeld', 3: 'film', 7: 'film' })[SES.i] : '';
+  const q = (soort && kiesVraag(SES.L, 0, SES.gebruikt, SES.vormen, soort)) || kiesVraag(SES.L, cat, SES.gebruikt, SES.vormen, KERST_BEELD && SES.modus !== 'train' && SP.id === 'kerst' ? 'geenfilm' : '') || kiesVraag(SES.L, 0, SES.gebruikt, SES.vormen, '');
   if (!q) return klaarSessie();
   SES.q = q; SES.poging = 0; SES.klaar = false; SES.gebruikt.push(q.id); SES.vormen.push(q.vorm);
   toonVraag(q);
