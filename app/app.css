@@ -169,3 +169,4 @@ button{font:inherit}
   :root:not([data-thema="licht"]) .k-tip{background:#2E2712;border-color:#5C4A1A}
   :root:not([data-thema="licht"]) .app-terug a,:root:not([data-thema="licht"]) .k-opnieuw,:root:not([data-thema="licht"]) .k-brug a,:root:not([data-thema="licht"]) .s-watis{color:#A9BEF5}
 }
+.s-ringen.zes{flex-wrap:wrap;justify-content:flex-start;row-gap:8px}.s-ringen.zes .s-ring{width:31%}
