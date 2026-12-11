@@ -288,7 +288,7 @@ function thuis(){
     <div class="bl-strats">${vhOpen().filter(k => BL_VOORDOEN.some(x => x.vh === k)).map(k => `<button class="bl-strat" data-s="${k}"><b>${BL_VH[k].naam}</b><small>Voordoen, samen, zelf</small></button>`).join('')}</div>
     ${begrippenOpen() ? `<h2 class="bl-tussen">Examenbegrippen</h2>
     <p class="zacht klein bl-tip">Deze woorden kom je tegen in toetsen en op het examen. Lees de uitleg, kijk naar het voorbeeld en oefen met een korte tekst.</p>
-    <div class="bl-strats">${begrippenZicht().map(b => `<button class="bl-strat" data-b="${b.id}"><b>${b.ic} ${esc(b.naam)}</b><small>${(B.begrip || {})[b.id] != null ? `Geoefend: ${B.begrip[b.id]} van ${b.oefen.vragen.length} in één keer goed` : esc(b.kort)}</small></button>`).join('')}</div>` : ''}
+    <div class="bl-strats">${begrippenZicht().sort((a, b) => zwakBegrip(b.id) - zwakBegrip(a.id)).map(b => `<button class="bl-strat${zwakBegrip(b.id) ? ' zwak' : ''}" data-b="${b.id}"><b>${b.ic} ${esc(b.naam)}</b><small>${zwakBegrip(b.id) ? 'Oefen dit begrip: dit ging nog niet goed in je oefenexamen' : (B.begrip || {})[b.id] != null ? `Geoefend: ${B.begrip[b.id]} van ${b.oefen.vragen.length} in één keer goed` : esc(b.kort)}</small></button>`).join('')}</div>` : ''}
     <h2 class="bl-tussen">Lezen voor je plezier</h2>
     <div class="bl-plezier"><button class="bl-pleziertje" id="blVrij"><b>📚 Vrije leestekst</b><small>Een tekst zonder vragen. Gewoon lekker lezen.</small></button><button class="bl-pleziertje" id="blBoeken"><b>💡 Boekentips</b><small>Leuke boeken om te lenen in de bibliotheek.</small></button></div>
     ${inschatHtml()}
@@ -702,7 +702,10 @@ function klaar(){
   if (s.instap) return instapVerder(s);
   if (s.examen) return examenUitslag(s);
   if (s.modus === 'toets') return toetsUitslag(s);
-  if (s.modus === 'begrip') { B.begrip = Object.assign({}, B.begrip, { [s.begrip]: s.goed }); blBewaar() }
+  if (s.modus === 'begrip') {   // driekwart of meer in één keer goed: het begrip is niet meer zwak
+    B.begrip = Object.assign({}, B.begrip, { [s.begrip]: s.goed });
+    if (s.goed / s.rij.length >= 0.75) B.zwak = (B.zwak || []).filter(id => id !== s.begrip);
+    blBewaar() }
   if (s.modus === 'tekst') { B.klaar[s.tekst.id] = s.goed; blBewaar() }
   const n = s.rij.length, r = s.modus === 'tekst' ? BL_TEKSTEN.filter(x => x.thema === s.tekst.thema && x.niv === s.tekst.niv && !x.toets).sort((a, b) => a.nr - b.nr) : [];
   const verder = s.modus === 'tekst' ? r.find(x => x.nr > s.tekst.nr && B.klaar[x.id] == null) : null;
@@ -780,6 +783,7 @@ const examenOpen = () => heeftBegrippen() && examenTeksten().length > 0 && (isHa
 // Sommige begrippen (drogredenen) horen pas bij havo/vwo: veld vanaf = leesniveau.
 const begrippenZicht = () => BL_BEGRIPPEN.filter(b => !b.vanaf || B.niv >= b.vanaf || isHavoVwo());
 const begripVan = id => BL_BEGRIPPEN.find(b => b.id === id);
+const zwakBegrip = id => (B.zwak || []).includes(id);
 // Uitleg, een lijstje met de vaktermen en een voorbeeld waarin een goede lezer hardop denkt. Daarna zelf oefenen met hints.
 function startBegrip(id){
   const b = begripVan(id), vd = b.voorbeeld, tekst = { titel: '', al: vd.al }; let stap = -1;
@@ -829,6 +833,7 @@ function examenUitslag(s){
   blBewaar();
   const rijen = BL_BEGRIPPEN.filter(b => per[b.id]).map(b => { const p = per[b.id]; return { b, p, zwak: p.g / p.n < 0.75 } });
   const zwak = rijen.filter(r => r.zwak);
+  B.zwak = zwak.map(r => r.b.id); blBewaar();   // zwakke begrippen staan daarna bovenaan en oranje in het overzicht
   app(`<div class="k-kaart k-midden bl-klaar"><span class="k-groot" aria-hidden="true">📝</span>
     <h1>Oefenexamen ${[...new Set(examenTeksten().map(t => t.examen))].sort((a, b) => a - b).indexOf(s.examen) + 1} klaar</h1>
     <p>Je had er <b>${s.goed} van de ${n}</b> goed.</p>

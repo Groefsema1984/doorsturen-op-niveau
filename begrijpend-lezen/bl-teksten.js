@@ -13607,7 +13607,7 @@ BL_TEKSTEN.push(
 // Examenbegrip drogreden (havo/vwo) en oefenexamens lezen havo/vwo (3 en 4).
 BL_BEGRIPPEN.push(
   { id: 'drogreden', vanaf: 10, naam: 'Drogredenen', ic: '🚩', kort: 'Klinkt een argument overtuigend, maar klopt het niet?',
-    uitleg: ['Een drogreden is een argument dat overtuigend klinkt, maar niet deugt. De redenering lijkt te kloppen, maar als je goed kijkt, ondersteunt het argument het standpunt niet echt.', 'Op het havo- en vwo-examen moet je drogredenen herkennen en benoemen. Vraag je bij elk argument af: gaat dit echt over het standpunt? Of leidt het de aandacht af, maakt het iets groter dan het is, of laat het keuzes weg?'],
+    uitleg: ['Een drogreden is een argument dat overtuigend klinkt, maar niet deugt. De redenering lijkt te kloppen, maar als je goed kijkt, ondersteunt het argument het standpunt niet echt.', 'Veel drogredenen zijn argumentatieschema\'s die verkeerd worden gebruikt, zoals een beroep op iemand die geen deskundige is. Op het havo- en vwo-examen moet je drogredenen herkennen en benoemen. Vraag je bij elk argument af: gaat dit echt over het standpunt? Of leidt het de aandacht af, maakt het iets groter dan het is, of laat het keuzes weg?'],
     lijst: [['Persoonlijke aanval', 'Je valt de persoon aan in plaats van zijn argumenten. "Hij rookt zelf, dus wat weet hij van gezond leven?"'], ['Overhaaste generalisatie', 'Je trekt een algemene conclusie uit te weinig voorbeelden. "Mijn twee buren zijn onvriendelijk, dus de mensen in deze stad zijn onaardig."'], ['Vals dilemma', 'Je doet alsof er maar twee keuzes zijn, terwijl er meer zijn. "Óf je doet mee, óf je bent tegen ons."'], ['Cirkelredenering', 'Het argument zegt hetzelfde als het standpunt. "Dit is het beste boek, want er is geen beter boek."'], ['Verkeerd beroep op autoriteit', 'Je noemt als bewijs iemand die geen deskundige is op dat onderwerp. "Die voetballer zegt dat deze zonnebrandcrème goed is."'], ['Verkeerde vergelijking', 'Je vergelijkt twee dingen die op een belangrijk punt verschillen. "Een school is net een bedrijf, dus leerlingen moeten ook loon krijgen."'], ['Onjuist oorzakelijk verband', 'Omdat twee dingen na elkaar gebeuren, denk je dat het ene het andere veroorzaakt. "Sinds de nieuwe trainer er is, verliezen we vaker. Hij brengt ongeluk."'], ['Hellend vlak', 'Je beweert dat één kleine stap vanzelf tot een ramp leidt. "Als we één keer het huiswerk overslaan, haalt straks niemand meer zijn diploma."'], ['Vertekenen van een standpunt', 'Je maakt het standpunt van de ander groter of anders, zodat het makkelijk aan te vallen is. Iemand wil minder vlees eten, en jij zegt: "Zij wil dat niemand ooit nog vlees eet."'], ['Bespelen van het publiek', 'Je speelt in op gevoelens of op wat "iedereen" vindt, in plaats van argumenten te geven. "Elke echte sporter is het hiermee eens."'], ['Ontduiken van de bewijslast', 'Je geeft geen bewijs voor je standpunt, maar schuift het af naar de ander. "Bewijs jij maar dat het niet zo is."']],
     voorbeeld: { al: [['Jongeren moeten meer groente eten, zegt een bekende voedingsdeskundige.', 'Maar zij is zelf ook weleens bij een snackbar gezien.', 'Haar advies kun je dus vergeten.']],
       v: 'Welke drogreden zit in deze tekst?', antwoord: 'Persoonlijke aanval',
@@ -13757,9 +13757,9 @@ BL_EXAMEN.push(
         hint: '', uitleg: 'In alinea 5 noemt de schrijver het "een serieus bezwaar" en stelt hij uitzonderingen en pendelbussen voor. Hij geeft het bezwaar dus deels toe.' },
       { begrip: 'tekstverband', vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 3 op het woord waarmee de schrijver nog een argument tegen de angst van winkeliers toevoegt.',
         ok: [[2, 2, 'bovendien']], al: 2, hint: '', uitleg: '"Bovendien" is een signaalwoord van opsomming: er komt een extra argument bij.' },
-      { begrip: 'argumentatie', vh: 'kritisch', vorm: 'mc', v: 'Wat voor soort argument gebruikt de schrijver met de situatie in Gent?',
-        o: [{ t: 'Een voorbeeld uit de praktijk', ok: 1 }, { t: 'Een persoonlijke ervaring', f: 'kritisch' }, { t: 'Een beroep op een deskundige', f: 'kritisch' }, { t: 'Een mening van een tegenstander', f: 'kritisch' }],
-        hint: '', uitleg: 'Gent is een stad waar het autoverkeer echt is beperkt. De schrijver laat met dat voorbeeld zien wat er dan gebeurt.' }
+      { begrip: 'schema', vh: 'kritisch', vorm: 'mc', v: 'Welk argumentatieschema gebruikt de schrijver met de situatie in Gent?',
+        o: [{ t: 'Voorbeelden', ok: 1 }, { t: 'Autoriteit', f: 'kritisch' }, { t: 'Kenmerk of eigenschap', f: 'kritisch' }, { t: 'Voor- en nadelen', f: 'kritisch' }],
+        hint: '', uitleg: 'Gent is een stad waar het autoverkeer echt is beperkt. De schrijver laat met dat voorbeeld zien wat er dan gebeurt: dat is het schema voorbeelden.' }
     ] },
   { id: 'ex4-3', examen: 4, nr: 3, niv: 12, label: 'Wetenschappelijk artikel', titel: 'Ons geheugen is geen camera',
     al: [
@@ -13786,6 +13786,36 @@ BL_EXAMEN.push(
         o: [{ t: 'Hij vat de kern samen met beeldspraak.', ok: 1 }, { t: 'Hij noemt een nieuw argument.', f: 'structuur' }, { t: 'Hij weerlegt de vorige alinea.', f: 'structuur' }, { t: 'Hij roept de lezer op om getuigen te wantrouwen.', f: 'eigen' }],
         hint: '', uitleg: 'De laatste zin herhaalt de hoofdgedachte met een vergelijking: het geheugen is geen camera, maar een verteller die het verhaal steeds een beetje aanpast.' }
     ] }
+);
+
+// Examenbegrip argumentatieschema's (havo/vwo, conceptsyllabus 2026 eindterm 11), met de drogreden die bij elk schema hoort.
+BL_BEGRIPPEN.push(
+  { id: 'schema', vanaf: 10, naam: 'Argumentatieschema\'s', ic: '🧩', kort: 'Op welke manier ondersteunt een argument het standpunt?',
+    uitleg: ['Een argumentatieschema is de manier waarop een argument een standpunt ondersteunt. De schrijver kan zich bijvoorbeeld beroepen op een deskundige, een oorzaak noemen of een voorbeeld geven.', 'Bij elk schema hoort een kritische vraag. Klopt het antwoord op die vraag niet, dan gebruikt de schrijver het schema verkeerd. Dan is het een drogreden.'],
+    lijst: [['Autoriteit', 'Je beroept je op een deskundige of een betrouwbare bron. Kritische vraag: is die persoon echt deskundig op dit onderwerp? Zo niet, dan is het een verkeerd beroep op autoriteit.'], ['Oorzaak en gevolg', 'Je zegt dat iets gebeurt door iets anders. Kritische vraag: is het echt de oorzaak, of gebeurt het alleen tegelijk? Zo niet, dan is het een onjuist oorzakelijk verband.'], ['Voor- en nadelen', 'Je zet voordelen en nadelen naast elkaar en zegt wat zwaarder weegt. Kritische vraag: zijn de belangrijkste voor- en nadelen genoemd? Doe je alsof er maar twee keuzes zijn, dan is het een vals dilemma.'], ['Kenmerk of eigenschap', 'Je zegt dat iets goed of slecht is vanwege een eigenschap. "Dit boek is spannend, dus het past goed bij de klas." Kritische vraag: heeft het die eigenschap echt, en is die belangrijk genoeg?'], ['Voorbeelden', 'Je laat met een of meer voorbeelden zien dat iets klopt. Kritische vraag: zijn het genoeg voorbeelden, en zijn ze typisch? Zo niet, dan is het een overhaaste generalisatie.'], ['Vergelijking', 'Je zegt dat iets geldt, omdat het ook geldt voor iets wat erop lijkt. Kritische vraag: lijken de twee echt op elkaar op het punt dat telt? Zo niet, dan is het een verkeerde vergelijking.']],
+    voorbeeld: { al: [['Fietsers moeten in het donker altijd licht voeren, zegt een verkeersdeskundige.', 'Met licht word je namelijk veel eerder gezien door automobilisten.', 'Zet je lampjes dus aan zodra het schemert.']],
+      v: 'Welke twee argumentatieschema\'s gebruikt de schrijver?', antwoord: 'Autoriteit en oorzaak en gevolg',
+      stappen: ['Eerst zoek ik het standpunt. Dat staat in de laatste zin: zet je lampjes aan als het schemert.', 'In de eerste zin noemt de schrijver een verkeersdeskundige. Hij beroept zich op iemand die er verstand van heeft. Dat is het schema autoriteit.', 'In de tweede zin staat "namelijk": met licht word je eerder gezien. Het licht is de oorzaak, beter gezien worden het gevolg. Dat is oorzaak en gevolg.', 'Nu stel ik de kritische vragen. Een verkeersdeskundige is echt deskundig over verkeer, en licht zorgt echt dat je beter zichtbaar bent. De schema\'s worden hier dus goed gebruikt.'] },
+    oefen: { id: 'eb-schema', titel: 'Tegels eruit, groen erin', niv: 11, al: [['Ons schoolplein bestaat bijna helemaal uit grijze tegels.', 'Ik vind dat de school er een groen plein van moet maken.'], ['Volgens een bioloog die ons plein heeft bekeken, is groen een van de beste manieren om het plein in de zomer koel te houden.', 'Bomen en planten geven namelijk schaduw en verdampen water, waardoor het minder warm wordt.'], ['Andere scholen gingen ons al voor.', 'Op een basisschool in onze wijk spelen de kinderen sinds de aanleg van een groen plein meer samen, en is er minder ruzie.'], ['Natuurlijk kost een groen plein geld en onderhoud.', 'Toch wegen de voordelen zwaarder: het plein wordt koeler, mooier en gezonder.'], ['Een schoolplein is eigenlijk net een stadspark: ook daar komen mensen juist voor het groen.', 'Laten we dus beginnen: tegels eruit, groen erin.']],
+      vragen: [
+        { vh: 'kritisch', vorm: 'mc', v: 'Welk argumentatieschema gebruikt de schrijver in de eerste zin van alinea 2?',
+          o: [{ t: 'Autoriteit', ok: 1 }, { t: 'Voorbeelden', f: 'kritisch' }, { t: 'Vergelijking', f: 'kritisch' }, { t: 'Voor- en nadelen', f: 'kritisch' }],
+          bw: [1, 0], hint: 'Op wie beroept de schrijver zich in die zin?',
+          uitleg: 'De schrijver noemt een bioloog: iemand die verstand heeft van planten en bomen. Hij beroept zich op een deskundige. Dat is het schema autoriteit.' },
+        { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik op de zin waarin de schrijver een oorzaak en een gevolg noemt.',
+          ok: [[1, 1]], al: 1, hint: 'Zoek naar signaalwoorden als "namelijk" en "waardoor".',
+          uitleg: 'Bomen en planten geven schaduw en verdampen water (oorzaak), waardoor het minder warm wordt (gevolg).' },
+        { vh: 'kritisch', vorm: 'wn', v: 'In alinea 4 zet de schrijver voor- en nadelen tegen elkaar af.', ok: 'waar', bw: [3, 1],
+          hint: 'Welk nadeel noemt de schrijver, en wat zet hij daartegenover?',
+          uitleg: 'Het nadeel is geld en onderhoud. De schrijver vindt dat de voordelen zwaarder wegen. Dat is het schema voor- en nadelen.' },
+        { vh: 'kritisch', vorm: 'mc', v: 'Welk schema gebruikt de schrijver in de eerste zin van alinea 5?',
+          o: [{ t: 'Vergelijking', ok: 1 }, { t: 'Autoriteit', f: 'kritisch' }, { t: 'Kenmerk of eigenschap', f: 'kritisch' }, { t: 'Oorzaak en gevolg', f: 'kritisch' }],
+          bw: [4, 0], hint: 'Met welk ander soort plek wordt het schoolplein naast elkaar gezet?',
+          uitleg: 'De schrijver zegt dat een schoolplein net een stadspark is. Hij vergelijkt twee dingen. De kritische vraag is of ze op het belangrijke punt echt op elkaar lijken.' },
+        { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik op de zin waarin de schrijver het schema voorbeelden gebruikt.',
+          ok: [[2, 1]], al: 2, hint: 'Zoek een zin over een andere school.',
+          uitleg: 'De basisschool in de wijk is een voorbeeld dat laat zien wat een groen plein oplevert.' }
+      ] } }
 );
 
 if (typeof module !== 'undefined') module.exports = { BL_THEMAS, BL_TEKSTEN, BL_MICRO, BL_VOORKENNIS, BL_VOORDOEN, BL_BEGRIPPEN, BL_EXAMEN };
