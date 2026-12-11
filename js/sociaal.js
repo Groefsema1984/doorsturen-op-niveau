@@ -68,6 +68,7 @@ function winkelKnoppen() {
     for (i = 0; i < el.length; i++) if (!el[i].firstChild) el[i].outerHTML = sociaalKnoppen();
     el = document.querySelectorAll('[data-sociaal-kop]');
     for (i = 0; i < el.length; i++) if (!el[i].firstChild) { el[i].innerHTML = sociaalKop(); el[i].classList.add('on-sociaal', 'on-sociaal-kop'); }
+    pasKop();
     el = document.querySelectorAll('[data-winkels]');
     for (i = 0; i < el.length; i++) if (!el[i].firstChild) el[i].innerHTML = winkels;
     if (!winkels) return;
@@ -75,6 +76,23 @@ function winkelKnoppen() {
     for (i = 0; i < el.length; i++) el[i].hidden = false;
     el = document.querySelectorAll('[data-zonder-winkels]');
     for (i = 0; i < el.length; i++) el[i].hidden = true;
+  }
+  /* Socials bovenin alleen als alles op één regel past: schuift de rechterkant naar een tweede regel
+     (breed lettertype, zoom, smal venster), dan verdwijnen ze daar en staan ze alleen onderaan. */
+  function pasKop() {
+    var el = document.querySelectorAll('[data-sociaal-kop]'), i, r, b;
+    for (i = 0; i < el.length; i++) {
+      el[i].style.display = '';
+      r = el[i].parentNode; b = r && r.parentNode;
+      if (!b || !el[i].offsetWidth) continue;
+      if (r.offsetTop > b.firstElementChild.offsetTop + 8 || b.scrollWidth > b.clientWidth + 1) el[i].style.display = 'none';
+    }
+  }
+  var wacht;
+  if (typeof window !== 'undefined') {
+    window.addEventListener('resize', function () { clearTimeout(wacht); wacht = setTimeout(pasKop, 100); });
+    window.addEventListener('load', pasKop);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(pasKop);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', vul); else vul();
 })();
