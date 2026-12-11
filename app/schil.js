@@ -69,7 +69,14 @@ function schilNiveau(g){
 // Adres van een vak, met Slimme Start (?slim=15) of gewoon. In de browser met ?schil=1, zodat het vak de weg terug kent.
 function schilVakUrl(u, slim){
   const extra = [slim ? 'slim=15' : '', winkelApp() ? '' : 'schil=1'].filter(Boolean).join('&');
-  return extra ? u + (u.indexOf('?') > -1 ? '&' : '?') + extra : u;
+  return (extra ? u + (u.indexOf('?') > -1 ? '&' : '?') + extra : u) + schilMakerHash(u);
+}
+// Makerstoegang: geef de (al gecontroleerde) code door aan vakken met master.js; het vak haalt hem meteen uit het adres
+function schilMakerHash(u){
+  if (!schilMaker()) return '';
+  const v = SCHIL_VAKKEN.find(x => u.indexOf(x.url) === 0);
+  let c = ''; try { c = localStorage.getItem('opn-maker-code') || '' } catch (e) {}
+  return v && c && SCHIL_MASTER_VAKKEN.includes(v.id) ? '#gsm=' + encodeURIComponent(c) : '';
 }
 // Slimme Start voor alle vakken: 10 minuten herhalen in het vak waar het meeste klaarstaat om te herhalen,
 // daarna 10 minuten nieuwe stof in een ander vak (het vak waarin het langst niet is geoefend). Eén vak open: beide delen daarin.
@@ -169,7 +176,7 @@ function schilKerst(){
 }
 // ===== Makerstoegang (alleen voor de maker van Op Niveau) =====
 // Tik vijf keer op "Alle vakken" en typ de master-code. In de app staat alleen een PBKDF2-hash (zelfde als master.js in de vakken).
-// Daarna staan op dit apparaat alle tegels open; een vak opent met #docent, waar je de code één keer per vak intypt.
+// Daarna staan op dit apparaat alle tegels open en krijgt elk vak met master.js de code mee (#gsm=), zodat ook daar alles open is.
 const SCHIL_MASTER = { zout:'53f9cf2edac16f4de9305d71fdc2f092', rondes:310000, hash:'41f70387e1bb11cb9e56b02b26b86c39e4dff6f9023a4f742132232142dabbea' };
 async function schilMasterCheck(code){
   try {
@@ -180,10 +187,9 @@ async function schilMasterCheck(code){
     return [...new Uint8Array(bits)].map(b => b.toString(16).padStart(2, '0')).join('') === SCHIL_MASTER.hash;
   } catch (e) { return false }
 }
-// Vakken met een docentscherm dat de master-code kent; de eerste keer opent het vak daar
+// Vakken met master.js: die krijgen de code mee in het adres (#gsm=) en zetten dan zelf alles open
 const SCHIL_MASTER_VAKKEN = ['rekenen', 'taal', 'topo', 'engels', 'geschiedenis', 'natuur', 'burgerschap'];
-function schilMakerGeweest(id){ try { const o = JSON.parse(localStorage.getItem('opn-maker-vak') || '{}'); if (o[id]) return true; o[id] = 1; localStorage.setItem('opn-maker-vak', JSON.stringify(o)) } catch (e) {} return false }
-const schilMaker = () => { try { return localStorage.getItem('opn-maker') === '1' } catch (e) { return false } };
+const schilMaker = () => { try { return localStorage.getItem('opn-maker') === '1' && !!localStorage.getItem('opn-maker-code') } catch (e) { return false } };
 function schilMakerVraag(){
   schilSluit();
   const d = document.createElement('div'); d.id = 'sDlg'; d.className = 's-dlg';
@@ -198,11 +204,11 @@ function schilMakerVraag(){
   document.body.appendChild(d);
   $('#sDlgDicht').onclick = schilSluit;
   const uit = $('#sMakerUit');
-  if (uit) { uit.onclick = () => { try { localStorage.removeItem('opn-maker'); localStorage.removeItem('opn-maker-vak') } catch (e) {} schilSluit(); schilScherm() }; uit.focus(); return }
+  if (uit) { uit.onclick = () => { try { localStorage.removeItem('opn-maker'); localStorage.removeItem('opn-maker-code') } catch (e) {} schilSluit(); schilScherm() }; uit.focus(); return }
   const inv = $('#sMakerCode'), ok = $('#sMakerOk');
   const doe = async () => {
     ok.disabled = true; $('#sMakerMelding').textContent = 'Even controleren…';
-    if (await schilMasterCheck(inv.value)) { try { localStorage.setItem('opn-maker', '1') } catch (e) {} schilSluit(); schilScherm(); melding('Alle vakken staan open') }
+    if (await schilMasterCheck(inv.value)) { try { localStorage.setItem('opn-maker', '1'); localStorage.setItem('opn-maker-code', String(inv.value).trim().toLowerCase()) } catch (e) {} schilSluit(); schilScherm(); melding('Alle vakken staan open') }
     else { ok.disabled = false; inv.value = ''; $('#sMakerMelding').textContent = 'Die code klopt niet.'; inv.focus() }
   };
   ok.onclick = doe; inv.onkeydown = e => { if (e.key === 'Enter') doe() };
@@ -245,7 +251,7 @@ function schilScherm(){
   const nj = $('#sNieuwjaar'); if (nj) nj.onclick = () => { location.hash = 'nieuwjaar' };
   const w = $('#sWatIs'); if (w) w.onclick = schilUitleg;
   const g = $('#sSlimGroot'); if (g) g.onclick = () => { try { localStorage.setItem('opn-slimplan', JSON.stringify({ v: g.dataset.twee, tot: Date.now() + 3 * 3600000 })) } catch (e) {} };
-  $$('.s-vakknop').forEach(b => b.onclick = () => { const u = OPEN[b.dataset.v]; if (u) location.href = schilVakUrl(u, false) + (schilMaker() && SCHIL_MASTER_VAKKEN.includes(b.dataset.v) && !schilMakerGeweest(b.dataset.v) ? '#docent' : ''); else schilDicht(b.dataset.v) });
+  $$('.s-vakknop').forEach(b => b.onclick = () => { const u = OPEN[b.dataset.v]; if (u) location.href = schilVakUrl(u, false); else schilDicht(b.dataset.v) });
   if (/[?&]gekoppeld=/.test(location.search)) { melding('Je vakken staan klaar!'); try { history.replaceState(null, '', location.pathname + '?winkel=1') } catch (e) {} }
 }
 function schilDicht(id){
