@@ -187,6 +187,18 @@ for (const nr of [...new Set(BL_EXAMEN.map(t => t.examen))]) {
   if (wn.length >= 3 && ['waar', 'niet', 'staat'].some(k => !wn.includes(k))) let_op(`oefenexamen ${nr}: gebruik waar, niet waar en staat er niet allemaal`);
   if (qs.length < 15) fout(`oefenexamen ${nr}: ${qs.length} vragen (minstens 15)`);
 }
+// Vaste regel Op Niveau (thread 16, 11-12): bij meerkeuze is het goede antwoord niet vaker opvallend het langst dan 40% per niveau en deelvaardigheid.
+// Maat: alleen vragen waarvan alle opties minstens 12 tekens hebben; "opvallend" = als enige het langst en minstens 25% langer dan de rest.
+{ const per = {};
+  const bron = BL_TEKSTEN.map(t => [t, t.vragen]).concat(BL_MICRO.map(m => [m, [m.q]]), BL_EXAMEN.map(t => [t, t.vragen]), BL_BEGRIPPEN.filter(b => b.oefen).map(b => [b.oefen, b.oefen.vragen]));
+  for (const [t, qs] of bron) for (const q of qs) {
+    if (!['mc', 'gat'].includes(q.vorm) || !q.o.every(o => o.t.length >= 12)) continue;
+    const ok = q.o.find(o => o.ok); if (!ok) continue;
+    const max = Math.max(...q.o.filter(o => !o.ok).map(o => o.t.length)), k = `niveau ${t.niv} ${q.vh || t.vh}`;
+    per[k] = per[k] || [0, 0]; per[k][0]++; if (ok.t.length > max && ok.t.length >= 1.25 * max) per[k][1]++;
+  }
+  for (const [k, [n, l]] of Object.entries(per)) if (n >= 5 && l / n > 0.4) fout(`${k}: goede antwoord ${l} van ${n} keer opvallend het langst (max 40%)`);
+}
 const nv = BL_TEKSTEN.reduce((s, t) => s + t.vragen.length, 0);
 const vormen = {}; BL_TEKSTEN.flatMap(t => t.vragen).concat(BL_MICRO.map(m => m.q)).forEach(q => vormen[q.vorm] = (vormen[q.vorm] || 0) + 1);
 console.log(`\n${BL_TEKSTEN.length} teksten, ${nv} vragen, ${BL_MICRO.length} korte oefenteksten. Vormen: ${JSON.stringify(vormen)}`);
