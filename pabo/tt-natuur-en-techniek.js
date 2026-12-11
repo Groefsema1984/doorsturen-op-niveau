@@ -620,6 +620,88 @@
     'Een scharnier', ['Lijm', 'Een spijker', 'Een lasnaad'],
     'Lijm, spijkers en lassen maken een vaste verbinding. Een scharnier is een beweegbare verbinding.');
 
+  // ===== Extra bronvragen (11-12): grafieken, tabellen en schakelingen, zoals in de toets =====
+  const thee = { fig: fig({ grafiek: 'lijn', titel: 'Afkoelen van een kop thee', x: [0, 5, 10, 15, 20, 25, 30], reeksen: [{ naam: 'temperatuur', y: [80, 62, 50, 42, 36, 32, 29] }], yMin: 0, yMax: 100, yStap: 20, eenheid: '°C', xLabel: 'tijd in minuten' },
+    'Lijngrafiek: een kop thee koelt af van 80 °C bij 0 minuten naar 62 °C na 5, 50 °C na 10, 42 °C na 15, 36 °C na 20, 32 °C na 25 en 29 °C na 30 minuten.', 'Metingen in een kamer van 20 °C (voorbeeldgegevens)') };
+  fmc('A.3.3', 'b', 'Hoeveel graden is de thee afgekoeld in de eerste 10 minuten?', '30 °C', ['50 °C', '20 °C', '10 °C'], thee,
+    'Bij 0 minuten is de thee 80 °C, na 10 minuten 50 °C. 80 − 50 = 30 °C.');
+  fmc('A.3.3', 't', 'In welke periode koelt de thee het snelst af?', 'In de eerste 5 minuten', ['Tussen 10 en 15 minuten', 'Tussen 25 en 30 minuten', 'Overal even snel'], thee,
+    'In de eerste 5 minuten daalt de temperatuur 18 °C, later steeds minder. Hoe groter het verschil met de kamer, hoe sneller het afkoelen gaat.');
+  fmc('B.7.3', 't', 'Welke temperatuur krijgt de thee als je heel lang wacht?', 'Ongeveer de temperatuur van de kamer, 20 °C', ['0 °C, het vriespunt van water', 'Hij blijft rond 29 °C, want de kop houdt de warmte vast', 'Een temperatuur onder die van de kamer'], thee,
+    'De thee geeft warmte af aan de omgeving tot het verschil weg is. Dan heeft de thee dezelfde temperatuur als de kamer.');
+
+  const app = { fig: fig({ grafiek: 'staaf', titel: 'Stroomverbruik per jaar', labels: ['koelkast', 'wasmachine', 'televisie', 'laptop'], waarden: [200, 150, 100, 30], yMax: 250, yStap: 50, eenheid: 'kWh' },
+    'Staafgrafiek van het stroomverbruik per jaar: koelkast 200 kWh, wasmachine 150 kWh, televisie 100 kWh, laptop 30 kWh.', 'Voorbeeldgegevens van één huishouden') };
+  fmc('B.7.4', 't', 'Een kWh kost €0,30. Wat kost de stroom voor de koelkast per jaar?', '€60', ['€6', '€600', '€20'], app,
+    '200 kWh × €0,30 = €60.');
+  fmc('B.7.4', 'v', 'Hoeveel procent van het verbruik van deze vier apparaten komt voor rekening van de koelkast?', 'Ongeveer 42%', ['Ongeveer 25%', 'Ongeveer 50%', 'Ongeveer 20%'], app,
+    'Samen is het 200 + 150 + 100 + 30 = 480 kWh. 200 : 480 is ongeveer 0,42, dus ongeveer 42%.');
+
+  const kS = { fig: fig({ grafiek: 'kring', soort: 'serie', open: ['S1'] }, 'Schakeling met een batterij, een open schakelaar S1 en twee lampjes L1 en L2 achter elkaar in één kring.') };
+  fmc('B.7.6', 'b', 'Schakelaar S1 staat open. Welke lampjes branden?', 'Geen van beide lampjes', ['Alleen L1', 'Alleen L2', 'Allebei'], kS,
+    'In een serieschakeling is er maar één weg voor de stroom. Is die ergens onderbroken, dan branden alle lampjes niet.');
+  const kP = { fig: fig({ grafiek: 'kring', soort: 'parallel', lampen: 2, open: ['S2'] }, 'Schakeling met een batterij, een gesloten schakelaar S1 en twee lampjes L1 en L2 naast elkaar. Schakelaar S2 bij lampje L2 staat open.') };
+  fmc('B.7.6', 't', 'Welke lampjes branden in deze schakeling?', 'Alleen L1', ['Alleen L2', 'Geen van beide lampjes', 'Allebei'], kP,
+    'L1 en L2 staan parallel: elk lampje heeft een eigen weg. S2 onderbreekt alleen de weg door L2. S1 is dicht, dus L1 brandt.');
+  const kH = { fig: fig({ grafiek: 'kring', soort: 'parallel', lampen: 3, open: ['S1'] }, 'Schakeling met een batterij, een open schakelaar S1 in de hoofdleiding en drie lampjes L1, L2 en L3 naast elkaar. Schakelaar S2 bij lampje L2 is gesloten.') };
+  fmc('B.7.6', 't', 'Schakelaar S1 in de hoofdleiding staat open. Welke lampjes branden?', 'Geen enkel lampje', ['Alleen L2', 'L1 en L3', 'Alle drie'], kH,
+    'Alle stroom moet door de hoofdleiding. Staat S1 open, dan kan er nergens stroom lopen.');
+
+  const hb3 = { fig: fig({ grafiek: 'hefboom', gewichten: [{ pos: -2, kg: 6 }, { pos: 4, kg: 3 }] }, 'Een wip met het draaipunt in het midden. Links hangt 6 kg op gaatje 2, rechts hangt 3 kg op gaatje 4.') };
+  fmc('B.9.5', 't', 'Wat doet deze wip?', 'Hij blijft in evenwicht.', ['De linkerkant gaat omlaag.', 'De rechterkant gaat omlaag.', 'Dat kun je niet weten zonder de lengte van de plank.'], hb3,
+    'Links: 6 × 2 = 12. Rechts: 3 × 4 = 12. Beide kanten draaien even hard, dus de wip is in evenwicht.');
+  const hb4 = { fig: fig({ grafiek: 'hefboom', gewichten: [{ pos: -3, kg: 4 }] }, 'Een wip met het draaipunt in het midden. Links hangt 4 kg op gaatje 3. Rechts hangt nog niets.') };
+  fmc('B.9.5', 'v', 'Je hangt rechts een gewicht van 6 kg. Op welk gaatje moet het hangen voor evenwicht?', 'Gaatje 2', ['Gaatje 3', 'Gaatje 4', 'Gaatje 1'], hb4,
+    'Links: 4 × 3 = 12. Rechts moet ook 12 zijn: 6 × 2 = 12. Dus gaatje 2.');
+
+  const sloot = { fig: fig({ grafiek: 'web', knopen: [{ n: 'algen', x: 110, y: 280 }, { n: 'waterplanten', x: 330, y: 280 }, { n: 'watervlo', x: 110, y: 165 }, { n: 'slak', x: 330, y: 165 }, { n: 'stekelbaars', x: 220, y: 90 }, { n: 'reiger', x: 220, y: 30 }], pijlen: [['algen', 'watervlo'], ['waterplanten', 'slak'], ['watervlo', 'stekelbaars'], ['slak', 'stekelbaars'], ['stekelbaars', 'reiger']] },
+    'Voedselweb in een sloot: algen worden gegeten door watervlooien, waterplanten door slakken, watervlooien en slakken door de stekelbaars, en de stekelbaars door de reiger.') };
+  fmc('B.1.4', 'b', 'Welke organismen in dit voedselweb zijn producenten?', 'Algen en waterplanten', ['Watervlooien en slakken', 'Alleen de reiger', 'De stekelbaars en de reiger'], sloot,
+    'Producenten maken zelf voedsel met zonlicht (fotosynthese). Dat zijn hier de algen en de waterplanten.');
+  fmc('B.2.6', 't', 'Alle stekelbaarzen verdwijnen uit de sloot. Wat gebeurt er dan eerst met de watervlooien?', 'Ze nemen in aantal toe.', ['Ze nemen in aantal af.', 'Er verandert niets.', 'Ze gaan waterplanten eten.'], sloot,
+    'De stekelbaars eet watervlooien. Zonder stekelbaars worden er minder watervlooien opgegeten, dus komen er eerst meer.');
+  fmc('B.2.6', 'v', 'Alle stekelbaarzen verdwijnen. Wat gebeurt er waarschijnlijk met de reigers in deze sloot?', 'Ze vinden minder voedsel en gaan elders zoeken of nemen af.', ['Ze nemen toe, omdat er meer watervlooien zijn.', 'Er verandert niets, want reigers eten algen.', 'Ze gaan slakken eten in plaats van vis.'], sloot,
+    'In dit voedselweb eet de reiger alleen de stekelbaars. Valt die weg, dan heeft de reiger hier geen voedsel meer.');
+
+  const hart = { fig: fig({ grafiek: 'lijn', titel: 'Hartslag van Noor', x: [0, 2, 4, 6, 8, 10, 12], reeksen: [{ naam: 'hartslag', y: [70, 72, 135, 148, 150, 105, 80] }], yMin: 40, yMax: 180, yStap: 20, eenheid: 'slagen per min.', xLabel: 'tijd in minuten (rennen van 2 tot 8 minuten)' },
+    'Lijngrafiek van de hartslag: in rust 70 slagen per minuut, tijdens het rennen stijgend tot 150, na het rennen dalend tot 80 slagen per minuut.', 'Voorbeeldgegevens') };
+  fmc('B.2.2', 't', 'Waarom stijgt de hartslag van Noor tijdens het rennen?', 'Haar spieren hebben meer zuurstof en glucose nodig.', ['Haar longen worden kleiner door de inspanning.', 'Haar bloed wordt dikker en stroomt langzamer.', 'Haar spieren maken zelf zuurstof aan.'], hart,
+    'Bij inspanning verbranden de spiercellen meer glucose. Daarvoor is zuurstof nodig. Het hart pompt sneller om die aan te voeren.');
+  fmc('A.3.3', 'b', 'Hoeveel slagen per minuut ging de hartslag omhoog, van rust tot het hoogste punt?', '80', ['150', '70', '45'], hart,
+    'In rust is de hartslag 70, het hoogste punt is 150. 150 − 70 = 80 slagen per minuut.');
+
+  const suiker = { tabel: { titel: 'Hoeveel suiker lost op in 100 g water?', kop: ['Temperatuur van het water', 'Suiker die oplost'], rijen: [['20 °C', '204 g'], ['40 °C', '238 g'], ['60 °C', '287 g'], ['80 °C', '362 g']] } };
+  fmc('B.6.5', 't', 'Welke conclusie past bij de tabel?', 'Hoe warmer het water, hoe meer suiker erin oplost.', ['Suiker lost alleen op in warm water.', 'Bij 80 °C lost er twee keer zoveel suiker op als bij 20 °C.', 'De temperatuur heeft geen invloed.'], suiker,
+    'De hoeveelheid stijgt van 204 g naar 362 g. Dat is meer, maar geen twee keer zoveel (dat zou 408 g zijn).');
+  fmc('B.6.5', 'v', 'In 100 g water van 60 °C is 287 g suiker opgelost. Het water koelt af tot 20 °C. Wat gebeurt er?', 'Er komt ongeveer 83 g suiker als kristallen uit de oplossing.', ['Alle suiker blijft opgelost.', 'Alle suiker komt als kristallen terug.', 'Het water verdampt tot er 204 g over is.'], suiker,
+    'Bij 20 °C kan er maar 204 g opgelost blijven. 287 − 204 = 83 g kristalliseert uit.');
+
+  const smelt2 = { tabel: { titel: 'Smeltpunt en kookpunt', kop: ['Stof', 'Smeltpunt', 'Kookpunt'], rijen: [['water', '0 °C', '100 °C'], ['alcohol', '−114 °C', '78 °C'], ['kwik', '−39 °C', '357 °C'], ['ijzer', '1538 °C', '2862 °C']] } };
+  fmc('B.6.3', 't', 'Welke stof uit de tabel is bij −50 °C nog vloeibaar?', 'Alcohol', ['Water', 'Kwik', 'IJzer'], smelt2,
+    'Een stof is vloeibaar tussen smeltpunt en kookpunt. Alleen alcohol smelt onder −50 °C (bij −114 °C). Kwik is bij −50 °C al vast.');
+  fmc('B.6.3', 'v', 'Bij welke temperatuur is alcohol een gas, terwijl water nog vloeibaar is?', '90 °C', ['50 °C', '110 °C', '−10 °C'], smelt2,
+    'Alcohol kookt bij 78 °C, water bij 100 °C. Tussen die twee temperaturen is alcohol een gas en water nog vloeibaar.');
+
+  const fiets = { fig: fig({ grafiek: 'lijn', titel: 'Fietstocht van Sara', x: [0, 10, 20, 30, 40], reeksen: [{ naam: 'afstand', y: [0, 3, 6, 6, 10] }], yMin: 0, yMax: 12, yStap: 2, eenheid: 'km', xLabel: 'tijd in minuten' },
+    'Afstand-tijdgrafiek: na 10 minuten 3 km, na 20 minuten 6 km, na 30 minuten nog steeds 6 km, na 40 minuten 10 km.') };
+  fmc('A.3.3', 'b', 'Wat deed Sara tussen 20 en 30 minuten?', 'Ze stond stil.', ['Ze fietste het hardst.', 'Ze fietste terug naar huis.', 'Ze fietste heel langzaam bergop.'], fiets,
+    'De afstand blijft 6 km. Er komt geen afstand bij, dus Sara stond stil.');
+  fmc('B.9.3', 't', 'In welke periode fietste Sara het snelst?', 'Tussen 30 en 40 minuten', ['Tussen 0 en 10 minuten', 'Tussen 10 en 20 minuten', 'Tussen 20 en 30 minuten'], fiets,
+    'Tussen 30 en 40 minuten legt ze 4 km af in 10 minuten. In de eerste twee periodes is dat 3 km. Hoe steiler de lijn, hoe hoger de snelheid.');
+
+  const kiem = { fig: fig({ grafiek: 'staaf', titel: 'Gekiemde tuinkerszaadjes na 3 dagen', labels: ['5 °C', '15 °C', '25 °C', '35 °C'], waarden: [10, 70, 95, 40], yMax: 100, yStap: 20, eenheid: '%' },
+    'Staafgrafiek: bij 5 °C is 10% van de zaadjes gekiemd, bij 15 °C 70%, bij 25 °C 95% en bij 35 °C 40%.', 'Proef met steeds 50 zaadjes op nat watten (voorbeeldgegevens)') };
+  fmc('B.5.2', 't', 'Welke conclusie past bij deze proef?', 'Tuinkers kiemt het best rond 25 °C.', ['Hoe warmer, hoe beter tuinkers kiemt.', 'Tuinkers kiemt niet bij 5 °C.', 'De temperatuur maakt voor het kiemen niet uit.'], kiem,
+    'Bij 25 °C kiemt het meeste. Bij 35 °C gaat het weer slechter, dus het is niet zo dat warmer altijd beter is. Bij 5 °C kiemt wel een klein deel.');
+  fmc('A.1.2', 't', 'Wat moet bij alle bakjes in deze proef gelijk blijven?', 'Het soort zaad, de hoeveelheid water en het aantal zaadjes', ['De temperatuur', 'Alleen het aantal dagen', 'Niets, als je maar genoeg zaadjes gebruikt'], kiem,
+    'Je verandert alleen de temperatuur. Al het andere houd je gelijk, anders weet je niet waardoor het verschil komt.');
+
+  const veer = { tabel: { titel: 'Proef met een veer', kop: ['Massa die eraan hangt', 'Lengte van de veer'], rijen: [['0 g', '10 cm'], ['100 g', '12 cm'], ['200 g', '14 cm'], ['300 g', '16 cm']] } };
+  fmc('B.9.1', 't', 'Hoe lang is de veer als er 250 g aan hangt?', '15 cm', ['14 cm', '16 cm', '25 cm'], veer,
+    'Per 100 g wordt de veer 2 cm langer, dus per 50 g 1 cm. Bij 250 g: 10 + 5 = 15 cm.');
+  fmc('A.3.3', 'v', 'Hoe lang wordt de veer bij 500 g, als hij zich net zo blijft gedragen?', '20 cm', ['18 cm', '25 cm', '50 cm'], veer,
+    'Per 100 g komt er 2 cm bij. 500 g geeft 10 cm erbij: 10 + 10 = 20 cm.');
+
   window.TT = {
     vak: 'natuur-en-techniek', vakNaam: 'natuur en techniek', sleutel: 'pabo-nt-v1', groepWoord: 'onderdeel',
     domeinen: { A: 'A. Onderzoeken en ontwerpen', B: 'B. Biologie', N: 'B. Natuurkunde en techniek' },

@@ -623,6 +623,66 @@
   jo('A.5', JO, [['Veranderingen in de geschiedenis gaan altijd snel en plotseling.', false], ['Ook in een tijd van grote veranderingen blijven sommige dingen hetzelfde.', true], ['Je begrijpt een periode beter als je haar vergelijkt met een andere periode.', true]],
     'Sommige veranderingen gaan snel, zoals een revolutie, andere heel langzaam. Naast verandering is er altijd ook continuïteit.');
 
+  // ===== Extra bronvragen (11-12): tijdbalken, een tabel en bronnen uit de tijd zelf, zoals in de toets =====
+  // Tekstbronnen zijn echte teksten, vrij vertaald of in eigen woorden samengevat.
+  let tb2 = fig({ grafiek: 'tijdbalk', van: 1500, tot: 1800, stap: 50, merk: [{ jaar: 1517, l: 'A' }, { jaar: 1602, l: 'B' }, { jaar: 1672, l: 'C' }, { jaar: 1789, l: 'D' }] },
+    'Tijdbalk van 1500 tot 1800 met vier momenten, aangegeven met de letters A tot en met D.');
+  lt('A.2', 'b', 'Welke letter op de tijdbalk geeft de oprichting van de VOC aan?', 'B', tb2,
+    'De VOC werd in 1602 opgericht (B). A is 1517, C is 1672 en D is 1789.');
+  lt('B.6.4', 't', 'Welke letter staat bij het Rampjaar, toen de Republiek werd aangevallen door Frankrijk, Engeland en twee Duitse bisdommen?', 'C', tb2,
+    'Het Rampjaar was 1672 (C). Lodewijk XIV van Frankrijk viel de Republiek binnen, samen met Engeland en de bisdommen Münster en Keulen.');
+  lt('B.5.2', 't', 'Bij welke letter begon de Reformatie, toen Maarten Luther zijn kritiek op de katholieke kerk bekendmaakte?', 'A', tb2,
+    'In 1517 (A) maakte Luther zijn 95 stellingen bekend, onder meer tegen de handel in aflaten.');
+  lt('B.7.4', 't', 'Welke letter geeft het begin van de Franse Revolutie aan?', 'D', tb2,
+    'De Franse Revolutie begon in 1789 (D) met onder meer de bestorming van de Bastille.');
+
+  tb2 = fig({ grafiek: 'tijdbalk', van: 1900, tot: 2000, stap: 10, merk: [{ jaar: 1914, l: 'A' }, { jaar: 1940, l: 'B' }, { jaar: 1949, l: 'C' }, { jaar: 1989, l: 'D' }] },
+    'Tijdbalk van 1900 tot 2000 met vier momenten, aangegeven met de letters A tot en met D.');
+  lt('B.9.4', 'b', 'Bij welke letter vielen Duitse troepen Nederland binnen?', 'B', tb2,
+    'Op 10 mei 1940 (B) viel Duitsland Nederland binnen. Na vijf dagen capituleerde het Nederlandse leger.');
+  lt('B.10.1', 't', 'Bij welke letter droeg Nederland de soevereiniteit over aan Indonesië?', 'C', tb2,
+    'Op 27 december 1949 (C) erkende Nederland Indonesië als zelfstandige staat. Indonesië had zich in 1945 al onafhankelijk verklaard.');
+  lt('B.10.2', 't', 'Bij welke letter viel de Berlijnse Muur?', 'D', tb2,
+    'De Berlijnse Muur viel in november 1989 (D). Kort daarna kwam er een einde aan de Koude Oorlog.');
+  mc('A.3', 't', 'In welk tijdvak valt het moment bij letter A, het begin van de Eerste Wereldoorlog?', 'Tijd van wereldoorlogen', ['Tijd van burgers en stoommachines', 'Tijd van televisie en computer', 'Tijd van pruiken en revoluties'],
+    'De Eerste Wereldoorlog begon in 1914. Het tijdvak van wereldoorlogen loopt van 1900 tot 1950.', { fig: tb2 });
+
+  const kies = { tabel: { titel: 'Wie mocht stemmen voor de Tweede Kamer?', kop: ['Vanaf', 'Kiesrecht voor'], rijen: [['1848', 'mannen die veel belasting betaalden'], ['1887 en 1896', 'meer mannen, met een bepaald inkomen of bezit'], ['1917', 'alle mannen vanaf 25 jaar'], ['1919', 'ook alle vrouwen vanaf 25 jaar']] } };
+  mc('A.5', 't', 'Welke verandering laat de tabel zien?', 'Steeds meer mensen kregen stemrecht.', ['Het stemrecht werd steeds duurder.', 'Na 1919 mochten alleen nog vrouwen stemmen.', 'Vanaf 1848 mocht iedereen stemmen.'],
+    'In 1848 mocht maar een klein deel van de mannen stemmen. Stap voor stap kwamen er kiezers bij, tot in 1919 ook alle vrouwen mochten stemmen.', kies);
+  mc('B.8.5', 't', 'Voor welke verandering uit de tabel streed Aletta Jacobs?', 'Kiesrecht voor vrouwen (1919)', ['Kiesrecht voor mannen met veel bezit (1848)', 'Kiesrecht voor alle mannen vanaf 25 jaar (1917)', 'Afschaffing van het kiesrecht voor rijke mannen'],
+    'Aletta Jacobs, de eerste vrouwelijke arts van Nederland, streed voor vrouwenkiesrecht. Dat kwam er in 1919.', kies);
+  mc('B.8.2', 'v', 'In 1917 werd algemeen mannenkiesrecht ingevoerd. Wat werd in hetzelfde jaar ook geregeld?', 'Openbare en bijzondere (vaak religieuze) scholen kregen evenveel geld van de overheid.', ['De koning kreeg weer de macht over de ministers.', 'Nederland werd een republiek.', 'Vrouwen mochten zich voor het eerst verkiesbaar stellen voor de gemeenteraad, maar niet stemmen.'],
+    'Dit heet de Pacificatie van 1917: de schoolstrijd werd afgesloten met gelijke financiering, in ruil voor algemeen mannenkiesrecht.', kies);
+
+  bmc('B.5.3', 't', 'Uit een verklaring van de Staten-Generaal, 1581 (vrij vertaald): “Een vorst is door God aangesteld om zijn onderdanen te beschermen, zoals een herder zijn schapen. Behandelt hij hen als slaven, dan is hij geen vorst meer, maar een tiran. Dan mogen de onderdanen hem afzetten.”',
+    'Wat rechtvaardigden de Staten-Generaal met deze tekst?', 'Dat zij Filips II niet langer als hun vorst erkenden', ['Dat zij een nieuwe koning uit Spanje wilden', 'Dat zij de katholieke kerk wilden verbieden', 'Dat zij de VOC wilden oprichten'],
+    'Dit is het Plakkaat van Verlatinghe (1581). De Staten-Generaal zwoeren Filips II af, omdat hij volgens hen als een tiran regeerde.');
+  bmc('A.1', 'v', 'Uit een verklaring van de Staten-Generaal, 1581 (vrij vertaald): “Een vorst is door God aangesteld om zijn onderdanen te beschermen, zoals een herder zijn schapen. Behandelt hij hen als slaven, dan is hij geen vorst meer, maar een tiran. Dan mogen de onderdanen hem afzetten.”',
+    'Waarom is deze bron niet geschikt om te weten hoe Filips II zelf over zijn bestuur dacht?', 'De tekst is geschreven door zijn tegenstanders, die hun opstand wilden goedpraten.', ['De tekst is te kort om iets te zeggen.', 'De tekst is pas eeuwen later geschreven.', 'In 1581 kon nog niemand lezen.'],
+    'Een bron laat het standpunt van de maker zien. De Staten-Generaal wilden hun afzwering rechtvaardigen. De mening van Filips II moet je in andere bronnen zoeken.');
+  bmc('B.8.7', 't', 'Uit Max Havelaar (1860) van Multatuli, in eigen woorden: de schrijver wil dat koning Willem III en heel Nederland weten dat de Javanen worden mishandeld en uitgebuit, terwijl Nederland rijk wordt aan hun werk.',
+    'Waartegen protesteerde Multatuli met dit boek?', 'Tegen de uitbuiting van de bevolking op Java door het Nederlandse koloniale bestuur', ['Tegen de slavernij in Suriname', 'Tegen de Franse bezetting van Nederland', 'Tegen de industrialisatie in Nederland'],
+    'Onder het cultuurstelsel moesten Javaanse boeren gewassen voor de Nederlandse regering verbouwen. Multatuli maakte de misstanden daarvan bekend.');
+  bmc('B.9.4', 't', 'Uit een pamflet van februari 1941: “Staakt! Staakt! Staakt! Protesteert tegen de afschuwelijke jodenvervolging!”',
+    'Waartegen protesteerden de stakers in Amsterdam in februari 1941?', 'Tegen de razzia’s en de vervolging van Joodse Amsterdammers', ['Tegen te lage lonen in de fabrieken', 'Tegen de terugkeer van koningin Wilhelmina', 'Tegen het tekort aan voedsel in de Hongerwinter'],
+    'Na razzia’s waarbij honderden Joodse mannen werden opgepakt, legden tienduizenden mensen het werk neer. Dit was de Februaristaking, een van de grootste protesten tegen de bezetter.');
+  bmc('A.4', 'v', 'Uit een pamflet van februari 1941: “Staakt! Staakt! Staakt! Protesteert tegen de afschuwelijke jodenvervolging!”',
+    'Wat was een gevolg van de Februaristaking?', 'De bezetter sloeg de staking hard neer: er vielen doden en er werden mensen opgepakt en gefusilleerd.', ['De Duitsers stopten met de jodenvervolging.', 'Nederland werd direct bevrijd.', 'De stakers kregen hogere lonen.'],
+    'De Duitsers grepen hard in. De vervolging van de Joden ging daarna gewoon door.');
+  bmc('B.10.2', 't', 'Winston Churchill in een toespraak in 1946 (vrij vertaald): “Van Stettin aan de Oostzee tot Triëst aan de Adriatische Zee is een ijzeren gordijn over Europa neergedaald.”',
+    'Wat bedoelde Churchill met het ijzeren gordijn?', 'De scheiding tussen het communistische Oost-Europa en het democratische West-Europa', ['De verdedigingslinie van de Duitsers langs de kust', 'Een nieuwe muur rond de stad Berlijn', 'De grens tussen Europa en Azië'],
+    'Na de Tweede Wereldoorlog kwam Oost-Europa onder invloed van de Sovjet-Unie. Churchill beschreef die tweedeling als een ijzeren gordijn. De Berlijnse Muur kwam pas in 1961.');
+  bmc('B.2.2', 't', 'De Romeinse schrijver Tacitus over de Bataven, rond het jaar 100 (vrij vertaald): “Ze hoeven geen belasting te betalen. Ze worden bewaard voor de oorlog, zoals wapens.”',
+    'Welke afspraak hadden de Bataven volgens Tacitus met de Romeinen?', 'Ze betaalden geen belasting, maar leverden soldaten aan het Romeinse leger.', ['Ze betaalden extra belasting en hoefden niet te vechten.', 'Ze bewaakten de wapens van de Romeinen in hun dorpen.', 'Ze mochten niet in het Romeinse leger dienen.'],
+    'De Bataven woonden in het rivierengebied, bij de limes. In plaats van belasting leverden zij soldaten, vooral ruiters.');
+  bmc('B.8.4', 'b', 'Uit de wet van Van Houten, 1874 (in eigen woorden): het is verboden om kinderen jonger dan twaalf jaar in een fabriek of werkplaats te laten werken.',
+    'Wat regelde deze wet uit 1874?', 'Kinderen onder de twaalf mochten niet in fabrieken werken.', ['Alle kinderen moesten naar school.', 'Kinderen mochten maximaal acht uur per dag werken.', 'Kinderen kregen een minimumloon.'],
+    'Het Kinderwetje van Van Houten was de eerste wet tegen kinderarbeid in Nederland. De leerplicht kwam pas in 1901.');
+  bmc('A.4', 't', 'Uit de wet van Van Houten, 1874 (in eigen woorden): het is verboden om kinderen jonger dan twaalf jaar in een fabriek of werkplaats te laten werken.',
+    'Waarom was deze wet maar een eerste stap tegen kinderarbeid?', 'Kinderarbeid op het land en in de huishouding bleef toegestaan, en er was weinig controle.', ['Er waren in 1874 geen fabrieken meer met kinderen.', 'De wet gold alleen voor kinderen boven de twaalf.', 'Ouders kregen een boete als hun kind naar school ging.'],
+    'De wet gold alleen voor fabrieken en werkplaatsen. Veel kinderen werkten op het land of thuis, en controle was er nauwelijks.');
+
   window.TT = {
     vak: 'geschiedenis', vakNaam: 'geschiedenis', sleutel: 'pabo-gs-v1', groepWoord: 'vaardigheid of tijdvak',
     domeinen: { A: 'A. Historische vaardigheden', B: 'B. De tien tijdvakken' },

@@ -37,6 +37,7 @@ MORFOLOGIK_RULE_NL_NL | -eau | Het meervoud van cadeau is cadeaus. Woorden op -e
 MORFOLOGIK_RULE_NL_NL | -letje | Bij bal komt er -letje achter.
 MORFOLOGIK_RULE_NL_NL | -pje | Het verkleinwoord is kerstboompje. Na een m schrijf je -pje: boom, boompje.
 MORFOLOGIK_RULE_NL_NL | -pje | Na een m komt er -pje achter.
+MORFOLOGIK_RULE_NL_NL | Afstand-tijdgrafiek | Afstand-tijdgrafiek: na 10 minuten 3 km, na 20 minuten 6 km, na 30 minuten nog steeds 6 km, na 40 minuten 10 km.
 MORFOLOGIK_RULE_NL_NL | Anchrit | In 2011 introduceerden de bestuurskundigen Mark Bovens en Anchrit Wille de term diplomademocratie om te beschrijven hoe sterk hoogopgeleiden het politieke leven
 MORFOLOGIK_RULE_NL_NL | Artemis-astronauten | De eerste Artemis-astronauten landen in 2030 op de maan.
 MORFOLOGIK_RULE_NL_NL | Bangaranga | "Bangaranga" van Dara uit Bulgarije won. Euphoria (2012), Arcade (2019) en Tattoo (2023) wonnen eerder.
@@ -206,6 +207,7 @@ MORFOLOGIK_RULE_NL_NL | Thank | Thank you
 MORFOLOGIK_RULE_NL_NL | Timeanddate | Timeanddate, zonnewende in december
 MORFOLOGIK_RULE_NL_NL | Tió | De Tió de Nadal is een houtblok met een gezicht en een dekentje. Kinderen "voeren" het in december. Met kerst slaan ze erop en zingen ze, en dan "geeft" het sno
 MORFOLOGIK_RULE_NL_NL | Tió | Wat is de Tió de Nadal, een gewoonte in Catalonië (Spanje)?
+MORFOLOGIK_RULE_NL_NL | Toetsklaar | Toetsklaar: één poging en geen hint, net als in de echte toets.
 MORFOLOGIK_RULE_NL_NL | Topo-overhoring | Topo-overhoring oefenen
 MORFOLOGIK_RULE_NL_NL | Traiectum | Utrecht begon rond het jaar 50 als het Romeinse fort Traiectum, bij een oversteekplaats over de Rijn.
 MORFOLOGIK_RULE_NL_NL | Varanasi | De Ganges (D) in India is voor hindoes een heilige rivier. In Varanasi baden pelgrims in het water.
@@ -362,6 +364,12 @@ MORFOLOGIK_RULE_NL_NL | stockings | In welk land zetten kinderen met kerst vaak 
 MORFOLOGIK_RULE_NL_NL | strata | Met de Romeinen kwamen nieuwe dingen en woorden: muur, straat (strata), kelder en venster komen uit het Latijn.
 MORFOLOGIK_RULE_NL_NL | the | Encyclopaedia Britannica, Rudolph the Red-Nosed Reindeer
 MORFOLOGIK_RULE_NL_NL | the | In "How the Grinch Stole Christmas!" van Dr. Seuss wil de groene Grinch kerst stelen van de inwoners van Whoville.
+MORFOLOGIK_RULE_NL_NL | toetsklaar | Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. Maak je 4 van de 5 vragen goed, dan worden ze moeilijker. Vragen die fout gingen, komen late
+MORFOLOGIK_RULE_NL_NL | toetsklaar | Is het oefenen adaptief? Ja. Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. De instaptoets bepaalt waar je begint. Maak je 4 van de 5 opgav
+MORFOLOGIK_RULE_NL_NL | toetsklaar | Kies een eindterm. Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. Maak je 4 van de 5 opgaven goed, dan ga je een niveau omhoog. Gaat het va
+MORFOLOGIK_RULE_NL_NL | toetsklaar | Kies een onderdeel. Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. Maak je 4 van de 5 vragen goed, dan worden ze moeilijker. Vragen die fou
+MORFOLOGIK_RULE_NL_NL | toetsklaar | Kies een onderdeel. Je krijgt 10 vragen, met uitleg na elk antwoord. Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. Maak je 4 van de 5 vrag
+MORFOLOGIK_RULE_NL_NL | toetsklaar | Kies een vaardigheid of een tijdvak. Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. Maak je 4 van de 5 vragen goed, dan worden ze moeilijke
 MORFOLOGIK_RULE_NL_NL | topo-overhoring | Mijn oudste dochter is gek op rekenen en gaat met veel plezier naar school, maar vond bij rekenen te weinig uitdaging. Daarom creëerde ik voor haar een oplossin
 MORFOLOGIK_RULE_NL_NL | tuinkersonderzoek | Het tuinkersonderzoek van klas 2C
 MORFOLOGIK_RULE_NL_NL | tussengesprek | Na zes weken een tussengesprek en aan het eind een evaluatie, met de cijfers uit het dashboard.
@@ -390,7 +398,11 @@ NL_CHECKCASE_PABO | Pabo | Rekentoets pabo oefenen · gratis instaptoets en proe
 NL_CHECKCASE_PABO | Pabo | Toelatingstoets aardrijkskunde pabo oefenen · gratis instaptoets en proeftoets · Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Toelatingstoets geschiedenis pabo oefenen · gratis instaptoets en proeftoets · Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Toelatingstoets natuur en techniek pabo oefenen · gratis instaptoets en proeftoets · Pabo op Niveau
+NL_CHECKCASE_PABO | Pabo | Van instaptoets naar oefenen op jouw niveau: zo ziet Pabo op Niveau eruit op je laptop.
+NL_CHECKCASE_PABO | Pabo | Volledige toegang tot Pabo op Niveau: adaptief oefenen voor de rekentoets en de toelatingstoetsen van de pabo, met proeftoetsen. €39 eenmalig, 12 maanden, zonde
+NL_CHECKCASE_PABO | Pabo | Volledige toegang · Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Voor veel pabostudenten is de eigen vaardigheid een struikelblok. Met Pabo op Niveau zie je snel waar je staat en oefen je precies wat je nog nodig hebt.
+NL_CHECKCASE_PABO | Pabo | Wat kost Pabo op Niveau? De instaptoetsen zijn gratis. Volledige toegang kost €39, één keer betalen, voor 12 maanden en alle vier de toetsen. Geen abonnement en
 NL_CHECKCASE_PABO | Pabo | Zo krijg je Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Zo krijg je Pabo op Niveau: als student begin je direct met de gratis instaptoetsen, als opleiding vraag je een licentie aan voor je eerstejaars. Zonder student
 NL_CHECKCASE_PAPA | Papa | Er staat: "Papa mag het niet weten."
