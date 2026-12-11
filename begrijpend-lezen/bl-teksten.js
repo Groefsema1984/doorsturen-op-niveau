@@ -10986,7 +10986,7 @@ BL_TEKSTEN.push(
         hint: 'Lees de laatste zin van alinea 4. Waarom noemt de schrijver sigaretten?',
         uitleg: 'Sigaretten zijn ook gewoon te koop, maar niet op school. Zo laat de schrijver zien dat een school andere keuzes mag maken dan een winkel.' }
     ] },
-  { id: 'h10-br-4', thema: 'brein', niv: 10, nr: 4, soort: 'twee', titel: 'Moet school later beginnen?', struct: 'vergelijking',
+  { id: 'h10-br-4', tabel: { titel: 'Slaap van leerlingen in Seattle, vóór en na de latere start', kop: ['', 'Voorjaar 2016 (oude begintijd)', 'Voorjaar 2017 (nieuwe begintijd)'], rijen: [['Eerste les begint om', '7.50 uur', '8.45 uur'], ['Slaap per schoolnacht (middelste waarde)', '6 uur en 50 minuten', '7 uur en 24 minuten']], bron: 'Onderzoek van de Universiteit van Washington (2018)' }, thema: 'brein', niv: 10, nr: 4, soort: 'twee', titel: 'Moet school later beginnen?', struct: 'vergelijking',
     sam: 'De ene tekst pleit voor een latere schooltijd omdat het bioritme van jongeren verschuift, de andere vindt dat praktische bezwaren en vaste slaapgewoonten zwaarder wegen.',
     delen: [{ van: 0, naam: 'Tekst 1', titel: 'Geef pubers hun ochtend terug', bron: 'Opiniestuk van een slaaponderzoeker' }, { van: 3, naam: 'Tekst 2', titel: 'Later beginnen lost niets op', bron: 'Reactie van een schoolleider' }],
     al: [
@@ -11020,7 +11020,8 @@ BL_TEKSTEN.push(
         uitleg: 'De schoolleider wil ook rekening houden met het bioritme, bijvoorbeeld met een vrij eerste uur. Hij is het dus niet helemaal oneens.' },
       { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 4 op het woord waarmee de schoolleider een extra bezwaar toevoegt.',
         ok: [[3, 3, 'bovendien']], al: 3, hint: 'Zoek een signaalwoord van opsomming in de laatste zin.',
-        uitleg: '"Bovendien" voegt een bezwaar toe: leerlingen die met de bus komen, zijn afhankelijk van de dienstregeling.' }
+        uitleg: '"Bovendien" voegt een bezwaar toe: leerlingen die met de bus komen, zijn afhankelijk van de dienstregeling.' },
+      { vh: 'bewaken', vorm: 'mc', v: 'Hoeveel langer sliepen de leerlingen volgens de tabel na de verandering?', o: [{ t: '34 minuten', ok: 1 }, { t: '55 minuten', f: 'verkeerdeplek' }, { t: 'Bijna een uur', f: 'letterlijk' }, { t: 'Een kwartier', f: 'eigen' }], hint: 'Kijk naar de rij over slaap. Reken het verschil uit tussen 2016 en 2017.', uitleg: 'Van 6 uur en 50 minuten naar 7 uur en 24 minuten is 34 minuten langer. De 55 minuten is het verschil in begintijd, niet in slaap. Dat past bij "ruim een half uur" in tekst 1.' }
     ] },
   { id: 'h10-br-5', thema: 'brein', niv: 10, nr: 5, soort: 'beschouwing', titel: 'Hoe je lichaam een ziekte leert herkennen', struct: 'tijd',
     sam: 'Een vaccin laat je afweersysteem oefenen met een onschadelijk stukje of een verzwakte vorm van een ziekteverwekker, zodat het bij een echte besmetting snel kan ingrijpen.',
@@ -11097,14 +11098,14 @@ BL_TEKSTEN.push(
 BL_THEMAS.push({ id: 'economie', naam: 'Werk en economie', ic: '💶', zin: 'Inflatie, eerlijk loon en de prijs van goedkope kleding.' });
 BL_VOORKENNIS.economie = { v: ['Merk jij dat dingen die je koopt duurder zijn geworden?', 'Wat vind jij een eerlijk loon voor een bijbaan?'], w: [['de inflatie', 'het verschijnsel dat prijzen in het algemeen stijgen, waardoor je voor hetzelfde geld minder kunt kopen'], ['de koopkracht', 'hoeveel je met je inkomen kunt kopen'], ['de werknemer', 'iemand die in loondienst werkt en een arbeidscontract heeft met een werkgever'], ['het minimumloon', 'het laagste loon dat een werkgever volgens de wet mag betalen']] };
 BL_TEKSTEN.push(
-  { id: 'h10-ec-1', thema: 'economie', niv: 10, nr: 1, soort: 'beschouwing', titel: 'Waarom alles duurder wordt', struct: 'oorzaak',
+  { id: 'h10-ec-1', tabel: { titel: 'Inflatie in Nederland per jaar', kop: ['Jaar', 'Gemiddelde prijsstijging'], rijen: [['2021', '2,7 procent'], ['2022', '10,0 procent'], ['2023', '3,8 procent'], ['2024', '3,3 procent'], ['2025', '3,3 procent']], bron: 'Centraal Bureau voor de Statistiek (CBS)' }, thema: 'economie', niv: 10, nr: 1, soort: 'beschouwing', titel: 'Waarom alles duurder wordt', struct: 'oorzaak',
     sam: 'Inflatie ontstaat als prijzen in het algemeen stijgen, bijvoorbeeld door duurdere energie of meer vraag dan aanbod, en centrale banken proberen haar rond de twee procent te houden.',
     al: [
       ['Wie een paar jaar geleden een zak chips kocht, betaalde daar minder voor dan nu.', 'Dat komt niet doordat de chips beter zijn geworden, maar door inflatie.', 'Inflatie betekent dat prijzen in het algemeen stijgen, waardoor je voor hetzelfde bedrag minder kunt kopen.', 'Economen zeggen dan dat de koopkracht daalt.', 'Met een salaris dat gelijk blijft, kun je aan het eind van de maand dus minder boodschappen doen dan vroeger.'],
       ['Een beetje inflatie is normaal en zelfs gewenst.', 'De Europese Centrale Bank streeft naar een inflatie van ongeveer twee procent per jaar.', 'Bij zo\'n lichte stijging blijven mensen geld uitgeven en investeren bedrijven, waardoor de economie blijft draaien.', 'Dalen de prijzen juist, dan wachten mensen met kopen, omdat het later goedkoper wordt, en dat kan de economie lamleggen.', 'Een inflatie van twee procent betekent dat iets wat nu honderd euro kost, volgend jaar ongeveer honderdtwee euro kost.'],
       ['Soms schiet de inflatie echter flink omhoog.', 'In 2022 stegen de prijzen in Nederland met gemiddeld tien procent, de hoogste stijging in decennia.', 'De belangrijkste oorzaak was de energie: door de oorlog in Oekraïne werden gas en stroom veel duurder.', 'Omdat bijna elk product energie nodig heeft om te worden gemaakt en vervoerd, werd vervolgens ook bijna alles in de winkel duurder.', 'Ook voedsel werd flink duurder, omdat boeren meer moesten betalen voor kunstmest, brandstof en het verwarmen van kassen.'],
       ['Er is ook een tweede oorzaak van inflatie.', 'Als mensen meer willen kopen dan er te koop is, kunnen verkopers hun prijzen verhogen.', 'Dat gebeurde na de coronacrisis, toen veel mensen na maanden thuiszitten weer volop gingen reizen en winkelen, terwijl fabrieken en havens nog niet op volle kracht draaiden.', 'Omdat de vraag groter was dan het aanbod, stegen ook de prijzen van vliegtickets, hotelkamers en tweedehands auto\'s.'],
-      ['Om de inflatie af te remmen, kan een centrale bank de rente verhogen.', 'Lenen wordt dan duurder en sparen aantrekkelijker, zodat mensen en bedrijven minder uitgeven.', 'Daardoor neemt de vraag af en stijgen de prijzen minder snel.', 'Het nadeel is dat een hoge rente ook de economie kan afremmen, bijvoorbeeld omdat bedrijven minder investeren.', 'Centrale banken zoeken dus steeds naar een evenwicht.', 'Een centrale bank zoekt daarom steeds naar een rente die de inflatie afremt, zonder de economie stil te zetten.']
+      ['Om de inflatie af te remmen, kan een centrale bank de rente verhogen.', 'Lenen wordt dan duurder en sparen aantrekkelijker, zodat mensen en bedrijven minder uitgeven.', 'Daardoor neemt de vraag af en stijgen de prijzen minder snel.', 'Het nadeel is dat een hoge rente ook de economie kan afremmen, bijvoorbeeld omdat bedrijven minder investeren.', 'Een centrale bank zoekt daarom steeds naar een rente die de inflatie afremt, zonder de economie stil te zetten.']
     ],
     vragen: [
       { vh: 'woord', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 1 op de zin die uitlegt wat inflatie is.',
@@ -11129,7 +11130,8 @@ BL_TEKSTEN.push(
         uitleg: 'De tekst legt uit wat een centrale bank kan doen, maar geeft geen oordeel over wat de bank in 2022 deed.' },
       { vh: 'verwijzen', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 5 op de zin waar "Daardoor" naar terugverwijst.',
         ok: [[4, 1]], al: 4, hint: 'Lees de zin vóór de zin die met "Daardoor" begint.',
-        uitleg: '"Daardoor" verwijst naar de zin ervoor: lenen wordt duurder en sparen aantrekkelijker, zodat mensen minder uitgeven.' }
+        uitleg: '"Daardoor" verwijst naar de zin ervoor: lenen wordt duurder en sparen aantrekkelijker, zodat mensen minder uitgeven.' },
+      { vh: 'infereren', vorm: 'mc', v: 'In welk jaar lag de inflatie het dichtst bij het doel van de Europese Centrale Bank?', o: [{ t: '2021', ok: 1 }, { t: '2022', f: 'omgekeerd' }, { t: '2023', f: 'eigen' }, { t: '2025', f: 'eigen' }], bw: [1, 1], hint: 'Zoek in alinea 2 hoeveel inflatie de Europese Centrale Bank wil. Welk getal in de tabel ligt daar het dichtst bij?', uitleg: 'De Europese Centrale Bank streeft naar ongeveer twee procent. In 2021 was de inflatie 2,7 procent. Dat ligt er het dichtst bij.' }
     ] },
   { id: 'h10-ec-2', thema: 'economie', niv: 10, nr: 2, soort: 'nieuws', titel: 'Bezorgers zijn gewoon werknemers', struct: 'tijd',
     sam: 'De Hoge Raad besliste in 2023 dat maaltijdbezorgers van Deliveroo werknemers zijn en geen zelfstandigen, wat gevolgen kan hebben voor andere platformbedrijven.',
@@ -12111,7 +12113,7 @@ BL_TEKSTEN.push(
         hint: 'Lees de laatste zin van het interview.',
         uitleg: 'Water is volgens Joris niet alleen een technisch vraagstuk, maar ook een kwestie van samen kiezen.' }
     ] },
-  { id: 'h11-kl-6', thema: 'klimaat', niv: 11, nr: 6, soort: 'beschouwing', titel: 'Wat er op je bord ligt', struct: 'vergelijking',
+  { id: 'h11-kl-6', tabel: { titel: 'Uitstoot van broeikasgassen per kilo voedsel (ongeveer)', kop: ['Product', 'Kilo broeikasgassen per kilo product'], rijen: [['Rundvlees (van vleesvee)', '100'], ['Kaas', '24'], ['Varkensvlees', '12'], ['Kip', '10'], ['Tofu', '3'], ['Erwten', '1']], bron: 'Poore en Nemecek (2018), wereldwijd gemiddelde' }, thema: 'klimaat', niv: 11, nr: 6, soort: 'beschouwing', titel: 'Wat er op je bord ligt', struct: 'vergelijking',
     sam: 'Dierlijk voedsel, vooral rundvlees, veroorzaakt veel meer uitstoot dan plantaardig voedsel, maar ook vervoer, seizoen en verspilling bepalen hoe groot de klimaatvoetafdruk van een maaltijd is.',
     al: [
       ['Bij klimaatverandering denken de meeste mensen aan fabrieken, auto\'s en vliegtuigen.', 'Minder bekend is dat ook ons eten een groot deel van de uitstoot van broeikasgassen veroorzaakt.', 'Wereldwijd gaat het volgens schattingen om ongeveer een kwart tot een derde van alle uitstoot.', 'Daarbij gaat het om de hele keten: van het land waarop het voedsel groeit tot de verpakking in de supermarkt.', 'Wat je eet, heeft dus meer invloed op het klimaat dan veel mensen denken.'],
@@ -12142,7 +12144,8 @@ BL_TEKSTEN.push(
         uitleg: 'Linzen veroorzaken per kilo maar een fractie van de uitstoot van rundvlees, en biefstuk is rundvlees.' },
       { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in de laatste alinea op de zin waarin de schrijver de stap met het grootste effect noemt.',
         ok: [[4, 0]], al: 4, hint: 'Zoek de woorden "het grootste effect".',
-        uitleg: 'Minder rundvlees en kaas eten is waarschijnlijk de stap met het grootste effect.' }
+        uitleg: 'Minder rundvlees en kaas eten is waarschijnlijk de stap met het grootste effect.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Hoeveel keer zoveel uitstoot heeft een kilo rundvlees van vleesvee ongeveer als een kilo kip?', o: [{ t: 'Ongeveer tien keer', ok: 1 }, { t: 'Ongeveer twee keer', f: 'eigen' }, { t: 'Ongeveer drie keer', f: 'verkeerdeplek' }, { t: 'Ongeveer honderd keer', f: 'letterlijk' }], hint: 'Zoek rundvlees en kip in de tabel. Hoe vaak past 10 in 100?', uitleg: 'Rundvlees: ongeveer 100 kilo, kip: ongeveer 10 kilo. 100 is tien keer 10. Dat past bij de tekst: kip scoort gunstiger dan rundvlees.' }
     ] }
 );
 
@@ -12478,7 +12481,7 @@ BL_TEKSTEN.push(
         hint: 'Noemt de blogger ergens een prijs?',
         uitleg: 'De blogger kreeg de test cadeau en noemt geen prijs.' }
     ] },
-  { id: 'h11-et-4', thema: 'ethiek', niv: 11, nr: 4, soort: 'beschouwing', titel: 'Waarom je je telefoon zo moeilijk weglegt', struct: 'oorzaak',
+  { id: 'h11-et-4', tabel: { titel: 'Hoe vaak pakken leerlingen hun telefoon op?', kop: ['Groep', 'Aantal leerlingen', 'Gemiddeld aantal keer per dag'], rijen: [['Meldingen aan', '150', '85'], ['Meldingen uit', '100', '52']], bron: 'Enquête onder 250 leerlingen van één school (voorbeeld)' }, thema: 'ethiek', niv: 11, nr: 4, soort: 'beschouwing', titel: 'Waarom je je telefoon zo moeilijk weglegt', struct: 'oorzaak',
     sam: 'Apps zijn bewust zo ontworpen dat je ze moeilijk kunt wegleggen, met onvoorspelbare beloningen, eindeloos scrollen en meldingen; daarover ontstaat steeds meer discussie.',
     al: [
       ['Even snel je berichten checken, en voor je het weet ben je een half uur verder.', 'Bijna iedereen kent dat gevoel.', 'Het is geen toeval en ook niet alleen een kwestie van een gebrek aan wilskracht.', 'Veel apps zijn bewust zo ontworpen dat ze zoveel mogelijk van je aandacht vasthouden, omdat elke minuut die je kijkt, geld oplevert via advertenties.'],
@@ -12512,7 +12515,8 @@ BL_TEKSTEN.push(
         uitleg: 'Wie iets doorziet, begrijpt hoe het in elkaar zit.' },
       { vh: 'bewaken', vorm: 'wn', v: 'Volgens de tekst hadden websites vroeger ook geen laatste pagina.', ok: 'niet', bw: [2, 1],
         hint: 'Lees de tweede zin van alinea 3.',
-        uitleg: 'Vroeger had een website wel een laatste pagina, en dat was een natuurlijk moment om te stoppen.' }
+        uitleg: 'Vroeger had een website wel een laatste pagina, en dat was een natuurlijk moment om te stoppen.' },
+      { vh: 'kritisch', vorm: 'mc', v: 'Welke conclusie kun je uit de tabel trekken?', o: [{ t: 'Wie meldingen uit heeft, pakt de telefoon minder vaak op', ok: 1 }, { t: 'Meldingen uitzetten zorgt er altijd voor dat je minder vaak kijkt', f: 'kritisch' }, { t: 'De meeste leerlingen hebben hun meldingen uitgezet', f: 'omgekeerd' }, { t: 'Alle leerlingen pakken hun telefoon 85 keer per dag op', f: 'deel' }], hint: 'Let op: de tabel laat zien wat samen voorkomt. Bewijst dat ook wat de oorzaak is?', uitleg: 'De groep met meldingen uit pakt de telefoon minder vaak op. Maar of dat komt door de meldingen, laat de tabel niet zien: misschien zetten juist mensen die minder kijken hun meldingen uit. Samen voorkomen is nog geen oorzaak.' }
     ] },
   { id: 'h11-et-5', thema: 'ethiek', niv: 11, nr: 5, soort: 'interview', titel: '"Ik breek in om te helpen"', struct: 'opsomming',
     sam: 'De negentienjarige ethisch hacker Mila vertelt hoe ze lekken in systemen opspoort en meldt, welke regels ze daarbij volgt en waarom ze dat werk belangrijk vindt.',
@@ -13461,7 +13465,7 @@ BL_TEKSTEN.push(
       { vh: 'kritisch', vorm: 'wn', v: 'Daan noemt de naam van de organisatie waarvoor hij werkt.', ok: 'staat',
         hint: 'Staat er in alinea 1 een naam van een organisatie?', uitleg: 'Er staat alleen dat het een internationale noodhulporganisatie is. De naam staat er niet.' }
     ] },
-  { id: 'h12-we-6', thema: 'wereld', niv: 12, nr: 6, soort: 'beschouwing', titel: 'Strijd om water', struct: 'probleem',
+  { id: 'h12-we-6', tabel: { titel: 'Watervoetafdruk: liter water per kilo product (wereldwijd gemiddelde)', kop: ['Product', 'Liter water per kilo'], rijen: [['Chocolade', '17.200'], ['Rundvlees', '15.400'], ['Rijst', '2.500'], ['Brood', '1.600'], ['Aardappelen', '290'], ['Tomaten', '210']], bron: 'Water Footprint Network (Mekonnen en Hoekstra)' }, thema: 'wereld', niv: 12, nr: 6, soort: 'beschouwing', titel: 'Strijd om water', struct: 'probleem',
     sam: 'Door bevolkingsgroei, landbouw en klimaatverandering wordt zoet water schaarser en ontstaan spanningen tussen landen, zoals rond de Nijl; afspraken en zuiniger watergebruik kunnen helpen.',
     al: [
       ['Water lijkt in Nederland eerder een probleem omdat er te veel van is dan te weinig.', 'Toch is zoet water wereldwijd een van de kostbaarste hulpbronnen.', 'Slechts een heel klein deel van al het water op aarde is zoet en makkelijk bereikbaar, en de vraag ernaar groeit snel.', 'Daardoor ontstaan op steeds meer plaatsen spanningen over de vraag wie hoeveel water mag gebruiken.', 'Volgens de Verenigde Naties heeft een groot deel van de wereldbevolking nog altijd geen toegang tot veilig drinkwater.'],
@@ -13485,7 +13489,8 @@ BL_TEKSTEN.push(
       { vh: 'woord', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 4 op het woord dat betekent: met dwang ervoor zorgen dat iemand zich aan iets houdt.', ok: [[3, 2, 'afdwingen.']], al: 3,
         hint: 'Kijk aan het eind van de derde zin van alinea 4.', uitleg: 'Regels afdwingen betekent: zorgen dat landen zich eraan houden, desnoods met dwang.' },
       { vh: 'kritisch', vorm: 'wn', v: 'De schrijver noemt hoeveel water Ethiopië met de stuwdam tegenhoudt.', ok: 'staat',
-        hint: 'Staat er in alinea 3 een hoeveelheid water?', uitleg: 'De tekst noemt geen hoeveelheid water die de dam tegenhoudt.' }
+        hint: 'Staat er in alinea 3 een hoeveelheid water?', uitleg: 'De tekst noemt geen hoeveelheid water die de dam tegenhoudt.' },
+      { vh: 'bewaken', vorm: 'mc', v: 'Welk product heeft volgens de tabel de grootste watervoetafdruk per kilo?', o: [{ t: 'Chocolade', ok: 1 }, { t: 'Rundvlees', f: 'eigen' }, { t: 'Rijst', f: 'eigen' }, { t: 'Tomaten', f: 'omgekeerd' }], hint: 'Kijk alleen naar de getallen in de tabel, niet naar wat je al denkt te weten.', uitleg: 'Chocolade staat bovenaan met 17.200 liter per kilo, nog meer dan rundvlees. Dat past bij de tekst: de landbouw gebruikt het meeste zoete water.' }
     ] }
 );
 
