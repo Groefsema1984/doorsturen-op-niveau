@@ -1,0 +1,278 @@
+[
+ {
+  "id": "g3-splitsen",
+  "vak": "rekenen",
+  "groep": 3,
+  "titel": "Splitsen tot 10"
+ },
+ {
+  "id": "g3-erbij-eraf",
+  "vak": "rekenen",
+  "groep": 3,
+  "titel": "Erbij en eraf tot 10"
+ },
+ {
+  "id": "g3-getallenlijn-20",
+  "vak": "rekenen",
+  "groep": 3,
+  "titel": "Tellen tot 20 op de getallenlijn"
+ },
+ {
+  "id": "g3-over-tien",
+  "vak": "rekenen",
+  "groep": 3,
+  "titel": "Over de tien"
+ },
+ {
+  "id": "g4-tientallen",
+  "vak": "rekenen",
+  "groep": 4,
+  "titel": "Tientallen en eenheden"
+ },
+ {
+  "id": "g4-plus-tot-100",
+  "vak": "rekenen",
+  "groep": 4,
+  "titel": "Plussommen tot 100"
+ },
+ {
+  "id": "g4-keer",
+  "vak": "rekenen",
+  "groep": 4,
+  "titel": "Keer is groepjes"
+ },
+ {
+  "id": "g4-klok",
+  "vak": "rekenen",
+  "groep": 4,
+  "titel": "Klokkijken: hele en halve uren"
+ },
+ {
+  "id": "g5-delen",
+  "vak": "rekenen",
+  "groep": 5,
+  "titel": "Delen is eerlijk verdelen"
+ },
+ {
+  "id": "g5-tot-1000",
+  "vak": "rekenen",
+  "groep": 5,
+  "titel": "Getallen tot 1000"
+ },
+ {
+  "id": "g5-kwartier",
+  "vak": "rekenen",
+  "groep": 5,
+  "titel": "Klokkijken: kwart over en kwart voor"
+ },
+ {
+  "id": "g5-plus-tot-1000",
+  "vak": "rekenen",
+  "groep": 5,
+  "titel": "Plus en min tot 1000"
+ },
+ {
+  "id": "g6-breuken",
+  "vak": "rekenen",
+  "groep": 6,
+  "titel": "Breuken: delen van een geheel"
+ },
+ {
+  "id": "g6-kommagetallen",
+  "vak": "rekenen",
+  "groep": 6,
+  "titel": "Kommagetallen"
+ },
+ {
+  "id": "g6-cijferen-plus",
+  "vak": "rekenen",
+  "groep": 6,
+  "titel": "Cijferend optellen"
+ },
+ {
+  "id": "g6-keer-splitsen",
+  "vak": "rekenen",
+  "groep": 6,
+  "titel": "Keersommen slim splitsen"
+ },
+ {
+  "id": "g7-procenten",
+  "vak": "rekenen",
+  "groep": 7,
+  "titel": "Procenten"
+ },
+ {
+  "id": "g7-breuken-vergelijken",
+  "vak": "rekenen",
+  "groep": 7,
+  "titel": "Breuken vergelijken"
+ },
+ {
+  "id": "g7-delen-happen",
+  "vak": "rekenen",
+  "groep": 7,
+  "titel": "Delen met grote getallen"
+ },
+ {
+  "id": "g7-metriek",
+  "vak": "rekenen",
+  "groep": 7,
+  "titel": "Het metriek stelsel"
+ },
+ {
+  "id": "g8-verhoudingstabel",
+  "vak": "rekenen",
+  "groep": 8,
+  "titel": "De verhoudingstabel"
+ },
+ {
+  "id": "g8-procent-van",
+  "vak": "rekenen",
+  "groep": 8,
+  "titel": "Procent van een bedrag"
+ },
+ {
+  "id": "g8-komma-schuiven",
+  "vak": "rekenen",
+  "groep": 8,
+  "titel": "Keer en gedeeld door 10 en 100"
+ },
+ {
+  "id": "g8-omtrek-oppervlakte",
+  "vak": "rekenen",
+  "groep": 8,
+  "titel": "Omtrek en oppervlakte"
+ },
+ {
+  "id": "t3-hakken-plakken",
+  "vak": "taal",
+  "groep": 3,
+  "titel": "Hakken en plakken"
+ },
+ {
+  "id": "t3-lang-kort",
+  "vak": "taal",
+  "groep": 3,
+  "titel": "Lange en korte klanken"
+ },
+ {
+  "id": "t3-twee-letters",
+  "vak": "taal",
+  "groep": 3,
+  "titel": "Klanken met twee letters"
+ },
+ {
+  "id": "t3-zin",
+  "vak": "taal",
+  "groep": 3,
+  "titel": "Een zin schrijven"
+ },
+ {
+  "id": "t4-d-of-t",
+  "vak": "taal",
+  "groep": 4,
+  "titel": "d of t aan het eind"
+ },
+ {
+  "id": "t4-ei-ij",
+  "vak": "taal",
+  "groep": 4,
+  "titel": "ei of ij"
+ },
+ {
+  "id": "t4-ng-nk",
+  "vak": "taal",
+  "groep": 4,
+  "titel": "ng of nk"
+ },
+ {
+  "id": "t4-meervoud",
+  "vak": "taal",
+  "groep": 4,
+  "titel": "Eén en meer: het meervoud"
+ },
+ {
+  "id": "t5-ramen",
+  "vak": "taal",
+  "groep": 5,
+  "titel": "Eén of twee klinkers"
+ },
+ {
+  "id": "t5-katten",
+  "vak": "taal",
+  "groep": 5,
+  "titel": "Twee dezelfde medeklinkers"
+ },
+ {
+  "id": "t6-persoonsvorm",
+  "vak": "taal",
+  "groep": 6,
+  "titel": "De persoonsvorm vinden"
+ },
+ {
+  "id": "t6-tegenwoordige-tijd",
+  "vak": "taal",
+  "groep": 6,
+  "titel": "Stam en stam plus t"
+ },
+ {
+  "id": "t7-kofschip",
+  "vak": "taal",
+  "groep": 7,
+  "titel": "Verleden tijd met 't kofschip"
+ },
+ {
+  "id": "t7-voltooid-deelwoord",
+  "vak": "taal",
+  "groep": 7,
+  "titel": "Het voltooid deelwoord"
+ },
+ {
+  "id": "t8-wordt",
+  "vak": "taal",
+  "groep": 8,
+  "titel": "Word of wordt"
+ },
+ {
+  "id": "g3-geld",
+  "vak": "rekenen",
+  "groep": 3,
+  "titel": "Betalen met munten"
+ },
+ {
+  "id": "g4-tafel-van-5",
+  "vak": "rekenen",
+  "groep": 4,
+  "titel": "De tafel van 5"
+ },
+ {
+  "id": "g5-afronden",
+  "vak": "rekenen",
+  "groep": 5,
+  "titel": "Afronden op tientallen"
+ },
+ {
+  "id": "g5-meter-centimeter",
+  "vak": "rekenen",
+  "groep": 5,
+  "titel": "Meter en centimeter"
+ },
+ {
+  "id": "g6-staafgrafiek",
+  "vak": "rekenen",
+  "groep": 6,
+  "titel": "Een staafgrafiek lezen"
+ },
+ {
+  "id": "g7-negatieve-getallen",
+  "vak": "rekenen",
+  "groep": 7,
+  "titel": "Onder nul"
+ },
+ {
+  "id": "g7-gemiddelde",
+  "vak": "rekenen",
+  "groep": 7,
+  "titel": "Het gemiddelde"
+ }
+]
