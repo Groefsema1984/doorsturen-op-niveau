@@ -5,6 +5,11 @@ html{scroll-behavior:smooth}
 .on-body{font-size:17px}
 img{max-width:100%;height:auto}
 a{color:var(--on-vak)}
+/* Leesbaar contrast (WCAG AA, 4,5:1) op licht: tekst en links in donkerder oranje/goud; knoppen met donkere letters op oranje */
+:root{--on-rekenen:#A84E00;--on-topo:#875D00;--on-vak:#A84E00}
+@media (prefers-color-scheme:dark){:root:not([data-thema="licht"]){--on-vak:var(--on-oranje)}}
+:root[data-thema="donker"]{--on-vak:var(--on-vak-banner)}
+.on-knop.on-knop-actie,.on-knop.on-knop-actie:visited,.on-knop.on-knop-actie:hover{color:#1B1206}
 .wrap{max-width:1120px;margin:0 auto;padding:0 max(16px,1.5rem)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
