@@ -158,13 +158,14 @@ function zinSleutel(z){ z = String(z).replace(/\s+/g, ' ').trim(); let h1 = 0xde
   for (let i = 0; i < z.length; i++) { const c = z.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677) }
   h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
   return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36) }
-const voorleesZinnen = stukken => stukken.flatMap(t => aoedeZinnen(t)).map(z => z.replace(/\s+/g, ' ').trim()).filter(z => /[A-Za-zÀ-ÿ0-9]/.test(z));
+const voorleesZinnen = stukken => stukken.map(t => String(t).replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu, ' ')).flatMap(t => aoedeZinnen(t)).map(z => z.replace(/\s+/g, ' ').trim()).filter(z => /[A-Za-zÀ-ÿ0-9]/.test(z));
+// Plaatjes (emoji) worden nooit voorgelezen; een tabelrij zonder kop leest alleen de waarden.
 // Wat de knop "Lees de tekst voor" voorleest: titel en alle zinnen; bij een gatentekst staat er "leeg vakje" op de plek van het woord.
 function voorleesTekst(tekst, q, orden){
   if (q.vorm === 'orden') return ['De zinnen staan door elkaar.'].concat((orden || tekst.al[0].map((_, i) => i)).map(i => tekst.al[0][i]));
   const kop = tekst.titel ? (/[.!?]$/.test(tekst.titel) ? tekst.titel : tekst.titel + '.') : '';
   const deel = a => { const d = (tekst.delen || []).find(x => x.van === a); return d ? [`${d.naam}: ${d.titel}.`] : [] };
-  const tabel = tekst.tabel ? [tekst.tabel.titel ? tekst.tabel.titel + '.' : 'Tabel.'].concat(tekst.tabel.rijen.map(r => r.map((c, i) => `${tekst.tabel.kop[i]}: ${c}`).join(', ') + '.')) : [];
+  const tabel = tekst.tabel ? [tekst.tabel.titel ? tekst.tabel.titel + '.' : 'Tabel.'].concat(tekst.tabel.rijen.map(r => r.map((c, i) => tekst.tabel.kop[i] ? `${tekst.tabel.kop[i]}: ${c}` : c).join(', ') + '.')) : [];
   return [kop].concat(tekst.al.flatMap((al, a) => deel(a).concat(al.map((z, i) => q.vorm === 'gat' && q.plek[0] === a && q.plek[1] === i ? z.replace(q.woord, 'leeg vakje') : z))), tabel).filter(Boolean);
 }
 // Wat de knop "Lees de vraag voor" voorleest: de vraag en daarna elke keuze als eigen zin.
