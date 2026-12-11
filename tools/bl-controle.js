@@ -1,7 +1,7 @@
 // Controle van de inhoud van Begrijpend lezen (begrijpend-lezen/bl-teksten.js).
 // node tools/bl-controle.js   -> rood (exit 1) bij fouten, waarschuwingen alleen ter info
 const path = require('path');
-const { BL_THEMAS, BL_TEKSTEN, BL_MICRO, BL_VOORKENNIS = {}, BL_VOORDOEN = [] } = require(path.join(__dirname, '..', 'begrijpend-lezen', 'bl-teksten.js'));
+const { BL_THEMAS, BL_TEKSTEN, BL_MICRO, BL_VOORKENNIS = {}, BL_VOORDOEN = [], BL_BEGRIPPEN = [], BL_EXAMEN = [] } = require(path.join(__dirname, '..', 'begrijpend-lezen', 'bl-teksten.js'));
 const { NORM, maat } = require(path.join(__dirname, 'bl-leesbaar.js'));
 const LANCERING = process.argv.includes('--lancering');   // strengere eisen: alles wat nodig is om live te gaan
 const KRITISCH_VANAF = 5, PER_NIVEAU = 24, TOETS_MIN = 15;
@@ -58,8 +58,8 @@ function vraag(t, q, wie, niv, toets){
 for (const t of BL_TEKSTEN) {
   if (ids.has(t.id)) fout(`dubbel id ${t.id}`); ids.add(t.id);
   if (!BL_THEMAS.some(x => x.id === t.thema) && !(t.toets && t.thema === 'toets') && !(t.instap && t.thema === 'instap')) fout(`${t.id}: onbekend thema`);
-  if (!NORM[t.niv]) fout(`${t.id}: niv moet 1 tot en met 6 zijn`);
-  const SOORTEN = ['betoog', 'column', 'nieuws', 'instructie', 'brief', 'mail', 'gedicht', 'interview', 'tabel', 'verhaal', 'twee'];   // zelfde als BL_SOORT in bl.js
+  if (!NORM[t.niv]) fout(`${t.id}: niv moet 1 tot en met ${Math.max(...Object.keys(NORM).map(Number))} zijn`);
+  const SOORTEN = ['betoog', 'column', 'nieuws', 'instructie', 'brief', 'mail', 'gedicht', 'interview', 'tabel', 'verhaal', 'twee', 'beschouwing'];   // zelfde als BL_SOORT in bl.js
   if (t.soort && !SOORTEN.includes(t.soort)) fout(`${t.id}: onbekende soort ${t.soort} (${SOORTEN.join(', ')})`);
   const STRUCT = ['opsomming', 'tijd', 'oorzaak', 'probleem', 'vergelijking', 'betoog'];   // zelfde als BL_STRUCT in bl.js
   if (t.niv >= 3 && !t.toets && !t.instap && !t.begin) {
@@ -96,7 +96,7 @@ for (const [n, ver] of [...new Set(BL_TEKSTEN.filter(t => t.toets).map(t => t.to
 for (const m of BL_MICRO) {
   if (ids.has(m.id)) fout(`dubbel id ${m.id}`); ids.add(m.id);
   if (m.al.length !== 1) let_op(`${m.id}: korte tekst heeft meer dan één alinea`);
-  if (!NORM[m.niv]) fout(`${m.id}: niv moet 1 tot en met 6 zijn`);
+  if (!NORM[m.niv]) fout(`${m.id}: niv moet 1 tot en met ${Math.max(...Object.keys(NORM).map(Number))} zijn`);
   vraag(m, m.q, m.id, m.niv);
 }
 // Per niveau met teksten: genoeg korte oefenteksten (zelfde niveau of één ernaast) voor elke deelvaardigheid.
@@ -134,12 +134,13 @@ for (const th of new Set(BL_TEKSTEN.filter(t => !t.toets && !t.instap && !t.begi
   (vk.w || []).forEach(([w]) => { const n = BL_TEKSTEN.filter(t => t.thema === th && JSON.stringify(t.al).toLowerCase().includes(w.replace(/^(de|het) /, '').toLowerCase().slice(0, 5))).length; if (!n) let_op(`thema ${th}: themawoord "${w}" komt in geen enkele tekst voor`) });
 }
 BL_VOORDOEN.forEach((v, i) => { if (!v.vh || !v.v || !v.antwoord || !v.al || !v.stappen || v.stappen.length < 3) fout(`voordoen ${i + 1} (${v.vh}): onvolledig`) });
-for (let niv = 1; niv <= 6; niv++) {
+const NIV_LAATST = Math.max(6, ...BL_TEKSTEN.filter(t => !t.toets && !t.instap).map(t => t.niv));   // VO telt mee zodra er teksten zijn
+for (let niv = 1; niv <= NIV_LAATST; niv++) {
   const n = BL_TEKSTEN.filter(t => t.niv === niv && !t.toets && !t.instap).length;
   const ni = BL_TEKSTEN.filter(t => t.niv === niv && t.instap).reduce((a, t) => a + t.vragen.length, 0);
   klaar.push([`instaptoets niveau ${niv}: ${ni} van 5 vragen`, ni >= 5]);
-  klaar.push([`niveau ${niv} (groep ${niv + 2}): ${n} van ${PER_NIVEAU} teksten`, n >= PER_NIVEAU]);
-  if (niv < 6) for (const ver of [1, 2]) { const q = BL_TEKSTEN.filter(t => t.toets === niv && (t.versie || 1) === ver).reduce((a, t) => a + t.vragen.length, 0); klaar.push([`toets niveau ${niv} -> ${niv + 1}, versie ${ver}: ${q} van ${TOETS_MIN} vragen`, q >= TOETS_MIN]) }
+  klaar.push([`niveau ${niv} (${niv <= 6 ? 'groep ' + (niv + 2) : niv <= 9 ? 'klas ' + (niv - 6) : ['havo 4 en vwo 4', 'havo 5 en vwo 5', 'vwo 6'][niv - 10]}): ${n} van ${PER_NIVEAU} teksten`, n >= PER_NIVEAU]);
+  if (niv < NIV_LAATST) for (const ver of [1, 2]) { const q = BL_TEKSTEN.filter(t => t.toets === niv && (t.versie || 1) === ver).reduce((a, t) => a + t.vragen.length, 0); klaar.push([`toets niveau ${niv} -> ${niv + 1}, versie ${ver}: ${q} van ${TOETS_MIN} vragen`, q >= TOETS_MIN]) }
 }
 console.log('\nLanceerklaar:'); klaar.forEach(([r, ok]) => console.log(`  ${ok ? 'ok    ' : 'nog niet'} ${r}`));
 if (LANCERING) klaar.filter(k => !k[1]).forEach(k => fout(`lancering: ${k[0]}`));
@@ -148,8 +149,47 @@ if (LANCERING) klaar.filter(k => !k[1]).forEach(k => fout(`lancering: ${k[0]}`))
   const rijen = BL_TEKSTEN.map(t => [t.id, t.vragen.map(q => q.vorm)]);
   const toetsen = {}; BL_TEKSTEN.filter(t => t.toets).forEach(t => { const k = t.toets + '/' + (t.versie || 1); (toetsen[k] = toetsen[k] || []).push(...t.vragen.map(q => q.vorm)) });
   rijen.concat(Object.entries(toetsen).map(([k, v]) => ['toets ' + k, v])).forEach(([wie, v]) => { for (let i = 2; i < v.length; i++) if (keuze(v[i]) && keuze(v[i - 1]) && keuze(v[i - 2])) { fout(`${wie}: drie keuzevragen achter elkaar (${v.join(',')})`); break } }) }
+// Examenbegrippen (VO): uitleg, lijst, voorbeeld met denkstappen en een korte oefentekst met hints.
+for (const b of BL_BEGRIPPEN) {
+  const wie = `begrip ${b.id}`;
+  if (!b.naam || !b.ic || !b.kort || !(b.uitleg || []).length || !(b.lijst || []).length) fout(`${wie}: naam, icoon, korte zin, uitleg of lijst ontbreekt`);
+  const vd = b.voorbeeld || {};
+  if (!vd.v || !vd.antwoord || !(vd.al || []).length || !(vd.stappen || []).length) fout(`${wie}: voorbeeld mist tekst, vraag, antwoord of denkstappen`);
+  const t = b.oefen;
+  if (!t || !t.id || !t.titel || !t.al || !t.vragen) { fout(`${wie}: oefentekst ontbreekt`); continue }
+  if (ids.has(t.id)) fout(`dubbel id ${t.id}`); ids.add(t.id);
+  t.vragen.forEach((q, i) => vraag(t, q, `${t.id} vraag ${i + 1}`, t.niv));
+  const v = t.vragen.map(q => q.vorm);
+  for (let i = 2; i < v.length; i++) if (isKeuze(v[i]) && isKeuze(v[i - 1]) && isKeuze(v[i - 2])) fout(`${t.id}: drie keuzevragen achter elkaar`);
+  if (!v.includes('klik')) fout(`${t.id}: geen klikvraag`);
+}
+// Oefenexamens: teksten op examenniveau (norm van niveau 9), elke vraag bij een bestaand examenbegrip, één rij per examen.
+const BEGRIP_IDS = BL_BEGRIPPEN.map(b => b.id);
+for (const t of BL_EXAMEN) {
+  if (ids.has(t.id)) fout(`dubbel id ${t.id}`); ids.add(t.id);
+  if (!t.examen || !t.nr || !t.titel || !t.label) fout(`${t.id}: examen, nr, titel of label ontbreekt`);
+  const N = NORM[t.niv], m = maat(t), wie = `${t.id} (examen, niveau ${t.niv})`;
+  if (!N) { fout(`${wie}: onbekend niveau`); continue }
+  const ernstig = m.zl > N.zl * 1.15 || m.lix > N.lix[1] * 1.15 || m.n < N.w[0] * 0.75 || m.n > N.w[1] * 1.25, meld = ernstig ? fout : let_op;
+  if (m.n < N.w[0] || m.n > N.w[1]) meld(`${wie}: ${m.n} woorden (richtlijn ${N.w[0]}-${N.w[1]})`);
+  if (m.zl > N.zl) meld(`${wie}: gemiddelde zinslengte ${m.zl} (max ${N.zl})`);
+  if (m.lix > N.lix[1]) meld(`${wie}: LIX ${m.lix} te moeilijk (max ${N.lix[1]})`);
+  if (m.lix < N.lix[0]) let_op(`${wie}: LIX ${m.lix} aan de makkelijke kant (min ${N.lix[0]})`);
+  t.vragen.forEach((q, i) => { vraag(t, q, `${t.id} vraag ${i + 1}`, t.niv, true); if (!BEGRIP_IDS.includes(q.begrip)) fout(`${t.id} vraag ${i + 1}: onbekend examenbegrip ${q.begrip}`) });
+  if (!t.vragen.some(q => q.vorm === 'klik')) fout(`${t.id}: geen klikvraag`);
+}
+for (const nr of [...new Set(BL_EXAMEN.map(t => t.examen))]) {
+  const qs = BL_EXAMEN.filter(t => t.examen === nr).sort((a, b) => a.nr - b.nr).flatMap(t => t.vragen), v = qs.map(q => q.vorm);
+  for (let i = 2; i < v.length; i++) if (isKeuze(v[i]) && isKeuze(v[i - 1]) && isKeuze(v[i - 2])) fout(`oefenexamen ${nr}: drie keuzevragen achter elkaar (vraag ${i - 1}-${i + 1})`);
+  const mc = qs.filter(q => q.vorm === 'mc'), lang = mc.filter(q => { const ok = q.o.find(o => o.ok); return ok && q.o.every(o => o.ok || o.t.length < ok.t.length) }).length;
+  if (mc.length && lang / mc.length > 0.35) fout(`oefenexamen ${nr}: goede antwoord is te vaak het langste (${lang} van ${mc.length})`);
+  const wn = qs.filter(q => q.vorm === 'wn').map(q => q.ok);
+  if (wn.length >= 3 && ['waar', 'niet', 'staat'].some(k => !wn.includes(k))) let_op(`oefenexamen ${nr}: gebruik waar, niet waar en staat er niet allemaal`);
+  if (qs.length < 15) fout(`oefenexamen ${nr}: ${qs.length} vragen (minstens 15)`);
+}
 const nv = BL_TEKSTEN.reduce((s, t) => s + t.vragen.length, 0);
 const vormen = {}; BL_TEKSTEN.flatMap(t => t.vragen).concat(BL_MICRO.map(m => m.q)).forEach(q => vormen[q.vorm] = (vormen[q.vorm] || 0) + 1);
 console.log(`\n${BL_TEKSTEN.length} teksten, ${nv} vragen, ${BL_MICRO.length} korte oefenteksten. Vormen: ${JSON.stringify(vormen)}`);
+console.log(`${BL_BEGRIPPEN.length} examenbegrippen, ${new Set(BL_EXAMEN.map(t => t.examen)).size} oefenexamens (${BL_EXAMEN.reduce((s, t) => s + t.vragen.length, 0)} vragen)`);
 console.log(`${fouten} fouten, ${waarsch} waarschuwingen`);
 process.exit(fouten ? 1 : 0);

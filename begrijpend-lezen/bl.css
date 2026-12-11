@@ -212,3 +212,11 @@
 .bl-check{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;cursor:pointer;line-height:1.4}
 .bl-check:hover{background:var(--on-vak-bg)}
 .bl-check input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--on-vak)}
+/* Examenbegrippen en oefenexamen (VO) */
+.bl-begrip p{line-height:1.55}
+.bl-begriplijst{display:grid;gap:8px;margin:14px 0 0}
+.bl-begriplijst div{border-left:4px solid var(--on-vak);padding:4px 0 4px 12px}
+.bl-begriplijst dt{font-family:var(--on-kop);font-weight:700}
+.bl-begriplijst dd{margin:2px 0 0;color:var(--on-zacht);line-height:1.45}
+.bl-examenbegrippen{margin:16px 0;text-align:left}
+.bl-strat.zwak{border-color:#F28C28;border-left-width:6px}
