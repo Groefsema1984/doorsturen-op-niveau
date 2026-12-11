@@ -151,6 +151,7 @@ button{font:inherit}
 .s-slimtekst{display:flex;flex-direction:column;gap:4px;flex:1}
 .s-slimtekst b{font-family:var(--on-kop);font-size:1.25rem;line-height:1.2}
 .s-slimtekst small{font-size:.9rem;line-height:1.35}
+.s-privacy{text-align:center;margin:1.2rem 0 0}
 .s-watis{background:none;border:0;padding:.5rem .2rem;margin-top:4px;color:var(--on-navy-2);font-weight:700;text-decoration:underline;cursor:pointer;min-height:40px}
 .s-uitleg{text-align:left;max-width:520px;max-height:calc(100vh - 32px);overflow:auto}
 .s-uitleg h2{text-align:center}
