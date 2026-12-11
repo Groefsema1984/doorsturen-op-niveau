@@ -23,6 +23,10 @@
         else if (!it.isIntersecting && video.muted) video.pause();
       });
     }, { threshold: 0.4 }).observe(video);
+    // Zonder geluid: alleen het deel met de app laten zien (9 tot 34 sec), zonder titel- en eindkaart.
+    video.addEventListener('timeupdate', function () {
+      if (video.muted && (video.currentTime < 9 || video.currentTime > 34)) video.currentTime = 9;
+    });
   }
   // Knop "Bekijk het filmpje": van voren af aan, met geluid.
   Array.prototype.forEach.call(document.querySelectorAll('[data-film]'), function (k) {

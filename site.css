@@ -258,3 +258,17 @@ tr.combi th,tr.combi td{color:var(--on-ink)}
 .on-sociaal.on-sociaal-kop a{width:28px;height:28px;padding:0;color:#DCE3F5;border:1px solid rgba(220,227,245,.35);border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
 .on-sociaal.on-sociaal-kop a:hover{background:rgba(220,227,245,.12)}
 @media (max-width:1099px){.on-sociaal.on-sociaal-kop{display:none}}
+/* tablet: menu op één regel */
+@media (min-width:641px) and (max-width:1099px){
+  .on-balk{gap:.6rem .8rem}
+  .on-balk .on-tab{padding:.4rem .45rem;font-size:.86rem}
+  .on-balk .on-woordmerk{height:38px}
+  .on-balk .on-rechts{gap:.8rem}
+  .on-balk .on-knop-actie{padding:.55rem .9rem;font-size:.9rem}
+}
+/* telefoon: menu op één regel (schuift als het niet past) */
+@media (max-width:640px){
+  .on-balk nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0;margin:0 -.4rem}
+  .on-balk nav::-webkit-scrollbar{display:none}
+  .on-balk nav .on-tab{white-space:nowrap;padding:.3rem .4rem;font-size:.78rem}
+}

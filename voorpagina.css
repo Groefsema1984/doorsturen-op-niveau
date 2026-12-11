@@ -206,3 +206,16 @@ a.vp-deur:hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(12,
 .kq-knoppen{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.3rem 0 0}
 .verhaal details{border:1px solid var(--on-lijn);border-radius:var(--on-radius);background:var(--on-kaart);padding:.7rem 1rem;margin:.6rem 0}
 .verhaal details summary{cursor:pointer;font-weight:700}
+
+/* ---------- tablet (iPad) ---------- */
+@media (min-width:641px) and (max-width:1099px){
+  .vp-held{grid-template-columns:1.35fr 1fr;gap:2rem}
+  .vp-knoppen{display:grid;grid-template-columns:max-content;gap:.7rem}
+  .vp-knoppen .vp-groot{font-size:1rem;padding:.85rem 1.15rem}
+  .vp-vak{display:grid;grid-template-columns:60px 1fr;column-gap:1rem;align-items:center;justify-items:start;text-align:left;padding:1rem 1.1rem}
+  .vp-vak img{grid-row:1/span 4}
+  .vp-vak h3{margin:0}
+  .vp-vak small{min-height:0}
+  .vp-vak a{margin-top:.35rem}
+  .vp-vak a.vp-meer{margin-top:.15rem}
+}
