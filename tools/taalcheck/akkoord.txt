@@ -12,6 +12,7 @@ DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | Voor op je fiets zit een wit o
 EEN_PAAR_DOET | Een paar roestplekken zijn | Een paar roestplekken zijn minder erg dan ongelukken op een gladde weg.
 KOMMA_AANHALING | , " | "De eerste" zijn de bijen, "de laatste" zijn de wespen.
 LICHT_AMANDELGEUR | fout krijg | Bij een fout krijg je eerst een hint en daarna de uitleg in stappen. Precies de uitleg die je straks aan kinderen geeft.
+LICHT_AMANDELGEUR | fout krijg | Bij een fout krijg je eerst een hint en daarna de uitleg in stappen. Wat fout ging, komt terug na 1, 3, 7 en 14 dagen.
 MORFOLOGIK_RULE_NL_NL | Chain | Florey en Chain ontdekten hoe je genoeg penicilline kon maken. Fleming deed het dus niet alleen.
 MORFOLOGIK_RULE_NL_NL | Chain | In 1945 kregen Fleming, Florey en Chain samen de Nobelprijs.
 MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Ebbinghaus ontdekte ook hoe je het vergeten tegengaat: door te herhalen.
@@ -54,6 +55,7 @@ MORFOLOGIK_RULE_NL_NL | mierenweg | Zo ontstaat er een echte mierenweg.
 MORFOLOGIK_RULE_NL_NL | murus | Over de grens heen werd gehandeld. Germanen dienden ook in het Romeinse leger. Zo kwamen bijvoorbeeld Latijnse woorden als muur (murus) in onze taal.
 MORFOLOGIK_RULE_NL_NL | murus | Veel Nederlandse woorden komen uit het Latijn, zoals muur (murus).
 MORFOLOGIK_RULE_NL_NL | on-knop-rand | on-knop-rand donker
+MORFOLOGIK_RULE_NL_NL | pabotoetsen | Haal je pabotoetsen in één keer.
 MORFOLOGIK_RULE_NL_NL | pop's | Zijn eigen kinderen noemden ze "pop's sicle": de ijsjes van papa.
 MORFOLOGIK_RULE_NL_NL | pop's | Zijn kinderen noemden de ijsjes "pop's sicle": de ijsjes van papa. Zo ontstond de naam popsicle.
 MORFOLOGIK_RULE_NL_NL | popsicle | Daarom heet een ijslolly in Amerika nog steeds een popsicle.

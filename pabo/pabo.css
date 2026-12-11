@@ -112,93 +112,124 @@
 .p-vg-lijst small{color:var(--on-zacht);white-space:nowrap}
 .p-vg details summary{cursor:pointer;font-weight:600}
 
-/* ===== Pabo-stijl (11-12, versie 2): stijlvol en warm, voor aankomende leerkrachten =====
-   Basis: Op Niveau-boven- en onderkant. Eigen accent (petrolblauw), elke toets een eigen kleur,
-   een markeerstift-streep in de koppen, warme papierkleur in de tweede sectie. De oefenschermen blijven strak.
-   Altijd licht, ook als het apparaat in donkere modus staat (Sander 11-12: donker was slecht leesbaar). */
-body.pabo{--p-accent:#1F5F8B;--p-accent-donker:#174A6E;--p-accent-bg:#E8F0F6;--p-papier:#FBF7F0;--p-marker:#F7C948;
-  --p-rek:#D9702A;--p-ak:#1E8A79;--p-gs:#B0503A;--p-nt:#4E7D36;--p-vak:var(--p-accent);
-  --on-vak:var(--p-accent);--on-radius:10px;--on-radius-klein:6px;--on-bg:#F7F8FA}
+/* ===== Pabo-stijl (11-12, versie 3): eigen site in de stijl van het nieuwe ontwerp =====
+   Navy kop met eigen woordmerk "Pabo op Niveau", geel als accent, warme ondergrond, witte kaarten,
+   een eigen kleur per toets. De oefenschermen blijven strak. Altijd licht. */
+body.pabo{--p-navy:#0C1D48;--p-geel:#F7C948;--p-geel-d:#C9A12E;--p-acc:#1F5F8B;--p-acc-bg:#E8F0F6;--p-bg:#F7F5F0;--p-zacht:#5B6577;
+  --p-rek:#D9702A;--p-ak:#1E8A79;--p-gs:#B0503A;--p-nt:#4E7D36;--p-vak:var(--p-acc);
+  --on-vak:var(--p-acc);--on-radius:14px;--on-radius-klein:8px;--on-bg:var(--p-bg);background:var(--p-bg)}
 body.pabo.pabo-rek{--p-vak:var(--p-rek)}body.pabo.pabo-ak{--p-vak:var(--p-ak)}body.pabo.pabo-gs{--p-vak:var(--p-gs)}body.pabo.pabo-nt{--p-vak:var(--p-nt)}
-body.pabo a{color:var(--p-accent)}
-body.pabo h1,body.pabo h2,body.pabo h3{font-weight:700;letter-spacing:-.01em}
-/* bovenkant */
-body.pabo .on-banner{background:var(--on-navy)}
-body.pabo .on-raster{background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.4px);background-size:22px 22px}
-body.pabo .on-banner .on-golf{display:none}
-body.pabo .on-banner a{color:#DCE3F5}
-body.pabo .on-label.geel{display:inline-block;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:.25rem .75rem;letter-spacing:.12em}
-body.pabo .held{position:relative}
-body.pabo .held h1{font-size:clamp(1.9rem,4.2vw,2.9rem);max-width:22ch}
-body.pabo .held .lead{font-size:1.08rem}
-body.pabo .held-klein{padding-top:1.6rem;padding-bottom:2rem}
-.p-marker{background:linear-gradient(transparent 62%,var(--p-marker) 62%,var(--p-marker) 90%,transparent 90%);color:inherit;padding:0 .1em}
-.on-banner .p-marker{background:linear-gradient(transparent 64%,rgba(247,201,72,.55) 64%,rgba(247,201,72,.55) 92%,transparent 92%)}
-body.pabo .held::after{content:"";position:absolute;right:max(16px,4vw);top:1.2rem;width:150px;height:150px;border-radius:50%;
-  background:conic-gradient(var(--p-rek) 0 25%,var(--p-ak) 0 50%,var(--p-gs) 0 75%,var(--p-nt) 0);opacity:.16;pointer-events:none}
-body.pabo .held-klein::after{width:96px;height:96px;background:var(--p-vak);opacity:.3}
-@media (max-width:760px){body.pabo .held::after{display:none}}
-/* knoppen */
-body.pabo .on-knop{border-radius:8px;font-weight:700}
-body.pabo .on-knop-actie,body.pabo .on-knop-vak{background:var(--p-accent);border-color:var(--p-accent);color:#fff}
-body.pabo .on-knop-actie:hover,body.pabo .on-knop-vak:hover{background:var(--p-accent-donker);border-color:var(--p-accent-donker)}
-body.pabo .on-banner .on-knop-actie{background:var(--p-marker);border-color:var(--p-marker);color:#1B1206}
-body.pabo .on-banner .on-knop-actie:hover{filter:brightness(1.05)}
-body.pabo .on-knop:focus-visible{outline-color:var(--p-marker)}
-/* vlakken */
-body.pabo .on-kaart,body.pabo .p-kaart{border-radius:10px;box-shadow:0 1px 2px rgba(23,33,60,.05)}
-body.pabo .on-label:not(.geel){color:var(--p-accent)}
-body.pabo .p-label{border-radius:4px;background:var(--p-accent-bg);color:var(--p-accent-donker);letter-spacing:.08em}
-body.pabo .p-keuze{border-width:1px;border-radius:10px;border-left:4px solid var(--p-vak)}
+body.pabo a{color:var(--p-acc)}
+body.pabo h1,body.pabo h2,body.pabo h3{letter-spacing:-.01em}
+body.pabo h2{font-size:clamp(1.6rem,3.2vw,2.15rem);line-height:1.15;margin:.3rem 0 .7rem}
+/* kop */
+body.pabo .on-banner{background:var(--p-navy)}
+body.pabo .on-banner.on-raster{background-image:none}
+body.pabo .on-banner::after{content:"";position:absolute;right:-60px;bottom:-40px;width:420px;height:210px;background:url("../huisstijl/logo/golfpijl.svg") no-repeat center/contain;opacity:.12;pointer-events:none}
+body.pabo .on-banner>*{position:relative;z-index:1}
+.p-balk{max-width:1160px;margin:0 auto;padding-top:1rem!important;padding-bottom:1rem!important}
+.p-wm{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;color:#fff!important;font-family:var(--on-kop);font-weight:800;font-size:1.25rem;line-height:1.05}
+.p-wm img{width:44px;height:auto}
+.p-wm small{display:block;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--p-geel);font-weight:700}
+body.pabo .on-banner .on-tab{color:#D5DBEA}
+body.pabo .on-banner .on-tab:hover{color:#fff}
+.p-knop{display:inline-block;background:var(--p-geel);color:var(--p-navy)!important;font-family:var(--on-kop);font-weight:800;padding:.6rem 1.05rem;border-radius:10px;text-decoration:none;border:2px solid var(--p-geel);font-size:.95rem;line-height:1.2}
+.p-knop:hover{filter:brightness(1.05)}
+.p-knop.p-rand{background:transparent;color:#fff!important;border-color:rgba(255,255,255,.85)}
+.p-knop.p-groot{padding:.85rem 1.4rem;font-size:1.02rem}
+.p-knop:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* voorpagina: held */
+.p-held{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:3.2rem;align-items:center;padding:2.6rem max(16px,1.5rem) 4.6rem!important;max-width:1160px!important}
+.p-held h1{color:#fff;font-size:clamp(2.1rem,5vw,3.25rem);line-height:1.07;margin:0;max-width:16ch}
+.p-geel{color:var(--p-geel);background:linear-gradient(transparent 88%,rgba(247,201,72,.5) 88%)}
+.p-lead{font-size:1.15rem;color:#C9D1E4;margin:1.3rem 0 1.8rem;max-width:34rem;line-height:1.6}
+.p-rij{display:flex;gap:.8rem;flex-wrap:wrap}
+.p-vink{list-style:none;padding:0;margin:1.7rem 0 0;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;font-size:.9rem;color:#AEB8D0}
+.p-vink li::before{content:"✓ ";color:var(--p-geel);font-weight:800}
+.p-uitslag-voorbeeld{background:#fff;color:#1B2433;border-radius:18px;padding:1.6rem;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.p-uv-kop{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--p-zacht)}
+.p-pil{font-weight:700;font-size:.75rem;padding:.2rem .6rem;border-radius:999px;background:#FFF4D6;color:#8A6400}
+.p-uitslag-voorbeeld h3{font-size:1.2rem;margin:.4rem 0 1rem;color:#1B2433}
+.p-uv{margin:.75rem 0}.p-uv>div{display:flex;justify-content:space-between;font-size:.9rem}
+.p-uv-balk{display:block;height:10px;background:#EEF0F5;border-radius:6px;margin-top:.3rem;overflow:hidden}
+.p-uv-balk i{display:block;height:100%;border-radius:6px}
+.b82{width:82%}.b54{width:54%}.b71{width:71%}.b63{width:63%}
+.p-uv-balk .k-ak{background:var(--p-ak)}.p-uv-balk .k-rek{background:var(--p-rek)}.p-uv-balk .k-acc{background:var(--p-acc)}.p-uv-balk .k-gs{background:var(--p-gs)}
+.p-uv-tip{margin:1rem 0 0;background:#F3F7FB;border-radius:10px;padding:.75rem .9rem;font-size:.9rem}
+/* secties */
+.p-sec{padding-top:4.2rem!important}
+.p-sk{font-family:var(--on-kop);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--p-acc);font-weight:700}
+.p-int{color:var(--p-zacht);max-width:40rem;font-size:1.05rem;margin:0}
+.p-toetsen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1rem;margin-top:2.2rem}
+.p-toets{display:flex;flex-direction:column;gap:.6rem;background:#fff;border-radius:16px;padding:1.4rem;border-top:6px solid var(--k);text-decoration:none;color:#1B2433;transition:transform .15s,box-shadow .15s}
+.p-toets:hover,.p-toets:focus-visible{transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(12,29,72,.35)}
+.p-ic{width:2.75rem;height:2.75rem;border-radius:12px;background:var(--k);color:#fff;display:grid;place-items:center;font-family:var(--on-kop);font-weight:800}
+.p-toets h3{font-size:1.12rem;margin:.2rem 0 0;color:#1B2433}
+.p-toets p{font-size:.9rem;color:var(--p-zacht);flex:1;margin:0;line-height:1.55}
+.p-meta{font-size:.82rem;border-top:1px solid #E3E6EE;padding-top:.6rem}
+.p-meer{color:var(--k);font-family:var(--on-kop);font-weight:800;font-size:.95rem}
+.k-rek{--k:var(--p-rek)}.k-ak{--k:var(--p-ak)}.k-gs{--k:var(--p-gs)}.k-nt{--k:var(--p-nt)}
+.p-stap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.8rem;margin-top:2rem}
+.p-stap>div{position:relative;padding-top:3.4rem}
+.p-stap b{position:absolute;top:0;left:0;font-family:var(--on-kop);font-size:2.5rem;font-weight:800;color:var(--p-geel);-webkit-text-stroke:1px var(--p-geel-d);line-height:1}
+.p-stap h3{font-size:1.15rem;margin:0 0 .35rem}.p-stap p{color:var(--p-zacht);font-size:.95rem;margin:0;line-height:1.6}
+.p-wit{background:#fff;margin-top:4.2rem;padding:4.2rem 0}
+.p-proef{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:3.4rem;align-items:center}
+.p-scherm{border:1px solid #E3E6EE;border-radius:14px;overflow:hidden;background:#F2F3F6;font-size:.82rem}
+.p-sch-kop{background:#fff;padding:.6rem .9rem;display:flex;justify-content:space-between;border-bottom:1px solid #E3E6EE}
+.p-sch-vraag{display:flex;flex-direction:column;background:#fff;margin:1.1rem;border-radius:10px;padding:1.1rem}
+.p-sch-vraag p{font-weight:700;margin:.2rem 0 .3rem}
+.p-sch-bron{height:90px;border-radius:8px;background:linear-gradient(135deg,#DCEBE6,#B9D7CF);margin:.6rem 0;display:grid;place-items:center;color:#2E6B5E;font-size:.75rem}
+.p-sch-opt{background:#F2F3F6;border-radius:8px;padding:.5rem .65rem;margin:.2rem 0}.p-sch-opt.k{outline:2px solid var(--p-ak);background:#E8F5F2}
+.p-sch-nrs{display:flex;gap:.35rem;padding:0 1.1rem 1rem;flex-wrap:wrap}
+.p-sch-nrs span{width:26px;height:26px;border-radius:6px;background:#fff;border:1px solid #E3E6EE;display:grid;place-items:center;font-size:.7rem}
+.p-sch-nrs .a{background:var(--p-acc);color:#fff}.p-sch-nrs .g{background:#FFF4D6}
+.p-lijst{list-style:none;padding:0;margin:1.3rem 0 0}
+.p-lijst li{padding:.6rem 0 .6rem 1.9rem;position:relative;border-bottom:1px solid #E3E6EE}
+.p-lijst li::before{content:"";position:absolute;left:0;top:.95rem;width:1rem;height:1rem;border-radius:50%;background:var(--p-geel)}
+.p-band{background:var(--p-navy);color:#fff;border-radius:22px;padding:2.6rem 3rem;display:grid;grid-template-columns:minmax(0,1.5fr) auto;gap:2rem;align-items:center}
+.p-band h2{color:#fff;margin-top:0}.p-band p{color:#C9D1E4;margin:0}
+body.pabo .p-faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;margin-top:1.6rem;align-items:start}
+body.pabo .p-faq details{background:#fff;border:0;border-radius:12px;padding:1rem 1.2rem}
+body.pabo .p-faq summary{font-family:var(--on-kop);font-weight:700}
+body.pabo .p-faq p{color:var(--p-zacht);font-size:.95rem;margin:.6rem 0 0}
+.p-voet{font-size:.88rem;color:var(--p-zacht);margin-top:1.4rem}
+body.pabo main{padding-bottom:4rem}
+/* onderkant */
+body.pabo .p-onder{background:var(--p-navy)}
+body.pabo .p-onder::before{display:none}
+body.pabo .p-onder .on-in{max-width:1160px;margin:0 auto;padding:2rem max(16px,1.5rem)}
+body.pabo .p-onder .p-wm{font-size:1.05rem}
+/* vervolgpagina's: kleine kop */
+body.pabo .held-klein{max-width:1160px;margin:0 auto;padding:1.6rem max(16px,1.5rem) 2.8rem}
+body.pabo .held-klein h1{color:#fff;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.1;max-width:24ch}
+body.pabo .held-klein .lead{color:#C9D1E4;font-size:1.08rem;max-width:40rem}
+body.pabo .on-label.geel{display:inline-block;color:var(--p-geel);background:none;border:0;padding:0;font-family:var(--on-kop);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+body.pabo.pabo-rek .held-klein,body.pabo.pabo-ak .held-klein,body.pabo.pabo-gs .held-klein,body.pabo.pabo-nt .held-klein{border-left:0}
+body.pabo .held-klein::before{content:"";display:block;width:3rem;height:6px;border-radius:3px;background:var(--p-vak);margin-bottom:1rem}
+body.pabo main.wrap{max-width:1160px}
+/* knoppen en kaarten in de oefenschermen */
+body.pabo .on-knop{border-radius:10px;font-weight:700}
+body.pabo .on-knop-actie,body.pabo .on-knop-vak{background:var(--p-navy);border-color:var(--p-navy);color:#fff}
+body.pabo .on-knop-actie:hover,body.pabo .on-knop-vak:hover{background:#1A2D63;border-color:#1A2D63}
+body.pabo .on-banner .on-knop-actie{background:var(--p-geel);border-color:var(--p-geel);color:var(--p-navy)}
+body.pabo .on-kaart,body.pabo .p-kaart{border-radius:16px;border-color:transparent;box-shadow:0 1px 3px rgba(23,33,60,.06)}
+body.pabo .on-label:not(.geel){color:var(--p-acc)}
+body.pabo .p-label{border-radius:999px;background:#FFF4D6;color:#8A6400;letter-spacing:.06em}
+body.pabo .p-keuze{border-width:1px;border-radius:14px;border-top:5px solid var(--p-vak)}
 body.pabo .p-keuze b{color:var(--on-ink)}
 body.pabo .p-keuze:hover,body.pabo .p-keuze:focus-visible,body.pabo .p-et:hover{border-color:var(--p-vak)}
-body.pabo .p-optie,body.pabo .p-blok{border-width:1.5px}
-body.pabo .p-fb.hint{background:var(--p-accent-bg);border-color:var(--p-accent);color:var(--on-ink)}
+body.pabo .p-optie,body.pabo .p-blok{border-width:1.5px;border-radius:10px}
+body.pabo .p-fb.hint{background:#FFF8E6;border-color:var(--p-geel-d);color:var(--on-ink)}
 body.pabo .p-stip.oranje,body.pabo .p-vg-balk .oranje{background:#D9A23A}
-/* voorpagina */
-.p-hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:2.5rem;align-items:center}
-.p-hero .held{padding-left:0;padding-right:0}
-.p-preview{position:relative;z-index:1;background:#fff;color:#17213C;border-radius:14px;padding:1.2rem 1.3rem;box-shadow:0 18px 40px -18px rgba(0,0,0,.55);transform:rotate(1.2deg);max-width:380px;justify-self:end}
-.p-preview .p-label{font-size:.68rem}
-.p-preview h3{font-size:1.02rem;margin:.6rem 0 .8rem;color:#17213C}
-.p-preview .rij{display:grid;grid-template-columns:7.5rem 1fr 2.4rem;gap:.6rem;align-items:center;font-size:.85rem;margin:.45rem 0;color:#3A4459}
-.p-preview .balk{height:.55rem;border-radius:999px;background:#ECEEF3;overflow:hidden}
-.p-preview .balk i{display:block;height:100%;border-radius:999px}
-.p-preview .w80{width:80%;background:#2E8B57}.p-preview .w65{width:65%;background:#D9A23A}.p-preview .w45{width:45%;background:#C2453D}.p-preview .w90{width:90%;background:#2E8B57}
-.p-preview .tip{margin:.9rem 0 0;font-size:.85rem;background:#FEF8E6;border-left:3px solid var(--p-marker);padding:.5rem .7rem;border-radius:0 6px 6px 0;color:#2B2410}
-@media (max-width:860px){.p-hero{grid-template-columns:1fr}.p-preview{justify-self:start;transform:none;margin-bottom:2rem}}
-.p-cijfers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:1rem;margin:-1.6rem 0 2.6rem;position:relative;z-index:2}
-.p-cijfers div{background:var(--on-kaart);border:1px solid var(--on-lijn);border-radius:10px;padding:.9rem 1.1rem}
-.p-cijfers b{display:block;font-family:var(--on-kop);font-size:1.6rem;color:var(--p-accent);line-height:1.1}
-.p-cijfers span{font-size:.9rem;color:var(--on-zacht)}
-.p-toetsen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem}
-.p-toets{display:flex;flex-direction:column;background:var(--on-kaart);border:1px solid var(--on-lijn);border-top:5px solid var(--k);border-radius:10px;padding:1.1rem 1.2rem;text-decoration:none;color:var(--on-ink);transition:transform .15s,box-shadow .15s}
-.p-toets:hover,.p-toets:focus-visible{transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(23,33,60,.35)}
-.p-toets .p-badge{width:2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center;background:var(--k);color:#fff;font-family:var(--on-kop);font-weight:800;font-size:.8rem;margin-bottom:.7rem}
-.p-toets h3{font-size:1.08rem;margin:0 0 .4rem}
-.p-toets p{margin:0 0 .8rem;font-size:.95rem;line-height:1.55;color:var(--on-zacht)}
-.p-toets .meer{margin-top:auto;font-family:var(--on-kop);font-weight:700;font-size:.9rem;color:var(--k)}
-.k-rek{--k:var(--p-rek)}.k-ak{--k:var(--p-ak)}.k-gs{--k:var(--p-gs)}.k-nt{--k:var(--p-nt)}
-.p-papier{background:var(--p-papier);border-top:1px solid #EFE6D6;border-bottom:1px solid #EFE6D6;padding:2.6rem 0;margin:2.6rem 0}
-.p-papier>.p-in{max-width:1120px;margin:0 auto;padding:0 max(16px,1.5rem)}
-.p-stappen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1.4rem;counter-reset:stap}
-.p-stappen div{position:relative;padding-left:3.2rem}
-.p-stappen div::before{counter-increment:stap;content:counter(stap);position:absolute;left:0;top:0;width:2.3rem;height:2.3rem;border-radius:50%;background:var(--p-accent);color:#fff;display:grid;place-items:center;font-family:var(--on-kop);font-weight:800}
-.p-stappen h3{font-size:1.05rem;margin:.25rem 0 .35rem}
-.p-stappen p{margin:0;color:var(--on-zacht);line-height:1.6}
-.p-cta{background:var(--on-navy);color:#fff;border-radius:14px;padding:1.8rem 1.8rem;display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between;margin:2.6rem 0}
-.p-cta h2{color:#fff;margin:0 0 .3rem;font-size:clamp(1.3rem,2.6vw,1.7rem)}
-.p-cta p{margin:0;color:var(--on-banner-tekst)}
-.p-cta .on-knop-actie{background:var(--p-marker);border-color:var(--p-marker);color:#1B1206}
-/* donker: neutraal grijs, geen blauwe waas */
-.p-hero .held::after{display:none}
-.p-hero::after{content:"";position:absolute;right:max(16px,3vw);top:4.5rem;width:220px;height:220px;border-radius:50%;background:conic-gradient(var(--p-rek) 0 25%,var(--p-ak) 0 50%,var(--p-gs) 0 75%,var(--p-nt) 0);opacity:.22;pointer-events:none}
-.p-hero{position:relative}
-body.pabo .p-toets h3{color:var(--on-ink)}
-body.pabo .p-cta .on-knop-actie{background:var(--p-marker);border-color:var(--p-marker);color:#1B1206}
-body.pabo .p-cta a:not(.on-knop){color:#FCE6A4}
-@media (max-width:860px){.p-hero::after{display:none}}
+.p-marker{color:inherit;background:linear-gradient(transparent 62%,rgba(247,201,72,.6) 62%,rgba(247,201,72,.6) 90%,transparent 90%)}
+@media (max-width:900px){.p-toetsen{grid-template-columns:repeat(2,minmax(0,1fr))}.p-held,.p-proef{grid-template-columns:1fr;gap:2rem}.p-band{grid-template-columns:1fr;padding:2rem}}
+@media (max-width:640px){.p-toetsen,.p-stap,body.pabo .p-faq{grid-template-columns:1fr}.p-held{padding-top:1.4rem!important;padding-bottom:3rem!important}body.pabo .on-banner nav{display:none}.p-balk{flex-wrap:nowrap}}
 /* alleen instaptoetsen open */
 .p-keuze.dicht{opacity:.6;border-style:dashed;border-left-style:solid}
 .p-keuze.dicht b::after{content:"Binnenkort";margin-left:.6rem;font-family:var(--on-tekst);font-weight:600;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:var(--on-zacht);border:1px solid var(--on-lijn);border-radius:4px;padding:.05rem .4rem;vertical-align:middle}
 .p-slot h2{margin-top:.6rem}
+.p-uv-tip{color:#1B2433}
+body.pabo .p-onder a:not(.p-wm){color:#DCE3F5}
+body.pabo .p-faq details{padding:1rem 1.2rem!important}
+body.pabo .p-faq summary{list-style-position:inside;padding:.2rem 0}
