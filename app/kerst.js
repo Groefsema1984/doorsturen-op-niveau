@@ -122,14 +122,26 @@ function toonVraag(q){
   app(`<div class="k-vraagkop"><button class="k-stop" id="kStop">✕ Stoppen</button><span>${kop}</span></div>
     <div class="k-balk" aria-hidden="true"><i data-css="width:${100 * SES.i / SES.n}%"></i></div>
     <div class="k-kaart k-vraag" data-css="--ck:${c.k}"><div class="k-vraagboven"><span class="k-cat">${c.ic} ${esc(c.naam)}</span>${kanLezen() ? '<button class="k-lees" id="kLees" aria-label="Lees de vraag voor">🔊 Lees voor</button>' : ''}</div>
-    ${q.beeld ? `<img class="k-beeld" src="${SP.id}/${esc(q.beeld)}" alt="${esc(q.alt || '')}" width="300" height="200">` : ''}${q.film ? `<div class="k-film"><video id="kFilm" src="${SP.id}/${esc(q.film)}.mp4" poster="${SP.id}/${esc(q.film)}.jpg" playsinline muted autoplay preload="auto" aria-label="${esc(q.alt || 'Filmpje bij de vraag')}"></video><button class="k-filmknop" id="kFilmOpnieuw" type="button">↻ Bekijk opnieuw</button></div>` : ''}<h2 id="kVraag">${esc(q.vraag)}</h2><div id="kAntw">${antwoordVak(q)}</div><div id="kFb" aria-live="polite"></div>
+    ${q.beeld ? `<img class="k-beeld" src="${SP.id}/${esc(q.beeld)}" alt="${esc(q.alt || '')}" width="300" height="200">` : ''}${q.film ? `<div class="k-film"><video id="kFilm" poster="${SP.id}/${esc(q.film)}.jpg" playsinline muted preload="none" data-src="${SP.id}/${esc(q.film)}.mp4" aria-label="${esc(q.alt || 'Filmpje bij de vraag')}"></video><button class="k-filmknop" id="kFilmOpnieuw" type="button">↻ Bekijk opnieuw</button></div>` : ''}<h2 id="kVraag">${esc(q.vraag)}</h2><div id="kAntw">${antwoordVak(q)}</div><div id="kFb" aria-live="polite"></div>
     <div class="k-knoppen" id="kKnoppen"><button class="on-knop on-knop-actie" id="kCheck">Controleer</button></div></div>${kerstVoet()}`);
   document.body.classList.toggle('k-klas', SES.modus === 'klas');
   $('#kStop').onclick = () => { SES = null; document.body.classList.remove('k-klas'); kerstIntro() };
   $('#kCheck').onclick = controleer;
   koppelInvoer(q);
-  const fv = $('#kFilm'); if (fv) { const sp = () => { fv.currentTime = 0; const p = fv.play(); if (p && p.catch) p.catch(() => {}) }; $('#kFilmOpnieuw').onclick = sp; fv.onclick = sp }
+  const fv = $('#kFilm'); if (fv) laadFilm(fv);
   if (kanLezen()) $('#kLees').onclick = () => leesVoor(voorleesVraag(q));
+}
+// Filmpje: eerst helemaal ophalen en als blob afspelen. Zo werkt het ook op servers zonder byte-ranges (Safari eist die bij een gewone mp4-link).
+function laadFilm(fv){
+  const knop = $('#kFilmOpnieuw');
+  const speel = () => { try { fv.currentTime = 0 } catch (e) {} const p = fv.play(); if (p && p.catch) p.catch(() => { knop.textContent = '▶ Speel het filmpje af' }) };
+  knop.onclick = speel; fv.onclick = speel;
+  if (SP.blobUrl) { URL.revokeObjectURL(SP.blobUrl); SP.blobUrl = '' }
+  fetch(fv.dataset.src).then(r => { if (!r.ok) throw new Error(r.status); return r.blob() }).then(b => {
+    if (!document.body.contains(fv)) return;
+    SP.blobUrl = URL.createObjectURL(b.type ? b : new Blob([b], { type: 'video/mp4' }));
+    fv.src = SP.blobUrl; speel();
+  }).catch(() => { fv.src = fv.dataset.src; knop.textContent = '▶ Speel het filmpje af' });
 }
 // Voorlezen alleen met Aoede (zelfde stem en server als de vakken, begrijpend-lezen/aoede.js), alleen als je op de knop tikt.
 // Nooit de stem van het apparaat (Sander 10-12): lukt een zin niet, dan stopt het voorlezen met een korte melding.
