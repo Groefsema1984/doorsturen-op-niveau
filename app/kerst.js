@@ -12,7 +12,7 @@ const SPECIALS = {
   kerst: { id: 'kerst', sleutel: KERST_SLEUTEL, nivnaam: KERST_NIVNAAM, start: KERST_START, cats: KERST_CATS, vragen: KERST_VRAGEN, bron: BRON,
     titel: 'Wat is jouw kerstniveau?', woord: 'kerstniveau', Woord: 'Kerstniveau', quiz: 'kerstquiz', emoji: '🎄', icoon: () => boomSvg(),
     intro: 'Tien vragen over kerst: de betekenis, de geschiedenis, tradities in de wereld, taal en een paar sommen. De vragen passen zich aan jou aan. Daarna weet je welk kerstniveau je hebt, van 1 tot 12. En dat kun je omhoog trainen.',
-    deelTitel: 'Kerst op Niveau', deelUrl: 'https://op-niveau.nl/kerst/', plaatjeKop: 'WAT IS JOUW KERSTNIVEAU?', plaatjeUrl: 'op-niveau.nl/kerst', plaatjeKleur: '#2E7D4F', bestand: 'mijn-kerstniveau.png' },
+    deelTitel: 'Kerst op Niveau', deelUrl: 'https://op-niveau.nl/kerst/', plaatjeKop: 'WAT IS JOUW KERSTNIVEAU?', plaatjeUrl: 'op-niveau.nl/kerst', plaatjeKleur: '#2E7D4F', bestand: 'mijn-kerstniveau.png', klas: true },
   nieuwjaar: { id: 'nieuwjaar', sleutel: 'opn-nieuwjaar-2026', nivnaam: NJ_NIVNAAM, cats: typeof NJ_CATS !== 'undefined' ? NJ_CATS : [], vragen: typeof NJ_VRAGEN !== 'undefined' ? NJ_VRAGEN : [], bron: typeof NJ_BRON !== 'undefined' ? NJ_BRON : {},
     start: [{ t: 'Groep 3 tot en met 5', n: 2, kind: true }, { t: 'Groep 6 tot en met 8', n: 4, kind: true }, { t: 'Middelbare school', n: 7 }, { t: 'Volwassene', n: 9 }],
     titel: 'Hoe goed ken jij 2026?', woord: 'nieuwsniveau', Woord: 'Nieuwsniveau', quiz: 'jaaroverzichtquiz', emoji: '🎆', icoon: () => vuurwerkSvg(), klas: true,
@@ -35,7 +35,8 @@ let SES = null;
 function laadPlaatjes(){ if (SP.geladen) return; SP.geladen = true; const f = new Set(); SP.vragen.forEach(q => { if (q.beeld) f.add(q.beeld); if (q.vorm === 'plaatje') q.opties.forEach(o => f.add(o)) }); f.forEach(n => { const i = new Image(); i.src = SP.id + '/' + n }) }
 function kiesSpecial(id){ const x = SPECIALS[id] || SPECIALS.kerst; if (x !== SP) { SP = x; K = kLaad(); SES = null } }
 // Kinderversie en klassikaal: alleen vragen die voor de basisschool geschreven zijn
-const spVragen = () => (K.kind || (SES && SES.modus === 'klas')) ? SP.vragen.filter(q => q.kind) : SP.vragen;
+// Kinderset: alleen als de special vragen met kind: true heeft (nieuwjaar). Kerst kiest voor kinderen op niveau.
+const spVragen = () => (K.kind || (SES && SES.modus === 'klas')) && SP.vragen.some(q => q.kind) ? SP.vragen.filter(q => q.kind) : SP.vragen;
 
 // ---------- vragen kiezen ----------
 function kiesVraag(L, cat, gebruikt, vormen){
@@ -247,7 +248,7 @@ function klaarKlas(){
   const goed = SES.goed, n = SES.log.length, log = SES.log; SES = null;
   app(`<div class="k-kaart k-midden"><span class="k-groot" aria-hidden="true">${SP.emoji}</span><h1>Klaar!</h1>
     <p>Jullie hadden er ${goed} van de ${n} in één keer goed.</p>
-    <p>${goed >= 8 ? 'Wat een nieuwskenners!' : goed >= 5 ? 'Goed gedaan samen!' : 'Knap geprobeerd! Bekijk hieronder de uitleg bij de fouten.'}</p>
+    <p>${goed >= 8 ? `Wat een ${SP.id === 'kerst' ? 'kerstkenners' : 'nieuwskenners'}!` : goed >= 5 ? 'Goed gedaan samen!' : 'Knap geprobeerd! Bekijk hieronder de uitleg bij de fouten.'}</p>
     <div class="k-knoppen midden"><button class="on-knop on-knop-actie" id="kNogKlas">Nog een ronde</button><button class="on-knop on-knop-rand donker" id="kTerug">Terug naar het begin</button></div></div>${foutenLijst(log)}${kerstVoet()}`);
   $('#kNogKlas').onclick = startKlas;
   $('#kTerug').onclick = kerstIntro;
@@ -285,9 +286,10 @@ function kerstUitslag(oud, log){
     <div class="k-knoppen"><button class="on-knop ${mag ? 'on-knop-actie' : 'on-knop-rand donker'}" id="kNieuw" ${mag ? '' : 'disabled'}>Doe een nieuwe quiz</button>${mag ? '' : '<span class="zacht klein">Train eerst één onderdeel, daarna kun je een nieuwe quiz doen.</span>'}</div></div>
     ${kerstAppTip()}
     <div class="k-kaart k-brug"><b>Vond je het leuk om op je eigen niveau te oefenen?</b> Zo werkt Op Niveau ook voor rekenen, taal, topo, Engels, begrijpend lezen en typen: bij een fout krijg je uitleg en de app onthoudt wat je nog moet herhalen. ${winkelApp() ? '<a href="./">Bekijk alle vakken</a>' : '<a href="../#apps">Bekijk hoe het werkt</a>'}</div>
-    ${kerstVoet()}<p class="k-wis"><button class="k-opnieuw" id="kWis">Alles wissen en opnieuw beginnen</button></p>`);
+    ${SP.klas ? '<p class="k-wis"><button class="k-opnieuw" id="kKlas2">Samen in de klas spelen (digibord)</button></p>' : ''}${kerstVoet()}<p class="k-wis"><button class="k-opnieuw" id="kWis">Alles wissen en opnieuw beginnen</button></p>`);
   $$('.k-catknop').forEach(b => b.onclick = () => startTraining(+b.dataset.c));
   const nw = $('#kNieuw'); if (nw && mag) nw.onclick = () => startQuiz(K.niv);
+  const k2 = $('#kKlas2'); if (k2) k2.onclick = startKlas;
   $('#kDeel').onclick = async () => {
     const t = deelTekst();
     if (navigator.share) { try { await navigator.share({ title: SP.deelTitel, text: t, url: SP.deelUrl }); return } catch (e) { if (e && e.name === 'AbortError') return } }

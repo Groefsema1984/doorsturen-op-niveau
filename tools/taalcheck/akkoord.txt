@@ -8,6 +8,7 @@ DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | Voor op je fiets zit een wit o
 EEN_PAAR_DOET | Een paar roestplekken zijn | Een paar roestplekken zijn minder erg dan ongelukken op een gladde weg.
 EEN_VAN_DE_MAN | best | Bing Crosby zong "White Christmas" in 1942. Het is een van de best verkochte liedjes ooit.
 KOMMA_AANHALING | , " | "De eerste" zijn de bijen, "de laatste" zijn de wespen.
+LICHT_AMANDELGEUR | fout krijg | Leren van fouten. Bij een fout krijg je eerst een tip en daarna uitleg. Aan het eind zie je welke vragen je fout had.
 LICHT_AMANDELGEUR | fout krijg | Vond je het leuk om op je eigen niveau te oefenen? Zo werkt Op Niveau ook voor rekenen, taal, topo, Engels, begrijpend lezen en typen: bij een fout krijg je uit
 MORFOLOGIK_RULE_NL_NL | -eau | Het meervoud van cadeau is cadeaus. Woorden op -eau krijgen gewoon een s.
 MORFOLOGIK_RULE_NL_NL | -letje | Bij bal komt er -letje achter.
@@ -91,6 +92,7 @@ MORFOLOGIK_RULE_NL_NL | Luciafeest | Het Luciafeest is op 13 december. Een meisj
 MORFOLOGIK_RULE_NL_NL | Luciafeest | Het Luciafeest is vóór kerst, de orthodoxe kerst ná Driekoningen.
 MORFOLOGIK_RULE_NL_NL | Luciafeest | Op 13 december is in Zweden het Luciafeest, met kaarsjes en liedjes. Welke vlag is van Zweden?
 MORFOLOGIK_RULE_NL_NL | Mandeville | In het ziekenhuis van Stoke Mandeville liet hij zijn patiënten sporten: boogschieten, basketbal in een rolstoel en tafeltennis.
+MORFOLOGIK_RULE_NL_NL | Meerkeuze | Afwisselend. Meerkeuze, waar of niet waar, invullen, op volgorde zetten, koppelen en vragen met plaatjes.
 MORFOLOGIK_RULE_NL_NL | Naré | Armenië won met Naré en het lied "BOO!". Spanje werd tweede en Frankrijk derde.
 MORFOLOGIK_RULE_NL_NL | Naré | De zangeres heet Naré.
 MORFOLOGIK_RULE_NL_NL | Navidad | Engels: Merry Christmas. Duits: Frohe Weihnachten. Frans: Joyeux Noël. Spaans: Feliz Navidad.

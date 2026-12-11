@@ -196,3 +196,9 @@ a.vp-deur:hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(12,
 .verhaal .bronnen{font-size:.9rem;line-height:1.5;padding-left:1.4em}
 .verhaal .bronnen li{margin:0 0 6px}
 .verhaal sup a{text-decoration:none;font-size:.75em}
+
+/* Kerstquiz-landingspagina (kerst/) */
+.kq-lead{color:#DCE3F5;max-width:58ch;font-size:1.08rem;margin:.6rem 0 0}
+.kq-knoppen{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.3rem 0 0}
+.verhaal details{border:1px solid var(--on-lijn);border-radius:var(--on-radius);background:var(--on-kaart);padding:.7rem 1rem;margin:.6rem 0}
+.verhaal details summary{cursor:pointer;font-weight:700}
