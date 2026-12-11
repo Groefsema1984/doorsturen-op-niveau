@@ -130,6 +130,26 @@ function schilUitleg(){
   $('#sDlgDicht').onclick = schilSluit;
   $('#sDlgDicht').focus();
 }
+// Privacybelofte voor kinderen (Code voor Kinderrechten, beginsel 4: uitleg die een kind begrijpt)
+function schilPrivacy(){
+  schilSluit();
+  const d = document.createElement('div'); d.id = 'sDlg'; d.className = 's-dlg';
+  d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'sDlgKop');
+  d.innerHTML = `<div class="s-dlgin s-uitleg">
+    <h2 id="sDlgKop">Wat gebeurt er met jouw gegevens?</h2>
+    <ul>
+      <li>We vragen niet je echte naam, je e-mailadres of je school. Je kiest zelf een bijnaam.</li>
+      <li>We onthouden alleen wat je goed en fout doet. Zo krijg je vragen op jouw niveau.</li>
+      <li>Er is geen reclame. We geven niets door aan andere bedrijven.</li>
+      <li>Alleen je ouder kan zien hoe het gaat. Oefen je op school, dan ziet je juf of meester het ook.</li>
+      <li>Je ouder kan alles wissen met één knop.</li>
+    </ul>
+    <div class="s-dlgknoppen"><button class="on-knop on-knop-actie" id="sDlgDicht">Begrepen</button></div></div>`;
+  d.addEventListener('click', e => { if (e.target === d) schilSluit() });
+  document.body.appendChild(d);
+  $('#sDlgDicht').onclick = schilSluit;
+  $('#sDlgDicht').focus();
+}
 function schilKerst(){
   const n = K && K.niv;
   return `<button class="s-kerst" id="sKerst">
@@ -165,7 +185,9 @@ function schilScherm(){
       ${g && g.n < 12 ? `<span class="s-balk" aria-hidden="true"><i data-css="width:${Math.round(g.p)}%"></i></span>` : ''}
       <span class="s-ringen${v.delen.length > 4 ? ' vijf' : ''}">${v.delen.map((d, i) => schilRing(d, i, open, g ? g.d[i] : undefined)).join('')}</span></button>
       ${open ? `<a class="s-slimvak" href="${esc(schilVakUrl(OPEN[v.id], true))}">${schilKlokSvg()}Slimme Start · 15 min</a>` : ''}</div>` }).join('')}</div>
+    <p class="s-privacy"><button class="s-watis" id="sPrivacy">Wat gebeurt er met jouw gegevens?</button></p>
     ${kerstVoet()}`);
+  $('#sPrivacy').onclick = schilPrivacy;
   $('#sKerst').onclick = () => { location.hash = 'kerst' };
   const w = $('#sWatIs'); if (w) w.onclick = schilUitleg;
   const g = $('#sSlimGroot'); if (g) g.onclick = () => { try { localStorage.setItem('opn-slimplan', JSON.stringify({ v: g.dataset.twee, tot: Date.now() + 3 * 3600000 })) } catch (e) {} };
