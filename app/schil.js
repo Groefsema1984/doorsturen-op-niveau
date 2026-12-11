@@ -167,11 +167,53 @@ function schilKerst(){
     <small>${n ? `Jouw kerstniveau: ${n} van 12. Train het omhoog!` : 'Tien vragen, op jouw niveau. Daarna train je je niveau omhoog.'}</small></span>
     <span class="s-pijl" aria-hidden="true">→</span></button>`;
 }
+// ===== Makerstoegang (alleen voor de maker van Op Niveau) =====
+// Tik vijf keer op "Alle vakken" en typ de master-code. In de app staat alleen een PBKDF2-hash (zelfde als master.js in de vakken).
+// Daarna staan op dit apparaat alle tegels open; een vak opent met #docent, waar je de code één keer per vak intypt.
+const SCHIL_MASTER = { zout:'cd0ea45b5a7fc373660cf7e7f7a0a674', rondes:310000, hash:'7edf4482ebf8427da9021ae98b87919051721583c9256b03bd2612738a856c68' };
+async function schilMasterCheck(code){
+  try {
+    const c = String(code || '').trim().toLowerCase(); if (!c || !(window.crypto && crypto.subtle)) return false;
+    const zout = new Uint8Array(SCHIL_MASTER.zout.match(/../g).map(h => parseInt(h, 16)));
+    const sl = await crypto.subtle.importKey('raw', new TextEncoder().encode(c), 'PBKDF2', false, ['deriveBits']);
+    const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: zout, iterations: SCHIL_MASTER.rondes }, sl, 256);
+    return [...new Uint8Array(bits)].map(b => b.toString(16).padStart(2, '0')).join('') === SCHIL_MASTER.hash;
+  } catch (e) { return false }
+}
+// Vakken met een docentscherm dat de master-code kent; de eerste keer opent het vak daar
+const SCHIL_MASTER_VAKKEN = ['rekenen', 'taal', 'topo', 'engels', 'geschiedenis', 'natuur', 'burgerschap'];
+function schilMakerGeweest(id){ try { const o = JSON.parse(localStorage.getItem('opn-maker-vak') || '{}'); if (o[id]) return true; o[id] = 1; localStorage.setItem('opn-maker-vak', JSON.stringify(o)) } catch (e) {} return false }
+const schilMaker = () => { try { return localStorage.getItem('opn-maker') === '1' } catch (e) { return false } };
+function schilMakerVraag(){
+  schilSluit();
+  const d = document.createElement('div'); d.id = 'sDlg'; d.className = 's-dlg';
+  d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'sDlgKop');
+  d.innerHTML = schilMaker()
+    ? `<div class="s-dlgin"><h2 id="sDlgKop">Makerstoegang staat aan</h2><p>Alle vakken staan open op dit apparaat.</p>
+      <div class="s-dlgknoppen"><button class="on-knop on-knop-rand donker" id="sMakerUit">Makerstoegang uitzetten</button><button class="k-opnieuw" id="sDlgDicht">Terug</button></div></div>`
+    : `<div class="s-dlgin"><h2 id="sDlgKop">Makerstoegang</h2><p><label for="sMakerCode">Code</label></p>
+      <p><input id="sMakerCode" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" class="s-makercode"></p><p class="zacht" id="sMakerMelding" role="status"></p>
+      <div class="s-dlgknoppen"><button class="on-knop on-knop-actie" id="sMakerOk">Open alles</button><button class="k-opnieuw" id="sDlgDicht">Terug</button></div></div>`;
+  d.addEventListener('click', e => { if (e.target === d) schilSluit() });
+  document.body.appendChild(d);
+  $('#sDlgDicht').onclick = schilSluit;
+  const uit = $('#sMakerUit');
+  if (uit) { uit.onclick = () => { try { localStorage.removeItem('opn-maker'); localStorage.removeItem('opn-maker-vak') } catch (e) {} schilSluit(); schilScherm() }; uit.focus(); return }
+  const inv = $('#sMakerCode'), ok = $('#sMakerOk');
+  const doe = async () => {
+    ok.disabled = true; $('#sMakerMelding').textContent = 'Even controleren…';
+    if (await schilMasterCheck(inv.value)) { try { localStorage.setItem('opn-maker', '1') } catch (e) {} schilSluit(); schilScherm(); melding('Alle vakken staan open') }
+    else { ok.disabled = false; inv.value = ''; $('#sMakerMelding').textContent = 'Die code klopt niet.'; inv.focus() }
+  };
+  ok.onclick = doe; inv.onkeydown = e => { if (e.key === 'Enter') doe() };
+  inv.focus();
+}
 // Vakken die in de app gekoppeld zijn (koppel.html zet ze klaar): { rekenen: 'https://rekenenopniveau.nl/', ... }
 function schilOpen(){
   try {
     const v = JSON.parse(localStorage.getItem('opn-vakken') || '{}') || {}, o = {};
     for (const k in v) if (/^https:\/\/[a-z0-9.-]+\.nl\/[^\s"'<>]*$/.test(v[k])) o[k] = v[k];
+    if (schilMaker()) for (const x of SCHIL_VAKKEN) if (!o[x.id]) o[x.id] = x.url;
     return o;
   } catch (e) { return {} }
 }
@@ -185,7 +227,7 @@ function schilScherm(){
   schilGekoppeld();
   const van = /[?&]van=kerst/.test(location.search), vanNj = /[?&]van=nieuwjaar/.test(location.search), OPEN = schilOpen(), VG = schilVoortgang();
   if (schilSlimVerder(OPEN)) return;
-  app(`<section class="s-welkom"><h1>Alle vakken</h1><p class="zacht">Kies wat je wilt doen.</p></section>
+  app(`<section class="s-welkom"><h1 id="sKop">Alle vakken</h1><p class="zacht">Kies wat je wilt doen.</p></section>
     ${schilSlimBlok(OPEN, VG)}
     <div class="${vanNj ? 's-uitgelicht' : ''}">${schilNieuwjaar()}</div>
     <div class="${van ? 's-uitgelicht' : ''}">${schilKerst()}</div>
@@ -198,11 +240,12 @@ function schilScherm(){
     <p class="s-privacy"><button class="s-watis" id="sPrivacy">Wat gebeurt er met jouw gegevens?</button></p>
     ${kerstVoet()}`);
   $('#sPrivacy').onclick = schilPrivacy;
+  let tik = 0, tikT = 0; $('#sKop').onclick = () => { const nu = Date.now(); tik = nu - tikT < 800 ? tik + 1 : 1; tikT = nu; if (tik >= 5) { tik = 0; schilMakerVraag() } };
   $('#sKerst').onclick = () => { location.hash = 'kerst' };
   const nj = $('#sNieuwjaar'); if (nj) nj.onclick = () => { location.hash = 'nieuwjaar' };
   const w = $('#sWatIs'); if (w) w.onclick = schilUitleg;
   const g = $('#sSlimGroot'); if (g) g.onclick = () => { try { localStorage.setItem('opn-slimplan', JSON.stringify({ v: g.dataset.twee, tot: Date.now() + 3 * 3600000 })) } catch (e) {} };
-  $$('.s-vakknop').forEach(b => b.onclick = () => { const u = OPEN[b.dataset.v]; if (u) location.href = schilVakUrl(u, false); else schilDicht(b.dataset.v) });
+  $$('.s-vakknop').forEach(b => b.onclick = () => { const u = OPEN[b.dataset.v]; if (u) location.href = schilVakUrl(u, false) + (schilMaker() && SCHIL_MASTER_VAKKEN.includes(b.dataset.v) && !schilMakerGeweest(b.dataset.v) ? '#docent' : ''); else schilDicht(b.dataset.v) });
   if (/[?&]gekoppeld=/.test(location.search)) { melding('Je vakken staan klaar!'); try { history.replaceState(null, '', location.pathname + '?winkel=1') } catch (e) {} }
 }
 function schilDicht(id){
