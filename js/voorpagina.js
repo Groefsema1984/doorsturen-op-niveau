@@ -12,7 +12,11 @@
   // Filmpje: speelt zonder geluid vanzelf als het in beeld is (niet bij "minder beweging").
   var video = document.querySelector('.vp-film video');
   var rustig = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (video && !rustig && 'IntersectionObserver' in window) {
+  // Databesparing of trage verbinding: niet vanzelf laden (scheelt ~1 MB); met de knop speelt het wel.
+  var nc = navigator.connection || {};
+  var zuinig = nc.saveData === true || /(^|-)2g$/.test(nc.effectiveType || '');
+  if (video && zuinig) video.preload = 'none';
+  if (video && !rustig && !zuinig && 'IntersectionObserver' in window) {
     new IntersectionObserver(function (items) {
       items.forEach(function (it) {
         if (it.isIntersecting && video.muted) { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
