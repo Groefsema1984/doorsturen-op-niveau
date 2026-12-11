@@ -198,3 +198,4 @@ body.k-klas .k-beeld{max-width:420px}
 .k-film video{display:block;width:100%;height:auto;border-radius:12px;background:#0B1430;cursor:pointer}
 .k-filmknop{display:block;margin:6px auto 0;border:0;background:none;color:var(--on-tekst,#1B2B4B);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;min-height:44px}
 body.k-klas .k-film{max-width:520px}
+.s-makercode{width:100%;font:inherit;font-size:18px;padding:10px 12px;border:2px solid #c9cfdb;border-radius:10px;box-sizing:border-box}
