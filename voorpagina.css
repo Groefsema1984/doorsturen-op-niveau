@@ -83,7 +83,7 @@ a.vp-deur:hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(12,
 .vp-vak{display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--on-kaart);border:1px solid var(--on-lijn);border-top:5px solid var(--on-vak);border-radius:18px;padding:1.1rem .8rem}
 .vp-vak[data-vak="lezen"]{--on-vak:#B0436E;--on-vak-bg:#FBEAF1}
 .vp-vak[data-vak="typen"]{--on-vak:#A8336A;--on-vak-bg:#FBEAF1}
-.vp-vak[data-vak="natuur"]{--on-vak:#2F7D45;--on-vak-bg:#E8F4EC}
+.vp-vak[data-vak="natuur"]{--on-vak:#2A7040;--on-vak-bg:#E8F4EC}
 .vp-vak[data-vak="burgerschap"]{--on-vak:#B03A48;--on-vak-bg:#FBEAEC}
 .vp-vak[data-vak="verkeer"]{--on-vak:#B73A3A;--on-vak-bg:#FBEAEA}
 .vp-vak[data-vak="geschiedenis"]{--on-vak:#8A5A12;--on-vak-bg:#F8EFDF}
