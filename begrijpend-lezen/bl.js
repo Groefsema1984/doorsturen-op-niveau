@@ -169,7 +169,9 @@ function voorleesTekst(tekst, q, orden){
   return [kop].concat(tekst.al.flatMap((al, a) => deel(a).concat(al.map((z, i) => q.vorm === 'gat' && q.plek[0] === a && q.plek[1] === i ? z.replace(q.woord, 'leeg vakje') : z))), tabel).filter(Boolean);
 }
 // Wat de knop "Lees de vraag voor" voorleest: de vraag en daarna elke keuze als eigen zin.
-function voorleesVraag(q, volg){
+function voorleesVraag(q, volg, zelf){
+  // Zelf lezen (begin groep 3, tekst.begin): lezen is dan de oefening, dus alleen de vraag, geen keuzes.
+  if (zelf) return [q.vorm === 'wn' ? 'Klopt deze zin met de tekst?' : q.v];
   if (q.vorm === 'wn') return ['Klopt deze zin met de tekst?', q.v];
   const punt = t => /[.!?]$/.test(t) ? t : t + '.';
   return [q.v].concat(q.o ? (volg || q.o.map((_, i) => i)).map(i => punt(q.o[i].t)) : []);
@@ -351,7 +353,7 @@ function leesEerst(tekst){
   app(`<div class="k-vraagkop"><button class="k-stop" id="blStop">✕ Stoppen</button><span>Eerst lezen</span></div>
     <div class="bl-leesvak"><p class="bl-leestip"><span aria-hidden="true">📖</span> ${esc(tip)}</p>
       <section class="bl-tekst" aria-label="Leestekst">
-        <div class="bl-tekstbalk">${kanVoorlezen() ? `<button class="bl-link" id="blVoorTekst">🔊 Lees de tekst voor</button>` : ''}</div>
+        <div class="bl-tekstbalk">${kanVoorlezen() && !tekst.begin ? `<button class="bl-link" id="blVoorTekst">🔊 Lees de tekst voor</button>` : ''}</div>
         <div id="blTekst">${tekstHtml(tekst, {})}</div>
       </section>
       <div class="k-knoppen"><button class="on-knop on-knop-actie" id="blNaarVragen">Ik heb de tekst gelezen →</button></div></div>${voet()}`, true);
@@ -443,7 +445,7 @@ function toonVraag(item, isExtra){
     <div class="bl-stippen" aria-hidden="true">${SES.rij.map((_, n) => `<i class="${n < SES.res.length ? (SES.res[n] ? 'g' : 'f') : n === SES.i ? 'nu' : ''}"></i>`).join('')}</div>
     <div class="bl-lees">
       <section class="bl-tekst${item.micro || isExtra ? ' micro' : ''}" aria-label="Leestekst">
-        <div class="bl-tekstbalk">${kanVoorlezen() ? `<button class="bl-link" id="blVoorTekst">🔊 Lees de tekst voor</button>` : ''}<button class="bl-link bl-inklap" id="blInklap" aria-expanded="true">Tekst verbergen</button></div>
+        <div class="bl-tekstbalk">${kanVoorlezen() && !tekst.begin ? `<button class="bl-link" id="blVoorTekst">🔊 Lees de tekst voor</button>` : ''}<button class="bl-link bl-inklap" id="blInklap" aria-expanded="true">Tekst verbergen</button></div>
         <div id="blTekst">${tekstHtml(tekst, q)}</div>
       </section>
       <section class="bl-vraagvak k-kaart" aria-live="polite">
@@ -457,7 +459,7 @@ function toonVraag(item, isExtra){
   if (item.samen) $('#blFb').innerHTML = `<div class="k-fb bl-samen"><b>Samen:</b> ${esc(jongTekst(q.hint))}</div>`;
   $('#blInklap').onclick = () => { const t = $('#blTekst'), open = !t.hidden; t.hidden = open; $('#blInklap').textContent = open ? 'Tekst tonen' : 'Tekst verbergen'; $('#blInklap').setAttribute('aria-expanded', String(!open)) };
   if ($('#blVoorTekst')) $('#blVoorTekst').onclick = () => leesVoor(voorleesTekst(tekst, q, SES.orden));
-  if ($('#blVoorVraag')) $('#blVoorVraag').onclick = () => leesVoor(voorleesVraag(q, q.o ? SES.volg : null));
+  if ($('#blVoorVraag')) $('#blVoorVraag').onclick = () => leesVoor(voorleesVraag(q, q.o ? SES.volg : null, tekst.begin));
   if (q.vorm === 'mc' || q.vorm === 'gat') $$('#blAntw .k-optie').forEach(b => b.onclick = () => antwoord(b, +b.dataset.i));
   if (isRij(q)) koppelOrden(tekst);
   if (q.vorm === 'wn') $$('#blAntw .k-optie').forEach(b => b.onclick = () => antwoord(b, b.dataset.k));
@@ -735,7 +737,7 @@ function startVoordoen(vh){
     const laatste = stap >= vd.stappen.length - 1;
     app(`<div class="k-vraagkop"><button class="k-stop" id="blStop">✕ Stoppen</button><span>Zo doe je dat · ${esc(BL_VH[vh].naam)}</span></div>
       <div class="bl-lees">
-        <section class="bl-tekst micro" aria-label="Leestekst"><div class="bl-tekstbalk">${kanVoorlezen() ? `<button class="bl-link" id="blVoorTekst">🔊 Lees de tekst voor</button>` : ''}</div><div id="blTekst">${tekstHtml(tekst, {})}</div></section>
+        <section class="bl-tekst micro" aria-label="Leestekst"><div class="bl-tekstbalk">${kanVoorlezen() && !tekst.begin ? `<button class="bl-link" id="blVoorTekst">🔊 Lees de tekst voor</button>` : ''}</div><div id="blTekst">${tekstHtml(tekst, {})}</div></section>
         <section class="bl-vraagvak k-kaart" aria-live="polite"><span class="k-cat">Stap 1 van 3 · Kijk hoe een goede lezer het doet</span>
           <h3 class="bl-vraag" id="blV">${esc(jongTekst(vd.v))}</h3>
           <ol class="bl-denk">${vd.stappen.slice(0, stap + 1).map(x => `<li>${esc(jongTekst(x))}</li>`).join('')}</ol>
@@ -762,7 +764,7 @@ function vrijeTekst(){
   B.vrij = gelezen.filter(x => x !== t.id).concat(t.id).slice(-60); blBewaar();
   app(`<div class="k-vraagkop"><button class="k-stop" id="blStop">✕ Stoppen</button><span>Lezen voor je plezier</span></div>
     <div class="bl-leesvak"><p class="bl-leestip"><span aria-hidden="true">📚</span> Geen vragen dit keer. Lees rustig, en kijk of je de tekst leuk vindt.</p>
-      <section class="bl-tekst" aria-label="Leestekst"><div class="bl-tekstbalk">${kanVoorlezen() ? `<button class="bl-link" id="blVoorTekst">🔊 Lees de tekst voor</button>` : ''}</div><div id="blTekst">${tekstHtml(t, {})}</div></section>
+      <section class="bl-tekst" aria-label="Leestekst"><div class="bl-tekstbalk">${kanVoorlezen() && !t.begin ? `<button class="bl-link" id="blVoorTekst">🔊 Lees de tekst voor</button>` : ''}</div><div id="blTekst">${tekstHtml(t, {})}</div></section>
       <div class="k-kaart k-midden"><p><b>Vond je dit een leuke tekst?</b></p><div class="k-knoppen midden"><button class="on-knop on-knop-rand donker" data-leuk="1">👍 Leuk</button><button class="on-knop on-knop-rand donker" data-leuk="-1">👎 Niet zo</button></div>
       <div class="k-knoppen midden"><button class="on-knop on-knop-actie" id="blNogEen">Nog een tekst</button><button class="on-knop on-knop-rand donker" id="blThuis">Naar het overzicht</button></div></div></div>${voet()}`, true);
   $('#blStop').onclick = () => { stopVoorlezen(); thuis() };
