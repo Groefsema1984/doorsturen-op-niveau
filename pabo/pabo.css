@@ -114,3 +114,34 @@
 .p-vg-lijst li{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px solid var(--on-lijn);font-size:.95rem}
 .p-vg-lijst small{color:var(--on-zacht);white-space:nowrap}
 .p-vg details summary{cursor:pointer;font-weight:600}
+
+/* ===== Pabo-stijl (11-12): rustig en volwassen, met de Op Niveau-boven- en onderkant =====
+   Eén rustige accentkleur (petrolblauw), geen golfpijl en geen raster, vlakke kaarten, minder zware koppen.
+   De oranje actieknop blijft alleen voor de ene hoofdactie per scherm, in het petrolblauw. */
+body.pabo{--p-accent:#1F5F8B;--p-accent-donker:#174A6E;--p-accent-bg:#E8F0F6;--on-vak:var(--p-accent);--on-radius:8px;--on-radius-klein:6px;--on-schaduw:none;--on-bg:#F7F8FA}
+@media (prefers-color-scheme:dark){body.pabo:not([data-thema="licht"]){--p-accent:#7DB3DA;--p-accent-donker:#A8CCE6;--p-accent-bg:#17293F;--on-bg:#0E1530}}
+body.pabo a{color:var(--p-accent)}
+body.pabo .on-banner{background:var(--on-navy);border-bottom:3px solid var(--p-accent)}
+body.pabo .on-raster{background-image:none}
+body.pabo .on-banner .on-golf{display:none}
+body.pabo .on-banner a{color:#DCE3F5}
+body.pabo .on-label.geel{color:#9FC3E2;letter-spacing:.16em}
+body.pabo h1,body.pabo h2,body.pabo h3{font-weight:700;letter-spacing:-.005em}
+body.pabo .held h1{font-size:clamp(1.75rem,3.8vw,2.5rem);max-width:24ch}
+body.pabo .held .lead{font-size:1.05rem}
+body.pabo .held-klein{padding-top:1.6rem;padding-bottom:1.9rem}
+body.pabo .on-knop{border-radius:6px;font-weight:600}
+body.pabo .on-knop-actie,body.pabo .on-knop-vak{background:var(--p-accent);border-color:var(--p-accent);color:#fff}
+body.pabo .on-knop-actie:hover,body.pabo .on-knop-vak:hover{background:var(--p-accent-donker);border-color:var(--p-accent-donker)}
+@media (prefers-color-scheme:dark){body.pabo:not([data-thema="licht"]) .on-knop-actie,body.pabo:not([data-thema="licht"]) .on-knop-vak{color:#0C1D48}}
+body.pabo .on-banner .on-knop-actie{background:#fff;border-color:#fff;color:var(--on-navy)}
+body.pabo .on-banner .on-knop-actie:hover{background:#E8F0F6}
+body.pabo .on-knop:focus-visible{outline-color:#9FC3E2}
+body.pabo .on-kaart,body.pabo .p-kaart{border-radius:8px;box-shadow:none}
+body.pabo .p-label{border-radius:4px;background:var(--p-accent-bg);color:var(--p-accent-donker);letter-spacing:.08em}
+body.pabo .p-keuze{border-width:1px;border-radius:8px}
+body.pabo .p-keuze:hover,body.pabo .p-keuze:focus-visible,body.pabo .p-et:hover{border-color:var(--p-accent)}
+body.pabo .p-optie,body.pabo .p-blok{border-width:1.5px}
+body.pabo .p-fb.hint{background:var(--p-accent-bg);border-color:var(--p-accent);color:var(--on-ink)}
+body.pabo .p-stip.oranje,body.pabo .p-vg-balk .oranje{background:#D9A23A}
+body.pabo .on-label:not(.geel){color:var(--p-accent)}
