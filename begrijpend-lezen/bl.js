@@ -275,7 +275,7 @@ function thuis(){
       <button class="bl-link" id="blGroep">Andere groep</button></div>
     ${her.length ? `<button class="bl-herhaal" id="blHerhaal"><b>Herhalen · ${her.length} ${her.length === 1 ? 'vaardigheid' : 'vaardigheden'}</b><small>Korte nieuwe teksten om vast te houden wat je hebt geleerd.</small><span aria-hidden="true">→</span></button>` : ''}
     ${kanToets() ? `<button class="bl-toetskaart" id="blToets"><b>🏅 Niveautoets</b><small>Klaar voor de teksten van ${naamNiv(B.niv + 1)}? Lees nieuwe teksten, zonder hints.</small><span aria-hidden="true">→</span></button>` : ''}
-    ${examenOpen() ? `<button class="bl-toetskaart" id="blExamen"><b>📝 Oefenexamen lezen vmbo</b><small>Drie teksten en 18 vragen, zoals op het centraal examen. Daarna zie je per examenbegrip hoe het ging.</small><span aria-hidden="true">→</span></button>` : ''}
+    ${examenOpen() ? `<button class="bl-toetskaart" id="blExamen"><b>📝 Oefenexamen lezen ${examenNaam()}</b><small>Drie teksten en 18 vragen, zoals op het centraal examen. Daarna zie je per examenbegrip hoe het ging.</small><span aria-hidden="true">→</span></button>` : ''}
     <h2 class="bl-tussen">Kies een onderwerp</h2>
     <p class="zacht klein bl-tip">Lees de teksten van een onderwerp op volgorde. Wat je in tekst 1 leert, helpt je bij tekst 2 en 3.</p>
     ${themas.length ? '' : `<div class="k-kaart"><p>De teksten voor ${naamNiv(B.niv)} zijn nog in de maak.</p></div>`}
@@ -288,7 +288,7 @@ function thuis(){
     <div class="bl-strats">${vhOpen().filter(k => BL_VOORDOEN.some(x => x.vh === k)).map(k => `<button class="bl-strat" data-s="${k}"><b>${BL_VH[k].naam}</b><small>Voordoen, samen, zelf</small></button>`).join('')}</div>
     ${begrippenOpen() ? `<h2 class="bl-tussen">Examenbegrippen</h2>
     <p class="zacht klein bl-tip">Deze woorden kom je tegen in toetsen en op het examen. Lees de uitleg, kijk naar het voorbeeld en oefen met een korte tekst.</p>
-    <div class="bl-strats">${BL_BEGRIPPEN.map(b => `<button class="bl-strat" data-b="${b.id}"><b>${b.ic} ${esc(b.naam)}</b><small>${(B.begrip || {})[b.id] != null ? `Geoefend: ${B.begrip[b.id]} van ${b.oefen.vragen.length} in één keer goed` : esc(b.kort)}</small></button>`).join('')}</div>` : ''}
+    <div class="bl-strats">${begrippenZicht().map(b => `<button class="bl-strat" data-b="${b.id}"><b>${b.ic} ${esc(b.naam)}</b><small>${(B.begrip || {})[b.id] != null ? `Geoefend: ${B.begrip[b.id]} van ${b.oefen.vragen.length} in één keer goed` : esc(b.kort)}</small></button>`).join('')}</div>` : ''}
     <h2 class="bl-tussen">Lezen voor je plezier</h2>
     <div class="bl-plezier"><button class="bl-pleziertje" id="blVrij"><b>📚 Vrije leestekst</b><small>Een tekst zonder vragen. Gewoon lekker lezen.</small></button><button class="bl-pleziertje" id="blBoeken"><b>💡 Boekentips</b><small>Leuke boeken om te lenen in de bibliotheek.</small></button></div>
     ${inschatHtml()}
@@ -772,7 +772,13 @@ function boekentips(){
 // Examenbegrippen vanaf klas 1. Het oefenexamen vanaf klas 3 vmbo (of leesniveau 9): de teksten zijn op het niveau van het centraal examen.
 const heeftBegrippen = () => typeof BL_BEGRIPPEN !== 'undefined' && BL_BEGRIPPEN.length > 0;
 const begrippenOpen = () => heeftBegrippen() && (B.groep >= 9 || B.niv >= 7);
-const examenOpen = () => heeftBegrippen() && typeof BL_EXAMEN !== 'undefined' && BL_EXAMEN.length > 0 && B.groep <= 12 && (B.groep >= 11 || B.niv >= 9);
+// Havo en vwo (groep 13-17) krijgen hun eigen oefenexamens (teksten op niveau 10-12), vmbo de examens op niveau 9.
+const isHavoVwo = () => B.groep >= 13;
+const examenTeksten = () => typeof BL_EXAMEN === 'undefined' ? [] : BL_EXAMEN.filter(t => (t.niv >= 10) === isHavoVwo());
+const examenNaam = () => isHavoVwo() ? 'havo/vwo' : 'vmbo';
+const examenOpen = () => heeftBegrippen() && examenTeksten().length > 0 && (isHavoVwo() || B.groep >= 11 || B.niv >= 9);
+// Sommige begrippen (drogredenen) horen pas bij havo/vwo: veld vanaf = leesniveau.
+const begrippenZicht = () => BL_BEGRIPPEN.filter(b => !b.vanaf || B.niv >= b.vanaf || isHavoVwo());
 const begripVan = id => BL_BEGRIPPEN.find(b => b.id === id);
 // Uitleg, een lijstje met de vaktermen en een voorbeeld waarin een goede lezer hardop denkt. Daarna zelf oefenen met hints.
 function startBegrip(id){
@@ -800,9 +806,10 @@ function startBegrip(id){
 }
 // Oefenexamen: eerst een korte uitleg over de aanpak, dan drie teksten zonder hints. Wie het opnieuw doet, krijgt het andere examen.
 function examenUitleg(){
-  const nrs = [...new Set(BL_EXAMEN.map(t => t.examen))].sort(), nr = nrs[(B.examen || []).length % nrs.length];
-  const teksten = BL_EXAMEN.filter(t => t.examen === nr).sort((a, b) => a.nr - b.nr), n = teksten.reduce((a, t) => a + t.vragen.length, 0);
-  app(`<div class="k-kaart"><span class="on-label">Oefenexamen ${nr} · lezen vmbo</span><h1>Zo pak je een examentekst aan</h1>
+  const alle = examenTeksten(), nrs = [...new Set(alle.map(t => t.examen))].sort((a, b) => a - b);
+  const nr = nrs[(B.examen || []).filter(e => nrs.includes(e.nr)).length % nrs.length];
+  const teksten = alle.filter(t => t.examen === nr).sort((a, b) => a.nr - b.nr), n = teksten.reduce((a, t) => a + t.vragen.length, 0);
+  app(`<div class="k-kaart"><span class="on-label">Oefenexamen ${nrs.indexOf(nr) + 1} · lezen ${examenNaam()}</span><h1>Zo pak je een examentekst aan</h1>
     <p>Je leest ${teksten.length} teksten en beantwoordt ${n} vragen, zonder hints. Je kunt nog wisselen van antwoord tot je op Volgende tikt.</p>
     <ol class="bl-stappen"><li><b>Oriënteer je.</b> Lees de titel, de soort tekst en de eerste en laatste alinea. Waar gaat het over, en wat wil de schrijver?</li>
       <li><b>Lees de vraag eerst.</b> Staat er een alinea in de vraag? Lees die alinea dan nog een keer precies.</li>
@@ -823,7 +830,7 @@ function examenUitslag(s){
   const rijen = BL_BEGRIPPEN.filter(b => per[b.id]).map(b => { const p = per[b.id]; return { b, p, zwak: p.g / p.n < 0.75 } });
   const zwak = rijen.filter(r => r.zwak);
   app(`<div class="k-kaart k-midden bl-klaar"><span class="k-groot" aria-hidden="true">📝</span>
-    <h1>Oefenexamen ${s.examen} klaar</h1>
+    <h1>Oefenexamen ${[...new Set(examenTeksten().map(t => t.examen))].sort((a, b) => a - b).indexOf(s.examen) + 1} klaar</h1>
     <p>Je had er <b>${s.goed} van de ${n}</b> goed.</p>
     <p class="zacht">${zwak.length ? 'Hieronder zie je per examenbegrip hoe het ging. Oefen eerst de begrippen met een oranje rand.' : 'Bij elk examenbegrip had je drie kwart of meer goed. Knap gelezen!'}</p>
     <div class="bl-strats bl-examenbegrippen">${rijen.map(({ b, p, zwak }) => `<button class="bl-strat${zwak ? ' zwak' : ''}" data-b="${b.id}"><b>${b.ic} ${esc(b.naam)}</b><small>${p.g} van de ${p.n} goed${zwak ? ' · oefen dit begrip' : ''}</small></button>`).join('')}</div>
