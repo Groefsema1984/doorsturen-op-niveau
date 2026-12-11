@@ -194,3 +194,77 @@ const DEMO_VRAGEN = {
     ]
   }
 };
+
+/* ===== Rondleiding van 10 vragen (op-niveau.nl/demo/ zonder ?vak=) =====
+   Laat de werking van Op Niveau zien: vragen uit verschillende vakken, met verschillende vraagvormen,
+   op het niveau van de gekozen groep, en bij een paar vragen het uitlegfilmpje dat in de app bij dat onderwerp hoort.
+   Extra vakken hebben hier één vraag per groep. Zelfde regels als hierboven. */
+const DEMO_VAKKEN_EXTRA = {
+  engels: { naam: 'Engels', wm: 'woordmerk-engels-donker.svg' },
+  natuur: { naam: 'Natuur & Techniek', icoon: 'natuur' },
+  verkeer: { naam: 'Verkeer', icoon: 'verkeer' },
+  geschiedenis: { naam: 'Geschiedenis', icoon: 'geschiedenis' },
+  burgerschap: { naam: 'Burgerschap', icoon: 'burgerschap' }
+};
+const DEMO_EXTRA = {
+  engels: {
+    1: { vorm: 'koppel', vraag: 'Koppel het Engelse woord aan het Nederlandse woord.', paren: [['dog', 'hond'], ['cat', 'kat'], ['red', 'rood']],
+      hint: 'Zeg de Engelse woorden hardop. Welke lijken op een Nederlands woord?',
+      uitleg: 'Dog is hond, cat is kat en red is rood.' },
+    2: { vorm: 'mc', vraag: 'Hoe zeg je in het Engels: Ik heb een broer?', opties: ['I am a brother.', 'I have a brother.', 'I has a brother.'], goed: 1,
+      hint: 'Hebben is in het Engels have. Bij I hoort have.',
+      uitleg: 'I have a brother. I am betekent ik ben. Has gebruik je bij he, she en it.' },
+    3: { vorm: 'tekst', vraag: 'Vul in: She … to school every day. (walk)', goed: ['walks'],
+      hint: 'Bij he, she en it komt er in de tegenwoordige tijd iets achter het werkwoord.',
+      uitleg: 'Bij he, she en it zet je een -s achter het werkwoord: she walks.' },
+    4: { vorm: 'mc', vraag: 'Welke zin is goed?', opties: ['He don’t like football.', 'He doesn’t like football.', 'He not likes football.'], goed: 1,
+      hint: 'Bij he, she en it gebruik je in een ontkenning does, niet do.',
+      uitleg: 'He doesn’t like football. Bij he, she en it is het does not, kort doesn’t. Het werkwoord like krijgt dan geen -s.' }
+  },
+  verkeer: {
+    1: { vorm: 'mc', vraag: 'Je wilt bij een zebrapad oversteken. Wat doe je eerst?', opties: ['Meteen oversteken, auto’s moeten toch stoppen', 'Stilstaan en kijken: links, rechts en nog een keer links', 'Snel naar de overkant rennen'], goed: 1,
+      hint: 'Ook bij een zebrapad stopt niet elke auto. Wat moet je weten voordat je gaat?',
+      uitleg: 'Je blijft eerst staan en kijkt links, rechts en nog een keer links. Is het veilig, dan steek je rustig over.' },
+    2: { vorm: 'mc', vraag: 'Een rond bord met een rode rand en een witte binnenkant. Wat betekent dat?', opties: ['Eenrichtingsverkeer', 'Gesloten voor alle voertuigen', 'Hier mag je parkeren'], goed: 1,
+      hint: 'Een rond bord met een rode rand is een verbod.',
+      uitleg: 'Een rond wit bord met een rode rand betekent: gesloten voor alle voertuigen, in beide richtingen. Je mag er dus ook niet fietsen.' }
+  },
+  natuur: {
+    1: { vorm: 'volgorde', vraag: 'Zo groeit een kikker. Zet het op volgorde.', goed: ['kikkerdril', 'kikkervisje', 'kikkervisje met pootjes', 'kikker'],
+      hint: 'Een kikker begint als een eitje in het water.',
+      uitleg: 'Eerst zijn er eitjes: kikkerdril. Daaruit komen kikkervisjes. Die krijgen pootjes en worden een kikker.' },
+    2: { vorm: 'koppel', vraag: 'Koppel elk dier aan wat het eet.', paren: [['koe', 'planteneter'], ['wolf', 'vleeseter'], ['varken', 'alleseter']],
+      hint: 'Een alleseter eet zowel planten als vlees.',
+      uitleg: 'Een koe eet gras: een planteneter. Een wolf jaagt op andere dieren: een vleeseter. Een varken eet planten én vlees: een alleseter.' },
+    4: { vorm: 'mc', vraag: 'Een plant maakt bij fotosynthese zuurstof. Wat maakt de plant nog meer?', opties: ['Glucose (suiker)', 'Koolstofdioxide', 'Stikstof'], goed: 0,
+      hint: 'De plant gebruikt koolstofdioxide en water. Wat heeft de plant zelf nodig als voedsel?',
+      uitleg: 'Met licht maakt de plant van koolstofdioxide en water glucose en zuurstof. Koolstofdioxide neemt de plant op, die maakt hij niet.' }
+  },
+  geschiedenis: {
+    3: { vorm: 'volgorde', vraag: 'Zet op volgorde, van vroeg naar laat.', goed: ['De Romeinen in Nederland', 'Karel de Grote', 'De Gouden Eeuw', 'De Tweede Wereldoorlog'],
+      hint: 'De Gouden Eeuw is de 17e eeuw. Karel de Grote leefde rond het jaar 800.',
+      uitleg: 'De Romeinen waren hier rond het begin van de jaartelling. Karel de Grote leefde rond 800. De Gouden Eeuw is de 17e eeuw. De Tweede Wereldoorlog was van 1939 tot 1945.' },
+    4: { vorm: 'koppel', vraag: 'Koppel elk jaartal aan de gebeurtenis.', paren: [['1568', 'begin van de Tachtigjarige Oorlog'], ['1945', 'einde van de Tweede Wereldoorlog'], ['1989', 'val van de Berlijnse Muur']],
+      hint: 'De Tachtigjarige Oorlog eindigde in 1648. Tel terug.',
+      uitleg: '1648 − 80 = 1568: het begin van de Tachtigjarige Oorlog. In 1945 eindigde de Tweede Wereldoorlog. In 1989 viel de Berlijnse Muur.' }
+  },
+  burgerschap: {
+    3: { vorm: 'mc', vraag: 'Wie kiezen de leden van de Tweede Kamer?', opties: ['De koning', 'Nederlanders van 18 jaar en ouder', 'De minister-president'], goed: 1,
+      hint: 'In Nederland is er bij verkiezingen een stemhokje. Wie mogen daar stemmen?',
+      uitleg: 'Bij de verkiezingen kiezen Nederlanders van 18 jaar en ouder de 150 leden van de Tweede Kamer. De koning en de minister-president kiezen ze niet.' }
+  }
+};
+// [vak, nummer in DEMO_VRAGEN] of [vak] voor een vraag uit DEMO_EXTRA
+const DEMO_RONDE = {
+  1: [['rekenen', 0], ['taal', 0], ['topo', 0], ['engels'], ['rekenen', 1], ['verkeer'], ['taal', 1], ['topo', 2], ['natuur'], ['rekenen', 2]],
+  2: [['rekenen', 0], ['taal', 0], ['topo', 0], ['engels'], ['rekenen', 1], ['verkeer'], ['taal', 1], ['topo', 1], ['natuur'], ['rekenen', 2]],
+  3: [['rekenen', 0], ['taal', 0], ['topo', 0], ['engels'], ['rekenen', 1], ['geschiedenis'], ['taal', 2], ['topo', 1], ['burgerschap'], ['rekenen', 2]],
+  4: [['rekenen', 0], ['taal', 0], ['topo', 0], ['engels'], ['rekenen', 2], ['geschiedenis'], ['taal', 2], ['topo', 1], ['natuur'], ['rekenen', 3]]
+};
+// uitlegfilmpjes uit de app (media/uitlegfilmpjes/), per vak-groep-nummer
+const DEMO_FILMS = {
+  'rekenen-1-0': 'rekenen/g3-over-tien', 'taal-1-1': 'taal/t4-d-of-t',
+  'rekenen-2-1': 'rekenen/g6-breuken', 'taal-2-0': 'taal/t7-kofschip',
+  'taal-3-2': 'taal/t7-kofschip', 'rekenen-3-1': 'rekenen/g7-procenten',
+  'taal-4-2': 'taal/t6-persoonsvorm'
+};

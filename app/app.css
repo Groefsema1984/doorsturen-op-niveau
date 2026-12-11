@@ -169,4 +169,27 @@ button{font:inherit}
   :root:not([data-thema="licht"]) .k-tip{background:#2E2712;border-color:#5C4A1A}
   :root:not([data-thema="licht"]) .app-terug a,:root:not([data-thema="licht"]) .k-opnieuw,:root:not([data-thema="licht"]) .k-brug a,:root:not([data-thema="licht"]) .s-watis{color:#A9BEF5}
 }
+/* Jaaroverzicht 2026: eigen kleur op het startscherm, plaatjes bij vragen en de klassikale stand (digibord) */
+.s-nieuwjaar{background:linear-gradient(125deg,#2A1B5E,#4B2FA0 55%,#0C1D48);margin-bottom:12px}
+.s-nieuwjaar .s-kersttekst small{color:#DCD4F5}
+.k-beeld{display:block;width:100%;max-width:300px;height:auto;margin:10px auto 4px;border-radius:12px}
+.k-klaskaart{border-left:6px solid var(--on-paars)}
+body.k-klas main#app{max-width:1100px}
+body.k-klas .k-vraag h2{font-size:clamp(1.6rem,3.2vw,2.4rem)}
+body.k-klas .k-optie,body.k-klas .k-invoer,body.k-klas .k-paar,body.k-klas .k-fb{font-size:clamp(1.15rem,2.2vw,1.6rem)}
+body.k-klas .k-optie{min-height:72px}
+body.k-klas .k-beeld{max-width:420px}
+/* Kerstquiz: plaatjes als antwoord, voorleesknop en meeloopbalk (Aoede) */
+.k-vraagboven{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.k-lees{background:var(--on-kaart);border:2px solid var(--on-lijn);border-radius:99px;padding:6px 12px;font:inherit;font-size:.88rem;font-weight:700;color:var(--on-ink);cursor:pointer;min-height:40px}
+.k-lees:focus-visible{outline:3px solid var(--on-geel);outline-offset:2px}
+.k-fb .k-lees{margin-top:8px}
+.k-plaatjes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.k-plaatje{display:flex;align-items:center;justify-content:center;padding:8px}
+.k-plaatje img{width:100%;max-width:120px;height:auto}
+.luisterbalk{height:8px;max-width:420px;margin:-4px 0 14px;border-radius:99px;background:rgba(12,29,72,.12);overflow:hidden;opacity:.55;transition:opacity .3s}
+.luisterbalk.aan{opacity:1}
+.luisterbalk>span{display:block;height:100%;width:0;border-radius:inherit;background:#F28C28}
+.luisterbalk.vast{position:fixed;left:0;right:0;top:0;max-width:none;height:6px;margin:0;border-radius:0;z-index:9999;opacity:0;pointer-events:none}
+.luisterbalk.vast.aan{opacity:1}
 .s-ringen.zes{flex-wrap:wrap;justify-content:flex-start;row-gap:8px}.s-ringen.zes .s-ring{width:31%}

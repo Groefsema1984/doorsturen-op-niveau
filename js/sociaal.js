@@ -23,7 +23,7 @@ var OP_NIVEAU_SOCIAAL = [
 
 var OP_NIVEAU_WINKELS = {
   ios: '',       // https://apps.apple.com/nl/app/id6844096679 (in de EU zichtbaar na de controle van de handelaarsgegevens door Apple)
-  android: ''    // https://play.google.com/store/apps/details?id=nl.opniveau.app (na goedkeuring door Google)
+  android: 'https://play.google.com/store/apps/details?id=nl.opniveau.app'
 };
 
 /* De knoppen als HTML, met de winkelknoppen erachter (als die er zijn). Elke link opent in een nieuw tabblad; de naam staat in aria-label en title. */
@@ -40,7 +40,7 @@ function sociaalKop() {
   var ua = (typeof navigator !== 'undefined' && navigator.userAgent) || '';
   if (/OpNiveauApp/.test(ua)) return '';
   return OP_NIVEAU_SOCIAAL.filter(function (s) { return s.url; }).map(function (s) {
-    return '<a href="' + s.url + '" target="_blank" rel="noopener noreferrer" aria-label="Op Niveau op ' + s.naam + ' (opent in een nieuw tabblad)" title="' + s.naam + '">' +
+    return '<a class="on-s-' + s.naam.toLowerCase() + '" href="' + s.url + '" target="_blank" rel="noopener noreferrer" aria-label="Op Niveau op ' + s.naam + ' (opent in een nieuw tabblad)" title="' + s.naam + '">' +
       '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="' + s.pad + '"/></svg></a>';
   }).join('');
 }
@@ -54,6 +54,8 @@ function winkelKnoppen() {
   var k = [];
   if (w.ios) k.push('<a class="on-winkel" href="' + w.ios + '" target="_blank" rel="noopener" aria-label="Download Op Niveau in de App Store (opent in een nieuw tabblad)"><small>Download in de</small><b>App Store</b></a>');
   if (w.android) k.push('<a class="on-winkel" href="' + w.android + '" target="_blank" rel="noopener" aria-label="Download Op Niveau in Google Play (opent in een nieuw tabblad)"><small>Ontdek het op</small><b>Google Play</b></a>');
+  // Staat alleen Google Play er al, dan houden we een plek vrij voor de App Store (geen link, alleen tekst).
+  if (w.android && !w.ios) k.unshift('<span class="on-winkel on-winkel-straks" aria-label="Binnenkort ook in de App Store"><small>Binnenkort in de</small><b>App Store</b></span>');
   if (k.length > 1 && /Android/.test(ua)) k.reverse();
   return k.length ? '<span class="on-winkels">' + k.join('') + '</span>' : '';
 }
@@ -85,7 +87,9 @@ function winkelKnoppen() {
       el[i].style.display = '';
       r = el[i].parentNode; b = r && r.parentNode;
       if (!b || !el[i].offsetWidth) continue;
-      if (r.offsetTop > b.firstElementChild.offsetTop + 8 || b.scrollWidth > b.clientWidth + 1) el[i].style.display = 'none';
+      var t0 = b.firstElementChild.offsetTop, hoog = false, k;
+      for (k = 0; k < b.children.length; k++) if (b.children[k].offsetTop > t0 + 8) hoog = true;
+      if (hoog || b.scrollWidth > b.clientWidth + 1 || el[i].offsetTop > r.firstElementChild.offsetTop + 8) el[i].style.display = 'none';
     }
   }
   var wacht;
