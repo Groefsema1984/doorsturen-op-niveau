@@ -266,3 +266,39 @@ a.vp-deur:hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(12,
   .vp-rij-vak{font-size:.68rem}
 }
 @media (min-width:641px) and (max-width:1099px){.vp-a .vp-knoppen{display:flex;flex-wrap:wrap}}
+
+/* ---------- feedback 11-12: rustiger, blauw, duidelijke knoppen ---------- */
+.vp-a-label{font-size:.95rem;letter-spacing:.1em;color:var(--on-navy)}
+.vp-label-blauw{background:#E4EAF6;color:var(--on-navy)}
+.vp-blauw{background:var(--on-navy);color:#fff}
+.vp-label-onder{margin-top:.6rem;align-self:flex-start}
+.vp-rij-vak img{width:60px;height:60px;border-radius:14px}
+.vp-rij-vak{font-size:.8rem}
+@media (max-width:640px){.vp-rij-vak img{width:50px;height:50px}}
+/* vakkaarten: twee knoppen */
+.vp-vak a.vp-vk-doe,.vp-vak a.vp-vk-uitleg{display:block;width:100%;box-sizing:border-box;text-align:center;border-radius:10px;padding:.45rem .3rem;font:700 .85rem var(--on-kop);text-decoration:none}
+.vp-vak a.vp-vk-doe{background:var(--on-navy);color:#fff;margin-top:.6rem}
+.vp-vak a.vp-vk-uitleg{background:transparent;color:var(--on-navy);border:2px solid #C9D2E6;margin-top:.4rem}
+.vp-vak a.vp-vk-doe:hover{background:#1B2F66}.vp-vak a.vp-vk-uitleg:hover{border-color:var(--on-navy)}
+@media (max-width:640px){.vp-vak a.vp-vk-doe,.vp-vak a.vp-vk-uitleg{font-size:.78rem;padding:.4rem .2rem}}
+/* vier stappen */
+.vp-stappen{grid-template-columns:repeat(4,1fr)}
+.vp-nr-4{background:var(--on-navy)}
+.vp-fout-uitleg{display:flex;flex-direction:column;justify-content:center;gap:.7rem;width:min(100%,230px);height:300px;margin:0 auto 1rem;box-sizing:border-box;padding:1rem;border-radius:24px;background:#F1F4FA;border:2px solid #DCE3F0}
+.vp-fout-uitleg span{background:#fff;border-radius:12px;padding:.7rem .6rem;font:700 .95rem var(--on-kop);color:var(--on-navy);box-shadow:0 4px 12px rgba(12,29,72,.08)}
+@media (max-width:1099px){.vp-stappen{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.vp-stappen{grid-template-columns:1fr}.vp-fout-uitleg{height:auto}}
+/* wetenschap-link */
+.vp-waarom-link{margin-top:28px;font-size:1.15rem}
+.vp-waarom-link a{color:var(--on-navy);font-weight:800;text-decoration:underline;text-underline-offset:4px}
+/* vier blokjes in blauw */
+.vp-punten-blauw .vp-punt{background:var(--on-navy);border-color:var(--on-navy);color:#fff}
+.vp-punten-blauw .vp-punt h3{color:#fff}
+.vp-punten-blauw .vp-punt p{color:#DCE3F2}
+.vp-punten-blauw .vp-punt a{color:var(--on-geel)}
+.vp-punten-blauw .vp-ic{background:rgba(255,255,255,.12)}
+/* veelgestelde vragen: lucht */
+#vragen details ul{margin:.3rem 0 .6rem;padding-left:1.2rem}
+#vragen details p+p{margin-top:.5rem}
+.vp-vak small{margin-bottom:.4rem}
+.vp-vak a.vp-vk-doe{margin-top:auto}

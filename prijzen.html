@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="nl">
+<html lang="nl" data-thema="licht">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="index, follow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'">
@@ -16,7 +17,7 @@
 <link rel="icon" href="huisstijl/logo/icoon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="huisstijl/logo/png/icoon-vierkant-180.png">
 <link rel="stylesheet" href="huisstijl/op-niveau.css">
-<link rel="stylesheet" href="site.css?v=30">
+<link rel="stylesheet" href="site.css?v=31">
 <link rel="stylesheet" href="voorpagina.css?v=4">
 <script src="js/winkel.js"></script>
 </head>
@@ -69,7 +70,7 @@
   <div class="tabel-wrap"><table>
     <thead><tr><th scope="col">Keuze</th><th scope="col">Per maand</th><th scope="col">Per jaar</th></tr></thead>
     <tbody>
-<tr class="combi" data-vak="topo"><th scope="row"><span class="stip stip-combi"></span>Compleet <span class="status ok">aanbevolen</span><br><span class="klein zacht">alle tien vakken: Rekenen, Taal, Begrijpend Lezen, Engels, Topo, Typen, Natuur &amp; Techniek, Geschiedenis, Verkeer en Burgerschap. Nieuwe vakken komen er vanzelf bij.</span></th><td class="bedrag" data-label="Per maand"><a href="account.html?aanmelden=1&amp;pakket=compleet&amp;plan=maand">€7,95</a></td><td class="bedrag" data-label="Per jaar"><a href="account.html?aanmelden=1&amp;pakket=compleet&amp;plan=jaar">€49</a><br><span class="bespaar klein">U bespaart €46,40</span></td></tr>
+<tr class="combi combi-blauw"><th scope="row"><span class="stip stip-combi"></span>Compleet <span class="status ok">aanbevolen</span><br><span class="klein zacht">alle tien vakken: Rekenen, Taal, Begrijpend Lezen, Engels, Topo, Typen, Natuur &amp; Techniek, Geschiedenis, Verkeer en Burgerschap. Nieuwe vakken komen er vanzelf bij.</span></th><td class="bedrag" data-label="Per maand"><a href="account.html?aanmelden=1&amp;pakket=compleet&amp;plan=maand">€7,95</a></td><td class="bedrag" data-label="Per jaar"><a href="account.html?aanmelden=1&amp;pakket=compleet&amp;plan=jaar">€49</a><br><span class="bespaar klein">U bespaart €46,40</span></td></tr>
 <tr data-vak="rekenen" id="eenVakRij"><th scope="row"><span class="stip"></span>Eén vak<br><label class="vakmenu"><span class="klein zacht">Welk vak?</span> <select id="tabelVak"><option value="rekenen" data-groep="groep 3 tot en met 6 vwo">Rekenen</option><option value="taal" data-groep="groep 3 tot en met 6 vwo">Taal</option><option value="topo" data-groep="groep 4 tot en met de brugklas">Topo</option><option value="engels" data-groep="groep 3 tot en met 6 vwo">Engels</option><option value="lezen" data-groep="groep 3 tot en met 6 vwo">Begrijpend Lezen</option><option value="natuur" data-groep="groep 3 tot en met klas 3">Natuur &amp; Techniek</option><option value="burgerschap" data-groep="groep 3 tot en met 6 vwo">Burgerschap</option><option value="geschiedenis" data-groep="groep 5 tot en met klas 3">Geschiedenis</option><option value="verkeer" data-groep="groep 3 tot en met klas 4">Verkeer</option></select></label><br><span class="klein zacht" id="tabelVakGroep">groep 3 tot en met 6 vwo</span></th><td class="bedrag" data-label="Per maand"><a id="tabelVakMaand" href="account.html?aanmelden=1&amp;pakket=rekenen&amp;plan=maand">€3,95</a></td><td class="bedrag" data-label="Per jaar"><a id="tabelVakJaar" href="account.html?aanmelden=1&amp;pakket=rekenen&amp;plan=jaar">€29</a></td></tr>
 <tr data-vak="typen"><th scope="row"><span class="stip"></span>Typen op Niveau, los<br><span class="klein zacht">eenmalig, 2 jaar toegang voor al uw kinderen</span></th><td class="bedrag" colspan="2" data-label="Eenmalig"><a href="account.html?aanmelden=1&amp;kopen=typen">€39 eenmalig</a></td></tr>
     </tbody>
@@ -104,11 +105,11 @@
   <p class="mt"><a class="on-knop on-knop-actie" href="account.html?aanmelden=1&amp;kopen=typen">Typcursus kopen</a></p>
 </section>
 
-<section>
+<section id="opzeggen">
   <div class="sectiekop"><div class="on-label">Goed om te weten</div><h2>Opzeggen, betalen en bedenktijd</h2></div>
   <div class="on-kaart"><ul class="lijst">
     <li><b>Dyslexiemodus en dyscalculiemodus inbegrepen.</b> Bij elk abonnement, zonder meerprijs. <a href="index.html#extra-steun">Wat houdt het in?</a></li>
-    <li><b>7 dagen gratis.</b> Zegt u op in de proefweek, dan wordt er niets afgeschreven, behalve de eenmalige €0,01 waarmee u uw bankrekening bevestigt.</li>
+    <li><b>7 dagen gratis.</b> Zegt u op in de proefweek, dan wordt er niets afgeschreven, behalve de eenmalige €0,01 waarmee u uw bankrekening bevestigt. Let op: de app of de website verwijderen is geen opzegging.</li>
     <li><b>Per maand:</b> elke maand opzegbaar. U houdt toegang tot het einde van de maand die al betaald is.</li>
     <li><b>Per jaar:</b> u betaalt in één keer voor een heel jaar en bent goedkoper uit. U kunt op elk moment opzeggen; dan wordt het jaar niet verlengd. U houdt toegang tot het einde van het betaalde jaar.</li>
     <li><b>Ander vak, Compleet of een kind erbij?</b> Dat regelt u zelf in uw account. Stapt u over naar Compleet, dan kunt u alle vakken meteen gebruiken. Per maand betaalt u het nieuwe bedrag vanaf de volgende afschrijving. Per jaar wordt voor de rest van het lopende jaar het verschil naar rato afgeschreven. Een kind erbij of eraf, of een ander vak, telt vanaf de volgende afschrijving.</li>
