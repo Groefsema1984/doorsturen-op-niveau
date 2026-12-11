@@ -270,9 +270,14 @@ MORFOLOGIK_RULE_NL_NL | dyslexiemodus | Is er hulp voor kinderen met dyslexie of
 MORFOLOGIK_RULE_NL_NL | dyslexiemodus | Is er hulp voor kinderen met dyslexie of dyscalculie? Ja. In uw account zet u per kind de dyslexiemodus of de dyscalculiemodus aan. Dan wordt er onder meer voor
 MORFOLOGIK_RULE_NL_NL | dîner | Klopt. Diner komt uit het Frans (dîner). Daarom spreek je het uit als "die-nee".
 MORFOLOGIK_RULE_NL_NL | examenbegrip | Bij elk examenbegrip had je drie kwart of meer goed. Knap gelezen!
+MORFOLOGIK_RULE_NL_NL | examenbegrip | Een examenbegrip, uitgelegd met voorbeelden.
 MORFOLOGIK_RULE_NL_NL | examenbegrip | Hieronder zie je per examenbegrip hoe het ging. Oefen eerst de begrippen met een oranje rand.
+MORFOLOGIK_RULE_NL_NL | examenbegrip | Met het oefenexamen oefent uw kind drie teksten met vragen zoals op het centraal examen. Daarna ziet het per examenbegrip hoe het ging, en de zwakke begrippen k
 MORFOLOGIK_RULE_NL_NL | examenbegrip | 📝 Oefenexamen lezen 3Drie teksten en 18 vragen, zoals op het centraal examen. Daarna zie je per examenbegrip hoe het ging.→
 MORFOLOGIK_RULE_NL_NL | examenbegrip | 📝 Oefenexamen lezen vmboDrie teksten en 18 vragen, zoals op het centraal examen. Daarna zie je per examenbegrip hoe het ging.→
+MORFOLOGIK_RULE_NL_NL | examenbegrippen | 7. Middelbare school: examenbegrippen en oefenexamens
+MORFOLOGIK_RULE_NL_NL | examenbegrippen | Voor vmbo, havo en vwo zijn er langere teksten, zoals beschouwingen, betogen en teksten met een tabel of staafdiagram. Uw kind leert de examenbegrippen die op h
+MORFOLOGIK_RULE_NL_NL | examenbegrippen | Zo werkt Begrijpend Lezen op Niveau: korte echte teksten, het bewijs zoeken in de tekst, hints, uitleg in drie stappen en slim herhalen. Met examenbegrippen en 
 MORFOLOGIK_RULE_NL_NL | excelsis | Engelen zingen in het kerstverhaal "Gloria in excelsis Deo". Wat betekent "gloria"?
 MORFOLOGIK_RULE_NL_NL | excelsis | Gloria is Latijn voor eer. "Gloria in excelsis Deo" betekent: eer aan God in de hoge.
 MORFOLOGIK_RULE_NL_NL | factcheckorganisaties | Ze gebruikten het oordeel van onafhankelijke factcheckorganisaties om te bepalen welke verhalen waar en welke onwaar waren.
