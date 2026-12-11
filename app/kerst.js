@@ -62,7 +62,7 @@ function kerstVoet(){ return winkelApp()
 // Links naar de app in de winkels. Leeg = nog niet beschikbaar: dan staat er "binnenkort" en de uitleg voor het beginscherm.
 // 8-12: de app staat nog niet in de Nederlandse App Store (de link gaf 'niet gevonden'). Pas invullen als de pagina in Nederland opent:
 // ios: 'https://apps.apple.com/nl/app/id6844096679'
-const KERST_WINKEL = { ios: '', android: '' };
+const KERST_WINKEL = { ios: '', android: 'https://play.google.com/store/apps/details?id=nl.opniveau.app' };
 // Tip in de browser: blijf spelen in de app of zet de pagina op het beginscherm (niet in de winkel-app zelf)
 function kerstAppTip(){
   if (winkelApp()) return '';

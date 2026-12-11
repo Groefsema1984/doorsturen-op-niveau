@@ -23,7 +23,7 @@ var OP_NIVEAU_SOCIAAL = [
 
 var OP_NIVEAU_WINKELS = {
   ios: '',       // https://apps.apple.com/nl/app/id6844096679 (in de EU zichtbaar na de controle van de handelaarsgegevens door Apple)
-  android: ''    // https://play.google.com/store/apps/details?id=nl.opniveau.app (na goedkeuring door Google)
+  android: 'https://play.google.com/store/apps/details?id=nl.opniveau.app'
 };
 
 /* De knoppen als HTML, met de winkelknoppen erachter (als die er zijn). Elke link opent in een nieuw tabblad; de naam staat in aria-label en title. */
@@ -54,6 +54,8 @@ function winkelKnoppen() {
   var k = [];
   if (w.ios) k.push('<a class="on-winkel" href="' + w.ios + '" target="_blank" rel="noopener" aria-label="Download Op Niveau in de App Store (opent in een nieuw tabblad)"><small>Download in de</small><b>App Store</b></a>');
   if (w.android) k.push('<a class="on-winkel" href="' + w.android + '" target="_blank" rel="noopener" aria-label="Download Op Niveau in Google Play (opent in een nieuw tabblad)"><small>Ontdek het op</small><b>Google Play</b></a>');
+  // Staat alleen Google Play er al, dan houden we een plek vrij voor de App Store (geen link, alleen tekst).
+  if (w.android && !w.ios) k.unshift('<span class="on-winkel on-winkel-straks" aria-label="Binnenkort ook in de App Store"><small>Binnenkort in de</small><b>App Store</b></span>');
   if (k.length > 1 && /Android/.test(ua)) k.reverse();
   return k.length ? '<span class="on-winkels">' + k.join('') + '</span>' : '';
 }
