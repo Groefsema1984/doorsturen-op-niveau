@@ -41,7 +41,7 @@ const BL_STRUCT = {
 };
 // Foute keuzes per structuur: duidelijk andere opbouwen, zodat er één goed antwoord is.
 const BL_STRUCT_AFL = { opsomming: ['tijd', 'betoog', 'vergelijking'], tijd: ['betoog', 'vergelijking', 'probleem'], oorzaak: ['tijd', 'betoog', 'vergelijking'], probleem: ['tijd', 'vergelijking', 'betoog'], vergelijking: ['tijd', 'oorzaak', 'probleem'], betoog: ['tijd', 'opsomming', 'oorzaak'] };
-const BL_SOORT = { betoog: 'Betoog', column: 'Column', nieuws: 'Nieuwsbericht', instructie: 'Instructie', brief: 'Brief', mail: 'E-mail', gedicht: 'Gedicht', interview: 'Interview', tabel: 'Tekst met tabel', verhaal: 'Verhaal', twee: 'Twee teksten' };
+const BL_SOORT = { betoog: 'Betoog', column: 'Column', nieuws: 'Nieuwsbericht', instructie: 'Instructie', brief: 'Brief', mail: 'E-mail', gedicht: 'Gedicht', interview: 'Interview', tabel: 'Tekst met tabel', verhaal: 'Verhaal', twee: 'Twee teksten', beschouwing: 'Beschouwing' };
 // Boekentips om te lenen in de bibliotheek: bekende kinderboeken, per twee groepen.
 const BL_BOEKEN = {
   jong: [['Jip en Janneke', 'Annie M.G. Schmidt', 'Korte verhaaltjes om samen of zelf te lezen.'], ['Kikker', 'Max Velthuijs', 'Prentenboeken over Kikker en zijn vrienden.'], ['Dikkie Dik', 'Jet Boeke', 'Korte verhalen over een grote rode kat.'], ['Nijntje', 'Dick Bruna', 'Om voor te lezen en daarna zelf te lezen.']],
@@ -52,15 +52,25 @@ const BL_BOEKEN = {
 const BL_GROEPEN = [3, 4, 5, 6, 7, 8];
 // Middelbare school (fase 1 VO, vmbo-niveau 2F): klas 1 = 9, klas 2 = 10, klas 3 = 11, klas 4 vmbo = 12. Havo/vwo bovenbouw volgt.
 const BL_KLASSEN = [9, 10, 11, 12];
+// Bovenbouw havo en vwo (fase 2 en 3 VO): havo 4 = 13, havo 5 = 14, vwo 4 = 15, vwo 5 = 16, vwo 6 = 17.
+// Een klas verschijnt pas in het keuzemenu als het niveau waarop die klas begint helemaal gevuld is.
+const BL_BOVENBOUW = [13, 14, 15, 16, 17];
+const BL_BB_NIV = { 13: 10, 14: 11, 15: 10, 16: 11, 17: 12 };
+const BL_BB_NAAM = { 13: 'havo 4', 14: 'havo 5', 15: 'vwo 4', 16: 'vwo 5', 17: 'vwo 6' };
+const nivKlaar = n => BL_TEKSTEN.filter(t => t.niv === n && !t.toets && !t.instap).length >= 24;
+const bovenbouwOpen = () => BL_BOVENBOUW.filter(g => nivKlaar(BL_BB_NIV[g]));
+const lijstNamen = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' en ' + l[l.length - 1];
 // De klassen verschijnen pas in het keuzemenu als niveau 7-9 helemaal gevuld is (24 teksten per niveau).
 const voKlaar = () => [7, 8, 9].every(n => BL_TEKSTEN.filter(t => t.niv === n && !t.toets && !t.instap).length >= 24);
-const naamGroep = g => g <= 8 ? `groep ${g}` : g === 12 ? 'klas 4 vmbo' : `klas ${g - 8}`;
-const naamNiv = n => n <= 6 ? `groep ${n + 2}` : n === 9 ? 'klas 3 en 4 vmbo' : `klas ${n - 6}`;
+const naamGroep = g => g <= 8 ? `groep ${g}` : g === 12 ? 'klas 4 vmbo' : BL_BB_NAAM[g] || `klas ${g - 8}`;
+const naamNiv = n => n <= 6 ? `groep ${n + 2}` : n === 9 ? 'klas 3 en 4 vmbo' : n === 10 ? 'havo 4 en vwo 4' : n === 11 ? 'havo 5 en vwo 5' : n === 12 ? 'vwo 6' : `klas ${n - 6}`;
 const hoofd = t => t.charAt(0).toUpperCase() + t.slice(1);
 const isVO = () => B.niv >= 7;
-const BL_NIV_MAX = 9;                       // niveau 7-9 = vmbo (2F); havo en vwo volgen als niveau 10-12
+const BL_NIV_MAX = 12;                      // niveau 7-9 = vmbo (2F), 10-11 = havo (3F), 12 = vwo (4F)
 const groepVanNiv = n => n + 2;
-const nivVanGroep = g => Math.min(g - 2, BL_NIV_MAX);
+const nivVanGroep = g => BL_BB_NIV[g] || Math.min(g - 2, 9);
+// Hoogste niveau per leerroute: klas 4 vmbo stopt bij 9, havo bij 11, de rest (onderbouw en vwo) bij 12.
+const nivMax = () => B.groep === 12 ? 9 : B.groep === 13 || B.groep === 14 ? 11 : BL_NIV_MAX;
 const BL_KRITISCH_VANAF = 5;              // feit en mening vanaf groep 7
 const isJong = () => B.niv <= 2;          // groep 3-4: grote letter, voorlezen voorop, geen "alinea" in de uitleg
 
@@ -201,10 +211,10 @@ function kiesGroep(){
     <p>Lees korte, echte teksten over één onderwerp tegelijk. Bij elke vraag zoek je het bewijs in de tekst. Gaat het mis, dan krijg je eerst een hint en daarna uitleg in drie stappen.</p></section>
     <div class="k-kaart"><h2>${voKlaar() ? 'In welke groep of klas zit je?' : 'In welke groep zit je?'}</h2><p class="zacht">Dan krijg je teksten op jouw niveau.</p>
     <label class="bl-kieslabel" for="blGroepKies">Groep</label>
-    <select id="blGroepKies" class="bl-kies"><option value="" disabled ${B.groep ? '' : 'selected'}>${voKlaar() ? 'Kies je groep of klas…' : 'Kies je groep…'}</option><optgroup label="Basisschool">${BL_GROEPEN.map(g => `<option value="${g}"${g === B.groep ? ' selected' : ''}>Groep ${g}</option>`).join('')}</optgroup>${voKlaar() ? `<optgroup label="Middelbare school">${BL_KLASSEN.map(g => `<option value="${g}"${g === B.groep ? ' selected' : ''}>${hoofd(naamGroep(g))}</option>`).join('')}</optgroup>` : ''}</select>
+    <select id="blGroepKies" class="bl-kies"><option value="" disabled ${B.groep ? '' : 'selected'}>${voKlaar() ? 'Kies je groep of klas…' : 'Kies je groep…'}</option><optgroup label="Basisschool">${BL_GROEPEN.map(g => `<option value="${g}"${g === B.groep ? ' selected' : ''}>Groep ${g}</option>`).join('')}</optgroup>${voKlaar() ? `<optgroup label="Middelbare school">${BL_KLASSEN.map(g => `<option value="${g}"${g === B.groep ? ' selected' : ''}>${hoofd(naamGroep(g))}</option>`).join('')}</optgroup>` : ''}${voKlaar() && bovenbouwOpen().length ? `<optgroup label="Havo en vwo, bovenbouw">${bovenbouwOpen().map(g => `<option value="${g}"${g === B.groep ? ' selected' : ''}>${hoofd(naamGroep(g))}</option>`).join('')}</optgroup>` : ''}</select>
     <p class="k-fb fout" id="blGroepFout" role="alert" hidden>Kies eerst je groep.</p>
     <div class="k-knoppen"><button class="on-knop on-knop-actie" id="blGroepOk">Verder</button></div>
-    ${voKlaar() ? '<p class="zacht klein">Havo en vwo vanaf klas 4 volgen later.</p>' : '<p class="zacht klein">De middelbare school volgt later.</p>'}</div>${voet()}`);
+    ${!voKlaar() ? '<p class="zacht klein">De middelbare school volgt later.</p>' : bovenbouwOpen().length < BL_BOVENBOUW.length ? `<p class="zacht klein">${bovenbouwOpen().length ? (l => hoofd(lijstNamen(l.map(naamGroep))) + (l.length > 1 ? ' volgen' : ' volgt') + ' later.')(BL_BOVENBOUW.filter(g => !bovenbouwOpen().includes(g))) : 'Havo en vwo vanaf klas 4 volgen later.'}</p>` : ''}</div>${voet()}`);
   $('#blGroepOk').onclick = () => {
     const g = +$('#blGroepKies').value; if (!g) { $('#blGroepFout').hidden = false; $('#blGroepKies').focus(); return }
     B.groep = g; B.niv = Math.max(nivVanGroep(B.groep), B.hoogst || 0); blBewaar(); (B.instap && B.instap.g === B.groep && !blTestAan()) || !instapTekst(B.niv) ? thuis() : instapKeuze() };
@@ -364,7 +374,7 @@ function startToets(){
   SES = { modus: 'toets', rij, i: 0, goed: 0, mis: [], vormen: [], extra: null, versie };
   volgende();
 }
-const kanToets = () => B.niv < BL_NIV_MAX && BL_TEKSTEN.some(t => t.toets === B.niv) && BL_TEKSTEN.filter(t => !t.toets && t.niv === B.niv && B.klaar[t.id] != null).length >= 3;
+const kanToets = () => B.niv < nivMax() && BL_TEKSTEN.some(t => t.toets === B.niv) && BL_TEKSTEN.filter(t => !t.toets && t.niv === B.niv && B.klaar[t.id] != null).length >= 3;
 function volgende(){
   if (SES.extra) { const e = SES.extra; SES.extra = null; return toonVraag(e, true) }
   if (SES.i >= SES.rij.length) return klaar();
@@ -762,7 +772,7 @@ function boekentips(){
 // Examenbegrippen vanaf klas 1. Het oefenexamen vanaf klas 3 vmbo (of leesniveau 9): de teksten zijn op het niveau van het centraal examen.
 const heeftBegrippen = () => typeof BL_BEGRIPPEN !== 'undefined' && BL_BEGRIPPEN.length > 0;
 const begrippenOpen = () => heeftBegrippen() && (B.groep >= 9 || B.niv >= 7);
-const examenOpen = () => heeftBegrippen() && typeof BL_EXAMEN !== 'undefined' && BL_EXAMEN.length > 0 && (B.groep >= 11 || B.niv >= 9);
+const examenOpen = () => heeftBegrippen() && typeof BL_EXAMEN !== 'undefined' && BL_EXAMEN.length > 0 && B.groep <= 12 && (B.groep >= 11 || B.niv >= 9);
 const begripVan = id => BL_BEGRIPPEN.find(b => b.id === id);
 // Uitleg, een lijstje met de vaktermen en een voorbeeld waarin een goede lezer hardop denkt. Daarna zelf oefenen met hints.
 function startBegrip(id){
@@ -826,7 +836,7 @@ function toetsUitslag(s){
   const n = s.rij.length, gehaald = s.goed / n >= BL_TOETS_GRENS;
   B.toets = (B.toets || []).concat({ d: new Date().toISOString().slice(0, 10), g: s.goed, n, niv: B.niv, v: s.versie }).slice(-20);
   const was = B.niv;
-  if (gehaald) { B.niv = Math.min(BL_NIV_MAX, B.niv + 1); B.hoogst = Math.max(B.hoogst || 0, B.niv) }
+  if (gehaald) { B.niv = Math.min(nivMax(), B.niv + 1); B.hoogst = Math.max(B.hoogst || 0, B.niv) }
   s.mis.forEach(m => { const x = vhVan(m.vh); x.stap = 0; x.due = nu() + BL_RITME[0] * BL_DAG });   // wat misging, komt terug in het herhalen
   blBewaar();
   app(`<div class="k-kaart k-midden bl-klaar"><span class="k-groot" aria-hidden="true">${gehaald ? '🏅' : '📖'}</span>

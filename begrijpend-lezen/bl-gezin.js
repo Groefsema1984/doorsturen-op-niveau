@@ -52,8 +52,9 @@ async function blKoppel(code){
   const j = await blGzPost({ actie: 'koppel', code });
   B.gezin = { id: j.id, code: j.code, naam: j.naam || '' };
   const k = String(j.klas || ''), g = /(\d)/.exec(k), vo = /klas|brug|vmbo|havo|vwo/i.test(k);
-  const gr = g ? (vo ? Math.min(+g[1] + 8, 12) : +g[1]) : 0;
-  if (!B.groep && gr >= 3 && gr <= (voKlaar() ? 12 : 8)) { B.groep = gr; B.niv = Math.max(nivVanGroep(B.groep), B.hoogst || 0) }
+  const bb = g && +g[1] >= 4 ? (/havo/i.test(k) ? 13 + Math.min(+g[1], 5) - 4 : /vwo/i.test(k) ? 15 + Math.min(+g[1], 6) - 4 : 0) : 0;   // havo 4 = 13, vwo 4 = 15
+  const gr = bb && bovenbouwOpen().includes(bb) ? bb : g ? (vo ? Math.min(+g[1] + 8, 12) : +g[1]) : 0;
+  if (!B.groep && gr >= 3 && (gr <= 8 || (voKlaar() && (gr <= 12 || bovenbouwOpen().includes(gr))))) { B.groep = gr; B.niv = Math.max(nivVanGroep(B.groep), B.hoogst || 0) }
   if (j.staat) blGzNeemOver(j.staat);
   blGzStand(j.toegang); B.upd = Date.now(); blBewaar();
   try { history.replaceState(null, '', location.pathname + location.hash) } catch (e) { }
