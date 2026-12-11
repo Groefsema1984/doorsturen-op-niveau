@@ -40,7 +40,7 @@ function sociaalKop() {
   var ua = (typeof navigator !== 'undefined' && navigator.userAgent) || '';
   if (/OpNiveauApp/.test(ua)) return '';
   return OP_NIVEAU_SOCIAAL.filter(function (s) { return s.url; }).map(function (s) {
-    return '<a href="' + s.url + '" target="_blank" rel="noopener noreferrer" aria-label="Op Niveau op ' + s.naam + ' (opent in een nieuw tabblad)" title="' + s.naam + '">' +
+    return '<a class="on-s-' + s.naam.toLowerCase() + '" href="' + s.url + '" target="_blank" rel="noopener noreferrer" aria-label="Op Niveau op ' + s.naam + ' (opent in een nieuw tabblad)" title="' + s.naam + '">' +
       '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="' + s.pad + '"/></svg></a>';
   }).join('');
 }
@@ -87,7 +87,9 @@ function winkelKnoppen() {
       el[i].style.display = '';
       r = el[i].parentNode; b = r && r.parentNode;
       if (!b || !el[i].offsetWidth) continue;
-      if (r.offsetTop > b.firstElementChild.offsetTop + 8 || b.scrollWidth > b.clientWidth + 1) el[i].style.display = 'none';
+      var t0 = b.firstElementChild.offsetTop, hoog = false, k;
+      for (k = 0; k < b.children.length; k++) if (b.children[k].offsetTop > t0 + 8) hoog = true;
+      if (hoog || b.scrollWidth > b.clientWidth + 1 || el[i].offsetTop > r.firstElementChild.offsetTop + 8) el[i].style.display = 'none';
     }
   }
   var wacht;

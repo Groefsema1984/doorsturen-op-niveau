@@ -252,12 +252,18 @@ tr.combi th,tr.combi td{color:var(--on-ink)}
 .vakmenu{display:inline-flex;align-items:center;gap:.4rem;margin:.35rem 0 .15rem;flex-wrap:wrap}
 #tabelVak,.vakselect{font:inherit;font-size:1rem;padding:.45rem 2rem .45rem .7rem;border:1px solid var(--on-lijn);border-radius:var(--on-radius-klein);background:var(--on-kaart);color:var(--on-ink);min-height:44px}
 .vakselect{width:100%;max-width:20rem}
-/* Socials bovenin de banner: klein, rustig; op smalle schermen alleen onderaan */
-.on-sociaal.on-sociaal-kop{display:inline-flex;align-items:center;gap:.25rem;margin:0;padding:0}
-.on-balk .on-rechts:has(.on-sociaal-kop){gap:.7rem}
-.on-sociaal.on-sociaal-kop a{width:28px;height:28px;padding:0;color:#DCE3F5;border:1px solid rgba(220,227,245,.35);border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
-.on-sociaal.on-sociaal-kop a:hover{background:rgba(220,227,245,.12)}
-@media (max-width:1099px){.on-sociaal.on-sociaal-kop{display:none}}
+/* Socials bovenin, in het menu naast "Voor scholen": in de eigen merkkleuren (vierkantje met witte vorm) */
+.on-sociaal.on-sociaal-kop{display:inline-flex;align-items:center;gap:.35rem;margin:0 0 0 .7rem;padding:0;flex-wrap:nowrap}
+.on-sociaal.on-sociaal-kop a{width:30px;height:30px;padding:0;color:#fff;border:0;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;transition:transform .15s,filter .15s}
+.on-sociaal.on-sociaal-kop a:hover{transform:translateY(-1px);filter:brightness(1.1)}
+.on-sociaal.on-sociaal-kop svg{width:17px;height:17px}
+.on-sociaal-kop .on-s-instagram{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
+.on-sociaal-kop .on-s-facebook{background:#1877F2}
+.on-sociaal-kop .on-s-tiktok{background:#000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.on-sociaal-kop .on-s-linkedin{background:#0A66C2}
+.on-sociaal-kop .on-s-youtube{background:#FF0000}
+@media (max-width:640px){.on-sociaal.on-sociaal-kop{display:none}}
+@media (min-width:641px) and (max-width:1099px){.on-sociaal.on-sociaal-kop{gap:.25rem;margin-left:.35rem}.on-sociaal.on-sociaal-kop a{width:26px;height:26px;border-radius:7px}.on-sociaal.on-sociaal-kop svg{width:15px;height:15px}}
 /* tablet: menu op één regel */
 @media (min-width:641px) and (max-width:1099px){
   .on-balk{gap:.6rem .8rem}

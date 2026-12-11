@@ -31,7 +31,15 @@
   // Knop "Bekijk het filmpje": van voren af aan, met geluid.
   Array.prototype.forEach.call(document.querySelectorAll('[data-film]'), function (k) {
     k.addEventListener('click', function (e) {
-      if (!video) return;
+      if (!video) {
+        // Geen filmpje bovenaan: open de rondleiding (drie minuten) en speel die af.
+        var d = document.getElementById('rondleiding'), v = d && d.querySelector('video');
+        if (!d) return;
+        e.preventDefault(); d.open = true;
+        d.scrollIntoView({ behavior: rustig ? 'auto' : 'smooth', block: 'center' });
+        if (v) { var q = v.play(); if (q && q.catch) q.catch(function () {}); }
+        return;
+      }
       e.preventDefault();
       video.scrollIntoView({ behavior: rustig ? 'auto' : 'smooth', block: 'center' });
       video.loop = false; video.muted = false; video.currentTime = 0;
