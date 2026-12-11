@@ -5,7 +5,7 @@
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, follow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Mijn voortgang · Pabo op Niveau</title>
 <meta name="description" content="Je voortgang voor de rekentoets en de toelatingstoetsen van de pabo op één plek, met wat je vandaag kunt herhalen.">
@@ -17,25 +17,27 @@
 <link rel="icon" href="../../huisstijl/logo/icoon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../huisstijl/logo/png/icoon-vierkant-180.png">
 <link rel="stylesheet" href="../../huisstijl/op-niveau.css">
-<link rel="stylesheet" href="../../site.css?v=20">
-<link rel="stylesheet" href="../../pabo/pabo.css?v=11">
+<link rel="stylesheet" href="../../site.css?v=30">
+<link rel="stylesheet" href="../../voorpagina.css?v=7">
+<link rel="stylesheet" href="../../pabo/pabo.css?v=12">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://op-niveau.nl/pabo/voortgang/", "url": "https://op-niveau.nl/pabo/voortgang/", "name": "Mijn voortgang", "inLanguage": "nl-NL", "isPartOf": {"@id": "https://op-niveau.nl/#website"}}</script>
 </head>
 <body class="on-body pabo">
-<header class="on-banner on-raster">
-  <div class="on-balk p-balk">
-    <a class="p-wm" href="../../pabo/"><img src="../../huisstijl/logo/golfpijl.svg" alt="" width="44" height="22"><span><small>Pabo</small> op Niveau</span></a>
+<header class="on-banner on-raster vp-banner vp-banner-smal">
+  <div class="on-balk">
+    <a href="../../pabo/"><img class="on-woordmerk" src="../../huisstijl/logo/woordmerk-pabo-licht.svg" alt="Pabo op Niveau" width="160" height="41"></a>
     <nav aria-label="Hoofdmenu">
-      <a class="on-tab" href="../../pabo/rekentoets/">Rekentoets</a><a class="on-tab" href="../../pabo/#toetsen">Toelatingstoetsen</a><a class="on-tab" href="../../pabo/#zo-werkt-het">Zo werkt het</a><a class="on-tab" href="../../pabo/aanvragen.html">Voor opleidingen</a>
-    </nav>
-    <div class="on-rechts"><a class="p-knop" href="../../pabo/voortgang/">Mijn voortgang</a></div>
+      <a class="on-tab" href="../../pabo/rekentoets/">Rekentoets</a><a class="on-tab" href="../../pabo/#toetsen">Toelatingstoetsen</a><a class="on-tab" href="../../pabo/toegang.html">Prijs</a><a class="on-tab" href="../../pabo/aanvragen.html">Voor opleidingen</a></nav>
+    <div class="on-rechts menu-rechts"><a href="../../pabo/voortgang/">Mijn voortgang</a><a class="on-knop on-knop-actie" href="../../pabo/toegang.html">Volledige toegang</a></div>
   </div>
-    <div class="held held-klein">
+</header>
+<section class="licht-held">
+  <div class="held held-klein">
     <div class="on-label geel">Pabo op Niveau</div>
     <h1>Mijn voortgang</h1>
     <p class="lead">Alle vier de toetsen op één plek: waar je staat, en wat je vandaag kunt herhalen.</p>
   </div>
-</header>
+</section>
 
 <main class="wrap">
   <section aria-label="Mijn voortgang" class="p-sectie">
@@ -43,14 +45,18 @@
   </section>
 </main>
 
-<footer class="on-onder p-onder"><div class="on-in">
-  <a class="p-wm" href="../../pabo/"><img src="../../huisstijl/logo/golfpijl.svg" alt="" width="44" height="22"><span><small>Pabo</small> op Niveau</span></a>
-  <span>Onderdeel van <a href="../../">Op Niveau</a> · © 2026</span>
-  <nav aria-label="Onderaan"><a href="../../contact.html">Contact</a><a href="../../privacy.html">Privacy</a><a href="../../voorwaarden.html">Voorwaarden</a></nav>
-  <span data-sociaal></span>
-</div></footer>
-<script src="../herhaal.js?v=2"></script>
+<footer class="on-onder p-onder">
+  <div class="on-in">
+    <img class="on-woordmerk wm-klein" src="../../huisstijl/logo/woordmerk-pabo-licht.svg" alt="Pabo op Niveau" width="125" height="32">
+    <span>Pabo op Niveau is onderdeel van <a href="../../">Op Niveau</a> · © 2026</span>
+    <nav aria-label="Onderaan"><a href="../../pabo/rekentoets/">Rekentoets</a><a href="../../pabo/#toetsen">Toelatingstoetsen</a><a href="../../pabo/toegang.html">Prijs</a><a href="../../pabo/aanvragen.html">Voor opleidingen</a><a href="../../contact.html">Contact</a><a href="../../privacy.html">Privacy</a><a href="../../voorwaarden.html">Voorwaarden</a></nav>
+    <span data-sociaal></span>
+  </div>
+</footer>
+<script src="../herhaal.js?v=3"></script>
 <script src="../voortgang.js?v=2"></script>
+<script src="../../config.js"></script>
+<script src="../../pabo/toegang.js?v=1"></script>
 <script src="../../js/sociaal.js"></script>
 </body>
 </html>

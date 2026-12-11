@@ -58,7 +58,7 @@
 .p-ds{border:1px solid var(--on-lijn);border-left:5px solid var(--on-ring);border-radius:var(--on-radius-klein);padding:.6rem .9rem;display:flex;justify-content:space-between;gap:1rem;align-items:center}
 .p-ds.groen{border-left-color:var(--on-goed)}.p-ds.oranje{border-left-color:var(--on-oranje)}.p-ds.rood{border-left-color:var(--on-fout)}
 .p-ds b{font-family:var(--on-kop)}
-.p-ds span{white-space:nowrap;color:var(--on-zacht)}
+.p-ds span{color:var(--on-zacht)}.p-ds>span{white-space:nowrap;flex:none}.p-ds>div{min-width:0}
 .p-fouten details{border-top:1px solid var(--on-lijn);padding:.6rem 0}
 .p-fouten summary{cursor:pointer}
 .p-rm{margin-top:1rem;border:1px solid var(--on-lijn);border-radius:var(--on-radius);padding:.7rem;max-width:300px;background:var(--on-bg)}
@@ -122,17 +122,6 @@ body.pabo.pabo-rek{--p-vak:var(--p-rek)}body.pabo.pabo-ak{--p-vak:var(--p-ak)}bo
 body.pabo a{color:var(--p-acc)}
 body.pabo h1,body.pabo h2,body.pabo h3{letter-spacing:-.01em}
 body.pabo h2{font-size:clamp(1.6rem,3.2vw,2.15rem);line-height:1.15;margin:.3rem 0 .7rem}
-/* kop */
-body.pabo .on-banner{background:var(--p-navy)}
-body.pabo .on-banner.on-raster{background-image:none}
-body.pabo .on-banner::after{content:"";position:absolute;right:-60px;bottom:-40px;width:420px;height:210px;background:url("../huisstijl/logo/golfpijl.svg") no-repeat center/contain;opacity:.12;pointer-events:none}
-body.pabo .on-banner>*{position:relative;z-index:1}
-.p-balk{max-width:1160px;margin:0 auto;padding-top:1rem!important;padding-bottom:1rem!important}
-.p-wm{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;color:#fff!important;font-family:var(--on-kop);font-weight:800;font-size:1.25rem;line-height:1.05}
-.p-wm img{width:44px;height:auto}
-.p-wm small{display:block;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--p-geel);font-weight:700}
-body.pabo .on-banner .on-tab{color:#D5DBEA}
-body.pabo .on-banner .on-tab:hover{color:#fff}
 .p-knop{display:inline-block;background:var(--p-geel);color:var(--p-navy)!important;font-family:var(--on-kop);font-weight:800;padding:.6rem 1.05rem;border-radius:10px;text-decoration:none;border:2px solid var(--p-geel);font-size:.95rem;line-height:1.2}
 .p-knop:hover{filter:brightness(1.05)}
 .p-knop.p-rand{background:transparent;color:#fff!important;border-color:rgba(255,255,255,.85)}
@@ -195,24 +184,9 @@ body.pabo .p-faq summary{font-family:var(--on-kop);font-weight:700}
 body.pabo .p-faq p{color:var(--p-zacht);font-size:.95rem;margin:.6rem 0 0}
 .p-voet{font-size:.88rem;color:var(--p-zacht);margin-top:1.4rem}
 body.pabo main{padding-bottom:4rem}
-/* onderkant */
-body.pabo .p-onder{background:var(--p-navy)}
-body.pabo .p-onder::before{display:none}
-body.pabo .p-onder .on-in{max-width:1160px;margin:0 auto;padding:2rem max(16px,1.5rem)}
-body.pabo .p-onder .p-wm{font-size:1.05rem}
-/* vervolgpagina's: kleine kop */
-body.pabo .held-klein{max-width:1160px;margin:0 auto;padding:1.6rem max(16px,1.5rem) 2.8rem}
-body.pabo .held-klein h1{color:#fff;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.1;max-width:24ch}
-body.pabo .held-klein .lead{color:#C9D1E4;font-size:1.08rem;max-width:40rem}
-body.pabo .on-label.geel{display:inline-block;color:var(--p-geel);background:none;border:0;padding:0;font-family:var(--on-kop);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
-body.pabo.pabo-rek .held-klein,body.pabo.pabo-ak .held-klein,body.pabo.pabo-gs .held-klein,body.pabo.pabo-nt .held-klein{border-left:0}
-body.pabo .held-klein::before{content:"";display:block;width:3rem;height:6px;border-radius:3px;background:var(--p-vak);margin-bottom:1rem}
 body.pabo main.wrap{max-width:1160px}
 /* knoppen en kaarten in de oefenschermen */
 body.pabo .on-knop{border-radius:10px;font-weight:700}
-body.pabo .on-knop-actie,body.pabo .on-knop-vak{background:var(--p-navy);border-color:var(--p-navy);color:#fff}
-body.pabo .on-knop-actie:hover,body.pabo .on-knop-vak:hover{background:#1A2D63;border-color:#1A2D63}
-body.pabo .on-banner .on-knop-actie{background:var(--p-geel);border-color:var(--p-geel);color:var(--p-navy)}
 body.pabo .on-kaart,body.pabo .p-kaart{border-radius:16px;border-color:transparent;box-shadow:0 1px 3px rgba(23,33,60,.06)}
 body.pabo .on-label:not(.geel){color:var(--p-acc)}
 body.pabo .p-label{border-radius:999px;background:#FFF4D6;color:#8A6400;letter-spacing:.06em}
@@ -224,12 +198,71 @@ body.pabo .p-fb.hint{background:#FFF8E6;border-color:var(--p-geel-d);color:var(-
 body.pabo .p-stip.oranje,body.pabo .p-vg-balk .oranje{background:#D9A23A}
 .p-marker{color:inherit;background:linear-gradient(transparent 62%,rgba(247,201,72,.6) 62%,rgba(247,201,72,.6) 90%,transparent 90%)}
 @media (max-width:900px){.p-toetsen{grid-template-columns:repeat(2,minmax(0,1fr))}.p-held,.p-proef{grid-template-columns:1fr;gap:2rem}.p-band{grid-template-columns:1fr;padding:2rem}}
-@media (max-width:640px){.p-toetsen,.p-stap,body.pabo .p-faq{grid-template-columns:1fr}.p-held{padding-top:1.4rem!important;padding-bottom:3rem!important}body.pabo .on-banner nav{display:none}.p-balk{flex-wrap:nowrap}}
+@media (max-width:640px){.p-toetsen,.p-stap,body.pabo .p-faq{grid-template-columns:1fr}.p-held{padding-top:1.4rem!important;padding-bottom:3rem!important}.p-balk{flex-wrap:nowrap}}
 /* alleen instaptoetsen open */
 .p-keuze.dicht{opacity:.6;border-style:dashed;border-left-style:solid}
-.p-keuze.dicht b::after{content:"Binnenkort";margin-left:.6rem;font-family:var(--on-tekst);font-weight:600;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:var(--on-zacht);border:1px solid var(--on-lijn);border-radius:4px;padding:.05rem .4rem;vertical-align:middle}
+.p-keuze.dicht b::after{content:"🔒 Volledige toegang";margin-left:.6rem;font-family:var(--on-tekst);font-weight:600;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:var(--on-zacht);border:1px solid var(--on-lijn);border-radius:4px;padding:.05rem .4rem;vertical-align:middle}
 .p-slot h2{margin-top:.6rem}
 .p-uv-tip{color:#1B2433}
-body.pabo .p-onder a:not(.p-wm){color:#DCE3F5}
 body.pabo .p-faq details{padding:1rem 1.2rem!important}
 body.pabo .p-faq summary{list-style-position:inside;padding:.2rem 0}
+
+/* ===== Pabo-stijl versie 4 (11-12 nacht): kop en voet zoals op-niveau.nl, eigen woordmerk "Pabo op Niveau" ===== */
+body.pabo .licht-held .held-klein{max-width:1160px;margin:0 auto;padding:2rem max(16px,1.5rem) 2.6rem}
+body.pabo .licht-held h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.12;max-width:26ch;margin:.4rem 0 .8rem}
+body.pabo .licht-held .lead{max-width:44rem}
+body.pabo .licht-held::after{content:"";display:block;height:6px;background:linear-gradient(90deg,#F28C28,#F7C948,#22B8A7,#7B55D6)}
+body.pabo.pabo-rek .licht-held .on-label,body.pabo.pabo-ak .licht-held .on-label,body.pabo.pabo-gs .licht-held .on-label,body.pabo.pabo-nt .licht-held .on-label{color:var(--p-vak)}
+body.pabo .vp-a .vp-held h1{max-width:18ch}
+body.pabo .vp-a-label{color:#B4570F}
+/* menukaart (instaptoets en de rest) over de volle breedte, oefenschermen smal en rustig */
+.p-doos:has(.p-keuzes){max-width:none}
+.p-doos:has(.p-keuzes) .p-keuzes{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.p-doos:has(.p-keuzes) .p-keuze:first-child{border-top-color:#F28C28;background:#FFF9F1}
+/* niveau-chip en meldingen */
+.p-niv{display:inline-block;margin-left:.4rem;font:700 .72rem var(--on-kop);letter-spacing:.03em;padding:.18rem .55rem;border-radius:999px;vertical-align:middle;white-space:nowrap}
+.p-niv.n1{background:#E7F5F2;color:#0F6E62}.p-niv.n2{background:#FFF1DC;color:#9A5A00}.p-niv.n3{background:#EEE8FB;color:#5A3FC0}
+.p-fb.tip{background:#F1F7FC;border:1px solid #BFD5E8;border-radius:10px;padding:.7rem .9rem}
+.p-nivmeld{margin-top:.8rem}
+/* voorpagina */
+.p-toets-groot{grid-column:span 1}
+.p-toets .p-pil{align-self:flex-start}
+.p-werk{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:2.4rem;align-items:start;margin-top:2rem}
+.p-stap.p-stap4{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0}
+.p-trap{display:flex;flex-direction:column-reverse;gap:.6rem}
+.p-trede{background:#fff;border-radius:14px;padding:1rem 1.1rem;border-left:8px solid var(--c);box-shadow:0 1px 3px rgba(23,33,60,.06)}
+.p-trede b{display:block;font-family:var(--on-kop);color:var(--on-navy)}
+.p-trede span{font-size:.92rem;color:var(--p-zacht)}
+.p-trede.t1{--c:#22B8A7;margin-right:30%}.p-trede.t2{--c:#F28C28;margin-right:15%}.p-trede.t3{--c:#7B55D6}
+.p-film{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:2.4rem;align-items:center}
+.p-video{width:100%;border-radius:16px;background:#0B1430;box-shadow:0 30px 60px -20px rgba(6,14,40,.45);aspect-ratio:16/9}
+.p-prijzen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;margin-top:1.8rem;max-width:860px}
+.p-prijs{background:#fff;border-radius:18px;padding:1.6rem;display:flex;flex-direction:column;gap:.4rem;border:2px solid transparent}
+.p-prijs-top{border-color:#F28C28;box-shadow:0 20px 40px -20px rgba(242,140,40,.45)}
+.p-prijs h3{margin:.2rem 0 0}
+.p-bedrag{font:800 2.4rem var(--on-kop);color:var(--on-navy);line-height:1.1}
+.p-bedrag small{font:500 .9rem var(--on-tekst);color:var(--p-zacht)}
+.p-prijs .on-knop{margin-top:auto;align-self:flex-start}
+.p-prijs .p-pil{align-self:flex-start}
+/* toegang */
+.p-toegang{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:1.2rem;align-items:start;margin-top:1.6rem}
+.p-vinkje{display:flex;gap:.6rem;align-items:flex-start;margin:.8rem 0;font-size:.95rem;cursor:pointer}
+.p-vinkje input{width:1.2rem;height:1.2rem;margin-top:.15rem;flex:none;accent-color:#F28C28}
+.p-breed{width:100%;justify-content:center;font-size:1.05rem;padding:.9rem 1rem}
+.p-breed:disabled{opacity:.45;cursor:not-allowed}
+.p-meld{color:#B3261E;min-height:1.2em;margin:.5rem 0 0;font-weight:600}
+.p-coderij{display:flex;gap:.5rem;margin-top:.3rem}
+.p-code-in{flex:1;min-width:0;font:700 1.2rem var(--on-kop);letter-spacing:.12em;padding:.6rem .8rem;border:2px solid var(--on-lijn);border-radius:10px;text-transform:uppercase}
+.p-code-in:focus{outline:none;border-color:#F28C28}
+.p-code,.p-code-groot{font-family:var(--on-kop);letter-spacing:.12em}
+.p-code-groot{font-size:2.4rem;font-weight:800;color:var(--on-navy);background:#FFF6EA;border:2px dashed #F28C28;border-radius:14px;padding:.6rem 1rem;display:inline-block;margin:.4rem 0}
+.p-actief{border-top:5px solid #22B8A7}
+.p-doos-toegang{max-width:none;margin-top:1.6rem}
+.p-lijst-klein li{font-size:.92rem}
+@media (max-width:900px){.p-werk,.p-film,.p-toegang{grid-template-columns:1fr}.p-prijzen{grid-template-columns:1fr}}
+@media (max-width:640px){.p-stap.p-stap4{grid-template-columns:1fr}.p-trede.t1,.p-trede.t2{margin-right:0}}
+body.pabo .on-banner .on-tab,body.pabo .on-banner .menu-rechts a:not(.on-knop){color:#fff}
+body.pabo .on-banner .on-tab:hover{color:var(--on-geel)}
+body.pabo .on-onder a{color:#DCE3F5}
+.p-keuze.dicht b::after{display:table;margin:.4rem 0 0!important}
+body.pabo .on-onder [data-winkels],body.pabo .on-onder .on-winkel,body.pabo .on-onder .winkelrij{display:none!important}

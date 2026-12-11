@@ -26,5 +26,14 @@ const lijst = { a: { herhaal: '2026-12-10' }, b: { herhaal: '2026-12-11' }, c: {
 is(PH.teHerhalen(lijst, op(2026, 12, 11)).join(','), 'a,b', 'te herhalen vandaag');
 // 6. Overgang naar zomertijd geeft geen dag verschil.
 is(PH.plus('2027-03-27', 1), '2027-03-28', 'zomertijd');
+// 7. Adaptief: drie niveaus per onderdeel.
+const n = {};
+is(PH.niveauStap(n, true), 0, '1 goed: nog geen stap'); PH.niveauStap(n, true); PH.niveauStap(n, true);
+is(PH.niveauStap(n, true), 1, '4 van 4 goed: omhoog'); is(n.niv, 2, 'nu niveau 2');
+[1, 0, 1, 1].forEach(x => PH.niveauStap(n, !!x)); is(PH.niveauStap(n, true), 1, '4 van 5 goed: omhoog'); is(n.niv, 3, 'nu niveau 3');
+[1, 1, 1, 1].forEach(x => PH.niveauStap(n, !!x)); is(n.niv, 3, 'niet hoger dan 3');
+[0, 0].forEach(x => PH.niveauStap(n, !!x)); is(PH.niveauStap(n, false), -1, '3 fout van de laatste 5: omlaag'); is(n.niv, 2, 'terug naar 2');
+const m = {}; [0, 0, 0, 0].forEach(x => PH.niveauStap(m, !!x)); is(m.niv, 1, 'niet lager dan 1');
+is(PH.startNiveau(.9), 3, 'instap 90% -> 3'); is(PH.startNiveau(.6), 2, 'instap 60% -> 2'); is(PH.startNiveau(.3), 1, 'instap 30% -> 1');
 if (fouten) { console.log(`${fouten} fout(en)`); process.exit(1); }
 console.log('Herhaalmomenten in orde.');

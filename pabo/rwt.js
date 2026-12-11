@@ -16,12 +16,14 @@
   // ---------- voortgang op dit apparaat ----------
   function lees() { try { return JSON.parse(localStorage.getItem(SLEUTEL)) || { et: {} }; } catch (e) { return { et: {} }; } }
   function bewaar(d) { try { localStorage.setItem(SLEUTEL, JSON.stringify(d)); } catch (e) { /* privémodus: dan zonder bewaren */ } }
-  function noteer(id, goed) {
+  function noteer(id, goed, oefenen) {
     const d = lees(), e = d.et[id] || { g: 0, f: 0, reeks: 0, laatste: [] };
     goed ? e.g++ : e.f++; e.reeks = goed ? e.reeks + 1 : 0; e.laatste = (e.laatste || []).concat(goed ? 1 : 0).slice(-6);
     if (window.PH) PH.plan(e, goed, 4);
-    d.et[id] = e; bewaar(d);
+    const r = oefenen && window.PH ? PH.niveauStap(e, goed) : 0;
+    d.et[id] = e; bewaar(d); return r;
   }
+  const niv = id => ((lees().et[id] || {}).niv) || 1;
   function status(id) {
     const e = lees().et[id]; if (!e || !e.laatste || !e.laatste.length) return '';
     const p = e.laatste.reduce((s, x) => s + x, 0) / e.laatste.length;
@@ -125,11 +127,11 @@
       <h2>Waar wil je mee beginnen?</h2>
       <div class="p-keuzes">
         <a class="p-keuze" href="#instap"><b>Gratis instaptoets</b><span>20 opgaven, ongeveer 20 minuten. Daarna zie je per domein waar je staat.</span></a>
-        <a class="p-keuze${dicht}" href="#oefenen"><b>Oefenen per onderdeel</b><span>Alle 37 eindtermen van de toets, met een hint bij een fout en uitleg in stappen.</span></a>
+        <a class="p-keuze${dicht}" href="#oefenen"><b>Oefenen per onderdeel</b><span>Alle 37 eindtermen, adaptief op drie niveaus. Gaat het goed, dan worden de opgaven moeilijker.</span></a>
         <a class="p-keuze${dicht}" href="#tempo"><b>Hoofdrekenen op tempo</b><span>10 sommen, 1 minuut per som, zonder rekenmachine. Net als deel 1 van de toets.</span></a>
         <a class="p-keuze${dicht}" href="#proef"><b>Proeftoets</b><span>55 opgaven in 2 uur, in twee delen, zonder terugbladeren. Uitslag per domein.</span></a>
       </div>
-      ${open ? '' : '<p class="p-voet">Nu open: de gratis instaptoets. De rest komt binnenkort beschikbaar met volledige toegang. <a href="../aanvragen.html">Meer weten</a>.</p>'}
+      ${open ? '' : '<p class="p-voet">De instaptoets is gratis. Oefenen, herhalen en de proeftoets horen bij volledige toegang: alle vier de toetsen, een jaar lang. <a href="../toegang.html">Bekijk volledige toegang</a>.</p>'}
       ${herhaalKnop(d.et)}
       ${d.instap ? `<p class="p-voet">Je laatste instaptoets: ${Math.round(d.instap.totaal * 100)}% goed. ${open ? '<a href="#oefenen">Bekijk je onderdelen</a>' : '<a href="../voortgang/">Bekijk je voortgang</a>'}.</p>` : ''}
       <p class="p-voet"><a href="../voortgang/">Mijn voortgang over alle toetsen van de pabo</a>. Je voortgang blijft alleen op dit apparaat. We vragen geen naam en geen e-mailadres.</p>
@@ -139,14 +141,14 @@
   // ---------- oefenen per eindterm ----------
   function oefenOverzicht() {
     stopKlok(); S = null;
-    let h = '<div class="p-kaart"><h2>Oefenen per onderdeel</h2><p class="zacht">Kies een eindterm. Een groene stip betekent: de laatste opgaven gingen bijna allemaal goed.</p>';
+    let h = '<div class="p-kaart"><h2>Oefenen per onderdeel</h2><p class="zacht">Kies een eindterm. Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. Maak je 4 van de 5 opgaven goed, dan ga je een niveau omhoog. Gaat het vaak mis, dan zakt het niveau even. Een groene stip betekent: de laatste opgaven gingen bijna allemaal goed.</p>';
     const zwak = R.lijst().filter(g => status(g.id) === 'rood' || status(g.id) === 'oranje');
     if (zwak.length) h += `<p><button type="button" class="on-knop on-knop-actie" id="pZwak">Oefen mijn ${zwak.length} zwakke ${zwak.length === 1 ? 'onderdeel' : 'onderdelen'}</button></p>`;
     for (const [dm, naam] of Object.entries(R.DOMEINEN)) {
       h += `<h3 class="p-domein">${dm}. ${esc(naam)}</h3>`;
       R.lijst().filter(g => g.domein === dm || (dm === 'A' && g.id.startsWith('0'))).forEach(g => {
         const e = lees().et[g.id];
-        h += `<button type="button" class="p-et" data-id="${g.id}"><span><i class="p-stip ${status(g.id)}"></i>${g.id} ${esc(g.naam)}</span><small>${e ? `${e.g} goed` : 'nog niet geoefend'}</small></button>`;
+        h += `<button type="button" class="p-et" data-id="${g.id}"><span><i class="p-stip ${status(g.id)}"></i>${g.id} ${esc(g.naam)}</span><small>${e && e.niv ? `niveau ${e.niv} van 3 · ` : ''}${e ? `${e.g} goed` : 'nog niet geoefend'}</small></button>`;
       });
     }
     doos.innerHTML = h + '<p class="p-voet"><a href="#">Terug naar het overzicht</a></p></div>';
@@ -155,11 +157,13 @@
   }
   function oefen(ids) { S = { modus: 'oefen', ids, n: 0, goed: 0 }; oefenVraag(); }
   function oefenVraag() {
-    const id = S.ids[S.n % S.ids.length]; const q = R.maak(id, false);
-    S.q = q; S.poging = 0; S.dicht = false; S.toets = false;
-    doos.innerHTML = vraagHtml(q, `<span><span class="p-label">Oefenen</span> <span class="zacht">${q.id} ${esc(R.G[q.id].naam)}</span></span><span class="zacht">${S.goed} van ${S.n} goed</span>`,
+    const id = S.ids[S.n % S.ids.length], n = niv(id); const q = R.maak(id, n === 1 && R.G[id].hr);
+    S.q = q; S.niv = n; S.poging = 0; S.dicht = false; S.toets = false;
+    doos.innerHTML = vraagHtml(q, `<span><span class="p-label">Oefenen</span> <span class="zacht">${q.id} ${esc(R.G[q.id].naam)}</span> ${window.PH ? PH.niveauChip(n) : ''}</span><span class="zacht">${S.goed} van ${S.n} goed</span>`,
       `<button type="button" class="on-knop on-knop-vak" id="pCheck">Controleer</button><a class="on-knop on-knop-rand" href="#oefenen">Stoppen</a>`);
-    naToon(q); $('#pCheck').onclick = controleer; $('#pVraag').focus({ preventScroll: true });
+    naToon(q);
+    if (n === 1 && q.hint) $('#pFb').innerHTML = `<div class="p-fb tip"><b>Tip vooraf.</b> ${esc(q.hint)}</div>`;
+    if (n === 3) $('#pFb').innerHTML = '<p class="zacht p-klein">Toetsklaar: één poging en geen hint, net als in de echte toets.</p>'; $('#pCheck').onclick = controleer; $('#pVraag').focus({ preventScroll: true });
   }
   function controleer() {
     const q = S.q, inv = invoer(q), meld = $('#pMeld');
@@ -167,14 +171,14 @@
     const ok = R.nakijken(q, inv);
     if (ok === null) { meld.textContent = SOORT_TIP[q.soort] || 'Schrijf je antwoord als getal, bijvoorbeeld 12,5.'; return; }
     meld.textContent = '';
-    if (ok) { if (S.poging === 0) S.goed++; noteer(q.id, S.poging === 0); sluit(`<div class="p-fb goed"><b>Goed!</b></div>${S.poging ? '' : `<details class="p-mt"><summary class="zacht">Bekijk de uitleg</summary>${uitlegHtml(q)}</details>`}`); return; }
+    if (ok) { if (S.poging === 0) S.goed++; const r = noteer(q.id, S.poging === 0, true); sluit(`<div class="p-fb goed"><b>Goed!</b></div>${S.poging ? '' : `<details class="p-mt"><summary class="zacht">Bekijk de uitleg</summary>${uitlegHtml(q)}</details>`}${window.PH ? PH.niveauMelding(r) : ''}`); return; }
     S.poging++;
-    if (S.poging === 1) {
+    if (S.poging === 1 && S.niv < 3) {
       $('#pFb').innerHTML = `<div class="p-fb hint"><span class="d-hintlabel"><b>Hint.</b></span> ${esc(q.hint)}</div>`;
       if (q.soort === 'mc') $$('.p-optie.gekozen').forEach(b => { b.classList.remove('gekozen'); b.classList.add('fout'); b.disabled = true; });
       return;
     }
-    noteer(q.id, false); sluit(uitlegHtml(q));
+    const r = noteer(q.id, false, true); sluit(uitlegHtml(q) + (window.PH ? PH.niveauMelding(r) : ''));
   }
   function sluit(fb) {
     S.dicht = true; S.n++;
@@ -254,7 +258,12 @@
     S.antw.forEach(a => { tel(a.q.id.startsWith('0') ? 'A' : a.q.domein, a.ok); if (S.delen[a.deel].hr) tel('HR', a.ok); noteer(a.q.id, a.ok); });
     const goed = S.antw.filter(a => a.ok).length, tot = S.antw.length, p = goed / tot;
     const rij = (k, naam) => per[k] ? `<div class="p-ds ${kleur(per[k][0] / per[k][1])}"><div><b>${esc(naam)}</b><br><span>${oordeel(per[k][0] / per[k][1])}</span></div><span>${per[k][0]} van ${per[k][1]} goed</span></div>` : '';
-    if (S.modus === 'instap') { const d = lees(); d.instap = { totaal: p, per, datum: new Date().toISOString().slice(0, 10) }; bewaar(d); }
+    if (S.modus === 'instap') {
+      const d = lees(); d.instap = { totaal: p, per, datum: new Date().toISOString().slice(0, 10) };
+      // De instaptoets bepaalt per domein op welk niveau je begint met oefenen.
+      if (window.PH) R.lijst().forEach(g => { const dm = g.id.startsWith('0') ? 'A' : g.domein; if (per[dm]) { const e = d.et[g.id] || { g: 0, f: 0, reeks: 0, laatste: [] }; e.niv = PH.startNiveau(per[dm][0] / per[dm][1]); e.rij = []; d.et[g.id] = e; } });
+      bewaar(d);
+    }
     const zwak = Object.entries(R.DOMEINEN).filter(([k]) => per[k] && per[k][0] / per[k][1] < .8).map(([, n]) => n.toLowerCase());
     const advies = S.modus === 'tempo'
       ? (p >= .8 ? 'Je hoofdrekenen gaat goed en snel genoeg. Houd het bij met af en toe een tempotraining.' : 'Hoofdrekenen kost je nog te veel tijd of gaat te vaak mis. Oefen de kwadraten, rekenen met kommagetallen en procenten uit het hoofd.')
@@ -265,7 +274,7 @@
       <div class="p-uitslag">${rij('HR', 'Hoofdrekenen')}${Object.entries(R.DOMEINEN).map(([k, n]) => rij(k, `${k}. ${n}`)).join('')}</div>
       <p>${esc(advies)}</p>
       <p class="zacht p-klein">Dit is een indicatie op basis van onze eigen oefenopgaven, geen officiële score. Groen betekent 80% of meer goed, oranje 60 tot 80%.</p>
-      <div class="p-knoppen">${window.PH && PH.alles ? '<a class="on-knop on-knop-actie" href="#oefenen">Oefen je zwakke onderdelen</a>' : '<a class="on-knop on-knop-actie" href="../aanvragen.html">Zo krijg je volledige toegang</a>'}<a class="on-knop on-knop-rand" href="#">Terug naar het overzicht</a></div>
+      <div class="p-knoppen">${window.PH && PH.alles ? '<a class="on-knop on-knop-actie" href="#oefenen">Oefen je zwakke onderdelen</a>' : '<a class="on-knop on-knop-actie" href="../toegang.html">Oefen verder met volledige toegang</a>'}<a class="on-knop on-knop-rand" href="#">Terug naar het overzicht</a></div>
     </div>
     ${fouten.length ? `<div class="p-kaart p-fouten"><h2>Bekijk je fouten (${fouten.length})</h2>${fouten.map(a => `<details><summary>${a.q.id} ${esc(R.G[a.q.id].naam)}${a.tijdOm ? ' · tijd om' : ''}</summary><p class="p-vraag">${a.q.v}</p><p>Jouw antwoord: ${a.inv ? esc(a.inv) : '<i>niets ingevuld</i>'}</p>${uitlegHtml(a.q)}</details>`).join('')}</div>` : ''}`;
     $('#pVraag').focus({ preventScroll: true });
