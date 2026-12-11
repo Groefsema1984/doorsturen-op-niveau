@@ -1,6 +1,7 @@
 # Goedgekeurde taalcheck-meldingen: nagekeken, geen fout (bijv. eigennaam, vakterm of bewust foute zin in een oefening).
 # Elke regel: regel | gemarkeerd woord | tekst
 DER | der | De boeren hebben de sloten in de loop der eeuwen zelf gegraven.
+DER | der | Dit heet de scheiding der machten (trias politica). Zo kan niemand alle macht krijgen.
 DER | der | Hoe ziet de toets eruit? De toets bestaat uit 60 digitale meerkeuzevragen. Acht kernthema’s: aarde, klimaat en landschappen, bevolking en ruimte, bestaansmiddel
 DER | der | Krachten der aarde
 DER | der | Welke denker bedacht de scheiding der machten (trias politica)?
@@ -65,6 +66,7 @@ MORFOLOGIK_RULE_NL_NL | strata | Met de Romeinen kwamen nieuwe dingen en woorden
 MORFOLOGIK_RULE_NL_NL | verbandvraagstukken | Rekenen in verbandvraagstukken
 MORFOLOGIK_RULE_NL_NL | x-coördinaat | Bij spiegelen in de y-as verandert alleen het teken van de x-coördinaat.
 MORFOLOGIK_RULE_NL_NL | x-coördinaat | Naar rechts verandert de x-coördinaat, omhoog of omlaag verandert de y-coördinaat.
+NL_CHECKCASE_DE_TELEGRAAF | De telegraaf | De telegraaf
 NL_CHECKCASE_DE_TELEGRAAF | De telegraaf | De telegraaf, waarmee schepen berichten stuurden
 NL_CHECKCASE_OMA | Oma | De zin ervoor is "Oma is jarig." De taart is dus voor oma.
 NL_CHECKCASE_PABO | Pabo | Rekentoets pabo oefenen · gratis instaptoets en proeftoets · Pabo op Niveau
@@ -72,6 +74,8 @@ NL_CHECKCASE_PABO | Pabo | Toelatingstoets aardrijkskunde pabo oefenen · gratis
 NL_CHECKCASE_PABO | Pabo | Toelatingstoets geschiedenis pabo oefenen · gratis instaptoets en proeftoets · Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Toelatingstoets natuur en techniek pabo oefenen · gratis instaptoets en proeftoets · Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Voor veel pabostudenten is de eigen vaardigheid een struikelblok. Met Pabo op Niveau zie je snel waar je staat en oefen je precies wat je nog nodig hebt.
+NL_CHECKCASE_PABO | Pabo | Zo krijg je Pabo op Niveau
+NL_CHECKCASE_PABO | Pabo | Zo krijg je Pabo op Niveau: als student begin je direct met de gratis instaptoetsen, als opleiding vraag je een licentie aan voor je eerstejaars. Zonder student
 NL_CHECKCASE_PAPA | Papa | Er staat: "Papa mag het niet weten."
 NL_SIMPLE_REPLACE_PAARD_EN_WAGEN_ | paard en wagen. | De trein was veel sneller dan paard en wagen.
 STAM_DING | kan dingen | Een mier kan dingen dragen die vele keren zwaarder zijn dan zijzelf.
