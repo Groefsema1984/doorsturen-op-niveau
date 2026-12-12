@@ -281,7 +281,7 @@ function schilScherm(){
   const w = $('#sWatIs'); if (w) w.onclick = schilUitleg;
   const g = $('#sSlimGroot'); if (g) g.onclick = () => { try { localStorage.setItem('opn-slimplan', JSON.stringify({ v: g.dataset.twee, tot: Date.now() + 3 * 3600000 })) } catch (e) {} };
   $$('.s-vakknop').forEach(b => b.onclick = () => { const u = OPEN[b.dataset.v]; if (u) location.href = schilVakUrl(u, false); else schilDicht(b.dataset.v) });
-  if (/[?&]gekoppeld=/.test(location.search)) { melding('Je vakken staan klaar!'); try { history.replaceState(null, '', location.pathname + '?winkel=1') } catch (e) {} }
+  if (/[?&]gekoppeld=/.test(location.search)) { melding('Je vakken staan klaar!'); try { history.replaceState(null, '', location.pathname + (winkelApp() ? '?winkel=1' : '')) } catch (e) {} }
 }
 function schilDicht(id){
   const v = SCHIL_VAKKEN.find(x => x.id === id), winkel = winkelApp();
