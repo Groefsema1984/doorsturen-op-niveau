@@ -69,8 +69,25 @@ function schilNiveau(g){
 // Adres van een vak, met Slimme Start (?slim=15) of gewoon. In de browser met ?schil=1, zodat het vak de weg terug kent.
 function schilVakUrl(u, slim){
   const gr = schilGroep(), extra = [slim ? 'slim=15' : '', winkelApp() ? '' : 'schil=1', gr ? 'groep=' + gr : ''].filter(Boolean).join('&');
-  const k = schilKoppelCode(u), alles = [extra, k ? 'koppel=' + k : ''].filter(Boolean).join('&');
-  return (alles ? u + (u.indexOf('?') > -1 ? '&' : '?') + alles : u) + schilMakerHash(u);
+  const sl = schilSleutel(u), k = sl ? '' : schilKoppelCode(u), alles = [extra, k ? 'koppel=' + k : ''].filter(Boolean).join('&');
+  return (alles ? u + (u.indexOf('?') > -1 ? '&' : '?') + alles : u) + (schilMakerHash(u) || (sl ? '#opnk=' + encodeURIComponent(sl) : ''));
+}
+// welk vak hoort bij dit adres (op basis van de open vakken)
+function schilVakVan(u){
+  try {
+    const a = new URL(u, location.href), open = schilOpen();
+    for (const id in open) { const b = new URL(open[id], location.href); if (b.origin === a.origin && a.pathname.indexOf(b.pathname) === 0) return id; }
+  } catch (e) {}
+  return '';
+}
+// Apparaatsleutel van dit vak (koppel.html wisselt de codes in één keer in). Gaat in het #-deel mee: dat komt niet bij een server.
+// Het vak gebruikt hem alleen als het nog niet gekoppeld is; daarna haalt het zelf naam en voortgang op.
+function schilSleutel(u){
+  try {
+    const id = schilVakVan(u), x = id && (JSON.parse(localStorage.getItem('opn-koppel-sleutels') || '{}') || {})[id];
+    if (x && /^[0-9a-f-]{8,40}$/i.test(x.i || '') && /^[A-Za-z0-9_-]{16,100}$/.test(x.t || '')) return x.i + '.' + x.t;
+  } catch (e) {}
+  return '';
 }
 // Koppelen in één keer: koppel.html zet per vak de code klaar (opn-koppel-links). De eerste keer dat het kind een vak opent,
 // geven we die code mee en koppelt het vak zichzelf stil. Een vak dat al gekoppeld is, negeert de code. Na 7 dagen is een code verlopen.
