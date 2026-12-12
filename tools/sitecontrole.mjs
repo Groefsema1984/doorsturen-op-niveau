@@ -41,7 +41,7 @@ const VAKKEN = {
     const u = uit.find(x => x.t === 'Meer over ' + vak);
     if (!u) { fout('index.html', `geen knop "Meer over ${vak}"`); continue; }
     if (!u.href.includes(adres)) fout('index.html', `"Meer over ${vak}" wijst naar ${u.href}`);
-    if (/^https:/.test(u.href) && !/[?&]schil=0\b/.test(u.href)) fout('index.html', `"Meer over ${vak}" zonder schil=0 (dan kan de toets openen)`);
+    if (/^https:/.test(u.href) && !/[?&]schil=0\b/.test(u.href) && !/\/uitleg\/$/.test(u.href)) fout('index.html', `"Meer over ${vak}" zonder schil=0 (dan kan de toets openen)`);
     if (!doe.some(d => d.href.includes(adres))) fout('index.html', `geen Instaptoets voor ${vak}`);
   }
 }
