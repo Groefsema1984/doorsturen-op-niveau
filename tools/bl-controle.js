@@ -1,7 +1,7 @@
 // Controle van de inhoud van Begrijpend lezen (begrijpend-lezen/bl-teksten.js).
 // node tools/bl-controle.js   -> rood (exit 1) bij fouten, waarschuwingen alleen ter info
 const path = require('path');
-const { BL_THEMAS, BL_TEKSTEN, BL_MICRO, BL_VOORKENNIS = {}, BL_VOORDOEN = [], BL_BEGRIPPEN = [], BL_EXAMEN = [] } = require(path.join(__dirname, '..', 'begrijpend-lezen', 'bl-teksten.js'));
+const { BL_THEMAS, BL_TEKSTEN, BL_MICRO, BL_VOORKENNIS = {}, BL_VOORDOEN = [], BL_BEGRIPPEN = [], BL_EXAMEN = [], BL_SAMENVAT = [], BL_EXAMEN_OPEN = {} } = require(path.join(__dirname, '..', 'begrijpend-lezen', 'bl-teksten.js'));
 const { NORM, maat } = require(path.join(__dirname, 'bl-leesbaar.js'));
 const LANCERING = process.argv.includes('--lancering');   // strengere eisen: alles wat nodig is om live te gaan
 const KRITISCH_VANAF = 5, PER_NIVEAU = 24, TOETS_MIN = 15;
@@ -165,6 +165,19 @@ for (const b of BL_BEGRIPPEN) {
   for (let i = 2; i < v.length; i++) if (isKeuze(v[i]) && isKeuze(v[i - 1]) && isKeuze(v[i - 2])) fout(`${t.id}: drie keuzevragen achter elkaar`);
   if (!v.includes('klik')) fout(`${t.id}: geen klikvraag`);
 }
+// Leer samenvatten: vaste stappen (kern per alinea, bijzaak weglaten, beste samenvatting, wat hoort erin), vanaf groep 7.
+for (const t of BL_SAMENVAT) {
+  const wie = `samenvatten ${t.id}`;
+  if (!t.id || !t.titel || !t.al || !t.vragen || !t.niv) { fout(`${wie}: id, titel, niveau, tekst of vragen ontbreekt`); continue }
+  if (t.niv < 5) fout(`${wie}: samenvatten hoort pas vanaf groep 7 (niveau 5)`);
+  if (ids.has(t.id)) fout(`dubbel id ${t.id}`); ids.add(t.id);
+  t.vragen.forEach((q, i) => vraag(t, q, `${t.id} vraag ${i + 1}`, t.niv));
+  const v = t.vragen.map(q => q.vorm);
+  if (v.join() !== 'schema,klik,mc,wn') fout(`${wie}: stappen moeten schema, klik, mc, wn zijn (is ${v.join()})`);
+  const sch = t.vragen[0];
+  if (sch.vakken && sch.vakken.length !== t.al.length) fout(`${wie}: schema heeft ${sch.vakken.length} vakken maar de tekst ${t.al.length} alinea's`);
+  if (!Array.isArray(t.kern) || t.kern.length !== t.al.length) fout(`${wie}: kern moet per alinea een kernwoord hebben`);
+}
 // Oefenexamens: teksten op examenniveau (norm van niveau 9), elke vraag bij een bestaand examenbegrip, één rij per examen.
 const BEGRIP_IDS = BL_BEGRIPPEN.map(b => b.id);
 for (const t of BL_EXAMEN) {
@@ -200,6 +213,23 @@ for (const nr of [...new Set(BL_EXAMEN.map(t => t.examen))]) {
     per[k] = per[k] || [0, 0]; per[k][0]++; if (ok.t.length > max && ok.t.length >= 1.25 * max) per[k][1]++;
   }
   for (const [k, [n, l]] of Object.entries(per)) if (n >= 5 && l / n > 0.4) fout(`${k}: goede antwoord ${l} van ${n} keer opvallend het langst (max 40%)`);
+}
+// Open examenvragen (oefenen na de uitslag, telt nooit mee): bij een bestaande examentekst, kernwoorden, lengte, checklist,
+// en het voorbeeldantwoord moet zelf door de app-check komen (alle kernwoorden, binnen de lengte).
+{ const zc = require(path.join(__dirname, '..', 'begrijpend-lezen', 'zelfcheck.js'));
+  for (const [id, lijst] of Object.entries(BL_EXAMEN_OPEN)) {
+    if (!BL_EXAMEN.some(t => t.id === id)) fout(`open vraag bij onbekende examentekst ${id}`);
+    for (const o of lijst) {
+      if (!o.v || !BL_BEGRIPPEN.some(b => b.id === o.begrip)) fout(`${id} open vraag: vraag of examenbegrip ontbreekt`);
+      if (!(o.kern || []).length || !(o.min < o.max) || (o.checklist || []).length < 2 || !o.voorbeeld) fout(`${id} open vraag: kern, lengte, checklist of voorbeeld ontbreekt`);
+      else { const r = zc.zcBeoordeel(o.voorbeeld, o); if (r.mist.length || r.teKort || r.teLang) fout(`${id} open vraag: voorbeeldantwoord haalt de app-check niet (${r.mist.join(', ')} ${r.woorden} woorden)`) }
+    }
+  }
+}
+// Vaste regel Op Niveau (Sander 12-12): dezelfde vraag hooguit één keer per oefenronde, toets, instaptoets of oefenexamen,
+// ook niet in een andere vorm of met andere keuzes. Nagekeken paren die geen tweeling zijn staan in tools/bl-tweeling-akkoord.json.
+{ const { nieuw } = require(path.join(__dirname, 'bl-tweeling.js'));
+  for (const u of nieuw) fout(`tweelingvraag in ${u.ronde}: "${u.a}" en "${u.b}" (herstel, of na nakijken: node tools/bl-tweeling.js --akkoord "reden")`);
 }
 const nv = BL_TEKSTEN.reduce((s, t) => s + t.vragen.length, 0);
 const vormen = {}; BL_TEKSTEN.flatMap(t => t.vragen).concat(BL_MICRO.map(m => m.q)).forEach(q => vormen[q.vorm] = (vormen[q.vorm] || 0) + 1);

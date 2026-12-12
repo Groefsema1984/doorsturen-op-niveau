@@ -11,8 +11,9 @@ const uit = vm.runInContext(`(() => {
   const m = new Map();
   const voeg = (stukken, niv) => voorleesZinnen(stukken).forEach(z => { const k = zinSleutel(z), o = m.get(k); if (!o) m.set(k, { k, t: z, niv }); else if (niv < o.niv) o.niv = niv; });
   const bronnen = BL_TEKSTEN.map(t => ({ t, rij: t.vragen })).concat(BL_MICRO.map(t => ({ t, rij: [t.q] })))
-    .concat(BL_EXAMEN.map(t => ({ t, rij: t.vragen })), BL_BEGRIPPEN.map(b => ({ t: b.oefen, rij: b.oefen.vragen })));   // oefenexamens en oefenteksten bij de examenbegrippen
+    .concat(BL_EXAMEN.map(t => ({ t, rij: t.vragen })), BL_BEGRIPPEN.map(b => ({ t: b.oefen, rij: b.oefen.vragen })), (typeof BL_SAMENVAT !== 'undefined' ? BL_SAMENVAT : []).map(t => ({ t, rij: t.vragen })));   // oefenexamens, oefenteksten bij de examenbegrippen en Leer samenvatten
   for (const { t, rij } of bronnen) for (const q of rij) { voeg(voorleesTekst(t, q), t.niv); voeg(voorleesVraag(q), t.niv); }
+  if (typeof BL_EXAMEN_OPEN !== 'undefined') for (const t of BL_EXAMEN) for (const o of BL_EXAMEN_OPEN[t.id] || []) voeg([o.v], t.niv);   // open examenvragen
   return [...m.values()].sort((a, b) => a.niv - b.niv || a.t.localeCompare(b.t));
 })()`, ctx);
 const dubbel = new Map(); uit.forEach(z => { if (dubbel.has(z.k) && dubbel.get(z.k) !== z.t) throw new Error('Twee zinnen met dezelfde sleutel: ' + z.t); dubbel.set(z.k, z.t); });
