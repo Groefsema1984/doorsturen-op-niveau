@@ -20,3 +20,13 @@
 .dm-tussen{margin-top:2rem}
 .dm-tussen h3{margin:0 0 .4rem}
 .dm-plaatje{width:100%;height:auto;border-radius:12px;border:1px solid #E2E5EC}
+.dm-vakfilms{margin-top:1.4rem}
+.dm-vakfilms h4{margin:0 0 .3rem;color:#0C1D48;font-size:1.15rem}
+.dm-stappen{list-style:none;counter-reset:stap;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;padding:0;margin:1.2rem 0}
+.dm-stappen li{counter-increment:stap;background:#fff;border:1px solid #E2E5EC;border-radius:16px;padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.4rem;color:#0C1D48}
+.dm-stappen li::before{content:counter(stap);display:inline-flex;align-items:center;justify-content:center;width:1.8rem;height:1.8rem;border-radius:50%;background:#F28C28;color:#fff;font-weight:700}
+.dm-stappen li:nth-child(2)::before{background:#22B8A7}
+.dm-stappen li:nth-child(3)::before{background:#7B55D6}
+.dm-stappen li:nth-child(4)::before{background:#F7C948;color:#0C1D48}
+.dm-stappen span{color:#5B6478}
+.dm-stappen .dm-som{font-size:1.5rem;font-weight:700;color:#0C1D48}
