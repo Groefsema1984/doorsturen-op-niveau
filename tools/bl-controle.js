@@ -55,6 +55,8 @@ function vraag(t, q, wie, niv, toets){
   const max = (NORM[niv] || NORM[6]).vraagzin;
   String(q.v).replace(/"[^"]*"/g, 'X').split(/[.?!:]\s/).forEach(z => { const n = z.trim().split(/\s+/).filter(Boolean).length; if (n > max) let_op(`${wie}: vraagzin van ${n} woorden (richtlijn ${max}): ${z.trim()}`) });
 }
+// elke titel maar één keer (ronde 5): anders denkt een kind dat het een tekst al gelezen heeft
+{ const gezien = {}; for (const t of BL_TEKSTEN) if (t.titel) { if (gezien[t.titel]) fout(`${t.id}: titel "${t.titel}" bestaat al bij ${gezien[t.titel]}`); else gezien[t.titel] = t.id } }
 for (const t of BL_TEKSTEN) {
   if (ids.has(t.id)) fout(`dubbel id ${t.id}`); ids.add(t.id);
   if (!BL_THEMAS.some(x => x.id === t.thema) && !(t.toets && t.thema === 'toets') && !(t.instap && t.thema === 'instap')) fout(`${t.id}: onbekend thema`);

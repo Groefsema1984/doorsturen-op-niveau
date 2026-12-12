@@ -2371,7 +2371,7 @@ BL_TEKSTEN.push(
     ] },
 
   // ---------- De ruimte ----------
-  { id: 'n2-ru-1', thema: 'ruimte', niv: 2, nr: 1, titel: 'De maan', pic: '🌙',
+  { id: 'n2-ru-1', thema: 'ruimte', niv: 2, nr: 1, titel: 'Kijken naar de maan', pic: '🌙',
     al: [
       ['\'s Nachts zie je vaak de maan.', 'Hij lijkt te schijnen, net als een lamp.', 'Toch geeft de maan zelf geen licht.'],
       ['De zon schijnt op de maan.', 'De maan kaatst dat licht terug.', 'Daarom kunnen wij hem zien.'],
@@ -4995,7 +4995,7 @@ BL_TEKSTEN.push(
     ] },
 
   // ---------- Toets groep 3 -> 4 (teksten op niveau 2) ----------
-  { id: 'toets-12-1', thema: 'toets', niv: 2, toets: 1, nr: 1, titel: 'De egel', pic: '🦔',
+  { id: 'toets-12-1', thema: 'toets', niv: 2, toets: 1, nr: 1, titel: 'Een bal met stekels', pic: '🦔',
     al: [
       ['Een egel is een klein dier met stekels.', 'Hij heeft wel vijfduizend stekels op zijn rug.', 'Is hij bang, dan rolt hij zich op tot een bal.'],
       ['Overdag slaapt de egel.', 'Pas als het donker is, gaat hij op pad.', 'Hij zoekt dan naar eten.', 'Hij eet graag kevers, wormen en slakken.'],
@@ -9028,7 +9028,7 @@ BL_TEKSTEN.push(
     ] }
 );
 BL_TEKSTEN.push(
-  { id: 'v9-co-2', thema: 'consument', niv: 9, nr: 2, titel: 'Nu kopen, later betalen', struct: 'probleem',
+  { id: 'v9-co-2', thema: 'consument', niv: 9, nr: 2, titel: 'Achteraf betalen', struct: 'probleem',
     sam: 'Achteraf betalen lijkt handig en gratis, maar wie te laat betaalt, krijgt extra kosten en kan schulden opbouwen; de tekst geeft tips om dat te voorkomen.',
     al: [
       ['Bij veel webshops kun je kiezen voor achteraf betalen.', 'Je bestelt vandaag een paar sneakers, en pas over een paar weken hoef je te betalen.', 'Dat klinkt aantrekkelijk, en voor jongeren is het een populaire betaalmethode.', 'Toch waarschuwen deskundigen voor de gevolgen.'],
@@ -11540,7 +11540,7 @@ BL_TEKSTEN.push(
 );
 
 BL_TEKSTEN.push(
-  { id: 'toets-910-1', thema: 'toets', niv: 10, toets: 9, nr: 1, titel: 'Een dijk dwars door de zee', struct: 'tijd',
+  { id: 'toets-910-1', thema: 'toets', niv: 10, toets: 9, nr: 1, titel: 'De Afsluitdijk', struct: 'tijd',
     al: [
       ['Wie over de Afsluitdijk rijdt, ziet aan de ene kant de Waddenzee en aan de andere kant het IJsselmeer.', 'Toch was dat IJsselmeer nog geen honderd jaar geleden een binnenzee: de Zuiderzee.', 'Die zee stond in open verbinding met de Noordzee, en bij storm kon het water ver landinwaarts komen.', 'De bouw van de dijk veranderde het landschap van Nederland ingrijpend.', 'Ook het leven van duizenden vissers zou er voorgoed door veranderen.'],
       ['Al in de zeventiende eeuw bedachten ingenieurs plannen om de Zuiderzee af te sluiten.', 'Die plannen bleven eeuwenlang op papier staan, omdat de techniek nog niet ver genoeg was en het werk onbetaalbaar leek.', 'Aan het eind van de negentiende eeuw maakte ingenieur Cornelis Lely een uitgewerkt ontwerp.', 'Ook toen vonden veel politici het project te duur en te riskant.', 'Er moest immers een dijk van tientallen kilometers lang in open zee worden aangelegd, en zoiets had nog nooit iemand gedaan.'],
@@ -11694,7 +11694,7 @@ BL_TEKSTEN.push(
         hint: '',
         uitleg: '1969 ARPANET, 1989 het web bedacht, 1991 eerste website, 1993 vrij beschikbaar.' }
     ] },
-  { id: 'instap-10', thema: 'instap', niv: 10, instap: true, nr: 1, titel: 'De wolf is terug', struct: 'probleem',
+  { id: 'instap-10', thema: 'instap', niv: 10, instap: true, nr: 1, titel: 'Een wolf in de buurt', struct: 'probleem',
     al: [
       ['Ruim honderd jaar lang leefden er geen wolven in Nederland.', 'Boeren en jagers hadden ze in de negentiende eeuw uitgeroeid, omdat ze schapen en ander vee doodden.', 'In 2015 werd er voor het eerst weer een wolf in ons land gezien, en een paar jaar later vestigden de eerste wolven zich op de Veluwe.', 'In 2019 werden daar voor het eerst sinds lange tijd weer welpen geboren.', 'Inmiddels leven er in verschillende provincies wolvenroedels, en hun aantal groeit nog elk jaar.'],
       ['De wolven kwamen niet uit een dierentuin, maar liepen zelf vanuit Duitsland en Polen ons land binnen.', 'Daar wordt de wolf al jaren streng beschermd, waardoor het aantal dieren sterk is gegroeid.', 'Jonge wolven verlaten op een gegeven moment hun roedel en zoeken een eigen gebied, soms honderden kilometers verderop.', 'Een gezonde volwassen wolf kan in één nacht tientallen kilometers afleggen, waardoor zo\'n tocht naar Nederland niet uitzonderlijk is.'],
@@ -11946,7 +11946,7 @@ BL_TEKSTEN.push(
 BL_THEMAS.push({ id: 'klimaat', naam: 'Klimaat en energie', ic: '🌍', zin: 'Het broeikaseffect, kernenergie, vliegen en een vol stroomnet.' });
 BL_VOORKENNIS.klimaat = { v: ['Wat merk jij zelf van klimaatverandering?', 'Waar komt de stroom vandaan die jij thuis gebruikt?'], w: [['het broeikasgas', 'een gas in de lucht dat warmte vasthoudt, zoals koolstofdioxide'], ['de uitstoot', 'de hoeveelheid stoffen die bijvoorbeeld een fabriek of auto in de lucht brengt'], ['de energietransitie', 'de overstap van energie uit kolen, olie en gas naar duurzame energie'], ['de zeespiegel', 'de hoogte van het zeewater, gemeten ten opzichte van het land']] };
 BL_TEKSTEN.push(
-  { id: 'h11-kl-1', thema: 'klimaat', niv: 11, nr: 1, soort: 'beschouwing', titel: 'Een deken om de aarde', struct: 'oorzaak',
+  { id: 'h11-kl-1', thema: 'klimaat', niv: 11, nr: 1, soort: 'beschouwing', titel: 'Het broeikaseffect', struct: 'oorzaak',
     sam: 'Broeikasgassen houden warmte vast; doordat mensen er veel extra van uitstoten, warmt de aarde op, met gevolgen die elkaar kunnen versterken.',
     al: [
       ['Zonder broeikaseffect zou de aarde een ijskoude planeet zijn.', 'Gassen als waterdamp en koolstofdioxide in de dampkring houden een deel van de warmte vast die de aarde na zonnestraling weer uitstraalt.', 'Ze werken als een deken: dankzij die deken is het op aarde gemiddeld zo\'n vijftien graden en niet ver onder het vriespunt.', 'Het broeikaseffect is dus op zich geen probleem, maar een voorwaarde voor leven.'],
