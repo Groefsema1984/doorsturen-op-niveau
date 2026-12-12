@@ -301,3 +301,14 @@ tr.combi-blauw .status.ok{background:var(--on-geel);color:var(--on-navy)}
 tr.combi-blauw .stip-combi{background:linear-gradient(90deg,var(--on-oranje) 50%,var(--on-turkoois) 50%)!important}
 tr.combi-blauw a,tr.combi-blauw .bedrag a{color:#fff}
 tr.combi-blauw .status.ok{padding:.1rem .45rem;border-radius:6px}
+/* Juridische en contactpagina's (contact, privacy, voorwaarden) in de stijl van de site */
+.juridisch{max-width:760px;padding-top:1.5rem;padding-bottom:3rem}
+.juridisch .kaart{background:var(--on-kaart);border:1px solid var(--on-lijn);border-radius:var(--on-radius);padding:1.4rem;margin:1rem 0}
+.juridisch h2{font-size:1.3rem;margin:1.2rem 0 .5rem}
+.juridisch .kaart>h2:first-child{margin-top:0}
+.juridisch p,.juridisch li{line-height:1.65}
+.juridisch table{width:100%;border-collapse:collapse;font-size:.95rem}
+.juridisch th,.juridisch td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--on-lijn);vertical-align:top}
+.juridisch .tabel{overflow-x:auto}
+.licht-held .lead{max-width:640px;margin:.6rem 0 0}
+@media (max-width:560px){.juridisch .kaart{padding:1rem}}
