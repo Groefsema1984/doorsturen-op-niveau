@@ -61,10 +61,12 @@ function schilVoortgang(){
   return o;
 }
 function schilVoortgangVan(id){ try { return (JSON.parse(localStorage.getItem('opn-voortgang') || '{}') || {})[id] || null } catch (e) { return null } }
+// Ouders en kinderen zien de groep of klas, niet ons interne niveaugetal (platformadvies 12-12, V3): niveau 1 = groep 3 ... niveau 6 = groep 8, niveau 7 = klas 1 ... niveau 12 = klas 6.
+const groepVan = n => (n = Math.max(1, Math.min(12, +n || 1))) <= 6 ? 'groep ' + (n + 2) : 'klas ' + (n - 6);
 function schilNiveau(g){
   if (!g) return 'Tik om te oefenen';
   const p = Math.round(g.p);
-  return g.n >= 12 ? `Niveau 12 · ${p}% klaar` : `Niveau ${g.n} · ${p}% op weg naar niveau ${g.n + 1}`;
+  return g.n >= 12 ? `Niveau van klas 6 · ${p}% klaar` : `Niveau van ${groepVan(g.n)} · ${p}% op weg naar ${groepVan(g.n + 1)}`;
 }
 // Adres van een vak, met Slimme Start (?slim=15) of gewoon. In de browser met ?schil=1, zodat het vak de weg terug kent.
 function schilVakUrl(u, slim){
@@ -239,7 +241,7 @@ function schilScherm(){
     <div class="${van ? 's-uitgelicht' : ''}">${schilKerst()}</div>
     <h2 class="s-tussen">Vakken</h2>
     <div class="s-vakken">${SCHIL_VAKKEN.map(v => { const open = !!OPEN[v.id], g = open ? VG[v.id] : null; return `<div class="s-vak${open ? ' open' : ''}" data-css="--vk:${v.k}">
-      <button class="s-vakknop" data-v="${v.id}"><span class="s-vakkop"><img class="s-ic" src="../huisstijl/logo/vak/${v.id}.svg?v=3" alt="" width="48" height="48"><span><b>${esc(v.naam)}</b><small>${open ? schilNiveau(g) : '<svg class="s-slot" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="2.5" y="7" width="11" height="8" rx="2" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg> ' + (VG[v.id] && VG[v.id].n && v.id !== 'typen' ? `Instaptoets: niveau ${VG[v.id].n}` : v.id === 'typen' ? 'Gratis proefles' : 'Gratis instaptoets')}</small></span>${open ? '<span class="s-pijl" aria-hidden="true">→</span>' : ''}</span>
+      <button class="s-vakknop" data-v="${v.id}"><span class="s-vakkop"><img class="s-ic" src="../huisstijl/logo/vak/${v.id}.svg?v=3" alt="" width="48" height="48"><span><b>${esc(v.naam)}</b><small>${open ? schilNiveau(g) : '<svg class="s-slot" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="2.5" y="7" width="11" height="8" rx="2" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg> ' + (VG[v.id] && VG[v.id].n && v.id !== 'typen' ? `Instaptoets: niveau van ${groepVan(VG[v.id].n)}` : v.id === 'typen' ? 'Gratis proefles' : 'Gratis instaptoets')}</small></span>${open ? '<span class="s-pijl" aria-hidden="true">→</span>' : ''}</span>
       ${g && g.n < 12 ? `<span class="s-balk" aria-hidden="true"><i data-css="width:${Math.round(g.p)}%"></i></span>` : ''}
       <span class="s-ringen${v.delen.length > 5 ? ' vijf zes' : v.delen.length > 4 ? ' vijf' : ''}">${v.delen.map((d, i) => schilRing(d, i, open, g ? g.d[i] : undefined)).join('')}</span></button>
       ${open ? `<a class="s-slimvak" href="${esc(schilVakUrl(OPEN[v.id], true))}">${schilKlokSvg()}Slimme Start · 15 min</a>` : ''}</div>` }).join('')}</div>
