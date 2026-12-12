@@ -224,3 +224,14 @@
 .bl-begriplijst dd{margin:2px 0 0;color:var(--on-zacht);line-height:1.45}
 .bl-examenbegrippen{margin:16px 0;text-align:left}
 .bl-strat.zwak{border-color:#F28C28;border-left-width:6px}
+/* Dyslexiemodus (leessteun) en meldknop */
+body.leessteun .bl-al,body.leessteun .bl-vraag,body.leessteun .bl-stelling,body.leessteun .bl-antw,body.leessteun .k-optie{letter-spacing:.05em;word-spacing:.16em;line-height:2}
+body.leessteun .bl-al{max-width:60ch}
+.bl-steunkaart{margin:18px 0 6px;padding:12px 14px;border:1px solid var(--on-lijn,#d8dde6);border-radius:12px;background:var(--on-kaart,#fff)}
+.bl-steunvink{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:1.05rem}
+.bl-steunvink input{width:22px;height:22px}
+.bl-steunkaart p{margin:6px 0 0}
+.bl-meld{margin-top:12px}
+.bl-meldkaart{padding:12px 14px;border:1px solid var(--on-lijn,#d8dde6);border-radius:12px;display:flex;flex-direction:column;gap:8px}
+.bl-meldkeus{display:flex;align-items:center;gap:8px;cursor:pointer}
+.bl-meldknoppen{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
