@@ -181,6 +181,53 @@ DEMO_VRAGEN.verkeer = // verkeer: 4 groepen × 4 vragen (thread 9 Verkeer, 12-12
       uitleg: 'Een snorfiets (tot 25 km per uur) heeft een blauw kenteken. Een bromfiets (tot 45 km per uur) heeft een geel kenteken. Een gewone e-bike helpt tot 25 km per uur en heeft geen kenteken.' }
   ]
 };
+DEMO_VAKKEN.geschiedenis = {"naam":"Geschiedenis","icoon":"geschiedenis"};
+DEMO_VRAGEN.geschiedenis = // geschiedenis: groep 5 en 6, groep 7 en 8, middelbare school (Geschiedenis begint in groep 5, daarom geen groep 3 en 4)
+// Geleverd door thread 7 Geschiedenis, 12-12. Feiten nagekeken; per groep één meerkeuzevraag.
+{
+  2: [
+    { vorm:'volgorde', vraag:'Zet op de tijdlijn: wat het langst geleden is eerst.', goed:['De hunebedden worden gebouwd','De Romeinen wonen langs de Rijn','Karel de Grote wordt keizer','Ridders gaan op kruistocht'],
+      hint:'Denk aan de tijdvakken: eerst jagers en boeren, dan Grieken en Romeinen, dan monniken en ridders.',
+      uitleg:'Hunebedden: ruim 5000 jaar geleden. Romeinen: rond het begin van onze jaartelling. Karel de Grote: keizer in 800. Kruistochten: vanaf 1096.' },
+    { vorm:'koppel', vraag:'Koppel elk ding aan het tijdvak waar het bij hoort.', paren:[['Hunebed','Jagers en boeren'],['Limes langs de Rijn','Grieken en Romeinen'],['Klooster met monniken','Monniken en ridders']],
+      hint:'Wie bouwde dit: de eerste boeren, de Romeinen of de monniken?',
+      uitleg:'De eerste boeren bouwden hunebedden, de Romeinen de limes en in de tijd van monniken en ridders kwamen er kloosters.' },
+    { vorm:'getal', vraag:'In welke eeuw ligt het jaar 1450? Typ alleen het getal.', goed:15,
+      hint:'Kijk naar de honderdtallen en tel er één bij op.',
+      uitleg:'1450 begint met 14. Tel er één bij op: 14 + 1 = 15. Het jaar 1450 ligt in de 15e eeuw.' },
+    { vorm:'mc', vraag:'Wie bouwden de hunebedden?', opties:['De eerste boeren','De Romeinen','Jagers en verzamelaars'], goed:0,
+      hint:'Wie gingen als eersten op één vaste plek wonen?',
+      uitleg:'Jagers en verzamelaars trokken rond. De eerste boeren woonden op één plek en bouwden hunebedden als graf. De Romeinen kwamen pas duizenden jaren later.' }
+  ],
+  3: [
+    { vorm:'tekst', vraag:'Hoe heet het handelsbedrijf dat in 1602 werd opgericht en in Azië handelde? Typ de afkorting.', goed:['VOC','de VOC','V.O.C.'],
+      hint:'Drie letters: Verenigde Oost-Indische Compagnie.',
+      uitleg:'De VOC, de Verenigde Oost-Indische Compagnie, handelde vanaf 1602 in Azië, vooral in specerijen.' },
+    { vorm:'volgorde', vraag:'Zet op de tijdlijn: wat het langst geleden is eerst.', goed:['Willem van Oranje leidt de Opstand','De VOC wordt opgericht','De eerste trein rijdt in Nederland','Duitsland bezet Nederland'],
+      hint:'Denk aan de eeuwen: de Opstand begon in de 16e eeuw, de trein kwam in de 19e eeuw.',
+      uitleg:'De Opstand begon in 1568, de VOC in 1602, de eerste trein reed in 1839 en Duitsland bezette Nederland van 1940 tot 1945.' },
+    { vorm:'koppel', vraag:'Koppel elke datum aan wat we dan herdenken of vieren.', paren:[['4 mei','Dodenherdenking'],['5 mei','Bevrijdingsdag'],['1 juli','Keti Koti']],
+      hint:'Eerst herdenken we de doden, de dag erna vieren we de vrijheid.',
+      uitleg:'Op 4 mei herdenken we de doden, op 5 mei vieren we de bevrijding van 1945 en op 1 juli het einde van de slavernij in 1863 (Keti Koti).' },
+    { vorm:'mc', vraag:'In welk tijdvak valt het jaar 1648?', opties:['Regenten en vorsten','Ontdekkers en hervormers','Pruiken en revoluties'], goed:0,
+      hint:'Na 1500 duurt elk tijdvak precies één eeuw. In welke eeuw ligt 1648?',
+      uitleg:'1648 ligt tussen 1600 en 1700. Dat is tijdvak 6, de tijd van regenten en vorsten. Ontdekkers en hervormers is 1500 tot 1600, pruiken en revoluties 1700 tot 1800.' }
+  ],
+  4: [
+    { vorm:'koppel', vraag:'Koppel elk begrip aan de goede betekenis.', paren:[['Absolutisme','Eén vorst heeft alle macht'],['Grondwet','De belangrijkste wet van een land'],['Propaganda','Eenzijdige informatie om mensen te beïnvloeden']],
+      hint:'Absoluut betekent: helemaal, zonder grenzen.',
+      uitleg:'Bij absolutisme heeft één vorst alle macht. De grondwet is de belangrijkste wet. Propaganda is eenzijdige informatie die mensen moet beïnvloeden.' },
+    { vorm:'mc', vraag:'Een Duitse krant in bezet Nederland schrijft in 1942: "De Duitse troepen beschermen Nederland tegen de vijand." Waarom is deze bron eenzijdig?', opties:['De bezetter bepaalde wat erin stond','De journalist was er zelf niet bij','Een oude krant klopt nooit meer'], goed:0,
+      hint:'Wie had in 1942 de macht over de kranten in Nederland?',
+      uitleg:'In bezet Nederland bepaalde de Duitse bezetter wat kranten mochten schrijven. Daarom laat deze krant maar één kant zien. Een oude krant kan best kloppen: het gaat om wie de bron maakte en waarom.' },
+    { vorm:'getal', vraag:'De Opstand tegen Spanje duurde van 1568 tot 1648. Hoeveel jaar is dat?', goed:80, eenheid:'jaar',
+      hint:'Trek het kleinste jaartal af van het grootste.',
+      uitleg:'1648 − 1568 = 80. Daarom heet de Opstand ook de Tachtigjarige Oorlog.' },
+    { vorm:'volgorde', vraag:'Zet op de tijdlijn: wat het langst geleden is eerst.', goed:['Thorbecke schrijft de nieuwe grondwet','De Eerste Wereldoorlog begint','De watersnood treft Zeeland','Nederland gaat betalen met de euro'],
+      hint:'Eén van deze gebeurtenissen was nog in de 19e eeuw, één al in de 21e eeuw.',
+      uitleg:'De grondwet van Thorbecke is van 1848, de Eerste Wereldoorlog begon in 1914, de watersnood was in 1953 en de euro kwam in 2002.' }
+  ]
+};
 DEMO_VAKKEN.burgerschap = {"naam":"Burgerschap","icoon":"burgerschap"};
 DEMO_VRAGEN.burgerschap = // burgerschap: 4 groepen × 4 vragen (thread 10 Burgerschap, 12-12). Feiten gecontroleerd tegen de app en de Grondwet.
 {
