@@ -68,8 +68,35 @@ function schilNiveau(g){
 }
 // Adres van een vak, met Slimme Start (?slim=15) of gewoon. In de browser met ?schil=1, zodat het vak de weg terug kent.
 function schilVakUrl(u, slim){
-  const extra = [slim ? 'slim=15' : '', winkelApp() ? '' : 'schil=1'].filter(Boolean).join('&');
+  const gr = schilGroep(), extra = [slim ? 'slim=15' : '', winkelApp() ? '' : 'schil=1', gr ? 'groep=' + gr : ''].filter(Boolean).join('&');
   return (extra ? u + (u.indexOf('?') > -1 ? '&' : '?') + extra : u) + schilMakerHash(u);
+}
+// Groep één keer kiezen: alleen een getal 3-14 op dit apparaat (3-8 = groep 3-8, 9-14 = klas 1-6). Elk vak leest ?groep= en kiest dan zelf de groep voor.
+function schilGroep(){ try { const n = +localStorage.getItem('opn-groep'); return n >= 3 && n <= 14 ? n : 0 } catch (e) { return 0 } }
+const schilGroepNaam = n => n <= 8 ? 'groep ' + n : 'klas ' + (n - 8);
+function schilGroepKnoppen(n){
+  const k = a => a.map(x => `<button class="s-groepknop${x === n ? ' gekozen' : ''}" data-g="${x}" aria-pressed="${x === n}">${x <= 8 ? x : x - 8}</button>`).join('');
+  return `<p class="s-groeprij"><span>Groep</span>${k([3, 4, 5, 6, 7, 8])}</p><p class="s-groeprij"><span>Klas</span>${k([9, 10, 11, 12, 13, 14])}</p>`;
+}
+function schilGroepBlok(){
+  const n = schilGroep();
+  if (n) return `<p class="s-groep">Jij zit in ${schilGroepNaam(n)}. <button class="s-watis" id="sGroepWijzig">Wijzig</button></p>`;
+  return `<div class="s-groepkies" id="sGroepKies"><b>In welke groep of klas zit je?</b><small>Dan begint elk vak meteen bij jouw groep.</small>${schilGroepKnoppen(0)}</div>`;
+}
+function schilGroepKlik(root){
+  root.querySelectorAll('.s-groepknop').forEach(b => b.onclick = () => { try { localStorage.setItem('opn-groep', b.dataset.g) } catch (e) {} schilSluit(); schilScherm(); melding('Jij zit in ' + schilGroepNaam(+b.dataset.g)) });
+}
+function schilGroepWijzig(){
+  schilSluit();
+  const d = document.createElement('div'); d.id = 'sDlg'; d.className = 's-dlg';
+  d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'sDlgKop');
+  d.innerHTML = `<div class="s-dlgin"><h2 id="sDlgKop">In welke groep of klas zit je?</h2>${schilGroepKnoppen(schilGroep())}
+    <div class="s-dlgknoppen"><button class="k-opnieuw" id="sDlgDicht">Terug</button></div></div>`;
+  d.addEventListener('click', e => { if (e.target === d) schilSluit() });
+  document.body.appendChild(d);
+  $('#sDlgDicht').onclick = schilSluit;
+  schilGroepKlik(d);
+  const g = d.querySelector('.s-groepknop.gekozen') || d.querySelector('.s-groepknop'); if (g) g.focus();
 }
 // Makerstoegang: geef de (al gecontroleerde) code door aan vakken met master.js; het vak haalt hem meteen uit het adres
 function schilMakerHash(u){
@@ -233,7 +260,7 @@ function schilScherm(){
   schilGekoppeld();
   const van = /[?&]van=kerst/.test(location.search), vanNj = /[?&]van=nieuwjaar/.test(location.search), OPEN = schilOpen(), VG = schilVoortgang();
   if (schilSlimVerder(OPEN)) return;
-  app(`<section class="s-welkom"><h1 id="sKop">Alle vakken</h1><p class="zacht">Kies wat je wilt doen.</p></section>
+  app(`<section class="s-welkom"><h1 id="sKop">Alle vakken</h1><p class="zacht">Kies wat je wilt doen.</p>${schilGroepBlok()}</section>
     ${schilSlimBlok(OPEN, VG)}
     <div class="${vanNj ? 's-uitgelicht' : ''}">${schilNieuwjaar()}</div>
     <div class="${van ? 's-uitgelicht' : ''}">${schilKerst()}</div>
@@ -246,6 +273,8 @@ function schilScherm(){
     <p class="s-privacy"><button class="s-watis" id="sPrivacy">Wat gebeurt er met jouw gegevens?</button></p>
     ${kerstVoet()}`);
   $('#sPrivacy').onclick = schilPrivacy;
+  const gk = $('#sGroepKies'); if (gk) schilGroepKlik(gk);
+  const gw = $('#sGroepWijzig'); if (gw) gw.onclick = schilGroepWijzig;
   let tik = 0, tikT = 0; $('#sKop').onclick = () => { const nu = Date.now(); tik = nu - tikT < 800 ? tik + 1 : 1; tikT = nu; if (tik >= 5) { tik = 0; schilMakerVraag() } };
   $('#sKerst').onclick = () => { location.hash = 'kerst' };
   const nj = $('#sNieuwjaar'); if (nj) nj.onclick = () => { location.hash = 'nieuwjaar' };
