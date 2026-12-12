@@ -115,7 +115,7 @@ for (const b of bestanden) {
   if (INHOUD && b.startsWith(INHOUD + path.sep)) continue;
   const src = fs.readFileSync(path.join(ROOT, b), 'utf8');
   if (b.endsWith('.html')) {
-    const zonderScript = src.replace(/<script[\s\S]*?<\/script>/gi, m => { haalUitJs(m.replace(/^<script[^>]*>|<\/script>$/gi, ''), b); return ' '; });
+    const zonderScript = src.replace(/<script[\s\S]*?<\/script>/gi, m => { if (/application\/ld\+json/.test(m)) return ' '; haalUitJs(m.replace(/^<script[^>]*>|<\/script>$/gi, ''), b); return ' '; });
     voegToe(zonderScript.replace(/<head[\s\S]*?<\/head>/i, ' '), b);
     for (const m of src.matchAll(/<(?:title|meta[^>]+name="description")[^>]*?(?:content="([^"]+)"|>([^<]+)<)/gi)) voegToe(m[1] || m[2] || '', b);
     continue;

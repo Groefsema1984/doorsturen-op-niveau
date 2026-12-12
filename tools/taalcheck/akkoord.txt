@@ -2,8 +2,14 @@
 # Elke regel: regel | gemarkeerd woord | tekst
 DD | dd | Het woord is kerstavonddiner, met dd in het midden: kerstavond + diner.
 DER | der | Bovendien bleek dat bepaalde pigmenten in de loop der eeuwen van kleur zijn veranderd, waardoor het schilderij er nu anders uitziet dan Rembrandt het bedoelde.
+DER | der | De boeren hebben de sloten in de loop der eeuwen zelf gegraven.
 DER | der | De koning der koningen
+DER | der | Dit heet de scheiding der machten (trias politica). Zo kan niemand alle macht krijgen.
+DER | der | Hoe ziet de toets eruit? De toets bestaat uit 60 digitale meerkeuzevragen. Acht kernthema’s: aarde, klimaat en landschappen, bevolking en ruimte, bestaansmiddel
+DER | der | Krachten der aarde
+DER | der | Welke denker bedacht de scheiding der machten (trias politica)?
 DEZE_WASMIDDEL | die | Lees alinea 4. Is de schrijver het met de waarschuwing eens, of spreekt hij die tegen?
+DEZE_WASMIDDEL | die | Om insecten te lokken die stuifmeel overbrengen
 DE_ONVERWACHT | de vape | Iemand blaast het uit en geeft de vape door aan een vriend.
 DIKKEN_MAN | overlevenden hogere | Omdat er veel minder arbeiders waren, konden de overlevenden hogere lonen vragen.
 DUTCH_WRONG_WORD_IN_CONTEXT_BREIN_BRIJN | brein | Een eerste oorzaak ligt in de manier waarop ons brein werkt.
@@ -23,12 +29,15 @@ JIJ_LOOP | ze ziek | Opa noemt zijn twee zusjes alleen. Of ze ziek werden, schri
 KOMMA_AANHALING | , " | "De eerste" zijn de bijen, "de laatste" zijn de wespen.
 LICHT_AMANDELGEUR | bericht echt | Hoe weet je of een bericht echt is?
 LICHT_AMANDELGEUR | bericht leest | Wie een bericht leest over een nieuw verband, doet er dus goed aan om kritisch te blijven.
+LICHT_AMANDELGEUR | fout krijg | Bij een fout krijg je eerst een hint en daarna de uitleg in stappen. Precies de uitleg die je straks aan kinderen geeft.
+LICHT_AMANDELGEUR | fout krijg | Bij een fout krijg je eerst een hint en daarna de uitleg in stappen. Wat fout ging, komt terug na 1, 3, 7 en 14 dagen.
 LICHT_AMANDELGEUR | fout krijg | Leren van fouten. Bij een fout krijg je eerst een tip en daarna uitleg. Aan het eind zie je welke vragen je fout had.
 LICHT_AMANDELGEUR | fout krijg | Vond je het leuk om op je eigen niveau te oefenen? Zo werkt Op Niveau ook voor rekenen, taal, topo, Engels, begrijpend lezen en typen: bij een fout krijg je uit
 MORFOLOGIK_RULE_NL_NL | -eau | Het meervoud van cadeau is cadeaus. Woorden op -eau krijgen gewoon een s.
 MORFOLOGIK_RULE_NL_NL | -letje | Bij bal komt er -letje achter.
 MORFOLOGIK_RULE_NL_NL | -pje | Het verkleinwoord is kerstboompje. Na een m schrijf je -pje: boom, boompje.
 MORFOLOGIK_RULE_NL_NL | -pje | Na een m komt er -pje achter.
+MORFOLOGIK_RULE_NL_NL | Afstand-tijdgrafiek | Afstand-tijdgrafiek: na 10 minuten 3 km, na 20 minuten 6 km, na 30 minuten nog steeds 6 km, na 40 minuten 10 km.
 MORFOLOGIK_RULE_NL_NL | Anchrit | In 2011 introduceerden de bestuurskundigen Mark Bovens en Anchrit Wille de term diplomademocratie om te beschrijven hoe sterk hoogopgeleiden het politieke leven
 MORFOLOGIK_RULE_NL_NL | Artemis-astronauten | De eerste Artemis-astronauten landen in 2030 op de maan.
 MORFOLOGIK_RULE_NL_NL | Bangaranga | "Bangaranga" van Dara uit Bulgarije won. Euphoria (2012), Arcade (2019) en Tattoo (2023) wonnen eerder.
@@ -95,6 +104,10 @@ MORFOLOGIK_RULE_NL_NL | Grinch | De Grinch
 MORFOLOGIK_RULE_NL_NL | Grinch | In "How the Grinch Stole Christmas!" van Dr. Seuss wil de groene Grinch kerst stelen van de inwoners van Whoville.
 MORFOLOGIK_RULE_NL_NL | Harper’s | Hij tekende voor het tijdschrift Harper’s Weekly.
 MORFOLOGIK_RULE_NL_NL | Harper’s | Thomas Nast tekende de Kerstman vanaf 1863 in Harper’s Weekly. Zijn tekeningen bepaalden voor een groot deel hoe de Kerstman eruitziet.
+MORFOLOGIK_RULE_NL_NL | Hatta | Soekarno en Hatta waren leiders van de nationalistische beweging. Soekarno werd de eerste president.
+MORFOLOGIK_RULE_NL_NL | Hatta | Uit de proclamatie van 17 augustus 1945, vrij vertaald: “Wij, het volk van Indonesië, verklaren hierbij de onafhankelijkheid van Indonesië.” Ondertekend door So
+MORFOLOGIK_RULE_NL_NL | Hefboomwet | Hefboomwet: 30 × 2 = 60. Dus 40 × afstand = 60, en de afstand is 60 : 40 = 1,5 m. Het zwaardere kind zit dichter bij het draaipunt.
+MORFOLOGIK_RULE_NL_NL | Heutsz | Van Heutsz
 MORFOLOGIK_RULE_NL_NL | Il | Il est né, le divin Enfant
 MORFOLOGIK_RULE_NL_NL | Il | Uit Oostenrijk komt "Stille Nacht". Uit de Verenigde Staten komt "Jingle Bells". Uit Duitsland komt "O Tannenbaum" en uit Frankrijk "Il est né".
 MORFOLOGIK_RULE_NL_NL | Instruction | Rosenshine (2012), Principles of Instruction: aft.org
@@ -112,6 +125,7 @@ MORFOLOGIK_RULE_NL_NL | Kiritimati | Kijk het filmpje. Op Kiritimati (UTC+14) be
 MORFOLOGIK_RULE_NL_NL | Kiritimati | Kiritimati (Kiribati) is in december 13 uur later dan Nederland. Als het daar 00.00 uur is op eerste kerstdag, hoe laat is het dan in Nederland op kerstavond? T
 MORFOLOGIK_RULE_NL_NL | Kiritimati | Kiritimati loopt 13 uur voor op Nederland. Middernacht min 13 uur is 11.00 uur. In Nederland is het dan 24 december, 11 uur ’s ochtends.
 MORFOLOGIK_RULE_NL_NL | Kiritimati | Waar. James Cook zag het eiland op kerstavond 1777 en noemde het Christmas Island. In de taal van Kiribati werd dat Kiritimati.
+MORFOLOGIK_RULE_NL_NL | Kongogebied | Het tropisch regenwoud ligt rond de evenaar, bijvoorbeeld in het Amazonegebied, het Kongogebied en Indonesië.
 MORFOLOGIK_RULE_NL_NL | Kwolek | De collega wilde eerst niet, maar Kwolek bleef aandringen. Bij zo'n tegenstelling past "Maar".
 MORFOLOGIK_RULE_NL_NL | Kwolek | De collega wilde niet. Wat deed Kwolek daartegenover?
 MORFOLOGIK_RULE_NL_NL | Kwolek | De eerste twee zinnen vertellen wat Kwolek zei en vond. "Dankzij haar doorzettingsvermogen..." is wat de schrijver zelf concludeert.
@@ -157,6 +171,7 @@ MORFOLOGIK_RULE_NL_NL | Nordmann-den | De Nordmann-den groeit van nature in het 
 MORFOLOGIK_RULE_NL_NL | Nordmann-den | Encyclopaedia Britannica, Nordmann-den
 MORFOLOGIK_RULE_NL_NL | Nordmann-den | Klopt. De Nordmann-den groeit van nature in de Kaukasus en rond de Zwarte Zee. Hij is genoemd naar de bioloog Alexander von Nordmann.
 MORFOLOGIK_RULE_NL_NL | Nordmannspar | De Nordmann-den (Nordmannspar) is de populairste kerstboom. Hij verliest weinig naalden. Eik, berk en wilg zijn loofbomen.
+MORFOLOGIK_RULE_NL_NL | Noviomagus | Nijmegen heette bij de Romeinen Noviomagus. De hoofdstad van het Romeinse Rijk was Rome.
 MORFOLOGIK_RULE_NL_NL | Oudfranse | Het Oudfranse carole was iets wat je met elkaar deed in een kring.
 MORFOLOGIK_RULE_NL_NL | Oudgermaans | Kerst komt van Christus (Grieks: de gezalfde), Noël van het Latijnse natalis, Yule van een Oudgermaans midwinterfeest en Messias uit het Hebreeuws.
 MORFOLOGIK_RULE_NL_NL | Panettone | De vlag van Italië is groen, wit en rood. Panettone komt uit Milaan, in Italië.
@@ -192,10 +207,15 @@ MORFOLOGIK_RULE_NL_NL | Sveriges | Sveriges Television (SVT)
 MORFOLOGIK_RULE_NL_NL | Sweller | Kirschner, Sweller en Clark (2006), Why minimal guidance during instruction does not work: caseresources.hsph.harvard.edu
 MORFOLOGIK_RULE_NL_NL | Television | Sveriges Television (SVT)
 MORFOLOGIK_RULE_NL_NL | Thank | Thank you
+MORFOLOGIK_RULE_NL_NL | Theodosius | In 313 kregen christenen onder Constantijn vrijheid van godsdienst. Rond 380 maakte keizer Theodosius het christendom tot staatsgodsdienst. Nero vervolgde juist
+MORFOLOGIK_RULE_NL_NL | Theodosius | Keizer Theodosius maakte het rond 380 tot staatsgodsdienst.
 MORFOLOGIK_RULE_NL_NL | Timeanddate | Timeanddate, zonnewende in december
 MORFOLOGIK_RULE_NL_NL | Tió | De Tió de Nadal is een houtblok met een gezicht en een dekentje. Kinderen "voeren" het in december. Met kerst slaan ze erop en zingen ze, en dan "geeft" het sno
 MORFOLOGIK_RULE_NL_NL | Tió | Wat is de Tió de Nadal, een gewoonte in Catalonië (Spanje)?
+MORFOLOGIK_RULE_NL_NL | Toetsklaar | Toetsklaar: één poging en geen hint, net als in de echte toets.
 MORFOLOGIK_RULE_NL_NL | Topo-overhoring | Topo-overhoring oefenen
+MORFOLOGIK_RULE_NL_NL | Traiectum | Utrecht begon rond het jaar 50 als het Romeinse fort Traiectum, bij een oversteekplaats over de Rijn.
+MORFOLOGIK_RULE_NL_NL | Varanasi | De Ganges (D) in India is voor hindoes een heilige rivier. In Varanasi baden pelgrims in het water.
 MORFOLOGIK_RULE_NL_NL | Vondelkerk | Brand in de toren van de Vondelkerk, Amsterdam (1 januari 2026)
 MORFOLOGIK_RULE_NL_NL | Vondelkerk | Het ging om de Vondelkerk in Amsterdam, bij het Vondelpark.
 MORFOLOGIK_RULE_NL_NL | Wavre | FIH, WK hockey 2026 (Amstelveen en Wavre)
@@ -232,6 +252,7 @@ MORFOLOGIK_RULE_NL_NL | Zonnedal | In Dierenpark Zonnedal is vorige week een oli
 MORFOLOGIK_RULE_NL_NL | adventus | Advent komt van het Latijnse adventus, dat komst of aankomst betekent.
 MORFOLOGIK_RULE_NL_NL | adventus | Advent komt van het Latijnse adventus: komst. In de advent wachten christenen op de komst van Jezus.
 MORFOLOGIK_RULE_NL_NL | adventus | Advent: Latijn adventus. Kerstmis: Christus + mis. Santa Claus: Sinterklaas. Xmas: de X is de Griekse chi.
+MORFOLOGIK_RULE_NL_NL | april-meistakingen | De april-meistakingen van 1943
 MORFOLOGIK_RULE_NL_NL | belplek | "Daarvoor kan de school een vaste belplek of een computer in de mediatheek regelen." Zo weerlegt de schrijver het tegenargument.
 MORFOLOGIK_RULE_NL_NL | belplek | Daarvoor kan de school een vaste belplek of een computer in de mediatheek regelen.
 MORFOLOGIK_RULE_NL_NL | boskikker | Als het gaat vriezen, kruipt de boskikker onder een laag dode bladeren.
@@ -286,6 +307,8 @@ MORFOLOGIK_RULE_NL_NL | factcheckorganisaties | Zoek de zin over factcheckorgani
 MORFOLOGIK_RULE_NL_NL | flóð | Het woord flóð betekent vloed: een boekenvloed.
 MORFOLOGIK_RULE_NL_NL | gokkersfout | De gokkersfout is niet alleen een grappig rekenraadsel.
 MORFOLOGIK_RULE_NL_NL | gokkersfout | Deze denkfout heet de gokkersfout.
+MORFOLOGIK_RULE_NL_NL | hefboomwet | Dit is de hefboomwet: kracht × arm aan de ene kant = kracht × arm aan de andere kant. Een langere arm betekent een kleinere kracht.
+MORFOLOGIK_RULE_NL_NL | hefboomwet | Dit is de hefboomwet: kracht × arm aan de ene kant is gelijk aan kracht × arm aan de andere kant. Een lange arm geeft een kleine kracht.
 MORFOLOGIK_RULE_NL_NL | iulius | Van het Latijnse iulius (juli)
 MORFOLOGIK_RULE_NL_NL | k-r-a-n-s | Zeg het woord langzaam: k-r-a-n-s.
 MORFOLOGIK_RULE_NL_NL | kabinet-Jetten | Het kabinet-Jetten had een meerderheid in de Tweede Kamer.
@@ -294,6 +317,8 @@ MORFOLOGIK_RULE_NL_NL | kabinet-Jetten | Rijksoverheid, kabinet-Jetten beëdigd
 MORFOLOGIK_RULE_NL_NL | klassenapp | Als ik mijn leerlingen vraag hoe hun weekend was, krijg ik in de klassenapp een duim, een lachend gezichtje of hooguit "ff chillen".
 MORFOLOGIK_RULE_NL_NL | le | Il est né, le divin Enfant
 MORFOLOGIK_RULE_NL_NL | mierenweg | Zo ontstaat er een echte mierenweg.
+MORFOLOGIK_RULE_NL_NL | murus | Over de grens heen werd gehandeld. Germanen dienden ook in het Romeinse leger. Zo kwamen bijvoorbeeld Latijnse woorden als muur (murus) in onze taal.
+MORFOLOGIK_RULE_NL_NL | murus | Veel Nederlandse woorden komen uit het Latijn, zoals muur (murus).
 MORFOLOGIK_RULE_NL_NL | natalis | Kerst komt van Christus (Grieks: de gezalfde), Noël van het Latijnse natalis, Yule van een Oudgermaans midwinterfeest en Messias uit het Hebreeuws.
 MORFOLOGIK_RULE_NL_NL | natalis | Latijn (natalis)
 MORFOLOGIK_RULE_NL_NL | natalis | Noël komt van het Latijnse natalis (dies natalis = geboortedag). Ook Navidad en Natale komen daarvan.
@@ -307,6 +332,7 @@ MORFOLOGIK_RULE_NL_NL | né | Uit Oostenrijk komt "Stille Nacht". Uit de Verenig
 MORFOLOGIK_RULE_NL_NL | on-knop-rand | on-knop-rand donker
 MORFOLOGIK_RULE_NL_NL | orgaan-op-een-chip | "Zulke methoden" zijn de orgaantjes uit menselijke cellen en de orgaan-op-een-chip.
 MORFOLOGIK_RULE_NL_NL | orgaan-op-een-chip | Onderzoekers kweken tegenwoordig minuscule orgaantjes uit menselijke cellen, en met een zogenoemde orgaan-op-een-chip kunnen ze nabootsen hoe een menselijk orga
+MORFOLOGIK_RULE_NL_NL | pabotoetsen | Haal je pabotoetsen in één keer.
 MORFOLOGIK_RULE_NL_NL | panettone | Encyclopaedia Britannica, panettone
 MORFOLOGIK_RULE_NL_NL | panettone | In Italië eten veel mensen met kerst panettone, een zoet brood. Welke vlag is van Italië?
 MORFOLOGIK_RULE_NL_NL | panettone | In welk land wordt met kerst vaak een "panettone" gegeten, een hoge cake met rozijnen?
@@ -321,6 +347,8 @@ MORFOLOGIK_RULE_NL_NL | popsicle | Daarom heet een ijslolly in Amerika nog steed
 MORFOLOGIK_RULE_NL_NL | popsicle | Klik op de zin die uitlegt waar de naam popsicle vandaan komt.
 MORFOLOGIK_RULE_NL_NL | popsicle | Zijn kinderen noemden de ijsjes "pop's sicle": de ijsjes van papa. Zo ontstond de naam popsicle.
 MORFOLOGIK_RULE_NL_NL | prefers-reduced-motion | (prefers-reduced-motion: reduce)
+MORFOLOGIK_RULE_NL_NL | pushfactor | Een pushfactor duwt je weg uit je eigen land. Een pullfactor trekt je naar een nieuw land.
+MORFOLOGIK_RULE_NL_NL | pushfactor | Welke factor is een pushfactor bij migratie?
 MORFOLOGIK_RULE_NL_NL | père | père noël
 MORFOLOGIK_RULE_NL_NL | reduce | (prefers-reduced-motion: reduce)
 MORFOLOGIK_RULE_NL_NL | rekenapp | Op Niveau is gemaakt door Sander, docent en vader. Hoe een rekenapp voor zijn dochter uitgroeide tot Op Niveau.
@@ -340,18 +368,30 @@ MORFOLOGIK_RULE_NL_NL | stocking | Het woord stocking is Engels.
 MORFOLOGIK_RULE_NL_NL | stocking | In Engeland en Amerika hangen kinderen een grote sok op, de stocking. Father Christmas of Santa stopt er in de verhalen cadeautjes in.
 MORFOLOGIK_RULE_NL_NL | stocking | In Engeland en Amerika maken kinderen een grote sok vast aan de schoorsteenmantel of het bed: de stocking. Father Christmas of Santa stopt er in de verhalen cad
 MORFOLOGIK_RULE_NL_NL | stockings | In welk land zetten kinderen met kerst vaak hun sokken klaar voor cadeautjes, de "stockings"?
+MORFOLOGIK_RULE_NL_NL | strata | Met de Romeinen kwamen nieuwe dingen en woorden: muur, straat (strata), kelder en venster komen uit het Latijn.
 MORFOLOGIK_RULE_NL_NL | the | Encyclopaedia Britannica, Rudolph the Red-Nosed Reindeer
 MORFOLOGIK_RULE_NL_NL | the | In "How the Grinch Stole Christmas!" van Dr. Seuss wil de groene Grinch kerst stelen van de inwoners van Whoville.
+MORFOLOGIK_RULE_NL_NL | toetsklaar | Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. Maak je 4 van de 5 vragen goed, dan worden ze moeilijker. Vragen die fout gingen, komen late
+MORFOLOGIK_RULE_NL_NL | toetsklaar | Is het oefenen adaptief? Ja. Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. De instaptoets bepaalt waar je begint. Maak je 4 van de 5 opgav
+MORFOLOGIK_RULE_NL_NL | toetsklaar | Kies een eindterm. Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. Maak je 4 van de 5 opgaven goed, dan ga je een niveau omhoog. Gaat het va
+MORFOLOGIK_RULE_NL_NL | toetsklaar | Kies een onderdeel. Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. Maak je 4 van de 5 vragen goed, dan worden ze moeilijker. Vragen die fou
+MORFOLOGIK_RULE_NL_NL | toetsklaar | Kies een onderdeel. Je krijgt 10 vragen, met uitleg na elk antwoord. Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. Maak je 4 van de 5 vrag
+MORFOLOGIK_RULE_NL_NL | toetsklaar | Kies een vaardigheid of een tijdvak. Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. Maak je 4 van de 5 vragen goed, dan worden ze moeilijke
 MORFOLOGIK_RULE_NL_NL | topo-overhoring | Mijn oudste dochter is gek op rekenen en gaat met veel plezier naar school, maar vond bij rekenen te weinig uitdaging. Daarom creëerde ik voor haar een oplossin
 MORFOLOGIK_RULE_NL_NL | tuinkersonderzoek | Het tuinkersonderzoek van klas 2C
 MORFOLOGIK_RULE_NL_NL | tussengesprek | Na zes weken een tussengesprek en aan het eind een evaluatie, met de cijfers uit het dashboard.
 MORFOLOGIK_RULE_NL_NL | uitgiftedag | Op de uitgiftedag zorgen ze ervoor dat iedereen zijn pakket krijgt.
+MORFOLOGIK_RULE_NL_NL | verbandvraagstukken | Rekenen in verbandvraagstukken
 MORFOLOGIK_RULE_NL_NL | vänner | Klopt. Sinds 1960 zendt de Zweedse tv op kerstavond om 15.00 uur "Kalle Anka och hans vänner önskar God Jul" uit. Miljoenen Zweden kijken.
+MORFOLOGIK_RULE_NL_NL | x-coördinaat | Bij spiegelen in de y-as verandert alleen het teken van de x-coördinaat.
+MORFOLOGIK_RULE_NL_NL | x-coördinaat | Naar rechts verandert de x-coördinaat, omhoog of omlaag verandert de y-coördinaat.
 MORFOLOGIK_RULE_NL_NL | you | Thank you
 MORFOLOGIK_RULE_NL_NL | Óf | Je doet alsof er maar twee keuzes zijn, terwijl er meer zijn. "Óf je doet mee, óf je bent tegen ons."
 MORFOLOGIK_RULE_NL_NL | Óf | Óf we verbieden alle auto's in de binnenstad, óf de lucht wordt zo vies dat niemand er meer kan wonen.
 MORFOLOGIK_RULE_NL_NL | önskar | Klopt. Sinds 1960 zendt de Zweedse tv op kerstavond om 15.00 uur "Kalle Anka och hans vänner önskar God Jul" uit. Miljoenen Zweden kijken.
 NL_CHECKCASE_ANNO_DOMINI | Anno Domini | Encyclopaedia Britannica, Anno Domini
+NL_CHECKCASE_DE_TELEGRAAF | De telegraaf | De telegraaf
+NL_CHECKCASE_DE_TELEGRAAF | De telegraaf | De telegraaf, waarmee schepen berichten stuurden
 NL_CHECKCASE_DE_TELEGRAAF | de telegraaf | Dat gebeurde bij de telegraaf, bij de sms en nu bij emoji.
 NL_CHECKCASE_DR_ | Dr. | Encyclopaedia Britannica, Dr. Seuss
 NL_CHECKCASE_DR_ | Dr. | In "How the Grinch Stole Christmas!" van Dr. Seuss wil de groene Grinch kerst stelen van de inwoners van Whoville.
@@ -360,6 +400,18 @@ NL_CHECKCASE_OMA | Oma | De zin ervoor is "Oma is jarig." De taart is dus voor o
 NL_CHECKCASE_OMA | Oma | Wij vieren Kerst bij Opa en Oma.
 NL_CHECKCASE_OPA | Opa | In alinea 2 staat: "Opa keek me aan alsof ik had voorgesteld om zelf de koeien te gaan melken." Wat bedoelt de schrijver?
 NL_CHECKCASE_OPA | Opa | Wij vieren Kerst bij Opa en Oma.
+NL_CHECKCASE_PABO | Pabo | Mijn voortgang · Pabo op Niveau
+NL_CHECKCASE_PABO | Pabo | Rekentoets pabo oefenen · gratis instaptoets en proeftoets · Pabo op Niveau
+NL_CHECKCASE_PABO | Pabo | Toelatingstoets aardrijkskunde pabo oefenen · gratis instaptoets en proeftoets · Pabo op Niveau
+NL_CHECKCASE_PABO | Pabo | Toelatingstoets geschiedenis pabo oefenen · gratis instaptoets en proeftoets · Pabo op Niveau
+NL_CHECKCASE_PABO | Pabo | Toelatingstoets natuur en techniek pabo oefenen · gratis instaptoets en proeftoets · Pabo op Niveau
+NL_CHECKCASE_PABO | Pabo | Van instaptoets naar oefenen op jouw niveau: zo ziet Pabo op Niveau eruit op je laptop.
+NL_CHECKCASE_PABO | Pabo | Volledige toegang tot Pabo op Niveau: adaptief oefenen voor de rekentoets en de toelatingstoetsen van de pabo, met proeftoetsen. €39 eenmalig, 12 maanden, zonde
+NL_CHECKCASE_PABO | Pabo | Volledige toegang · Pabo op Niveau
+NL_CHECKCASE_PABO | Pabo | Voor veel pabostudenten is de eigen vaardigheid een struikelblok. Met Pabo op Niveau zie je snel waar je staat en oefen je precies wat je nog nodig hebt.
+NL_CHECKCASE_PABO | Pabo | Wat kost Pabo op Niveau? De instaptoetsen zijn gratis. Volledige toegang kost €39, één keer betalen, voor 12 maanden en alle vier de toetsen. Geen abonnement en
+NL_CHECKCASE_PABO | Pabo | Zo krijg je Pabo op Niveau
+NL_CHECKCASE_PABO | Pabo | Zo krijg je Pabo op Niveau: als student begin je direct met de gratis instaptoetsen, als opleiding vraag je een licentie aan voor je eerstejaars. Zonder student
 NL_CHECKCASE_PAPA | Papa | Er staat: "Papa mag het niet weten."
 NL_SIMPLE_REPLACE_FF | ff | Als ik mijn leerlingen vraag hoe hun weekend was, krijg ik in de klassenapp een duim, een lachend gezichtje of hooguit "ff chillen".
 NL_SIMPLE_REPLACE_FRYSLÂN | Fryslân | Dokkum ligt in Friesland (Fryslân). Het is een van de elf steden van de Elfstedentocht.
@@ -380,11 +432,14 @@ T | t | Kerstversiering is kerst + versiering, aan elkaar. De t van kerst blijft
 T | t | Ster heeft 4 klanken: s, t, e, r.
 T | t | Ster schrijf je s, t, e, r.
 VEEL_DAGEN | 1440 minuten | Een etmaal is 24 uur = 1440 minuten.
+VEEL_DAGEN | 3600 seconden | Een uur heeft 3600 seconden. Van km/u naar m/s deel je door 3,6.
 VLAKBIJ | dichtbij | De maan staat dichtbij, geeft zelf geen licht en heeft geen lucht, en in 1969 liep er de eerste mens op.
 VLAKBIJ | dichterbij | De sirene komt dichterbij en de lichten zijn in haar straat. Je kunt concluderen dat de brandweer daar moest zijn.
 WEEKDAGEN_MAANDEN | Augustus | De volkstelling van Augustus
 WERD_VERWAARLOOST | zijn minst sterk verkleint | "Of op zijn minst sterk verkleint": de schrijver zou ook tevreden zijn als het verschil kleiner wordt.
 WERD_VERWAARLOOST | zijn minst sterk verkleint | Het wordt tijd dat de politiek het jeugdloon afschaft, of op zijn minst sterk verkleint.
+WORDT_OMHULT | verandert | De vrucht wordt rijp en verandert van kleur.
 XXXYJE | : -er | Het klinkt aan het eind hetzelfde: -er.
 XXXYJE | op -er | Ster en ver rijmen: ze eindigen allebei op -er.
+_24_UURS | 24-uursklok | Hoe schrijf je 3 met de 24-uursklok?
 _24_UURS | 24-uursnotatie | In december is het in Sydney (Australië) 10 uur later dan in Nederland. In Sydney is het precies 00:00 uur op 25 december. Hoe laat is het dan in Nederland? Gee

@@ -1,0 +1,24 @@
+// Pabo op Niveau: controle van de vragengenerator voor de rekentoets (pabo/rwt-vragen.js).
+// Maakt per eindterm 400 opgaven (ook in de hoofdrekenvorm) en controleert:
+// tekst, hint en uitleg aanwezig; geen NaN/undefined; meerkeuze met het goede antwoord en zonder dubbele opties;
+// het eigen goede antwoord wordt goed nagekeken; volgorde zonder dubbele blokjes. Alle 37 eindtermen aanwezig.
+require('../pabo/rwt-vragen.js');
+const R = globalThis.RWT;
+const VERWACHT = ['0.1', '0.2', 'A.1', 'A.2', 'A.3', 'A.4', 'A.5', 'B.1', 'B.2', 'B.3', 'B.4', 'B.5', 'B.6', 'B.7', 'B.8', 'B.9', 'B.10', 'B.11',
+  'C.1', 'C.2', 'C.3', 'C.4', 'C.5', 'C.6', 'C.7', 'C.8', 'C.9', 'C.10', 'C.11', 'C.12', 'C.13', 'C.14', 'D.1', 'D.2', 'D.3', 'D.4', 'D.5'];
+let n = 0, fouten = [];
+const ontbreekt = VERWACHT.filter(id => !R.G[id]);
+if (ontbreekt.length) fouten.push('Eindtermen ontbreken: ' + ontbreekt.join(', '));
+for (const g of R.lijst()) for (let i = 0; i < 400; i++) for (const hr of [false, true]) {
+  if (hr && !g.hr) continue;
+  const q = R.maak(g.id, hr); n++;
+  const fout = m => fouten.push(`${g.id}: ${m} — ${JSON.stringify(q).slice(0, 200)}`);
+  if (!q.v || !q.hint || !q.uitleg || !q.uitleg.length) fout('tekst, hint of uitleg ontbreekt');
+  if (/NaN|undefined|Infinity/.test(JSON.stringify(q))) fout('NaN of undefined in de opgave');
+  if (q.soort === 'mc' && (!q.opties.includes(q.a) || q.opties.length < 3 || new Set(q.opties).size !== q.opties.length)) fout('meerkeuze klopt niet');
+  if (q.soort === 'volgorde' && new Set(q.a).size !== q.a.length) fout('dubbele blokjes');
+  if (['getal', 'tijd', 'punt', 'breuk'].includes(q.soort)) { const t = q.soort === 'getal' ? R.antwoordTekst(q).split(' ')[0] : R.antwoordTekst(q); if (R.nakijken(q, t) !== true) fout('eigen antwoord wordt fout nagekeken: ' + t); }
+  if (fouten.length > 20) break;
+}
+if (fouten.length) { console.error(fouten.slice(0, 20).join('\n')); process.exit(1); }
+console.log(`Pabo-rekentoets: ${n} opgaven uit ${R.lijst().length} eindtermen gecontroleerd, alles in orde.`);
