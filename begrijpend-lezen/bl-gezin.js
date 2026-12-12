@@ -19,6 +19,9 @@ const BL_GZ_TERUG = (() => { try {
 // Dan komt Begrijpend Lezen in het leerlingdossier van de leerkracht (alleen getallen: niveau, procent, oefendagen).
 const BL_SCHOOL = (() => { try { const s = new URLSearchParams(location.search).get('school') || ''; return /^[A-Za-z]{2}$/.test(s) ? s.toUpperCase() : '' } catch (e) { return '' } })();
 const blGzAan = () => !!BL_GZ.url;
+// Makerstoegang: op het startscherm (op-niveau.nl/app, zelfde site) 5x tikken op "Alle vakken" en de makerscode invullen.
+// Het startscherm controleert de code en bewaart opn-maker + opn-maker-code. Dan is Begrijpend Lezen zonder koppeling open.
+const blMaker = () => { try { return localStorage.getItem('opn-maker') === '1' && !!localStorage.getItem('opn-maker-code') } catch (e) { return false } };
 const blGekoppeld = () => !!(B && B.gezin && B.gezin.id);
 const blToegang = () => !blGekoppeld() || !B.gezin.toegang || B.gezin.toegang.ok !== false;
 
@@ -100,6 +103,7 @@ function blGzStart(){
   if (BL_GZ_TYPEN && blGekoppeld() && BL_GZ_TERUG) { try { sessionStorage.removeItem('opn-terug') } catch (e) { } location.replace(BL_GZ_TERUG); return true }   // al gekoppeld: meteen terug naar de app
   if (BL_GZ_TYPEN) { blGzKoppelScherm(''); return true }
   if (blGekoppeld()) { blGzSync(); if (!blToegang()) { blGzGesloten(); return true } return false }
+  if (blMaker()) return false;   // makerstoegang van het startscherm (zelfde site): alles open
   if (BL_DICHT && !(typeof blTestAan === 'function' && blTestAan())) { blGzDicht(); return true }
   return false;
 }
