@@ -15,6 +15,11 @@ jobs:
         run: node tools/bl-controle.js
       - name: Kerstquiz en nieuwjaarsquiz (elke vraag compleet, plaatjes aanwezig, geen dubbele vragen)
         run: node tools/quizcheck.mjs
+      - name: Site (knoppen Instaptoets en Meer over, menu's, links, prijzen, toegankelijkheid met axe)
+        run: |
+          npm install --no-save playwright@1.49.1 axe-core@4.10.2
+          npx playwright install --with-deps chromium
+          node tools/sitecontrole.mjs
       - name: Taalcheck (spelling en grammatica met LanguageTool, zie KWALITEIT.md)
         uses: actions/cache@v4
         with:
