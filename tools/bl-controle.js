@@ -214,6 +214,11 @@ for (const nr of [...new Set(BL_EXAMEN.map(t => t.examen))]) {
   }
   for (const [k, [n, l]] of Object.entries(per)) if (n >= 5 && l / n > 0.4) fout(`${k}: goede antwoord ${l} van ${n} keer opvallend het langst (max 40%)`);
 }
+// Vaste regel Op Niveau (Sander 12-12): dezelfde vraag hooguit één keer per oefenronde, toets, instaptoets of oefenexamen,
+// ook niet in een andere vorm of met andere keuzes. Nagekeken paren die geen tweeling zijn staan in tools/bl-tweeling-akkoord.json.
+{ const { nieuw } = require(path.join(__dirname, 'bl-tweeling.js'));
+  for (const u of nieuw) fout(`tweelingvraag in ${u.ronde}: "${u.a}" en "${u.b}" (herstel, of na nakijken: node tools/bl-tweeling.js --akkoord "reden")`);
+}
 const nv = BL_TEKSTEN.reduce((s, t) => s + t.vragen.length, 0);
 const vormen = {}; BL_TEKSTEN.flatMap(t => t.vragen).concat(BL_MICRO.map(m => m.q)).forEach(q => vormen[q.vorm] = (vormen[q.vorm] || 0) + 1);
 console.log(`\n${BL_TEKSTEN.length} teksten, ${nv} vragen, ${BL_MICRO.length} korte oefenteksten. Vormen: ${JSON.stringify(vormen)}`);
