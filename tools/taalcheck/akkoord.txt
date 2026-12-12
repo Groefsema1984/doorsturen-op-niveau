@@ -80,6 +80,8 @@ MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Waarom noemt de schrijver het onderzoek van
 MORFOLOGIK_RULE_NL_NL | Eikepage | Eikepage 14, 1906 DT Limmen
 MORFOLOGIK_RULE_NL_NL | Enfant | Il est né, le divin Enfant
 MORFOLOGIK_RULE_NL_NL | Epperson | Frank Epperson liet per ongeluk limonade met een stokje buiten bevriezen, en zo ontstond de ijslolly.
+MORFOLOGIK_RULE_NL_NL | Equiano | Equiano beschrijft de tocht over de Atlantische Oceaan: honderden mensen dicht op elkaar, in hitte en stank. Veel mensen overleefden deze overtocht niet.
+MORFOLOGIK_RULE_NL_NL | Equiano | Olaudah Equiano werd als kind in Afrika gevangen en verkocht. In zijn boek uit 1789 schrijft hij over de reis (in eigen woorden): we lagen zo dicht op elkaar da
 MORFOLOGIK_RULE_NL_NL | Eratosthenes | Rond 240 voor Christus berekende de Griek Eratosthenes zelfs hoe groot de aarde ongeveer is.
 MORFOLOGIK_RULE_NL_NL | Ethiopisch-orthodoxe | Klopt. De Ethiopisch-orthodoxe kerk viert kerst (Genna) op 7 januari.
 MORFOLOGIK_RULE_NL_NL | Examenbegrip | Examenbegrip · 3 van 3
@@ -169,6 +171,7 @@ MORFOLOGIK_RULE_NL_NL | Nordmann-den | Encyclopaedia Britannica, Nordmann-den
 MORFOLOGIK_RULE_NL_NL | Nordmann-den | Klopt. De Nordmann-den groeit van nature in de Kaukasus en rond de Zwarte Zee. Hij is genoemd naar de bioloog Alexander von Nordmann.
 MORFOLOGIK_RULE_NL_NL | Nordmannspar | De Nordmann-den (Nordmannspar) is de populairste kerstboom. Hij verliest weinig naalden. Eik, berk en wilg zijn loofbomen.
 MORFOLOGIK_RULE_NL_NL | Noviomagus | Nijmegen heette bij de Romeinen Noviomagus. De hoofdstad van het Romeinse Rijk was Rome.
+MORFOLOGIK_RULE_NL_NL | Olaudah | Olaudah Equiano werd als kind in Afrika gevangen en verkocht. In zijn boek uit 1789 schrijft hij over de reis (in eigen woorden): we lagen zo dicht op elkaar da
 MORFOLOGIK_RULE_NL_NL | Oudfranse | Het Oudfranse carole was iets wat je met elkaar deed in een kring.
 MORFOLOGIK_RULE_NL_NL | Oudgermaans | Kerst komt van Christus (Grieks: de gezalfde), Noël van het Latijnse natalis, Yule van een Oudgermaans midwinterfeest en Messias uit het Hebreeuws.
 MORFOLOGIK_RULE_NL_NL | Panettone | De vlag van Italië is groen, wit en rood. Panettone komt uit Milaan, in Italië.
@@ -206,6 +209,7 @@ MORFOLOGIK_RULE_NL_NL | Television | Sveriges Television (SVT)
 MORFOLOGIK_RULE_NL_NL | Thank | Thank you
 MORFOLOGIK_RULE_NL_NL | Theodosius | In 313 kregen christenen onder Constantijn vrijheid van godsdienst. Rond 380 maakte keizer Theodosius het christendom tot staatsgodsdienst. Nero vervolgde juist
 MORFOLOGIK_RULE_NL_NL | Theodosius | Keizer Theodosius maakte het rond 380 tot staatsgodsdienst.
+MORFOLOGIK_RULE_NL_NL | Thucydides | De Atheense leider Pericles in een toespraak uit 431 v.C., zoals de geschiedschrijver Thucydides die opschreef (vrij vertaald): “Onze staatsvorm heet democratie
 MORFOLOGIK_RULE_NL_NL | Timeanddate | Timeanddate, zonnewende in december
 MORFOLOGIK_RULE_NL_NL | Tió | De Tió de Nadal is een houtblok met een gezicht en een dekentje. Kinderen "voeren" het in december. Met kerst slaan ze erop en zingen ze, en dan "geeft" het sno
 MORFOLOGIK_RULE_NL_NL | Tió | Wat is de Tió de Nadal, een gewoonte in Catalonië (Spanje)?
