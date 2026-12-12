@@ -17,6 +17,8 @@ jobs:
         run: node tools/app-domeinen.mjs
       - name: Kerstquiz en nieuwjaarsquiz (elke vraag compleet, plaatjes aanwezig, geen dubbele vragen)
         run: node tools/quizcheck.mjs
+      - name: Uitlegfilmpjes (bestanden compleet, koppeling klopt)
+        run: node tools/uitleg-check.mjs
       - name: Taalcheck (spelling en grammatica met LanguageTool, zie KWALITEIT.md)
         uses: actions/cache@v4
         with:
