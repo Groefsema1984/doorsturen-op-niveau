@@ -14249,4 +14249,56 @@ const BL_SAMENVAT = [
     ] }
 ];
 
-if (typeof module !== 'undefined') module.exports = { BL_THEMAS, BL_TEKSTEN, BL_MICRO, BL_VOORKENNIS, BL_VOORDOEN, BL_BEGRIPPEN, BL_EXAMEN, BL_SAMENVAT };
+// Open examenvragen bij de oefenexamens: oefenen na de uitslag, met de gratis app-check (kernwoorden, lengte, checklist).
+// Telt nooit mee. De tekst van de leerling wordt niet bewaard en niet verstuurd. Per examentekst één vraag, nooit dezelfde inhoud als een vraag uit het examen zelf.
+const BL_EXAMEN_OPEN = {
+  'ex1-1': [{ begrip: 'informatie', v: 'Leg in je eigen woorden uit hoe de voedselbank ervoor zorgt dat er minder eten wordt weggegooid.',
+    kern: ['supermarkt|winkel|fabrikant|boer', 'datum|deuk|verkoopt|verkopen', 'weggegooid|weggooien|verspild|gebruikt'], min: 10, max: 40,
+    checklist: ['Ik zeg waar het eten vandaan komt.', 'Ik zeg wat voor eten het is.', 'Ik schrijf in mijn eigen woorden.'],
+    voorbeeld: 'De voedselbank krijgt eten van supermarkten, fabrikanten en boeren dat nog goed is, maar niet meer wordt verkocht, zoals melk die bijna over de datum is. Anders zou dat eten worden weggegooid.' }],
+  'ex1-2': [{ begrip: 'argumentatie', v: 'De schrijver geeft twee argumenten voor zijn standpunt. Schrijf die twee argumenten op in je eigen woorden.',
+    kern: ['veilig|gewond|ogen|handen|slachtoffer', 'dieren|honden|katten|vogels'], min: 8, max: 35,
+    checklist: ['Ik noem twee argumenten.', 'Ik noem geen tegenargument.', 'Ik schrijf in mijn eigen woorden.'],
+    voorbeeld: 'Zelf vuurwerk afsteken is niet veilig: mensen raken gewond aan hun ogen of handen. En dieren zoals honden, katten en vogels worden er erg bang van.' }],
+  'ex1-3': [{ begrip: 'informatie', v: 'Je wilt buddy worden. Wat moet je doen? Noem twee stappen uit de tekst.',
+    kern: ['aanmelden|meld|aanmelding', 'bakker|schoolapp|lokaal', 'training'], min: 8, max: 35,
+    checklist: ['Ik noem twee stappen.', 'Ik zet de stappen in de goede volgorde.', 'Ik noem bij wie je je meldt.'],
+    voorbeeld: 'Je meldt je vóór 15 januari aan bij mevrouw Bakker, met een bericht of in lokaal 1.12. Daarna krijg je een korte training.' }],
+  'ex2-1': [{ begrip: 'informatie', v: 'Vroeger stond bij elke sluis een sluiswachter. Leg in je eigen woorden uit hoe één bedienaar nu soms meerdere sluizen tegelijk in de gaten kan houden.',
+    kern: ['afstand|centrale', 'camera', 'schipper|praat|spreekt|radio|marifoon'], min: 12, max: 45,
+    checklist: ['Ik noem waar de bedienaar zit.', 'Ik noem hoe hij de boten ziet.', 'Ik noem hoe hij met de schippers praat.'],
+    voorbeeld: 'De bedienaar zit in een centrale post en bedient de sluizen op afstand. Met camera’s kijkt hij of de boten goed liggen, en via de marifoon praat hij met de schippers.' }],
+  'ex2-2': [{ begrip: 'argumentatie', v: 'Noem in je eigen woorden de twee argumenten die de schrijver geeft voor een telefoonvrije pauze.',
+    kern: ['praten|kletsen|samen|elkaar', 'veilig|pesten|foto'], min: 8, max: 35,
+    checklist: ['Ik noem twee argumenten.', 'Ik noem geen nadeel of oplossing.', 'Ik schrijf in mijn eigen woorden.'],
+    voorbeeld: 'Zonder telefoon praten leerlingen in de pauze weer met elkaar. En de pauze wordt veiliger, omdat er minder stiekem foto’s worden gemaakt en gedeeld.' }],
+  'ex2-3': [{ begrip: 'hoofdgedachte', v: 'Opa vindt de zelfscankassa eerst helemaal niks en op het eind een uitstekende uitvinding. Leg uit wat ervoor zorgt dat zijn mening verandert.',
+    kern: ['piepje|scan|scannen|lukt', 'uitvinding|goed|uitstekend'], min: 12, max: 45,
+    checklist: ['Ik noem wat opa eerst vindt.', 'Ik noem het moment waarop het verandert.', 'Ik noem wat opa er op het eind van vindt.'],
+    voorbeeld: 'Eerst denkt opa dat het apparaat kapot is. Als er eindelijk een piepje klinkt en het scannen lukt, is hij trots en wil hij alles scannen. Daarom vindt hij het op het eind een uitstekende uitvinding.' }],
+  'ex3-1': [{ begrip: 'informatie', v: 'Veel jongeren slapen in het weekend lang uit. Leg uit waarom dat volgens de tekst het probleem niet oplost.',
+    kern: ['ritme', 'maandag', 'balans|verder|erger|slechter'], min: 12, max: 40,
+    checklist: ['Ik noem wat er met het ritme gebeurt.', 'Ik noem wanneer je dat merkt.', 'Ik schrijf in mijn eigen woorden.'],
+    voorbeeld: 'Door lang uit te slapen raakt je ritme nog meer uit balans. Op maandagochtend kom je daardoor nog moeilijker uit bed, dus het slaaptekort wordt eerder groter dan kleiner.' }],
+  'ex3-2': [{ begrip: 'argumentatie', v: 'Leg in je eigen woorden uit hoe de heffing in het Verenigd Koninkrijk ervoor zorgde dat frisdrank minder zoet werd.',
+    kern: ['fabrikant', 'suiker', 'betalen|heffing|belasting'], min: 12, max: 45,
+    checklist: ['Ik noem wie de heffing moest betalen.', 'Ik leg uit wat die partij daarom deed.', 'Ik noem wat de klant ervan merkte.'],
+    voorbeeld: 'Fabrikanten moesten betalen voor frisdrank met veel suiker. Om minder te hoeven betalen, deden ze minder suiker in hun drankjes. Zo werd de frisdrank in de winkel vanzelf minder zoet.' }],
+  'ex3-3': [{ begrip: 'informatie', v: 'Leg uit hoe een webwinkel volgens alinea 4 een product beter kan laten lijken dan het is. Noem twee manieren.',
+    kern: ['beste|bovenaan', 'eigen winkel|eigen|gekocht'], min: 12, max: 45,
+    checklist: ['Ik noem twee manieren.', 'Ik haal ze uit alinea 4.', 'Ik schrijf in mijn eigen woorden.'],
+    voorbeeld: 'De webwinkel zet de beste beoordelingen bovenaan. Of de winkel laat alleen recensies zien van mensen die het product in die eigen winkel hebben gekocht.' }],
+  'ex4-1': [{ begrip: 'informatie', v: 'Wat laat het Britse experiment met de telefoonnummers volgens de onderzoekers zien? Noem ook de kanttekening die de schrijver erbij maakt.',
+    kern: ['creatief|creativiteit|toepassingen|ideeën', 'saai|verveling|verveeld|dagdromen', 'kleine groep|klein|vervolgonderzoek'], min: 20, max: 60,
+    checklist: ['Ik noem de uitkomst van het experiment.', 'Ik noem de verklaring van de onderzoekers.', 'Ik noem de kanttekening.'],
+    voorbeeld: 'Wie zich eerst verveelde met een saaie taak, bedacht daarna meer ideeën bij een creativiteitstest. Volgens de onderzoekers gaat een verveeld brein dagdromen, en dat helpt bij nieuwe ideeën. Maar het ging om een kleine groep, en vervolgonderzoek vond niet altijd hetzelfde.' }],
+  'ex4-2': [{ begrip: 'argumentatie', v: 'Veel mensen zeggen dat ouderen en mensen met een beperking dan niet meer in de stad kunnen komen. Welke oplossingen geeft de schrijver daarvoor?',
+    kern: ['uitzondering', 'pendelbus|bus', 'rand|parkeerterrein'], min: 12, max: 45,
+    checklist: ['Ik noem de uitzonderingen.', 'Ik noem het vervoer vanaf de rand van de stad.', 'Ik schrijf in mijn eigen woorden.'],
+    voorbeeld: 'Er moeten uitzonderingen blijven voor bewoners, hulpdiensten en mensen die slecht ter been zijn. En er moeten goede pendelbussen rijden vanaf parkeerterreinen aan de rand van de stad.' }],
+  'ex4-3': [{ begrip: 'informatie', v: 'Ook een eerlijke getuige kan zich vergissen. Noem twee oorzaken uit de tekst.',
+    kern: ['vraag|sturend|sturende', 'media|beelden'], min: 10, max: 45,
+    checklist: ['Ik noem twee oorzaken.', 'Ik haal ze uit alinea 4.', 'Ik schrijf in mijn eigen woorden.'],
+    voorbeeld: 'Een politieagent kan een sturende vraag stellen. En de getuige kan later in de media beelden van een verdachte hebben gezien, waardoor zijn herinnering verandert.' }]
+};
+if (typeof module !== 'undefined') module.exports = { BL_THEMAS, BL_TEKSTEN, BL_MICRO, BL_VOORKENNIS, BL_VOORDOEN, BL_BEGRIPPEN, BL_EXAMEN, BL_SAMENVAT, BL_EXAMEN_OPEN };

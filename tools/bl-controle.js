@@ -1,7 +1,7 @@
 // Controle van de inhoud van Begrijpend lezen (begrijpend-lezen/bl-teksten.js).
 // node tools/bl-controle.js   -> rood (exit 1) bij fouten, waarschuwingen alleen ter info
 const path = require('path');
-const { BL_THEMAS, BL_TEKSTEN, BL_MICRO, BL_VOORKENNIS = {}, BL_VOORDOEN = [], BL_BEGRIPPEN = [], BL_EXAMEN = [], BL_SAMENVAT = [] } = require(path.join(__dirname, '..', 'begrijpend-lezen', 'bl-teksten.js'));
+const { BL_THEMAS, BL_TEKSTEN, BL_MICRO, BL_VOORKENNIS = {}, BL_VOORDOEN = [], BL_BEGRIPPEN = [], BL_EXAMEN = [], BL_SAMENVAT = [], BL_EXAMEN_OPEN = {} } = require(path.join(__dirname, '..', 'begrijpend-lezen', 'bl-teksten.js'));
 const { NORM, maat } = require(path.join(__dirname, 'bl-leesbaar.js'));
 const LANCERING = process.argv.includes('--lancering');   // strengere eisen: alles wat nodig is om live te gaan
 const KRITISCH_VANAF = 5, PER_NIVEAU = 24, TOETS_MIN = 15;
@@ -213,6 +213,18 @@ for (const nr of [...new Set(BL_EXAMEN.map(t => t.examen))]) {
     per[k] = per[k] || [0, 0]; per[k][0]++; if (ok.t.length > max && ok.t.length >= 1.25 * max) per[k][1]++;
   }
   for (const [k, [n, l]] of Object.entries(per)) if (n >= 5 && l / n > 0.4) fout(`${k}: goede antwoord ${l} van ${n} keer opvallend het langst (max 40%)`);
+}
+// Open examenvragen (oefenen na de uitslag, telt nooit mee): bij een bestaande examentekst, kernwoorden, lengte, checklist,
+// en het voorbeeldantwoord moet zelf door de app-check komen (alle kernwoorden, binnen de lengte).
+{ const zc = require(path.join(__dirname, '..', 'begrijpend-lezen', 'zelfcheck.js'));
+  for (const [id, lijst] of Object.entries(BL_EXAMEN_OPEN)) {
+    if (!BL_EXAMEN.some(t => t.id === id)) fout(`open vraag bij onbekende examentekst ${id}`);
+    for (const o of lijst) {
+      if (!o.v || !BL_BEGRIPPEN.some(b => b.id === o.begrip)) fout(`${id} open vraag: vraag of examenbegrip ontbreekt`);
+      if (!(o.kern || []).length || !(o.min < o.max) || (o.checklist || []).length < 2 || !o.voorbeeld) fout(`${id} open vraag: kern, lengte, checklist of voorbeeld ontbreekt`);
+      else { const r = zc.zcBeoordeel(o.voorbeeld, o); if (r.mist.length || r.teKort || r.teLang) fout(`${id} open vraag: voorbeeldantwoord haalt de app-check niet (${r.mist.join(', ')} ${r.woorden} woorden)`) }
+    }
+  }
 }
 // Vaste regel Op Niveau (Sander 12-12): dezelfde vraag hooguit één keer per oefenronde, toets, instaptoets of oefenexamen,
 // ook niet in een andere vorm of met andere keuzes. Nagekeken paren die geen tweeling zijn staan in tools/bl-tweeling-akkoord.json.
