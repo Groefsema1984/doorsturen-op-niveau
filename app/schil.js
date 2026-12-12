@@ -69,7 +69,22 @@ function schilNiveau(g){
 // Adres van een vak, met Slimme Start (?slim=15) of gewoon. In de browser met ?schil=1, zodat het vak de weg terug kent.
 function schilVakUrl(u, slim){
   const gr = schilGroep(), extra = [slim ? 'slim=15' : '', winkelApp() ? '' : 'schil=1', gr ? 'groep=' + gr : ''].filter(Boolean).join('&');
-  return (extra ? u + (u.indexOf('?') > -1 ? '&' : '?') + extra : u) + schilMakerHash(u);
+  const k = schilKoppelCode(u), alles = [extra, k ? 'koppel=' + k : ''].filter(Boolean).join('&');
+  return (alles ? u + (u.indexOf('?') > -1 ? '&' : '?') + alles : u) + schilMakerHash(u);
+}
+// Koppelen in één keer: koppel.html zet per vak de code klaar (opn-koppel-links). De eerste keer dat het kind een vak opent,
+// geven we die code mee en koppelt het vak zichzelf stil. Een vak dat al gekoppeld is, negeert de code. Na 7 dagen is een code verlopen.
+function schilKoppelCode(u){
+  try {
+    const l = JSON.parse(localStorage.getItem('opn-koppel-links') || '{}') || {}, a = new URL(u, location.href), open = schilOpen();
+    for (const id in l) {
+      const x = l[id], vu = open[id];
+      if (!x || !vu || !/^[A-Z0-9-]{8,12}$/.test(x.c || '') || Date.now() - (+x.t || 0) > 7 * 864e5) continue;
+      const b = new URL(vu, location.href);
+      if (b.origin === a.origin && a.pathname.indexOf(b.pathname) === 0) return x.c;
+    }
+  } catch (e) {}
+  return '';
 }
 // Groep één keer kiezen: alleen een getal 3-14 op dit apparaat (3-8 = groep 3-8, 9-14 = klas 1-6). Elk vak leest ?groep= en kiest dan zelf de groep voor.
 function schilGroep(){ try { const n = +localStorage.getItem('opn-groep'); return n >= 3 && n <= 14 ? n : 0 } catch (e) { return 0 } }
