@@ -13,6 +13,8 @@ jobs:
           node-version: 22
       - name: Begrijpend lezen, inhoud (plekken, één goed antwoord, afwisseling, leesniveau)
         run: node tools/bl-controle.js
+      - name: App (elk vak op het startscherm opent in de Op Niveau-app)
+        run: node tools/app-domeinen.mjs
       - name: Kerstquiz en nieuwjaarsquiz (elke vraag compleet, plaatjes aanwezig, geen dubbele vragen)
         run: node tools/quizcheck.mjs
       - name: Taalcheck (spelling en grammatica met LanguageTool, zie KWALITEIT.md)
