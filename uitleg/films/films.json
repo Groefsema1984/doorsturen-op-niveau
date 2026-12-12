@@ -274,5 +274,59 @@
   "vak": "rekenen",
   "groep": 7,
   "titel": "Het gemiddelde"
+ },
+ {
+  "id": "gs5-hunebedden",
+  "vak": "geschiedenis",
+  "groep": 5,
+  "titel": "De eerste boeren en hunebedden"
+ },
+ {
+  "id": "gs5-romeinen",
+  "vak": "geschiedenis",
+  "groep": 5,
+  "titel": "De Romeinen in Nederland"
+ },
+ {
+  "id": "gs6-gouden-eeuw",
+  "vak": "geschiedenis",
+  "groep": 6,
+  "titel": "De Gouden Eeuw"
+ },
+ {
+  "id": "gs7-fabrieken",
+  "vak": "geschiedenis",
+  "groep": 7,
+  "titel": "De tijd van fabrieken"
+ },
+ {
+  "id": "gs8-tweede-wereldoorlog",
+  "vak": "geschiedenis",
+  "groep": 8,
+  "titel": "De Tweede Wereldoorlog"
+ },
+ {
+  "id": "gs5-monniken-ridders",
+  "vak": "geschiedenis",
+  "groep": 5,
+  "titel": "Monniken en ridders"
+ },
+ {
+  "id": "gs6-steden-staten",
+  "vak": "geschiedenis",
+  "groep": 6,
+  "titel": "Steden en staten"
+ },
+ {
+  "id": "gs6-ontdekkers-hervormers",
+  "vak": "geschiedenis",
+  "groep": 6,
+  "titel": "Ontdekkers en hervormers"
+ },
+ {
+  "id": "gs7-pruiken-revoluties",
+  "vak": "geschiedenis",
+  "groep": 7,
+  "titel": "Pruiken en revoluties"
  }
 ]
