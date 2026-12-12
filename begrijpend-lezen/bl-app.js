@@ -27,7 +27,8 @@ const blSes = (k, v) => { try { if (v === undefined) return sessionStorage.getIt
     blSes('opn-slim-volgend', deel === 'herhaal' && /^[A-Za-z &]{2,30}$/.test(volgend) ? volgend : null);
   }
   if (/[?&]test=1/.test(location.search)) blSes('opn-test', '1');
-  if (/[?&](slim|test|schil|deel|volgend)=/.test(location.search)) history.replaceState(null, '', location.pathname + location.hash);
+  // ?koppel= blijft staan: bl-gezin.js leest die code daarna (koppelen in één keer vanaf het startscherm)
+  if (/[?&](slim|test|schil|deel|volgend)=/.test(location.search)) { const kp = new URLSearchParams(location.search).get('koppel'); history.replaceState(null, '', location.pathname + (kp ? '?koppel=' + encodeURIComponent(kp) : '') + location.hash); }
 } catch (e) { } })();
 
 // ---------- voortgang voor het startscherm ----------
