@@ -104,6 +104,7 @@ MORFOLOGIK_RULE_NL_NL | Grinch | De Grinch
 MORFOLOGIK_RULE_NL_NL | Grinch | In "How the Grinch Stole Christmas!" van Dr. Seuss wil de groene Grinch kerst stelen van de inwoners van Whoville.
 MORFOLOGIK_RULE_NL_NL | Harper’s | Hij tekende voor het tijdschrift Harper’s Weekly.
 MORFOLOGIK_RULE_NL_NL | Harper’s | Thomas Nast tekende de Kerstman vanaf 1863 in Harper’s Weekly. Zijn tekeningen bepaalden voor een groot deel hoe de Kerstman eruitziet.
+MORFOLOGIK_RULE_NL_NL | Hatta | Soekarno en Hatta riepen op 17 augustus 1945 de onafhankelijkheid uit. Nederland voerde daarna nog jaren oorlog en droeg pas in december 1949 de soevereiniteit 
 MORFOLOGIK_RULE_NL_NL | Hatta | Soekarno en Hatta waren leiders van de nationalistische beweging. Soekarno werd de eerste president.
 MORFOLOGIK_RULE_NL_NL | Hatta | Uit de proclamatie van 17 augustus 1945, vrij vertaald: “Wij, het volk van Indonesië, verklaren hierbij de onafhankelijkheid van Indonesië.” Ondertekend door So
 MORFOLOGIK_RULE_NL_NL | Hefboomwet | Hefboomwet: 30 × 2 = 60. Dus 40 × afstand = 60, en de afstand is 60 : 40 = 1,5 m. Het zwaardere kind zit dichter bij het draaipunt.

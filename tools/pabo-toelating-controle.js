@@ -21,7 +21,7 @@ for (const vak of ['aardrijkskunde', 'geschiedenis', 'natuur-en-techniek']) {
     if (q.fig && (!q.fig.alt || !fs.existsSync(path.resolve('pabo/fig/' + q.fig.id + '.svg')))) fout(`${w}: figuur ${q.fig.id} ontbreekt of heeft geen alt-tekst (draai node tools/pabo-fig/maak.js)`);
     if (gezien.has(sleutel)) fout(`${w}: dubbele vraag`); gezien.add(sleutel);
     if (q.soort === 'mc') {
-      if (q.opties.length !== 4 || new Set(q.opties).size !== 4) fout(`${w}: meerkeuze moet 4 verschillende antwoorden hebben`);
+      if (![3, 4].includes(q.opties.length) || new Set(q.opties).size !== q.opties.length) fout(`${w}: meerkeuze moet 3 of 4 verschillende antwoorden hebben (drie- of vierkeuze, zoals in de toets)`);
       if (q.vast ? !q.opties.includes(q.goed) : q.opties[0] !== q.goed) fout(`${w}: ${q.vast ? 'goede antwoord staat niet bij de opties' : 'eerste antwoord moet het goede zijn'}`);
     } else if (q.soort === 'volgorde') { if (!(q.items.length >= 3)) fout(`${w}: volgorde te kort`); }
     else if (q.soort === 'jo') { if (!q.stellingen.length || q.stellingen.some(s => typeof s[1] !== 'boolean')) fout(`${w}: stellingen fout`); }
