@@ -271,11 +271,19 @@ function schilGekoppeld(){
   if (!v) return;
   try { const o = JSON.parse(localStorage.getItem('opn-vakken') || '{}') || {}; o[v.id] = v.url; localStorage.setItem('opn-vakken', JSON.stringify(o)) } catch (e) {}
 }
+// iPad/iPhone: een beginschermicoon met "Open als webapp" AAN heeft een eigen, lege opslag. De koppeling uit Safari is daar niet.
+// Dan leggen we uit hoe het wel goed gaat (icoon opnieuw zetten met "Open als webapp" uit).
+function schilWebappLet(OPEN){
+  if (winkelApp() || navigator.standalone !== true || Object.keys(OPEN).length) return '';
+  return `<div class="s-let" role="note"><b>Zijn je vakken in Safari wel gekoppeld?</b>
+    <p>Dit icoon kan die koppeling niet zien. Verwijder dit icoon. Open op-niveau.nl/app in Safari, tik op het deelknopje en kies Zet op beginscherm. Zet daar Open als webapp uit.</p></div>`;
+}
 function schilScherm(){
   schilGekoppeld();
   const van = /[?&]van=kerst/.test(location.search), vanNj = /[?&]van=nieuwjaar/.test(location.search), OPEN = schilOpen(), VG = schilVoortgang();
   if (schilSlimVerder(OPEN)) return;
   app(`<section class="s-welkom"><h1 id="sKop">Alle vakken</h1><p class="zacht">Kies wat je wilt doen.</p>${schilGroepBlok()}</section>
+    ${schilWebappLet(OPEN)}
     ${schilSlimBlok(OPEN, VG)}
     <div class="${vanNj ? 's-uitgelicht' : ''}">${schilNieuwjaar()}</div>
     <div class="${van ? 's-uitgelicht' : ''}">${schilKerst()}</div>

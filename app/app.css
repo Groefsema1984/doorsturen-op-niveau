@@ -211,3 +211,6 @@ body.k-klas .k-film{max-width:520px}
 .s-dlgin .s-groeprij span{text-align:center}
 .s-groepknop{min-width:44px;min-height:44px;border-radius:12px;border:2px solid var(--on-lijn);background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
 .s-groepknop.gekozen,.s-groepknop:hover{border-color:var(--on-navy);background:var(--on-navy);color:#fff}
+
+.s-let{margin:0 0 16px;padding:14px 16px;border-radius:14px;background:#FFF4E5;border:2px solid #F28C28;color:#0C1D48}
+.s-let p{margin:6px 0 0}
