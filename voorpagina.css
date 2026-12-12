@@ -119,7 +119,7 @@ a.vp-deur:hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(12,
 
 /* ---------- vragen en voettekst ---------- */
 .vp #vragen{padding-bottom:3.4rem}
-.vp-voet .vp-onderwerpen{max-width:1120px;margin:0 auto;padding:2.2rem max(16px,1.5rem) .6rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}
+.vp-voet .vp-onderwerpen{max-width:1120px;margin:0 auto;padding:2.2rem max(16px,1.5rem) .6rem;display:grid;grid-template-columns:repeat(5,1fr);gap:1.4rem}
 .vp-onderwerpen h2{font:700 .9rem var(--on-kop);color:#fff;margin:0 0 .5rem}
 .vp-onderwerpen ul{list-style:none;padding:0;margin:0}
 .vp-onderwerpen li{margin:.3rem 0}

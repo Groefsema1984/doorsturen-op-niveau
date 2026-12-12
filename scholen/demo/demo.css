@@ -7,7 +7,8 @@
 .dm-vak{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.4rem;padding:1.1rem .8rem;border:1px solid #E2E5EC;border-radius:16px;background:#fff;color:#0C1D48;text-decoration:none}
 .dm-vak:hover,.dm-vak:focus{border-color:#22B8A7;box-shadow:0 0 0 2px #22B8A7}
 .dm-vak small{color:#5B6478}
-.dm-vak.dicht{opacity:.55}
+.dm-vak.dicht{background:#F1F3F7;border-style:dashed}
+.dm-vak.dicht img{opacity:.55}
 .dm-twee{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
 @media (max-width:760px){.dm-twee{grid-template-columns:1fr}}
 .dm-film{margin:0}
