@@ -8,6 +8,13 @@ const BL_DICHT = true;
 const BL_GZ = { url: typeof window !== 'undefined' && typeof window.GEZIN_URL === 'string' ? window.GEZIN_URL : 'https://pgdnappzbdlukhtjpkhk.supabase.co', app: 'lezen' };
 const blGzSchoon = c => String(c || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 12);
 const BL_GZ_LINK = (() => { try { return blGzSchoon(new URLSearchParams(location.search).get('koppel')) } catch (e) { return '' } })();
+// Koppelen in één keer: het startscherm geeft de apparaatsleutel mee in het #-deel (#opnk=id.sleutel). Verloopt niet.
+let BL_GZ_SLEUTEL = (() => { try {
+  const m = /[#&]opnk=([0-9a-fA-F-]{8,40})\.([A-Za-z0-9_-]{16,100})/.exec(decodeURIComponent(location.hash || ''));
+  if (!m) return null;
+  try { history.replaceState(null, '', location.pathname + location.search) } catch (e) { }
+  return { i: m[1], t: m[2] };
+} catch (e) { return null } })();
 // ?koppelen=1 (vanuit de app: "Ik heb een koppelcode"), ?terug=https://op-niveau.nl/... (na het koppelen daarheen)
 const BL_GZ_TYPEN = (() => { try { return /[?&]koppelen=1/.test(location.search) } catch (e) { return false } })();
 const BL_GZ_TERUG = (() => { try {
@@ -52,7 +59,8 @@ function blDossierVak(){
 function blGzStand(t){ if (t && B.gezin) B.gezin.toegang = { ok: !!t.ok, tot: t.tot ? +new Date(t.tot) || t.tot : 0, status: t.status || '' } }
 
 async function blKoppel(code){
-  const j = await blGzPost({ actie: 'koppel', code });
+  const sl = !code && BL_GZ_SLEUTEL;
+  let j; try { j = await blGzPost(sl ? { actie: 'koppel', id: sl.i, token: sl.t } : { actie: 'koppel', code }) } catch (e) { BL_GZ_SLEUTEL = null; throw e }
   B.gezin = { id: j.id, code: j.code, naam: j.naam || '' };
   const k = String(j.klas || ''), g = /(\d)/.exec(k), vo = /klas|brug|vmbo|havo|vwo/i.test(k);
   const bb = g && +g[1] >= 4 ? (/havo/i.test(k) ? 13 + Math.min(+g[1], 5) - 4 : /vwo/i.test(k) ? 15 + Math.min(+g[1], 6) - 4 : 0) : 0;   // havo 4 = 13, vwo 4 = 15
@@ -99,6 +107,11 @@ if (typeof document !== 'undefined') document.addEventListener('visibilitychange
 function blGzStart(){
   if (!blGzAan()) return false;
   if (BL_SCHOOL && !(B.gezin && B.gezin.via === 'school')) { blSchoolScherm(); return true }
+  if (BL_GZ_SLEUTEL && !blGekoppeld()) {   // stil koppelen met de sleutel van het startscherm; lukt dat niet, dan het gewone koppelscherm
+    app(`<div class="k-kaart k-midden bl-klaar"><span class="k-groot" aria-hidden="true">🔗</span><h1>Even geduld…</h1><p>We koppelen dit apparaat.</p></div>`);
+    blKoppel('').then(() => { B.groep ? thuis() : kiesGroep() }).catch(() => blGzKoppelScherm(BL_GZ_LINK || ''));
+    return true;
+  }
   if (BL_GZ_LINK && blGekoppeld()) { try { history.replaceState(null, '', location.pathname + location.hash) } catch (e) { } }   // al gekoppeld: code negeren
   else if (BL_GZ_LINK) { blGzKoppelScherm(BL_GZ_LINK); return true }
   if (BL_GZ_TYPEN && blGekoppeld() && BL_GZ_TERUG) { try { sessionStorage.removeItem('opn-terug') } catch (e) { } location.replace(BL_GZ_TERUG); return true }   // al gekoppeld: meteen terug naar de app
