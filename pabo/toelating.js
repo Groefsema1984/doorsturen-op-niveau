@@ -1,6 +1,6 @@
 /* ===== Pabo op Niveau: oefenen voor de toelatingstoetsen aardrijkskunde, geschiedenis en natuur en techniek =====
    Eén motor voor de drie vakken. De vragen staan in tt-<vak>.js (window.TT).
-   Schermen (via #): #instap (gratis instaptoets, 20 vragen), #oefenen (per thema of tijdvak), #proef (proeftoets, 60 meerkeuzevragen).
+   Schermen (via #): #instap (gratis instaptoets, 20 vragen), #oefenen (per thema of tijdvak), #proef (proeftoets, 60 meerkeuzevragen in 120 minuten, met terugbladeren en markeren zoals de echte toets).
    Er gaat niets naar een server. Alleen de voortgang per leerdoel blijft op dit apparaat (localStorage), zonder naam. */
 (function () {
   'use strict';
@@ -118,7 +118,7 @@
       <div class="p-keuzes">
         <a class="p-keuze" href="#instap"><b>Gratis instaptoets</b><span>20 vragen, ongeveer 20 minuten. Daarna zie je per onderdeel waar je staat.</span></a>
         <a class="p-keuze${dicht}" href="#oefenen"><b>Oefenen per ${esc(T.groepWoord)}</b><span>${T.vragen.length} vragen bij alle leerdoelen, adaptief op drie niveaus, met uitleg bij elk antwoord.</span></a>
-        <a class="p-keuze${dicht}" href="#proef"><b>Proeftoets</b><span>60 meerkeuzevragen, net als de echte toets. Uitslag per onderdeel.</span></a>
+        <a class="p-keuze${dicht}" href="#proef"><b>Proeftoets</b><span>60 meerkeuzevragen in 120 minuten, met terugbladeren en markeren, net als de echte toets. Uitslag per onderdeel.</span></a>
       </div>
       ${open ? '' : '<p class="p-voet">De instaptoets is gratis. Oefenen, herhalen en de proeftoets horen bij volledige toegang: alle vier de toetsen, een jaar lang. <a href="../toegang.html">Bekijk volledige toegang</a>.</p>'}
       ${herhaalKnop(d.g)}
@@ -229,15 +229,73 @@
       const alle = schud(meerAfwisseling(trek(T.instap, false))), mc = alle.filter(q => q.soort === 'mc'), rest = alle.filter(q => q.soort !== 'mc');
       vragen = []; while (mc.length || rest.length) { const tweeMc = vragen.length >= 2 && vragen.slice(-2).every(q => q.soort === 'mc'); vragen.push((tweeMc && rest.length) || !mc.length ? rest.pop() : mc.pop()); }
     } else vragen = schud(trek(T.proef, true));
-    S = { modus: soort, vragen: vragen.map(maak), i: 0, toets: true, antw: [] };
+    S = { modus: soort, vragen: vragen.map(maak), i: 0, toets: true, antw: [], keuzes: [], markeer: [] };
     const tekst = soort === 'instap'
       ? `Twintig vragen uit alle onderdelen van de toelatingstoets ${T.vakNaam}. Je ziet de antwoorden en de uitleg aan het eind.`
-      : `Zestig meerkeuzevragen, verdeeld over de onderdelen zoals in de echte toets. Neem er rustig de tijd voor. Je kunt niet terug naar een eerdere vraag. Aan het eind zie je per onderdeel hoe je ervoor staat.`;
+      : `Zestig meerkeuzevragen in 120 minuten, verdeeld over de onderdelen zoals in de echte toets. Net als op de toetsdag kun je terugbladeren, een vraag markeren om er later naar terug te gaan en vragen overslaan. Een vraag zonder antwoord telt als fout. Als de tijd om is, wordt de toets vanzelf afgerond.`;
     doos.innerHTML = `<div class="p-kaart"><h2 tabindex="-1" id="pVraag">${soort === 'instap' ? 'Instaptoets' : 'Proeftoets'} ${esc(T.vakNaam)}</h2><p>${esc(tekst)}</p>
       <div class="p-knoppen"><button type="button" class="on-knop on-knop-actie" id="pGo">Start</button><a class="on-knop on-knop-rand" href="#">Terug</a></div></div>`;
-    $('#pGo').onclick = toetsVraag; $('#pVraag').focus({ preventScroll: true });
+    $('#pGo').onclick = () => { if (S.modus === 'proef') startKlok(); toetsVraag(); }; $('#pVraag').focus({ preventScroll: true });
+  }
+  // ---------- proeftoets in de vorm van de echte toets: klok, terugbladeren, markeren ----------
+  const DUUR = 120 * 60 * 1000;
+  let klok = null;
+  function stopProefKlok() { if (klok) clearInterval(klok); klok = null; }
+  function startKlok() {
+    stopProefKlok(); S.eind = Date.now() + DUUR;
+    klok = setInterval(() => {
+      if (!S || S.modus !== 'proef' || !S.eind) return stopProefKlok();
+      const rest = S.eind - Date.now();
+      if (rest <= 0) { stopProefKlok(); return rondAf(true); }
+      toonKlok(rest);
+    }, 1000);
+  }
+  function toonKlok(rest) {
+    const el = $('#pKlok'); if (!el) return;
+    const m = Math.floor(rest / 60000), sec = Math.floor(rest / 1000) % 60;
+    el.textContent = `${m}:${String(sec).padStart(2, '0')}`;
+    el.classList.toggle('bijna', rest < 10 * 60 * 1000);
+  }
+  function raster() {
+    return `<nav class="p-raster" aria-label="Alle vragen">${S.vragen.map((_, i) => {
+      const st = [S.keuzes[i] != null ? 'gedaan' : '', S.markeer[i] ? 'vlag' : '', i === S.i ? 'nu' : ''].filter(Boolean).join(' ');
+      const lab = `Vraag ${i + 1}${S.keuzes[i] != null ? ', beantwoord' : ', nog open'}${S.markeer[i] ? ', gemarkeerd' : ''}`;
+      return `<button type="button" class="${st}" data-ga="${i}" aria-label="${lab}"${i === S.i ? ' aria-current="step"' : ''}>${i + 1}</button>`;
+    }).join('')}</nav>`;
+  }
+  function proefVraag() {
+    const q = S.vragen[S.i]; S.q = q; S.dicht = false;
+    const open = S.vragen.length - S.keuzes.filter(x => x != null).length;
+    doos.innerHTML = vraagHtml(q,
+      `<span><span class="p-label">Proeftoets</span> <b class="p-vkop">${esc(GROEP[q.groep].naam)}</b></span><span class="zacht">Vraag ${S.i + 1} van ${S.vragen.length} · <span class="p-klok" id="pKlok" role="timer" aria-label="Tijd over"></span></span>`,
+      `<button type="button" class="on-knop on-knop-rand" id="pVorig"${S.i ? '' : ' disabled'}>Vorige</button>
+       <button type="button" class="on-knop on-knop-rand p-vlagknop${S.markeer[S.i] ? ' aan' : ''}" id="pVlag" aria-pressed="${S.markeer[S.i] ? 'true' : 'false'}">${S.markeer[S.i] ? 'Gemarkeerd' : 'Markeer'}</button>
+       ${S.i + 1 < S.vragen.length ? '<button type="button" class="on-knop on-knop-vak" id="pVolg">Volgende</button>' : ''}
+       <button type="button" class="on-knop ${S.i + 1 < S.vragen.length ? 'on-knop-rand' : 'on-knop-vak'}" id="pKlaar">Toets afronden</button>`)
+      + `<div class="p-kaart p-rasterkaart"><p class="zacht p-klein">Tik op een nummer om naar die vraag te gaan. Nog ${open} ${open === 1 ? 'vraag' : 'vragen'} zonder antwoord.</p>${raster()}</div>`;
+    koppelAntwoord(q);
+    if (S.keuzes[S.i] != null) { S.keus = S.keuzes[S.i]; const b = $(`.p-optie[data-i="${S.keus}"]`); if (b) b.classList.add('gekozen'); }
+    $$('.p-optie').forEach(b => b.addEventListener('click', () => { S.keuzes[S.i] = +b.dataset.i; const r = $(`.p-raster [data-ga="${S.i}"]`); if (r) r.classList.add('gedaan'); }));
+    const ga = i => { S.i = i; S.klaarVraag = false; proefVraag(); };
+    $('#pVorig').onclick = () => S.i && ga(S.i - 1);
+    if ($('#pVolg')) $('#pVolg').onclick = () => ga(S.i + 1);
+    $('#pVlag').onclick = () => { S.markeer[S.i] = !S.markeer[S.i]; proefVraag(); };
+    $('#pKlaar').onclick = () => {
+      const leeg = S.vragen.length - S.keuzes.filter(x => x != null).length, vlag = S.markeer.filter(Boolean).length;
+      if ((leeg || vlag) && !S.klaarVraag) { S.klaarVraag = true; $('#pMeld').textContent = `${leeg ? `Je hebt nog ${leeg} ${leeg === 1 ? 'vraag' : 'vragen'} zonder antwoord. Die tellen als fout. ` : ''}${vlag ? `${vlag} ${vlag === 1 ? 'vraag is' : 'vragen zijn'} gemarkeerd. ` : ''}Klik nog een keer op Toets afronden om echt af te ronden.`; return; }
+      rondAf(false);
+    };
+    $$('.p-raster button').forEach(b => b.onclick = () => ga(+b.dataset.ga));
+    toonKlok(S.eind - Date.now());
+    $('#pVraag').focus({ preventScroll: true });
+  }
+  function rondAf(tijdOm) {
+    stopProefKlok();
+    S.antw = S.vragen.map((q, i) => ({ q, inv: S.keuzes[i] != null ? S.keuzes[i] : null, ok: S.keuzes[i] != null && nakijken(q, S.keuzes[i]) }));
+    S.tijdOm = tijdOm; S.eind = null; uitslag();
   }
   function toetsVraag() {
+    if (S.modus === 'proef') return proefVraag();
     const q = S.vragen[S.i]; S.q = q; S.dicht = false;
     doos.innerHTML = vraagHtml(q, `<span><span class="p-label">${S.modus === 'instap' ? 'Instaptoets' : 'Proeftoets'}</span></span><span class="zacht">Vraag ${S.i + 1} van ${S.vragen.length}</span>`,
       `<button type="button" class="on-knop on-knop-vak" id="pVolg">${S.i + 1 < S.vragen.length ? 'Volgende' : 'Afronden'}</button>`);
@@ -266,6 +324,7 @@
     const fouten = S.antw.filter(a => !a.ok);
     doos.innerHTML = `<div class="p-kaart">
       <h2 tabindex="-1" id="pVraag">Uitslag ${S.modus === 'instap' ? 'instaptoets' : 'proeftoets'}: ${goed} van ${tot} goed (${Math.round(p * 100)}%)</h2>
+      ${S.tijdOm ? '<p class="p-melding">De 120 minuten waren om. De toets is vanzelf afgerond.</p>' : ''}
       <div class="p-uitslag">${Object.entries(T.domeinen).map(([k, n]) => rij(k, n)).join('')}</div>
       <h3 class="p-domein">Per ${esc(T.groepWoord)}</h3>
       <div class="p-uitslag">${T.groepen.map(g => rij(g.id, `${g.id} ${g.naam}`)).join('')}</div>
@@ -280,6 +339,7 @@
   // ---------- route ----------
   function route() {
     const h = location.hash.slice(1);
+    stopProefKlok();
     if (window.PH && !PH.alles && PH.DICHT.includes(h)) { if (typeof stopKlok === 'function') stopKlok(); S = null; doos.innerHTML = PH.slot({ oefenen: 'Oefenen', proef: 'De proeftoets', tempo: 'Hoofdrekenen op tempo', herhaal: 'Herhalen' }[h], '../aanvragen.html'); doos.scrollIntoView({ behavior: 'smooth', block: 'start' }); $('#pVraag').focus({ preventScroll: true }); return; }
     if (h === 'instap' || h === 'proef') startToets(h);
     else if (h === 'oefenen') oefenOverzicht();

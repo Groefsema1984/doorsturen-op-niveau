@@ -266,3 +266,16 @@ body.pabo .on-banner .on-tab:hover{color:var(--on-geel)}
 body.pabo .on-onder a{color:#DCE3F5}
 .p-keuze.dicht b::after{display:table;margin:.4rem 0 0!important}
 body.pabo .on-onder [data-winkels],body.pabo .on-onder .on-winkel,body.pabo .on-onder .winkelrij{display:none!important}
+
+/* Proeftoets in de vorm van de echte toets: kop, klok, markeren en vraagraster */
+.p-vkop{font-family:var(--on-kop);font-weight:700;color:var(--on-navy);margin-left:.4rem}
+.p-klok{font-variant-numeric:tabular-nums;font-weight:700;color:var(--on-navy)}
+.p-klok.bijna{color:#B3261E}
+.p-vlagknop.aan{background:#FFF4D6;border-color:#C99A1E;color:#6B4E00}
+.p-rasterkaart{margin-top:1rem}
+.p-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(2.6rem,1fr));gap:.4rem;margin-top:.5rem}
+.p-raster button{font:inherit;font-size:.85rem;font-weight:600;min-height:2.6rem;border-radius:.5rem;border:1.5px solid #D5D9E3;background:#fff;color:var(--on-navy);cursor:pointer;position:relative}
+.p-raster button.gedaan{background:#E7EEF8;border-color:#9FB3D6}
+.p-raster button.vlag::after{content:"";position:absolute;top:.2rem;right:.2rem;width:.5rem;height:.5rem;border-radius:50%;background:#E0A21B}
+.p-raster button.nu{outline:3px solid var(--on-navy);outline-offset:1px}
+.p-raster button:focus-visible{outline:3px solid #F28C28;outline-offset:2px}
