@@ -44,7 +44,7 @@ const blGzVerstuur = () => { const o = Object.assign({}, B); delete o.gezin; ret
 // kleine samenvatting voor het leerlingdossier (zelfde vorm als de andere vakken): niveau, procent, onderdelen, herhalen, oefendagen
 function blDossierVak(){
   const v = typeof blVoortgang === 'function' ? blVoortgang() : null; if (!v) return null;
-  return { n: v.n, p: Math.round(v.p), d: v.d.map(x => Math.max(0, Math.min(100, Math.round(x)))), h: Math.min(999, v.h), od: (B.dagen || []).length };
+  return { n: v.n, p: Math.round(v.p), d: v.d.map(x => Math.max(0, Math.min(100, Math.round(x)))), h: Math.min(999, v.h), od: (B.dagen || []).length, x: { lg: Math.min(999, Object.keys(B.klaar || {}).length) } };   // x.lg = gelezen teksten (dossier, afspraak thread 8/20)
 }
 function blGzStand(t){ if (t && B.gezin) B.gezin.toegang = { ok: !!t.ok, tot: t.tot ? +new Date(t.tot) || t.tot : 0, status: t.status || '' } }
 
