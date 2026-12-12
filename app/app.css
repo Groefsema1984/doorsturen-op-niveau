@@ -1,6 +1,7 @@
 /* Op Niveau · startscherm en kerstquiz (telefoon eerst) */
 .app{min-height:100vh;background:var(--on-bg)}
 .app-kop{background:var(--on-navy);display:flex;align-items:center;gap:1rem;padding:.6rem max(16px,env(safe-area-inset-left)) .6rem;padding-top:max(.6rem,env(safe-area-inset-top))}
+.app-logo{display:inline-flex;align-items:center;min-height:44px}
 .app-logo img{display:block;height:34px;width:auto}
 .app-site{margin-left:auto;color:var(--on-banner-tekst);font-family:var(--on-kop);font-weight:700;font-size:.85rem;text-decoration:none}
 #app{max-width:640px;margin:0 auto;padding:16px 16px 40px;outline:none}

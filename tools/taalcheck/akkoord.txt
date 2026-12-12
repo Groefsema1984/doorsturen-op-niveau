@@ -21,6 +21,9 @@ EEN_VAN_DE_MAN | best | Bing Crosby zong "White Christmas" in 1942. Het is een v
 HET_JE_DIE | die | "Ze" verwijst naar de vapes, ook de vapes met een smaakje die verboden zijn.
 JIJ_LOOP | ze ziek | Opa noemt zijn twee zusjes alleen. Of ze ziek werden, schrijft hij niet.
 KOMMA_AANHALING | , " | "De eerste" zijn de bijen, "de laatste" zijn de wespen.
+KOMMA_AANHALING | ," | "Leuk dat je er bent," zei Ilse, zonder op te kijken van haar telefoon.
+KOMMA_AANHALING | ," | "Mooi rapport," zei haar vader, terwijl hij het zonder te lezen op de stapel post legde.
+KOMMA_MAAR | toen maar | Mirthe bleef een paar minuten staan en ging toen maar weer naar huis.
 LICHT_AMANDELGEUR | bericht echt | Hoe weet je of een bericht echt is?
 LICHT_AMANDELGEUR | bericht leest | Wie een bericht leest over een nieuw verband, doet er dus goed aan om kritisch te blijven.
 LICHT_AMANDELGEUR | fout krijg | Leren van fouten. Bij een fout krijg je eerst een tip en daarna uitleg. Aan het eind zie je welke vragen je fout had.
@@ -107,7 +110,6 @@ MORFOLOGIK_RULE_NL_NL | Jólasveinar | Klopt. In IJsland komen in de verhalen in
 MORFOLOGIK_RULE_NL_NL | Katniss | Katniss moet overleven in een wrede wedstrijd.
 MORFOLOGIK_RULE_NL_NL | Kiritimati | De naam "Kiritimati" (Christmaseiland in Kiribati) komt van het Engelse woord Christmas.
 MORFOLOGIK_RULE_NL_NL | Kiritimati | Encyclopaedia Britannica, Kiritimati
-MORFOLOGIK_RULE_NL_NL | Kiritimati | Kiritimati (Kiribati) is in december 13 uur later dan Nederland. Als het daar 00.00 uur is op eerste kerstdag, hoe laat is het dan in Nederland op kerstavond? T
 MORFOLOGIK_RULE_NL_NL | Kiritimati | Kijk het filmpje. Op Kiritimati (UTC+14) begint kerst als een van de eerste plekken ter wereld. Hoe laat is het dan in Nederland (UTC+1)? Geef alleen het uur, b
 MORFOLOGIK_RULE_NL_NL | Kiritimati | Kiritimati (Kiribati) is in december 13 uur later dan Nederland. Als het daar 00.00 uur is op eerste kerstdag, hoe laat is het dan in Nederland op kerstavond? T
 MORFOLOGIK_RULE_NL_NL | Kiritimati | Kiritimati loopt 13 uur voor op Nederland. Middernacht min 13 uur is 11.00 uur. In Nederland is het dan 24 december, 11 uur ’s ochtends.
@@ -177,6 +179,8 @@ MORFOLOGIK_RULE_NL_NL | Père | Engeland: Father Christmas. Frankrijk: Père No�
 MORFOLOGIK_RULE_NL_NL | Père | In Frankrijk heet de Kerstman Père ...
 MORFOLOGIK_RULE_NL_NL | Père | Père Noël
 MORFOLOGIK_RULE_NL_NL | Quirinius | Lucas schrijft dat de volkstelling gebeurde toen Quirinius gouverneur van Syrië was. Augustus was toen de keizer in Rome.
+MORFOLOGIK_RULE_NL_NL | Rapido | De bekende voetballer Kevin draagt altijd sportschoenen van het merk Rapido.
+MORFOLOGIK_RULE_NL_NL | Rapido | De schrijver vergelijkt Rapido niet met de schoenen van andere merken
 MORFOLOGIK_RULE_NL_NL | Rathausplatz | Christkindlmarkt op het Rathausplatz
 MORFOLOGIK_RULE_NL_NL | Rathausplatz | Dresden heeft de Striezelmarkt (sinds 1434), Neurenberg de Christkindlesmarkt, Straatsburg de Christkindelsmärik en Wenen de markt op het Rathausplatz.
 MORFOLOGIK_RULE_NL_NL | Reindeer | Encyclopaedia Britannica, Rudolph the Red-Nosed Reindeer
@@ -388,3 +392,10 @@ WERD_VERWAARLOOST | zijn minst sterk verkleint | Het wordt tijd dat de politiek 
 XXXYJE | : -er | Het klinkt aan het eind hetzelfde: -er.
 XXXYJE | op -er | Ster en ver rijmen: ze eindigen allebei op -er.
 _24_UURS | 24-uursnotatie | In december is het in Sydney (Australië) 10 uur later dan in Nederland. In Sydney is het precies 00:00 uur op 25 december. Hoe laat is het dan in Nederland? Gee
+MORFOLOGIK_RULE_NL_NL | Kiritimati | De naam "Kiritimati" (Christmaseiland in Kiribati) komt van het Engelse woord Christmas.
+MORFOLOGIK_RULE_NL_NL | Kiritimati | Encyclopaedia Britannica, Kiritimati
+MORFOLOGIK_RULE_NL_NL | Kiritimati | Kiritimati (Kiribati) is in december 13 uur later dan Nederland. Als het daar 00.00 uur is op eerste kerstdag, hoe laat is het dan in Nederland op kerstavond? T
+MORFOLOGIK_RULE_NL_NL | Kiritimati | Kijk het filmpje. Op Kiritimati (UTC+14) begint kerst als een van de eerste plekken ter wereld. Hoe laat is het dan in Nederland (UTC+1)? Geef alleen het uur, b
+MORFOLOGIK_RULE_NL_NL | Kiritimati | Kiritimati (Kiribati) is in december 13 uur later dan Nederland. Als het daar 00.00 uur is op eerste kerstdag, hoe laat is het dan in Nederland op kerstavond? T
+MORFOLOGIK_RULE_NL_NL | Kiritimati | Kiritimati loopt 13 uur voor op Nederland. Middernacht min 13 uur is 11.00 uur. In Nederland is het dan 24 december, 11 uur ’s ochtends.
+MORFOLOGIK_RULE_NL_NL | Kiritimati | Waar. James Cook zag het eiland op kerstavond 1777 en noemde het Christmas Island. In de taal van Kiribati werd dat Kiritimati.

@@ -215,7 +215,7 @@ async function schilMasterCheck(code){
   } catch (e) { return false }
 }
 // Vakken met master.js: die krijgen de code mee in het adres (#gsm=) en zetten dan zelf alles open
-const SCHIL_MASTER_VAKKEN = ['rekenen', 'taal', 'topo', 'engels', 'geschiedenis', 'natuur', 'burgerschap'];
+const SCHIL_MASTER_VAKKEN = ['rekenen', 'taal', 'topo', 'engels', 'geschiedenis', 'natuur', 'burgerschap', 'typen', 'verkeer'];
 const schilMaker = () => { try { return localStorage.getItem('opn-maker') === '1' && !!localStorage.getItem('opn-maker-code') } catch (e) { return false } };
 function schilMakerVraag(){
   schilSluit();
