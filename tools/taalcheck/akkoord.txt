@@ -66,6 +66,7 @@ MORFOLOGIK_RULE_NL_NL | Dunlosky | Dunlosky e.a. (2013), Improving students' lea
 MORFOLOGIK_RULE_NL_NL | Dyscalculiemodus | Dyscalculiemodus: extra tijd, hulpkaarten bij rekenen en uitleg in kleine stapjes.
 MORFOLOGIK_RULE_NL_NL | Dyslexiemodus | Dyslexiemodus en dyscalculiemodus inbegrepen. Bij elk abonnement, zonder meerprijs. Wat houdt het in?
 MORFOLOGIK_RULE_NL_NL | Dyslexiemodus | Dyslexiemodus: de vragen worden voorgelezen, uw kind krijgt extra tijd en de tekst krijgt meer ruimte.
+MORFOLOGIK_RULE_NL_NL | Dyslexiemodus | Dyslexiemodus: in de meeste vakken worden de vragen voorgelezen, uw kind krijgt extra tijd en de tekst krijgt meer ruimte.
 MORFOLOGIK_RULE_NL_NL | Día | In Spanje brengen de Drie Koningen in de nacht naar 6 januari de cadeaus. Die dag heet daar Día de Reyes.
 MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Ebbinghaus leerde ook zelf Engelse woordjes.
 MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Ebbinghaus ontdekte ook hoe je het vergeten tegengaat: door te herhalen.
