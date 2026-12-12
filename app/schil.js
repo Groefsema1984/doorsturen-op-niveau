@@ -271,12 +271,19 @@ function schilGekoppeld(){
   if (!v) return;
   try { const o = JSON.parse(localStorage.getItem('opn-vakken') || '{}') || {}; o[v.id] = v.url; localStorage.setItem('opn-vakken', JSON.stringify(o)) } catch (e) {}
 }
+// iPad/iPhone in Safari met gekoppelde vakken: geen manifest. Dan maakt "Zet op beginscherm" een icoon dat in Safari opent
+// (zelfde opslag, dus de koppeling blijft), ook op iOS zonder de schakelaar "Open als webapp".
+(function(){ try {
+  const ua = navigator.userAgent || '', ios = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const v = JSON.parse(localStorage.getItem('opn-vakken') || '{}') || {};
+  if (ios && navigator.standalone !== true && !/OpNiveauApp/.test(ua) && Object.keys(v).length) document.querySelectorAll('link[rel="manifest"]').forEach(l => l.remove());
+} catch (e) {} })();
 // iPad/iPhone: een beginschermicoon met "Open als webapp" AAN heeft een eigen, lege opslag. De koppeling uit Safari is daar niet.
 // Dan leggen we uit hoe het wel goed gaat (icoon opnieuw zetten met "Open als webapp" uit).
 function schilWebappLet(OPEN){
   if (winkelApp() || navigator.standalone !== true || Object.keys(OPEN).length) return '';
   return `<div class="s-let" role="note"><b>Zijn je vakken in Safari wel gekoppeld?</b>
-    <p>Dit icoon kan die koppeling niet zien. Verwijder dit icoon. Open op-niveau.nl/app in Safari, tik op het deelknopje en kies Zet op beginscherm. Zet daar Open als webapp uit.</p></div>`;
+    <p>Dit icoon kan die koppeling niet zien. Verwijder dit icoon. Open op-niveau.nl/app in Safari, tik op het deelknopje en kies Zet op beginscherm. Staat daar de schakelaar Open als webapp? Zet die dan uit.</p></div>`;
 }
 function schilScherm(){
   schilGekoppeld();
