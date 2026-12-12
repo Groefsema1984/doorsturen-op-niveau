@@ -204,6 +204,8 @@ MORFOLOGIK_RULE_NL_NL | Sveriges | Sveriges Television (SVT)
 MORFOLOGIK_RULE_NL_NL | Sweller | Kirschner, Sweller en Clark (2006), Why minimal guidance during instruction does not work: caseresources.hsph.harvard.edu
 MORFOLOGIK_RULE_NL_NL | Television | Sveriges Television (SVT)
 MORFOLOGIK_RULE_NL_NL | Thank | Thank you
+MORFOLOGIK_RULE_NL_NL | Theodosius | In 313 kregen christenen onder Constantijn vrijheid van godsdienst. Rond 380 maakte keizer Theodosius het christendom tot staatsgodsdienst. Nero vervolgde juist
+MORFOLOGIK_RULE_NL_NL | Theodosius | Keizer Theodosius maakte het rond 380 tot staatsgodsdienst.
 MORFOLOGIK_RULE_NL_NL | Timeanddate | Timeanddate, zonnewende in december
 MORFOLOGIK_RULE_NL_NL | Tió | De Tió de Nadal is een houtblok met een gezicht en een dekentje. Kinderen "voeren" het in december. Met kerst slaan ze erop en zingen ze, en dan "geeft" het sno
 MORFOLOGIK_RULE_NL_NL | Tió | Wat is de Tió de Nadal, een gewoonte in Catalonië (Spanje)?

@@ -428,8 +428,8 @@
     'Specerijen kwamen via Arabische en Venetiaanse handelaren naar Europa en waren duur. Rechtstreeks handelen leverde veel meer op.');
   mc('B.6.2', 't', 'Wie hadden in de steden van de Republiek de macht?', 'De regenten, rijke kooplieden uit een kleine groep families', ['De adel, die het meeste land rond de stad bezat', 'De stadhouder, die alle stadsbesturen zelf koos', 'Alle inwoners van de stad, die elk jaar stemden'],
     'Regenten zaten in de vroedschap en kozen elkaar. Zo bleef de macht in handen van een kleine groep rijke families.');
-  mc('B.6.3', 't', 'Waarin was de Republiek anders dan de meeste landen in Europa in de zeventiende eeuw?', 'Er was geen koning en de gewesten waren grotendeels zelfstandig.', ['Alle volwassen burgers mochten er stemmen voor het bestuur.', 'De katholieke kerk was er de enige toegestane staatskerk.', 'De stadhouder had er net als een koning absolute macht.'],
-    'De Republiek was een statenbond van zeven gewesten. In de meeste andere landen regeerde een vorst.');
+  mc('B.6.3', 'v', 'Welke rol had de stadhouder in de Republiek?', 'Hij was legeraanvoerder en werd benoemd door de Staten van een gewest.', ['Hij was de erfelijke koning van alle zeven gewesten samen, net als in Frankrijk.', 'Hij werd door alle burgers gekozen voor een periode van vier jaar.', 'Hij was het hoofd van de katholieke kerk in Holland.'],
+    'De Republiek had geen koning. De stadhouder, meestal een prins van Oranje, voerde het leger aan en werd door de Staten van een gewest benoemd. De regenten hadden veel macht.');
   mc('B.7.1', 't', 'Welke Nederlandse compagnie had in de zeventiende eeuw het alleenrecht op de handel op West-Afrika en Amerika, ook in slaafgemaakten?', 'De West-Indische Compagnie (WIC)', ['De Verenigde Oost-Indische Compagnie (VOC)', 'De Hanze', 'De Nederlandsche Handel-Maatschappij'],
     'De WIC (1621) handelde op het Atlantische gebied. Nederland vervoerde honderdduizenden slaafgemaakte Afrikanen naar Amerika.');
   mc('B.8.1', 't', 'Wat veranderde er door de grondwet van 1848?', 'De ministers werden verantwoordelijk tegenover het parlement in plaats van de koning.', ['Alle mannen en vrouwen van 21 jaar en ouder kregen kiesrecht.', 'De koning kreeg meer macht en mocht zelf de wetten maken.', 'Nederland werd een republiek zonder koning, met een president.'],
@@ -442,12 +442,12 @@
     'De industrie had rubber, katoen, olie en metalen nodig. Koloniën leverden grondstoffen en waren tegelijk een markt voor Europese producten.');
   mc('B.9.2', 't', 'Welk kenmerk hoort bij het nationaalsocialisme?', 'Een leider met alle macht en het idee dat het eigen volk beter is dan andere volken', ['Vrije verkiezingen waarbij meerdere partijen meedoen aan de macht', 'Gelijke rechten voor alle mensen, welk volk of geloof ze ook hebben', 'Vreedzame samenwerking met andere landen in de Volkenbond'],
     'Hitler had als Führer alle macht. Andere partijen werden verboden en Joden en andere groepen werden vervolgd.');
-  mc('A.4', 't', 'Wat is een gevolg van de uitvinding van de boekdrukkunst rond 1450?', 'Nieuwe ideeën, zoals die van Luther, verspreidden zich snel.', ['Monniken gingen meer boeken met de hand overschrijven.', 'Boeken werden duurder en zeldzamer.', 'Mensen lazen minder dan in de middeleeuwen.'],
-    'Gedrukte boeken en pamfletten waren goedkoper en snel te maken. Daardoor verspreidde de Reformatie zich veel sneller.');
+  mc('A.4', 'v', 'In de 19e eeuw kwamen er in Nederland fabrieken met stoommachines. Veel mensen trokken van het platteland naar de stad. Wat was daarvan een gevolg?', 'In de steden ontstonden arbeiderswijken met slechte woningen.', ['Het platteland raakte overbevolkt omdat er meer kinderen kwamen.', 'Fabrieken verhuisden juist naar kleine dorpen op het platteland.', 'De steden werden kleiner en rustiger.'],
+    'Door de trek naar de stad groeiden de steden snel. Er werden goedkope, slechte arbeiderswoningen gebouwd, vaak klein, vochtig en zonder riolering.');
   mc('A.4', 'v', 'Welke uitspraak noemt een oorzaak van de Gouden Eeuw van de Republiek?', 'Na de Val van Antwerpen in 1585 trokken veel rijke kooplieden naar Amsterdam.', ['In de Gouden Eeuw werden veel mooie schilderijen gemaakt.', 'De VOC werd in 1799 opgeheven.', 'Amsterdam groeide in de zeventiende eeuw sterk.'],
     'Kooplieden en vakmensen uit de Zuidelijke Nederlanden brachten geld, kennis en handelscontacten mee. De andere zinnen beschrijven de Gouden Eeuw of iets wat later gebeurde.');
-  mc('A.5', 't', 'Wat is een voorbeeld van continuïteit tussen de Republiek en Nederland nu?', 'Er is nog steeds een Staten-Generaal.', ['Nederland heeft nog steeds een stadhouder.', 'De VOC bestaat nog steeds.', 'Er wordt nog steeds met guldens betaald.'],
-    'De naam Staten-Generaal bestaat al sinds de Bourgondiërs. Nu is het de naam voor de Eerste en Tweede Kamer samen.');
+  mc('A.5', 'v', 'Welke uitspraak beschrijft een verandering, en geen continuïteit, tussen 1900 en nu?', 'Vrouwen hebben nu kiesrecht, in 1900 nog niet.', ['Nederland is een koninkrijk, toen en nu.', 'Amsterdam is de hoofdstad, toen en nu.', 'Gemalen houden de polders droog, toen en nu.'],
+    'Continuïteit betekent dat iets hetzelfde bleef. Vrouwen kregen in 1919 kiesrecht; dat is dus een verandering. De andere drie zijn in 1900 en nu hetzelfde.');
   mc('A.5', 't', 'Wat is een belangrijke verandering in Nederland sinds de jaren zestig?', 'De verzuiling nam af: mensen leefden minder in hun eigen zuil.', ['Vrouwen kregen in de jaren zestig voor het eerst kiesrecht.', 'De koning kreeg weer meer macht.', 'Nederland werd weer een land van boeren.'],
     'Kerken liepen leeg, de televisie bracht nieuwe ideeën en jongeren gingen hun eigen weg. Vrouwen hadden al sinds 1919 kiesrecht.');
   vo('A.2', 'Zet deze gebeurtenissen in de goede volgorde, van vroeg naar laat.', ['Karel de Grote wordt keizer', 'De Beeldenstorm', 'De Vrede van Münster', 'De Franse Revolutie'],
@@ -486,9 +486,8 @@
   mc('B.2.1', 'b', 'Wat hebben we overgenomen van de oude Grieken?',
     'De Olympische Spelen', ['De boekdrukkunst', 'De stoommachine', 'Het buskruit'],
     'De Olympische Spelen werden in het oude Griekenland gehouden ter ere van Zeus. In 1896 werden ze opnieuw ingevoerd.');
-  mc('B.2.3', 'b', 'Welke Romeinse keizer gaf de christenen in 313 vrijheid van godsdienst?',
-    'Constantijn', ['Augustus', 'Nero', 'Julius Caesar'],
-    'Met het Edict van Milaan (313) mochten christenen hun geloof vrij belijden. Later, rond 380, werd het christendom de staatsgodsdienst.');
+  mc('B.2.3', 'v', 'Hoe werd het christendom de staatsgodsdienst van het Romeinse Rijk?', 'Keizer Theodosius maakte het rond 380 tot staatsgodsdienst.', ['Keizer Nero bekeerde zich en verbood alle andere goden.', 'De apostel Paulus werd tot keizer van Rome gekroond.', 'Constantijn liet in 313 alle Romeinse tempels afbreken.'],
+    'In 313 kregen christenen onder Constantijn vrijheid van godsdienst. Rond 380 maakte keizer Theodosius het christendom tot staatsgodsdienst. Nero vervolgde juist christenen.');
   mc('B.2.3', 't', 'Waarom werden christenen in de eerste eeuwen soms vervolgd in het Romeinse Rijk?',
     'Ze weigerden offers te brengen aan de Romeinse goden en de keizer.', ['Ze weigerden belasting te betalen aan de keizer in Rome.', 'Ze wilden zelf de macht overnemen en een eigen keizer kiezen.', 'Ze spraken geen Latijn en wilden geen Romeinse wetten volgen.'],
     'De Romeinen lieten veel godsdiensten toe, maar verwachtten wel offers aan de keizer. Christenen geloofden in één God en weigerden dat.');
@@ -498,9 +497,8 @@
   mc('B.3.1', 't', 'Waarom werkten missionarissen als Willibrord en Bonifatius graag samen met de Frankische koningen?',
     'De Frankische koningen beschermden hen en wilden dat de volken die zij veroverden christen werden.', ['De Frankische koningen waren nog heidens en moesten zelf bekeerd worden.', 'De paus had de Franken verboden zelf te bekeren.', 'De missionarissen kregen alleen zo een eigen leger.'],
     'De Franken waren al christen. Een bekeerd volk was voor de koning ook makkelijker te besturen. Zonder bescherming liepen missionarissen gevaar: Bonifatius werd in 754 bij Dokkum gedood.');
-  mc('B.3.2', 'b', 'In welke stad begon Mohammed rond 610 met zijn verkondiging?',
-    'Mekka', ['Medina', 'Jeruzalem', 'Bagdad'],
-    'Mohammed kreeg volgens de islam rond 610 in Mekka de eerste openbaringen. Bagdad werd pas in de 8e eeuw gesticht.');
+  mc('B.3.2', 'v', 'Waarom begint de islamitische jaartelling in het jaar 622?', 'In dat jaar trok Mohammed met zijn volgelingen van Mekka naar Medina (de hidjra).', ['In dat jaar werd Mohammed geboren, in de handelsstad Mekka op het Arabisch schiereiland.', 'In dat jaar veroverden de eerste moslimlegers de stad Jeruzalem op de Byzantijnen.', 'In dat jaar werd de Koran voor het eerst gedrukt.'],
+    'In 622 verhuisde Mohammed met zijn volgelingen naar Medina. Daar groeide de eerste moslimgemeenschap. Deze tocht, de hidjra, is het begin van de islamitische jaartelling.');
   mc('B.3.2', 't', 'Wat was de hidjra in 622?',
     'De tocht van Mohammed en zijn volgelingen van Mekka naar Medina', ['De eerste bedevaart van moslims naar het heiligdom in Mekka', 'De verovering van Jeruzalem door het leger van de kaliefen', 'Het opschrijven van alle verzen van de Koran in één boek'],
     'In Mekka werden Mohammed en zijn volgelingen bedreigd. Ze trokken naar Medina. Met dit jaar begint de islamitische jaartelling.');
@@ -512,18 +510,16 @@
   mc('B.3.3', 't', 'Hoe raakte de kennis van Griekse geleerden zoals Aristoteles in de middeleeuwen weer bekend in West-Europa?',
     'Via vertalingen uit het Arabisch, onder andere in Spanje', ['Via de Vikingen, die Griekenland plunderden', 'Via de Germanen, die de boeken hadden bewaard', 'Via de jagers-verzamelaars in Scandinavië'],
     'Geleerden in de islamitische wereld vertaalden en bestudeerden Griekse teksten. In steden als Toledo werden die weer in het Latijn vertaald.');
-  mc('B.4.2', 't', 'Waarom gaf een graaf als Floris V stadsrechten aan een plaats?',
-    'De stad betaalde ervoor en steunde hem tegen machtige edelen.', ['Hij moest dat van de paus.', 'Zo kreeg hij er meer lijfeigenen bij.', 'De keizer had steden zonder rechten verboden.'],
-    'Stadsrechten waren een ruil: de stad kreeg eigen bestuur en rechtspraak, de graaf kreeg geld en bondgenoten.');
+  mc('B.4.2', 'v', 'Waarom trokken horigen van het platteland graag naar een stad met stadsrechten?', 'Wie een jaar en een dag in de stad woonde, werd vrij van zijn heer.', ['In de stad hoefde niemand ooit belasting te betalen.', 'Horigen kregen in de stad gratis grond om te boeren.', 'De graaf betaalde iedere nieuwe inwoner een beloning.'],
+    'Veel steden hadden de regel dat een horige na een jaar en een dag vrij was. Steden hadden eigen rechten en bestuur, zodat de heer van het platteland er geen macht meer had.');
   mc('B.4.3', 'b', 'Welke Bourgondische hertog bracht in de 15e eeuw een groot deel van de Nederlanden onder één bestuur?',
     'Filips de Goede', ['Karel de Grote', 'Willem van Oranje', 'Floris V'],
     'Filips de Goede verwierf door erfenis, koop en oorlog gewesten als Holland, Zeeland, Brabant en Vlaanderen.');
   mc('B.4.3', 't', 'In 1464 kwamen afgevaardigden van de gewesten voor het eerst samen in Brugge. Hoe heette deze vergadering?',
     'De Staten-Generaal', ['De Tweede Kamer', 'De Raad van State', 'De Hanze'],
     'De hertog riep de Staten-Generaal bijeen om over belastingen te praten. Zo groeiden de gewesten naar één bestuur: het begin van staatsvorming.');
-  mc('B.5.1', 't', 'Waarom zochten Portugezen en Spanjaarden rond 1500 een zeeroute naar Azië?',
-    'Ze wilden zelf specerijen halen, zonder tussenhandelaren over land.', ['Ze wilden met hun reis bewijzen dat de aarde rond was.', 'Ze vluchtten met hun schepen voor de pest in Europa.', 'Ze wilden een nieuw werelddeel ontdekken: Amerika.'],
-    'De handel over land liep via veel tussenhandelaren, dus specerijen waren duur. Dat de aarde rond is, wisten geleerden al lang.');
+  mc('B.5.1', 'v', 'Waarom konden Europese schepen rond 1500 verder de oceaan op dan eerder?', 'Ze hadden betere schepen (karvelen) en hulpmiddelen zoals het kompas en het astrolabium.', ['Ze voeren al met stoomschepen, die niet meer afhankelijk waren van de wind.', 'De oceanen waren rond 1500 veel rustiger en kleiner dan in de middeleeuwen.', 'De paus gaf hun kaarten van de hele wereld.'],
+    'Nieuwe scheepstypen konden ook tegen de wind in kruisen. Met kompas en astrolabium konden zeelieden hun richting en positie beter bepalen. Stoomschepen kwamen pas in de 19e eeuw.');
   jo('B.5.1', JO, [['Betere schepen en hulpmiddelen zoals het kompas maakten lange zeereizen mogelijk.', true], ['Columbus wist in 1492 dat hij in een voor Europeanen onbekend werelddeel aankwam.', false], ['Ook het verspreiden van het christendom was een reden voor ontdekkingsreizen.', true]],
     'Columbus dacht dat hij in Azië (Indië) was aangekomen. Daarom noemde hij de bewoners “Indianen”.');
   mc('B.5.2', 'b', 'Welke uitvinding hielp om de ideeën van Luther snel te verspreiden?',
@@ -532,9 +528,8 @@
   mc('B.6.1', 't', 'Hoe kon de VOC in 1602 genoeg geld verzamelen voor de dure tochten naar Azië?',
     'Ze verkocht aandelen aan veel verschillende mensen.', ['De koning van de Republiek betaalde alles.', 'Ze leende het geld van de Spaanse koning.', 'Elke stad moest belasting aan de VOC betalen.'],
     'Door aandelen te verkopen werd het risico over veel mensen verdeeld. De Republiek had geen koning.');
-  mc('B.6.2', 'b', 'Wie bestuurden de steden in de Republiek in de 17e eeuw?',
-    'Regenten: rijke kooplieden en hun families', ['Bisschoppen die door de paus waren benoemd', 'Edelen die door de koning waren benoemd', 'Vertegenwoordigers die door alle inwoners waren gekozen'],
-    'Een kleine groep rijke families bestuurde de steden. Ze benoemden elkaar in de vroedschap, er waren geen verkiezingen.');
+  mc('B.6.2', 'v', 'Waarom maakten schilders in de Republiek veel schilderijen van gewone burgers en het dagelijks leven?', 'Rijke burgers kochten kunst voor hun huis, niet alleen de kerk en de adel.', ['De kerk verplichtte schilders om vooral gewone burgers te schilderen.', 'Schilderijen van koningen en heiligen waren bij wet verboden.', 'Schilders kregen een vast loon van de stadhouder.'],
+    'In de Republiek waren rijke kooplieden en regenten de belangrijkste kopers van kunst. Zij wilden portretten, landschappen en taferelen uit het dagelijks leven aan de muur.');
   mc('B.6.2', 't', 'Waarom zijn er uit de Gouden Eeuw zoveel schilderijen van huiskamers, schutters en landschappen, en weinig van heiligen?',
     'Rijke burgers kochten kunst voor thuis, en de protestantse kerk wilde geen schilderijen.', ['De paus had schilders in de Republiek verboden om nog heiligen te schilderen.', 'Er stonden in de Republiek bijna geen kerken meer om schilderijen in op te hangen.', 'Verf om heiligen mee te schilderen was in die tijd veel te duur voor schilders.'],
     'In de Republiek waren burgers de kopers van kunst, niet de kerk of een hof. Zij wilden schilderijen die bij hun eigen leven pasten.');
@@ -594,9 +589,8 @@
   mc('B.9.1', 'b', 'Waar begon de economische crisis van 1929?',
     'In de Verenigde Staten, met de beurskrach in New York', ['In Duitsland, met de hoge herstelbetalingen', 'In Nederland, met de val van de gulden', 'In Japan, met een grote bankencrisis in Tokio'],
     'Na de beurskrach van oktober 1929 verspreidde de crisis zich over de wereld.');
-  mc('B.9.1', 't', 'Wat was een gevolg van de crisis van de jaren dertig in Nederland?',
-    'Veel mensen werden werkloos en moesten stempelen.', ['De lonen stegen sterk, omdat er te weinig arbeiders waren.', 'Nederland verloor Nederlands-Indië aan Japan.', 'Er kwam voor het eerst algemeen kiesrecht voor mannen.'],
-    'Werklozen moesten zich dagelijks melden om een stempel te halen. Met werkverschaffing liet de overheid hen bijvoorbeeld wegen aanleggen.');
+  mc('B.9.1', 'v', 'Hoe probeerde de Nederlandse overheid in de jaren dertig werklozen te helpen?', 'Met werkverschaffing: in ruil voor steun werkten ze aan wegen en kanalen.', ['Iedere werkloze kreeg een ruime uitkering, zonder enige voorwaarden.', 'Alle fabrieken werden door de staat overgenomen en uitgebreid.', 'Werklozen moesten verplicht naar Indië emigreren.'],
+    'Werklozen kregen alleen steun als ze meewerkten aan werkverschaffing, bijvoorbeeld het graven van kanalen of de aanleg van het Amsterdamse Bos. Het werk was zwaar en slecht betaald.');
   mc('B.9.2', 't', 'Hoe noemen we een staat waarin de overheid alle delen van het leven wil beheersen, zoals nazi-Duitsland?',
     'Een totalitaire staat', ['Een parlementaire democratie', 'Een republiek van gewesten', 'Een constitutionele monarchie'],
     'In een totalitaire staat bepaalt één partij ook wat er op school, in de krant en in verenigingen gebeurt.');
@@ -606,9 +600,8 @@
   mc('A.4', 't', 'Wat is een gevolg, en geen oorzaak, van de Franse Revolutie?',
     'Het einde van de voorrechten van de adel in Frankrijk', ['De hoge broodprijzen in 1788', 'De ideeën van de Verlichting', 'De grote schulden van de Franse staat'],
     'Hoge broodprijzen, ideeën van de Verlichting en de staatsschuld gingen vooraf aan de revolutie. Het afschaffen van de adellijke voorrechten kwam erna.');
-  mc('A.4', 't', 'Wat was de aanleiding (de directe oorzaak) van de Eerste Wereldoorlog?',
-    'De moord op de Oostenrijkse troonopvolger in Sarajevo in 1914', ['Het sterke nationalisme in de Europese landen', 'De wapenwedloop tussen de Europese grootmachten', 'De bondgenootschappen tussen de grote landen'],
-    'Nationalisme, wapenwedloop en bondgenootschappen zijn oorzaken op lange termijn. De moord in Sarajevo zette alles in gang.');
+  mc('A.4', 'v', 'Welke van deze is een diepere oorzaak van de Tweede Wereldoorlog, en niet de aanleiding?', 'De harde vredesvoorwaarden van Versailles en de wraakgevoelens in Duitsland', ['De Duitse inval in Polen op 1 september 1939, waarna Engeland de oorlog verklaarde', 'De Japanse aanval op de Amerikaanse vloot in Pearl Harbor in december 1941', 'De landing van de geallieerden in Normandië in juni 1944'],
+    'Een diepere oorzaak speelt al langer. De aanleiding is de gebeurtenis die de oorlog laat beginnen: de inval in Polen. Pearl Harbor en Normandië gebeurden pas tijdens de oorlog.');
   mc('A.4', 't', 'Door de pest van 1347-1351 stierf een groot deel van de Europese bevolking. Wat was daarvan een gevolg?',
     'Arbeiders werden schaars, waardoor hun lonen stegen.', ['De bevolking van Europa verdubbelde.', 'De boekdrukkunst werd uitgevonden.', 'Er kwamen meer horigen.'],
     'Er waren minder mensen om het land te bewerken. Wie overbleef, kon meer loon vragen. De boekdrukkunst kwam pas rond 1450 en had een andere oorzaak.');

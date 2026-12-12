@@ -38,6 +38,10 @@ for (const vak of ['aardrijkskunde', 'geschiedenis', 'natuur-en-techniek']) {
     if (t.alle < (T.instap[g.id] || 0)) fout(`${vak} ${g.id}: te weinig vragen voor de instaptoets`);
     if (t.alle < 5) fout(`${vak} ${g.id}: minder dan 5 vragen om te oefenen`);
   }
+  // Lengte-cue: het goede antwoord mag niet vaak opvallend langer zijn dan de foute (meer dan 1,25 keer de langste foute keuze).
+  const mcs = T.vragen.filter(q => q.soort === 'mc' && !q.vast);
+  const cue = mcs.filter(q => { const m = Math.max(...q.opties.filter(o => o !== q.goed).map(o => o.length)); return q.goed.length > 1.25 * m && q.goed.length > 15; }).length;
+  if (cue / mcs.length > 0.15) fout(`${vak}: bij ${cue} van ${mcs.length} meerkeuzevragen is het goede antwoord opvallend langer (max 15%)`);
   console.log(`${vak}: ${T.vragen.length} vragen, ${T.groepen.length} onderdelen, ${Object.keys(T.doelen).length} leerdoelen`);
 }
 if (fouten) { console.log(`${fouten} fout(en)`); process.exit(1); }
