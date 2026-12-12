@@ -691,6 +691,16 @@
   fmc('A.3.3', 'v', 'Hoe lang wordt de veer bij 500 g, als hij zich net zo blijft gedragen?', '20 cm', ['18 cm', '25 cm', '50 cm'], veer,
     'Per 100 g komt er 2 cm bij. 500 g geeft 10 cm erbij: 10 + 10 = 20 cm.');
 
+  // ===== Toetsklaar-vragen (12-12): extra moeilijke vragen, vaak met een tabel =====
+  mc('A.2.2', 'v', 'Welk ontwerp voldoet aan alle eisen?', 'Ontwerp B', ['Ontwerp A', 'Ontwerp C', 'Ontwerp D'],
+    'Ontwerp A is te zwaar, ontwerp C draagt te weinig en ontwerp D overspant de 40 cm niet. Alleen B haalt alle drie de eisen.', { tabel: { titel: 'Testresultaten van vier bruggen. Eisen: minstens 2 kg dragen, hooguit 200 gram wegen, 40 cm overspannen.', kop: ['Ontwerp', 'Draagt', 'Weegt', 'Overspant'], rijen: [['A', '3 kg', '250 g', '40 cm'], ['B', '2,5 kg', '180 g', '40 cm'], ['C', '1,5 kg', '120 g', '45 cm'], ['D', '4 kg', '190 g', '35 cm']] } });
+  mc('A.2.1', 'v', 'Je prototype haalt bij het testen één eis niet. Wat doe je volgens de ontwerpcyclus?', 'Je past het ontwerp aan en test het opnieuw.', ['Je past het programma van eisen aan, zodat het klopt.', 'Je presenteert het ontwerp toch als eindproduct.', 'Je begint met een heel nieuw probleem.'],
+    'De ontwerpcyclus is een kringloop: na het testen verbeter je het ontwerp en test je opnieuw, tot het aan de eisen voldoet. De eisen zelf pas je niet zomaar aan.');
+  mc('B.10.1', 'v', 'Rond 21 juni staat de zon in Nederland het hoogst van het hele jaar. Waar op aarde is het dan winter?', 'Op het zuidelijk halfrond, bijvoorbeeld in Australië', ['Op het noordelijk halfrond, bijvoorbeeld in Canada', 'Rond de evenaar, bijvoorbeeld in Indonesië', 'Nergens, want rond 21 juni is het overal zomer'],
+    'Door de schuine aardas is het noordelijk halfrond in juni naar de zon toe gekanteld en het zuidelijk halfrond ervan af. Als het bij ons zomer is, is het in Australië winter. Rond de evenaar zijn er nauwelijks seizoenen in temperatuur.');
+  mc('B.10.3', 'v', 'Waarom kan een maansverduistering alleen bij volle maan plaatsvinden?', 'Alleen dan staat de aarde tussen de zon en de maan.', ['Alleen dan staat de maan tussen de zon en de aarde.', 'Alleen bij volle maan is de maan dicht genoeg bij de aarde.', 'Bij volle maan draait de maan het snelst om de aarde.'],
+    'Bij een maansverduistering valt de schaduw van de aarde op de maan. Dat kan alleen als de aarde tussen zon en maan staat, en dat is bij volle maan. Staat de maan tussen zon en aarde, dan is het een zonsverduistering.');
+
   window.TT = {
     vak: 'natuur-en-techniek', vakNaam: 'natuur en techniek', sleutel: 'pabo-nt-v1', groepWoord: 'onderdeel',
     domeinen: { A: 'A. Onderzoeken en ontwerpen', B: 'B. Biologie', N: 'B. Natuurkunde en techniek' },

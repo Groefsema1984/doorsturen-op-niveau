@@ -676,6 +676,18 @@
     'Waarom was deze wet maar een eerste stap tegen kinderarbeid?', 'Werk op het land en in de huishouding bleef toegestaan, en er was weinig controle.', ['Er werkten in 1874 al bijna geen kinderen meer in de fabrieken van Nederland.', 'De wet gold alleen voor kinderen boven de twaalf en niet voor jongere kinderen.', 'Ouders kregen een boete als hun kind naar school ging in plaats van werken.'],
     'De wet gold alleen voor fabrieken en werkplaatsen. Veel kinderen werkten op het land of thuis, en controle was er nauwelijks.');
 
+  // ===== Toetsklaar-vragen (12-12): extra moeilijke vragen, vaak met een tabel =====
+  mc('A.2', 'v', 'Hoeveel jaar zit er tussen 50 v.C. en 50 n.C.?', '99 jaar, want er is geen jaar 0', ['100 jaar, want 50 + 50 = 100', '101 jaar, want je telt beide jaren mee', '0 jaar, want ze heffen elkaar op'],
+    'Na 1 v.C. komt meteen 1 n.C. Er is geen jaar 0. Van 50 v.C. tot 1 n.C. is 50 jaar, en van 1 n.C. tot 50 n.C. is 49 jaar. Samen 99 jaar.');
+  mc('A.2', 'v', 'In welke eeuw en in welk decennium viel de watersnoodramp van 1953?', 'In de 20e eeuw, in de jaren vijftig', ['In de 19e eeuw, in de jaren vijftig', 'In de 20e eeuw, in de jaren zestig', 'In de 21e eeuw, in de jaren vijftig'],
+    'De jaren 1901 tot en met 2000 vormen de 20e eeuw. 1953 valt in het decennium 1950-1959: de jaren vijftig.');
+  mc('B.1.2', 'v', 'Waarom konden er na de overgang naar landbouw veel meer mensen op dezelfde plek leven?', 'Akkers en vee leverden per stuk grond meer voedsel op dan jagen en verzamelen.', ['Boeren hoefden na het oogsten de rest van het jaar niet meer te werken.', 'Bij boeren kwamen helemaal geen ziektes meer voor.', 'Jagers-verzamelaars hadden de eerste steden al gebouwd.'],
+    'Met landbouw en veeteelt haalden mensen veel meer voedsel van een klein stuk grond. Zo konden ze op één plek blijven wonen en groeide de bevolking.');
+  mc('B.10.3', 'v', 'Welke verandering in Nederland hoort bij de jaren zestig en zeventig?', 'De invloed van de kerken nam af en jongeren eisten meer inspraak.', ['Vrouwen kregen voor het eerst kiesrecht voor de Tweede Kamer.', 'De eerste spoorlijn van Nederland werd aangelegd.', 'De Eerste Wereldoorlog kwam ten einde.'],
+    'In de jaren zestig en zeventig brokkelde de verzuiling af. Jongeren, studenten en vrouwen eisten meer vrijheid en inspraak. Vrouwenkiesrecht kwam in 1919, de eerste spoorlijn in 1839.');
+  mc('B.10.2', 'v', 'Waarom wordt de Koude Oorlog zo genoemd?', 'De VS en de Sovjet-Unie vochten nooit rechtstreeks met elkaar, al was er wel dreiging.', ['Hij werd vooral in de winter en rond de Noordpool uitgevochten.', 'Er werden alleen oude wapens uit de Tweede Wereldoorlog gebruikt.', 'Beide landen hadden samen een vriendschapsverdrag gesloten.'],
+    'Een warme oorlog is een oorlog met echte gevechten. Tussen de VS en de Sovjet-Unie bleef het bij dreiging, wapenwedloop en oorlogen in andere landen, zoals Korea en Vietnam.');
+
   window.TT = {
     vak: 'geschiedenis', vakNaam: 'geschiedenis', sleutel: 'pabo-gs-v1', groepWoord: 'vaardigheid of tijdvak',
     domeinen: { A: 'A. Historische vaardigheden', B: 'B. De tien tijdvakken' },
