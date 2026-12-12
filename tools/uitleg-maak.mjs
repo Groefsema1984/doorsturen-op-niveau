@@ -41,7 +41,7 @@ function pagina({ diep, url, titel, beschr, label, h1, lead, knoppen, schema, in
 // Sander 11-12: op de site per vak EEN filmpje; alle andere filmpjes alleen in de app (uitleg/films/films.json).
 const VOLGORDE = ['rekenen', 'taal', 'lezen', 'topo', 'typen', 'engels', 'geschiedenis', 'nt', 'verkeer', 'burgerschap'];
 const NAAM = { topo: 'Topo', typen: 'Typen' };
-const TOON = { rekenen: 'g6-breuken', taal: 't4-d-of-t', lezen: 'b5-verwijswoorden', engels: 'e4-tellen', geschiedenis: 'gs4-tijdlijn', nt: 'n5-waterkringloop', verkeer: 'v5-rechts-gaat-voor', burgerschap: 'bs7-kinderrechten' };
+const TOON = { rekenen: 'g6-breuken', taal: 't4-d-of-t', lezen: 'b5-verwijswoorden', engels: 'e4-tellen', geschiedenis: 'gs6-gouden-eeuw', nt: 'n5-waterkringloop', verkeer: 'v5-rechts-gaat-voor', burgerschap: 'bs7-kinderrechten' };
 const BASIS = 'https://op-niveau.nl/uitleg/';
 const toon = VOLGORDE.map(k => [k, FILMS.find(f => f.id === TOON[k])]);
 const kaart = ([k, f]) => { const naam = VAK[k]?.naam || NAAM[k];
