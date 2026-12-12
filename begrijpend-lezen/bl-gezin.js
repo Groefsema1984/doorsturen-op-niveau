@@ -99,7 +99,8 @@ if (typeof document !== 'undefined') document.addEventListener('visibilitychange
 function blGzStart(){
   if (!blGzAan()) return false;
   if (BL_SCHOOL && !(B.gezin && B.gezin.via === 'school')) { blSchoolScherm(); return true }
-  if (BL_GZ_LINK) { blGzKoppelScherm(BL_GZ_LINK); return true }
+  if (BL_GZ_LINK && blGekoppeld()) { try { history.replaceState(null, '', location.pathname + location.hash) } catch (e) { } }   // al gekoppeld: code negeren
+  else if (BL_GZ_LINK) { blGzKoppelScherm(BL_GZ_LINK); return true }
   if (BL_GZ_TYPEN && blGekoppeld() && BL_GZ_TERUG) { try { sessionStorage.removeItem('opn-terug') } catch (e) { } location.replace(BL_GZ_TERUG); return true }   // al gekoppeld: meteen terug naar de app
   if (BL_GZ_TYPEN) { blGzKoppelScherm(''); return true }
   if (blGekoppeld()) { blGzSync(); if (!blToegang()) { blGzGesloten(); return true } return false }
@@ -125,6 +126,7 @@ function blGzKoppelScherm(code){
       const j = await blKoppel(c);
       try { localStorage.removeItem('opn-test-lezen'); sessionStorage.removeItem('opn-test') } catch (x) { }
       if (BL_GZ_TERUG) { try { sessionStorage.removeItem('opn-terug') } catch (x) { } location.href = BL_GZ_TERUG; return }
+      if (code && BL_GZ_LINK) { B.groep ? thuis() : kiesGroep(); return }   // stil gekoppeld vanaf het startscherm: meteen verder
       app(`<div class="k-kaart k-midden bl-klaar"><span class="k-groot" aria-hidden="true">✅</span><h1>Gekoppeld${j.naam ? ', ' + esc(j.naam) : ''}!</h1>
         <p>Je voortgang wordt nu bewaard. Op een ander apparaat ga je verder waar je was.</p>
         <div class="k-knoppen midden"><button class="on-knop on-knop-actie" id="blVerder2">Begin met lezen</button></div></div>${voet()}`);

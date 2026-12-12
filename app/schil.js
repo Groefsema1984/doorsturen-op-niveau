@@ -69,7 +69,22 @@ function schilNiveau(g){
 // Adres van een vak, met Slimme Start (?slim=15) of gewoon. In de browser met ?schil=1, zodat het vak de weg terug kent.
 function schilVakUrl(u, slim){
   const gr = schilGroep(), extra = [slim ? 'slim=15' : '', winkelApp() ? '' : 'schil=1', gr ? 'groep=' + gr : ''].filter(Boolean).join('&');
-  return (extra ? u + (u.indexOf('?') > -1 ? '&' : '?') + extra : u) + schilMakerHash(u);
+  const k = schilKoppelCode(u), alles = [extra, k ? 'koppel=' + k : ''].filter(Boolean).join('&');
+  return (alles ? u + (u.indexOf('?') > -1 ? '&' : '?') + alles : u) + schilMakerHash(u);
+}
+// Koppelen in één keer: koppel.html zet per vak de code klaar (opn-koppel-links). De eerste keer dat het kind een vak opent,
+// geven we die code mee en koppelt het vak zichzelf stil. Een vak dat al gekoppeld is, negeert de code. Na 7 dagen is een code verlopen.
+function schilKoppelCode(u){
+  try {
+    const l = JSON.parse(localStorage.getItem('opn-koppel-links') || '{}') || {}, a = new URL(u, location.href), open = schilOpen();
+    for (const id in l) {
+      const x = l[id], vu = open[id];
+      if (!x || !vu || !/^[A-Z0-9-]{8,12}$/.test(x.c || '') || Date.now() - (+x.t || 0) > 7 * 864e5) continue;
+      const b = new URL(vu, location.href);
+      if (b.origin === a.origin && a.pathname.indexOf(b.pathname) === 0) return x.c;
+    }
+  } catch (e) {}
+  return '';
 }
 // Groep één keer kiezen: alleen een getal 3-14 op dit apparaat (3-8 = groep 3-8, 9-14 = klas 1-6). Elk vak leest ?groep= en kiest dan zelf de groep voor.
 function schilGroep(){ try { const n = +localStorage.getItem('opn-groep'); return n >= 3 && n <= 14 ? n : 0 } catch (e) { return 0 } }
@@ -256,11 +271,26 @@ function schilGekoppeld(){
   if (!v) return;
   try { const o = JSON.parse(localStorage.getItem('opn-vakken') || '{}') || {}; o[v.id] = v.url; localStorage.setItem('opn-vakken', JSON.stringify(o)) } catch (e) {}
 }
+// iPad/iPhone in Safari met gekoppelde vakken: geen manifest. Dan maakt "Zet op beginscherm" een icoon dat in Safari opent
+// (zelfde opslag, dus de koppeling blijft), ook op iOS zonder de schakelaar "Open als webapp".
+(function(){ try {
+  const ua = navigator.userAgent || '', ios = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const v = JSON.parse(localStorage.getItem('opn-vakken') || '{}') || {};
+  if (ios && navigator.standalone !== true && !/OpNiveauApp/.test(ua) && Object.keys(v).length) document.querySelectorAll('link[rel="manifest"]').forEach(l => l.remove());
+} catch (e) {} })();
+// iPad/iPhone: een beginschermicoon met "Open als webapp" AAN heeft een eigen, lege opslag. De koppeling uit Safari is daar niet.
+// Dan leggen we uit hoe het wel goed gaat (icoon opnieuw zetten met "Open als webapp" uit).
+function schilWebappLet(OPEN){
+  if (winkelApp() || navigator.standalone !== true || Object.keys(OPEN).length) return '';
+  return `<div class="s-let" role="note"><b>Zijn je vakken in Safari wel gekoppeld?</b>
+    <p>Dit icoon kan die koppeling niet zien. Verwijder dit icoon. Open op-niveau.nl/app in Safari, tik op het deelknopje en kies Zet op beginscherm. Staat daar de schakelaar Open als webapp? Zet die dan uit.</p></div>`;
+}
 function schilScherm(){
   schilGekoppeld();
   const van = /[?&]van=kerst/.test(location.search), vanNj = /[?&]van=nieuwjaar/.test(location.search), OPEN = schilOpen(), VG = schilVoortgang();
   if (schilSlimVerder(OPEN)) return;
   app(`<section class="s-welkom"><h1 id="sKop">Alle vakken</h1><p class="zacht">Kies wat je wilt doen.</p>${schilGroepBlok()}</section>
+    ${schilWebappLet(OPEN)}
     ${schilSlimBlok(OPEN, VG)}
     <div class="${vanNj ? 's-uitgelicht' : ''}">${schilNieuwjaar()}</div>
     <div class="${van ? 's-uitgelicht' : ''}">${schilKerst()}</div>
@@ -281,7 +311,7 @@ function schilScherm(){
   const w = $('#sWatIs'); if (w) w.onclick = schilUitleg;
   const g = $('#sSlimGroot'); if (g) g.onclick = () => { try { localStorage.setItem('opn-slimplan', JSON.stringify({ v: g.dataset.twee, tot: Date.now() + 3 * 3600000 })) } catch (e) {} };
   $$('.s-vakknop').forEach(b => b.onclick = () => { const u = OPEN[b.dataset.v]; if (u) location.href = schilVakUrl(u, false); else schilDicht(b.dataset.v) });
-  if (/[?&]gekoppeld=/.test(location.search)) { melding('Je vakken staan klaar!'); try { history.replaceState(null, '', location.pathname + '?winkel=1') } catch (e) {} }
+  if (/[?&]gekoppeld=/.test(location.search)) { melding('Je vakken staan klaar!'); try { history.replaceState(null, '', location.pathname + (winkelApp() ? '?winkel=1' : '')) } catch (e) {} }
 }
 function schilDicht(id){
   const v = SCHIL_VAKKEN.find(x => x.id === id), winkel = winkelApp();
