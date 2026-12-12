@@ -304,5 +304,5 @@ a.vp-deur:hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(12,
 .vp-vak a.vp-vk-doe{margin-top:auto}
 
 /* ronde 2 (11-12): twee deuren (kerst + instaptoets), knoppen "Meer over ..." passen op twee regels */
-@media (min-width:981px){.vp-deuren{grid-template-columns:1.25fr 1fr}}
+@media (min-width:981px){.vp-deuren{grid-template-columns:1.25fr 1fr 1fr}}
 .vp-vak a.vp-vk-uitleg{text-align:center}
