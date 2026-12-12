@@ -37,6 +37,17 @@ function blSvUitleg(t){
     volgende();
   };
 }
+// Stap 5 (mag, telt niet mee): zelf een samenvatting schrijven. De gedeelde zelfcheck kijkt gratis na op de kernwoorden per alinea,
+// de lengte en een checklist. De tekst van het kind blijft op het scherm: niet bewaard, niet verstuurd.
+function blSvZelf(t){
+  if (typeof zcHtml !== 'function' || !t.kern) return '';
+  const [min, max] = t.niv <= 6 ? [15, 50] : t.niv <= 9 ? [25, 70] : [35, 90];
+  const mc = t.vragen.find(q => q.vorm === 'mc'), voorbeeld = mc && (mc.o.find(o => o.ok) || {}).t;
+  return `<h2 class="bl-tussen">Stap 5 · Schrijf het zelf</h2>
+    <p class="zacht klein">Wil je oefenen? Schrijf de samenvatting in je eigen woorden. De app geeft je tips. Dit telt niet mee.</p>
+    ${zcHtml('sv-' + t.id, { kern: t.kern, min, max, voorbeeld,
+      checklist: ['Ik noem de kern van elke alinea.', 'Ik heb voorbeelden en details weggelaten.', 'Ik schrijf in mijn eigen woorden.'] })}`;
+}
 function blSvKlaar(s){
   B.sv = Object.assign({}, B.sv, { [s.tekst.id]: nu() }); blBewaar();
   const n = s.rij.length, g = s.goed || 0;
@@ -45,6 +56,7 @@ function blSvKlaar(s){
     <h1>${g === n ? 'Knap samengevat!' : 'Goed geoefend!'}</h1>
     <p>Je had ${g} van de ${n} stappen in één keer goed.</p>
     <p class="zacht">Onthoud: kies per alinea de kern, laat voorbeelden en details weg, en houd de conclusie erin.</p>
+    ${blSvZelf(s.tekst)}
     <div class="k-knoppen midden">${volgende ? `<button class="on-knop on-knop-actie" id="blSvNog">Nog een tekst: ${esc(volgende.titel)}</button>` : ''}<button class="on-knop on-knop-rand" id="blSvThuis">Terug naar het begin</button></div></div>`);
   if (volgende) $('#blSvNog').onclick = () => blSvUitleg(volgende);
   $('#blSvThuis').onclick = thuis;

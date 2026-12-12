@@ -240,3 +240,6 @@ body.leessteun .bl-al{max-width:60ch}
 .bl-svstappen li{counter-increment:sv;display:grid;grid-template-columns:34px 1fr;column-gap:10px;align-items:start}
 .bl-svstappen li::before{content:counter(sv);grid-row:span 2;width:30px;height:30px;border-radius:50%;background:var(--on-vak);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
 .bl-svstappen span{color:var(--on-zacht,#666);font-size:.95rem}
+/* gedeelde zelfcheck in de kleuren van Begrijpend Lezen */
+.zelfcheck{--lijn:#d8dde6;--kaart:#fff;--knop:var(--on-vak);--bg:var(--on-vak-bg,#eef1fb);text-align:left;margin-top:10px}
+.zelfcheck .knop{margin-top:10px;background:var(--on-vak);color:#fff;border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer}
