@@ -37,7 +37,7 @@ input[type=email],input[type=text],select{width:100%;font:inherit;padding:12px;b
 .rij{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .rij>.ruimte{flex:1}
 .status{display:inline-block;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700;background:var(--lijn)}
-.status.ok{background:color-mix(in srgb,var(--groen) 18%,transparent);color:var(--groen)}
+.status.ok{background:color-mix(in srgb,var(--groen) 18%,transparent);color:color-mix(in srgb,var(--groen) 62%,#000)}
 .status.let{background:color-mix(in srgb,var(--oranje) 22%,transparent);color:var(--knop)}
 .status.uit{background:color-mix(in srgb,var(--rood) 15%,transparent);color:var(--rood)}
 .code{font:700 30px/1.2 ui-monospace,Menlo,monospace;letter-spacing:3px;padding:10px 0}
