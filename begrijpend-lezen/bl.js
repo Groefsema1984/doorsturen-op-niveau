@@ -659,10 +659,19 @@ function afronden(goed, vh, fb){
   const vandaag = new Date().toISOString().slice(0, 10); if (!B.dagen.includes(vandaag)) B.dagen = B.dagen.concat(vandaag).slice(-60);
   blBewaar();
   const knoppen = [];
-  if (!telt && !SES.isExtra) knoppen.push(`<button class="on-knop on-knop-actie" id="blExtra">Probeer een vergelijkbare opgave</button>`);
+  // Frustratie-noodrem (platformadvies 12-12, V5; zoals de leermotor van de andere vakken): is ook de vergelijkbare opgave
+  // niet in één keer goed, dan deze deelvaardigheid niet nog eens in deze ronde. Hij komt over 2 dagen terug (herhaalritme)
+  // en het kind kan eerst een korte tekst doen met een deelvaardigheid die het al goed kan.
+  const rem = SES.isExtra && !telt && !item.succes;
+  if (rem) { SES.rem = Object.assign({}, SES.rem, { [vh]: 1 }); const x = vhVan(vh); x.stap = 0; x.due = nu() + BL_RITME[0] * BL_DAG; blBewaar() }
+  const sterk = rem ? vhOpen().filter(k => k !== vh && vhPct(k) >= 50).sort((a, b) => vhPct(b) - vhPct(a))[0] : null;
+  if (rem) $('#blFb').insertAdjacentHTML('beforeend', `<div class="k-fb bl-noodrem"><p><b>Even iets anders.</b> ${esc(BL_VH[vh].naam)} is nu nog lastig. Dat hoort bij leren. Over twee dagen oefen je het weer${sterk ? ', eerst doe je iets wat je al goed kunt' : ''}.</p></div>`);
+  if (sterk) knoppen.push(`<button class="on-knop on-knop-actie" id="blSucces">Een korte tekst die je al kunt</button>`);
+  if (!telt && !SES.isExtra && !(SES.rem && SES.rem[vh])) knoppen.push(`<button class="on-knop on-knop-actie" id="blExtra">Probeer een vergelijkbare opgave</button>`);
   const laatste = !SES.isExtra && SES.i + 1 >= SES.rij.length;
   knoppen.push(`<button class="on-knop ${knoppen.length ? 'on-knop-rand donker' : 'on-knop-actie'}" id="blVerder">${SES.isExtra ? 'Terug naar de tekst →' : laatste ? 'Klaar, bekijk je resultaat' : 'Volgende vraag →'}</button>`);
   $('#blKnoppen').innerHTML = knoppen.join('');
+  if ($('#blSucces')) $('#blSucces').onclick = () => { const m = kiesMicro(sterk, SES.vormen, item.tekst.id); SES.extra = { tekst: m, q: m.q, micro: true, succes: true }; volgende() };
   if ($('#blExtra')) $('#blExtra').onclick = () => { const m = kiesMicro(vh, SES.vormen, item.tekst.id); SES.extra = { tekst: m, q: m.q, micro: true }; SES.i++; volgende() };
   $('#blVerder').onclick = () => { if (!SES.isExtra) SES.i++; volgende() };
   ($('#blExtra') || $('#blVerder')).focus();
