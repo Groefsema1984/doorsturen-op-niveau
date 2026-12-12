@@ -1,7 +1,7 @@
 // Controle van de inhoud van Begrijpend lezen (begrijpend-lezen/bl-teksten.js).
 // node tools/bl-controle.js   -> rood (exit 1) bij fouten, waarschuwingen alleen ter info
 const path = require('path');
-const { BL_THEMAS, BL_TEKSTEN, BL_MICRO, BL_VOORKENNIS = {}, BL_VOORDOEN = [], BL_BEGRIPPEN = [], BL_EXAMEN = [] } = require(path.join(__dirname, '..', 'begrijpend-lezen', 'bl-teksten.js'));
+const { BL_THEMAS, BL_TEKSTEN, BL_MICRO, BL_VOORKENNIS = {}, BL_VOORDOEN = [], BL_BEGRIPPEN = [], BL_EXAMEN = [], BL_SAMENVAT = [] } = require(path.join(__dirname, '..', 'begrijpend-lezen', 'bl-teksten.js'));
 const { NORM, maat } = require(path.join(__dirname, 'bl-leesbaar.js'));
 const LANCERING = process.argv.includes('--lancering');   // strengere eisen: alles wat nodig is om live te gaan
 const KRITISCH_VANAF = 5, PER_NIVEAU = 24, TOETS_MIN = 15;
@@ -164,6 +164,19 @@ for (const b of BL_BEGRIPPEN) {
   const v = t.vragen.map(q => q.vorm);
   for (let i = 2; i < v.length; i++) if (isKeuze(v[i]) && isKeuze(v[i - 1]) && isKeuze(v[i - 2])) fout(`${t.id}: drie keuzevragen achter elkaar`);
   if (!v.includes('klik')) fout(`${t.id}: geen klikvraag`);
+}
+// Leer samenvatten: vaste stappen (kern per alinea, bijzaak weglaten, beste samenvatting, wat hoort erin), vanaf groep 7.
+for (const t of BL_SAMENVAT) {
+  const wie = `samenvatten ${t.id}`;
+  if (!t.id || !t.titel || !t.al || !t.vragen || !t.niv) { fout(`${wie}: id, titel, niveau, tekst of vragen ontbreekt`); continue }
+  if (t.niv < 5) fout(`${wie}: samenvatten hoort pas vanaf groep 7 (niveau 5)`);
+  if (ids.has(t.id)) fout(`dubbel id ${t.id}`); ids.add(t.id);
+  t.vragen.forEach((q, i) => vraag(t, q, `${t.id} vraag ${i + 1}`, t.niv));
+  const v = t.vragen.map(q => q.vorm);
+  if (v.join() !== 'schema,klik,mc,wn') fout(`${wie}: stappen moeten schema, klik, mc, wn zijn (is ${v.join()})`);
+  const sch = t.vragen[0];
+  if (sch.vakken && sch.vakken.length !== t.al.length) fout(`${wie}: schema heeft ${sch.vakken.length} vakken maar de tekst ${t.al.length} alinea's`);
+  if (!Array.isArray(t.kern) || t.kern.length !== t.al.length) fout(`${wie}: kern moet per alinea een kernwoord hebben`);
 }
 // Oefenexamens: teksten op examenniveau (norm van niveau 9), elke vraag bij een bestaand examenbegrip, één rij per examen.
 const BEGRIP_IDS = BL_BEGRIPPEN.map(b => b.id);
