@@ -398,8 +398,8 @@ function schilKoppelVraag(){
   const d = schilKoppelDlg(`<h2 id="sDlgKop">Koppelen</h2>
     <p>Koppel dit apparaat één keer. Daarna staan al je vakken open.</p>${tip}
     <div class="s-dlgknoppen">
-      ${schilKanScannen() ? '<button class="on-knop on-knop-actie" id="sKpScan">QR-code scannen</button>' : ''}
-      <button class="on-knop on-knop-rand donker" id="sKpLink">Ik heb een koppellink</button>
+      ${schilKanScannen() ? '<button class="on-knop on-knop-actie" id="sKpScan">Ik scan de QR-code</button>' : ''}
+      <button class="on-knop ${schilKanScannen() ? 'on-knop-rand donker' : 'on-knop-actie'}" id="sKpLink">Ik heb een koppelcode</button>
       <button class="on-knop on-knop-rand donker" id="sKpGeen">Ik heb nog geen code</button>
       <button class="k-opnieuw" id="sDlgDicht">Terug</button></div>`);
   const sc = d.querySelector('#sKpScan'); if (sc) sc.onclick = schilScan;
@@ -407,14 +407,30 @@ function schilKoppelVraag(){
   d.querySelector('#sKpGeen').onclick = schilKoppelGeen;
   d.querySelector('button').focus();
 }
+const SCHIL_SERVER = 'https://pgdnappzbdlukhtjpkhk.supabase.co';
 function schilKoppelLink(){
-  const d = schilKoppelDlg(`<h2 id="sDlgKop">Koppellink</h2>
-    <p><label for="sKpIn">Plak hier de koppellink uit het ouderportaal.</label></p>
-    <input id="sKpIn" class="s-kpin" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://op-niveau.nl/koppel.html#...">
+  const d = schilKoppelDlg(`<h2 id="sDlgKop">Koppelcode</h2>
+    <p><label for="sKpIn">Typ de koppelcode uit het ouderportaal. Eén code opent al je vakken.</label></p>
+    <input id="sKpIn" class="s-kpin s-kpcode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="300" placeholder="ABCD-EFGH">
     <p class="s-kpfout" id="sKpFout" role="alert"></p>
     <div class="s-dlgknoppen"><button class="on-knop on-knop-actie" id="sKpOk">Koppel</button><button class="k-opnieuw" id="sDlgDicht">Terug</button></div>`);
-  const i = d.querySelector('#sKpIn'), ok = () => { const u = schilKoppelDoel(i.value); if (u) location.href = u; else d.querySelector('#sKpFout').textContent = 'Dit is geen koppellink van Op Niveau. Kopieer de hele link uit het ouderportaal.' };
-  d.querySelector('#sKpOk').onclick = ok; i.onkeydown = e => { if (e.key === 'Enter') ok() };
+  const i = d.querySelector('#sKpIn'), fout = t => { d.querySelector('#sKpFout').textContent = t }, knop = d.querySelector('#sKpOk');
+  const ok = async () => {
+    const u = schilKoppelDoel(i.value); if (u) { location.href = u; return }   // een geplakte koppellink werkt ook
+    const code = i.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (code.length !== 8) { fout('Een koppelcode heeft 8 tekens, bijvoorbeeld ABCD-EFGH.'); return }
+    knop.disabled = true; fout(''); knop.textContent = 'Even geduld...';
+    try {
+      const r = await fetch(SCHIL_SERVER + '/functions/v1/app?app=alle', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ actie: 'koppelalles', code }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.sleutels) throw new Error(j.fout || j.error || 'Koppelen lukte niet. Probeer het opnieuw.');
+      const sl = JSON.parse(localStorage.getItem('opn-koppel-sleutels') || '{}') || {}, vk = JSON.parse(localStorage.getItem('opn-vakken') || '{}') || {};
+      for (const a in j.sleutels) { const v = SCHIL_VAKKEN.find(x => x.id === a); if (!v) continue; sl[a] = { i: j.sleutels[a].i, t: j.sleutels[a].t }; vk[a] = v.url }
+      localStorage.setItem('opn-koppel-sleutels', JSON.stringify(sl)); localStorage.setItem('opn-vakken', JSON.stringify(vk));
+      location.replace(location.pathname + (winkelApp() ? '?winkel=1&gekoppeld=1' : '?gekoppeld=1'));
+    } catch (e) { fout(e.message || 'Koppelen lukte niet. Controleer je internet en probeer het opnieuw.'); knop.disabled = false; knop.textContent = 'Koppel' }
+  };
+  knop.onclick = ok; i.onkeydown = e => { if (e.key === 'Enter') ok() };
   i.focus();
 }
 function schilKoppelGeen(){
@@ -438,7 +454,7 @@ async function schilScan(){
   schilScanStop();
   let stream;
   try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false }) }
-  catch (e) { fout('De camera gaat niet aan. Geef toestemming voor de camera, of kies Ik heb een koppellink.'); return }
+  catch (e) { fout('De camera gaat niet aan. Geef toestemming voor de camera, of kies Ik heb een koppelcode.'); return }
   const s = SCAN = { stream, uit: false }, v = d.querySelector('#sScanV');
   v.srcObject = stream; try { await v.play() } catch (e) {}
   let det = null;
