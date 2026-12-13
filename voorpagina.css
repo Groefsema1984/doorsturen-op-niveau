@@ -328,3 +328,16 @@ a.vp-deur:hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(12,
 @media (max-width:760px){.vp-uniek .vp-punten{grid-template-columns:1fr 1fr}}
 @media (max-width:480px){.vp-uniek .vp-punten{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.vp-punt-link{transition:none}}
+/* Ronde 3b (13-12 avond) */
+.vp-stappen li>img{margin:0 auto 1rem}
+@media (min-width:641px){.vp-stappen li>img{margin-top:0}.vp-stappen p{margin-bottom:0}}
+.vp-label-dik{font-weight:800;font-size:.9rem;color:var(--on-ink)}
+.vp-uniek .vp-punten{grid-template-columns:repeat(4,1fr)}
+@media (max-width:1099px){.vp-uniek .vp-punten{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.vp-uniek .vp-punten{grid-template-columns:1fr}}
+.vp-scholenbalk{display:flex;align-items:center;gap:1.2rem;margin-top:.9rem;background:var(--on-kaart);border:1px solid var(--on-lijn);border-radius:16px;padding:1.3rem 1.5rem}
+.vp-scholenbalk h3{font-size:1.15rem;margin:0 0 .25rem}
+.vp-scholenbalk p{margin:0;color:var(--on-zacht);font-size:.95rem;max-width:70ch}
+.vp-scholenbalk .vp-ic{margin:0;flex:none}
+.vp-scholenbalk .on-knop{flex:none;margin-left:auto}
+@media (max-width:760px){.vp-scholenbalk{flex-direction:column;align-items:flex-start}.vp-scholenbalk .on-knop{margin-left:0}}
