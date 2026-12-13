@@ -216,7 +216,7 @@ body.k-klas .k-film{max-width:520px}
 .s-let p{margin:6px 0 0}
 
 .app-koppel{margin-left:auto;background:var(--on-oranje,#F28C28);color:#1b1b1b;border:0;border-radius:999px;padding:.45rem 1rem;font-family:var(--on-kop);font-weight:800;font-size:.9rem;cursor:pointer}
-.app-site+.app-koppel{margin-left:.6rem}
+.app-site:not([hidden])+.app-koppel{margin-left:.6rem}
 .s-kpin{width:100%;box-sizing:border-box;font:inherit;padding:.7rem;border:2px solid var(--on-ring,#ccc);border-radius:10px}
 .s-kpfout{color:#B3261E;min-height:1.2em;margin:.4rem 0 0}
 .s-scan{position:relative;width:100%;max-width:340px;margin:0 auto;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#000}
