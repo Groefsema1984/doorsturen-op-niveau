@@ -68,8 +68,72 @@ function schilNiveau(g){
 }
 // Adres van een vak, met Slimme Start (?slim=15) of gewoon. In de browser met ?schil=1, zodat het vak de weg terug kent.
 function schilVakUrl(u, slim){
-  const extra = [slim ? 'slim=15' : '', winkelApp() ? '' : 'schil=1'].filter(Boolean).join('&');
-  return (extra ? u + (u.indexOf('?') > -1 ? '&' : '?') + extra : u) + schilMakerHash(u);
+  const gr = schilGroep(), extra = [slim ? 'slim=15' : '', winkelApp() ? '' : 'schil=1', gr ? 'groep=' + gr : ''].filter(Boolean).join('&');
+  const sl = schilSleutel(u), k = sl ? '' : schilKoppelCode(u), alles = [extra, k ? 'koppel=' + k : ''].filter(Boolean).join('&');
+  return (alles ? u + (u.indexOf('?') > -1 ? '&' : '?') + alles : u) + (schilMakerHash(u) || (sl ? '#opnk=' + encodeURIComponent(sl) : ''));
+}
+// Extra instelling toevoegen vóór het #-deel (daar staat de koppelsleutel; erachter plakken maakt hem kapot).
+function schilMetParam(u, extra){
+  const i = u.indexOf('#'), voor = i > -1 ? u.slice(0, i) : u, na = i > -1 ? u.slice(i) : '';
+  return voor + (voor.indexOf('?') > -1 ? '&' : '?') + extra + na;
+}
+// welk vak hoort bij dit adres (op basis van de open vakken)
+function schilVakVan(u){
+  try {
+    const a = new URL(u, location.href), open = schilOpen();
+    for (const id in open) { const b = new URL(open[id], location.href); if (b.origin === a.origin && a.pathname.indexOf(b.pathname) === 0) return id; }
+  } catch (e) {}
+  return '';
+}
+// Apparaatsleutel van dit vak (koppel.html wisselt de codes in één keer in). Gaat in het #-deel mee: dat komt niet bij een server.
+// Het vak gebruikt hem alleen als het nog niet gekoppeld is; daarna haalt het zelf naam en voortgang op.
+function schilSleutel(u){
+  try {
+    const id = schilVakVan(u), x = id && (JSON.parse(localStorage.getItem('opn-koppel-sleutels') || '{}') || {})[id];
+    if (x && /^[0-9a-f-]{8,40}$/i.test(x.i || '') && /^[A-Za-z0-9_-]{16,100}$/.test(x.t || '')) return x.i + '.' + x.t;
+  } catch (e) {}
+  return '';
+}
+// Koppelen in één keer: koppel.html zet per vak de code klaar (opn-koppel-links). De eerste keer dat het kind een vak opent,
+// geven we die code mee en koppelt het vak zichzelf stil. Een vak dat al gekoppeld is, negeert de code. Na 7 dagen is een code verlopen.
+function schilKoppelCode(u){
+  try {
+    const l = JSON.parse(localStorage.getItem('opn-koppel-links') || '{}') || {}, a = new URL(u, location.href), open = schilOpen();
+    for (const id in l) {
+      const x = l[id], vu = open[id];
+      if (!x || !vu || !/^[A-Z0-9-]{8,12}$/.test(x.c || '') || Date.now() - (+x.t || 0) > 7 * 864e5) continue;
+      const b = new URL(vu, location.href);
+      if (b.origin === a.origin && a.pathname.indexOf(b.pathname) === 0) return x.c;
+    }
+  } catch (e) {}
+  return '';
+}
+// Groep één keer kiezen: alleen een getal 3-14 op dit apparaat (3-8 = groep 3-8, 9-14 = klas 1-6). Elk vak leest ?groep= en kiest dan zelf de groep voor.
+function schilGroep(){ try { const n = +localStorage.getItem('opn-groep'); return n >= 3 && n <= 14 ? n : 0 } catch (e) { return 0 } }
+const schilGroepNaam = n => n <= 8 ? 'groep ' + n : 'klas ' + (n - 8);
+function schilGroepKnoppen(n){
+  const k = a => a.map(x => `<button class="s-groepknop${x === n ? ' gekozen' : ''}" data-g="${x}" aria-pressed="${x === n}">${x <= 8 ? x : x - 8}</button>`).join('');
+  return `<p class="s-groeprij"><span>Groep</span>${k([3, 4, 5, 6, 7, 8])}</p><p class="s-groeprij"><span>Klas</span>${k([9, 10, 11, 12, 13, 14])}</p>`;
+}
+function schilGroepBlok(){
+  const n = schilGroep();
+  if (n) return `<p class="s-groep">Jij zit in ${schilGroepNaam(n)}. <button class="s-watis" id="sGroepWijzig">Wijzig</button></p>`;
+  return `<div class="s-groepkies" id="sGroepKies"><b>In welke groep of klas zit je?</b><small>Dan begint elk vak meteen bij jouw groep.</small>${schilGroepKnoppen(0)}</div>`;
+}
+function schilGroepKlik(root){
+  root.querySelectorAll('.s-groepknop').forEach(b => b.onclick = () => { try { localStorage.setItem('opn-groep', b.dataset.g) } catch (e) {} schilSluit(); schilScherm(); melding('Jij zit in ' + schilGroepNaam(+b.dataset.g)) });
+}
+function schilGroepWijzig(){
+  schilSluit();
+  const d = document.createElement('div'); d.id = 'sDlg'; d.className = 's-dlg';
+  d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'sDlgKop');
+  d.innerHTML = `<div class="s-dlgin"><h2 id="sDlgKop">In welke groep of klas zit je?</h2>${schilGroepKnoppen(schilGroep())}
+    <div class="s-dlgknoppen"><button class="k-opnieuw" id="sDlgDicht">Terug</button></div></div>`;
+  d.addEventListener('click', e => { if (e.target === d) schilSluit() });
+  document.body.appendChild(d);
+  $('#sDlgDicht').onclick = schilSluit;
+  schilGroepKlik(d);
+  const g = d.querySelector('.s-groepknop.gekozen') || d.querySelector('.s-groepknop'); if (g) g.focus();
 }
 // Makerstoegang: geef de (al gecontroleerde) code door aan vakken met master.js; het vak haalt hem meteen uit het adres
 function schilMakerHash(u){
@@ -91,7 +155,7 @@ function schilSlimPlan(OPEN, VG){
 function schilSlimBlok(OPEN, VG){
   const p = schilSlimPlan(OPEN, VG);
   if (!p) return '';
-  const u = schilVakUrl(OPEN[p.een.id], false), href = u + (u.indexOf('?') > -1 ? '&' : '?') + 'slim=10&deel=herhaal&volgend=' + encodeURIComponent(p.twee.naam);
+  const href = schilMetParam(schilVakUrl(OPEN[p.een.id], false), 'slim=10&deel=herhaal&volgend=' + encodeURIComponent(p.twee.naam));
   return `<div class="s-slimblok"><a class="s-slimgroot" id="sSlimGroot" data-twee="${p.twee.id}" href="${esc(href)}">
     <span class="s-slimic" aria-hidden="true">${schilKlokSvg()}</span>
     <span class="s-slimtekst"><b>Slimme Start · 20 minuten</b><small>10 minuten herhalen bij ${esc(p.een.naam)}, daarna 10 minuten nieuwe stof bij ${esc(p.twee.naam)}.</small></span>
@@ -107,8 +171,7 @@ function schilSlimVerder(OPEN){
     try { history.replaceState(null, '', location.pathname + location.search.replace(/[?&]verder=1/, '').replace(/^&/, '?')) } catch (e) {}
     return false;
   }
-  const u = schilVakUrl(OPEN[plan.v], false);
-  location.replace(u + (u.indexOf('?') > -1 ? '&' : '?') + 'slim=10&deel=nieuw');
+  location.replace(schilMetParam(schilVakUrl(OPEN[plan.v], false), 'slim=10&deel=nieuw'));
   return true;
 }
 function schilKlokSvg(){
@@ -188,7 +251,7 @@ async function schilMasterCheck(code){
   } catch (e) { return false }
 }
 // Vakken met master.js: die krijgen de code mee in het adres (#gsm=) en zetten dan zelf alles open
-const SCHIL_MASTER_VAKKEN = ['rekenen', 'taal', 'topo', 'engels', 'geschiedenis', 'natuur', 'burgerschap'];
+const SCHIL_MASTER_VAKKEN = ['rekenen', 'taal', 'topo', 'engels', 'geschiedenis', 'natuur', 'burgerschap', 'typen', 'verkeer'];
 const schilMaker = () => { try { return localStorage.getItem('opn-maker') === '1' && !!localStorage.getItem('opn-maker-code') } catch (e) { return false } };
 function schilMakerVraag(){
   schilSluit();
@@ -229,11 +292,26 @@ function schilGekoppeld(){
   if (!v) return;
   try { const o = JSON.parse(localStorage.getItem('opn-vakken') || '{}') || {}; o[v.id] = v.url; localStorage.setItem('opn-vakken', JSON.stringify(o)) } catch (e) {}
 }
+// iPad/iPhone in Safari met gekoppelde vakken: geen manifest. Dan maakt "Zet op beginscherm" een icoon dat in Safari opent
+// (zelfde opslag, dus de koppeling blijft), ook op iOS zonder de schakelaar "Open als webapp".
+(function(){ try {
+  const ua = navigator.userAgent || '', ios = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const v = JSON.parse(localStorage.getItem('opn-vakken') || '{}') || {};
+  if (ios && navigator.standalone !== true && !/OpNiveauApp/.test(ua) && Object.keys(v).length) document.querySelectorAll('link[rel="manifest"]').forEach(l => l.remove());
+} catch (e) {} })();
+// iPad/iPhone: een beginschermicoon met "Open als webapp" AAN heeft een eigen, lege opslag. De koppeling uit Safari is daar niet.
+// Dan leggen we uit hoe het wel goed gaat (icoon opnieuw zetten met "Open als webapp" uit).
+function schilWebappLet(OPEN){
+  if (winkelApp() || navigator.standalone !== true || Object.keys(OPEN).length) return '';
+  return `<div class="s-let" role="note"><b>Zijn je vakken in Safari wel gekoppeld?</b>
+    <p>Dit icoon kan die koppeling niet zien. Verwijder dit icoon. Open op-niveau.nl/app in Safari, tik op het deelknopje en kies Zet op beginscherm. Staat daar de schakelaar Open als webapp? Zet die dan uit.</p></div>`;
+}
 function schilScherm(){
   schilGekoppeld();
   const van = /[?&]van=kerst/.test(location.search), vanNj = /[?&]van=nieuwjaar/.test(location.search), OPEN = schilOpen(), VG = schilVoortgang();
   if (schilSlimVerder(OPEN)) return;
-  app(`<section class="s-welkom"><h1 id="sKop">Alle vakken</h1><p class="zacht">Kies wat je wilt doen.</p></section>
+  app(`<section class="s-welkom"><h1 id="sKop">Alle vakken</h1><p class="zacht">Kies wat je wilt doen.</p>${schilGroepBlok()}</section>
+    ${schilWebappLet(OPEN)}
     ${schilSlimBlok(OPEN, VG)}
     <div class="${vanNj ? 's-uitgelicht' : ''}">${schilNieuwjaar()}</div>
     <div class="${van ? 's-uitgelicht' : ''}">${schilKerst()}</div>
@@ -246,13 +324,15 @@ function schilScherm(){
     <p class="s-privacy"><button class="s-watis" id="sPrivacy">Wat gebeurt er met jouw gegevens?</button></p>
     ${kerstVoet()}`);
   $('#sPrivacy').onclick = schilPrivacy;
+  const gk = $('#sGroepKies'); if (gk) schilGroepKlik(gk);
+  const gw = $('#sGroepWijzig'); if (gw) gw.onclick = schilGroepWijzig;
   let tik = 0, tikT = 0; $('#sKop').onclick = () => { const nu = Date.now(); tik = nu - tikT < 800 ? tik + 1 : 1; tikT = nu; if (tik >= 5) { tik = 0; schilMakerVraag() } };
   $('#sKerst').onclick = () => { location.hash = 'kerst' };
   const nj = $('#sNieuwjaar'); if (nj) nj.onclick = () => { location.hash = 'nieuwjaar' };
   const w = $('#sWatIs'); if (w) w.onclick = schilUitleg;
   const g = $('#sSlimGroot'); if (g) g.onclick = () => { try { localStorage.setItem('opn-slimplan', JSON.stringify({ v: g.dataset.twee, tot: Date.now() + 3 * 3600000 })) } catch (e) {} };
   $$('.s-vakknop').forEach(b => b.onclick = () => { const u = OPEN[b.dataset.v]; if (u) location.href = schilVakUrl(u, false); else schilDicht(b.dataset.v) });
-  if (/[?&]gekoppeld=/.test(location.search)) { melding('Je vakken staan klaar!'); try { history.replaceState(null, '', location.pathname + '?winkel=1') } catch (e) {} }
+  if (/[?&]gekoppeld=/.test(location.search)) { melding('Je vakken staan klaar!'); try { history.replaceState(null, '', location.pathname + (winkelApp() ? '?winkel=1' : '')) } catch (e) {} }
 }
 function schilDicht(id){
   const v = SCHIL_VAKKEN.find(x => x.id === id), winkel = winkelApp();
@@ -261,7 +341,7 @@ function schilDicht(id){
   d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'sDlgKop');
   // Gratis instaptoets (Typen: proefles): één keer per vak, zonder account (zie opnapp.js in de vakken)
   const wat = v.id === 'typen' ? 'proefles' : 'instaptoets', gedaan = !!(schilVoortgangVan(v.id));
-  const test = `<a class="on-knop on-knop-actie" id="sTest" href="${esc((u => u + (u.indexOf('?') > -1 ? '&' : '?') + 'test=1')(schilVakUrl(v.url, false)))}">${gedaan ? `Bekijk je ${wat}` : `Doe gratis de ${wat}`}</a>`;
+  const test = `<a class="on-knop on-knop-actie" id="sTest" href="${esc(schilMetParam(schilVakUrl(v.url, false), 'test=1'))}">${gedaan ? `Bekijk je ${wat}` : `Doe gratis de ${wat}`}</a>`;
   const knoppen = winkel
     ? test + `<a class="on-knop on-knop-rand donker" href="${esc(v.url + '?koppelen=1&terug=' + encodeURIComponent('https://op-niveau.nl/app/?winkel=1&gekoppeld=' + v.id))}">Ik heb een koppelcode voor ${esc(v.naam)}</a>`
     : test + `<a class="on-knop on-knop-rand donker" href="${SITE}/#apps">Bekijk hoe ${esc(v.naam)} werkt</a><a class="on-knop on-knop-rand donker" href="${SITE}/account.html">Ik heb al een account</a>`;

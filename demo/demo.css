@@ -134,3 +134,4 @@
 .d-film{margin-top:1rem;border:1px solid var(--on-lijn);border-radius:var(--on-radius-klein);padding:.8rem;background:var(--on-bg)}
 .d-film p{margin:0 0 .6rem}
 .d-film video{display:block;width:min(100%,420px);border-radius:10px;background:#0B1430}
+.d-emoji{font-size:1.9rem;line-height:1}
