@@ -306,3 +306,25 @@ a.vp-deur:hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(12,
 /* ronde 2 (11-12): twee deuren (kerst + instaptoets), knoppen "Meer over ..." passen op twee regels */
 @media (min-width:981px){.vp-deuren{grid-template-columns:1.25fr 1fr 1fr}}
 .vp-vak a.vp-vk-uitleg{text-align:center}
+/* Ronde 3 (13-12) */
+@media (min-width:981px){.vp-deuren{grid-template-columns:1fr 1.25fr}}
+.vp-deur-toets .vp-deur-knop{margin-top:.3rem;text-decoration:none}
+.vp-deur>span.vp-chips-kop{margin-top:.6rem;font-weight:700;color:var(--on-ink)}
+.vp-dash-knop{display:inline-block;margin-top:1rem}
+.vp-stappen li{display:flex;flex-direction:column;align-items:center}
+.vp-stappen li>img,.vp-stappen li>.vp-fout-uitleg{margin:1.1rem auto 0}
+@media (min-width:641px){.vp-stappen li>img,.vp-stappen li>.vp-fout-uitleg{margin-top:auto}.vp-stappen p{margin-bottom:1.1rem}}
+.vp-fout-uitleg b{font:800 1.1rem var(--on-kop);color:var(--on-navy)}
+.vp-cirkels{display:flex;gap:.45rem;justify-content:center;margin:.1rem 0 .5rem}
+.vp-cirkels i{width:1.6rem;height:1.6rem;border-radius:50%;background:conic-gradient(var(--c) var(--p),#E3E8F2 0);-webkit-mask:radial-gradient(circle,transparent 45%,#000 47%);mask:radial-gradient(circle,transparent 45%,#000 47%)}
+.vp-cirkels .c1{--c:var(--on-oranje);--p:100%}.vp-cirkels .c2{--c:#139A8B;--p:65%}.vp-cirkels .c3{--c:var(--on-paars);--p:30%}
+.vp-uniek{margin-top:3rem}
+.vp-uniek .vp-punten{grid-template-columns:repeat(5,1fr)}
+.vp-punt-link{display:block;text-decoration:none;color:var(--on-ink);border:2px solid var(--on-navy);transition:transform .15s}
+.vp-punt-link:hover{transform:translateY(-3px)}
+.vp-pijl{display:block;margin-top:.4rem;font-family:var(--on-kop);font-weight:800;color:var(--on-navy)}
+.vp-waarom{display:block;margin-top:2rem}
+@media (max-width:1099px){.vp-uniek .vp-punten{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){.vp-uniek .vp-punten{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.vp-uniek .vp-punten{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.vp-punt-link{transition:none}}
