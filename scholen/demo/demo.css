@@ -31,3 +31,5 @@
 .dm-stappen li:nth-child(4)::before{background:#F7C948;color:#0C1D48}
 .dm-stappen span{color:#5B6478}
 .dm-stappen .dm-som{font-size:1.5rem;font-weight:700;color:#0C1D48}
+.dm-start{margin:.9rem 0 0}
+#dmStart{font:inherit;font-weight:700;cursor:pointer}

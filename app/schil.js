@@ -55,6 +55,7 @@ function schilVoortgang(){
   const m = /[?&]vg=([a-z]+)~(\d{1,2})~(\d{1,3})~([\d.]*)(?:~(\d{1,3}))?/.exec(location.search), v = m && SCHIL_VAKKEN.find(x => x.id === m[1]);
   if (v) {
     const n = +m[2], d = m[4] ? m[4].split('.').slice(0, v.delen.length).map(x => Math.min(100, +x || 0)) : [];
+    if (v) schilDemoGeopend(v.id);   // demo: dit vak is na Opnieuw beginnen al geopend
     if (n >= 1 && n <= 12) { o[v.id] = { n, p: Math.min(100, +m[3]), d, h: +m[5] || 0, t: Date.now() }; try { localStorage.setItem('opn-voortgang', JSON.stringify(o)) } catch (e) {} }
     try { history.replaceState(null, '', location.pathname + location.search.replace(/[?&]vg=[^&]*/, '').replace(/^&/, '?') + location.hash) } catch (e) {}
   }
@@ -69,7 +70,7 @@ function schilNiveau(g){
 // Adres van een vak, met Slimme Start (?slim=15) of gewoon. In de browser met ?schil=1, zodat het vak de weg terug kent.
 function schilVakUrl(u, slim){
   const gr = schilGroep(), extra = [slim ? 'slim=15' : '', winkelApp() ? '' : 'schil=1', gr ? 'groep=' + gr : ''].filter(Boolean).join('&');
-  const sl = schilSleutel(u), k = sl ? '' : schilKoppelCode(u), alles = [extra, k ? 'koppel=' + k : ''].filter(Boolean).join('&');
+  const sl = schilSleutel(u), k = sl ? '' : schilKoppelCode(u), nw = k && schilDemoNieuw(schilVakVan(u)), alles = [extra, k ? 'koppel=' + k : '', nw ? 'opnieuw=1' : ''].filter(Boolean).join('&');
   return (alles ? u + (u.indexOf('?') > -1 ? '&' : '?') + alles : u) + (schilMakerHash(u) || (sl ? '#opnk=' + encodeURIComponent(sl) : ''));
 }
 // Extra instelling toevoegen vóór het #-deel (daar staat de koppelsleutel; erachter plakken maakt hem kapot).
@@ -156,7 +157,7 @@ function schilSlimBlok(OPEN, VG){
   const p = schilSlimPlan(OPEN, VG);
   if (!p) return '';
   const href = schilMetParam(schilVakUrl(OPEN[p.een.id], false), 'slim=10&deel=herhaal&volgend=' + encodeURIComponent(p.twee.naam));
-  return `<div class="s-slimblok"><a class="s-slimgroot" id="sSlimGroot" data-twee="${p.twee.id}" href="${esc(href)}">
+  return `<div class="s-slimblok"><a class="s-slimgroot" id="sSlimGroot" data-een="${p.een.id}" data-twee="${p.twee.id}" href="${esc(href)}">
     <span class="s-slimic" aria-hidden="true">${schilKlokSvg()}</span>
     <span class="s-slimtekst"><b>Slimme Start · 20 minuten</b><small>10 minuten herhalen bij ${esc(p.een.naam)}, daarna 10 minuten nieuwe stof bij ${esc(p.twee.naam)}.</small></span>
     <span class="s-pijl" aria-hidden="true">→</span></a>
@@ -171,7 +172,8 @@ function schilSlimVerder(OPEN){
     try { history.replaceState(null, '', location.pathname + location.search.replace(/[?&]verder=1/, '').replace(/^&/, '?')) } catch (e) {}
     return false;
   }
-  location.replace(schilMetParam(schilVakUrl(OPEN[plan.v], false), 'slim=10&deel=nieuw'));
+  const h = schilMetParam(schilVakUrl(OPEN[plan.v], false), 'slim=10&deel=nieuw'); schilDemoGeopend(plan.v);
+  location.replace(h);
   return true;
 }
 function schilKlokSvg(){
@@ -306,11 +308,49 @@ function schilWebappLet(OPEN){
   return `<div class="s-let" role="note"><b>Zijn je vakken in Safari wel gekoppeld?</b>
     <p>Dit icoon kan die koppeling niet zien. Verwijder dit icoon. Open op-niveau.nl/app in Safari, tik op het deelknopje en kies Zet op beginscherm. Staat daar de schakelaar Open als webapp? Zet die dan uit.</p></div>`;
 }
+// Demo voor scholen (op-niveau.nl/scholen/demo zet 'opn-demo' klaar): alle vakken open met de democode, 30 dagen.
+// Bovenaan het startscherm staat dan een balk met "Opnieuw beginnen": dat maakt het startscherm leeg en laat elk vak bij
+// de volgende keer openen met een nieuwe proefleerling beginnen (?opnieuw=1, het vak doet dat alleen bij een proefleerling).
+function schilDemo(){ try { const d = JSON.parse(localStorage.getItem('opn-demo') || 'null'); return d && /^[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(d.c || '') && Date.now() - (+d.t || 0) < 30 * 864e5 ? d : null } catch (e) { return null } }
+function schilDemoNieuw(id){ const d = schilDemo(); return !!(d && id && (d.nieuw || []).includes(id)) }
+// vak geopend: de volgende keer niet nog eens opnieuw beginnen
+function schilDemoGeopend(id){ const d = schilDemo(); if (!d || !(d.nieuw || []).includes(id)) return; d.nieuw = d.nieuw.filter(x => x !== id); try { localStorage.setItem('opn-demo', JSON.stringify(d)) } catch (e) {} }
+function schilDemoBalk(){
+  if (!schilDemo() || winkelApp()) return '';
+  return `<div class="s-demo" role="note"><b>Demo voor scholen</b>
+    <p>U ziet wat een leerling ziet. Kies een vak en doe de instaptoets. Met ← Alle vakken komt u hier terug en kiest u het volgende vak. De voortgang per vak ziet u hieronder groeien.</p>
+    <p class="s-demoknoppen"><button class="on-knop on-knop-rand donker" id="sDemoNieuw">Opnieuw beginnen</button><a class="k-opnieuw" href="../scholen/demo/">Terug naar de demopagina</a></p></div>`;
+}
+function schilDemoOpnieuw(){
+  schilSluit();
+  const d = document.createElement('div'); d.id = 'sDlg'; d.className = 's-dlg';
+  d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'sDlgKop');
+  d.innerHTML = `<div class="s-dlgin"><h2 id="sDlgKop">Opnieuw beginnen?</h2>
+    <p>De voortgang op dit startscherm wordt leeggemaakt. Elk vak begint bij de volgende keer openen weer met de instaptoets, met een nieuwe proefleerling.</p>
+    <div class="s-dlgknoppen"><button class="on-knop on-knop-actie" id="sDemoJa">Ja, maak alles leeg</button><button class="k-opnieuw" id="sDlgDicht">Nee, terug</button></div></div>`;
+  d.addEventListener('click', e => { if (e.target === d) schilSluit() });
+  document.body.appendChild(d);
+  $('#sDlgDicht').onclick = schilSluit;
+  $('#sDemoJa').onclick = () => {
+    const dm = schilDemo(), open = schilOpen(), nu = Date.now(), links = {};
+    try {
+      ['opn-voortgang', 'opn-groep', 'opn-slimplan', 'opn-koppel-sleutels'].forEach(k => localStorage.removeItem(k));
+      for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (k && k.indexOf('opn-test-') === 0) localStorage.removeItem(k) }
+      // Begrijpend Lezen bewaart op deze site zelf (opn-bl): een proefleerling daar meteen leegmaken
+      const bl = JSON.parse(localStorage.getItem('opn-bl') || 'null'); if (bl && bl.gezin && bl.gezin.naam === 'Demo') localStorage.removeItem('opn-bl');
+      for (const id in open) links[id] = { c: dm.c, t: nu };
+      localStorage.setItem('opn-koppel-links', JSON.stringify(links));
+      localStorage.setItem('opn-demo', JSON.stringify({ c: dm.c, t: dm.t, nieuw: Object.keys(open) }));
+    } catch (e) {}
+    schilSluit(); schilScherm(); melding('Alles is leeg. U begint opnieuw.');
+  };
+  $('#sDemoJa').focus();
+}
 function schilScherm(){
   schilGekoppeld();
   const van = /[?&]van=kerst/.test(location.search), vanNj = /[?&]van=nieuwjaar/.test(location.search), OPEN = schilOpen(), VG = schilVoortgang();
   if (schilSlimVerder(OPEN)) return;
-  app(`<section class="s-welkom"><h1 id="sKop">Alle vakken</h1><p class="zacht">Kies wat je wilt doen.</p>${schilGroepBlok()}</section>
+  app(`${schilDemoBalk()}<section class="s-welkom"><h1 id="sKop">Alle vakken</h1><p class="zacht">Kies wat je wilt doen.</p>${schilGroepBlok()}</section>
     ${schilWebappLet(OPEN)}
     ${schilSlimBlok(OPEN, VG)}
     <div class="${vanNj ? 's-uitgelicht' : ''}">${schilNieuwjaar()}</div>
@@ -331,8 +371,13 @@ function schilScherm(){
   $('#sKerst').onclick = () => { location.hash = 'kerst' };
   const nj = $('#sNieuwjaar'); if (nj) nj.onclick = () => { location.hash = 'nieuwjaar' };
   const w = $('#sWatIs'); if (w) w.onclick = schilUitleg;
-  const g = $('#sSlimGroot'); if (g) g.onclick = () => { try { localStorage.setItem('opn-slimplan', JSON.stringify({ v: g.dataset.twee, tot: Date.now() + 3 * 3600000 })) } catch (e) {} };
-  $$('.s-vakknop').forEach(b => b.onclick = () => { const u = OPEN[b.dataset.v]; if (u) location.href = schilVakUrl(u, false); else schilDicht(b.dataset.v) });
+  const g = $('#sSlimGroot'); if (g) g.onclick = () => { schilDemoGeopend(g.dataset.een); try { localStorage.setItem('opn-slimplan', JSON.stringify({ v: g.dataset.twee, tot: Date.now() + 3 * 3600000 })) } catch (e) {} };
+  $$('.s-vakknop').forEach(b => b.onclick = () => { const u = OPEN[b.dataset.v]; if (u) { const h = schilVakUrl(u, false); schilDemoGeopend(b.dataset.v); location.href = h } else schilDicht(b.dataset.v) });
+  $$('.s-slimvak').forEach(a => a.addEventListener('click', () => { const b = a.parentNode.querySelector('.s-vakknop'); if (b) schilDemoGeopend(b.dataset.v) }));
+  const dn = $('#sDemoNieuw'); if (dn) dn.onclick = schilDemoOpnieuw;
+  // vanaf de demopagina een vaktegel gekozen (?open=rekenen): meteen door naar dat vak
+  const om = /[?&]open=([a-z]+)/.exec(location.search);
+  if (om && OPEN[om[1]]) { try { history.replaceState(null, '', location.pathname) } catch (e) {} const h = schilVakUrl(OPEN[om[1]], false); schilDemoGeopend(om[1]); location.href = h; return }
   if (/[?&]gekoppeld=/.test(location.search)) { melding('Je vakken staan klaar!'); try { history.replaceState(null, '', location.pathname + (winkelApp() ? '?winkel=1' : '')) } catch (e) {} }
 }
 function schilDicht(id){
