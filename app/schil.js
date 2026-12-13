@@ -72,6 +72,11 @@ function schilVakUrl(u, slim){
   const sl = schilSleutel(u), k = sl ? '' : schilKoppelCode(u), alles = [extra, k ? 'koppel=' + k : ''].filter(Boolean).join('&');
   return (alles ? u + (u.indexOf('?') > -1 ? '&' : '?') + alles : u) + (schilMakerHash(u) || (sl ? '#opnk=' + encodeURIComponent(sl) : ''));
 }
+// Extra instelling toevoegen vóór het #-deel (daar staat de koppelsleutel; erachter plakken maakt hem kapot).
+function schilMetParam(u, extra){
+  const i = u.indexOf('#'), voor = i > -1 ? u.slice(0, i) : u, na = i > -1 ? u.slice(i) : '';
+  return voor + (voor.indexOf('?') > -1 ? '&' : '?') + extra + na;
+}
 // welk vak hoort bij dit adres (op basis van de open vakken)
 function schilVakVan(u){
   try {
@@ -150,7 +155,7 @@ function schilSlimPlan(OPEN, VG){
 function schilSlimBlok(OPEN, VG){
   const p = schilSlimPlan(OPEN, VG);
   if (!p) return '';
-  const u = schilVakUrl(OPEN[p.een.id], false), href = u + (u.indexOf('?') > -1 ? '&' : '?') + 'slim=10&deel=herhaal&volgend=' + encodeURIComponent(p.twee.naam);
+  const href = schilMetParam(schilVakUrl(OPEN[p.een.id], false), 'slim=10&deel=herhaal&volgend=' + encodeURIComponent(p.twee.naam));
   return `<div class="s-slimblok"><a class="s-slimgroot" id="sSlimGroot" data-twee="${p.twee.id}" href="${esc(href)}">
     <span class="s-slimic" aria-hidden="true">${schilKlokSvg()}</span>
     <span class="s-slimtekst"><b>Slimme Start · 20 minuten</b><small>10 minuten herhalen bij ${esc(p.een.naam)}, daarna 10 minuten nieuwe stof bij ${esc(p.twee.naam)}.</small></span>
@@ -166,8 +171,7 @@ function schilSlimVerder(OPEN){
     try { history.replaceState(null, '', location.pathname + location.search.replace(/[?&]verder=1/, '').replace(/^&/, '?')) } catch (e) {}
     return false;
   }
-  const u = schilVakUrl(OPEN[plan.v], false);
-  location.replace(u + (u.indexOf('?') > -1 ? '&' : '?') + 'slim=10&deel=nieuw');
+  location.replace(schilMetParam(schilVakUrl(OPEN[plan.v], false), 'slim=10&deel=nieuw'));
   return true;
 }
 function schilKlokSvg(){
@@ -337,7 +341,7 @@ function schilDicht(id){
   d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'sDlgKop');
   // Gratis instaptoets (Typen: proefles): één keer per vak, zonder account (zie opnapp.js in de vakken)
   const wat = v.id === 'typen' ? 'proefles' : 'instaptoets', gedaan = !!(schilVoortgangVan(v.id));
-  const test = `<a class="on-knop on-knop-actie" id="sTest" href="${esc((u => u + (u.indexOf('?') > -1 ? '&' : '?') + 'test=1')(schilVakUrl(v.url, false)))}">${gedaan ? `Bekijk je ${wat}` : `Doe gratis de ${wat}`}</a>`;
+  const test = `<a class="on-knop on-knop-actie" id="sTest" href="${esc(schilMetParam(schilVakUrl(v.url, false), 'test=1'))}">${gedaan ? `Bekijk je ${wat}` : `Doe gratis de ${wat}`}</a>`;
   const knoppen = winkel
     ? test + `<a class="on-knop on-knop-rand donker" href="${esc(v.url + '?koppelen=1&terug=' + encodeURIComponent('https://op-niveau.nl/app/?winkel=1&gekoppeld=' + v.id))}">Ik heb een koppelcode voor ${esc(v.naam)}</a>`
     : test + `<a class="on-knop on-knop-rand donker" href="${SITE}/#apps">Bekijk hoe ${esc(v.naam)} werkt</a><a class="on-knop on-knop-rand donker" href="${SITE}/account.html">Ik heb al een account</a>`;
