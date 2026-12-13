@@ -350,3 +350,8 @@ a.vp-deur:hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(12,
 .vp-scholenbalk h3{color:#fff}
 .vp-scholenbalk p{color:#DCE3F2}
 .vp-scholenbalk .vp-ic{background:rgba(255,255,255,.12)}
+.vp-uniek-kop{max-width:none}
+.vp-uniek .vp-punten{grid-template-columns:repeat(5,1fr)}
+@media (max-width:1099px){.vp-uniek .vp-punten{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){.vp-uniek .vp-punten{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.vp-uniek .vp-punten{grid-template-columns:1fr}}
