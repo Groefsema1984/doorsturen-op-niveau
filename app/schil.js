@@ -324,6 +324,7 @@ function schilScherm(){
     <p class="s-privacy"><button class="s-watis" id="sPrivacy">Wat gebeurt er met jouw gegevens?</button></p>
     ${kerstVoet()}`);
   $('#sPrivacy').onclick = schilPrivacy;
+  schilKoppelKnop();
   const gk = $('#sGroepKies'); if (gk) schilGroepKlik(gk);
   const gw = $('#sGroepWijzig'); if (gw) gw.onclick = schilGroepWijzig;
   let tik = 0, tikT = 0; $('#sKop').onclick = () => { const nu = Date.now(); tik = nu - tikT < 800 ? tik + 1 : 1; tikT = nu; if (tik >= 5) { tik = 0; schilMakerVraag() } };
@@ -356,7 +357,117 @@ function schilDicht(id){
   $('#sDlgDicht').onclick = schilSluit;
   d.querySelector('a,button').focus();
 }
-function schilSluit(){ const d = document.getElementById('sDlg'); if (d) d.parentNode.removeChild(d) }
+// ---- Koppelen in de app: knop rechtsboven zolang niet alle vakken open zijn ----
+// Koppelen gebeurt in het programma zelf (zelfde opslag), met de QR-code of de koppellink uit het ouderportaal.
+function schilKoppelNodig(){ if (schilMaker()) return false; const o = schilOpen(); return SCHIL_VAKKEN.some(v => !o[v.id]) }
+function schilKoppelKnop(){
+  const kop = document.querySelector('.app-kop'); let b = document.getElementById('sKoppel');
+  if (!kop) return;
+  if (!schilKoppelNodig()) { if (b) b.remove(); return }
+  if (!b) { b = document.createElement('button'); b.type = 'button'; b.id = 'sKoppel'; b.className = 'app-koppel'; b.textContent = 'Koppelen'; kop.appendChild(b) }
+  b.onclick = schilKoppelVraag;
+}
+// Koppellink (https://op-niveau.nl/koppel.html#... of opniveau://koppel#...) naar het adres in dit programma
+function schilKoppelDoel(t){
+  const m = /(?:https:\/\/(?:www\.)?op-niveau\.nl\/koppel\.html|opniveau:\/\/koppel)(#[^\s"'<>]+)/.exec(String(t || ''));
+  if (!m) return '';
+  return (SITE === '..' ? '../koppel.html' : 'https://op-niveau.nl/koppel.html') + m[1];
+}
+function schilGeinstalleerd(){
+  try { return winkelApp() || navigator.standalone === true || matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: window-controls-overlay)').matches } catch (e) { return false }
+}
+function schilKanScannen(){
+  const ua = navigator.userAgent || '';
+  if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) return false;
+  return !winkelApp() || /OpNiveauScan/.test(ua);   // winkel-app: pas vanaf de versie met cameratoestemming
+}
+function schilKoppelDlg(html){
+  schilSluit();
+  const d = document.createElement('div'); d.id = 'sDlg'; d.className = 's-dlg';
+  d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'sDlgKop');
+  d.innerHTML = `<div class="s-dlgin">${html}</div>`;
+  d.addEventListener('click', e => { if (e.target === d) schilSluit() });
+  document.body.appendChild(d);
+  const t = d.querySelector('#sDlgDicht'); if (t) t.onclick = schilSluit;
+  return d;
+}
+function schilKoppelVraag(){
+  const ua = navigator.userAgent || '', ios = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const tip = !schilGeinstalleerd() && !ios
+    ? `<p class="s-let">Tip: zet Op Niveau eerst op je beginscherm of bureaublad (in de browser: Installeren of Toevoegen aan startscherm) en koppel daar. Dan zitten je vakken in dat programma.</p>` : '';
+  const d = schilKoppelDlg(`<h2 id="sDlgKop">Koppelen</h2>
+    <p>Koppel dit apparaat één keer. Daarna staan al je vakken open.</p>${tip}
+    <div class="s-dlgknoppen">
+      ${schilKanScannen() ? '<button class="on-knop on-knop-actie" id="sKpScan">QR-code scannen</button>' : ''}
+      <button class="on-knop on-knop-rand donker" id="sKpLink">Ik heb een koppellink</button>
+      <button class="on-knop on-knop-rand donker" id="sKpGeen">Ik heb nog geen code</button>
+      <button class="k-opnieuw" id="sDlgDicht">Terug</button></div>`);
+  const sc = d.querySelector('#sKpScan'); if (sc) sc.onclick = schilScan;
+  d.querySelector('#sKpLink').onclick = schilKoppelLink;
+  d.querySelector('#sKpGeen').onclick = schilKoppelGeen;
+  d.querySelector('button').focus();
+}
+function schilKoppelLink(){
+  const d = schilKoppelDlg(`<h2 id="sDlgKop">Koppellink</h2>
+    <p><label for="sKpIn">Plak hier de koppellink uit het ouderportaal.</label></p>
+    <input id="sKpIn" class="s-kpin" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://op-niveau.nl/koppel.html#...">
+    <p class="s-kpfout" id="sKpFout" role="alert"></p>
+    <div class="s-dlgknoppen"><button class="on-knop on-knop-actie" id="sKpOk">Koppel</button><button class="k-opnieuw" id="sDlgDicht">Terug</button></div>`);
+  const i = d.querySelector('#sKpIn'), ok = () => { const u = schilKoppelDoel(i.value); if (u) location.href = u; else d.querySelector('#sKpFout').textContent = 'Dit is geen koppellink van Op Niveau. Kopieer de hele link uit het ouderportaal.' };
+  d.querySelector('#sKpOk').onclick = ok; i.onkeydown = e => { if (e.key === 'Enter') ok() };
+  i.focus();
+}
+function schilKoppelGeen(){
+  schilKoppelDlg(winkelApp()
+    ? `<h2 id="sDlgKop">Nog geen code?</h2><p>Vraag je ouder of verzorger om Op Niveau voor je aan te zetten. Die krijgt dan een QR-code voor jou.</p>
+      <p>Tot die tijd kun je bij elk vak gratis de instaptoets doen.</p><div class="s-dlgknoppen"><button class="on-knop on-knop-actie" id="sDlgDicht">Begrepen</button></div>`
+    : `<h2 id="sDlgKop">Nog geen code?</h2><p>Voor ouders: maak een account op op-niveau.nl. Daarna maakt u in het ouderportaal per kind een QR-code en koppellink.</p>
+      <div class="s-dlgknoppen"><a class="on-knop on-knop-actie" href="${SITE}/#apps">Bekijk hoe het werkt</a><a class="on-knop on-knop-rand donker" href="${SITE}/account.html">Ik heb al een account</a><button class="k-opnieuw" id="sDlgDicht">Terug</button></div>`);
+}
+let SCAN = null;
+function schilScanStop(){ if (SCAN) { SCAN.uit = true; try { SCAN.stream.getTracks().forEach(t => t.stop()) } catch (e) {} SCAN = null } }
+async function schilScan(){
+  const d = schilKoppelDlg(`<h2 id="sDlgKop">Scan de QR-code</h2>
+    <p>Houd de QR-code uit het ouderportaal voor de camera.</p>
+    <div class="s-scan"><video id="sScanV" playsinline muted autoplay></video></div>
+    <p class="s-kpfout" id="sKpFout" role="alert"></p>
+    <div class="s-dlgknoppen"><button class="k-opnieuw" id="sScanStop">Stoppen</button></div>`);
+  const fout = t => { d.querySelector('#sKpFout').textContent = t };
+  d.querySelector('#sScanStop').onclick = () => { schilScanStop(); schilSluit() };
+  d.addEventListener('click', e => { if (e.target === d) schilScanStop() });
+  schilScanStop();
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false }) }
+  catch (e) { fout('De camera gaat niet aan. Geef toestemming voor de camera, of kies Ik heb een koppellink.'); return }
+  const s = SCAN = { stream, uit: false }, v = d.querySelector('#sScanV');
+  v.srcObject = stream; try { await v.play() } catch (e) {}
+  let det = null;
+  try { if ('BarcodeDetector' in window && (await BarcodeDetector.getSupportedFormats()).includes('qr_code')) det = new BarcodeDetector({ formats: ['qr_code'] }) } catch (e) {}
+  if (!det && !window.jsQR) await new Promise(r => { const x = document.createElement('script'); x.src = 'jsqr.js?v=1'; x.onload = x.onerror = r; document.head.appendChild(x) });
+  const c = document.createElement('canvas'), cx = c.getContext('2d', { willReadFrequently: true });
+  const lees = async () => {
+    if (s.uit || !document.body.contains(v)) { schilScanStop(); return }
+    let tekst = '';
+    try {
+      if (v.readyState >= 2 && v.videoWidth) {
+        if (det) { const r = await det.detect(v); tekst = r && r[0] ? r[0].rawValue : '' }
+        else if (window.jsQR) {
+          const w = Math.min(640, v.videoWidth), h = Math.round(v.videoHeight * w / v.videoWidth);
+          c.width = w; c.height = h; cx.drawImage(v, 0, 0, w, h);
+          const r = window.jsQR(cx.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: 'dontInvert' }); tekst = r ? r.data : '';
+        }
+      }
+    } catch (e) {}
+    if (tekst) {
+      const u = schilKoppelDoel(tekst);
+      if (u) { schilScanStop(); location.href = u; return }
+      fout('Dit is geen QR-code van Op Niveau. Scan de code uit het ouderportaal.');
+    }
+    setTimeout(lees, 250);
+  };
+  lees();
+}
+function schilSluit(){ if (typeof schilScanStop === 'function') schilScanStop(); const d = document.getElementById('sDlg'); if (d) d.parentNode.removeChild(d) }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') schilSluit() });
 
 // Korte opening ("flash"), één keer per bezoek; niet bij 'minder beweging'.
