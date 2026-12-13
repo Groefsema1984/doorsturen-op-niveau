@@ -341,3 +341,12 @@ a.vp-deur:hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(12,
 .vp-scholenbalk .vp-ic{margin:0;flex:none}
 .vp-scholenbalk .on-knop{flex:none;margin-left:auto}
 @media (max-width:760px){.vp-scholenbalk{flex-direction:column;align-items:flex-start}.vp-scholenbalk .on-knop{margin-left:0}}
+/* Ronde 3c */
+.vp-stappen img.vp-stap-heel{object-fit:contain;object-position:center;background:#F5F6F9}
+.vp-uniek-h2{font-size:clamp(1.7rem,3.6vw,2.4rem);font-weight:800}
+.vp-uniek-sub{font-size:1.1rem}
+.vp-wetenschap-link{text-align:center;margin:1.2rem 0 0}
+.vp-scholenbalk{background:var(--on-navy);border-color:var(--on-navy);color:#fff;margin-top:1.4rem}
+.vp-scholenbalk h3{color:#fff}
+.vp-scholenbalk p{color:#DCE3F2}
+.vp-scholenbalk .vp-ic{background:rgba(255,255,255,.12)}
