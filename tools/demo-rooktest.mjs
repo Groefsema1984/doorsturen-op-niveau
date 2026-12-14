@@ -84,7 +84,7 @@ if (chromium) {
     const p = await b.newPage(), fout = []; p.on('pageerror', e => fout.push(e.message));
     await p.goto(SITE, { waitUntil: 'networkidle' });
     await p.fill('#dmCode', NEP_CODE); await p.click('#dmStart');
-    await p.waitForFunction(() => /onbekend of verlopen/.test(document.getElementById('dmUitleg').textContent), null, { timeout: 15000 });
+    await p.locator('#dmUitleg', { hasText: /onbekend of verlopen/ }).waitFor({ timeout: 15000 });   // geen waitForFunction: de CSP verbiedt eval
     ok(true, 'browser: demopagina meldt een onbekende democode');
     const films = await p.$$eval('.dm-vakfilm', a => a.length);
     ok(films >= 1, `browser: ${films} voorbeeldfilmpjes op de pagina`);
@@ -94,10 +94,10 @@ if (chromium) {
   await stap('browser: dashboards', async () => {
     const p = await b.newPage(), fout = []; p.on('pageerror', e => fout.push(e.message));
     await p.goto('https://rekenenopniveau.nl/uwschool/#docent-voorbeeld', { waitUntil: 'networkidle' });
-    await p.waitForFunction(() => /verzonnen leerlingen/.test(document.body.textContent), null, { timeout: 15000 });
+    await p.getByText(/verzonnen leerlingen/).first().waitFor({ timeout: 15000 });
     ok(true, 'browser: voorbeeld leerkrachtdashboard opent zonder code');
     await p.goto('https://rekenenopniveau.nl/kwaliteit/?demo#overzicht', { waitUntil: 'networkidle' });
-    await p.waitForFunction(() => /verzonnen gegevens/.test(document.body.textContent), null, { timeout: 15000 });
+    await p.getByText(/verzonnen gegevens/).first().waitFor({ timeout: 15000 });
     ok(true, 'browser: voorbeeld kwaliteitsdashboard opent zonder code');
     ok(!fout.length, 'browser: geen scriptfouten in de dashboards' + (fout.length ? ': ' + fout.join('; ') : ''));
     await p.close();
