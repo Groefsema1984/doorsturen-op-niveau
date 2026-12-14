@@ -169,3 +169,6 @@ Review en literatuur: https://claude.ai/artifact/C6ykmv2TvQBaAQhcvYPtSA. Alle ti
 10. **Leesplezier:** vrije leestekst zonder vragen (iets onder het eigen niveau, met 👍/👎) en boekentips per leeftijd.
 
 Extra: **Zo doe je dat** (`BL_VOORDOEN`): per vaardigheid doet een goede lezer het hardop voor in vier denkstappen, dan oefen je samen (met de tip erbij) en dan zelf (directe instructie, Okkinga e.a. 2018).
+
+## Kerndoelen
+`kerndoelen/koppeling.json` koppelt elk leerdoel (niveau x deelvaardigheid, examenbegrip, samenvatten, lezen voor je plezier) aan de kerndoelen Nederlands (Stb. 2026, 198), in dezelfde vorm als Taal op Niveau. Maken: `node tools/bl-kerndoelen.js`; de controle (`--check`) faalt als het bestand niet bij de teksten past.

@@ -1,0 +1,715 @@
+{
+ "versie": "2026",
+ "vak": "begrijpend-lezen",
+ "bron": "Besluit vernieuwde kerndoelen Nederlands en rekenen-wiskunde, Stb. 2026, 198 (https://zoek.officielebekendmakingen.nl/stb-2026-198.html)",
+ "toelichting": "Leerdoel = niveau x deelvaardigheid (niv5.signaal), examenbegrip (examen.tekstdoel), samenvatten of lezen voor je plezier. Niveau 1-6 basisschool (PO-codes), 7-8 onderbouw vo (VO-codes), 9-12 bovenbouw: examenprogramma, geen kerndoelen. Codes zoals bij Taal op Niveau.",
+ "leerdoelen": {
+  "niv1.woord": {
+   "kd": [
+    "PO-2A",
+    "PO-6A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "niv1.verwijzen": {
+   "kd": [
+    "PO-2A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "niv1.signaal": {
+   "kd": [
+    "PO-2A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "niv1.structuur": {
+   "kd": [
+    "PO-2A",
+    "PO-9A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "niv1.infereren": {
+   "kd": [
+    "PO-2A",
+    "PO-2B",
+    "PO-9A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "niv1.bewaken": {
+   "kd": [
+    "PO-2A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "niv1.plezier": {
+   "kd": [
+    "PO-8A",
+    "PO-8B"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "niv2.woord": {
+   "kd": [
+    "PO-2A",
+    "PO-6A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "niv2.verwijzen": {
+   "kd": [
+    "PO-2A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "niv2.signaal": {
+   "kd": [
+    "PO-2A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "niv2.structuur": {
+   "kd": [
+    "PO-2A",
+    "PO-9A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "niv2.infereren": {
+   "kd": [
+    "PO-2A",
+    "PO-2B",
+    "PO-9A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "niv2.bewaken": {
+   "kd": [
+    "PO-2A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "niv2.plezier": {
+   "kd": [
+    "PO-8A",
+    "PO-8B"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "niv3.woord": {
+   "kd": [
+    "PO-2A",
+    "PO-6A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "niv3.verwijzen": {
+   "kd": [
+    "PO-2A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "niv3.signaal": {
+   "kd": [
+    "PO-2A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "niv3.structuur": {
+   "kd": [
+    "PO-2A",
+    "PO-9A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "niv3.infereren": {
+   "kd": [
+    "PO-2A",
+    "PO-2B",
+    "PO-9A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "niv3.bewaken": {
+   "kd": [
+    "PO-2A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "niv3.plezier": {
+   "kd": [
+    "PO-8A",
+    "PO-8B"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "niv4.woord": {
+   "kd": [
+    "PO-2A",
+    "PO-6A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "niv4.verwijzen": {
+   "kd": [
+    "PO-2A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "niv4.signaal": {
+   "kd": [
+    "PO-2A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "niv4.structuur": {
+   "kd": [
+    "PO-2A",
+    "PO-9A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "niv4.infereren": {
+   "kd": [
+    "PO-2A",
+    "PO-2B",
+    "PO-9A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "niv4.bewaken": {
+   "kd": [
+    "PO-2A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "niv4.plezier": {
+   "kd": [
+    "PO-8A",
+    "PO-8B"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "niv5.woord": {
+   "kd": [
+    "PO-2A",
+    "PO-6A"
+   ],
+   "ref": "1F"
+  },
+  "niv5.verwijzen": {
+   "kd": [
+    "PO-2A"
+   ],
+   "ref": "1F"
+  },
+  "niv5.signaal": {
+   "kd": [
+    "PO-2A"
+   ],
+   "ref": "1F"
+  },
+  "niv5.structuur": {
+   "kd": [
+    "PO-2A"
+   ],
+   "ref": "1F"
+  },
+  "niv5.infereren": {
+   "kd": [
+    "PO-2A",
+    "PO-2B"
+   ],
+   "ref": "1F"
+  },
+  "niv5.bewaken": {
+   "kd": [
+    "PO-2A"
+   ],
+   "ref": "1F"
+  },
+  "niv5.kritisch": {
+   "kd": [
+    "PO-2B",
+    "PO-2C"
+   ],
+   "ref": "1F"
+  },
+  "niv5.plezier": {
+   "kd": [
+    "PO-8A",
+    "PO-8B"
+   ],
+   "ref": "1F"
+  },
+  "niv6.woord": {
+   "kd": [
+    "PO-2A",
+    "PO-6A"
+   ],
+   "ref": "2F"
+  },
+  "niv6.verwijzen": {
+   "kd": [
+    "PO-2A"
+   ],
+   "ref": "2F"
+  },
+  "niv6.signaal": {
+   "kd": [
+    "PO-2A"
+   ],
+   "ref": "2F"
+  },
+  "niv6.structuur": {
+   "kd": [
+    "PO-2A",
+    "PO-9A"
+   ],
+   "ref": "2F"
+  },
+  "niv6.infereren": {
+   "kd": [
+    "PO-2A",
+    "PO-2B",
+    "PO-9A"
+   ],
+   "ref": "2F"
+  },
+  "niv6.bewaken": {
+   "kd": [
+    "PO-2A"
+   ],
+   "ref": "2F"
+  },
+  "niv6.kritisch": {
+   "kd": [
+    "PO-2B",
+    "PO-2C"
+   ],
+   "ref": "2F"
+  },
+  "niv6.plezier": {
+   "kd": [
+    "PO-8A",
+    "PO-8B"
+   ],
+   "ref": "2F"
+  },
+  "niv7.woord": {
+   "kd": [
+    "VO-2A",
+    "VO-6A"
+   ],
+   "ref": "2F"
+  },
+  "niv7.verwijzen": {
+   "kd": [
+    "VO-2A"
+   ],
+   "ref": "2F"
+  },
+  "niv7.signaal": {
+   "kd": [
+    "VO-2A"
+   ],
+   "ref": "2F"
+  },
+  "niv7.structuur": {
+   "kd": [
+    "VO-2A",
+    "VO-9A"
+   ],
+   "ref": "2F"
+  },
+  "niv7.infereren": {
+   "kd": [
+    "VO-2A",
+    "VO-2B",
+    "VO-9A"
+   ],
+   "ref": "2F"
+  },
+  "niv7.bewaken": {
+   "kd": [
+    "VO-2A"
+   ],
+   "ref": "2F"
+  },
+  "niv7.kritisch": {
+   "kd": [
+    "VO-2B",
+    "VO-2C"
+   ],
+   "ref": "2F"
+  },
+  "niv7.plezier": {
+   "kd": [
+    "VO-8A",
+    "VO-8B"
+   ],
+   "ref": "2F"
+  },
+  "niv8.woord": {
+   "kd": [
+    "VO-2A",
+    "VO-6A"
+   ],
+   "ref": "2F"
+  },
+  "niv8.verwijzen": {
+   "kd": [
+    "VO-2A"
+   ],
+   "ref": "2F"
+  },
+  "niv8.signaal": {
+   "kd": [
+    "VO-2A"
+   ],
+   "ref": "2F"
+  },
+  "niv8.structuur": {
+   "kd": [
+    "VO-2A"
+   ],
+   "ref": "2F"
+  },
+  "niv8.infereren": {
+   "kd": [
+    "VO-2A",
+    "VO-2B"
+   ],
+   "ref": "2F"
+  },
+  "niv8.bewaken": {
+   "kd": [
+    "VO-2A"
+   ],
+   "ref": "2F"
+  },
+  "niv8.kritisch": {
+   "kd": [
+    "VO-2B",
+    "VO-2C"
+   ],
+   "ref": "2F"
+  },
+  "niv8.plezier": {
+   "kd": [
+    "VO-8A",
+    "VO-8B"
+   ],
+   "ref": "2F"
+  },
+  "niv9.woord": {
+   "kd": [],
+   "ref": "2F",
+   "ex": "examenprogramma Nederlands, domein leesvaardigheid"
+  },
+  "niv9.verwijzen": {
+   "kd": [],
+   "ref": "2F",
+   "ex": "examenprogramma Nederlands, domein leesvaardigheid"
+  },
+  "niv9.signaal": {
+   "kd": [],
+   "ref": "2F",
+   "ex": "examenprogramma Nederlands, domein leesvaardigheid"
+  },
+  "niv9.structuur": {
+   "kd": [],
+   "ref": "2F",
+   "ex": "examenprogramma Nederlands, domein leesvaardigheid"
+  },
+  "niv9.infereren": {
+   "kd": [],
+   "ref": "2F",
+   "ex": "examenprogramma Nederlands, domein leesvaardigheid"
+  },
+  "niv9.bewaken": {
+   "kd": [],
+   "ref": "2F",
+   "ex": "examenprogramma Nederlands, domein leesvaardigheid"
+  },
+  "niv9.kritisch": {
+   "kd": [],
+   "ref": "2F",
+   "ex": "examenprogramma Nederlands, domein leesvaardigheid"
+  },
+  "niv9.plezier": {
+   "kd": [],
+   "ref": "2F",
+   "ex": "examenprogramma Nederlands, domein literatuur (leesplezier)"
+  },
+  "niv10.woord": {
+   "kd": [],
+   "ref": "3F",
+   "ex": "examenprogramma Nederlands, domein leesvaardigheid"
+  },
+  "niv10.verwijzen": {
+   "kd": [],
+   "ref": "3F",
+   "ex": "examenprogramma Nederlands, domein leesvaardigheid"
+  },
+  "niv10.signaal": {
+   "kd": [],
+   "ref": "3F",
+   "ex": "examenprogramma Nederlands, domein leesvaardigheid"
+  },
+  "niv10.structuur": {
+   "kd": [],
+   "ref": "3F",
+   "ex": "examenprogramma Nederlands, domein leesvaardigheid"
+  },
+  "niv10.infereren": {
+   "kd": [],
+   "ref": "3F",
+   "ex": "examenprogramma Nederlands, domein leesvaardigheid"
+  },
+  "niv10.bewaken": {
+   "kd": [],
+   "ref": "3F",
+   "ex": "examenprogramma Nederlands, domein leesvaardigheid"
+  },
+  "niv10.kritisch": {
+   "kd": [],
+   "ref": "3F",
+   "ex": "examenprogramma Nederlands, domein leesvaardigheid"
+  },
+  "niv10.plezier": {
+   "kd": [],
+   "ref": "3F",
+   "ex": "examenprogramma Nederlands, domein literatuur (leesplezier)"
+  },
+  "niv11.woord": {
+   "kd": [],
+   "ref": "3F",
+   "ex": "examenprogramma Nederlands, domein leesvaardigheid"
+  },
+  "niv11.verwijzen": {
+   "kd": [],
+   "ref": "3F",
+   "ex": "examenprogramma Nederlands, domein leesvaardigheid"
+  },
+  "niv11.signaal": {
+   "kd": [],
+   "ref": "3F",
+   "ex": "examenprogramma Nederlands, domein leesvaardigheid"
+  },
+  "niv11.structuur": {
+   "kd": [],
+   "ref": "3F",
+   "ex": "examenprogramma Nederlands, domein leesvaardigheid"
+  },
+  "niv11.infereren": {
+   "kd": [],
+   "ref": "3F",
+   "ex": "examenprogramma Nederlands, domein leesvaardigheid"
+  },
+  "niv11.bewaken": {
+   "kd": [],
+   "ref": "3F",
+   "ex": "examenprogramma Nederlands, domein leesvaardigheid"
+  },
+  "niv11.kritisch": {
+   "kd": [],
+   "ref": "3F",
+   "ex": "examenprogramma Nederlands, domein leesvaardigheid"
+  },
+  "niv11.plezier": {
+   "kd": [],
+   "ref": "3F",
+   "ex": "examenprogramma Nederlands, domein literatuur (leesplezier)"
+  },
+  "niv12.woord": {
+   "kd": [],
+   "ref": "4F",
+   "ex": "examenprogramma Nederlands, domein leesvaardigheid"
+  },
+  "niv12.verwijzen": {
+   "kd": [],
+   "ref": "4F",
+   "ex": "examenprogramma Nederlands, domein leesvaardigheid"
+  },
+  "niv12.signaal": {
+   "kd": [],
+   "ref": "4F",
+   "ex": "examenprogramma Nederlands, domein leesvaardigheid"
+  },
+  "niv12.structuur": {
+   "kd": [],
+   "ref": "4F",
+   "ex": "examenprogramma Nederlands, domein leesvaardigheid"
+  },
+  "niv12.infereren": {
+   "kd": [],
+   "ref": "4F",
+   "ex": "examenprogramma Nederlands, domein leesvaardigheid"
+  },
+  "niv12.bewaken": {
+   "kd": [],
+   "ref": "4F",
+   "ex": "examenprogramma Nederlands, domein leesvaardigheid"
+  },
+  "niv12.kritisch": {
+   "kd": [],
+   "ref": "4F",
+   "ex": "examenprogramma Nederlands, domein leesvaardigheid"
+  },
+  "niv12.plezier": {
+   "kd": [],
+   "ref": "4F",
+   "ex": "examenprogramma Nederlands, domein literatuur (leesplezier)"
+  },
+  "niv5.samenvatten": {
+   "kd": [
+    "PO-2A",
+    "PO-3C"
+   ],
+   "ref": "1F"
+  },
+  "niv6.samenvatten": {
+   "kd": [
+    "PO-2A",
+    "PO-3C"
+   ],
+   "ref": "2F"
+  },
+  "niv7.samenvatten": {
+   "kd": [
+    "VO-2A",
+    "VO-3C"
+   ],
+   "ref": "2F"
+  },
+  "niv8.samenvatten": {
+   "kd": [
+    "VO-2A",
+    "VO-3C"
+   ],
+   "ref": "2F"
+  },
+  "niv9.samenvatten": {
+   "kd": [],
+   "ref": "2F",
+   "ex": "examenprogramma Nederlands, domein leesvaardigheid"
+  },
+  "niv10.samenvatten": {
+   "kd": [],
+   "ref": "3F",
+   "ex": "examenprogramma Nederlands, domein leesvaardigheid"
+  },
+  "niv11.samenvatten": {
+   "kd": [],
+   "ref": "3F",
+   "ex": "examenprogramma Nederlands, domein leesvaardigheid"
+  },
+  "niv12.samenvatten": {
+   "kd": [],
+   "ref": "4F",
+   "ex": "examenprogramma Nederlands, domein leesvaardigheid"
+  },
+  "examen.tekstdoel": {
+   "kd": [
+    "VO-2A",
+    "VO-6C"
+   ],
+   "ref": "2F-4F",
+   "ex": "examenprogramma Nederlands, domein leesvaardigheid"
+  },
+  "examen.hoofdgedachte": {
+   "kd": [
+    "VO-2A"
+   ],
+   "ref": "2F-4F",
+   "ex": "examenprogramma Nederlands, domein leesvaardigheid"
+  },
+  "examen.opbouw": {
+   "kd": [
+    "VO-2A",
+    "VO-6C"
+   ],
+   "ref": "2F-4F",
+   "ex": "examenprogramma Nederlands, domein leesvaardigheid"
+  },
+  "examen.tekstverband": {
+   "kd": [
+    "VO-2A"
+   ],
+   "ref": "2F-4F",
+   "ex": "examenprogramma Nederlands, domein leesvaardigheid"
+  },
+  "examen.argumentatie": {
+   "kd": [
+    "VO-2A",
+    "VO-2B",
+    "VO-6D"
+   ],
+   "ref": "2F-4F",
+   "ex": "examenprogramma Nederlands, domein leesvaardigheid"
+  },
+  "examen.bron": {
+   "kd": [
+    "VO-2B",
+    "VO-2C"
+   ],
+   "ref": "2F-4F",
+   "ex": "examenprogramma Nederlands, domein leesvaardigheid"
+  },
+  "examen.informatie": {
+   "kd": [
+    "VO-2A",
+    "VO-6A"
+   ],
+   "ref": "2F-4F",
+   "ex": "examenprogramma Nederlands, domein leesvaardigheid"
+  },
+  "examen.drogreden": {
+   "kd": [
+    "VO-2B",
+    "VO-6D"
+   ],
+   "ref": "2F-4F",
+   "ex": "examenprogramma Nederlands, domein leesvaardigheid"
+  },
+  "examen.schema": {
+   "kd": [
+    "VO-2B",
+    "VO-6D"
+   ],
+   "ref": "2F-4F",
+   "ex": "examenprogramma Nederlands, domein leesvaardigheid"
+  },
+  "examen.samenvatten": {
+   "kd": [
+    "VO-2A",
+    "VO-3C"
+   ],
+   "ref": "2F-4F",
+   "ex": "examenprogramma Nederlands, domein leesvaardigheid"
+  }
+ },
+ "kerndoelen": {
+  "PO-2A": "Begrip van zakelijke en literaire teksten",
+  "VO-2A": "Begrip van zakelijke en literaire teksten",
+  "PO-2B": "Evalueren van en reflecteren op zakelijke en literaire teksten",
+  "VO-2B": "Evalueren van en reflecteren op zakelijke en literaire teksten",
+  "PO-2C": "De betrouwbaarheid van verschillende bronnen verkennen",
+  "VO-2C": "De betrouwbaarheid van verschillende bronnen verkennen",
+  "PO-3C": "Schrijven om kennis op te bouwen",
+  "VO-3C": "Schrijven om kennis op te bouwen",
+  "PO-6A": "De relatie tussen vorm en betekenis van taal",
+  "VO-6A": "De relatie tussen vorm en betekenis van taal",
+  "PO-8A": "Een eigen leesvoorkeur ontwikkelen",
+  "VO-8A": "Een eigen leesvoorkeur ontwikkelen",
+  "PO-8B": "De waarde van literatuur verkennen",
+  "VO-8B": "De waarde van literatuur verkennen",
+  "PO-9A": "Inzicht in verhalende teksten",
+  "VO-9A": "Inzicht in verhalende teksten",
+  "VO-6C": "Zakelijke tekstgenres (aanvulling havo/vwo)",
+  "VO-6D": "Overtuigingskracht van argumentatie (aanvulling havo/vwo)"
+ }
+}
