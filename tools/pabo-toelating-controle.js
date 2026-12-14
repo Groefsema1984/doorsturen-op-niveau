@@ -42,10 +42,10 @@ for (const vak of ['aardrijkskunde', 'geschiedenis', 'natuur-en-techniek']) {
     if (t.alle < 5) fout(`${vak} ${g.id}: minder dan 5 vragen om te oefenen`);
   }
   // Uitleg per foute keuze: elke sleutel moet een echte foute keuze zijn, en alle niveau 2- en 3-vragen hebben er een.
-  const fuNodig = T.vragen.filter(q => q.soort === 'mc' && !q.vast && q.niv !== 'b');
+  const fuNodig = T.vragen.filter(q => q.soort === 'mc' && !q.vast);
   T.vragen.forEach((q, i) => { if (q.fu) for (const k of Object.keys(q.fu)) if (k === q.goed || !q.opties.includes(k) || !q.fu[k]) fout(`${vak} vraag ${i + 1}: uitleg bij foute keuze "${k}" hoort niet bij een foute keuze`); });
   const fuKlaar = fuNodig.filter(q => q.fu && q.opties.every(o => o === q.goed || q.fu[o])).length;
-  if (fuKlaar < fuNodig.length) fout(`${vak}: ${fuNodig.length - fuKlaar} meerkeuzevragen op niveau 2 of 3 missen uitleg bij een foute keuze`);
+  if (fuKlaar < fuNodig.length) fout(`${vak}: ${fuNodig.length - fuKlaar} meerkeuzevragen missen uitleg bij een foute keuze`);
   const alleMc = T.vragen.filter(q => q.soort === 'mc' && !q.vast), fuAlle = alleMc.filter(q => q.fu).length;
   // Verboden woord (vaste regel): nergens "hangen", ook niet als deel van een woord.
   const tekst = fs.readFileSync(path.resolve('pabo/tt-' + vak + '.js'), 'utf8') + (fs.existsSync(fuBestand) ? fs.readFileSync(fuBestand, 'utf8') : '');
@@ -72,7 +72,7 @@ for (const vak of ['aardrijkskunde', 'geschiedenis', 'natuur-en-techniek']) {
   const mcs = T.vragen.filter(q => q.soort === 'mc' && !q.vast);
   const cue = mcs.filter(q => { const m = Math.max(...q.opties.filter(o => o !== q.goed).map(o => o.length)); return q.goed.length > 1.25 * m && q.goed.length > 15; }).length;
   if (cue / mcs.length > 0.15) fout(`${vak}: bij ${cue} van ${mcs.length} meerkeuzevragen is het goede antwoord opvallend langer (max 15%)`);
-  console.log(`${vak}: ${T.vragen.length} vragen, ${T.groepen.length} onderdelen, ${Object.keys(T.doelen).length} leerdoelen, uitleg per foute keuze bij ${fuKlaar} van ${fuNodig.length} vragen op niveau 2-3 (${Math.round(100 * fuAlle / alleMc.length)}% van alle meerkeuze)`);
+  console.log(`${vak}: ${T.vragen.length} vragen, ${T.groepen.length} onderdelen, ${Object.keys(T.doelen).length} leerdoelen, uitleg per foute keuze bij ${fuKlaar} van ${fuNodig.length} vragen (${Math.round(100 * fuAlle / alleMc.length)}% van alle meerkeuze)`);
 }
 // Verboden woord ook op alle pabopagina's en in alle pabo-scripts.
 const alle = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? (e.name === 'media' || e.name === 'fig' ? [] : alle(path.join(d, e.name))) : [path.join(d, e.name)]);

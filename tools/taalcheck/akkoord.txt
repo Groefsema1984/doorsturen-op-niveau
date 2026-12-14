@@ -111,6 +111,7 @@ MORFOLOGIK_RULE_NL_NL | Hatta | Soekarno en Hatta waren leiders van de nationali
 MORFOLOGIK_RULE_NL_NL | Hatta | Uit de proclamatie van 17 augustus 1945, vrij vertaald: “Wij, het volk van Indonesië, verklaren hierbij de onafhankelijkheid van Indonesië.” Ondertekend door So
 MORFOLOGIK_RULE_NL_NL | Hefboomwet | Hefboomwet: 30 × 2 = 60. Dus 40 × afstand = 60, en de afstand is 60 : 40 = 1,5 m. Het zwaardere kind zit dichter bij het draaipunt.
 MORFOLOGIK_RULE_NL_NL | Heutsz | Van Heutsz
+MORFOLOGIK_RULE_NL_NL | Heutsz | Van Heutsz was een Nederlandse generaal.
 MORFOLOGIK_RULE_NL_NL | Il | Il est né, le divin Enfant
 MORFOLOGIK_RULE_NL_NL | Il | Uit Oostenrijk komt "Stille Nacht". Uit de Verenigde Staten komt "Jingle Bells". Uit Duitsland komt "O Tannenbaum" en uit Frankrijk "Il est né".
 MORFOLOGIK_RULE_NL_NL | Instruction | Rosenshine (2012), Principles of Instruction: aft.org
@@ -419,6 +420,7 @@ NL_CHECKCASE_PABO | Pabo | Wat kost Pabo op Niveau? De instaptoetsen zijn gratis
 NL_CHECKCASE_PABO | Pabo | Zo krijg je Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Zo krijg je Pabo op Niveau: als student begin je direct met de gratis instaptoetsen, als opleiding vraag je een licentie aan voor je eerstejaars. Zonder student
 NL_CHECKCASE_PAPA | Papa | Er staat: "Papa mag het niet weten."
+NL_MULTITOKEN_SPELLING_TWO | Willem I | Willem I was koning tot 1840.
 NL_SIMPLE_REPLACE_FF | ff | Als ik mijn leerlingen vraag hoe hun weekend was, krijg ik in de klassenapp een duim, een lachend gezichtje of hooguit "ff chillen".
 NL_SIMPLE_REPLACE_FRYSLÂN | Fryslân | Dokkum ligt in Friesland (Fryslân). Het is een van de elf steden van de Elfstedentocht.
 NL_SIMPLE_REPLACE_PAARD_EN_WAGEN_ | paard en wagen. | De trein was veel sneller dan paard en wagen.

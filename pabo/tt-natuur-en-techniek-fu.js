@@ -6,6 +6,11 @@
 "Niets, want alles mag verschillen": "Als alles verschilt, weet je niet waardoor de groei verandert.",
 "Alleen de kleur en de vorm van het bakje": "Kleur en vorm van het bakje zijn niet de belangrijkste dingen; water en temperatuur wel."
 },
+"Een leerling wil een onderzoek doen over suiker. Hij schrijft vier vragen op.|Welke vraag is een goede onderzoeksvraag?|Lost suiker sneller op in warm water dan in koud water?": {
+"Vinden kinderen suiker in thee lekker?": "Of iets lekker is, is een mening. Dat kun je niet meten.",
+"Wat vind jij van suiker in je eten?": "Ook dit vraagt naar een mening, niet naar iets wat je kunt meten.",
+"Waarom bestaat er eigenlijk suiker en waar komt het vandaan?": "Deze vraag is te breed. Je kunt hem niet met één proef beantwoorden."
+},
 "Groep 6 wil onderzoek doen in en rond de school. De kinderen bedenken vier onderzoeksvragen.|Bij welke vraag past het best een waarnemingsonderzoek in plaats van een experiment?|Welke vogels komen in de winter in onze schooltuin?": {
 "Smelt ijs sneller als je er zout op strooit?": "Dat test je met een experiment: met en zonder zout.",
 "Rolt een knikker verder van een steilere helling?": "Dat test je met een experiment: je verandert de helling.",
@@ -16,15 +21,35 @@
 "De afstand is bij elke hoogte ongeveer gelijk.": "De afstand loopt op van 80 naar 210 cm; die is niet gelijk.",
 "Bij 30 cm rijdt het autootje precies twee keer zo ver als bij 10 cm.": "Twee keer 80 cm is 160 cm; bij 30 cm is het 210 cm, dus niet precies twee keer."
 },
+"Daan meet drie keer hoe lang een knikker over dezelfde helling rolt: 2,1 s, 2,4 s en 2,2 s.|Waarom herhaal je een meting in een onderzoek een paar keer?|Zo worden toevallige meetfouten kleiner.": {
+"Dan duurt het onderzoek lang genoeg.": "Hoe lang het onderzoek duurt, maakt niet uit. Het gaat om betrouwbare metingen.",
+"Zo krijg je altijd precies hetzelfde getal.": "Bij herhalen krijg je juist vaak net andere getallen, zoals 2,1 s en 2,4 s.",
+"Dan hoef je geen voorspelling te doen.": "Een voorspelling doe je vooraf, ook als je de meting herhaalt."
+},
+"|Wat is een voorspelling (hypothese) in een onderzoek?|Wat je verwacht dat de uitkomst zal zijn, met een reden": {
+"De conclusie die je na afloop trekt": "De conclusie trek je pas na de proef. De voorspelling doe je vooraf.",
+"De lijst met materialen die je nodig hebt": "De materialenlijst hoort bij de werkwijze, niet bij de voorspelling.",
+"De meetresultaten die je tijdens de proef netjes in een tabel zet": "Meetresultaten verzamel je tijdens de proef. Een voorspelling doe je ervoor."
+},
 "Een leerling meet drie weken lang elke dag de lengte van een plant.|Hoe laat je de resultaten het best zien?|In een lijngrafiek met de tijd op de horizontale as": {
 "In een cirkeldiagram met één stuk per dag": "Een cirkeldiagram toont delen van een geheel, geen groei in de tijd.",
 "Alleen met de eindlengte na drie weken": "Met alleen de eindlengte zie je niet hoe de plant groeide.",
 "In een tekening van de plant zonder getallen": "Zonder getallen kun je de groei niet aflezen."
 },
+"|Wat staat er in een programma van eisen?|Waaraan het ontwerp moet voldoen, bijvoorbeeld: het moet waterdicht zijn.": {
+"Hoe het ontwerp er precies uitziet als het klaar is": "Hoe het ontwerp eruitziet, bedenk je later. Eisen zeggen waaraan het moet voldoen.",
+"Welke leerling in de klas het beste ontwerp heeft gemaakt": "Een programma van eisen beoordeelt geen leerlingen, maar beschrijft het ontwerp.",
+"Een lijst met al het gereedschap en materiaal dat je op school kunt gebruiken": "Een lijst met gereedschap is geen eis aan het ontwerp."
+},
 "Een eis voor een vogelhuisje is: “Het moet jarenlang buiten tegen weer en wind kunnen.”|Welk materiaal past het best?|Hout dat behandeld is tegen rot": {
 "Stevig karton met plakband": "Karton wordt nat en valt uit elkaar.",
 "Papier-maché met verf": "Papier-maché wordt zacht in de regen.",
 "Ongebakken klei uit de tuin": "Ongebakken klei lost op in de regen."
+},
+"|Wat is een prototype?|Een eerste werkend model om mee te testen": {
+"De definitieve versie die in de winkel ligt": "De versie in de winkel is het eindproduct, geen eerste testmodel.",
+"Een tekening van het probleem dat je oplost": "Een tekening van het probleem is geen werkend model.",
+"Een lijst met de eisen voor het ontwerp": "Een lijst met eisen is het programma van eisen."
 },
 "Een brug van papier zakt in het midden door als er gewicht op komt.|Wat is de volgende stap in de ontwerpcyclus?|Het ontwerp verbeteren en opnieuw testen": {
 "Stoppen, want het ontwerp is mislukt": "Een test die mislukt, hoort bij de cyclus; je gaat verbeteren.",
@@ -35,6 +60,16 @@
 "Een hoge, smalle vorm": "Een hoge, smalle beker valt juist makkelijk om.",
 "Een beker van dun glas": "Dun glas breekt, maar maakt de beker niet stabieler.",
 "Een ronde bodem": "Een ronde bodem rolt en valt juist om."
+},
+"|Met welk instrument meet je de massa van een appel?|Een weegschaal": {
+"Een maatbeker": "Met een maatbeker meet je een volume, geen massa.",
+"Een thermometer": "Met een thermometer meet je de temperatuur.",
+"Een liniaal": "Met een liniaal meet je een lengte."
+},
+"|In welke eenheid geef je de temperatuur van water meestal aan?|graden Celsius (°C)": {
+"newton (N)": "In newton meet je een kracht.",
+"kilogram (kg)": "In kilogram meet je een massa.",
+"liter (L)": "In liter meet je een volume."
 },
 "|Je verwarmt water en meet de temperatuur. Hoeveel stijgt de temperatuur per minuut?|7,5 °C": {
 "15 °C": "15 °C is de stijging per 2 minuten, niet per minuut.",
@@ -51,30 +86,100 @@
 "In je hand houden tot hij helemaal stil blijft zitten": "Zo lang vasthouden geeft de kikker stress en beschadigt zijn huid.",
 "In een bak met kraanwater een paar dagen in de klas laten staan om te bekijken": "Kraanwater en dagenlang in de klas zijn schadelijk voor de kikker."
 },
+"|Met welk gereedschap maak je een rond gat in een plankje?|Een boor": {
+"Een tang": "Met een tang knijp, buig of knip je, maar je maakt er geen gat mee.",
+"Een schroevendraaier": "Met een schroevendraaier draai je schroeven in en uit.",
+"Een hamer": "Met een hamer sla je spijkers in."
+},
 "Een maatbeker heeft streepjes per 10 mL. Het water staat precies tussen de 150 en de 160.|Hoeveel water zit erin?|ongeveer 155 mL": {
 "ongeveer 15,5 mL": "15,5 mL is tien keer te weinig; de streepjes staan op 150 en 160 mL.",
 "ongeveer 1,55 L": "1,55 L is 1550 mL, tien keer te veel.",
 "ongeveer 150 L": "150 L is een badkuip vol, veel te veel voor een maatbeker."
+},
+"|Welk onderdeel hebben plantencellen wel en dierlijke cellen niet?|Een celwand": {
+"Een celkern": "Een celkern hebben plantencellen en dierlijke cellen allebei.",
+"Een celmembraan": "Een celmembraan hebben beide soorten cellen.",
+"Cytoplasma": "Cytoplasma zit in beide soorten cellen."
+},
+"|Wat is de functie van de celkern?|Hij bevat het erfelijk materiaal en stuurt de cel aan.": {
+"Hij maakt de cel stevig en geeft hem vorm.": "Stevigheid en vorm geeft de celwand bij plantencellen.",
+"Hij vangt zonlicht op voor de fotosynthese.": "Zonlicht vangen de bladgroenkorrels op.",
+"Hij bepaalt welke stoffen de cel in en uit mogen gaan.": "Wat de cel in en uit mag, bepaalt het celmembraan."
 },
 "Longblaasjes zijn heel klein, maar er zijn er honderden miljoenen.|Waarom past die bouw bij hun functie?|Samen hebben ze een heel groot oppervlak voor de opname van zuurstof.": {
 "Zo hebben ze samen een dikke, stevige wand en gaan ze bij het ademen niet kapot.": "De wand is juist heel dun, zodat zuurstof er makkelijk door kan.",
 "Zo stroomt er weinig bloed langs en koelt het niet af.": "Er stroomt juist veel bloed langs de longblaasjes.",
 "Zo past er zo weinig mogelijk lucht in de longen.": "De longen moeten juist veel lucht kunnen bevatten."
 },
+"|Welk dier is een zoogdier?|Een walvis": {
+"Een haai": "Een haai is een vis: hij ademt met kieuwen.",
+"Een pinguïn": "Een pinguïn is een vogel: hij legt eieren en heeft veren.",
+"Een krokodil": "Een krokodil is een reptiel: hij heeft schubben en legt eieren."
+},
+"|Wat verstaan we in de biologie onder een soort?|Organismen die samen vruchtbare nakomelingen kunnen krijgen": {
+"Alle dieren met dezelfde kleur en dezelfde vorm": "Dieren van één soort kunnen er heel verschillend uitzien, denk aan honden.",
+"Alle organismen die samen in hetzelfde gebied of leefgebied leven": "Organismen in hetzelfde gebied vormen samen een levensgemeenschap, geen soort.",
+"Alle dieren met hetzelfde aantal poten": "Het aantal poten zegt niet of dieren samen jongen kunnen krijgen."
+},
 "|Waarom is een spin geen insect?|Een spin heeft acht poten, een insect heeft er zes.": {
 "Een spin kan niet vliegen en een insect wel.": "Veel insecten kunnen ook niet vliegen; het verschil zit in het aantal poten.",
 "Een spin heeft een skelet van bot.": "Spinnen hebben een uitwendig skelet, net als insecten, geen botten.",
 "Een spin legt geen eieren, maar krijgt jongen.": "Spinnen leggen wel eieren."
+},
+"In een duingebied leven konijnen en vossen. Er groeit gras en in de bodem leven bacteriën. In de zomer wordt het zand overdag heel warm.|Welke factor in dit ecosysteem is abiotisch (niet-levend)?|De temperatuur": {
+"De vossen": "Vossen leven: ze zijn een biotische factor.",
+"Het gras": "Gras leeft: het is een biotische factor.",
+"De bacteriën in de bodem": "Bacteriën leven: ze zijn een biotische factor."
+},
+"|Wat is een ecosysteem?|Organismen in een gebied samen met hun levenloze omgeving": {
+"Alleen de dieren die in een gebied leven": "Een ecosysteem omvat ook planten, schimmels, bacteriën en de levenloze omgeving.",
+"Een groep dieren van één soort in een gebied": "Een groep dieren van één soort in een gebied is een populatie.",
+"De bodem, het water en het klimaat van een gebied": "Dit zijn alleen de abiotische factoren. De organismen horen er ook bij."
+},
+"|Waar vindt de fotosynthese plaats in een plantencel?|In de bladgroenkorrels": {
+"In de celkern": "De celkern stuurt de cel aan, maar maakt geen glucose.",
+"In de celwand": "De celwand geeft stevigheid.",
+"In de vacuole": "In de vacuole zit vooral vocht met opgeloste stoffen."
+},
+"|Wat heeft een plant nodig voor fotosynthese?|Koolstofdioxide, water en licht": {
+"Zuurstof, glucose en licht": "Zuurstof en glucose zijn juist wat de fotosynthese oplevert.",
+"Stikstof, zuurstof en warmte": "Stikstof en zuurstof zijn geen grondstoffen voor de fotosynthese.",
+"Alleen water en mest": "Mest helpt bij de groei, maar zonder licht en CO₂ is er geen fotosynthese."
 },
 "|Waarom is fotosynthese onmisbaar voor bijna al het leven op aarde?|Er ontstaan glucose en zuurstof, die bijna al het leven nodig heeft.": {
 "Er ontstaat koolstofdioxide, dat mensen en dieren inademen.": "Bij fotosynthese wordt koolstofdioxide juist opgenomen, niet gemaakt.",
 "Planten maken er water mee dat andere organismen drinken.": "Planten maken bij fotosynthese geen water; ze nemen het op.",
 "Het zorgt voor wolken en regen boven de bossen.": "Wolken en regen ontstaan door verdamping, niet door fotosynthese."
 },
+"|Wat gebeurt er bij de verbranding (dissimilatie) in je cellen?|Glucose wordt met zuurstof omgezet in energie, CO₂ en water.": {
+"Van koolstofdioxide en water wordt zuurstof gemaakt.": "Dit lijkt op de fotosynthese in planten, niet op de verbranding in je cellen.",
+"Eiwitten worden omgezet in vet voor de voorraad.": "Bij de verbranding komt energie vrij. Er wordt geen vet gemaakt.",
+"Van voedingsstoffen wordt nieuw bloed gemaakt.": "Nieuw bloed wordt in het beenmerg gemaakt. Dat is iets anders dan verbranding."
+},
+"|Welk orgaan haalt afvalstoffen uit het bloed en maakt urine?|De nieren": {
+"De longen": "De longen nemen zuurstof op en geven CO₂ af.",
+"De maag": "De maag verteert voedsel.",
+"Het hart": "Het hart pompt het bloed rond."
+},
+"|Wat is de belangrijkste functie van koolhydraten in je voeding?|Ze leveren energie.": {
+"Ze zijn bouwstof voor spieren.": "Bouwstof voor spieren zijn vooral eiwitten.",
+"Ze beschermen tegen infecties.": "Bescherming tegen infecties regelt je afweersysteem.",
+"Ze vervoeren zuurstof.": "Zuurstof wordt vervoerd door de rode bloedcellen."
+},
+"|Welke voedingsstof is vooral bouwstof, bijvoorbeeld voor spieren?|Eiwitten": {
+"Koolhydraten": "Koolhydraten zijn vooral brandstof: ze leveren energie.",
+"Water": "Water is nodig voor veel processen, maar is geen bouwstof voor spieren.",
+"Vitamine C": "Vitamine C is een beschermende stof, geen bouwstof."
+},
 "|Hoe beweegt een spier een bot?|De spier trekt samen en trekt via een pees aan het bot.": {
 "De spier duwt tegen het bot door langer te worden.": "Een spier kan alleen trekken, niet duwen.",
 "De spier zit vast aan de huid en trekt die mee.": "De meeste spieren zitten via pezen vast aan botten, niet aan de huid.",
 "Het bot beweegt vanzelf en de spier volgt het.": "Een bot beweegt niet vanzelf; de spier trekt eraan."
+},
+"|Wat doen antistoffen in je lichaam?|Ze maken ziekteverwekkers onschadelijk.": {
+"Ze vervoeren zuurstof door het lichaam.": "Zuurstof wordt vervoerd door de rode bloedcellen.",
+"Ze helpen bij het verteren van voedsel.": "Bij het verteren helpen enzymen.",
+"Ze laten het bloed stollen bij een wond.": "Bloed stolt door de bloedplaatjes."
 },
 "|Hoe werkt een vaccinatie?|Je lichaam leert antistoffen maken tegen een onschadelijke vorm van de ziekteverwekker.": {
 "Je krijgt een medicijn dat de rest van je leven in je bloed blijft werken.": "Een vaccin is geen medicijn dat blijft werken; je lichaam leert zelf afweer.",
@@ -85,6 +190,16 @@
 "Het aantal vissen blijft altijd toenemen, zolang er water is.": "Het aantal kan niet blijven groeien, want het voedsel raakt op.",
 "De reigers die vissen eten, nemen in aantal af.": "Met meer vissen hebben reigers juist meer voedsel.",
 "Het voedsel voor de vissen neemt even snel toe.": "Het voedsel groeit niet vanzelf even snel mee."
+},
+"|Welk hormoon zorgt bij schrik voor een snellere hartslag?|Adrenaline": {
+"Insuline": "Insuline regelt de hoeveelheid suiker in je bloed.",
+"Groeihormoon": "Groeihormoon zorgt dat je groeit.",
+"Melatonine": "Melatonine maakt je slaperig als het donker wordt."
+},
+"|Wat is de functie van een zintuig?|Prikkels uit de omgeving opvangen": {
+"Spieren laten samentrekken": "Spieren trekken samen door een signaal van de zenuwen.",
+"Voedsel in de darmen verteren": "Voedsel verteren doen het verteringskanaal en de enzymen.",
+"Hormonen in het bloed afbreken": "Hormonen breekt vooral de lever af."
 },
 "Je trekt je hand al terug van een hete pan voordat je de pijn voelt.|Hoe heet dit?|Een reflex": {
 "Een aangeleerde gewoonte": "Een gewoonte leer je; een reflex heb je vanzelf.",
@@ -100,45 +215,119 @@
 "Zo groeit hij sneller.": "Stekels laten een cactus niet sneller groeien.",
 "Zo lokt hij insecten.": "Stekels beschermen tegen dieren en lokken geen insecten."
 },
+"|Hoe is een ijsbeer aangepast aan de kou?|Met een dikke vetlaag en een dichte vacht": {
+"Met grote oren om warmte af te geven": "Grote oren hebben dieren in warme gebieden, zoals de woestijnvos. Een ijsbeer heeft kleine oren.",
+"Met een dunne huid": "Een ijsbeer heeft juist een dikke laag vet onder de huid.",
+"Met kale poten": "Een ijsbeer heeft haar onder zijn poten, tegen de kou en om niet uit te glijden."
+},
 "Een egel eet vooral kevers, wormen en rupsen. Van november tot maart zie je hem bijna nooit.|Waarom houdt een egel een winterslaap?|In de winter is er weinig voedsel; zo verbruikt hij weinig energie.": {
 "Hij is in de winter ziek en moet herstellen.": "Een egel is niet ziek; het gaat om voedsel en energie.",
 "Hij beschermt zo zijn jongen, die in de winter geboren worden, tegen de kou.": "Egels krijgen hun jongen in de zomer, niet in de winter.",
 "Het is in de winter te licht om wakker te blijven.": "Het is in de winter juist donker."
+},
+"|Welke factor is een biotische factor waaraan een dier zich moet aanpassen?|De aanwezigheid van roofdieren": {
+"De temperatuur in de winter": "Temperatuur is niet-levend: een abiotische factor.",
+"De hoeveelheid regen per jaar": "Regen is niet-levend: een abiotische factor.",
+"De zuurgraad van de bodem": "De zuurgraad van de bodem is een abiotische factor."
+},
+"Het mannetje van de driedoornige stekelbaars krijgt in de paartijd een rode buik.|Waarvoor dient dit?|Om vrouwtjes te lokken en andere mannetjes af te schrikken": {
+"Om zich tussen de waterplanten te verstoppen voor vijanden": "Een felle rode buik valt juist op. Hij is geen schutkleur.",
+"Om in de paartijd extra warmte van de zon op te vangen": "De rode kleur is een signaal voor andere vissen, geen manier om warmte op te vangen.",
+"Om in troebel water makkelijker voedsel te kunnen vinden": "De rode kleur helpt niet bij het vinden van voedsel."
+},
+"|Hoe noemen we het samensmelten van een eicel en een zaadcel?|Bevruchting": {
+"Bestuiving": "Bij bestuiving komt stuifmeel op de stamper. De versmelting komt pas daarna.",
+"Celdeling": "Bij celdeling splitst een cel zich in twee.",
+"Ontkieming": "Ontkiemen is het moment dat een zaadje begint te groeien."
+},
+"|Wat is bestuiving bij een bloem?|Stuifmeel komt op de stamper terecht.": {
+"Het zaad valt uit de vrucht op de grond.": "Dat is zaadverspreiding.",
+"De bloem gaat open in het zonlicht.": "Een bloem die opengaat, is nog geen bestuiving.",
+"De vrucht wordt rijp en verandert van kleur.": "Een vrucht die rijp wordt, komt pas na de bevruchting."
 },
 "|Waarom hebben bloemen die door insecten worden bestoven vaak felle kleuren en nectar?|Om insecten te lokken die stuifmeel overbrengen": {
 "Om water vast te houden in droge periodes": "Nectar en kleur hebben niets te maken met water vasthouden.",
 "Om te voorkomen dat dieren ze opeten": "Felle kleuren lokken dieren juist.",
 "Om meer zonlicht op te vangen voor de groei": "Kleur en nectar vangen geen extra licht."
 },
+"|Bij welk dier vindt de bevruchting in het lichaam plaats?|Een kip": {
+"Een kikker": "Bij kikkers vindt de bevruchting buiten het lichaam plaats, in het water.",
+"Een karper": "Karpers leggen eitjes in het water. Die worden daar bevrucht.",
+"Een stekelbaars": "Het mannetje van de stekelbaars bevrucht de eitjes in het nest, buiten het lichaam."
+},
 "Een kikker legt in het voorjaar een grote klomp kikkerdril in een sloot. Na een paar maanden zijn er maar een paar kleine kikkertjes over.|Waarom leggen kikkers zoveel eitjes?|Bij bevruchting in het water gaan veel eitjes en jongen verloren.": {
 "Ze verzorgen al hun jongen heel lang en goed.": "Kikkers verzorgen hun jongen niet.",
 "Ze planten zich maar één keer in hun leven voort.": "Kikkers planten zich elk jaar voort.",
 "Kikkereitjes hebben een harde schaal tegen vijanden.": "Kikkereitjes zitten in zachte gelei, niet in een harde schaal."
+},
+"|Hoeveel chromosomen zitten er in een menselijke geslachtscel?|23": {
+"46": "46 chromosomen zitten in een gewone lichaamscel, niet in een geslachtscel.",
+"92": "92 is twee keer zoveel als in een lichaamscel. Dat klopt niet.",
+"12": "Een geslachtscel heeft de helft van 46, dus 23 en niet 12."
 },
 "|Waarom hebben geslachtscellen de helft van het gewone aantal chromosomen?|Zo heeft de bevruchte eicel weer het normale aantal.": {
 "Zo kunnen de zaadcellen sneller zwemmen.": "De snelheid van zaadcellen heeft niets met chromosomen te maken.",
 "Omdat de andere helft in de baarmoeder blijft.": "Er blijft geen helft achter in de baarmoeder.",
 "Zo wordt het kind een precieze kopie van de moeder.": "Een kind krijgt van beide ouders erfelijk materiaal, het is geen kopie."
 },
+"|Welke geslachtschromosomen heeft een man meestal?|XY": {
+"XX": "XX heeft een vrouw meestal.",
+"YY": "Een Y-chromosoom krijg je alleen van de vader, dus twee Y kan niet.",
+"Alleen X": "Een man heeft naast een X ook een Y-chromosoom."
+},
+"|Hoe lang duurt een zwangerschap bij de mens ongeveer?|40 weken": {
+"20 weken": "Na 20 weken is het kind nog lang niet klaar om geboren te worden.",
+"30 weken": "30 weken is te kort. Een kind geboren na 30 weken is te vroeg.",
+"52 weken": "52 weken is een heel jaar. Een zwangerschap duurt ongeveer negen maanden."
+},
+"|Wat is de functie van de placenta?|Uitwisselen van stoffen tussen het bloed van moeder en kind": {
+"Het kind beschermen tegen stoten van buitenaf": "Bescherming tegen stoten komt vooral van het vruchtwater.",
+"Het kind al in de baarmoeder met de longen laten ademen": "Een ongeboren kind ademt niet met de longen. Zuurstof komt via de placenta.",
+"Melk maken voor het kind na de geboorte": "Melk wordt na de geboorte in de borsten van de moeder gemaakt."
+},
+"|Wat heeft een zaadje nodig om te ontkiemen?|Water, zuurstof en een geschikte temperatuur": {
+"Licht, mest en voedingsstoffen uit de grond": "Een zaadje heeft eigen voedsel. Licht en mest zijn nodig na het ontkiemen.",
+"Licht, water en een warme, droge plek": "Op een droge plek ontkiemt een zaadje juist niet. Licht is nog niet nodig.",
+"Koolstofdioxide, zonlicht en zand": "Koolstofdioxide en zonlicht heeft de plant pas nodig als hij bladeren heeft."
+},
 "|Welk insect heeft een onvolledige gedaanteverwisseling, dus zonder popstadium?|Een sprinkhaan": {
 "Een vlinder": "Een vlinder heeft een popstadium: rups, pop, vlinder.",
 "Een lieveheersbeestje": "Een lieveheersbeestje heeft een popstadium.",
 "Een mug": "Een mug heeft een popstadium."
+},
+"|Hoe zorgen zoogdieren voor hun jongen na de geboorte?|De moeder zoogt de jongen met melk.": {
+"De jongen zorgen meteen voor zichzelf.": "Jonge zoogdieren zijn juist afhankelijk van hun moeder.",
+"De ouders broeden de jongen uit.": "Uitbroeden doen vogels. De meeste zoogdieren leggen geen eieren."
 },
 "|Welk voorbeeld laat zien dat zowel aanleg als omgeving de lengte van een mens bepalen?|Kinderen van lange ouders worden vaak lang, tenzij ze slecht gevoed worden.": {
 "Iedereen wordt ongeveer even lang, wat er ook gebeurt.": "Mensen verschillen juist in lengte.",
 "Alleen hoeveel je sport als kind bepaalt je lengte.": "Sport bepaalt niet alleen je lengte; aanleg speelt mee.",
 "Alleen de lengte van je ouders telt, voeding doet er niet toe.": "Voeding doet er wel toe."
 },
+"|Hoe ontstaan nieuwe soorten volgens de evolutietheorie?|Door variatie, natuurlijke selectie en isolatie": {
+"Doordat dieren tijdens hun leven veranderen en dat doorgeven": "Eigenschappen die een dier tijdens zijn leven krijgt, geeft het niet door aan zijn jongen.",
+"Door één grote verandering in één generatie": "Nieuwe soorten ontstaan heel langzaam, over vele generaties.",
+"Doordat dieren zelf kiezen hoe ze eruit willen zien": "Dieren kiezen niet zelf hoe ze eruitzien. De natuur selecteert."
+},
 "|Wat bedoelde Darwin met natuurlijke selectie?|Organismen die beter bij hun omgeving passen, krijgen meer nakomelingen.": {
 "De sterkste dieren doden alle zwakkere dieren van hun soort.": "Het gaat niet om doden, maar om meer nakomelingen krijgen.",
 "Dieren kiezen zelf welke eigenschappen ze aan hun jongen geven.": "Dieren kiezen hun eigenschappen niet.",
 "De mens kiest welke dieren mogen blijven leven.": "Als de mens kiest, heet dat kunstmatige selectie."
 },
+"|Welk materiaal geleidt elektriciteit goed?|Koper": {
+"Hout": "Hout is een isolator: het geleidt slecht.",
+"Plastic": "Plastic is een isolator. Daarom zit het om elektriciteitsdraden.",
+"Glas": "Glas is een isolator."
+},
 "In een keukenwinkel zijn bijna alle pannen van metaal, met een handvat van kunststof.|Waarom zijn pannen zo gemaakt?|Metaal geleidt warmte goed; kunststof geleidt slecht.": {
 "Kunststof is zwaarder en dus steviger dan metaal.": "Metaal is zwaarder dan kunststof; dat is niet de reden.",
 "Metaal is goedkoper dan kunststof om te maken.": "Kostprijs is niet de reden; het gaat om warmtegeleiding.",
 "Kunststof kan nooit smelten, ook niet in de oven.": "Kunststof kan wel smelten bij hoge temperatuur."
+},
+"|Hoe heet de overgang van vast naar vloeibaar?|Smelten": {
+"Stollen": "Stollen is van vloeibaar naar vast.",
+"Condenseren": "Condenseren is van gas naar vloeibaar.",
+"Verdampen": "Verdampen is van vloeibaar naar gas."
 },
 "|Bij welke faseovergang komt er warmte vrij?|Condenseren: waterdamp wordt water": {
 "Smelten": "Bij smelten is juist warmte nodig.",
@@ -149,15 +338,45 @@
 "Ze worden zelf groter.": "De moleculen zelf blijven even groot.",
 "Ze bewegen langzamer en komen dichter bij elkaar.": "Dat gebeurt bij condenseren, het omgekeerde."
 },
+"|Waarom heeft een gas geen vaste vorm en geen vast volume?|De moleculen bewegen vrij en zitten ver uit elkaar.": {
+"De moleculen zitten vast op hun plek en trillen.": "Moleculen die vastzitten en trillen, horen bij een vaste stof.",
+"Een gas bestaat niet uit moleculen, maar uit lucht.": "Een gas bestaat wel uit moleculen. Lucht is zelf een mengsel van gassen.",
+"De moleculen zijn heel zwaar en zakken naar beneden.": "Gasmoleculen zijn juist licht en verspreiden zich overal."
+},
+"|Welke stof is een mengsel?|Zeewater": {
+"Gedestilleerd water": "Gedestilleerd water is zuiver water: één stof.",
+"Zuurstof": "Zuurstof is één zuivere stof.",
+"Goud": "Goud is één zuivere stof, een element."
+},
+"|Hoe scheid je zand uit water?|Filtreren": {
+"Oplossen": "Zand lost niet op in water. Oplossen scheidt dus niets.",
+"Smelten": "Smelten verandert vast in vloeibaar. Zo scheid je niets.",
+"Verbranden": "Zand en water verbranden niet."
+},
 "|Hoe haal je zout uit zeewater?|Indampen: het water laten verdampen": {
 "Filtreren door een koffiefilter": "Zout is opgelost en gaat door een filter heen.",
 "Met een sterke magneet": "Zout is niet magnetisch.",
 "Zeven met een fijne zeef": "Opgelost zout gaat door elke zeef."
 },
+"|Welke energiebron is duurzaam?|Wind": {
+"Aardgas": "Aardgas is een fossiele brandstof. Die raakt op.",
+"Steenkool": "Steenkool is een fossiele brandstof. Die raakt op.",
+"Aardolie": "Aardolie is een fossiele brandstof. Die raakt op."
+},
+"|Welke energieomzetting vindt plaats in een zonnepaneel?|Licht wordt elektrische energie.": {
+"Elektrische energie wordt licht.": "Dat is andersom: zo werkt een lamp.",
+"Chemische energie wordt warmte.": "Chemische energie wordt warmte bij verbranding, zoals in een kachel.",
+"Bewegingsenergie wordt elektrische energie.": "Bewegingsenergie wordt elektrische energie in een dynamo of windmolen."
+},
 "Een gloeilamp van 60 W geeft licht, maar wordt ook heel heet. Een ledlamp geeft evenveel licht met maar 8 W.|Wat zegt de warme gloeilamp over de energie?|Een deel wordt warmte in plaats van licht; er gaat niets verloren.": {
 "Er verdwijnt energie, want een lamp is nooit helemaal zuinig.": "Energie verdwijnt nooit; die wordt omgezet.",
 "Er ontstaat extra energie uit de warme draad.": "Er ontstaat geen energie uit het niets.",
 "Warmte is geen vorm van energie, dus het telt niet mee.": "Warmte is wel een vorm van energie."
+},
+"|Op welke manier verwarmt de zon de aarde?|Door straling": {
+"Door geleiding": "Geleiding gaat via een stof. Tussen zon en aarde is vrijwel lege ruimte.",
+"Door stroming": "Stroming gaat via een vloeistof of gas. Die is er niet tussen zon en aarde.",
+"Door verdamping": "Verdamping is een overgang van vloeibaar naar gas, geen manier van verwarmen."
 },
 "Een gezin vervangt de oude ramen met enkel glas door dubbel glas. Hun gasrekening daalt.|Hoe beperkt dubbel glas het warmteverlies van een huis?|De laag lucht of gas tussen de ruiten geleidt warmte slecht.": {
 "Het glas kaatst alle warmte terug naar de zon.": "Glas kaatst niet alle warmte terug naar de zon.",
@@ -179,15 +398,39 @@
 "Je haar is door het wrijven nat geworden.": "Je haar wordt niet nat van wrijven.",
 "De ballon is door het wrijven warm geworden.": "Warmte trekt geen haren aan."
 },
+"|Wanneer brandt een lampje dat op een batterij is aangesloten?|Als de stroomkring gesloten is, zodat er stroom door het lampje kan lopen": {
+"Als de kring ergens open is": "Als de kring open is, kan er geen stroom lopen.",
+"Als je een draad van de minpool direct naar de pluspool legt": "Een draad direct van min naar plus is kortsluiting. Dan gaat de stroom niet door het lampje.",
+"Als er alleen een schakelaar is, zonder batterij": "Zonder batterij is er geen spanning, dus geen stroom."
+},
 "Een leerling wil weten hoeveel stroom er door een lampje in een stroomkring loopt.|Met welk instrument meet hij dat, en hoe sluit hij het aan?|Een ampèremeter, in serie in de stroomkring": {
 "Een voltmeter, in serie in de stroomkring": "Een voltmeter meet spanning, geen stroom.",
 "Een ampèremeter, parallel over het lampje": "Een ampèremeter sluit je in serie aan, niet parallel.",
 "Een thermometer, naast de draad": "Een thermometer meet temperatuur."
 },
+"|Wat is de eenheid van elektrische spanning?|volt (V)": {
+"ampère (A)": "In ampère meet je de stroomsterkte.",
+"watt (W)": "In watt meet je het vermogen.",
+"joule (J)": "In joule meet je energie."
+},
+"|Wat gebeurt er als je stroom laat lopen door een draad die om een ijzeren spijker is gewikkeld?|De spijker wordt een elektromagneet.": {
+"De spijker smelt door de warmte.": "Een spijker smelt niet door het kleine stroompje van een batterij.",
+"De spijker wordt zelf een batterij.": "Een spijker kan geen elektrische energie opslaan."
+},
 "De thermostaat in de woonkamer staat op 20 graden. Het is buiten koud en binnen nu 18 graden.|Wat doet de thermostaat van een cv-ketel?|Hij meet de temperatuur en zet de verwarming aan of uit.": {
 "Hij maakt warm water met behulp van zonlicht.": "Een thermostaat maakt geen warm water.",
 "Hij meet het gasverbruik voor de energierekening.": "Een thermostaat meet de temperatuur, niet het gasverbruik.",
 "Hij pompt water rond zonder iets te meten.": "Een thermostaat meet juist wel; dat is de pomp."
+},
+"|Welke van deze is een lichtbron?|Een kaarsvlam": {
+"De maan": "De maan geeft zelf geen licht. Hij weerkaatst het licht van de zon.",
+"Een spiegel": "Een spiegel weerkaatst licht, maar maakt zelf geen licht.",
+"Een fietsreflector": "Een reflector weerkaatst licht van bijvoorbeeld een koplamp."
+},
+"Op een zonnige middag zie je de schaduw van een lantaarnpaal scherp op de stoep.|Hoe ontstaat een schaduw?|Licht gaat rechtdoor en een voorwerp houdt het tegen.": {
+"Het voorwerp geeft zelf een soort donker licht af.": "Donker licht bestaat niet. Schaduw is een plek waar geen licht komt.",
+"Licht buigt om het voorwerp heen naar achteren.": "Licht gaat rechtdoor. Daardoor is de schaduw juist scherp.",
+"De lamp wordt zwakker achter het voorwerp.": "De lamp blijft even sterk. Het voorwerp houdt het licht tegen."
 },
 "Je zet een lamp dichter bij een voorwerp.|Wat gebeurt er met de schaduw op de muur erachter?|De schaduw wordt groter.": {
 "De schaduw wordt kleiner.": "Dichterbij vangt het voorwerp meer licht af; de schaduw wordt groter.",
@@ -209,6 +452,10 @@
 "Wit": "Wit krijg je met rood, groen en blauw samen.",
 "Paars": "Paars krijg je met rood en blauw."
 },
+"Je zet een recht rietje schuin in een glas water. Van opzij lijkt het rietje bij het wateroppervlak geknikt.|Waardoor komt dat?|Licht breekt als het van water naar lucht gaat.": {
+"Het rietje buigt een beetje door het water.": "Het rietje blijft recht. Het lijkt alleen geknikt.",
+"Water weerkaatst al het licht terug.": "Water laat het meeste licht door. Daarom kun je het rietje zien."
+},
 "Een voorwerp staat verder dan twee keer de brandpuntsafstand voor een bolle lens.|Hoe is het beeld?|Kleiner dan het voorwerp en omgekeerd": {
 "Groter dan het voorwerp en rechtop": "Groot en rechtop krijg je alleen bij een loep, binnen het brandpunt.",
 "Even groot als het voorwerp en rechtop": "Even groot krijg je precies op twee keer de brandpuntsafstand, en dan is het omgekeerd.",
@@ -219,6 +466,11 @@
 "Op twee keer de brandpuntsafstand": "Op twee keer de brandpuntsafstand is het beeld even groot en omgekeerd.",
 "Heel ver weg van de lens": "Ver weg wordt het beeld juist klein."
 },
+"|Wat is geluid?|Een trilling die zich via een stof, zoals lucht, voortplant": {
+"Een soort licht": "Licht kan door het luchtledige, geluid niet. Het zijn verschillende dingen.",
+"Een stroom deeltjes die van de bron naar je oor vliegt": "Bij geluid trillen de deeltjes heen en weer. Ze vliegen niet naar je oor.",
+"Een elektrisch signaal in de lucht": "Geluid is geen elektrisch signaal, maar een trilling."
+},
 "Een gitarist draait aan een stemknop, zodat de snaar strakker komt te staan. De snaar gaat daardoor sneller trillen.|Wat hoor je?|Een hogere toon": {
 "Een hardere toon": "Hoe hard je tokkelt, bepaalt hoe hard een toon klinkt.",
 "Een lagere toon": "Een strakkere snaar trilt sneller; de toon wordt hoger.",
@@ -228,6 +480,11 @@
 "De toon wordt hoger.": "Een hogere toon zie je aan golven die dichter op elkaar staan.",
 "De toon wordt lager.": "Een lagere toon zie je aan golven die verder uit elkaar staan.",
 "Het geluid gaat sneller.": "De geluidssnelheid verandert niet door de hoogte van de golven."
+},
+"|In welke eenheid meet je een kracht?|newton (N)": {
+"kilogram (kg)": "In kilogram meet je massa, niet kracht.",
+"joule (J)": "In joule meet je energie.",
+"pascal (Pa)": "In pascal meet je druk."
 },
 "Je gaat van twee voeten op één voet staan.|Wat gebeurt er met de druk op de grond?|De druk wordt twee keer zo groot.": {
 "De druk wordt half zo groot.": "Het oppervlak wordt kleiner, dus de druk juist groter.",
@@ -279,6 +536,10 @@
 "Trappen kost minder kracht dan met twee even grote tandwielen.": "Trappen kost juist meer kracht, omdat het achterwiel vaker rond moet.",
 "Het maakt niets uit.": "Het maakt wel uit: de grootte bepaalt hoe vaak het achterwiel draait."
 },
+"Bij hijskranen en spoorbruggen zie je vaak een vakwerk van stalen balken in de vorm van driehoeken.|Waarom kiezen ontwerpers voor driehoeken?|Een driehoek kan niet scheef geduwd worden.": {
+"Een vierkant is altijd steviger dan een driehoek.": "Een vierkant kun je juist scheef duwen. Daarom zet men er een schuine balk in.",
+"Driehoeken kun je makkelijk inklappen.": "Een driehoek kun je juist niet inklappen. Daardoor is hij stevig."
+},
 "|Waarom is een buis steviger dan een plat stuk metaal met evenveel materiaal?|Door de vorm buigt de buis veel minder door.": {
 "De buis is zwaarder dan de plaat.": "Er zit evenveel materiaal in, dus de buis is niet zwaarder.",
 "Er zit lucht in de buis die steun geeft.": "De lucht in de buis geeft geen steun; het gaat om de vorm.",
@@ -289,20 +550,63 @@
 "Lassen": "Lassen is een vaste verbinding van metaal; die maak je niet los.",
 "Spijkeren en lijmen": "Spijkers en lijm samen zijn juist extra vast."
 },
+"|Met welk instrument meet je de luchtdruk?|Een barometer": {
+"Een thermometer": "Met een thermometer meet je de temperatuur.",
+"Een regenmeter": "Met een regenmeter meet je hoeveel neerslag er valt.",
+"Een windvaan": "Met een windvaan zie je uit welke richting de wind komt."
+},
+"|Hoe ontstaat regen?|Waterdamp koelt af en condenseert tot druppels in de wolken.": {
+"Wolken worden door de wind uit elkaar geblazen en lopen leeg.": "Wind verplaatst wolken, maar laat ze niet leeglopen.",
+"De zon trekt water uit de zee en laat het direct vallen.": "De zon laat water verdampen. Het valt pas later als regen, na condensatie.",
+"Water verdampt uit de wolken naar beneden.": "Regen is vallend water, geen verdamping."
+},
 "|Waarom is het in Nederland in de zomer warmer dan in de winter?|De aardas staat scheef, waardoor de zon in de zomer hoger staat.": {
 "In de zomer staat de aarde dichter bij de zon dan in de winter.": "De afstand tot de zon verschilt maar weinig; in januari staat de aarde zelfs het dichtst bij de zon.",
 "De zon geeft in de zomer zelf meer licht en warmte.": "De zon geeft het hele jaar ongeveer evenveel licht.",
 "In de zomer draait de aarde sneller om haar as.": "De aarde draait het hele jaar even snel om haar as."
+},
+"Op een weerkaart ligt boven Scandinavië een hogedrukgebied en boven Engeland een lagedrukgebied.|Wind waait van …|een gebied met hoge luchtdruk naar een gebied met lage luchtdruk": {
+"een gebied met lage luchtdruk naar een gebied met hoge luchtdruk": "Lucht stroomt van hoge naar lage druk, niet andersom.",
+"de zee naar het land, altijd": "Zeewind waait overdag, maar niet altijd. Het gaat om drukverschil.",
+"het noorden naar het zuiden, altijd": "Wind kan uit elke richting komen."
+},
+"|Wat is het verschil tussen een ster en een planeet?|Een ster geeft zelf licht, een planeet weerkaatst licht van een ster.": {
+"Een planeet geeft zelf licht, een ster niet.": "Dat is andersom: een ster geeft zelf licht.",
+"Een ster draait om een planeet heen.": "Planeten draaien om een ster, niet andersom.",
+"Sterren staan altijd dichter bij de aarde dan de planeten in ons zonnestelsel.": "De zon is de ster die het dichtst bij de aarde staat. Andere sterren staan veel verder weg dan de planeten."
 },
 "|Wat zorgt ervoor dat de planeten om de zon blijven draaien?|De zwaartekracht van de zon": {
 "Het magnetisme van de aarde": "Het magnetisme van de aarde heeft niets met de banen van de planeten te maken.",
 "De zonnewind": "De zonnewind is een stroom deeltjes; die houdt de planeten niet in hun baan.",
 "Het licht van de zon": "Licht oefent geen kracht uit die de planeten in hun baan houdt."
 },
+"|Hoe ontstaan dag en nacht?|De aarde draait in ongeveer 24 uur om haar eigen as.": {
+"De aarde draait in 24 uur om de zon.": "Een rondje om de zon duurt een jaar, niet 24 uur.",
+"De zon draait in 24 uur om de aarde.": "De zon draait niet om de aarde. De aarde draait om haar eigen as."
+},
 "|Waardoor zien we de maan steeds anders (schijngestalten)?|We zien steeds een ander deel van de verlichte helft van de maan.": {
 "De schaduw van de aarde valt steeds op een ander deel van de maan.": "De schaduw van de aarde zie je alleen bij een maansverduistering.",
 "De maan geeft zelf steeds meer of minder licht.": "De maan geeft zelf geen licht; ze weerkaatst zonlicht.",
 "Wolken in de ruimte bedekken steeds een deel van de maan.": "In de ruimte zijn geen wolken voor de maan."
+},
+"|Wanneer is er een zonsverduistering?|Als de maan precies tussen de zon en de aarde staat": {
+"Als de aarde tussen de zon en de maan staat": "Als de aarde tussen de zon en de maan staat, is er een maansverduistering.",
+"Als de zon achter de aarde staat": "Het gaat om de maan: die moet tussen de zon en de aarde staan.",
+"Bij elke volle maan, één keer per maand": "Bij volle maan staat de maan niet tussen de zon en de aarde. Een verduistering is zeldzaam."
+},
+"In Den Helder is het ongeveer twee keer per dag hoogwater en twee keer per dag laagwater.|Wat veroorzaakt vooral eb en vloed?|De aantrekkingskracht van de maan": {
+"De wind op zee": "Wind kan het water hoger opstuwen, maar eb en vloed komen door de maan.",
+"De beweging van de aarde om de zon": "Een rondje om de zon duurt een jaar. Eb en vloed komen twee keer per dag."
+},
+"|Hoe lang doet de aarde over één rondje om de zon?|Ongeveer 365 dagen": {
+"24 uur": "24 uur duurt één draai om de eigen as: een dag.",
+"Ongeveer 29,5 dagen": "29,5 dagen duurt een rondje van de maan, van nieuwe maan tot nieuwe maan.",
+"Ongeveer 7 dagen": "7 dagen is een week. Dat heeft niets met de aarde en de zon te maken."
+},
+"|In deze schakeling draai je lampje L1 los. Wat gebeurt er met L2?|L2 gaat ook uit.": {
+"L2 gaat feller branden.": "In een serieschakeling is er maar één weg. Is die onderbroken, dan loopt er geen stroom meer.",
+"L2 blijft even fel branden.": "L1 los betekent dat de kring open is. Dan krijgt L2 geen stroom meer.",
+"L2 gaat zwakker branden.": "L2 krijgt helemaal geen stroom meer, dus hij gaat uit."
 },
 "|Welke lampjes branden in deze schakeling?|L1 en L3": {
 "Alleen L2": "In de tak van L2 staat S2 open; daar loopt geen stroom.",
@@ -319,6 +623,11 @@
 "Even fel, want het is dezelfde batterij en die geeft steeds dezelfde spanning.": "De batterij geeft dezelfde spanning, maar in serie krijgt elk lampje maar de helft.",
 "In serie, want dan is de batterij minder snel leeg.": "Dat de batterij langer meegaat, betekent niet dat de lampjes feller branden."
 },
+"|Welke schakelaar moet je openzetten om beide lampjes tegelijk uit te doen?|S1": {
+"S2": "S2 zit alleen in de tak van L2. L1 blijft dan branden.",
+"S1 en S2 allebei": "Je hebt maar één schakelaar nodig: S1 in de hoofdleiding.",
+"Dat kan niet met één schakelaar": "S1 zit in de hoofdleiding en zet daarom beide lampjes uit."
+},
 "|Welke kant van de wip gaat omlaag?|De linkerkant": {
 "De rechterkant": "Rechts is 2 × 3 = 6, links 3 × 4 = 12; links is zwaarder.",
 "Geen van beide: de wip is in evenwicht": "Links is 12 en rechts 6; dat is geen evenwicht.",
@@ -333,6 +642,11 @@
 "3 rondjes": "Het grote wiel heeft meer tanden en draait dus minder rondjes.",
 "9 rondjes": "9 krijg je als je 3 × 3 rekent; het grote wiel draait juist langzamer.",
 "30 rondjes": "30 is het aantal tanden dat langs schuift, niet het aantal rondjes."
+},
+"|Welke organismen in dit voedselweb zijn producenten?|Gras en graan": {
+"Konijn en muis": "Konijn en muis eten planten: het zijn consumenten.",
+"Vos en uil": "Vos en uil eten andere dieren: het zijn consumenten.",
+"Alleen het gras": "Graan is ook een plant die zelf voedsel maakt, dus ook een producent."
 },
 "|Alle uilen verdwijnen uit dit gebied. Wat gebeurt er waarschijnlijk eerst?|Het aantal muizen stijgt.": {
 "Het aantal muizen daalt.": "Zonder uilen worden er minder muizen opgegeten; ze nemen juist toe.",
@@ -414,6 +728,11 @@
 "Het geluidsniveau is overal ongeveer gelijk.": "De staven verschillen veel: van 40 tot 80 dB.",
 "Bij stil werken is het geluid het hardst.": "Bij stil werken is het juist het stilst: 40 dB."
 },
+"|Met welk meetinstrument heb je deze metingen gedaan, en in welke eenheid?|Een decibelmeter, in decibel": {
+"Een thermometer, in graden Celsius": "Graden Celsius is de eenheid van temperatuur, niet van geluid.",
+"Een krachtmeter, in newton": "Newton is de eenheid van kracht.",
+"Een stopwatch, in seconden": "Seconden zijn de eenheid van tijd."
+},
 "|Waarom hebben de longen heel veel kleine longblaasjes?|Zo is het oppervlak groot en kan er veel zuurstof in het bloed komen.": {
 "Zo kunnen de longen veel lucht lang vasthouden voor later.": "Longen bewaren geen lucht voor later.",
 "Zo wordt de ingeademde lucht snel warm en vochtig gemaakt.": "Lucht wordt vooral in de neus en luchtpijp warm en vochtig.",
@@ -423,6 +742,11 @@
 "Ze beschermen de wortel tegen insecten en schimmels in de grond.": "Wortelharen dienen niet tegen insecten.",
 "Ze maken onder de grond suiker met behulp van een beetje licht.": "Onder de grond is er geen licht voor fotosynthese.",
 "Ze houden de wortel in de winter warm, zodat hij niet bevriest.": "Wortelharen houden de wortel niet warm."
+},
+"|Waarom werken spieren altijd in paren, zoals de biceps en de triceps?|Een spier kan alleen trekken, niet duwen.": {
+"Eén spier is te zwak voor een arm.": "Ook een sterke spier kan maar één kant op trekken.",
+"De ene spier rust altijd terwijl de andere werkt.": "Beide spieren werken samen, maar elk trekt een andere kant op.",
+"Zo kunnen de botten niet breken.": "Met breken van botten heeft dit niets te maken."
 },
 "|Welk gewricht is een kogelgewricht, zodat je naar alle kanten kunt bewegen?|Het schoudergewricht": {
 "Het kniegewricht": "De knie buigt vooral in één richting: een scharniergewricht.",
@@ -449,6 +773,11 @@
 "Het mannetje eet de helft van de eitjes op.": "Het mannetje eet de eitjes niet op.",
 "Uit één eitje komen nooit vissen.": "Uit eitjes komen wel vissen."
 },
+"|Wat is bijzonder aan de broedzorg van de koekoek?|Hij legt zijn eieren in het nest van andere vogels.": {
+"Het mannetje broedt de eieren uit in zijn buidel.": "Een buidel om eieren in te broeden heeft het zeepaardje. De koekoek niet.",
+"De jongen leven meteen zelfstandig in het water.": "Koekoeken zijn vogels. De jongen leven niet in het water.",
+"Hij bouwt elk jaar drie nesten.": "De koekoek bouwt juist geen eigen nest."
+},
 "Een eeneiige tweeling groeit apart op. Als volwassenen zijn ze niet precies even lang.|Hoe komt dat?|Ook de omgeving, zoals voeding, bepaalt hoe je je ontwikkelt.": {
 "Eeneiige tweelingen hebben verschillende genen.": "Eeneiige tweelingen hebben dezelfde genen.",
 "De lengte en het uiterlijk worden alleen door de omgeving bepaald.": "Ook aanleg speelt een rol, niet alleen de omgeving.",
@@ -459,6 +788,11 @@
 "Het antibioticum verandert in het lichaam vanzelf in een vitamine.": "Een antibioticum verandert niet in een vitamine.",
 "De bacteriën worden door het antibioticum groter en sterker.": "Bacteriën worden niet groter door het antibioticum."
 },
+"|Waarom heeft een pan een metalen bodem en een handvat van kunststof?|Metaal geleidt warmte goed, kunststof slecht.": {
+"Metaal is lichter dan kunststof.": "Kunststof is meestal lichter dan metaal.",
+"Kunststof is sterker dan metaal.": "Metaal is meestal sterker. Het gaat om warmtegeleiding.",
+"Metaal smelt niet en kunststof wel, dus het handvat koelt de pan af.": "Kunststof koelt de pan niet af. Het geleidt de warmte slecht naar je hand."
+},
 "Een fietsenmaker vertelt dat de meeste nieuwe fietsframes van aluminium zijn, en niet meer van staal.|Waarom kiezen fabrikanten voor aluminium?|Aluminium is licht, sterk en roest niet.": {
 "Aluminium is het goedkoopste metaal.": "Aluminium is niet het goedkoopste metaal; staal is goedkoper.",
 "Aluminium buigt makkelijk, dus het frame veert mee.": "Een frame moet juist stevig zijn en niet buigen."
@@ -467,6 +801,11 @@
 "Eerst indampen, daarna het zand laten bezinken": "Als je eerst indampt, zitten zand en zout samen.",
 "Alleen filtreren, dan blijft het zout op het filter": "Zout is opgelost en gaat door het filter.",
 "Een magneet gebruiken en daarna het water koken": "Zand en zout zijn niet magnetisch."
+},
+"|Welke energiebron is niet duurzaam?|Aardgas": {
+"Zonne-energie": "Zonne-energie raakt niet op: duurzaam.",
+"Windenergie": "Windenergie raakt niet op: duurzaam.",
+"Waterkracht": "Waterkracht raakt niet op: duurzaam."
 },
 "Een fietser zet zijn dynamo aan en moet daardoor iets harder trappen.|Hoe komt dat?|Een deel van zijn bewegingsenergie wordt omgezet in elektrische energie voor de lamp.": {
 "De dynamo maakt de fiets zwaarder.": "De dynamo maakt de fiets nauwelijks zwaarder.",
@@ -478,10 +817,29 @@
 "Hout maakt zelf een beetje warmte.": "Hout maakt zelf geen warmte.",
 "Metaal trekt de kou uit de lucht aan.": "Kou wordt niet aangetrokken; warmte stroomt weg."
 },
+"|Hoe maak je een elektromagneet sterker?|Door meer windingen te maken of de stroom groter te maken": {
+"Door de draad korter te maken en minder windingen te gebruiken": "Minder windingen maken de magneet juist zwakker.",
+"Door een houten kern te gebruiken": "Hout is niet magnetisch. Een ijzeren kern maakt de magneet sterker."
+},
+"|Waarom wijst een kompasnaald naar het noorden?|De aarde gedraagt zich als een grote magneet.": {
+"De naald wordt door de zon aangetrokken.": "De zon trekt een kompasnaald niet aan.",
+"Aan de Noordpool staat een grote ijzeren paal.": "Er staat geen ijzeren paal op de Noordpool. Het magnetisch veld komt uit de aarde zelf.",
+"De wind draait de naald altijd naar het noorden.": "Een kompasnaald zit in een dicht doosje. Wind heeft er geen invloed op."
+},
 "|Wat is het verschil tussen een broodrooster met een tijdknop en een cv-ketel met een thermostaat?|De thermostaat meet de temperatuur en past de verwarming aan; de broodrooster doet dat niet.": {
 "De broodrooster meet hoe bruin het brood is en stopt dan vanzelf.": "Een gewone broodrooster met tijdknop meet niets.",
 "De thermostaat werkt alleen met een vaste tijd, net als de tijdknop van de broodrooster.": "Een thermostaat meet juist de temperatuur.",
 "Er is geen verschil: allebei meten ze iets en sturen ze zichzelf bij.": "Er is wel een verschil: alleen de thermostaat meet en stuurt bij."
+},
+"|Welk onderdeel van een regelsysteem is de sensor bij een automatische deur?|De bewegingsmelder": {
+"De motor die de deur opent": "De motor is de actuator: die voert de beweging uit.",
+"De deur zelf": "De deur is wat er bewogen wordt, niet wat meet.",
+"De stroomkabel": "De stroomkabel levert energie, maar meet niets."
+},
+"Je staat 2 meter voor een spiegel.|Hoe ver is je spiegelbeeld van je af?|4 meter": {
+"2 meter": "Je spiegelbeeld lijkt 2 meter achter de spiegel te staan. Samen met jouw 2 meter is dat 4.",
+"1 meter": "1 meter is te weinig. Het beeld staat even ver achter de spiegel als jij ervoor.",
+"8 meter": "8 meter is te veel: 2 meter tot de spiegel en 2 meter erachter."
 },
 "|Waarom staat op de voorkant van een ambulance het woord AMBULANCE in spiegelschrift?|Zo kun je het in je achteruitkijkspiegel gewoon lezen.": {
 "Zo is het in het donker en bij regen beter te lezen.": "Spiegelschrift is niet beter leesbaar in het donker of bij regen.",
@@ -498,6 +856,11 @@
 "Even groot en rechtop": "Een beeld op papier van een ver raam is kleiner en omgekeerd.",
 "Groter en gespiegeld, maar rechtop": "Een beeld op papier is omgekeerd, niet rechtop."
 },
+"|Waarom schiet je naar voren als een bus hard remt?|Je lichaam wil met dezelfde snelheid doorgaan.": {
+"De bus duwt je naar voren.": "De bus duwt niet. Jouw lichaam gaat door, terwijl de bus remt.",
+"De lucht in de bus duwt je naar voren.": "Lucht duwt je niet merkbaar naar voren. Het is traagheid.",
+"Je wordt zwaarder als de bus remt.": "Je massa verandert niet als de bus remt."
+},
 "|Wat is nodig om met de fiets een bocht te maken?|Een kracht naar het midden van de bocht, geleverd door de wrijving van de banden": {
 "Een kracht naar de buitenkant van de bocht, die je naar buiten duwt": "Je voelt een duw naar buiten, maar de kracht die nodig is, wijst naar binnen.",
 "Helemaal geen kracht, zolang je even hard blijft doorfietsen": "Zonder kracht ga je rechtdoor.",
@@ -512,6 +875,11 @@
 "Driehoeken gebruiken het meeste materiaal.": "Driehoeken besparen juist materiaal.",
 "Driehoeken zijn mooier om te zien.": "Het gaat om stevigheid, niet om hoe het eruitziet.",
 "In een driehoek kan de wind beter doorwaaien.": "Wind waait ook door andere open vormen."
+},
+"|Welke verbinding kun je niet meer losmaken zonder iets kapot te maken?|Lassen": {
+"Schroeven": "Schroeven kun je weer losdraaien.",
+"Een bout en moer": "Een bout en moer kun je weer losdraaien.",
+"Een klemverbinding": "Een klemverbinding kun je weer losmaken."
 },
 "|Welke verbinding gebruik je bij een deur die open en dicht moet kunnen?|Een scharnier": {
 "Een lijmverbinding": "Met lijm zit de deur vast en kan hij niet draaien.",
@@ -533,6 +901,11 @@
 "De andere kant van de maan wordt nooit door de zon verlicht.": "De achterkant van de maan krijgt ook zonlicht.",
 "De aarde staat altijd tussen de zon en de maan.": "Dat gebeurt alleen bij een maansverduistering."
 },
+"|Welke planeet staat het dichtst bij de zon?|Mercurius": {
+"Venus": "Venus is de tweede planeet vanaf de zon.",
+"Mars": "Mars is de vierde planeet vanaf de zon.",
+"Jupiter": "Jupiter is de vijfde planeet vanaf de zon."
+},
 "Je wilt weten of een plant sneller groeit bij meer licht.|Welke onderzoeksmethode past het best?|Een experiment met planten die alleen verschillen in de hoeveelheid licht": {
 "Een enquête onder tuinders over hoe hun planten groeien": "Een enquête geeft meningen, geen eerlijke meting.",
 "In een boek opzoeken hoe hoog deze plant meestal wordt": "In een boek opzoeken is geen onderzoek naar licht.",
@@ -542,6 +915,11 @@
 "De beker mag niet breken als hij valt.": "Niet breken gaat over het materiaal.",
 "De beker moet in de vaatwasser kunnen.": "Vaatwasserbestendig gaat over het materiaal.",
 "De beker mag geen schadelijke stoffen afgeven.": "Geen schadelijke stoffen gaat over het materiaal."
+},
+"Je maakt een eerste prototype van een brug om je idee te testen.|Welk materiaal is het meest geschikt?|Karton en plakband": {
+"Staal": "Staal is duur en moeilijk te bewerken voor een eerste test.",
+"Beton": "Beton is zwaar en kun je niet snel aanpassen.",
+"Glas": "Glas breekt snel en is lastig te bewerken."
 },
 "Je bouwt een klein prototype van een vlot dat moet blijven drijven.|Welk materiaal past het best?|Kurk of piepschuim": {
 "Bakstenen": "Bakstenen zinken.",
@@ -557,6 +935,11 @@
 "Zo kan het bloed er met hoge druk en grote snelheid doorheen stromen.": "In haarvaten stroomt het bloed juist langzaam.",
 "Zo kunnen de haarvaten makkelijk uitrekken bij sporten.": "Haarvaten rekken niet uit bij sporten.",
 "Zo blijft het bloed in de haarvaten warm.": "De dunne wand heeft niets met warmte te maken."
+},
+"|Een walvis is een zoogdier en geen vis. Welk kenmerk laat dat zien?|Hij ademt met longen en zoogt zijn jongen.": {
+"Hij leeft in zee en zwemt met zijn staart.": "Ook vissen leven in zee en zwemmen met hun staart.",
+"Hij heeft vinnen en een gladde huid.": "Vinnen en een gladde huid hebben ook veel vissen.",
+"Hij eet plankton of kleine visjes.": "Ook veel vissen eten plankton of kleine visjes."
 },
 "In een afgesloten glazen pot staan een plantje en een muis, in het licht. In een tweede pot zit alleen een muis.|Waarom houdt de muis het in de eerste pot langer vol?|De plant maakt in het licht zuurstof, die de muis gebruikt.": {
 "De plant neemt de warmte van de muis op.": "De plant neemt geen warmte op voor de muis.",
@@ -578,6 +961,11 @@
 "Beide spieren trekken tegelijk samen.": "Spieren werken in paren: als de een samentrekt, ontspant de ander.",
 "De biceps duwt de onderarm omhoog.": "Een spier kan alleen trekken, niet duwen."
 },
+"|Hoe helpt een vaccinatie je lichaam?|Je afweersysteem maakt alvast antistoffen, zodat het de ziekteverwekker later snel herkent.": {
+"Het vaccin doodt meteen alle bacteriën en virussen in je lichaam.": "Een vaccin doodt zelf geen ziekteverwekkers. Het traint je afweer.",
+"Het vaccin werkt als een antibioticum dat alle virussen in je bloed meteen doodt.": "Een vaccin is geen antibioticum. Antibiotica werken bovendien niet tegen virussen.",
+"Je kunt daarna nooit meer ziek worden, ook niet van andere ziektes.": "Een vaccin beschermt alleen tegen die ene ziekte."
+},
 "Veel trekvogels vertrekken in de herfst naar het zuiden.|Wat is voor hen het belangrijkste signaal om te vertrekken?|De dagen worden korter.": {
 "De eerste sneeuw valt.": "Veel vogels vertrekken al voordat het sneeuwt.",
 "De bladeren vallen van de bomen.": "Vallende bladeren zijn geen belangrijk signaal voor vogels.",
@@ -587,6 +975,11 @@
 "Met kleine oren hoort hij beter onder het ijs.": "Kleine oren horen niet beter onder het ijs.",
 "Kleine oren kunnen nooit bevriezen.": "Ook kleine oren kunnen bevriezen; het gaat om warmteverlies.",
 "Kleine oren maken hem sneller in het water.": "Kleine oren maken hem niet sneller in het water."
+},
+"|Wat is bestuiving bij planten?|Stuifmeel komt op de stamper van een bloem terecht.": {
+"Een zaadje valt uit de vrucht op de grond.": "Dat is zaadverspreiding.",
+"De plant krijgt via de bladeren water van de regen.": "Water opnemen gebeurt vooral via de wortels en heeft niets met bestuiving te maken.",
+"De bloem gaat in de ochtend open in de zon.": "Een bloem die opengaat, is nog geen bestuiving."
 },
 "Kikkers leggen hun eitjes in het water, waar ze buiten het lichaam worden bevrucht.|Hoe heet dat?|Uitwendige bevruchting": {
 "Inwendige bevruchting": "Inwendige bevruchting gebeurt in het lichaam van het vrouwtje.",
@@ -598,15 +991,35 @@
 "Zo erft een kind alleen de eigenschappen van de moeder.": "Een kind erft van beide ouders.",
 "Zo kan een eicel zich zonder bevruchting delen.": "Een eicel kan zich niet zonder bevruchting delen."
 },
+"|Hoe krijgt een ongeboren baby voedsel en zuurstof?|Via de placenta en de navelstreng, uit het bloed van de moeder": {
+"Via de eigen longen, die al in de buik ademen": "Een ongeboren baby ademt niet met de longen. Zuurstof komt via de placenta.",
+"Door vruchtwater te drinken en te verteren": "Vruchtwater beschermt de baby, maar levert geen voedsel.",
+"Via een buisje dat rechtstreeks vanuit de maag van de moeder komt": "Er is geen buisje uit de maag. De navelstreng loopt naar de placenta."
+},
+"|Waar nestelt een bevruchte eicel zich bij de mens?|In het baarmoederslijmvlies": {
+"In de eierstok": "In de eierstok rijpt de eicel. Hij nestelt zich daar niet.",
+"In de eileider": "In de eileider vindt de bevruchting meestal plaats. Daarna gaat de eicel verder naar de baarmoeder.",
+"In de vagina": "De vagina is het geboortekanaal, niet de plek van innesteling."
+},
 "Een boon kiemt ook in het donker, maar het kiemplantje groeit daarna slecht.|Waarom?|Het kiemen gaat op de eigen voedselvoorraad; daarna is licht nodig voor fotosynthese.": {
 "Zaden hebben licht nodig om water uit de grond op te nemen.": "Zaden hebben geen licht nodig om water op te nemen.",
 "In het donker is het te koud, waardoor de plant langzaam groeit.": "Donker is niet hetzelfde als koud.",
 "In het donker is er geen zuurstof in de grond, dus kan de plant niet goed ademen.": "In het donker is er gewoon zuurstof in de grond."
 },
+"|Welk dier zorgt niet voor zijn eieren of jongen?|De bruine kikker": {
+"De koolmees": "Koolmezen broeden hun eieren uit en voeren hun jongen.",
+"De kat": "Een kat zoogt en verzorgt haar jongen.",
+"De pinguïn": "Pinguïns broeden hun ei uit en voeren hun jong."
+},
 "Een eeneiige tweeling heeft dezelfde erfelijke aanleg. Toch is de een als volwassene 4 cm langer.|Wat is de beste verklaring?|Ook omgevingsfactoren, zoals voeding en ziekte, bepalen hoe lang je wordt.": {
 "Eeneiige tweelingen hebben toch een beetje verschillende genen.": "Eeneiige tweelingen hebben dezelfde genen.",
 "Lengte is helemaal niet erfelijk, dus het is puur toeval.": "Lengte is wel deels erfelijk.",
 "De langste van de twee heeft meer chromosomen gekregen.": "Ze hebben allebei hetzelfde aantal chromosomen."
+},
+"|Welk materiaal geleidt warmte het best?|Koper": {
+"Hout": "Hout geleidt warmte slecht.",
+"Piepschuim": "Piepschuim isoleert juist goed.",
+"Wol": "Wol isoleert goed. Daarom houdt een trui je warm."
 },
 "|Waarom is de handgreep van een steelpan vaak van kunststof en niet van metaal?|Kunststof geleidt warmte slecht, dus de handgreep wordt niet heet.": {
 "Kunststof is sterker dan metaal.": "Metaal is juist sterker dan kunststof.",
@@ -638,6 +1051,11 @@
 "Hout maakt zelf een beetje warmte, metaal doet dat niet.": "Hout maakt zelf geen warmte.",
 "Metaal trekt de kou aan en geeft die door aan je hand.": "Kou wordt niet aangetrokken; de warmte van je hand stroomt weg."
 },
+"Je wrijft een ballon over je haar. Daarna blijft de ballon tegen de muur plakken.|Hoe komt dat?|De ballon is elektrisch geladen door het wrijven.": {
+"De ballon is door het wrijven magnetisch geworden.": "Een ballon is van rubber en wordt niet magnetisch.",
+"Er is door het wrijven een kleverig laagje op de ballon gekomen.": "Er komt geen kleverig laagje op de ballon. Het gaat om lading.",
+"De ballon is door het wrijven warm geworden.": "Warmte maakt een ballon niet plakkerig. Het komt door lading."
+},
 "|Hoe kun je een elektromagneet sterker maken?|Meer windingen om de kern of een grotere stroom": {
 "Een kern van plastic in plaats van ijzer gebruiken": "Plastic maakt de magneet juist zwakker dan ijzer.",
 "Minder windingen om de kern en een dunnere draad": "Minder windingen maakt de magneet zwakker.",
@@ -658,6 +1076,16 @@
 "De tomaat neemt rood licht op en weerkaatst de rest.": "Wat de tomaat opneemt, zie je juist niet.",
 "De tomaat weerkaatst alle kleuren licht evenveel.": "Dan zou de tomaat wit lijken."
 },
+"|Welke drie kleuren licht zijn de primaire kleuren?|Rood, groen en blauw": {
+"Rood, geel en blauw": "Rood, geel en blauw zijn de primaire kleuren bij verf, niet bij licht.",
+"Geel, cyaan en magenta": "Cyaan, magenta en geel zijn de primaire kleuren bij drukinkt.",
+"Wit, zwart en grijs": "Wit is alle kleuren licht samen en zwart is geen licht. Het zijn geen primaire kleuren."
+},
+"Je ziet een boom op zijn kop weerspiegeld in een stille vijver.|Welk lichtverschijnsel is dat?|Terugkaatsing (spiegeling)": {
+"Breking": "Breking is het knikken van licht bij de overgang naar een andere stof.",
+"Schaduw": "Een schaduw ontstaat als licht wordt tegengehouden.",
+"Verstrooiing": "Verstrooiing is licht dat door kleine deeltjes alle kanten op gaat, zoals bij een blauwe lucht."
+},
 "|Een zwembad lijkt minder diep dan het echt is. Wat is de oorzaak?|Breking van licht bij het wateroppervlak": {
 "Weerkaatsing op de bodem": "Weerkaatsing op de bodem verklaart het niet; het licht breekt aan het oppervlak.",
 "De blauwe kleur van het water": "De kleur van het water verandert de diepte niet.",
@@ -673,6 +1101,11 @@
 "Alleen de zwaartekracht werkt op het boek.": "De tafel duwt ook omhoog.",
 "De zwaartekracht is groter, maar de tafel is te stevig.": "Als de zwaartekracht groter was, zou het boek bewegen."
 },
+"Een fietser rijdt met gelijke snelheid door een bocht.|Is er dan een resulterende kracht?|Ja, want de richting van de beweging verandert.": {
+"Nee, want de snelheid blijft gelijk.": "Ook bij gelijke snelheid verandert de richting. Daarvoor is een kracht nodig.",
+"Nee, want de fietser trapt niet harder.": "Trappen houdt de snelheid gelijk, maar de bocht vraagt een kracht opzij.",
+"Ja, maar alleen als hij remt.": "Ook zonder remmen is er een kracht nodig om de bocht te maken."
+},
 "|Waarom zie je in hijskranen en hoogspanningsmasten veel driehoeken?|Een driehoek is een stevige vorm die niet scheef kan worden getrokken.": {
 "Driehoeken zijn lichter dan rechthoeken van hetzelfde staal.": "Een driehoek is niet lichter; hij is steviger.",
 "Driehoeken hebben geen bouten of lassen nodig om vast te zitten.": "Ook driehoeken hebben bouten of lassen nodig.",
@@ -682,6 +1115,11 @@
 "Een lijmverbinding": "Lijm kun je niet meer losmaken.",
 "Een spijkerverbinding": "Spijkers kun je moeilijk losmaken zonder schade.",
 "Een lasverbinding": "Lassen is een vaste verbinding van metaal."
+},
+"|Hoeveel graden is de thee afgekoeld in de eerste 10 minuten?|30 °C": {
+"50 °C": "50 °C is de temperatuur na 10 minuten, niet hoeveel hij is afgekoeld.",
+"20 °C": "Van 80 naar 50 °C is een daling van 30 °C, niet van 20 °C.",
+"10 °C": "Van 80 naar 50 °C is een daling van 30 °C, niet van 10 °C."
 },
 "|In welke periode koelt de thee het snelst af?|In de eerste 5 minuten": {
 "Tussen 10 en 15 minuten": "Tussen 10 en 15 minuten zakt het maar 8 °C; in de eerste 5 minuten 18 °C.",
@@ -703,6 +1141,11 @@
 "Ongeveer 50%": "50% is te veel: 200 van 480 kWh.",
 "Ongeveer 20%": "20% is te weinig: 200 van 480 kWh."
 },
+"|Schakelaar S1 staat open. Welke lampjes branden?|Geen van beide lampjes": {
+"Alleen L1": "In een serieschakeling is er maar één weg. Met S1 open krijgt L1 geen stroom.",
+"Alleen L2": "Met S1 open is de hele kring onderbroken, dus ook L2 brandt niet.",
+"Allebei": "S1 staat open. Er loopt nergens stroom, dus geen lampje brandt."
+},
 "|Welke lampjes branden in deze schakeling?|Alleen L1": {
 "Alleen L2": "S2 staat open in de tak van L2; die brandt niet.",
 "Geen van beide lampjes": "L1 heeft een eigen tak zonder open schakelaar; die brandt wel.",
@@ -723,6 +1166,11 @@
 "Gaatje 4": "Bij gaatje 4 is het 6 × 4 = 24; dat is te veel.",
 "Gaatje 1": "Bij gaatje 1 is het 6 × 1 = 6; dat is te weinig."
 },
+"|Welke organismen in dit voedselweb zijn producenten?|Algen en waterplanten": {
+"Watervlooien en slakken": "Watervlooien en slakken eten algen en planten: het zijn consumenten.",
+"Alleen de reiger": "De reiger eet vissen: hij is een consument.",
+"De stekelbaars en de reiger": "De stekelbaars en de reiger eten andere dieren: het zijn consumenten."
+},
 "|Alle stekelbaarzen verdwijnen uit de sloot. Wat gebeurt er dan eerst met de watervlooien?|Ze nemen in aantal toe.": {
 "Ze nemen in aantal af.": "De stekelbaars eet watervlooien; zonder stekelbaarzen worden er minder opgegeten.",
 "Er verandert niets.": "Er verandert wel iets: de vijand van de watervlo is weg.",
@@ -737,6 +1185,11 @@
 "Haar longen worden kleiner door de inspanning.": "De longen worden niet kleiner.",
 "Haar bloed wordt dikker en stroomt langzamer.": "Het bloed wordt niet dikker; het hart pompt juist sneller.",
 "Haar spieren maken zelf zuurstof aan.": "Spieren maken geen zuurstof; die komt via het bloed."
+},
+"|Hoeveel slagen per minuut ging de hartslag omhoog, van rust tot het hoogste punt?|80": {
+"150": "150 is het hoogste punt zelf. Je moet de rusthartslag van 70 eraf halen.",
+"70": "70 is de rusthartslag. De stijging is 150 − 70 = 80.",
+"45": "150 − 70 = 80, niet 45."
 },
 "|Welke conclusie past bij de tabel?|Hoe warmer het water, hoe meer suiker erin oplost.": {
 "Suiker lost alleen op in warm water.": "Bij 20 °C lost ook 204 g suiker op.",
@@ -757,6 +1210,11 @@
 "50 °C": "Bij 50 °C zijn alcohol en water allebei vloeibaar.",
 "110 °C": "Bij 110 °C zijn alcohol en water allebei gas.",
 "−10 °C": "Bij −10 °C is water ijs."
+},
+"|Wat deed Sara tussen 20 en 30 minuten?|Ze stond stil.": {
+"Ze fietste het hardst.": "Tussen 20 en 30 minuten komt er geen afstand bij. Dan fietst ze niet.",
+"Ze fietste terug naar huis.": "De afstand neemt niet af, dus ze fietst niet terug.",
+"Ze fietste heel langzaam bergop.": "Ook langzaam fietsen geeft wat extra afstand. Hier blijft het 6 km."
 },
 "|In welke periode fietste Sara het snelst?|Tussen 30 en 40 minuten": {
 "Tussen 0 en 10 minuten": "Tussen 0 en 10 minuten fietste ze 3 km; tussen 30 en 40 minuten 4 km.",
