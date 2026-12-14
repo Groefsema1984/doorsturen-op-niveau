@@ -28,7 +28,8 @@ const VAKKEN = {
   'Geschiedenis': 'geschiedenisopniveau.nl', 'Verkeer': 'verkeeropniveau.nl', 'Typen': 'typenopniveau.nl'
 };
 // vakken met een eigen uitlegpagina: daar moeten "Meer over" en de onderbalk naartoe
-const UITLEG = { 'Natuur & Techniek': 'https://natuurentechniekopniveau.nl/uitleg/', 'Burgerschap': 'https://burgerschapopniveau.nl/uitleg/',
+const UITLEG = { 'Rekenen': 'https://rekenenopniveau.nl/uitleg/', 'Taal': 'https://taal-op-niveau.nl/uitleg/', 'Topo': 'https://topoopniveau.nl/uitleg/',
+  'Engels': 'https://engelsopniveau.nl/uitleg/', 'Typen': 'https://typenopniveau.nl/uitleg/', 'Natuur & Techniek': 'https://natuurentechniekopniveau.nl/uitleg/', 'Burgerschap': 'https://burgerschapopniveau.nl/uitleg/',
   'Geschiedenis': 'https://geschiedenisopniveau.nl/uitleg/', 'Verkeer': 'https://verkeeropniveau.nl/uitleg/', 'Begrijpend Lezen': 'begrijpend-lezen/uitleg/' };
 {
   const h = lees('index.html');
