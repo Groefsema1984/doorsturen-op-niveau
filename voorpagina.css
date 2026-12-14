@@ -355,3 +355,9 @@ a.vp-deur:hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(12,
 @media (max-width:1099px){.vp-uniek .vp-punten{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:760px){.vp-uniek .vp-punten{grid-template-columns:1fr 1fr}}
 @media (max-width:480px){.vp-uniek .vp-punten{grid-template-columns:1fr}}
+/* Cadeaubalk (14-12): licht en warm, zodat hij niet op de scholenbalk lijkt */
+.vp-cadeaubalk{background:#FFF4E5;border-color:#F3C98B;color:var(--on-navy);margin-top:.9rem}
+.vp-cadeaubalk h3{color:var(--on-navy)}
+.vp-cadeaubalk p{color:#3A4566}
+.vp-cadeaubalk .vp-ic{background:#fff}
+article .vp-cadeaubalk{margin:1.4rem 0 0}
