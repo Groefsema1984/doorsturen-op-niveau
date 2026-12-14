@@ -55,6 +55,7 @@ function schilVoortgang(){
   const m = /[?&]vg=([a-z]+)~(\d{1,2})~(\d{1,3})~([\d.]*)(?:~(\d{1,3}))?/.exec(location.search), v = m && SCHIL_VAKKEN.find(x => x.id === m[1]);
   if (v) {
     const n = +m[2], d = m[4] ? m[4].split('.').slice(0, v.delen.length).map(x => Math.min(100, +x || 0)) : [];
+    if (v) schilDemoGeopend(v.id);   // demo: dit vak is na Opnieuw beginnen al geopend
     if (n >= 1 && n <= 12) { o[v.id] = { n, p: Math.min(100, +m[3]), d, h: +m[5] || 0, t: Date.now() }; try { localStorage.setItem('opn-voortgang', JSON.stringify(o)) } catch (e) {} }
     try { history.replaceState(null, '', location.pathname + location.search.replace(/[?&]vg=[^&]*/, '').replace(/^&/, '?') + location.hash) } catch (e) {}
   }
@@ -68,8 +69,72 @@ function schilNiveau(g){
 }
 // Adres van een vak, met Slimme Start (?slim=15) of gewoon. In de browser met ?schil=1, zodat het vak de weg terug kent.
 function schilVakUrl(u, slim){
-  const extra = [slim ? 'slim=15' : '', winkelApp() ? '' : 'schil=1'].filter(Boolean).join('&');
-  return (extra ? u + (u.indexOf('?') > -1 ? '&' : '?') + extra : u) + schilMakerHash(u);
+  const gr = schilGroep(), extra = [slim ? 'slim=15' : '', winkelApp() ? '' : 'schil=1', gr ? 'groep=' + gr : ''].filter(Boolean).join('&');
+  const sl = schilSleutel(u), k = sl ? '' : schilKoppelCode(u), nw = k && schilDemoNieuw(schilVakVan(u)), alles = [extra, k ? 'koppel=' + k : '', nw ? 'opnieuw=1' : ''].filter(Boolean).join('&');
+  return (alles ? u + (u.indexOf('?') > -1 ? '&' : '?') + alles : u) + (schilMakerHash(u) || (sl ? '#opnk=' + encodeURIComponent(sl) : ''));
+}
+// Extra instelling toevoegen vóór het #-deel (daar staat de koppelsleutel; erachter plakken maakt hem kapot).
+function schilMetParam(u, extra){
+  const i = u.indexOf('#'), voor = i > -1 ? u.slice(0, i) : u, na = i > -1 ? u.slice(i) : '';
+  return voor + (voor.indexOf('?') > -1 ? '&' : '?') + extra + na;
+}
+// welk vak hoort bij dit adres (op basis van de open vakken)
+function schilVakVan(u){
+  try {
+    const a = new URL(u, location.href), open = schilOpen();
+    for (const id in open) { const b = new URL(open[id], location.href); if (b.origin === a.origin && a.pathname.indexOf(b.pathname) === 0) return id; }
+  } catch (e) {}
+  return '';
+}
+// Apparaatsleutel van dit vak (koppel.html wisselt de codes in één keer in). Gaat in het #-deel mee: dat komt niet bij een server.
+// Het vak gebruikt hem alleen als het nog niet gekoppeld is; daarna haalt het zelf naam en voortgang op.
+function schilSleutel(u){
+  try {
+    const id = schilVakVan(u), x = id && (JSON.parse(localStorage.getItem('opn-koppel-sleutels') || '{}') || {})[id];
+    if (x && /^[0-9a-f-]{8,40}$/i.test(x.i || '') && /^[A-Za-z0-9_-]{16,100}$/.test(x.t || '')) return x.i + '.' + x.t;
+  } catch (e) {}
+  return '';
+}
+// Koppelen in één keer: koppel.html zet per vak de code klaar (opn-koppel-links). De eerste keer dat het kind een vak opent,
+// geven we die code mee en koppelt het vak zichzelf stil. Een vak dat al gekoppeld is, negeert de code. Na 7 dagen is een code verlopen.
+function schilKoppelCode(u){
+  try {
+    const l = JSON.parse(localStorage.getItem('opn-koppel-links') || '{}') || {}, a = new URL(u, location.href), open = schilOpen();
+    for (const id in l) {
+      const x = l[id], vu = open[id];
+      if (!x || !vu || !/^[A-Z0-9-]{8,12}$/.test(x.c || '') || Date.now() - (+x.t || 0) > 7 * 864e5) continue;
+      const b = new URL(vu, location.href);
+      if (b.origin === a.origin && a.pathname.indexOf(b.pathname) === 0) return x.c;
+    }
+  } catch (e) {}
+  return '';
+}
+// Groep één keer kiezen: alleen een getal 3-14 op dit apparaat (3-8 = groep 3-8, 9-14 = klas 1-6). Elk vak leest ?groep= en kiest dan zelf de groep voor.
+function schilGroep(){ try { const n = +localStorage.getItem('opn-groep'); return n >= 3 && n <= 14 ? n : 0 } catch (e) { return 0 } }
+const schilGroepNaam = n => n <= 8 ? 'groep ' + n : 'klas ' + (n - 8);
+function schilGroepKnoppen(n){
+  const k = a => a.map(x => `<button class="s-groepknop${x === n ? ' gekozen' : ''}" data-g="${x}" aria-pressed="${x === n}">${x <= 8 ? x : x - 8}</button>`).join('');
+  return `<p class="s-groeprij"><span>Groep</span>${k([3, 4, 5, 6, 7, 8])}</p><p class="s-groeprij"><span>Klas</span>${k([9, 10, 11, 12, 13, 14])}</p>`;
+}
+function schilGroepBlok(){
+  const n = schilGroep();
+  if (n) return `<p class="s-groep">Jij zit in ${schilGroepNaam(n)}. <button class="s-watis" id="sGroepWijzig">Wijzig</button></p>`;
+  return `<div class="s-groepkies" id="sGroepKies"><b>In welke groep of klas zit je?</b><small>Dan begint elk vak meteen bij jouw groep.</small>${schilGroepKnoppen(0)}</div>`;
+}
+function schilGroepKlik(root){
+  root.querySelectorAll('.s-groepknop').forEach(b => b.onclick = () => { try { localStorage.setItem('opn-groep', b.dataset.g) } catch (e) {} schilSluit(); schilScherm(); melding('Jij zit in ' + schilGroepNaam(+b.dataset.g)) });
+}
+function schilGroepWijzig(){
+  schilSluit();
+  const d = document.createElement('div'); d.id = 'sDlg'; d.className = 's-dlg';
+  d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'sDlgKop');
+  d.innerHTML = `<div class="s-dlgin"><h2 id="sDlgKop">In welke groep of klas zit je?</h2>${schilGroepKnoppen(schilGroep())}
+    <div class="s-dlgknoppen"><button class="k-opnieuw" id="sDlgDicht">Terug</button></div></div>`;
+  d.addEventListener('click', e => { if (e.target === d) schilSluit() });
+  document.body.appendChild(d);
+  $('#sDlgDicht').onclick = schilSluit;
+  schilGroepKlik(d);
+  const g = d.querySelector('.s-groepknop.gekozen') || d.querySelector('.s-groepknop'); if (g) g.focus();
 }
 // Makerstoegang: geef de (al gecontroleerde) code door aan vakken met master.js; het vak haalt hem meteen uit het adres
 function schilMakerHash(u){
@@ -91,8 +156,8 @@ function schilSlimPlan(OPEN, VG){
 function schilSlimBlok(OPEN, VG){
   const p = schilSlimPlan(OPEN, VG);
   if (!p) return '';
-  const u = schilVakUrl(OPEN[p.een.id], false), href = u + (u.indexOf('?') > -1 ? '&' : '?') + 'slim=10&deel=herhaal&volgend=' + encodeURIComponent(p.twee.naam);
-  return `<div class="s-slimblok"><a class="s-slimgroot" id="sSlimGroot" data-twee="${p.twee.id}" href="${esc(href)}">
+  const href = schilMetParam(schilVakUrl(OPEN[p.een.id], false), 'slim=10&deel=herhaal&volgend=' + encodeURIComponent(p.twee.naam));
+  return `<div class="s-slimblok"><a class="s-slimgroot" id="sSlimGroot" data-een="${p.een.id}" data-twee="${p.twee.id}" href="${esc(href)}">
     <span class="s-slimic" aria-hidden="true">${schilKlokSvg()}</span>
     <span class="s-slimtekst"><b>Slimme Start · 20 minuten</b><small>10 minuten herhalen bij ${esc(p.een.naam)}, daarna 10 minuten nieuwe stof bij ${esc(p.twee.naam)}.</small></span>
     <span class="s-pijl" aria-hidden="true">→</span></a>
@@ -107,8 +172,8 @@ function schilSlimVerder(OPEN){
     try { history.replaceState(null, '', location.pathname + location.search.replace(/[?&]verder=1/, '').replace(/^&/, '?')) } catch (e) {}
     return false;
   }
-  const u = schilVakUrl(OPEN[plan.v], false);
-  location.replace(u + (u.indexOf('?') > -1 ? '&' : '?') + 'slim=10&deel=nieuw');
+  const h = schilMetParam(schilVakUrl(OPEN[plan.v], false), 'slim=10&deel=nieuw'); schilDemoGeopend(plan.v);
+  location.replace(h);
   return true;
 }
 function schilKlokSvg(){
@@ -188,7 +253,7 @@ async function schilMasterCheck(code){
   } catch (e) { return false }
 }
 // Vakken met master.js: die krijgen de code mee in het adres (#gsm=) en zetten dan zelf alles open
-const SCHIL_MASTER_VAKKEN = ['rekenen', 'taal', 'topo', 'engels', 'geschiedenis', 'natuur', 'burgerschap'];
+const SCHIL_MASTER_VAKKEN = ['rekenen', 'taal', 'topo', 'engels', 'geschiedenis', 'natuur', 'burgerschap', 'typen', 'verkeer'];
 const schilMaker = () => { try { return localStorage.getItem('opn-maker') === '1' && !!localStorage.getItem('opn-maker-code') } catch (e) { return false } };
 function schilMakerVraag(){
   schilSluit();
@@ -229,11 +294,64 @@ function schilGekoppeld(){
   if (!v) return;
   try { const o = JSON.parse(localStorage.getItem('opn-vakken') || '{}') || {}; o[v.id] = v.url; localStorage.setItem('opn-vakken', JSON.stringify(o)) } catch (e) {}
 }
+// iPad/iPhone in Safari met gekoppelde vakken: geen manifest. Dan maakt "Zet op beginscherm" een icoon dat in Safari opent
+// (zelfde opslag, dus de koppeling blijft), ook op iOS zonder de schakelaar "Open als webapp".
+(function(){ try {
+  const ua = navigator.userAgent || '', ios = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const v = JSON.parse(localStorage.getItem('opn-vakken') || '{}') || {};
+  if (ios && navigator.standalone !== true && !/OpNiveauApp/.test(ua) && Object.keys(v).length) document.querySelectorAll('link[rel="manifest"]').forEach(l => l.remove());
+} catch (e) {} })();
+// iPad/iPhone: een beginschermicoon met "Open als webapp" AAN heeft een eigen, lege opslag. De koppeling uit Safari is daar niet.
+// Dan leggen we uit hoe het wel goed gaat (icoon opnieuw zetten met "Open als webapp" uit).
+function schilWebappLet(OPEN){
+  if (winkelApp() || navigator.standalone !== true || Object.keys(OPEN).length) return '';
+  return `<div class="s-let" role="note"><b>Zijn je vakken in Safari wel gekoppeld?</b>
+    <p>Dit icoon kan die koppeling niet zien. Verwijder dit icoon. Open op-niveau.nl/app in Safari, tik op het deelknopje en kies Zet op beginscherm. Staat daar de schakelaar Open als webapp? Zet die dan uit.</p></div>`;
+}
+// Demo voor scholen (op-niveau.nl/scholen/demo zet 'opn-demo' klaar): alle vakken open met de democode, 30 dagen.
+// Bovenaan het startscherm staat dan een balk met "Opnieuw beginnen": dat maakt het startscherm leeg en laat elk vak bij
+// de volgende keer openen met een nieuwe proefleerling beginnen (?opnieuw=1, het vak doet dat alleen bij een proefleerling).
+function schilDemo(){ try { const d = JSON.parse(localStorage.getItem('opn-demo') || 'null'); return d && /^[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(d.c || '') && Date.now() - (+d.t || 0) < 30 * 864e5 ? d : null } catch (e) { return null } }
+function schilDemoNieuw(id){ const d = schilDemo(); return !!(d && id && (d.nieuw || []).includes(id)) }
+// vak geopend: de volgende keer niet nog eens opnieuw beginnen
+function schilDemoGeopend(id){ const d = schilDemo(); if (!d || !(d.nieuw || []).includes(id)) return; d.nieuw = d.nieuw.filter(x => x !== id); try { localStorage.setItem('opn-demo', JSON.stringify(d)) } catch (e) {} }
+function schilDemoBalk(){
+  if (!schilDemo() || winkelApp()) return '';
+  return `<div class="s-demo" role="note"><b>Demo voor scholen</b>
+    <p>U ziet wat een leerling ziet. Kies een vak en doe de instaptoets. Met ← Alle vakken komt u hier terug en kiest u het volgende vak. De voortgang per vak ziet u hieronder groeien.</p>
+    <p class="s-demoknoppen"><button class="on-knop on-knop-rand donker" id="sDemoNieuw">Opnieuw beginnen</button><a class="k-opnieuw" href="../scholen/demo/">Terug naar de demopagina</a></p></div>`;
+}
+function schilDemoOpnieuw(){
+  schilSluit();
+  const d = document.createElement('div'); d.id = 'sDlg'; d.className = 's-dlg';
+  d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'sDlgKop');
+  d.innerHTML = `<div class="s-dlgin"><h2 id="sDlgKop">Opnieuw beginnen?</h2>
+    <p>De voortgang op dit startscherm wordt leeggemaakt. Elk vak begint bij de volgende keer openen weer met de instaptoets, met een nieuwe proefleerling.</p>
+    <div class="s-dlgknoppen"><button class="on-knop on-knop-actie" id="sDemoJa">Ja, maak alles leeg</button><button class="k-opnieuw" id="sDlgDicht">Nee, terug</button></div></div>`;
+  d.addEventListener('click', e => { if (e.target === d) schilSluit() });
+  document.body.appendChild(d);
+  $('#sDlgDicht').onclick = schilSluit;
+  $('#sDemoJa').onclick = () => {
+    const dm = schilDemo(), open = schilOpen(), nu = Date.now(), links = {};
+    try {
+      ['opn-voortgang', 'opn-groep', 'opn-slimplan', 'opn-koppel-sleutels'].forEach(k => localStorage.removeItem(k));
+      for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (k && k.indexOf('opn-test-') === 0) localStorage.removeItem(k) }
+      // Begrijpend Lezen bewaart op deze site zelf (opn-bl): een proefleerling daar meteen leegmaken
+      const bl = JSON.parse(localStorage.getItem('opn-bl') || 'null'); if (bl && bl.gezin && bl.gezin.naam === 'Demo') localStorage.removeItem('opn-bl');
+      for (const id in open) links[id] = { c: dm.c, t: nu };
+      localStorage.setItem('opn-koppel-links', JSON.stringify(links));
+      localStorage.setItem('opn-demo', JSON.stringify({ c: dm.c, t: dm.t, nieuw: Object.keys(open) }));
+    } catch (e) {}
+    schilSluit(); schilScherm(); melding('Alles is leeg. U begint opnieuw.');
+  };
+  $('#sDemoJa').focus();
+}
 function schilScherm(){
   schilGekoppeld();
   const van = /[?&]van=kerst/.test(location.search), vanNj = /[?&]van=nieuwjaar/.test(location.search), OPEN = schilOpen(), VG = schilVoortgang();
   if (schilSlimVerder(OPEN)) return;
-  app(`<section class="s-welkom"><h1 id="sKop">Alle vakken</h1><p class="zacht">Kies wat je wilt doen.</p></section>
+  app(`${schilDemoBalk()}<section class="s-welkom"><h1 id="sKop">Alle vakken</h1><p class="zacht">Kies wat je wilt doen.</p>${schilGroepBlok()}</section>
+    ${schilWebappLet(OPEN)}
     ${schilSlimBlok(OPEN, VG)}
     <div class="${vanNj ? 's-uitgelicht' : ''}">${schilNieuwjaar()}</div>
     <div class="${van ? 's-uitgelicht' : ''}">${schilKerst()}</div>
@@ -246,13 +364,21 @@ function schilScherm(){
     <p class="s-privacy"><button class="s-watis" id="sPrivacy">Wat gebeurt er met jouw gegevens?</button></p>
     ${kerstVoet()}`);
   $('#sPrivacy').onclick = schilPrivacy;
+  schilKoppelKnop();
+  const gk = $('#sGroepKies'); if (gk) schilGroepKlik(gk);
+  const gw = $('#sGroepWijzig'); if (gw) gw.onclick = schilGroepWijzig;
   let tik = 0, tikT = 0; $('#sKop').onclick = () => { const nu = Date.now(); tik = nu - tikT < 800 ? tik + 1 : 1; tikT = nu; if (tik >= 5) { tik = 0; schilMakerVraag() } };
   $('#sKerst').onclick = () => { location.hash = 'kerst' };
   const nj = $('#sNieuwjaar'); if (nj) nj.onclick = () => { location.hash = 'nieuwjaar' };
   const w = $('#sWatIs'); if (w) w.onclick = schilUitleg;
-  const g = $('#sSlimGroot'); if (g) g.onclick = () => { try { localStorage.setItem('opn-slimplan', JSON.stringify({ v: g.dataset.twee, tot: Date.now() + 3 * 3600000 })) } catch (e) {} };
-  $$('.s-vakknop').forEach(b => b.onclick = () => { const u = OPEN[b.dataset.v]; if (u) location.href = schilVakUrl(u, false); else schilDicht(b.dataset.v) });
-  if (/[?&]gekoppeld=/.test(location.search)) { melding('Je vakken staan klaar!'); try { history.replaceState(null, '', location.pathname + '?winkel=1') } catch (e) {} }
+  const g = $('#sSlimGroot'); if (g) g.onclick = () => { schilDemoGeopend(g.dataset.een); try { localStorage.setItem('opn-slimplan', JSON.stringify({ v: g.dataset.twee, tot: Date.now() + 3 * 3600000 })) } catch (e) {} };
+  $$('.s-vakknop').forEach(b => b.onclick = () => { const u = OPEN[b.dataset.v]; if (u) { const h = schilVakUrl(u, false); schilDemoGeopend(b.dataset.v); location.href = h } else schilDicht(b.dataset.v) });
+  $$('.s-slimvak').forEach(a => a.addEventListener('click', () => { const b = a.parentNode.querySelector('.s-vakknop'); if (b) schilDemoGeopend(b.dataset.v) }));
+  const dn = $('#sDemoNieuw'); if (dn) dn.onclick = schilDemoOpnieuw;
+  // vanaf de demopagina een vaktegel gekozen (?open=rekenen): meteen door naar dat vak
+  const om = /[?&]open=([a-z]+)/.exec(location.search);
+  if (om && OPEN[om[1]]) { try { history.replaceState(null, '', location.pathname) } catch (e) {} const h = schilVakUrl(OPEN[om[1]], false); schilDemoGeopend(om[1]); location.href = h; return }
+  if (/[?&]gekoppeld=/.test(location.search)) { melding('Je vakken staan klaar!'); try { history.replaceState(null, '', location.pathname + (winkelApp() ? '?winkel=1' : '')) } catch (e) {} }
 }
 function schilDicht(id){
   const v = SCHIL_VAKKEN.find(x => x.id === id), winkel = winkelApp();
@@ -261,7 +387,7 @@ function schilDicht(id){
   d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'sDlgKop');
   // Gratis instaptoets (Typen: proefles): één keer per vak, zonder account (zie opnapp.js in de vakken)
   const wat = v.id === 'typen' ? 'proefles' : 'instaptoets', gedaan = !!(schilVoortgangVan(v.id));
-  const test = `<a class="on-knop on-knop-actie" id="sTest" href="${esc((u => u + (u.indexOf('?') > -1 ? '&' : '?') + 'test=1')(schilVakUrl(v.url, false)))}">${gedaan ? `Bekijk je ${wat}` : `Doe gratis de ${wat}`}</a>`;
+  const test = `<a class="on-knop on-knop-actie" id="sTest" href="${esc(schilMetParam(schilVakUrl(v.url, false), 'test=1'))}">${gedaan ? `Bekijk je ${wat}` : `Doe gratis de ${wat}`}</a>`;
   const knoppen = winkel
     ? test + `<a class="on-knop on-knop-rand donker" href="${esc(v.url + '?koppelen=1&terug=' + encodeURIComponent('https://op-niveau.nl/app/?winkel=1&gekoppeld=' + v.id))}">Ik heb een koppelcode voor ${esc(v.naam)}</a>`
     : test + `<a class="on-knop on-knop-rand donker" href="${SITE}/#apps">Bekijk hoe ${esc(v.naam)} werkt</a><a class="on-knop on-knop-rand donker" href="${SITE}/account.html">Ik heb al een account</a>`;
@@ -276,7 +402,133 @@ function schilDicht(id){
   $('#sDlgDicht').onclick = schilSluit;
   d.querySelector('a,button').focus();
 }
-function schilSluit(){ const d = document.getElementById('sDlg'); if (d) d.parentNode.removeChild(d) }
+// ---- Koppelen in de app: knop rechtsboven zolang niet alle vakken open zijn ----
+// Koppelen gebeurt in het programma zelf (zelfde opslag), met de QR-code of de koppellink uit het ouderportaal.
+function schilKoppelNodig(){ if (schilMaker()) return false; const o = schilOpen(); return SCHIL_VAKKEN.some(v => !o[v.id]) }
+function schilKoppelKnop(){
+  const kop = document.querySelector('.app-kop'); let b = document.getElementById('sKoppel');
+  if (!kop) return;
+  if (!schilKoppelNodig()) { if (b) b.remove(); return }
+  if (!b) { b = document.createElement('button'); b.type = 'button'; b.id = 'sKoppel'; b.className = 'app-koppel'; b.textContent = 'Koppelen'; kop.appendChild(b) }
+  b.onclick = schilKoppelVraag;
+}
+// Koppellink (https://op-niveau.nl/koppel.html#... of opniveau://koppel#...) naar het adres in dit programma
+function schilKoppelDoel(t){
+  const m = /(?:https:\/\/(?:www\.)?op-niveau\.nl\/koppel\.html|opniveau:\/\/koppel)(#[^\s"'<>]+)/.exec(String(t || ''));
+  if (!m) return '';
+  return (SITE === '..' ? '../koppel.html' : 'https://op-niveau.nl/koppel.html') + m[1];
+}
+function schilGeinstalleerd(){
+  try { return winkelApp() || navigator.standalone === true || matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: window-controls-overlay)').matches } catch (e) { return false }
+}
+function schilKanScannen(){
+  const ua = navigator.userAgent || '';
+  if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) return false;
+  return !winkelApp() || /OpNiveauScan/.test(ua);   // winkel-app: pas vanaf de versie met cameratoestemming
+}
+function schilKoppelDlg(html){
+  schilSluit();
+  const d = document.createElement('div'); d.id = 'sDlg'; d.className = 's-dlg';
+  d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'sDlgKop');
+  d.innerHTML = `<div class="s-dlgin">${html}</div>`;
+  d.addEventListener('click', e => { if (e.target === d) schilSluit() });
+  document.body.appendChild(d);
+  const t = d.querySelector('#sDlgDicht'); if (t) t.onclick = schilSluit;
+  return d;
+}
+function schilKoppelVraag(){
+  const ua = navigator.userAgent || '', ios = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const tip = !schilGeinstalleerd() && !ios
+    ? `<p class="s-let">Tip: zet Op Niveau eerst op je beginscherm of bureaublad (in de browser: Installeren of Toevoegen aan startscherm) en koppel daar. Dan zitten je vakken in dat programma.</p>` : '';
+  const d = schilKoppelDlg(`<h2 id="sDlgKop">Koppelen</h2>
+    <p>Koppel dit apparaat één keer. Daarna staan al je vakken open.</p>${tip}
+    <div class="s-dlgknoppen">
+      ${schilKanScannen() ? '<button class="on-knop on-knop-actie" id="sKpScan">Ik scan de QR-code</button>' : ''}
+      <button class="on-knop ${schilKanScannen() ? 'on-knop-rand donker' : 'on-knop-actie'}" id="sKpLink">Ik heb een koppelcode</button>
+      <button class="on-knop on-knop-rand donker" id="sKpGeen">Ik heb nog geen code</button>
+      <button class="k-opnieuw" id="sDlgDicht">Terug</button></div>`);
+  const sc = d.querySelector('#sKpScan'); if (sc) sc.onclick = schilScan;
+  d.querySelector('#sKpLink').onclick = schilKoppelLink;
+  d.querySelector('#sKpGeen').onclick = schilKoppelGeen;
+  d.querySelector('button').focus();
+}
+const SCHIL_SERVER = 'https://pgdnappzbdlukhtjpkhk.supabase.co';
+function schilKoppelLink(){
+  const d = schilKoppelDlg(`<h2 id="sDlgKop">Koppelcode</h2>
+    <p><label for="sKpIn">Typ de koppelcode uit het ouderportaal. Eén code opent al je vakken.</label></p>
+    <input id="sKpIn" class="s-kpin s-kpcode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="300" placeholder="ABCD-EFGH">
+    <p class="s-kpfout" id="sKpFout" role="alert"></p>
+    <div class="s-dlgknoppen"><button class="on-knop on-knop-actie" id="sKpOk">Koppel</button><button class="k-opnieuw" id="sDlgDicht">Terug</button></div>`);
+  const i = d.querySelector('#sKpIn'), fout = t => { d.querySelector('#sKpFout').textContent = t }, knop = d.querySelector('#sKpOk');
+  const ok = async () => {
+    const u = schilKoppelDoel(i.value); if (u) { location.href = u; return }   // een geplakte koppellink werkt ook
+    const code = i.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (code.length !== 8) { fout('Een koppelcode heeft 8 tekens, bijvoorbeeld ABCD-EFGH.'); return }
+    knop.disabled = true; fout(''); knop.textContent = 'Even geduld...';
+    try {
+      const r = await fetch(SCHIL_SERVER + '/functions/v1/app?app=alle', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ actie: 'koppelalles', code }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.sleutels) throw new Error(j.fout || j.error || 'Koppelen lukte niet. Probeer het opnieuw.');
+      const sl = JSON.parse(localStorage.getItem('opn-koppel-sleutels') || '{}') || {}, vk = JSON.parse(localStorage.getItem('opn-vakken') || '{}') || {};
+      for (const a in j.sleutels) { const v = SCHIL_VAKKEN.find(x => x.id === a); if (!v) continue; sl[a] = { i: j.sleutels[a].i, t: j.sleutels[a].t }; vk[a] = v.url }
+      localStorage.setItem('opn-koppel-sleutels', JSON.stringify(sl)); localStorage.setItem('opn-vakken', JSON.stringify(vk));
+      location.replace(location.pathname + (winkelApp() ? '?winkel=1&gekoppeld=1' : '?gekoppeld=1'));
+    } catch (e) { fout(e.message || 'Koppelen lukte niet. Controleer je internet en probeer het opnieuw.'); knop.disabled = false; knop.textContent = 'Koppel' }
+  };
+  knop.onclick = ok; i.onkeydown = e => { if (e.key === 'Enter') ok() };
+  i.focus();
+}
+function schilKoppelGeen(){
+  schilKoppelDlg(winkelApp()
+    ? `<h2 id="sDlgKop">Nog geen code?</h2><p>Vraag je ouder of verzorger om Op Niveau voor je aan te zetten. Die krijgt dan een QR-code voor jou.</p>
+      <p>Tot die tijd kun je bij elk vak gratis de instaptoets doen.</p><div class="s-dlgknoppen"><button class="on-knop on-knop-actie" id="sDlgDicht">Begrepen</button></div>`
+    : `<h2 id="sDlgKop">Nog geen code?</h2><p>Voor ouders: maak een account op op-niveau.nl. Daarna maakt u in het ouderportaal per kind een QR-code en koppellink.</p>
+      <div class="s-dlgknoppen"><a class="on-knop on-knop-actie" href="${SITE}/#apps">Bekijk hoe het werkt</a><a class="on-knop on-knop-rand donker" href="${SITE}/account.html">Ik heb al een account</a><button class="k-opnieuw" id="sDlgDicht">Terug</button></div>`);
+}
+let SCAN = null;
+function schilScanStop(){ if (SCAN) { SCAN.uit = true; try { SCAN.stream.getTracks().forEach(t => t.stop()) } catch (e) {} SCAN = null } }
+async function schilScan(){
+  const d = schilKoppelDlg(`<h2 id="sDlgKop">Scan de QR-code</h2>
+    <p>Houd de QR-code uit het ouderportaal voor de camera.</p>
+    <div class="s-scan"><video id="sScanV" playsinline muted autoplay></video></div>
+    <p class="s-kpfout" id="sKpFout" role="alert"></p>
+    <div class="s-dlgknoppen"><button class="k-opnieuw" id="sScanStop">Stoppen</button></div>`);
+  const fout = t => { d.querySelector('#sKpFout').textContent = t };
+  d.querySelector('#sScanStop').onclick = () => { schilScanStop(); schilSluit() };
+  d.addEventListener('click', e => { if (e.target === d) schilScanStop() });
+  schilScanStop();
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false }) }
+  catch (e) { fout('De camera gaat niet aan. Geef toestemming voor de camera, of kies Ik heb een koppelcode.'); return }
+  const s = SCAN = { stream, uit: false }, v = d.querySelector('#sScanV');
+  v.srcObject = stream; try { await v.play() } catch (e) {}
+  let det = null;
+  try { if ('BarcodeDetector' in window && (await BarcodeDetector.getSupportedFormats()).includes('qr_code')) det = new BarcodeDetector({ formats: ['qr_code'] }) } catch (e) {}
+  if (!det && !window.jsQR) await new Promise(r => { const x = document.createElement('script'); x.src = 'jsqr.js?v=1'; x.onload = x.onerror = r; document.head.appendChild(x) });
+  const c = document.createElement('canvas'), cx = c.getContext('2d', { willReadFrequently: true });
+  const lees = async () => {
+    if (s.uit || !document.body.contains(v)) { schilScanStop(); return }
+    let tekst = '';
+    try {
+      if (v.readyState >= 2 && v.videoWidth) {
+        if (det) { const r = await det.detect(v); tekst = r && r[0] ? r[0].rawValue : '' }
+        else if (window.jsQR) {
+          const w = Math.min(640, v.videoWidth), h = Math.round(v.videoHeight * w / v.videoWidth);
+          c.width = w; c.height = h; cx.drawImage(v, 0, 0, w, h);
+          const r = window.jsQR(cx.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: 'dontInvert' }); tekst = r ? r.data : '';
+        }
+      }
+    } catch (e) {}
+    if (tekst) {
+      const u = schilKoppelDoel(tekst);
+      if (u) { schilScanStop(); location.href = u; return }
+      fout('Dit is geen QR-code van Op Niveau. Scan de code uit het ouderportaal.');
+    }
+    setTimeout(lees, 250);
+  };
+  lees();
+}
+function schilSluit(){ if (typeof schilScanStop === 'function') schilScanStop(); const d = document.getElementById('sDlg'); if (d) d.parentNode.removeChild(d) }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') schilSluit() });
 
 // Korte opening ("flash"), één keer per bezoek; niet bij 'minder beweging'.
