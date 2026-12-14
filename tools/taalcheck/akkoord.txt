@@ -13,6 +13,7 @@ DEZE_WASMIDDEL | die | Om insecten te lokken die stuifmeel overbrengen
 DE_ONVERWACHT | de vape | Iemand blaast het uit en geeft de vape door aan een vriend.
 DIKKEN_MAN | overlevenden hogere | Omdat er veel minder arbeiders waren, konden de overlevenden hogere lonen vragen.
 DUTCH_WRONG_WORD_IN_CONTEXT_BREIN_BRIJN | brein | Een eerste oorzaak ligt in de manier waarop ons brein werkt.
+DUTCH_WRONG_WORD_IN_CONTEXT_EIS_IJS | eis | Een eis voor een vogelhuisje is: “Het moet jarenlang buiten tegen weer en wind kunnen.”
 DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | De fiets is blauw. Alleen de bel is rood.
 DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | Mijn fiets is blauw.
 DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | Voor op je fiets zit een wit of geel lampje.
@@ -81,6 +82,7 @@ MORFOLOGIK_RULE_NL_NL | Eikepage | Eikepage 14, 1906 DT Limmen
 MORFOLOGIK_RULE_NL_NL | Enfant | Il est né, le divin Enfant
 MORFOLOGIK_RULE_NL_NL | Epperson | Frank Epperson liet per ongeluk limonade met een stokje buiten bevriezen, en zo ontstond de ijslolly.
 MORFOLOGIK_RULE_NL_NL | Equiano | Equiano beschrijft de tocht over de Atlantische Oceaan: honderden mensen dicht op elkaar, in hitte en stank. Veel mensen overleefden deze overtocht niet.
+MORFOLOGIK_RULE_NL_NL | Equiano | In 1789 verscheen in Engeland het boek van Olaudah Equiano, een man die als kind tot slaaf was gemaakt. Hij beschreef de wreedheid van de slavernij en vroeg om 
 MORFOLOGIK_RULE_NL_NL | Equiano | Olaudah Equiano werd als kind in Afrika gevangen en verkocht. In zijn boek uit 1789 schrijft hij over de reis (in eigen woorden): we lagen zo dicht op elkaar da
 MORFOLOGIK_RULE_NL_NL | Eratosthenes | Rond 240 voor Christus berekende de Griek Eratosthenes zelfs hoe groot de aarde ongeveer is.
 MORFOLOGIK_RULE_NL_NL | Ethiopisch-orthodoxe | Klopt. De Ethiopisch-orthodoxe kerk viert kerst (Genna) op 7 januari.
@@ -141,6 +143,7 @@ MORFOLOGIK_RULE_NL_NL | Lads | Klopt. In IJsland komen in de verhalen in de dert
 MORFOLOGIK_RULE_NL_NL | Lexend | 500 54px Lexend, sans-serif
 MORFOLOGIK_RULE_NL_NL | Libet | Om uit te leggen hoe het onderzoek van Libet precies werkte
 MORFOLOGIK_RULE_NL_NL | Libet | Volgens de tekst bewijst het onderzoek van Libet dat mensen geen vrije wil hebben.
+MORFOLOGIK_RULE_NL_NL | Licinius | In 313 sloten keizer Constantijn en zijn medekeizer Licinius in Milaan een afspraak over godsdienst.
 MORFOLOGIK_RULE_NL_NL | Line-eilanden | Een deel van Kiribati (de Line-eilanden) heeft tijdzone UTC+14, de vroegste ter wereld. Daar begint 25 december het eerst.
 MORFOLOGIK_RULE_NL_NL | Luciafeest | De vlag van Zweden is blauw met een geel kruis. Op het Luciafeest draagt een meisje een krans met kaarsjes op haar hoofd.
 MORFOLOGIK_RULE_NL_NL | Luciafeest | Engeland: Boxing Day. Australië: kerst in de zomer. Zweden: het Luciafeest. Spanje: cadeautjes op Driekoningen.
@@ -172,6 +175,7 @@ MORFOLOGIK_RULE_NL_NL | Nordmann-den | Encyclopaedia Britannica, Nordmann-den
 MORFOLOGIK_RULE_NL_NL | Nordmann-den | Klopt. De Nordmann-den groeit van nature in de Kaukasus en rond de Zwarte Zee. Hij is genoemd naar de bioloog Alexander von Nordmann.
 MORFOLOGIK_RULE_NL_NL | Nordmannspar | De Nordmann-den (Nordmannspar) is de populairste kerstboom. Hij verliest weinig naalden. Eik, berk en wilg zijn loofbomen.
 MORFOLOGIK_RULE_NL_NL | Noviomagus | Nijmegen heette bij de Romeinen Noviomagus. De hoofdstad van het Romeinse Rijk was Rome.
+MORFOLOGIK_RULE_NL_NL | Olaudah | In 1789 verscheen in Engeland het boek van Olaudah Equiano, een man die als kind tot slaaf was gemaakt. Hij beschreef de wreedheid van de slavernij en vroeg om 
 MORFOLOGIK_RULE_NL_NL | Olaudah | Olaudah Equiano werd als kind in Afrika gevangen en verkocht. In zijn boek uit 1789 schrijft hij over de reis (in eigen woorden): we lagen zo dicht op elkaar da
 MORFOLOGIK_RULE_NL_NL | Oudfranse | Het Oudfranse carole was iets wat je met elkaar deed in een kring.
 MORFOLOGIK_RULE_NL_NL | Oudgermaans | Kerst komt van Christus (Grieks: de gezalfde), Noël van het Latijnse natalis, Yule van een Oudgermaans midwinterfeest en Messias uit het Hebreeuws.
@@ -216,6 +220,7 @@ MORFOLOGIK_RULE_NL_NL | Tió | De Tió de Nadal is een houtblok met een gezicht 
 MORFOLOGIK_RULE_NL_NL | Tió | Wat is de Tió de Nadal, een gewoonte in Catalonië (Spanje)?
 MORFOLOGIK_RULE_NL_NL | Toetsklaar | Toetsklaar: één poging en geen hint, net als in de echte toets.
 MORFOLOGIK_RULE_NL_NL | Topo-overhoring | Topo-overhoring oefenen
+MORFOLOGIK_RULE_NL_NL | Traiectum | Rond het jaar 50 bouwden de Romeinen een fort, Traiectum, bij een plek waar je de Rijn kon oversteken.
 MORFOLOGIK_RULE_NL_NL | Traiectum | Utrecht begon rond het jaar 50 als het Romeinse fort Traiectum, bij een oversteekplaats over de Rijn.
 MORFOLOGIK_RULE_NL_NL | Varanasi | De Ganges (D) in India is voor hindoes een heilige rivier. In Varanasi baden pelgrims in het water.
 MORFOLOGIK_RULE_NL_NL | Vondelkerk | Brand in de toren van de Vondelkerk, Amsterdam (1 januari 2026)
@@ -389,6 +394,7 @@ MORFOLOGIK_RULE_NL_NL | you | Thank you
 MORFOLOGIK_RULE_NL_NL | Óf | Je doet alsof er maar twee keuzes zijn, terwijl er meer zijn. "Óf je doet mee, óf je bent tegen ons."
 MORFOLOGIK_RULE_NL_NL | Óf | Óf we verbieden alle auto's in de binnenstad, óf de lucht wordt zo vies dat niemand er meer kan wonen.
 MORFOLOGIK_RULE_NL_NL | önskar | Klopt. Sinds 1960 zendt de Zweedse tv op kerstavond om 15.00 uur "Kalle Anka och hans vänner önskar God Jul" uit. Miljoenen Zweden kijken.
+NAAM_FOUT_GESPELD | Michail Gorbatsjov | Vanaf 1985 voerde Michail Gorbatsjov hervormingen door in de Sovjet-Unie. In Oost-Europa gingen mensen de straat op voor meer vrijheid.
 NL_CHECKCASE_ANNO_DOMINI | Anno Domini | Encyclopaedia Britannica, Anno Domini
 NL_CHECKCASE_DE_TELEGRAAF | De telegraaf | De telegraaf
 NL_CHECKCASE_DE_TELEGRAAF | De telegraaf | De telegraaf, waarmee schepen berichten stuurden

@@ -90,7 +90,7 @@
   }
   // Bij een vraag kan een tekstbron, een figuur (kaart of grafiek, als SVG in pabo/fig/) en een tabel horen.
   const tabel = tb => `<div class="p-tabelwrap"><table class="p-tabel">${tb.titel ? `<caption>${esc(tb.titel)}</caption>` : ''}<thead><tr>${tb.kop.map(k => `<th scope="col">${esc(k)}</th>`).join('')}</tr></thead><tbody>${tb.rijen.map(r => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table>${tb.bron ? `<p class="p-bijschrift">Bron: ${esc(tb.bron)}</p>` : ''}</div>`;
-  const bron = q => (q.fig ? `<figure class="p-fig"><img src="../fig/${q.fig.id}.svg" alt="${esc(q.fig.alt)}">${q.fig.bijschrift ? `<figcaption class="p-bijschrift">${esc(q.fig.bijschrift)}</figcaption>` : ''}</figure>` : '')
+  const bron = q => (q.ctx ? `<p class="p-context">${esc(q.ctx)}</p>` : '') + (q.fig ? `<figure class="p-fig"><img src="../fig/${q.fig.id}.svg" alt="${esc(q.fig.alt)}">${q.fig.bijschrift ? `<figcaption class="p-bijschrift">${esc(q.fig.bijschrift)}</figcaption>` : ''}</figure>` : '')
     + (q.tabel ? tabel(q.tabel) : '') + (q.bron ? `<blockquote class="p-bron">${esc(q.bron)}</blockquote>` : '');
   function vraagHtml(q, kop, knoppen) {
     return `<div class="p-kaart">
@@ -325,6 +325,7 @@
     doos.innerHTML = `<div class="p-kaart">
       <h2 tabindex="-1" id="pVraag">Uitslag ${S.modus === 'instap' ? 'instaptoets' : 'proeftoets'}: ${goed} van ${tot} goed (${Math.round(p * 100)}%)</h2>
       ${S.tijdOm ? '<p class="p-melding">De 120 minuten waren om. De toets is vanzelf afgerond.</p>' : ''}
+      ${(() => { const l = S.antw.filter(a => a.inv == null).length; return l ? `<p class="p-melding">Je liet ${l} ${l === 1 ? 'vraag' : 'vragen'} leeg. Een lege vraag telt als fout, net als in de echte toets. Vul dus altijd iets in, ook als je twijfelt.</p>` : ''; })()}
       <div class="p-uitslag">${Object.entries(T.domeinen).map(([k, n]) => rij(k, n)).join('')}</div>
       <h3 class="p-domein">Per ${esc(T.groepWoord)}</h3>
       <div class="p-uitslag">${T.groepen.map(g => rij(g.id, `${g.id} ${g.naam}`)).join('')}</div>

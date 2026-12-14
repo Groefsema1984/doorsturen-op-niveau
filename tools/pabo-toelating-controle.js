@@ -17,7 +17,7 @@ for (const vak of ['aardrijkskunde', 'geschiedenis', 'natuur-en-techniek']) {
     if (!T.doelen[q.ld]) fout(`${w}: onbekend leerdoel`);
     if (!ids.has(groep(q.ld))) fout(`${w}: onbekende groep`);
     if (!q.v || !q.uitleg) fout(`${w}: vraag of uitleg ontbreekt`);
-    const sleutel = JSON.stringify([q.v, q.bron, q.stellingen, q.items, q.fig && q.fig.id, q.tabel]);
+    const sleutel = JSON.stringify([q.v, q.ctx, q.bron, q.stellingen, q.items, q.fig && q.fig.id, q.tabel]);
     if (q.fig && (!q.fig.alt || !fs.existsSync(path.resolve('pabo/fig/' + q.fig.id + '.svg')))) fout(`${w}: figuur ${q.fig.id} ontbreekt of heeft geen alt-tekst (draai node tools/pabo-fig/maak.js)`);
     if (gezien.has(sleutel)) fout(`${w}: dubbele vraag`); gezien.add(sleutel);
     if (q.soort === 'mc') {
