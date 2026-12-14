@@ -662,6 +662,11 @@
   mc('B.3.1', 'v', 'Bij welke sector hoort dit werk, en wat is een risico daarvan?', 'Tertiaire sector; het eiland is erg afhankelijk van één bron van inkomsten.', ['Primaire sector; de grond raakt uitgeput door de vele hotels.', 'Secundaire sector; fabrieken vervuilen het zeewater.', 'Tertiaire sector; er komen te weinig toeristen om van te leven.'],
     'Toerisme hoort bij de dienstensector (tertiair). Als er minder toeristen komen, bijvoorbeeld door een crisis of een orkaan, verliezen veel mensen tegelijk hun werk.', { ctx: 'Op Aruba werkt een groot deel van de beroepsbevolking in hotels, restaurants en andere bedrijven voor toeristen.' });
 
+  // Tweelingvragen: vragen naar hetzelfde feit. Ze komen nooit samen in één oefenronde of toets.
+  const TWEELING = [["Waarom zijn er in IJsland veel vulkanen?","Waarom zijn er in IJsland wel vulkanen en in Nederland niet?"],
+    ["Zet de stappen van de waterkringloop in de goede volgorde, te beginnen bij de zee.","Zet de stappen van de waterkringloop in de goede volgorde, te beginnen bij de zee."]];
+  TWEELING.forEach((g, k) => V.filter(q => g.includes(q.v)).forEach(q => { q.tw = 'tw' + (k + 1); }));
+
   window.TT = {
     vak: 'aardrijkskunde', vakNaam: 'aardrijkskunde', sleutel: 'pabo-ak-v1', groepWoord: 'onderdeel',
     domeinen: { A: 'A. Geografische vaardigheden', B: 'B. De acht kernthema’s' },

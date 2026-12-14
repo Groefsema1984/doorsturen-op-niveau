@@ -153,8 +153,11 @@
   function opNiv(q, n) { return n === 1 ? q.niv === 'b' : n === 2 ? q.niv === 't' : (q.niv === 'v' || (q.niv === 't' && !!(q.fig || q.bron || q.tabel))); }
   function kiesVolgende() {
     const d = lees(), id = S.ids[S.n % S.ids.length], n = niv(id), fout = new Set((d.g[id] || {}).fout || []);
-    let pool = vanGroep(id).filter(q => !S.gehad.has(q.nr));
-    if (!pool.length) { S.gehad.clear(); pool = vanGroep(id); }
+    // Een tweelingvraag (zelfde feit, andere vorm of woorden) komt nooit twee keer in één oefenronde.
+    const nieuw = q => !S.gehad.has(q.nr) && !(q.tw && S.tw.has(q.tw));
+    let pool = vanGroep(id).filter(nieuw);
+    if (!pool.length) { S.gehad.clear(); pool = vanGroep(id).filter(q => !(q.tw && S.tw.has(q.tw))); }
+    if (!pool.length) pool = vanGroep(id);
     let passend = pool.filter(q => opNiv(q, n));
     if (!passend.length) passend = pool.filter(q => opNiv(q, n === 3 ? 2 : n === 1 ? 2 : 1));
     if (!passend.length) passend = pool;
@@ -162,10 +165,10 @@
     const tweeMc = S.vorige.length >= 2 && S.vorige.slice(-2).every(x => x === 'mc');
     let q = tweeMc ? passend.find(x => x.soort !== 'mc') || pool.find(x => x.soort !== 'mc' && Math.abs('btv'.indexOf(x.niv) - (n - 1)) <= 1) : null;
     q = q || passend[0];
-    S.gehad.add(q.nr); S.vorige.push(q.soort); S.niv = n;
+    S.gehad.add(q.nr); if (q.tw) S.tw.add(q.tw); S.vorige.push(q.soort); S.niv = n;
     return maak(q);
   }
-  function oefen(ids) { S = { modus: 'oefen', ids, aantal: 10, n: 0, goed: 0, gehad: new Set(), vorige: [] }; oefenVraag(); }
+  function oefen(ids) { S = { modus: 'oefen', ids, aantal: 10, n: 0, goed: 0, gehad: new Set(), tw: new Set(), vorige: [] }; oefenVraag(); }
   function oefenVraag() {
     if (S.n >= S.aantal) return oefenKlaar();
     const q = kiesVolgende(); S.q = q; S.poging = 0; S.dicht = false; S.toets = false;
@@ -204,11 +207,13 @@
 
   // ---------- toetsen: instaptoets en proeftoets ----------
   function trek(verdeling, alleenMc) {
-    const uit = [];
+    // Nooit twee vragen van dezelfde tweeling in één toets.
+    const uit = [], tw = new Set();
     for (const [id, n] of Object.entries(verdeling)) {
-      const pool = schud(vanGroep(id).filter(q => !alleenMc || q.soort === 'mc'));
-      if (pool.length < n) throw new Error(`Te weinig vragen in ${id}`);
-      uit.push(...pool.slice(0, n));
+      const pool = schud(vanGroep(id).filter(q => !alleenMc || q.soort === 'mc')), deze = [];
+      for (const q of pool) { if (deze.length >= n) break; if (q.tw && tw.has(q.tw)) continue; if (q.tw) tw.add(q.tw); deze.push(q); }
+      if (deze.length < n) throw new Error(`Te weinig vragen in ${id}`);
+      uit.push(...deze);
     }
     return uit;
   }
@@ -219,7 +224,8 @@
     const nodig = Math.floor(uit.length / 3), gekozen = new Set(uit);
     for (const q of schud(uit.filter(q => q.soort === 'mc'))) {
       if (uit.filter(x => x.soort !== 'mc').length >= nodig) break;
-      const ander = schud(vanGroep(q.groep).filter(x => x.soort !== 'mc' && !gekozen.has(x)))[0];
+      const tw = new Set(uit.filter(x => x.tw && x !== q).map(x => x.tw));
+      const ander = schud(vanGroep(q.groep).filter(x => x.soort !== 'mc' && !gekozen.has(x) && !(x.tw && tw.has(x.tw))))[0];
       if (ander) { uit[uit.indexOf(q)] = ander; gekozen.add(ander); }
     }
     return uit;

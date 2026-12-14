@@ -740,6 +740,14 @@
   mc('A.4', 'v', 'Welk gevolg had deze verandering voor de handel?', 'Kooplieden konden makkelijker prijzen en hoeveelheden uit verschillende steden vergelijken.', ['Kooplieden mochten geen handel meer drijven met het buitenland.', 'Alle prijzen werden vanaf toen door de koning vastgesteld.'],
     'Met één stelsel van meter, liter en kilogram betekende een maat overal hetzelfde. Dat maakte handel binnen het land eenvoudiger en eerlijker.', { ctx: 'Vóór 1820 had bijna elke stad in Nederland eigen maten: een Amsterdamse el was korter dan een Brabantse el. Vanaf 1820 moest overal het metrieke stelsel gebruikt worden.' });
 
+  // Tweelingvragen: vragen naar hetzelfde feit. Ze komen nooit samen in één oefenronde of toets.
+  const TWEELING = [["Wat bedoelde Churchill met het ijzeren gordijn?","Welke landen lagen volgens deze toespraak achter het ijzeren gordijn?"],
+    ["Zet deze gebeurtenissen op de tijdbalk, van vroeg naar laat.","Zet deze gebeurtenissen in de goede volgorde, van vroeg naar laat."],
+    ["Wat was de Koude Oorlog?","Waarom wordt de Koude Oorlog zo genoemd?"],
+    ["Wat is een kenmerk van het nationaalsocialisme?","Welk kenmerk hoort bij het nationaalsocialisme?"],
+    ["Bij welke gebeurtenis hoort dit pamflet?","Waartegen protesteerden de stakers in Amsterdam in februari 1941?"]];
+  TWEELING.forEach((g, k) => V.filter(q => g.includes(q.v)).forEach(q => { q.tw = 'tw' + (k + 1); }));
+
   window.TT = {
     vak: 'geschiedenis', vakNaam: 'geschiedenis', sleutel: 'pabo-gs-v1', groepWoord: 'vaardigheid of tijdvak',
     domeinen: { A: 'A. Historische vaardigheden', B: 'B. De tien tijdvakken' },

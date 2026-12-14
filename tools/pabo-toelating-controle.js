@@ -50,6 +50,24 @@ for (const vak of ['aardrijkskunde', 'geschiedenis', 'natuur-en-techniek']) {
   // Verboden woord (vaste regel): nergens "hangen", ook niet als deel van een woord.
   const tekst = fs.readFileSync(path.resolve('pabo/tt-' + vak + '.js'), 'utf8') + (fs.existsSync(fuBestand) ? fs.readFileSync(fuBestand, 'utf8') : '');
   if (/hang(en|t|end)\b|hing|gehangen|ophang/i.test(tekst)) fout(`${vak}: het woord "hangen" (of een vorm ervan) komt voor; gebruik een ander woord`);
+  // Tweelingen: vragen die bijna hetzelfde vragen (veel dezelfde woorden, of hetzelfde antwoord met veel overlap) moeten
+  // dezelfde tweelingcode (q.tw) hebben, zodat ze nooit samen in één oefenronde of toets komen. Vragen bij dezelfde bron
+  // of bij verschillende figuren tellen niet mee.
+  const STOP = new Set('welke welk wat hoe heet waarom waar wanneer zijn het een de van in op met door voor naar als bij dat die dit deze is wordt worden je ze zij hij er ook niet maar wel en of om uit aan tot dan nog meer veel kan kun moet zo was waren had hadden werd werden'.split(' '));
+  const woorden = t => new Set(String(t || '').toLowerCase().replace(/[^a-zà-ÿ0-9 ]/g, ' ').split(/\s+/).filter(x => x.length >= 3 && !STOP.has(x)));
+  const jac = (a, b) => { let n = 0; for (const x of a) if (b.has(x)) n++; return n / (a.size + b.size - n || 1); };
+  const tekstVan = q => q.soort === 'mc' ? [q.ctx, q.v, typeof q.bron === 'string' ? q.bron : ''].join(' ') : (q.stellingen || []).map(x => x[0]).concat(q.items || []).join(' ');
+  const W = T.vragen.map(q => woorden(tekstVan(q)));
+  for (const q of T.vragen) if (q.tw && T.vragen.filter(x => x.tw === q.tw).length < 2) fout(`${vak}: tweelingcode ${q.tw} hoort bij maar één vraag`);
+  for (let i = 0; i < T.vragen.length; i++) for (let j = i + 1; j < T.vragen.length; j++) {
+    const a = T.vragen[i], b = T.vragen[j];
+    if (a.tw && a.tw === b.tw) continue;
+    if (a.bron && a.bron === b.bron) continue;
+    if (a.fig && b.fig && a.fig.id !== b.fig.id) continue;
+    if (a.tabel && b.tabel && JSON.stringify(a.tabel) === JSON.stringify(b.tabel) && a.v !== b.v) continue;
+    const s = jac(W[i], W[j]), zelfde = a.soort === 'mc' && b.soort === 'mc' && String(a.goed).toLowerCase() === String(b.goed).toLowerCase();
+    if (s >= 0.6 || (zelfde && s >= 0.35)) fout(`${vak}: vraag ${i + 1} en ${j + 1} lijken een tweeling (${a.v} | ${b.v}); geef ze dezelfde tweelingcode in TWEELING of maak ze echt anders`);
+  }
   // Lengte-cue: het goede antwoord mag niet vaak opvallend langer zijn dan de foute (meer dan 1,25 keer de langste foute keuze).
   const mcs = T.vragen.filter(q => q.soort === 'mc' && !q.vast);
   const cue = mcs.filter(q => { const m = Math.max(...q.opties.filter(o => o !== q.goed).map(o => o.length)); return q.goed.length > 1.25 * m && q.goed.length > 15; }).length;

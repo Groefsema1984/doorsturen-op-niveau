@@ -751,6 +751,14 @@
   mc('B.7.6', 'v', 'Waarom is die aarding nodig?', 'Als er stroom op de behuizing komt, loopt die weg via de aarddraad en schakelt de aardlekschakelaar de stroom uit.', ['Zo gebruikt de wasmachine minder stroom.', 'Zonder aarde kan de stroom niet rondlopen en werkt de machine niet.'],
     'Raakt een kapotte draad de metalen behuizing, dan loopt de stroom via de aarddraad weg in plaats van door jou. De aardlekschakelaar merkt dat lek op en schakelt binnen een fractie van een seconde uit.', { ctx: 'Een wasmachine heeft een metalen behuizing en een stekker met randaarde.' });
 
+  // Tweelingvragen: vragen naar hetzelfde feit. Ze komen nooit samen in één oefenronde of toets.
+  const TWEELING = [["Waarom hebben geslachtscellen de helft van het gewone aantal chromosomen?","Waarom hebben geslachtscellen maar de helft van het aantal chromosomen?"],
+    ["Hoe lang is de veer met 250 g eraan?","Hoe lang wordt de veer waarschijnlijk met 250 g eraan?"],
+    ["Zet de levenscyclus van de kikker in de goede volgorde.","Zet de ontwikkeling van een kikker in de goede volgorde."],
+    ["Welke energiebron is duurzaam?","Welke energiebron is niet duurzaam?"],
+    ["Hoe groot is de druk op de vloer?","Een kist met een gewicht van 600 N staat op een vlak van 0,2 m². Hoe groot is de druk op de grond?"]];
+  TWEELING.forEach((g, k) => V.filter(q => g.includes(q.v)).forEach(q => { q.tw = 'tw' + (k + 1); }));
+
   window.TT = {
     vak: 'natuur-en-techniek', vakNaam: 'natuur en techniek', sleutel: 'pabo-nt-v1', groepWoord: 'onderdeel',
     domeinen: { A: 'A. Onderzoeken en ontwerpen', B: 'B. Biologie', N: 'B. Natuurkunde en techniek' },
