@@ -243,3 +243,20 @@ body.leessteun .bl-al{max-width:60ch}
 /* gedeelde zelfcheck in de kleuren van Begrijpend Lezen */
 .zelfcheck{--lijn:#d8dde6;--kaart:#fff;--knop:var(--on-vak);--bg:var(--on-vak-bg,#eef1fb);text-align:left;margin-top:10px}
 .zelfcheck .knop{margin-top:10px;background:var(--on-vak);color:#fff;border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer}
+/* uitlegfilmpjes (bl-films.js) */
+.bl-filmsknop{margin-top:10px}
+.bl-filmkaart{border:2px solid var(--on-lijn);background:var(--on-kaart)}
+.bl-filmkaart .on-knop{margin-top:6px}
+.bl-filmlaag{position:fixed;inset:0;z-index:50;background:rgba(12,29,72,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+.bl-filmvak{background:var(--on-kaart);border-radius:var(--on-radius);padding:16px;width:min(760px,100%);max-height:100%;overflow:auto}
+.bl-filmvak h2{font-family:var(--on-kop);font-size:1.15rem;margin:0 0 10px}
+.bl-filmvak video{width:100%;border-radius:var(--on-radius-klein);background:#000;display:block}
+.bl-filmvak .k-knoppen{margin-top:12px}
+body.bl-filmopen{overflow:hidden}
+.bl-filmrij{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.bl-filmtegel{display:flex;flex-direction:column;text-align:left;gap:6px;background:var(--on-kaart);border:2px solid var(--on-lijn);border-radius:var(--on-radius);padding:8px;cursor:pointer;color:var(--on-ink)}
+.bl-filmtegel:hover{border-color:var(--on-vak)}
+.bl-filmtegel img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--on-radius-klein);background:var(--on-ring)}
+.bl-filmtegel small{display:block;color:var(--on-goed);font-size:.82rem}
+.bl-filmgroep summary{cursor:pointer;font-family:var(--on-kop);font-weight:700}
+.bl-filmgroep .bl-filmrij{margin-top:10px}

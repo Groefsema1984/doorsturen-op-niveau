@@ -169,3 +169,17 @@ Review en literatuur: https://claude.ai/artifact/C6ykmv2TvQBaAQhcvYPtSA. Alle ti
 10. **Leesplezier:** vrije leestekst zonder vragen (iets onder het eigen niveau, met 👍/👎) en boekentips per leeftijd.
 
 Extra: **Zo doe je dat** (`BL_VOORDOEN`): per vaardigheid doet een goede lezer het hardop voor in vier denkstappen, dan oefen je samen (met de tip erbij) en dan zelf (directe instructie, Okkinga e.a. 2018).
+
+## Kerndoelen
+`kerndoelen/koppeling.json` koppelt elk leerdoel (niveau x deelvaardigheid, examenbegrip, samenvatten, lezen voor je plezier) aan de kerndoelen Nederlands (Stb. 2026, 198), in dezelfde vorm als Taal op Niveau. Maken: `node tools/bl-kerndoelen.js`; de controle (`--check`) faalt als het bestand niet bij de teksten past.
+
+## Twee inhoudsbestanden (sinds 14-12)
+- `bl-teksten.js`: groep 3-8 (niveau 1-6), Leer samenvatten, voordoen, thema's en voorkennis van de basisschool.
+- `bl-teksten-vo.js`: voortgezet onderwijs (niveau 7-12), examenbegrippen, oefenexamens en open examenvragen. Nieuwe VO-inhoud hoort hier, binnen de functie `blVoInhoud` (vóór de sluitende `}`).
+- `bl-vo.js` laadt het VO-bestand alleen als het nodig is: bij een bewaarde klas, een klas uit de app of de demo meteen, anders zodra een kind een klas kiest of er via het account een VO-niveau binnenkomt. Test: `node tools/bl-vo-laadtest.js`.
+- In Node (alle tools) voegt `bl-teksten.js` het VO-bestand zelf toe, dus `require('bl-teksten.js')` geeft alles. Tools die met `vm` werken laden beide bestanden.
+- Na een wijziging: `?v=` van het gewijzigde bestand ophogen, ook in `BL_VO_BESTAND` in bl-vo.js.
+
+## Uitlegfilmpjes
+
+`bl-films.js` laadt `../uitleg/films/films.json` en `koppeling.json` (vak en sleutel `lezen`, map `uitleg/films/lezen/`, leerdoel-id's zoals in `kerndoelen/koppeling.json`, bijvoorbeeld `niv4.signaal` of `examen.tekstdoel`). Na 2 fouten op hetzelfde leerdoel in één ronde (niet in één keer goed) komt onder de uitleg een kaartje "Bekijk de uitleg". Het is nooit verplicht en komt hoogstens 1x per dag per leerdoel, niet in toetsen en examens. Na het filmpje opent "Probeer er nu zelf een" de vergelijkbare opgave. Op het beginscherm staat een knop naar de bibliotheek. Wat aangeboden en bekeken is, staat alleen in localStorage `opn-films-begrijpend-lezen`. Test: `node tools/bl-filmtest.js`.

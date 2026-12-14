@@ -24,9 +24,11 @@ const EXTRA_INFO = {
   lezen: { kort: 'Begrijpend Lezen', uitleg: 'Korte echte teksten per onderwerp, het bewijs zoeken in de tekst en slim herhalen, van groep 3 tot en met 6 vwo, met oefenexamens voor vmbo, havo en vwo', bewaard: 'De voortgang blijft bewaard als u het later weer aanzet.' },
 };
 const PER = { maand: 'per maand', jaar: 'per jaar' };
-let ST = null, KIND_BEWERK = null, extraTekstNu = null;
+let ST = null, KIND_BEWERK = null, extraTekstNu = null, HERROEP_BEWIJS = null;
 // het adres bij het openen (prijzen.js kan het daarna aanpassen)
 const START = new URLSearchParams(location.search);
+// cadeau en agenda-herinnering staan pas aan als config.js cadeau: true heeft (Sander 11-12: nog niet op de site)
+const CADEAU_AAN = !!(window.OPNIVEAU || {}).cadeau, MET_CADEAU = CADEAU_AAN && START.has('cadeau');
 // de keuze van de prijzenpagina (pakket en termijn) onthouden we tot het aanmelden klaar is
 const KEUZE = (() => {
   const q = new URLSearchParams(location.search), k = {};
@@ -90,9 +92,15 @@ const kinderTekst = n => n === 1 ? '1 kind' : n + ' kinderen';
 function tekenAbonnement() {
   const { st } = ST, ab = st.abonnement, el = $('#abonnement'), p = st.prijzen, n = Math.max(1, ST.kinderen.length);
   const loopt = ab && ['proef', 'actief', 'achterstand'].includes(ab.status) && st.toegang.ok;
-  let h = '<h2>Abonnement</h2>';
+  let h = '<h2>Abonnement</h2>' + herroepBewijs();
   // gratis account (door beheer gemaakt): geen bedragen, geen wijzigen of opzeggen
-  if (ab && st.gratis) {
+  if (ab && st.cadeau) {
+    h += `<p class="rij"><span class="status ok">Cadeau</span><span><b>Compleet op Niveau</b> voor 1 kind</span></p>
+      <p>Alle vakken staan open tot en met <b>${datum(new Date(st.cadeau.tot) - 864e5)}</b>. U betaalt niets en er wordt nooit iets afgeschreven. Daarna stopt het vanzelf; wilt u dan verder, dan kiest u hier zelf een abonnement.</p>
+      <p class="klein zacht">Het cadeau is voor één kind. Wilt u een kind erbij? Mail ons via info@op-niveau.nl.</p>`;
+  } else if (ab && st.cadeauGeweest && !st.toegang.ok) {
+    h += '<p class="rij"><span class="status uit">Voorbij</span><span><b>Het jaar met het cadeau is voorbij.</b></span></p><p>De voortgang van uw kind is bewaard. Kies hieronder een abonnement om verder te gaan.</p>';
+  } else if (ab && st.gratis) {
     const eind = ab.betaald_tot && new Date(ab.betaald_tot).getFullYear() < 2100 ? `Het account is geldig tot en met <b>${datum(ab.betaald_tot)}</b>.` : 'Er is geen einddatum.';
     h += `<p class="rij"><span class="status ok">Gratis</span><span><b>Gratis account</b> voor ${kinderTekst(ST.kinderen.length || 1)}</span></p>
       <p>Alle apps staan open en u betaalt niets. ${eind} Een kind erbij kost ook niets. Er wordt nooit iets afgeschreven.</p>`;
@@ -105,8 +113,10 @@ function tekenAbonnement() {
     h += `<p class="rij"><span class="status ${k}">${esc(t)}</span><span><b>${keuzeNaam({ pakket: pk, extra: ex })}</b>${w ? '' : ` · ${bedrag} ${per}`} voor ${kinderTekst(ST.kinderen.length || 1)}</span></p>`;
     if (w) h += `<p class="concept">Vanaf <b>${datum(ab.betaald_tot)}</b>: ${esc(keuzeNaam(w))} · ${bedrag} ${PER[w.plan]}. Tot die datum blijft alles zoals het nu is.</p>`;
     if (ab.status === 'proef') h += `<p>Uw gratis proefweek loopt tot en met <b>${datum(ab.proef_eind)}</b>. Daarna wordt ${bedrag} ${per} automatisch afgeschreven. Zegt u voor die datum op, dan betaalt u niets.</p>`;
+    if (ab.status === 'proef') h += agendaKnop('proef', ab.proef_eind, `${bedrag} ${per}`);
     if (ab.status === 'actief' && st.proefGeweigerd) h += `<p class="concept"><b>Uw bankrekening had al eens een gratis week.</b> Daarom is uw abonnement meteen gestart, zonder gratis week. Het eerste bedrag (${bedrag}) wordt binnen een paar dagen afgeschreven. Wilt u dat niet? Kies dan hieronder "Meteen stoppen en geld terug": u krijgt alles terug.</p>`;
-    if (ab.status === 'actief' && !st.proefGeweigerd) h += `<p>Betaald tot ${datum(ab.betaald_tot)}. Daarna wordt het automatisch verlengd${w ? '' : ` (${bedrag} ${per})`}.</p>`;
+    if (ab.status === 'actief' && !st.proefGeweigerd) h += `<p>Betaald tot ${datum(ab.betaald_tot)}. Daarna wordt het automatisch verlengd${w ? '.' : CADEAU_AAN ? `. <b>Volgende afschrijving: ${bedrag}</b> rond ${datum(ab.betaald_tot)}.` : ` (${bedrag} ${per}).`}</p>`;
+    if (ab.status === 'actief' && !st.proefGeweigerd && (w ? w.plan : ab.plan) === 'jaar') h += agendaKnop('jaar', ab.betaald_tot, w ? '' : `${bedrag} ${per}`);
     if (ab.status === 'achterstand') h += st.toegang.ok
       ? `<p><b>De laatste betaling is niet gelukt.</b> Uw kinderen kunnen nog oefenen tot en met ${datum(st.toegang.tot - 864e5)}. Betaal hieronder met iDEAL om door te gaan.</p>`
       : '<p><b>De laatste betaling is niet gelukt</b>, daarom is het oefenen gepauzeerd. De voortgang van uw kinderen is bewaard. Betaal hieronder met iDEAL en ze kunnen direct verder.</p>';
@@ -120,7 +130,8 @@ function tekenAbonnement() {
       ? 'U kunt altijd opzeggen. Het jaar wordt dan niet verlengd en uw kinderen houden toegang tot het einde van het betaalde jaar. Het eerste jaar wordt niet terugbetaald. Is het jaar al eens automatisch verlengd, dan loopt de toegang nog één maand door en krijgt u de rest van het jaar vanzelf terug.'
       : 'U houdt toegang tot het einde van de periode die u al betaald heeft. Daarna wordt er niets meer afgeschreven.'}</p><p><button class="knop zacht klein" id="opzeggen">Abonnement opzeggen</button></p></details>`;
     // bedenktijd: alleen zichtbaar tot 14 dagen na aanmelden
-    if (st.herroepenTot) h += `<details><summary>Meteen stoppen en geld terug (herroepen, kan tot en met ${datum(new Date(st.herroepenTot) - 864e5)})</summary>${ab.status === 'proef' ? '<p><b>Let op:</b> herroepen stopt vandaag al. Wilt u de gratis week afmaken? Kies dan hierboven <b>Opzeggen</b>.</p>' : ''}<p>U kunt binnen 14 dagen na aanmelden zonder opgave van reden herroepen. Het abonnement stopt dan direct en wat u heeft betaald voor de tijd na vandaag krijgt u vanzelf terug op uw rekening (meestal binnen een paar werkdagen). Ook de € 0,01 van het aanmelden krijgt u terug.</p><p><button class="knop gevaar klein" id="herroepen">Herroepen en terugbetalen</button></p></details>`;
+    // bedenktijd (EU-herroepingsfunctie, sinds 19-6-2026): zichtbaar zolang de 14 dagen lopen, met een bevestigingsstap en een bewijs
+    if (st.herroepenTot) h += `<div class="concept herroepvak" id="herroepVak"><h3>Overeenkomst herroepen</h3><p>U heeft bedenktijd tot en met <b>${datum(new Date(st.herroepenTot) - 864e5)}</b>. Herroept u, dan stopt het abonnement direct en krijgt u terug wat u betaald heeft voor de tijd na vandaag, ook de € 0,01 van het aanmelden. Dat staat meestal binnen een paar werkdagen op uw rekening. U hoeft geen reden te geven.</p>${ab.status === 'proef' ? '<p><b>Let op:</b> herroepen stopt vandaag al. Wilt u de gratis week afmaken? Kies dan hierboven <b>Opzeggen</b>.</p>' : ''}<p><button class="knop gevaar klein" id="herroepen">Overeenkomst herroepen</button></p></div>`;
   }
   if (!loopt || ab.status === 'achterstand') {
     const proef = st.proefMogelijk, geenKind = !ST.kinderen.length;
@@ -142,8 +153,13 @@ function tekenAbonnement() {
       <p><button class="knop" id="startKnop" ${geenKind ? 'disabled' : ''}>${proef ? `Start ${p.proef.dagen} dagen gratis` : 'Betaal met iDEAL'}</button></p>
       <p class="klein zacht">${proef ? 'U gaat naar iDEAL en betaalt eenmalig €0,01. Daarmee bevestigt u uw bankrekening en geeft u toestemming voor de automatische incasso na de proefweek.' : 'U betaalt via Mollie met iDEAL. Daarmee geeft u ook toestemming voor de automatische incasso van de volgende periodes.'}</p>`;
   }
+  if (CADEAU_AAN && (!loopt || ab.status === 'proef' || st.cadeau)) h += cadeauBlok();
   el.innerHTML = h;
   const k = $('#startKnop'); if (k) k.onclick = start;
+  const ck = $('#cadeauKnop'); if (ck) ck.onclick = cadeauInwisselen;
+  const bb = $('#bewijsBestand'); if (bb) bb.onclick = bewaarBewijs;
+  const bp = $('#bewijsPrint'); if (bp) bp.onclick = () => { const d = $('details#herroepBewijs'); if (d) d.open = true; document.body.classList.add('bewijsprint'); window.print(); document.body.classList.remove('bewijsprint'); };
+  const ag = $('#agendaKnop'); if (ag) ag.onclick = () => agendaBewaar(JSON.parse(ag.dataset.agenda));
   for (const v of el.querySelectorAll('.wKeuze')) v.onchange = toonWijzigPrijs;
   if ($('#wijzigPrijs')) toonWijzigPrijs();
   const ao = $('#appsOpslaan'); if (ao) ao.onclick = appsOpslaan;
@@ -155,6 +171,63 @@ function tekenAbonnement() {
   const o = $('#opzeggen'); if (o) o.onclick = opzeggen;
   const hr = $('#herroepen'); if (hr) hr.onclick = herroepen;
   const v = $('#vernieuw'); if (v) v.onclick = laad;
+}
+// ---------- herinnering in de agenda vóór een afschrijving ----------
+// Er is geen e-mailadres, dus wij kunnen niets sturen. De ouder zet zelf een afspraak in de eigen agenda:
+// het .ics-bestand wordt hier in de browser gemaakt en gaat nergens heen.
+const AGENDA_DAGEN = 2;
+function agendaKnop(soort, moment, bedragTekst) {
+  if (!CADEAU_AAN || !moment || +new Date(moment) - AGENDA_DAGEN * 864e5 < Date.now()) return '';
+  const g = { soort, moment, bedrag: bedragTekst };
+  return `<p class="rij agenda"><button class="knop zacht klein" type="button" id="agendaKnop" data-agenda="${esc(JSON.stringify(g))}">Zet een herinnering in mijn agenda</button>
+    <span class="klein zacht">${AGENDA_DAGEN} dagen vóór ${soort === 'proef' ? 'het einde van de gratis week' : 'de verlenging'}. U ziet dan nog op tijd wat er gebeurt.</span></p>`;
+}
+const icsDatum = d => '' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');   // de dag zoals de ouder hem ziet
+// regels langer dan 75 tekens vouwen (RFC 5545), anders lezen sommige agenda's ze niet goed
+const icsVouw = r => { const u = []; let s = r; while (s.length > 70) { u.push(s.slice(0, 70)); s = ' ' + s.slice(70); } return u.concat(s).join('\r\n'); };
+const icsTekst = s => String(s).replace(/\\/g, '\\\\').replace(/[;,]/g, m => '\\' + m).replace(/\n/g, '\\n');
+function agendaBestand({ soort, moment, bedrag }, nu = new Date()) {
+  const dag = new Date(+new Date(moment) - AGENDA_DAGEN * 864e5), volgende = new Date(+dag + 864e5);
+  const titel = soort === 'proef' ? 'Op Niveau: gratis week stopt over 2 dagen' : 'Op Niveau: jaarabonnement wordt over 2 dagen verlengd';
+  const tekst = (soort === 'proef'
+    ? `De gratis week loopt tot en met ${datum(moment)}. Daarna wordt ${bedrag || 'het bedrag van uw abonnement'} automatisch afgeschreven. Wilt u niet verder? Zeg dan vóór die datum op.`
+    : `Rond ${datum(moment)} wordt uw jaarabonnement verlengd${bedrag ? ` en ${bedrag} afgeschreven` : ''}. Wilt u niet verder? Zeg dan vóór die datum op.`)
+    + '\nInloggen met uw accountcode: https://op-niveau.nl/account.html';
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Op Niveau//Herinnering//NL', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
+    `UID:opniveau-${soort}-${icsDatum(dag)}@op-niveau.nl`, `DTSTAMP:${nu.toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`,
+    `DTSTART;VALUE=DATE:${icsDatum(dag)}`, `DTEND;VALUE=DATE:${icsDatum(volgende)}`,
+    `SUMMARY:${icsTekst(titel)}`, `DESCRIPTION:${icsTekst(tekst)}`, 'URL:https://op-niveau.nl/account.html',
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:PT9H', `DESCRIPTION:${icsTekst(titel)}`, 'END:VALARM',
+    'END:VEVENT', 'END:VCALENDAR'].map(icsVouw).join('\r\n') + '\r\n';
+}
+function agendaBewaar(g) {
+  const url = URL.createObjectURL(new Blob([agendaBestand(g)], { type: 'text/calendar;charset=utf-8' }));
+  const a = document.createElement('a'); a.href = url; a.download = 'op-niveau-herinnering.ics';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000);
+  melding('Open het bestand om de herinnering in uw agenda te zetten.');
+}
+
+// ---------- cadeau inwisselen (ook voor wie al een account heeft) ----------
+function cadeauBlok() {
+  const uitLink = (location.hash.match(/[#&]c=([A-Za-z0-9-]{12,20})/) || [])[1] || '';
+  return `<details class="wijzig" id="cadeauVak"${MET_CADEAU ? ' open' : ''}><summary><b>Heeft u een cadeaucode?</b></summary>
+    <p class="klein">Met een cadeaucode krijgt één kind een jaar alle vakken van Compleet op Niveau. Er wordt niets afgeschreven.${ST.st.cadeau ? ' Een tweede code verlengt het cadeau met een jaar.' : ST.st.abonnement && ST.st.abonnement.status === 'proef' ? ' Uw gratis proefweek stopt dan; de incasso daarna gaat niet door.' : ''}</p>
+    <label class="label" for="cadeauCode">Cadeaucode</label>
+    <input type="text" id="cadeauCode" class="codeveld" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="OPN-XXXX-XXXX-XXXX" maxlength="30" value="${esc(uitLink.toUpperCase())}">
+    <label class="vink"><input type="checkbox" id="cadeauAkkoord"> <span>Ik ga akkoord met de <a href="voorwaarden.html#cadeau" target="_blank">algemene voorwaarden</a>.</span></label>
+    <p><button class="knop klein" type="button" id="cadeauKnop">Cadeau inwisselen</button></p></details>`;
+}
+async function cadeauInwisselen(e) {
+  const code = $('#cadeauCode').value.toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^OPN(?=.{12}$)/, '');
+  if (code.length !== 12) return melding('Vul de cadeaucode in, bijvoorbeeld OPN-ABCD-EFGH-JKLM.', true);
+  if (!$('#cadeauAkkoord').checked) return melding('Zet eerst het vinkje bij de voorwaarden.', true);
+  e.target.disabled = true;
+  try {
+    await functie('ouder', { actie: 'cadeau_inwisselen', code, akkoord: ST.st.voorwaarden });
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    melding('Gelukt, het cadeau is ingewisseld! Alle vakken staan open.', false, 9000);
+    await laad();
+  } catch (err) { e.target.disabled = false; melding(err.message, true, 9000); }
 }
 async function start(e) {
   if (!$('#vAkkoord').checked || !$('#vDirect').checked) return melding('Zet eerst beide vinkjes.', true);
@@ -304,13 +377,41 @@ function vraag(titel, tekst, ja, gevaar) {
     d.showModal();
   });
 }
+// ontvangstbewijs na herroepen: wij hebben geen e-mailadres, dus de ouder bewaart het zelf (afdrukken of als PDF opslaan)
+function herroepBewijs() {
+  // net herroepen (deze sessie) of eerder: de server bewaart tijd en bedrag zolang het account bestaat
+  const h = ST && ST.st && ST.st.herroepen, ab = (ST && ST.st && ST.st.abonnement) || {};
+  const b = HERROEP_BEWIJS || (h && h.op ? { op: new Date(h.op), terug: h.terugbetaald || '0.00', pakket: (PAKKET[ab.pakket] || {}).naam || '' } : null);
+  if (!b) return '';
+  let acc = ''; try { acc = sessionStorage.getItem('opn-acc4') || ''; } catch (_) {}
+  const tijd = b.op.toLocaleString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const inhoud = `<h3>Bevestiging van herroepen</h3>
+    <p>Op <b>${esc(tijd)}</b> heeft u de overeenkomst met Op Niveau${b.pakket ? ` (${esc(b.pakket)})` : ''} herroepen${/^[A-Z0-9]{4}$/.test(acc) ? `, account …${esc(acc)}` : ''}. Het abonnement is gestopt en er wordt niets meer afgeschreven.</p>
+    <p>${b.terug !== '0.00' ? `U krijgt <b>€ ${esc(b.terug.replace('.', ','))}</b> terug op de rekening waarmee u betaalde, meestal binnen een paar werkdagen.` : 'Er hoeft niets terugbetaald te worden.'}</p>
+    <p class="klein zacht">Op Niveau, Eikepage 14, 1906 DT Limmen, info@op-niveau.nl, KvK 42237456. Wij sturen geen e-mail, want wij kennen uw e-mailadres niet. Deze bevestiging staat hier zolang uw account bestaat. Wist u het account, dan verdwijnt ze ook. Bewaar haar daarom als bestand of druk haar af.</p>`;
+  const knoppen = `<p class="geenprint"><button class="knop klein" type="button" id="bewijsBestand">Bewaar als bestand</button> <button class="knop klein zacht" type="button" id="bewijsPrint">Afdrukken</button></p>`;
+  // later weer een abonnement gestart: de oude bevestiging staat ingeklapt bovenaan
+  if (!HERROEP_BEWIJS && ab.status && ab.status !== 'beeindigd') return `<details class="kaart herroepbewijs" id="herroepBewijs"><summary>Bevestiging van eerder herroepen</summary><div id="herroepInhoud">${inhoud}</div>${knoppen}</details>`;
+  return `<div class="kaart herroepbewijs" id="herroepBewijs"><div id="herroepInhoud">${inhoud}</div>${knoppen}</div>`;
+}
+// het bewijs als los html-bestand (opent in elke browser, ook zonder internet)
+function bewaarBewijs() {
+  const el = $('#herroepInhoud'); if (!el) return;
+  const html = `<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>Bevestiging van herroepen - Op Niveau</title><style>body{font:16px/1.5 system-ui,sans-serif;max-width:40em;margin:2em auto;padding:0 1em;color:#1b2a4a}</style></head><body>${el.innerHTML}</body></html>`;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+  a.download = 'op-niveau-herroepen.html';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
 async function herroepen(e) {
   const ab = ST.st.abonnement || {};
-  if (!await vraag('Meteen stoppen en geld terug?', `<ul><li>Het abonnement stopt <b>vandaag</b>. Uw kinderen kunnen vanaf nu niet meer oefenen.</li><li>U krijgt terug wat u betaald heeft${ab.status === 'proef' ? ', ook de € 0,01 van het aanmelden' : ' voor de tijd na vandaag'}.</li><li>De voortgang van uw kinderen blijft bewaard.</li></ul>${ab.status === 'proef' ? `<p>Liever de gratis week afmaken (tot en met ${datum(ab.proef_eind)})? Kies dan <b>Nee, terug</b> en daarna <b>Opzeggen</b>.</p>` : ''}`, 'Ja, stop meteen', true)) return;
+  if (!await vraag('Overeenkomst herroepen?', `<ul><li>Het abonnement stopt <b>vandaag</b>. Uw kinderen kunnen vanaf nu niet meer oefenen.</li><li>U krijgt terug wat u betaald heeft${ab.status === 'proef' ? ', ook de € 0,01 van het aanmelden' : ' voor de tijd na vandaag'}.</li><li>De voortgang van uw kinderen blijft bewaard.</li></ul>${ab.status === 'proef' ? `<p>Liever de gratis week afmaken (tot en met ${datum(ab.proef_eind)})? Kies dan <b>Nee, terug</b> en daarna <b>Opzeggen</b>.</p>` : ''}`, 'Bevestig herroepen', true)) return;
   e.target.disabled = true;
   try {
     const j = await functie('ouder', { actie: 'herroepen', bevestig: true });
     melding(j.terugbetaald && j.terugbetaald !== '0.00' ? `Herroepen gelukt. U krijgt € ${j.terugbetaald.replace('.', ',')} terug op uw rekening.` : 'Herroepen gelukt. Er wordt niets meer afgeschreven.');
+    HERROEP_BEWIJS = { op: new Date(), terug: j.terugbetaald || '0.00', pakket: (PAKKET[ab.pakket] || {}).naam || '' };
     await laad();
   } catch (err) { e.target.disabled = false; melding(err.message, true); }
 }
@@ -769,7 +870,10 @@ async function verwijder() {
   toon('#aanmeldUitleg', aanmelden); toon('#aanmeldVervolg', aanmelden); toon('#inlogUitleg', !aanmelden);
   toon('#fAccount', !aanmelden); toon('#herstelBlok', !aanmelden); toon('#oudInlog', !aanmelden && START.has('oud'));   // oude e-mailinlog alleen via account.html?oud=1
   if (KEUZE.pakket) $('#gekozen').textContent = `Uw keuze: ${PAKKET[KEUZE.pakket].naam}${(KEUZE.extra || []).filter(x => x !== KEUZE.pakket).map(x => ' + ' + EXTRA_INFO[x].kort).join('')}, ${PER[KEUZE.plan || 'maand']}. U kunt dit straks nog wijzigen.`;
-  $('#wissel').innerHTML = aanmelden ? `Heeft u al een account? <a href="account.html${START.get('kopen') === 'typen' ? '?kopen=typen&amp;inloggen=1' : ''}">Inloggen</a>` : START.get('kopen') === 'typen' ? 'Nog geen account? <a href="account.html?aanmelden=1&amp;kopen=typen">Koop alleen de typcursus</a> of <a href="account.html?aanmelden=1">meld u aan</a> (eerst 7 dagen gratis)' : 'Nog geen account? <a href="account.html?aanmelden=1">Aanmelden</a> (eerst 7 dagen gratis)';
+  const hash = esc(location.hash || '');
+  $('#wissel').innerHTML = MET_CADEAU ? (aanmelden ? `Heeft u al een account? <a href="account.html?cadeau=1${hash}">Log in</a> en wissel het cadeau daar in.` : `Nog geen account? <a href="account.html?aanmelden=1&amp;cadeau=1${hash}">Wissel uw cadeau in</a> (u krijgt dan een nieuw account).`)
+    : aanmelden ? `Heeft u al een account? <a href="account.html${START.get('kopen') === 'typen' ? '?kopen=typen&amp;inloggen=1' : ''}">Inloggen</a>` : START.get('kopen') === 'typen' ? 'Nog geen account? <a href="account.html?aanmelden=1&amp;kopen=typen">Koop alleen de typcursus</a> of <a href="account.html?aanmelden=1">meld u aan</a> (eerst 7 dagen gratis)' : 'Nog geen account? <a href="account.html?aanmelden=1">Aanmelden</a> (eerst 7 dagen gratis)';
+  if (MET_CADEAU && !aanmelden) $('#inlogUitleg').textContent = 'Log in met uw accountcode. Daarna wisselt u het cadeau in bij "Abonnement".';
   inlogFormulier(laad);
   $('#uitlog').onclick = uitloggen;
   $('#kindNieuwKnop').onclick = () => kindFormulier(null);
@@ -813,6 +917,7 @@ async function verwijder() {
     if (binnen()) { melding('Gelukt, de typcursus staat klaar! Koppel nu bij "Kinderen" het apparaat van uw kind.', false, 9000); try { sessionStorage.removeItem('opniveau-kopen'); } catch (_) {} }
     else melding('We hebben uw betaling nog niet binnen. Vernieuw deze pagina over een paar minuten.', true);
   }
+  if (MET_CADEAU && ST) { const c = $('#cadeauVak'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   if (START.get('kopen') === 'typen' && ST) { const t = $('#typcursus'); if (t && !t.hidden) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   const wacht = () => ST && ST.st.abonnement && ST.st.abonnement.status === 'wacht_op_betaling';
   if (wacht()) {

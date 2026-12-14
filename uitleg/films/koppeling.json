@@ -141,6 +141,24 @@
    "M04.liter",
    "M03.flessen",
    "M2.inhoud"
+  ],
+  "g7-komma-vergelijken": [
+   "G05.kommavergelijk"
+  ],
+  "g7-procent-anker": [
+   "V05.anker"
+  ],
+  "g8-procent-duurder": [
+   "V06.procentstijging"
+  ],
+  "g8-hoeken": [
+   "M06.hoeken"
+  ],
+  "k1-reistijd": [
+   "M07.reistijd"
+  ],
+  "k2-deel-van-deel": [
+   "G08.deelvaneen"
   ]
  },
  "taal": {
@@ -198,6 +216,431 @@
   ],
   "t8-aanhalingstekens": [
    "S4.leestekens"
+  ],
+  "t7-onderwerp": [
+   "Z5.onderwerp"
+  ],
+  "t7-gezegde": [
+   "Z5.wg"
+  ],
+  "t7-jou-jouw": [
+   "Z5.voornaamwoord"
+  ],
+  "t7-dubbelop": [
+   "Z5.dubbelop"
+  ],
+  "t7-hij-vindt": [
+   "S6.ww-mix"
+  ],
+  "t8-lijdend-voorwerp": [
+   "Z6.lv"
+  ],
+  "t8-verbrande": [
+   "S6.ww-bn"
+  ],
+  "t8-want-omdat": [
+   "Z6.zinsbouw"
+  ],
+  "t8-alinea": [
+   "Z6.alinea"
+  ],
+  "t8-voorzetsels": [
+   "Z6.woordsoorten"
+  ]
+ },
+ "typen": {
+  "ty5-thuisrij": [
+   "l1",
+   "l2",
+   "l3",
+   "l4",
+   "l5",
+   "l6"
+  ],
+  "ty6-bovenrij": [
+   "l7",
+   "l8",
+   "l9",
+   "l10",
+   "l11",
+   "l12"
+  ]
+ },
+ "burgerschap": {
+  "bs3-afspraken": [
+   "regels.1",
+   "regels.2"
+  ],
+  "bs5-gemeente": [
+   "bestuur.3",
+   "bestuur.4"
+  ],
+  "bs6-democratie": [
+   "inspraak.4",
+   "inspraak.5"
+  ],
+  "bs6-tweede-kamer": [
+   "rijk.5"
+  ],
+  "bs7-grondwet": [
+   "grondrechten.4",
+   "grondrechten.5"
+  ],
+  "bs7-kinderrechten": [
+   "mensenrechten.5"
+  ],
+  "bs8-nepnieuws": [
+   "desinfo.5",
+   "desinfo.6"
+  ],
+  "bs8-verkiezingen": [
+   "verkiezingen.5",
+   "verkiezingen.6"
+  ]
+ },
+ "lezen": {
+  "b3-titel-plaatje": [
+   "niv1.structuur",
+   "niv1.infereren",
+   "niv2.infereren"
+  ],
+  "b4-wie-wat-waar": [
+   "niv1.bewaken",
+   "niv2.bewaken",
+   "niv3.bewaken",
+   "niv2.structuur"
+  ],
+  "b5-verwijswoorden": [
+   "niv1.verwijzen",
+   "niv2.verwijzen",
+   "niv3.verwijzen",
+   "niv4.verwijzen",
+   "niv5.verwijzen",
+   "niv6.verwijzen",
+   "niv7.verwijzen",
+   "niv8.verwijzen"
+  ],
+  "b5-moeilijk-woord": [
+   "niv1.woord",
+   "niv2.woord",
+   "niv3.woord",
+   "niv4.woord",
+   "niv5.woord",
+   "niv6.woord",
+   "niv7.woord",
+   "niv8.woord"
+  ],
+  "b6-signaalwoorden": [
+   "niv1.signaal",
+   "niv2.signaal",
+   "niv3.signaal",
+   "niv4.signaal",
+   "niv5.signaal",
+   "niv6.signaal",
+   "niv7.signaal",
+   "niv8.signaal",
+   "examen.tekstverband"
+  ],
+  "b6-hoofdgedachte": [
+   "niv3.structuur",
+   "niv4.structuur",
+   "niv5.structuur",
+   "niv6.structuur",
+   "niv7.structuur",
+   "niv8.structuur",
+   "examen.hoofdgedachte"
+  ],
+  "b7-feit-mening": [
+   "niv5.kritisch",
+   "niv6.kritisch",
+   "niv7.kritisch",
+   "niv8.kritisch",
+   "examen.argumentatie"
+  ],
+  "b8-tekstdoel": [
+   "examen.tekstdoel"
+  ]
+ },
+ "geschiedenis": {
+  "gs3-vroeger-nu": [
+   "V1.verandering",
+   "V2.verandering",
+   "V3.verandering",
+   "V1.heden",
+   "V2.heden",
+   "V3.heden"
+  ],
+  "gs4-tijdlijn": [
+   "T1.orden",
+   "T2.orden",
+   "T3.orden",
+   "T4.orden"
+  ],
+  "gs5-eeuwen": [
+   "T1.eeuw",
+   "T2.eeuw",
+   "T3.eeuw",
+   "T4.eeuw",
+   "T5.eeuw",
+   "T6.eeuw",
+   "T1.jaren",
+   "T2.jaren",
+   "T3.jaren",
+   "T4.jaren",
+   "T4.vchr",
+   "T5.vchr"
+  ],
+  "gs5-tien-tijdvakken": [
+   "P1.overzicht",
+   "P2.overzicht",
+   "T2.tijdvakjaar",
+   "T3.tijdvakjaar",
+   "T4.tijdvakjaar",
+   "T5.tijdvakjaar"
+  ],
+  "gs5-hunebedden": [
+   "P1.tv1",
+   "P2.tv1",
+   "B1.tv1",
+   "B2.tv1",
+   "C.1",
+   "C.2"
+  ],
+  "gs5-romeinen": [
+   "P2.tv2",
+   "P3.tv2",
+   "B2.tv2",
+   "B3.tv2",
+   "C.3"
+  ],
+  "gs5-monniken-ridders": [
+   "P2.tv3",
+   "P3.tv3",
+   "B2.tv3",
+   "B3.tv3",
+   "C.4",
+   "C.5"
+  ],
+  "gs6-middeleeuwen": [
+   "T5.periode",
+   "T6.periode",
+   "P3.tv4"
+  ],
+  "gs6-steden-staten": [
+   "P4.tv4",
+   "B3.tv4",
+   "B4.tv4",
+   "C.6",
+   "C.7",
+   "C.8",
+   "C.9"
+  ],
+  "gs6-ontdekkers-hervormers": [
+   "P4.tv5",
+   "P5.tv5",
+   "B4.tv5",
+   "B5.tv5",
+   "C.10",
+   "C.11",
+   "C.12"
+  ],
+  "gs6-gouden-eeuw": [
+   "P5.tv6",
+   "P6.tv6",
+   "B5.tv6",
+   "B6.tv6",
+   "C.13",
+   "C.14",
+   "C.15",
+   "C.16",
+   "C.17",
+   "C.18",
+   "C.19",
+   "C.20",
+   "C.21",
+   "C.22",
+   "C.23"
+  ],
+  "gs6-bronnen": [
+   "R1.inhoud",
+   "R2.inhoud",
+   "R3.inhoud",
+   "R4.inhoud",
+   "R5.inhoud",
+   "R6.inhoud",
+   "R1.soort",
+   "R2.soort",
+   "R3.soort",
+   "R4.soort",
+   "R5.soort",
+   "R6.soort",
+   "R2.maker",
+   "R3.maker",
+   "R4.maker",
+   "R5.maker",
+   "R6.maker"
+  ],
+  "gs7-pruiken-revoluties": [
+   "P6.tv7",
+   "P7.tv7",
+   "B6.tv7",
+   "B7.tv7",
+   "C.24",
+   "C.25",
+   "C.26"
+  ],
+  "gs7-fabrieken": [
+   "P6.tv8",
+   "P7.tv8",
+   "B6.tv8",
+   "B7.tv8",
+   "C.27",
+   "C.28",
+   "C.29",
+   "C.30",
+   "C.31",
+   "C.32",
+   "C.33",
+   "C.34"
+  ],
+  "gs7-oorzaak-gevolg": [
+   "V1.oorzaak",
+   "V2.oorzaak",
+   "V3.oorzaak",
+   "V4.oorzaak",
+   "V5.oorzaak",
+   "V6.oorzaak",
+   "V7.oorzaak",
+   "V8.oorzaak"
+  ],
+  "gs8-tweede-wereldoorlog": [
+   "P7.tv9",
+   "P8.tv9",
+   "B7.tv9",
+   "B8.tv9",
+   "C.35",
+   "C.36",
+   "C.37",
+   "C.38",
+   "C.39"
+  ],
+  "gs8-televisie-computer": [
+   "P8.tv10",
+   "B8.tv10",
+   "C.40",
+   "C.41",
+   "C.42",
+   "C.43",
+   "C.44",
+   "C.45",
+   "C.46",
+   "C.47",
+   "C.48",
+   "C.49",
+   "C.50"
+  ]
+ },
+ "verkeer": {
+  "v3-oversteken": [
+   "1L2"
+  ],
+  "v5-rechts-gaat-voor": [
+   "2V1"
+  ],
+  "v7-dode-hoek": [
+   "3S1"
+  ]
+ },
+ "nt": {
+  "n3-plant": [
+   "D1.plant",
+   "D2.plant"
+  ],
+  "n4-drijven-zinken": [
+   "S1.eigen",
+   "S2.eigen"
+  ],
+  "n5-waterkringloop": [
+   "A3.aarde",
+   "A3.aarde.in",
+   "A4.aarde",
+   "A4.aarde.in",
+   "S3.fase",
+   "S3.fase.in"
+  ],
+  "n5-stroomkring": [
+   "K3.energie",
+   "K3.energie.in",
+   "K4.energie",
+   "K4.energie.in"
+  ],
+  "n6-voedselketen": [
+   "D4.samen",
+   "D4.samen.in",
+   "D5.samen",
+   "D5.samen.in"
+  ],
+  "n7-dag-nacht": [
+   "A5.heelal",
+   "A5.heelal.in",
+   "A6.heelal",
+   "A6.heelal.in",
+   "A7.heelal",
+   "A7.heelal.in"
+  ],
+  "n7-hart": [
+   "M6.lichaam",
+   "M6.lichaam.in",
+   "M7.lichaam",
+   "M7.lichaam.in"
+  ],
+  "n8-geleiders": [
+   "K8.energie",
+   "K8.energie.in",
+   "S8.eigen",
+   "S8.eigen.in"
+  ]
+ },
+ "topo": {
+  "to5-provincies": [
+   "nl-1"
+  ]
+ },
+ "engels": {
+  "e3-groeten": [
+   "M1.groeten"
+  ],
+  "e4-tellen": [
+   "W1.getallen.horen",
+   "W1.getallen.zin",
+   "M1.tellen",
+   "W4.getallen.betekenis",
+   "W4.getallen.vertalen",
+   "W4.getallen.context",
+   "G4.getallen"
+  ],
+  "e5-kleuren": [
+   "W1.kleuren.horen",
+   "W1.kleuren.zin"
+  ],
+  "e6-a-an": [
+   "G3.aan"
+  ],
+  "e6-to-be": [
+   "G3.tobe",
+   "G3.foutwoord"
+  ],
+  "e7-he-plays": [
+   "G5.simple"
+  ],
+  "e8-past-ed": [
+   "G6.past",
+   "G6.foutwoord"
+  ],
+  "e8-vragen-do": [
+   "G4.vragen",
+   "G5.ontkennen",
+   "G6.nl-vragen"
   ]
  }
 }

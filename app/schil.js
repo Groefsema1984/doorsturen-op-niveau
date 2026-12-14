@@ -586,11 +586,15 @@ function route(){
   if (sp) { kiesSpecial(sp[1]); if (!SES) kerstIntro() } else { SES = null; kiesSpecial('kerst'); schilScherm() }
 }
 window.addEventListener('hashchange', route);
-// In de winkel-app: een koppellink opniveau://koppel#n=...&rekenen=... opent de koppelpagina in de app.
+// In de winkel-app: een koppellink (opniveau://koppel#... of vanaf versie 1.2 de gewone link op-niveau.nl/koppel.html#...) opent de koppelpagina in de app.
 (function(){
   const A = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
   if (!A) return;
-  const naar = url => { const m = /^opniveau:\/\/koppel(#\S*)$/.exec(url || ''); if (m) location.href = 'https://op-niveau.nl/koppel.html' + m[1] };
+  // opniveau://koppel#..., of een directe link (https://op-niveau.nl/koppel.html#... of /app/...) die de app opende
+  const naar = url => {
+    const k = schilKoppelDoel(url); if (k) { location.href = /^https:/.test(k) ? k : 'https://op-niveau.nl/koppel.html' + k.slice(k.indexOf('#')); return }
+    const a = /^https:\/\/(?:www\.)?op-niveau\.nl(\/app\/[^\s"'<>]*)$/.exec(url || ''); if (a && location.href !== 'https://op-niveau.nl' + a[1]) location.href = 'https://op-niveau.nl' + a[1];
+  };
   try {
     A.addListener('appUrlOpen', e => naar(e && e.url));
     A.getLaunchUrl().then(x => {
