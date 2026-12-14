@@ -135,6 +135,14 @@ function schilKoppelCode(u){
   return '';
 }
 // Groep één keer kiezen: alleen een getal 3-14 op dit apparaat (3-8 = groep 3-8, 9-14 = klas 1-6). Elk vak leest ?groep= en kiest dan zelf de groep voor.
+// De groep die de ouder bij het aanmelden koos ("groep 5", "klas 2 havo") als getal voor het startscherm: groep 3-8 = 3-8, klas 1-6 = 9-14.
+// Alleen als hier nog geen groep staat: koos het kind zelf al een groep, dan blijft die staan.
+function schilGroepVanOuder(t){
+  const m = /^\s*(groep|klas)\s+(\d+)/i.exec(String(t || '')); if (!m) return;
+  const n = m[1].toLowerCase() === 'groep' ? +m[2] : 8 + +m[2];
+  if (n < 3 || n > 14 || schilGroep()) return;
+  try { localStorage.setItem('opn-groep', String(n)) } catch (e) {}
+}
 function schilGroep(){ try { const n = +localStorage.getItem('opn-groep'); return n >= 3 && n <= 14 ? n : 0 } catch (e) { return 0 } }
 const schilGroepNaam = n => n <= 8 ? 'groep ' + n : 'klas ' + (n - 8);
 function schilGroepKnoppen(n){
@@ -509,6 +517,7 @@ function schilKoppelLink(){
       const sl = JSON.parse(localStorage.getItem('opn-koppel-sleutels') || '{}') || {}, vk = JSON.parse(localStorage.getItem('opn-vakken') || '{}') || {};
       for (const a in j.sleutels) { const v = SCHIL_VAKKEN.find(x => x.id === a); if (!v) continue; sl[a] = { i: j.sleutels[a].i, t: j.sleutels[a].t }; vk[a] = v.url }
       localStorage.setItem('opn-koppel-sleutels', JSON.stringify(sl)); localStorage.setItem('opn-vakken', JSON.stringify(vk));
+      schilGroepVanOuder(j.groep);
       location.replace(location.pathname + (winkelApp() ? '?winkel=1&gekoppeld=1' : '?gekoppeld=1'));
     } catch (e) { fout(e.message || 'Koppelen lukte niet. Controleer je internet en probeer het opnieuw.'); knop.disabled = false; knop.textContent = 'Koppel' }
   };
