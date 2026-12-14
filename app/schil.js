@@ -61,6 +61,31 @@ function schilVoortgang(){
   }
   return o;
 }
+// Stand van alle vakken van de server halen (leerlingdossier), met een apparaatsleutel van dit apparaat.
+// Zo ziet een net gekoppeld apparaat meteen hoe ver het kind is, ook in vakken die hier nog niet open zijn geweest.
+let SCHIL_STAND_BEZIG = false;
+async function schilStandOphalen(){
+  if (SCHIL_STAND_BEZIG) return;
+  let sl = {}; try { sl = JSON.parse(localStorage.getItem('opn-koppel-sleutels') || '{}') || {} } catch (e) {}
+  const app = Object.keys(sl).find(a => sl[a] && sl[a].i && sl[a].t); if (!app) return;
+  try { if (Date.now() - (+localStorage.getItem('opn-stand-t') || 0) < 60e3) return } catch (e) {}
+  SCHIL_STAND_BEZIG = true;
+  try {
+    localStorage.setItem('opn-stand-t', String(Date.now()));
+    const r = await fetch('https://pgdnappzbdlukhtjpkhk.supabase.co/functions/v1/app?app=' + app, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ actie: 'dossier', id: sl[app].i, code: sl[app].t }) });
+    const j = await r.json().catch(() => null);
+    if (!r.ok || !j || !j.vakken) return;
+    const o = JSON.parse(localStorage.getItem('opn-voortgang') || '{}') || {}; let anders = false;
+    for (const id in j.vakken) {
+      const v = SCHIL_VAKKEN.find(x => x.id === id), x = j.vakken[id]; if (!v || !x) continue;
+      const n = +x.n; if (!(n >= 1 && n <= 12)) continue;
+      if (o[id] && (+o[id].t || 0) > (+x.t || 0)) continue;   // wat hier net is teruggemeld, is nieuwer
+      const d = Array.isArray(x.d) ? x.d.slice(0, v.delen.length).map(y => Math.max(0, Math.min(100, +y || 0))) : [];
+      o[id] = { n, p: Math.max(0, Math.min(100, +x.p || 0)), d, h: +x.h || 0, t: +x.t || Date.now() }; anders = true;
+    }
+    if (anders) { localStorage.setItem('opn-voortgang', JSON.stringify(o)); if (!location.hash && document.getElementById('sKop')) schilScherm() }
+  } catch (e) {} finally { SCHIL_STAND_BEZIG = false }
+}
 function schilVoortgangVan(id){ try { return (JSON.parse(localStorage.getItem('opn-voortgang') || '{}') || {})[id] || null } catch (e) { return null } }
 function schilNiveau(g){
   if (!g) return 'Tik om te oefenen';
@@ -364,6 +389,7 @@ function schilScherm(){
     <p class="s-privacy"><button class="s-watis" id="sPrivacy">Wat gebeurt er met jouw gegevens?</button></p>
     ${kerstVoet()}`);
   $('#sPrivacy').onclick = schilPrivacy;
+  schilStandOphalen();
   schilKoppelKnop();
   const gk = $('#sGroepKies'); if (gk) schilGroepKlik(gk);
   const gw = $('#sGroepWijzig'); if (gw) gw.onclick = schilGroepWijzig;
