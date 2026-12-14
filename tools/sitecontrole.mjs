@@ -21,29 +21,28 @@ const ONDERAAN = ['Prijzen', 'Voor scholen', 'Over', 'Waarom het werkt', 'Contac
 const tekst = h => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const linksIn = h => [...h.matchAll(/<a\b[^>]*href="([^"]*)"[^>]*>(.*?)<\/a>/gs)].map(m => ({ href: ont(m[1]), tekst: tekst(m[2]) }));
 
-// 1. Vakknoppen op de voorpagina: elk vak een Instaptoets en een Meer over.
+// 1. Vakkaarten op de voorpagina: alleen "Meer over <vak>", nooit naar een instaptoets (Sander 14-12).
 const VAKKEN = {
   'Rekenen': 'rekenenopniveau.nl', 'Taal': 'taal-op-niveau.nl', 'Topo': 'topoopniveau.nl', 'Engels': 'engelsopniveau.nl',
   'Begrijpend Lezen': 'begrijpend-lezen/', 'Natuur & Techniek': 'natuurentechniekopniveau.nl', 'Burgerschap': 'burgerschapopniveau.nl',
   'Geschiedenis': 'geschiedenisopniveau.nl', 'Verkeer': 'verkeeropniveau.nl', 'Typen': 'typenopniveau.nl'
 };
+// vakken met een eigen uitlegpagina: daar moeten "Meer over" en de onderbalk naartoe
+const UITLEG = { 'Natuur & Techniek': 'https://natuurentechniekopniveau.nl/uitleg/', 'Burgerschap': 'https://burgerschapopniveau.nl/uitleg/',
+  'Geschiedenis': 'https://geschiedenisopniveau.nl/uitleg/', 'Verkeer': 'https://verkeeropniveau.nl/uitleg/', 'Begrijpend Lezen': 'begrijpend-lezen/uitleg/' };
 {
   const h = lees('index.html');
-  const blok = h.slice(h.indexOf('id="vakken"'));
-  const doe = [...blok.matchAll(/<a class="vp-vk-doe" href="([^"]*)">([^<]*)<\/a>/g)].map(m => ({ href: ont(m[1]), t: m[2] }));
+  const blok = h.slice(h.indexOf('id="vakken"'), h.indexOf('</section>', h.indexOf('id="vakken"')));
+  if (/class="vp-vk-doe"|>Instaptoets</.test(blok)) fout('index.html', 'vakkaarten hebben nog een knop Instaptoets');
   const uit = [...blok.matchAll(/<a class="vp-vk-uitleg" href="([^"]*)">([^<]*)<\/a>/g)].map(m => ({ href: ont(m[1]), t: ont(m[2]) }));
-  if (doe.length !== 10) fout('index.html', `${doe.length} Instaptoets-knoppen, verwacht 10`);
   if (uit.length !== 10) fout('index.html', `${uit.length} Meer over-knoppen, verwacht 10`);
-  for (const d of doe) {
-    if (d.t !== 'Instaptoets') fout('index.html', `knop heet "${d.t}" in plaats van "Instaptoets" (${d.href})`);
-    if (!/[?&]test=1\b/.test(d.href)) fout('index.html', `Instaptoets zonder test=1: ${d.href}`);
-  }
   for (const [vak, adres] of Object.entries(VAKKEN)) {
     const u = uit.find(x => x.t === 'Meer over ' + vak);
     if (!u) { fout('index.html', `geen knop "Meer over ${vak}"`); continue; }
     if (!u.href.includes(adres)) fout('index.html', `"Meer over ${vak}" wijst naar ${u.href}`);
+    if (/[?&]test=1\b/.test(u.href)) fout('index.html', `"Meer over ${vak}" opent de instaptoets`);
+    if (UITLEG[vak] && !u.href.endsWith(UITLEG[vak])) fout('index.html', `"Meer over ${vak}" moet naar ${UITLEG[vak]}`);
     if (/^https:/.test(u.href) && !/[?&]schil=0\b/.test(u.href) && !/\/uitleg\/$/.test(u.href)) fout('index.html', `"Meer over ${vak}" zonder schil=0 (dan kan de toets openen)`);
-    if (!doe.some(d => d.href.includes(adres))) fout('index.html', `geen Instaptoets voor ${vak}`);
   }
 }
 
@@ -62,6 +61,13 @@ for (const p of PAGINAS) {
   const onder = (h.match(/<nav[^>]*aria-label="Onderaan">([\s\S]*?)<\/nav>/) || [])[1];
   if (!onder) fout(p, 'geen menu Onderaan');
   else { const t = linksIn(onder).map(l => l.tekst); if (t.join('|') !== ONDERAAN.join('|')) fout(p, `onderaan staat ${t.join(', ')}`); }
+  }
+  // onderbalk "Meer vakken": vakken met een uitlegpagina gaan daarheen, nooit naar de instaptoets (Sander 14-12)
+  const meer = (h.match(/<h2>Meer vakken<\/h2>([\s\S]*?)<\/ul>/) || [])[1];
+  if (meer) for (const l of linksIn(meer)) {
+    const vak = l.tekst.replace(/&amp;/g, '&');
+    if (/[?&]test=1\b/.test(l.href)) fout(p, `onderbalk: ${vak} opent de instaptoets`);
+    if (UITLEG[vak] && !l.href.endsWith(UITLEG[vak].replace(/^begrijpend/, '/begrijpend'))) fout(p, `onderbalk: ${vak} moet naar ${UITLEG[vak]} (nu ${l.href})`);
   }
   if (/data-thema="donker"/.test(h) || !/<html[^>]*data-thema="licht"/.test(h)) fout(p, 'niet altijd licht (data-thema="licht" ontbreekt)');
   if (/style="/.test(h)) fout(p, 'inline style (mag niet door de CSP)');
