@@ -9,6 +9,7 @@
 .dm-vak small{color:#5B6478}
 .dm-vak.dicht{background:#F1F3F7;border-style:dashed}
 .dm-vak.dicht img{opacity:.55}
+.dm-klas{margin:0 0 1.25rem}
 .dm-twee{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
 @media (max-width:760px){.dm-twee{grid-template-columns:1fr}}
 .dm-film{margin:0}

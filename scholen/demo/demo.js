@@ -48,6 +48,13 @@
     nakijken(c, function () { if (klaarzetten(c)) location.href = naar; else nietGelukt(); });
   }
   start.addEventListener('click', function () { openen('../../app/'); });
+  // Stap 2: dezelfde democode opent het dashboard van de leerkracht met de proefleerlingen van deze code (Demoklas, zonder namen).
+  var klas = document.getElementById('dmKlas');
+  if (klas) klas.addEventListener('click', function () {
+    var c = code();
+    if (!c) { document.getElementById('code').scrollIntoView(); veld.focus(); uitleg.textContent = 'Typ eerst de democode uit onze mail (8 tekens).'; return; }
+    nakijken(c, function () { location.href = 'https://rekenenopniveau.nl/?demoklas=' + encodeURIComponent(c); });
+  });
   // Een vaktegel opent dat vak meteen, als leerling (?schil=1): met de knop ← Alle vakken komt u op het startscherm.
   vakken.forEach(function (a) {
     a.addEventListener('click', function (e) { e.preventDefault(); openen('../../app/?open=' + idVan(a.getAttribute('data-vak'))); });
