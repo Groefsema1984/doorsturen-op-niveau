@@ -141,6 +141,24 @@
    "M04.liter",
    "M03.flessen",
    "M2.inhoud"
+  ],
+  "g7-komma-vergelijken": [
+   "G05.kommavergelijk"
+  ],
+  "g7-procent-anker": [
+   "V05.anker"
+  ],
+  "g8-procent-duurder": [
+   "V06.procentstijging"
+  ],
+  "g8-hoeken": [
+   "M06.hoeken"
+  ],
+  "k1-reistijd": [
+   "M07.reistijd"
+  ],
+  "k2-deel-van-deel": [
+   "G08.deelvaneen"
   ]
  },
  "taal": {
@@ -198,6 +216,36 @@
   ],
   "t8-aanhalingstekens": [
    "S4.leestekens"
+  ],
+  "t7-onderwerp": [
+   "Z5.onderwerp"
+  ],
+  "t7-gezegde": [
+   "Z5.wg"
+  ],
+  "t7-jou-jouw": [
+   "Z5.voornaamwoord"
+  ],
+  "t7-dubbelop": [
+   "Z5.dubbelop"
+  ],
+  "t7-hij-vindt": [
+   "S6.ww-mix"
+  ],
+  "t8-lijdend-voorwerp": [
+   "Z6.lv"
+  ],
+  "t8-verbrande": [
+   "S6.ww-bn"
+  ],
+  "t8-want-omdat": [
+   "Z6.zinsbouw"
+  ],
+  "t8-alinea": [
+   "Z6.alinea"
+  ],
+  "t8-voorzetsels": [
+   "Z6.woordsoorten"
   ]
  }
 }
