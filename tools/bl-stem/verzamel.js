@@ -6,7 +6,7 @@ const fs = require('fs'), path = require('path'), vm = require('vm');
 const MAP = path.join(__dirname, '..', '..', 'begrijpend-lezen');
 const ctx = { window: {}, localStorage: { getItem: () => null, setItem: () => {} }, console, module: undefined };
 vm.createContext(ctx);
-for (const f of ['aoede.js', 'bl-teksten.js', 'bl.js']) vm.runInContext(fs.readFileSync(path.join(MAP, f), 'utf8'), ctx, { filename: f });
+for (const f of ['aoede.js', 'bl-teksten.js', 'bl-teksten-vo.js', 'bl.js']) vm.runInContext(fs.readFileSync(path.join(MAP, f), 'utf8'), ctx, { filename: f });
 const uit = vm.runInContext(`(() => {
   const m = new Map();
   const voeg = (stukken, niv) => voorleesZinnen(stukken).forEach(z => { const k = zinSleutel(z), o = m.get(k); if (!o) m.set(k, { k, t: z, niv }); else if (niv < o.niv) o.niv = niv; });

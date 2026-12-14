@@ -57,11 +57,11 @@ const BL_KLASSEN = [9, 10, 11, 12];
 const BL_BOVENBOUW = [13, 14, 15, 16, 17];
 const BL_BB_NIV = { 13: 10, 14: 11, 15: 10, 16: 11, 17: 12 };
 const BL_BB_NAAM = { 13: 'havo 4', 14: 'havo 5', 15: 'vwo 4', 16: 'vwo 5', 17: 'vwo 6' };
-const nivKlaar = n => BL_TEKSTEN.filter(t => t.niv === n && !t.toets && !t.instap).length >= 24;
+const nivKlaar = n => (n >= 7 && typeof BL_VO_KLAAR !== 'undefined' && BL_VO_KLAAR && !globalThis.BL_VO) || BL_TEKSTEN.filter(t => t.niv === n && !t.toets && !t.instap).length >= 24;   // VO nog niet geladen: bl-teksten-vo.js heeft alle niveaus
 const bovenbouwOpen = () => BL_BOVENBOUW.filter(g => nivKlaar(BL_BB_NIV[g]));
 const lijstNamen = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' en ' + l[l.length - 1];
 // De klassen verschijnen pas in het keuzemenu als niveau 7-9 helemaal gevuld is (24 teksten per niveau).
-const voKlaar = () => [7, 8, 9].every(n => BL_TEKSTEN.filter(t => t.niv === n && !t.toets && !t.instap).length >= 24);
+const voKlaar = () => (typeof BL_VO_KLAAR !== 'undefined' && BL_VO_KLAAR) || [7, 8, 9].every(n => BL_TEKSTEN.filter(t => t.niv === n && !t.toets && !t.instap).length >= 24);   // VO-inhoud staat in bl-teksten-vo.js en wordt pas geladen als het nodig is
 const naamGroep = g => g <= 8 ? `groep ${g}` : g === 12 ? 'klas 4 vmbo' : BL_BB_NAAM[g] || `klas ${g - 8}`;
 const naamNiv = n => n <= 6 ? `groep ${n + 2}` : n === 9 ? 'klas 3 en 4 vmbo' : n === 10 ? 'havo 4 en vwo 4' : n === 11 ? 'havo 5 en vwo 5' : n === 12 ? 'vwo 6' : `klas ${n - 6}`;
 const hoofd = t => t.charAt(0).toUpperCase() + t.slice(1);
@@ -660,10 +660,19 @@ function afronden(goed, vh, fb){
   const vandaag = new Date().toISOString().slice(0, 10); if (!B.dagen.includes(vandaag)) B.dagen = B.dagen.concat(vandaag).slice(-60);
   blBewaar();
   const knoppen = [];
-  if (!telt && !SES.isExtra) knoppen.push(`<button class="on-knop on-knop-actie" id="blExtra">Probeer een vergelijkbare opgave</button>`);
+  // Frustratie-noodrem (platformadvies 12-12, V5; zoals de leermotor van de andere vakken): is ook de vergelijkbare opgave
+  // niet in één keer goed, dan deze deelvaardigheid niet nog eens in deze ronde. Hij komt over 2 dagen terug (herhaalritme)
+  // en het kind kan eerst een korte tekst doen met een deelvaardigheid die het al goed kan.
+  const rem = SES.isExtra && !telt && !item.succes;
+  if (rem) { SES.rem = Object.assign({}, SES.rem, { [vh]: 1 }); const x = vhVan(vh); x.stap = 0; x.due = nu() + BL_RITME[0] * BL_DAG; blBewaar() }
+  const sterk = rem ? vhOpen().filter(k => k !== vh && vhPct(k) >= 50).sort((a, b) => vhPct(b) - vhPct(a))[0] : null;
+  if (rem) $('#blFb').insertAdjacentHTML('beforeend', `<div class="k-fb bl-noodrem"><p><b>Even iets anders.</b> ${esc(BL_VH[vh].naam)} is nu nog lastig. Dat hoort bij leren. Over twee dagen oefen je het weer${sterk ? ', eerst doe je iets wat je al goed kunt' : ''}.</p></div>`);
+  if (sterk) knoppen.push(`<button class="on-knop on-knop-actie" id="blSucces">Een korte tekst die je al kunt</button>`);
+  if (!telt && !SES.isExtra && !(SES.rem && SES.rem[vh])) knoppen.push(`<button class="on-knop on-knop-actie" id="blExtra">Probeer een vergelijkbare opgave</button>`);
   const laatste = !SES.isExtra && SES.i + 1 >= SES.rij.length;
   knoppen.push(`<button class="on-knop ${knoppen.length ? 'on-knop-rand donker' : 'on-knop-actie'}" id="blVerder">${SES.isExtra ? 'Terug naar de tekst →' : laatste ? 'Klaar, bekijk je resultaat' : 'Volgende vraag →'}</button>`);
   $('#blKnoppen').innerHTML = knoppen.join('');
+  if ($('#blSucces')) $('#blSucces').onclick = () => { const m = kiesMicro(sterk, SES.vormen, item.tekst.id); SES.extra = { tekst: m, q: m.q, micro: true, succes: true }; volgende() };
   if ($('#blExtra')) $('#blExtra').onclick = () => { const m = kiesMicro(vh, SES.vormen, item.tekst.id); SES.extra = { tekst: m, q: m.q, micro: true }; SES.i++; volgende() };
   $('#blVerder').onclick = () => { if (!SES.isExtra) SES.i++; volgende() };
   ($('#blExtra') || $('#blVerder')).focus();
@@ -871,4 +880,7 @@ function toetsUitslag(s){
   $('#blThuis').onclick = thuis;
 }
 
-if (typeof document !== 'undefined' && document.getElementById('app')) blStart();
+// Pas starten als alle scripts geladen zijn: dan doen de aanvullingen (bl-steun, bl-samenvat, bl-open, bl-vo) ook mee op het
+// eerste scherm. De demo (bl-demo.js) tekent zelf zijn eerste scherm.
+function blStartNaLaden(){ if (typeof BL_DEMO !== 'undefined' && BL_DEMO) return; blStart() }
+if (typeof document !== 'undefined' && document.getElementById('app')) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', blStartNaLaden); else blStartNaLaden() }
