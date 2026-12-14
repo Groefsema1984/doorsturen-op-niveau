@@ -115,7 +115,16 @@ for (const b of bestanden) {
   if (INHOUD && b.startsWith(INHOUD + path.sep)) continue;
   const src = fs.readFileSync(path.join(ROOT, b), 'utf8');
   if (b.endsWith('.html')) {
-    const zonderScript = src.replace(/<script[\s\S]*?<\/script>/gi, m => { haalUitJs(m.replace(/^<script[^>]*>|<\/script>$/gi, ''), b); return ' '; });
+    const zonderScript = src.replace(/<script[\s\S]*?<\/script>/gi, m => {
+      const inhoud = m.replace(/^<script[^>]*>|<\/script>$/gi, '');
+      // JSON-LD is geen JavaScript: lees de teksten eruit (FAQ-antwoorden e.d.) in plaats van het als code te parsen.
+      if (/^<script[^>]*type="application\/ld\+json"/i.test(m)) {
+        const lees = v => { if (typeof v === 'string') { if (/\s/.test(v) && !/^https?:/.test(v)) voegToe(v, b); } else if (v && typeof v === 'object') Object.values(v).forEach(lees); };
+        try { lees(JSON.parse(inhoud)); } catch { console.warn(`  (JSON-LD in ${b} is geen geldige JSON)`); }
+        return ' ';
+      }
+      haalUitJs(inhoud, b); return ' ';
+    });
     voegToe(zonderScript.replace(/<head[\s\S]*?<\/head>/i, ' '), b);
     for (const m of src.matchAll(/<(?:title|meta[^>]+name="description")[^>]*?(?:content="([^"]+)"|>([^<]+)<)/gi)) voegToe(m[1] || m[2] || '', b);
     continue;
