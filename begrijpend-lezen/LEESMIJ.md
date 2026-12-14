@@ -187,3 +187,7 @@ Extra: **Zo doe je dat** (`BL_VOORDOEN`): per vaardigheid doet een goede lezer h
 ## Zwakke begrippen in herhalen
 
 Een examenbegrip dat in een oefenexamen onder de 75% bleef (`B.zwak`), krijgt een herhaalmoment in `B.bg` (zelfde ritme 2/7/14/30/60 dagen). Een herhaalronde neemt hoogstens 2 zwakke begrippen mee, met steeds een volgende vraag uit de oefentekst van het begrip. Is een begrip twee keer achter elkaar goed in het herhalen, of wordt het begrip zelf goed geoefend, dan is het niet meer zwak. Test: `node tools/bl-begripherhaaltest.js`.
+
+## Leesnorm per zin
+
+Vaste regel (kwaliteitsronde 14-12): een zin in vraag, keuze, hint of uitleg is op niveau 1-2 (groep 3-4) hoogstens 8 woorden, op niveau 3-4 (groep 5-6) hoogstens 12 en op niveau 5-6 (groep 7-8) hoogstens 15. Citaten van 12 of meer tekens tussen aanhalingstekens tellen niet mee. `node tools/bl-leesnorm.js` blokkeert in de controle; de leesteksten zelf worden alleen geteld. Nieuwe of gewijzigde zinnen krijgen een nieuwe stem: verhoog `tools/bl-stem/start.txt`.

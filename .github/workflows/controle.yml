@@ -47,3 +47,4 @@ jobs:
           node tools/bl-vo-laadtest.js
           node tools/bl-filmtest.js
           node tools/bl-begripherhaaltest.js
+          node tools/bl-leesnorm.js
