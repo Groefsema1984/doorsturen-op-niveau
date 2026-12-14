@@ -297,5 +297,68 @@
    "verkiezingen.5",
    "verkiezingen.6"
   ]
+ },
+ "lezen": {
+  "b3-titel-plaatje": [
+   "niv1.structuur",
+   "niv1.infereren",
+   "niv2.infereren"
+  ],
+  "b4-wie-wat-waar": [
+   "niv1.bewaken",
+   "niv2.bewaken",
+   "niv3.bewaken",
+   "niv2.structuur"
+  ],
+  "b5-verwijswoorden": [
+   "niv1.verwijzen",
+   "niv2.verwijzen",
+   "niv3.verwijzen",
+   "niv4.verwijzen",
+   "niv5.verwijzen",
+   "niv6.verwijzen",
+   "niv7.verwijzen",
+   "niv8.verwijzen"
+  ],
+  "b5-moeilijk-woord": [
+   "niv1.woord",
+   "niv2.woord",
+   "niv3.woord",
+   "niv4.woord",
+   "niv5.woord",
+   "niv6.woord",
+   "niv7.woord",
+   "niv8.woord"
+  ],
+  "b6-signaalwoorden": [
+   "niv1.signaal",
+   "niv2.signaal",
+   "niv3.signaal",
+   "niv4.signaal",
+   "niv5.signaal",
+   "niv6.signaal",
+   "niv7.signaal",
+   "niv8.signaal",
+   "examen.tekstverband"
+  ],
+  "b6-hoofdgedachte": [
+   "niv3.structuur",
+   "niv4.structuur",
+   "niv5.structuur",
+   "niv6.structuur",
+   "niv7.structuur",
+   "niv8.structuur",
+   "examen.hoofdgedachte"
+  ],
+  "b7-feit-mening": [
+   "niv5.kritisch",
+   "niv6.kritisch",
+   "niv7.kritisch",
+   "niv8.kritisch",
+   "examen.argumentatie"
+  ],
+  "b8-tekstdoel": [
+   "examen.tekstdoel"
+  ]
  }
 }
