@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="../../huisstijl/logo/png/icoon-vierkant-180.png">
 <link rel="stylesheet" href="../../huisstijl/op-niveau.css">
 <link rel="stylesheet" href="../../site.css?v=32">
-<link rel="stylesheet" href="demo.css?v=5">
+<link rel="stylesheet" href="demo.css?v=7">
 <script src="../../js/winkel.js"></script>
 </head>
 <body class="on-body">
@@ -126,8 +126,8 @@
     <figure class="dm-film groot"><video controls playsinline preload="none" poster="../../media/uitleg-poster.jpg?v=4"><source src="../../media/uitleg-v4.mp4?v=5" type="video/mp4">Uw browser kan dit filmpje niet afspelen.</video><figcaption><b>Voor de leerling</b> · instaptoets, oefenen, uitleg en herhalen, drie minuten</figcaption></figure>
   </div>
   <div class="sectiekop dm-tussen">
-    <h3>Uitlegfilmpjes per vak en per groep</h3>
-    <p>Korte uitleg van ongeveer een minuut, met voorleesstem en ondertitels. Dit zijn dezelfde filmpjes als in de app. In Rekenen biedt de app het filmpje aan als een kind twee keer een fout maakt bij hetzelfde onderwerp. Nieuwe filmpjes verschijnen hier vanzelf.</p>
+    <h3>Uitlegfilmpjes: één voorbeeld per vak</h3>
+    <p>In de app staan per vak korte uitlegfilmpjes van ongeveer een minuut, met voorleesstem en ondertitels. Maakt een kind twee keer een fout bij hetzelfde onderwerp, dan biedt de app het passende filmpje aan. Hier ziet u per vak één voorbeeld. Voor de andere vakken volgen de filmpjes binnenkort.</p>
   </div>
   <div id="dmFilms" data-bron="../../uitleg/films/"><p class="klein">De filmpjes worden geladen.</p></div>
 </section>
@@ -145,13 +145,27 @@
 </section>
 
 <section id="contact">
-  <div class="on-kaart school">
-    <div>
-      <div class="on-label">Kennismaken</div>
-      <h2>Vragen, of wilt u starten?</h2>
-      <p>Voorlopig is Op Niveau gratis voor scholen. We laten het graag zien, op school of online.</p>
-    </div>
-    <a class="on-knop on-knop-actie" href="../../contact.html">Plan een kennismaking</a>
+  <div class="on-kaart dm-contact">
+    <div class="on-label">Kennismaken</div>
+    <h2>Vragen, of wilt u starten?</h2>
+    <p>Voorlopig is Op Niveau gratis voor scholen. We laten het graag zien, op school of online. Vul in wat u wilt weten: uw eigen mailprogramma opent dan met een kant-en-klare mail aan ons. Deze pagina bewaart niets.</p>
+    <form id="dmVraag" class="dm-vraag" novalidate>
+      <fieldset>
+        <legend>Waarmee kunnen we u helpen?</legend>
+        <label><input type="checkbox" name="wens" value="Ik ontvang graag meer informatie." checked> Meer informatie ontvangen</label>
+        <label><input type="checkbox" name="wens" value="Ik wil graag een kennismaking plannen, op school of online."> Een kennismaking plannen</label>
+        <label><input type="checkbox" name="wens" value="Ik heb graag een nieuwe democode."> Een nieuwe democode</label>
+      </fieldset>
+      <div class="dm-velden">
+        <label>Uw school <small>(mag leeg)</small><input type="text" name="school" maxlength="80" autocomplete="organization"></label>
+        <label>Uw rol
+          <select name="rol"><option value="">Kies…</option><option>Leerkracht</option><option>Intern begeleider</option><option>Directie</option><option>ICT</option><option>Bestuur</option><option>Anders</option></select>
+        </label>
+      </div>
+      <label>Uw vraag of opmerking <small>(mag leeg)</small><textarea name="bericht" rows="4" maxlength="1500"></textarea></label>
+      <p><button type="submit" class="on-knop on-knop-actie">Maak de mail klaar</button></p>
+      <p class="klein" id="dmVraagUitleg" aria-live="polite">Opent er niets? Mail dan naar <a href="mailto:info@op-niveau.nl">info@op-niveau.nl</a>.</p>
+    </form>
   </div>
 </section>
 
@@ -166,6 +180,7 @@
 </div></footer>
 <script src="../../js/sociaal.js?v=5"></script>
 <script src="demo.js?v=3"></script>
-<script src="films.js?v=1"></script>
+<script src="films.js?v=2"></script>
+<script src="vraag.js?v=1"></script>
 </body>
 </html>
