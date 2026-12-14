@@ -605,5 +605,42 @@
   "to5-provincies": [
    "nl-1"
   ]
+ },
+ "engels": {
+  "e3-groeten": [
+   "M1.groeten"
+  ],
+  "e4-tellen": [
+   "W1.getallen.horen",
+   "W1.getallen.zin",
+   "M1.tellen",
+   "W4.getallen.betekenis",
+   "W4.getallen.vertalen",
+   "W4.getallen.context",
+   "G4.getallen"
+  ],
+  "e5-kleuren": [
+   "W1.kleuren.horen",
+   "W1.kleuren.zin"
+  ],
+  "e6-a-an": [
+   "G3.aan"
+  ],
+  "e6-to-be": [
+   "G3.tobe",
+   "G3.foutwoord"
+  ],
+  "e7-he-plays": [
+   "G5.simple"
+  ],
+  "e8-past-ed": [
+   "G6.past",
+   "G6.foutwoord"
+  ],
+  "e8-vragen-do": [
+   "G4.vragen",
+   "G5.ontkennen",
+   "G6.nl-vragen"
+  ]
  }
 }
