@@ -9,7 +9,23 @@
   "background_color": "#0C1D48",
   "theme_color": "#0C1D48",
   "icons": [
-    { "src": "../huisstijl/logo/png/icoon-vierkant-180.png", "sizes": "180x180", "type": "image/png" },
-    { "src": "../huisstijl/logo/icoon.svg", "sizes": "any", "type": "image/svg+xml" }
-  ]
+    {
+      "src": "../huisstijl/logo/png/icoon-vierkant-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "../huisstijl/logo/icoon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "related_applications": [
+    {
+      "platform": "play",
+      "url": "https://play.google.com/store/apps/details?id=nl.opniveau.app",
+      "id": "nl.opniveau.app"
+    }
+  ],
+  "prefer_related_applications": true
 }
