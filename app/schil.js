@@ -578,7 +578,9 @@ function schilOpening(){
   o.onclick = weg; document.body.appendChild(o); setTimeout(weg, 1700);
 }
 // In de winkel-app: geen link naar de site met prijzen (regels App Store en Google Play).
-if (winkelApp()) { const a = document.querySelector('.app-site'); if (a) a.hidden = true; document.documentElement.classList.add('winkel') }
+// in het geïnstalleerde programma (winkel-app of beginscherm) geen link naar de website
+if (schilGeinstalleerd()) { const a = document.querySelector('.app-site'); if (a) a.hidden = true }
+if (winkelApp()) document.documentElement.classList.add('winkel')
 function route(){
   schilSluit();
   const sp = /^#(kerst|nieuwjaar)$/.exec(location.hash);
