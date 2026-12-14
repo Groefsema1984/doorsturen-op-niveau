@@ -172,3 +172,10 @@ Extra: **Zo doe je dat** (`BL_VOORDOEN`): per vaardigheid doet een goede lezer h
 
 ## Kerndoelen
 `kerndoelen/koppeling.json` koppelt elk leerdoel (niveau x deelvaardigheid, examenbegrip, samenvatten, lezen voor je plezier) aan de kerndoelen Nederlands (Stb. 2026, 198), in dezelfde vorm als Taal op Niveau. Maken: `node tools/bl-kerndoelen.js`; de controle (`--check`) faalt als het bestand niet bij de teksten past.
+
+## Twee inhoudsbestanden (sinds 14-12)
+- `bl-teksten.js`: groep 3-8 (niveau 1-6), Leer samenvatten, voordoen, thema's en voorkennis van de basisschool.
+- `bl-teksten-vo.js`: voortgezet onderwijs (niveau 7-12), examenbegrippen, oefenexamens en open examenvragen. Nieuwe VO-inhoud hoort hier, binnen de functie `blVoInhoud` (vóór de sluitende `}`).
+- `bl-vo.js` laadt het VO-bestand alleen als het nodig is: bij een bewaarde klas, een klas uit de app of de demo meteen, anders zodra een kind een klas kiest of er via het account een VO-niveau binnenkomt. Test: `node tools/bl-vo-laadtest.js`.
+- In Node (alle tools) voegt `bl-teksten.js` het VO-bestand zelf toe, dus `require('bl-teksten.js')` geeft alles. Tools die met `vm` werken laden beide bestanden.
+- Na een wijziging: `?v=` van het gewijzigde bestand ophogen, ook in `BL_VO_BESTAND` in bl-vo.js.

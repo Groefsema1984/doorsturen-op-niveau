@@ -57,11 +57,11 @@ const BL_KLASSEN = [9, 10, 11, 12];
 const BL_BOVENBOUW = [13, 14, 15, 16, 17];
 const BL_BB_NIV = { 13: 10, 14: 11, 15: 10, 16: 11, 17: 12 };
 const BL_BB_NAAM = { 13: 'havo 4', 14: 'havo 5', 15: 'vwo 4', 16: 'vwo 5', 17: 'vwo 6' };
-const nivKlaar = n => BL_TEKSTEN.filter(t => t.niv === n && !t.toets && !t.instap).length >= 24;
+const nivKlaar = n => (n >= 7 && typeof BL_VO_KLAAR !== 'undefined' && BL_VO_KLAAR && !globalThis.BL_VO) || BL_TEKSTEN.filter(t => t.niv === n && !t.toets && !t.instap).length >= 24;   // VO nog niet geladen: bl-teksten-vo.js heeft alle niveaus
 const bovenbouwOpen = () => BL_BOVENBOUW.filter(g => nivKlaar(BL_BB_NIV[g]));
 const lijstNamen = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' en ' + l[l.length - 1];
 // De klassen verschijnen pas in het keuzemenu als niveau 7-9 helemaal gevuld is (24 teksten per niveau).
-const voKlaar = () => [7, 8, 9].every(n => BL_TEKSTEN.filter(t => t.niv === n && !t.toets && !t.instap).length >= 24);
+const voKlaar = () => (typeof BL_VO_KLAAR !== 'undefined' && BL_VO_KLAAR) || [7, 8, 9].every(n => BL_TEKSTEN.filter(t => t.niv === n && !t.toets && !t.instap).length >= 24);   // VO-inhoud staat in bl-teksten-vo.js en wordt pas geladen als het nodig is
 const naamGroep = g => g <= 8 ? `groep ${g}` : g === 12 ? 'klas 4 vmbo' : BL_BB_NAAM[g] || `klas ${g - 8}`;
 const naamNiv = n => n <= 6 ? `groep ${n + 2}` : n === 9 ? 'klas 3 en 4 vmbo' : n === 10 ? 'havo 4 en vwo 4' : n === 11 ? 'havo 5 en vwo 5' : n === 12 ? 'vwo 6' : `klas ${n - 6}`;
 const hoofd = t => t.charAt(0).toUpperCase() + t.slice(1);

@@ -8,7 +8,7 @@ const fs = require('fs'), path = require('path'), vm = require('vm');
 const MAP = path.join(__dirname, '..', 'begrijpend-lezen');
 const ctx = { window: {}, localStorage: { getItem: () => null, setItem: () => {} }, console, module: undefined };
 vm.createContext(ctx);
-for (const f of ['aoede.js', 'bl-teksten.js', 'bl.js']) vm.runInContext(fs.readFileSync(path.join(MAP, f), 'utf8'), ctx, { filename: f });
+for (const f of ['aoede.js', 'bl-teksten.js', 'bl-teksten-vo.js', 'bl.js']) vm.runInContext(fs.readFileSync(path.join(MAP, f), 'utf8'), ctx, { filename: f });
 const D = vm.runInContext('({ vh: Object.keys(BL_VH), teksten: BL_TEKSTEN.map(t => ({ niv: t.niv, soort: t.soort, vh: t.vragen.map(q => q.vh || t.vh) })), micro: BL_MICRO.map(m => ({ niv: m.niv, vh: m.vh })), begrippen: BL_BEGRIPPEN.map(b => ({ id: b.id, naam: b.naam, vanaf: b.vanaf || 0 })), samenvat: (typeof BL_SAMENVAT !== "undefined" ? BL_SAMENVAT : []).map(t => t.niv) })', ctx);
 
 const DOEL = { '2A': 'Begrip van zakelijke en literaire teksten', '2B': 'Evalueren van en reflecteren op zakelijke en literaire teksten',
