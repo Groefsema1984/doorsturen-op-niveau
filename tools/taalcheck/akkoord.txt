@@ -73,9 +73,11 @@ MORFOLOGIK_RULE_NL_NL | Ded | In Rusland brengt Ded Moroz de cadeaus met oud en 
 MORFOLOGIK_RULE_NL_NL | Ded | La Befana komt in Italië pas in de nacht voor Driekoningen. Ded Moroz betekent Grootvader Vorst.
 MORFOLOGIK_RULE_NL_NL | Dunlosky | Dunlosky e.a. (2013), Improving students' learning with effective learning techniques: psychologicalscience.org
 MORFOLOGIK_RULE_NL_NL | Dyscalculiemodus | Dyscalculiemodus: extra tijd, hulpkaarten bij rekenen en uitleg in kleine stapjes.
+MORFOLOGIK_RULE_NL_NL | Dyscalculiemodus | Ja. In uw account zet u per kind de dyslexiemodus of de dyscalculiemodus aan. Dyslexiemodus: in de meeste vakken worden de vragen voorgelezen, uw kind krijgt ex
 MORFOLOGIK_RULE_NL_NL | Dyslexiemodus | Dyslexiemodus en dyscalculiemodus inbegrepen. Bij elk abonnement, zonder meerprijs. Wat houdt het in?
 MORFOLOGIK_RULE_NL_NL | Dyslexiemodus | Dyslexiemodus: de vragen worden voorgelezen, uw kind krijgt extra tijd en de tekst krijgt meer ruimte.
 MORFOLOGIK_RULE_NL_NL | Dyslexiemodus | Dyslexiemodus: in de meeste vakken worden de vragen voorgelezen, uw kind krijgt extra tijd en de tekst krijgt meer ruimte.
+MORFOLOGIK_RULE_NL_NL | Dyslexiemodus | Ja. In uw account zet u per kind de dyslexiemodus of de dyscalculiemodus aan. Dyslexiemodus: in de meeste vakken worden de vragen voorgelezen, uw kind krijgt ex
 MORFOLOGIK_RULE_NL_NL | Día | In Spanje brengen de Drie Koningen in de nacht naar 6 januari de cadeaus. Die dag heet daar Día de Reyes.
 MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Ebbinghaus leerde ook zelf Engelse woordjes.
 MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Ebbinghaus ontdekte ook hoe je het vergeten tegengaat: door te herhalen.
@@ -282,6 +284,7 @@ MORFOLOGIK_RULE_NL_NL | compatibilisme | Het compatibilisme verenigt vrijheid en
 MORFOLOGIK_RULE_NL_NL | die-nee | Klopt. Diner komt uit het Frans (dîner). Daarom spreek je het uit als "die-nee".
 MORFOLOGIK_RULE_NL_NL | diertgens | Hij noemde ze "diertgens".
 MORFOLOGIK_RULE_NL_NL | diertgens | In alinea 3 staat "Hij noemde ze diertgens". Klik in de zin ervoor op het woord waarnaar "ze" verwijst.
+MORFOLOGIK_RULE_NL_NL | digibordversie | Gratis quiz over 2026, zonder account: tien vragen over sport, nieuws, natuur en cultuur op je eigen niveau. Met kinderversie en digibordversie.
 MORFOLOGIK_RULE_NL_NL | divin | Il est né, le divin Enfant
 MORFOLOGIK_RULE_NL_NL | dodenstrook | De Muur werd in de jaren daarna steeds verder versterkt met wachttorens, prikkeldraad en een zwaarbewaakte strook die de dodenstrook werd genoemd.
 MORFOLOGIK_RULE_NL_NL | does not | He doesn’t like football. Bij he, she en it is het does not, kort doesn’t. Het werkwoord like krijgt dan geen -s.
@@ -293,9 +296,11 @@ MORFOLOGIK_RULE_NL_NL | dyscalculiemodus | Dyslexie- en dyscalculiemodus
 MORFOLOGIK_RULE_NL_NL | dyscalculiemodus | Dyslexiemodus en dyscalculiemodus inbegrepen. Bij elk abonnement, zonder meerprijs. Wat houdt het in?
 MORFOLOGIK_RULE_NL_NL | dyscalculiemodus | Is er hulp voor kinderen met dyslexie of dyscalculie? Ja. In uw account zet u per kind de dyslexiemodus of de dyscalculiemodus aan.
 MORFOLOGIK_RULE_NL_NL | dyscalculiemodus | Is er hulp voor kinderen met dyslexie of dyscalculie? Ja. In uw account zet u per kind de dyslexiemodus of de dyscalculiemodus aan. Dan wordt er onder meer voor
+MORFOLOGIK_RULE_NL_NL | dyscalculiemodus | Ja. In uw account zet u per kind de dyslexiemodus of de dyscalculiemodus aan. Dyslexiemodus: in de meeste vakken worden de vragen voorgelezen, uw kind krijgt ex
 MORFOLOGIK_RULE_NL_NL | dyscalculiemodus | 🧩 Dyslexie- en dyscalculiemodus
 MORFOLOGIK_RULE_NL_NL | dyslexiemodus | Is er hulp voor kinderen met dyslexie of dyscalculie? Ja. In uw account zet u per kind de dyslexiemodus of de dyscalculiemodus aan.
 MORFOLOGIK_RULE_NL_NL | dyslexiemodus | Is er hulp voor kinderen met dyslexie of dyscalculie? Ja. In uw account zet u per kind de dyslexiemodus of de dyscalculiemodus aan. Dan wordt er onder meer voor
+MORFOLOGIK_RULE_NL_NL | dyslexiemodus | Ja. In uw account zet u per kind de dyslexiemodus of de dyscalculiemodus aan. Dyslexiemodus: in de meeste vakken worden de vragen voorgelezen, uw kind krijgt ex
 MORFOLOGIK_RULE_NL_NL | dîner | Klopt. Diner komt uit het Frans (dîner). Daarom spreek je het uit als "die-nee".
 MORFOLOGIK_RULE_NL_NL | examenbegrip | Bij elk examenbegrip had je drie kwart of meer goed. Knap gelezen!
 MORFOLOGIK_RULE_NL_NL | examenbegrip | Een examenbegrip, uitgelegd met voorbeelden.
@@ -454,10 +459,3 @@ WERD_VERWAARLOOST | zijn minst sterk verkleint | Het wordt tijd dat de politiek 
 XXXYJE | : -er | Het klinkt aan het eind hetzelfde: -er.
 XXXYJE | op -er | Ster en ver rijmen: ze eindigen allebei op -er.
 _24_UURS | 24-uursnotatie | In december is het in Sydney (Australië) 10 uur later dan in Nederland. In Sydney is het precies 00:00 uur op 25 december. Hoe laat is het dan in Nederland? Gee
-MORFOLOGIK_RULE_NL_NL | Kiritimati | De naam "Kiritimati" (Christmaseiland in Kiribati) komt van het Engelse woord Christmas.
-MORFOLOGIK_RULE_NL_NL | Kiritimati | Encyclopaedia Britannica, Kiritimati
-MORFOLOGIK_RULE_NL_NL | Kiritimati | Kiritimati (Kiribati) is in december 13 uur later dan Nederland. Als het daar 00.00 uur is op eerste kerstdag, hoe laat is het dan in Nederland op kerstavond? T
-MORFOLOGIK_RULE_NL_NL | Kiritimati | Kijk het filmpje. Op Kiritimati (UTC+14) begint kerst als een van de eerste plekken ter wereld. Hoe laat is het dan in Nederland (UTC+1)? Geef alleen het uur, b
-MORFOLOGIK_RULE_NL_NL | Kiritimati | Kiritimati (Kiribati) is in december 13 uur later dan Nederland. Als het daar 00.00 uur is op eerste kerstdag, hoe laat is het dan in Nederland op kerstavond? T
-MORFOLOGIK_RULE_NL_NL | Kiritimati | Kiritimati loopt 13 uur voor op Nederland. Middernacht min 13 uur is 11.00 uur. In Nederland is het dan 24 december, 11 uur ’s ochtends.
-MORFOLOGIK_RULE_NL_NL | Kiritimati | Waar. James Cook zag het eiland op kerstavond 1777 en noemde het Christmas Island. In de taal van Kiribati werd dat Kiritimati.
