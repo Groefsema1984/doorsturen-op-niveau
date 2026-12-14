@@ -645,7 +645,7 @@
     'In 1848 mocht maar een klein deel van de mannen stemmen. Stap voor stap kwamen er kiezers bij, tot in 1919 ook alle vrouwen mochten stemmen.', kies);
   mc('B.8.5', 't', 'Voor welke verandering uit de tabel streed Aletta Jacobs?', 'Kiesrecht voor vrouwen (1919)', ['Kiesrecht voor mannen met veel bezit (1848)', 'Kiesrecht voor alle mannen vanaf 25 jaar (1917)', 'Afschaffing van het kiesrecht voor rijke mannen'],
     'Aletta Jacobs, de eerste vrouwelijke arts van Nederland, streed voor vrouwenkiesrecht. Dat kwam er in 1919.', kies);
-  mc('B.8.2', 'v', 'In 1917 werd algemeen mannenkiesrecht ingevoerd. Wat werd in hetzelfde jaar ook geregeld?', 'Openbare en bijzondere (vaak religieuze) scholen kregen evenveel geld van de overheid.', ['De koning kreeg weer de macht over de ministers.', 'Nederland werd een republiek.', 'Vrouwen mochten zich voor het eerst verkiesbaar stellen voor de gemeenteraad, maar niet stemmen.'],
+  mc('B.8.2', 'v', 'In 1917 werd algemeen mannenkiesrecht ingevoerd. Wat werd in hetzelfde jaar ook geregeld?', 'Openbare en bijzondere (vaak religieuze) scholen kregen evenveel geld van de overheid.', ['De koning kreeg weer de macht over de ministers.', 'Nederland werd een republiek.', 'De leerplicht voor kinderen van zes tot twaalf jaar werd weer afgeschaft.'],
     'Dit heet de Pacificatie van 1917: de schoolstrijd werd afgesloten met gelijke financiering, in ruil voor algemeen mannenkiesrecht.', kies);
 
   bmc('B.5.3', 't', 'Uit een verklaring van de Staten-Generaal, 1581 (vrij vertaald): “Een vorst is door God aangesteld om zijn onderdanen te beschermen, zoals een herder zijn schapen. Behandelt hij hen als slaven, dan is hij geen vorst meer, maar een tiran. Dan mogen de onderdanen hem afzetten.”',

@@ -10,6 +10,9 @@ for (const vak of ['aardrijkskunde', 'geschiedenis', 'natuur-en-techniek']) {
   global.window = {};
   delete require.cache[require.resolve(path.resolve('pabo/tt-' + vak + '.js'))];
   require(path.resolve('pabo/tt-' + vak + '.js'));
+  const fuBestand = path.resolve('pabo/tt-' + vak + '-fu.js');
+  if (!fs.existsSync(fuBestand)) fout(`${vak}: pabo/tt-${vak}-fu.js (uitleg per foute keuze) ontbreekt`);
+  else { delete require.cache[require.resolve(fuBestand)]; require(fuBestand); }
   const T = window.TT, groep = ld => ld.split('.').slice(0, 2).join('.');
   const ids = new Set(T.groepen.map(g => g.id)), gezien = new Set(), tel = {};
   T.vragen.forEach((q, i) => {
@@ -38,11 +41,23 @@ for (const vak of ['aardrijkskunde', 'geschiedenis', 'natuur-en-techniek']) {
     if (t.alle < (T.instap[g.id] || 0)) fout(`${vak} ${g.id}: te weinig vragen voor de instaptoets`);
     if (t.alle < 5) fout(`${vak} ${g.id}: minder dan 5 vragen om te oefenen`);
   }
+  // Uitleg per foute keuze: elke sleutel moet een echte foute keuze zijn, en alle niveau 2- en 3-vragen hebben er een.
+  const fuNodig = T.vragen.filter(q => q.soort === 'mc' && !q.vast && q.niv !== 'b');
+  T.vragen.forEach((q, i) => { if (q.fu) for (const k of Object.keys(q.fu)) if (k === q.goed || !q.opties.includes(k) || !q.fu[k]) fout(`${vak} vraag ${i + 1}: uitleg bij foute keuze "${k}" hoort niet bij een foute keuze`); });
+  const fuKlaar = fuNodig.filter(q => q.fu && q.opties.every(o => o === q.goed || q.fu[o])).length;
+  if (fuKlaar < fuNodig.length) fout(`${vak}: ${fuNodig.length - fuKlaar} meerkeuzevragen op niveau 2 of 3 missen uitleg bij een foute keuze`);
+  const alleMc = T.vragen.filter(q => q.soort === 'mc' && !q.vast), fuAlle = alleMc.filter(q => q.fu).length;
+  // Verboden woord (vaste regel): nergens "hangen", ook niet als deel van een woord.
+  const tekst = fs.readFileSync(path.resolve('pabo/tt-' + vak + '.js'), 'utf8') + (fs.existsSync(fuBestand) ? fs.readFileSync(fuBestand, 'utf8') : '');
+  if (/hang(en|t|end)\b|hing|gehangen|ophang/i.test(tekst)) fout(`${vak}: het woord "hangen" (of een vorm ervan) komt voor; gebruik een ander woord`);
   // Lengte-cue: het goede antwoord mag niet vaak opvallend langer zijn dan de foute (meer dan 1,25 keer de langste foute keuze).
   const mcs = T.vragen.filter(q => q.soort === 'mc' && !q.vast);
   const cue = mcs.filter(q => { const m = Math.max(...q.opties.filter(o => o !== q.goed).map(o => o.length)); return q.goed.length > 1.25 * m && q.goed.length > 15; }).length;
   if (cue / mcs.length > 0.15) fout(`${vak}: bij ${cue} van ${mcs.length} meerkeuzevragen is het goede antwoord opvallend langer (max 15%)`);
-  console.log(`${vak}: ${T.vragen.length} vragen, ${T.groepen.length} onderdelen, ${Object.keys(T.doelen).length} leerdoelen`);
+  console.log(`${vak}: ${T.vragen.length} vragen, ${T.groepen.length} onderdelen, ${Object.keys(T.doelen).length} leerdoelen, uitleg per foute keuze bij ${fuKlaar} van ${fuNodig.length} vragen op niveau 2-3 (${Math.round(100 * fuAlle / alleMc.length)}% van alle meerkeuze)`);
 }
+// Verboden woord ook op alle pabopagina's en in alle pabo-scripts.
+const alle = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? (e.name === 'media' || e.name === 'fig' ? [] : alle(path.join(d, e.name))) : [path.join(d, e.name)]);
+for (const f of alle(path.resolve('pabo')).filter(f => /\.(html|js)$/.test(f))) if (/hang(en|t|end)\b|hing\b|gehangen|ophang/i.test(fs.readFileSync(f, 'utf8'))) fout(`${path.relative('.', f)}: het woord "hangen" (of een vorm ervan) komt voor`);
 if (fouten) { console.log(`${fouten} fout(en)`); process.exit(1); }
 console.log('Alle vragenbanken in orde.');

@@ -87,7 +87,7 @@
     'Bladgroenkorrels bevatten bladgroen (chlorofyl). Dat vangt het licht op dat nodig is voor de fotosynthese.');
   mc('B.2.1', 'b', 'Wat heeft een plant nodig voor fotosynthese?', 'Koolstofdioxide, water en licht', ['Zuurstof, glucose en licht', 'Stikstof, zuurstof en warmte', 'Alleen water en mest'],
     'Met de energie van licht maakt de plant van koolstofdioxide en water glucose. Daarbij komt zuurstof vrij.');
-  mc('B.2.1', 't', 'Waarom is fotosynthese onmisbaar voor bijna al het leven op aarde?', 'Er ontstaan glucose en zuurstof, waarvan bijna al het leven afhangt.', ['Er ontstaat koolstofdioxide, dat mensen en dieren inademen.', 'Planten maken er water mee dat andere organismen drinken.', 'Het zorgt voor wolken en regen boven de bossen.'],
+  mc('B.2.1', 't', 'Waarom is fotosynthese onmisbaar voor bijna al het leven op aarde?', 'Er ontstaan glucose en zuurstof, die bijna al het leven nodig heeft.', ['Er ontstaat koolstofdioxide, dat mensen en dieren inademen.', 'Planten maken er water mee dat andere organismen drinken.', 'Het zorgt voor wolken en regen boven de bossen.'],
     'Planten staan aan het begin van bijna elke voedselketen. De zuurstof die ze maken, ademen mensen en dieren in.');
   mc('B.2.2', 'b', 'Wat gebeurt er bij de verbranding (dissimilatie) in je cellen?', 'Glucose wordt met zuurstof omgezet in energie, CO₂ en water.', ['Van koolstofdioxide en water wordt zuurstof gemaakt.', 'Eiwitten worden omgezet in vet voor de voorraad.', 'Van voedingsstoffen wordt nieuw bloed gemaakt.'],
     'Dit is ongeveer het omgekeerde van fotosynthese. Daarom adem je zuurstof in en koolstofdioxide uit.');
@@ -163,7 +163,7 @@
     'Een jonge sprinkhaan (nimf) lijkt al op de volwassen sprinkhaan en vervelt een paar keer. Vlinders, kevers en muggen hebben een popstadium.');
   mc('B.5.4', 'b', 'Hoe zorgen zoogdieren voor hun jongen na de geboorte?', 'De moeder zoogt de jongen met melk.', ['De jongen zorgen meteen voor zichzelf.', 'De ouders broeden de jongen uit.'],
     'Zogen is een kenmerk van alle zoogdieren. Broeden doen vogels.');
-  mc('B.5.5', 't', 'Welk voorbeeld laat zien dat zowel aanleg als omgeving de lengte van een mens bepalen?', 'Kinderen van lange ouders worden vaak lang, tenzij ze slecht gevoed worden.', ['Iedereen wordt ongeveer even lang, wat er ook gebeurt.', 'Lengte hangt alleen af van hoeveel je sport als kind.', 'Lengte hangt alleen af van de lengte van je ouders, voeding doet er niet toe.'],
+  mc('B.5.5', 't', 'Welk voorbeeld laat zien dat zowel aanleg als omgeving de lengte van een mens bepalen?', 'Kinderen van lange ouders worden vaak lang, tenzij ze slecht gevoed worden.', ['Iedereen wordt ongeveer even lang, wat er ook gebeurt.', 'Alleen hoeveel je sport als kind bepaalt je lengte.', 'Alleen de lengte van je ouders telt, voeding doet er niet toe.'],
     'Erfelijke aanleg geeft de mogelijkheden aan. De omgeving, zoals voeding en gezondheid, bepaalt mee hoeveel daarvan uitkomt.');
   mc('B.5.6', 'b', 'Hoe ontstaan nieuwe soorten volgens de evolutietheorie?', 'Door variatie, natuurlijke selectie en isolatie', ['Doordat dieren tijdens hun leven veranderen en dat doorgeven', 'Door één grote verandering in één generatie', 'Doordat dieren zelf kiezen hoe ze eruit willen zien'],
     'Eigenschappen die een dier tijdens zijn leven krijgt, zoals sterke spieren door training, geef je niet door. Alleen erfelijke verschillen tellen.');
@@ -246,7 +246,7 @@
   mc('B.8.6', 'b', 'Wat is geluid?', 'Een trilling die zich via een stof, zoals lucht, voortplant', ['Een soort licht', 'Een stroom deeltjes die van de bron naar je oor vliegt', 'Een elektrisch signaal in de lucht'],
     'De bron trilt en geeft de trilling door aan de luchtdeeltjes. Die geven het door tot aan je trommelvlies.');
   mc('B.8.6', 't', 'Wat hoor je?', 'Een hogere toon', ['Een hardere toon', 'Een lagere toon', 'Een zachtere toon'],
-    'Hoe meer trillingen per seconde (hoe hoger de frequentie), hoe hoger de toon. Hoe harder het geluid is, hangt af van hoe ver de snaar uitslaat.', { ctx: 'Een gitarist draait aan een stemknop, zodat de snaar strakker komt te staan. De snaar gaat daardoor sneller trillen.' });
+    'Hoe meer trillingen per seconde (hoe hoger de frequentie), hoe hoger de toon. Hoe ver de snaar uitslaat, bepaalt hoe hard het geluid is.', { ctx: 'Een gitarist draait aan een stemknop, zodat de snaar strakker komt te staan. De snaar gaat daardoor sneller trillen.' });
   mc('B.8.6', 't', 'Wat verandert er?', 'Het geluid wordt harder.', ['De toon wordt hoger.', 'De toon wordt lager.', 'Het geluid gaat sneller.'],
     'De hoogte van de golf (de amplitude) bepaalt de geluidssterkte. Het aantal golven per seconde bepaalt de toonhoogte.', { ctx: 'In een grafiek van een geluid worden de golven hoger, maar ze staan niet dichter op elkaar.' });
   jo('B.8.6', JO, [['Geluid kan zich niet voortplanten in het luchtledige.', true], ['Licht gaat sneller dan geluid.', true], ['Een hoge toon heeft minder trillingen per seconde dan een lage toon.', false]],
@@ -332,9 +332,9 @@
     'S1 zit in de hoofdleiding, waar alle stroom doorheen gaat. S2 schakelt alleen L2.');
 
   // Hefbomen
-  const hb1 = { fig: fig({ grafiek: 'hefboom', gewichten: [{ pos: -4, kg: 3 }, { pos: 3, kg: 2 }] }, 'Een wip met het draaipunt in het midden. Links hangt 3 kg op gaatje 4, rechts hangt 2 kg op gaatje 3.') };
-  const hb2 = { fig: fig({ grafiek: 'hefboom', gewichten: [{ pos: -3, kg: 2 }] }, 'Een wip met het draaipunt in het midden. Links hangt 2 kg op gaatje 3. Rechts hangt nog niets.') };
-  fmc('B.9.5', 't', 'Welke kant van de wip gaat omlaag?', 'De linkerkant', ['De rechterkant', 'Geen van beide: de wip is in evenwicht', 'Dat hangt af van de lengte van de plank'], hb1,
+  const hb1 = { fig: fig({ grafiek: 'hefboom', gewichten: [{ pos: -4, kg: 3 }, { pos: 3, kg: 2 }] }, 'Een wip met het draaipunt in het midden. Links zit 3 kg aan gaatje 4, rechts zit 2 kg aan gaatje 3.') };
+  const hb2 = { fig: fig({ grafiek: 'hefboom', gewichten: [{ pos: -3, kg: 2 }] }, 'Een wip met het draaipunt in het midden. Links zit 2 kg aan gaatje 3. Rechts zit nog niets.') };
+  fmc('B.9.5', 't', 'Welke kant van de wip gaat omlaag?', 'De linkerkant', ['De rechterkant', 'Geen van beide: de wip is in evenwicht', 'Dat ligt aan de lengte van de plank'], hb1,
     'Reken gewicht × afstand. Links: 3 × 4 = 12. Rechts: 2 × 3 = 6. Links is groter, dus die kant zakt.');
   fmc('B.9.5', 't', 'Aan welk gaatje aan de rechterkant moet je 3 kg vastmaken om de wip in evenwicht te krijgen?', 'Gaatje 2', ['Gaatje 3', 'Gaatje 4', 'Gaatje 1'], hb2,
     'Links: 2 × 3 = 6. Rechts moet dat ook 6 zijn: 3 kg × 2 = 6. Dus gaatje 2.');
@@ -370,7 +370,7 @@
   const slinger = { tabel: { titel: 'Proef met een slinger', kop: ['Lengte van het touw', 'Tijd voor één keer heen en terug'], rijen: [['25 cm', '1,0 s'], ['50 cm', '1,4 s'], ['100 cm', '2,0 s']] } };
   fmc('A.3.3', 'v', 'Wat gebeurt er met de slingertijd als het touw vier keer zo lang wordt?', 'De tijd wordt twee keer zo lang.', ['De tijd wordt vier keer zo lang.', 'De tijd blijft gelijk.', 'De tijd wordt de helft.'], slinger,
     'Van 25 cm naar 100 cm is vier keer zo lang. De tijd gaat van 1,0 s naar 2,0 s: twee keer zo lang.');
-  fmc('A.1.2', 't', 'Welke onderzoeksvraag hoort bij deze proef?', 'Hangt de slingertijd af van de lengte van het touw?', ['Hangt de slingertijd af van het gewicht aan het touw?', 'Hoe zwaar moet een slinger zijn?', 'Hoe snel valt een steen naar beneden?'], slinger,
+  fmc('A.1.2', 't', 'Welke onderzoeksvraag hoort bij deze proef?', 'Verandert de slingertijd door de lengte van het touw?', ['Verandert de slingertijd door het gewicht aan het touw?', 'Hoe zwaar moet een slinger zijn?', 'Hoe snel valt een steen naar beneden?'], slinger,
     'In de tabel verandert alleen de lengte. De onderzoeksvraag gaat dus over de lengte.');
   const dicht = { tabel: { titel: 'Dichtheid van stoffen', kop: ['Stof', 'Dichtheid (g/cm³)'], rijen: [['kurk', '0,24'], ['hout (vuren)', '0,5'], ['ijs', '0,92'], ['water', '1,00'], ['glas', '2,5'], ['ijzer', '7,9']] } };
   fmc('B.9.4', 't', 'Welke stoffen uit de tabel drijven op water?', 'Kurk, hout en ijs', ['Alleen kurk', 'Glas en ijzer', 'Hout, ijs en glas'], dicht,
@@ -636,11 +636,11 @@
   fmc('B.7.6', 't', 'Schakelaar S1 in de hoofdleiding staat open. Welke lampjes branden?', 'Geen enkel lampje', ['Alleen L2', 'L1 en L3', 'Alle drie'], kH,
     'Alle stroom moet door de hoofdleiding. Staat S1 open, dan kan er nergens stroom lopen.');
 
-  const hb3 = { fig: fig({ grafiek: 'hefboom', gewichten: [{ pos: -2, kg: 6 }, { pos: 4, kg: 3 }] }, 'Een wip met het draaipunt in het midden. Links hangt 6 kg op gaatje 2, rechts hangt 3 kg op gaatje 4.') };
+  const hb3 = { fig: fig({ grafiek: 'hefboom', gewichten: [{ pos: -2, kg: 6 }, { pos: 4, kg: 3 }] }, 'Een wip met het draaipunt in het midden. Links zit 6 kg aan gaatje 2, rechts zit 3 kg aan gaatje 4.') };
   fmc('B.9.5', 't', 'Wat doet deze wip?', 'Hij blijft in evenwicht.', ['De linkerkant gaat omlaag.', 'De rechterkant gaat omlaag.', 'Dat kun je niet weten zonder de lengte van de plank.'], hb3,
     'Links: 6 × 2 = 12. Rechts: 3 × 4 = 12. Beide kanten draaien even hard, dus de wip is in evenwicht.');
-  const hb4 = { fig: fig({ grafiek: 'hefboom', gewichten: [{ pos: -3, kg: 4 }] }, 'Een wip met het draaipunt in het midden. Links hangt 4 kg op gaatje 3. Rechts hangt nog niets.') };
-  fmc('B.9.5', 'v', 'Je hangt rechts een gewicht van 6 kg. Aan welk gaatje maak je het vast voor evenwicht?', 'Gaatje 2', ['Gaatje 3', 'Gaatje 4', 'Gaatje 1'], hb4,
+  const hb4 = { fig: fig({ grafiek: 'hefboom', gewichten: [{ pos: -3, kg: 4 }] }, 'Een wip met het draaipunt in het midden. Links zit 4 kg aan gaatje 3. Rechts zit nog niets.') };
+  fmc('B.9.5', 'v', 'Je zet rechts een gewicht van 6 kg vast. Aan welk gaatje maak je het vast voor evenwicht?', 'Gaatje 2', ['Gaatje 3', 'Gaatje 4', 'Gaatje 1'], hb4,
     'Links: 4 × 3 = 12. Rechts moet ook 12 zijn: 6 × 2 = 12. Dus gaatje 2.');
 
   const sloot = { fig: fig({ grafiek: 'web', knopen: [{ n: 'algen', x: 110, y: 280 }, { n: 'waterplanten', x: 330, y: 280 }, { n: 'watervlo', x: 110, y: 165 }, { n: 'slak', x: 330, y: 165 }, { n: 'stekelbaars', x: 220, y: 90 }, { n: 'reiger', x: 220, y: 30 }], pijlen: [['algen', 'watervlo'], ['waterplanten', 'slak'], ['watervlo', 'stekelbaars'], ['slak', 'stekelbaars'], ['stekelbaars', 'reiger']] },
@@ -685,8 +685,8 @@
   fmc('A.1.2', 't', 'Wat moet bij alle bakjes in deze proef gelijk blijven?', 'Het soort zaad, de hoeveelheid water en het aantal zaadjes', ['De temperatuur', 'Alleen het aantal dagen', 'Niets, als je maar genoeg zaadjes in elk bakje gebruikt'], kiem,
     'Je verandert alleen de temperatuur. Al het andere houd je gelijk, anders weet je niet waardoor het verschil komt.');
 
-  const veer = { tabel: { titel: 'Proef met een veer', kop: ['Massa die eraan hangt', 'Lengte van de veer'], rijen: [['0 g', '10 cm'], ['100 g', '12 cm'], ['200 g', '14 cm'], ['300 g', '16 cm']] } };
-  fmc('B.9.1', 't', 'Hoe lang is de veer als er 250 g aan hangt?', '15 cm', ['14 cm', '16 cm', '25 cm'], veer,
+  const veer = { tabel: { titel: 'Proef met een veer', kop: ['Massa aan de veer', 'Lengte van de veer'], rijen: [['0 g', '10 cm'], ['100 g', '12 cm'], ['200 g', '14 cm'], ['300 g', '16 cm']] } };
+  fmc('B.9.1', 't', 'Hoe lang is de veer met 250 g eraan?', '15 cm', ['14 cm', '16 cm', '25 cm'], veer,
     'Per 100 g wordt de veer 2 cm langer, dus per 50 g 1 cm. Bij 250 g: 10 + 5 = 15 cm.');
   fmc('A.3.3', 'v', 'Hoe lang wordt de veer bij 500 g, als hij zich net zo blijft gedragen?', '20 cm', ['18 cm', '25 cm', '50 cm'], veer,
     'Per 100 g komt er 2 cm bij. 500 g geeft 10 cm erbij: 10 + 10 = 20 cm.');

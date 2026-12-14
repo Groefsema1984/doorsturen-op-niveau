@@ -103,7 +103,9 @@
       <div class="p-knoppen" id="pKnop">${knoppen}</div>
     </div>`;
   }
-  const uitlegHtml = q => `<div class="p-fb uitleg"><b>Het goede antwoord: ${esc(antwoordTekst(q))}</b><p>${esc(q.uitleg)}</p><p class="zacht p-klein">Leerdoel ${esc(q.ld)}: ${esc(T.doelen[q.ld] || '')}</p></div>`;
+  // Uitleg bij een foute keuze (q.fu: { 'foute optie': 'waarom die niet klopt' }).
+  const foutUitleg = (q, inv) => q.soort === 'mc' && inv != null && q.fu && q.fu[q.opties[inv]] || '';
+  const uitlegHtml = (q, inv) => `<div class="p-fb uitleg">${foutUitleg(q, inv) ? `<p class="p-waarom"><b>Waarom “${esc(q.opties[inv])}” niet klopt:</b> ${esc(foutUitleg(q, inv))}</p>` : ''}<b>Het goede antwoord: ${esc(antwoordTekst(q))}</b><p>${esc(q.uitleg)}</p><p class="zacht p-klein">Leerdoel ${esc(q.ld)}: ${esc(T.doelen[q.ld] || '')}</p></div>`;
 
   // ---------- menu ----------
   function herhaalKnop(lijst) {
@@ -178,11 +180,11 @@
     if (nakijken(q, inv)) { if (S.poging === 0) S.goed++; const r = noteer(q, S.poging === 0, true); sluit(`<div class="p-fb goed"><b>Goed!</b> ${esc(q.uitleg)}</div>${window.PH ? PH.niveauMelding(r) : ''}`); return; }
     S.poging++;
     if (S.poging === 1 && S.niv < 3) {
-      $('#pFb').innerHTML = `<div class="p-fb hint"><b>Nog niet goed.</b> ${esc(q.hint || (q.soort === 'mc' ? 'Lees de vraag nog eens goed en kies een ander antwoord.' : 'Kijk nog eens goed en verander wat niet klopt.'))}</div>`;
+      $('#pFb').innerHTML = `<div class="p-fb hint"><b>Nog niet goed.</b> ${esc(foutUitleg(q, inv) ? foutUitleg(q, inv) + ' Kies een ander antwoord.' : q.hint || (q.soort === 'mc' ? 'Lees de vraag nog eens goed en kies een ander antwoord.' : 'Kijk nog eens goed en verander wat niet klopt.'))}</div>`;
       if (q.soort === 'mc') $$('.p-optie.gekozen').forEach(b => { b.classList.remove('gekozen'); b.classList.add('fout'); b.disabled = true; });
       return;
     }
-    const r = noteer(q, false, true); sluit(uitlegHtml(q) + (window.PH ? PH.niveauMelding(r) : ''));
+    const r = noteer(q, false, true); sluit(uitlegHtml(q, inv) + (window.PH ? PH.niveauMelding(r) : ''));
   }
   function sluit(fb) {
     S.dicht = true; S.n++;
@@ -334,7 +336,7 @@
       <p class="zacht p-klein">Dit is een indicatie op basis van onze eigen oefenvragen, geen officiële score. Groen betekent 80% of meer goed, oranje 60 tot 80%.</p>
       <div class="p-knoppen">${window.PH && PH.alles ? '<a class="on-knop on-knop-actie" href="#oefenen">Oefen je zwakke onderdelen</a>' : '<a class="on-knop on-knop-actie" href="../toegang.html">Oefen verder met volledige toegang</a>'}<a class="on-knop on-knop-rand" href="#">Terug naar het overzicht</a></div>
     </div>
-    ${fouten.length ? `<div class="p-kaart p-fouten"><h2>Bekijk je fouten (${fouten.length})</h2>${fouten.map(a => `<details><summary>${a.q.groep} ${esc(GROEP[a.q.groep].naam)}</summary>${bron(a.q)}<p class="p-vraag">${esc(a.q.v)}</p><p>Jouw antwoord: ${a.inv != null ? esc(invoerTekst(a.q, a.inv)) : '<i>niets gekozen</i>'}</p>${uitlegHtml(a.q)}</details>`).join('')}</div>` : ''}`;
+    ${fouten.length ? `<div class="p-kaart p-fouten"><h2>Bekijk je fouten (${fouten.length})</h2>${fouten.map(a => `<details><summary>${a.q.groep} ${esc(GROEP[a.q.groep].naam)}</summary>${bron(a.q)}<p class="p-vraag">${esc(a.q.v)}</p><p>Jouw antwoord: ${a.inv != null ? esc(invoerTekst(a.q, a.inv)) : '<i>niets gekozen</i>'}</p>${uitlegHtml(a.q, a.inv)}</details>`).join('')}</div>` : ''}`;
     $('#pVraag').focus({ preventScroll: true });
   }
 
