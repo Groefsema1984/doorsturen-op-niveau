@@ -312,6 +312,12 @@
   "titel": "Een moeilijk woord snappen"
  },
  {
+  "id": "n5-waterkringloop",
+  "vak": "nt",
+  "groep": 5,
+  "titel": "De kringloop van water"
+ },
+ {
   "id": "gs3-vroeger-nu",
   "vak": "geschiedenis",
   "groep": 3,
@@ -366,6 +372,48 @@
   "titel": "De Tweede Wereldoorlog"
  },
  {
+  "id": "bs7-kinderrechten",
+  "vak": "burgerschap",
+  "groep": 7,
+  "titel": "Kinderrechten"
+ },
+ {
+  "id": "e3-groeten",
+  "vak": "engels",
+  "groep": 3,
+  "titel": "Hallo en dag in het Engels"
+ },
+ {
+  "id": "e4-tellen",
+  "vak": "engels",
+  "groep": 4,
+  "titel": "Tellen tot tien"
+ },
+ {
+  "id": "e5-kleuren",
+  "vak": "engels",
+  "groep": 5,
+  "titel": "Kleuren in het Engels"
+ },
+ {
+  "id": "e6-a-an",
+  "vak": "engels",
+  "groep": 6,
+  "titel": "a of an"
+ },
+ {
+  "id": "e6-to-be",
+  "vak": "engels",
+  "groep": 6,
+  "titel": "Zijn in het Engels"
+ },
+ {
+  "id": "e7-he-plays",
+  "vak": "engels",
+  "groep": 7,
+  "titel": "Een s bij hij, zij en het"
+ },
+ {
   "id": "gs5-tien-tijdvakken",
   "vak": "geschiedenis",
   "groep": 5,
@@ -412,5 +460,11 @@
   "vak": "geschiedenis",
   "groep": 7,
   "titel": "Oorzaak en gevolg"
+ },
+ {
+  "id": "v5-rechts-gaat-voor",
+  "vak": "verkeer",
+  "groep": 5,
+  "titel": "Rechts gaat voor"
  }
 ]
