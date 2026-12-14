@@ -24,6 +24,8 @@ jobs:
           npm install --no-save playwright@1.49.1 axe-core@4.10.2
           npx playwright install --with-deps chromium
           node tools/sitecontrole.mjs
+      - name: Startscherm app (telefoon, iPad en tablet staand en liggend: niets buiten beeld)
+        run: node tools/breedtecheck.mjs
       - name: Taalcheck (spelling en grammatica met LanguageTool, zie KWALITEIT.md)
         uses: actions/cache@v4
         with:
