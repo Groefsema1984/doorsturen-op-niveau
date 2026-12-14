@@ -2,7 +2,7 @@
 // © 2026 Op Niveau. Alle rechten voorbehouden.
 //
 // De filmpjes staan op op-niveau.nl/uitleg/films (één plek voor alle vakken): films.json geeft {id,vak,groep,titel},
-// koppeling.json per vak: film-id -> lijst leerdoel-id's (zelfde id's als kerndoelen/koppeling.json: niv5.signaal,
+// koppeling.json per vak (BL = 'lezen'): film-id -> lijst leerdoel-id's (zelfde id's als kerndoelen/koppeling.json: niv5.signaal,
 // examen.tekstdoel). Lukt het laden niet (offline, nog geen films), dan is er gewoon geen kaart en geen knop.
 // - Na 2 fouten op hetzelfde leerdoel in één ronde (niet in één keer goed) komt onder de uitleg een kaartje met één zin
 //   uitleg en "Bekijk de uitleg". Nooit verplicht, hoogstens 1x per dag per leerdoel. Niet in toetsen en examens.
@@ -11,7 +11,7 @@
 // Wat aangeboden en bekeken is, staat alleen in localStorage 'opn-films-begrijpend-lezen'. Niets gaat naar de server.
 // Dit bestand wikkelt afronden() en thuis() van bl.js in; de noodrem in afronden() blijft zoals hij is.
 
-const FILM_VAK = 'begrijpend-lezen', FILM_SLEUTEL = 'opn-films-' + FILM_VAK, FILM_FOUTEN = 2;
+const FILM_VAK = 'lezen', FILM_SLEUTEL = 'opn-films-begrijpend-lezen', FILM_FOUTEN = 2;   // filmbron: vak 'lezen' (map uitleg/films/lezen/)
 const FILM_BASIS = '../uitleg/films/';
 let FILMS = null;   // null = nog niet geladen, false = niet beschikbaar, anders {lijst, perLd, perId}
 

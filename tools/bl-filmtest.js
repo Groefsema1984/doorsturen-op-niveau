@@ -2,9 +2,9 @@
 // zodat de test niet van de echte filmpjes afhangt. Gebruik: node tools/bl-filmtest.js (start zelf een server)
 const {chromium}=require('playwright'); const {spawn}=require('child_process'); const path=require('path');
 let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else console.log('✓ '+t) };
-const FILMS=[{id:'b5-verwijswoorden',vak:'begrijpend-lezen',groep:5,titel:'Verwijswoorden'},{id:'b6-signaalwoorden',vak:'begrijpend-lezen',groep:6,titel:'Signaalwoorden'},
-  {id:'b8-tekstdoel',vak:'begrijpend-lezen',groep:8,titel:'Tekstdoel'},{id:'g3-splitsen',vak:'rekenen',groep:3,titel:'Splitsen'}];
-const KOP={'begrijpend-lezen':{'b5-verwijswoorden':['niv3.verwijzen','niv4.verwijzen'],'b6-signaalwoorden':['niv3.signaal','niv4.signaal'],'b8-tekstdoel':['examen.tekstdoel']},rekenen:{'g3-splitsen':['G01.splitsen']}};
+const FILMS=[{id:'b5-verwijswoorden',vak:'lezen',groep:5,titel:'Verwijswoorden'},{id:'b6-signaalwoorden',vak:'lezen',groep:6,titel:'Signaalwoorden'},
+  {id:'b8-tekstdoel',vak:'lezen',groep:8,titel:'Tekstdoel'},{id:'g3-splitsen',vak:'rekenen',groep:3,titel:'Splitsen'}];
+const KOP={lezen:{'b5-verwijswoorden':['niv3.verwijzen','niv4.verwijzen'],'b6-signaalwoorden':['niv3.signaal','niv4.signaal'],'b8-tekstdoel':['examen.tekstdoel']},rekenen:{'g3-splitsen':['G01.splitsen']}};
 (async()=>{
   const srv=spawn('python3',['-m','http.server','8792','--bind','127.0.0.1'],{cwd:path.join(__dirname,'..'),stdio:'ignore'}); await new Promise(r=>setTimeout(r,800));
   const b=await chromium.launch(); const p=await b.newPage(); const errs=[], extern=[]; p.on('pageerror',e=>errs.push(e.message));
@@ -52,7 +52,7 @@ const KOP={'begrijpend-lezen':{'b5-verwijswoorden':['niv3.verwijzen','niv4.verwi
   ok(/Uitlegfilmpje/.test(r.kaartTekst)&&/Signaalwoorden/.test(r.kaartTekst)&&/verbanden/.test(r.kaartTekst),'na 2 fouten op hetzelfde leerdoel: kaartje met één zin uitleg en de juiste film');
   ok(r.noodrem,'de noodrem werkt nog naast het kaartje');
   ok(!r.nogEens,'hoogstens 1x per dag per leerdoel');
-  ok(r.src==='../uitleg/films/begrijpend-lezen/b6-signaalwoorden.mp4'&&/\.vtt$/.test(r.vtt),'filmpje met ondertitels van op-niveau.nl/uitleg/films ('+r.src+')');
+  ok(r.src==='../uitleg/films/lezen/b6-signaalwoorden.mp4'&&/\.vtt$/.test(r.vtt),'filmpje met ondertitels van op-niveau.nl/uitleg/films ('+r.src+')');
   ok(r.naProbeer,'"Probeer er nu zelf een" opent de vergelijkbare opgave');
   ok(r.bieb&&r.tegels===3&&r.eersteRij==='b6-signaalwoorden','bibliotheek: alleen BL-films, eigen niveau (groep 6) bovenaan');
   ok(r.open&&r.dicht,'filmpje opent vanuit de bibliotheek en Escape sluit');
