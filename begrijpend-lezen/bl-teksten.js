@@ -162,14 +162,14 @@ const BL_TEKSTEN = [
       ['Bestuiving werkt zo.', 'Veel bloemen hebben stuifmeel nodig van een andere bloem van dezelfde soort.', 'Als een bij nectar drinkt, blijft er stuifmeel aan haar harige lijf plakken.', 'Vliegt ze daarna naar de volgende bloem, dan laat ze daar een deel van dat stuifmeel achter.', 'Hierdoor kan die bloem uitgroeien tot een vrucht, zoals een appel of een peer.'],
       ['Ook andere insecten bestuiven bloemen, zoals zweefvliegen, vlinders en kevers.', 'Toch zijn bijen de belangrijkste bestuivers.', 'Ze bezoeken op één dag honderden bloemen en blijven tijdens een tocht vaak bij één soort bloem.'],
       ['Fruittelers weten hoe belangrijk dat is.', 'In het voorjaar zetten veel telers bijenkasten tussen hun appel- en perenbomen.', 'Zonder bestuivers zouden ze veel minder fruit oogsten.', 'Ook voor groenten zoals courgettes en pompoenen zijn bestuivers onmisbaar.'],
-      ['Niet al ons eten is afhankelijk van bijen.', 'Granen zoals tarwe en mais hebben geen bijen nodig.', 'Maar zonder bijen zou ons bord een stuk saaier en minder gezond zijn.']
+      ['Niet al ons eten is afhankelijk van bijen.', 'Granen zoals tarwe en maïs hebben geen bijen nodig.', 'Maar zonder bijen zou ons bord een stuk saaier en minder gezond zijn.']
     ],
     vragen: [
       { vh: 'woord', vorm: 'mc', v: 'Wat betekent "bestuiving" in deze tekst?',
         o: [{ t: 'Stuifmeel van bloem naar bloem brengen', ok: 1 }, { t: 'Nectar uit een bloem drinken', f: 'deel' }, { t: 'Honing maken van de nectar uit veel bloemen', f: 'eigen' }, { t: 'Bloemen zaaien in de tuin zodat bijen eten hebben', f: 'eigen' }],
         bw: [1, 3], hint: 'Alinea 2 begint met "Bestuiving werkt zo." Lees wat er daarna gebeurt.',
         uitleg: 'Alinea 2 legt het stap voor stap uit. Stuifmeel blijft aan de bij plakken en gaat mee naar de volgende bloem. Daardoor kan een vrucht groeien.' },
-      { vh: 'signaal', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 2 op de zin met een gevolg.',
+      { vh: 'signaal', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 2 op de zin die begint met een signaalwoord van gevolg.',
         ok: [[1, 4]], al: 1,
         hint: 'Zoek een signaalwoord dat een gevolg aankondigt, zoals "daardoor" of "hierdoor".',
         uitleg: '"Hierdoor" kondigt een gevolg aan. De bij laat stuifmeel achter, en daardoor groeit de bloem uit tot een vrucht.' },
@@ -188,9 +188,9 @@ const BL_TEKSTEN = [
         o: [{ t: 'Dan bloeien de bomen, en de bloesem moet bestoven worden.', ok: 1 }, { t: 'Dan moeten de bijen honing maken die de teler kan verkopen.', f: 'eigen' }, { t: 'Dan zijn de appels al rijp.', f: 'omgekeerd' }, { t: 'Dan bestuift de wind de bomen niet.', f: 'eigen' }],
         bw: [3, 1], hint: 'Uit welk deel van de boom groeit volgens alinea 2 een appel?',
         uitleg: 'Alinea 2 zegt dat een vrucht uit een bestoven bloem groeit. Appelbomen bloeien in het voorjaar, dus dan zijn de bijen nodig.' },
-      { vh: 'bewaken', vorm: 'wn', v: 'Een appelboom levert zonder bijen helemaal geen appels.', ok: 'staat',
+      { vh: 'bewaken', vorm: 'wn', v: 'Een appelboom levert zonder bijen helemaal geen appels.', ok: 'niet', bw: [3, 2],
         hint: 'Lees alinea 4. Wat staat er precies over fruit zonder bestuivers?',
-        uitleg: 'Er staat dat telers zonder bestuivers "veel minder fruit" zouden oogsten. Dat er helemaal geen appels komen, staat er niet.' }
+        uitleg: 'Er staat dat telers zonder bestuivers "veel minder fruit" zouden oogsten. Veel minder is niet helemaal geen. Ook andere insecten bestuiven bloemen.' }
     ] },
 
   { id: 'bij-b3', thema: 'bijen', niv: 5, nr: 3, titel: 'Waarom wilde bijen het moeilijk hebben', struct: 'betoog',
@@ -1148,7 +1148,7 @@ BL_TEKSTEN.push(
         hint: 'Na de lege plek staat waarom de egel vet nodig heeft. Welk woord geeft een reden?',
         uitleg: 'De egel heeft vet nodig, omdat hij in de winter niets eet. Dat is een reden, dus past "want".' },
       { vh: 'woord', vorm: 'klik', doel: 'zin', v: 'Klik op de zin die laat zien wat een winterslaap is.',
-        ok: [[2, 1]], al: 2,
+        ok: [[2, 1], [2, 0], [2, 2]], al: 2,
         hint: 'Wat gebeurt er in alinea 3 met het lichaam van de egel?',
         uitleg: 'Bij een winterslaap klopt het hart heel langzaam. Het dier ademt maar af en toe. Zo spaart het energie.' },
       { vh: 'infereren', vorm: 'mc', v: 'Waarom eet een egel in de herfst zoveel?',
@@ -1162,9 +1162,9 @@ BL_TEKSTEN.push(
         ok: [[1, 0, 'nest']], al: 1,
         hint: 'Wat maakt de egel als het kouder wordt?',
         uitleg: 'De egel maakt een nest van bladeren. In dat nest rolt hij zich op. "Daar" is dus het nest.' },
-      { vh: 'bewaken', vorm: 'wn', v: 'Een egel maakt zijn nest van gras en veren.', ok: 'niet', bw: [1, 0],
-        hint: 'Lees de eerste zin van alinea 2. Waarvan is het nest gemaakt?',
-        uitleg: 'In alinea 2 staat dat de egel een nest van bladeren maakt. Gras en veren worden niet genoemd.' }
+      { vh: 'bewaken', vorm: 'wn', v: 'Een egel maakt zijn nest als het warmer wordt.', ok: 'niet', bw: [1, 0],
+        hint: 'Lees de eerste zin van alinea 2. Wanneer maakt de egel een nest?',
+        uitleg: 'De egel maakt een nest als het kouder wordt. Dus niet als het warmer wordt.' }
     ] },
 
   { id: 'dw-a3', thema: 'winter', niv: 3, nr: 3, titel: 'Help de vogels in de winter', struct: 'opsomming',
@@ -1361,7 +1361,7 @@ BL_TEKSTEN.push(
         hint: 'Wie komt er aan het eind? Wat doet die?',
         uitleg: 'Er staat: "Sam pakt het bot." Dat klopt dus.' },
       { vh: 'signaal', vorm: 'klik', doel: 'zin', v: 'Wat is het probleem? Klik op die zin.',
-        ok: [[0, 2]], al: 0,
+        ok: [[0, 2], [1, 1]], al: 0,
         hint: 'Zoek de zin met het woord "maar".',
         uitleg: 'Bram wil het bot. Maar het ligt hoog op de kast. Het woord "maar" laat het probleem zien.' },
       { vh: 'infereren', vorm: 'mc', v: 'Hoe voelt Bram zich aan het eind?',
@@ -1877,7 +1877,7 @@ BL_TEKSTEN.push(
         hint: 'Lees het laatste stukje.',
         uitleg: 'Er staat: "Er is warme chocomelk." Mama roept ze binnen en ze krijgen chocomelk.' },
       { vh: 'infereren', vorm: 'mc', v: 'Blijven Mo en Fien droog in de hut?',
-        o: [{ t: 'Nee, want het laken wordt nat.', ok: 1 }, { t: 'Ja, de hut is helemaal droog.', f: 'eigen' }, { t: 'Ja, want het is een oud laken.', f: 'signaal' }],
+        o: [{ t: 'Nee, want het laken wordt nat.', ok: 1 }, { t: 'Ja, de hut is helemaal droog.', f: 'eigen' }, { t: 'Ja, want ze zitten onder het laken.', f: 'signaal' }],
         bw: [1, 3], hint: 'Drup, drup, drup. Wat gebeurt er met het laken?',
         uitleg: 'Het laken wordt nat en het druppelt. De hut houdt de regen dus niet tegen.' }
     ] },
@@ -1920,7 +1920,7 @@ BL_TEKSTEN.push(
         uitleg: 'Eerst pel je de banaan. Daarna doe je de rest erbij. Pas dan gaat de blender aan.' },
       { vh: 'bewaken', vorm: 'wn', v: 'Je hebt een sinaasappel nodig.', ok: 'niet', bw: [0, 2],
         hint: 'Lees het eerste stukje. Wat heb je nodig?',
-        uitleg: 'Je hebt een banaan, aardbeien en melk nodig. Een sinaasappel staat er niet bij.' },
+        uitleg: 'Je hebt alleen banaan, aardbeien en melk nodig. Dus geen sinaasappel.' },
       { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'Er staat: "Breek hem in stukjes." Wat is "hem"? Klik op dat woord.',
         ok: [[1, 0, 'banaan']], al: 1,
         hint: 'Lees de zin ervoor. Wat pel je?',
@@ -2011,7 +2011,7 @@ BL_TEKSTEN.push(
         o: [{ t: 'De zee komt steeds dichterbij.', ok: 1 }, { t: 'Lotte stapt erop.', f: 'eigen' }, { t: 'Er liggen te veel schelpen op.', f: 'verkeerdeplek' }],
         bw: [2, 0], hint: 'Wat loopt er in de gracht?',
         uitleg: 'De zee komt steeds dichterbij. De golven lopen in de gracht. Daardoor zakt het kasteel in elkaar.' },
-      { vh: 'bewaken', vorm: 'wn', v: 'Lotte vindt het niet erg van haar kasteel.', ok: 'waar', bw: [3, 0],
+      { vh: 'bewaken', vorm: 'wn', v: 'Het kasteel zakt in. Lotte vindt dat niet erg.', ok: 'waar', bw: [3, 0],
         hint: 'Lees het laatste stukje. Wat vindt Lotte ervan?',
         uitleg: 'Er staat: "Lotte vindt het niet erg." Ze wil morgen een nieuwe bouwen.' }
     ] },
@@ -2151,7 +2151,7 @@ BL_TEKSTEN.push(
       { vh: 'bewaken', vorm: 'mc', v: 'Hoeveel melktanden heeft een klein kind?',
         o: [{ t: 'Twintig', ok: 1 }, { t: 'Twee', f: 'verkeerdeplek' }, { t: 'Tweeëntwintig', f: 'verkeerdeplek' }],
         bw: [0, 0], hint: 'Lees de eerste zin.',
-        uitleg: 'Er staat: "Een klein kind heeft twintig tanden." Twee en zes gaan over iets anders.' },
+        uitleg: 'Er staat: "Een klein kind heeft twintig tanden." Twee staat er niet, tweeëntwintig ook niet.' },
       { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'Er staat: "Na een tijdje valt hij eruit." Wat is "hij"? Klik op dat woord.',
         ok: [[1, 0, 'tand']], al: 1,
         hint: 'Lees de zin ervoor. Wat gaat er wiebelen?',
@@ -2247,7 +2247,7 @@ BL_TEKSTEN.push(
       ['Ravi kiest een dik boek met grote plaatjes.', 'Thuis leest hij het in één keer uit.', 'Morgen gaat hij een tweede boek halen.']
     ],
     vragen: [
-      { vh: 'infereren', vorm: 'mc', v: 'Hoe vindt Ravi het boek?',
+      { vh: 'infereren', vorm: 'mc', v: 'Wat vindt Ravi van het boek?',
         o: [{ t: 'Heel leuk', ok: 1 }, { t: 'Saai', f: 'omgekeerd' }, { t: 'Te moeilijk', f: 'eigen' }],
         bw: [2, 1], hint: 'Hij leest het in één keer uit. En wat wil hij morgen?',
         uitleg: 'Ravi leest het boek in één keer uit. Morgen wil hij nog een boek. Hij vindt het dus heel leuk.' },
@@ -2308,7 +2308,7 @@ BL_TEKSTEN.push(
         o: [{ t: 'Op de stoep blijven staan', ok: 1 }, { t: 'Recht oversteken', f: 'structuur' }, { t: 'Rustig doorlopen naar de overkant', f: 'structuur' }],
         hint: 'Kijk in het tweede stukje. Zoek het woord "eerst".',
         uitleg: 'Eerst blijf je op de stoep staan. Daarna kijk en luister je. Is de weg vrij? Pas dan steek je over.' },
-      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Welke kant op kijk je? Klik op die zin.',
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Hoe kijk je voordat je oversteekt? Klik op die zin.',
         ok: [[1, 1]], al: 1,
         hint: 'Zoek de zin met links en rechts.',
         uitleg: 'Je kijkt naar links en dan naar rechts. Dan kijk je weer naar links.' },
@@ -2504,7 +2504,7 @@ BL_TEKSTEN.push(
         bw: [1, 3], hint: 'Wat vertelt opa?',
         uitleg: 'De kikker houdt winterrust in de modder. Die modder ligt op de bodem. Daar ziet Noah hem niet.' },
       { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'Opa zegt: "Daar blijft hij stil liggen." Waar is "daar"? Klik op dat woord.',
-        ok: [[1, 3, 'modder']], al: 1,
+        ok: [[1, 3, 'modder'], [1, 3, 'bodem'], [1, 3, 'sloot']], al: 1,
         hint: 'Lees de zin ervoor. Waar kruipt de kikker in?',
         uitleg: 'De kikker kruipt in de modder. Daar, in de modder, blijft hij stil liggen.' },
       { vh: 'bewaken', vorm: 'wn', v: 'In de lente komt de kikker weer terug.', ok: 'waar', bw: [2, 2],
@@ -2680,7 +2680,7 @@ BL_TEKSTEN.push(
         hint: 'Nectar is nog waterig. Wat doen de bijen als gevolg daarvan?',
         uitleg: 'Omdat nectar waterig is, wapperen de bijen met hun vleugels. Bij een gevolg past "Daarom".' },
       { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Hoe haalt de imker de honing uit de ramen? Klik op die zin.',
-        ok: [[3, 3]], al: 3,
+        ok: [[3, 3], [3, 2]], al: 3,
         hint: 'Zoek in alinea 4 wat de slinger doet.',
         uitleg: 'De slinger draait heel snel rond, waardoor de honing eruit vliegt.' },
       { vh: 'woord', vorm: 'mc', v: 'Wat betekent "verdampt" in alinea 2?',
@@ -3743,7 +3743,7 @@ BL_TEKSTEN.push(
         o: [{ t: 'Veiligheid is belangrijker dan wat anderen cool vinden.', ok: 1 }, { t: 'Je moet nooit samen met vrienden naar school fietsen.', f: 'eigen' }, { t: 'Vrachtwagens horen niet op de provinciale weg.', f: 'eigen' }, { t: 'Nieuwe scholen liggen altijd ver weg.', f: 'eigen' }],
         hint: 'Wat doen Mees en Daan aan het eind anders dan aan het begin?',
         uitleg: 'Eerst wilden ze geen hesje omdat het niet cool was. Na de schrik kiezen ze toch voor veiligheid.' },
-      { vh: 'bewaken', vorm: 'wn', v: 'Daan heeft zelf ook een hesje in zijn tas.', ok: 'staat', bw: [3, 5],
+      { vh: 'bewaken', vorm: 'wn', v: 'Daan trekt die middag ook een hesje aan.', ok: 'staat', bw: [3, 4],
         hint: 'Lees wat Daan zegt. Waar ligt het hesje dat hij noemt?',
         uitleg: 'Daan ritst zijn tas open, maar er staat niet wat erin zit. Hij zegt alleen dat zijn vader er een in de schuur heeft. Dat het in zijn tas zit, staat er dus niet.' }
     ] }
@@ -3873,7 +3873,7 @@ BL_TEKSTEN.push(
     al: [
       ['In de bossen van Canada en het noorden van de Verenigde Staten leeft een bijzonder kikkertje: de boskikker.', 'Hij is ongeveer zo groot als een duim en heeft een bruine kleur met een donker masker rond zijn ogen.', 'Maar zijn bijzonderste eigenschap zie je pas in de winter.', 'Hij leeft op de bosbodem en eet insecten en spinnen.'],
       ['Als het gaat vriezen, kruipt de boskikker onder een laag dode bladeren.', 'Daar bevriest hij langzaam.', 'Tot ongeveer twee derde van het water in zijn lichaam verandert in ijs.', 'Zijn hart stopt met kloppen en hij ademt niet meer.', 'Als je hem zou vinden, zou je denken dat hij dood is.'],
-      ['Toch overleeft hij.', 'Het geheim zit in suiker.', 'Zodra de kikker voelt dat er ijs op zijn huid komt, maakt zijn lever grote hoeveelheden suiker aan.', 'Die suiker gaat naar de cellen van zijn lichaam en werkt als een soort antivries.', 'Daardoor vormt het ijs zich vooral buiten de cellen, zodat die niet kapot gaan.'],
+      ['Toch overleeft hij.', 'Het geheim zit in suiker.', 'Zodra de kikker voelt dat er ijs op zijn huid komt, maakt zijn lever grote hoeveelheden suiker aan.', 'Die suiker gaat naar de cellen van zijn lichaam en werkt als een soort antivries.', 'Daardoor vormt het ijs zich vooral buiten de cellen, zodat die niet kapotgaan.'],
       ['In het voorjaar, als het warmer wordt, ontdooit de boskikker van binnen naar buiten.', 'Binnen een paar uur klopt zijn hart weer.', 'Na een dag hupt hij alweer rond om een partner te zoeken.', 'Het lijkt bijna een wonder.'],
       ['Wetenschappers bestuderen de boskikker om te leren hoe je organen langer goed kunt bewaren.', 'Misschien helpt dit kikkertje ooit bij het redden van mensenlevens.']
     ],
@@ -3888,14 +3888,14 @@ BL_TEKSTEN.push(
       { vh: 'signaal', vorm: 'klik', doel: 'zin', v: 'Klik op de zin met het gevolg van de suiker in de cellen.',
         ok: [[2, 4]], al: 2,
         hint: 'Zoek in alinea 3 het woord "Daardoor".',
-        uitleg: 'Daardoor vormt het ijs zich vooral buiten de cellen, zodat die niet kapot gaan.' },
+        uitleg: 'Daardoor vormt het ijs zich vooral buiten de cellen, zodat die niet kapotgaan.' },
       { vh: 'bewaken', vorm: 'wn', v: 'Een bevroren boskikker ademt nog heel langzaam.', ok: 'niet', bw: [1, 3],
         hint: 'Lees alinea 2 goed. Wat gebeurt er met zijn hart en zijn adem?',
         uitleg: 'Er staat: "Zijn hart stopt met kloppen en hij ademt niet meer."' },
-      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 3 staat: "zodat die niet kapot gaan". Klik op het woord waar "die" naar verwijst.',
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 3 staat: "zodat die niet kapotgaan". Klik op het woord waar "die" naar verwijst.',
         ok: [[2, 4, 'cellen']], al: 2,
         hint: 'Wat moet heel blijven? Kijk in dezelfde zin.',
-        uitleg: 'Het ijs vormt zich buiten de cellen, zodat die cellen niet kapot gaan.' },
+        uitleg: 'Het ijs vormt zich buiten de cellen, zodat die cellen niet kapotgaan.' },
       { vh: 'infereren', vorm: 'mc', v: 'Waarom willen wetenschappers weten hoe de boskikker dit doet?',
         o: [{ t: 'Zo leren ze misschien organen langer te bewaren.', ok: 1 }, { t: 'Ze willen kikkers in de vriezer bewaren.', f: 'letterlijk' }, { t: 'Ze willen zorgen dat kikkers in de winter geen winterslaap meer hoeven te houden.', f: 'eigen' }, { t: 'Ze willen nieuwe snoepjes maken.', f: 'eigen' }],
         bw: [4, 0], hint: 'Lees de laatste alinea. Wat zou je met organen willen?',
@@ -4867,7 +4867,7 @@ BL_TEKSTEN.push(
     ],
     vragen: [
       { vh: 'structuur', vorm: 'klik', doel: 'zin', v: 'Klik op de vraag die de tekst wil beantwoorden.',
-        ok: [[0, 2]], al: 0,
+        ok: [[0, 3]], al: 0,
         hint: 'Zoek in alinea 1 een zin met een vraagteken.',
         uitleg: 'De tekst begint met de vraag "Hoe kan dat?": waarom vergeet je zo veel? Daarna volgen uitleg en tips.' },
       { vh: 'bewaken', vorm: 'wn', v: 'Ebbinghaus leerde ook zelf Engelse woordjes.', ok: 'staat',
@@ -5460,7 +5460,7 @@ BL_TEKSTEN.push(
         o: [{ t: 'Boter en suiker in een kom doen', ok: 1 }, { t: 'De eieren erdoor kloppen met een garde', f: 'structuur' }, { t: 'Aardbeien op de taart leggen', f: 'structuur' }],
         bw: [1, 0], hint: '', uitleg: 'Er staat: "Eerst doet Sara boter en suiker in een kom."' },
       { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Wat komt er na de eieren? Klik op dat woord.',
-        ok: [[1, 2, 'daarna']], al: 1, hint: '', uitleg: '"Daarna" zegt wat er volgt. Mama doet er meel bij.' },
+        ok: [[1, 2, 'daarna'], [1, 2, 'meel']], al: 1, hint: '', uitleg: '"Daarna" zegt wat er volgt. Mama doet er meel bij.' },
       { vh: 'bewaken', vorm: 'wn', v: 'Papa mag weten van de taart.', ok: 'niet', bw: [0, 2],
         hint: '', uitleg: 'Er staat: "Papa mag het niet weten."' },
       { vh: 'infereren', vorm: 'mc', v: 'Waarom moet de taart snel in de kast?',
@@ -5543,7 +5543,7 @@ BL_TEKSTEN.push(
     ],
     vragen: [
       { vh: 'structuur', vorm: 'klik', doel: 'zin', v: 'Klik op de zin die zegt wanneer de eerste trein reed.',
-        ok: [[1, 0]], al: 1, hint: '', uitleg: 'De eerste trein reed op 20 september 1839.' },
+        ok: [[1, 0], [0, 2]], al: 1, hint: '', uitleg: 'De eerste trein reed op 20 september 1839.' },
       { vh: 'woord', vorm: 'mc', v: 'Wat is een locomotief?',
         o: [{ t: 'Het deel dat de wagons trekt', ok: 1 }, { t: 'Een station', f: 'eigen' }, { t: 'Een soort kolen die je in de trein stookt', f: 'verkeerdeplek' }, { t: 'Een spoorlijn', f: 'eigen' }],
         bw: [1, 2], hint: '', uitleg: 'De locomotief heeft de stoommachine en trekt de trein. De Arend was de locomotief.' },
@@ -5635,7 +5635,7 @@ BL_TEKSTEN.push(
     ],
     vragen: [
       { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik op de zin met het standpunt van de schrijver.',
-        ok: [[0, 2]], al: 0, hint: '', uitleg: 'Het standpunt is: "Ik vind dat elke basisschool een schoolhond zou moeten hebben."' },
+        ok: [[0, 2], [4, 1]], al: 0, hint: '', uitleg: 'Het standpunt is: "Ik vind dat elke basisschool een schoolhond zou moeten hebben."' },
       { vh: 'kritisch', vorm: 'mc', v: 'Welk tegenargument noemt de schrijver?',
         o: [{ t: 'Sommige kinderen zijn allergisch of bang.', ok: 1 }, { t: 'Een hond geeft rust.', f: 'kritisch' }, { t: 'Je leert zorgzaam te zijn voor een dier.', f: 'kritisch' }, { t: 'Een hond is duur.', f: 'eigen' }],
         bw: [3, 0], hint: '', uitleg: 'Een tegenargument pleit tegen het standpunt. Allergie en angst zijn redenen om geen hond in de klas te willen.' },
@@ -5961,8 +5961,8 @@ BL_TEKSTEN.push(
         bw: [0, 1], hint: 'Lees de tweede zin.', uitleg: 'Er staat: "De vis is rood."' },
       { vh: 'bewaken', vorm: 'klik', doel: 'woord', v: 'Waar zit de vis? Klik op dat woord.',
         ok: [[0, 2, 'kom']], al: 0, hint: 'Lees de laatste zin.', uitleg: 'De vis zit in de kom.' },
-      { vh: 'bewaken', vorm: 'wn', v: 'Ik zie een kat.', ok: 'niet', bw: [0, 0],
-        hint: 'Wat zie ik? Lees de eerste zin.', uitleg: 'Er staat: "Ik zie een vis." Er staat geen kat.' }
+      { vh: 'bewaken', vorm: 'wn', v: 'Ik zie twee vissen.', ok: 'niet', bw: [0, 0],
+        hint: 'Hoeveel vissen zie ik?', uitleg: 'Er staat: "Ik zie een vis." Dus één vis.' }
     ] },
   { id: 'n1-eerste-2', thema: 'eerste', niv: 1, nr: 2, begin: true, titel: 'Sam en de bal', pic: '⚽',
     al: [['Sam heeft een bal.', 'Hij gooit de bal hoog.', 'De bal valt in de boom.']],
@@ -6168,10 +6168,10 @@ BL_TEKSTEN.push(
       { vh: 'bewaken', vorm: 'wn', v: 'Een kikker haalt in de winter adem boven het ijs.', ok: 'niet', bw: [2, 2],
         hint: 'Lees alinea 3. Hoe krijgt de kikker zuurstof?',
         uitleg: 'De kikker neemt zuurstof op door zijn huid. Hij blijft maanden onder water zonder adem te halen.' },
-      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'In alinea 4 staat "Daardoor". Klik in de zin ervoor op wat de oorzaak is.',
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'In alinea 4 staat "Daardoor". Wat mist er in het water? Klik in de zin ervoor op dat woord.',
         ok: [[3, 1, 'zuurstof']], al: 3,
         hint: 'Wat komt er bijna niet meer in het water?',
-        uitleg: 'Er komt bijna geen zuurstof meer in het water. Daardoor gaan kikkers dood. Zuurstof is dus het belangrijke woord.' },
+        uitleg: 'Er komt bijna geen zuurstof meer in het water. Daardoor gaan kikkers dood. Het water mist dus zuurstof.' },
       { vh: 'structuur', vorm: 'mc', v: 'Waar gaat alinea 4 vooral over?',
         o: [{ t: 'Wanneer de winter gevaarlijk is', ok: 1 }, { t: 'Hoe de kikker wakker wordt', f: 'verkeerdeplek' }, { t: 'Wat koudbloedig betekent', f: 'verkeerdeplek' }, { t: 'Hoeveel sneeuw er valt', f: 'deel' }],
         hint: 'Lees de eerste zin van alinea 4.',
@@ -6215,11 +6215,11 @@ BL_TEKSTEN.push(
         hint: 'Zoek in de tekst iets over mensen op Jupiter.',
         uitleg: 'De tekst gaat over hoe lang een dag duurt. Over mensen die er wonen, staat niets.' }
     ] },
-  { id: 'n4-ru-5', thema: 'ruimte', niv: 4, nr: 5, soort: 'instructie', titel: 'Houd een maandagboek bij', struct: 'tijd',
+  { id: 'n4-ru-5', thema: 'ruimte', niv: 4, nr: 5, soort: 'instructie', titel: 'Houd een dagboek van de maan bij', struct: 'tijd',
     sam: 'Als je een maand lang elke avond de maan tekent, zie je hoe zijn vorm verandert van nieuwe maan tot volle maan en terug.',
     al: [
-      ['De maan ziet er niet elke avond hetzelfde uit.', 'Soms zie je een dun streepje, soms een halve maan en soms een helemaal ronde.', 'Hoe dat komt, ontdek je met een maandagboek.'],
-      ['Je hebt een schrift, een potlood en een klok nodig.', 'Spreek met jezelf een vaste tijd af, bijvoorbeeld acht uur ’s avonds.', 'Kijk elke dag op dat tijdstip naar de maan.'],
+      ['De maan ziet er niet elke avond hetzelfde uit.', 'Soms zie je een dun streepje, soms een halve maan en soms een helemaal ronde.', 'Hoe dat komt, ontdek je met een dagboek van de maan.'],
+      ['Je hebt een schrift, een potlood en een klok nodig.', 'Spreek met jezelf een vaste tijd af, bijvoorbeeld acht uur ’s avonds.', 'Kijk elke dag op dat tijdstip naar de maan.', 'Na volle maan komt hij later op: kijk dan ’s ochtends vroeg.'],
       ['Teken in je schrift wat je ziet.', 'Kleur het deel van de maan dat licht geeft wit, en de rest donker.', 'Schrijf de datum erbij.', 'Zie je de maan niet door wolken, schrijf dat dan ook op.'],
       ['Houd dit een maand lang vol.', 'Begin je bij een dun streepje, dan is de maan na ongeveer twee weken helemaal rond.', 'Dat heet volle maan.', 'Daarna wordt het lichte deel elke dag weer een stukje kleiner.'],
       ['De maan geeft zelf geen licht.', 'Je ziet het deel dat door de zon wordt beschenen.', 'Omdat de maan om de aarde draait, zie je steeds een ander stuk van die lichte kant.', 'Na ruim 29 dagen begint alles opnieuw.']
@@ -6697,7 +6697,7 @@ BL_TEKSTEN.push(
     ] },
   { id: 'n6-med-6', thema: 'media', niv: 6, nr: 6, soort: 'twee', titel: 'Maakt chocola slim?', struct: 'vergelijking',
     sam: 'Een pakkende kop zegt dat chocola slim maakt, maar het echte onderzoek was klein, kort en betaald door een chocolademaker.',
-    delen: [{ van: 0, naam: 'Tekst A', titel: 'WOW: elke dag chocola maakt je SLIMMER!', bron: 'Bericht op een website met snelle nieuwtjes' }, { van: 2, naam: 'Tekst B', titel: 'Wat stond er echt in het onderzoek?', bron: 'Uitleg van een wetenschapsjournalist' }],
+    delen: [{ van: 0, naam: 'Tekst A', titel: 'WOW: elke dag chocola maakt je SLIMMER!', bron: 'Bericht op een website met snelle nieuwtjes' }, { van: 1, naam: 'Tekst B', titel: 'Wat stond er echt in het onderzoek?', bron: 'Uitleg van een wetenschapsjournalist' }],
     al: [
       ['Goed nieuws voor alle snoepers!', 'Wetenschappers hebben ontdekt dat chocola je slimmer maakt.', 'Wie elke dag chocola eet, haalt dus hogere cijfers.', 'Deel dit bericht met al je vrienden!'],
       ['Het bericht ging snel rond op sociale media.', 'Binnen een dag was het duizenden keren gedeeld.', 'Maar wat stond er nu echt in het onderzoek?', 'Ik las het artikel van de onderzoekers zelf, en dat vertelt een heel ander verhaal.', 'Dat begint al bij de mensen die meededen.'],
