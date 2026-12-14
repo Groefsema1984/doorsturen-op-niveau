@@ -39,9 +39,10 @@ jobs:
         run: |
           npm install --no-save acorn@8.14.0 acorn-walk@8.3.4
           node tools/taalcheck/taalcheck.mjs
-      - name: Begrijpend lezen in de browser (noodrem, dossier, VO-teksten alleen laden als nodig)
+      - name: Begrijpend lezen in de browser (noodrem, dossier, VO-teksten alleen laden als nodig, uitlegfilmpjes)
         run: |
           npm install --no-save playwright@1.49.1
           npx playwright install --with-deps chromium
           node tools/bl-noodremtest.js
           node tools/bl-vo-laadtest.js
+          node tools/bl-filmtest.js

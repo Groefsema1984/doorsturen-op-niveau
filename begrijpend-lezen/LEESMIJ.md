@@ -179,3 +179,7 @@ Extra: **Zo doe je dat** (`BL_VOORDOEN`): per vaardigheid doet een goede lezer h
 - `bl-vo.js` laadt het VO-bestand alleen als het nodig is: bij een bewaarde klas, een klas uit de app of de demo meteen, anders zodra een kind een klas kiest of er via het account een VO-niveau binnenkomt. Test: `node tools/bl-vo-laadtest.js`.
 - In Node (alle tools) voegt `bl-teksten.js` het VO-bestand zelf toe, dus `require('bl-teksten.js')` geeft alles. Tools die met `vm` werken laden beide bestanden.
 - Na een wijziging: `?v=` van het gewijzigde bestand ophogen, ook in `BL_VO_BESTAND` in bl-vo.js.
+
+## Uitlegfilmpjes
+
+`bl-films.js` laadt `../uitleg/films/films.json` en `koppeling.json` (vak en sleutel `lezen`, map `uitleg/films/lezen/`, leerdoel-id's zoals in `kerndoelen/koppeling.json`, bijvoorbeeld `niv4.signaal` of `examen.tekstdoel`). Na 2 fouten op hetzelfde leerdoel in één ronde (niet in één keer goed) komt onder de uitleg een kaartje "Bekijk de uitleg". Het is nooit verplicht en komt hoogstens 1x per dag per leerdoel, niet in toetsen en examens. Na het filmpje opent "Probeer er nu zelf een" de vergelijkbare opgave. Op het beginscherm staat een knop naar de bibliotheek. Wat aangeboden en bekeken is, staat alleen in localStorage `opn-films-begrijpend-lezen`. Test: `node tools/bl-filmtest.js`.
