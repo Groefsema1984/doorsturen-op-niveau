@@ -355,3 +355,23 @@ a.vp-deur:hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(12,
 @media (max-width:1099px){.vp-uniek .vp-punten{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:760px){.vp-uniek .vp-punten{grid-template-columns:1fr 1fr}}
 @media (max-width:480px){.vp-uniek .vp-punten{grid-template-columns:1fr}}
+/* Cadeaubalk (14-12): licht en warm, zodat hij niet op de scholenbalk lijkt */
+.vp-cadeaubalk{background:#FFF4E5;border-color:#F3C98B;color:var(--on-navy);margin-top:.9rem}
+.vp-cadeaubalk h3{color:var(--on-navy)}
+.vp-cadeaubalk p{color:#3A4566}
+.vp-cadeaubalk .vp-ic{background:#fff}
+article .vp-cadeaubalk{margin:1.4rem 0 0}
+
+/* ronde 4 (feedback Sander 14-12): drie deuren (kerst, probeer, instaptoets), vakkaarten alleen "Meer over" */
+@media (min-width:641px){.vp-deuren{grid-template-columns:1.3fr 1fr}.vp-deuren .vp-kerst{grid-column:1/-1}}
+.vp-chips-twee{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.45rem;margin-top:.5rem}
+.vp-chips-twee a{flex-direction:column;justify-content:flex-start;text-align:center;gap:.3rem;border-radius:12px;padding:.5rem .2rem;font-size:.74rem;line-height:1.15;min-height:5.2rem}
+.vp-chips-twee img{width:34px;height:34px}
+@media (max-width:640px){.vp-chips-twee{gap:.3rem}.vp-chips-twee a{font-size:.6rem;padding:.4rem .05rem;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}.vp-chips-twee img{width:30px;height:30px}}
+.vp-deur-probeer .vp-deur-kop,.vp-deur-toets .vp-deur-kop{font-size:1.35rem}
+.vp-vak a.vp-vk-uitleg{background:var(--on-navy);color:#fff;border-color:var(--on-navy);margin-top:auto}
+.vp-vak a.vp-vk-uitleg:hover{background:#1B2F66}
+/* scholen: knoppen bovenaan en onderaan even breed */
+.vp-knoppen-gelijk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;max-width:38rem}
+.vp-knoppen-gelijk .on-knop{width:100%;white-space:nowrap;box-sizing:border-box;text-align:center;justify-content:center}
+@media (max-width:640px){.vp-knoppen-gelijk{grid-template-columns:1fr}}

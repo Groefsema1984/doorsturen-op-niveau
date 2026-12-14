@@ -41,7 +41,8 @@ if (typeof thuis === 'function') {
 
 // ---------- "Klopt deze vraag niet?" ----------
 const BL_MELD_REDENEN = [['antwoord', 'Het goede antwoord klopt niet'], ['meer', 'Er zijn meer goede antwoorden'], ['onduidelijk', 'De vraag is onduidelijk'], ['taal', 'Er staat een taalfout in']];
-const blMeldKan = () => typeof blGekoppeld === 'function' && blGekoppeld() && typeof SES !== 'undefined' && SES && SES.klaar && SES.item && SES.item.q && !SES.examen;
+// sinds 14-12 voor iedereen: zonder koppeling gaat de melding anoniem naar de server (Sander, geen tekstveld)
+const blMeldKan = () => typeof SES !== 'undefined' && SES && SES.klaar && SES.item && SES.item.q && !SES.examen;
 // vaste code per vraag: tekst + vraag (zelfde vorm als vraagCode in de andere vakken: vq:<base36>)
 const blVraagCode = (tekst, q) => 'vq:' + zinSleutel(((tekst && tekst.id) || '') + '|' + (q.v || '') + '|' + (q.vorm || ''));
 if (typeof toonFb === 'function') {
@@ -54,6 +55,13 @@ if (typeof toonFb === 'function') {
     document.getElementById('blMeldOpen').onclick = blMeldOpen;
   };
 }
+// Zonder koppeling: anoniem naar de server. Alleen app, vraagcode, vaste reden en de vraag zoals de app hem toonde.
+function blMeldAnoniem(m) {
+  const basis = (typeof BL_GZ !== 'undefined' && BL_GZ.url) ? BL_GZ.url.replace(/\/$/, '') : 'https://pgdnappzbdlukhtjpkhk.supabase.co';
+  const d = { actie: 'melding', app: 'lezen' };
+  ['vc', 'sj', 'ld', 'niv', 'reden', 'vraag', 'opties'].forEach(k => { if (m[k] != null && m[k] !== '') d[k] = String(m[k]); });
+  try { fetch(basis + '/functions/v1/teller', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d), keepalive: true }).catch(() => {}); } catch (e) {}
+}
 function blMeldOpen(){
   const vak = document.getElementById('blMeld'); if (!vak) return;
   vak.innerHTML = `<div class="bl-meldkaart"><b>Wat klopt er niet?</b>${BL_MELD_REDENEN.map(([k, t], i) => `<label class="bl-meldkeus"><input type="radio" name="blMeldReden" value="${k}"${i ? '' : ' checked'}> ${t}</label>`).join('')}
@@ -65,10 +73,11 @@ function blMeldStuur(){
   const vak = document.getElementById('blMeld'); if (!vak || !SES || !SES.item) return;
   const { tekst, q } = SES.item, r = document.querySelector('input[name="blMeldReden"]:checked');
   const kort = (s, n) => String(s == null ? '' : s).replace(/\s+/g, ' ').trim().slice(0, n);
-  B.ev = (B.ev || []).concat({ eid: 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), t: 'melding', vc: blVraagCode(tekst, q),
+  const m = { t: 'melding', vc: blVraagCode(tekst, q),
     sj: 'bl|' + (q.vh || '') + '|' + (q.vorm || ''), ld: (tekst && tekst.id) || '', vorm: q.vorm || '', niv: (tekst && tekst.niv) || B.niv, reden: r ? r.value : 'antwoord',
-    vraag: kort(q.v, 400), opties: q.o ? q.o.map(o => kort(o.t, 80)).join(' | ').slice(0, 400) : '' }).slice(-30);
-  blBewaar();
+    vraag: kort(q.v, 400), opties: q.o ? q.o.map(o => kort(o.t, 80)).join(' | ').slice(0, 400) : '' };
+  if (typeof blGekoppeld === 'function' && blGekoppeld()) { B.ev = (B.ev || []).concat(Object.assign({ eid: 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7) }, m)).slice(-30); blBewaar(); }
+  else blMeldAnoniem(m);
   vak.innerHTML = `<p class="zacht klein">Bedankt! We kijken deze vraag na.</p>`;
 }
 

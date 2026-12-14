@@ -48,3 +48,13 @@ jobs:
           node tools/bl-filmtest.js
           node tools/bl-begripherhaaltest.js
           node tools/bl-leesnorm.js
+      - name: Lanceercheck (donkere telefoon, geen naamvraag, koppellink twee keer)
+        run: |
+          python3 -m http.server 8799 --bind 127.0.0.1 >/dev/null 2>&1 &
+          sleep 1
+          node tools/lanceercheck.js 8799 /begrijpend-lezen/
+      - name: Meldknop zonder koppeling (anoniem, geen tekstveld)
+        run: |
+          python3 -m http.server 8798 --bind 127.0.0.1 >/dev/null 2>&1 &
+          sleep 1
+          node tools/bl-meldtest.js 8798 /begrijpend-lezen/
