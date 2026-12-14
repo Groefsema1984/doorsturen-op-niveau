@@ -39,11 +39,6 @@ jobs:
         run: |
           npm install --no-save acorn@8.14.0 acorn-walk@8.3.4
           node tools/taalcheck/taalcheck.mjs
-      - name: Meldknop zonder koppeling (anoniem, geen tekstveld)
-        run: |
-          python3 -m http.server 8798 --bind 127.0.0.1 >/dev/null 2>&1 &
-          sleep 1
-          node tools/bl-meldtest.js 8798 /begrijpend-lezen/
       - name: Begrijpend lezen in de browser (noodrem, dossier, VO-teksten alleen laden als nodig, uitlegfilmpjes)
         run: |
           npm install --no-save playwright@1.49.1
@@ -51,3 +46,8 @@ jobs:
           node tools/bl-noodremtest.js
           node tools/bl-vo-laadtest.js
           node tools/bl-filmtest.js
+      - name: Meldknop zonder koppeling (anoniem, geen tekstveld)
+        run: |
+          python3 -m http.server 8798 --bind 127.0.0.1 >/dev/null 2>&1 &
+          sleep 1
+          node tools/bl-meldtest.js 8798 /begrijpend-lezen/
