@@ -183,3 +183,7 @@ Extra: **Zo doe je dat** (`BL_VOORDOEN`): per vaardigheid doet een goede lezer h
 ## Uitlegfilmpjes
 
 `bl-films.js` laadt `../uitleg/films/films.json` en `koppeling.json` (vak en sleutel `lezen`, map `uitleg/films/lezen/`, leerdoel-id's zoals in `kerndoelen/koppeling.json`, bijvoorbeeld `niv4.signaal` of `examen.tekstdoel`). Na 2 fouten op hetzelfde leerdoel in één ronde (niet in één keer goed) komt onder de uitleg een kaartje "Bekijk de uitleg". Het is nooit verplicht en komt hoogstens 1x per dag per leerdoel, niet in toetsen en examens. Na het filmpje opent "Probeer er nu zelf een" de vergelijkbare opgave. Op het beginscherm staat een knop naar de bibliotheek. Wat aangeboden en bekeken is, staat alleen in localStorage `opn-films-begrijpend-lezen`. Test: `node tools/bl-filmtest.js`.
+
+## Zwakke begrippen in herhalen
+
+Een examenbegrip dat in een oefenexamen onder de 75% bleef (`B.zwak`), krijgt een herhaalmoment in `B.bg` (zelfde ritme 2/7/14/30/60 dagen). Een herhaalronde neemt hoogstens 2 zwakke begrippen mee, met steeds een volgende vraag uit de oefentekst van het begrip. Is een begrip twee keer achter elkaar goed in het herhalen, of wordt het begrip zelf goed geoefend, dan is het niet meer zwak. Test: `node tools/bl-begripherhaaltest.js`.
