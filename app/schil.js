@@ -139,7 +139,8 @@ function schilGroep(){ try { const n = +localStorage.getItem('opn-groep'); retur
 const schilGroepNaam = n => n <= 8 ? 'groep ' + n : 'klas ' + (n - 8);
 function schilGroepKnoppen(n){
   const k = a => a.map(x => `<button class="s-groepknop${x === n ? ' gekozen' : ''}" data-g="${x}" aria-pressed="${x === n}">${x <= 8 ? x : x - 8}</button>`).join('');
-  return `<p class="s-groeprij"><span>Groep</span>${k([3, 4, 5, 6, 7, 8])}</p><p class="s-groeprij"><span>Klas</span>${k([9, 10, 11, 12, 13, 14])}</p>`;
+  const klas = schilDemo() ? '' : `<p class="s-groeprij"><span>Klas</span>${k([9, 10, 11, 12, 13, 14])}</p>`;   // demo voor scholen: alleen groep 3-8
+  return `<p class="s-groeprij"><span>Groep</span>${k([3, 4, 5, 6, 7, 8])}</p>${klas}`;
 }
 function schilGroepBlok(){
   const n = schilGroep();
@@ -147,7 +148,10 @@ function schilGroepBlok(){
   return `<div class="s-groepkies" id="sGroepKies"><b>In welke groep of klas zit je?</b><small>Dan begint elk vak meteen bij jouw groep.</small>${schilGroepKnoppen(0)}</div>`;
 }
 function schilGroepKlik(root){
-  root.querySelectorAll('.s-groepknop').forEach(b => b.onclick = () => { try { localStorage.setItem('opn-groep', b.dataset.g) } catch (e) {} schilSluit(); schilScherm(); melding('Jij zit in ' + schilGroepNaam(+b.dataset.g)) });
+  root.querySelectorAll('.s-groepknop').forEach(b => b.onclick = () => {
+    const g = +b.dataset.g, was = schilGroep();
+    if (schilDemo() && g !== was) { schilDemoLeeg(); try { localStorage.setItem('opn-groep', String(g)) } catch (e) {} schilSluit(); schilScherm(); melding('Elk vak begint nu opnieuw, in ' + schilGroepNaam(g) + '.'); return }
+    try { localStorage.setItem('opn-groep', String(g)) } catch (e) {} schilSluit(); schilScherm(); melding('Jij zit in ' + schilGroepNaam(g)) });
 }
 function schilGroepWijzig(){
   schilSluit();
@@ -346,6 +350,19 @@ function schilDemoBalk(){
     <p>U ziet wat een leerling ziet. Kies een vak en doe de instaptoets. Met ← Alle vakken komt u hier terug en kiest u het volgende vak. De voortgang per vak ziet u hieronder groeien.</p>
     <p class="s-demoknoppen"><button class="on-knop on-knop-rand donker" id="sDemoNieuw">Opnieuw beginnen</button><a class="k-opnieuw" href="../scholen/demo/">Terug naar de demopagina</a></p></div>`;
 }
+// Demo: alles leeg; elk vak begint bij de volgende keer openen met een nieuwe proefleerling (?opnieuw=1)
+function schilDemoLeeg(){
+    const dm = schilDemo(), open = schilOpen(), nu = Date.now(), links = {};
+    try {
+      ['opn-voortgang', 'opn-slimplan', 'opn-koppel-sleutels'].forEach(k => localStorage.removeItem(k));
+      for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (k && k.indexOf('opn-test-') === 0) localStorage.removeItem(k) }
+      // Begrijpend Lezen bewaart op deze site zelf (opn-bl): een proefleerling daar meteen leegmaken
+      const bl = JSON.parse(localStorage.getItem('opn-bl') || 'null'); if (bl && bl.gezin && bl.gezin.naam === 'Demo') localStorage.removeItem('opn-bl');
+      for (const id in open) links[id] = { c: dm.c, t: nu };
+      localStorage.setItem('opn-koppel-links', JSON.stringify(links));
+      localStorage.setItem('opn-demo', JSON.stringify({ c: dm.c, t: dm.t, nieuw: Object.keys(open) }));
+    } catch (e) {}
+}
 function schilDemoOpnieuw(){
   schilSluit();
   const d = document.createElement('div'); d.id = 'sDlg'; d.className = 's-dlg';
@@ -357,16 +374,7 @@ function schilDemoOpnieuw(){
   document.body.appendChild(d);
   $('#sDlgDicht').onclick = schilSluit;
   $('#sDemoJa').onclick = () => {
-    const dm = schilDemo(), open = schilOpen(), nu = Date.now(), links = {};
-    try {
-      ['opn-voortgang', 'opn-groep', 'opn-slimplan', 'opn-koppel-sleutels'].forEach(k => localStorage.removeItem(k));
-      for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (k && k.indexOf('opn-test-') === 0) localStorage.removeItem(k) }
-      // Begrijpend Lezen bewaart op deze site zelf (opn-bl): een proefleerling daar meteen leegmaken
-      const bl = JSON.parse(localStorage.getItem('opn-bl') || 'null'); if (bl && bl.gezin && bl.gezin.naam === 'Demo') localStorage.removeItem('opn-bl');
-      for (const id in open) links[id] = { c: dm.c, t: nu };
-      localStorage.setItem('opn-koppel-links', JSON.stringify(links));
-      localStorage.setItem('opn-demo', JSON.stringify({ c: dm.c, t: dm.t, nieuw: Object.keys(open) }));
-    } catch (e) {}
+    schilDemoLeeg(); try { localStorage.removeItem('opn-groep') } catch (e) {}
     schilSluit(); schilScherm(); melding('Alles is leeg. U begint opnieuw.');
   };
   $('#sDemoJa').focus();
@@ -375,17 +383,20 @@ function schilScherm(){
   schilGekoppeld();
   const van = /[?&]van=kerst/.test(location.search), vanNj = /[?&]van=nieuwjaar/.test(location.search), OPEN = schilOpen(), VG = schilVoortgang();
   if (schilSlimVerder(OPEN)) return;
+  // in de demo voor scholen staan de vakken vooraan; kerst- en nieuwjaarsquiz onder de vakken
+  const DM = !!schilDemo(), feest = `<div class="${vanNj ? 's-uitgelicht' : ''}">${schilNieuwjaar()}</div>
+    <div class="${van ? 's-uitgelicht' : ''}">${schilKerst()}</div>`;
   app(`${schilDemoBalk()}<section class="s-welkom"><h1 id="sKop">Alle vakken</h1><p class="zacht">Kies wat je wilt doen.</p>${schilGroepBlok()}</section>
     ${schilWebappLet(OPEN)}
     ${schilSlimBlok(OPEN, VG)}
-    <div class="${vanNj ? 's-uitgelicht' : ''}">${schilNieuwjaar()}</div>
-    <div class="${van ? 's-uitgelicht' : ''}">${schilKerst()}</div>
+    ${DM ? '' : feest}
     <h2 class="s-tussen">Vakken</h2>
     <div class="s-vakken">${SCHIL_VAKKEN.map(v => { const open = !!OPEN[v.id], g = open ? VG[v.id] : null; return `<div class="s-vak${open ? ' open' : ''}" data-css="--vk:${v.k}">
       <button class="s-vakknop" data-v="${v.id}"><span class="s-vakkop"><img class="s-ic" src="../huisstijl/logo/vak/${v.id}.svg?v=3" alt="" width="48" height="48"><span><b>${esc(v.naam)}</b><small>${open ? schilNiveau(g) : '<svg class="s-slot" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="2.5" y="7" width="11" height="8" rx="2" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg> ' + (VG[v.id] && VG[v.id].n && v.id !== 'typen' ? `Instaptoets: niveau ${VG[v.id].n}` : v.id === 'typen' ? 'Gratis proefles' : 'Gratis instaptoets')}</small></span>${open ? '<span class="s-pijl" aria-hidden="true">→</span>' : ''}</span>
       ${g && g.n < 12 ? `<span class="s-balk" aria-hidden="true"><i data-css="width:${Math.round(g.p)}%"></i></span>` : ''}
       <span class="s-ringen${v.delen.length > 5 ? ' vijf zes' : v.delen.length > 4 ? ' vijf' : ''}">${v.delen.map((d, i) => schilRing(d, i, open, g ? g.d[i] : undefined)).join('')}</span></button>
       ${open ? `<a class="s-slimvak" href="${esc(schilVakUrl(OPEN[v.id], true))}">${schilKlokSvg()}Slimme Start · 15 min</a>` : ''}</div>` }).join('')}</div>
+    ${DM ? feest : ''}
     <p class="s-privacy"><button class="s-watis" id="sPrivacy">Wat gebeurt er met jouw gegevens?</button></p>
     ${kerstVoet()}`);
   $('#sPrivacy').onclick = schilPrivacy;
