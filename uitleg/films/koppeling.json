@@ -265,5 +265,37 @@
    "l11",
    "l12"
   ]
+ },
+ "burgerschap": {
+  "bs3-afspraken": [
+   "regels.1",
+   "regels.2"
+  ],
+  "bs5-gemeente": [
+   "bestuur.3",
+   "bestuur.4"
+  ],
+  "bs6-democratie": [
+   "inspraak.4",
+   "inspraak.5"
+  ],
+  "bs6-tweede-kamer": [
+   "rijk.5"
+  ],
+  "bs7-grondwet": [
+   "grondrechten.4",
+   "grondrechten.5"
+  ],
+  "bs7-kinderrechten": [
+   "mensenrechten.5"
+  ],
+  "bs8-nepnieuws": [
+   "desinfo.5",
+   "desinfo.6"
+  ],
+  "bs8-verkiezingen": [
+   "verkiezingen.5",
+   "verkiezingen.6"
+  ]
  }
 }
