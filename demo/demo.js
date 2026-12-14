@@ -1,6 +1,6 @@
 /* ===== Demo Op Niveau: een paar vragen zonder account =====
    Niets wordt bewaard en niets gaat naar een server.
-   ?vak=rekenen|taal|topo  → alleen dat vak (4 vragen), zonder vak → Rekenen, Taal en Topo (3 per vak).
+   ?vak=<vak> (alle vakken in DEMO_VAKKEN, ook uit vragen-vakken.js) → alleen dat vak (4 vragen), zonder vak → Rekenen, Taal en Topo (3 per vak).
    Vormen: meerkeuze, getal, tekst, koppelen, volgorde, tikken op de kaart, naam typen bij een plek op de kaart.
    Eerste fout: hint. Tweede fout: het goede antwoord met uitleg; bij intikken typt het kind het goede antwoord daarna over.
    Topo: een kleine spelfout telt als goed (de plek is herkend), maar het kind typt de naam nog één keer goed over. */
@@ -11,6 +11,8 @@
   const schud = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]] } return b };
   const schudAnders = a => { if (a.length < 2) return a.slice(); let b; do b = schud(a); while (b.every((x, i) => x === a[i])); return b };
   const SVGNS = 'http://www.w3.org/2000/svg';
+  // een plaatje als emoji (bijv. Engels groep 3-4) groter tonen
+  const emo = t => /^[\p{Extended_Pictographic}\uFE0F\u200D\s]+$/u.test(t) ? `<span class="d-emoji">${esc(t)}</span>` : esc(t);
   const KLEUREN = ['#F28C28', '#22B8A7', '#7B55D6', '#F7C948', '#2F6FB3'];
 
   const par = new URLSearchParams(location.search);
@@ -29,10 +31,14 @@
   function start() {
     zetVak(EEN);
     const wat = EEN ? `${PER_VAK} vragen ${DEMO_VAKKEN[EEN].naam}` : RONDE ? '10 vragen uit verschillende vakken' : `${PER_VAK * VAKKEN.length} vragen: Rekenen, Taal en Topo`;
+    // een vak dat later begint (bijvoorbeeld Geschiedenis vanaf groep 5) heeft voor de jongste groep geen vragen
+    const groepen = EEN ? DEMO_GROEPEN.filter(g => DEMO_VRAGEN[EEN][g.id]) : DEMO_GROEPEN;
+    const later = EEN && groepen.length < DEMO_GROEPEN.length ? `<p class="zacht d-later">${esc(DEMO_VAKKEN[EEN].naam)} begint vanaf ${esc(groepen[0].naam.toLowerCase().replace(/ en \d+$/, ''))}.</p>` : '';
     doos.innerHTML = `<div class="d-kaart d-start">
       <h2>In welke groep zit uw kind?</h2>
       <p class="zacht">Dan krijgt uw kind ${esc(wat)} die passen bij de groep. Het duurt een paar minuten.</p>
-      <div class="d-groepen">${DEMO_GROEPEN.map(g => `<button type="button" class="on-knop on-knop-rand d-groep" data-g="${g.id}">${esc(g.naam)}</button>`).join('')}</div>
+      <div class="d-groepen">${groepen.map(g => `<button type="button" class="on-knop on-knop-rand d-groep" data-g="${g.id}">${esc(g.naam)}</button>`).join('')}</div>
+      ${later}
     </div>`;
     $$('.d-groep').forEach(b => b.onclick = () => begin(+b.dataset.g));
   }
@@ -112,11 +118,11 @@
     const rechtsBij = {}; for (const li in K.paar) rechtsBij[K.paar[li]] = +li;
     $('#dLinks').innerHTML = q.paren.map((p, li) => {
       const g = K.paar[li] != null;
-      return `<button type="button" class="d-kop-knop${K.sel === li && !uit ? ' gekozen' : ''}${g ? ' gekoppeld' : ''}${K.vast[li] ? ' vast' : ''}" data-l="${li}"${K.vast[li] || uit ? ' disabled' : ''}><i${g ? ` data-kleur="${li}"` : ' class="leeg"'}></i>${esc(p[0])}</button>`;
+      return `<button type="button" class="d-kop-knop${K.sel === li && !uit ? ' gekozen' : ''}${g ? ' gekoppeld' : ''}${K.vast[li] ? ' vast' : ''}" data-l="${li}"${K.vast[li] || uit ? ' disabled' : ''}><i${g ? ` data-kleur="${li}"` : ' class="leeg"'}></i>${emo(p[0])}</button>`;
     }).join('');
     $('#dRechts').innerHTML = K.rechts.map(ri => {
       const li = rechtsBij[ri], vast = li != null && K.vast[li];
-      return `<button type="button" class="d-kop-knop${li != null ? ' gekoppeld' : ''}${vast ? ' vast' : ''}" data-r="${ri}"${vast || uit ? ' disabled' : ''}><i${li != null ? ` data-kleur="${li}"` : ' class="leeg"'}></i>${esc(q.paren[ri][1])}</button>`;
+      return `<button type="button" class="d-kop-knop${li != null ? ' gekoppeld' : ''}${vast ? ' vast' : ''}" data-r="${ri}"${vast || uit ? ' disabled' : ''}><i${li != null ? ` data-kleur="${li}"` : ' class="leeg"'}></i>${emo(q.paren[ri][1])}</button>`;
     }).join('');
     $$('[data-kleur]', doos).forEach(i => i.style.background = KLEUREN[+i.dataset.kleur % KLEUREN.length]);
     $$('[data-l]', doos).forEach(b => b.onclick = () => { K.sel = +b.dataset.l; koppelTeken(q); });
@@ -357,7 +363,7 @@
   function uitslag() {
     zetVak(EEN);
     const n = S.lijst.length;
-    const anderen = EEN ? `<p class="d-ook">Probeer ook: ${Object.keys(DEMO_VAKKEN).filter(v => v !== EEN).map(v => `<a href="?vak=${v}">${esc(DEMO_VAKKEN[v].naam)}</a>`).join(' · ')} · <a href="./">alle drie</a></p>` : '';
+    const anderen = `<p class="d-ook">Probeer ook: ${Object.keys(DEMO_VAKKEN).filter(v => v !== EEN).map(v => `<a href="?vak=${v}">${esc(DEMO_VAKKEN[v].naam)}</a>`).join(' · ')}${EEN ? ' · <a href="./">de rondleiding langs alle vakken</a>' : ''}</p>`;
     const knop = WINKEL ? '' : `<a class="on-knop on-knop-actie" href="../account.html?aanmelden=1">Start 7 dagen gratis</a>`;
     doos.innerHTML = `<div class="d-kaart d-uitslag">
       <div class="d-teller"><span class="d-demo">Demo</span><span class="on-label">Klaar!</span></div>
@@ -382,7 +388,7 @@
   if (EEN) {
     const naam = DEMO_VAKKEN[EEN].naam;
     $('#dTitel').textContent = `Probeer ${naam} op Niveau`;
-    $('#dLead').textContent = `Een paar vragen over ${naam.toLowerCase()} op het niveau van uw kind. Zonder account, gratis en er wordt niets bewaard. Fout? Dan helpt een hint, daarna volgt uitleg.`;
+    $('#dLead').textContent = `Een paar vragen over ${EEN === 'engels' ? naam : naam.toLowerCase()} op het niveau van uw kind. Zonder account, gratis en er wordt niets bewaard. Fout? Dan helpt een hint, daarna volgt uitleg.`;
     document.title = `Probeer ${naam} op Niveau gratis · Op Niveau`;
   }
   start();
