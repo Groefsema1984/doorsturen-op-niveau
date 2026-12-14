@@ -21,6 +21,8 @@ jobs:
         run: node tools/app-domeinen.mjs
       - name: Kerstquiz en nieuwjaarsquiz (elke vraag compleet, plaatjes aanwezig, geen dubbele vragen)
         run: node tools/quizcheck.mjs
+      - name: Uitlegfilmpjes (bestanden compleet, koppeling klopt)
+        run: node tools/uitleg-check.mjs
       - name: Site (knoppen Instaptoets en Meer over, menu's, links, prijzen, toegankelijkheid met axe)
         run: |
           npm install --no-save playwright@1.49.1 axe-core@4.10.2
