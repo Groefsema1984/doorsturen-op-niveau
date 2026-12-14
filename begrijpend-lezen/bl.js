@@ -192,9 +192,13 @@ async function leesVoor(stukken){
     if (beurt !== AOEDE.beurt) return;
     if (url && await aoedeSpeel(url, Math.max(0.8, Math.min(1, t + 0.05)))) { aoedeBalkZinKlaar(); continue }
     if (beurt !== AOEDE.beurt) return;
-    aoedeBalkZin(z.length, false, t);
-    await aoedeApparaat(z, 'nl', t, STEM);
-    aoedeBalkZinKlaar();
+    if (!url && !AOEDE.vol) { await new Promise(r => setTimeout(r, 1500)); if (beurt !== AOEDE.beurt) return; const u2 = await aoedeUrl(z, 'nl');
+      if (u2 && await aoedeSpeel(u2, Math.max(0.8, Math.min(1, t + 0.05)))) { aoedeBalkZinKlaar(); continue } }
+    if (beurt !== AOEDE.beurt) return;
+    // nooit de computerstem (vaste regel Sander 12-12): stoppen met een korte melding
+    AOEDE.bezig = false; aoedeBalkStop(false);
+    try { if (typeof melding === 'function') melding('Voorlezen lukt nu even niet. Probeer het zo nog eens.', 4000); } catch (e) { }
+    return;
   }
   if (beurt === AOEDE.beurt) { AOEDE.bezig = false; aoedeBalkStop(true) }
 }
