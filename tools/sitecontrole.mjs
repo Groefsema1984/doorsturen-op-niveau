@@ -16,6 +16,7 @@ const PAGINAS = ['index.html', 'prijzen.html', 'scholen.html', 'over.html', 'wet
   'privacy.html', 'voorwaarden.html', 'demo/index.html', 'begrijpend-lezen/uitleg/index.html',
   'scholen/uitleg/index.html', 'scholen/demo/index.html', 'uitleg/index.html'];
 const MENU = ['De vakken', 'Zo werkt het', 'Prijzen', 'Voor scholen'];
+const EIGEN_MENU = ['scholen/demo/index.html'];
 const ONDERAAN = ['Prijzen', 'Voor scholen', 'Over', 'Waarom het werkt', 'Contact', 'Privacy', 'Voorwaarden'];
 const tekst = h => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const linksIn = h => [...h.matchAll(/<a\b[^>]*href="([^"]*)"[^>]*>(.*?)<\/a>/gs)].map(m => ({ href: ont(m[1]), tekst: tekst(m[2]) }));
@@ -50,12 +51,18 @@ const VAKKEN = {
 for (const p of PAGINAS) {
   if (!fs.existsSync(path.join(R, p))) { fout(p, 'bestaat niet'); continue; }
   const h = lees(p);
+  // demopagina voor scholen: eigen menu (Sander 14-12), geen prijzen en geen aanmelden voor ouders
+  if (EIGEN_MENU.includes(p)) {
+    if (!/<nav[^>]*aria-label="Demo">/.test(h)) fout(p, 'geen menu Demo');
+    if (/prijzen\.html|aanmelden=1/.test(h)) fout(p, 'link naar prijzen of aanmelden (scholenmateriaal zonder prijzen)');
+  } else {
   const menu = (h.match(/<nav[^>]*aria-label="Hoofdmenu">([\s\S]*?)<\/nav>/) || [])[1];
   if (!menu) fout(p, 'geen Hoofdmenu');
   else { const t = linksIn(menu).map(l => l.tekst).filter(Boolean); if (t.join('|') !== MENU.join('|')) fout(p, `menu is ${t.join(', ')}`); }
   const onder = (h.match(/<nav[^>]*aria-label="Onderaan">([\s\S]*?)<\/nav>/) || [])[1];
   if (!onder) fout(p, 'geen menu Onderaan');
   else { const t = linksIn(onder).map(l => l.tekst); if (t.join('|') !== ONDERAAN.join('|')) fout(p, `onderaan staat ${t.join(', ')}`); }
+  }
   if (/data-thema="donker"/.test(h) || !/<html[^>]*data-thema="licht"/.test(h)) fout(p, 'niet altijd licht (data-thema="licht" ontbreekt)');
   if (/style="/.test(h)) fout(p, 'inline style (mag niet door de CSP)');
   if (/blijft hangen|blijven hangen/i.test(h)) fout(p, '"hangen" gebruikt (vaste regel: onthouden)');
