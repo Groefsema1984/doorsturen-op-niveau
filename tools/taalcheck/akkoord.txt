@@ -345,6 +345,7 @@ MORFOLOGIK_RULE_NL_NL | natalis | Kerst komt van Christus (Grieks: de gezalfde),
 MORFOLOGIK_RULE_NL_NL | natalis | Latijn (natalis)
 MORFOLOGIK_RULE_NL_NL | natalis | Noël komt van het Latijnse natalis (dies natalis = geboortedag). Ook Navidad en Natale komen daarvan.
 MORFOLOGIK_RULE_NL_NL | natalis | Van het Latijnse natalis: geboorte
+MORFOLOGIK_RULE_NL_NL | nekbotjes | Een giraf heeft evenveel nekbotjes als jij.
 MORFOLOGIK_RULE_NL_NL | nekbotjes | Een giraf heeft net zo veel nekbotjes als jij.
 MORFOLOGIK_RULE_NL_NL | never | I have never been to Scotland. Woordjes als never en always staan tussen have en het voltooid deelwoord.
 MORFOLOGIK_RULE_NL_NL | ng | Groep 4 4 filmpjes Uw browser kan dit filmpje niet afspelen. d of t aan het eind Uw browser kan dit filmpje niet afspelen. ei of ij Uw browser kan dit filmpje n

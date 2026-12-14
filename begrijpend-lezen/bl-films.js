@@ -35,6 +35,7 @@ const filmGroepNaam = g => g <= 8 ? 'groep ' + g : 'klas ' + (g - 8);
 // het leerdoel van de vraag die net klaar is: examenbegrip bij het oefenen van een begrip, anders niveau x deelvaardigheid
 function filmLd(item, vh){
   if (SES.modus === 'begrip' && SES.begrip) return { ld: 'examen.' + SES.begrip, niv: B.niv };
+  if (item && item.begrip) return { ld: 'examen.' + item.begrip, niv: B.niv };
   const niv = (item && item.tekst && item.tekst.niv) || B.niv;
   return vh ? { ld: 'niv' + niv + '.' + vh, niv } : null;
 }
@@ -44,7 +45,8 @@ function filmVoorLd(ld, niv){
   return l.slice().sort((a, b) => Math.abs(a.groep - g) - Math.abs(b.groep - g) || a.groep - b.groep)[0];
 }
 function filmZin(vh){
-  if (SES.modus === 'begrip' && typeof begripVan === 'function') { const b = begripVan(SES.begrip); return b ? b.kort : '' }
+  const id = SES.modus === 'begrip' ? SES.begrip : SES.item && SES.item.begrip;
+  if (id && typeof begripVan === 'function') { const b = begripVan(id); return b ? b.kort : '' }
   return BL_VH[vh] ? BL_VH[vh].uitleg : '';
 }
 

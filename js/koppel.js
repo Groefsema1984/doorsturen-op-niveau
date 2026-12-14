@@ -27,7 +27,7 @@
     try {
       const r = await fetch(SERVER + '/functions/v1/app?app=' + a, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ actie: 'koppel', code }) });
       const j = await r.json();
-      if (j && j.ok && j.id && j.code) return { ok: true, i: String(j.id), t: String(j.code) };
+      if (j && j.ok && j.id && j.code) return { ok: true, i: String(j.id), t: String(j.code), klas: typeof j.klas === 'string' ? j.klas : '' };
       return { ok: false, fout: (j && j.fout) || 'Koppelen lukte niet.', status: r.status };
     } catch (e) { return { ok: false, net: true, fout: 'Geen verbinding.' }; }
   };
@@ -47,6 +47,9 @@
         if (r.net) mis.net = true;
       }
     });
+    // de groep die de ouder koos, zodat het kind hem op het startscherm niet opnieuw hoeft te kiezen (alleen als er nog geen staat)
+    const klas = (uit.find(r => r.ok && r.klas) || {}).klas, gm = /^\s*(groep|klas)\s+(\d+)/i.exec(klas || '');
+    if (gm) { const gn = gm[1].toLowerCase() === 'groep' ? +gm[2] : 8 + +gm[2]; try { if (gn >= 3 && gn <= 14 && !(+localStorage.getItem('opn-groep') >= 3)) localStorage.setItem('opn-groep', String(gn)); } catch (e) {} }
     try {
       localStorage.setItem('opn-vakken', JSON.stringify(vakken));
       localStorage.setItem('opn-koppel-links', JSON.stringify(links));
@@ -71,27 +74,16 @@
   const uaK = navigator.userAgent || '', iosK = /iPad|iPhone|iPod/.test(uaK) || (/Macintosh/.test(uaK) && navigator.maxTouchPoints > 1);
   const W0 = typeof OP_NIVEAU_WINKELS === 'object' ? OP_NIVEAU_WINKELS : {}, winkel = iosK ? W0.ios : /Android/.test(uaK) ? W0.android : '';
   if (inApp || verder || !winkel) { klaarzetten(); return; }
-  document.getElementById('tikUitleg').textContent = 'Tik op de knop. Al je vakken staan dan in één keer klaar op dit apparaat.';
-  document.getElementById('appKnoppen').innerHTML = '<p><button class="knop vol" type="button" id="koppelAlles">Zet al mijn vakken klaar</button></p>';
+  // Telefoon of tablet, en de Op Niveau-app staat in de winkel: koppelen hoort in de app. Koppelt deze browser, dan staan de vakken
+  // in de browser en is de app leeg (twee apps met elk een eigen voortgang). Daarom eerst de app; de browser alleen als bewuste keuze.
+  const open = 'opniveau://koppel' + esc(location.hash);
+  document.getElementById('tikUitleg').textContent = 'Koppel je vakken in de Op Niveau-app. Dan staan ze daar in één keer klaar.';
+  document.getElementById('appKnoppen').innerHTML =
+    '<p><a class="knop vol" href="' + open + '">Open in de app</a></p>' +
+    '<p class="klein m0"><b>Nog geen app?</b> Zet hem eerst op dit apparaat. Tik daarna opnieuw op de link, of scan de QR-code nog een keer.</p>' +
+    '<p><a class="on-winkel" href="' + esc(winkel) + '" target="_blank" rel="noopener"><small>' + (iosK ? 'Download in de' : 'Ontdek het op') + '</small><b>' + (iosK ? 'App Store' : 'Google Play') + '</b></a></p>' +
+    '<details class="klein"><summary>Liever zonder app, in deze browser?</summary>' +
+    '<p class="klein">Let op: je vakken staan dan alleen in deze browser. De app op dit apparaat weet er niets van.</p>' +
+    '<p><button class="knop" type="button" id="koppelAlles">Koppel in deze browser</button></p></details>';
   document.getElementById('koppelAlles').onclick = klaarzetten;
-  // In de browser op een telefoon of tablet: knop om de koppellink in de Op Niveau-app te openen (als die er is).
-  // Staat de app in de winkel (OP_NIVEAU_WINKELS in js/sociaal.js)? Dan bovenaan een grote knop, met de winkelknop eronder.
-  const uaM = navigator.userAgent || '', iosM = /iPad|iPhone|iPod/.test(uaM) || (/Macintosh/.test(uaM) && navigator.maxTouchPoints > 1);
-  if (iosM || /Android/.test(uaM)) {
-    const W = typeof OP_NIVEAU_WINKELS === 'object' ? OP_NIVEAU_WINKELS : {}, url = iosM ? W.ios : W.android;
-    const open = 'opniveau://koppel' + esc(location.hash);
-    if (url) {
-      const d = document.createElement('div'); d.className = 'inapp';
-      d.innerHTML = '<p class="m0"><b>Heb je de Op Niveau-app op dit apparaat?</b> Tik dan hier. Alle vakken koppelen in één keer.</p>' +
-        '<p><a class="knop vol" href="' + open + '">Open in de app</a></p>' +
-        '<p class="klein m0">Nog geen app? Zet hem eerst op dit apparaat en tik daarna op deze link opnieuw.<br>' +
-        '<a class="on-winkel" href="' + esc(url) + '" target="_blank" rel="noopener"><small>' + (iosM ? 'Download in de' : 'Ontdek het op') + '</small><b>' + (iosM ? 'App Store' : 'Google Play') + '</b></a></p>' +
-        '<p class="klein zacht m0">Liever zonder app? Tik hieronder op de knop.</p>';
-      const kop = document.getElementById('koppelen'); kop.insertBefore(d, kop.children[1] || null);
-    } else {
-      const p = document.createElement('p'); p.className = 'klein zacht';
-      p.innerHTML = 'Heb je de Op Niveau-app al op dit apparaat? <a href="' + open + '">Open deze link dan in de app</a>.';
-      document.getElementById('koppelen').appendChild(p);
-    }
-  }
 })();
