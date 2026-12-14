@@ -6907,7 +6907,7 @@ const BL_SAMENVAT = [
 // Inhoud voor het voortgezet onderwijs (niveau 7-12) staat in bl-teksten-vo.js. In de browser laadt bl-vo.js die alleen als het nodig is.
 const BL_BEGRIPPEN = [], BL_EXAMEN = [], BL_EXAMEN_OPEN = {};
 const BL_VO_KLAAR = true;   // er is VO-inhoud: de groepkeuze toont ook de klassen van het voortgezet onderwijs
-if (typeof module !== 'undefined' && module.exports) {
+if (typeof module !== 'undefined' && module.exports && typeof require === 'function') {
   require('./bl-teksten-vo.js')(BL_THEMAS, BL_TEKSTEN, BL_MICRO, BL_VOORKENNIS, BL_BEGRIPPEN, BL_EXAMEN, BL_EXAMEN_OPEN);
   module.exports = { BL_THEMAS, BL_TEKSTEN, BL_MICRO, BL_VOORKENNIS, BL_VOORDOEN, BL_BEGRIPPEN, BL_EXAMEN, BL_SAMENVAT, BL_EXAMEN_OPEN };
 }

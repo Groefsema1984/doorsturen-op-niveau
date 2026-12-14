@@ -7402,5 +7402,5 @@ Object.assign(BL_EXAMEN_OPEN, {
     voorbeeld: 'Een politieagent kan een sturende vraag stellen. En de getuige kan later in de media beelden van een verdachte hebben gezien, waardoor zijn herinnering verandert.' }]
 });
 }
-if (typeof module !== 'undefined' && module.exports) module.exports = blVoInhoud;
+if (typeof module !== 'undefined' && module.exports && typeof require === 'function') module.exports = blVoInhoud;
 else if (typeof BL_TEKSTEN !== 'undefined' && !globalThis.BL_VO) { blVoInhoud(BL_THEMAS, BL_TEKSTEN, BL_MICRO, BL_VOORKENNIS, BL_BEGRIPPEN, BL_EXAMEN, BL_EXAMEN_OPEN); globalThis.BL_VO = true }

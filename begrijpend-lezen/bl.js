@@ -880,4 +880,7 @@ function toetsUitslag(s){
   $('#blThuis').onclick = thuis;
 }
 
-if (typeof document !== 'undefined' && document.getElementById('app')) blStart();
+// Pas starten als alle scripts geladen zijn: dan doen de aanvullingen (bl-steun, bl-samenvat, bl-open, bl-vo) ook mee op het
+// eerste scherm. De demo (bl-demo.js) tekent zelf zijn eerste scherm.
+function blStartNaLaden(){ if (typeof BL_DEMO !== 'undefined' && BL_DEMO) return; blStart() }
+if (typeof document !== 'undefined' && document.getElementById('app')) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', blStartNaLaden); else blStartNaLaden() }

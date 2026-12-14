@@ -34,6 +34,7 @@ let fouten = 0; const ok = (v, t) => { if (!v) { fouten++; console.log('✗ ' + 
   ({ p, vo, ctx } = await pagina('', { v: 1, groep: 11, niv: 9, hoogst: 9, klaar: {}, vh: {}, micro: {}, dagen: [], toets: [], instap: { d: '2026-12-14', g: 11, niv: 9 } }));
   ok(vo.length === 1, 'bewaarde klas: VO-bestand meteen geladen');
   ok(await p.evaluate(() => !!document.querySelector('[data-b]') || /Oefenexamen|examen/i.test(document.body.textContent)), 'bewaarde klas: overzicht met examenbegrippen');
+  ok(await p.evaluate(() => !!document.querySelector('[data-sv]')), 'eerste scherm: ook de aanvullingen (Leer samenvatten) staan er meteen');
   await ctx.close();
   // 4. via het account binnengekomen VO-niveau: overzicht laadt eerst de VO-teksten
   ({ p, vo, ctx } = await pagina('', { v: 1, groep: 6, niv: 4, hoogst: 4, klaar: {}, vh: {}, micro: {}, dagen: [], toets: [], instap: { d: '2026-12-14', g: 6, niv: 4 } }));
