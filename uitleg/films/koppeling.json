@@ -550,5 +550,55 @@
   "v7-dode-hoek": [
    "3S1"
   ]
+ },
+ "nt": {
+  "n3-plant": [
+   "D1.plant",
+   "D2.plant"
+  ],
+  "n4-drijven-zinken": [
+   "S1.eigen",
+   "S2.eigen"
+  ],
+  "n5-waterkringloop": [
+   "A3.aarde",
+   "A3.aarde.in",
+   "A4.aarde",
+   "A4.aarde.in",
+   "S3.fase",
+   "S3.fase.in"
+  ],
+  "n5-stroomkring": [
+   "K3.energie",
+   "K3.energie.in",
+   "K4.energie",
+   "K4.energie.in"
+  ],
+  "n6-voedselketen": [
+   "D4.samen",
+   "D4.samen.in",
+   "D5.samen",
+   "D5.samen.in"
+  ],
+  "n7-dag-nacht": [
+   "A5.heelal",
+   "A5.heelal.in",
+   "A6.heelal",
+   "A6.heelal.in",
+   "A7.heelal",
+   "A7.heelal.in"
+  ],
+  "n7-hart": [
+   "M6.lichaam",
+   "M6.lichaam.in",
+   "M7.lichaam",
+   "M7.lichaam.in"
+  ],
+  "n8-geleiders": [
+   "K8.energie",
+   "K8.energie.in",
+   "S8.eigen",
+   "S8.eigen.in"
+  ]
  }
 }
