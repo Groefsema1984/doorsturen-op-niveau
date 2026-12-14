@@ -30,6 +30,7 @@
 .p-melding{color:var(--on-fout);margin:.6rem 0 0;font-size:.95rem}
 .p-fb{margin-top:1rem;border-radius:0 var(--on-radius-klein) var(--on-radius-klein) 0;padding:.8rem 1rem;border-left:4px solid}
 .p-fb p{margin:.35rem 0 0}
+.p-stapkop{font-weight:600;margin:.5rem 0 0}
 .p-fb ol{margin:.4rem 0 0;padding-left:1.2rem}
 .p-fb.goed{border-color:var(--on-goed);background:var(--on-goed-bg)}
 .p-fb.hint{border-color:var(--on-geel);background:#FEF8E6;color:#2B2410}

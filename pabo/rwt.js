@@ -101,7 +101,8 @@
     const rk = $('#pRmKnop'); if (rk) rk.onclick = () => { const p = $('#pRm'); p.hidden = !p.hidden; rk.textContent = p.hidden ? 'Rekenmachine' : 'Rekenmachine verbergen'; };
     koppelRekenmachine();
   }
-  const uitlegHtml = q => `<div class="p-fb uitleg"><b>Het goede antwoord is ${esc(R.antwoordTekst(q))}.</b><ol>${q.uitleg.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>`;
+  const uitlegHtml = q => { const g = R.G[q.id], st = R.STRATEGIE && R.STRATEGIE[q.id];
+    return `<div class="p-fb uitleg"><b>Het goede antwoord is ${esc(R.antwoordTekst(q))}.</b><p class="p-stapkop">Uitwerking in stappen</p><ol>${q.uitleg.map(s => `<li>${esc(s)}</li>`).join('')}</ol>${st ? `<p><b>Aanpak:</b> ${esc(st)}</p>` : ''}${g ? `<p class="zacht p-klein">Eindterm ${esc(g.id)}: ${esc(g.naam)} (domein ${esc(g.domein)}, ${g.hr && g.rm ? 'uit het hoofd en met rekenmachine' : g.hr ? 'uit het hoofd' : 'rekenmachine toegestaan'})</p>` : ''}</div>`; };
 
   // ---------- klok ----------
   function klok(sec, opTijd, el = '#pKlok') {

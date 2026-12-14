@@ -285,7 +285,8 @@
       if ((leeg || vlag) && !S.klaarVraag) { S.klaarVraag = true; $('#pMeld').textContent = `${leeg ? `Je hebt nog ${leeg} ${leeg === 1 ? 'vraag' : 'vragen'} zonder antwoord. Die tellen als fout. ` : ''}${vlag ? `${vlag} ${vlag === 1 ? 'vraag is' : 'vragen zijn'} gemarkeerd. ` : ''}Klik nog een keer op Toets afronden om echt af te ronden.`; return; }
       rondAf(false);
     };
-    $$('.p-raster button').forEach(b => b.onclick = () => ga(+b.dataset.ga));
+    // Op een telefoon staat het raster onder de vraag: na een tik scrol je terug naar de vraag.
+    $$('.p-raster button').forEach(b => b.onclick = () => { ga(+b.dataset.ga); requestAnimationFrame(() => { const v = $('#pVraag'); if (v && (v.getBoundingClientRect().top < 0 || v.getBoundingClientRect().top > innerHeight / 2)) (v.closest('.p-kaart') || v).scrollIntoView({ block: 'start', behavior: 'auto' }); }); });
     toonKlok(S.eind - Date.now());
     $('#pVraag').focus({ preventScroll: true });
   }

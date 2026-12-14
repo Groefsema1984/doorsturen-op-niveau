@@ -14,6 +14,7 @@ for (const g of R.lijst()) for (let i = 0; i < 400; i++) for (const hr of [false
   const q = R.maak(g.id, hr); n++;
   const fout = m => fouten.push(`${g.id}: ${m} — ${JSON.stringify(q).slice(0, 200)}`);
   if (!q.v || !q.hint || !q.uitleg || !q.uitleg.length) fout('tekst, hint of uitleg ontbreekt');
+  if (!(R.STRATEGIE || {})[g.id]) fout('aanpak (STRATEGIE) ontbreekt voor deze eindterm');
   if (/NaN|undefined|Infinity/.test(JSON.stringify(q))) fout('NaN of undefined in de opgave');
   if (q.soort === 'mc' && (!q.opties.includes(q.a) || q.opties.length < 3 || new Set(q.opties).size !== q.opties.length)) fout('meerkeuze klopt niet');
   if (q.soort === 'volgorde' && new Set(q.a).size !== q.a.length) fout('dubbele blokjes');
