@@ -39,7 +39,7 @@ jobs:
         run: |
           npm install --no-save acorn@8.14.0 acorn-walk@8.3.4
           node tools/taalcheck/taalcheck.mjs
-      - name: Begrijpend lezen in de browser (noodrem, dossier, VO-teksten alleen laden als nodig, uitlegfilmpjes, begrippen herhalen)
+      - name: Begrijpend lezen in de browser (noodrem, dossier, VO-teksten alleen laden als nodig, uitlegfilmpjes, begrippen herhalen, leesnorm, nakijken, voorlezen)
         run: |
           npm install --no-save playwright@1.49.1
           npx playwright install --with-deps chromium
@@ -49,6 +49,7 @@ jobs:
           node tools/bl-begripherhaaltest.js
           node tools/bl-leesnorm.js
           node tools/bl-nakijktest.js
+          node tools/bl-voorleestest.js
       - name: Lanceercheck (donkere telefoon, geen naamvraag, koppellink twee keer)
         run: |
           python3 -m http.server 8799 --bind 127.0.0.1 >/dev/null 2>&1 &

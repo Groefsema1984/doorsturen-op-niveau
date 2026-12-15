@@ -195,3 +195,7 @@ Vaste regel (kwaliteitsronde 14-12): een zin in vraag, keuze, hint of uitleg is 
 ## Nakijken van woordklikvragen
 
 Klikt een kind op hetzelfde goede woord op een andere plek in de tekst, dan telt dat ook als goed (`woordElders` in bl.js). Noemt de vraag waar je moet klikken ("Klik in alinea 3", "Klik in de zin ervoor"), dan telt het woord alleen binnen die alinea of zin. Dit geldt niet bij signaalwoordvragen (`vh: 'signaal'`), want "maar" is niet altijd een tegenstelling. Het geldt ook niet bij vragen met `streng: 1`, waar hetzelfde woord elders iets anders betekent (bijvoorbeeld "uur" of "satellieten"). Een schema met `wissel: [a, b]` accepteert de vakken a en b in beide volgordes. Test: `node tools/bl-nakijktest.js`.
+
+## Voorleestest
+
+`node tools/bl-voorleestest.js` leest alle teksten en vragen zoals de stem ze voorleest en zoekt emoji, dubbele zinnen, aan elkaar geplakte woorden, kapotte tekst en voorgelezen uitleg (VOORLEZEN-STANDAARD). Nagekeken meldingen die geen fout zijn (merknamen in reclameteksten, een klikkeuze die ook een tekstzin is) staan in `tools/bl-voorlees-akkoord.json`. Een nieuwe melding maakt de controle rood. Herstel de tekst, of kijk de melding na en draai `node tools/bl-voorleestest.js --akkoord`.
