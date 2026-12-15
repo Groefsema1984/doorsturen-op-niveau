@@ -28,7 +28,7 @@ const SITE = /^https?:$/.test(location.protocol) && !winkelApp() ? '..' : 'https
 // Alles tekenen in <main>. Inline style-attributen mogen niet (CSP), dus kleuren gaan via data-css.
 function app(html){
   const m = document.getElementById('app');
-  const terug = /^#(kerst|nieuwjaar)$/.test(location.hash) ? `<p class="app-terug"><a href="./">← Alle vakken</a></p>` : '';
+  const terug = /^#(kerst|nieuwjaar|tieners)$/.test(location.hash) ? `<p class="app-terug"><a href="./">← Alle vakken</a></p>` : '';
   m.innerHTML = terug + html;
   m.classList.toggle('breed', html.indexOf('s-vakken') > -1);   // startscherm: op een tablet of laptop de vakken in een ruit
   m.querySelectorAll('[data-css]').forEach(el => { el.style.cssText = el.getAttribute('data-css') });
@@ -595,7 +595,7 @@ if (schilGeinstalleerd()) { const a = document.querySelector('.app-site'); if (a
 if (winkelApp()) document.documentElement.classList.add('winkel')
 function route(){
   schilSluit();
-  const sp = /^#(kerst|nieuwjaar)$/.exec(location.hash);
+  const sp = /^#(kerst|nieuwjaar|tieners)$/.exec(location.hash);
   document.body.classList.remove('k-klas');
   if (sp) { kiesSpecial(sp[1]); if (!SES) kerstIntro() } else { SES = null; kiesSpecial('kerst'); schilScherm() }
 }

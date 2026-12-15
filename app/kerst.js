@@ -14,11 +14,20 @@ const SPECIALS = {
     intro: 'Tien vragen over kerst: de betekenis, de geschiedenis, tradities in de wereld, taal en een paar sommen. De vragen passen zich aan jou aan. Daarna weet je welk kerstniveau je hebt, van 1 tot 12. En dat kun je omhoog trainen.',
     deelTitel: 'Kerst op Niveau', deelUrl: 'https://op-niveau.nl/kerst/', plaatjeKop: 'WAT IS JOUW KERSTNIVEAU?', plaatjeUrl: 'op-niveau.nl/kerst', plaatjeKleur: '#2E7D4F', bestand: 'mijn-kerstniveau.png', klas: true },
   nieuwjaar: { id: 'nieuwjaar', sleutel: 'opn-nieuwjaar-2026', nivnaam: NJ_NIVNAAM, cats: typeof NJ_CATS !== 'undefined' ? NJ_CATS : [], vragen: typeof NJ_VRAGEN !== 'undefined' ? NJ_VRAGEN : [], bron: typeof NJ_BRON !== 'undefined' ? NJ_BRON : {},
-    start: [{ t: 'Groep 3 tot en met 5', n: 2, kind: true }, { t: 'Groep 6 tot en met 8', n: 4, kind: true }, { t: 'Middelbare school', n: 7 }, { t: 'Volwassene', n: 9 }],
+    start: [{ t: 'Groep 3 tot en met 5', n: 2, kind: true }, { t: 'Groep 6 tot en met 8', n: 4, kind: true }, { t: 'Middelbare school', n: 7, naar: 'tieners' }, { t: 'Volwassene', n: 9 }],
     titel: 'Hoe goed ken jij 2026?', woord: 'nieuwsniveau', Woord: 'Nieuwsniveau', quiz: 'jaaroverzichtquiz', emoji: '🎆', icoon: () => vuurwerkSvg(), klas: true,
     intro: 'Tien vragen over 2026: sport, Nederland, de wereld, de ruimte, feesten en een paar sommen. De vragen passen zich aan jou aan. Daarna weet je je nieuwsniveau, van 1 tot 12. En dat kun je omhoog trainen.',
-    deelTitel: 'Jaaroverzicht 2026 · Op Niveau', deelUrl: 'https://op-niveau.nl/2026/', plaatjeKop: 'HOE GOED KEN JIJ 2026?', plaatjeUrl: 'op-niveau.nl/2026', plaatjeKleur: '#7B55D6', bestand: 'mijn-nieuwsniveau-2026.png' }
+    deelTitel: 'Jaaroverzicht 2026 · Op Niveau', deelUrl: 'https://op-niveau.nl/2026/', plaatjeKop: 'HOE GOED KEN JIJ 2026?', plaatjeUrl: 'op-niveau.nl/2026', plaatjeKleur: '#7B55D6', bestand: 'mijn-nieuwsniveau-2026.png' },
+  // Nieuwjaarsquiz voor tieners (12-18 jaar, Sander 15-12): 104 vragen, 2 per week. Klassikaal kan het hele jaar week voor week.
+  tieners: { id: 'tieners', map: 'nieuwjaar', sleutel: 'opn-2026-tieners', nivnaam: NJ_NIVNAAM, cats: typeof NJT_CATS !== 'undefined' ? NJT_CATS : [], vragen: typeof NJT_VRAGEN !== 'undefined' ? NJT_VRAGEN : [], bron: typeof NJT_BRON !== 'undefined' ? NJT_BRON : {},
+    start: [{ t: 'Klas 1 en 2', n: 5 }, { t: 'Klas 3 en 4', n: 7 }, { t: 'Klas 5 en 6', n: 9 }],
+    titel: 'Nieuwjaarsquiz 2026', woord: 'nieuwsniveau', Woord: 'Nieuwsniveau', quiz: 'nieuwjaarsquiz', emoji: '🎆', icoon: () => vuurwerkSvg(), klas: true, jaar: true,
+    intro: 'Hoe goed heb jij het nieuws van 2026 gevolgd? Tien vragen over sport, muziek, games, Nederland en de wereld. De vragen passen zich aan jou aan. Daarna weet je je nieuwsniveau, van 1 tot 12. En dat kun je omhoog trainen.',
+    deelTitel: 'Nieuwjaarsquiz 2026 · Op Niveau', deelUrl: 'https://op-niveau.nl/2026/', plaatjeKop: 'HOE GOED KEN JIJ 2026?', plaatjeUrl: 'op-niveau.nl/2026', plaatjeKleur: '#7B55D6', bestand: 'mijn-nieuwsniveau-2026.png' }
 };
+const spMap = () => SP.map || SP.id;
+const MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
+const weekMaand = w => MAANDEN[Math.min(11, new Date(2026, 0, 1 + (w - 1) * 7 + 3).getMonth())];
 let SP = SPECIALS.kerst;
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const $ = (q, r = document) => r.querySelector(q);
@@ -32,7 +41,7 @@ function kBewaar(){ if (SES && SES.modus === 'klas') return; try { localStorage.
 let SES = null;
 // Wissel van special (kerst, nieuwjaar): andere vragen en een eigen voortgang op dit apparaat
 // Plaatjes van deze special alvast ophalen (klein, samen een paar tientallen kB), zodat ze er meteen staan
-function laadPlaatjes(){ if (SP.geladen) return; SP.geladen = true; const f = new Set(); SP.vragen.forEach(q => { if (q.beeld) f.add(q.beeld); if (q.film) f.add(q.film + '.jpg'); if (q.vorm === 'plaatje') q.opties.forEach(o => f.add(o)) }); f.forEach(n => { const i = new Image(); i.src = SP.id + '/' + n }) }
+function laadPlaatjes(){ if (SP.geladen) return; SP.geladen = true; const f = new Set(); SP.vragen.forEach(q => { if (q.beeld) f.add(q.beeld); if (q.film) f.add(q.film + '.jpg'); if (q.vorm === 'plaatje') q.opties.forEach(o => f.add(o)) }); f.forEach(n => { const i = new Image(); i.src = spMap() + '/' + n }) }
 function kiesSpecial(id){ const x = SPECIALS[id] || SPECIALS.kerst; if (x !== SP) { SP = x; K = kLaad(); SES = null } }
 // Kinderversie en klassikaal: alleen vragen die voor de basisschool geschreven zijn
 // Kinderset: alleen als de special vragen met kind: true heeft (nieuwjaar). Kerst kiest voor kinderen op niveau.
@@ -86,22 +95,50 @@ function kerstIntro(){
     <p>${esc(SP.intro)}</p></section>
     <div class="k-kaart"><h2>Wie speelt er?</h2><p class="zacht">Dan beginnen we op een passend niveau.</p>
     <div class="k-start">${SP.start.map((s, i) => `<button class="on-knop k-startknop" data-s="${i}">${esc(s.t)}</button>`).join('')}</div></div>
-    ${SP.klas ? `<div class="k-kaart k-klaskaart"><h2>Samen in de klas</h2><p class="zacht">Voor op het digibord: tien vragen voor de basisschool, met grote letters. Bespreek elke vraag en kies samen een antwoord. Bij een fout krijgt de klas eerst een tip. Er wordt niets bewaard.</p>
-    <div class="k-knoppen"><button class="on-knop on-knop-actie" id="kKlas">Start in de klas</button></div></div>` : ''}${kerstVoet()}`);
-  $$('.k-startknop').forEach(b => b.onclick = () => { const s = SP.start[+b.dataset.s]; K.start = s.n; K.kind = !!s.kind; kBewaar(); startQuiz(s.n) });
-  const kl = $('#kKlas'); if (kl) kl.onclick = startKlas;
+    ${klasKaart()}${kerstVoet()}`);
+  $$('.k-startknop').forEach(b => b.onclick = () => { const s = SP.start[+b.dataset.s]; if (s.naar) { location.hash = s.naar; return } K.start = s.n; K.kind = !!s.kind; kBewaar(); startQuiz(s.n) });
+  koppelKlas();
 }
+// Klassikaal: de basisschoolquiz heeft tien vragen; de jaarquiz (tieners) kiest een korte ronde, een kwartaal of het hele jaar week voor week
+const KLAS_KEUZES = [{ t: 'Korte ronde: 15 vragen door het jaar', n: 15 }, { t: 'Januari tot en met maart', w: [1, 13] }, { t: 'April tot en met juni', w: [14, 26] }, { t: 'Juli tot en met september', w: [27, 39] }, { t: 'Oktober tot en met december', w: [40, 52] }, { t: 'Heel 2026, week voor week (104 vragen)', w: [1, 52] }];
+function klasKaart(){
+  if (!SP.klas) return '';
+  if (!SP.jaar) return `<div class="k-kaart k-klaskaart"><h2>Samen in de klas</h2><p class="zacht">Voor op het digibord: tien vragen voor de basisschool, met grote letters. Bespreek elke vraag en kies samen een antwoord. Bij een fout krijgt de klas eerst een tip. Er wordt niets bewaard.</p>
+    <div class="k-knoppen"><button class="on-knop on-knop-actie" id="kKlas">Start in de klas</button></div></div>`;
+  return `<div class="k-kaart k-klaskaart"><h2>Samen in de klas</h2><p class="zacht">Voor op het digibord, met grote letters. De vragen komen in de volgorde van het jaar. Bespreek elke vraag en kies samen een antwoord. Bij een fout krijgt de klas eerst een tip. Er wordt niets bewaard.</p>
+    <div class="k-start">${KLAS_KEUZES.map((k, i) => `<button class="on-knop ${i ? 'on-knop-rand donker' : 'on-knop-actie'} k-klasknop" data-k="${i}">${esc(k.t)}</button>`).join('')}</div></div>`;
+}
+function koppelKlas(){
+  const kl = $('#kKlas'); if (kl) kl.onclick = () => startKlas();
+  $$('.k-klasknop').forEach(b => b.onclick = () => startKlas(KLAS_KEUZES[+b.dataset.k]));
+}
+// Vanaf de uitslag naar de klaskeuze van de jaarquiz
+function kerstIntroKlas(){ app(`${klasKaart()}${kerstVoet()}`); koppelKlas() }
 function startQuiz(L){
   laadPlaatjes();
   const cats = schud([1, 2, 3, 4, 5, 6]).concat(schud([1, 2, 3, 4, 5, 6]).slice(0, 4));
   SES = { modus: 'quiz', cats, n: 10, i: 0, L, Ls: [], goed: 0, gebruikt: [], vormen: [], log: [] };
   volgende();
 }
-function startKlas(){
+function startKlas(keuze){
   laadPlaatjes();
   const cats = schud([1, 2, 3, 4, 5, 6]).concat(schud([1, 2, 3, 4, 5, 6]).slice(0, 4));
-  SES = { modus: 'klas', cats, n: 10, i: 0, L: 3, Ls: [], goed: 0, gebruikt: [], vormen: [], log: [] };
+  SES = { modus: 'klas', cats, n: 10, i: 0, L: 3, Ls: [], goed: 0, gebruikt: [], vormen: [], log: [], keuze };
+  if (keuze) { SES.lijst = klasLijst(keuze); SES.n = SES.lijst.length }
   volgende();
+}
+// Vragen in de volgorde van het jaar. Korte ronde: per stuk van het jaar één vraag, nooit drie keer meerkeuze achter elkaar.
+function klasLijst(k){
+  const alle = spVragen().slice().sort((a, b) => a.week - b.week || 0);
+  if (k.w) return alle.filter(q => q.week >= k.w[0] && q.week <= k.w[1]);
+  const drie = l => l.some((q, i) => i > 1 && kies(q.vorm) && kies(l[i - 1].vorm) && kies(l[i - 2].vorm));
+  let l = [];
+  for (let poging = 0; poging < 60; poging++) {
+    l = [];
+    for (let j = 0; j < k.n; j++) { const van = Math.floor(j * alle.length / k.n), tot = Math.floor((j + 1) * alle.length / k.n); l.push(alle[van + Math.floor(Math.random() * (tot - van))]) }
+    if (!drie(l)) break;
+  }
+  return l;
 }
 function startTraining(cat){
   laadPlaatjes();
@@ -110,6 +147,7 @@ function startTraining(cat){
 }
 function volgende(){
   if (SES.i >= SES.n) return klaarSessie();
+  if (SES.lijst) { const q = SES.lijst[SES.i]; SES.q = q; SES.poging = 0; SES.klaar = false; SES.gebruikt.push(q.id); SES.vormen.push(q.vorm); return toonVraag(q) }
   const cat = SES.modus === 'train' ? SES.cat : SES.cats[SES.i];
   // Vaste plekken in de quiz van tien: vraag 2, 5, 7 en 9 met een plaatje, vraag 4 en 8 met een filmpje (categorie mag dan wisselen)
   const soort = KERST_BEELD && SES.modus !== 'train' && SP.id === 'kerst' ? ({ 1: 'beeld', 4: 'beeld', 6: 'beeld', 8: 'beeld', 3: 'film', 7: 'film' })[SES.i] : '';
@@ -121,11 +159,11 @@ function volgende(){
 function toonVraag(q){
   stopLezen();
   const c = SP.cats.find(x => x.id === q.cat);
-  const kop = SES.modus !== 'train' ? `Vraag ${SES.i + 1} van ${SES.n}` : `Training ${esc(c.naam)} · ${SES.i + 1} van ${SES.n}`;
+  const kop = SES.modus !== 'train' ? `Vraag ${SES.i + 1} van ${SES.n}${SES.lijst && q.week ? ` · week ${q.week}, ${weekMaand(q.week)}` : ''}` : `Training ${esc(c.naam)} · ${SES.i + 1} van ${SES.n}`;
   app(`<div class="k-vraagkop"><button class="k-stop" id="kStop">✕ Stoppen</button><span>${kop}</span></div>
     <div class="k-balk" aria-hidden="true"><i data-css="width:${100 * SES.i / SES.n}%"></i></div>
     <div class="k-kaart k-vraag" data-css="--ck:${c.k}"><div class="k-vraagboven"><span class="k-cat">${c.ic} ${esc(c.naam)}</span>${kanLezen() ? '<button class="k-lees" id="kLees" aria-label="Lees de vraag voor">🔊 Lees voor</button>' : ''}</div>
-    ${q.beeld ? `<img class="k-beeld" src="${SP.id}/${esc(q.beeld)}" alt="${esc(q.alt || '')}" width="300" height="200">` : ''}${q.film ? `<div class="k-film"><video id="kFilm" poster="${SP.id}/${esc(q.film)}.jpg" playsinline muted preload="none" data-src="${SP.id}/${esc(q.film)}.mp4" aria-label="${esc(q.alt || 'Filmpje bij de vraag')}"></video><button class="k-filmknop" id="kFilmOpnieuw" type="button">↻ Bekijk opnieuw</button></div>` : ''}<h2 id="kVraag">${esc(q.vraag)}</h2><div id="kAntw">${antwoordVak(q)}</div><div id="kFb" aria-live="polite"></div>
+    ${q.beeld ? `<img class="k-beeld" src="${spMap()}/${esc(q.beeld)}" alt="${esc(q.alt || '')}" width="300" height="200">${q.foto ? `<p class="k-fotobron">Foto: ${esc(q.foto)}, via Wikimedia Commons</p>` : ''}` : ''}${q.film ? `<div class="k-film"><video id="kFilm" poster="${spMap()}/${esc(q.film)}.jpg" playsinline muted preload="none" data-src="${spMap()}/${esc(q.film)}.mp4" aria-label="${esc(q.alt || 'Filmpje bij de vraag')}"></video><button class="k-filmknop" id="kFilmOpnieuw" type="button">↻ Bekijk opnieuw</button></div>` : ''}<h2 id="kVraag">${esc(q.vraag)}</h2><div id="kAntw">${antwoordVak(q)}</div><div id="kFb" aria-live="polite"></div>
     <div class="k-knoppen" id="kKnoppen"><button class="on-knop on-knop-actie" id="kCheck">Controleer</button></div></div>${kerstVoet()}`);
   document.body.classList.toggle('k-klas', SES.modus === 'klas');
   $('#kStop').onclick = () => { SES = null; document.body.classList.remove('k-klas'); kerstIntro() };
@@ -179,7 +217,7 @@ function voorleesVraag(q){
 }
 function antwoordVak(q){
   if (q.vorm === 'mc') { SES.volg = schud(q.opties.map((_, i) => i)); return `<div class="k-opties" role="radiogroup" aria-labelledby="kVraag">${SES.volg.map(i => `<button class="k-optie" role="radio" aria-checked="false" data-i="${i}">${esc(q.opties[i])}</button>`).join('')}</div>` }
-  if (q.vorm === 'plaatje') { SES.volg = schud(q.opties.map((_, i) => i)); return `<div class="k-opties k-plaatjes" role="radiogroup" aria-labelledby="kVraag">${SES.volg.map(i => `<button class="k-optie k-plaatje" role="radio" aria-checked="false" data-i="${i}"><img src="${SP.id}/${esc(q.opties[i])}" alt="${esc(q.alts[i])}" width="120" height="120"></button>`).join('')}</div>` }
+  if (q.vorm === 'plaatje') { SES.volg = schud(q.opties.map((_, i) => i)); return `<div class="k-opties k-plaatjes" role="radiogroup" aria-labelledby="kVraag">${SES.volg.map(i => `<button class="k-optie k-plaatje" role="radio" aria-checked="false" data-i="${i}"><img src="${spMap()}/${esc(q.opties[i])}" alt="${esc(q.alts[i])}" width="120" height="120"></button>`).join('')}</div>` }
   if (q.vorm === 'wn') return `<div class="k-opties twee" role="radiogroup" aria-labelledby="kVraag"><button class="k-optie" role="radio" aria-checked="false" data-i="1">Waar</button><button class="k-optie" role="radio" aria-checked="false" data-i="0">Niet waar</button></div>`;
   if (q.vorm === 'invul') return `<input class="k-invoer" id="kIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-labelledby="kVraag" placeholder="Typ je antwoord">`;
   if (q.vorm === 'getal') return `<div class="k-getal"><input class="k-invoer" id="kIn" type="text" inputmode="decimal" autocomplete="off" aria-labelledby="kVraag" placeholder="Je antwoord">${q.eenheid ? `<span>${esc(q.eenheid)}</span>` : ''}</div>`;
@@ -244,7 +282,7 @@ function bronTekst(q){ const b = SP.bron[q.bron]; if (!b) return ''; return `<p 
 function controleer(){
   const q = SES.q; if (SES.klaar) return;
   const r = beoordeel(q);
-  if (SES.poging === 0 && r === false) SES.eerste = gegevenAntwoord(q);
+  if (SES.poging === 0 && r === false) { SES.eerste = gegevenAntwoord(q); SES.eersteKeuze = SES.keuze }
   if (r === null) { $('#kFb').innerHTML = `<div class="k-fb">Kies of vul eerst een antwoord in.</div>`; return }
   SES.poging++;
   // training: bij de eerste fout eerst een hint en nog een kans
@@ -259,19 +297,20 @@ function controleer(){
   kBewaar();
   $$('#kAntw button, #kAntw input, #kAntw select').forEach(e => e.disabled = true);
   if (q.vorm === 'mc' || q.vorm === 'wn' || q.vorm === 'plaatje') $$('.k-opties .k-optie').forEach(b => { const i = +b.dataset.i; const juist = q.vorm !== 'wn' ? i === q.antw : (i === 1) === q.antw; if (juist) b.classList.add('goed'); else if (b.classList.contains('kies')) b.classList.add('fout') });
-  $('#kFb').innerHTML = `<div class="k-fb ${r ? 'goed' : 'fout'}"><b>${r ? (telt ? 'Goed zo!' : 'Nu goed!') : 'Helaas, dit is het goede antwoord: ' + esc(goedAntwoord(q))}</b><p>${esc(q.uitleg)}</p>${bronTekst(q)}</div>`;
+  const waarom = !telt && q.waarom && SES.eersteKeuze != null ? q.waarom[SES.eersteKeuze] || '' : ''; SES.eersteKeuze = null;
+  $('#kFb').innerHTML = `<div class="k-fb ${r ? 'goed' : 'fout'}"><b>${r ? (telt ? 'Goed zo!' : 'Nu goed!') : 'Helaas, dit is het goede antwoord: ' + esc(goedAntwoord(q))}</b>${waarom ? `<p>${esc(waarom)}</p>` : ''}<p>${esc(q.uitleg)}</p>${bronTekst(q)}</div>`;
   $('#kKnoppen').innerHTML = `<button class="on-knop on-knop-actie" id="kVerder">${SES.i + 1 >= SES.n ? 'Bekijk je uitslag' : 'Volgende vraag →'}</button>`;
   $('#kVerder').onclick = () => { SES.i++; volgende() }; $('#kVerder').focus();
-  if (kanLezen()) { const lb = document.createElement('button'); lb.className = 'k-lees'; lb.textContent = '🔊 Lees de uitleg voor'; lb.onclick = () => leesVoor([r ? (telt ? 'Goed zo!' : 'Nu goed!') : 'Het goede antwoord is: ' + goedAntwoord(q) + '.', q.uitleg]); $('#kFb .k-fb').appendChild(lb) }
+  if (kanLezen()) { const lb = document.createElement('button'); lb.className = 'k-lees'; lb.textContent = '🔊 Lees de uitleg voor'; lb.onclick = () => leesVoor([r ? (telt ? 'Goed zo!' : 'Nu goed!') : 'Het goede antwoord is: ' + goedAntwoord(q) + '.'].concat(waarom ? [waarom] : [], [q.uitleg])); $('#kFb .k-fb').appendChild(lb) }
 }
 function klaarSessie(){ stopLezen(); document.body.classList.remove('k-klas'); return SES.modus === 'quiz' ? klaarQuiz() : SES.modus === 'klas' ? klaarKlas() : klaarTraining() }
 function klaarKlas(){
-  const goed = SES.goed, n = SES.log.length, log = SES.log; SES = null;
+  const goed = SES.goed, n = SES.log.length, log = SES.log, keuze = SES.keuze; SES = null;
   app(`<div class="k-kaart k-midden"><span class="k-groot" aria-hidden="true">${SP.emoji}</span><h1>Klaar!</h1>
     <p>Jullie hadden er ${goed} van de ${n} in één keer goed.</p>
-    <p>${goed >= 8 ? `Wat een ${SP.id === 'kerst' ? 'kerstkenners' : 'nieuwskenners'}!` : goed >= 5 ? 'Goed gedaan samen!' : 'Knap geprobeerd! Bekijk hieronder de uitleg bij de fouten.'}</p>
+    <p>${goed >= 0.8 * n ? `Wat een ${SP.id === 'kerst' ? 'kerstkenners' : 'nieuwskenners'}!` : goed >= 0.5 * n ? 'Goed gedaan samen!' : 'Knap geprobeerd! Bekijk hieronder de uitleg bij de fouten.'}</p>
     <div class="k-knoppen midden"><button class="on-knop on-knop-actie" id="kNogKlas">Nog een ronde</button><button class="on-knop on-knop-rand donker" id="kTerug">Terug naar het begin</button></div></div>${foutenLijst(log)}${kerstVoet()}`);
-  $('#kNogKlas').onclick = startKlas;
+  $('#kNogKlas').onclick = () => keuze ? startKlas(keuze) : startKlas();
   $('#kTerug').onclick = kerstIntro;
 }
 function klaarQuiz(){
@@ -310,7 +349,7 @@ function kerstUitslag(oud, log){
     ${SP.klas ? '<p class="k-wis"><button class="k-opnieuw" id="kKlas2">Samen in de klas spelen (digibord)</button></p>' : ''}${kerstVoet()}<p class="k-wis"><button class="k-opnieuw" id="kWis">Alles wissen en opnieuw beginnen</button></p>`);
   $$('.k-catknop').forEach(b => b.onclick = () => startTraining(+b.dataset.c));
   const nw = $('#kNieuw'); if (nw && mag) nw.onclick = () => startQuiz(K.niv);
-  const k2 = $('#kKlas2'); if (k2) k2.onclick = startKlas;
+  const k2 = $('#kKlas2'); if (k2) k2.onclick = () => SP.jaar ? (SES = null, kerstIntroKlas()) : startKlas();
   $('#kDeel').onclick = async () => {
     const t = deelTekst();
     if (navigator.share) { try { await navigator.share({ title: SP.deelTitel, text: t, url: SP.deelUrl }); return } catch (e) { if (e && e.name === 'AbortError') return } }
