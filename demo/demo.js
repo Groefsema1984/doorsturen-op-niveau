@@ -16,6 +16,22 @@
   const KLEUREN = ['#F28C28', '#22B8A7', '#7B55D6', '#F7C948', '#2F6FB3'];
 
   const par = new URLSearchParams(location.search);
+  // Begrijpend Lezen: dezelfde groepknoppen als de andere vakken; daarna de lees-demo met die groep (één tekst, 3 vragen)
+  if (par.get('vak') === 'lezen') {
+    document.body.dataset.vak = 'lezen';
+    const t = document.getElementById('dTitel'), l = document.getElementById('dLead');
+    if (t) t.textContent = 'Probeer Begrijpend Lezen op Niveau';
+    if (l) l.textContent = 'Uw kind leest één korte tekst op het eigen niveau en beantwoordt 3 vragen. Zonder account, gratis en er wordt niets bewaard. Fout? Dan helpt een hint, daarna volgt uitleg.';
+    document.title = 'Probeer Begrijpend Lezen op Niveau gratis · Op Niveau';
+    const BL = { 1: 4, 2: 6, 3: 8, 4: 9 };
+    const d = document.getElementById('demo');
+    d.innerHTML = `<div class="d-kaart d-start">
+      <h2>In welke groep zit uw kind?</h2>
+      <p class="zacht">Dan krijgt uw kind een korte tekst met 3 vragen die passen bij de groep. Het duurt een paar minuten.</p>
+      <div class="d-groepen">${DEMO_GROEPEN.map(g => `<a class="on-knop on-knop-rand d-groep" href="../begrijpend-lezen/?demo=1&amp;groep=${BL[g.id]}">${esc(g.naam)}</a>`).join('')}</div>
+    </div>`;
+    return;
+  }
   const EEN = DEMO_VAKKEN[par.get('vak')] ? par.get('vak') : null;
   const WINKEL = /OpNiveauApp/.test(navigator.userAgent) || par.get('winkel') === '1';
   let VAKKEN = EEN ? [EEN] : ['rekenen', 'taal', 'topo'];
@@ -363,7 +379,7 @@
   function uitslag() {
     zetVak(EEN);
     const n = S.lijst.length;
-    const anderen = `<p class="d-ook">Probeer ook: ${Object.keys(DEMO_VAKKEN).filter(v => v !== EEN).map(v => `<a href="?vak=${v}">${esc(DEMO_VAKKEN[v].naam)}</a>`).join(' · ')}${EEN ? ' · <a href="./">de rondleiding langs alle vakken</a>' : ''}</p>`;
+    const anderen = `<p class="d-ook">Probeer ook: ${Object.keys(DEMO_VAKKEN).filter(v => v !== EEN).map(v => `<a class="d-ook-vak" href="?vak=${v}"><img src="../huisstijl/logo/vak/${v}.svg" alt="" width="24" height="24">${esc(DEMO_VAKKEN[v].naam)}</a>`).join(' ')}${EEN ? ' · <a href="./">de rondleiding langs alle vakken</a>' : ''}</p>`;
     const knop = WINKEL ? '' : `<a class="on-knop on-knop-actie" href="../account.html?aanmelden=1">Start 7 dagen gratis</a>`;
     doos.innerHTML = `<div class="d-kaart d-uitslag">
       <div class="d-teller"><span class="d-demo">Demo</span><span class="on-label">Klaar!</span></div>
