@@ -230,3 +230,4 @@ body.k-klas .k-film{max-width:520px}
 .s-demo{margin:0 0 16px;padding:14px 16px;border-radius:14px;background:#E8F7F5;border:2px solid #22B8A7;color:#0C1D48}
 .s-demo p{margin:6px 0 0}
 .s-demoknoppen{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.k-fotobron{margin:0 auto 6px;text-align:center;font-size:.72rem;color:var(--on-zacht,#5b6478)}
