@@ -340,8 +340,13 @@ function schilGekoppeld(){
 } catch (e) {} })();
 // iPad/iPhone: een beginschermicoon met "Open als webapp" AAN heeft een eigen, lege opslag. De koppeling uit Safari is daar niet.
 // Dan leggen we uit hoe het wel goed gaat (icoon opnieuw zetten met "Open als webapp" uit).
+// Mac: Safari-webapp (Archief > Voeg toe aan Dock) heeft eigen opslag en opent koppellinks en vakken in gewone Safari
+function schilMacDock(){ try { const ua = navigator.userAgent; return /Macintosh/.test(ua) && !(navigator.maxTouchPoints > 1) && /Safari/.test(ua) && !/Chrome|Chromium|Edg|Firefox/.test(ua) && matchMedia('(display-mode: standalone)').matches } catch (e) { return false } }
 function schilWebappLet(OPEN){
-  if (winkelApp() || navigator.standalone !== true || Object.keys(OPEN).length) return '';
+  if (winkelApp() || Object.keys(OPEN).length) return '';
+  if (schilMacDock()) return `<div class="s-let" role="note"><b>Deze Dock-app ziet je koppeling niet</b>
+    <p>Een koppellink opent op de Mac altijd in Safari, niet in deze app. Gebruik daarom Safari met een bladwijzer op op-niveau.nl/app. Of open op-niveau.nl/app in Chrome of Edge en kies Installeren.</p></div>`;
+  if (navigator.standalone !== true) return '';
   return `<div class="s-let" role="note"><b>Zijn je vakken in Safari wel gekoppeld?</b>
     <p>Dit icoon kan die koppeling niet zien. Verwijder dit icoon. Open op-niveau.nl/app in Safari, tik op het deelknopje en kies Zet op beginscherm. Staat daar de schakelaar Open als webapp? Zet die dan uit.</p></div>`;
 }
