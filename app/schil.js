@@ -348,6 +348,8 @@ function schilWebappLet(OPEN){
 // Demo voor scholen (op-niveau.nl/scholen/demo zet 'opn-demo' klaar): alle vakken open met de democode, 30 dagen.
 // Bovenaan het startscherm staat dan een balk met "Opnieuw beginnen": dat maakt het startscherm leeg en laat elk vak bij
 // de volgende keer openen met een nieuwe proefleerling beginnen (?opnieuw=1, het vak doet dat alleen bij een proefleerling).
+// Echt gekoppeld (?gekoppeld=...): een oude schooldemo op dit apparaat mag het startscherm niet meer overnemen
+if (/[?&]gekoppeld=/.test(location.search)) { try { localStorage.removeItem('opn-demo') } catch (e) {} }
 function schilDemo(){ try { const d = JSON.parse(localStorage.getItem('opn-demo') || 'null'); return d && /^[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(d.c || '') && Date.now() - (+d.t || 0) < 30 * 864e5 ? d : null } catch (e) { return null } }
 function schilDemoNieuw(id){ const d = schilDemo(); return !!(d && id && (d.nieuw || []).includes(id)) }
 // vak geopend: de volgende keer niet nog eens opnieuw beginnen
@@ -518,6 +520,7 @@ function schilKoppelLink(){
       for (const a in j.sleutels) { const v = SCHIL_VAKKEN.find(x => x.id === a); if (!v) continue; sl[a] = { i: j.sleutels[a].i, t: j.sleutels[a].t }; vk[a] = v.url }
       localStorage.setItem('opn-koppel-sleutels', JSON.stringify(sl)); localStorage.setItem('opn-vakken', JSON.stringify(vk));
       schilGroepVanOuder(j.groep);
+      localStorage.removeItem('opn-demo');
       location.replace(location.pathname + (winkelApp() ? '?winkel=1&gekoppeld=1' : '?gekoppeld=1'));
     } catch (e) { fout(e.message || 'Koppelen lukte niet. Controleer je internet en probeer het opnieuw.'); knop.disabled = false; knop.textContent = 'Koppel' }
   };
