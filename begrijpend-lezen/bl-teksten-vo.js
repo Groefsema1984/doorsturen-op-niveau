@@ -54,7 +54,7 @@ BL_TEKSTEN.push(
       ['De eerste grens bedenken de apps zelf.', 'Bij de meeste grote apps moet je minstens dertien jaar zijn om een account te maken.', 'Of dat klopt, controleren ze vaak nauwelijks.', 'Wie een ander geboortejaar intypt, komt er meestal gewoon in.'],
       ['Daarnaast is er de Europese privacywet, de AVG.', 'Volgens die wet mag een bedrijf in Nederland de gegevens van kinderen onder de zestien niet zomaar gebruiken.', 'Daarvoor is toestemming van een ouder nodig.', 'Die regel gaat dus niet over het account zelf, maar over wat er met jouw gegevens gebeurt.'],
       ['In 2025 kwam de Nederlandse overheid met een advies voor ouders.', 'Kinderen onder de vijftien jaar kunnen volgens dat advies beter nog geen sociale media gebruiken.', 'De reden is dat jonge kinderen er vaak slechter van slapen en zich er somberder door kunnen voelen.', 'Het is wel een advies en geen wet: je krijgt geen boete als je je er niet aan houdt.'],
-      ['Sommige landen gaan verder.', 'In Australië is sinds december 2025 een wet van kracht die sociale media verbiedt voor jongeren onder de zestien.', 'Daar moeten de bedrijven zelf controleren hoe oud hun gebruikers zijn.', 'Of dat goed lukt, moet nog blijken.'],
+      ['Sommige landen gaan verder.', 'In Australië is sinds december 2025 een wet van kracht die sociale media verbiedt voor jongeren onder de zestien.', 'Daar moeten de bedrijven zelf controleren hoe oud hun gebruikers zijn.', 'Of zo’n verbod goed werkt, is nog de vraag.'],
       ['Wat is dan de juiste leeftijd?', 'Daarover zijn deskundigen het niet eens.', 'Sommigen vinden een verbod de beste bescherming.', 'Anderen zeggen dat jongeren beter kunnen leren hoe ze er verstandig mee omgaan.']
     ],
     vragen: [
@@ -712,7 +712,7 @@ BL_TEKSTEN.push(
         bw: [3, 1], hint: 'Lees de tweede zin van alinea 4.',
         uitleg: 'Meteorologen kijken meestal naar dertig jaar.' },
       { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in tekst A op de zin die de schrijver als bewijs gebruikt, naast de koude ochtend.',
-        ok: [[1, 0]], al: 1,
+        ok: [[1, 0], [1, 3]], al: 1,
         hint: 'Wat gebeurde er vorige winter?',
         uitleg: '"Vorige winter hebben we zelfs nog geschaatst." Ook dat is maar één winter, en zegt dus weinig over het klimaat.' },
       { vh: 'verwijzen', vorm: 'wn', v: 'In alinea 4 verwijst "daarvoor" naar het bepalen van het klimaat.', ok: 'waar', bw: [3, 1],
@@ -1377,7 +1377,7 @@ BL_TEKSTEN.push(
     ],
     vragen: [
       { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 1 op de zin met het standpunt van de schrijver.',
-        ok: [[0, 3], [0, 2]], al: 0,
+        ok: [[0, 3], [0, 2], [0, 4]], al: 0,
         hint: 'Wat vindt de schrijver dat er moet veranderen?',
         uitleg: '"Jongeren van zestien en zeventien moeten ook mogen stemmen." Dat is het standpunt. De zin ervoor kondigt het aan.' },
       { vh: 'structuur', vorm: 'schema', v: 'Vul het schema in: wat staat er in elke alinea?',
@@ -2402,7 +2402,7 @@ BL_TEKSTEN.push(
         bw: [0, 2], hint: 'Als de schoenen op dezelfde manier worden gemaakt, wat is dan het verschil?',
         uitleg: 'Als de schoenen op dezelfde manier worden gemaakt, betaal je bij het merk vooral voor het logo. Dat wil de schrijver laten zien.' },
       { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 2 staat "Die kosten betaal jij". Klik in de zin ervoor op het woord dat laat zien om welke kosten het gaat.',
-        ok: [[1, 3, 'reclamecampagnes']], al: 1,
+        ok: [[1, 3, 'reclamecampagnes'], [1, 3, 'sporters'], [1, 3, 'influencers']], al: 1,
         hint: 'Waaraan geven grote merken miljoenen uit?',
         uitleg: '"Die kosten" zijn de kosten van reclamecampagnes, beroemde sporters en influencers.' },
       { vh: 'woord', vorm: 'wn', v: '"Meetellen" in alinea 4 betekent hier: erbij horen en belangrijk gevonden worden.', ok: 'waar', bw: [3, 3],
@@ -3167,7 +3167,7 @@ BL_TEKSTEN.push(
 BL_TEKSTEN.push(
   { id: 'toets-78-1', thema: 'toets', niv: 8, toets: 7, nr: 1, titel: 'Waarom is een flamingo roze?', struct: 'oorzaak',
     al: [
-      ['Flamingo\'s zijn misschien wel de bekendste roze dieren ter wereld.', 'Toch worden ze niet roze geboren.', 'Een jonge flamingo is grijs of wit, en pas na een paar jaar krijgt hij zijn opvallende kleur.', 'Hoe kan dat?', 'Het antwoord is verrassend eenvoudig, en het heeft alles te maken met wat een flamingo eet.'],
+      ['Flamingo\'s zijn misschien wel de bekendste roze dieren ter wereld.', 'Toch worden ze niet roze geboren.', 'Een jonge flamingo is grijs of wit, en pas na een paar jaar krijgt hij zijn opvallende kleur.', 'Hoe kan dat?', 'De verklaring is verrassend eenvoudig.'],
       ['Het antwoord zit in hun voedsel.', 'Flamingo\'s eten vooral kleine kreeftjes en algen, die ze met hun snavel uit het water zeven.', 'In dat voedsel zitten kleurstoffen die carotenoïden heten.', 'Dezelfde stoffen geven ook wortels en tomaten hun kleur.', 'Het lichaam van de flamingo verwerkt die kleurstoffen en slaat ze op in de veren, de huid en de snavel.'],
       ['Hoe meer van die kleurstoffen een flamingo binnenkrijgt, hoe feller hij wordt.', 'Daarom verschilt de kleur per gebied: in meren met veel algen zijn de vogels donkerroze of zelfs rood.', 'Krijgt een flamingo minder van dat voedsel, dan verbleekt hij langzaam weer.', 'In dierentuinen krijgen flamingo\'s daarom speciaal voer met extra kleurstoffen, anders zouden ze na een tijdje bijna wit worden.'],
       ['De kleur is voor flamingo\'s ook belangrijk bij het vinden van een partner.', 'Een felle kleur laat zien dat een vogel gezond is en genoeg te eten vindt.', 'Onderzoekers zagen dat flamingo\'s in de broedtijd soms extra kleur aanbrengen, door een kleurstof uit een klier bij hun staart over hun veren te wrijven.', 'Zo maken ze zichzelf mooier voor een partner.'],
@@ -3184,7 +3184,7 @@ BL_TEKSTEN.push(
       { vh: 'infereren', vorm: 'wn', v: 'Een felroze flamingo vindt waarschijnlijk makkelijker een partner dan een bleke flamingo.', ok: 'waar', bw: [3, 1], hint: '',
         uitleg: 'Een felle kleur laat zien dat een vogel gezond is. Dat maakt hem aantrekkelijker als partner.' },
       { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 2 staat "Dezelfde stoffen". Klik in de zin ervoor op het woord waarnaar dit verwijst.',
-        ok: [[1, 2, 'carotenoïden']], al: 1, hint: '',
+        ok: [[1, 2, 'carotenoïden'], [1, 2, 'kleurstoffen']], al: 1, hint: '',
         uitleg: '"Dezelfde stoffen" zijn de carotenoïden, de kleurstoffen uit het voedsel.' },
       { vh: 'woord', vorm: 'mc', v: 'Wat betekent "verbleken" in alinea 3?',
         o: [{ t: 'Lichter van kleur worden', ok: 1 }, { t: 'Bang worden en wegvluchten van andere vogels in het meer', f: 'eigen' }, { t: 'Feller van kleur worden', f: 'omgekeerd' }, { t: 'Ziek worden', f: 'deel' }],
@@ -4254,7 +4254,7 @@ BL_TEKSTEN.push(
         hint: 'Lees alinea 2. Op wie baseert de schrijver de veilige grens?',
         uitleg: 'De schrijver noemt de Europese voedselautoriteit. Dat is een officiële, onafhankelijke bron.' },
       { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 3 op het woord dat aangeeft dat iets het gevolg is van wat ervoor staat.',
-        ok: [[2, 1, 'waardoor']], al: 2, hint: 'Zoek in de tweede zin een signaalwoord van gevolg.',
+        ok: [[2, 1, 'waardoor'], [2, 3, 'zo']], al: 2, hint: 'Zoek in de tweede zin een signaalwoord van gevolg.',
         uitleg: 'Cafeïne blijft lang in je lichaam, "waardoor" je moeilijker in slaap valt.' },
       { vh: 'infereren', vorm: 'wn', v: 'Met de vergelijking met sigaretten laat de schrijver zien dat een school niet alles hoeft te verkopen.', ok: 'waar', bw: [3, 3],
         hint: 'Lees de laatste zin van alinea 4. Waarom noemt de schrijver sigaretten?',
@@ -4543,9 +4543,9 @@ BL_TEKSTEN.push(
       { vh: 'woord', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 1 op het woord dat betekent: in gevaar.',
         ok: [[0, 2, 'gevarenzone.']], al: 0, hint: 'Zoek een samengesteld woord in de laatste zin.',
         uitleg: 'Wie in de gevarenzone komt, loopt gevaar. Hier: het werk van hoogopgeleiden kan verdwijnen.' },
-      { vh: 'kritisch', vorm: 'wn', v: 'De columnist onderbouwt zijn verwachting van duizenden verdwenen banen met cijfers uit onderzoek.', ok: 'niet', bw: [1, 2],
+      { vh: 'kritisch', vorm: 'wn', v: 'De columnist onderbouwt zijn verwachting van duizenden verdwenen banen met cijfers uit onderzoek.', ok: 'staat', bw: [1, 2],
         hint: 'Lees de laatste zin van alinea 2. Waarop baseert hij zijn verwachting?',
-        uitleg: 'Hij schrijft "Ik verwacht", zonder cijfers of bron. Het is zijn eigen verwachting.' },
+        uitleg: 'Hij schrijft "Ik verwacht", zonder cijfers of bron. Cijfers uit onderzoek staan er dus niet.' },
       { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in de laatste alinea op het woord dat een tegenstelling inleidt.',
         ok: [[5, 2, 'Maar']], al: 5, hint: 'Zoek het eerste woord van de laatste zin.',
         uitleg: '"Maar" zet de oproep om AI slim te gebruiken tegenover bang zijn voor AI.' }
@@ -5327,7 +5327,7 @@ BL_TEKSTEN.push(
     sam: 'Op veel plaatsen in Nederland kan het stroomnet de vraag niet meer aan, waardoor bedrijven moeten wachten op een aansluiting; netbeheerders verzwaren het net en zoeken slimmere oplossingen.',
     al: [
       ['Een bakkerij die wil overstappen van een gasoven op een elektrische oven, een school die zonnepanelen op het dak wil leggen, een nieuwe woonwijk zonder gasaansluiting: op steeds meer plaatsen in Nederland krijgen ze te horen dat ze moeten wachten.', 'Het stroomnet is er vol.', 'Duizenden bedrijven en instellingen staan op een wachtlijst voor een zwaardere aansluiting, soms jarenlang.', 'Ook gemeenten die nieuwe huizen willen bouwen, lopen tegen het probleem aan.'],
-      ['Netbeheerders, de bedrijven die de kabels en verdeelstations beheren, spreken van netcongestie.', 'Dat betekent dat er op bepaalde momenten meer stroom door een kabel moet dan die aankan.', 'Het is te vergelijken met een snelweg in de spits: er is niet te weinig asfalt in het hele land, maar op sommige plekken en tijden staat alles vast.', 'Vooral op zonnige middagen en op winteravonden, als veel mensen tegelijk stroom gebruiken, raakt het net op sommige plaatsen overbelast.'],
+      ['Netbeheerders, de bedrijven die de kabels en verdeelstations beheren, spreken van netcongestie.', 'Dat betekent dat er op bepaalde momenten meer stroom door een kabel moet dan die aankan.', 'Het is te vergelijken met een snelweg in de spits: er is niet te weinig asfalt in het hele land, maar op sommige plekken en tijden staat alles vast.', 'Vooral op zonnige middagen, als zonnepanelen veel stroom terugleveren, en op winteravonden, als veel mensen tegelijk stroom gebruiken, raakt het net op sommige plaatsen overbelast.'],
       ['De oorzaak ligt in het succes van de energietransitie zelf.', 'Fabrieken, huishoudens en vervoer stappen massaal over van gas en benzine op elektriciteit.', 'Tegelijk wekken zonneparken en windmolens op het platteland grote hoeveelheden stroom op, die naar de steden moet worden vervoerd.', 'Het net is ooit gebouwd voor een paar grote centrales en een veel kleinere vraag, en is niet op die snelle groei berekend.'],
       ['De netbeheerders investeren de komende jaren vele miljarden euro\'s in nieuwe kabels en verdeelstations.', 'Maar zulke projecten duren lang, onder meer door vergunningen en een tekort aan technici.', 'Daarom zoeken ze ook naar manieren om het bestaande net slimmer te gebruiken.', 'Bedrijven die bereid zijn om op drukke momenten minder stroom af te nemen, krijgen bijvoorbeeld korting op hun netkosten.', 'Zo wordt het gebruik beter over de dag verdeeld, en hoeft niet elke kabel meteen te worden vervangen.'],
       ['Ook huishoudens kunnen helpen.', 'Wie de wasmachine of de laadpaal van de elektrische auto gebruikt op momenten dat er veel zonne- of windstroom is, ontlast het net op de piekmomenten.', 'Een ander deel van de oplossing zit in grote batterijen, die stroom opslaan als er veel is en weer afgeven als het druk is.'],
@@ -5342,7 +5342,7 @@ BL_TEKSTEN.push(
         hint: 'Lees de vergelijking: is er overal te weinig, of alleen op sommige plekken en tijden?',
         uitleg: 'Net als bij de spits is er niet overal een tekort, maar op sommige plekken en momenten loopt het vast.' },
       { vh: 'structuur', vorm: 'schema', v: 'Vul het schema in.',
-        vakken: ['Probleem', 'Oorzaak', 'Oplossing 1', 'Oplossing 2'],
+        vakken: ['Probleem', 'Oorzaak', 'Oplossing 1', 'Oplossing 2'], wissel: [2, 3],
         items: ['Het stroomnet zit vol', 'Veel meer vraag naar en aanbod van elektriciteit', 'Nieuwe kabels en verdeelstations', 'Stroom gebruiken op rustige momenten'],
         hint: 'Alinea 1 en 2: probleem. Alinea 3: oorzaak. Alinea 4 en 5: oplossingen.',
         uitleg: 'Het net zit vol door de snelle groei van vraag en aanbod. Oplossingen: het net uitbreiden en slimmer gebruiken.' },
@@ -5911,7 +5911,7 @@ BL_TEKSTEN.push(
       ['Mijn eerste argument is dat filosofie je leert om helder te denken.', 'In een filosofieles moet je een standpunt onderbouwen, zwakke plekken in een redenering opsporen en eerlijk ingaan op tegenargumenten.', 'Dat zijn vaardigheden die je bij elk vak gebruikt, van geschiedenis tot biologie.', 'Wie ze beheerst, schrijft betere werkstukken en laat zich minder snel overtuigen door een slechte redenering.', 'Daarmee is filosofie geen los extraatje, maar een fundament onder het hele onderwijsprogramma.'],
       ['Mijn tweede argument is dat jongeren dagelijks voor morele keuzes staan.', 'Mag je een filmpje van een klasgenoot doorsturen zonder het te vragen?', 'Is het eerlijk dat sommige mensen veel meer verdienen dan anderen?', 'Op sociale media worden zulke vragen vaak in een paar seconden beantwoord met een emoji of een scheldwoord.', 'Filosofie biedt de tijd en de woorden om er rustig over na te denken.', 'Zo leren leerlingen dat een morele vraag zelden een eenvoudig antwoord heeft.', 'Juist dat maakt het boeiend.'],
       ['Tegenstanders zeggen dat het rooster al overvol zit.', 'Als er een verplicht vak bijkomt, moet een ander vak inleveren, en dat gaat ten koste van de kennis die leerlingen nodig hebben voor hun examens.', 'Dat bezwaar is begrijpelijk, maar filosofie hoeft niet per se een apart vak te zijn.', 'Het kan ook een vast onderdeel worden van bestaande vakken, zoals Nederlands of maatschappijleer.'],
-      ['Een ander bezwaar is dat filosofie te abstract zou zijn voor veel leerlingen.', 'Wie ooit een goede filosofieles heeft meegemaakt, weet dat het tegendeel waar is.', 'De beste lessen beginnen bij een concreet voorbeeld uit het leven van de leerlingen zelf, en pas daarna komen de grote denkers aan bod.', 'Een les over eerlijkheid kan bijvoorbeeld beginnen met de vraag of je een fout van de scheidsrechter in je eigen voordeel mag laten passeren. Leerlingen merken dan vanzelf dat ze al filosofisch aan het denken zijn, nog voordat ze de naam van een filosoof hebben gehoord.'],
+      ['Een ander bezwaar is dat filosofie te abstract zou zijn voor veel leerlingen.', 'Wie ooit een goede filosofieles heeft meegemaakt, weet dat het tegendeel waar is.', 'De beste lessen beginnen bij een concreet voorbeeld uit het leven van de leerlingen zelf, en pas daarna komen de grote denkers aan bod.', 'Een les over eerlijkheid kan bijvoorbeeld beginnen met de vraag of je een fout van de scheidsrechter in je eigen voordeel mag laten passeren.', 'Leerlingen merken dan vanzelf dat ze al filosofisch aan het denken zijn, nog voordat ze de naam van een filosoof hebben gehoord.'],
       ['Een democratie heeft burgers nodig die kunnen luisteren, nadenken en hun mening goed onderbouwen.', 'Daarom roep ik de minister van Onderwijs op om filosofisch denken een vaste plek te geven in het programma van elke leerling in de bovenbouw.']
     ],
     vragen: [
@@ -6073,7 +6073,7 @@ BL_TEKSTEN.push(
     al: [
       ['Wie twijfelt, wordt in het dagelijks leven vaak gezien als iemand die niet goed weet wat hij wil.', 'In de filosofie is twijfel juist een deugd: het is het begin van elk serieus onderzoek naar wat waar is.', 'Al bijna tweeënhalf duizend jaar laten denkers zien dat wie zijn eigen zekerheden durft te bevragen, verder komt dan wie ze klakkeloos aanneemt.', 'In deze tekst volgen we de lange geschiedenis van die twijfel in een paar stappen.'],
       ['Een van de eerste en beroemdste twijfelaars was de Griekse filosoof Socrates, die in de vijfde eeuw voor Christus in Athene leefde.', 'Hij liep over de markt en stelde zijn medeburgers eenvoudige vragen, bijvoorbeeld wat moed of rechtvaardigheid eigenlijk is.', 'Wie een antwoord gaf, merkte al snel dat zijn eigen definitie vol tegenstrijdigheden zat.', 'Socrates beweerde dat hij alleen wijzer was dan anderen omdat hij wist dat hij niets wist.', 'Niet iedereen kon die lastige vragen waarderen: in 399 voor Christus werd hij ter dood veroordeeld, onder meer omdat hij de jeugd zou bederven.'],
-      ['Bijna tweeduizend jaar later maakte de Franse filosoof René Descartes van de twijfel een methode.', 'Descartes, die een groot deel van zijn leven in de Nederlanden woonde, besloot alles in twijfel te trekken waaraan ook maar enigszins te twijfelen viel.', 'Zijn zintuigen konden hem bedriegen, en zelfs zijn dromen leken soms levensecht.', 'Eén ding bleef echter overeind: terwijl hij twijfelde, dacht hij, en wie denkt, moet bestaan.', 'Zo kwam hij tot zijn beroemde uitspraak "Ik denk, dus ik ben", die hij in 1637 in Leiden liet drukken.'],
+      ['Ruim tweeduizend jaar later maakte de Franse filosoof René Descartes van de twijfel een methode.', 'Descartes, die een groot deel van zijn leven in de Nederlanden woonde, besloot alles in twijfel te trekken waaraan ook maar enigszins te twijfelen viel.', 'Zijn zintuigen konden hem bedriegen, en zelfs zijn dromen leken soms levensecht.', 'Eén ding bleef echter overeind: terwijl hij twijfelde, dacht hij, en wie denkt, moet bestaan.', 'Zo kwam hij tot zijn beroemde uitspraak "Ik denk, dus ik ben", die hij in 1637 in Leiden liet drukken.'],
       ['De methodische twijfel van Descartes kreeg navolging in de wetenschap, die in de eeuwen daarna een enorme vlucht nam.', 'Onderzoekers leerden dat een bewering pas serieus mag worden genomen als ze is getoetst en door anderen kan worden herhaald.', 'In de twintigste eeuw ging de filosoof Karl Popper nog een stap verder.', 'Volgens hem kun je een wetenschappelijke theorie nooit definitief bewijzen, maar wel weerleggen, en is een theorie pas wetenschappelijk als je kunt aangeven welke waarneming haar onderuit zou halen.', 'Wetenschap is in die opvatting georganiseerde twijfel.'],
       ['Toch heeft twijfel ook een keerzijde.', 'Wie overal aan twijfelt, kan uiteindelijk geen enkele beslissing meer nemen.', 'Bovendien wordt twijfel soms bewust misbruikt: tabaksfabrikanten zaaiden decennialang twijfel over de schadelijkheid van roken, hoewel het wetenschappelijke bewijs al lang overtuigend was.', 'Twijfel is dus alleen waardevol als hij samengaat met de bereidheid om bewijs serieus te nemen.'],
       ['Socrates, Descartes en Popper laten samen zien dat twijfel geen zwakte is, maar een gereedschap.', 'Het helpt om vooroordelen op te sporen en om onderscheid te maken tussen wat we weten en wat we alleen maar denken te weten.', 'In een tijd waarin we dagelijks worden overspoeld met beweringen, is dat gereedschap misschien belangrijker dan ooit.', 'De kunst is om te twijfelen zonder daarin vast te lopen.']

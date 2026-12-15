@@ -510,9 +510,16 @@ function koppelOrden(tekst){
 }
 function isGoed(q, k){
   if (q.vorm === 'mc' || q.vorm === 'gat') return !!q.o[k].ok;
-  if (isRij(q)) return k.every((x, i) => x === i);
+  if (isRij(q)) return k.every((x, i) => x === i) || (!!q.wissel && k.every((x, i) => x === (i === q.wissel[0] ? q.wissel[1] : i === q.wissel[1] ? q.wissel[0] : i)));   // wissel: twee vakken mogen om (bv. twee oplossingen)
   if (q.vorm === 'wn') return k === q.ok;
-  return q.ok.some(o => o[0] === k.a && o[1] === k.z && (q.doel !== 'woord' || normWoord(o[2]) === k.w));
+  return q.ok.some(o => o[0] === k.a && o[1] === k.z && (q.doel !== 'woord' || normWoord(o[2]) === k.w)) || woordElders(q, k);
+}
+// Woordvraag: hetzelfde goede woord op een andere plek telt ook als goed. Zegt de vraag waar je moet klikken
+// ("Klik in alinea 3", "Klik in de laatste zin"), dan alleen binnen die alinea of die zin.
+function woordElders(q, k){
+  if (q.vorm !== 'klik' || q.doel !== 'woord' || q.vh === 'signaal' || q.streng || !k || !k.w) return false;   // signaalwoord: alleen de bedoelde plek ("maar" is niet altijd een tegenstelling)
+  const v = q.v || '', plek = /Klik in |Klik [^.?!]* in (alinea|tekst|recensie|de [a-z]+ zin)\b/.test(v), zin = /Klik [^.?!]*\bzin\b/.test(v);
+  return q.ok.some(o => normWoord(o[2]) === k.w && (!plek || (o[0] === k.a && (!zin || o[1] === k.z))));
 }
 // Groep 3-4 kent het woord "alinea" nog niet: in de terugkoppeling heet het dan "stukje".
 // Ook in de vraag zelf (bijvoorbeeld in de niveautoets met teksten van een groep hoger).
