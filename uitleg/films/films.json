@@ -312,6 +312,18 @@
   "titel": "Een moeilijk woord snappen"
  },
  {
+  "id": "n3-plant",
+  "vak": "nt",
+  "groep": 3,
+  "titel": "Wat heeft een plant nodig?"
+ },
+ {
+  "id": "n4-drijven-zinken",
+  "vak": "nt",
+  "groep": 4,
+  "titel": "Drijven of zinken"
+ },
+ {
   "id": "n5-waterkringloop",
   "vak": "nt",
   "groep": 5,
@@ -412,6 +424,18 @@
   "vak": "engels",
   "groep": 7,
   "titel": "Een s bij hij, zij en het"
+ },
+ {
+  "id": "e8-past-ed",
+  "vak": "engels",
+  "groep": 8,
+  "titel": "De Engelse verleden tijd"
+ },
+ {
+  "id": "e8-vragen-do",
+  "vak": "engels",
+  "groep": 8,
+  "titel": "Vragen maken in het Engels"
  },
  {
   "id": "gs5-tien-tijdvakken",
