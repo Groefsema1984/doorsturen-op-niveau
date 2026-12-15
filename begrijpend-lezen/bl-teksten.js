@@ -5508,8 +5508,8 @@ BL_TEKSTEN.push(
       { vh: 'structuur', vorm: 'klik', doel: 'zin', v: 'Klik op de zin die uitlegt waarom Noa hem feliciteert.',
         ok: [[2, 3]], al: 2, hint: '', uitleg: 'Jesse is vandaag negen geworden. Hij is jarig.' },
       { vh: 'woord', vorm: 'mc', v: 'Wat betekent "geheim" in de titel?',
-        o: [{ t: 'Je weet niet van wie het is.', ok: 1 }, { t: 'Het is heel groot.', f: 'eigen' }, { t: 'Het is van de juf en mag niet open.', f: 'eigen' }, { t: 'Het is kapot.', f: 'eigen' }],
-        hint: '', uitleg: 'Er staat geen naam onder het briefje. Jesse weet niet wie het schreef: het is geheim.' }
+        o: [{ t: 'Niemand mag weten van wie het is.', ok: 1 }, { t: 'Het is heel groot.', f: 'eigen' }, { t: 'Het is van de juf en mag niet open.', f: 'eigen' }, { t: 'Het is kapot.', f: 'eigen' }],
+        hint: '', uitleg: 'Er staat geen naam onder het briefje. Niemand mag weten wie het schreef: het is geheim.' }
     ] },
 
   { id: 'toets2-23-3', thema: 'toets', niv: 3, toets: 2, versie: 2, nr: 3, titel: 'Waarom heb je wenkbrauwen?',
