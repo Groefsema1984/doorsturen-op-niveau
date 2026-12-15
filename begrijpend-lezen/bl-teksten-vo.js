@@ -4543,9 +4543,9 @@ BL_TEKSTEN.push(
       { vh: 'woord', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 1 op het woord dat betekent: in gevaar.',
         ok: [[0, 2, 'gevarenzone.']], al: 0, hint: 'Zoek een samengesteld woord in de laatste zin.',
         uitleg: 'Wie in de gevarenzone komt, loopt gevaar. Hier: het werk van hoogopgeleiden kan verdwijnen.' },
-      { vh: 'kritisch', vorm: 'wn', v: 'De columnist onderbouwt zijn verwachting van duizenden verdwenen banen met cijfers uit onderzoek.', ok: 'niet', bw: [1, 2],
+      { vh: 'kritisch', vorm: 'wn', v: 'De columnist onderbouwt zijn verwachting van duizenden verdwenen banen met cijfers uit onderzoek.', ok: 'staat', bw: [1, 2],
         hint: 'Lees de laatste zin van alinea 2. Waarop baseert hij zijn verwachting?',
-        uitleg: 'Hij schrijft "Ik verwacht", zonder cijfers of bron. Het is zijn eigen verwachting.' },
+        uitleg: 'Hij schrijft "Ik verwacht", zonder cijfers of bron. Cijfers uit onderzoek staan er dus niet.' },
       { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in de laatste alinea op het woord dat een tegenstelling inleidt.',
         ok: [[5, 2, 'Maar']], al: 5, hint: 'Zoek het eerste woord van de laatste zin.',
         uitleg: '"Maar" zet de oproep om AI slim te gebruiken tegenover bang zijn voor AI.' }
