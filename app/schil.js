@@ -619,3 +619,26 @@ window.addEventListener('hashchange', route);
 })();
 schilOpening();
 route();
+
+// ---- Vakken erbij zonder opnieuw koppelen (Sander 15-12) ----
+// Stapt de ouder over naar Compleet (of zet een vak erbij), dan vraagt dit apparaat bij het openen met een sleutel die het al heeft
+// of er vakken open zijn gekomen. Die komen er meteen bij; het kind hoeft niets te doen. Hooguit één keer per 10 minuten.
+async function schilVakkenBij(){
+  if (schilDemo() || schilMaker()) return;
+  let sl = {}, vk = {};
+  try { sl = JSON.parse(localStorage.getItem('opn-koppel-sleutels') || '{}') || {}; vk = JSON.parse(localStorage.getItem('opn-vakken') || '{}') || {} } catch (e) { return }
+  const heeft = Object.keys(sl), s = heeft.map(a => sl[a]).find(x => x && x.i && x.t);
+  if (!s || SCHIL_VAKKEN.every(v => sl[v.id])) return;
+  try { if (Date.now() - (+localStorage.getItem('opn-vakkenbij') || 0) < 10 * 60e3) return; localStorage.setItem('opn-vakkenbij', String(Date.now())) } catch (e) { return }
+  try {
+    const r = await fetch(SCHIL_SERVER + '/functions/v1/app?app=alle', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ actie: 'vakkenbij', sleutel: { i: s.i, t: s.t }, heeft }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.sleutels) return;
+    let n = 0;
+    for (const a in j.sleutels) { const v = SCHIL_VAKKEN.find(x => x.id === a); if (!v || sl[a]) continue; sl[a] = { i: j.sleutels[a].i, t: j.sleutels[a].t }; vk[a] = v.url; n++ }
+    if (!n) return;
+    localStorage.setItem('opn-koppel-sleutels', JSON.stringify(sl)); localStorage.setItem('opn-vakken', JSON.stringify(vk));
+    schilScherm(); melding(n === 1 ? 'Er staat een nieuw vak voor je open.' : 'Er staan ' + n + ' nieuwe vakken voor je open.');
+  } catch (e) {}
+}
+setTimeout(schilVakkenBij, 600);
