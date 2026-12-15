@@ -54,6 +54,7 @@
       localStorage.setItem('opn-vakken', JSON.stringify(vakken));
       localStorage.setItem('opn-koppel-links', JSON.stringify(links));
       localStorage.setItem('opn-koppel-sleutels', JSON.stringify(sleutels));
+      localStorage.removeItem('opn-demo');   // echt gekoppeld: geen schooldemo meer op dit apparaat
       sessionStorage.removeItem('opn-koppel-keten'); sessionStorage.removeItem('opn-koppel-hash');
     } catch (e) {}
     const naarApp = () => { try { history.replaceState(null, '', location.pathname); } catch (e) {} location.replace(inApp ? 'app/?winkel=1&gekoppeld=1' : 'app/?gekoppeld=1'); };
