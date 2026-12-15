@@ -46,6 +46,7 @@ MORFOLOGIK_RULE_NL_NL | -uis | Boom en droom eindigen op -oom, huis en muis op -
 MORFOLOGIK_RULE_NL_NL | Anchrit | In 2011 introduceerden de bestuurskundigen Mark Bovens en Anchrit Wille de term diplomademocratie om te beschrijven hoe sterk hoogopgeleiden het politieke leven
 MORFOLOGIK_RULE_NL_NL | Antonela | Antonela Roccuzzo
 MORFOLOGIK_RULE_NL_NL | Antonela | Antonela Roccuzzo is de vrouw van Messi.
+MORFOLOGIK_RULE_NL_NL | Archaeology | Archaeology Magazine, oudste scheepswrak gevonden (15 oktober 2026)
 MORFOLOGIK_RULE_NL_NL | Artemis-astronauten | De eerste Artemis-astronauten landen in 2030 op de maan.
 MORFOLOGIK_RULE_NL_NL | Bangaranga | "Bangaranga" van Dara uit Bulgarije won. Euphoria (2012), Arcade (2019) en Tattoo (2023) wonnen eerder.
 MORFOLOGIK_RULE_NL_NL | Bangaranga | Bulgarije won, met zangeres Dara en het lied "Bangaranga". Het was de eerste keer dat Bulgarije won.
@@ -55,7 +56,9 @@ MORFOLOGIK_RULE_NL_NL | Befana | La Befana
 MORFOLOGIK_RULE_NL_NL | Befana | La Befana is een heks op een bezem.
 MORFOLOGIK_RULE_NL_NL | Befana | La Befana komt in Italië pas in de nacht voor Driekoningen. Ded Moroz betekent Grootvader Vorst.
 MORFOLOGIK_RULE_NL_NL | Birthday | Happy Birthday
+MORFOLOGIK_RULE_NL_NL | Bodhana | Bodhana Sivanandan uit Engeland kreeg als jongste ooit de schaaktitel vrouwelijke grootmeester. Hoe oud was ze?
 MORFOLOGIK_RULE_NL_NL | Bodhana | Bodhana Sivanandan uit Engeland werd de jongste vrouwelijke schaakgrootmeester ooit. Hoe oud was ze?
+MORFOLOGIK_RULE_NL_NL | Bodhana | Bodhana was 11 jaar. Ze is de jongste ooit met de titel vrouwelijke grootmeester. Dat is een titel speciaal voor vrouwen.
 MORFOLOGIK_RULE_NL_NL | Bodhana | Bodhana was 11 jaar. Ze is de jongste vrouw ooit met de titel grootmeester.
 MORFOLOGIK_RULE_NL_NL | Britannica | Britannica Kids, Las Posadas
 MORFOLOGIK_RULE_NL_NL | Buon | Buon Natale
@@ -72,6 +75,7 @@ MORFOLOGIK_RULE_NL_NL | Christkindelsmärik | Dresden heeft de Striezelmarkt (si
 MORFOLOGIK_RULE_NL_NL | Christkindlesmarkt | Dresden heeft de Striezelmarkt (sinds 1434), Neurenberg de Christkindlesmarkt, Straatsburg de Christkindelsmärik en Wenen de markt op het Rathausplatz.
 MORFOLOGIK_RULE_NL_NL | Christkindlmarkt | Christkindlmarkt op het Rathausplatz
 MORFOLOGIK_RULE_NL_NL | Chwalińska | Andrejeva was 19 jaar. Ze won de finale van Chwalińska, die via de kwalificatie in het toernooi kwam.
+MORFOLOGIK_RULE_NL_NL | Coțofenești | Het is de gouden helm van Coțofenești uit Roemenië. Op 2 april werd hij in Assen teruggegeven aan Roemenië.
 MORFOLOGIK_RULE_NL_NL | Coțofenești | In april kwam de gestolen gouden helm van Coțofenești terug in het Drents Museum. Uit welk land komt die helm?
 MORFOLOGIK_RULE_NL_NL | Dambisa | De Zambiaanse econoom Dambisa Moyo betoogde in 2009 dat jarenlange hulp in sommige Afrikaanse landen corruptie in de hand heeft gewerkt en regeringen afhankelij
 MORFOLOGIK_RULE_NL_NL | Ded | Ded Moroz
@@ -104,6 +108,7 @@ MORFOLOGIK_RULE_NL_NL | Excuse | Excuse me,
 MORFOLOGIK_RULE_NL_NL | Excuse | Excuse me, where is the station? Met excuse me vraag je beleefd om aandacht.
 MORFOLOGIK_RULE_NL_NL | Faaah | Het Kinderwoord van het Jaar 2026 is "Faaah".
 MORFOLOGIK_RULE_NL_NL | Faaah | Klopt. "Faaah" werd het Kinderwoord van het Jaar. Het was de derde keer dat die verkiezing er was.
+MORFOLOGIK_RULE_NL_NL | Fitr | Eid al Fitr
 MORFOLOGIK_RULE_NL_NL | Florey | 1928 Fleming, rond 1940 Florey en Chain, 1944 Normandië en 1945 de Nobelprijs.
 MORFOLOGIK_RULE_NL_NL | Florey | Florey en Chain maken de stof zuiver
 MORFOLOGIK_RULE_NL_NL | Florey | Florey en Chain ontdekten hoe je genoeg penicilline kon maken. Fleming deed het dus niet alleen.
@@ -124,6 +129,7 @@ MORFOLOGIK_RULE_NL_NL | Grinch | In "How the Grinch Stole Christmas!" van Dr. Se
 MORFOLOGIK_RULE_NL_NL | Harper’s | Hij tekende voor het tijdschrift Harper’s Weekly.
 MORFOLOGIK_RULE_NL_NL | Harper’s | Thomas Nast tekende de Kerstman vanaf 1863 in Harper’s Weekly. Zijn tekeningen bepaalden voor een groot deel hoe de Kerstman eruitziet.
 MORFOLOGIK_RULE_NL_NL | Helgo | Het eiland begint met "Helgo".
+MORFOLOGIK_RULE_NL_NL | Ied | Ied al-Fitr
 MORFOLOGIK_RULE_NL_NL | Il | Il est né, le divin Enfant
 MORFOLOGIK_RULE_NL_NL | Il | Uit Oostenrijk komt "Stille Nacht". Uit de Verenigde Staten komt "Jingle Bells". Uit Duitsland komt "O Tannenbaum" en uit Frankrijk "Il est né".
 MORFOLOGIK_RULE_NL_NL | Instruction | Rosenshine (2012), Principles of Instruction: aft.org
@@ -180,7 +186,9 @@ MORFOLOGIK_RULE_NL_NL | Nazaret | Na de dood van Herodes kwam het gezin terug ui
 MORFOLOGIK_RULE_NL_NL | Nazaret | Volgens de Bijbel werd Jezus geboren in Bethlehem. Hij groeide later op in Nazaret.
 MORFOLOGIK_RULE_NL_NL | Nemecek | Poore en Nemecek (2018), wereldwijd gemiddelde
 MORFOLOGIK_RULE_NL_NL | Never | Never staat tussen have en been.
+MORFOLOGIK_RULE_NL_NL | Nieuwswekker | NOS Jeugdjournaal, Nieuwswekker 16 januari 2026
 MORFOLOGIK_RULE_NL_NL | Nieuwswekker | NOS Jeugdjournaal, Nieuwswekker 2026
+MORFOLOGIK_RULE_NL_NL | Nieuwswekker | NOS Jeugdjournaal, Nieuwswekker 8 mei 2026
 MORFOLOGIK_RULE_NL_NL | Niveau-app | De Op Niveau-app komt binnenkort in de App Store en Google Play. Tot die tijd zet je deze pagina op je beginscherm, dan werkt hij als een app.
 MORFOLOGIK_RULE_NL_NL | Nochebuena | In dat land heet de plant flor de Nochebuena: bloem van de kerstnacht.
 MORFOLOGIK_RULE_NL_NL | Nordmann-den | De Nordmann-den (Nordmannspar) is de populairste kerstboom. Hij verliest weinig naalden. Eik, berk en wilg zijn loofbomen.
@@ -219,11 +227,13 @@ MORFOLOGIK_RULE_NL_NL | Roccuzzo | Antonela Roccuzzo
 MORFOLOGIK_RULE_NL_NL | Roccuzzo | Antonela Roccuzzo is de vrouw van Messi.
 MORFOLOGIK_RULE_NL_NL | Rosenshine | Rosenshine (2012), Principles of Instruction: aft.org
 MORFOLOGIK_RULE_NL_NL | Sabastian | Sabastian Sawe liep in april in Londen als eerste een marathon onder de twee uur. Hij liep 1 uur, 59 minuten en 30 seconden. Hoeveel seconden was hij onder de t
+MORFOLOGIK_RULE_NL_NL | Sabastian | Sabastian Sawe liep in april in Londen een marathon. Hij was officieel de eerste onder de twee uur. Hij liep 1 uur, 59 minuten en 30 seconden. Hoeveel seconden 
 MORFOLOGIK_RULE_NL_NL | Salzach | Het ligt vlak bij Salzburg, aan de rivier de Salzach.
 MORFOLOGIK_RULE_NL_NL | Saturnalia | De Romeinen vierden in december het feest Saturnalia.
 MORFOLOGIK_RULE_NL_NL | Saturnalia | Encyclopaedia Britannica, Saturnalia
 MORFOLOGIK_RULE_NL_NL | Saturnalia | Klopt. Saturnalia was een Romeins feest in december, met feestmaaltijden en cadeautjes.
 MORFOLOGIK_RULE_NL_NL | She | Vul in: She … to school every day. (walk)
+MORFOLOGIK_RULE_NL_NL | Sivanandan | Bodhana Sivanandan uit Engeland kreeg als jongste ooit de schaaktitel vrouwelijke grootmeester. Hoe oud was ze?
 MORFOLOGIK_RULE_NL_NL | Sivanandan | Bodhana Sivanandan uit Engeland werd de jongste vrouwelijke schaakgrootmeester ooit. Hoe oud was ze?
 MORFOLOGIK_RULE_NL_NL | Stole | In "How the Grinch Stole Christmas!" van Dr. Seuss wil de groene Grinch kerst stelen van de inwoners van Whoville.
 MORFOLOGIK_RULE_NL_NL | Striezelmarkt | De Striezelmarkt is genoemd naar een soort stol.
@@ -240,6 +250,7 @@ MORFOLOGIK_RULE_NL_NL | Topo-overhoring | Topo-overhoring oefenen
 MORFOLOGIK_RULE_NL_NL | Vondelkerk | Brand in de toren van de Vondelkerk, Amsterdam (1 januari 2026)
 MORFOLOGIK_RULE_NL_NL | Vondelkerk | De Vondelkerk
 MORFOLOGIK_RULE_NL_NL | Vondelkerk | Het ging om de Vondelkerk in Amsterdam, bij het Vondelpark.
+MORFOLOGIK_RULE_NL_NL | Vondelkerk | Het was de Vondelkerk, bij het Vondelpark. De kerk brandde in de nieuwjaarsnacht en de toren stortte in.
 MORFOLOGIK_RULE_NL_NL | Vondelkerk | Het was de Vondelkerk, bij het Vondelpark. De toren brandde in de nieuwjaarsnacht.
 MORFOLOGIK_RULE_NL_NL | Wavre | De vrouwen verloren de finale van Argentinië, na shoot-outs. Het WK was in Amstelveen en Wavre.
 MORFOLOGIK_RULE_NL_NL | Wavre | FIH, WK hockey 2026 (Amstelveen en Wavre)
@@ -277,6 +288,8 @@ MORFOLOGIK_RULE_NL_NL | Zootropolis | Zootropolis 2 won deze Oscar niet.
 MORFOLOGIK_RULE_NL_NL | adventus | Advent komt van het Latijnse adventus, dat komst of aankomst betekent.
 MORFOLOGIK_RULE_NL_NL | adventus | Advent komt van het Latijnse adventus: komst. In de advent wachten christenen op de komst van Jezus.
 MORFOLOGIK_RULE_NL_NL | adventus | Advent: Latijn adventus. Kerstmis: Christus + mis. Santa Claus: Sinterklaas. Xmas: de X is de Griekse chi.
+MORFOLOGIK_RULE_NL_NL | al-Fitr | Id al-Fitr
+MORFOLOGIK_RULE_NL_NL | al-Fitr | Ied al-Fitr
 MORFOLOGIK_RULE_NL_NL | always | I have never been to Scotland. Woordjes als never en always staan tussen have en het voltooid deelwoord.
 MORFOLOGIK_RULE_NL_NL | banana | Apple is appel, banana is banaan en milk is melk.
 MORFOLOGIK_RULE_NL_NL | belplek | "Daarvoor kan de school een vaste belplek of een computer in de mediatheek regelen." Zo weerlegt de schrijver het tegenargument.
