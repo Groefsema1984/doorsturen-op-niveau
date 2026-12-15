@@ -203,7 +203,7 @@ const NJT_VRAGEN = [
     hint: 'Deze stad aan de Rijn heeft een beroemde dom.', uitleg: 'Gamescom is elk jaar in Keulen, aan de Rijn.', bron: 'jj' },
   { id: 't69', week: 35, cat: 1, niv: 7, vorm: 'mc', vraag: 'Van welk land verloren de Nederlandse hockeyvrouwen de WK-finale?', opties: ['Argentinië', 'België', 'Australië', 'Nieuw-Zeeland'], antw: 0,
     waarom: ['', 'Het WK was deels in België, maar de finale was tegen een ander land.', 'Australië speelde de finale niet.', 'Nieuw-Zeeland speelde de finale niet.'],
-    hint: 'Het land ligt in Zuid-Amerika.', uitleg: 'De vrouwen verloren de finale van Argentinië, na shoot-outs. Het WK was in Amstelveen en Wavre.', bron: 'nos' },
+    hint: 'Dit land is ook sterk in voetbal.', uitleg: 'De vrouwen verloren de finale van Argentinië, na shoot-outs. Het WK was in Amstelveen en Wavre.', bron: 'nos' },
   { id: 't70', week: 35, cat: 5, niv: 7, vorm: 'getal', vraag: 'Countryzangeres Dolly Parton overleed op 25 augustus. Ze was geboren in januari 1946. Hoe oud werd ze?', antw: 80, eenheid: 'jaar', marge: 0,
     hint: 'Reken 2026 min 1946.', uitleg: '2026 - 1946 = 80. Ze was in januari al jarig geweest, dus ze werd 80 jaar.', bron: 'jj' },
   // ---------- september ----------
