@@ -135,3 +135,11 @@
 .d-film p{margin:0 0 .6rem}
 .d-film video{display:block;width:min(100%,420px);border-radius:10px;background:#0B1430}
 .d-emoji{font-size:1.9rem;line-height:1}
+
+/* Vakkaarten zoals op de voorpagina (Sander 15-12) */
+.d-vakkaart{display:flex;flex-direction:column;align-items:flex-start}
+.d-vakkaart img{width:56px;height:56px;border-radius:14px;margin-bottom:.4rem}
+.d-vakkaart .d-vakknop{margin-top:auto;padding-top:.5rem}
+.d-vakkaart .d-vakknop .on-knop{text-decoration:none}
+.d-ook-vak{display:inline-flex;align-items:center;gap:.35rem;margin:.2rem .5rem .2rem 0;white-space:nowrap}
+.d-ook-vak img{border-radius:6px}

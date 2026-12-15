@@ -17,8 +17,8 @@
 <link rel="icon" href="huisstijl/logo/icoon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="huisstijl/logo/png/icoon-vierkant-180.png">
 <link rel="stylesheet" href="huisstijl/op-niveau.css">
-<link rel="stylesheet" href="site.css?v=32">
-<link rel="stylesheet" href="voorpagina.css?v=17">
+<link rel="stylesheet" href="site.css?v=33">
+<link rel="stylesheet" href="voorpagina.css?v=18">
 <link rel="stylesheet" href="scholen.css?v=3">
 <script src="js/winkel.js"></script>
 </head>
@@ -30,7 +30,7 @@
     <nav aria-label="Hoofdmenu">
       <a class="on-tab" href="./#vakken">De vakken</a><a class="on-tab" href="./#hoe">Zo werkt het</a><a class="on-tab" href="prijzen.html">Prijzen</a><a class="on-tab aan" aria-current="page" href="scholen.html">Voor scholen</a>
     <span data-sociaal-kop role="group" aria-label="Op Niveau op sociale media"></span></nav>
-    <div class="on-rechts menu-rechts"><a href="account.html">Inloggen</a><a class="on-knop on-knop-actie" href="contact.html">Kennismaken</a></div>
+    <div class="on-rechts menu-rechts"><a href="account.html">Inloggen</a><a class="on-knop on-knop-actie" href="contact.html" data-kennis>Kennismaken</a></div>
   </div>
 </header>
 <section class="vp-a licht-held" aria-label="Inleiding">
@@ -40,7 +40,7 @@
       <h1>Elk kind op zijn eigen niveau. <span>Elke school met zicht op kwaliteit.</span></h1>
       <p class="lead">Extra oefentijd naast uw lesmethode, op het niveau van elk kind. Elke leerling oefent op school en thuis op het eigen niveau. De leerkracht ziet niet alleen wat er fout gaat, maar ook waarom.</p>
       <div class="vp-knoppen vp-knoppen-gelijk">
-        <a class="on-knop on-knop-actie vp-groot" href="contact.html">Plan een kennismaking</a>
+        <a class="on-knop on-knop-actie vp-groot" href="contact.html" data-kennis>Plan een kennismaking</a>
         <a class="on-knop on-knop-rand vp-groot" href="scholen/uitleg/">Zo werkt het op school</a>
       </div>
       <ul class="vp-vink">
@@ -165,6 +165,22 @@
   </div>
 </section>
 
+<section id="maatwerk">
+  <div class="sc-kop">
+    <div class="on-label">Maatwerk is onze kracht</div>
+    <h2>Zoals uw school het wil</h2>
+    <p>Op Niveau is klein en wendbaar. Een kleine wijziging is vaak binnen een paar dagen klaar. Zo past het bij hoe uw school werkt, en niet andersom.</p>
+  </div>
+  <div class="sc-uniek">
+    <div class="sc-kaart sc-punt"><div class="sc-s11 ic">🏫</div><h3>Eigen schoolsite</h3><p>Een eigen adres met het logo, de kleuren en de icoontjes van uw school.</p></div>
+    <div class="sc-kaart sc-punt"><div class="sc-s7 ic">🧒</div><h3>Eigen scherm voor leerlingen</h3><p>U kiest welke vakken, groepen en onderdelen de leerlingen zien.</p></div>
+    <div class="sc-kaart sc-punt"><div class="sc-s10 ic">📊</div><h3>Eigen dashboard voor leerkrachten</h3><p>Het dashboard toont wat uw leerkrachten willen zien, in hun eigen volgorde.</p></div>
+    <div class="sc-kaart sc-punt"><div class="sc-s12 ic">🗒️</div><h3>Weekrapport op uw manier</h3><p>De leerkracht kiest wat in het weekrapport staat en hoe het eruitziet.</p></div>
+    <div class="sc-kaart sc-punt"><div class="sc-s8 ic">📑</div><h3>Rapport voor de schoolleiding</h3><p>Opgebouwd zoals uw directie, intern begeleider of bestuur het wil lezen.</p></div>
+    <div class="sc-kaart sc-punt"><div class="sc-s9 ic">💬</div><h3>Vertel wat u mist</h3><p>Een onderdeel bij uw methode of een eigen manier van werken? We bouwen het graag samen met u.</p></div>
+  </div>
+</section>
+
 <section id="privacy" class="sc-blauw sc-blok">
   <div class="sc-kop">
     <div class="on-label">Privacy en veiligheid</div>
@@ -248,13 +264,41 @@
       <p>We komen graag bij u langs om Op Niveau te laten zien en samen te kijken wat uw school nodig heeft. Maatwerk is mogelijk.</p>
     </div>
     <div class="vp-knoppen vp-knoppen-gelijk">
-      <a class="on-knop on-knop-actie vp-groot" href="contact.html">Plan een kennismaking</a>
+      <a class="on-knop on-knop-actie vp-groot" href="contact.html" data-kennis>Plan een kennismaking</a>
       <a class="on-knop on-knop-rand vp-groot" href="scholen/uitleg/">Uitleg voor leerkrachten</a>
     </div>
   </div>
 </section>
 
 </main>
+
+<dialog id="kennisDialoog" class="kennis" aria-labelledby="kennisKop">
+  <form id="kennisForm" class="kennis-form" novalidate>
+    <button type="button" class="kennis-sluit" data-kennis-sluit aria-label="Sluiten">×</button>
+    <div class="on-label">Kennismaken</div>
+    <h2 id="kennisKop">Plan een kennismaking</h2>
+    <p>Laat uw gegevens achter. We nemen binnen vijf werkdagen contact op om een moment af te spreken, op school of online. Uw aanvraag gaat alleen als mail naar info@op-niveau.nl en wordt nergens bewaard.</p>
+    <div class="kennis-velden">
+      <label><span>Naam van de school</span><input type="text" name="school" required maxlength="120" autocomplete="organization"></label>
+      <label><span>Uw naam</span><input type="text" name="naam" required maxlength="80" autocomplete="name"></label>
+      <label><span>Uw functie <small>(mag leeg)</small></span><input type="text" name="functie" maxlength="80" autocomplete="organization-title"></label>
+      <label><span>E-mailadres</span><input type="email" name="email" required maxlength="120" autocomplete="email"></label>
+      <label><span>Telefoon <small>(mag leeg)</small></span><input type="tel" name="telefoon" maxlength="30" autocomplete="tel"></label>
+      <label><span>Voorkeur voor een moment <small>(mag leeg)</small></span><input type="text" name="moment" maxlength="120" placeholder="Bijvoorbeeld: dinsdagmiddag"></label>
+    </div>
+    <label><span>Uw vraag of wens <small>(mag leeg)</small></span><textarea name="bericht" rows="4" maxlength="1500"></textarea></label>
+    <label class="kennis-weg" aria-hidden="true"><span>Laat dit veld leeg</span><input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+    <p class="kennis-melding" id="kennisMelding" role="status" aria-live="polite"></p>
+    <p class="kennis-knoppen"><button type="submit" class="on-knop on-knop-actie">Verstuur aanvraag</button> <button type="button" class="on-knop on-knop-rand" data-kennis-sluit>Annuleren</button></p>
+    <p class="zacht kennis-privacy"><a href="privacy.html#kennismaking">Lees hoe we met uw gegevens omgaan</a></p>
+  </form>
+  <div id="kennisKlaar" class="kennis-klaar" hidden>
+    <div class="on-label">Verstuurd</div>
+    <h2>Dank u wel!</h2>
+    <p>Uw aanvraag is verstuurd. We nemen binnen vijf werkdagen contact met u op.</p>
+    <p><button type="button" class="on-knop on-knop-actie" data-kennis-sluit>Sluiten</button></p>
+  </div>
+</dialog>
 
 <footer class="on-onder vp-voet">
   <nav class="vp-onderwerpen" aria-label="Oefenen per onderwerp">
@@ -271,9 +315,10 @@
     <span data-sociaal></span>
   </div>
 </footer>
-<aside class="vp-plak" aria-label="Snel beginnen"><a class="on-knop on-knop-actie" href="contact.html">Plan een kennismaking</a></aside>
+<aside class="vp-plak" aria-label="Snel beginnen"><a class="on-knop on-knop-actie" href="contact.html" data-kennis>Plan een kennismaking</a></aside>
 <script src="js/sociaal.js?v=5"></script>
 <script src="js/voorpagina.js"></script>
+<script src="js/kennismaking.js?v=1"></script>
 <script src="js/teller.js?v=2" defer></script>
 </body>
 </html>
