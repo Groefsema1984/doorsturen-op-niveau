@@ -517,8 +517,8 @@ function isGoed(q, k){
 // Woordvraag: hetzelfde goede woord op een andere plek telt ook als goed. Zegt de vraag waar je moet klikken
 // ("Klik in alinea 3", "Klik in de laatste zin"), dan alleen binnen die alinea of die zin.
 function woordElders(q, k){
-  if (q.vorm !== 'klik' || q.doel !== 'woord' || !k || !k.w) return false;
-  const plek = /Klik in /.test(q.v || ''), zin = /Klik in [^.?!]*\bzin\b/.test(q.v || '');
+  if (q.vorm !== 'klik' || q.doel !== 'woord' || q.vh === 'signaal' || q.streng || !k || !k.w) return false;   // signaalwoord: alleen de bedoelde plek ("maar" is niet altijd een tegenstelling)
+  const v = q.v || '', plek = /Klik in |Klik [^.?!]* in (alinea|tekst|recensie|de [a-z]+ zin)\b/.test(v), zin = /Klik [^.?!]*\bzin\b/.test(v);
   return q.ok.some(o => normWoord(o[2]) === k.w && (!plek || (o[0] === k.a && (!zin || o[1] === k.z))));
 }
 // Groep 3-4 kent het woord "alinea" nog niet: in de terugkoppeling heet het dan "stukje".

@@ -191,3 +191,7 @@ Een examenbegrip dat in een oefenexamen onder de 75% bleef (`B.zwak`), krijgt ee
 ## Leesnorm per zin
 
 Vaste regel (kwaliteitsronde 14-12): een zin in vraag, keuze, hint of uitleg is op niveau 1-2 (groep 3-4) hoogstens 8 woorden, op niveau 3-4 (groep 5-6) hoogstens 12 en op niveau 5-6 (groep 7-8) hoogstens 15. Citaten van 12 of meer tekens tussen aanhalingstekens tellen niet mee. `node tools/bl-leesnorm.js` blokkeert in de controle; de leesteksten zelf worden alleen geteld. Nieuwe of gewijzigde zinnen krijgen een nieuwe stem: verhoog `tools/bl-stem/start.txt`.
+
+## Nakijken van woordklikvragen
+
+Klikt een kind op hetzelfde goede woord op een andere plek in de tekst, dan telt dat ook als goed (`woordElders` in bl.js). Noemt de vraag waar je moet klikken ("Klik in alinea 3", "Klik in de zin ervoor"), dan telt het woord alleen binnen die alinea of zin. Dit geldt niet bij signaalwoordvragen (`vh: 'signaal'`), want "maar" is niet altijd een tegenstelling. Het geldt ook niet bij vragen met `streng: 1`, waar hetzelfde woord elders iets anders betekent (bijvoorbeeld "uur" of "satellieten"). Een schema met `wissel: [a, b]` accepteert de vakken a en b in beide volgordes. Test: `node tools/bl-nakijktest.js`.

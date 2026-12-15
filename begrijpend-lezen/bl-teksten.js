@@ -1065,7 +1065,7 @@ BL_TEKSTEN.push(
       ['Daarom bedenken ingenieurs oplossingen.', 'Nieuwe satellieten moeten aan het eind van hun werk naar beneden zakken en in de dampkring verbranden.', 'Ook wordt er gewerkt aan ruimteschepen die oud afval kunnen opruimen.']
     ],
     vragen: [
-      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 2 staat: "vormen ze ruimteafval". Klik in alinea 1 op het woord waar "ze" naar verwijst.',
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', streng: 1, v: 'In alinea 2 staat: "vormen ze ruimteafval". Klik in alinea 1 op het woord waar "ze" naar verwijst.',
         ok: [[0, 2, 'satellieten']], al: 0,
         hint: 'Wat draait er nog steeds rond de aarde terwijl het kapot of oud is?',
         uitleg: '"ze" verwijst naar de kapotte en oude satellieten uit de laatste zin van alinea 1.' },
@@ -3153,7 +3153,7 @@ BL_TEKSTEN.push(
       { vh: 'bewaken', vorm: 'wn', v: 'Dromen helpt je om dingen te onthouden.', ok: 'staat',
         hint: 'Staat er in de tekst iets over dromen?',
         uitleg: 'Er staat dat je hersenen opruimen en bewaren wat je hebt geleerd. Over dromen staat niets.' },
-      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 1 staat: "Dat lijkt veel." Klik in alinea 1 op het woord waar "Dat" naar verwijst.',
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', streng: 1, v: 'In alinea 1 staat: "Dat lijkt veel." Klik in alinea 1 op het woord waar "Dat" naar verwijst.',
         ok: [[0, 0, 'slaap'], [0, 0, 'uur'], [0, 0, 'negen'], [0, 0, 'twaalf']], al: 0,
         hint: 'Lees de zin ervoor. Wat heb je elke nacht nodig?',
         uitleg: '"Dat" verwijst naar de eerste zin: negen tot twaalf uur slaap. Dat is veel. Maar je lichaam doet er veel mee.' },
@@ -3744,8 +3744,8 @@ BL_TEKSTEN.push(
         hint: 'Wat doen Mees en Daan aan het eind anders dan aan het begin?',
         uitleg: 'Eerst wilden ze geen hesje omdat het niet cool was. Na de schrik kiezen ze toch voor veiligheid.' },
       { vh: 'bewaken', vorm: 'wn', v: 'Daan trekt die middag ook een hesje aan.', ok: 'staat', bw: [3, 4],
-        hint: 'Lees wat Daan zegt. Waar ligt het hesje dat hij noemt?',
-        uitleg: 'Daan ritst zijn tas open, maar er staat niet wat erin zit. Hij zegt alleen dat zijn vader er een in de schuur heeft. Dat het in zijn tas zit, staat er dus niet.' }
+        hint: 'Lees het einde. Wat doet Daan precies?',
+        uitleg: 'Daan ritst zijn tas open. Hij zegt dat zijn vader er een in de schuur heeft. Of hij een hesje aantrekt, staat er niet.' }
     ] }
 );
 
@@ -4651,7 +4651,7 @@ BL_TEKSTEN.push(
         o: [{ t: 'Toch', ok: 1 }, { t: 'Daarom', f: 'signaal' }, { t: 'Want', f: 'signaal' }, { t: 'Of', f: 'signaal' }],
         hint: 'Je kunt naar fouten zoeken. Werkt dat altijd, of juist niet?',
         uitleg: 'Je kunt op fouten letten, maar de programma\'s worden beter. Dat is een tegenstelling, dus "Toch".' },
-      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 1 staat: "Duizenden mensen delen hem." Klik op het woord waar "hem" naar verwijst.',
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', streng: 1, v: 'In alinea 1 staat: "Duizenden mensen delen hem." Klik op het woord waar "hem" naar verwijst.',
         ok: [[0, 0, 'foto']], al: 0,
         hint: 'Wat delen al die mensen?',
         uitleg: '"hem" verwijst naar de foto van de haai.' },
@@ -6203,7 +6203,7 @@ BL_TEKSTEN.push(
       { vh: 'bewaken', vorm: 'wn', v: 'Een dag op Mars is ongeveer even lang als op aarde.', ok: 'waar', bw: [1, 3],
         hint: 'Lees de laatste zin van alinea 2 en kijk in de tabel.',
         uitleg: 'Een dag op Mars duurt ruim 24,5 uur. Op aarde is dat bijna 24 uur. Dat is maar een klein beetje korter.' },
-      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 1 staat "Zo lang doet de aarde erover". Klik op het woord waar "Zo lang" naar verwijst.',
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', streng: 1, v: 'In alinea 1 staat "Zo lang doet de aarde erover". Klik op het woord waar "Zo lang" naar verwijst.',
         ok: [[0, 0, 'uur'], [0, 0, '24']], al: 0,
         hint: 'Hoe lang duurt een dag op aarde?',
         uitleg: 'De zin ervoor zegt dat een dag 24 uur duurt. "Zo lang" verwijst naar die 24 uur.' },
@@ -6460,7 +6460,7 @@ BL_TEKSTEN.push(
         ok: [[3, 1]], al: 3,
         hint: 'Lees alinea 4. Wat vonden veel mensen dat een moeder moest doen?',
         uitleg: 'Veel mensen vonden dat een moeder met twee kinderen thuis hoorde. Dat is een mening, geen feit.' },
-      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 4 staat "volgens hen". Klik op het woord waar "hen" naar verwijst.',
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', streng: 1, v: 'In alinea 4 staat "volgens hen". Klik op het woord waar "hen" naar verwijst.',
         ok: [[3, 0, 'mensen']], al: 3,
         hint: 'Wie dachten dat haar beste tijd voorbij was?',
         uitleg: 'In de zin ervoor staat dat veel mensen dachten dat haar beste tijd voorbij was. "Hen" zijn die mensen.' },
