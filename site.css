@@ -344,3 +344,7 @@ dialog.kennis::backdrop{background:rgba(12,29,72,.55)}
 .kennis-melding.fout{color:#B3261E;font-weight:600}
 .kennis-knoppen{display:flex;gap:.6rem;flex-wrap:wrap;margin:.8rem 0 0}
 @media (max-width:560px){.kennis-velden{grid-template-columns:1fr}.kennis-form,.kennis-klaar{padding:1.3rem 1.1rem 1rem}}
+
+/* Film op de uitlegpagina net zo groot als de afbeeldingen, tekst eronder (Sander 15-12) */
+.verhaal figure.film{display:block}
+.verhaal figure.film video{width:100%;box-shadow:var(--on-schaduw)}
