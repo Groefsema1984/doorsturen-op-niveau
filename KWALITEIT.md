@@ -69,3 +69,4 @@ Voeg een term aan deze lijst toe als je hem in een nieuwe app gaat gebruiken.
 - 3-12-2026: deze werkwijze is de standaard voor alle Op Niveau-apps (besluit van Sander).
 - 3-12-2026: twijfelvragen worden niet meer gebruikt en elke maand vervangen door betere (besluit van Sander).
 - 3-12-2026: komma bij directe rede volgens de algemene regel van Taaladvies.net: "Ik ben moe", zei Sem. Periodenamen met kleine letter: de middeleeuwen, de renaissance (Woordenlijst).
+- 15-12-2026: de kwaliteitsstandaard van Op Niveau is vastgesteld (besluit van Sander). De normen staan in `/mnt/project-files/onderwijskwaliteit/KWALITEITSNORMEN-NIEUW.md` (projectbestanden). Nieuwe vragen en onderdelen, ook van Pabo op Niveau, gaan pas live na een groene keuring door de kwaliteitsthread (thread 16).
