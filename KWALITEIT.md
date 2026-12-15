@@ -2,6 +2,13 @@
 
 Kwaliteit staat op één. Elke vraag, elk antwoord, elke uitleg en elke knop moet kloppen: inhoudelijk, didactisch en in correct Nederlands (bij Engels: correct Brits Engels). Dit document geldt voor elke Op Niveau-app, nu en in de toekomst. Een nieuwe app krijgt deze map en dit bestand vanaf de eerste versie.
 
+## Kwaliteitsstandaard Op Niveau (vastgesteld door Sander op 15-12-2026)
+
+- De normen staan in `/mnt/project-files/onderwijskwaliteit/KWALITEITSNORMEN-NIEUW.md` (gedeelde projectmap). Die normen gelden voor elk nieuw stuk materiaal: vragen, teksten, uitleg, quizzen en filmpjes.
+- Vaste regel: nieuw werk gaat pas live na een groene keuring door Onderwijskwaliteit (thread 16). Pas daarna komt er een kaart voor Sander.
+- Elke maandag om 05:05 meet de kwaliteitsmonitor alle vakken.
+- Begrijpend Lezen heeft de checks uit de standaard in de automatische controle: `tools/bl-controle.js`, `tools/bl-leesnorm.js`, `tools/bl-tweeling.js` (via bl-controle), `tools/bl-nakijktest.js`, `tools/bl-voorleestest.js` en de taalcheck.
+
 ## 1. Automatische taalcheck (bij elke wijziging)
 
 `node tools/taalcheck/taalcheck.mjs` haalt alle zichtbare teksten uit de app: vragen, antwoordopties, feedback, uitleg, knoppen en pagina's. Het controleert die teksten met **LanguageTool** op spelling en grammatica. Voor de spelling gebruikt LanguageTool de OpenTaal-woordenlijst, dezelfde basis als het Groene Boekje.
