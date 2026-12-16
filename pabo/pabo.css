@@ -100,7 +100,7 @@
 .p-tabel caption { text-align: left; font-weight: 700; padding: 0 0 .4rem; color: inherit; }
 .p-tabel th, .p-tabel td { border: 1px solid #cfd3dc; padding: .35rem .6rem; text-align: left; }
 .p-tabel thead th { background: #eef1f6; }
-.p-tabel td { text-align: right; }
+.p-tabel td.num { text-align: right; font-variant-numeric: tabular-nums; }
 /* Mijn voortgang en herhalen */
 .p-herhaal{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;margin:1rem 0 0}
 .p-vg-kop{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
@@ -282,3 +282,9 @@ body.pabo .on-onder [data-winkels],body.pabo .on-onder .on-winkel,body.pabo .on-
 .p-raster button.nu{outline:3px solid var(--on-navy);outline-offset:1px}
 .p-raster button:focus-visible{outline:3px solid #F28C28;outline-offset:2px}
 .p-waarom{margin:0 0 .5rem;padding:.4rem .6rem;border-left:4px solid #C0392B;background:#FDF1EF;border-radius:.25rem}
+
+/* Link naar de uitlegpagina per toets */
+.p-uitleglink{margin:.9rem 0 0;font-weight:600}
+.p-uitleglink a{color:var(--on-navy,#0C1D48);text-decoration-thickness:2px;text-underline-offset:3px}
+body.pabo .verhaal .film figcaption,body.pabo .verhaal figcaption{font-size:.92rem;color:var(--on-zacht);margin-top:.5rem}
+body.pabo .verhaal .p-knoppen{margin-top:2rem}

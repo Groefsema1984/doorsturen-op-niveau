@@ -878,7 +878,7 @@
 
   window.TT = {
     vak: 'natuur-en-techniek', vakNaam: 'natuur en techniek', sleutel: 'pabo-nt-v1', groepWoord: 'onderdeel',
-    domeinen: { A: 'A. Onderzoeken en ontwerpen', B: 'B. Biologie', N: 'B. Natuurkunde en techniek' },
+    domeinen: { A: 'A. Onderzoeken en ontwerpen', B: 'B. Kennis: biologie', N: 'B. Kennis: natuurkunde en techniek' },
     groepen: [
       { id: 'A.1', dom: 'A', naam: 'Onderzoeken' },
       { id: 'A.2', dom: 'A', naam: 'Ontwerpen' },

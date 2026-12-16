@@ -89,7 +89,7 @@
     return inv.map((x, i) => `${i + 1} ${x ? 'juist' : 'onjuist'}`).join(', ');
   }
   // Bij een vraag kan een tekstbron, een figuur (kaart of grafiek, als SVG in pabo/fig/) en een tabel horen.
-  const tabel = tb => `<div class="p-tabelwrap"><table class="p-tabel">${tb.titel ? `<caption>${esc(tb.titel)}</caption>` : ''}<thead><tr>${tb.kop.map(k => `<th scope="col">${esc(k)}</th>`).join('')}</tr></thead><tbody>${tb.rijen.map(r => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table>${tb.bron ? `<p class="p-bijschrift">Bron: ${esc(tb.bron)}</p>` : ''}</div>`;
+  const tabel = tb => `<div class="p-tabelwrap"><table class="p-tabel">${tb.titel ? `<caption>${esc(tb.titel)}</caption>` : ''}<thead><tr>${tb.kop.map(k => `<th scope="col">${esc(k)}</th>`).join('')}</tr></thead><tbody>${tb.rijen.map(r => `<tr>${r.map((c, i) => i ? `<td${/^[-−+€±~]?\s?[\d.,]+(\s?\S{0,4})?$/.test(String(c).trim()) ? ' class="num"' : ''}>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table>${tb.bron ? `<p class="p-bijschrift">Bron: ${esc(tb.bron)}</p>` : ''}</div>`;
   const bron = q => (q.ctx ? `<p class="p-context">${esc(q.ctx)}</p>` : '') + (q.fig ? `<figure class="p-fig"><img src="../fig/${q.fig.id}.svg" alt="${esc(q.fig.alt)}">${q.fig.bijschrift ? `<figcaption class="p-bijschrift">${esc(q.fig.bijschrift)}</figcaption>` : ''}</figure>` : '')
     + (q.tabel ? tabel(q.tabel) : '') + (q.bron ? `<blockquote class="p-bron">${esc(q.bron)}</blockquote>` : '');
   function vraagHtml(q, kop, knoppen) {
