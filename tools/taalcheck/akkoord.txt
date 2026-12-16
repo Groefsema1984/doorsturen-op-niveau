@@ -537,6 +537,8 @@ MORFOLOGIK_RULE_NL_NL | x-coördinaat | Naar rechts verandert de x-coördinaat, 
 MORFOLOGIK_RULE_NL_NL | you | Do you like pizza? In het Nederlands zeg je "Vind jij…", maar in het Engels begin je de vraag met Do.
 MORFOLOGIK_RULE_NL_NL | you | I am ten years old. Bij I hoort am, bij you hoort are en bij he en she hoort is.
 MORFOLOGIK_RULE_NL_NL | you | Thank you
+MORFOLOGIK_RULE_NL_NL | °F | Je rekent graden Celsius om naar graden Fahrenheit met: F = 1,8 × C + 32. In Chicago is het 3 °F. Hoeveel graden Celsius is dat?
+MORFOLOGIK_RULE_NL_NL | °F | Je rekent graden Celsius om naar graden Fahrenheit met: F = 1,8 × C + 32. In New York is het 3 °F, in Rome is het 3 °C. Hoeveel graden Celsius is het verschil t
 MORFOLOGIK_RULE_NL_NL | °F | Je rekent graden Celsius om naar graden Fahrenheit met: F = 1,8 × C + 32. In New York is het 3 °F. Hoeveel graden Celsius is dat?
 MORFOLOGIK_RULE_NL_NL | Óf | Je doet alsof er maar twee keuzes zijn, terwijl er meer zijn. "Óf je doet mee, óf je bent tegen ons."
 MORFOLOGIK_RULE_NL_NL | Óf | Óf we verbieden alle auto's in de binnenstad, óf de lucht wordt zo vies dat niemand er meer kan wonen.
