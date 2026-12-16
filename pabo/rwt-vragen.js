@@ -156,7 +156,7 @@
     if (t === 2) { const x = r(101, 999) / 100, n = kies([10, 100, 1000]), keer = r(0, 1); const a = keer ? rond(x * n) : rond(x / n); return { v: `Bereken: ${nl(x)} ${keer ? '×' : ':'} ${n}`, soort: 'getal', a, hint: `${keer ? 'Keer' : 'Gedeeld door'} ${n}: de komma schuift ${String(n).length - 1} ${String(n).length - 1 === 1 ? 'plaats' : 'plaatsen'} naar ${keer ? 'rechts' : 'links'}.`, uitleg: [`${nl(x)} ${keer ? '×' : ':'} ${n} = ${nl(a)}.`] }; }
     const a = r(105, 795) / 100, b = r(15, 95) / 10; return { v: `Bereken: ${nl(a)} + ${nl(b)}`, soort: 'getal', a: rond(a + b), hint: 'Zet de komma’s onder elkaar. Vul aan met een 0: ' + nl(b) + ' = ' + nl(b, 2) + '.', uitleg: [`${nl(a, 2)} + ${nl(b, 2)} = ${nl(rond(a + b), 2)}.`] };
   });
-  D('B.4', 'Getallen ordenen en vergelijken', 'B', false, false, () => {
+  D('B.4', 'Getallen ordenen en vergelijken', 'B', true, false, () => {
     const sets = [[['0,55', .55], ['3/5', .6], ['5/8', .625], ['0,7', .7]], [['0,3', .3], ['1/3', 1 / 3], ['0,35', .35], ['2/5', .4]], [['3/4', .75], ['0,8', .8], ['82%', .82], ['5/6', 5 / 6]], [['1/8', .125], ['0,2', .2], ['1/4', .25], ['30%', .3]]];
     const s = kies(sets), goed = s.slice().sort((p, q) => p[1] - q[1]).map(x => x[0]);
     return { v: 'Zet op volgorde, van klein naar groot.', soort: 'volgorde', a: goed, items: schud(goed),
@@ -191,7 +191,7 @@
     if (t === 0) return { v: `Schrijf ${p}/${q} als kommagetal.`, soort: 'getal', a: k, hint: `Deel ${p} door ${q}, of maak een breuk met noemer 10, 100 of 1000.`, uitleg: [`${p}/${q} = ${p} : ${q} = ${nl(k)}.`] };
     return { v: `Hoeveel procent is ${p}/${q}?`, soort: 'getal', a: rond(k * 100, 1), eenheid: '%', hint: 'Schrijf de breuk eerst als kommagetal en vermenigvuldig met 100.', uitleg: [`${p}/${q} = ${nl(k)}.`, `${nl(k)} × 100 = ${nl(rond(k * 100, 1))}%.`] };
   });
-  D('B.9', 'Combinaties van getalvormen', 'B', false, true, () => {
+  D('B.9', 'Combinaties van getalvormen', 'B', true, true, () => {
     const t = r(0, 1);
     if (t === 0) { let n, p, a, b, x; do { n = kies([200, 400, 600, 800, 1200]); p = kies([25, 40, 50, 75]); [a, b] = kies([[3, 4], [1, 2], [2, 5], [1, 4]]); x = n * p / 100 * a / b; } while (!Number.isInteger(x));
       const fr = { '3/4': 'driekwart', '1/2': 'de helft', '2/5': 'twee vijfde', '1/4': 'een kwart' }[a + '/' + b];

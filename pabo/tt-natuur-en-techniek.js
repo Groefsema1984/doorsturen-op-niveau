@@ -128,7 +128,7 @@
   mc('B.3.2', 'b', 'Waarvoor dient dit?', 'Om vrouwtjes te lokken en andere mannetjes af te schrikken', ['Om zich tussen de waterplanten te verstoppen voor vijanden', 'Om in de paartijd extra warmte van de zon op te vangen', 'Om in troebel water makkelijker voedsel te kunnen vinden'],
     'Dit is gedrag dat bij de voortplanting hoort. De rode kleur is een signaal voor soortgenoten.', { ctx: 'Het mannetje van de driedoornige stekelbaars krijgt in de paartijd een rode buik.' });
   jo('B.3.1', JO, [['Hormonen worden via het bloed door het lichaam vervoerd.', true], ['Zenuwen geven signalen sneller door dan hormonen.', true], ['Een reflex moet je eerst lang oefenen.', false]],
-    'Een reflex is aangeboren en gaat vanzelf. Zenuwsignalen zijn binnen een fractie van een seconde op hun plek, hormonen werken trager maar langer.');
+    'De meeste reflexen zijn aangeboren en gaan vanzelf. Zenuwsignalen zijn binnen een fractie van een seconde op hun plek, hormonen werken trager maar langer.');
 
   // ===== B.4 Voortplanting en erfelijkheid =====
   mc('B.4.1', 'b', 'Hoe noemen we het samensmelten van een eicel en een zaadcel?', 'Bevruchting', ['Bestuiving', 'Celdeling', 'Ontkieming'],
@@ -144,7 +144,7 @@
   mc('B.4.3', 'b', 'Hoeveel chromosomen zitten er in een menselijke geslachtscel?', '23', ['46', '92', '12'],
     'Een gewone lichaamscel heeft 46 chromosomen (23 paren). Een eicel en een zaadcel hebben er de helft: 23.');
   mc('B.4.3', 't', 'Waarom hebben geslachtscellen de helft van het gewone aantal chromosomen?', 'Zo heeft de bevruchte eicel weer het normale aantal.', ['Zo kunnen de zaadcellen sneller zwemmen.', 'Omdat de andere helft in de baarmoeder blijft.', 'Zo wordt het kind een precieze kopie van de eigen moeder.'],
-    '23 van de moeder plus 23 van de vader is 46. Daardoor lijkt een kind op allebei de ouders.');
+    '23 van de moeder plus 23 van de vader is 46. Zo krijgt het kind van elke ouder de helft van zijn chromosomen.');
   mc('B.4.3', 'b', 'Welke geslachtschromosomen heeft een man meestal?', 'XY', ['XX', 'YY', 'Alleen X'],
     'Vrouwen hebben meestal XX, mannen XY. De zaadcel bepaalt dus of het een jongen of een meisje wordt.');
   jo('B.4.1', JO, [['Bij stekken zijn de nakomelingen erfelijk gelijk aan de ouderplant.', true], ['Elke zaadcel van een man bevat een X-chromosoom.', false], ['Bij een hond vindt de bevruchting plaats in het lichaam van het vrouwtje.', true]],
@@ -353,8 +353,8 @@
 
   // Grafiek: ijs verwarmen
   const smelt = { fig: fig({ grafiek: 'lijn', titel: 'Temperatuur bij het verwarmen van ijs', x: [0, 1, 5, 13, 17], reeksen: [{ naam: 'temperatuur', y: [-20, 0, 0, 100, 100] }], yMin: -20, yMax: 120, yStap: 20, eenheid: '°C', xLabel: 'tijd in minuten' },
-    'Grafiek: de temperatuur stijgt van −20 °C naar 0 °C, blijft van minuut 1 tot 5 op 0 °C, stijgt dan naar 100 °C en blijft daarna op 100 °C.') };
-  fmc('B.6.3', 't', 'Wat gebeurt er tussen minuut 1 en minuut 5?', 'Het ijs smelt; de temperatuur blijft 0 °C.', ['Het water kookt; de temperatuur blijft gelijk.', 'Er wordt geen warmte meer toegevoegd.', 'Het ijs wordt kouder.'], smelt,
+    'Grafiek: de temperatuur stijgt van −20 °C naar 0 °C, blijft van minuut 2 tot 6 op 0 °C, stijgt dan naar 100 °C en blijft daarna op 100 °C.') };
+  fmc('B.6.3', 't', 'Wat gebeurt er tussen minuut 2 en minuut 6?', 'Het ijs smelt; de temperatuur blijft 0 °C.', ['Het water kookt; de temperatuur blijft gelijk.', 'Er wordt geen warmte meer toegevoegd.', 'Het ijs wordt kouder.'], smelt,
     'Tijdens het smelten gaat alle warmte naar het losmaken van de moleculen uit hun vaste plek in het ijs. Daarom blijft de temperatuur gelijk tot al het ijs gesmolten is.');
   fmc('B.6.4', 'v', 'Na minuut 13 blijft de temperatuur 100 °C, terwijl er nog steeds wordt verwarmd. Hoe verklaar je dat met het molecuulmodel?', 'De energie wordt gebruikt om moleculen los van elkaar te maken: het water verdampt.', ['De moleculen bewegen steeds langzamer, dus de temperatuur stijgt niet.', 'De moleculen worden zelf groter en nemen zo de warmte op.', 'Er komen nieuwe moleculen uit de lucht bij die de warmte opnemen.'], smelt,
     'Bij het koken krijgen moleculen genoeg energie om uit de vloeistof te ontsnappen. De temperatuur stijgt pas weer als al het water verdampt is.');
@@ -519,7 +519,7 @@
     'Insecten of de wind brengen stuifmeel naar de stamper. Daarna kan de bevruchting plaatsvinden.');
   mc('B.4.2', 't', 'Hoe heet dat?',
     'Uitwendige bevruchting', ['Inwendige bevruchting', 'Ongeslachtelijke voortplanting', 'Bestuiving'],
-    'Uitwendige bevruchting gebeurt vooral in het water. Daarom leggen deze dieren veel eitjes: de kans dat er één wordt bevrucht en overleeft, is klein.', { ctx: 'Kikkers leggen hun eitjes in het water, waar ze buiten het lichaam worden bevrucht.' });
+    'Uitwendige bevruchting gebeurt vooral in het water. Daarom leggen deze dieren veel eitjes: de kans dat één eitje uitgroeit tot een volwassen kikker, is klein.', { ctx: 'Kikkers leggen hun eitjes in het water, waar ze buiten het lichaam worden bevrucht.' });
   mc('B.4.3', 'v', 'Waarom hebben geslachtscellen maar de helft van het aantal chromosomen?', 'Bij de bevruchting ontstaat dan weer een cel met het volledige aantal (46).', ['Zo blijven geslachtscellen klein genoeg om te kunnen zwemmen.', 'Zo erft een kind alleen de eigenschappen van de moeder.', 'Zo kan een eicel zich zonder bevruchting delen.'],
     'Een eicel (23) en een zaadcel (23) versmelten bij de bevruchting. Zo heeft de bevruchte eicel weer 46 chromosomen: de helft van de moeder, de helft van de vader.');
   mc('B.5.1', 'b', 'Hoe krijgt een ongeboren baby voedsel en zuurstof?',
@@ -800,7 +800,7 @@
     ['Bij welke faseovergang komt er warmte vrij?', 'Condenseren: waterdamp wordt water', { bron: 'Als je je hand boven een pan kokend water houdt, wordt de damp op je huid weer water. Dat voelt extra heet aan.' }],
     ['Wat gebeurt er met de moleculen als water verdampt?', 'Ze bewegen sneller en komen ver uit elkaar.', { bron: 'In een open pan verdwijnt kokend water langzaam. De temperatuur van het water blijft bij het koken 100 °C.' }],
     ['Waarom heeft een gas geen vaste vorm en geen vast volume?', 'De moleculen bewegen vrij en zitten ver uit elkaar.', { bron: 'Als je in een hoek van de kamer een fles parfum opent, ruik je het na een tijdje ook in de andere hoek.' }],
-    ['Welke stof is een mengsel?', 'Zeewater', { bron: 'In een liter water uit de Noordzee zit ongeveer 35 gram opgelost zout, en daarnaast kleine hoeveelheden andere stoffen.' }],
+    ['Welke stof is een mengsel?', 'Zeewater', { bron: 'In een liter zeewater zit ongeveer 30 tot 35 gram opgelost zout, en daarnaast kleine hoeveelheden andere stoffen.' }],
     ['Hoe scheid je zand uit water?', 'Filtreren', { bron: 'Na een regenbui staat er een plas troebel water met zand op het schoolplein.' }],
     ['Hoe haal je zout uit zeewater?', 'Indampen', { bron: 'In zoutpannen aan de Franse kust laat men zeewater in ondiepe bakken stromen. Na een paar warme weken blijft er een witte laag over.' }],
     ['Welke energiebron is duurzaam?', 'Wind', { bron: 'Een windmolen in de Noordzee kan twintig jaar draaien op de wind die er steeds weer waait. Aardgas, steenkool en aardolie raken ooit op.' }],
@@ -819,9 +819,9 @@
     ['Waarom is het in Nederland in de zomer warmer dan in de winter?', 'De aardas staat scheef, waardoor de zon in de zomer hoger staat.', {"tabel": {"titel": "Hoogste stand van de zon in De Bilt (afgerond)", "kop": ["Datum", "Hoogte boven de horizon"], "rijen": [["21 juni", "61°"], ["21 december", "14°"]]}}],
     ['Wat is het verschil tussen een ster en een planeet?', 'Een ster geeft zelf licht, een planeet weerkaatst licht van een ster.', { bron: 'De zon is een ster. Venus is ’s avonds vaak het helderste lichtpuntje aan de hemel, maar geeft zelf geen licht.' }],
     ['Wat zorgt ervoor dat de planeten om de zon blijven draaien?', 'De zwaartekracht van de zon', { bron: 'Als je een bal aan een touw rondzwaait en het touw knapt, vliegt de bal rechtdoor weg.' }],
-    ['Hoe ontstaan dag en nacht?', 'De aarde draait in ongeveer 24 uur om haar eigen as.', { bron: 'Als het in Nederland 12 uur ’s middags is, is het in Nieuw-Zeeland middernacht.' }],
+    ['Hoe ontstaan dag en nacht?', 'De aarde draait in ongeveer 24 uur om haar eigen as.', { bron: 'Als het in Nederland 12 uur ’s middags is, is het in Nieuw-Zeeland rond middernacht.' }],
     ['Waardoor zien we de maan steeds anders (schijngestalten)?', 'We zien steeds een ander deel van de verlichte helft van de maan.', { bron: 'Op 1 maart is het nieuwe maan. Rond 8 maart zie je ’s avonds een halve maan, rond 15 maart een volle maan.' }],
-    ['Wanneer is er een zonsverduistering?', 'Als de maan precies tussen de zon en de aarde staat', { bron: 'Op 12 augustus 2026 was in het noorden van Spanje een totale zonsverduistering te zien. Vlak voor zonsondergang werd het even donker.' }],
+    ['Wanneer is er een zonsverduistering?', 'Als de maan precies tussen de zon en de aarde staat', { bron: 'Op 12 augustus 2026 was in het noorden van Spanje een totale zonsverduistering te zien. Vlak voor zonsondergang werd het ruim een minuut donker.' }],
     ['Hoe lang doet de aarde over één rondje om de zon?', 'Ongeveer 365 dagen', { bron: 'Een schrikkeljaar heeft één dag extra: 29 februari. Dat is nodig omdat een rondje van de aarde om de zon net iets langer duurt dan een gewoon jaar.' }],
     ['Waarom hebben de longen heel veel kleine longblaasjes?', 'Zo is het oppervlak groot en kan er veel zuurstof in het bloed komen.', { bron: 'Alle longblaasjes van een volwassene samen hebben een oppervlak van ongeveer 70 vierkante meter, ongeveer zo groot als een klaslokaal.' }],
     ['Waarom hebben plantenwortels veel wortelharen?', 'Ze vergroten het oppervlak, zodat de plant meer water kan opnemen.', { bron: 'Een leerling bekijkt een pas ontkiemd radijszaadje met een vergrootglas. Vlak achter de punt van het worteltje zit een wit pluis van heel dunne haartjes.' }],

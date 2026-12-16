@@ -526,7 +526,6 @@ MORFOLOGIK_RULE_NL_NL | uitgiftedag | Op de uitgiftedag zorgen ze ervoor dat ied
 MORFOLOGIK_RULE_NL_NL | verbandvraagstukken | Rekenen in verbandvraagstukken
 MORFOLOGIK_RULE_NL_NL | vinum | Een paar Latijnse woorden met hun betekenis: murus (muur), fenestra (venster), tegula (tegel), vinum (wijn).
 MORFOLOGIK_RULE_NL_NL | vraagraster | De proeftoets heeft zestig meerkeuzevragen in 120 minuten, verdeeld over de onderdelen zoals in de echte toets. Je kunt terugbladeren, vragen markeren en via he
-MORFOLOGIK_RULE_NL_NL | vraagraster | De proeftoets heeft zestig meerkeuzevragen in 90 minuten (met dyslexieverklaring 120), verdeeld over de onderdelen zoals in de echte toets. Je kunt terugbladere
 MORFOLOGIK_RULE_NL_NL | vraagraster | De proeftoets: klok, markeren en het vraagraster.
 MORFOLOGIK_RULE_NL_NL | vänner | Klopt. Sinds 1960 zendt de Zweedse tv op kerstavond om 15.00 uur "Kalle Anka och hans vänner önskar God Jul" uit. Miljoenen Zweden kijken.
 MORFOLOGIK_RULE_NL_NL | x-coördinaat | Bij spiegelen in de y-as verandert alleen het teken van de x-coördinaat.
@@ -584,6 +583,7 @@ NL_CHECKCASE_PABO | Pabo | Zo werkt oefenen voor de toelatingstoets natuur en te
 NL_CHECKCASE_PAPA | Papa | Er staat: "Papa mag het niet weten."
 NL_MULTITOKEN_SPELLING_TWO | Mirra Andrejeva | Mirra Andrejeva won in juni Roland Garros. Hoe oud was ze?
 NL_MULTITOKEN_SPELLING_TWO | Willem I | Willem I was koning tot 1840.
+NL_SIMPLE_REPLACE_ANNA_MARIA | Anna Maria | Aletta Jacobs werd in 1871 in Groningen als eerste vrouw officieel als student toegelaten. Anna Maria van Schurman volgde in 1636 al colleges in Utrecht, maar n
 NL_SIMPLE_REPLACE_EUROPA | europa | Europese Unie, lijst van lidstaten (european-union.europa.eu)
 NL_SIMPLE_REPLACE_EUROPA | europa | Europese Unie, lijst van lidstaten (european-union.europa.eu): Noorwegen en Zwitserland geen lid
 NL_SIMPLE_REPLACE_FF | ff | Als ik mijn leerlingen vraag hoe hun weekend was, krijg ik in de klassenapp een duim, een lachend gezichtje of hooguit "ff chillen".

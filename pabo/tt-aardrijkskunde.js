@@ -76,7 +76,7 @@
   mc('B.1.3', 't', 'Waarom?', 'Amsterdam ligt dicht bij zee en de wind komt vaak van zee.', ['Amsterdam ligt een stuk dichter bij de evenaar.', 'Warschau ligt veel hoger, midden in de bergen.', 'In Warschau schijnt de zon in de winter minder uren per dag dan in Amsterdam.'],
     'Hoe verder van zee, hoe groter het verschil tussen zomer en winter: een landklimaat.', { ctx: 'Warschau ligt op ongeveer dezelfde breedte als Amsterdam, maar heeft koudere winters.' });
   mc('B.1.3', 't', 'Waarom is het in de Sahara zo droog?', 'Er ligt vaak hoge luchtdruk, waarbij dalende lucht weinig wolken vormt.', ['Er waait bijna altijd een vochtige wind vanaf de zee.', 'De Sahara ligt heel hoog, waardoor wolken eronder blijven.', 'De Sahara ligt precies op de evenaar, waar het door de hitte bijna nooit regent.'],
-    'Rond de keerkringen dalen luchtstromen. Dalende lucht warmt op en kan veel waterdamp bevatten, waardoor er weinig regen valt.');
+    'Rond de keerkringen dalen luchtstromen. Dalende lucht warmt op en wordt daardoor relatief droger. Er vormen zich weinig wolken, dus er valt weinig regen.');
   mc('B.1.3', 'b', 'Wat gebeurt er met de temperatuur als je een berg op gaat?', 'Die daalt, gemiddeld ongeveer 0,6 °C per 100 meter.', ['Die stijgt, want je komt dichter bij de zon.', 'Die blijft gelijk.', 'Die daalt ongeveer 6 °C per 100 meter.'],
     'Hogerop is de lucht ijler en houdt die minder warmte vast. Daarom liggen er op hoge bergen sneeuw en gletsjers, ook vlak bij de evenaar.');
   mc('B.1.4', 'b', 'Waar komt het Middellandse Zeeklimaat onder meer voor?', 'In Zuid-Spanje, Italië en Griekenland', ['In Noorwegen, Zweden en Finland', 'In het Amazonegebied in Brazilië', 'In Siberië en het noorden van Canada'],
@@ -85,7 +85,7 @@
     'De toendra ligt rond de poolcirkel. De bodem is een groot deel van het jaar bevroren en er groeien geen bomen.');
   mc('B.1.5', 'b', 'Wat is de belangrijkste oorzaak van de huidige klimaatverandering?', 'De uitstoot van broeikasgassen zoals CO₂ door de mens', ['Het gat in de ozonlaag boven de Zuidpool', 'Grote vulkaanuitbarstingen in de laatste honderd jaar', 'De aarde komt steeds dichter bij de zon'],
     'Broeikasgassen houden warmte vast in de atmosfeer. Door de mens is de hoeveelheid CO₂ sinds 1850 sterk gestegen.');
-  mc('B.1.5', 't', 'Wat is een gevolg van klimaatverandering voor Nederland?', 'De zeespiegel stijgt en er vallen vaker heftige buien.', ['De winters worden steeds kouder en langer.', 'De Noordzee wordt steeds minder zout.', 'Nederland komt door het warme weer hoger te liggen.'],
+  mc('B.1.5', 't', 'Wat is een gevolg van klimaatverandering voor Nederland?', 'De zeespiegel stijgt en er vallen vaker heftige buien.', ['De winters worden steeds kouder en langer.', 'Er valt in Nederland steeds minder regen.', 'Nederland komt door het warme weer hoger te liggen.'],
     'Een warmere atmosfeer kan meer water bevatten, waardoor buien heftiger worden. Smeltend landijs en uitzettend zeewater laten de zeespiegel stijgen.');
   mc('B.1.6', 'b', 'Welke rij bestaat uit weerelementen?', 'Temperatuur, neerslag, wind, luchtdruk en bewolking', ['Bergen, rivieren, meren, zeeën en bossen', 'Klimaatzones, vegetatiezones, seizoenen en getijden', 'Breedtegraden, lengtegraden en tijdzones'],
     'Het weer beschrijf je met weerelementen. Het klimaat is het gemiddelde weer over minstens dertig jaar.');
@@ -126,7 +126,7 @@
   mc('B.2.3', 'b', 'Wat is suburbanisatie?', 'Mensen verhuizen van de stad naar plaatsen rond de stad.', ['Mensen trekken van het platteland naar de grote stad.', 'Mensen trekken terug naar de oude binnenstad.', 'Oude stadswijken worden afgebroken en niet herbouwd.'],
     'Urbanisatie is de trek naar de stad, suburbanisatie de trek naar de randen en omliggende plaatsen, en re-urbanisatie de trek terug naar de stad.');
   mc('B.2.3', 't', 'Waarom groeiden plaatsen als Almere, Purmerend en Zoetermeer in die tijd zo snel?', 'Gezinnen wilden ruimer wonen en de overheid wees groeikernen aan.', ['Er werden grote fabrieken gebouwd die veel nieuw werk gaven.', 'Mensen wilden dichter bij de zee en het strand wonen.', 'De grote steden waren leeggelopen door de oorlog.'],
-    'De overheid wilde suburbanisatie in goede banen leiden. Daarom kwamen er groeikernen, zodat het platteland niet overal volgebouwd werd.', { ctx: 'Tussen 1970 en 1990 groeide Zoetermeer van ongeveer 25.000 naar bijna 100.000 inwoners.' });
+    'De overheid wilde suburbanisatie in goede banen leiden. Daarom kwamen er groeikernen, zodat het platteland niet overal volgebouwd werd.', { ctx: 'Tussen 1965 en 1992 groeide Zoetermeer van een dorp met ruim 10.000 inwoners tot een stad met meer dan 100.000.' });
   mc('B.2.3', 'b', 'Wat is re-urbanisatie?', 'Mensen gaan weer in de stad wonen.', ['Mensen trekken van de stad naar het platteland.', 'Een dorp groeit uit tot een stad.', 'Oude wijken worden gesloopt en niet herbouwd.'],
     'Vanaf ongeveer 1990 groeiden de grote steden weer, onder meer door studenten, jonge werkenden en migranten.');
   mc('B.2.4', 't', 'Wat is een oorzaak van files rond de grote steden?', 'Veel mensen wonen buiten de stad en werken erin.', ['Er wonen te weinig mensen in de Randstad.', 'Er rijden te veel treinen tussen de steden.', 'Steden hebben te veel parken en te weinig wegen.'],
@@ -184,7 +184,7 @@
   mc('B.5.1', 'b', 'Welke grens is een natuurlijke grens?', 'De Pyreneeën tussen Frankrijk en Spanje', ['De rechte grens tussen de Verenigde Staten en Canada in het westen', 'De grens tussen Nederland en België in Baarle-Nassau', 'De grens tussen Noord- en Zuid-Korea'],
     'Een natuurlijke grens volgt een natuurlijk element, zoals een gebergte, rivier of zee. De andere grenzen zijn door mensen getrokken.');
   mc('B.5.1', 't', 'Waarom hebben veel Afrikaanse landen rechte grenzen?', 'Europese landen trokken ze in de koloniale tijd op de kaart.', ['Afrika is bijna overal vlak, dus rechte grenzen zijn makkelijk.', 'De Afrikaanse volken kozen zelf voor rechte grenzen.', 'De grenzen volgen de lijnen van de klimaatzones.'],
-    'Op de Conferentie van Berlijn (1884–1885) verdeelden Europese landen Afrika. Daardoor werden volken gesplitst of juist samengevoegd.');
+    'Op de Conferentie van Berlijn (1884–1885) maakten Europese landen afspraken over het verdelen van Afrika. Daardoor werden volken gesplitst of juist samengevoegd.');
   mc('B.5.2', 't', 'Waarom willen veel Catalanen meer zelfbestuur of onafhankelijkheid van Spanje?', 'Ze hebben een eigen taal, geschiedenis en cultuur.', ['Catalonië is het armste deel van Spanje.', 'In Catalonië mag geen Spaans worden gesproken.'],
     'Identiteit, zoals taal en geschiedenis, kan een reden zijn om eigen grenzen te willen. Hetzelfde speelt bijvoorbeeld bij Schotland.', { ctx: 'In Barcelona en de rest van Catalonië spreken veel mensen Catalaans. In 2017 stemde een deel van de Catalanen in een referendum voor onafhankelijkheid.' });
   mc('B.5.2', 'b', 'Welke taal spreken de meeste mensen in Wallonië, in België?', 'Frans', ['Nederlands', 'Duits', 'Luxemburgs'],
@@ -273,8 +273,8 @@
     'Door de Afsluitdijk werd de kust veel korter. Daarna konden polders als de Noordoostpolder en Flevoland worden drooggelegd.');
   mc('B.8.4', 't', 'Welke maatregel hoort bij Ruimte voor de Rivier?', 'Dijken landinwaarts verleggen, zodat de rivier meer ruimte heeft', ['De rivier smaller maken met hoge betonnen muren', 'De rivier in de steden helemaal overkappen', 'Meer huizen bouwen in de uiterwaarden, zodat de dijken beter worden onderhouden'],
     'Bij Nijmegen is een dijk verlegd en een nevengeul gegraven. Zo kan bij hoogwater meer water afstromen en daalt de waterstand.');
-  mc('B.8.4', 't', 'Waardoor komt dat?', 'Smeltwater uit de Alpen en veel regen komen samen.', ['De zee duwt het water elk voorjaar de rivier op.', 'Er wordt dan minder water uit de rivier gepompt.', 'In het voorjaar verdampt er helemaal geen water.'],
-    'De Rijn krijgt water van regen en van smeltende sneeuw en gletsjers. De Maas is een regenrivier en kan vooral na veel regen snel stijgen.', { ctx: 'Bij Lobith, waar de Rijn Nederland binnenkomt, staat het water in het voorjaar vaak hoog.' });
+  mc('B.8.4', 't', 'Waardoor komt dat?', 'Er valt lang veel regen in het stroomgebied van de Rijn.', ['De zee duwt het water elke winter de rivier op.', 'Er wordt dan minder water uit de rivier gepompt.', 'In de winter verdampt er helemaal geen water.'],
+    'Hoogwater bij Lobith komt vooral door langdurige regen in de winter, soms samen met smeltende sneeuw in de Duitse middelgebergten. Smeltwater uit de Alpen geeft de Rijn vooral in de zomer water.', { ctx: 'Bij Lobith, waar de Rijn Nederland binnenkomt, staat het water in de winter en het vroege voorjaar vaak hoog.' });
   mc('B.8.5', 'b', 'Wat is een gevolg van een gebrek aan schoon drinkwater?', 'Ziekten zoals diarree en cholera verspreiden zich snel.', ['Mensen worden juist langer en sterker.', 'Er groeien juist meer gewassen, omdat boeren het vuile water op het land gebruiken.'],
     'Schoon drinkwater en riolering zijn de belangrijkste stappen voor een betere gezondheid, vooral voor jonge kinderen.');
   jo('B.8.3', JO, [['Zonder dijken en duinen zou ongeveer 60 procent van Nederland regelmatig kunnen overstromen.', true], ['De Oosterscheldekering staat altijd dicht.', false], ['De Maeslantkering beschermt Rotterdam tegen hoogwater vanuit zee.', true]],
@@ -305,7 +305,7 @@
     'In Zuid-Limburg (D) ligt het heuvelland, met de Vaalserberg van 322 meter.');
   lt('B.1.7', 't', 'In welke provincie liggen veel hunebedden op de zandgronden?', 'B', k,
     'De hunebedden liggen vooral op de Hondsrug in Drenthe (B). Ze zijn gebouwd van zwerfstenen die in de ijstijd zijn meegevoerd.');
-  k = kaart('nl', ['nl:Veluwe', 'nl:Noordoostpolder', 'nl:Biesbosch', 'nl:Twente'], NL4);
+  k = kaart('nl', ['nl:Veluwe', 'nl:Noordoostpolder', 'nl:Biesbosch', 'nl:Zeeuws-Vlaanderen'], NL4);
   lt('B.1.8', 't', 'In welk gebied liggen stuwwallen uit de ijstijd, nu met bossen en heide?', 'A', k,
     'Het landijs duwde in de voorlaatste ijstijd zand en grind omhoog tot stuwwallen. De Veluwe (A) is daar het grootste voorbeeld van.');
   lt('B.1.8', 't', 'Welk gebied is een zoetwatergetijdengebied met kreken en wilgenbossen, ontstaan na een stormvloed in 1421?', 'C', k,
@@ -341,7 +341,7 @@
     'De molens van Kinderdijk (C) pompten water uit de lage polders naar de rivier.');
   k = kaart('nl', ['plaats:Enschede', 'plaats:Nijmegen', 'plaats:Deventer', 'plaats:Zwolle'], NL4, { zoom: 0.3 });
   lt('B.3.1', 't', 'Welke stad ligt in Twente en was lange tijd een centrum van de textielindustrie?', 'A', k,
-    'Enschede (A) en andere Twentse steden hadden veel textielfabrieken. Rond 1970 sloten die bijna allemaal, omdat produceren in lagelonenlanden goedkoper was.');
+    'Enschede (A) en andere Twentse steden hadden veel textielfabrieken. In de jaren zestig en zeventig sloten de meeste, omdat produceren in lagelonenlanden goedkoper was.');
   lt('A.2.6', 't', 'Welke stad ligt aan de Waal en geldt als de oudste stad van Nederland?', 'B', k,
     'Nijmegen (B) ontstond bij een Romeinse legerplaats aan de Waal.');
   k = kaart('nl', ['nl:Texel', 'nl:Vlieland', 'nl:Terschelling', 'nl:Ameland'], 'Kaart van Noord-Nederland met vier Waddeneilanden gekleurd en aangegeven met de letters A tot en met D.', { zoom: 0.15, ook: ['plaats:Den Helder'] });
@@ -429,7 +429,7 @@
     'De Ganges (D) in India is voor hindoes een heilige rivier. In Varanasi baden pelgrims in het water.');
   k = kaart('wereld', ['land:India', 'land:China', 'land:Nigeria', 'land:Brazilië'], 'Wereldkaart met vier landen gekleurd en aangegeven met de letters A tot en met D.');
   lt('B.2.1', 't', 'Welk land heeft sinds 2023 de meeste inwoners van de wereld?', 'A', k,
-    'India (A) heeft China in 2023 ingehaald. Beide landen hebben ruim 1,4 miljard inwoners.');
+    'India (A) heeft China in 2023 ingehaald. Beide landen hebben ongeveer 1,4 miljard inwoners.');
   lt('B.2.2', 'v', 'Welk land heeft de snelste procentuele bevolkingsgroei, omdat er veel kinderen per vrouw worden geboren?', 'C', k,
     'In Nigeria (C) krijgen vrouwen gemiddeld meer dan vier kinderen. China en Brazilië zitten al in de laatste fase van de demografische transitie.');
   lt('B.5.4', 'b', 'In welk land is Portugees de officiële taal?', 'D', k,
@@ -472,7 +472,7 @@
     'Er valt bijna geen neerslag en het is warm: een woestijnklimaat, zoals in Egypte.');
   kmc('B.1.2', 'b', 'Bij welk klimaat hoort deze klimaatgrafiek?', 'Tropisch regenwoudklimaat', ['Moessonklimaat', 'Savanneklimaat', 'Gematigd zeeklimaat'], kS,
     'Elke maand ongeveer 27 °C en in elke maand veel regen: een tropisch regenwoudklimaat, dicht bij de evenaar.');
-  kmc('A.3.1', 't', 'Wat valt op aan de temperatuur in deze grafiek?', 'Die is het hele jaar bijna even hoog.', ['Die is in de zomer veel hoger dan in de winter.', 'Die zakt in de winter onder het vriespunt.', 'Die is het hoogst in de maanden met de minste regen.'], kS,
+  kmc('A.3.1', 't', 'Wat valt op aan de temperatuur in deze grafiek?', 'Die is het hele jaar bijna even hoog.', ['Die is in de zomer veel hoger dan in de winter.', 'Die zakt in de winter onder het vriespunt.', 'Die is het hoogst in december en januari.'], kS,
     'De lijn is bijna vlak: het verschil tussen de warmste en de koudste maand is maar ongeveer 2 °C. Dat past bij een plaats bij de evenaar.');
   kmc('B.1.2', 't', 'Bij welk klimaat hoort deze klimaatgrafiek?', 'Middellandse Zeeklimaat', ['Gematigd zeeklimaat', 'Woestijnklimaat', 'Moessonklimaat'], kT,
     'Warme, droge zomers en zachte winters met de meeste regen in de herfst en winter: een Middellandse Zeeklimaat.');
@@ -567,7 +567,7 @@
   vo('B.8.1', 'Zet de stappen van de waterkringloop in de goede volgorde, te beginnen bij de zee.', ['Water verdampt uit de zee.', 'Waterdamp koelt af en condenseert tot wolken.', 'Het water valt als regen of sneeuw.', 'Het water stroomt via rivieren terug naar zee.'],
     'Door de zon verdampt water. Hoger in de lucht koelt het af tot wolken, die neerslag geven. Via de grond en rivieren gaat het water terug naar zee.');
   mc('B.8.2', 'v', 'Waar zit het grootste deel van de rest?', 'In het grondwater, diep in de bodem', ['In rivieren en zoetwatermeren', 'In de lucht, als waterdamp en wolken', 'In de levende planten en dieren'],
-    'Na het ijs zit het meeste zoete water in de bodem als grondwater (bijna een derde). Rivieren, meren en de lucht samen bevatten maar ongeveer 1 procent.', { ctx: 'Ongeveer twee derde van het zoete water op aarde zit vast als ijs.' });
+    'Na het ijs zit het meeste zoete water in de bodem als grondwater (bijna een derde). Rivieren, meren en de lucht samen bevatten nog geen half procent.', { ctx: 'Ongeveer twee derde van het zoete water op aarde zit vast als ijs.' });
   mc('B.8.5', 't', 'Waarom is schoon drinkwater de belangrijkste maatregel tegen een ziekte als cholera?', 'Cholera verspreidt zich via water dat vervuild is met poep.', ['Cholera verspreidt zich alleen via muggenbeten.', 'Met schoon water hoeven mensen niet meer te eten.', 'Cholera komt alleen voor in heel koude gebieden, waar het water bevriest.'],
     'Waar riolering en waterzuivering ontbreken, komen ziekteverwekkers in het drinkwater. Schoon water en riolering voorkomen dat.');
   mc('B.7.2', 'v', 'Wat kan dat het best verklaren?', 'Land A heeft een mild klimaat en veel openbaar vervoer.', ['Land A heeft meer inwoners, dus wordt de energie meer verdeeld.', 'Rijke landen gebruiken altijd precies evenveel energie per inwoner.', 'Land A haalt al zijn energie uit aardgas.'],
@@ -584,8 +584,8 @@
     'Eerst daalt de sterfte door betere voeding en zorg. Pas later krijgen gezinnen minder kinderen. In fase 2 en 3 groeit de bevolking het snelst.');
   mc('A.1.1', 't', 'Welke bron gebruik je het best?', 'De klimaatscenario’s van het KNMI', ['Een reisgids over de Zeeuwse stranden', 'Een getijdentabel van vorige week', 'Een kaart met de grenzen van de gemeenten'],
     'Bij een voorspellende vraag heb je een betrouwbare bron nodig die naar de toekomst kijkt. Het KNMI maakt scenario’s voor het klimaat in Nederland.', { ctx: 'Je wilt weten hoe hoog de zeespiegel bij Zeeland in 2100 kan staan.' });
-  mc('A.2.1', 't', 'Wat is een belangrijk verschil tussen Nederland in 1950 en nu?', 'Veel minder mensen werken nu in de landbouw.', ['Nu wonen er minder mensen in de steden.', 'Nu werken er meer mensen in de landbouw.', 'Toen was het land dichter bevolkt dan nu.'],
-    'Rond 1950 werkte nog een flink deel van de mensen in de landbouw, nu ongeveer twee procent. Door machines kan een boer veel meer land bewerken.');
+  mc('A.2.1', 't', 'Wat is een belangrijk verschil tussen Nederland in 1947 en nu?', 'Veel minder mensen werken nu in de landbouw.', ['Nu wonen er minder mensen in de steden.', 'Nu werken er meer mensen in de landbouw.', 'Toen was het land dichter bevolkt dan nu.'],
+    'Rond 1947 werkte nog een flink deel van de mensen in de landbouw, nu ongeveer twee procent. Door machines kan een boer veel meer land bewerken.');
   jo('B.1.7', JO, [['Het zeekleilandschap ligt vooral in het noorden en het zuidwesten van Nederland.', true], ['Het rivierenland bestaat uit oeverwallen met zand en komgronden met klei.', true], ['Het veenweidelandschap ligt vooral op de hoge zandgronden in het oosten.', false]],
     'Veenweidegebieden liggen vooral in het westen en noorden, bijvoorbeeld in het Groene Hart. De zandgronden liggen in het oosten en zuiden.');
   jo('B.3.3', JO, [['Door globalisering worden veel producten in verschillende landen gemaakt.', true], ['Een multinational heeft vestigingen in meerdere landen.', true], ['Globalisering zorgt ervoor dat alle landen even rijk worden.', false]],
@@ -731,7 +731,7 @@
     ['Welke taal spreken de meeste mensen in Wallonië, in België?', 'Frans', { bron: 'In het zuiden van België liggen steden als Luik, Charleroi en Namen. Daar heet een kerk “église” en een station “gare”.' }],
     ['Waarom begonnen Europese landen na de Tweede Wereldoorlog samen te werken?', 'Om oorlog te voorkomen en samen de economie op te bouwen', { bron: 'De Franse minister Schuman stelde in 1950 voor de kolen- en staalproductie van Frankrijk en Duitsland onder één gezag te brengen. Zo zou een nieuwe oorlog onmogelijk worden.' }],
     ['Welke zes landen begonnen in de jaren vijftig met de Europese samenwerking?', 'Nederland, België, Luxemburg, Frankrijk, West-Duitsland en Italië', { bron: 'In 1951 tekenden zes landen in Parijs het verdrag voor de Europese Gemeenschap voor Kolen en Staal. In 1957 volgden de Verdragen van Rome.' }],
-    ['Welk land is geen lid van de Europese Unie?', 'Noorwegen', { bron: 'De inwoners van dit land stemden in 1972 en in 1994 in een referendum tegen lidmaatschap van de Europese Unie.' }],
+    ['Welk land is geen lid van de Europese Unie?', 'Noorwegen', { bron: 'De inwoners van dit land stemden in een referendum tegen lidmaatschap: in 1972 van de EG en in 1994 van de Europese Unie.' }],
     ['Wat is een voordeel van de Schengenzone?', 'Geen paspoortcontrole aan de binnengrenzen', { bron: 'Een vrachtwagen rijdt van Rotterdam naar Milaan. Bij de grenzen met België, Frankrijk en Italië hoeft hij niet te stoppen.' }],
     ['Wat houdt de interne markt van de EU in?', 'Vrij verkeer van goederen, diensten, personen en kapitaal', { bron: 'Een Nederlandse kaasmaker verkoopt kaas in Spanje zonder invoerheffing. Een Poolse bouwvakker mag zonder vergunning in Nederland werken.' }],
     ['Welke godsdienst heeft de meeste aanhangers in India?', 'Het hindoeïsme', { bron: 'In de stad Varanasi aan de Ganges baden elke dag duizenden gelovigen in de heilige rivier.' }],
@@ -771,7 +771,7 @@
     ['Waarom vallen er bij een even sterke aardbeving in een arm land vaak meer doden dan in een rijk land?', 'Huizen zijn minder stevig gebouwd en er is minder hulp.', { bron: 'In 2010 waren er twee zware aardbevingen: in Haïti en in Chili. De beving in Chili was sterker, maar in Haïti vielen veel meer doden.' }],
     ['Hoe ontstaat een delta?', 'Een rivier zet zand en klei af waar ze langzaam de zee in stroomt.', { bron: 'Waar een rivier de zee bereikt, stroomt het water veel langzamer. Op luchtfoto’s zie je daar een waaier van zandbanken en geulen.' }],
     ['Waarom is schoon drinkwater de belangrijkste maatregel tegen een ziekte als cholera?', 'Cholera verspreidt zich via water dat vervuild is met poep.', { bron: 'In 1854 ontdekte de Londense arts John Snow dat veel cholerapatiënten water haalden uit één en dezelfde waterpomp.' }],
-    ['Wat is een belangrijk verschil tussen Nederland in 1950 en nu?', 'Veel minder mensen werken nu in de landbouw.', {"tabel": {"titel": "Werkenden in de landbouw in Nederland (afgerond; bron: CBS)", "kop": ["Jaar", "Aandeel werkenden"], "rijen": [["1947", "ongeveer 20%"], ["nu", "ongeveer 2%"]]}}],
+    ['Wat is een belangrijk verschil tussen Nederland in 1947 en nu?', 'Veel minder mensen werken nu in de landbouw.', {"tabel": {"titel": "Werkenden in de landbouw in Nederland (afgerond; bron: CBS)", "kop": ["Jaar", "Aandeel werkenden"], "rijen": [["1947", "ongeveer 20%"], ["nu", "ongeveer 2%"]]}}],
     ['Welk voorbeeld laat een relatie binnen één gebied zien?', 'In de Peel liggen veel varkensbedrijven, en daardoor zit er veel mest en stikstof in de bodem.', { bron: 'In de Peel liggen veel grote varkensbedrijven. Het grondwater in die streek bevat vaak veel nitraat.' }],
     ['Op welk schaalniveau speelt het probleem van de stijgende zeespiegel?', 'Op alle niveaus: van de wereld tot je eigen kustplaats', { bron: 'De zeespiegel stijgt wereldwijd. Ook het Nederlandse Deltaprogramma en de gemeente Vlissingen maken er plannen voor.' }],
     ['Welk verschijnsel hoort het best bij het schaalniveau Europa?', 'Vrij reizen zonder grenscontroles tussen de Schengenlanden', { bron: 'Sinds 1995 is er in het Schengengebied meestal geen paspoortcontrole aan de grens.' }],

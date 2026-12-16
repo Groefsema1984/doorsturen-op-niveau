@@ -658,7 +658,7 @@
 "muis → graan → uil": "De pijl wijst naar wie eet: graan eet geen muizen. Graan is de producent en staat aan het begin.",
 "konijn → muis → vos": "Een muis eet geen konijnen."
 },
-"|Wat gebeurt er tussen minuut 1 en minuut 5?|Het ijs smelt; de temperatuur blijft 0 °C.": {
+"|Wat gebeurt er tussen minuut 2 en minuut 6?|Het ijs smelt; de temperatuur blijft 0 °C.": {
 "Het water kookt; de temperatuur blijft gelijk.": "Water kookt bij 100 °C, niet bij 0 °C.",
 "Er wordt geen warmte meer toegevoegd.": "Er wordt wel warmte toegevoegd; die is nodig om het ijs te laten smelten.",
 "Het ijs wordt kouder.": "Het ijs wordt niet kouder; de temperatuur blijft 0 °C."

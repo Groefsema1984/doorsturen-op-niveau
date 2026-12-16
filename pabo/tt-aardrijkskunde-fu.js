@@ -7,8 +7,8 @@
 "|Welke provincie bestaat bijna helemaal uit land dat in de twintigste eeuw is drooggelegd?|A": {"B": "B is Drenthe: een provincie met zandgronden en hunebedden.","C": "C is Zeeland: een provincie van eilanden en zeearmen in het zuidwesten.","D": "D is Limburg: de provincie met de heuvels en de Vaalserberg."},
 "|In welke provincie vind je heuvels van kalksteen, het hoogste deel van Europees Nederland?|D": {"A": "A is Flevoland: de jongste provincie, bijna helemaal drooggelegd in de twintigste eeuw.","B": "B is Drenthe: een provincie met zandgronden en hunebedden.","C": "C is Zeeland: een provincie van eilanden en zeearmen in het zuidwesten."},
 "|In welke provincie liggen veel hunebedden op de zandgronden?|B": {"A": "A is Flevoland: de jongste provincie, bijna helemaal drooggelegd in de twintigste eeuw.","C": "C is Zeeland: een provincie van eilanden en zeearmen in het zuidwesten.","D": "D is Limburg: de provincie met de heuvels en de Vaalserberg."},
-"|In welk gebied liggen stuwwallen uit de ijstijd, nu met bossen en heide?|A": {"B": "B is de Noordoostpolder: een vlakke polder, drooggelegd in de jaren veertig.","C": "C is de Biesbosch: een zoetwatergetijdengebied met kreken en wilgenbossen.","D": "D is Twente: een gebied in Overijssel met essen en vroeger textielindustrie."},
-"|Welk gebied is een zoetwatergetijdengebied met kreken en wilgenbossen, ontstaan na een stormvloed in 1421?|C": {"A": "A is de Veluwe: een gebied met stuwwallen, bossen en heide.","B": "B is de Noordoostpolder: een vlakke polder, drooggelegd in de jaren veertig.","D": "D is Twente: een gebied in Overijssel met essen en vroeger textielindustrie."},
+"|In welk gebied liggen stuwwallen uit de ijstijd, nu met bossen en heide?|A": {"B": "B is de Noordoostpolder: een vlakke polder, drooggelegd in de jaren veertig.","C": "C is de Biesbosch: een zoetwatergetijdengebied met kreken en wilgenbossen.","D": "D is Zeeuws-Vlaanderen: vlak zeekleigebied langs de Westerschelde, zonder stuwwallen."},
+"|Welk gebied is een zoetwatergetijdengebied met kreken en wilgenbossen, ontstaan na een stormvloed in 1421?|C": {"A": "A is de Veluwe: een gebied met stuwwallen, bossen en heide.","B": "B is de Noordoostpolder: een vlakke polder, drooggelegd in de jaren veertig.","D": "D is Zeeuws-Vlaanderen: vlak zeekleigebied langs de Westerschelde, zonder stuwwallen."},
 "|In welk water staat een stormvloedkering die meestal openstaat, zodat eb en vloed blijven bestaan?|B": {"A": "A is de Westerschelde: de open zeearm naar Antwerpen, zonder dam.","C": "C is het IJsselmeer: het zoetwatermeer achter de Afsluitdijk.","D": "D is de Waddenzee: het getijdengebied tussen de eilanden en de kust."},
 "|Welk water is een groot zoetwatermeer, dat ontstond toen de Afsluitdijk werd aangelegd?|C": {"A": "A is de Westerschelde: de open zeearm naar Antwerpen, zonder dam.","B": "B is de Oosterschelde: de zeearm met de stormvloedkering die meestal openstaat.","D": "D is de Waddenzee: het getijdengebied tussen de eilanden en de kust."},
 "|Welk water is een getijdengebied dat bij eb voor een deel droogvalt en op de Werelderfgoedlijst staat?|D": {"A": "A is de Westerschelde: de open zeearm naar Antwerpen, zonder dam.","B": "B is de Oosterschelde: de zeearm met de stormvloedkering die meestal openstaat.","C": "C is het IJsselmeer: het zoetwatermeer achter de Afsluitdijk."},
@@ -39,8 +39,8 @@
 "|In welk land zijn er vier officiële talen: Duits, Frans, Italiaans en Reto-Romaans?|B": {"A": "A is België: het land waar Nederlands, Frans en Duits officiële talen zijn.","C": "C is Portugal: het land waar Portugees de officiële taal is.","D": "D is Oostenrijk: een Alpenland waar Duits de officiële taal is."},
 "|Welke stad ligt in het Ruhrgebied, vroeger het grootste steenkool- en staalgebied van Europa?|A": {"B": "B is München: de grootste stad van Beieren, in het zuiden van Duitsland.","C": "C is Hamburg: de havenstad aan de Elbe.","D": "D is Berlijn: de hoofdstad van Duitsland, ver van zee."},
 "|Welke stad heeft de grootste zeehaven van Duitsland, aan de Elbe?|C": {"A": "A is Essen: een stad in het Ruhrgebied.","B": "B is München: de grootste stad van Beieren, in het zuiden van Duitsland.","D": "D is Berlijn: de hoofdstad van Duitsland, ver van zee."},
-"|Welke stad heeft een Middellandse Zeeklimaat?|A": {"B": "B is Oslo: een stad in het noorden met koude winters, aan een fjord dichter bij de oceaan dan Warschau.","C": "C is Warschau: een stad in het binnenland met een landklimaat.","D": "D is Dublin: een stad met een zeeklimaat: zachte winters en koele zomers."},
-"|Welke stad heeft het grootste verschil in temperatuur tussen zomer en winter, omdat ze het verst van de oceaan ligt?|C": {"A": "A is Athene: een stad met een Middellandse Zeeklimaat.","B": "B is Oslo: een stad in het noorden met koude winters, aan een fjord dichter bij de oceaan dan Warschau.","D": "D is Dublin: een stad met een zeeklimaat: zachte winters en koele zomers."},
+"|Welke stad heeft een Middellandse Zeeklimaat?|A": {"B": "B is Oslo: koude winters en geen droge, hete zomer, dus geen Middellandse Zeeklimaat.","C": "C is Warschau: een stad in het binnenland met een landklimaat.","D": "D is Dublin: een stad met een zeeklimaat: zachte winters en koele zomers."},
+"|Welke stad heeft het grootste verschil in temperatuur tussen zomer en winter, omdat ze het verst van de oceaan ligt?|C": {"A": "A is Athene: een stad met een Middellandse Zeeklimaat.","B": "B is Oslo: koude winters en geen droge, hete zomer, dus geen Middellandse Zeeklimaat.","D": "D is Dublin: een stad met een zeeklimaat: zachte winters en koele zomers."},
 "|Bij welke stad ligt een actieve vulkaan?|A": {"B": "B is Wenen: de hoofdstad van Oostenrijk, aan de Donau, zonder vulkaan.","C": "C is Lyon: een Franse stad aan de Rhône, zonder actieve vulkaan.","D": "D is Krakau: een Poolse stad, zonder vulkaan."},
 "|Welk gebied heeft een tropisch regenwoudklimaat?|B": {"A": "A is de Sahara: een woestijn met hoge luchtdruk rond de keerkring.","C": "C is de Himalaya: het gebergte waar de Indische plaat tegen Azië botst.","D": "D is Siberië: een gebied met taiga en strenge winters."},
 "|Welk gebergte ontstond doordat de Indische plaat tegen de Euraziatische plaat botst?|C": {"A": "A is de Sahara: een woestijn met hoge luchtdruk rond de keerkring.","B": "B is het Amazonegebied: tropisch regenwoud rond de evenaar.","D": "D is Siberië: een gebied met taiga en strenge winters."},
@@ -220,7 +220,7 @@
 },
 "|Wat is een gevolg van klimaatverandering voor Nederland?|De zeespiegel stijgt en er vallen vaker heftige buien.": {
 "De winters worden steeds kouder en langer.": "Door opwarming worden winters juist zachter.",
-"De Noordzee wordt steeds minder zout.": "Door smeltend landijs wordt het zeewater eerder iets minder zout, maar dat is geen merkbaar gevolg voor Nederland.",
+"Er valt in Nederland steeds minder regen.": "Er valt juist meer regen, vooral in heftige buien.",
 "Nederland komt door het warme weer hoger te liggen.": "Warm weer laat het land niet stijgen; de zee stijgt juist."
 },
 "|Welke rij bestaat uit weerelementen?|Temperatuur, neerslag, wind, luchtdruk en bewolking": {
@@ -230,7 +230,7 @@
 },
 "Op de weerkaart van vanavond nadert vanaf de Atlantische Oceaan een lagedrukgebied.|Wat voor weer kun je morgen verwachten?|Wolken, wind en regen, omdat de lucht opstijgt": {
 "Zonnig en windstil, omdat de lucht daalt": "Dalende lucht en zonnig weer horen bij een hogedrukgebied.",
-"Altijd sneeuw, ook in de zomer": "De temperatuur bepaalt of er sneeuw ligt; in de zomer valt er geen sneeuw.",
+"Altijd sneeuw, ook in de zomer": "De temperatuur bepaalt of er sneeuw valt; in de zomer valt er geen sneeuw.",
 "Mist die de hele dag blijft liggen": "Mist hoort eerder bij windstil hogedrukweer."
 },
 "|Welk landschap vind je vooral in Drenthe, Overijssel, Gelderland en Noord-Brabant?|Zandlandschap": {
@@ -307,7 +307,7 @@
 "Mensen trekken terug naar de oude binnenstad.": "Terug naar de binnenstad is re-urbanisatie.",
 "Oude stadswijken worden afgebroken en niet herbouwd.": "Dit is geen suburbanisatie; het gaat om verhuizen."
 },
-"Tussen 1970 en 1990 groeide Zoetermeer van ongeveer 25.000 naar bijna 100.000 inwoners.|Waarom groeiden plaatsen als Almere, Purmerend en Zoetermeer in die tijd zo snel?|Gezinnen wilden ruimer wonen en de overheid wees groeikernen aan.": {
+"Tussen 1965 en 1992 groeide Zoetermeer van een dorp met ruim 10.000 inwoners tot een stad met meer dan 100.000.|Waarom groeiden plaatsen als Almere, Purmerend en Zoetermeer in die tijd zo snel?|Gezinnen wilden ruimer wonen en de overheid wees groeikernen aan.": {
 "Er werden grote fabrieken gebouwd die veel nieuw werk gaven.": "Groeikernen waren vooral woonplaatsen; veel mensen werkten in de grote stad.",
 "Mensen wilden dichter bij de zee en het strand wonen.": "Almere, Purmerend en Zoetermeer liggen niet aan zee.",
 "De grote steden waren leeggelopen door de oorlog.": "De grote steden waren na de oorlog vol, niet leeg."
@@ -606,10 +606,10 @@
 "De rivier in de steden helemaal overkappen": "Overkappen maakt de rivier niet breder.",
 "Meer huizen bouwen in de uiterwaarden, zodat de dijken beter worden onderhouden": "Bouwen in de uiterwaarden neemt ruimte van de rivier af."
 },
-"Bij Lobith, waar de Rijn Nederland binnenkomt, staat het water in het voorjaar vaak hoog.|Waardoor komt dat?|Smeltwater uit de Alpen en veel regen komen samen.": {
-"De zee duwt het water elk voorjaar de rivier op.": "De zee duwt niet tot Lobith; dat ligt ver landinwaarts.",
+"Bij Lobith, waar de Rijn Nederland binnenkomt, staat het water in de winter en het vroege voorjaar vaak hoog.|Waardoor komt dat?|Er valt lang veel regen in het stroomgebied van de Rijn.": {
+"De zee duwt het water elke winter de rivier op.": "De zee duwt niet tot Lobith; dat ligt ver landinwaarts.",
 "Er wordt dan minder water uit de rivier gepompt.": "Er wordt niet zoveel water opgepompt dat het verschil maakt.",
-"In het voorjaar verdampt er helemaal geen water.": "Er verdampt altijd water; het gaat om de grote aanvoer."
+"In de winter verdampt er helemaal geen water.": "Er verdampt altijd water; het gaat om de grote aanvoer."
 },
 "|Wat is een gevolg van een gebrek aan schoon drinkwater?|Ziekten zoals diarree en cholera verspreiden zich snel.": {
 "Mensen worden juist langer en sterker.": "Vies water maakt mensen juist ziek.",
@@ -658,7 +658,7 @@
 "|Wat valt op aan de temperatuur in deze grafiek?|Die is het hele jaar bijna even hoog.": {
 "Die is in de zomer veel hoger dan in de winter.": "De lijn is bijna vlak; er is geen duidelijke zomer of winter.",
 "Die zakt in de winter onder het vriespunt.": "De laagste temperatuur is 26 °C; het vriest hier nooit.",
-"Die is het hoogst in de maanden met de minste regen.": "De temperatuur is in alle maanden bijna gelijk, ook in de droogste."
+"Die is het hoogst in december en januari.": "In december en januari is het bijna even warm als in de andere maanden."
 },
 "|Bij welk klimaat hoort deze klimaatgrafiek?|Middellandse Zeeklimaat": {
 "Gematigd zeeklimaat": "Een zeeklimaat heeft een natte zomer; hier is de zomer juist droog.",
@@ -676,7 +676,7 @@
 "Noordelijk halfrond, want het vriest nooit.": "Dat het nooit vriest, zegt niets over het halfrond."
 },
 "|Welk land is waarschijnlijk een arm land met een snel groeiende bevolking?|Land P, want er zijn veel kinderen en weinig ouderen.": {
-"Land Q, want er zijn veel ouderen en weinig kinderen.": "Veel ouderen en weinig kinderen past bij een rijk land met een krimpende groei.",
+"Land Q, want er zijn veel ouderen en weinig kinderen.": "Veel ouderen en weinig kinderen past bij een rijk land waar de bevolking nauwelijks groeit of krimpt.",
 "Land P, want er zijn meer vrouwen dan mannen.": "Land P klopt, maar het verschil tussen mannen en vrouwen is niet de reden.",
 "Land Q, want de piramide is in het midden het breedst.": "Een piramide die in het midden breed is, hoort bij weinig geboorten, niet bij snelle groei."
 },
@@ -850,10 +850,10 @@
 "Een getijdentabel van vorige week": "Een getijdentabel geeft het getij van nu, geen verwachting voor 2100.",
 "Een kaart met de grenzen van de gemeenten": "Een kaart van de gemeentegrenzen zegt niets over de zeespiegel."
 },
-"|Wat is een belangrijk verschil tussen Nederland in 1950 en nu?|Veel minder mensen werken nu in de landbouw.": {
-"Nu wonen er minder mensen in de steden.": "Nu wonen er juist meer mensen in de steden dan in 1950.",
+"|Wat is een belangrijk verschil tussen Nederland in 1947 en nu?|Veel minder mensen werken nu in de landbouw.": {
+"Nu wonen er minder mensen in de steden.": "Nu wonen er juist meer mensen in de steden dan in 1947.",
 "Nu werken er meer mensen in de landbouw.": "In de landbouw werken nu juist veel minder mensen.",
-"Toen was het land dichter bevolkt dan nu.": "Nederland had in 1950 ongeveer 10 miljoen inwoners, nu ruim 18 miljoen; het is nu voller."
+"Toen was het land dichter bevolkt dan nu.": "Nederland had in 1947 bijna 10 miljoen inwoners, nu ruim 18 miljoen; het is nu voller."
 },
 "Je vergelijkt de Randstad met Zuid-Limburg.|Welke vergelijking gaat over ruimte en niet over tijd?|Zuid-Limburg is heuvelachtig, de Randstad is vlak.": {
 "De Randstad groeide na 1950 sterk.": "Groei na 1950 gaat over tijd.",

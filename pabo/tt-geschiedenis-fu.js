@@ -134,7 +134,7 @@
 },
 "Een historicus zegt: “Na 1945 veranderde de positie van vrouwen in Nederland sterk.”|Welk voorbeeld past daarbij?|In 1957 werden getrouwde vrouwen handelingsbekwaam.": {
 "In 1919 kregen vrouwen in Nederland actief kiesrecht.": "1919 ligt vóór 1945; het voorbeeld moet na 1945 zijn.",
-"In 1879 werd Aletta Jacobs de eerste vrouwelijke arts.": "1879 ligt ver vóór 1945.",
+"In 1878 werd Aletta Jacobs de eerste vrouwelijke arts.": "1878 ligt ver vóór 1945.",
 "In 1917 kregen vrouwen in Nederland passief kiesrecht.": "1917 ligt ook vóór 1945."
 },
 "Sommige veranderingen gaan heel langzaam, zoals het verdwijnen van de meeste boerenbedrijven. Andere veranderingen gebeuren bijna van de ene op de andere dag.|Welke ontwikkeling is een voorbeeld van zo’n snelle verandering?|De invoering van de euro als munt in 2002": {
@@ -222,8 +222,8 @@
 "Willibrord": "Willibrord was een christelijke monnik."
 },
 "|Waar en wanneer ontstond de islam?|Op het Arabisch Schiereiland, in de 7e eeuw": {
-"In Rome, in de 1e eeuw na Christus": "In Rome ontstond in de 1e eeuw het christendom, niet de islam.",
-"In Spanje, in de 10e eeuw na Christus": "De islam kwam pas in 711 naar Spanje.",
+"In Rome, in de 1e eeuw na Christus": "In de 1e eeuw ontstond het christendom, in Judea; de islam ontstond pas in de 7e eeuw op het Arabisch Schiereiland.",
+"In Spanje, in de 10e eeuw na Christus": "De islam ontstond eerder, op het Arabisch Schiereiland; in 711 kwam hij naar Spanje.",
 "In Perzië, in de 3e eeuw voor Christus": "De islam ontstond pas in de 7e eeuw na Christus."
 },
 "|Hoe verspreidde de islam zich in de eerste honderd jaar na Mohammed?|Door veroveringen van Arabische legers": {
@@ -332,7 +332,7 @@
 "1609, bij het begin van het Twaalfjarig Bestand": "In 1609 begon een bestand, nog geen erkenning."
 },
 "In 1584 werd Willem van Oranje in Delft vermoord. Hij ligt begraven in de Nieuwe Kerk daar.|Waarom wordt hij de Vader des Vaderlands genoemd?|Hij leidde de Opstand tegen Spanje.": {
-"Hij was de eerste koning van Nederland.": "Willem I werd in 1815 de eerste koning, niet Willem van Oranje.",
+"Hij was de eerste koning van Nederland.": "Willem I werd in 1815 de eerste koning der Nederlanden, niet Willem van Oranje.",
 "Hij schreef de Grondwet.": "De Grondwet kwam pas in 1814–1815.",
 "Hij richtte de VOC op.": "De VOC werd opgericht door kooplieden, na zijn dood."
 },
@@ -433,7 +433,7 @@
 "|Wat gebeurde er in 1795 in Nederland?|De Bataafse Republiek werd uitgeroepen en de stadhouder vluchtte.": {
 "Nederland werd een koninkrijk met Willem I als koning.": "Willem I werd pas in 1815 koning.",
 "De Vrede van Münster maakte een einde aan de oorlog.": "De Vrede van Münster was in 1648.",
-"De slavernij werd in alle Nederlandse koloniën meteen afgeschaft.": "De slavernij werd pas in 1863 afgeschaft."
+"De slavernij werd in alle Nederlandse koloniën meteen afgeschaft.": "De slavernij werd pas in 1860 (Indië) en 1863 (Suriname en de Antillen) afgeschaft."
 },
 "|Wat regelde de Grondwet van 1848?|De ministers werden verantwoordelijk, niet de koning.": {
 "Alle mannen en vrouwen kregen kiesrecht voor de Kamer.": "Algemeen kiesrecht kwam pas in 1917 en 1919.",
@@ -489,8 +489,8 @@
 "Socialisten wilden alle stoommachines verbieden en weer met de hand werken.": "Socialisten wilden betere rechten, geen verbod op machines.",
 "Het socialisme ontstond al in de middeleeuwen bij de gilden.": "Het socialisme ontstond in de 19e eeuw, door de industrialisatie."
 },
-"|Wat is modern imperialisme?|Europese landen veroverden en bestuurden grote delen van Afrika en Azië.": {
-"Handel drijven vanuit een paar forten aan de kust, zoals de VOC deed": "Handel vanuit forten past bij de VOC, eerder.",
+"|Wat is modern imperialisme?|Het veroveren en besturen van grote delen van Afrika en Azië door Europese landen": {
+"Handel drijven vanuit een paar forten aan de kust, zoals de VOC deed": "Handel vanuit forten aan de kust past bij de VOC, in de 17e eeuw.",
 "Het streven van een vorst naar absolute macht": "Absolute macht is absolutisme.",
 "De samenwerking tussen landen in Europa": "Samenwerking in Europa is geen imperialisme."
 },
@@ -563,8 +563,8 @@
 "De crisisjaren na de beurskrach van 1929": "De crisisjaren waren in de jaren dertig.",
 "De eerste oorlogswinter van 1940–1941 in heel Nederland": "De eerste oorlogswinter had nog geen grote honger."
 },
-"Na 1945 voerde Nederland jarenlang oorlog in Indonesië. De Verenigde Naties en de VS zetten Nederland onder druk om te stoppen.|Wanneer erkende Nederland de onafhankelijkheid van Indonesië?|1949": {
-"1945": "In 1945 riep Soekarno de onafhankelijkheid uit; Nederland erkende die toen niet.",
+"Na 1945 voerde Nederland jarenlang oorlog in Indonesië. De Verenigde Naties en de VS zetten Nederland onder druk om te stoppen.|In welk jaar droeg Nederland de soevereiniteit over aan Indonesië?|1949": {
+"1945": "In 1945 riep Soekarno de onafhankelijkheid uit; de soevereiniteit droeg Nederland toen nog niet over.",
 "1962": "In 1962 ging Nieuw-Guinea over.",
 "1975": "In 1975 werd Suriname onafhankelijk."
 },
@@ -644,9 +644,9 @@
 "Het handelskapitalisme van de VOC": "De VOC bestond in 1860 al lang niet meer."
 },
 "|Multatuli was zelf ambtenaar op Java geweest. Wat zegt dat over deze bron?|Hij kende de situatie zelf, maar was boos en dus niet neutraal.": {
-"Hij kende de situatie niet en de bron is daarom onbruikbaar.": "Hij kende de situatie juist van dichtbij.",
+"Hij kende de situatie zelf, dus zijn verhaal is volledig betrouwbaar.": "Ook een ooggetuige kan een standpunt hebben; Multatuli wilde de lezer overtuigen.",
 "Een roman is altijd verzonnen, dus de bron zegt niets.": "Ook een roman kan veel zeggen over de echte situatie.",
-"Omdat hij ambtenaar was, is de bron volledig objectief.": "Een ambtenaar is niet vanzelf objectief; Multatuli was juist boos."
+"Hij was ambtenaar, dus hij geeft vooral de mening van de regering weer.": "Multatuli was juist boos op het koloniale bestuur; hij gaf niet de mening van de regering."
 },
 "|Bij welke gebeurtenis hoort dit pamflet?|De Februaristaking": {
 "De Hongerwinter": "De Hongerwinter was in 1944–1945.",
@@ -718,7 +718,7 @@
 "Ze moesten de Romeinse goden gaan aanbidden.": "Ze mochten juist hun eigen God aanbidden.",
 "Ze moesten het rijk verlaten.": "Ze mochten in het rijk blijven en hun geloof vrij beleven."
 },
-"|Hoe probeerden missionarissen als Willibrord en Bonifatius de Friezen te bekeren?|Ze preekten, doopten mensen en bouwden kerken, met steun van de Frankische koningen.": {
+"|Hoe probeerden missionarissen als Willibrord en Bonifatius de Friezen te bekeren?|Ze preekten, doopten mensen en bouwden kerken, met steun van de Frankische vorsten.": {
 "Ze vertaalden de Bijbel in het Fries en lieten de Friezen die zelf lezen.": "De Friezen konden niet lezen; er was ook geen Friese bijbel.",
 "Ze lieten de Friezen elk jaar opnieuw kiezen tussen hun eigen goden en God.": "Er was geen jaarlijkse keuze; men bleef christen na de doop.",
 "Ze kwamen met een groot leger uit Rome en dwongen de Friezen tot het geloof.": "Rome stuurde geen leger; de Franken gaven bescherming."
@@ -844,7 +844,7 @@
 "De cultuur van de jagers-verzamelaars": "Jagers-verzamelaars bouwden geen stenen gebouwen."
 },
 "|Wat hebben we overgenomen van de oude Grieken?|De Olympische Spelen": {
-"De boekdrukkunst": "De boekdrukkunst kwam uit Europa rond 1450.",
+"De boekdrukkunst": "Gutenberg ontwikkelde rond 1450 in Europa de drukpers met losse letters; in China werd al eerder gedrukt.",
 "De stoommachine": "De stoommachine kwam in de 18e eeuw.",
 "Het buskruit": "Buskruit komt uit China."
 },
@@ -863,8 +863,8 @@
 "Nijmegen": "Nijmegen werd geen bisschopsstad.",
 "Dorestad": "Dorestad was een handelsplaats, geen bisschopszetel."
 },
-"|Waarom werkten missionarissen als Willibrord en Bonifatius graag samen met de Frankische koningen?|De Frankische koningen beschermden hen en wilden de veroverde volken bekeren.": {
-"De Frankische koningen waren nog heidens en moesten zelf eerst bekeerd worden.": "De Frankische koningen waren al christen.",
+"|Waarom werkten missionarissen als Willibrord en Bonifatius graag samen met de Frankische vorsten?|De Frankische vorsten beschermden hen en wilden de veroverde volken bekeren.": {
+"De Frankische vorsten waren nog heidens en moesten zelf eerst bekeerd worden.": "De Frankische vorsten waren al christen.",
 "De paus had de Franken verboden zelf te bekeren.": "De paus steunde de bekering juist.",
 "De missionarissen kregen alleen zo een eigen leger.": "De missionarissen kregen bescherming, maar geen eigen leger."
 },
@@ -949,7 +949,7 @@
 "Wetenschap is gevaarlijk voor het geloof en moet daarom verboden worden.": "De Verlichting stond juist positief tegenover wetenschap."
 },
 "Montesquieu wilde de macht in een staat verdelen over drie machten.|Welke drie zijn dat?|De wetgevende, de uitvoerende en de rechterlijke macht": {
-"De koning, de kerk en de adel": "Koning, kerk en adel waren juist de standen die de macht hadden.",
+"De koning, de kerk en de adel": "Koning, geestelijkheid en adel hadden juist de macht; Montesquieu wilde die verdelen over functies.",
 "De gemeentelijke, de provinciale en de landelijke macht": "Gemeente, provincie en rijk zijn bestuurslagen, geen machten.",
 "Het leger, de politie en de rechters": "Leger en politie horen bij de uitvoerende macht."
 },
@@ -1038,7 +1038,7 @@
 "De boekdrukkunst werd uitgevonden.": "De boekdrukkunst kwam rond 1450 en had niets met de pest te maken.",
 "Er kwamen meer horigen.": "Er kwamen juist minder horigen."
 },
-"|Wat is een voorbeeld van continuïteit van de middeleeuwen tot rond 1850?|De meeste mensen werkten in de landbouw.": {
+"|Wat is een voorbeeld van continuïteit van de middeleeuwen tot rond 1850?|Een groot deel van de mensen werkte in de landbouw.": {
 "De trein werd het belangrijkste vervoermiddel.": "De trein kwam pas in de 19e eeuw; dat is een verandering.",
 "Alle kinderen gingen naar school.": "Algemene leerplicht kwam pas in 1901.",
 "Iedereen mocht stemmen.": "Algemeen kiesrecht kwam pas in de 20e eeuw."
@@ -1203,7 +1203,7 @@
 "De verzuiling, waarin elke groep een eigen wereld had": "De verzuiling past niet bij vrouwen die gelijke kansen eisen.",
 "De wederopbouw, waarin iedereen hard werkte voor het land": "De wederopbouw was in de jaren vijftig."
 },
-"In oktober 1962 ontdekten Amerikaanse verkenningsvliegtuigen op Cuba lanceerplaatsen voor raketten uit de Sovjet-Unie. De VS legden een blokkade rond het eiland.|Waarom was deze crisis zo gevaarlijk?|Hij kon uitlopen op een kernoorlog.": {
+"In oktober 1962 ontdekten Amerikaanse verkenningsvliegtuigen op Cuba lanceerplaatsen voor raketten uit de Sovjet-Unie. De VS legden een blokkade rond het eiland.|Waarom was deze crisis zo gevaarlijk?|De crisis kon uitlopen op een kernoorlog.": {
 "Cuba dreigde de VS binnen te vallen met een groot leger.": "Cuba had geen leger om de VS binnen te vallen.",
 "De Sovjet-Unie wilde het Panamakanaal veroveren.": "Het ging om kernraketten, niet om het Panamakanaal."
 },
