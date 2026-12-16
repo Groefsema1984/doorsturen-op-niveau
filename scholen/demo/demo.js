@@ -29,18 +29,35 @@
     start.classList.toggle('dicht', !c);
     uitleg.textContent = c ? 'Klik op de knop. U ziet dan het startscherm van een leerling, met alle vakken open.' : 'Typ de code uit onze mail (8 tekens).';
   }
-  start.addEventListener('click', function () {
+  // Werkt de code nog? Even nakijken bij de server (niets koppelen). Geen antwoord: gewoon doorgaan.
+  function nakijken(c, verder) {
+    uitleg.textContent = 'Even nakijken…';
+    var klaar = false, door = function () { if (!klaar) { klaar = true; verder(); } };
+    setTimeout(door, 4000);
+    fetch('https://pgdnappzbdlukhtjpkhk.supabase.co/functions/v1/app?app=rekenen', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ actie: 'democheck', code: c }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (klaar) return;
+        if (j && j.ok && j.geldig === false) { klaar = true; uitleg.textContent = 'Deze democode is onbekend of verlopen. Een democode werkt 30 dagen. Vraag via Kennismaken onderaan een nieuwe aan.'; veld.focus(); return; }
+        door();
+      })
+      .catch(door);
+  }
+  function openen(naar) {
     var c = code(); if (!c) { veld.focus(); uitleg.textContent = 'Typ eerst de democode uit onze mail (8 tekens).'; return; }
-    if (klaarzetten(c)) location.href = '../../app/'; else nietGelukt();
+    nakijken(c, function () { if (klaarzetten(c)) location.href = naar; else nietGelukt(); });
+  }
+  start.addEventListener('click', function () { openen('../../app/'); });
+  // Stap 2: dezelfde democode opent het dashboard van de leerkracht met de proefleerlingen van deze code (Demoklas, zonder namen).
+  var klas = document.getElementById('dmKlas');
+  if (klas) klas.addEventListener('click', function () {
+    var c = code();
+    if (!c) { document.getElementById('code').scrollIntoView(); veld.focus(); uitleg.textContent = 'Typ eerst de democode uit onze mail (8 tekens).'; return; }
+    nakijken(c, function () { location.href = 'https://rekenenopniveau.nl/?demoklas=' + encodeURIComponent(c); });
   });
   // Een vaktegel opent dat vak meteen, als leerling (?schil=1): met de knop ← Alle vakken komt u op het startscherm.
   vakken.forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      e.preventDefault();
-      var c = code(); if (!c) { veld.focus(); uitleg.textContent = 'Typ eerst de democode uit onze mail (8 tekens).'; return; }
-      if (!klaarzetten(c)) { nietGelukt(); return; }
-      location.href = '../../app/?open=' + idVan(a.getAttribute('data-vak'));
-    });
+    a.addEventListener('click', function (e) { e.preventDefault(); openen('../../app/?open=' + idVan(a.getAttribute('data-vak'))); });
   });
   try { var d = JSON.parse(localStorage.getItem('opn-demo') || 'null'); if (d && d.c && !veld.value) veld.value = d.c; } catch (e) {}
   veld.addEventListener('input', bij); bij();

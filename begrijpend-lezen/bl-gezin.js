@@ -54,7 +54,7 @@ const blGzVerstuur = () => { const o = Object.assign({}, B); delete o.gezin; ret
 // kleine samenvatting voor het leerlingdossier (zelfde vorm als de andere vakken): niveau, procent, onderdelen, herhalen, oefendagen
 function blDossierVak(){
   const v = typeof blVoortgang === 'function' ? blVoortgang() : null; if (!v) return null;
-  return { n: v.n, p: Math.round(v.p), d: v.d.map(x => Math.max(0, Math.min(100, Math.round(x)))), h: Math.min(999, v.h), od: (B.dagen || []).length };
+  return { n: v.n, p: Math.round(v.p), d: v.d.map(x => Math.max(0, Math.min(100, Math.round(x)))), h: Math.min(999, v.h), od: (B.dagen || []).length, x: { lg: Math.min(999, Object.keys(B.klaar || {}).length) } };   // x.lg = gelezen teksten (dossier, afspraak thread 8/20)
 }
 function blGzStand(t){ if (t && B.gezin) B.gezin.toegang = { ok: !!t.ok, tot: t.tot ? +new Date(t.tot) || t.tot : 0, status: t.status || '' } }
 
@@ -174,7 +174,7 @@ function blGzDicht(){
     <h1>Begrijpend Lezen open je met een account</h1>
     <p>Lees korte, echte teksten op je eigen niveau. Bij elke vraag zoek je het bewijs in de tekst.</p>
     <p>Wil je verder oefenen? Vraag je ouder of verzorger om Begrijpend Lezen te koppelen.</p>
-    ${BL_APP ? '' : '<p class="zacht klein">Voor ouders: op <a href="https://op-niveau.nl/">op-niveau.nl</a> kunt u alle vakken 7 dagen gratis proberen.</p>'}
+    ${BL_APP ? '' : '<p class="zacht klein">Voor ouders: op <b>op-niveau.nl</b> kunt u alle vakken 7 dagen gratis proberen.</p>'}
     <div class="k-knoppen midden">${typeof blTestUitslag === 'function' && !blTestUitslag() ? '<a class="on-knop on-knop-actie" href="?test=1">Doe de gratis instaptoets</a>' : ''}<button class="on-knop ${typeof blTestUitslag === 'function' && !blTestUitslag() ? 'on-knop-rand donker' : 'on-knop-actie'}" id="blHebCode">Ik heb een koppelcode</button><a class="on-knop on-knop-rand donker" href="${esc(blStartUrl())}">← Alle vakken</a></div></div>${voet()}`);
   $('#blHebCode').onclick = () => blGzKoppelScherm('');
 }

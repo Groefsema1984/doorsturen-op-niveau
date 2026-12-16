@@ -57,11 +57,11 @@ const BL_KLASSEN = [9, 10, 11, 12];
 const BL_BOVENBOUW = [13, 14, 15, 16, 17];
 const BL_BB_NIV = { 13: 10, 14: 11, 15: 10, 16: 11, 17: 12 };
 const BL_BB_NAAM = { 13: 'havo 4', 14: 'havo 5', 15: 'vwo 4', 16: 'vwo 5', 17: 'vwo 6' };
-const nivKlaar = n => BL_TEKSTEN.filter(t => t.niv === n && !t.toets && !t.instap).length >= 24;
+const nivKlaar = n => (n >= 7 && typeof BL_VO_KLAAR !== 'undefined' && BL_VO_KLAAR && !globalThis.BL_VO) || BL_TEKSTEN.filter(t => t.niv === n && !t.toets && !t.instap).length >= 24;   // VO nog niet geladen: bl-teksten-vo.js heeft alle niveaus
 const bovenbouwOpen = () => BL_BOVENBOUW.filter(g => nivKlaar(BL_BB_NIV[g]));
 const lijstNamen = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' en ' + l[l.length - 1];
 // De klassen verschijnen pas in het keuzemenu als niveau 7-9 helemaal gevuld is (24 teksten per niveau).
-const voKlaar = () => [7, 8, 9].every(n => BL_TEKSTEN.filter(t => t.niv === n && !t.toets && !t.instap).length >= 24);
+const voKlaar = () => (typeof BL_VO_KLAAR !== 'undefined' && BL_VO_KLAAR) || [7, 8, 9].every(n => BL_TEKSTEN.filter(t => t.niv === n && !t.toets && !t.instap).length >= 24);   // VO-inhoud staat in bl-teksten-vo.js en wordt pas geladen als het nodig is
 const naamGroep = g => g <= 8 ? `groep ${g}` : g === 12 ? 'klas 4 vmbo' : BL_BB_NAAM[g] || `klas ${g - 8}`;
 const naamNiv = n => n <= 6 ? `groep ${n + 2}` : n === 9 ? 'klas 3 en 4 vmbo' : n === 10 ? 'havo 4 en vwo 4' : n === 11 ? 'havo 5 en vwo 5' : n === 12 ? 'vwo 6' : `klas ${n - 6}`;
 const hoofd = t => t.charAt(0).toUpperCase() + t.slice(1);
@@ -111,6 +111,17 @@ function vhNaHerhaal(id, goed){
 }
 const vhOpen = () => Object.keys(BL_VH).filter(k => B.niv >= BL_KRITISCH_VANAF || k !== 'kritisch');
 const teHerhalen = () => vhOpen().filter(k => B.vh[k] && B.vh[k].due && B.vh[k].due <= nu());
+// Zwakke examenbegrippen (uit het oefenexamen) komen ook terug in het herhalen, met hetzelfde ritme. Twee keer achter
+// elkaar goed in het herhalen, of het begrip zelf goed oefenen: dan is het niet meer zwak.
+const BL_BG_KLAAR = 2;
+const teHerhalenBegrip = () => (B.zwak || []).filter(id => typeof begripVan === 'function' && begripVan(id) && B.bg && B.bg[id] && B.bg[id].due && B.bg[id].due <= nu());
+function bgZwak(id){ B.bg = Object.assign({}, B.bg); const x = B.bg[id] || { i: 0 }; B.bg[id] = { i: x.i || 0, stap: 0, due: nu() + BL_RITME[0] * BL_DAG } }
+function bgNaHerhaal(id, goed){
+  B.bg = Object.assign({}, B.bg); const x = B.bg[id] || { i: 0, stap: 0 }; x.i = (x.i || 0) + 1;
+  if (goed) { x.stap = (x.stap || 0) + 1; x.due = x.stap >= BL_BG_KLAAR ? 0 : nu() + BL_RITME[x.stap] * BL_DAG; if (x.stap >= BL_BG_KLAAR) B.zwak = (B.zwak || []).filter(z => z !== id) }
+  else { x.stap = 0; x.due = nu() + BL_RITME[0] * BL_DAG }
+  B.bg[id] = x;
+}
 
 // Een korte oefentekst kiezen: zelfde niveau (anders het dichtstbijzijnde, liefst lager) en deelvaardigheid, het langst niet gezien; houdt de afwisselregel aan.
 function kiesMicro(vh, vormen, nietId){
@@ -192,9 +203,13 @@ async function leesVoor(stukken){
     if (beurt !== AOEDE.beurt) return;
     if (url && await aoedeSpeel(url, Math.max(0.8, Math.min(1, t + 0.05)))) { aoedeBalkZinKlaar(); continue }
     if (beurt !== AOEDE.beurt) return;
-    aoedeBalkZin(z.length, false, t);
-    await aoedeApparaat(z, 'nl', t, STEM);
-    aoedeBalkZinKlaar();
+    if (!url && !AOEDE.vol) { await new Promise(r => setTimeout(r, 1500)); if (beurt !== AOEDE.beurt) return; const u2 = await aoedeUrl(z, 'nl');
+      if (u2 && await aoedeSpeel(u2, Math.max(0.8, Math.min(1, t + 0.05)))) { aoedeBalkZinKlaar(); continue } }
+    if (beurt !== AOEDE.beurt) return;
+    // nooit de computerstem (vaste regel Sander 12-12): stoppen met een korte melding
+    AOEDE.bezig = false; aoedeBalkStop(false);
+    try { if (typeof melding === 'function') melding('Voorlezen lukt nu even niet. Probeer het zo nog eens.', 4000); } catch (e) { }
+    return;
   }
   if (beurt === AOEDE.beurt) { AOEDE.bezig = false; aoedeBalkStop(true) }
 }
@@ -270,14 +285,14 @@ function instapVerder(s){
   $('#blThuis').onclick = thuis;
 }
 function thuis(){
-  const her = teHerhalen();
+  const her = teHerhalen().concat(teHerhalenBegrip());
   const reeks = t => BL_TEKSTEN.filter(x => !x.toets && x.thema === t.id && x.niv === B.niv).sort((a, b) => a.nr - b.nr);
   const niveau = B.niv !== nivVanGroep(B.groep) ? ` · leesniveau ${naamNiv(B.niv)}` : '';
   const themas = BL_THEMAS.filter(t => reeks(t).length);
   const volgende = t => reeks(t).find(x => B.klaar[x.id] == null) || null;
   app(`<div class="bl-kop"><div><span class="on-label">${hoofd(naamGroep(B.groep))}${niveau}</span><h1>Begrijpend lezen</h1></div>
       <button class="bl-link" id="blGroep">Andere groep</button></div>
-    ${her.length ? `<button class="bl-herhaal" id="blHerhaal"><b>Herhalen · ${her.length} ${her.length === 1 ? 'vaardigheid' : 'vaardigheden'}</b><small>Korte nieuwe teksten om vast te houden wat je hebt geleerd.</small><span aria-hidden="true">→</span></button>` : ''}
+    ${her.length ? `<button class="bl-herhaal" id="blHerhaal"><b>Herhalen · ${her.length} ${teHerhalenBegrip().length ? (her.length === 1 ? 'onderdeel' : 'onderdelen') : her.length === 1 ? 'vaardigheid' : 'vaardigheden'}</b><small>Korte nieuwe teksten om vast te houden wat je hebt geleerd.</small><span aria-hidden="true">→</span></button>` : ''}
     ${kanToets() ? `<button class="bl-toetskaart" id="blToets"><b>🏅 Niveautoets</b><small>Klaar voor de teksten van ${naamNiv(B.niv + 1)}? Lees nieuwe teksten, zonder hints.</small><span aria-hidden="true">→</span></button>` : ''}
     ${examenOpen() ? `<button class="bl-toetskaart" id="blExamen"><b>📝 Oefenexamen lezen ${examenNaam()}</b><small>Drie teksten en 18 vragen, zoals op het centraal examen. Daarna zie je per examenbegrip hoe het ging.</small><span aria-hidden="true">→</span></button>` : ''}
     <h2 class="bl-tussen">Kies een onderwerp</h2>
@@ -363,8 +378,12 @@ function leesEerst(tekst){
   $('#blNaarVragen').onclick = () => startTekst(tekst, true);
 }
 function startHerhaal(){
-  const her = schud(teHerhalen()).slice(0, 5), vormen = [], rij = [];
+  const bg = schud(teHerhalenBegrip()).slice(0, 2), her = schud(teHerhalen()).slice(0, 5 - bg.length), vormen = [], rij = [];
   her.forEach(vh => { const m = kiesMicro(vh, vormen); vormen.push(m.q.vorm); rij.push({ tekst: m, q: m.q, micro: true }) });
+  bg.forEach(id => { const b = begripVan(id), l = b.oefen.vragen, x = (B.bg || {})[id] || {};
+    let i = (x.i || 0) % l.length; const drie = vormen.length >= 2 && isKeuze(vormen[vormen.length - 1]) && isKeuze(vormen[vormen.length - 2]);
+    if (drie) { const j = l.findIndex((q, k) => !isKeuze(q.vorm) && k >= i); if (j >= 0) i = j }
+    vormen.push(l[i].vorm); rij.push({ tekst: b.oefen, q: l[i], begrip: id }) });
   SES = { modus: 'herhaal', rij, i: 0, goed: 0, vormen: [], extra: null };
   volgende();
 }
@@ -450,7 +469,7 @@ function toonVraag(item, isExtra){
         <div id="blTekst">${tekstHtml(tekst, q)}</div>
       </section>
       <section class="bl-vraagvak k-kaart" aria-live="polite">
-        <span class="k-cat">${esc(BL_VH[q.vh || tekst.vh].naam)}</span>
+        <span class="k-cat">${item.begrip && begripVan(item.begrip) ? `Examenbegrip · ${esc(begripVan(item.begrip).naam)}` : esc(BL_VH[q.vh || tekst.vh].naam)}</span>
         ${q.vorm === 'wn' ? `<h3 id="blV" class="bl-vraag">${B.niv <= 1 ? 'Waar of niet waar?' : 'Waar, niet waar, of staat het niet in de tekst?'}</h3>` : ''}${stelling}
         ${kanVoorlezen() ? `<button class="bl-link" id="blVoorVraag">🔊 Lees de vraag voor</button>` : ''}
         <div id="blAntw">${vraagHtml(q)}</div><div id="blFb"></div><div class="k-knoppen" id="blKnoppen"></div>
@@ -491,9 +510,16 @@ function koppelOrden(tekst){
 }
 function isGoed(q, k){
   if (q.vorm === 'mc' || q.vorm === 'gat') return !!q.o[k].ok;
-  if (isRij(q)) return k.every((x, i) => x === i);
+  if (isRij(q)) return k.every((x, i) => x === i) || (!!q.wissel && k.every((x, i) => x === (i === q.wissel[0] ? q.wissel[1] : i === q.wissel[1] ? q.wissel[0] : i)));   // wissel: twee vakken mogen om (bv. twee oplossingen)
   if (q.vorm === 'wn') return k === q.ok;
-  return q.ok.some(o => o[0] === k.a && o[1] === k.z && (q.doel !== 'woord' || normWoord(o[2]) === k.w));
+  return q.ok.some(o => o[0] === k.a && o[1] === k.z && (q.doel !== 'woord' || normWoord(o[2]) === k.w)) || woordElders(q, k);
+}
+// Woordvraag: hetzelfde goede woord op een andere plek telt ook als goed. Zegt de vraag waar je moet klikken
+// ("Klik in alinea 3", "Klik in de laatste zin"), dan alleen binnen die alinea of die zin.
+function woordElders(q, k){
+  if (q.vorm !== 'klik' || q.doel !== 'woord' || q.vh === 'signaal' || q.streng || !k || !k.w) return false;   // signaalwoord: alleen de bedoelde plek ("maar" is niet altijd een tegenstelling)
+  const v = q.v || '', plek = /Klik in |Klik [^.?!]* in (alinea|tekst|recensie|de [a-z]+ zin)\b/.test(v), zin = /Klik [^.?!]*\bzin\b/.test(v);
+  return q.ok.some(o => normWoord(o[2]) === k.w && (!plek || (o[0] === k.a && (!zin || o[1] === k.z))));
 }
 // Groep 3-4 kent het woord "alinea" nog niet: in de terugkoppeling heet het dan "stukje".
 // Ook in de vraag zelf (bijvoorbeeld in de niveautoets met teksten van een groep hoger).
@@ -653,17 +679,27 @@ function afronden(goed, vh, fb){
   if (SES.tekenOrden && isRij(SES.item.q)) SES.tekenOrden();
   zetFb(fb); toonFb();
   if (item.micro || SES.isExtra) B.micro[item.tekst.id] = nu();
-  if (SES.modus === 'herhaal' && !SES.isExtra) vhNaHerhaal(vh, telt);
+  if (SES.modus === 'herhaal' && !SES.isExtra && item.begrip) bgNaHerhaal(item.begrip, telt);
+  else if (SES.modus === 'herhaal' && !SES.isExtra) vhNaHerhaal(vh, telt);
   else if (!SES.isExtra) vhNaVraag(vh, telt);
   if (!SES.isExtra && telt) SES.goed++;
   if (!SES.isExtra) SES.res.push(telt);
   const vandaag = new Date().toISOString().slice(0, 10); if (!B.dagen.includes(vandaag)) B.dagen = B.dagen.concat(vandaag).slice(-60);
   blBewaar();
   const knoppen = [];
-  if (!telt && !SES.isExtra) knoppen.push(`<button class="on-knop on-knop-actie" id="blExtra">Probeer een vergelijkbare opgave</button>`);
+  // Frustratie-noodrem (platformadvies 12-12, V5; zoals de leermotor van de andere vakken): is ook de vergelijkbare opgave
+  // niet in één keer goed, dan deze deelvaardigheid niet nog eens in deze ronde. Hij komt over 2 dagen terug (herhaalritme)
+  // en het kind kan eerst een korte tekst doen met een deelvaardigheid die het al goed kan.
+  const rem = SES.isExtra && !telt && !item.succes;
+  if (rem) { SES.rem = Object.assign({}, SES.rem, { [vh]: 1 }); const x = vhVan(vh); x.stap = 0; x.due = nu() + BL_RITME[0] * BL_DAG; blBewaar() }
+  const sterk = rem ? vhOpen().filter(k => k !== vh && vhPct(k) >= 50).sort((a, b) => vhPct(b) - vhPct(a))[0] : null;
+  if (rem) $('#blFb').insertAdjacentHTML('beforeend', `<div class="k-fb bl-noodrem"><p><b>Even iets anders.</b> ${esc(BL_VH[vh].naam)} is nu nog lastig. Dat hoort bij leren. Over twee dagen oefen je het weer${sterk ? ', eerst doe je iets wat je al goed kunt' : ''}.</p></div>`);
+  if (sterk) knoppen.push(`<button class="on-knop on-knop-actie" id="blSucces">Een korte tekst die je al kunt</button>`);
+  if (!telt && !SES.isExtra && !(SES.rem && SES.rem[vh])) knoppen.push(`<button class="on-knop on-knop-actie" id="blExtra">Probeer een vergelijkbare opgave</button>`);
   const laatste = !SES.isExtra && SES.i + 1 >= SES.rij.length;
   knoppen.push(`<button class="on-knop ${knoppen.length ? 'on-knop-rand donker' : 'on-knop-actie'}" id="blVerder">${SES.isExtra ? 'Terug naar de tekst →' : laatste ? 'Klaar, bekijk je resultaat' : 'Volgende vraag →'}</button>`);
   $('#blKnoppen').innerHTML = knoppen.join('');
+  if ($('#blSucces')) $('#blSucces').onclick = () => { const m = kiesMicro(sterk, SES.vormen, item.tekst.id); SES.extra = { tekst: m, q: m.q, micro: true, succes: true }; volgende() };
   if ($('#blExtra')) $('#blExtra').onclick = () => { const m = kiesMicro(vh, SES.vormen, item.tekst.id); SES.extra = { tekst: m, q: m.q, micro: true }; SES.i++; volgende() };
   $('#blVerder').onclick = () => { if (!SES.isExtra) SES.i++; volgende() };
   ($('#blExtra') || $('#blVerder')).focus();
@@ -715,7 +751,7 @@ function klaar(){
   if (s.modus === 'toets') return toetsUitslag(s);
   if (s.modus === 'begrip') {   // driekwart of meer in één keer goed: het begrip is niet meer zwak
     B.begrip = Object.assign({}, B.begrip, { [s.begrip]: s.goed });
-    if (s.goed / s.rij.length >= 0.75) B.zwak = (B.zwak || []).filter(id => id !== s.begrip);
+    if (s.goed / s.rij.length >= 0.75) { B.zwak = (B.zwak || []).filter(id => id !== s.begrip); if (B.bg && B.bg[s.begrip]) { B.bg = Object.assign({}, B.bg); B.bg[s.begrip].due = 0 } }
     blBewaar() }
   if (s.modus === 'tekst') { B.klaar[s.tekst.id] = s.goed; blBewaar() }
   const n = s.rij.length, r = s.modus === 'tekst' ? BL_TEKSTEN.filter(x => x.thema === s.tekst.thema && x.niv === s.tekst.niv && !x.toets).sort((a, b) => a.nr - b.nr) : [];
@@ -844,7 +880,7 @@ function examenUitslag(s){
   blBewaar();
   const rijen = BL_BEGRIPPEN.filter(b => per[b.id]).map(b => { const p = per[b.id]; return { b, p, zwak: p.g / p.n < 0.75 } });
   const zwak = rijen.filter(r => r.zwak);
-  B.zwak = zwak.map(r => r.b.id); blBewaar();   // zwakke begrippen staan daarna bovenaan en oranje in het overzicht
+  B.zwak = zwak.map(r => r.b.id); B.zwak.forEach(bgZwak); blBewaar();   // zwakke begrippen staan daarna bovenaan en oranje in het overzicht
   app(`<div class="k-kaart k-midden bl-klaar"><span class="k-groot" aria-hidden="true">📝</span>
     <h1>Oefenexamen ${[...new Set(examenTeksten().map(t => t.examen))].sort((a, b) => a - b).indexOf(s.examen) + 1} klaar</h1>
     <p>Je had er <b>${s.goed} van de ${n}</b> goed.</p>
@@ -871,4 +907,7 @@ function toetsUitslag(s){
   $('#blThuis').onclick = thuis;
 }
 
-if (typeof document !== 'undefined' && document.getElementById('app')) blStart();
+// Pas starten als alle scripts geladen zijn: dan doen de aanvullingen (bl-steun, bl-samenvat, bl-open, bl-vo) ook mee op het
+// eerste scherm. De demo (bl-demo.js) tekent zelf zijn eerste scherm.
+function blStartNaLaden(){ if (typeof BL_DEMO !== 'undefined' && BL_DEMO) return; blStart() }
+if (typeof document !== 'undefined' && document.getElementById('app')) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', blStartNaLaden); else blStartNaLaden() }

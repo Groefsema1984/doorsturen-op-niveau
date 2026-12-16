@@ -159,11 +159,16 @@ button{font:inherit}
 .s-uitleg h3{font-size:1.05rem;margin:14px 0 4px}
 .s-uitleg ul{padding-left:1.1rem;margin:.6rem 0}
 .s-uitleg li{margin:.45rem 0;line-height:1.45}
-@media (min-width:760px){#app.breed{max-width:980px}.s-vakken{grid-template-columns:1fr 1fr;gap:20px}
+@media (min-width:760px){#app.breed{max-width:980px}.s-vakken{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.s-vak{min-width:0;box-sizing:border-box}
   .s-vakken>.s-vak:last-child:nth-child(odd){grid-column:1/-1}
  .s-vak{padding:22px 22px 18px;border-radius:18px;border-left-width:8px}.s-vakkop{gap:16px}.s-vakkop b{font-size:1.5rem}.s-vakkop small{font-size:.95rem}
  .s-ic{width:76px;height:76px;border-radius:18px}.s-ringen{margin-top:18px;gap:8px 14px}.s-ring{width:84px}.s-ring svg{width:60px;height:60px}.s-ring figcaption{font-size:.82rem}.s-ringen.vijf{gap:6px}.s-ringen.vijf .s-ring{width:74px}.s-ringen.vijf .s-ring svg{width:54px;height:54px}.s-ringen.vijf .s-ring figcaption{font-size:.74rem}
  .s-slimgroot{padding:18px 22px}.s-slimtekst b{font-size:1.45rem}.s-slimvak{font-size:.95rem}}
+/* iPad en tablet staand (760-959 px): twee kolommen zijn smal, dus ringen kleiner en verdeeld over de breedte */
+@media (min-width:760px) and (max-width:959px){.s-vakken{gap:14px}.s-vak{padding:16px 14px 14px}.s-vakkop{gap:12px}.s-vakkop b{font-size:1.3rem}
+ .s-ic{width:60px;height:60px;border-radius:14px}.s-ringen,.s-ringen.vijf{gap:6px 4px;flex-wrap:nowrap}.s-ring,.s-ringen.vijf .s-ring{flex:1 1 0;min-width:0;width:auto}
+ .s-ring svg,.s-ringen.vijf .s-ring svg{width:48px;height:48px}.s-ring figcaption{font-size:.7rem;letter-spacing:-.01em}.s-ringen.vijf{gap:6px 0}.s-ringen.vijf .s-ring figcaption{font-size:.64rem;letter-spacing:-.02em}
+ .s-ringen.zes{flex-wrap:wrap}.s-ringen.zes .s-ring{flex:0 0 calc((100% - 8px)/3)}}
 /* Donkere modus van de telefoon: lichte vlakken donker maken, anders valt lichte tekst weg op wit */
 @media (prefers-color-scheme:dark){
   :root:not([data-thema="licht"]) .k-optie.kies{background:#1E2D5C;border-color:#7B9BF0}
@@ -225,3 +230,4 @@ body.k-klas .k-film{max-width:520px}
 .s-demo{margin:0 0 16px;padding:14px 16px;border-radius:14px;background:#E8F7F5;border:2px solid #22B8A7;color:#0C1D48}
 .s-demo p{margin:6px 0 0}
 .s-demoknoppen{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.k-fotobron{margin:0 auto 6px;text-align:center;font-size:.72rem;color:var(--on-zacht,#5b6478)}

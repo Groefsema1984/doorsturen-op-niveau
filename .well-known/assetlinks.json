@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "nl.opniveau.app",
+      "sha256_cert_fingerprints": [
+        "56:CB:F9:58:3F:AB:FC:24:43:4B:6D:41:78:C3:29:AC:B1:33:A4:22:5B:7C:CF:AE:EB:F8:96:80:22:10:9A:BC",
+        "F3:78:B1:66:54:0C:13:5B:83:F8:2A:68:4D:29:32:B0:98:34:52:A5:63:DB:66:CA:C2:39:F1:17:2E:3E:43:02"
+      ]
+    }
+  }
+]

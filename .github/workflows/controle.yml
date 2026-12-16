@@ -13,17 +13,25 @@ jobs:
           node-version: 22
       - name: Begrijpend lezen, inhoud (plekken, één goed antwoord, afwisseling, leesniveau)
         run: node tools/bl-controle.js
+      - name: Begrijpend lezen, verboden woorden (nooit hangen en vervoegingen)
+        run: node tools/verbodencheck.js
+      - name: Begrijpend lezen, kerndoelen (elk leerdoel gekoppeld, bestand bijgewerkt)
+        run: node tools/bl-kerndoelen.js --check
       - name: Zelf nakijken (gedeelde zelfcheck, telt goed, bewaart en verstuurt niets)
         run: node tools/zelfchecktest.js
       - name: App (elk vak op het startscherm opent in de Op Niveau-app)
         run: node tools/app-domeinen.mjs
       - name: Kerstquiz en nieuwjaarsquiz (elke vraag compleet, plaatjes aanwezig, geen dubbele vragen)
         run: node tools/quizcheck.mjs
+      - name: Uitlegfilmpjes (bestanden compleet, koppeling klopt)
+        run: node tools/uitleg-check.mjs
       - name: Site (knoppen Instaptoets en Meer over, menu's, links, prijzen, toegankelijkheid met axe)
         run: |
           npm install --no-save playwright@1.49.1 axe-core@4.10.2
           npx playwright install --with-deps chromium
           node tools/sitecontrole.mjs
+      - name: Startscherm app op telefoon, iPad en tablet (niets buiten beeld)
+        run: node tools/breedtecheck.mjs
       - name: Taalcheck (spelling en grammatica met LanguageTool, zie KWALITEIT.md)
         uses: actions/cache@v4
         with:
@@ -33,3 +41,24 @@ jobs:
         run: |
           npm install --no-save acorn@8.14.0 acorn-walk@8.3.4
           node tools/taalcheck/taalcheck.mjs
+      - name: Begrijpend lezen in de browser (noodrem, dossier, VO-teksten alleen laden als nodig, uitlegfilmpjes, begrippen herhalen, leesnorm, nakijken, voorlezen)
+        run: |
+          npm install --no-save playwright@1.49.1
+          npx playwright install --with-deps chromium
+          node tools/bl-noodremtest.js
+          node tools/bl-vo-laadtest.js
+          node tools/bl-filmtest.js
+          node tools/bl-begripherhaaltest.js
+          node tools/bl-leesnorm.js
+          node tools/bl-nakijktest.js
+          node tools/bl-voorleestest.js
+      - name: Lanceercheck (donkere telefoon, geen naamvraag, koppellink twee keer)
+        run: |
+          python3 -m http.server 8799 --bind 127.0.0.1 >/dev/null 2>&1 &
+          sleep 1
+          node tools/lanceercheck.js 8799 /begrijpend-lezen/
+      - name: Meldknop zonder koppeling (anoniem, geen tekstveld)
+        run: |
+          python3 -m http.server 8798 --bind 127.0.0.1 >/dev/null 2>&1 &
+          sleep 1
+          node tools/bl-meldtest.js 8798 /begrijpend-lezen/

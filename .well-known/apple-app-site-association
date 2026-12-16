@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["5QJ79AYW5C.nl.opniveau.app"],
+        "components": [
+          { "/": "/koppel.html", "comment": "koppellink van de ouder opent in de app" },
+          { "/": "/app/*", "comment": "startscherm opent in de app" }
+        ]
+      }
+    ]
+  }
+}

@@ -32,7 +32,7 @@ function pagina({ diep, url, titel, beschr, label, h1, lead, knoppen, schema, in
     .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(h1)}">`)
     .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(beschr)}">`)
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, `<script type="application/ld+json">${JSON.stringify(schema)}</script>`)
-    .replace('</head>', `<link rel="stylesheet" href="${up}uitleg/uitleg.css?v=1">\n</head>`)
+    .replace('</head>', `<link rel="stylesheet" href="${up}uitleg/uitleg.css?v=2">\n</head>`)
     .replace(/<div class="held">[\s\S]*?\n  <\/div>\n<\/header>/, `<div class="held">\n    <div class="on-label geel">${esc(label)}</div>\n    <h1>${esc(h1)}</h1>\n    <p class="kq-lead">${esc(lead)}</p>\n    <p class="kq-knoppen">${knoppen}</p>\n  </div>\n</header>`);
   let v = voet;
   if (diep) { k = k.replace(/(href|src)="\.\.\//g, '$1="../../'); v = v.replace(/(href|src)="\.\.\//g, '$1="../../'); }

@@ -9,6 +9,7 @@
 .dm-vak small{color:#5B6478}
 .dm-vak.dicht{background:#F1F3F7;border-style:dashed}
 .dm-vak.dicht img{opacity:.55}
+.dm-klas{margin:0 0 1.25rem}
 .dm-twee{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
 @media (max-width:760px){.dm-twee{grid-template-columns:1fr}}
 .dm-film{margin:0}
@@ -33,3 +34,19 @@
 .dm-stappen .dm-som{font-size:1.5rem;font-weight:700;color:#0C1D48}
 .dm-start{margin:.9rem 0 0}
 #dmStart{font:inherit;font-weight:700;cursor:pointer}
+.dm-vakfilm{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1.25rem;align-items:center;border-top:1px solid #E2E5EC;padding:1.1rem 0}
+.dm-vakfilm h4{margin:0 0 .35rem;color:#0C1D48;font-size:1.15rem}
+.dm-vakfilm p{margin:.3rem 0}
+@media (max-width:760px){.dm-vakfilm{grid-template-columns:1fr}}
+.dm-contact h2{margin-top:.2rem}
+.dm-vraag{margin-top:1rem;max-width:44rem}
+.dm-vraag fieldset{border:0;padding:0;margin:0 0 1rem}
+.dm-vraag legend{font-weight:700;color:#0C1D48;margin-bottom:.4rem}
+.dm-vraag fieldset label{display:flex;gap:.6rem;align-items:center;min-height:44px}
+.dm-vraag fieldset input{width:1.3rem;height:1.3rem}
+.dm-velden{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:640px){.dm-velden{grid-template-columns:1fr}}
+.dm-vraag label{display:block;font-weight:600;color:#0C1D48;margin-bottom:.8rem}
+.dm-vraag label small{font-weight:400;color:#5B6478}
+.dm-vraag input[type=text],.dm-vraag select,.dm-vraag textarea{display:block;width:100%;box-sizing:border-box;margin-top:.35rem;font:inherit;font-weight:400;padding:.55rem .7rem;border:2px solid #CDD3DF;border-radius:12px;background:#fff;color:#0C1D48;min-height:44px}
+.dm-vraag input:focus,.dm-vraag select:focus,.dm-vraag textarea:focus{outline:3px solid #22B8A7;border-color:#22B8A7}
