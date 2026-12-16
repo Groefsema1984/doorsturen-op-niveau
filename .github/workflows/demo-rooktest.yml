@@ -1,0 +1,41 @@
+# Elke nacht een rooktest van de schooldemo op de echte websites en server (tools/demo-rooktest.mjs).
+# Zonder geheimen; er wordt niets aangemaakt of gewijzigd. Vroeg gepland, omdat GitHub geplande taken soms uren later start.
+# Gaat er iets mis, dan opent de test een melding (issue) in deze repo, zodat het vóór schooltijd zichtbaar is.
+name: Demo-rooktest
+on:
+  schedule:
+    - cron: '33 2 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths: ['tools/demo-rooktest.mjs', '.github/workflows/demo-rooktest.yml']
+permissions:
+  contents: read
+  issues: write
+concurrency: demo-rooktest
+jobs:
+  rooktest:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Playwright
+        run: npm install --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+      - name: Rooktest
+        run: node tools/demo-rooktest.mjs 2>&1 | tee rooktest.txt; exit ${PIPESTATUS[0]}
+        shell: bash
+      - name: Melding bij een fout
+        if: failure() && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "De demo-rooktest van vannacht vond een fout in de schooldemo. Bekijk dit vóór een school de demo opent."
+            echo
+            echo '```'
+            grep -E '^(✗|demo-rooktest)' rooktest.txt || tail -20 rooktest.txt
+            echo '```'
+            echo
+            echo "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          } > melding.md
+          gh issue create --repo "${{ github.repository }}" --title "Schooldemo: rooktest $(date -u +%d-%m) mislukt" --body-file melding.md
