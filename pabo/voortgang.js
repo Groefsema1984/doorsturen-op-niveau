@@ -8,8 +8,8 @@
   const laad = src => new Promise((ok, nee) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = nee; document.body.appendChild(s); });
   const TOETSEN = [
     { id: 'rekentoets', naam: 'Reken- en wiskundetoets', sleutel: 'pabo-rwt-v1', veld: 'et', min: 4, data: '../rwt-vragen.js?v=3' },
-    { id: 'aardrijkskunde', naam: 'Toelatingstoets aardrijkskunde', sleutel: 'pabo-ak-v1', veld: 'g', min: 5, data: '../tt-aardrijkskunde.js?v=7' },
-    { id: 'geschiedenis', naam: 'Toelatingstoets geschiedenis', sleutel: 'pabo-gs-v1', veld: 'g', min: 5, data: '../tt-geschiedenis.js?v=7' },
+    { id: 'aardrijkskunde', naam: 'Toelatingstoets aardrijkskunde', sleutel: 'pabo-ak-v1', veld: 'g', min: 5, data: '../tt-aardrijkskunde.js?v=8' },
+    { id: 'geschiedenis', naam: 'Toelatingstoets geschiedenis', sleutel: 'pabo-gs-v1', veld: 'g', min: 5, data: '../tt-geschiedenis.js?v=8' },
     { id: 'natuur-en-techniek', naam: 'Toelatingstoets natuur en techniek', sleutel: 'pabo-nt-v1', veld: 'g', min: 5, data: '../tt-natuur-en-techniek.js?v=8' }
   ];
   const datum = v => { const [j, m, d] = v.split('-').map(Number); return new Date(j, m - 1, d).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long' }); };

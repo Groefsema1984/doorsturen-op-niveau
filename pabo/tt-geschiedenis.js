@@ -860,6 +860,12 @@
     ['Waarom wordt de Koude Oorlog zo genoemd?', 'De VS en de Sovjet-Unie vochten nooit rechtstreeks tegen elkaar.', { bron: 'Na 1949 hadden zowel de VS als de Sovjet-Unie kernwapens. In 1962 stonden ze tijdens de Cubacrisis tegenover elkaar.' }],
   ];
   BRONNEN.forEach(([v, g, b]) => { const q = V.find(x => x.v === v && String(x.goed) === g); if (q) Object.assign(q, b); else (window.TT_BRONFOUT = window.TT_BRONFOUT || []).push(v); });
+  // Feiten die kunnen verouderen (kwaliteitsnorm A2): bron, datum van controle en tot wanneer het feit zeker klopt.
+  // Na de datum 'tot' faalt de controle, zodat het feit opnieuw wordt nagekeken.
+  const FEITEN = [
+    ["Hoeveel Afrikanen werden tussen 1500 en 1870 ongeveer gedwongen over de Atlantische Oceaan vervoerd?", "Ruim 12 miljoen", {"feit": {"bron": "Slave Voyages database (Trans-Atlantic Slave Trade Database): ongeveer 12,5 miljoen ingescheept, Nederlandse schepen ruim 550.000", "gecheckt": "2026-12", "tot": "2031-12"}}],
+  ];
+  FEITEN.forEach(([v, g, b]) => { const q = V.find(x => x.v === v && String(x.goed) === g); if (q) Object.assign(q, b); else (window.TT_BRONFOUT = window.TT_BRONFOUT || []).push(v); });
   const TWEELING = [["Wat bedoelde Churchill met het ijzeren gordijn?","Welke landen lagen achter het ijzeren gordijn waar Churchill over sprak?"],
     ["Zet deze gebeurtenissen op de tijdbalk, van vroeg naar laat.","Zet deze gebeurtenissen in de goede volgorde, van vroeg naar laat."],
     ["Wat was de Koude Oorlog?","Waarom wordt de Koude Oorlog zo genoemd?"],

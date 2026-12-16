@@ -46,6 +46,15 @@ for (const vak of ['aardrijkskunde', 'geschiedenis', 'natuur-en-techniek']) {
   if (window.TT_BRONFOUT) fout(`${vak}: bron hoort bij een vraag die niet (meer) bestaat: ${window.TT_BRONFOUT.join(' | ')}`);
   const metBron = T.vragen.filter(q => q.bron || q.fig || q.tabel).length;
   if (metBron * 2 < T.vragen.length) fout(`${vak}: maar ${metBron} van ${T.vragen.length} vragen hebben een bron; dat moet minstens de helft zijn`);
+  // Feiten die kunnen verouderen (kwaliteitsnorm A2): zulke vragen hebben een bron met controledatum, en die datum is niet verlopen.
+  // Verzonnen landen in een tabel (goed antwoord begint met "Land K") zijn geen echt feit.
+  const VEROUDERT = /sinds 20\d\d|(grootste|drukste)[^.]{0,40}(van de wereld|van Europa|van Duitsland)|meeste (inwoners|moslims)|miljoen inwoners|miljard|lid van de Europese Unie|inkomen per inwoner/i;
+  const nu = new Date().toISOString().slice(0, 7);
+  T.vragen.forEach(q => {
+    const tekst = [q.v, q.goed, q.uitleg].join(' ');
+    if (q.feit) { if (!q.feit.bron || !/^\d{4}-\d{2}$/.test(q.feit.gecheckt) || !/^\d{4}-\d{2}$/.test(q.feit.tot)) fout(`${vak}: feit zonder bron of datum: ${q.v}`); else if (q.feit.tot < nu) fout(`${vak}: feit verlopen (${q.feit.tot}), opnieuw nakijken: ${q.v}`); }
+    else if (VEROUDERT.test(tekst) && !/^Land [A-Z]\b/.test(q.goed)) fout(`${vak}: feit kan verouderen, zet bron en datum in FEITEN: ${q.v}`);
+  });
   // Leesnorm voor volwassenen (kwaliteitsnorm A4): hooguit 25 woorden per zin in vraag, keuzes, bron, situatie en uitleg.
   const zinnen = t => String(t).replace(/(\d)\.(\d)/g, '$1$2').split(/(?<=[.!?])\s+(?=[A-Z“"‘'(0-9])/);
   const zinWoorden = z => z.split(/\s+/).filter(w => /[\p{L}\d]/u.test(w)).length;

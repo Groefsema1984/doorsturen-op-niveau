@@ -143,6 +143,7 @@ MORFOLOGIK_RULE_NL_NL | Greccio | Volgens de overlevering liet Franciscus van As
 MORFOLOGIK_RULE_NL_NL | Greccio | Wie zette volgens de overlevering in 1223 in het Italiaanse Greccio een kerststal neer met echte dieren?
 MORFOLOGIK_RULE_NL_NL | Grinch | De Grinch
 MORFOLOGIK_RULE_NL_NL | Grinch | In "How the Grinch Stole Christmas!" van Dr. Seuss wil de groene Grinch kerst stelen van de inwoners van Whoville.
+MORFOLOGIK_RULE_NL_NL | Hafen | Hafen Hamburg Marketing, overslag 2025: grootste haven van Duitsland
 MORFOLOGIK_RULE_NL_NL | Harper’s | Hij tekende voor het tijdschrift Harper’s Weekly.
 MORFOLOGIK_RULE_NL_NL | Harper’s | Thomas Nast tekende de Kerstman vanaf 1863 in Harper’s Weekly. Zijn tekeningen bepaalden voor een groot deel hoe de Kerstman eruitziet.
 MORFOLOGIK_RULE_NL_NL | Hatta | Soekarno en Hatta riepen op 17 augustus 1945 de onafhankelijkheid uit. Nederland voerde daarna nog jaren oorlog en droeg pas in december 1949 de soevereiniteit 
@@ -190,6 +191,7 @@ MORFOLOGIK_RULE_NL_NL | Libet | Om uit te leggen hoe het onderzoek van Libet pre
 MORFOLOGIK_RULE_NL_NL | Libet | Volgens de tekst bewijst het onderzoek van Libet dat mensen geen vrije wil hebben.
 MORFOLOGIK_RULE_NL_NL | Licinius | In 313 sloten keizer Constantijn en zijn medekeizer Licinius in Milaan een afspraak over godsdienst.
 MORFOLOGIK_RULE_NL_NL | Line-eilanden | Een deel van Kiribati (de Line-eilanden) heeft tijdzone UTC+14, de vroegste ter wereld. Daar begint 25 december het eerst.
+MORFOLOGIK_RULE_NL_NL | Lloyd’s | Lloyd’s List One Hundred Container Ports 2026 en Shanghai International Port: Shanghai sinds 2010 de grootste
 MORFOLOGIK_RULE_NL_NL | Luciafeest | De vlag van Zweden is blauw met een geel kruis. Op het Luciafeest draagt een meisje een krans met kaarsjes op haar hoofd.
 MORFOLOGIK_RULE_NL_NL | Luciafeest | Engeland: Boxing Day. Australië: kerst in de zomer. Zweden: het Luciafeest. Spanje: cadeautjes op Driekoningen.
 MORFOLOGIK_RULE_NL_NL | Luciafeest | Het Luciafeest is op 13 december. Een meisje met een krans met kaarsjes op het hoofd loopt dan voorop in een optocht.
@@ -254,10 +256,12 @@ MORFOLOGIK_RULE_NL_NL | Rapido | De bekende voetballer Kevin draagt altijd sport
 MORFOLOGIK_RULE_NL_NL | Rapido | De schrijver vergelijkt Rapido niet met de schoenen van andere merken
 MORFOLOGIK_RULE_NL_NL | Rathausplatz | Christkindlmarkt op het Rathausplatz
 MORFOLOGIK_RULE_NL_NL | Rathausplatz | Dresden heeft de Striezelmarkt (sinds 1434), Neurenberg de Christkindlesmarkt, Straatsburg de Christkindelsmärik en Wenen de markt op het Rathausplatz.
+MORFOLOGIK_RULE_NL_NL | Regionalverband | Historisch feit: Ruhrgebied, steenkool en staal in de 19e en 20e eeuw (Regionalverband Ruhr)
 MORFOLOGIK_RULE_NL_NL | Reindeer | Encyclopaedia Britannica, Rudolph the Red-Nosed Reindeer
 MORFOLOGIK_RULE_NL_NL | Roccuzzo | Antonela Roccuzzo
 MORFOLOGIK_RULE_NL_NL | Roccuzzo | Antonela Roccuzzo is de vrouw van Messi.
 MORFOLOGIK_RULE_NL_NL | Rosenshine | Rosenshine (2012), Principles of Instruction: aft.org
+MORFOLOGIK_RULE_NL_NL | Ruhr | Historisch feit: Ruhrgebied, steenkool en staal in de 19e en 20e eeuw (Regionalverband Ruhr)
 MORFOLOGIK_RULE_NL_NL | Sabastian | Sabastian Sawe liep in april in Londen als eerste een marathon onder de twee uur. Hij liep 1 uur, 59 minuten en 30 seconden. Hoeveel seconden was hij onder de t
 MORFOLOGIK_RULE_NL_NL | Sabastian | Sabastian Sawe liep in april in Londen een marathon. Hij was officieel de eerste onder de twee uur. Hij liep 1 uur, 59 minuten en 30 seconden. Hoeveel seconden 
 MORFOLOGIK_RULE_NL_NL | Salzach | Het ligt vlak bij Salzburg, aan de rivier de Salzach.
@@ -267,6 +271,7 @@ MORFOLOGIK_RULE_NL_NL | Saturnalia | Klopt. Saturnalia was een Romeins feest in 
 MORFOLOGIK_RULE_NL_NL | She | Vul in: She … to school every day. (walk)
 MORFOLOGIK_RULE_NL_NL | Sivanandan | Bodhana Sivanandan uit Engeland kreeg als jongste ooit de schaaktitel vrouwelijke grootmeester. Hoe oud was ze?
 MORFOLOGIK_RULE_NL_NL | Sivanandan | Bodhana Sivanandan uit Engeland werd de jongste vrouwelijke schaakgrootmeester ooit. Hoe oud was ze?
+MORFOLOGIK_RULE_NL_NL | Slave | Slave Voyages database (Trans-Atlantic Slave Trade Database): ongeveer 12,5 miljoen ingescheept, Nederlandse schepen ruim 550.000
 MORFOLOGIK_RULE_NL_NL | Stole | In "How the Grinch Stole Christmas!" van Dr. Seuss wil de groene Grinch kerst stelen van de inwoners van Whoville.
 MORFOLOGIK_RULE_NL_NL | Striezelmarkt | De Striezelmarkt is genoemd naar een soort stol.
 MORFOLOGIK_RULE_NL_NL | Striezelmarkt | Dresden heeft de Striezelmarkt (sinds 1434), Neurenberg de Christkindlesmarkt, Straatsburg de Christkindelsmärik en Wenen de markt op het Rathausplatz.
@@ -296,6 +301,7 @@ MORFOLOGIK_RULE_NL_NL | Vondelkerk | De Vondelkerk
 MORFOLOGIK_RULE_NL_NL | Vondelkerk | Het ging om de Vondelkerk in Amsterdam, bij het Vondelpark.
 MORFOLOGIK_RULE_NL_NL | Vondelkerk | Het was de Vondelkerk, bij het Vondelpark. De kerk brandde in de nieuwjaarsnacht en de toren stortte in.
 MORFOLOGIK_RULE_NL_NL | Vondelkerk | Het was de Vondelkerk, bij het Vondelpark. De toren brandde in de nieuwjaarsnacht.
+MORFOLOGIK_RULE_NL_NL | Voyages | Slave Voyages database (Trans-Atlantic Slave Trade Database): ongeveer 12,5 miljoen ingescheept, Nederlandse schepen ruim 550.000
 MORFOLOGIK_RULE_NL_NL | Wavre | De vrouwen verloren de finale van Argentinië, na shoot-outs. Het WK was in Amstelveen en Wavre.
 MORFOLOGIK_RULE_NL_NL | Wavre | FIH, WK hockey 2026 (Amstelveen en Wavre)
 MORFOLOGIK_RULE_NL_NL | Wavre | Klopt. Het wereldkampioenschap hockey was in Amstelveen in Nederland en in Wavre in België.
@@ -569,6 +575,8 @@ NL_CHECKCASE_PABO | Pabo | Zo werkt oefenen voor de toelatingstoets natuur en te
 NL_CHECKCASE_PAPA | Papa | Er staat: "Papa mag het niet weten."
 NL_MULTITOKEN_SPELLING_TWO | Mirra Andrejeva | Mirra Andrejeva won in juni Roland Garros. Hoe oud was ze?
 NL_MULTITOKEN_SPELLING_TWO | Willem I | Willem I was koning tot 1840.
+NL_SIMPLE_REPLACE_EUROPA | europa | Europese Unie, lijst van lidstaten (european-union.europa.eu)
+NL_SIMPLE_REPLACE_EUROPA | europa | Europese Unie, lijst van lidstaten (european-union.europa.eu): Noorwegen en Zwitserland geen lid
 NL_SIMPLE_REPLACE_FF | ff | Als ik mijn leerlingen vraag hoe hun weekend was, krijg ik in de klassenapp een duim, een lachend gezichtje of hooguit "ff chillen".
 NL_SIMPLE_REPLACE_FRYSLÂN | Fryslân | Dokkum ligt in Friesland (Fryslân). Het is een van de elf steden van de Elfstedentocht.
 NL_SIMPLE_REPLACE_PAARD_EN_WAGEN_ | paard en wagen. | De trein was veel sneller dan paard en wagen.

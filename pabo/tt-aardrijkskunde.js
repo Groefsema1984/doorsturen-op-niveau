@@ -436,7 +436,7 @@
     'Brazilië (D) was een kolonie van Portugal. In de rest van Zuid-Amerika wordt vooral Spaans gesproken.');
   k = kaart('wereld', ['land:Indonesië', 'land:Thailand', 'land:Italië', 'land:Suriname'], 'Wereldkaart met vier landen gekleurd en aangegeven met de letters A tot en met D.');
   lt('B.5.4', 't', 'In welk land wonen de meeste moslims van de wereld?', 'A', k,
-    'Indonesië (A) heeft ruim 270 miljoen inwoners, van wie de grote meerderheid moslim is.');
+    'Indonesië (A) heeft bijna 290 miljoen inwoners, van wie de grote meerderheid moslim is.');
   lt('B.5.4', 't', 'In welk land is het boeddhisme de grootste godsdienst?', 'B', k,
     'In Thailand (B) is ruim negen op de tien inwoners boeddhist. Je ziet er overal tempels en monniken.');
   lt('B.5.2', 'b', 'In welk land is Nederlands de officiële taal, door de koloniale geschiedenis?', 'D', k,
@@ -772,6 +772,33 @@
     ['Waarom zijn er in IJsland wel vulkanen en in Nederland niet?', 'IJsland ligt op de grens van twee platen die uit elkaar gaan; Nederland ligt midden op een plaat.', { bron: 'IJsland ligt bovenop de Midden-Atlantische Rug. Nederland ligt ver van de rand van de Euraziatische plaat.' }],
   ];
   BRONNEN.forEach(([v, g, b]) => { const q = V.find(x => x.v === v && String(x.goed) === g); if (q) Object.assign(q, b); else (window.TT_BRONFOUT = window.TT_BRONFOUT || []).push(v); });
+  // Feiten die kunnen verouderen (kwaliteitsnorm A2): bron, datum van controle en tot wanneer het feit zeker klopt.
+  // Na de datum 'tot' faalt de controle, zodat het feit opnieuw wordt nagekeken.
+  const FEITEN = [
+    ["Welk land heeft van deze vier het hoogste inkomen per inwoner?", "Noorwegen", {"feit": {"bron": "Wereldbank, BNI per inwoner 2024 (Atlas-methode): Noorwegen hoog inkomen; Mali, Bangladesh en Haïti laag of lager-midden", "gecheckt": "2026-12", "tot": "2027-12"}}],
+    ["Welke godsdienst is de grootste in Indonesië?", "De islam", {"feit": {"bron": "Pew Research Center, Muslim population change 2010-2020 (juni 2025): Indonesië land met de meeste moslims", "gecheckt": "2026-12", "tot": "2027-12"}}],
+    ["Welke rivier stroomt van de Alpen naar de Noordzee en is de drukste binnenvaartroute van Europa?", "A", {"feit": {"bron": "Centrale Commissie voor de Rijnvaart, marktobservatie 2025: Rijn drukste binnenvaartroute van Europa", "gecheckt": "2026-12", "tot": "2028-12"}}],
+    ["Welk van deze vier landen is lid van de Europese Unie?", "D", {"feit": {"bron": "Europese Unie, lijst van lidstaten (european-union.europa.eu)", "gecheckt": "2026-12", "tot": "2027-12"}}],
+    ["Welke stad ligt in het Ruhrgebied, vroeger het grootste steenkool- en staalgebied van Europa?", "A", {"feit": {"bron": "Historisch feit: Ruhrgebied, steenkool en staal in de 19e en 20e eeuw (Regionalverband Ruhr)", "gecheckt": "2026-12", "tot": "2036-12"}}],
+    ["Over de Europese Unie worden twee uitspraken gedaan. Uitspraak 1: Noorwegen is lid van de Europese Unie. Uitspraak 2: Zwitserland is lid van de Europese Unie. Welke uitspraak is juist?", "Geen van beide uitspraken is juist.", {"feit": {"bron": "Europese Unie, lijst van lidstaten (european-union.europa.eu): Noorwegen en Zwitserland geen lid", "gecheckt": "2026-12", "tot": "2027-12"}}],
+    ["Wat gebeurt er met de temperatuur als je een berg op gaat?", "Die daalt, gemiddeld ongeveer 0,6 °C per 100 meter.", {"feit": {"bron": "KNMI, standaardatmosfeer: temperatuur daalt gemiddeld 0,65 °C per 100 m", "gecheckt": "2026-12", "tot": "2031-12"}}],
+    ["Welk land is geen lid van de Europese Unie?", "Noorwegen", {"feit": {"bron": "Europese Unie, lijst van lidstaten (european-union.europa.eu); VK uit de EU sinds 31-1-2020", "gecheckt": "2026-12", "tot": "2027-12"}}],
+    ["Welke godsdienst heeft de meeste aanhangers in India?", "Het hindoeïsme", {"feit": {"bron": "Census of India 2011: 79,8% hindoe", "gecheckt": "2026-12", "tot": "2028-12"}}],
+    ["Welk deel van al het water op aarde is zoet?", "Ongeveer 3 procent", {"feit": {"bron": "USGS Water Science School, verdeling van water op aarde (2,5-3% zoet)", "gecheckt": "2026-12", "tot": "2031-12"}}],
+    ["Op de kaart zijn vier steden aangegeven. Welke letter geeft de stad met de grootste zeehaven van Europa aan?", "A", {"feit": {"bron": "Port of Rotterdam, overslagcijfers 2025: grootste zeehaven van Europa", "gecheckt": "2026-12", "tot": "2027-12"}}],
+    ["Welk Waddeneiland is het grootste en ligt vlak bij Den Helder?", "A", {"feit": {"bron": "CBS, oppervlakte gemeenten 2025: Texel grootste Waddeneiland", "gecheckt": "2026-12", "tot": "2031-12"}}],
+    ["In welke provincie ligt het grote aardgasveld waar door de gaswinning aardbevingen ontstonden?", "A", {"feit": {"bron": "Rijksoverheid, Wet beëindiging gaswinning Groningenveld (2024)", "gecheckt": "2026-12", "tot": "2031-12"}}],
+    ["Welke stad heeft de grootste zeehaven van Duitsland, aan de Elbe?", "C", {"feit": {"bron": "Hafen Hamburg Marketing, overslag 2025: grootste haven van Duitsland", "gecheckt": "2026-12", "tot": "2027-12"}}],
+    ["Welk land heeft sinds 2023 de meeste inwoners van de wereld?", "A", {"feit": {"bron": "VN, World Population Prospects 2024: India sinds april 2023 meer inwoners dan China", "gecheckt": "2026-12", "tot": "2027-12"}}],
+    ["In welk land wonen de meeste moslims van de wereld?", "A", {"feit": {"bron": "Pew Research Center, Muslim population change 2010-2020 (juni 2025); BPS Indonesië 2025: 288 miljoen inwoners", "gecheckt": "2026-12", "tot": "2027-12"}}],
+    ["In welk land is het boeddhisme de grootste godsdienst?", "B", {"feit": {"bron": "Pew Research Center, Global Religious Landscape 2020 (2025): Thailand ruim 90% boeddhist", "gecheckt": "2026-12", "tot": "2028-12"}}],
+    ["Welke stad heeft de grootste containerhaven van de wereld?", "A", {"feit": {"bron": "Lloyd’s List One Hundred Container Ports 2026 en Shanghai International Port: Shanghai sinds 2010 de grootste", "gecheckt": "2026-12", "tot": "2027-12"}}],
+    ["In welke periode groeide de wereldbevolking het snelst?", "1950–2000", {"feit": {"bron": "VN, World Population Prospects 2024 (historische reeks)", "gecheckt": "2026-12", "tot": "2031-12"}}],
+    ["Hoeveel keer zo groot werd de wereldbevolking ongeveer tussen 1900 en 2000?", "Bijna 4 keer zo groot", {"feit": {"bron": "VN, World Population Prospects 2024: 1,6 miljard (1900) en 6,1 miljard (2000)", "gecheckt": "2026-12", "tot": "2031-12"}}],
+    ["Wanneer woonden er volgens de grafiek voor het eerst meer mensen in steden dan op het platteland?", "Tussen 2000 en 2020", {"feit": {"bron": "VN, World Urbanization Prospects 2018: 47% (2000) en 56% (2020) in steden", "gecheckt": "2026-12", "tot": "2028-12"}}],
+    ["In welke periode groeide de bevolking van Nederland per jaar het snelst?", "1950–1975", {"feit": {"bron": "CBS StatLine, bevolking op 1 januari 1900-2024", "gecheckt": "2026-12", "tot": "2027-12"}}],
+  ];
+  FEITEN.forEach(([v, g, b]) => { const q = V.find(x => x.v === v && String(x.goed) === g); if (q) Object.assign(q, b); else (window.TT_BRONFOUT = window.TT_BRONFOUT || []).push(v); });
   const TWEELING = [["Waarom zijn er in IJsland veel vulkanen?","Waarom zijn er in IJsland wel vulkanen en in Nederland niet?"],
     ["Zet de stappen van de waterkringloop in de goede volgorde, te beginnen bij de zee.","Zet de stappen van de waterkringloop in de goede volgorde, te beginnen bij de zee."]];
   TWEELING.forEach((g, k) => V.filter(q => g.includes(q.v)).forEach(q => { q.tw = 'tw' + (k + 1); }));
