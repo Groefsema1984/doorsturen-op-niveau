@@ -11,6 +11,7 @@ DER | der | De toets bestaat uit 60 digitale meerkeuzevragen. Acht kernthema’s
 DER | der | Dit heet de scheiding der machten (trias politica). Zo kan niemand alle macht krijgen.
 DER | der | Hoe ziet de toets eruit? De toets bestaat uit 60 digitale meerkeuzevragen. Acht kernthema’s: aarde, klimaat en landschappen, bevolking en ruimte, bestaansmiddel
 DER | der | Krachten der aarde
+DER | der | Montesquieu vond dat de macht verdeeld moest worden: wetten maken, wetten uitvoeren en rechtspreken in verschillende handen. Zo kan niemand de macht misbruiken.
 DER | der | Welke denker bedacht de scheiding der machten (trias politica)?
 DEZE_WASMIDDEL | die | Lees alinea 4. Is de schrijver het met de waarschuwing eens, of spreekt hij die tegen?
 DEZE_WASMIDDEL | die | Om insecten te lokken die stuifmeel overbrengen
@@ -639,6 +640,7 @@ VEEL_DAGEN | 1440 minuten | Een etmaal is 24 uur = 1440 minuten.
 VEEL_DAGEN | 3600 seconden | Een uur heeft 3600 seconden. Van km/u naar m/s deel je door 3,6.
 VLAKBIJ | dichtbij | De maan staat dichtbij, geeft zelf geen licht en heeft geen lucht, en in 1969 liep er de eerste mens op.
 VLAKBIJ | dichterbij | De sirene komt dichterbij en de lichten zijn in haar straat. Je kunt concluderen dat de brandweer daar moest zijn.
+VLAKBIJ | dichterbij | Met de trein konden mensen en goederen veel sneller reizen. Markten in andere steden kwamen dichterbij, en dat liet handel en industrie groeien.
 WEEKDAGEN_MAANDEN | Augustus | De volkstelling van Augustus
 WERD_VERWAARLOOST | zijn minst sterk verkleint | "Of op zijn minst sterk verkleint": de schrijver zou ook tevreden zijn als het verschil kleiner wordt.
 WERD_VERWAARLOOST | zijn minst sterk verkleint | Het wordt tijd dat de politiek het jeugdloon afschaft, of op zijn minst sterk verkleint.

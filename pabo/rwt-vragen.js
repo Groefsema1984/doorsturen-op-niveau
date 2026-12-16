@@ -565,13 +565,13 @@
   F3['C.9'] = () => {
     const tt = (m) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
     if (r(0, 1) === 0) {
-      const n = kies([5, 6, 7]), les = kies([40, 45, 50]), p1 = kies([10, 15, 20]), p2 = kies([30, 40, 45]), start = kies([8 * 60 + 15, 8 * 60 + 20, 8 * 60 + 30, 8 * 60 + 45]);
+      let n, les, p1, p2; do { n = kies([4, 5, 6, 7, 8]); les = kies([30, 40, 45, 50, 60]); p1 = kies([10, 15, 20]); p2 = kies([25, 30, 40, 45, 60]); } while ((n * les + p1 + p2) % 60 < 2); const start = kies([8 * 60 + 15, 8 * 60 + 20, 8 * 60 + 30, 8 * 60 + 45]);
       const eind = start + n * les + p1 + p2;
       return { v: `De laatste les van een schooldag is om ${tt(eind)} afgelopen. Die dag waren er ${n} lessen van ${les} minuten, een kleine pauze van ${p1} minuten en een middagpauze van ${p2} minuten. De lessen en pauzes volgen zonder tussentijd op elkaar. Hoe laat begon de eerste les?`, soort: 'tijd', a: [Math.floor(start / 60), start % 60],
         hint: 'Hoeveel tijd zit er tussen het begin en het einde van de dag?',
         uitleg: [`Lessen: ${n} × ${les} = ${n * les} minuten. Pauzes: ${p1} + ${p2} = ${p1 + p2} minuten.`, `Samen ${n * les + p1 + p2} minuten = ${Math.floor((n * les + p1 + p2) / 60)} uur en ${(n * les + p1 + p2) % 60} minuten.`, `Terugrekenen: ${tt(eind)} − die tijd = ${tt(start)}.`] };
     }
-    const v = kies([[8, 40], [9, 10], [9, 25]]), du = kies([[2.25, 135], [2.75, 165], [3.4, 204], [2.4, 144]]), pz = kies([20, 25, 35]);
+    const v = kies([[8, 40], [9, 10], [9, 25]]); let du, pz; do { du = kies([[1.75, 105], [2.25, 135], [2.8, 168], [2.75, 165], [3.2, 192], [3.4, 204], [2.4, 144], [4.15, 249]]); pz = kies([15, 20, 25, 35, 40]); } while ((du[1] + pz) % 60 < 2);
     const eind = v[0] * 60 + v[1] + du[1] + pz;
     return { v: `Een schoolreis begint om ${v[0]}:${String(v[1]).padStart(2, '0')}. De bus rijdt in totaal ${nl(du[0])} uur en onderweg is er ${pz} minuten pauze. Hoe laat is de bus op de plaats van bestemming?`, soort: 'tijd', a: [Math.floor(eind / 60), eind % 60],
       hint: `Hoeveel minuten is ${nl(du[0])} uur?`,
