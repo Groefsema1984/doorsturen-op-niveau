@@ -59,6 +59,9 @@ MORFOLOGIK_RULE_NL_NL | Antonela | Antonela Roccuzzo
 MORFOLOGIK_RULE_NL_NL | Antonela | Antonela Roccuzzo is de vrouw van Messi.
 MORFOLOGIK_RULE_NL_NL | Archaeology | Archaeology Magazine, oudste scheepswrak gevonden (15 oktober 2026)
 MORFOLOGIK_RULE_NL_NL | Artemis-astronauten | De eerste Artemis-astronauten landen in 2030 op de maan.
+MORFOLOGIK_RULE_NL_NL | Bandkeramiekers | Bandkeramiekers, de eerste boeren in Limburg
+MORFOLOGIK_RULE_NL_NL | Bandkeramiekers | Lange huizen, tarwe en botten van vee laten zien dat deze mensen boeren waren die op een vaste plek woonden. Archeologen noemen hen Bandkeramiekers, naar de ver
+MORFOLOGIK_RULE_NL_NL | Bandkeramiekers | Rendierjagers leefden hier ruim 12.000 jaar geleden. De Bandkeramiekers kwamen rond 5300 v.C., het Trechterbekervolk bouwde de hunebedden rond 3400-3000 v.C. De
 MORFOLOGIK_RULE_NL_NL | Bangaranga | "Bangaranga" van Dara uit Bulgarije won. Euphoria (2012), Arcade (2019) en Tattoo (2023) wonnen eerder.
 MORFOLOGIK_RULE_NL_NL | Bangaranga | Bulgarije won, met zangeres Dara en het lied "Bangaranga". Het was de eerste keer dat Bulgarije won.
 MORFOLOGIK_RULE_NL_NL | Bangaranga | Het lied heette "Bangaranga". Het Songfestival was in Wenen. Nederland deed niet mee.
@@ -95,6 +98,7 @@ MORFOLOGIK_RULE_NL_NL | Ded | Engeland: Father Christmas. Frankrijk: Père Noël
 MORFOLOGIK_RULE_NL_NL | Ded | In Italië brengt de heks La Befana cadeaus op 6 januari, in Rusland Ded Moroz (Vadertje Vorst) met oud en nieuw, in delen van Duitsland het Christkind en in Spa
 MORFOLOGIK_RULE_NL_NL | Ded | In Rusland brengt Ded Moroz de cadeaus met oud en nieuw. Kerst zelf viert de orthodoxe kerk op 7 januari.
 MORFOLOGIK_RULE_NL_NL | Ded | La Befana komt in Italië pas in de nacht voor Driekoningen. Ded Moroz betekent Grootvader Vorst.
+MORFOLOGIK_RULE_NL_NL | Deltawet | Bij de watersnood van 1 februari 1953 kwamen in Zeeland, Zuid-Holland en West-Brabant 1836 mensen om. De regering stelde een Deltacommissie in. In 1958 kwam de 
 MORFOLOGIK_RULE_NL_NL | Djabal | De rots Gibraltar heet in het Arabisch Djabal Tariq, “berg van Tariq”, naar de legeraanvoerder die er aan land ging.
 MORFOLOGIK_RULE_NL_NL | Djibriel | Volgens de islamitische traditie kreeg een koopman uit Mekka rond 610 zijn eerste openbaring van de engel Djibriel (Gabriël).
 MORFOLOGIK_RULE_NL_NL | Dunlosky | Dunlosky e.a. (2013), Improving students' learning with effective learning techniques: psychologicalscience.org
