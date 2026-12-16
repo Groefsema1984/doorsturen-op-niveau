@@ -666,15 +666,18 @@
   const RKEY = 'pabo-rwt-recent';
   const RECENT = (() => { try { return JSON.parse(W.localStorage.getItem(RKEY) || '[]').slice(-200); } catch (e) { return []; } })();
   // niv: 1 basis, 2 toetsniveau, 3 toetsklaar. Op niveau 3 meestal een 3F-opgave in meer stappen, op niveau 2 soms.
-  function maak(id, hr, niv) {
+  // vast: voor de vaste proefexamens. Dan geen 'recent'-controle, zodat iedereen dezelfde opgaven krijgt.
+  function maak(id, hr, niv, vast) {
     let f3 = !hr && F3[id] && Math.random() < (niv >= 3 ? 0.7 : niv === 2 ? 0.3 : 0); const g = G[id]; let q;
     for (let p = 0; p < 30; p++) {
       q = f3 ? F3[id]() : g.f(!!hr);
       if (f3 && q.alleen2 && niv >= 3) { if (p > 10) { f3 = false; } continue; }
-      if (!RECENT.includes(q.v + '|' + antwoordTekst(q))) break;
+      if (vast || !RECENT.includes(q.v + '|' + antwoordTekst(q))) break;
     }
-    RECENT.push(q.v + '|' + antwoordTekst(q)); if (RECENT.length > 200) RECENT.shift();
-    try { W.localStorage.setItem(RKEY, JSON.stringify(RECENT)); } catch (e) { /* geen opslag: alleen in deze sessie */ }
+    if (!vast) {
+      RECENT.push(q.v + '|' + antwoordTekst(q)); if (RECENT.length > 200) RECENT.shift();
+      try { W.localStorage.setItem(RKEY, JSON.stringify(RECENT)); } catch (e) { /* geen opslag: alleen in deze sessie */ }
+    }
     q.id = id; q.domein = g.domein; q.rm = g.rm && !hr; q.f3 = f3; return q;
   }
 

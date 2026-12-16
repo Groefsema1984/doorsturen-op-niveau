@@ -121,21 +121,27 @@
     const n = window.PH && PH.alles ? PH.teHerhalen(lijst).length : 0;
     return n ? `<p class="p-herhaal"><a class="on-knop on-knop-actie" href="#herhaal">Herhaal vandaag ${n} ${n === 1 ? 'onderdeel' : 'onderdelen'}</a> <span class="zacht">Kort ophalen wat je eerder oefende, zodat je het onthoudt.</span></p>` : '';
   }
+  // Het overzicht van de rekentoets, net als het dashboard in de vakken van Op Niveau: één knop "Ga verder" en een cirkel per domein.
   function menu() {
     stopKlok(); S = null;
-    const d = lees(), open = window.PH && PH.alles, dicht = open ? '' : ' dicht';
-    doos.innerHTML = `<div class="p-kaart">
-      <h2>Waar wil je mee beginnen?</h2>
-      <div class="p-keuzes">
-        <a class="p-keuze" href="#instap"><b>Gratis instaptoets</b><span>20 opgaven, ongeveer 20 minuten. Daarna zie je per domein waar je staat.</span></a>
-        <a class="p-keuze${dicht}" href="#oefenen"><b>Oefenen per onderdeel</b><span>Alle 37 eindtermen, adaptief op drie niveaus. Gaat het goed, dan worden de opgaven moeilijker.</span></a>
-        <a class="p-keuze${dicht}" href="#tempo"><b>Hoofdrekenen op tempo</b><span>10 sommen, 1 minuut per som, zonder rekenmachine. Net als deel 1 van de toets.</span></a>
-        <a class="p-keuze${dicht}" href="#proef"><b>Proeftoets</b><span>55 opgaven in 2 uur, in twee delen, zonder terugbladeren. Uitslag per domein.</span></a>
+    const d = lees(), open = window.PH && PH.alles, mag = !window.PH || PH.instapMag();
+    const doms = window.PH ? PH.cirkels('rekentoets', Object.fromEntries(R.lijst().map(g => [g.id, g.naam]))) : [];
+    const nu = window.PH ? PH.teHerhalen(d.et).length : 0;
+    let hoofd;
+    if (!d.instap) hoofd = '';
+    else if (open) hoofd = `<a class="on-knop on-knop-actie p-gaverder" href="#gaverder">Ga verder</a><p>${nu ? `Eerst herhaal je wat vandaag terugkomt (${nu} ${nu === 1 ? 'onderwerp' : 'onderwerpen'}). ` : ''}We kiezen zelf de onderwerpen waar je nu de meeste winst haalt, op jouw niveau. 10 opgaven.</p>`;
+    else hoofd = `<a class="on-knop on-knop-actie p-gaverder" href="../toegang.html">Oefen verder met volledige toegang</a><p>Met volledige toegang lopen je cirkels verder vol: adaptief oefenen, hoofdrekenen op tempo, herhalen en vier proefexamens.</p>`;
+    doos.innerHTML = `<div class="p-kaart p-dash">
+      <div class="p-dash-kop"><img src="../../huisstijl/logo/vak/rekenen.svg" alt="" width="56" height="56"><div><h2 tabindex="-1" id="pVraag">Jouw overzicht</h2><p class="zacht">${d.instap ? `Instaptoets: ${Math.round(d.instap.totaal * 100)}% goed` : 'Nog geen instaptoets gedaan'}</p></div></div>
+      ${hoofd ? `<div class="p-dash-hoofd">${hoofd}</div>` : ''}
+      ${window.PH ? PH.ringenOfSlot(doms, d.et, esc, !!d.instap, '#instap', '../toegang.html') : ''}
+      <div class="p-tegels">
+        <a class="p-tegel${open ? '' : ' dicht'}" href="#oefenen"><b>Kies zelf een onderwerp</b><span>Alle 37 eindtermen, op drie niveaus</span></a>
+        <a class="p-tegel${open ? '' : ' dicht'}" href="#tempo"><b>Hoofdrekenen op tempo</b><span>10 sommen, 1 minuut per som</span></a>
+        <a class="p-tegel${open ? '' : ' dicht'}" href="#proef"><b>Vier proefexamens</b><span>55 opgaven in 2 uur, zoals de echte</span></a>
+        ${d.instap && open ? '<a class="p-tegel" href="#instap"><b>Instaptoets opnieuw</b><span>20 opgaven, zet je startniveau opnieuw</span></a>' : ''}
       </div>
-      ${open ? '' : '<p class="p-voet">De instaptoets is gratis. Oefenen, herhalen en de proeftoets horen bij volledige toegang: alle vier de toetsen, een jaar lang. <a href="../toegang.html">Bekijk volledige toegang</a>.</p>'}
-      ${herhaalKnop(d.et)}
-      ${d.instap ? `<p class="p-voet">Je laatste instaptoets: ${Math.round(d.instap.totaal * 100)}% goed. ${open ? '<a href="#oefenen">Bekijk je onderdelen</a>' : '<a href="../voortgang/">Bekijk je voortgang</a>'}.</p>` : ''}
-      <p class="p-voet"><a href="../voortgang/">Mijn voortgang over alle toetsen van de pabo</a>. Je voortgang blijft alleen op dit apparaat. We vragen geen naam en geen e-mailadres.</p>
+      <p class="p-voet"><a href="uitleg/">Hoe werkt de rekentoets?</a> · <a href="../voortgang/">Mijn voortgang over alle toetsen</a> · Je voortgang blijft op dit apparaat, zonder naam of e-mailadres.</p>
     </div>`;
   }
 
@@ -161,7 +167,7 @@
     const id = S.ids[S.n % S.ids.length], n = niv(id); const q = R.maak(id, n === 1 && R.G[id].hr, n);
     S.q = q; S.niv = n; S.poging = 0; S.dicht = false; S.toets = false;
     doos.innerHTML = vraagHtml(q, `<span><span class="p-label">Oefenen</span> <span class="zacht">${q.id} ${esc(R.G[q.id].naam)}</span> ${window.PH ? PH.niveauChip(n) : ''}</span><span class="zacht">${S.goed} van ${S.n} goed</span>`,
-      `<button type="button" class="on-knop on-knop-vak" id="pCheck">Controleer</button><a class="on-knop on-knop-rand" href="#oefenen">Stoppen</a>`);
+      `<button type="button" class="on-knop on-knop-vak" id="pCheck">Controleer</button><a class="on-knop on-knop-rand" href="#">Stoppen</a>`);
     naToon(q);
     if (n === 1 && q.hint) $('#pFb').innerHTML = `<div class="p-fb tip"><b>Tip vooraf.</b> ${esc(q.hint)}</div>`;
     if (n === 3) $('#pFb').innerHTML = '<p class="zacht p-klein">Toetsklaar: één poging en geen hint, net als in de echte toets.</p>'; $('#pCheck').onclick = controleer; $('#pVraag').focus({ preventScroll: true });
@@ -186,7 +192,7 @@
     $$('.p-optie,.p-blok,#pIn').forEach(x => x.disabled = true);
     if (S.q.soort === 'mc') $$('.p-optie').forEach(b => { if (S.q.opties[+b.dataset.i] === S.q.a) b.classList.add('goed'); });
     $('#pFb').innerHTML = fb;
-    $('#pKnop').innerHTML = `<button type="button" class="on-knop on-knop-actie" id="pVerder">Volgende opgave</button><a class="on-knop on-knop-rand" href="#oefenen">Stoppen</a>`;
+    $('#pKnop').innerHTML = `<button type="button" class="on-knop on-knop-actie" id="pVerder">Volgende opgave</button><a class="on-knop on-knop-rand" href="#">Stoppen</a>`;
     $('#pVerder').onclick = oefenVraag; $('#pVerder').focus({ preventScroll: true });
   }
 
@@ -198,32 +204,34 @@
     proef: { A: 8, B: 10, C: 11, D: 9 }
   };
   // De proeftoets is net als de echte toets op 3F-niveau: bij niet-hoofdrekenen meestal opgaven in meer stappen.
-  function trek(domein, n, hr) {
+  function trek(domein, n, hr, vast) {
     const pool = (hr ? R.hrLijst() : R.lijst()).filter(g => (g.id.startsWith('0') ? 'A' : g.domein) === domein);
     const uit = []; let rest = schud(pool);
-    while (uit.length < n) { if (!rest.length) rest = schud(pool); uit.push(R.maak(rest.pop().id, hr, hr ? 1 : 3)); }
+    while (uit.length < n) { if (!rest.length) rest = schud(pool); uit.push(R.maak(rest.pop().id, hr, hr ? 1 : 3, vast)); }
     return uit;
   }
-  function startToets(soort) {
+  function startToets(soort, examen) {
     let delen;
     if (soort === 'instap') delen = [{ naam: 'Deel 1: hoofdrekenen', hr: true, perVraag: 60, vragen: VERDELING.instapHR.map(id => R.maak(id, true)) }, { naam: 'Deel 2: rekenen met hulpmiddelen', hr: false, vragen: schud(VERDELING.instap).map(id => R.maak(id, false, 2)) }];
     if (soort === 'tempo') delen = [{ naam: 'Hoofdrekenen op tempo', hr: true, perVraag: 60, vragen: schud(R.hrLijst()).slice(0, 10).map(g => R.maak(g.id, true)) }];
-    if (soort === 'proef') delen = [
-      { naam: 'Deel 1: hoofdrekenen', hr: true, sec: 17 * 60, vragen: schud(Object.entries(VERDELING.proefHR).flatMap(([d, n]) => trek(d, n, true))) },
-      { naam: 'Deel 2: niet-hoofdrekenen', hr: false, sec: 103 * 60, vragen: schud(Object.entries(VERDELING.proef).flatMap(([d, n]) => trek(d, n, false))) }];
-    S = { modus: soort, delen, d: 0, i: 0, toets: true, antw: [] };
+    // Vast proefexamen 1-4: met een vast zaadje krijgt iedereen bij hetzelfde examen dezelfde opgaven.
+    const proefDelen = vast => [
+      { naam: 'Deel 1: hoofdrekenen', hr: true, sec: 17 * 60, vragen: schud(Object.entries(VERDELING.proefHR).flatMap(([d, n]) => trek(d, n, true, vast))) },
+      { naam: 'Deel 2: niet-hoofdrekenen', hr: false, sec: 103 * 60, vragen: schud(Object.entries(VERDELING.proef).flatMap(([d, n]) => trek(d, n, false, vast))) }];
+    if (soort === 'proef') delen = examen && window.PH ? PH.metZaad(PH.zaadVan('rekentoets', examen), () => proefDelen(true)) : proefDelen(false);
+    S = { modus: soort, examen, delen, d: 0, i: 0, toets: true, antw: [] };
     intro();
   }
   function intro() {
     stopKlok();
-    const deel = S.delen[S.d], n = deel.vragen.length;
+    const deel = S.delen[S.d], n = deel.vragen.length, kop = S.examen ? `Proefexamen ${S.examen} · ${deel.naam}` : deel.naam;
     const tijd = deel.sec ? `${deel.sec / 60} minuten voor het hele deel` : deel.perVraag ? `1 minuut per opgave` : 'geen tijdslimiet';
     const tekst = {
       instap: S.d === 0 ? 'De instaptoets begint met 5 opgaven hoofdrekenen. Je mag kladpapier gebruiken, maar geen rekenmachine. Daarna volgen 15 opgaven uit alle vier de domeinen.' : 'Nu volgen 15 opgaven uit alle vier de domeinen. Bij sommige opgaven mag je de rekenmachine gebruiken.',
       tempo: 'Tien sommen uit je hoofd. Je hebt per som 1 minuut, net als in deel 1 van de echte toets. Gebruik handige strategieën: splitsen, compenseren of eerst afronden.',
       proef: S.d === 0 ? 'Deel 1 is hoofdrekenen: 17 opgaven in 17 minuten, zonder rekenmachine. Je kunt niet terug naar een eerdere opgave.' : 'Deel 2: 38 opgaven in 103 minuten. Bij sommige opgaven staat een rekenmachine klaar. Je kunt niet terug naar een eerdere opgave.'
     }[S.modus];
-    doos.innerHTML = `<div class="p-kaart"><h2 tabindex="-1" id="pVraag">${esc(deel.naam)}</h2><p>${esc(tekst)}</p><p class="zacht">${n} opgaven · ${tijd}. Je ziet de antwoorden en de uitleg aan het eind.</p>
+    doos.innerHTML = `<div class="p-kaart"><h2 tabindex="-1" id="pVraag">${esc(kop)}</h2><p>${esc(tekst)}</p><p class="zacht">${n} opgaven · ${tijd}. Je ziet de antwoorden en de uitleg aan het eind.</p>
       <div class="p-knoppen"><button type="button" class="on-knop on-knop-actie" id="pGo">Start</button><a class="on-knop on-knop-rand" href="#">Terug</a></div></div>`;
     $('#pGo').onclick = () => { if (deel.sec) S.eind = klok(deel.sec, () => { while (S.i < deel.vragen.length) { S.antw.push({ q: deel.vragen[S.i], inv: null, ok: false, deel: S.d }); S.i++; } volgendDeel(); }, '#pKlokDeel'); toetsVraag(); };
     $('#pVraag').focus({ preventScroll: true });
@@ -263,20 +271,22 @@
     if (S.modus === 'instap') {
       const d = lees(); d.instap = { totaal: p, per, datum: new Date().toISOString().slice(0, 10) };
       // De instaptoets bepaalt per domein op welk niveau je begint met oefenen.
-      if (window.PH) R.lijst().forEach(g => { const dm = g.id.startsWith('0') ? 'A' : g.domein; if (per[dm]) { const e = d.et[g.id] || { g: 0, f: 0, reeks: 0, laatste: [] }; e.niv = PH.startNiveau(per[dm][0] / per[dm][1]); e.rij = []; d.et[g.id] = e; } });
+      if (window.PH) R.lijst().forEach(g => { const dm = g.id.startsWith('0') ? 'A' : g.domein; if (per[dm]) { const e = d.et[g.id] || { g: 0, f: 0, reeks: 0, laatste: [] }; e.niv = PH.startNiveau(per[dm][0] / per[dm][1]); e.start = per[dm][0] / per[dm][1]; e.rij = []; d.et[g.id] = e; } });
       bewaar(d);
+      if (window.PH) PH.instapGedaan('rekentoets');
     }
+    if (S.modus === 'proef' && S.examen) { const d = lees(); d.examens = d.examens || {}; d.examens[S.examen] = { p, datum: new Date().toISOString().slice(0, 10) }; bewaar(d); }
     const zwak = Object.entries(R.DOMEINEN).filter(([k]) => per[k] && per[k][0] / per[k][1] < .8).map(([, n]) => n.toLowerCase());
     const advies = S.modus === 'tempo'
       ? (p >= .8 ? 'Je hoofdrekenen gaat goed en snel genoeg. Houd het bij met af en toe een tempotraining.' : 'Hoofdrekenen kost je nog te veel tijd of gaat te vaak mis. Oefen de kwadraten, rekenen met kommagetallen en procenten uit het hoofd.')
       : (zwak.length ? `Oefen eerst: ${zwak.join(', ')}. Daar valt de meeste winst te halen.` : 'Je zit in alle domeinen op niveau. Doe de volledige proeftoets om te zien of je het ook twee uur volhoudt.');
     const fouten = S.antw.filter(a => !a.ok);
     doos.innerHTML = `<div class="p-kaart">
-      <h2 tabindex="-1" id="pVraag">${S.modus === 'instap' ? 'Uitslag instaptoets' : S.modus === 'tempo' ? 'Uitslag hoofdrekenen op tempo' : 'Uitslag proeftoets'}: ${goed} van ${tot} goed (${Math.round(p * 100)}%)</h2>
+      <h2 tabindex="-1" id="pVraag">${S.modus === 'instap' ? 'Uitslag instaptoets' : S.modus === 'tempo' ? 'Uitslag hoofdrekenen op tempo' : S.examen ? 'Uitslag proefexamen ' + S.examen : 'Uitslag proeftoets'}: ${goed} van ${tot} goed (${Math.round(p * 100)}%)</h2>
       <div class="p-uitslag">${rij('HR', 'Hoofdrekenen')}${Object.entries(R.DOMEINEN).map(([k, n]) => rij(k, `${k}. ${n}`)).join('')}</div>
       <p>${esc(advies)}</p>
       <p class="zacht p-klein">Dit is een indicatie op basis van onze eigen oefenopgaven, geen officiële score. Groen betekent 80% of meer goed, oranje 60 tot 80%.</p>
-      <div class="p-knoppen">${window.PH && PH.alles ? '<a class="on-knop on-knop-actie" href="#oefenen">Oefen je zwakke onderdelen</a>' : '<a class="on-knop on-knop-actie" href="../toegang.html">Oefen verder met volledige toegang</a>'}<a class="on-knop on-knop-rand" href="#">Terug naar het overzicht</a></div>
+      <div class="p-knoppen">${window.PH && PH.alles ? '<a class="on-knop on-knop-actie" href="#gaverder">Ga verder met oefenen</a>' : '<a class="on-knop on-knop-actie" href="../toegang.html">Oefen verder met volledige toegang</a>'}<a class="on-knop on-knop-rand" href="#">Terug naar het overzicht</a></div>
     </div>
     ${fouten.length ? `<div class="p-kaart p-fouten"><h2>Bekijk je fouten (${fouten.length})</h2>${fouten.map(a => `<details><summary>${a.q.id} ${esc(R.G[a.q.id].naam)}${a.tijdOm ? ' · tijd om' : ''}</summary><p class="p-vraag">${a.q.v}</p><p>Jouw antwoord: ${a.inv ? esc(a.inv) : '<i>niets ingevuld</i>'}</p>${uitlegHtml(a.q)}</details>`).join('')}</div>` : ''}`;
     $('#pVraag').focus({ preventScroll: true });
@@ -284,12 +294,16 @@
 
   // ---------- route ----------
   function route() {
-    const h = location.hash.slice(1);
-    if (window.PH && !PH.alles && PH.DICHT.includes(h)) { if (typeof stopKlok === 'function') stopKlok(); S = null; doos.innerHTML = PH.slot({ oefenen: 'Oefenen', proef: 'De proeftoets', tempo: 'Hoofdrekenen op tempo', herhaal: 'Herhalen' }[h], '../aanvragen.html'); doos.scrollIntoView({ behavior: 'smooth', block: 'start' }); $('#pVraag').focus({ preventScroll: true }); return; }
-    if (S && S.toets && S.modus && h !== S.modus) stopKlok();
-    if (h === 'instap' || h === 'tempo' || h === 'proef') startToets(h);
+    const h = location.hash.slice(1), [hs, hk] = h.split('-');
+    if (window.PH && !PH.alles && PH.DICHT.includes(hs)) { if (typeof stopKlok === 'function') stopKlok(); S = null; doos.innerHTML = PH.slot({ oefenen: 'Oefenen', proef: 'De proefexamens', tempo: 'Hoofdrekenen op tempo', herhaal: 'Herhalen', gaverder: 'Verder oefenen' }[hs], '../aanvragen.html'); doos.scrollIntoView({ behavior: 'smooth', block: 'start' }); $('#pVraag').focus({ preventScroll: true }); return; }
+    if (S && S.toets && S.modus && hs !== S.modus) stopKlok();
+    if (h === 'instap' && window.PH && !PH.instapMag()) { stopKlok(); S = null; doos.innerHTML = PH.instapSlot(); $('#pVraag').focus({ preventScroll: true }); }
+    else if (h === 'proef' && window.PH) { stopKlok(); S = null; doos.innerHTML = PH.examenKeuze(lees().examens, 'Elk proefexamen heeft 55 opgaven in 2 uur: eerst 17 opgaven hoofdrekenen, daarna 38 opgaven met hulpmiddelen.'); $('#pVraag').focus({ preventScroll: true }); }
+    else if (hs === 'proef' && window.PH && PH.EXAMENS.includes(+hk)) startToets('proef', +hk);
+    else if (h === 'instap' || h === 'tempo' || h === 'proef') startToets(h);
     else if (h === 'oefenen') oefenOverzicht();
     else if (h === 'herhaal' && window.PH && PH.teHerhalen(lees().et).length) oefen(PH.teHerhalen(lees().et));
+    else if (h === 'gaverder' && window.PH) { stopKlok(); oefen(PH.gaVerder(R.lijst().map(g => g.id), lees().et)); }
     else menu();
     doos.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }

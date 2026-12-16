@@ -35,5 +35,19 @@ is(PH.niveauStap(n, true), 1, '4 van 4 goed: omhoog'); is(n.niv, 2, 'nu niveau 2
 [0, 0].forEach(x => PH.niveauStap(n, !!x)); is(PH.niveauStap(n, false), -1, '3 fout van de laatste 5: omlaag'); is(n.niv, 2, 'terug naar 2');
 const m = {}; [0, 0, 0, 0].forEach(x => PH.niveauStap(m, !!x)); is(m.niv, 1, 'niet lager dan 1');
 is(PH.startNiveau(.9), 3, 'instap 90% -> 3'); is(PH.startNiveau(.6), 2, 'instap 60% -> 2'); is(PH.startNiveau(.3), 1, 'instap 30% -> 1');
+// Cirkels: 0-50 niveau 1, 50-80 niveau 2, 80-100 niveau 3; elk onderdeel van elke toets zit in precies één van de vier cirkels.
+is(PH.score(null), 0, 'niets geoefend -> 0%'); is(PH.score({ niv: 2, rij: [] }), 50, 'net op niveau 2 -> 50%'); is(PH.score({ niv: 3, laatste: [1, 1, 1, 1, 1] }), 100, 'niveau 3 en 5 goed -> 100%');
+is(PH.score({ niv: 1, rij: [1, 1, 1, 1] }) < 50, true, 'niveau 1 blijft onder 50%'); is(PH.score({ niv: 2, rij: [1, 1, 1, 1] }) < 80, true, 'niveau 2 blijft onder 80%');
+is(PH.score({ niv: 2, start: .65, rij: [] }), 65, 'instap 65% -> 65%');
+{
+  const fs = require('fs'), path = require('path');
+  const sets = { rekentoets: (() => { require('../pabo/rwt-vragen.js'); return globalThis.RWT.lijst().map(g => g.id); })() };
+  for (const v of ['aardrijkskunde', 'geschiedenis', 'natuur-en-techniek']) { const w = {}; new Function('window', fs.readFileSync(path.join(__dirname, '../pabo/tt-' + v + '.js'), 'utf8'))(w); sets[v] = w.TT.groepen.map(g => g.id); }
+  for (const [v, ids] of Object.entries(sets)) {
+    const c = (PH.CIRKELS[v] || []).flatMap(x => x.ids);
+    is(PH.CIRKELS[v] && PH.CIRKELS[v].length, 4, v + ': vier cirkels');
+    is(c.slice().sort().join(), ids.slice().sort().join(), v + ': elk onderdeel in precies één cirkel');
+  }
+}
 if (fouten) { console.log(`${fouten} fout(en)`); process.exit(1); }
 console.log('Herhaalmomenten in orde.');
