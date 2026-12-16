@@ -417,3 +417,36 @@ body.pabo .on-balk nav .on-tab{padding-left:.55rem;padding-right:.55rem}
 .p-ipadpro{bottom:auto;top:38%;left:0}
 .p-mac{top:2%}
 #filmpje .p-uitlegkop{margin-top:2.6rem}
+
+/* ===== Ronde 3 (16-12 avond): uitlijning toetskaarten en dashboard, blauwe hoe-knoppen ===== */
+.p-toetsen{grid-auto-rows:auto;row-gap:0}
+.p-toets{display:grid;grid-template-rows:subgrid;grid-row:span 7;row-gap:.6rem;margin-bottom:1.1rem;align-content:start}
+.p-toets .p-pil,.p-toets .p-vic{justify-self:start}
+.p-toets p{align-self:start}
+.p-toets .p-meta{align-self:end}
+.p-toets .p-tk,.p-toets .p-hoe{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;min-height:48px;margin:0}
+.p-hoe{background:var(--on-navy);color:#fff;text-decoration:none;border-radius:12px;padding:.6rem .8rem;line-height:1.25}
+.p-hoe:hover,.p-hoe:focus-visible{background:#1D3A8A;color:#fff}
+@media (max-width:900px){.p-toets{grid-row:span 7}}
+.p-trap{gap:1rem}
+.p-film .p-int{max-width:none}
+.p-vgd{grid-auto-rows:auto;row-gap:0}
+.p-vgd .p-kaart{display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:.9rem;margin-bottom:1rem;align-content:start}
+.p-vgd-kop{min-height:56px}
+.p-vgd-tot{margin:0}
+.p-vgd-tot.leeg{min-height:0}
+.p-vgd .p-tegels{margin-top:0;align-self:start}
+.p-vgd .p-ringen{align-self:start}
+.p-ringlink{display:flex;justify-content:space-between;gap:.6rem;width:100%;color:inherit;text-decoration:none;border-radius:8px;padding:.15rem .3rem;margin:0 -.3rem}
+.p-ringlink:hover,.p-ringlink:focus-visible{background:#EEF2FB;color:var(--on-navy)}
+.p-ringlink>span:first-child{text-decoration:underline;text-underline-offset:3px;text-decoration-color:#B8C2D9}
+.p-toetsen .p-toets a.p-hoe,.p-toetsen .p-toets a.p-hoe:hover{color:#fff}
+.p-vgd .p-ringvak[open]{grid-template-columns:1fr;justify-items:center;gap:.8rem}
+.p-vgd .p-ringvak[open] .p-ringlijst{width:100%}
+.p-vgd .p-ringlijst li{padding:.35rem .5rem}
+.p-vgd .p-ringlink>span:first-child{flex:1;min-width:0}
+.p-vgd .p-ringwaarde{flex:0 0 auto}
+.p-vgd .p-kaart{row-gap:.7rem}
+.p-vgd .p-ringwrap{align-self:start}
+@media (max-width:640px){body.pabo .wrap,body.pabo .vp-held{padding-left:18px!important;padding-right:18px!important;box-sizing:border-box}}
+@media (max-width:640px){.p-stap.p-stap4{grid-auto-rows:auto}}

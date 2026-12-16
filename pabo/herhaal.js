@@ -47,7 +47,7 @@
     const lic = JSON.parse(W.localStorage.getItem('pabo-licentie') || 'null');
     alles = !!(lic && lic.code && lic.tot && lic.tot >= dag()) || (test && W.localStorage.getItem('pabo-alles') === '1');
   } catch (e) { /* geen opslag: dicht */ }
-  const DICHT = ['oefenen', 'proef', 'tempo', 'herhaal', 'gaverder'];
+  const DICHT = ['oefenen', 'oefen', 'proef', 'tempo', 'herhaal', 'gaverder'];
   const slot = (wat, aanvragen) => `<div class="p-kaart p-slot"><span class="p-label">Volledige toegang</span><h2 tabindex="-1" id="pVraag">${wat} hoort bij volledige toegang</h2>
     <p>De instaptoets is gratis. Met volledige toegang oefen je adaptief op drie niveaus per onderdeel, met uitleg bij elke fout, herhaalmomenten en proeftoetsen zoals de echte. Voor alle vier de toetsen, een jaar lang, voor €39.</p>
     <div class="p-knoppen"><a class="on-knop on-knop-actie" href="${aanvragen.replace('aanvragen.html', 'toegang.html')}">Bekijk volledige toegang</a><a class="on-knop on-knop-rand" href="#instap">Doe eerst de gratis instaptoets</a></div></div>`;
@@ -95,9 +95,9 @@
   // Eén cirkel per domein. Tik je erop, dan zie je de onderwerpen van dat domein met elk een balkje.
   // domeinen: [{ naam, ids: [{id, naam}] }], per: voortgang per onderwerp.
   const balk = p => `<svg class="p-mini" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="8" rx="4" fill="#E6E9F0"/>${p ? `<rect width="${Math.max(p, 4)}" height="8" rx="4" fill="${KLEUR[nivVanScore(p) - 1]}"/>` : ''}</svg>`;
-  const ringen = (domeinen, per, esc) => `<div class="p-ringen">${domeinen.map(d => { const p = gemiddeld(d.ids.map(x => x.id), per); return `<details class="p-ringvak"><summary>${ring(p, d.naam)}<span class="p-ringnaam">${esc(d.naam)}</span></summary>
-    <ul class="p-ringlijst">${d.ids.map(x => { const q = score(per[x.id]); return `<li><span>${esc(x.id)} ${esc(x.naam)}</span><span class="p-ringwaarde">${balk(q)}<small>${q}%</small></span></li>`; }).join('')}</ul></details>`; }).join('')}</div>
-    <p class="p-ringuitleg"><span><i class="p-stip rood"></i>0 tot 50%: niveau 1</span><span><i class="p-stip oranje"></i>50 tot 80%: niveau 2</span><span><i class="p-stip groen"></i>80 tot 100%: niveau 3, toetsklaar</span></p>`;
+  const ringen = (domeinen, per, esc, oefenUrl) => `<div class="p-ringen">${domeinen.map(d => { const p = gemiddeld(d.ids.map(x => x.id), per); return `<details class="p-ringvak"><summary>${ring(p, d.naam)}<span class="p-ringnaam">${esc(d.naam)}</span></summary>
+    <ul class="p-ringlijst">${d.ids.map(x => { const q = score(per[x.id]); const t = `<span>${esc(x.id)} ${esc(x.naam)}</span><span class="p-ringwaarde">${balk(q)}<small>${q}%</small></span>`; return `<li>${oefenUrl ? `<a class="p-ringlink" href="${oefenUrl}#oefen-${esc(x.id)}">${t}</a>` : t}</li>`; }).join('')}</ul></details>`; }).join('')}</div>
+    <p class="p-ringuitleg"><span><i class="p-stip rood"></i>0 tot 50% beheersing: niveau 1</span><span><i class="p-stip oranje"></i>50 tot 80% beheersing: niveau 2</span><span><i class="p-stip groen"></i>80 tot 100% beheersing: niveau 3, toetsklaar</span></p>`;
   // Ga verder: net als in de vakken van Op Niveau kiest de site wat je nu oefent. Eerst wat vandaag herhaald moet worden,
   // daarna de onderwerpen met de laagste score. Een ronde mengt drie onderwerpen.
   function gaVerder(ids, per, nu) {
@@ -118,8 +118,8 @@
   // Voor de instaptoets ligt er een kader over de cirkels. Zonder volledige toegang is één instaptoets gratis:
   // daarna gaan de andere toetsen op slot en vraagt het kader om volledige toegang.
   // instapUrl: link naar de instaptoets van deze toets; toegangUrl: link naar de prijspagina.
-  function ringenOfSlot(domeinen, per, esc, instapGedaanHier, instapUrl, toegangUrl) {
-    if (instapGedaanHier) return ringen(domeinen, per, esc);
+  function ringenOfSlot(domeinen, per, esc, instapGedaanHier, instapUrl, toegangUrl, oefenUrl) {
+    if (instapGedaanHier) return ringen(domeinen, per, esc, oefenUrl);
     const mag = instapMag();
     return `<div class="p-ringwrap"><div class="p-ringen p-ringen-leeg" aria-hidden="true">${domeinen.map(d => `<div class="p-ringvak"><span class="p-ring">${ringSvg(0)}</span><span class="p-ringnaam">${esc(d.naam)}</span></div>`).join('')}</div>
       <div class="p-ringslot${mag ? '' : ' op-slot'}">${mag

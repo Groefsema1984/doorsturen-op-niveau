@@ -524,6 +524,8 @@ MORFOLOGIK_RULE_NL_NL | the | In "How the Grinch Stole Christmas!" van Dr. Seuss
 MORFOLOGIK_RULE_NL_NL | the | the White House
 MORFOLOGIK_RULE_NL_NL | the | the station?
 MORFOLOGIK_RULE_NL_NL | three | One, two, three, four: één, twee, drie, vier.
+MORFOLOGIK_RULE_NL_NL | toetsklaar | 0 tot 50% beheersing: niveau 1, basis50 tot 80% beheersing: niveau 2, toetsniveau80 tot 100% beheersing: niveau 3, toetsklaar
+MORFOLOGIK_RULE_NL_NL | toetsklaar | 0 tot 50% beheersing: niveau 150 tot 80% beheersing: niveau 280 tot 100% beheersing: niveau 3, toetsklaar
 MORFOLOGIK_RULE_NL_NL | toetsklaar | 0 tot 50%: niveau 1, basis50 tot 80%: niveau 2, toetsniveau80 tot 100%: niveau 3, toetsklaar
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. Maak je 4 van de 5 vragen goed, dan ga je een niveau omhoog en worden de vragen moeilijker. 
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. Maak je 4 van de 5 vragen goed, dan worden ze moeilijker. Vragen die fout gingen, komen late
@@ -587,6 +589,7 @@ NL_CHECKCASE_OPA | Opa | In alinea 2 staat: "Opa keek me aan alsof ik had voorge
 NL_CHECKCASE_OPA | Opa | Wij vieren Kerst bij Opa en Oma.
 NL_CHECKCASE_PABO | Pabo | Contact · Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Hoe Pabo op Niveau met gegevens omgaat: geen account, geen naam, voortgang alleen op je eigen apparaat.
+NL_CHECKCASE_PABO | Pabo | Met Pabo op Niveau oefen je gericht voor de landelijke reken- en wiskundetoets voor de pabo (RWT). Je begint met een gratis instaptoets. Daarna oefen je alleen 
 NL_CHECKCASE_PABO | Pabo | Met Pabo op Niveau oefen je gericht voor de reken- en wiskundetoets (RWT). Je begint met een gratis instaptoets. Daarna oefen je alleen wat nog niet goed gaat, 
 NL_CHECKCASE_PABO | Pabo | Met Pabo op Niveau oefen je gericht voor de toelatingstoets aardrijkskunde. Je begint met een gratis instaptoets. Daarna oefen je alleen wat nog niet goed gaat,
 NL_CHECKCASE_PABO | Pabo | Met Pabo op Niveau oefen je gericht voor de toelatingstoets geschiedenis. Je begint met een gratis instaptoets. Daarna oefen je alleen wat nog niet goed gaat, o

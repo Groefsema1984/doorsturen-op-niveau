@@ -356,13 +356,14 @@
     const h = location.hash.slice(1);
     stopProefKlok();
     const [hs, hk] = h.split('-');
-    if (window.PH && !PH.alles && PH.DICHT.includes(hs)) { if (typeof stopKlok === 'function') stopKlok(); S = null; doos.innerHTML = PH.slot({ oefenen: 'Oefenen', proef: 'De proefexamens', tempo: 'Hoofdrekenen op tempo', herhaal: 'Herhalen', gaverder: 'Verder oefenen' }[hs], '../aanvragen.html'); doos.scrollIntoView({ behavior: 'smooth', block: 'start' }); $('#pVraag').focus({ preventScroll: true }); return; }
+    if (window.PH && !PH.alles && PH.DICHT.includes(hs)) { if (typeof stopKlok === 'function') stopKlok(); S = null; doos.innerHTML = PH.slot({ oefenen: 'Oefenen', oefen: 'Oefenen', proef: 'De proefexamens', tempo: 'Hoofdrekenen op tempo', herhaal: 'Herhalen', gaverder: 'Verder oefenen' }[hs], '../aanvragen.html'); doos.scrollIntoView({ behavior: 'smooth', block: 'start' }); $('#pVraag').focus({ preventScroll: true }); return; }
     if (h === 'instap' && window.PH && !PH.instapMag()) { S = null; doos.innerHTML = PH.instapSlot(); $('#pVraag').focus({ preventScroll: true }); }
     else if (h === 'instap') startToets(h);
     else if (h === 'proef' && window.PH) { S = null; doos.innerHTML = PH.examenKeuze(lees().examens, 'Elk proefexamen heeft 60 meerkeuzevragen in 120 minuten, verdeeld over de onderdelen zoals in de echte toets.'); $('#pVraag').focus({ preventScroll: true }); }
     else if (hs === 'proef' && window.PH && PH.EXAMENS.includes(+hk)) startToets('proef', +hk);
     else if (h === 'proef') startToets(h);
     else if (h === 'oefenen') oefenOverzicht();
+    else if (hs === 'oefen' && T.groepen.map(g => g.id).includes(h.slice(6))) { oefen([h.slice(6)]); }
     else if (h === 'herhaal' && window.PH && PH.teHerhalen(lees().g).length) oefen(PH.teHerhalen(lees().g));
     else if (h === 'gaverder' && window.PH) oefen(PH.gaVerder(T.groepen.map(g => g.id), lees().g));
     else menu();
