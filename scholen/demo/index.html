@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="nl">
+<html lang="nl" data-thema="licht">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; media-src 'self'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://pgdnappzbdlukhtjpkhk.supabase.co; media-src 'self'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Op Niveau bekijken met uw democode · Voor scholen</title>
 <meta name="description" content="Bekijk Op Niveau met de democode van uw school: alle vakken open, het dashboard van de leerkracht en van de school, en uitlegfilmpjes per groep.">
@@ -15,8 +16,8 @@
 <link rel="icon" href="../../huisstijl/logo/icoon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../huisstijl/logo/png/icoon-vierkant-180.png">
 <link rel="stylesheet" href="../../huisstijl/op-niveau.css">
-<link rel="stylesheet" href="../../site.css?v=25">
-<link rel="stylesheet" href="demo.css?v=1">
+<link rel="stylesheet" href="../../site.css?v=34">
+<link rel="stylesheet" href="demo.css?v=8">
 <script src="../../js/winkel.js"></script>
 </head>
 <body class="on-body">
@@ -25,10 +26,10 @@
   <img class="on-golf" src="../../huisstijl/logo/golfpijl.svg" alt="">
   <div class="on-balk">
     <a href="../../"><img class="on-woordmerk" src="../../huisstijl/logo/woordmerk-algemeen-licht.svg" alt="Op Niveau" width="150" height="44"></a>
-    <nav aria-label="Hoofdmenu">
-      <a class="on-tab" href="../../#apps">De apps</a><a class="on-tab" href="../../#hoe">Zo werkt het</a><a class="on-tab" href="../../prijzen.html">Prijzen</a><a class="on-tab aan" aria-current="page" href="../../scholen.html">Voor scholen</a>
+    <nav aria-label="Demo">
+      <a class="on-tab" href="#code">Als leerling</a><a class="on-tab" href="#leerkracht">Dashboards</a><a class="on-tab" href="#van-fout-naar-uitleg">Van fout naar uitleg</a><a class="on-tab" href="#filmpjes">Filmpjes</a>
     </nav>
-    <div class="on-rechts menu-rechts"><a href="../../account.html">Inloggen</a><a class="on-knop on-knop-actie" href="../../account.html?aanmelden=1">Aanmelden</a></div>
+    <div class="on-rechts menu-rechts"><a class="on-knop on-knop-actie" href="#contact">Kennismaken</a></div>
   </div>
   <div class="held">
     <div class="on-label geel">Voor scholen</div>
@@ -44,34 +45,61 @@
   <div class="sectiekop">
     <div class="on-label">Stap 1 · Als leerling</div>
     <h2>Open de vakken met uw democode</h2>
-    <p>De democode staat in onze mail aan uw school. Hij werkt 30 dagen, in elk vak en op elk apparaat. Elk apparaat krijgt een eigen proefleerling. Na 30 dagen wordt alles gewist. Er komen geen namen in.</p>
+    <p>De democode staat in onze mail aan uw school. U ziet dan precies wat een leerling ziet: het startscherm met alle vakken. Kies een vak, doe de instaptoets en ga met <b>← Alle vakken</b> terug om het volgende vak te kiezen. Op het startscherm ziet u de voortgang per vak groeien, en met <b>Opnieuw beginnen</b> maakt u alles weer leeg. De code werkt 30 dagen, in elk vak en op elk apparaat. Elk apparaat krijgt een eigen proefleerling. Na 30 dagen wordt alles gewist. Er komen geen namen in.</p>
   </div>
   <div class="on-kaart dm-invoer">
     <label for="dmCode"><b>Uw democode</b></label>
-    <div class="rij"><input id="dmCode" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="ABCD-EFGH"><span id="dmUitleg" class="klein">Typ de code en kies hieronder een vak.</span></div>
+    <div class="rij"><input id="dmCode" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="ABCD-EFGH"><span id="dmUitleg" class="klein">Typ de code uit onze mail (8 tekens).</span></div>
+    <p class="dm-start"><button type="button" id="dmStart" class="on-knop on-knop-actie dicht">Open als leerling</button></p>
+    <p class="klein">Werkt de code niet? Een democode werkt 30 dagen. Via <a href="#contact">Kennismaken</a> vraagt u een nieuwe aan.</p>
   </div>
-  <div class="dm-vakken"><a class="dm-vak" data-vak="https://rekenenopniveau.nl/" href="https://rekenenopniveau.nl/"><img src="../../huisstijl/logo/vak/rekenen.svg" alt="" width="48" height="48"><b>Rekenen</b><small>Open met de democode</small></a><a class="dm-vak" data-vak="https://taal-op-niveau.nl/" href="https://taal-op-niveau.nl/"><img src="../../huisstijl/logo/vak/taal.svg" alt="" width="48" height="48"><b>Taal</b><small>Open met de democode</small></a><a class="dm-vak" data-vak="https://op-niveau.nl/begrijpend-lezen/" href="https://op-niveau.nl/begrijpend-lezen/"><img src="../../huisstijl/logo/vak/begrijpend-lezen.svg" alt="" width="48" height="48"><b>Begrijpend lezen</b><small>Open met de democode</small></a><a class="dm-vak" data-vak="https://engelsopniveau.nl/" href="https://engelsopniveau.nl/"><img src="../../huisstijl/logo/vak/engels.svg" alt="" width="48" height="48"><b>Engels</b><small>Open met de democode</small></a><a class="dm-vak" data-vak="https://topoopniveau.nl/" href="https://topoopniveau.nl/"><img src="../../huisstijl/logo/vak/topo.svg" alt="" width="48" height="48"><b>Topografie</b><small>Open met de democode</small></a><a class="dm-vak" data-vak="https://typenopniveau.nl/" href="https://typenopniveau.nl/"><img src="../../huisstijl/logo/vak/typen.svg" alt="" width="48" height="48"><b>Typen</b><small>Open met de democode</small></a></div>
+  <div class="dm-vakken"><a class="dm-vak" data-vak="https://rekenenopniveau.nl/" href="https://rekenenopniveau.nl/"><img src="../../huisstijl/logo/vak/rekenen.svg" alt="" width="48" height="48"><b>Rekenen</b><small>Open als leerling</small></a><a class="dm-vak" data-vak="https://taal-op-niveau.nl/" href="https://taal-op-niveau.nl/"><img src="../../huisstijl/logo/vak/taal.svg" alt="" width="48" height="48"><b>Taal</b><small>Open als leerling</small></a><a class="dm-vak" data-vak="https://op-niveau.nl/begrijpend-lezen/" href="https://op-niveau.nl/begrijpend-lezen/"><img src="../../huisstijl/logo/vak/begrijpend-lezen.svg" alt="" width="48" height="48"><b>Begrijpend lezen</b><small>Open als leerling</small></a><a class="dm-vak" data-vak="https://engelsopniveau.nl/" href="https://engelsopniveau.nl/"><img src="../../huisstijl/logo/vak/engels.svg" alt="" width="48" height="48"><b>Engels</b><small>Open als leerling</small></a><a class="dm-vak" data-vak="https://topoopniveau.nl/" href="https://topoopniveau.nl/"><img src="../../huisstijl/logo/vak/topo.svg" alt="" width="48" height="48"><b>Topografie</b><small>Open als leerling</small></a><a class="dm-vak" data-vak="https://typenopniveau.nl/" href="https://typenopniveau.nl/"><img src="../../huisstijl/logo/vak/typen.svg" alt="" width="48" height="48"><b>Typen</b><small>Open als leerling</small></a><a class="dm-vak" data-vak="https://geschiedenisopniveau.nl/" href="https://geschiedenisopniveau.nl/uitleg/"><img src="../../huisstijl/logo/vak/geschiedenis.svg" alt="" width="48" height="48"><b>Geschiedenis</b><small>Open als leerling</small></a><a class="dm-vak" data-vak="https://natuurentechniekopniveau.nl/" href="https://natuurentechniekopniveau.nl/uitleg/"><img src="../../huisstijl/logo/vak/natuur.svg" alt="" width="48" height="48"><b>Natuur en techniek</b><small>Open als leerling</small></a><a class="dm-vak" data-vak="https://verkeeropniveau.nl/" href="https://verkeeropniveau.nl/uitleg/"><img src="../../huisstijl/logo/vak/verkeer.svg" alt="" width="48" height="48"><b>Verkeer</b><small>Open als leerling</small></a><a class="dm-vak" data-vak="https://burgerschapopniveau.nl/" href="https://burgerschapopniveau.nl/uitleg/"><img src="../../huisstijl/logo/vak/burgerschap.svg" alt="" width="48" height="48"><b>Burgerschap</b><small>Open als leerling</small></a></div>
   <p class="klein">Het vak opent met een proefleerling in groep 6. Begin met de instaptoets: die zoekt het niveau. Maak daarna expres een fout en kijk wat er gebeurt: het kind krijgt hulp en uitleg, en later komt de vraag terug. Wilt u een andere groep bekijken? Open het vak dan op een tweede apparaat of in een privévenster.</p>
-  <p class="klein">Werkt een vak niet op het schoolnetwerk? Vraag uw ICT'er om op-niveau.nl en de vaksites (zoals rekenenopniveau.nl) door te laten.</p>
-  <p class="klein">Binnenkort ook: Geschiedenis, Natuur en techniek, Verkeer en Burgerschap.</p>
+  <p class="klein">Werkt een vak niet op het schoolnetwerk? Vraag uw ICT'er dan om deze adressen door te laten: op-niveau.nl, rekenenopniveau.nl, taal-op-niveau.nl, engelsopniveau.nl, topoopniveau.nl, typenopniveau.nl, geschiedenisopniveau.nl, natuurentechniekopniveau.nl, verkeeropniveau.nl en burgerschapopniveau.nl.</p>
 </section>
 
 <section id="leerkracht">
   <div class="sectiekop">
     <div class="on-label">Stap 2 · Als leerkracht en directie</div>
     <h2>Bekijk de dashboards</h2>
-    <p>Met een verzonnen groep. Er gaat niets naar een server.</p>
+    <p>Zie wat u net als leerling deed, maar dan door de ogen van de leerkracht. Of bekijk meteen een voorbeeld met een verzonnen groep, zonder code.</p>
+  </div>
+  <div class="on-kaart dm-klas">
+    <h3>Uw demoklas</h3>
+    <p>De proefleerlingen van uw democode staan in het dashboard van de leerkracht als Proefleerling 1, 2, 3 enzovoort. Zo ziet u welke fouten er gemaakt zijn en welke hulp er kwam. Er staan geen namen in. Gebruik dezelfde democode als bij Stap 1.</p>
+    <p><button type="button" id="dmKlas" class="on-knop on-knop-turkoois">Bekijk als leerkracht</button></p>
   </div>
   <div class="dm-twee">
     <div class="on-kaart">
       <h3>Dashboard van de leerkracht</h3>
-      <p>Signalen, denkfouten, voorstellen voor instructiegroepjes en werkbladen op maat. Log in met de code <b>DEMO</b>.</p>
-      <p><a class="on-knop on-knop-turkoois" href="https://rekenenopniveau.nl/uwschool/#docent">Open het dashboard</a></p>
+      <p>Met een verzonnen groep. Signalen, denkfouten, voorstellen voor instructiegroepjes en werkbladen op maat. Er gaat niets naar een server.</p>
+      <p><a class="on-knop on-knop-turkoois" href="https://rekenenopniveau.nl/uwschool/#docent-voorbeeld">Open het voorbeeld</a></p>
     </div>
     <div class="on-kaart">
       <h3>Kwaliteitsdashboard voor directie en IB</h3>
       <p>Beheersing en groei per groep, de vaakste denkfouten schoolbreed en de groepen die aandacht nodig hebben. Het bestuur ziet alleen totalen.</p>
-      <p><a class="on-knop on-knop-turkoois" href="https://rekenenopniveau.nl/kwaliteit/">Open het kwaliteitsdashboard</a></p>
+      <p><a class="on-knop on-knop-turkoois" href="https://rekenenopniveau.nl/kwaliteit/?demo#overzicht">Open het voorbeeld</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="van-fout-naar-uitleg">
+  <div class="sectiekop">
+    <div class="on-label">Voorbeeld uit Rekenen</div>
+    <h2>Van fout naar uitleg</h2>
+    <p>Zo gaat het als een kind een fout maakt. Probeer het zelf met de democode: maak expres twee keer dezelfde fout.</p>
+  </div>
+  <ol class="dm-stappen">
+    <li><b>De vraag</b><span class="dm-som">0,4 &times; 10 = ?</span><span>Het kind antwoordt 0,40.</span></li>
+    <li><b>Eerste fout: een hint</b><span>Het kind krijgt een tip en mag het nog een keer proberen.</span></li>
+    <li><b>Tweede fout: uitleg en een filmpje</b><span>Een korte uitleg bij deze denkfout, met de knop &ldquo;Bekijk de uitleg&rdquo;. Kijken is nooit verplicht. Daarna volgt een makkelijkere vraag over hetzelfde onderwerp.</span></li>
+    <li><b>De leerkracht ziet de denkfout</b><span>In het dashboard staat bij deze leerling &ldquo;Komma en machten van 10&rdquo;, met een tip voor de instructie: oefen met een plaatswaardekaart en laat eerst schatten.</span></li>
+  </ol>
+  <div class="dm-twee">
+    <figure class="dm-film"><video controls playsinline preload="none" poster="../../uitleg/films/rekenen/g8-komma-schuiven-poster.jpg"><source src="../../uitleg/films/rekenen/g8-komma-schuiven.mp4" type="video/mp4"><track kind="subtitles" srclang="nl" label="Nederlands" src="../../uitleg/films/rekenen/g8-komma-schuiven.vtt" default>Uw browser kan dit filmpje niet afspelen.</video><figcaption>Het filmpje dat het kind bij deze fout aangeboden krijgt: Keer en gedeeld door 10 en 100</figcaption></figure>
+    <div class="on-kaart">
+      <h3>Wat doet u hiermee in uw les?</h3>
+      <p>Het dashboard zet leerlingen met dezelfde denkfout bij elkaar in een instructiegroepje en maakt er een werkblad bij. Zo kiest u in een paar minuten wie morgen even bij u aan de instructietafel komt.</p>
     </div>
   </div>
 </section>
@@ -99,30 +127,14 @@
     <h2>Zo werkt het, in beeld</h2>
   </div>
   <div class="dm-twee">
-    <figure class="dm-film groot"><video controls playsinline preload="none" poster="../../media/uitleg-leerkracht-scholen-poster.jpg"><source src="../../media/uitleg-leerkracht-scholen.mp4" type="video/mp4">Uw browser kan dit filmpje niet afspelen.</video><figcaption><b>Voor de leerkracht</b> · van envelop tot dashboard, ruim vijf minuten</figcaption></figure>
-    <figure class="dm-film groot"><video controls playsinline preload="none" poster="../../media/uitleg-poster.jpg?v=4"><source src="../../media/uitleg-v4.mp4?v=5" type="video/mp4">Uw browser kan dit filmpje niet afspelen.</video><figcaption><b>Voor de leerling</b> · instaptoets, oefenen, uitleg en herhalen, drie minuten</figcaption></figure>
+    <figure class="dm-film groot"><video controls playsinline preload="none" poster="../../media/uitleg-leerkracht-scholen-poster.jpg?v=2"><source src="../../media/uitleg-leerkracht-scholen.mp4?v=2" type="video/mp4">Uw browser kan dit filmpje niet afspelen.</video><figcaption><b>Voor de leerkracht</b> · van envelop tot dashboard, ruim vijf minuten</figcaption></figure>
+    <figure class="dm-film groot"><video controls playsinline preload="none" poster="../../media/zo-werkt-op-niveau-poster.jpg"><source src="../../media/zo-werkt-op-niveau.mp4" type="video/mp4">Uw browser kan dit filmpje niet afspelen.</video><figcaption><b>Voor de leerling</b> · instaptoets, oefenen, uitleg en herhalen, drie minuten</figcaption></figure>
   </div>
   <div class="sectiekop dm-tussen">
-    <h3>Uitlegfilmpjes Rekenen, per groep</h3>
-    <p>Korte uitleg van ongeveer een minuut, met voorleesstem en ondertitels. Het kind ziet het filmpje in de app bij het onderwerp. Hieronder staan ook de filmpjes voor Taal. Begrijpend lezen en de andere vakken volgen binnenkort.</p>
+    <h3>Uitlegfilmpjes: één voorbeeld per vak</h3>
+    <p>In de app staan per vak korte uitlegfilmpjes van ongeveer een minuut, met voorleesstem en ondertitels. Maakt een kind twee keer een fout bij hetzelfde onderwerp, dan biedt de app het passende filmpje aan. Hier ziet u per vak één voorbeeld. Voor de andere vakken volgen de filmpjes binnenkort.</p>
   </div>
-<details class="dm-groep"><summary>Groep 3 <small>4 filmpjes</small></summary><div class="dm-films"><figure class="dm-film"><video controls playsinline preload="none" poster="../../media/uitlegfilmpjes/rekenen/g3-splitsen-poster.jpg"><source src="../../media/uitlegfilmpjes/rekenen/g3-splitsen.mp4" type="video/mp4"><track kind="subtitles" srclang="nl" label="Nederlands" src="../../media/uitlegfilmpjes/rekenen/g3-splitsen.vtt">Uw browser kan dit filmpje niet afspelen.</video><figcaption>Splitsen tot 10</figcaption></figure><figure class="dm-film"><video controls playsinline preload="none" poster="../../media/uitlegfilmpjes/rekenen/g3-erbij-eraf-poster.jpg"><source src="../../media/uitlegfilmpjes/rekenen/g3-erbij-eraf.mp4" type="video/mp4"><track kind="subtitles" srclang="nl" label="Nederlands" src="../../media/uitlegfilmpjes/rekenen/g3-erbij-eraf.vtt">Uw browser kan dit filmpje niet afspelen.</video><figcaption>Erbij en eraf tot 10</figcaption></figure><figure class="dm-film"><video controls playsinline preload="none" poster="../../media/uitlegfilmpjes/rekenen/g3-getallenlijn-20-poster.jpg"><source src="../../media/uitlegfilmpjes/rekenen/g3-getallenlijn-20.mp4" type="video/mp4"><track kind="subtitles" srclang="nl" label="Nederlands" src="../../media/uitlegfilmpjes/rekenen/g3-getallenlijn-20.vtt">Uw browser kan dit filmpje niet afspelen.</video><figcaption>Tellen tot 20 op de getallenlijn</figcaption></figure><figure class="dm-film"><video controls playsinline preload="none" poster="../../media/uitlegfilmpjes/rekenen/g3-over-tien-poster.jpg"><source src="../../media/uitlegfilmpjes/rekenen/g3-over-tien.mp4" type="video/mp4"><track kind="subtitles" srclang="nl" label="Nederlands" src="../../media/uitlegfilmpjes/rekenen/g3-over-tien.vtt">Uw browser kan dit filmpje niet afspelen.</video><figcaption>Over de tien</figcaption></figure></div></details>
-<details class="dm-groep"><summary>Groep 4 <small>4 filmpjes</small></summary><div class="dm-films"><figure class="dm-film"><video controls playsinline preload="none" poster="../../media/uitlegfilmpjes/rekenen/g4-tientallen-poster.jpg"><source src="../../media/uitlegfilmpjes/rekenen/g4-tientallen.mp4" type="video/mp4"><track kind="subtitles" srclang="nl" label="Nederlands" src="../../media/uitlegfilmpjes/rekenen/g4-tientallen.vtt">Uw browser kan dit filmpje niet afspelen.</video><figcaption>Tientallen en eenheden</figcaption></figure><figure class="dm-film"><video controls playsinline preload="none" poster="../../media/uitlegfilmpjes/rekenen/g4-plus-tot-100-poster.jpg"><source src="../../media/uitlegfilmpjes/rekenen/g4-plus-tot-100.mp4" type="video/mp4"><track kind="subtitles" srclang="nl" label="Nederlands" src="../../media/uitlegfilmpjes/rekenen/g4-plus-tot-100.vtt">Uw browser kan dit filmpje niet afspelen.</video><figcaption>Plussommen tot 100</figcaption></figure><figure class="dm-film"><video controls playsinline preload="none" poster="../../media/uitlegfilmpjes/rekenen/g4-keer-poster.jpg"><source src="../../media/uitlegfilmpjes/rekenen/g4-keer.mp4" type="video/mp4"><track kind="subtitles" srclang="nl" label="Nederlands" src="../../media/uitlegfilmpjes/rekenen/g4-keer.vtt">Uw browser kan dit filmpje niet afspelen.</video><figcaption>Keer is groepjes</figcaption></figure><figure class="dm-film"><video controls playsinline preload="none" poster="../../media/uitlegfilmpjes/rekenen/g4-klok-poster.jpg"><source src="../../media/uitlegfilmpjes/rekenen/g4-klok.mp4" type="video/mp4"><track kind="subtitles" srclang="nl" label="Nederlands" src="../../media/uitlegfilmpjes/rekenen/g4-klok.vtt">Uw browser kan dit filmpje niet afspelen.</video><figcaption>Klokkijken: hele en halve uren</figcaption></figure></div></details>
-<details class="dm-groep" open><summary>Groep 5 <small>4 filmpjes</small></summary><div class="dm-films"><figure class="dm-film"><video controls playsinline preload="none" poster="../../media/uitlegfilmpjes/rekenen/g5-delen-poster.jpg"><source src="../../media/uitlegfilmpjes/rekenen/g5-delen.mp4" type="video/mp4"><track kind="subtitles" srclang="nl" label="Nederlands" src="../../media/uitlegfilmpjes/rekenen/g5-delen.vtt" default>Uw browser kan dit filmpje niet afspelen.</video><figcaption>Delen is eerlijk verdelen</figcaption></figure><figure class="dm-film"><video controls playsinline preload="none" poster="../../media/uitlegfilmpjes/rekenen/g5-tot-1000-poster.jpg"><source src="../../media/uitlegfilmpjes/rekenen/g5-tot-1000.mp4" type="video/mp4"><track kind="subtitles" srclang="nl" label="Nederlands" src="../../media/uitlegfilmpjes/rekenen/g5-tot-1000.vtt" default>Uw browser kan dit filmpje niet afspelen.</video><figcaption>Getallen tot 1000</figcaption></figure><figure class="dm-film"><video controls playsinline preload="none" poster="../../media/uitlegfilmpjes/rekenen/g5-kwartier-poster.jpg"><source src="../../media/uitlegfilmpjes/rekenen/g5-kwartier.mp4" type="video/mp4"><track kind="subtitles" srclang="nl" label="Nederlands" src="../../media/uitlegfilmpjes/rekenen/g5-kwartier.vtt" default>Uw browser kan dit filmpje niet afspelen.</video><figcaption>Klokkijken: kwart over en kwart voor</figcaption></figure><figure class="dm-film"><video controls playsinline preload="none" poster="../../media/uitlegfilmpjes/rekenen/g5-plus-tot-1000-poster.jpg"><source src="../../media/uitlegfilmpjes/rekenen/g5-plus-tot-1000.mp4" type="video/mp4"><track kind="subtitles" srclang="nl" label="Nederlands" src="../../media/uitlegfilmpjes/rekenen/g5-plus-tot-1000.vtt" default>Uw browser kan dit filmpje niet afspelen.</video><figcaption>Plus en min tot 1000</figcaption></figure></div></details>
-<details class="dm-groep"><summary>Groep 6 <small>4 filmpjes</small></summary><div class="dm-films"><figure class="dm-film"><video controls playsinline preload="none" poster="../../media/uitlegfilmpjes/rekenen/g6-breuken-poster.jpg"><source src="../../media/uitlegfilmpjes/rekenen/g6-breuken.mp4" type="video/mp4"><track kind="subtitles" srclang="nl" label="Nederlands" src="../../media/uitlegfilmpjes/rekenen/g6-breuken.vtt" default>Uw browser kan dit filmpje niet afspelen.</video><figcaption>Breuken: delen van een geheel</figcaption></figure><figure class="dm-film"><video controls playsinline preload="none" poster="../../media/uitlegfilmpjes/rekenen/g6-kommagetallen-poster.jpg"><source src="../../media/uitlegfilmpjes/rekenen/g6-kommagetallen.mp4" type="video/mp4"><track kind="subtitles" srclang="nl" label="Nederlands" src="../../media/uitlegfilmpjes/rekenen/g6-kommagetallen.vtt" default>Uw browser kan dit filmpje niet afspelen.</video><figcaption>Kommagetallen</figcaption></figure><figure class="dm-film"><video controls playsinline preload="none" poster="../../media/uitlegfilmpjes/rekenen/g6-cijferen-plus-poster.jpg"><source src="../../media/uitlegfilmpjes/rekenen/g6-cijferen-plus.mp4" type="video/mp4"><track kind="subtitles" srclang="nl" label="Nederlands" src="../../media/uitlegfilmpjes/rekenen/g6-cijferen-plus.vtt" default>Uw browser kan dit filmpje niet afspelen.</video><figcaption>Cijferend optellen</figcaption></figure><figure class="dm-film"><video controls playsinline preload="none" poster="../../media/uitlegfilmpjes/rekenen/g6-keer-splitsen-poster.jpg"><source src="../../media/uitlegfilmpjes/rekenen/g6-keer-splitsen.mp4" type="video/mp4"><track kind="subtitles" srclang="nl" label="Nederlands" src="../../media/uitlegfilmpjes/rekenen/g6-keer-splitsen.vtt" default>Uw browser kan dit filmpje niet afspelen.</video><figcaption>Keersommen slim splitsen</figcaption></figure></div></details>
-<details class="dm-groep"><summary>Groep 7 <small>4 filmpjes</small></summary><div class="dm-films"><figure class="dm-film"><video controls playsinline preload="none" poster="../../media/uitlegfilmpjes/rekenen/g7-procenten-poster.jpg"><source src="../../media/uitlegfilmpjes/rekenen/g7-procenten.mp4" type="video/mp4"><track kind="subtitles" srclang="nl" label="Nederlands" src="../../media/uitlegfilmpjes/rekenen/g7-procenten.vtt" default>Uw browser kan dit filmpje niet afspelen.</video><figcaption>Procenten</figcaption></figure><figure class="dm-film"><video controls playsinline preload="none" poster="../../media/uitlegfilmpjes/rekenen/g7-breuken-vergelijken-poster.jpg"><source src="../../media/uitlegfilmpjes/rekenen/g7-breuken-vergelijken.mp4" type="video/mp4"><track kind="subtitles" srclang="nl" label="Nederlands" src="../../media/uitlegfilmpjes/rekenen/g7-breuken-vergelijken.vtt" default>Uw browser kan dit filmpje niet afspelen.</video><figcaption>Breuken vergelijken</figcaption></figure><figure class="dm-film"><video controls playsinline preload="none" poster="../../media/uitlegfilmpjes/rekenen/g7-delen-happen-poster.jpg"><source src="../../media/uitlegfilmpjes/rekenen/g7-delen-happen.mp4" type="video/mp4"><track kind="subtitles" srclang="nl" label="Nederlands" src="../../media/uitlegfilmpjes/rekenen/g7-delen-happen.vtt" default>Uw browser kan dit filmpje niet afspelen.</video><figcaption>Delen met grote getallen</figcaption></figure><figure class="dm-film"><video controls playsinline preload="none" poster="../../media/uitlegfilmpjes/rekenen/g7-metriek-poster.jpg"><source src="../../media/uitlegfilmpjes/rekenen/g7-metriek.mp4" type="video/mp4"><track kind="subtitles" srclang="nl" label="Nederlands" src="../../media/uitlegfilmpjes/rekenen/g7-metriek.vtt" default>Uw browser kan dit filmpje niet afspelen.</video><figcaption>Het metriek stelsel</figcaption></figure></div></details>
-<details class="dm-groep"><summary>Groep 8 <small>4 filmpjes</small></summary><div class="dm-films"><figure class="dm-film"><video controls playsinline preload="none" poster="../../media/uitlegfilmpjes/rekenen/g8-verhoudingstabel-poster.jpg"><source src="../../media/uitlegfilmpjes/rekenen/g8-verhoudingstabel.mp4" type="video/mp4"><track kind="subtitles" srclang="nl" label="Nederlands" src="../../media/uitlegfilmpjes/rekenen/g8-verhoudingstabel.vtt" default>Uw browser kan dit filmpje niet afspelen.</video><figcaption>De verhoudingstabel</figcaption></figure><figure class="dm-film"><video controls playsinline preload="none" poster="../../media/uitlegfilmpjes/rekenen/g8-procent-van-poster.jpg"><source src="../../media/uitlegfilmpjes/rekenen/g8-procent-van.mp4" type="video/mp4"><track kind="subtitles" srclang="nl" label="Nederlands" src="../../media/uitlegfilmpjes/rekenen/g8-procent-van.vtt" default>Uw browser kan dit filmpje niet afspelen.</video><figcaption>Procent van een bedrag</figcaption></figure><figure class="dm-film"><video controls playsinline preload="none" poster="../../media/uitlegfilmpjes/rekenen/g8-komma-schuiven-poster.jpg"><source src="../../media/uitlegfilmpjes/rekenen/g8-komma-schuiven.mp4" type="video/mp4"><track kind="subtitles" srclang="nl" label="Nederlands" src="../../media/uitlegfilmpjes/rekenen/g8-komma-schuiven.vtt" default>Uw browser kan dit filmpje niet afspelen.</video><figcaption>Keer en gedeeld door 10 en 100</figcaption></figure><figure class="dm-film"><video controls playsinline preload="none" poster="../../media/uitlegfilmpjes/rekenen/g8-omtrek-oppervlakte-poster.jpg"><source src="../../media/uitlegfilmpjes/rekenen/g8-omtrek-oppervlakte.mp4" type="video/mp4"><track kind="subtitles" srclang="nl" label="Nederlands" src="../../media/uitlegfilmpjes/rekenen/g8-omtrek-oppervlakte.vtt" default>Uw browser kan dit filmpje niet afspelen.</video><figcaption>Omtrek en oppervlakte</figcaption></figure></div></details>
-
-  <div class="sectiekop dm-tussen">
-    <h3>Uitlegfilmpjes Taal, per groep</h3>
-    <p>Van hakken en plakken in groep 3 tot werkwoordspelling in groep 8.</p>
-  </div>
-<details class="dm-groep"><summary>Groep 3 <small>4 filmpjes</small></summary><div class="dm-films"><figure class="dm-film"><video controls playsinline preload="none" poster="../../media/uitlegfilmpjes/taal/t3-hakken-plakken-poster.jpg"><source src="../../media/uitlegfilmpjes/taal/t3-hakken-plakken.mp4" type="video/mp4"><track kind="subtitles" srclang="nl" label="Nederlands" src="../../media/uitlegfilmpjes/taal/t3-hakken-plakken.vtt">Uw browser kan dit filmpje niet afspelen.</video><figcaption>Hakken en plakken</figcaption></figure><figure class="dm-film"><video controls playsinline preload="none" poster="../../media/uitlegfilmpjes/taal/t3-lang-kort-poster.jpg"><source src="../../media/uitlegfilmpjes/taal/t3-lang-kort.mp4" type="video/mp4"><track kind="subtitles" srclang="nl" label="Nederlands" src="../../media/uitlegfilmpjes/taal/t3-lang-kort.vtt">Uw browser kan dit filmpje niet afspelen.</video><figcaption>Lange en korte klanken</figcaption></figure><figure class="dm-film"><video controls playsinline preload="none" poster="../../media/uitlegfilmpjes/taal/t3-twee-letters-poster.jpg"><source src="../../media/uitlegfilmpjes/taal/t3-twee-letters.mp4" type="video/mp4"><track kind="subtitles" srclang="nl" label="Nederlands" src="../../media/uitlegfilmpjes/taal/t3-twee-letters.vtt">Uw browser kan dit filmpje niet afspelen.</video><figcaption>Klanken met twee letters</figcaption></figure><figure class="dm-film"><video controls playsinline preload="none" poster="../../media/uitlegfilmpjes/taal/t3-zin-poster.jpg"><source src="../../media/uitlegfilmpjes/taal/t3-zin.mp4" type="video/mp4"><track kind="subtitles" srclang="nl" label="Nederlands" src="../../media/uitlegfilmpjes/taal/t3-zin.vtt">Uw browser kan dit filmpje niet afspelen.</video><figcaption>Een zin schrijven</figcaption></figure></div></details>
-<details class="dm-groep"><summary>Groep 4 <small>4 filmpjes</small></summary><div class="dm-films"><figure class="dm-film"><video controls playsinline preload="none" poster="../../media/uitlegfilmpjes/taal/t4-d-of-t-poster.jpg"><source src="../../media/uitlegfilmpjes/taal/t4-d-of-t.mp4" type="video/mp4"><track kind="subtitles" srclang="nl" label="Nederlands" src="../../media/uitlegfilmpjes/taal/t4-d-of-t.vtt">Uw browser kan dit filmpje niet afspelen.</video><figcaption>d of t aan het eind</figcaption></figure><figure class="dm-film"><video controls playsinline preload="none" poster="../../media/uitlegfilmpjes/taal/t4-ei-ij-poster.jpg"><source src="../../media/uitlegfilmpjes/taal/t4-ei-ij.mp4" type="video/mp4"><track kind="subtitles" srclang="nl" label="Nederlands" src="../../media/uitlegfilmpjes/taal/t4-ei-ij.vtt">Uw browser kan dit filmpje niet afspelen.</video><figcaption>ei of ij</figcaption></figure><figure class="dm-film"><video controls playsinline preload="none" poster="../../media/uitlegfilmpjes/taal/t4-ng-nk-poster.jpg"><source src="../../media/uitlegfilmpjes/taal/t4-ng-nk.mp4" type="video/mp4"><track kind="subtitles" srclang="nl" label="Nederlands" src="../../media/uitlegfilmpjes/taal/t4-ng-nk.vtt">Uw browser kan dit filmpje niet afspelen.</video><figcaption>ng of nk</figcaption></figure><figure class="dm-film"><video controls playsinline preload="none" poster="../../media/uitlegfilmpjes/taal/t4-meervoud-poster.jpg"><source src="../../media/uitlegfilmpjes/taal/t4-meervoud.mp4" type="video/mp4"><track kind="subtitles" srclang="nl" label="Nederlands" src="../../media/uitlegfilmpjes/taal/t4-meervoud.vtt">Uw browser kan dit filmpje niet afspelen.</video><figcaption>Eén en meer: het meervoud</figcaption></figure></div></details>
-<details class="dm-groep"><summary>Groep 5 <small>2 filmpjes</small></summary><div class="dm-films"><figure class="dm-film"><video controls playsinline preload="none" poster="../../media/uitlegfilmpjes/taal/t5-ramen-poster.jpg"><source src="../../media/uitlegfilmpjes/taal/t5-ramen.mp4" type="video/mp4"><track kind="subtitles" srclang="nl" label="Nederlands" src="../../media/uitlegfilmpjes/taal/t5-ramen.vtt" default>Uw browser kan dit filmpje niet afspelen.</video><figcaption>Eén of twee klinkers</figcaption></figure><figure class="dm-film"><video controls playsinline preload="none" poster="../../media/uitlegfilmpjes/taal/t5-katten-poster.jpg"><source src="../../media/uitlegfilmpjes/taal/t5-katten.mp4" type="video/mp4"><track kind="subtitles" srclang="nl" label="Nederlands" src="../../media/uitlegfilmpjes/taal/t5-katten.vtt" default>Uw browser kan dit filmpje niet afspelen.</video><figcaption>Twee dezelfde medeklinkers</figcaption></figure></div></details>
-<details class="dm-groep"><summary>Groep 6 <small>2 filmpjes</small></summary><div class="dm-films"><figure class="dm-film"><video controls playsinline preload="none" poster="../../media/uitlegfilmpjes/taal/t6-persoonsvorm-poster.jpg"><source src="../../media/uitlegfilmpjes/taal/t6-persoonsvorm.mp4" type="video/mp4"><track kind="subtitles" srclang="nl" label="Nederlands" src="../../media/uitlegfilmpjes/taal/t6-persoonsvorm.vtt" default>Uw browser kan dit filmpje niet afspelen.</video><figcaption>De persoonsvorm vinden</figcaption></figure><figure class="dm-film"><video controls playsinline preload="none" poster="../../media/uitlegfilmpjes/taal/t6-tegenwoordige-tijd-poster.jpg"><source src="../../media/uitlegfilmpjes/taal/t6-tegenwoordige-tijd.mp4" type="video/mp4"><track kind="subtitles" srclang="nl" label="Nederlands" src="../../media/uitlegfilmpjes/taal/t6-tegenwoordige-tijd.vtt" default>Uw browser kan dit filmpje niet afspelen.</video><figcaption>Stam en stam plus t</figcaption></figure></div></details>
-<details class="dm-groep"><summary>Groep 7 <small>2 filmpjes</small></summary><div class="dm-films"><figure class="dm-film"><video controls playsinline preload="none" poster="../../media/uitlegfilmpjes/taal/t7-kofschip-poster.jpg"><source src="../../media/uitlegfilmpjes/taal/t7-kofschip.mp4" type="video/mp4"><track kind="subtitles" srclang="nl" label="Nederlands" src="../../media/uitlegfilmpjes/taal/t7-kofschip.vtt" default>Uw browser kan dit filmpje niet afspelen.</video><figcaption>Verleden tijd met \</figcaption></figure><figure class="dm-film"><video controls playsinline preload="none" poster="../../media/uitlegfilmpjes/taal/t7-voltooid-deelwoord-poster.jpg"><source src="../../media/uitlegfilmpjes/taal/t7-voltooid-deelwoord.mp4" type="video/mp4"><track kind="subtitles" srclang="nl" label="Nederlands" src="../../media/uitlegfilmpjes/taal/t7-voltooid-deelwoord.vtt" default>Uw browser kan dit filmpje niet afspelen.</video><figcaption>Het voltooid deelwoord</figcaption></figure></div></details>
-<details class="dm-groep"><summary>Groep 8 <small>2 filmpjes</small></summary><div class="dm-films"><figure class="dm-film"><video controls playsinline preload="none" poster="../../media/uitlegfilmpjes/taal/t8-wordt-poster.jpg"><source src="../../media/uitlegfilmpjes/taal/t8-wordt.mp4" type="video/mp4"><track kind="subtitles" srclang="nl" label="Nederlands" src="../../media/uitlegfilmpjes/taal/t8-wordt.vtt" default>Uw browser kan dit filmpje niet afspelen.</video><figcaption>Word of wordt</figcaption></figure><figure class="dm-film"><video controls playsinline preload="none" poster="../../media/uitlegfilmpjes/taal/t8-aanhalingstekens-poster.jpg"><source src="../../media/uitlegfilmpjes/taal/t8-aanhalingstekens.mp4" type="video/mp4"><track kind="subtitles" srclang="nl" label="Nederlands" src="../../media/uitlegfilmpjes/taal/t8-aanhalingstekens.vtt" default>Uw browser kan dit filmpje niet afspelen.</video><figcaption>Schrijven wat iemand zegt</figcaption></figure></div></details>
+  <div id="dmFilms" data-bron="../../uitleg/films/"><p class="klein">De filmpjes worden geladen.</p></div>
 </section>
 
 <section id="rapporten">
@@ -138,13 +150,27 @@
 </section>
 
 <section id="contact">
-  <div class="on-kaart school">
-    <div>
-      <div class="on-label">Kennismaken</div>
-      <h2>Vragen, of wilt u starten?</h2>
-      <p>Voorlopig is Op Niveau gratis voor scholen. We laten het graag zien, op school of online.</p>
-    </div>
-    <a class="on-knop on-knop-actie" href="../../contact.html">Plan een kennismaking</a>
+  <div class="on-kaart dm-contact">
+    <div class="on-label">Kennismaken</div>
+    <h2>Vragen, of wilt u starten?</h2>
+    <p>Voorlopig is Op Niveau gratis voor scholen. We laten het graag zien, op school of online. Vul in wat u wilt weten: uw eigen mailprogramma opent dan met een kant-en-klare mail aan ons. Deze pagina bewaart niets.</p>
+    <form id="dmVraag" class="dm-vraag" novalidate>
+      <fieldset>
+        <legend>Waarmee kunnen we u helpen?</legend>
+        <label><input type="checkbox" name="wens" value="Ik ontvang graag meer informatie." checked> Meer informatie ontvangen</label>
+        <label><input type="checkbox" name="wens" value="Ik wil graag een kennismaking plannen, op school of online."> Een kennismaking plannen</label>
+        <label><input type="checkbox" name="wens" value="Ik heb graag een nieuwe democode."> Een nieuwe democode</label>
+      </fieldset>
+      <div class="dm-velden">
+        <label>Uw school <small>(mag leeg)</small><input type="text" name="school" maxlength="80" autocomplete="organization"></label>
+        <label>Uw rol
+          <select name="rol"><option value="">Kies…</option><option>Leerkracht</option><option>Intern begeleider</option><option>Directie</option><option>ICT</option><option>Bestuur</option><option>Anders</option></select>
+        </label>
+      </div>
+      <label>Uw vraag of opmerking <small>(mag leeg)</small><textarea name="bericht" rows="4" maxlength="1500"></textarea></label>
+      <p><button type="submit" class="on-knop on-knop-actie">Maak de mail klaar</button></p>
+      <p class="klein" id="dmVraagUitleg" aria-live="polite">Opent er niets? Mail dan naar <a href="mailto:info@op-niveau.nl">info@op-niveau.nl</a>.</p>
+    </form>
   </div>
 </section>
 
@@ -154,10 +180,12 @@
 <footer class="on-onder"><div class="on-in">
   <img class="on-woordmerk wm-klein" src="../../huisstijl/logo/woordmerk-algemeen-licht.svg" alt="Op Niveau" width="102" height="30">
   <span>© 2026 Op Niveau</span>
-  <nav aria-label="Onderaan"><a href="../../prijzen.html">Prijzen</a><a href="../../scholen.html">Voor scholen</a><a href="../../contact.html">Contact</a><a href="../../privacy.html">Privacy</a><a href="../../voorwaarden.html">Voorwaarden</a></nav>
+  <nav aria-label="Onderaan"><a href="../../scholen.html">Voor scholen</a><a href="../../over.html">Over</a><a href="../../wetenschap.html">Waarom het werkt</a><a href="../../contact.html">Contact</a><a href="../../privacy.html">Privacy</a><a href="../../voorwaarden.html">Voorwaarden</a></nav>
   <span data-sociaal></span>
 </div></footer>
 <script src="../../js/sociaal.js?v=5"></script>
-<script src="demo.js?v=1"></script>
+<script src="demo.js?v=4"></script>
+<script src="films.js?v=2"></script>
+<script src="vraag.js?v=1"></script>
 </body>
 </html>

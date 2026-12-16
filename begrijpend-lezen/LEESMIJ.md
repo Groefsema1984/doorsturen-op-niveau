@@ -169,3 +169,33 @@ Review en literatuur: https://claude.ai/artifact/C6ykmv2TvQBaAQhcvYPtSA. Alle ti
 10. **Leesplezier:** vrije leestekst zonder vragen (iets onder het eigen niveau, met 👍/👎) en boekentips per leeftijd.
 
 Extra: **Zo doe je dat** (`BL_VOORDOEN`): per vaardigheid doet een goede lezer het hardop voor in vier denkstappen, dan oefen je samen (met de tip erbij) en dan zelf (directe instructie, Okkinga e.a. 2018).
+
+## Kerndoelen
+`kerndoelen/koppeling.json` koppelt elk leerdoel (niveau x deelvaardigheid, examenbegrip, samenvatten, lezen voor je plezier) aan de kerndoelen Nederlands (Stb. 2026, 198), in dezelfde vorm als Taal op Niveau. Maken: `node tools/bl-kerndoelen.js`; de controle (`--check`) faalt als het bestand niet bij de teksten past.
+
+## Twee inhoudsbestanden (sinds 14-12)
+- `bl-teksten.js`: groep 3-8 (niveau 1-6), Leer samenvatten, voordoen, thema's en voorkennis van de basisschool.
+- `bl-teksten-vo.js`: voortgezet onderwijs (niveau 7-12), examenbegrippen, oefenexamens en open examenvragen. Nieuwe VO-inhoud hoort hier, binnen de functie `blVoInhoud` (vóór de sluitende `}`).
+- `bl-vo.js` laadt het VO-bestand alleen als het nodig is: bij een bewaarde klas, een klas uit de app of de demo meteen, anders zodra een kind een klas kiest of er via het account een VO-niveau binnenkomt. Test: `node tools/bl-vo-laadtest.js`.
+- In Node (alle tools) voegt `bl-teksten.js` het VO-bestand zelf toe, dus `require('bl-teksten.js')` geeft alles. Tools die met `vm` werken laden beide bestanden.
+- Na een wijziging: `?v=` van het gewijzigde bestand ophogen, ook in `BL_VO_BESTAND` in bl-vo.js.
+
+## Uitlegfilmpjes
+
+`bl-films.js` laadt `../uitleg/films/films.json` en `koppeling.json` (vak en sleutel `lezen`, map `uitleg/films/lezen/`, leerdoel-id's zoals in `kerndoelen/koppeling.json`, bijvoorbeeld `niv4.signaal` of `examen.tekstdoel`). Na 2 fouten op hetzelfde leerdoel in één ronde (niet in één keer goed) komt onder de uitleg een kaartje "Bekijk de uitleg". Het is nooit verplicht en komt hoogstens 1x per dag per leerdoel, niet in toetsen en examens. Na het filmpje opent "Probeer er nu zelf een" de vergelijkbare opgave. Op het beginscherm staat een knop naar de bibliotheek. Wat aangeboden en bekeken is, staat alleen in localStorage `opn-films-begrijpend-lezen`. Test: `node tools/bl-filmtest.js`.
+
+## Zwakke begrippen in herhalen
+
+Een examenbegrip dat in een oefenexamen onder de 75% bleef (`B.zwak`), krijgt een herhaalmoment in `B.bg` (zelfde ritme 2/7/14/30/60 dagen). Een herhaalronde neemt hoogstens 2 zwakke begrippen mee, met steeds een volgende vraag uit de oefentekst van het begrip. Is een begrip twee keer achter elkaar goed in het herhalen, of wordt het begrip zelf goed geoefend, dan is het niet meer zwak. Test: `node tools/bl-begripherhaaltest.js`.
+
+## Leesnorm per zin
+
+Vaste regel (kwaliteitsronde 14-12): een zin in vraag, keuze, hint of uitleg is op niveau 1-2 (groep 3-4) hoogstens 8 woorden, op niveau 3-4 (groep 5-6) hoogstens 12 en op niveau 5-6 (groep 7-8) hoogstens 15. Citaten van 12 of meer tekens tussen aanhalingstekens tellen niet mee. `node tools/bl-leesnorm.js` blokkeert in de controle; de leesteksten zelf worden alleen geteld. Nieuwe of gewijzigde zinnen krijgen een nieuwe stem: verhoog `tools/bl-stem/start.txt`.
+
+## Nakijken van woordklikvragen
+
+Klikt een kind op hetzelfde goede woord op een andere plek in de tekst, dan telt dat ook als goed (`woordElders` in bl.js). Noemt de vraag waar je moet klikken ("Klik in alinea 3", "Klik in de zin ervoor"), dan telt het woord alleen binnen die alinea of zin. Dit geldt niet bij signaalwoordvragen (`vh: 'signaal'`), want "maar" is niet altijd een tegenstelling. Het geldt ook niet bij vragen met `streng: 1`, waar hetzelfde woord elders iets anders betekent (bijvoorbeeld "uur" of "satellieten"). Een schema met `wissel: [a, b]` accepteert de vakken a en b in beide volgordes. Test: `node tools/bl-nakijktest.js`.
+
+## Voorleestest
+
+`node tools/bl-voorleestest.js` leest alle teksten en vragen zoals de stem ze voorleest en zoekt emoji, dubbele zinnen, aan elkaar geplakte woorden, kapotte tekst en voorgelezen uitleg (VOORLEZEN-STANDAARD). Nagekeken meldingen die geen fout zijn (merknamen in reclameteksten, een klikkeuze die ook een tekstzin is) staan in `tools/bl-voorlees-akkoord.json`. Een nieuwe melding maakt de controle rood. Herstel de tekst, of kijk de melding na en draai `node tools/bl-voorleestest.js --akkoord`.

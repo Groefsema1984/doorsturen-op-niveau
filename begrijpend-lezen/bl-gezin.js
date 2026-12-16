@@ -8,6 +8,13 @@ const BL_DICHT = true;
 const BL_GZ = { url: typeof window !== 'undefined' && typeof window.GEZIN_URL === 'string' ? window.GEZIN_URL : 'https://pgdnappzbdlukhtjpkhk.supabase.co', app: 'lezen' };
 const blGzSchoon = c => String(c || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 12);
 const BL_GZ_LINK = (() => { try { return blGzSchoon(new URLSearchParams(location.search).get('koppel')) } catch (e) { return '' } })();
+// Koppelen in één keer: het startscherm geeft de apparaatsleutel mee in het #-deel (#opnk=id.sleutel). Verloopt niet.
+let BL_GZ_SLEUTEL = (() => { try {
+  const m = /[#&]opnk=([0-9a-fA-F-]{8,40})\.([A-Za-z0-9_-]{16,100})/.exec(decodeURIComponent(location.hash || ''));
+  if (!m) return null;
+  try { history.replaceState(null, '', location.pathname + location.search) } catch (e) { }
+  return { i: m[1], t: m[2] };
+} catch (e) { return null } })();
 // ?koppelen=1 (vanuit de app: "Ik heb een koppelcode"), ?terug=https://op-niveau.nl/... (na het koppelen daarheen)
 const BL_GZ_TYPEN = (() => { try { return /[?&]koppelen=1/.test(location.search) } catch (e) { return false } })();
 const BL_GZ_TERUG = (() => { try {
@@ -19,6 +26,9 @@ const BL_GZ_TERUG = (() => { try {
 // Dan komt Begrijpend Lezen in het leerlingdossier van de leerkracht (alleen getallen: niveau, procent, oefendagen).
 const BL_SCHOOL = (() => { try { const s = new URLSearchParams(location.search).get('school') || ''; return /^[A-Za-z]{2}$/.test(s) ? s.toUpperCase() : '' } catch (e) { return '' } })();
 const blGzAan = () => !!BL_GZ.url;
+// Makerstoegang: op het startscherm (op-niveau.nl/app, zelfde site) 5x tikken op "Alle vakken" en de makerscode invullen.
+// Het startscherm controleert de code en bewaart opn-maker + opn-maker-code. Dan is Begrijpend Lezen zonder koppeling open.
+const blMaker = () => { try { return localStorage.getItem('opn-maker') === '1' && !!localStorage.getItem('opn-maker-code') } catch (e) { return false } };
 const blGekoppeld = () => !!(B && B.gezin && B.gezin.id);
 const blToegang = () => !blGekoppeld() || !B.gezin.toegang || B.gezin.toegang.ok !== false;
 
@@ -44,12 +54,13 @@ const blGzVerstuur = () => { const o = Object.assign({}, B); delete o.gezin; ret
 // kleine samenvatting voor het leerlingdossier (zelfde vorm als de andere vakken): niveau, procent, onderdelen, herhalen, oefendagen
 function blDossierVak(){
   const v = typeof blVoortgang === 'function' ? blVoortgang() : null; if (!v) return null;
-  return { n: v.n, p: Math.round(v.p), d: v.d.map(x => Math.max(0, Math.min(100, Math.round(x)))), h: Math.min(999, v.h), od: (B.dagen || []).length };
+  return { n: v.n, p: Math.round(v.p), d: v.d.map(x => Math.max(0, Math.min(100, Math.round(x)))), h: Math.min(999, v.h), od: (B.dagen || []).length, x: { lg: Math.min(999, Object.keys(B.klaar || {}).length) } };   // x.lg = gelezen teksten (dossier, afspraak thread 8/20)
 }
 function blGzStand(t){ if (t && B.gezin) B.gezin.toegang = { ok: !!t.ok, tot: t.tot ? +new Date(t.tot) || t.tot : 0, status: t.status || '' } }
 
 async function blKoppel(code){
-  const j = await blGzPost({ actie: 'koppel', code });
+  const sl = !code && BL_GZ_SLEUTEL;
+  let j; try { j = await blGzPost(sl ? { actie: 'koppel', id: sl.i, token: sl.t } : { actie: 'koppel', code }) } catch (e) { BL_GZ_SLEUTEL = null; throw e }
   B.gezin = { id: j.id, code: j.code, naam: j.naam || '' };
   const k = String(j.klas || ''), g = /(\d)/.exec(k), vo = /klas|brug|vmbo|havo|vwo/i.test(k);
   const bb = g && +g[1] >= 4 ? (/havo/i.test(k) ? 13 + Math.min(+g[1], 5) - 4 : /vwo/i.test(k) ? 15 + Math.min(+g[1], 6) - 4 : 0) : 0;   // havo 4 = 13, vwo 4 = 15
@@ -96,10 +107,17 @@ if (typeof document !== 'undefined') document.addEventListener('visibilitychange
 function blGzStart(){
   if (!blGzAan()) return false;
   if (BL_SCHOOL && !(B.gezin && B.gezin.via === 'school')) { blSchoolScherm(); return true }
-  if (BL_GZ_LINK) { blGzKoppelScherm(BL_GZ_LINK); return true }
+  if (BL_GZ_SLEUTEL && !blGekoppeld()) {   // stil koppelen met de sleutel van het startscherm; lukt dat niet, dan het gewone koppelscherm
+    app(`<div class="k-kaart k-midden bl-klaar"><span class="k-groot" aria-hidden="true">🔗</span><h1>Even geduld…</h1><p>We koppelen dit apparaat.</p></div>`);
+    blKoppel('').then(() => { B.groep ? thuis() : kiesGroep() }).catch(() => blGzKoppelScherm(BL_GZ_LINK || ''));
+    return true;
+  }
+  if (BL_GZ_LINK && blGekoppeld()) { try { history.replaceState(null, '', location.pathname + location.hash) } catch (e) { } }   // al gekoppeld: code negeren
+  else if (BL_GZ_LINK) { blGzKoppelScherm(BL_GZ_LINK); return true }
   if (BL_GZ_TYPEN && blGekoppeld() && BL_GZ_TERUG) { try { sessionStorage.removeItem('opn-terug') } catch (e) { } location.replace(BL_GZ_TERUG); return true }   // al gekoppeld: meteen terug naar de app
   if (BL_GZ_TYPEN) { blGzKoppelScherm(''); return true }
   if (blGekoppeld()) { blGzSync(); if (!blToegang()) { blGzGesloten(); return true } return false }
+  if (blMaker()) return false;   // makerstoegang van het startscherm (zelfde site): alles open
   if (BL_DICHT && !(typeof blTestAan === 'function' && blTestAan())) { blGzDicht(); return true }
   return false;
 }
@@ -121,6 +139,7 @@ function blGzKoppelScherm(code){
       const j = await blKoppel(c);
       try { localStorage.removeItem('opn-test-lezen'); sessionStorage.removeItem('opn-test') } catch (x) { }
       if (BL_GZ_TERUG) { try { sessionStorage.removeItem('opn-terug') } catch (x) { } location.href = BL_GZ_TERUG; return }
+      if (code && BL_GZ_LINK) { B.groep ? thuis() : kiesGroep(); return }   // stil gekoppeld vanaf het startscherm: meteen verder
       app(`<div class="k-kaart k-midden bl-klaar"><span class="k-groot" aria-hidden="true">✅</span><h1>Gekoppeld${j.naam ? ', ' + esc(j.naam) : ''}!</h1>
         <p>Je voortgang wordt nu bewaard. Op een ander apparaat ga je verder waar je was.</p>
         <div class="k-knoppen midden"><button class="on-knop on-knop-actie" id="blVerder2">Begin met lezen</button></div></div>${voet()}`);
@@ -155,7 +174,7 @@ function blGzDicht(){
     <h1>Begrijpend Lezen open je met een account</h1>
     <p>Lees korte, echte teksten op je eigen niveau. Bij elke vraag zoek je het bewijs in de tekst.</p>
     <p>Wil je verder oefenen? Vraag je ouder of verzorger om Begrijpend Lezen te koppelen.</p>
-    ${BL_APP ? '' : '<p class="zacht klein">Voor ouders: op <a href="https://op-niveau.nl/">op-niveau.nl</a> kunt u alle vakken 7 dagen gratis proberen.</p>'}
+    ${BL_APP ? '' : '<p class="zacht klein">Voor ouders: op <b>op-niveau.nl</b> kunt u alle vakken 7 dagen gratis proberen.</p>'}
     <div class="k-knoppen midden">${typeof blTestUitslag === 'function' && !blTestUitslag() ? '<a class="on-knop on-knop-actie" href="?test=1">Doe de gratis instaptoets</a>' : ''}<button class="on-knop ${typeof blTestUitslag === 'function' && !blTestUitslag() ? 'on-knop-rand donker' : 'on-knop-actie'}" id="blHebCode">Ik heb een koppelcode</button><a class="on-knop on-knop-rand donker" href="${esc(blStartUrl())}">← Alle vakken</a></div></div>${voet()}`);
   $('#blHebCode').onclick = () => blGzKoppelScherm('');
 }

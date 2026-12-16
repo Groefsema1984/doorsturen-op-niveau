@@ -4,6 +4,12 @@
 // - Slimme Start (?slim=15, of ?slim=10&deel=herhaal&volgend=Taal / &deel=nieuw): meteen beginnen, klokje rechtsboven, daarna terug
 // - Gratis instaptoets (?test=1): één keer per apparaat de instaptoets, daarna dicht met "Vraag je ouder om te koppelen".
 // Er gaat niets naar een server; alles staat in de browser op dit apparaat.
+// Groep uit de app: op-niveau.nl/app geeft ?groep= mee, alleen een getal 3-14 (3-8 = groep 3-8, 9-14 = klas 1-6).
+// Het vak kiest daarmee zelf de groep voor als die nog niet bekend is. Er wordt niets anders bewaard dan dit getal, alleen in deze sessie.
+globalThis.OPN_GROEP = (() => { try {
+  const q = new URLSearchParams(location.search).get('groep'), n = +(q || sessionStorage.getItem('opn-groep') || 0);
+  if (n >= 3 && n <= 14) { if (q) sessionStorage.setItem('opn-groep', String(n)); return n; }
+} catch (e) { } return 0; })();
 const BL_APP = /OpNiveauApp/.test((typeof navigator !== 'undefined' && navigator.userAgent) || '');
 const BL_DELEN = [
   { kort: 'Woorden', naam: 'Woorden en verwijswoorden', vh: ['woord', 'verwijzen'] },
@@ -21,7 +27,8 @@ const blSes = (k, v) => { try { if (v === undefined) return sessionStorage.getIt
     blSes('opn-slim-volgend', deel === 'herhaal' && /^[A-Za-z &]{2,30}$/.test(volgend) ? volgend : null);
   }
   if (/[?&]test=1/.test(location.search)) blSes('opn-test', '1');
-  if (/[?&](slim|test|schil|deel|volgend)=/.test(location.search)) history.replaceState(null, '', location.pathname + location.hash);
+  // ?koppel= blijft staan: bl-gezin.js leest die code daarna (koppelen in één keer vanaf het startscherm)
+  if (/[?&](slim|test|schil|deel|volgend)=/.test(location.search)) { const kp = new URLSearchParams(location.search).get('koppel'); history.replaceState(null, '', location.pathname + (kp ? '?koppel=' + encodeURIComponent(kp) : '') + location.hash); }
 } catch (e) { } })();
 
 // ---------- voortgang voor het startscherm ----------
@@ -112,7 +119,7 @@ function blTestDicht(mis){
     ${(u.delen || []).length ? `<ul class="bl-testdelen">${u.delen.map(([d, w]) => `<li><span>${esc(d)}</span><b>${esc(w)}</b></li>`).join('')}</ul>` : ''}
     ${mis && typeof foutenHtml === 'function' ? foutenHtml(mis) : ''}
     <p>Wil je verder oefenen op jouw niveau? Vraag je ouder of verzorger om Begrijpend Lezen te koppelen.</p>
-    ${BL_APP ? '' : '<p class="zacht klein">Voor ouders: op <a href="https://op-niveau.nl/">op-niveau.nl</a> kunt u alle vakken 7 dagen gratis proberen.</p>'}
+    ${BL_APP ? '' : '<p class="zacht klein">Voor ouders: op <b>op-niveau.nl</b> kunt u alle vakken 7 dagen gratis proberen.</p>'}
     <div class="k-knoppen midden"><button class="on-knop on-knop-actie" id="blHebCode">Ik heb een koppelcode</button><a class="on-knop on-knop-rand donker" id="blAlle" href="${esc(blStartUrl())}">← Alle vakken</a></div>
     <p class="zacht klein">De gratis instaptoets kun je één keer per vak doen.</p></div>${voet()}`);
   $('#blHebCode').onclick = () => { if (typeof blGzKoppelScherm === 'function') blGzKoppelScherm('') };

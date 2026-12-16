@@ -32,7 +32,7 @@ function pagina({ diep, url, titel, beschr, label, h1, lead, knoppen, schema, in
     .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(h1)}">`)
     .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(beschr)}">`)
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, `<script type="application/ld+json">${JSON.stringify(schema)}</script>`)
-    .replace('</head>', `<link rel="stylesheet" href="${up}uitleg/uitleg.css?v=1">\n</head>`)
+    .replace('</head>', `<link rel="stylesheet" href="${up}uitleg/uitleg.css?v=2">\n</head>`)
     .replace(/<div class="held">[\s\S]*?\n  <\/div>\n<\/header>/, `<div class="held">\n    <div class="on-label geel">${esc(label)}</div>\n    <h1>${esc(h1)}</h1>\n    <p class="kq-lead">${esc(lead)}</p>\n    <p class="kq-knoppen">${knoppen}</p>\n  </div>\n</header>`);
   let v = voet;
   if (diep) { k = k.replace(/(href|src)="\.\.\//g, '$1="../../'); v = v.replace(/(href|src)="\.\.\//g, '$1="../../'); }
@@ -41,7 +41,7 @@ function pagina({ diep, url, titel, beschr, label, h1, lead, knoppen, schema, in
 // Sander 11-12: op de site per vak EEN filmpje; alle andere filmpjes alleen in de app (uitleg/films/films.json).
 const VOLGORDE = ['rekenen', 'taal', 'lezen', 'topo', 'typen', 'engels', 'geschiedenis', 'nt', 'verkeer', 'burgerschap'];
 const NAAM = { topo: 'Topo', typen: 'Typen' };
-const TOON = { rekenen: 'g6-breuken', taal: 't4-d-of-t', lezen: 'b5-verwijswoorden', engels: 'e4-tellen', geschiedenis: 'gs4-tijdlijn', nt: 'n5-waterkringloop', verkeer: 'v5-rechts-gaat-voor', burgerschap: 'bs7-kinderrechten' };
+const TOON = { rekenen: 'g6-breuken', taal: 't4-d-of-t', lezen: 'b5-verwijswoorden', engels: 'e4-tellen', geschiedenis: 'gs6-gouden-eeuw', nt: 'n5-waterkringloop', verkeer: 'v5-rechts-gaat-voor', burgerschap: 'bs7-kinderrechten' };
 const BASIS = 'https://op-niveau.nl/uitleg/';
 const toon = VOLGORDE.map(k => [k, FILMS.find(f => f.id === TOON[k])]);
 const kaart = ([k, f]) => { const naam = VAK[k]?.naam || NAAM[k];

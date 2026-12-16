@@ -224,3 +224,39 @@
 .bl-begriplijst dd{margin:2px 0 0;color:var(--on-zacht);line-height:1.45}
 .bl-examenbegrippen{margin:16px 0;text-align:left}
 .bl-strat.zwak{border-color:#F28C28;border-left-width:6px}
+/* Dyslexiemodus (leessteun) en meldknop */
+body.leessteun .bl-al,body.leessteun .bl-vraag,body.leessteun .bl-stelling,body.leessteun .bl-antw,body.leessteun .k-optie{letter-spacing:.05em;word-spacing:.16em;line-height:2}
+body.leessteun .bl-al{max-width:60ch}
+.bl-steunkaart{margin:18px 0 6px;padding:12px 14px;border:1px solid var(--on-lijn,#d8dde6);border-radius:12px;background:var(--on-kaart,#fff)}
+.bl-steunvink{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:1.05rem}
+.bl-steunvink input{width:22px;height:22px}
+.bl-steunkaart p{margin:6px 0 0}
+.bl-meld{margin-top:12px}
+.bl-meldkaart{padding:12px 14px;border:1px solid var(--on-lijn,#d8dde6);border-radius:12px;display:flex;flex-direction:column;gap:8px}
+.bl-meldkeus{display:flex;align-items:center;gap:8px;cursor:pointer}
+.bl-meldknoppen{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+/* Leer samenvatten */
+.bl-svstappen{margin:12px 0 16px;padding-left:0;list-style:none;counter-reset:sv;display:flex;flex-direction:column;gap:10px}
+.bl-svstappen li{counter-increment:sv;display:grid;grid-template-columns:34px 1fr;column-gap:10px;align-items:start}
+.bl-svstappen li::before{content:counter(sv);grid-row:span 2;width:30px;height:30px;border-radius:50%;background:var(--on-vak);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.bl-svstappen span{color:var(--on-zacht,#666);font-size:.95rem}
+/* gedeelde zelfcheck in de kleuren van Begrijpend Lezen */
+.zelfcheck{--lijn:#d8dde6;--kaart:#fff;--knop:var(--on-vak);--bg:var(--on-vak-bg,#eef1fb);text-align:left;margin-top:10px}
+.zelfcheck .knop{margin-top:10px;background:var(--on-vak);color:#fff;border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer}
+/* uitlegfilmpjes (bl-films.js) */
+.bl-filmsknop{margin-top:10px}
+.bl-filmkaart{border:2px solid var(--on-lijn);background:var(--on-kaart)}
+.bl-filmkaart .on-knop{margin-top:6px}
+.bl-filmlaag{position:fixed;inset:0;z-index:50;background:rgba(12,29,72,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+.bl-filmvak{background:var(--on-kaart);border-radius:var(--on-radius);padding:16px;width:min(760px,100%);max-height:100%;overflow:auto}
+.bl-filmvak h2{font-family:var(--on-kop);font-size:1.15rem;margin:0 0 10px}
+.bl-filmvak video{width:100%;border-radius:var(--on-radius-klein);background:#000;display:block}
+.bl-filmvak .k-knoppen{margin-top:12px}
+body.bl-filmopen{overflow:hidden}
+.bl-filmrij{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.bl-filmtegel{display:flex;flex-direction:column;text-align:left;gap:6px;background:var(--on-kaart);border:2px solid var(--on-lijn);border-radius:var(--on-radius);padding:8px;cursor:pointer;color:var(--on-ink)}
+.bl-filmtegel:hover{border-color:var(--on-vak)}
+.bl-filmtegel img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--on-radius-klein);background:var(--on-ring)}
+.bl-filmtegel small{display:block;color:var(--on-goed);font-size:.82rem}
+.bl-filmgroep summary{cursor:pointer;font-family:var(--on-kop);font-weight:700}
+.bl-filmgroep .bl-filmrij{margin-top:10px}

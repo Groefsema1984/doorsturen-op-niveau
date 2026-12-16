@@ -7,6 +7,8 @@ window.OPNIVEAU = {
   toon: ['rekenen', 'taal', 'topo', 'engels', 'lezen', 'natuur', 'burgerschap', 'geschiedenis', 'verkeer', 'compleet'],
   // Vakken die gelanceerd zijn: alleen deze staan in het portaal en in de koppellink.
   vakken: ['rekenen', 'taal', 'topo', 'typen', 'engels', 'lezen', 'natuur', 'burgerschap', 'geschiedenis', 'verkeer'],
+  // cadeau-abonnement + agenda-herinnering in het portaal
+  cadeau: true,
   apps: {
     rekenen: 'https://rekenenopniveau.nl/',
     taal: 'https://taal-op-niveau.nl/',

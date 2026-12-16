@@ -264,6 +264,12 @@
   "titel": "Een staafgrafiek lezen"
  },
  {
+  "id": "g6-schatten",
+  "vak": "rekenen",
+  "groep": 6,
+  "titel": "Schatten"
+ },
+ {
   "id": "g7-negatieve-getallen",
   "vak": "rekenen",
   "groep": 7,
@@ -274,5 +280,137 @@
   "vak": "rekenen",
   "groep": 7,
   "titel": "Het gemiddelde"
+ },
+ {
+  "id": "g8-inhoud",
+  "vak": "rekenen",
+  "groep": 8,
+  "titel": "Liter en milliliter"
+ },
+ {
+  "id": "b3-titel-plaatje",
+  "vak": "lezen",
+  "groep": 3,
+  "titel": "Kijk eerst naar titel en plaatje"
+ },
+ {
+  "id": "b4-wie-wat-waar",
+  "vak": "lezen",
+  "groep": 4,
+  "titel": "Wie, wat en waar"
+ },
+ {
+  "id": "b5-verwijswoorden",
+  "vak": "lezen",
+  "groep": 5,
+  "titel": "Verwijswoorden"
+ },
+ {
+  "id": "b5-moeilijk-woord",
+  "vak": "lezen",
+  "groep": 5,
+  "titel": "Een moeilijk woord snappen"
+ },
+ {
+  "id": "gs3-vroeger-nu",
+  "vak": "geschiedenis",
+  "groep": 3,
+  "titel": "Vroeger en nu"
+ },
+ {
+  "id": "gs4-tijdlijn",
+  "vak": "geschiedenis",
+  "groep": 4,
+  "titel": "Een tijdlijn"
+ },
+ {
+  "id": "gs5-eeuwen",
+  "vak": "geschiedenis",
+  "groep": 5,
+  "titel": "In welke eeuw?"
+ },
+ {
+  "id": "gs5-hunebedden",
+  "vak": "geschiedenis",
+  "groep": 5,
+  "titel": "De eerste boeren en hunebedden"
+ },
+ {
+  "id": "gs5-romeinen",
+  "vak": "geschiedenis",
+  "groep": 5,
+  "titel": "De Romeinen in Nederland"
+ },
+ {
+  "id": "gs6-middeleeuwen",
+  "vak": "geschiedenis",
+  "groep": 6,
+  "titel": "De middeleeuwen"
+ },
+ {
+  "id": "gs6-gouden-eeuw",
+  "vak": "geschiedenis",
+  "groep": 6,
+  "titel": "De Gouden Eeuw"
+ },
+ {
+  "id": "gs7-fabrieken",
+  "vak": "geschiedenis",
+  "groep": 7,
+  "titel": "De tijd van fabrieken"
+ },
+ {
+  "id": "gs8-tweede-wereldoorlog",
+  "vak": "geschiedenis",
+  "groep": 8,
+  "titel": "De Tweede Wereldoorlog"
+ },
+ {
+  "id": "gs5-tien-tijdvakken",
+  "vak": "geschiedenis",
+  "groep": 5,
+  "titel": "De tien tijdvakken"
+ },
+ {
+  "id": "gs5-monniken-ridders",
+  "vak": "geschiedenis",
+  "groep": 5,
+  "titel": "Monniken en ridders"
+ },
+ {
+  "id": "gs6-steden-staten",
+  "vak": "geschiedenis",
+  "groep": 6,
+  "titel": "Steden en staten"
+ },
+ {
+  "id": "gs6-ontdekkers-hervormers",
+  "vak": "geschiedenis",
+  "groep": 6,
+  "titel": "Ontdekkers en hervormers"
+ },
+ {
+  "id": "gs7-pruiken-revoluties",
+  "vak": "geschiedenis",
+  "groep": 7,
+  "titel": "Pruiken en revoluties"
+ },
+ {
+  "id": "gs8-televisie-computer",
+  "vak": "geschiedenis",
+  "groep": 8,
+  "titel": "Televisie en computer"
+ },
+ {
+  "id": "gs6-bronnen",
+  "vak": "geschiedenis",
+  "groep": 6,
+  "titel": "Wat vertelt de bron?"
+ },
+ {
+  "id": "gs7-oorzaak-gevolg",
+  "vak": "geschiedenis",
+  "groep": 7,
+  "titel": "Oorzaak en gevolg"
  }
 ]
