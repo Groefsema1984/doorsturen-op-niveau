@@ -17,7 +17,7 @@ function midden(it) {
   if (it.lp) return it.lp; if (it.p) return it.p;
   const r = it.g[0]; let x = 0, y = 0; for (let i = 0; i < r.length; i += 2) { x += r[i]; y += r[i + 1]; } return [x / (r.length / 2), y / (r.length / 2)];
 }
-/* spec: { kaart:'nl'|'eu'|'wereld', vb:[x,y,w,h], merk:[{id:'plaats:Rotterdam' of item-sleutel, l:'A', vlak:true, dx, dy}], punten:[{p:[x,y], l:'1'}], titel } */
+/* spec: { kaart:'nl'|'eu'|'wereld', vb:[x,y,w,h], merk:[{id:'plaats:Rotterdam' of item-sleutel, l:'A', vlak:true, dx, dy (label verschuiven, met lijntje), at (0-1: plek op een lijn)}], punten:[{p:[x,y], l:'1'}], titel } */
 function zoek(d, id) {
   if (d.items[id]) return d.items[id];
   // ook op naam: 'Rotterdam' of 'rivier:Rijn' (soort vóór de dubbele punt)
@@ -60,13 +60,14 @@ function maakKaart(dir, spec) {
   const geplaatst = [], vrij = (x, y) => geplaatst.every(q => Math.hypot(q[0] - x, q[1] - y) > 2.4 * r) && x - r > vb[0] && x + r < vb[0] + vb[2] && y - r > vb[1] && y + r < vb[1] + vb[3];
   const doos = it => { let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; (it.g || [it.p]).forEach(g => { for (let i = 0; i < g.length; i += 2) { x0 = Math.min(x0, g[i]); x1 = Math.max(x1, g[i]); y0 = Math.min(y0, g[i + 1]); y1 = Math.max(y1, g[i + 1]); } }); return [x1 - x0, y1 - y0]; };
   const HOEK = [-45, -135, 45, 135, 0, 180, -90, 90].map(a => a * Math.PI / 180);
-  const labels = [...merk.map(m => { const it = zoek(d, m.id); const [x, y] = midden(it); return { it, m, l: m.l, punt: it.v === 'punt', px: x, py: y }; }),
+  const opLijn = (it, f) => { const r = it.g.reduce((a, b) => (b.length > a.length ? b : a)); const i = 2 * Math.round(f * (r.length / 2 - 1)); return [r[i], r[i + 1]]; };
+  const labels = [...merk.map(m => { const it = zoek(d, m.id); const [x, y] = m.at != null && it.g ? opLijn(it, m.at) : midden(it); return { it, m, l: m.l, punt: it.v === 'punt', px: x, py: y }; }),
     ...(spec.punten || []).map(p => ({ l: p.l, punt: true, px: p.p[0], py: p.p[1] }))];
   for (const L of labels) {
     if (L.punt) s += `<circle cx="${L.px}" cy="${L.py}" r="${6 * sch}" fill="#0c1d48"/>`;
     if (!L.l) continue;
     let lx = L.px, ly = L.py, lijntje = false;
-    if (L.m && (L.m.dx || L.m.dy)) { lx += (L.m.dx || 0) * sch; ly += (L.m.dy || 0) * sch; lijntje = !L.punt; }
+    if (L.m && (L.m.dx || L.m.dy)) { lx += (L.m.dx || 0) * sch; ly += (L.m.dy || 0) * sch; lijntje = Math.hypot(L.m.dx || 0, L.m.dy || 0) > 1; }
     else {
       const [w, h] = L.it ? doos(L.it) : [0, 0];
       const binnen = L.it && L.it.v === 'poly' && Math.min(w, h) > 3.2 * r && vrij(lx, ly);

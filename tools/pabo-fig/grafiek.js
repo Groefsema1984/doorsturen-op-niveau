@@ -25,7 +25,7 @@ function klimaat({ titel, temp, neerslag, tMin = -20, tMax = 40 }) {
 }
 // Lijngrafiek met één of meer reeksen: { titel, x:[...], reeksen:[{naam, y:[...]}], yMax, yStap, eenheid }
 function lijn({ titel, x, reeksen, yMin = 0, yMax, yStap, eenheid = '', xLabel = '' }) {
-  const W = 460, H = 300, x0 = 56, x1 = 440, y0 = 40, y1 = 250, kl = ['#1f5fa8', LIJN, '#2e8b57', '#8e44ad'];
+  const W = 460, H = 300, x0 = 56, x1 = 440, y0 = 54, y1 = 250, kl = ['#1f5fa8', LIJN, '#2e8b57', '#8e44ad'];
   const xs = v => x0 + (v - x[0]) / (x[x.length - 1] - x[0]) * (x1 - x0), ys = v => y1 - (v - yMin) / (yMax - yMin) * (y1 - y0);
   let s = t(W / 2, 22, titel, 'font-size="15" font-weight="700" text-anchor="middle"');
   for (let v = yMin; v <= yMax + 1e-9; v += yStap) s += `<line x1="${x0}" x2="${x1}" y1="${ys(v)}" y2="${ys(v)}" stroke="#e3e3e3"/>` + t(x0 - 6, ys(v) + 4, String(+v.toFixed(2)).replace('.', ','), 'text-anchor="end"');
@@ -37,7 +37,7 @@ function lijn({ titel, x, reeksen, yMin = 0, yMax, yStap, eenheid = '', xLabel =
 }
 // Staafgrafiek: { titel, labels:[...], waarden:[...], yMax, yStap, eenheid }
 function staaf({ titel, labels, waarden, yMax, yStap, eenheid = '' }) {
-  const W = 460, H = 300, x0 = 56, x1 = 440, y0 = 40, y1 = 240, bw = (x1 - x0) / labels.length;
+  const W = 460, H = 300, x0 = 56, x1 = 440, y0 = 54, y1 = 240, bw = (x1 - x0) / labels.length;
   const ys = v => y1 - v / yMax * (y1 - y0);
   let s = t(W / 2, 22, titel, 'font-size="15" font-weight="700" text-anchor="middle"');
   for (let v = 0; v <= yMax; v += yStap) s += `<line x1="${x0}" x2="${x1}" y1="${ys(v)}" y2="${ys(v)}" stroke="#e3e3e3"/>` + t(x0 - 6, ys(v) + 4, String(v).replace('.', ','), 'text-anchor="end"');

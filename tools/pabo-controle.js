@@ -18,9 +18,9 @@ for (const g of R.lijst()) for (let i = 0; i < 400; i++) for (const hr of [false
   if (/NaN|undefined|Infinity/.test(JSON.stringify(q))) fout('NaN of undefined in de opgave');
   if (q.soort === 'mc' && (!q.opties.includes(q.a) || q.opties.length < 3 || new Set(q.opties).size !== q.opties.length)) fout('meerkeuze klopt niet');
   if (q.soort === 'volgorde' && new Set(q.a).size !== q.a.length) fout('dubbele blokjes');
-  if (['getal', 'tijd', 'punt'].includes(q.soort)) { const t = q.soort === 'getal' ? R.antwoordTekst(q).split(' ')[0] : R.antwoordTekst(q); if (R.nakijken(q, t) !== true) fout('eigen antwoord wordt fout nagekeken: ' + t); }
+  if (['getal', 'tijd', 'punt'].includes(q.soort)) { const t = q.soort === 'getal' ? (q.eenheid === 'euro' ? R.antwoordTekst(q) : R.antwoordTekst(q).split(' ')[0]) : R.antwoordTekst(q); if (R.nakijken(q, t) !== true) fout('eigen antwoord wordt fout nagekeken: ' + t); }
   // Varianten die ook goed zijn: een punt als decimaalteken, en bij breuken de vereenvoudigde vorm.
-  if (q.soort === 'getal' && !q.exact) { const t = R.antwoordTekst(q).split(' ')[0]; if (/^−?\d+,\d+$/.test(t) && R.nakijken(q, t.replace(',', '.').replace('−', '-')) !== true) fout('antwoord met een punt wordt fout nagekeken: ' + t); }
+  if (q.soort === 'getal' && !q.exact) { const t = R.antwoordTekst(q).replace(/^€ /, '').split(' ')[0]; if (/^−?\d+,\d+$/.test(t) && R.nakijken(q, t.replace(',', '.').replace('−', '-')) !== true) fout('antwoord met een punt wordt fout nagekeken: ' + t); }
   if (q.soort === 'breuk') { const [a, b] = q.a; if (R.nakijken(q, a + '/' + b) !== true) fout('eigen breuk wordt fout nagekeken'); const k = [2, 3].find(f => !q.eenvoudig); if (k && R.nakijken(q, a * k + '/' + b * k) !== true) fout('gelijkwaardige breuk wordt fout nagekeken'); }
   // Een echte uitwerking: bij meerkeuze niet alleen "Het goede antwoord is" plus de hint.
   if (q.uitleg.some(s => /^Het goede antwoord is/.test(s)) || q.uitleg.includes(q.hint)) fout('uitwerking herhaalt alleen het antwoord of de hint');

@@ -94,7 +94,7 @@
 "Een maatbeker heeft streepjes per 10 ml. Het water staat precies tussen de 150 en de 160.|Hoeveel water zit erin?|ongeveer 155 ml": {
 "ongeveer 15,5 ml": "15,5 ml is tien keer te weinig; de streepjes staan op 150 en 160 ml.",
 "ongeveer 1,55 liter": "1,55 liter is 1550 ml, tien keer te veel.",
-"ongeveer 150 L": "150 L is een badkuip vol, veel te veel voor een maatbeker."
+"ongeveer 150 liter": "150 liter is een badkuip vol, veel te veel voor een maatbeker."
 },
 "|Welk onderdeel hebben plantencellen wel en dierlijke cellen niet?|Een celwand": {
 "Een celkern": "Een celkern hebben plantencellen en dierlijke cellen allebei.",
@@ -286,9 +286,9 @@
 "Melk maken voor het kind na de geboorte": "Melk wordt na de geboorte in de borsten van de moeder gemaakt."
 },
 "|Wat heeft een zaadje nodig om te ontkiemen?|Water, zuurstof en een geschikte temperatuur": {
-"Licht, mest en voedingsstoffen uit de grond om hen heen": "Een zaadje heeft eigen voedsel. Licht en mest zijn nodig na het ontkiemen.",
+"Licht, mest en voedingsstoffen uit de grond eromheen": "Een zaadje heeft eigen voedsel. Licht en mest zijn nodig na het ontkiemen.",
 "Licht, water en een warme, droge plek": "Op een droge plek ontkiemt een zaadje juist niet. Licht is nog niet nodig.",
-"Koolstofdioxide, zonlicht en zand": "Koolstofdioxide en zonlicht heeft de plant pas nodig als hij bladeren heeft."
+"Koolstofdioxide, zonlicht en zand": "Koolstofdioxide en zonlicht hebben planten pas nodig als ze bladeren hebben."
 },
 "|Welk insect heeft een onvolledige gedaanteverwisseling, dus zonder popstadium?|Een sprinkhaan": {
 "Een vlinder": "Een vlinder heeft een popstadium: rups, pop, vlinder.",
@@ -600,7 +600,7 @@
 },
 "|Hoe lang doet de aarde over één rondje om de zon?|Ongeveer 365 dagen": {
 "24 uur": "24 uur duurt één draai om de eigen as: een dag.",
-"Ongeveer 29,5 dagen": "29,5 dagen duurt het van nieuwe maan tot nieuwe maan. Een rondje om de aarde duurt ongeveer 27 dagen.",
+"Ongeveer 29,5 dagen": "29,5 dagen duurt het van nieuwe maan tot nieuwe maan. Een rondje van de maan om de aarde duurt ongeveer 27 dagen.",
 "Ongeveer 7 dagen": "7 dagen is een week. Dat heeft niets met de aarde en de zon te maken."
 },
 "|In deze schakeling draai je lampje L1 los. Wat gebeurt er met L2?|L2 gaat ook uit.": {
@@ -739,7 +739,7 @@
 "Zo kan er via de longen ook veel voedsel in het bloed komen.": "Voedsel komt via de darmen in het bloed, niet via de longen."
 },
 "|Waarom hebben plantenwortels veel wortelharen?|Ze vergroten het oppervlak, zodat de plant meer water kan opnemen.": {
-"Ze beschermen de wortel tegen insecten en schimmels in de grond.": "Wortelharen dienen niet tegen insecten.",
+"Ze beschermen de wortel tegen insecten en schimmels in de grond.": "Wortelharen beschermen niet tegen insecten of schimmels. Ze zijn er om water en mineralen op te nemen.",
 "Ze maken onder de grond suiker met behulp van een klein beetje licht.": "Onder de grond is er geen licht voor fotosynthese.",
 "Ze houden de wortel in de winter warm, zodat hij niet bevriest.": "Wortelharen houden de wortel niet warm."
 },
@@ -769,7 +769,7 @@
 "In de koelkast is te weinig zuurstof om te kiemen.": "In de koelkast is genoeg zuurstof; het verschil is de temperatuur."
 },
 "|Waarom leggen vissen zoals de haring duizenden eitjes?|Ze zorgen niet voor de eitjes, en de meeste worden opgegeten.": {
-"De eitjes zijn zo klein dat er heel veel nodig zijn voor één vis.": "De grootte van de eitjes is niet de reden.",
+"De eitjes zijn zo klein dat er heel veel nodig zijn voor één vis.": "Uit één eitje komt één vis. Er zijn veel eitjes omdat de meeste worden opgegeten.",
 "Het mannetje eet de helft van de eitjes op.": "Het mannetje eet de eitjes niet op.",
 "Uit één eitje komen nooit vissen.": "Uit eitjes komen wel vissen."
 },
@@ -808,8 +808,8 @@
 "Waterkracht": "Waterkracht raakt niet op: duurzaam."
 },
 "Een fietser zet zijn dynamo aan en moet daardoor iets harder trappen.|Hoe komt dat?|Een deel van zijn bewegingsenergie wordt omgezet in elektrische energie voor de lamp.": {
-"De dynamo maakt de fiets zwaarder.": "De dynamo maakt de fiets nauwelijks zwaarder.",
-"De dynamo maakt nieuwe energie uit het niets, maar het aanzetten ervan kost wel wat extra kracht.": "Energie ontstaat niet uit het niets.",
+"De lamp haalt zijn energie uit de lucht om de fiets heen.": "De lamp haalt zijn energie niet uit de lucht, maar uit de beweging van het wiel.",
+"De dynamo maakt nieuwe energie uit het niets, zodat de lamp vanzelf blijft branden.": "Energie ontstaat niet uit het niets.",
 "De lamp maakt de lucht warmer, waardoor er meer wind is.": "De lamp maakt geen wind."
 },
 "Een metalen deurklink en een houten deur zijn even warm.|Waarom voelt de klink toch kouder aan?|Metaal geleidt de warmte van je hand sneller weg dan hout.": {
@@ -841,7 +841,7 @@
 "1 meter": "1 meter is te weinig. Het beeld staat even ver achter de spiegel als jij ervoor.",
 "8 meter": "8 meter is te veel: 2 meter tot de spiegel en 2 meter erachter."
 },
-"|Waarom staat op de voorkant van een ambulance het woord AMBULANCE in spiegelschrift?|Zo kun je het in je achteruitkijkspiegel gewoon lezen.": {
+"|Waarom staat op de voorkant van een ambulance het woord AMBULANCE in spiegelschrift?|Zo kun je het in een spiegel gewoon lezen.": {
 "Zo is het in het donker en bij regen veel beter te lezen.": "Spiegelschrift is niet beter leesbaar in het donker of bij regen.",
 "Zo weet je dat de ambulance achteruitrijdt.": "Spiegelschrift zegt niets over achteruitrijden.",
 "Zo is het woord korter.": "Het woord blijft even lang."
@@ -1196,7 +1196,7 @@
 "Bij 80 °C lost er twee keer zoveel suiker op als bij 20 °C.": "Bij 80 °C is het 362 g en bij 20 °C 204 g; dat is niet twee keer zoveel.",
 "De temperatuur heeft geen invloed.": "De hoeveelheid verandert duidelijk met de temperatuur."
 },
-"|In 100 g water van 60 °C is 287 g suiker opgelost. Het water koelt af tot 20 °C. Wat gebeurt er?|Er komt ongeveer 83 g suiker als kristallen uit de oplossing.": {
+"|In 100 g water van 60 °C is 287 g suiker opgelost. Het water koelt af tot 20 °C. Wat gebeurt er?|Er komt 83 g suiker als kristallen uit de oplossing.": {
 "Alle 287 g suiker blijft gewoon opgelost in het afgekoelde water.": "Bij 20 °C kan maar 204 g oplossen; de rest moet eruit.",
 "Alle suiker komt als kristallen terug op de bodem.": "Er blijft 204 g opgelost; alleen het teveel komt eruit.",
 "Het water verdampt tot er nog 204 g oplossing over is.": "Het water verdampt niet door afkoelen."
@@ -1252,8 +1252,8 @@
 "Je begint met een heel nieuw probleem.": "Het probleem is hetzelfde; je verbetert het ontwerp."
 },
 "Rond 21 juni staat de zon in Nederland het hoogst van het hele jaar.|Waar op aarde is het dan winter?|Op het zuidelijk halfrond, bijvoorbeeld in Australië": {
-"Op het noordelijk halfrond, bijvoorbeeld in Canada en Rusland": "Canada ligt op het noordelijk halfrond; daar is het dan zomer.",
-"Rond de evenaar, bijvoorbeeld in Indonesië": "Rond de evenaar zijn er geen echte seizoenen.",
+"Op het noordelijk halfrond, bijvoorbeeld in Canada en Rusland": "Canada en Rusland liggen op het noordelijk halfrond; daar is het dan zomer.",
+"Rond de evenaar, bijvoorbeeld in Singapore": "Rond de evenaar zijn er geen echte seizoenen.",
 "Nergens, want rond 21 juni is het overal zomer": "Op het zuidelijk halfrond is het dan juist winter."
 },
 "|Waarom kan een maansverduistering alleen bij volle maan plaatsvinden?|Alleen dan staat de aarde tussen de zon en de maan.": {
@@ -1287,9 +1287,9 @@
 "Haar longen nemen minder zuurstof op als ze rent.": "Je longen nemen juist meer zuurstof op."
 },
 "|Wat laat de tabel zien over het herstel na het rennen?|De hartslag zakt eerst snel en daarna langzamer terug naar rust.": {
-"De hartslag blijft na het rennen nog minstens een heel uur op 150.": "Na 5 minuten is de hartslag al 80.",
+"De hartslag blijft na het rennen nog lang op 150 staan.": "Na 5 minuten is de hartslag al 80.",
 "De hartslag zakt meteen terug naar 70.": "Na 2 minuten is de hartslag nog 110.",
-"De hartslag zakt elke minuut met precies 10 slagen.": "Het zakt eerst 40 slagen in 2 minuten, daarna 30 in 3 minuten."
+"De hartslag zakt elke minuut met precies 10 slagen.": "Hij zakt eerst 40 slagen in 2 minuten, daarna 30 in 3 minuten."
 },
 "|Welke conclusie kun je trekken uit de bakjes 1, 2 en 4?|Bonen hebben water nodig om te kiemen, maar geen licht.": {
 "Bonen hebben licht en water nodig om te kiemen.": "Bakje 4 had geen licht en kiemde toch; licht is niet nodig.",

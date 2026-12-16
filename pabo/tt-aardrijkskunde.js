@@ -104,7 +104,7 @@
   mc('B.1.9', 't', 'Welk grondgebruik is typisch voor het veenweidelandschap, bijvoorbeeld rond Gouda?', 'Grasland voor melkkoeien', ['Bollenteelt op zandgrond', 'Grote bossen met dennen', 'Fruitteelt in boomgaarden'],
     'Natte veengrond is te slap voor akkerbouw, maar geschikt voor gras. Bollen groeien op zand achter de duinen, fruit vooral op rivierklei in de Betuwe.');
   jo('B.1.7', JO, [['Een groot deel van West-Nederland ligt onder zeeniveau.', true], ['Zeeklei vind je vooral in Zeeland, Flevoland en langs de Waddenkust.', true], ['De Waddeneilanden zijn ontstaan door vulkanen.', false]],
-    'De Waddeneilanden zijn opgebouwd uit zand van zee en wind. Europees Nederland heeft geen vulkanen.');
+    'Stelling 1 is juist: een groot deel van West-Nederland ligt onder zeeniveau. Stelling 2 is juist: zeeklei ligt vooral in Zeeland, Flevoland en langs de Waddenkust. Stelling 3 is onjuist: de Waddeneilanden zijn opgebouwd uit zand van zee en wind.');
 
   // ===== B.2 Bevolking en ruimte =====
   mc('B.2.1', 't', 'Waarom wonen er zoveel mensen in de Randstad?', 'Er is veel werk en er zijn goede verbindingen.', ['Er is veel ruimte en weinig bebouwing.', 'Het is er hoger en droger dan in de rest van het land.'],
@@ -144,7 +144,7 @@
   mc('B.3.1', 'b', 'Bij welke sector hoort een staalfabriek, zoals die in IJmuiden?', 'De secundaire sector', ['De primaire sector', 'De tertiaire sector', 'De quartaire sector'],
     'De secundaire sector verwerkt grondstoffen tot producten. Dat is de industrie.');
   mc('B.3.1', 't', 'Hoe zijn de banen in een rijk land als Nederland verdeeld over de sectoren?', 'De meeste mensen werken in de dienstverlening.', ['De meeste mensen werken in de landbouw en visserij.', 'De meeste mensen werken in fabrieken en in de bouw.', 'Alle sectoren zijn ongeveer even groot.'],
-    'In Nederland werkt ongeveer 80 procent in de dienstverlening en maar een paar procent in de landbouw. In arme landen werkt juist een groot deel in de landbouw.');
+    'In Nederland werkt ruim 80 procent in de dienstverlening en maar een paar procent in de landbouw. In arme landen werkt juist een groot deel in de landbouw.');
   mc('B.3.2', 't', 'Waarom ligt er bij Rotterdam veel (petro)chemische industrie?', 'Grondstoffen komen per schip binnen en worden daar meteen verwerkt.', ['Rotterdam heeft eigen olievelden onder de stad.', 'In Rotterdam zijn de lonen het laagst van heel Europa.', 'Fabrieken mogen in Nederland volgens de wet alleen aan de kust gebouwd worden.'],
     'Een haven is een gunstige vestigingsplaats: je spaart vervoerskosten als je de grondstoffen direct naast de kade verwerkt.');
   mc('B.3.2', 'b', 'Welk gebied is een centrum van de hightechindustrie in Nederland?', 'De regio rond Eindhoven', ['De Waddeneilanden', 'De Veluwe', 'Zeeuws-Vlaanderen bij Terneuzen'],
@@ -287,7 +287,7 @@
   const fig = (spec, alt, bijschrift) => Object.assign({ id: 'ak-' + String(++nr).padStart(3, '0'), alt }, bijschrift ? { bijschrift } : {}, spec);
   const ABCD = ['A', 'B', 'C', 'D'];
   const lt = (ld, niv, v, goed, f, uitleg) => V.push({ soort: 'mc', ld, niv, v, goed, opties: ABCD.slice(), vast: true, fig: f, uitleg });
-  const kaart = (k, merk, alt, extra) => fig(Object.assign({ kaart: k, merk: merk.map((id, i) => ({ id, l: ABCD[i] })) }, extra || {}), alt);
+  const kaart = (k, merk, alt, extra) => fig(Object.assign({ kaart: k, merk: merk.map((id, i) => (typeof id === 'string' ? { id, l: ABCD[i] } : Object.assign({ l: ABCD[i] }, id))) }, extra || {}), alt);
   const NL4 = 'Kaart van Nederland met vier plekken, aangegeven met de letters A tot en met D.';
   const EU4 = 'Kaart van Europa met vier plekken, aangegeven met de letters A tot en met D.';
   const W4 = 'Wereldkaart met vier plekken, aangegeven met de letters A tot en met D.';
@@ -295,7 +295,7 @@
   // Nederland
   let k = kaart('nl', ['plaats:Rotterdam', 'plaats:Amsterdam', 'plaats:Eindhoven', 'plaats:Groningen'], NL4);
   lt('B.3.2', 'b', 'Op de kaart zijn vier steden aangegeven. Welke letter geeft de stad met de grootste zeehaven van Europa aan?', 'A', k,
-    'Rotterdam (A) ligt aan de monding van Rijn en Maas. Via de Nieuwe Waterweg kunnen de grootste schepen de haven in.');
+    'Rotterdam (A) ligt aan de monding van Rijn en Maas. De grootste schepen varen vanaf zee direct de Maasvlakte op.');
   lt('B.3.2', 't', 'Welke letter geeft de stad aan die het centrum is van de hightechindustrie in Nederland (Brainport)?', 'C', k,
     'Rond Eindhoven (C) zitten veel technologiebedrijven, zoals ASML en Philips, en de Technische Universiteit.');
   k = kaart('nl', ['prov:Flevoland', 'prov:Drenthe', 'prov:Zeeland', 'prov:Limburg'], 'Kaart van Nederland met vier provincies gekleurd en aangegeven met de letters A tot en met D.');
@@ -310,14 +310,14 @@
     'Het landijs duwde in de voorlaatste ijstijd zand en grind omhoog tot stuwwallen. De Veluwe (A) is daar het grootste voorbeeld van.');
   lt('B.1.8', 't', 'Welk gebied is een zoetwatergetijdengebied met kreken en wilgenbossen, ontstaan na een stormvloed in 1421?', 'C', k,
     'Door de Sint-Elisabethsvloed van 1421 overstroomde een groot gebied. Zo ontstond de Biesbosch (C).');
-  k = kaart('nl', ['nl:Westerschelde', 'nl:Oosterschelde', 'nl:IJsselmeer', 'nl:Waddenzee'], 'Kaart van Nederland met vier wateren gekleurd en aangegeven met de letters A tot en met D.');
+  k = kaart('nl', [{ id: 'nl:Westerschelde', dx: -10, dy: 55 }, { id: 'nl:Oosterschelde', dx: -15, dy: -50 }, 'nl:IJsselmeer', 'nl:Waddenzee'], 'Kaart van Nederland met vier wateren gekleurd en aangegeven met de letters A tot en met D.');
   lt('B.8.3', 't', 'In welk water staat een stormvloedkering die meestal openstaat, zodat eb en vloed blijven bestaan?', 'B', k,
     'De Oosterscheldekering (B) gaat alleen dicht bij storm. Zo bleef het zoute getijdengebied met zijn natuur en visserij bestaan.');
   lt('B.8.2', 't', 'Welk water is een groot zoetwatermeer, dat ontstond toen de Afsluitdijk werd aangelegd?', 'C', k,
     'Na de Afsluitdijk (1932) werd de Zuiderzee het IJsselmeer (C). Het is nu een grote voorraad zoet water.');
   lt('B.1.7', 't', 'Welk water is een getijdengebied dat bij eb voor een deel droogvalt en op de Werelderfgoedlijst staat?', 'D', k,
     'De Waddenzee (D) ligt tussen de Waddeneilanden en de vaste wal. Bij eb vallen de wadplaten droog.');
-  k = kaart('nl', ['nl:Waal', 'nl:IJssel', 'nl:Maas', 'nl:Noordzeekanaal'], 'Kaart van Nederland met vier wateren in het rood, aangegeven met de letters A tot en met D.');
+  k = kaart('nl', [{ id: 'nl:Waal', at: 0.4, dx: -10, dy: -60 }, 'nl:IJssel', 'nl:Maas', 'nl:Noordzeekanaal'], 'Kaart van Nederland met vier wateren in het rood, aangegeven met de letters A tot en met D.');
   lt('B.8.4', 'v', 'Door welke rivier stroomt het meeste Rijnwater naar zee?', 'A', k,
     'Bij Pannerden splitst de Rijn. Ongeveer twee derde van het water gaat via de Waal (A) naar zee.');
   lt('A.2.2', 't', 'Welke verbinding gaf de haven van Amsterdam een directe vaarweg naar de Noordzee?', 'D', k,
@@ -406,12 +406,12 @@
     'Athene (A) heeft hete, droge zomers en zachte, natte winters: een Middellandse Zeeklimaat.');
   lt('B.1.3', 'v', 'Welke stad heeft het grootste verschil in temperatuur tussen zomer en winter, omdat ze het verst van de oceaan ligt?', 'C', k,
     'Warschau (C) ligt midden op het vasteland. Daar is het klimaat meer een landklimaat, met koude winters en warme zomers.');
-  k = kaart('eu', ['plaats:Napels', 'plaats:Wenen', 'plaats:Lyon', 'plaats:Krakau'], EU4);
+  k = kaart('eu', ['plaats:Napels', { id: 'plaats:Wenen', dx: -38, dy: 18 }, 'plaats:Lyon', { id: 'plaats:Krakau', dx: 30, dy: -30 }], EU4);
   lt('B.6.3', 't', 'Bij welke stad ligt een actieve vulkaan?', 'A', k,
     'Bij Napels (A) ligt de Vesuvius. In het jaar 79 begroef een uitbarsting de Romeinse stad Pompeii.');
 
   // Wereld
-  k = kaart('wereld', ['gebied:Sahara', 'gebied:Amazonegebied', 'berg:Himalaya', 'gebied:Siberië'], 'Wereldkaart met vier gebieden gekleurd en aangegeven met de letters A tot en met D.');
+  k = kaart('wereld', ['gebied:Sahara', 'gebied:Amazonegebied', { id: 'berg:Himalaya', dx: -35, dy: 30 }, { id: 'gebied:Siberië', dx: 0, dy: 2 }], 'Wereldkaart met vier gebieden gekleurd en aangegeven met de letters A tot en met D.');
   lt('B.1.4', 'b', 'Welk gebied heeft een tropisch regenwoudklimaat?', 'B', k,
     'Het Amazonegebied (B) ligt rond de evenaar. Het is er het hele jaar warm en het regent veel.');
   lt('B.6.4', 't', 'Welk gebergte ontstond doordat de Indische plaat tegen de Euraziatische plaat botst?', 'C', k,
@@ -436,7 +436,7 @@
     'Brazilië (D) was een kolonie van Portugal. In de rest van Zuid-Amerika wordt vooral Spaans gesproken.');
   k = kaart('wereld', ['land:Indonesië', 'land:Thailand', 'land:Italië', 'land:Suriname'], 'Wereldkaart met vier landen gekleurd en aangegeven met de letters A tot en met D.');
   lt('B.5.4', 't', 'In welk land wonen de meeste moslims van de wereld?', 'A', k,
-    'Indonesië (A) heeft bijna 290 miljoen inwoners, van wie de grote meerderheid moslim is.');
+    'Indonesië (A) had in 2025 ruim 280 miljoen inwoners, van wie de grote meerderheid moslim is.');
   lt('B.5.4', 't', 'In welk land is het boeddhisme de grootste godsdienst?', 'B', k,
     'In Thailand (B) is ruim negen op de tien inwoners boeddhist. Je ziet er overal tempels en monniken.');
   lt('B.5.2', 'b', 'In welk land is Nederlands de officiële taal, door de koloniale geschiedenis?', 'D', k,
@@ -640,7 +640,7 @@
   V.push({ soort: 'mc', ld: 'B.1.3', niv: 'v', v: 'Over klimaten worden twee uitspraken gedaan. Uitspraak 1: Het zeeklimaat heeft zachte winters en koele zomers. Uitspraak 2: Het landklimaat heeft een kleiner temperatuurverschil tussen zomer en winter dan het zeeklimaat. Welke uitspraak is juist?', goed: 'Alleen uitspraak 1 is juist.', opties: ['Alleen uitspraak 1 is juist.', 'Alleen uitspraak 2 is juist.', 'Beide uitspraken zijn juist.', 'Geen van beide uitspraken is juist.'], vast: true, combi: true,
     uitleg: 'Uitspraak 1 klopt: de zee houdt de temperatuur gelijkmatig. Uitspraak 2 klopt niet: ver van zee zijn de zomers warmer en de winters kouder, dus het verschil is juist groter.' });
   V.push({ soort: 'mc', ld: 'B.6.2', niv: 'v', v: 'Over krachten die het aardoppervlak veranderen worden twee uitspraken gedaan. Uitspraak 1: Erosie is het afbreken en weghalen van gesteente door water, wind of ijs. Uitspraak 2: Een vulkaanuitbarsting is een voorbeeld van een exogene kracht. Welke uitspraak is juist?', goed: 'Alleen uitspraak 1 is juist.', opties: ['Alleen uitspraak 1 is juist.', 'Alleen uitspraak 2 is juist.', 'Beide uitspraken zijn juist.', 'Geen van beide uitspraken is juist.'], vast: true, combi: true,
-    uitleg: 'Erosie is een exogene kracht: die werkt van buitenaf. Een vulkaanuitbarsting komt uit het binnenste van de aarde en is dus een endogene kracht.' });
+    uitleg: 'Uitspraak 1 is juist: zo werkt erosie, een exogene kracht van buitenaf. Uitspraak 2 is onjuist: een vulkaanuitbarsting komt uit het binnenste van de aarde en is dus een endogene kracht.' });
   V.push({ soort: 'mc', ld: 'B.2.1', niv: 'v', v: 'Over de bevolking van Nederland worden twee uitspraken gedaan. Uitspraak 1: In Nederland wonen per vierkante kilometer meer mensen dan in België. Uitspraak 2: De Randstad is het dichtstbevolkte deel van Nederland. Welke uitspraak is juist?', goed: 'Beide uitspraken zijn juist.', opties: ['Alleen uitspraak 1 is juist.', 'Alleen uitspraak 2 is juist.', 'Beide uitspraken zijn juist.', 'Geen van beide uitspraken is juist.'], vast: true, combi: true,
     uitleg: 'Nederland heeft ruim 500 inwoners per km², België minder dan 400. De Randstad, met de vier grote steden, is het dichtstbevolkte deel van het land.' });
   V.push({ soort: 'mc', ld: 'B.5.3', niv: 'v', v: 'Over de Europese Unie worden twee uitspraken gedaan. Uitspraak 1: Noorwegen is lid van de Europese Unie. Uitspraak 2: Zwitserland is lid van de Europese Unie. Welke uitspraak is juist?', goed: 'Geen van beide uitspraken is juist.', opties: ['Alleen uitspraak 1 is juist.', 'Alleen uitspraak 2 is juist.', 'Beide uitspraken zijn juist.', 'Geen van beide uitspraken is juist.'], vast: true, combi: true,
@@ -669,8 +669,8 @@
     // Bronnen bij toetsklaar-vragen (keuring 16-12)
     ["Hoe heet dit?", "Re-urbanisatie", {"bron": "Uit een krant (2019): “Jonge mensen trekken voor studie en werk naar de grote steden. In Amsterdam en Utrecht wonen nu veel meer twintigers dan dertig jaar geleden.”"}],
     ["Welke maatregel helpt het meest?", "Meer bomen en groen, en minder verharde pleinen", {"bron": "Uit een meting van een gemeente: op een warme zomerdag was het op een stenen plein 6 °C warmer. Dat was vergeleken met een park met bomen, een paar honderd meter verderop."}],
-    ["Waar zit het grootste deel van de rest?", "In het grondwater, diep in de bodem", {"bron": "Uit een schoolatlas (vrij weergegeven): van al het zoete water op aarde zit ongeveer 69% in ijs en sneeuw. Ongeveer 30% zit in grondwater en ongeveer 1% in rivieren, meren en de lucht."}],
-    ["Wat kan dat het best verklaren?", "Land A heeft een mild klimaat en veel openbaar vervoer.", {"bron": "Uit een rapport: land A ligt aan zee en heeft zachte winters; de meeste mensen wonen in steden met tram en trein. In land B zijn de winters koud en de zomers heet, en rijden mensen lange afstanden met de auto."}],
+    ["Waar zit het grootste deel van de rest?", "In het grondwater, diep in de bodem", {"tabel": {"titel": "Zoet water op aarde, in duizenden km³ (USGS, afgerond)", "kop": ["Waar", "Hoeveelheid"], "rijen": [["IJs en sneeuw", "24.064"], ["Grondwater", "10.530"], ["Zoetwatermeren", "91"], ["Water in de bodem", "17"], ["Lucht", "13"], ["Moerassen", "12"], ["Rivieren", "2"], ["Planten en dieren", "1"]]}}],
+    ["Wat kan dat het best verklaren?", "Land A heeft een mild klimaat en veel openbaar vervoer.", {"tabel": {"titel": "Land A en land B (voorbeeldgegevens)", "kop": ["", "Land A", "Land B"], "rijen": [["Inwoners", "8 miljoen", "30 miljoen"], ["Temperatuur januari", "6 °C", "−8 °C"], ["Temperatuur juli", "19 °C", "29 °C"], ["Reizen met trein, tram of bus", "35%", "5%"]]}}],
     ["Welke algemene regel verklaart dat?", "Als veen droog komt te liggen, klinkt het in en verteert het.", {"bron": "Uit een krant: “In het Groene Hart zakt de bodem op veel plekken ongeveer een centimeter per jaar. Boeren houden het grondwater laag, zodat koeien en trekkers niet wegzakken in het weiland.”"}],
     ["Welke algemene kennis verklaart dat?", "IJsland ligt op een plaatgrens waar twee platen uit elkaar bewegen.", {"bron": "Uit een reisgids: “Bij Þingvellir loop je door een kloof tussen twee aardplaten. Elk jaar wordt de kloof ongeveer twee centimeter breder.”"}],
     ["Over de bevolking van Nederland worden twee uitspraken gedaan. Uitspraak 1: In Nederland wonen per vierkante kilometer meer mensen dan in België. Uitspraak 2: De Randstad is het dichtstbevolkte deel van Nederland. Welke uitspraak is juist?", "Beide uitspraken zijn juist.", {"bron": "Uit cijfers van het CBS en Statbel (2024): Nederland heeft ongeveer 530 inwoners per km² land, België ongeveer 380."}],
@@ -778,7 +778,7 @@
     ['Wat gebeurt er op een plek waar een oceanische plaat onder een continentale plaat schuift?', 'Er ontstaan een diepzeetrog, aardbevingen en vulkanen.', { bron: 'Langs de westkust van Zuid-Amerika ligt in de oceaan een trog van meer dan 8 kilometer diep. Op het land erachter liggen veel vulkanen.' }],
     ['Waar komt de energie vandaan die de waterkringloop laat draaien?', 'Van de zon, die water laat verdampen', { bron: 'Op een warme, zonnige dag verdampt er veel meer water uit een meer dan op een koude, bewolkte dag.' }],
     ['Welk doel van de Verenigde Naties gaat over schoon water voor iedereen?', 'Doel 6: schoon water en sanitair', { bron: 'De Verenigde Naties hebben in 2015 zeventien doelen afgesproken voor 2030, zoals geen armoede, goed onderwijs en klimaatactie.' }],
-    ['Waarom zijn er in IJsland wel vulkanen en in Europees Nederland niet?', 'IJsland ligt op de grens van twee platen die uit elkaar gaan; Nederland ligt midden op een plaat.', { bron: 'IJsland ligt bovenop de Midden-Atlantische Rug. Nederland ligt ver van de rand van de Euraziatische plaat.' }],
+    ['Waarom zijn er in IJsland wel vulkanen en in Europees Nederland niet?', 'IJsland ligt op de grens van twee platen die uit elkaar gaan; Nederland ligt midden op een plaat.', {"tabel": {"titel": "IJsland en Nederland", "kop": ["", "IJsland", "Europees Nederland"], "rijen": [["Actieve vulkaansystemen", "ongeveer 30", "0"], ["Afstand tot de dichtstbijzijnde plaatgrens", "0 km", "ruim 1500 km"]]}}],
   ];
   BRONNEN.forEach(([v, g, b]) => { const q = V.find(x => x.v === v && String(x.goed) === g); if (q) Object.assign(q, b); else (window.TT_BRONFOUT = window.TT_BRONFOUT || []).push(v); });
   // Feiten die kunnen verouderen (kwaliteitsnorm A2): bron, datum van controle en tot wanneer het feit zeker klopt.
@@ -799,7 +799,7 @@
     ["In welke provincie ligt het grote aardgasveld waar door de gaswinning aardbevingen ontstonden?", "A", {"feit": {"bron": "Rijksoverheid, Wet beëindiging gaswinning Groningenveld (2024)", "gecheckt": "2026-12", "tot": "2031-12"}}],
     ["Welke stad heeft de grootste zeehaven van Duitsland, aan de Elbe?", "C", {"feit": {"bron": "Hafen Hamburg Marketing, overslag 2025: grootste haven van Duitsland", "gecheckt": "2026-12", "tot": "2027-12"}}],
     ["Welk land heeft sinds 2023 de meeste inwoners van de wereld?", "A", {"feit": {"bron": "VN, World Population Prospects 2024: India sinds april 2023 meer inwoners dan China", "gecheckt": "2026-12", "tot": "2027-12"}}],
-    ["In welk land wonen de meeste moslims van de wereld?", "A", {"feit": {"bron": "Pew Research Center, Muslim population change 2010-2020 (juni 2025); BPS Indonesië 2025: 288 miljoen inwoners", "gecheckt": "2026-12", "tot": "2027-12"}}],
+    ["In welk land wonen de meeste moslims van de wereld?", "A", {"feit": {"bron": "Pew Research Center, Muslim population change 2010-2020 (juni 2025); BPS Indonesië 2025: ruim 280 miljoen inwoners", "gecheckt": "2026-12", "tot": "2027-12"}}],
     ["In welk land is het boeddhisme de grootste godsdienst?", "B", {"feit": {"bron": "Pew Research Center, Global Religious Landscape 2020 (2025): Thailand ruim 90% boeddhist", "gecheckt": "2026-12", "tot": "2028-12"}}],
     ["Welke stad heeft de grootste containerhaven van de wereld?", "A", {"feit": {"bron": "Lloyd’s List One Hundred Container Ports 2026 en Shanghai International Port: Shanghai sinds 2010 de grootste", "gecheckt": "2026-12", "tot": "2027-12"}}],
     ["In welke periode groeide de wereldbevolking het snelst?", "1950–2000", {"feit": {"bron": "VN, World Population Prospects 2024 (historische reeks)", "gecheckt": "2026-12", "tot": "2031-12"}}],

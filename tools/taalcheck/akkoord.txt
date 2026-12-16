@@ -392,6 +392,7 @@ MORFOLOGIK_RULE_NL_NL | dyslexiemodus | Is er hulp voor kinderen met dyslexie of
 MORFOLOGIK_RULE_NL_NL | dyslexiemodus | Is er hulp voor kinderen met dyslexie of dyscalculie? Ja. In uw account zet u per kind de dyslexiemodus of de dyscalculiemodus aan. Dan wordt er onder meer voor
 MORFOLOGIK_RULE_NL_NL | dyslexiemodus | Ja. In uw account zet u per kind de dyslexiemodus of de dyscalculiemodus aan. Dyslexiemodus: in de meeste vakken worden de vragen voorgelezen, uw kind krijgt ex
 MORFOLOGIK_RULE_NL_NL | dîner | Klopt. Diner komt uit het Frans (dîner). Daarom spreek je het uit als "die-nee".
+MORFOLOGIK_RULE_NL_NL | emancipatiewet | Uit de emancipatiewet van 1862, in eigen woorden: de slavernij in Suriname en op de Antillen eindigt op 1 juli 1863. In Suriname moeten de vrijgemaakte mensen n
 MORFOLOGIK_RULE_NL_NL | examenbegrip | Bij elk examenbegrip had je drie kwart of meer goed. Knap gelezen!
 MORFOLOGIK_RULE_NL_NL | examenbegrip | Een examenbegrip, uitgelegd met voorbeelden.
 MORFOLOGIK_RULE_NL_NL | examenbegrip | Hieronder zie je per examenbegrip hoe het ging. Oefen eerst de begrippen met een oranje rand.

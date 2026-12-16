@@ -5,9 +5,9 @@
 "|Welke letter op de tijdbalk geeft het begin van de Opstand tegen Spanje aan?|A": {"B": "B staat bij 1648; het goede jaar is 1568.", "C": "C staat bij 1795; het goede jaar is 1568.", "D": "D staat bij 1848; het goede jaar is 1568."},
 "|Welke letter geeft het jaar aan waarin Thorbecke een nieuwe grondwet schreef, met ministeriële verantwoordelijkheid?|D": {"A": "A staat bij 1568; het goede jaar is 1848.", "B": "B staat bij 1648; het goede jaar is 1848.", "C": "C staat bij 1795; het goede jaar is 1848."},
 "|Welke letter geeft het einde van de Republiek aan, toen de Bataafse Republiek werd uitgeroepen?|C": {"A": "A staat bij 1568; het goede jaar is 1795.", "B": "B staat bij 1648; het goede jaar is 1795.", "D": "D staat bij 1848; het goede jaar is 1795."},
-"|Volgens de overlevering werd Rome gesticht in 753 v.C. Welke letter geeft dat jaar aan?|B": {"A": "A staat bij 2100 v.C.; het goede jaar is 753 v.C..", "C": "C staat bij 476 n.C.; het goede jaar is 753 v.C..", "D": "D staat bij 800 n.C.; het goede jaar is 753 v.C.."},
-"|Welke letter geeft de kroning van Karel de Grote tot keizer aan?|D": {"A": "A staat bij 2100 v.C.; het goede jaar is 800 n.C..", "B": "B staat bij 753 v.C.; het goede jaar is 800 n.C..", "C": "C staat bij 476 n.C.; het goede jaar is 800 n.C.."},
-"|Welke letter geeft het einde van het West-Romeinse Rijk aan, de traditionele overgang van oudheid naar middeleeuwen?|C": {"A": "A staat bij 2100 v.C.; het goede jaar is 476 n.C..", "B": "B staat bij 753 v.C.; het goede jaar is 476 n.C..", "D": "D staat bij 800 n.C.; het goede jaar is 476 n.C.."},
+"|Volgens de overlevering werd Rome gesticht in 753 v.C. Welke letter geeft dat jaar aan?|B": {"A": "A staat bij 2100 v.C.; het goede jaar is 753 v.C.", "C": "C staat bij 476 n.C.; het goede jaar is 753 v.C.", "D": "D staat bij 800 n.C.; het goede jaar is 753 v.C."},
+"|Welke letter geeft de kroning van Karel de Grote tot keizer aan?|D": {"A": "A staat bij 2100 v.C.; het goede jaar is 800 n.C.", "B": "B staat bij 753 v.C.; het goede jaar is 800 n.C.", "C": "C staat bij 476 n.C.; het goede jaar is 800 n.C."},
+"|Welke letter geeft het einde van het West-Romeinse Rijk aan, de traditionele overgang van oudheid naar middeleeuwen?|C": {"A": "A staat bij 2100 v.C.; het goede jaar is 476 n.C.", "B": "B staat bij 753 v.C.; het goede jaar is 476 n.C.", "D": "D staat bij 800 n.C.; het goede jaar is 476 n.C."},
 "|Welke letter geeft de Duitse inval in Nederland aan?|C": {"A": "A staat bij 1914; het goede jaar is 1940.", "B": "B staat bij 1929; het goede jaar is 1940.", "D": "D staat bij 1989; het goede jaar is 1940."},
 "|Welke letter geeft de beurskrach in New York aan, het begin van de economische crisis van de jaren dertig?|B": {"A": "A staat bij 1914; het goede jaar is 1929.", "C": "C staat bij 1940; het goede jaar is 1929.", "D": "D staat bij 1989; het goede jaar is 1929."},
 "|Welke letter geeft de val van de Berlijnse Muur aan, het begin van het einde van de Koude Oorlog?|D": {"A": "A staat bij 1914; het goede jaar is 1989.", "B": "B staat bij 1929; het goede jaar is 1989.", "C": "C staat bij 1940; het goede jaar is 1989."},
@@ -213,7 +213,7 @@
 },
 "|Hoe verspreidde het christendom zich na 500 in Europa?|Geestelijken bekeerden vorsten, en het volk volgde vaak hun vorst.": {
 "De boekdrukkunst maakte de Bijbel voor iedereen beschikbaar.": "De boekdrukkunst kwam pas rond 1450.",
-"De Romeinse keizer dwong alle volken om christen te worden.": "Het West-Romeinse Rijk bestond na 476 niet meer.",
+"De Romeinse keizer dwong alle volken om christen te worden.": "In West-Europa was na 476 geen Romeinse keizer meer; daar bekeerden geestelijken de vorsten.",
 "Arabische handelaren brachten het geloof mee naar het noorden.": "Arabische handelaren brachten de islam, niet het christendom."
 },
 "|Wie wordt gezien als de stichter van de islam?|De profeet Mohammed": {
@@ -268,7 +268,7 @@
 },
 "|Wat waren stadsrechten?|Rechten zoals een eigen bestuur, rechtspraak en een muur": {
 "Rechten van boeren om hun eigen land te bezitten": "Stadsrechten gingen over de stad, niet over boeren.",
-"Regels van de kerk voor het leven in de stad": "Stadsrechten kwamen van de heer, niet van de kerk.",
+"Regels van de kerk voor het leven in de stad": "Stadsrechten waren rechten van de stad zelf, geen regels van de kerk voor het dagelijks leven.",
 "Rechten van de koning om in de stad zelf belasting te heffen": "De rechten waren juist voor de stad zelf."
 },
 "In de 13e eeuw gaven de graven van Holland stadsrechten aan plaatsen als Alkmaar, Delft en Leiden.|Waarom gaf een heer zoals een graaf stadsrechten aan een stad?|In ruil kreeg hij geld en steun van de rijke burgers.": {
@@ -317,7 +317,7 @@
 "Kunstenaars staakten omdat ze geen beelden meer mochten maken.": "Kunstenaars staakten niet."
 },
 "|Waarom kwamen de Nederlanden in opstand tegen Filips II?|Om geloofsvervolging, hogere belastingen en minder eigen rechten": {
-"Omdat Filips de handel van de Hollandse steden met Azië helemaal verbood": "Filips verbood de handel met Azië niet.",
+"Omdat Filips de handel van de Hollandse steden met Azië en Afrika verbood": "In 1566 handelden Hollandse steden nog niet zelf met Azië of Afrika. Die handel begon pas rond 1595.",
 "Omdat Filips zelf protestant werd en de kerk veranderde": "Filips bleef katholiek.",
 "Omdat Filips de slavernij in de Nederlanden afschafte": "Er was toen geen slavernij in de Nederlanden om af te schaffen."
 },
@@ -337,7 +337,7 @@
 "Hij richtte de VOC op.": "De VOC werd opgericht door kooplieden, na zijn dood."
 },
 "Rond 1600 voeren schepen van verschillende Nederlandse compagnieën naar Azië. Ze kochten daar tegen elkaar op, waardoor de inkoop duurder werd.|Waarom werd in 1602 de VOC opgericht?|Om samen op Azië te handelen en concurrentie te voorkomen": {
-"Om de handel in tot slaaf gemaakte mensen samen te organiseren": "De VOC handelde in Azië; de slavenhandel op Amerika was vooral van de WIC.",
+"Om de handel in tot slaaf gemaakte mensen samen te organiseren": "De VOC werd opgericht voor de specerijenhandel. Ze handelde ook in tot slaaf gemaakte mensen, maar dat was niet de reden van de oprichting.",
 "Om met een eigen vloot oorlog te voeren tegen Engeland": "De VOC was opgericht voor handel, niet voor oorlog met Engeland.",
 "Om koloniën en plantages in Noord-Amerika te stichten": "Noord-Amerika was voor de WIC."
 },
@@ -453,7 +453,7 @@
 "|Waardoor kreeg de burgerij in de 19e eeuw steeds meer politieke invloed?|Het kiesrecht werd uitgebreid en de koning kreeg minder macht.": {
 "De adel kreeg steeds meer zetels in het parlement.": "De adel verloor juist invloed.",
 "De stadhouder kwam terug en deelde de macht.": "Na 1813 was er geen stadhouder meer, maar een koning.",
-"Er kwamen minder verkiezingen en steeds meer koninklijke besluiten.": "Er kwamen juist meer verkiezingen."
+"Er kwamen minder verkiezingen en steeds meer koninklijke besluiten.": "Juist meer mensen mochten stemmen, en de macht van de koning werd kleiner."
 },
 "|Welke uitvinding was het belangrijkst voor de industriële revolutie?|De stoommachine": {
 "De boekdrukkunst": "De boekdrukkunst kwam rond 1450.",
@@ -530,7 +530,7 @@
 },
 "|Wat waren de Neurenberger rassenwetten van 1935?|Wetten die Joden hun burgerrechten afnamen": {
 "Wetten om de werkloosheid te bestrijden": "Het waren rassenwetten, geen werkgelegenheidswetten.",
-"Wetten om nazi’s na de oorlog snel te straffen": "Na de oorlog was er het Neurenberger proces, geen rassenwetten.",
+"Wetten om nazi’s na de oorlog snel te straffen": "De wetten zijn van 1935, dus van vóór de oorlog. Na de oorlog volgden de processen van Neurenberg.",
 "Wetten over de bouw van snelwegen": "Snelwegen hebben er niets mee te maken."
 },
 "Op 25 februari 1941 legden in Amsterdam duizenden mensen het werk neer. Trams reden niet meer en fabrieken lagen stil.|Wat was deze Februaristaking?|Een protest in Amsterdam tegen de razzia’s op Joden": {
@@ -553,10 +553,10 @@
 "Joodse buren aangeven bij de Duitse politie": "Joden aangeven is collaboratie, het tegenovergestelde van verzet.",
 "Werken bij de Duitse politie": "Werken bij de Duitse politie is collaboratie."
 },
-"|Wanneer werd Nederland bevrijd?|Het zuiden in 1944, de rest in het voorjaar van 1945 (het westen pas in mei)": {
-"Heel Nederland tegelijk op 5 mei 1945": "Het zuiden werd al in 1944 bevrijd.",
-"Heel Nederland in augustus 1945": "In augustus 1945 was Nederland al bevrijd.",
-"Heel Nederland in september 1944": "In september 1944 werd alleen een deel van het zuiden bevrijd."
+"|Wanneer werd Nederland bevrijd?|Het zuiden in 1944, de rest in het voorjaar van 1945": {
+"Het hele land in één keer, op 5 mei 1945": "Het zuiden werd al in 1944 bevrijd; op 5 mei 1945 capituleerden de Duitsers.",
+"Het zuiden in 1945, de rest in de zomer van 1945": "Het zuiden was al in 1944 vrij, en in de zomer van 1945 was de oorlog in Nederland al voorbij.",
+"Het noorden in 1944, de rest in het voorjaar van 1945": "Het noorden werd pas in april 1945 bevrijd; in 1944 was dat het zuiden."
 },
 "|Wat was de Hongerwinter?|De winter van 1944–1945 met grote voedseltekorten in het westen": {
 "De strenge winter van 1963 met de Elfstedentocht": "1963 was lang na de oorlog.",
@@ -691,7 +691,7 @@
 "|Wat laat deze bron zien over de afschaffing van de slavernij door Nederland?|Ook na 1863 waren de mensen nog niet echt vrij.": {
 "De slavenhouders kregen een straf voor de slavernij.": "De slavenhouders kregen juist een vergoeding.",
 "De tot slaaf gemaakten kregen een vergoeding van de staat.": "Niet de tot slaaf gemaakten, maar hun eigenaren kregen geld van de staat.",
-"Nederland was het eerste land dat de slavernij afschafte.": "Nederland schafte de slavernij laat af; Engeland deed het al in 1833."
+"Nederland was het eerste land dat de slavernij afschafte.": "Nederland schafte de slavernij laat af; Groot-Brittannië deed het al in 1834."
 },
 "|Wat was het gevolg van deze actie van Aletta Jacobs?|De grondwet werd aangepast, zodat alleen mannen kiesrecht hadden.": {
 "Vrouwen kregen in 1884 kiesrecht.": "Vrouwen kregen pas in 1919 actief kiesrecht.",
@@ -779,7 +779,7 @@
 "Het parlement mag geen wetten wijzigen.": "Het parlement mag juist wetten wijzigen."
 },
 "Vóór 1800 stonden molens en werkplaatsen vaak bij stromend water of op een winderige plek. In de 19e eeuw kwamen er fabrieken met stoommachines.|Wat maakte de stoommachine mogelijk?|Fabrieken konden overal staan en veel meer produceren.": {
-"Mensen konden thuis voor het eerst elektriciteit gebruiken.": "Elektriciteit kwam pas later in de 19e eeuw.",
+"Mensen konden voor het eerst met de telefoon bellen.": "De telefoon werkt met elektriciteit, niet met stoom, en kwam pas rond 1880.",
 "Schepen konden voor het eerst de oceaan oversteken.": "Zeilschepen staken al eeuwen de oceaan over.",
 "Boeren hoefden geen paarden meer te houden.": "Boeren hielden nog lang paarden."
 },
@@ -998,10 +998,10 @@
 "Om er op de plantages de slavernij weer in te voeren voor goedkoop werk": "De slavernij was al afgeschaft en kwam niet terug.",
 "Om er graan te verbouwen voor de bakkerijen en fabrieken in Nederland": "Het ging om grondstoffen, niet om graan."
 },
-"|Welke grondstof uit Nederlands-Indië was rond 1900 belangrijk voor de Europese industrie?|Rubber": {
-"Tabak": "Tabak kwam ook uit Indië, maar was een genotmiddel en geen grondstof voor de industrie.",
-"Suiker": "Suiker kwam ook uit Indië, maar was voedsel en geen grondstof voor fabrieken.",
-"Koffie": "Koffie kwam ook uit Indië, maar was een drank en geen grondstof voor de industrie."
+"|Welke grondstof uit Nederlands-Indië bedoelt de bron?|Rubber": {
+"Tabak": "Tabak kwam ook uit Indië en ging naar sigarenfabrieken, maar daar maak je geen banden van.",
+"Suiker": "Suiker kwam ook uit Indië, maar daar maak je geen banden van.",
+"Koffie": "Koffie kwam ook uit Indië, maar daar maak je geen banden van."
 },
 "Eind oktober 1929 daalden op een beurs de aandelenkoersen in een paar dagen heel sterk. Veel beleggers en banken gingen failliet.|Waar begon deze economische crisis?|In de Verenigde Staten, met de beurskrach in New York": {
 "In Duitsland, met de hoge herstelbetalingen na de oorlog": "Herstelbetalingen maakten Duitsland zwak, maar de crisis begon in New York.",
@@ -1043,7 +1043,7 @@
 "Alle kinderen gingen naar school.": "Algemene leerplicht kwam pas in 1901.",
 "Iedereen mocht stemmen.": "Algemeen kiesrecht kwam pas in de 20e eeuw."
 },
-"|Wat is een anachronisme?|Iets wat niet in een tijd past, zoals een ridder met een horloge": {
+"|Wat is een anachronisme?|Iets wat niet past in de tijd waarin het is geplaatst": {
 "Een bron die uit dezelfde tijd komt als de gebeurtenis zelf": "Een bron uit dezelfde tijd is een primaire bron.",
 "Een verandering in de geschiedenis die heel langzaam verloopt": "Een langzame verandering is een geleidelijke ontwikkeling.",
 "Een gebeurtenis die in de geschiedenis steeds opnieuw op dezelfde manier terugkomt": "Iets wat steeds terugkomt, is een herhaling, geen anachronisme."
@@ -1154,7 +1154,7 @@
 "Ze weigerden Latijn te spreken in het openbaar.": "Het ging om het geloof, niet om de taal."
 },
 "|Wat laat deze bron zien over de kerstening van de Friezen?|Niet alle Friezen wilden het christendom: er was verzet.": {
-"Alle Friezen waren in 754 al lang vrijwillig christen geworden.": "Bonifatius werd in 754 juist vermoord door Friezen.",
+"In 754 waren de meeste Friezen al vrijwillig christen geworden.": "De bron laat juist verzet zien: Bonifatius werd door Friezen gedood.",
 "Bonifatius kwam naar Friesland om er handel te drijven.": "Bonifatius kwam om de Friezen te bekeren, niet voor handel.",
 "De Friezen werden door Romeinse soldaten bekeerd.": "De Romeinen waren al eeuwen weg."
 },
