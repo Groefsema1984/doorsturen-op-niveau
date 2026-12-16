@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="nl" data-thema="licht">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Demo groepsoverzicht · Pabo op Niveau voor opleidingen</title>
+<meta name="description" content="Demo met verzonnen gegevens: zo ziet een pabo-opleiding per groep hoe eerstejaars ervoor staan op de RWT en de toelatingstoetsen. Zonder namen van studenten.">
+<meta name="theme-color" content="#0C1D48">
+<link rel="icon" href="../../huisstijl/logo/icoon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../huisstijl/logo/png/icoon-vierkant-180.png">
+<link rel="stylesheet" href="../../huisstijl/op-niveau.css">
+<link rel="stylesheet" href="../../site.css?v=30">
+<link rel="stylesheet" href="../../voorpagina.css?v=7">
+<link rel="stylesheet" href="../../pabo/pabo.css?v=23">
+</head>
+<body class="on-body vp pabo">
+<header class="on-banner on-raster vp-banner vp-banner-smal">
+  <div class="on-balk">
+    <a href="../../pabo/"><img class="on-woordmerk" src="../../huisstijl/logo/woordmerk-pabo-licht.svg" alt="Pabo op Niveau" width="160" height="41"></a>
+    <nav aria-label="Hoofdmenu">
+      <a class="on-tab" href="../../pabo/rekentoets/uitleg/">Rekentoets (RWT)</a><a class="on-tab" href="../../pabo/#toetsen">Instaptoetsen</a><a class="on-tab" href="../../pabo/toegang.html">Prijs</a><a class="on-tab aan" aria-current="page" href="../../pabo/aanvragen.html">Opleidingen</a></nav>
+    <div class="on-rechts menu-rechts"><span data-sociaal-kop role="group" aria-label="Op Niveau op sociale media"></span><a href="../../pabo/voortgang/">Mijn dashboard</a><a class="on-knop on-knop-actie" href="../../pabo/toegang.html">Volledige toegang</a></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="p-sec">
+    <div class="p-sk">Voor opleidingen · demo</div>
+    <h1 class="p-od-titel">Groepsoverzicht</h1>
+    <p class="p-od-let"><b>Dit is een demo met verzonnen gegevens.</b> Zo kan een opleiding straks per groep zien hoe eerstejaars ervoor staan op de RWT en de drie toelatingstoetsen. Zonder namen van studenten.</p>
+    <div class="p-od-groepen" id="demo-groepen" role="group" aria-label="Kies een groep"></div>
+    <div id="demo"></div>
+    <div class="p-knoppen"><button type="button" class="on-knop on-knop-actie" data-kennis>Licentie aanvragen</button><a class="on-knop on-knop-rand" href="../aanvragen.html#opleiding">Terug naar Voor opleidingen</a></div>
+  </section>
+</main>
+
+<dialog id="kennisDialoog" class="kennis" aria-labelledby="kennisKop">
+  <form id="kennisForm" class="kennis-form" novalidate data-onderwerp="Aanvraag licentie Pabo op Niveau">
+    <button type="button" class="kennis-sluit" data-kennis-sluit aria-label="Sluiten">×</button>
+    <div class="on-label">Pabo op Niveau</div>
+    <h2 id="kennisKop">Licentie aanvragen</h2>
+    <p>Laat uw gegevens achter. We nemen binnen vijf werkdagen contact met u op. Uw aanvraag gaat alleen als mail naar info@op-niveau.nl en wordt nergens bewaard.</p>
+    <div class="kennis-velden">
+      <label><span>Naam van de opleiding</span><input type="text" name="school" required maxlength="120" autocomplete="organization"></label>
+      <label><span>Uw naam</span><input type="text" name="naam" required maxlength="80" autocomplete="name"></label>
+      <label><span>Uw functie <small>(mag leeg)</small></span><input type="text" name="functie" maxlength="80" autocomplete="organization-title"></label>
+      <label><span>E-mailadres</span><input type="email" name="email" required maxlength="120" autocomplete="email"></label>
+      <label><span>Telefoon <small>(mag leeg)</small></span><input type="tel" name="telefoon" maxlength="30" autocomplete="tel"></label>
+      <label><span>Ongeveer aantal eerstejaars <small>(mag leeg)</small></span><input type="text" name="aantal" maxlength="20" inputmode="numeric"></label>
+    </div>
+    <label><span>Uw vraag of wens <small>(mag leeg)</small></span><textarea name="bericht" rows="4" maxlength="1500"></textarea></label>
+    <label class="kennis-weg" aria-hidden="true"><span>Laat dit veld leeg</span><input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+    <p class="kennis-melding" id="kennisMelding" role="status" aria-live="polite"></p>
+    <p class="kennis-knoppen"><button type="submit" class="on-knop on-knop-actie">Verstuur aanvraag</button> <button type="button" class="on-knop on-knop-rand" data-kennis-sluit>Annuleren</button></p>
+    <p class="zacht kennis-privacy"><a href="../../privacy.html#kennismaking">Lees hoe we met uw gegevens omgaan</a></p>
+  </form>
+  <div id="kennisKlaar" class="kennis-klaar" hidden>
+    <div class="on-label">Verstuurd</div>
+    <h2>Dank u wel!</h2>
+    <p>Uw aanvraag is verstuurd. We nemen binnen vijf werkdagen contact met u op.</p>
+    <p><button type="button" class="on-knop on-knop-actie" data-kennis-sluit>Sluiten</button></p>
+  </div>
+</dialog>
+
+<footer class="on-onder p-onder">
+  <div class="on-in">
+    <img class="on-woordmerk wm-klein" src="../../huisstijl/logo/woordmerk-pabo-licht.svg" alt="Pabo op Niveau" width="125" height="32">
+    <span>Pabo op Niveau is onderdeel van <a href="../../">Op Niveau</a> · © 2026</span>
+    <nav aria-label="Onderaan"><a href="../../pabo/rekentoets/uitleg/">Rekentoets</a><a href="../../pabo/#toetsen">Instaptoetsen</a><a href="../../pabo/toegang.html">Prijs</a><a href="../../pabo/aanvragen.html">Voor opleidingen</a><a href="../../pabo/contact.html">Contact</a><a href="../../pabo/privacy.html">Privacy</a><a href="../../voorwaarden.html#pabo">Voorwaarden</a></nav>
+    <span data-sociaal></span>
+  </div>
+</footer>
+<script src="../../config.js"></script>
+<script src="../../pabo/herhaal.js?v=6"></script>
+<script src="../../pabo/opleidingen/demo.js?v=1"></script>
+<script src="../../pabo/toegang.js?v=1"></script>
+<script src="../../js/sociaal.js"></script>
+<script src="../../pabo/sociaal-pabo.js?v=1"></script>
+<script src="../../js/kennismaking.js?v=2"></script>
+</body>
+</html>

@@ -533,6 +533,7 @@ MORFOLOGIK_RULE_NL_NL | toetsklaar | 0 tot 50%: niveau 1, basis50 tot 80%: nivea
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. Maak je 4 van de 5 vragen goed, dan ga je een niveau omhoog en worden de vragen moeilijker. 
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. Maak je 4 van de 5 vragen goed, dan worden ze moeilijker. Vragen die fout gingen, komen late
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. Op basis krijg je eerst een tip. Maak je 4 van de 5 opgaven goed, dan ga je een niveau omhoo
+MORFOLOGIK_RULE_NL_NL | toetsklaar | Gemiddeld toetsklaar (groen): 3Proefexamens gemaakt: 3
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Is het oefenen adaptief? Ja. Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. De instaptoets bepaalt waar je begint. Maak je 4 van de 5 opgav
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Kies een eindterm. Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. Maak je 4 van de 5 opgaven goed, dan ga je een niveau omhoog. Gaat het va
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Kies een onderdeel. Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. Maak je 4 van de 5 vragen goed, dan worden ze moeilijker. Vragen die fou
@@ -591,6 +592,7 @@ NL_CHECKCASE_OMA | Oma | Wij vieren Kerst bij Opa en Oma.
 NL_CHECKCASE_OPA | Opa | In alinea 2 staat: "Opa keek me aan alsof ik had voorgesteld om zelf de koeien te gaan melken." Wat bedoelt de schrijver?
 NL_CHECKCASE_OPA | Opa | Wij vieren Kerst bij Opa en Oma.
 NL_CHECKCASE_PABO | Pabo | Contact · Pabo op Niveau
+NL_CHECKCASE_PABO | Pabo | Demo groepsoverzicht · Pabo op Niveau voor opleidingen
 NL_CHECKCASE_PABO | Pabo | Geen garantie op slagen: Pabo op Niveau helpt u oefenen, maar we garanderen niet dat u de toets haalt.
 NL_CHECKCASE_PABO | Pabo | Hoe Pabo op Niveau met gegevens omgaat: geen account, geen naam, voortgang alleen op je eigen apparaat.
 NL_CHECKCASE_PABO | Pabo | Hoe vaak mag ik de echte toets maken? Je kunt de toets één keer maken voordat je opleiding begint en daarna nog twee keer in het eerste jaar. Haal je hem niet, 
