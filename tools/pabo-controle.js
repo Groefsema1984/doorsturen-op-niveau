@@ -9,9 +9,11 @@ const VERWACHT = ['0.1', '0.2', 'A.1', 'A.2', 'A.3', 'A.4', 'A.5', 'B.1', 'B.2',
 let n = 0, fouten = [];
 const ontbreekt = VERWACHT.filter(id => !R.G[id]);
 if (ontbreekt.length) fouten.push('Eindtermen ontbreken: ' + ontbreekt.join(', '));
-for (const g of R.lijst()) for (let i = 0; i < 400; i++) for (const hr of [false, true]) {
-  if (hr && !g.hr) continue;
-  const q = R.maak(g.id, hr); n++;
+// Ook de 3F-opgaven (niveau 3 en proeftoets) worden gecontroleerd: hr = '3f'.
+for (const g of R.lijst()) for (let i = 0; i < 400; i++) for (const hr of [false, true, '3f']) {
+  if (hr === true && !g.hr) continue;
+  if (hr === '3f' && !R.F3[g.id]) continue;
+  const q = hr === '3f' ? Object.assign(R.F3[g.id](), { id: g.id }) : R.maak(g.id, hr); n++;
   const fout = m => fouten.push(`${g.id}: ${m} — ${JSON.stringify(q).slice(0, 200)}`);
   if (!q.v || !q.hint || !q.uitleg || !q.uitleg.length) fout('tekst, hint of uitleg ontbreekt');
   if (!(R.STRATEGIE || {})[g.id]) fout('aanpak (STRATEGIE) ontbreekt voor deze eindterm');
@@ -31,4 +33,4 @@ for (const g of R.lijst()) for (let i = 0; i < 400; i++) for (const hr of [false
   if (fouten.length > 20) break;
 }
 if (fouten.length) { console.error(fouten.slice(0, 20).join('\n')); process.exit(1); }
-console.log(`Pabo-rekentoets: ${n} opgaven uit ${R.lijst().length} eindtermen gecontroleerd, alles in orde.`);
+console.log(`Pabo-rekentoets: ${n} opgaven uit ${R.lijst().length} eindtermen gecontroleerd (waarvan ${Object.keys(R.F3).length} met 3F-opgaven in meer stappen), alles in orde.`);

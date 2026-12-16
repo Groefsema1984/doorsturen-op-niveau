@@ -158,7 +158,7 @@
   }
   function oefen(ids) { S = { modus: 'oefen', ids, n: 0, goed: 0 }; oefenVraag(); }
   function oefenVraag() {
-    const id = S.ids[S.n % S.ids.length], n = niv(id); const q = R.maak(id, n === 1 && R.G[id].hr);
+    const id = S.ids[S.n % S.ids.length], n = niv(id); const q = R.maak(id, n === 1 && R.G[id].hr, n);
     S.q = q; S.niv = n; S.poging = 0; S.dicht = false; S.toets = false;
     doos.innerHTML = vraagHtml(q, `<span><span class="p-label">Oefenen</span> <span class="zacht">${q.id} ${esc(R.G[q.id].naam)}</span> ${window.PH ? PH.niveauChip(n) : ''}</span><span class="zacht">${S.goed} van ${S.n} goed</span>`,
       `<button type="button" class="on-knop on-knop-vak" id="pCheck">Controleer</button><a class="on-knop on-knop-rand" href="#oefenen">Stoppen</a>`);
@@ -197,15 +197,16 @@
     proefHR: { A: 9, B: 6, C: 2 },
     proef: { A: 8, B: 10, C: 11, D: 9 }
   };
+  // De proeftoets is net als de echte toets op 3F-niveau: bij niet-hoofdrekenen meestal opgaven in meer stappen.
   function trek(domein, n, hr) {
     const pool = (hr ? R.hrLijst() : R.lijst()).filter(g => (g.id.startsWith('0') ? 'A' : g.domein) === domein);
     const uit = []; let rest = schud(pool);
-    while (uit.length < n) { if (!rest.length) rest = schud(pool); uit.push(R.maak(rest.pop().id, hr)); }
+    while (uit.length < n) { if (!rest.length) rest = schud(pool); uit.push(R.maak(rest.pop().id, hr, hr ? 1 : 3)); }
     return uit;
   }
   function startToets(soort) {
     let delen;
-    if (soort === 'instap') delen = [{ naam: 'Deel 1: hoofdrekenen', hr: true, perVraag: 60, vragen: VERDELING.instapHR.map(id => R.maak(id, true)) }, { naam: 'Deel 2: rekenen met hulpmiddelen', hr: false, vragen: schud(VERDELING.instap).map(id => R.maak(id, false)) }];
+    if (soort === 'instap') delen = [{ naam: 'Deel 1: hoofdrekenen', hr: true, perVraag: 60, vragen: VERDELING.instapHR.map(id => R.maak(id, true)) }, { naam: 'Deel 2: rekenen met hulpmiddelen', hr: false, vragen: schud(VERDELING.instap).map(id => R.maak(id, false, 2)) }];
     if (soort === 'tempo') delen = [{ naam: 'Hoofdrekenen op tempo', hr: true, perVraag: 60, vragen: schud(R.hrLijst()).slice(0, 10).map(g => R.maak(g.id, true)) }];
     if (soort === 'proef') delen = [
       { naam: 'Deel 1: hoofdrekenen', hr: true, sec: 17 * 60, vragen: schud(Object.entries(VERDELING.proefHR).flatMap(([d, n]) => trek(d, n, true))) },
