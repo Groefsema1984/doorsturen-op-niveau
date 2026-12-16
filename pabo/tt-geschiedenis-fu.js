@@ -1076,7 +1076,7 @@
 "De staking zorgde ervoor dat Nederland binnen een paar maanden werd bevrijd.": "De bevrijding kwam pas in 1944–1945.",
 "De stakers kregen hogere lonen en betere werktijden in de fabrieken.": "De stakers kregen geen betere lonen; ze werden gestraft."
 },
-"|Welke landen lagen volgens deze toespraak achter het ijzeren gordijn?|Polen, Hongarije en Tsjecho-Slowakije": {
+"|Welke landen lagen achter het ijzeren gordijn waar Churchill over sprak?|Polen, Hongarije en Tsjecho-Slowakije": {
 "Spanje, Portugal en Italië": "Spanje, Portugal en Italië lagen in het westen.",
 "Noorwegen, Denemarken en het Verenigd Koninkrijk": "Noorwegen, Denemarken en IJsland lagen in het westen.",
 "Ierland, België en Nederland": "Ierland, België en Nederland lagen in het westen."

@@ -46,6 +46,12 @@ for (const vak of ['aardrijkskunde', 'geschiedenis', 'natuur-en-techniek']) {
   if (window.TT_BRONFOUT) fout(`${vak}: bron hoort bij een vraag die niet (meer) bestaat: ${window.TT_BRONFOUT.join(' | ')}`);
   const metBron = T.vragen.filter(q => q.bron || q.fig || q.tabel).length;
   if (metBron * 2 < T.vragen.length) fout(`${vak}: maar ${metBron} van ${T.vragen.length} vragen hebben een bron; dat moet minstens de helft zijn`);
+  // Leesnorm voor volwassenen (kwaliteitsnorm A4): hooguit 25 woorden per zin in vraag, keuzes, bron, situatie en uitleg.
+  const zinnen = t => String(t).replace(/(\d)\.(\d)/g, '$1$2').split(/(?<=[.!?])\s+(?=[A-Z“"‘'(0-9])/);
+  const zinWoorden = z => z.split(/\s+/).filter(w => /[\p{L}\d]/u.test(w)).length;
+  T.vragen.forEach(q => [q.v, q.uitleg, q.bron, q.ctx, q.hint, ...(q.opties || []), ...Object.values(q.fu || {})].filter(Boolean).forEach(t => zinnen(t).forEach(z => {
+    if (zinWoorden(z) > 25) fout(`${vak}: zin van ${zinWoorden(z)} woorden (hooguit 25): ${z.slice(0, 80)}`);
+  })));
   // Bij elk beeld staat de bron en de licentie (kwaliteitsnorm A9), als <desc> in de SVG.
   for (const id of new Set(T.vragen.filter(q => q.fig).map(q => q.fig.id))) {
     const f = path.resolve('pabo/fig/' + id + '.svg');

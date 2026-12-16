@@ -117,6 +117,7 @@ MORFOLOGIK_RULE_NL_NL | Epperson | Frank Epperson liet per ongeluk limonade met 
 MORFOLOGIK_RULE_NL_NL | Equiano | Equiano beschrijft de tocht over de Atlantische Oceaan: honderden mensen dicht op elkaar, in hitte en stank. Veel mensen overleefden deze overtocht niet.
 MORFOLOGIK_RULE_NL_NL | Equiano | In 1789 verscheen in Engeland het boek van Olaudah Equiano, een man die als kind tot slaaf was gemaakt. Hij beschreef de wreedheid van de slavernij en vroeg om 
 MORFOLOGIK_RULE_NL_NL | Equiano | Olaudah Equiano werd als kind in Afrika gevangen en verkocht. In zijn boek uit 1789 schrijft hij over de reis (in eigen woorden): we lagen zo dicht op elkaar da
+MORFOLOGIK_RULE_NL_NL | Equiano | Olaudah Equiano werd als kind in Afrika gevangen en verkocht. In zijn boek uit 1789 schrijft hij over de reis. In eigen woorden: we lagen zo dicht op elkaar dat
 MORFOLOGIK_RULE_NL_NL | Eratosthenes | Rond 240 voor Christus berekende de Griek Eratosthenes zelfs hoe groot de aarde ongeveer is.
 MORFOLOGIK_RULE_NL_NL | Ethiopisch-orthodoxe | Klopt. De Ethiopisch-orthodoxe kerk viert kerst (Genna) op 7 januari.
 MORFOLOGIK_RULE_NL_NL | Examenbegrip | Examenbegrip · 3 van 3
@@ -227,6 +228,7 @@ MORFOLOGIK_RULE_NL_NL | Noviomagus | Nijmegen heette bij de Romeinen Noviomagus.
 MORFOLOGIK_RULE_NL_NL | Odido-hack | ShinyHunters zei de FBI te hebben gehackt. Deze groep zat ook achter de Odido-hack.
 MORFOLOGIK_RULE_NL_NL | Olaudah | In 1789 verscheen in Engeland het boek van Olaudah Equiano, een man die als kind tot slaaf was gemaakt. Hij beschreef de wreedheid van de slavernij en vroeg om 
 MORFOLOGIK_RULE_NL_NL | Olaudah | Olaudah Equiano werd als kind in Afrika gevangen en verkocht. In zijn boek uit 1789 schrijft hij over de reis (in eigen woorden): we lagen zo dicht op elkaar da
+MORFOLOGIK_RULE_NL_NL | Olaudah | Olaudah Equiano werd als kind in Afrika gevangen en verkocht. In zijn boek uit 1789 schrijft hij over de reis. In eigen woorden: we lagen zo dicht op elkaar dat
 MORFOLOGIK_RULE_NL_NL | One | One, two, three, four: één, twee, drie, vier.
 MORFOLOGIK_RULE_NL_NL | Oudfranse | Het Oudfranse carole was iets wat je met elkaar deed in een kring.
 MORFOLOGIK_RULE_NL_NL | Oudgermaans | Kerst komt van Christus (Grieks: de gezalfde), Noël van het Latijnse natalis, Yule van een Oudgermaans midwinterfeest en Messias uit het Hebreeuws.
@@ -276,6 +278,7 @@ MORFOLOGIK_RULE_NL_NL | Theodosius | In 313 kregen christenen onder Constantijn 
 MORFOLOGIK_RULE_NL_NL | Theodosius | Keizer Theodosius maakte het rond 380 tot staatsgodsdienst.
 MORFOLOGIK_RULE_NL_NL | Theodosius | Twee gebeurtenissen: rond 112 liet de bestuurder Plinius christenen straffen die weigerden te offeren. In 380 bepaalde keizer Theodosius welk geloof alle onderd
 MORFOLOGIK_RULE_NL_NL | Thrift | Hij is bekend van het nummer "Thrift Shop".
+MORFOLOGIK_RULE_NL_NL | Thucydides | De Atheense leider Pericles hield in 431 v.C. een toespraak. De geschiedschrijver Thucydides schreef op (vrij vertaald): “Onze staatsvorm heet democratie, omdat
 MORFOLOGIK_RULE_NL_NL | Thucydides | De Atheense leider Pericles in een toespraak uit 431 v.C., zoals de geschiedschrijver Thucydides die opschreef (vrij vertaald): “Onze staatsvorm heet democratie
 MORFOLOGIK_RULE_NL_NL | Thucydides | De Atheense leider Pericles zei in 431 v.C. volgens Thucydides (vrij vertaald): “Onze staatsvorm heet democratie, omdat het bestuur in handen is van velen.”
 MORFOLOGIK_RULE_NL_NL | Timeanddate | Timeanddate, zonnewende in december
