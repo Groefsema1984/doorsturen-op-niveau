@@ -327,7 +327,7 @@
       if (window.PH) T.groepen.forEach(g => { const t = per[g.id] && per[g.id][1] >= 2 ? per[g.id] : per[g.dom]; if (t) { const e = d.g[g.id] || { g: 0, f: 0, laatste: [], fout: [] }; e.niv = PH.startNiveau(t[0] / t[1]); e.rij = []; d.g[g.id] = e; } });
       bewaar(d);
     }
-    const rij = (k, naam) => per[k] ? `<div class="p-ds ${kleur(per[k][0] / per[k][1])}"><div><b>${esc(naam)}</b><br><span>${oordeel(per[k][0] / per[k][1])}</span></div><span>${per[k][0]} van ${per[k][1]} goed</span></div>` : '';
+    const rij = (k, naam) => per[k] ? `<div class="p-ds ${per[k][1] < 2 ? '' : kleur(per[k][0] / per[k][1])}"><div><b>${esc(naam)}</b><br><span>${per[k][1] < 2 ? 'Eén vraag: te weinig voor een oordeel' : oordeel(per[k][0] / per[k][1])}</span></div><span>${per[k][0]} van ${per[k][1]} goed</span></div>` : '';
     const zwak = T.groepen.filter(g => per[g.id] && per[g.id][0] / per[g.id][1] < .6).map(g => g.naam.toLowerCase());
     const advies = zwak.length ? `Oefen eerst: ${zwak.slice(0, 5).join(', ')}${zwak.length > 5 ? ' en meer' : ''}. Daar valt de meeste winst te halen.` : (S.modus === 'instap' ? 'Je zit overal redelijk tot goed op niveau. Doe de proeftoets van 60 vragen om het zeker te weten.' : 'Je zit op alle onderdelen op niveau. Blijf af en toe oefenen tot de toets.');
     const fouten = S.antw.filter(a => !a.ok);

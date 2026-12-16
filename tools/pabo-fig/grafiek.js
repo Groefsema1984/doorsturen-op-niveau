@@ -3,7 +3,7 @@
 const F = 'font-family="Lexend, Arial, sans-serif"', INKT = '#222', ZACHT = '#888', LIJN = '#c0392b', STAAF = '#5b8fc7';
 const MND = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
 const t = (x, y, s, o = '') => `<text x="${x}" y="${y}"${o.includes('font-size') ? '' : ' font-size="12"'}${o.includes('fill=') ? '' : ` fill="${INKT}"`} ${o}>${s}</text>`;
-const svg = (w, h, inhoud) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" ${F}><rect width="${w}" height="${h}" fill="#fff"/>${inhoud}</svg>`;
+const svg = (w, h, inhoud) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" ${F}><desc>Eigen werk Op Niveau, alle rechten voorbehouden.</desc><rect width="${w}" height="${h}" fill="#fff"/>${inhoud}</svg>`;
 
 // Klimaatgrafiek: temperatuur (lijn, links, °C) en neerslag (staven, rechts, mm). Vaste schaal: 10 °C = 20 mm.
 function klimaat({ titel, temp, neerslag, tMin = -20, tMax = 40 }) {

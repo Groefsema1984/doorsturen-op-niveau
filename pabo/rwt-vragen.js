@@ -167,7 +167,7 @@
     const t = r(0, 1);
     if (t === 0) { const n = kies([3, 4, 5]), p = kies([1.5, 2, 2.5, 1.2]) * n, m = r(6, 11); const a = rond(p / n * m); return { v: `${n} schriften kosten samen ${euro(p)}. Hoeveel kosten ${m} schriften?`, soort: 'getal', a, eenheid: 'euro', hint: 'Reken eerst uit wat één schrift kost. Een verhoudingstabel helpt.', uitleg: [`1 schrift kost ${euro(p)} : ${n} = ${euro(rond(p / n))}.`, `${m} schriften kosten ${m} × ${euro(rond(p / n))} = ${euro(a)}.`] }; }
     const x = r(1, 3), y = r(2, 5), z = x + y, tot = z * r(4, 15) * 2; const a = tot / z * x;
-    return { v: `Twee klassen verdelen ${euro(tot)} in de verhouding ${x} : ${y}. Hoeveel krijgt de klas met het kleinste deel?`, soort: 'getal', a, eenheid: 'euro', hint: `Tel de delen op: ${x} + ${y} = ${z} delen. Wat is één deel waard?`, uitleg: [`${x} + ${y} = ${z} delen.`, `Eén deel is ${euro(tot)} : ${z} = ${euro(tot / z)}.`, `${x} delen is ${euro(a)}.`] };
+    return { v: `Twee klassen verdelen ${euro(tot)} in de verhouding ${x} : ${y}. Hoeveel krijgt de klas met het kleinste deel?`, soort: 'getal', a, eenheid: 'euro', hint: `Tel de delen op: ${x} + ${y} = ${z} delen. Wat is één deel waard?`, uitleg: [`${x} + ${y} = ${z} delen.`, `Eén deel is ${euro(tot)} : ${z} = ${euro(tot / z)}.`, `${x} ${x === 1 ? 'deel is' : 'delen zijn'} ${euro(a)}.`] };
   });
   D('B.6', 'Rekenen met breuken', 'B', true, false, (hr) => {
     const t = r(0, 3);

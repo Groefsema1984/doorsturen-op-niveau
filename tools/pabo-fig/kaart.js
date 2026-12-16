@@ -41,7 +41,7 @@ function omvang(d, spec) {
 function maakKaart(dir, spec) {
   const d = laad(dir, spec.kaart), vb = spec.vb || (spec.zoom ? omvang(d, spec) : d.vb), sch = Math.max(vb[2], vb[3]) / 700;
   const r = 20 * sch, fs_ = 24 * sch, sw = 2.2 * sch;
-  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.join(' ')}" font-family="Lexend, Arial, sans-serif">`;
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.join(' ')}" font-family="Lexend, Arial, sans-serif"><desc>Eigen werk Op Niveau, alle rechten voorbehouden. Kaartgegevens: Natural Earth (publiek domein) en de kaartdata van Topo op Niveau.</desc>`;
   s += `<rect x="${vb[0]}" y="${vb[1]}" width="${vb[2]}" height="${vb[3]}" fill="${KLEUR.zee}"/>`;
   for (const b of d.basis) {
     const k = b.k;

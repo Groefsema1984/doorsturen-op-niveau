@@ -46,6 +46,12 @@ for (const vak of ['aardrijkskunde', 'geschiedenis', 'natuur-en-techniek']) {
   if (window.TT_BRONFOUT) fout(`${vak}: bron hoort bij een vraag die niet (meer) bestaat: ${window.TT_BRONFOUT.join(' | ')}`);
   const metBron = T.vragen.filter(q => q.bron || q.fig || q.tabel).length;
   if (metBron * 2 < T.vragen.length) fout(`${vak}: maar ${metBron} van ${T.vragen.length} vragen hebben een bron; dat moet minstens de helft zijn`);
+  // Bij elk beeld staat de bron en de licentie (kwaliteitsnorm A9), als <desc> in de SVG.
+  for (const id of new Set(T.vragen.filter(q => q.fig).map(q => q.fig.id))) {
+    const f = path.resolve('pabo/fig/' + id + '.svg');
+    if (!fs.existsSync(f)) fout(`${vak}: figuur ${id}.svg ontbreekt`);
+    else if (!/<desc>[^<]*rechten voorbehouden[^<]*<\/desc>/.test(fs.readFileSync(f, 'utf8'))) fout(`${vak}: figuur ${id}.svg heeft geen regel met bron en licentie (<desc>)`);
+  }
   const fuNodig = T.vragen.filter(q => q.soort === 'mc' && !q.vast);
   T.vragen.forEach((q, i) => { if (q.fu) for (const k of Object.keys(q.fu)) if (k === q.goed || !q.opties.includes(k) || !q.fu[k]) fout(`${vak} vraag ${i + 1}: uitleg bij foute keuze "${k}" hoort niet bij een foute keuze`); });
   const fuKlaar = fuNodig.filter(q => q.fu && q.opties.every(o => o === q.goed || q.fu[o])).length;
