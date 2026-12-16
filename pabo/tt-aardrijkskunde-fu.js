@@ -832,7 +832,7 @@
 },
 "Land A en land B zijn even rijk. Toch gebruikt land A per inwoner veel minder energie.|Wat kan dat het best verklaren?|Land A heeft een mild klimaat en veel openbaar vervoer.": {
 "Land A heeft meer inwoners, dus wordt de energie meer verdeeld.": "Meer inwoners maakt het gebruik per inwoner niet kleiner.",
-"Rijke landen gebruiken altijd precies evenveel energie per inwoner.": "Rijke landen verschillen juist veel in hun energiegebruik per inwoner.",
+"Land A heeft veel industrie die veel energie gebruikt, zoals staal en kunstmest.": "Zware industrie verhoogt het energiegebruik juist. Land A gebruikt minder.",
 "Land A haalt al zijn energie uit aardgas.": "Uit welke bron de energie komt, zegt niet hoeveel er per inwoner wordt gebruikt."
 },
 "In België lopen veel politieke discussies langs de taalgrens.|Welke uitspraak past daarbij?|Nederlandstaligen en Franstaligen hebben elk hun eigen gemeenschap met eigen bestuur.": {

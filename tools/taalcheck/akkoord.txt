@@ -418,6 +418,7 @@ MORFOLOGIK_RULE_NL_NL | flóð | Het woord flóð betekent vloed: een boekenvloe
 MORFOLOGIK_RULE_NL_NL | four | One, two, three, four: één, twee, drie, vier.
 MORFOLOGIK_RULE_NL_NL | gokkersfout | De gokkersfout is niet alleen een grappig rekenraadsel.
 MORFOLOGIK_RULE_NL_NL | gokkersfout | Deze denkfout heet de gokkersfout.
+MORFOLOGIK_RULE_NL_NL | gradennet | Je zoekt in de atlas een stad aan de Middellandse Zee met behulp van het gradennet.
 MORFOLOGIK_RULE_NL_NL | has | I has a brother.
 MORFOLOGIK_RULE_NL_NL | hefboomwet | Dit is de hefboomwet: kracht × arm aan de ene kant = kracht × arm aan de andere kant. Een langere arm betekent een kleinere kracht.
 MORFOLOGIK_RULE_NL_NL | hefboomwet | Dit is de hefboomwet: kracht × arm aan de ene kant is gelijk aan kracht × arm aan de andere kant. Een lange arm geeft een kleine kracht.
@@ -552,6 +553,12 @@ MORFOLOGIK_RULE_NL_NL | π-knop | Een rond kleed heeft een straal van 3 dm. Bere
 MORFOLOGIK_RULE_NL_NL | π-knop | Een ronde tafel heeft een middellijn van 3 cm. Hoe lang is de rand van de tafel? Gebruik de π-knop of 3,14 en rond af op een heel getal.
 MORFOLOGIK_RULE_NL_NL | π-toets | Vul de straal in de formule in. Gebruik de π-toets van de rekenmachine.
 NAAM_FOUT_GESPELD | Michail Gorbatsjov | Vanaf 1985 voerde Michail Gorbatsjov hervormingen door in de Sovjet-Unie. In Oost-Europa gingen mensen de straat op voor meer vrijheid.
+NB_2 | NB | Een stad ligt op ongeveer 41° NB en 2° OL. Welke stad is dat?
+NB_2 | NB | Lissabon ligt op ongeveer 39° NB en 9° WL: ten westen van de nulmeridiaan, aan de Atlantische Oceaan.
+NB_2 | NB | Marseille ligt op ongeveer 43° NB en 5° OL: iets noordelijker en oostelijker.
+NB_2 | NB | Mumbai ligt op ongeveer 19° NB en 73° OL: noordelijk en oostelijk.
+NB_2 | NB | NB is noorderbreedte (ten noorden van de evenaar), OL is oosterlengte (ten oosten van de nulmeridiaan door Greenwich). Barcelona ligt op ongeveer 41° NB en 2° O
+NB_2 | NB | New York ligt wel op westerlengte, maar op ongeveer 41° NB, dus op het noordelijk halfrond.
 NL_CHECKCASE_ANNO_DOMINI | Anno Domini | Encyclopaedia Britannica, Anno Domini
 NL_CHECKCASE_DE_TELEGRAAF | De telegraaf | De telegraaf
 NL_CHECKCASE_DE_TELEGRAAF | De telegraaf | De telegraaf, waarmee schepen berichten stuurden
