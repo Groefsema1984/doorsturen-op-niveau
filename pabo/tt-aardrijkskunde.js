@@ -235,7 +235,7 @@
     'Waar een zware oceanische plaat onder een continentale plaat schuift, ontstaan een hooggebergte, vulkanen en aardbevingen.');
   mc('B.6.4', 'b', 'Hoe is de Himalaya ontstaan?', 'Door de botsing van de Indische en de Euraziatische plaat', ['Door vulkanen op de Midden-Atlantische Rug', 'Doordat de Ganges in miljoenen jaren dikke lagen zand en klei afzette', 'Door een grote meteorietinslag in Azië'],
     'De Indische plaat beweegt nog steeds naar het noorden. Daardoor wordt de Himalaya, met de Mount Everest, nog altijd een beetje hoger.');
-  jo('B.6.1', JO, [['De aardkorst bestaat uit platen die langzaam bewegen.', true], ['Nederland ligt midden op een aardplaat, ver van de plaatgrenzen.', true], ['Een gebergte ontstaat in een paar jaar tijd.', false]],
+  jo('B.6.1', JO, [['De aardkorst bestaat uit platen die langzaam bewegen.', true], ['Europees Nederland ligt midden op een aardplaat, ver van de plaatgrenzen.', true], ['Een gebergte ontstaat in een paar jaar tijd.', false]],
     'Plaatbewegingen gaan een paar centimeter per jaar. Een gebergte ontstaat in miljoenen jaren.');
 
   // ===== B.7 Bronnen van energie =====
@@ -444,7 +444,7 @@
   k = kaart('wereld', ['land:Japan', 'land:Australië', 'land:Egypte', 'land:Brazilië'], 'Wereldkaart met vier landen gekleurd en aangegeven met de letters A tot en met D.');
   lt('B.6.4', 'b', 'Welk land ligt op de grens van platen en heeft daardoor veel aardbevingen en vulkanen?', 'A', k,
     'Japan (A) ligt aan de Ring van Vuur rond de Grote Oceaan. Daar schuiven platen onder elkaar.');
-  k = kaart('wereld', ['land:Mali', 'land:Zuid-Afrika', 'land:Marokko', 'land:Egypte'], 'Wereldkaart met vier landen gekleurd en aangegeven met de letters A tot en met D.');
+  k = kaart('wereld', ['land:Mali', 'land:Zuid-Afrika', 'land:KEN', 'land:Egypte'], 'Wereldkaart met vier landen gekleurd en aangegeven met de letters A tot en met D.');
   lt('B.4.1', 't', 'Welk land ligt in de Sahel, waar droogte en woestijnvorming grote problemen zijn?', 'A', k,
     'De Sahel is de droge strook ten zuiden van de Sahara. Mali (A) ligt er voor een groot deel in.');
   k = kaart('wereld', ['plaats:Sjanghai', 'plaats:Dubai', 'plaats:Lagos', 'plaats:Mumbai'], W4);

@@ -55,6 +55,8 @@ function maakKaart(dir, spec) {
     if (it.v === 'poly' && m.vlak !== false) s += `<path d="${pad(it.g)}" fill="${m.kleur || '#f2b35c'}" fill-opacity="0.75" stroke="#b5651d" stroke-width="${sw}"/>`;
     if (it.v === 'lijn') s += `<path d="${lijn(it.g)}" fill="none" stroke="#c0392b" stroke-width="${3 * sch}" stroke-linecap="round"/>`;
   }
+  // Gebied dat in de kaartdata bij een land hoort maar niet gekleurd mag worden (bijv. Westelijke Sahara bij Marokko, VN-grens).
+  for (const v of spec.bedek || []) s += `<path d="${pad(zoek(d, v).g)}" fill="${KLEUR.land}" stroke="#9a9a9a" stroke-width="${0.8 * sch}"/>`;
   // Labels: bij een groot vlak in het midden; bij een klein vlak, een rivier of een gebergte ernaast met een lijntje,
   // zodat het label de vorm niet bedekt. Labels overlappen elkaar niet.
   const geplaatst = [], vrij = (x, y) => geplaatst.every(q => Math.hypot(q[0] - x, q[1] - y) > 2.4 * r) && x - r > vb[0] && x + r < vb[0] + vb[2] && y - r > vb[1] && y + r < vb[1] + vb[3];

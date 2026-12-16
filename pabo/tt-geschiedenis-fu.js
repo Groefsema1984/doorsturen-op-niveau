@@ -213,7 +213,7 @@
 },
 "|Hoe verspreidde het christendom zich na 500 in Europa?|Geestelijken bekeerden vorsten, en het volk volgde vaak hun vorst.": {
 "De boekdrukkunst maakte de Bijbel voor iedereen beschikbaar.": "De boekdrukkunst kwam pas rond 1450.",
-"De Romeinse keizer dwong alle volken om christen te worden.": "In West-Europa was na 476 geen Romeinse keizer meer; daar bekeerden geestelijken de vorsten.",
+"De Romeinse keizer dwong alle volken om christen te worden.": "Na 476 was er in het westen lang geen Romeinse keizer. Ook later dwong geen keizer álle volken; meestal lieten geestelijken eerst de vorst dopen.",
 "Arabische handelaren brachten het geloof mee naar het noorden.": "Arabische handelaren brachten de islam, niet het christendom."
 },
 "|Wie wordt gezien als de stichter van de islam?|De profeet Mohammed": {
