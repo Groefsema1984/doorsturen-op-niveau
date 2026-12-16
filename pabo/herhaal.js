@@ -90,7 +90,9 @@
   // De cirkel is een SVG met attributen (geen inline style: de CSP van de site staat dat niet toe).
   const KLEUR = ['#D64545', '#F28C28', '#22A06B'], OMTREK = 2 * Math.PI * 42;
   const boog = (van, tot, k) => tot > van ? `<circle cx="50" cy="50" r="42" fill="none" stroke="${k}" stroke-width="11" stroke-dasharray="${(OMTREK * (tot - van) / 100).toFixed(2)} ${OMTREK.toFixed(2)}" stroke-dashoffset="${(-OMTREK * van / 100).toFixed(2)}" transform="rotate(-90 50 50)"/>` : '';
-  const ringSvg = p => `<svg class="p-ring-rand" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="#E6E9F0" stroke-width="11"/>${boog(0, Math.min(p, 50), KLEUR[0])}${boog(50, Math.min(p, 80), KLEUR[1])}${boog(80, p, KLEUR[2])}</svg>`;
+  // Drie rondjes: eerst loopt de cirkel rood vol (0-50%), dan oranje over het rode rondje heen (50-80%), dan groen over het oranje (80-100%).
+  const ringSvg = p => { const n = nivVanScore(p), [van, tot] = [[0, 50], [50, 80], [80, 100]][n - 1], deel = Math.min(100, Math.max(0, (p - van) / (tot - van) * 100));
+    return `<svg class="p-ring-rand" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="${n > 1 ? KLEUR[n - 2] : '#E6E9F0'}" stroke-width="11"/>${boog(0, deel, KLEUR[n - 1])}</svg>`; };
   const ring = (p, naam, klein) => `<span class="p-ring${klein ? ' klein' : ''}" role="img" aria-label="${naam}: ${p}%, niveau ${nivVanScore(p)} van 3">${ringSvg(p)}<span class="p-ring-in"><b>${p}%</b><small>niveau ${nivVanScore(p)}</small></span></span>`;
   // Eén cirkel per domein. Tik je erop, dan zie je de onderwerpen van dat domein met elk een balkje.
   // domeinen: [{ naam, ids: [{id, naam}] }], per: voortgang per onderwerp.
