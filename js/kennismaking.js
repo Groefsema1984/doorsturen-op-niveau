@@ -16,7 +16,10 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var d = { actie: 'kennismaking' }; new FormData(form).forEach(function (v, k) { d[k] = String(v).trim(); });
-    if (!d.school || !d.naam || !d.email) { melding.textContent = 'Vul de naam van de school, uw naam en uw e-mailadres in.'; melding.className = 'kennis-melding fout'; return; }
+    // Pabo op Niveau gebruikt hetzelfde formulier: het onderwerp en het aantal eerstejaars gaan mee in het bericht.
+    if (d.aantal) { d.bericht = 'Ongeveer aantal eerstejaars: ' + d.aantal + (d.bericht ? '\n\n' + d.bericht : ''); delete d.aantal; }
+    if (form.dataset.onderwerp) d.bericht = form.dataset.onderwerp + (d.bericht ? '\n\n' + d.bericht : '');
+    if (!d.school || !d.naam || !d.email) { melding.textContent = form.dataset.onderwerp ? 'Vul de naam van de opleiding, uw naam en uw e-mailadres in.' : 'Vul de naam van de school, uw naam en uw e-mailadres in.'; melding.className = 'kennis-melding fout'; return; }
     if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(d.email)) { melding.textContent = 'Vul een geldig e-mailadres in.'; melding.className = 'kennis-melding fout'; return; }
     var knop = form.querySelector('button[type="submit"]'); knop.disabled = true; melding.className = 'kennis-melding'; melding.textContent = 'Bezig met versturen…';
     fetch(URL_, { method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
