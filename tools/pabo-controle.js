@@ -18,7 +18,16 @@ for (const g of R.lijst()) for (let i = 0; i < 400; i++) for (const hr of [false
   if (/NaN|undefined|Infinity/.test(JSON.stringify(q))) fout('NaN of undefined in de opgave');
   if (q.soort === 'mc' && (!q.opties.includes(q.a) || q.opties.length < 3 || new Set(q.opties).size !== q.opties.length)) fout('meerkeuze klopt niet');
   if (q.soort === 'volgorde' && new Set(q.a).size !== q.a.length) fout('dubbele blokjes');
-  if (['getal', 'tijd', 'punt', 'breuk'].includes(q.soort)) { const t = q.soort === 'getal' ? R.antwoordTekst(q).split(' ')[0] : R.antwoordTekst(q); if (R.nakijken(q, t) !== true) fout('eigen antwoord wordt fout nagekeken: ' + t); }
+  if (['getal', 'tijd', 'punt'].includes(q.soort)) { const t = q.soort === 'getal' ? R.antwoordTekst(q).split(' ')[0] : R.antwoordTekst(q); if (R.nakijken(q, t) !== true) fout('eigen antwoord wordt fout nagekeken: ' + t); }
+  // Varianten die ook goed zijn: een punt als decimaalteken, en bij breuken de vereenvoudigde vorm.
+  if (q.soort === 'getal' && !q.exact) { const t = R.antwoordTekst(q).split(' ')[0]; if (/^−?\d+,\d+$/.test(t) && R.nakijken(q, t.replace(',', '.').replace('−', '-')) !== true) fout('antwoord met een punt wordt fout nagekeken: ' + t); }
+  if (q.soort === 'breuk') { const [a, b] = q.a; if (R.nakijken(q, a + '/' + b) !== true) fout('eigen breuk wordt fout nagekeken'); const k = [2, 3].find(f => !q.eenvoudig); if (k && R.nakijken(q, a * k + '/' + b * k) !== true) fout('gelijkwaardige breuk wordt fout nagekeken'); }
+  // Een echte uitwerking: bij meerkeuze niet alleen "Het goede antwoord is" plus de hint.
+  if (q.uitleg.some(s => /^Het goede antwoord is/.test(s)) || q.uitleg.includes(q.hint)) fout('uitwerking herhaalt alleen het antwoord of de hint');
+  // Een verhouding met twee gelijke delen heeft geen kleinste deel.
+  if (/verhouding (\d+) : \1\b/.test(q.v)) fout('verhouding met twee gelijke delen');
+  // Bedragen met een spatie na het euroteken (Taaladvies: € 3,60).
+  if (/€\d/.test(JSON.stringify(q))) fout('euroteken zonder spatie');
   if (fouten.length > 20) break;
 }
 if (fouten.length) { console.error(fouten.slice(0, 20).join('\n')); process.exit(1); }

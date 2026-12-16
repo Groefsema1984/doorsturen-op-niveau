@@ -40,7 +40,7 @@ function omvang(d, spec) {
 }
 function maakKaart(dir, spec) {
   const d = laad(dir, spec.kaart), vb = spec.vb || (spec.zoom ? omvang(d, spec) : d.vb), sch = Math.max(vb[2], vb[3]) / 700;
-  const r = 20 * sch, fs_ = 24 * sch, sw = 2.2 * sch;
+  const klein = !spec.zoom && spec.kaart !== 'nl', r = (klein ? 14 : 20) * sch, fs_ = (klein ? 17 : 24) * sch, sw = (klein ? 1.8 : 2.2) * sch;
   let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.join(' ')}" font-family="Lexend, Arial, sans-serif"><desc>Eigen werk Op Niveau, alle rechten voorbehouden. Kaartgegevens: Natural Earth (publiek domein) en de kaartdata van Topo op Niveau.</desc>`;
   s += `<rect x="${vb[0]}" y="${vb[1]}" width="${vb[2]}" height="${vb[3]}" fill="${KLEUR.zee}"/>`;
   for (const b of d.basis) {
@@ -55,12 +55,30 @@ function maakKaart(dir, spec) {
     if (it.v === 'poly' && m.vlak !== false) s += `<path d="${pad(it.g)}" fill="${m.kleur || '#f2b35c'}" fill-opacity="0.75" stroke="#b5651d" stroke-width="${sw}"/>`;
     if (it.v === 'lijn') s += `<path d="${lijn(it.g)}" fill="none" stroke="#c0392b" stroke-width="${3 * sch}" stroke-linecap="round"/>`;
   }
-  const labels = [...merk.map(m => { const it = zoek(d, m.id); const [x, y] = midden(it); return { x: x + (m.dx || 0) * sch, y: y + (m.dy || 0) * sch, l: m.l, punt: it.v === 'punt', px: x, py: y }; }),
-    ...(spec.punten || []).map(p => ({ x: p.p[0], y: p.p[1], l: p.l, punt: true, px: p.p[0], py: p.p[1] }))];
+  // Labels: bij een groot vlak in het midden; bij een klein vlak, een rivier of een gebergte ernaast met een lijntje,
+  // zodat het label de vorm niet bedekt. Labels overlappen elkaar niet.
+  const geplaatst = [], vrij = (x, y) => geplaatst.every(q => Math.hypot(q[0] - x, q[1] - y) > 2.4 * r) && x - r > vb[0] && x + r < vb[0] + vb[2] && y - r > vb[1] && y + r < vb[1] + vb[3];
+  const doos = it => { let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; (it.g || [it.p]).forEach(g => { for (let i = 0; i < g.length; i += 2) { x0 = Math.min(x0, g[i]); x1 = Math.max(x1, g[i]); y0 = Math.min(y0, g[i + 1]); y1 = Math.max(y1, g[i + 1]); } }); return [x1 - x0, y1 - y0]; };
+  const HOEK = [-45, -135, 45, 135, 0, 180, -90, 90].map(a => a * Math.PI / 180);
+  const labels = [...merk.map(m => { const it = zoek(d, m.id); const [x, y] = midden(it); return { it, m, l: m.l, punt: it.v === 'punt', px: x, py: y }; }),
+    ...(spec.punten || []).map(p => ({ l: p.l, punt: true, px: p.p[0], py: p.p[1] }))];
   for (const L of labels) {
     if (L.punt) s += `<circle cx="${L.px}" cy="${L.py}" r="${6 * sch}" fill="#0c1d48"/>`;
     if (!L.l) continue;
-    const lx = L.punt && L.x === L.px && L.y === L.py ? L.x + 24 * sch : L.x, ly = L.punt && L.x === L.px && L.y === L.py ? L.y - 24 * sch : L.y;
+    let lx = L.px, ly = L.py, lijntje = false;
+    if (L.m && (L.m.dx || L.m.dy)) { lx += (L.m.dx || 0) * sch; ly += (L.m.dy || 0) * sch; lijntje = !L.punt; }
+    else {
+      const [w, h] = L.it ? doos(L.it) : [0, 0];
+      const binnen = L.it && L.it.v === 'poly' && Math.min(w, h) > 3.2 * r && vrij(lx, ly);
+      if (!binnen) {
+        const afst = L.punt ? 1.9 * r : Math.max(w, h) / 2 * (L.it && L.it.v === 'lijn' ? 0.35 : 1) + 1.7 * r;
+        let k = HOEK.map(a => [L.px + Math.cos(a) * afst, L.py + Math.sin(a) * afst]).find(([x, y]) => vrij(x, y));
+        if (!k) k = HOEK.map(a => [L.px + Math.cos(a) * afst * 1.8, L.py + Math.sin(a) * afst * 1.8]).find(([x, y]) => vrij(x, y)) || [L.px + afst * 0.7, L.py - afst * 0.7];
+        [lx, ly] = k; lijntje = !L.punt;
+      }
+    }
+    geplaatst.push([lx, ly]);
+    if (lijntje) s += `<line x1="${L.px}" y1="${L.py}" x2="${lx}" y2="${ly}" stroke="#0c1d48" stroke-width="${1.4 * sch}"/><circle cx="${L.px}" cy="${L.py}" r="${3 * sch}" fill="#0c1d48"/>`;
     s += `<circle cx="${lx}" cy="${ly}" r="${r}" fill="#fff" stroke="#0c1d48" stroke-width="${sw}"/><text x="${lx}" y="${ly + fs_ * 0.36}" font-size="${fs_}" font-weight="700" text-anchor="middle" fill="#0c1d48">${L.l}</text>`;
   }
   if (spec.noord !== false) { const x = vb[0] + vb[2] - 22 * sch, y = vb[1] + 14 * sch; s += `<path d="M${x},${y} l${-6 * sch},${16 * sch} l${6 * sch},${-4 * sch} l${6 * sch},${4 * sch}Z" fill="#0c1d48"/><text x="${x}" y="${y + 30 * sch}" font-size="${11 * sch}" text-anchor="middle" fill="#0c1d48">N</text>`; }

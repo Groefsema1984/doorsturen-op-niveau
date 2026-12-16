@@ -8,7 +8,7 @@ const root = path.join(__dirname, '..', '..'), uit = path.join(root, 'pabo', 'fi
 const data = process.argv[2] || path.join(root, '..', 'topoopniveau', 'data');
 fs.mkdirSync(uit, { recursive: true });
 let n = 0; const gezien = new Set();
-for (const f of fs.readdirSync(path.join(root, 'pabo')).filter(f => /^tt-.*\.js$/.test(f))) {
+for (const f of fs.readdirSync(path.join(root, 'pabo')).filter(f => /^tt-.*\.js$/.test(f) && !/-fu\.js$/.test(f))) {
   global.window = {}; delete require.cache[path.join(root, 'pabo', f)];
   require(path.join(root, 'pabo', f));
   for (const q of window.TT.vragen) {

@@ -258,6 +258,8 @@ MORFOLOGIK_RULE_NL_NL | Rathausplatz | Christkindlmarkt op het Rathausplatz
 MORFOLOGIK_RULE_NL_NL | Rathausplatz | Dresden heeft de Striezelmarkt (sinds 1434), Neurenberg de Christkindlesmarkt, Straatsburg de Christkindelsmärik en Wenen de markt op het Rathausplatz.
 MORFOLOGIK_RULE_NL_NL | Regionalverband | Historisch feit: Ruhrgebied, steenkool en staal in de 19e en 20e eeuw (Regionalverband Ruhr)
 MORFOLOGIK_RULE_NL_NL | Reindeer | Encyclopaedia Britannica, Rudolph the Red-Nosed Reindeer
+MORFOLOGIK_RULE_NL_NL | Rijntak | A is de Waal: de grootste Rijntak, langs Nijmegen.
+MORFOLOGIK_RULE_NL_NL | Rijntak | B is de IJssel: de Rijntak die naar het noorden stroomt, langs Deventer en Zwolle.
 MORFOLOGIK_RULE_NL_NL | Roccuzzo | Antonela Roccuzzo
 MORFOLOGIK_RULE_NL_NL | Roccuzzo | Antonela Roccuzzo is de vrouw van Messi.
 MORFOLOGIK_RULE_NL_NL | Rosenshine | Rosenshine (2012), Principles of Instruction: aft.org
@@ -533,8 +535,13 @@ MORFOLOGIK_RULE_NL_NL | you | Thank you
 MORFOLOGIK_RULE_NL_NL | Óf | Je doet alsof er maar twee keuzes zijn, terwijl er meer zijn. "Óf je doet mee, óf je bent tegen ons."
 MORFOLOGIK_RULE_NL_NL | Óf | Óf we verbieden alle auto's in de binnenstad, óf de lucht wordt zo vies dat niemand er meer kan wonen.
 MORFOLOGIK_RULE_NL_NL | Þingvellir | In IJsland kun je in het nationaal park Þingvellir door een kloof lopen die elk jaar ongeveer 2 centimeter breder wordt.
+MORFOLOGIK_RULE_NL_NL | Þingvellir | Uit een reisgids: “Bij Þingvellir loop je door een kloof tussen twee aardplaten. Elk jaar wordt de kloof ongeveer twee centimeter breder.”
 MORFOLOGIK_RULE_NL_NL | église | In het zuiden van België liggen steden als Luik, Charleroi en Namen. Daar heet een kerk “église” en een station “gare”.
 MORFOLOGIK_RULE_NL_NL | önskar | Klopt. Sinds 1960 zendt de Zweedse tv op kerstavond om 15.00 uur "Kalle Anka och hans vänner önskar God Jul" uit. Miljoenen Zweden kijken.
+MORFOLOGIK_RULE_NL_NL | π-knop | Een bal heeft een straal van 3 cm. Bereken de inhoud met de formule inhoud = 4/3 × π × r³. Gebruik de π-knop of 3,14 en rond af op een heel getal.
+MORFOLOGIK_RULE_NL_NL | π-knop | Een cilindervormige pot heeft een straal van 3 cm en is 3 cm hoog. Hoeveel liter past erin? Gebruik de π-knop of 3,14 en rond af op één decimaal.
+MORFOLOGIK_RULE_NL_NL | π-knop | Een rond kleed heeft een straal van 3 dm. Bereken de oppervlakte. Gebruik de π-knop of 3,14 en rond af op een heel getal.
+MORFOLOGIK_RULE_NL_NL | π-knop | Een ronde tafel heeft een middellijn van 3 cm. Hoe lang is de rand van de tafel? Gebruik de π-knop of 3,14 en rond af op een heel getal.
 NAAM_FOUT_GESPELD | Michail Gorbatsjov | Vanaf 1985 voerde Michail Gorbatsjov hervormingen door in de Sovjet-Unie. In Oost-Europa gingen mensen de straat op voor meer vrijheid.
 NL_CHECKCASE_ANNO_DOMINI | Anno Domini | Encyclopaedia Britannica, Anno Domini
 NL_CHECKCASE_DE_TELEGRAAF | De telegraaf | De telegraaf

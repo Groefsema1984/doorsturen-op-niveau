@@ -22,7 +22,7 @@
   mc('A.1.2', 't', 'Tom voorspelt: “Hoe hoger de helling, hoe verder het autootje rijdt.” Welke conclusie past bij zijn metingen?', 'De voorspelling klopt: hoe hoger de helling, hoe verder het autootje rijdt.', ['De voorspelling klopt niet.', 'De afstand is bij elke hoogte ongeveer gelijk.', 'Bij 30 cm rijdt het autootje precies twee keer zo ver als bij 10 cm.'],
     'De afstand neemt toe met de hoogte, dus de voorspelling klopt. 210 cm is ruim 2,5 keer zoveel als 80 cm, dus niet precies twee keer.',
     { bron: 'Hoogte van de helling 10 cm: 80 cm ver. Hoogte 20 cm: 150 cm ver. Hoogte 30 cm: 210 cm ver.' });
-  mc('A.1.2', 'b', 'Waarom herhaal je een meting in een onderzoek een paar keer?', 'Zo worden toevallige meetfouten kleiner.', ['Dan duurt het onderzoek lang genoeg.', 'Zo krijg je altijd precies hetzelfde getal.', 'Dan hoef je geen voorspelling te doen.'],
+  mc('A.1.2', 'b', 'Waarom herhaal je een meting in een onderzoek een paar keer?', 'Zo wordt de invloed van toevallige meetfouten kleiner.', ['Dan duurt het onderzoek lang genoeg.', 'Zo krijg je altijd precies hetzelfde getal.', 'Dan hoef je geen voorspelling te doen.'],
     'Metingen wijken altijd een beetje af. Door te herhalen en het gemiddelde te nemen, wordt het resultaat betrouwbaarder.', { ctx: 'Daan meet drie keer hoe lang een knikker over dezelfde helling rolt: 2,1 s, 2,4 s en 2,2 s.' });
   mc('A.1.2', 'b', 'Wat is een voorspelling (hypothese) in een onderzoek?', 'Wat je verwacht dat de uitkomst zal zijn, met een reden', ['De conclusie die je na afloop trekt', 'De lijst met materialen die je nodig hebt', 'De meetresultaten die je tijdens de proef netjes in een tabel zet'],
     'Je doet de voorspelling vóór het onderzoek. Na afloop vergelijk je de resultaten met je voorspelling.');
@@ -33,7 +33,7 @@
 
   vo('A.2.1', 'Zet de stappen van de ontwerpcyclus in de goede volgorde.', ['Probleem verkennen', 'Programma van eisen opstellen', 'Ideeën bedenken en kiezen', 'Prototype maken', 'Testen en verbeteren'],
     'Eerst begrijp je het probleem en bepaal je waaraan de oplossing moet voldoen. Daarna bedenk je oplossingen, maak je een prototype en test en verbeter je het.');
-  mc('A.2.2', 'b', 'Wat staat er in een programma van eisen?', 'Waaraan het ontwerp moet voldoen, bijvoorbeeld: het moet waterdicht zijn.', ['Hoe het ontwerp er precies uitziet als het klaar is', 'Welke leerling in de klas het beste ontwerp heeft gemaakt', 'Een lijst met al het gereedschap en materiaal dat je op school kunt gebruiken'],
+  mc('A.2.2', 'b', 'Wat staat er in een programma van eisen?', 'Waaraan het ontwerp moet voldoen', ['Hoe het ontwerp er precies uitziet als het klaar is', 'Welke leerling in de klas het beste ontwerp heeft gemaakt', 'Een lijst met al het gereedschap en materiaal dat je op school kunt gebruiken'],
     'Het programma van eisen beschrijft wat het ontwerp moet kunnen. Aan de hand daarvan kies je vorm en materiaal en test je het prototype.');
   mc('A.2.2', 't', 'Welk materiaal past het best?', 'Hout dat behandeld is tegen rot', ['Stevig karton met plakband', 'Papier-maché met verf', 'Ongebakken klei uit de tuin'],
     'Buiten krijgt het huisje regen en zon. Karton, papier-maché en ongebakken klei worden zacht of vallen uit elkaar als ze nat worden.', { ctx: 'Een eis voor een vogelhuisje is: “Het moet jarenlang buiten tegen weer en wind kunnen.”' });
@@ -59,8 +59,8 @@
     'Ga zorgvuldig om met dieren: kort bekijken, in hun eigen water en daarna terug naar dezelfde plek.', { ctx: 'Je wilt met de klas een kikker uit de sloot bekijken.' });
   mc('A.3.2', 'b', 'Met welk gereedschap maak je een rond gat in een plankje?', 'Een boor', ['Een tang', 'Een schroevendraaier', 'Een hamer'],
     'Met een boor maak je ronde gaten, bijvoorbeeld voor een schroef of een as.');
-  mc('A.3.1', 't', 'Hoeveel water zit erin?', 'ongeveer 155 mL', ['ongeveer 15,5 mL', 'ongeveer 1,55 L', 'ongeveer 150 L'],
-    'Halverwege 150 en 160 mL is 155 mL. Lees af op ooghoogte, onderaan de bolling van het water.', { ctx: 'Een maatbeker heeft streepjes per 10 mL. Het water staat precies tussen de 150 en de 160.' });
+  mc('A.3.1', 't', 'Hoeveel water zit erin?', 'ongeveer 155 ml', ['ongeveer 15,5 ml', 'ongeveer 1,55 liter', 'ongeveer 150 L'],
+    'Halverwege 150 en 160 ml is 155 ml. Lees af op ooghoogte, onderaan de bolling van het water.', { ctx: 'Een maatbeker heeft streepjes per 10 ml. Het water staat precies tussen de 150 en de 160.' });
 
   // ===== B.1 Eenheid en verscheidenheid =====
   mc('B.1.1', 'b', 'Welk onderdeel hebben plantencellen wel en dierlijke cellen niet?', 'Een celwand', ['Een celkern', 'Een celmembraan', 'Cytoplasma'],
@@ -89,7 +89,7 @@
     'Met de energie van licht maakt de plant van koolstofdioxide en water glucose. Daarbij komt zuurstof vrij.');
   mc('B.2.1', 't', 'Waarom is fotosynthese onmisbaar voor bijna al het leven op aarde?', 'Er ontstaan glucose en zuurstof, die bijna al het leven nodig heeft.', ['Er ontstaat koolstofdioxide, dat mensen en dieren inademen.', 'Planten maken er water mee dat andere organismen drinken.', 'Het zorgt voor wolken en regen boven de bossen.'],
     'Planten staan aan het begin van bijna elke voedselketen. De zuurstof die ze maken, ademen mensen en dieren in.');
-  mc('B.2.2', 'b', 'Wat gebeurt er bij de verbranding (dissimilatie) in je cellen?', 'Glucose wordt met zuurstof omgezet in energie, CO₂ en water.', ['Van koolstofdioxide en water wordt zuurstof gemaakt.', 'Eiwitten worden omgezet in vet voor de voorraad.', 'Van voedingsstoffen wordt nieuw bloed gemaakt.'],
+  mc('B.2.2', 'b', 'Wat gebeurt er bij de verbranding (dissimilatie) in je cellen?', 'Glucose reageert met zuurstof tot CO₂ en water; daarbij komt energie vrij.', ['Van koolstofdioxide en water wordt zuurstof gemaakt.', 'Eiwitten worden omgezet in vet voor de voorraad.', 'Van voedingsstoffen wordt nieuw bloed gemaakt.'],
     'Dit is ongeveer het omgekeerde van fotosynthese. Daarom adem je zuurstof in en koolstofdioxide uit.');
   mc('B.2.2', 'b', 'Welk orgaan haalt afvalstoffen uit het bloed en maakt urine?', 'De nieren', ['De longen', 'De maag', 'Het hart'],
     'De nieren filteren het bloed. De longen voeren koolstofdioxide af, maar maken geen urine.');
@@ -119,7 +119,7 @@
     'Gedrag past bij de omgeving: zwaluwen vangen insecten in de lucht. In de winter zijn die er hier nauwelijks.', { ctx: 'In april komen de boerenzwaluwen terug in Nederland. Ze vangen hun voedsel in de vlucht. In september vertrekken ze weer naar Afrika.' });
   mc('B.3.3', 't', 'Waarom heeft een cactus stekels in plaats van gewone bladeren?', 'Zo verdampt er minder water.', ['Zo kan hij beter fotosynthese doen.', 'Zo groeit hij sneller.', 'Zo lokt hij insecten.'],
     'In de woestijn is water schaars. Stekels hebben een klein oppervlak, zodat er weinig water verdampt. Ook beschermen ze tegen vraat.', { ctx: 'Een cactus groeit in de woestijn, waar het soms maanden niet regent.' });
-  mc('B.3.3', 'b', 'Hoe is een ijsbeer aangepast aan de kou?', 'Met een dikke vetlaag en een dichte vacht', ['Met grote oren om warmte af te geven', 'Met een dunne huid', 'Met kale poten'],
+  mc('B.3.3', 'b', 'Hoe is een ijsbeer aangepast aan de kou?', 'Met een dikke vetlaag en een dichte vacht', ['Met grote oren om warmte af te geven', 'Met een dunne huid en weinig haar', 'Met kale poten en een korte staart'],
     'Vet en een dichte vacht isoleren goed. Dieren in warme gebieden hebben juist vaak grote oren om warmte kwijt te raken.');
   mc('B.3.2', 't', 'Waarom houdt een egel een winterslaap?', 'In de winter is er weinig voedsel; zo verbruikt hij weinig energie.', ['Hij is in de winter ziek en moet herstellen.', 'Hij beschermt zo zijn jongen, die in de winter geboren worden, tegen de kou.', 'Het is in de winter te licht om wakker te blijven.'],
     'Tijdens de winterslaap dalen de lichaamstemperatuur en de hartslag sterk. Zo komt de egel de winter door op zijn vetvoorraad.', { ctx: 'Een egel eet vooral kevers, wormen en rupsen. Van november tot maart zie je hem bijna nooit.' });
@@ -179,7 +179,7 @@
     'De materiaalkeuze past bij de functie: geleiden waar dat nodig is en isoleren waar je de pan vastpakt.', { ctx: 'In een keukenwinkel zijn bijna alle pannen van metaal, met een handvat van kunststof.' });
   mc('B.6.3', 'b', 'Hoe heet de overgang van vast naar vloeibaar?', 'Smelten', ['Stollen', 'Condenseren', 'Verdampen'],
     'Stollen is van vloeibaar naar vast, verdampen van vloeibaar naar gas en condenseren van gas naar vloeibaar.');
-  mc('B.6.3', 't', 'Bij welke faseovergang komt er warmte vrij?', 'Condenseren: waterdamp wordt water', ['Smelten', 'Verdampen', 'Sublimeren: van vast direct naar gas'],
+  mc('B.6.3', 't', 'Bij welke faseovergang komt er warmte vrij?', 'Condenseren: waterdamp wordt water', ['Smelten: ijs wordt water', 'Verdampen: water wordt waterdamp', 'Sublimeren: vast wordt direct gas'],
     'Voor smelten, verdampen en sublimeren is energie nodig. Bij condenseren en stollen komt die energie weer vrij.');
   mc('B.6.4', 't', 'Wat gebeurt er met de moleculen als water verdampt?', 'Ze bewegen sneller en komen ver uit elkaar.', ['Ze worden zelf groter.', 'Ze bewegen langzamer en komen dichter bij elkaar.'],
     'Door de toegevoerde warmte bewegen de moleculen sneller. In een gas zijn ze ver van elkaar en bewegen ze vrij.');
@@ -189,7 +189,7 @@
     'Zeewater bevat water, zouten en andere stoffen. Gedestilleerd water, zuurstof en goud zijn zuivere stoffen.');
   mc('B.6.5', 'b', 'Hoe scheid je zand uit water?', 'Filtreren', ['Oplossen', 'Smelten', 'Verbranden'],
     'Zand lost niet op en blijft in het filter achter. Het water loopt erdoor.');
-  mc('B.6.5', 't', 'Hoe haal je zout uit zeewater?', 'Indampen: het water laten verdampen', ['Filtreren door een koffiefilter', 'Met een sterke magneet', 'Zeven met een fijne zeef'],
+  mc('B.6.5', 't', 'Hoe haal je zout uit zeewater?', 'Indampen', ['Filtreren door een koffiefilter', 'Met een sterke magneet', 'Zeven met een fijne zeef'],
     'Zout is opgelost en gaat dus door een filter heen. Als het water verdampt, blijft het zout achter.');
   jo('B.6.1', JO, [['IJzer wordt aangetrokken door een magneet.', true], ['Aluminium wordt aangetrokken door een magneet.', false], ['Glas is een goede isolator voor elektriciteit.', true]],
     'Alleen sommige metalen zijn magnetisch, zoals ijzer, nikkel en kobalt. Aluminium en koper niet.');
@@ -250,7 +250,7 @@
   mc('B.8.6', 't', 'Wat verandert er?', 'Het geluid wordt harder.', ['De toon wordt hoger.', 'De toon wordt lager.', 'Het geluid gaat sneller.'],
     'De hoogte van de golf (de amplitude) bepaalt de geluidssterkte. Het aantal golven per seconde bepaalt de toonhoogte.', { ctx: 'In een grafiek van een geluid worden de golven hoger, maar ze staan niet dichter op elkaar.' });
   jo('B.8.6', JO, [['Geluid kan zich niet voortplanten in het luchtledige.', true], ['Licht gaat sneller dan geluid.', true], ['Een hoge toon heeft minder trillingen per seconde dan een lage toon.', false]],
-    'Zonder deeltjes kan een trilling niet worden doorgegeven. Daarom zie je bij onweer eerst de bliksem en hoor je pas later de donder.');
+    'Geluid heeft deeltjes nodig, dus het gaat niet door het luchtledige. Licht gaat veel sneller dan geluid: daarom zie je eerst de bliksem. Een hoge toon heeft juist méér trillingen per seconde.');
 
   // ===== B.9 Krachten en constructies =====
   mc('B.9.1', 'b', 'In welke eenheid meet je een kracht?', 'newton (N)', ['kilogram (kg)', 'joule (J)', 'pascal (Pa)'],
@@ -326,7 +326,7 @@
     'S1 is dicht, dus er loopt stroom. Elk lampje heeft een eigen tak. In de tak van L2 staat S2 open, dus alleen L1 en L3 branden.');
   fmc('B.7.6', 't', 'In deze schakeling gaat lampje L1 kapot. Wat gebeurt er met L3?', 'L3 blijft branden.', ['L3 gaat ook uit.', 'L3 gaat knipperen.', 'L3 gaat uit en L2 gaat aan.'], par3,
     'Bij een parallelschakeling heeft elk lampje een eigen stroomkring. Zo werken de lampen in een huis ook: gaat er één kapot, dan branden de andere gewoon.');
-  fmc('B.7.6', 'v', 'Je sluit twee dezelfde lampjes eerst in serie en daarna parallel aan op dezelfde batterij. Wanneer branden ze het felst?', 'Parallel, want dan staat elk lampje op de volle spanning van de batterij.', ['In serie, want dan gaat de stroom door beide lampjes.', 'Even fel, want het is dezelfde batterij en die geeft steeds dezelfde spanning.', 'In serie, want dan is de batterij minder snel leeg.'], par2,
+  fmc('B.7.6', 'v', 'Je sluit twee dezelfde lampjes eerst in serie en daarna parallel aan op dezelfde batterij. Wanneer branden ze het felst?', 'Parallel, want dan staat elk lampje op de volle spanning van de batterij.', ['In serie, want dan gaat de stroom door beide lampjes.', 'Even fel, want het is dezelfde batterij en die geeft steeds dezelfde spanning.', 'In serie, want dan is de batterij minder snel leeg.'], {},
     'In serie verdelen de lampjes de spanning: elk krijgt de helft. Parallel krijgt elk lampje de volle spanning en brandt het feller. De batterij is dan wel sneller leeg.');
   fmc('B.7.6', 'b', 'Welke schakelaar moet je openzetten om beide lampjes tegelijk uit te doen?', 'S1', ['S2', 'S1 en S2 allebei', 'Dat kan niet met één schakelaar'], par2,
     'S1 zit in de hoofdleiding, waar alle stroom doorheen gaat. S2 schakelt alleen L2.');
@@ -352,11 +352,11 @@
     'Een voedselketen begint bij een producent. De pijl wijst steeds naar het dier dat eet.');
 
   // Grafiek: ijs verwarmen
-  const smelt = { fig: fig({ grafiek: 'lijn', titel: 'Temperatuur bij het verwarmen van ijs', x: [0, 2, 6, 10, 14], reeksen: [{ naam: 'temperatuur', y: [-20, 0, 0, 100, 100] }], yMin: -20, yMax: 120, yStap: 20, eenheid: '°C', xLabel: 'tijd in minuten' },
-    'Grafiek: de temperatuur stijgt van −20 °C naar 0 °C, blijft van minuut 2 tot 6 op 0 °C, stijgt dan naar 100 °C en blijft daarna op 100 °C.') };
-  fmc('B.6.3', 't', 'Wat gebeurt er tussen minuut 2 en minuut 6?', 'Het ijs smelt; de temperatuur blijft 0 °C.', ['Het water kookt; de temperatuur blijft gelijk.', 'Er wordt geen warmte meer toegevoegd.', 'Het ijs wordt kouder.'], smelt,
+  const smelt = { fig: fig({ grafiek: 'lijn', titel: 'Temperatuur bij het verwarmen van ijs', x: [0, 1, 5, 13, 17], reeksen: [{ naam: 'temperatuur', y: [-20, 0, 0, 100, 100] }], yMin: -20, yMax: 120, yStap: 20, eenheid: '°C', xLabel: 'tijd in minuten' },
+    'Grafiek: de temperatuur stijgt van −20 °C naar 0 °C, blijft van minuut 1 tot 5 op 0 °C, stijgt dan naar 100 °C en blijft daarna op 100 °C.') };
+  fmc('B.6.3', 't', 'Wat gebeurt er tussen minuut 1 en minuut 5?', 'Het ijs smelt; de temperatuur blijft 0 °C.', ['Het water kookt; de temperatuur blijft gelijk.', 'Er wordt geen warmte meer toegevoegd.', 'Het ijs wordt kouder.'], smelt,
     'Tijdens het smelten gaat alle warmte naar het losmaken van de moleculen uit hun vaste plek in het ijs. Daarom blijft de temperatuur gelijk tot al het ijs gesmolten is.');
-  fmc('B.6.4', 'v', 'Na minuut 10 blijft de temperatuur 100 °C, terwijl er nog steeds wordt verwarmd. Hoe verklaar je dat met het molecuulmodel?', 'De energie wordt gebruikt om moleculen los van elkaar te maken: het water verdampt.', ['De moleculen bewegen steeds langzamer, dus de temperatuur stijgt niet.', 'De moleculen worden zelf groter en nemen zo de warmte op.', 'Er komen nieuwe moleculen uit de lucht bij die de warmte opnemen.'], smelt,
+  fmc('B.6.4', 'v', 'Na minuut 13 blijft de temperatuur 100 °C, terwijl er nog steeds wordt verwarmd. Hoe verklaar je dat met het molecuulmodel?', 'De energie wordt gebruikt om moleculen los van elkaar te maken: het water verdampt.', ['De moleculen bewegen steeds langzamer, dus de temperatuur stijgt niet.', 'De moleculen worden zelf groter en nemen zo de warmte op.', 'Er komen nieuwe moleculen uit de lucht bij die de warmte opnemen.'], smelt,
     'Bij het koken krijgen moleculen genoeg energie om uit de vloeistof te ontsnappen. De temperatuur stijgt pas weer als al het water verdampt is.');
 
   // Proeven en tabellen
@@ -386,7 +386,7 @@
   fmc('A.3.3', 't', 'Een fietser rijdt 15 km in 45 minuten. Hoe hard rijdt hij gemiddeld?', '20 km/h', ['15 km/h', '33 km/h', '45 km/h'], {},
     '45 minuten is 0,75 uur. Snelheid = afstand : tijd = 15 : 0,75 = 20 km/h.');
   const ruis = { fig: fig({ grafiek: 'staaf', titel: 'Geluidsniveau in de klas', labels: ['stil|werken', 'in tweetallen|werken', 'groeps-|werk', 'pauze|op het plein'], waarden: [40, 55, 68, 80], yMax: 100, yStap: 20, eenheid: 'dB' },
-    'Staafgrafiek van het geluidsniveau: stil werken 40 dB, in tweetallen werken 55 dB, groepswerk 68 dB, pauze op het plein 80 dB.', 'Metingen met een decibelmeter (voorbeeldgegevens)') };
+    'Staafgrafiek van het geluidsniveau: stil werken 40 dB, in tweetallen werken 55 dB, groepswerk 68 dB, pauze op het plein 80 dB.', 'Voorbeeldgegevens') };
   fmc('B.8.6', 't', 'Welke uitspraak past bij de grafiek?', 'Bij groepswerk is het geluid ruim 25 dB harder dan bij stil werken.', ['Bij groepswerk is het twee keer zo stil als in de pauze.', 'Het geluidsniveau is overal ongeveer gelijk.', 'Bij stil werken is het geluid het hardst.'], ruis,
     '68 − 40 = 28 dB. Let op: elke 10 dB erbij voelt ongeveer twee keer zo hard.');
   fmc('A.3.1', 'b', 'Met welk meetinstrument heb je deze metingen gedaan, en in welke eenheid?', 'Een decibelmeter, in decibel', ['Een thermometer, in graden Celsius', 'Een krachtmeter, in newton', 'Een stopwatch, in seconden'], ruis,
@@ -581,7 +581,7 @@
   mc('B.7.8', 't', 'Wat voor systeem is dit?',
     'Een regelsysteem met terugkoppeling', ['Een stuursysteem zonder sensor', 'Een energiebron', 'Een parallelschakeling'],
     'De thermostaat meet de temperatuur (sensor) en past de verwarming daarop aan. Die terugkoppeling maakt het een regelsysteem.', { ctx: 'Een thermostaat zet de verwarming aan als het te koud is en uit als het warm genoeg is.' });
-  mc('B.8.2', 'v', 'Met welke snelheid komt je spiegelbeeld naar jou toe?', '2 meter per seconde', ['1 meter per seconde', '0,5 meter per seconde', 'Het spiegelbeeld staat stil'],
+  mc('B.8.2', 'v', 'Hoe snel wordt de afstand tussen jou en je spiegelbeeld kleiner?', '2 meter per seconde', ['1 meter per seconde', '0,5 meter per seconde', 'De afstand blijft gelijk'],
     'Je spiegelbeeld staat steeds even ver achter de spiegel als jij ervoor. Loop jij 1 meter naar de spiegel toe, dan schuift je spiegelbeeld ook 1 meter naar de spiegel toe. De afstand tussen jullie wordt dus elke seconde 2 meter kleiner.', { ctx: 'Je loopt met 1 meter per seconde recht op een spiegel af.' });
   mc('B.8.3', 't', 'Waarom zie je een tomaat als rood?',
     'De tomaat weerkaatst rood licht en neemt de andere kleuren op.', ['De tomaat maakt zelf rood licht, net als een lamp.', 'De tomaat neemt rood licht op en weerkaatst de rest.', 'De tomaat weerkaatst alle kleuren licht evenveel.'],
@@ -589,7 +589,7 @@
   mc('B.8.3', 'b', 'Welke drie kleuren licht zijn de primaire kleuren?',
     'Rood, groen en blauw', ['Rood, geel en blauw', 'Geel, cyaan en magenta', 'Wit, zwart en grijs'],
     'Met rood, groen en blauw licht maak je alle kleuren, zoals op een beeldscherm. Rood, geel en blauw zijn de grondkleuren bij verf.');
-  mc('B.8.4', 'b', 'Welk lichtverschijnsel is dat?',
+  mc('B.8.2', 'b', 'Welk lichtverschijnsel is dat?',
     'Terugkaatsing (spiegeling)', ['Breking', 'Schaduw', 'Verstrooiing'],
     'Het wateroppervlak werkt als een vlakke spiegel: het licht kaatst terug. Bij breking gaat het licht het water in en verandert van richting.', { ctx: 'Je ziet een boom op zijn kop weerspiegeld in een stille vijver.' });
   mc('B.8.4', 't', 'Een zwembad lijkt minder diep dan het echt is. Wat is de oorzaak?',
@@ -678,8 +678,8 @@
   fmc('B.9.3', 't', 'In welke periode fietste Sara het snelst?', 'Tussen 30 en 40 minuten', ['Tussen 0 en 10 minuten', 'Tussen 10 en 20 minuten', 'Tussen 20 en 30 minuten'], fiets,
     'Tussen 30 en 40 minuten legt ze 4 km af in 10 minuten. In de eerste twee periodes is dat 3 km. Hoe steiler de lijn, hoe hoger de snelheid.');
 
-  const kiem = { fig: fig({ grafiek: 'staaf', titel: 'Gekiemde tuinkerszaadjes na 3 dagen', labels: ['5 °C', '15 °C', '25 °C', '35 °C'], waarden: [10, 70, 95, 40], yMax: 100, yStap: 20, eenheid: '%' },
-    'Staafgrafiek: bij 5 °C is 10% van de zaadjes gekiemd, bij 15 °C 70%, bij 25 °C 95% en bij 35 °C 40%.', 'Proef met steeds 50 zaadjes op nat watten (voorbeeldgegevens)') };
+  const kiem = { fig: fig({ grafiek: 'staaf', titel: 'Gekiemde tuinkerszaadjes na 3 dagen', labels: ['5 °C', '15 °C', '25 °C', '35 °C'], waarden: [10, 70, 96, 40], yMax: 100, yStap: 20, eenheid: '%' },
+    'Staafgrafiek: bij 5 °C is 10% van de zaadjes gekiemd, bij 15 °C 70%, bij 25 °C 96% en bij 35 °C 40%.', 'Proef met steeds 50 zaadjes op nat watten (voorbeeldgegevens)') };
   fmc('B.5.2', 't', 'Welke conclusie past bij deze proef?', 'Tuinkers kiemt het best rond 25 °C.', ['Hoe warmer, hoe beter tuinkers kiemt.', 'Tuinkers kiemt niet bij 5 °C.', 'De temperatuur maakt voor het kiemen niet uit.'], kiem,
     'Bij 25 °C kiemt het meeste. Bij 35 °C gaat het weer slechter, dus het is niet zo dat warmer altijd beter is. Bij 5 °C kiemt wel een klein deel.');
   fmc('A.1.2', 't', 'Wat moet bij alle bakjes in deze proef gelijk blijven?', 'Het soort zaad, de hoeveelheid water en het aantal zaadjes', ['De temperatuur', 'Alleen het aantal dagen', 'Niets, als je maar genoeg zaadjes in elk bakje gebruikt'], kiem,
@@ -692,8 +692,8 @@
     'Per 100 g komt er 2 cm bij. 500 g geeft 10 cm erbij: 10 + 10 = 20 cm.');
 
   // ===== Toetsklaar-vragen (12-12): extra moeilijke vragen, vaak met een tabel =====
-  mc('A.2.2', 'v', 'Welk ontwerp voldoet aan alle eisen?', 'Ontwerp B', ['Ontwerp A', 'Ontwerp C', 'Ontwerp D'],
-    'Ontwerp A is te zwaar, ontwerp C draagt te weinig en ontwerp D overspant de 40 cm niet. Alleen B haalt alle drie de eisen.', { tabel: { titel: 'Testresultaten van vier bruggen. Eisen: minstens 2 kg dragen, hooguit 200 gram wegen, 40 cm overspannen.', kop: ['Ontwerp', 'Draagt', 'Weegt', 'Overspant'], rijen: [['A', '3 kg', '250 g', '40 cm'], ['B', '2,5 kg', '180 g', '40 cm'], ['C', '1,5 kg', '120 g', '45 cm'], ['D', '4 kg', '190 g', '35 cm']] } });
+  mc('A.2.2', 'v', 'Welk ontwerp voldoet aan alle eisen?', 'Ontwerp Q', ['Ontwerp P', 'Ontwerp R', 'Ontwerp S'],
+    'Ontwerp P is te zwaar, ontwerp R draagt te weinig en ontwerp S overspant de 40 cm niet. Alleen Q haalt alle drie de eisen.', { tabel: { titel: 'Testresultaten van vier bruggen. Eisen: minstens 2 kg dragen, hooguit 200 gram wegen, 40 cm overspannen.', kop: ['Ontwerp', 'Draagt', 'Weegt', 'Overspant'], rijen: [['P', '3 kg', '250 g', '40 cm'], ['Q', '2,5 kg', '180 g', '40 cm'], ['R', '1,5 kg', '120 g', '45 cm'], ['S', '4 kg', '190 g', '35 cm']] } });
   mc('A.2.1', 'v', 'Wat doe je volgens de ontwerpcyclus?', 'Je past het ontwerp aan en test het opnieuw.', ['Je past het programma van eisen aan, zodat het klopt.', 'Je presenteert het ontwerp toch als eindproduct.', 'Je begint met een heel nieuw probleem.'],
     'De ontwerpcyclus is een kringloop: na het testen verbeter je het ontwerp en test je opnieuw, tot het aan de eisen voldoet. De eisen zelf pas je niet zomaar aan.', { ctx: 'Je prototype haalt bij het testen één eis niet.' });
   mc('B.10.1', 'v', 'Waar op aarde is het dan winter?', 'Op het zuidelijk halfrond, bijvoorbeeld in Australië', ['Op het noordelijk halfrond, bijvoorbeeld in Canada', 'Rond de evenaar, bijvoorbeeld in Indonesië', 'Nergens, want rond 21 juni is het overal zomer'],
@@ -709,7 +709,7 @@
   mc('B.9.1', 'v', 'Hoe lang wordt de veer waarschijnlijk met 250 g eraan?', '15 cm', ['13 cm', '14 cm', '25 cm'],
     'Elke 100 g maakt de veer 2 cm langer. 250 g is 2,5 keer 100 g, dus 5 cm langer dan 10 cm: 15 cm. Het ligt precies tussen 14 cm (200 g) en 16 cm (300 g).', { tabel: { titel: 'Proef met een veer', kop: ['Massa aan de veer', 'Lengte van de veer'], rijen: [['0 g', '10 cm'], ['100 g', '12 cm'], ['200 g', '14 cm'], ['300 g', '16 cm']] } });
   mc('B.6.5', 'v', 'Je lost bij 80 °C zoveel suiker op als kan. Wat gebeurt er als de oplossing afkoelt tot 20 °C?', 'Er komt suiker uit de oplossing: er ontstaan kristallen.', ['Er kan juist meer suiker oplossen.', 'De suiker verdampt samen met het water.', 'Er gebeurt niets, opgeloste suiker blijft altijd opgelost.'],
-    'Bij 20 °C lost er maar 200 g op in plaats van 360 g. De suiker die te veel is, komt weer vrij als vaste stof. Zo maak je bijvoorbeeld kandijsuiker.', { tabel: { titel: 'Hoeveel suiker lost op in 100 ml water?', kop: ['Temperatuur van het water', 'Opgeloste suiker'], rijen: [['20 °C', '200 g'], ['40 °C', '235 g'], ['60 °C', '285 g'], ['80 °C', '360 g']] } });
+    'Bij 20 °C lost er maar 204 g op in plaats van 362 g. De suiker die te veel is, komt weer vrij als vaste stof. Zo maak je bijvoorbeeld kandijsuiker.', { tabel: { titel: 'Hoeveel suiker lost op in 100 g water?', kop: ['Temperatuur van het water', 'Opgeloste suiker'], rijen: [['20 °C', '204 g'], ['40 °C', '238 g'], ['60 °C', '287 g'], ['80 °C', '362 g']] } });
   mc('B.1.2', 't', 'Waarom gaat de hartslag van Noor omhoog als ze rent?', 'Haar spieren hebben meer zuurstof en voedingsstoffen nodig.', ['Haar hart wordt groter als ze rent.', 'Door het rennen komt er minder bloed in haar lichaam.', 'Haar longen nemen minder zuurstof op als ze rent.'],
     'Werkende spieren verbruiken meer energie. Daarvoor is extra zuurstof en glucose nodig. Het hart pompt dan sneller, zodat het bloed die stoffen sneller aanvoert.', { tabel: { titel: 'Hartslag van Noor (slagen per minuut)', kop: ['Moment', 'Hartslag'], rijen: [['In rust', '70'], ['Direct na 5 minuten rennen', '150'], ['2 minuten na het rennen', '110'], ['5 minuten na het rennen', '80']] } });
   mc('B.1.2', 'v', 'Wat laat de tabel zien over het herstel na het rennen?', 'De hartslag zakt eerst snel en daarna langzamer terug naar rust.', ['De hartslag blijft na het rennen nog minstens een uur op 150.', 'De hartslag zakt meteen terug naar 70.', 'De hartslag zakt elke minuut met precies 10 slagen.'],
@@ -731,7 +731,7 @@
   V.push({ soort: 'mc', ld: 'B.6.3', niv: 'v', v: 'Over faseovergangen worden twee uitspraken gedaan. Uitspraak 1: Bij verdampen gaat een stof van vloeibaar naar gas. Uitspraak 2: Bij smelten komt er warmte vrij. Welke uitspraak is juist?', goed: 'Alleen uitspraak 1 is juist.', opties: ['Alleen uitspraak 1 is juist.', 'Alleen uitspraak 2 is juist.', 'Beide uitspraken zijn juist.', 'Geen van beide uitspraken is juist.'], vast: true, combi: true,
     uitleg: 'Verdampen is van vloeibaar naar gas. Om te smelten moet je juist warmte toevoegen. Warmte komt vrij bij condenseren en stollen.' });
   V.push({ soort: 'mc', ld: 'B.8.6', niv: 'v', v: 'Over licht en geluid worden twee uitspraken gedaan. Uitspraak 1: Licht gaat veel sneller dan geluid. Uitspraak 2: Geluid kan zich ook voortplanten in een ruimte zonder lucht (vacuüm). Welke uitspraak is juist?', goed: 'Alleen uitspraak 1 is juist.', opties: ['Alleen uitspraak 1 is juist.', 'Alleen uitspraak 2 is juist.', 'Beide uitspraken zijn juist.', 'Geen van beide uitspraken is juist.'], vast: true, combi: true,
-    uitleg: 'Daarom zie je de bliksem eerder dan je de donder hoort. Geluid heeft een stof nodig, zoals lucht of water. In een vacuüm hoor je dus niets.' });
+    uitleg: 'Licht gaat veel sneller dan geluid. Daarom zie je de bliksem eerder dan je de donder hoort. Geluid heeft een stof nodig, zoals lucht of water. In een vacuüm hoor je dus niets.' });
   V.push({ soort: 'mc', ld: 'B.10.2', niv: 'v', v: 'Over het zonnestelsel worden twee uitspraken gedaan. Uitspraak 1: De maan is een planeet. Uitspraak 2: Mars staat verder van de zon dan de aarde. Welke uitspraak is juist?', goed: 'Alleen uitspraak 2 is juist.', opties: ['Alleen uitspraak 1 is juist.', 'Alleen uitspraak 2 is juist.', 'Beide uitspraken zijn juist.', 'Geen van beide uitspraken is juist.'], vast: true, combi: true,
     uitleg: 'De maan is geen planeet, maar een natuurlijke satelliet die om de aarde draait. Mars is de vierde planeet vanaf de zon, de aarde de derde.' });
   V.push({ soort: 'mc', ld: 'B.2.3', niv: 'v', v: 'Over voedingsstoffen worden twee uitspraken gedaan. Uitspraak 1: Vitamines leveren veel energie. Uitspraak 2: Vezels helpen bij een goede spijsvertering. Welke uitspraak is juist?', goed: 'Alleen uitspraak 2 is juist.', opties: ['Alleen uitspraak 1 is juist.', 'Alleen uitspraak 2 is juist.', 'Beide uitspraken zijn juist.', 'Geen van beide uitspraken is juist.'], vast: true, combi: true,
@@ -748,7 +748,7 @@
     'CO₂ is een broeikasgas: het laat zonlicht door, maar houdt een deel van de warmte die de aarde uitstraalt vast. Hoe meer CO₂, hoe sterker dit versterkte broeikaseffect. De ozonlaag is een ander probleem.', { tabel: { titel: 'CO₂ in de lucht en gemiddelde temperatuur op aarde', kop: ['Jaar', 'CO₂ (deeltjes per miljoen)', 'Temperatuur t.o.v. 1951-1980'], rijen: [['1960', '317', '0,0 °C'], ['1990', '354', '+0,4 °C'], ['2020', '414', '+1,0 °C']] } });
   mc('B.6.5', 'v', 'Op welk verschil berust deze scheidingsmethode?', 'Een verschil in dichtheid: het zwaardere deel wordt naar buiten gedrukt.', ['Een verschil in kookpunt tussen de stoffen.', 'Een verschil in deeltjesgrootte, zoals bij een filter.'],
     'Bij centrifugeren draai je een mengsel heel snel rond. Deeltjes met een grotere dichtheid gaan naar de bodem van het buisje. Het werkt als bezinken, maar veel sneller.', { ctx: 'In een laboratorium draait een centrifuge buisjes met bloed heel snel rond. Daarna liggen de rode bloedcellen onderin en het lichtgele bloedplasma bovenin.' });
-  mc('B.7.6', 'v', 'Waarom is die aarding nodig?', 'Als er stroom op de behuizing komt, loopt die weg via de aarddraad en schakelt de aardlekschakelaar de stroom uit.', ['Zo gebruikt de wasmachine minder stroom.', 'Zonder aarde kan de stroom niet rondlopen en werkt de machine niet.'],
+  mc('B.7.6', 'v', 'Waarom is die aarding nodig?', 'Een lekstroom loopt via de aarddraad weg en de aardlekschakelaar slaat af.', ['Zo gebruikt de wasmachine minder stroom.', 'Zonder aarde kan de stroom niet rondlopen en werkt de machine niet.'],
     'Raakt een kapotte draad de metalen behuizing, dan loopt de stroom via de aarddraad weg in plaats van door jou. De aardlekschakelaar merkt dat lek op en schakelt binnen een fractie van een seconde uit.', { ctx: 'Een wasmachine heeft een metalen behuizing en een stekker met randaarde.' });
 
   // Tweelingvragen: vragen naar hetzelfde feit. Ze komen nooit samen in één oefenronde of toets.
@@ -756,7 +756,7 @@
   // Een bron in eigen woorden of vrij vertaald staat er zo bij. Elke rij: vraag, goed antwoord, bron.
   const BRONNEN = [
     ['Wat is een voorspelling (hypothese) in een onderzoek?', 'Wat je verwacht dat de uitkomst zal zijn, met een reden', { bron: 'Uit het onderzoeksverslag van Sem: “Ik denk dat de plant in het licht sneller groeit dan de plant in het donker. Planten hebben namelijk licht nodig om voedsel te maken.”' }],
-    ['Wat staat er in een programma van eisen?', 'Waaraan het ontwerp moet voldoen, bijvoorbeeld: het moet waterdicht zijn.', { bron: 'Uit een ontwerpopdracht voor groep 7: “Ontwerp een vogelhuisje. Het moet regen tegenhouden, mag hoogstens 30 cm hoog zijn en moet aan een boomstam kunnen.”' }],
+    ['Wat staat er in een programma van eisen?', 'Waaraan het ontwerp moet voldoen', { bron: 'Uit een ontwerpopdracht voor groep 7: “Ontwerp een vogelhuisje. Het moet regen tegenhouden, mag hoogstens 30 cm hoog zijn en moet aan een boomstam kunnen.”' }],
     ['Wat is een prototype?', 'Een eerste werkend model om mee te testen', { bron: 'Uit een verslag van een ontwerpgroep: “We maakten eerst een brug van karton en plakband. Daarmee testten we hoeveel gewicht hij kon dragen. Daarna pasten we ons ontwerp aan.”' }],
     ['Met welk instrument meet je de massa van een appel?', 'Een weegschaal', {"tabel": {"titel": "Metingen aan een appel", "kop": ["Wat je meet", "Uitkomst"], "rijen": [["massa", "180 g"], ["breedte", "8 cm"], ["temperatuur", "12 °C"]]}}],
     ['Met welk gereedschap maak je een rond gat in een plankje?', 'Een boor', { bron: 'Uit een werkbeschrijving: “Teken met potlood een kruisje op de plek van het gat. Zet de plank vast met een lijmklem, zodat hij niet kan draaien.”' }],
@@ -769,7 +769,7 @@
     ['Waar vindt de fotosynthese plaats in een plantencel?', 'In de bladgroenkorrels', { bron: 'Onder de microscoop zie je in de cellen van een blad kleine groene korreltjes. In de cellen uit de wortel van dezelfde plant zie je ze niet.' }],
     ['Wat heeft een plant nodig voor fotosynthese?', 'Koolstofdioxide, water en licht', { bron: 'Een plant in het donker maakt geen zetmeel. Een plant in het licht maakt wel zetmeel, maar niet als je alle koolstofdioxide uit de lucht om de plant weghaalt.' }],
     ['Waarom is fotosynthese onmisbaar voor bijna al het leven op aarde?', 'Er ontstaan glucose en zuurstof, die bijna al het leven nodig heeft.', { bron: 'Bijna alle zuurstof in de lucht is gemaakt door planten, algen en blauwwieren. Dieren eten planten, of dieren die planten eten.' }],
-    ['Wat gebeurt er bij de verbranding (dissimilatie) in je cellen?', 'Glucose wordt met zuurstof omgezet in energie, CO₂ en water.', { bron: 'Een leerling blaast door een rietje in kalkwater. Het kalkwater wordt troebel. Dat laat zien dat uitgeademde lucht veel koolstofdioxide bevat.' }],
+    ['Wat gebeurt er bij de verbranding (dissimilatie) in je cellen?', 'Glucose reageert met zuurstof tot CO₂ en water; daarbij komt energie vrij.', { bron: 'Een leerling blaast door een rietje in kalkwater. Het kalkwater wordt troebel. Dat laat zien dat uitgeademde lucht veel koolstofdioxide bevat.' }],
     ['Welk orgaan haalt afvalstoffen uit het bloed en maakt urine?', 'De nieren', { bron: 'Sommige mensen gaan een paar keer per week naar het ziekenhuis voor dialyse. Een machine maakt dan hun bloed schoon, omdat hun eigen organen dat niet meer kunnen.' }],
     ['Wat is de belangrijkste functie van koolhydraten in je voeding?', 'Ze leveren energie.', {"tabel": {"titel": "Voedingswaarde per 100 gram (afgerond)", "kop": ["Product", "Koolhydraten", "Eiwit", "Vet"], "rijen": [["volkorenbrood", "41 g", "10 g", "3 g"], ["pasta (droog)", "72 g", "12 g", "2 g"], ["rijst (droog)", "78 g", "7 g", "1 g"]]}}],
     ['Welke voedingsstof is vooral bouwstof, bijvoorbeeld voor spieren?', 'Eiwitten', {"tabel": {"titel": "Voedingswaarde per 100 gram (afgerond)", "kop": ["Product", "Koolhydraten", "Eiwit", "Vet"], "rijen": [["kipfilet", "0 g", "23 g", "2 g"], ["kwark (mager)", "4 g", "9 g", "0 g"], ["appel", "12 g", "0 g", "0 g"]]}}],
@@ -802,8 +802,8 @@
     ['Waarom heeft een gas geen vaste vorm en geen vast volume?', 'De moleculen bewegen vrij en zitten ver uit elkaar.', { bron: 'Als je in een hoek van de kamer een fles parfum opent, ruik je het na een tijdje ook in de andere hoek.' }],
     ['Welke stof is een mengsel?', 'Zeewater', { bron: 'In een liter water uit de Noordzee zit ongeveer 35 gram opgelost zout, en daarnaast kleine hoeveelheden andere stoffen.' }],
     ['Hoe scheid je zand uit water?', 'Filtreren', { bron: 'Na een regenbui staat er een plas troebel water met zand op het schoolplein.' }],
-    ['Hoe haal je zout uit zeewater?', 'Indampen: het water laten verdampen', { bron: 'In zoutpannen aan de Franse kust laat men zeewater in ondiepe bakken stromen. Na een paar warme weken blijft er een witte laag over.' }],
-    ['Welke energiebron is duurzaam?', 'Wind', { bron: 'Een windmolen in de Noordzee kan twintig jaar draaien op de wind die er steeds weer waait. Het gasveld onder Groningen raakte na tientallen jaren bijna leeg.' }],
+    ['Hoe haal je zout uit zeewater?', 'Indampen', { bron: 'In zoutpannen aan de Franse kust laat men zeewater in ondiepe bakken stromen. Na een paar warme weken blijft er een witte laag over.' }],
+    ['Welke energiebron is duurzaam?', 'Wind', { bron: 'Een windmolen in de Noordzee kan twintig jaar draaien op de wind die er steeds weer waait. Aardgas, steenkool en aardolie raken ooit op.' }],
     ['Welke energieomzetting vindt plaats in een zonnepaneel?', 'Licht wordt elektrische energie.', { bron: 'Op sommige rekenmachines zit een donker strookje. In het licht werkt de rekenmachine zonder batterij.' }],
     ['Op welke manier verwarmt de zon de aarde?', 'Door straling', { bron: 'Tussen de zon en de aarde ligt bijna 150 miljoen kilometer vrijwel lege ruimte. Toch voel je de warmte van de zon op je gezicht.' }],
     ['Wanneer brandt een lampje dat op een batterij is aangesloten?', 'Als de stroomkring gesloten is, zodat er stroom door het lampje kan lopen', { bron: 'Lisa maakt een kring met een batterij, twee draden en een lampje. Het lampje brandt pas als ze ook de tweede draad aan de batterij vastmaakt.' }],
@@ -821,7 +821,7 @@
     ['Wat zorgt ervoor dat de planeten om de zon blijven draaien?', 'De zwaartekracht van de zon', { bron: 'Als je een bal aan een touw rondzwaait en het touw knapt, vliegt de bal rechtdoor weg.' }],
     ['Hoe ontstaan dag en nacht?', 'De aarde draait in ongeveer 24 uur om haar eigen as.', { bron: 'Als het in Nederland 12 uur ’s middags is, is het in Nieuw-Zeeland middernacht.' }],
     ['Waardoor zien we de maan steeds anders (schijngestalten)?', 'We zien steeds een ander deel van de verlichte helft van de maan.', { bron: 'Op 1 maart is het nieuwe maan. Rond 8 maart zie je ’s avonds een halve maan, rond 15 maart een volle maan.' }],
-    ['Wanneer is er een zonsverduistering?', 'Als de maan precies tussen de zon en de aarde staat', { bron: 'Op 12 augustus 2026 was in het noorden van Spanje een totale zonsverduistering te zien. Vlak voor zonsondergang werd het een paar minuten donker.' }],
+    ['Wanneer is er een zonsverduistering?', 'Als de maan precies tussen de zon en de aarde staat', { bron: 'Op 12 augustus 2026 was in het noorden van Spanje een totale zonsverduistering te zien. Vlak voor zonsondergang werd het even donker.' }],
     ['Hoe lang doet de aarde over één rondje om de zon?', 'Ongeveer 365 dagen', { bron: 'Een schrikkeljaar heeft één dag extra: 29 februari. Dat is nodig omdat een rondje van de aarde om de zon net iets langer duurt dan een gewoon jaar.' }],
     ['Waarom hebben de longen heel veel kleine longblaasjes?', 'Zo is het oppervlak groot en kan er veel zuurstof in het bloed komen.', { bron: 'Alle longblaasjes van een volwassene samen hebben een oppervlak van ongeveer 70 vierkante meter, ongeveer zo groot als een klaslokaal.' }],
     ['Waarom hebben plantenwortels veel wortelharen?', 'Ze vergroten het oppervlak, zodat de plant meer water kan opnemen.', { bron: 'Een leerling bekijkt een pas ontkiemd radijszaadje met een vergrootglas. Vlak achter de punt van het worteltje zit een wit pluis van heel dunne haartjes.' }],

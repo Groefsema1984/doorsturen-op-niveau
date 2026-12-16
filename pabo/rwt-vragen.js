@@ -20,7 +20,7 @@
     if (h.length > 4) h = h.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
     return (neg ? '−' : '') + h + (k ? ',' + k : '');
   }
-  const euro = x => '€' + nl(x, Number.isInteger(x) ? 0 : 2);
+  const euro = x => '€ ' + nl(x, 2);
   const br = (t, n) => `<span class="br"><i>${t}</i><i>${n}</i></span>`;
   const mc = (goed, fout) => schud([goed, ...fout.filter((f, i, a) => f !== goed && a.indexOf(f) === i)].slice(0, 4));
   function tabel(kop, rijen) {
@@ -54,15 +54,15 @@
   });
   D('0.2', 'Referentiematen en schatten', 'A', true, false, () => {
     const set = kies([
-      ['Hoe hoog is een binnendeur ongeveer?', '2 m', ['5 m', '80 cm', '35 cm'], 'Denk aan je eigen lengte: een deur is iets hoger dan een volwassene.'],
-      ['Hoeveel weegt een pak melk van 1 liter ongeveer?', '1 kg', ['100 g', '10 kg', '250 g'], '1 liter water weegt 1 kg. Melk weegt ongeveer hetzelfde.'],
-      ['Hoeveel past er ongeveer in een gewone emmer?', '10 liter', ['1 liter', '100 liter', '250 ml'], 'Een grote fles frisdrank is 1,5 liter. Hoeveel flessen passen in een emmer?'],
-      ['Hoe lang is een voetbalveld ongeveer?', '100 m', ['10 m', '1 km', '30 m'], 'Een sprinter loopt de lengte van een voetbalveld in ongeveer 10 seconden.'],
-      ['Hoe breed is je duim ongeveer?', '2 cm', ['2 mm', '8 cm', '2 dm'], 'Een centimeter is ongeveer de breedte van je pink.'],
-      ['Hoeveel weegt een appel ongeveer?', '150 g', ['15 g', '1,5 kg', '15 kg'], 'Een pak suiker weegt 1 kg. Daar gaan zo’n zes tot acht appels in.']
+      ['Hoe hoog is een binnendeur ongeveer?', '2 m', ['5 m', '80 cm', '35 cm'], 'Denk aan je eigen lengte: een deur is iets hoger dan een volwassene.', ['Een volwassene is ongeveer 1,80 m. Een deur is daar net boven, dus ongeveer 2 m.', '5 m is zo hoog als bijna twee verdiepingen. 80 cm en 35 cm zijn lager dan een kind.']],
+      ['Hoeveel weegt een pak melk van 1 liter ongeveer?', '1 kg', ['100 g', '10 kg', '250 g'], '1 liter water weegt 1 kg. Melk weegt ongeveer hetzelfde.', ['1 liter water weegt 1 kg, en melk weegt bijna evenveel.', '100 g en 250 g zijn een reep chocola en een pakje boter. 10 kg is een volle emmer water.']],
+      ['Hoeveel past er ongeveer in een gewone emmer?', '10 liter', ['1 liter', '100 liter', '250 ml'], 'Een grote fles frisdrank is 1,5 liter. Hoeveel flessen passen in een emmer?', ['In een emmer passen zes à zeven grote flessen van 1,5 liter. Dat is ongeveer 10 liter.', '250 ml is een glas en 1 liter een pak melk. 100 liter is een halve badkuip.']],
+      ['Hoe lang is een voetbalveld ongeveer?', '100 m', ['10 m', '1 km', '30 m'], 'Een sprinter loopt de lengte van een voetbalveld in ongeveer 10 seconden.', ['Een sprinter loopt ongeveer 10 m per seconde. In 10 seconden is dat ongeveer 100 m.', '10 m is een klaslokaal en 30 m een groot zwembad. 1 km is zo lang als tien voetbalvelden.']],
+      ['Hoe breed is je duim ongeveer?', '2 cm', ['2 mm', '8 cm', '2 dm'], 'Een centimeter is ongeveer de breedte van je pink.', ['Je pink is ongeveer 1 cm breed. Je duim is ongeveer twee keer zo breed: 2 cm.', '2 mm is de dikte van een munt. 8 cm is de breedte van je hand en 2 dm de breedte van een schrift.']],
+      ['Hoeveel weegt een appel ongeveer?', '150 g', ['15 g', '1,5 kg', '15 kg'], 'Een pak suiker weegt 1 kg. Daar gaan zo’n zes tot acht appels in.', ['Zes tot acht appels wegen samen ongeveer 1 kg. Eén appel weegt dus ongeveer 150 g.', '15 g zijn een paar suikerklontjes. 1,5 kg is een grote fles water.']]
     ]);
     return { v: set[0], soort: 'mc', a: set[1], opties: mc(set[1], set[2]), hint: set[3],
-      uitleg: [`Het goede antwoord is ${set[1]}.`, set[3], 'Referentiematen helpen om te controleren of een uitkomst kan kloppen.'] };
+      uitleg: [...set[4], 'Referentiematen helpen om te controleren of een uitkomst kan kloppen.'] };
   });
 
   // ---------- A. Hele getallen ----------
@@ -92,7 +92,7 @@
     if (t === 2) { const a = r(60, 140), b = r(15, 55); return { v: `Wat is het verschil tussen ${a} en ${b}?`, soort: 'getal', a: a - b, hint: 'Het verschil is de uitkomst van een minsom: het grootste getal min het kleinste.', uitleg: [`${a} − ${b} = ${a - b}.`] }; }
     const n = r(20, 60), opties = [`${n} ≤ x`, `x < ${n}`, `x ≥ ${n}`, `x > ${n}`];
     return { v: `Hoe schrijf je met symbolen: "x is kleiner dan ${n}"?`, soort: 'mc', a: `x < ${n}`, opties: schud(opties), hint: 'De punt van het teken wijst naar het kleinste getal.',
-      uitleg: ['Het teken < betekent "kleiner dan".', 'Het teken ≤ betekent "kleiner dan of gelijk aan".', `Dus x < ${n}.`] };
+      uitleg: ['Het teken < betekent "kleiner dan".', 'Het teken ≤ betekent "kleiner dan of gelijk aan".', `Dus x < ${n}.`], aanpak: 'Lees het teken van links naar rechts. De punt van het teken wijst naar de kleinste kant: x < n betekent "x is kleiner dan n".' };
   });
   D('A.3', 'Ordenen, afronden en schatten', 'A', true, false, (hr) => {
     const t = r(0, 2);
@@ -106,13 +106,13 @@
       const a = kies([49, 51, 98, 102, 199]), b = kies([19, 21, 31, 29, 39]), s = Math.round(a / 10) * 10 * Math.round(b / 10) * 10;
       return { v: `Schat: ${a} × ${b} is ongeveer ...`, soort: 'mc', a: nl(s), opties: mc(nl(s), [nl(s / 10), nl(s * 10), nl(s / 2)]),
         hint: 'Rond beide getallen af op een mooi rond getal en vermenigvuldig dan.',
-        uitleg: [`${a} is ongeveer ${Math.round(a / 10) * 10} en ${b} is ongeveer ${Math.round(b / 10) * 10}.`, `${Math.round(a / 10) * 10} × ${Math.round(b / 10) * 10} = ${nl(s)}.`] };
+        uitleg: [`${a} is ongeveer ${Math.round(a / 10) * 10} en ${b} is ongeveer ${Math.round(b / 10) * 10}.`, `${Math.round(a / 10) * 10} × ${Math.round(b / 10) * 10} = ${nl(s)}.`], aanpak: 'Rond elk getal af op een mooi rond getal en reken daarmee. Kijk daarna of de uitkomst kan kloppen.' };
     }
     const g = schud([-r(2, 9) * 10 - r(1, 9), r(-9, -1), r(3, 9), r(100, 300), -r(100, 300)]).filter((x, i, a) => a.indexOf(x) === i);
     const goed = g.slice().sort((p, q) => p - q).map(x => nl(x));
     return { v: 'Zet de getallen op volgorde, van klein naar groot.', soort: 'volgorde', a: goed, items: schud(goed),
       hint: 'Hoe verder een negatief getal van 0 af ligt, hoe kleiner het is.',
-      uitleg: [`Van klein naar groot: ${goed.join(', ')}.`, 'Een negatief getal is altijd kleiner dan 0 en dus kleiner dan elk positief getal.'] };
+      uitleg: [`Van klein naar groot: ${goed.join(' ; ')}.`, 'Een negatief getal is altijd kleiner dan 0 en dus kleiner dan elk positief getal.'], aanpak: 'Zet de getallen op een getallenlijn. Negatieve getallen staan links van 0; hoe verder van 0, hoe kleiner.' };
   });
   D('A.4', 'Bewerkingen, rekenvolgorde, kwadraten en wortels', 'A', true, false, (hr) => {
     const t = hr ? r(0, 2) : r(0, 4);
@@ -138,9 +138,9 @@
     if (t === 0) { const p = r(2, 19) * 5; return { v: `Schrijf ${nl(p / 100)} als percentage.`, soort: 'getal', a: p, eenheid: '%', hint: 'Procent betekent "per honderd". Vermenigvuldig met 100.', uitleg: [`${nl(p / 100)} = ${p} honderdsten = ${p}%.`] }; }
     if (t === 1) { const n = kies([4, 5, 8, 10]), t2 = r(1, n - 1); return { v: `In een klas is ${t2} op de ${n} leerlingen jarig in de zomer. Welk deel van de klas is dat?`, soort: 'breuk', a: [t2, n], hint: 'Het aantal "op de" het totaal schrijf je als breuk: teller / noemer.', uitleg: [`${t2} op de ${n} is ${t2}/${n}.`, ggd(t2, n) > 1 ? `Vereenvoudigd: ${t2 / ggd(t2, n)}/${n / ggd(t2, n)}.` : 'Deze breuk kun je niet verder vereenvoudigen.'] }; }
     return { v: 'Wat betekent een verhouding van 2 : 3 tussen jongens en meisjes?', soort: 'mc', a: 'Op elke 2 jongens zijn er 3 meisjes.',
-      opties: schud(['Op elke 2 jongens zijn er 3 meisjes.', '2/3 deel van de klas is jongen.', 'Er zijn 2 jongens en 3 meisjes meer.', '23% van de klas is jongen.']),
+      opties: schud(['Op elke 2 jongens zijn er 3 meisjes.', '2/3 deel van de klas is jongen.', 'Er is 1 meisje meer dan er jongens zijn.', '2/5 deel van de klas is meisje.']),
       hint: 'Een verhouding vergelijkt twee groepen met elkaar, niet een groep met het geheel.',
-      uitleg: ['2 : 3 betekent: 2 delen jongens tegen 3 delen meisjes.', 'Het geheel is dan 5 delen, dus 2/5 deel is jongen, niet 2/3.'] };
+      uitleg: ['2 : 3 betekent: 2 delen jongens tegen 3 delen meisjes.', 'Het geheel is dan 5 delen, dus 2/5 deel is jongen en 3/5 deel is meisje.', 'Over de precieze aantallen zegt de verhouding niets: 4 jongens en 6 meisjes is ook 2 : 3.'] };
   });
   D('B.2', 'Kommagetallen afronden', 'B', true, false, () => {
     const x = r(1000, 99999) / 1000, d = kies([0, 1, 2]), a = rond(x, d);
@@ -161,12 +161,12 @@
     const s = kies(sets), goed = s.slice().sort((p, q) => p[1] - q[1]).map(x => x[0]);
     return { v: 'Zet op volgorde, van klein naar groot.', soort: 'volgorde', a: goed, items: schud(goed),
       hint: 'Schrijf alles als kommagetal met drie decimalen. Dan kun je ze makkelijk vergelijken.',
-      uitleg: [s.map(x => `${x[0]} = ${nl(rond(x[1], 3), 3)}`).join('; ') + '.', `Volgorde: ${goed.join(', ')}.`] };
+      uitleg: [s.map(x => `${x[0]} = ${nl(rond(x[1], 3), 3)}`).join('; ') + '.', `Volgorde: ${goed.join(' ; ')}.`] };
   });
   D('B.5', 'Rekenen met verhoudingen', 'B', true, true, (hr) => {
     const t = r(0, 1);
     if (t === 0) { const n = kies([3, 4, 5]), p = kies([1.5, 2, 2.5, 1.2]) * n, m = r(6, 11); const a = rond(p / n * m); return { v: `${n} schriften kosten samen ${euro(p)}. Hoeveel kosten ${m} schriften?`, soort: 'getal', a, eenheid: 'euro', hint: 'Reken eerst uit wat één schrift kost. Een verhoudingstabel helpt.', uitleg: [`1 schrift kost ${euro(p)} : ${n} = ${euro(rond(p / n))}.`, `${m} schriften kosten ${m} × ${euro(rond(p / n))} = ${euro(a)}.`] }; }
-    const x = r(1, 3), y = r(2, 5), z = x + y, tot = z * r(4, 15) * 2; const a = tot / z * x;
+    const x = r(1, 3), y = x + r(1, 3), z = x + y, tot = z * r(4, 15) * 2; const a = tot / z * x;
     return { v: `Twee klassen verdelen ${euro(tot)} in de verhouding ${x} : ${y}. Hoeveel krijgt de klas met het kleinste deel?`, soort: 'getal', a, eenheid: 'euro', hint: `Tel de delen op: ${x} + ${y} = ${z} delen. Wat is één deel waard?`, uitleg: [`${x} + ${y} = ${z} delen.`, `Eén deel is ${euro(tot)} : ${z} = ${euro(tot / z)}.`, `${x} ${x === 1 ? 'deel is' : 'delen zijn'} ${euro(a)}.`] };
   });
   D('B.6', 'Rekenen met breuken', 'B', true, false, (hr) => {
@@ -181,7 +181,7 @@
   D('B.7', 'Procenten en promille', 'B', true, true, (hr) => {
     const t = hr ? r(0, 1) : r(0, 4);
     if (t === 0) { const p = kies([10, 20, 25, 30, 40]), b = kies([40, 60, 80, 120, 150]); return { v: `Een jas kost ${euro(b)}. Je krijgt ${p}% korting. Hoeveel betaal je?`, soort: 'getal', a: b * (100 - p) / 100, eenheid: 'euro', hint: `Reken eerst uit hoeveel ${p}% van ${euro(b)} is.`, uitleg: [`${p}% van ${euro(b)} = ${euro(b * p / 100)}.`, `${euro(b)} − ${euro(b * p / 100)} = ${euro(b * (100 - p) / 100)}.`] }; }
-    if (t === 1) { const pm = kies([2, 3, 5]), b = kies([4000, 5000, 8000, 12000]); return { v: `Hoeveel is ${pm}‰ van ${nl(b)}?`, soort: 'getal', a: b * pm / 1000, hint: 'Promille (‰) betekent "per duizend".', uitleg: [`1‰ van ${nl(b)} is ${nl(b / 1000)}.`, `${pm}‰ is ${pm} × ${nl(b / 1000)} = ${nl(b * pm / 1000)}.`] }; }
+    if (t === 1) { const pm = kies([2, 3, 5]), b = kies([4000, 5000, 8000, 12000]); return { v: `Hoeveel is ${pm}‰ van ${nl(b)}?`, soort: 'getal', a: b * pm / 1000, hint: 'Promille (‰) betekent "per duizend".', uitleg: [`1‰ van ${nl(b)} is ${nl(b / 1000)}.`, `${pm}‰ is ${pm} × ${nl(b / 1000)} = ${nl(b * pm / 1000)}.`], aanpak: 'Promille is per duizend. Reken eerst 1‰ uit door te delen door 1000, en vermenigvuldig dan.' }; }
     if (t === 2) { const p = kies([20, 25, 40]), na = kies([48, 60, 72, 96]); const oud = na / (100 - p) * 100; return { v: `Na ${p}% korting kost een tas nog ${euro(na)}. Wat was de prijs zonder korting?`, soort: 'getal', a: rond(oud, 2), eenheid: 'euro', hint: `${euro(na)} is ${100 - p}% van de oude prijs. Reken terug naar 100%.`, uitleg: [`${euro(na)} hoort bij ${100 - p}%.`, `1% = ${euro(na)} : ${100 - p} = ${euro(rond(na / (100 - p), 4))}.`, `100% = ${euro(rond(oud, 2))}.`, `Fout is: ${p}% van ${euro(na)} erbij optellen.`] }; }
     if (t === 3) { const oud = kies([80, 120, 160, 240]), p = kies([5, 15, 35]); const nw = oud * (100 + p) / 100; return { v: `Het aantal leerlingen op een school groeit van ${oud} naar ${nw}. Met hoeveel procent is het aantal gegroeid?`, soort: 'getal', a: p, eenheid: '%', hint: 'Reken eerst de toename uit. Deel die door het oude aantal.', uitleg: [`Toename: ${nw} − ${oud} = ${nw - oud}.`, `${nw - oud} : ${oud} = ${nl((nw - oud) / oud)}.`, `Dat is ${p}%.`] }; }
     const ex = kies([30, 45, 60, 85]); const inc = rond(ex * 1.21, 2); return { v: `Een boek kost ${euro(ex)} zonder btw. De btw is 21%. Wat kost het boek met btw?`, soort: 'getal', a: inc, eenheid: 'euro', hint: 'Met btw is 121% van de prijs zonder btw.', uitleg: [`121% van ${euro(ex)} = 1,21 × ${nl(ex)}.`, `= ${euro(inc)}.`] };
@@ -193,7 +193,7 @@
   });
   D('B.9', 'Combinaties van getalvormen', 'B', false, true, () => {
     const t = r(0, 1);
-    if (t === 0) { let n, p, a, b, x; do { n = kies([200, 400, 600, 800]); p = kies([25, 40, 50]); [a, b] = kies([[3, 4], [1, 2], [2, 5]]); x = n * p / 100 * a / b; } while (!Number.isInteger(x)); return { v: `Een school heeft ${n} leerlingen. ${p}% daarvan komt met de fiets. Van de fietsers komt ${a}/${b} deel uit een ander dorp. Hoeveel leerlingen zijn dat?`, soort: 'getal', a: x, eenheid: 'leerlingen', hint: 'Reken in twee stappen: eerst het aantal fietsers, daarna het deel daarvan.', uitleg: [`${p}% van ${n} = ${n * p / 100} fietsers.`, `${a}/${b} van ${n * p / 100} = ${x}.`] }; }
+    if (t === 0) { let n, p, a, b, x; do { n = kies([200, 400, 600, 800]); p = kies([25, 40, 50]); [a, b] = kies([[3, 4], [1, 2], [2, 5]]); x = n * p / 100 * a / b; } while (!Number.isInteger(x)); return { v: `Een school heeft ${n} leerlingen. ${p}% daarvan komt met de fiets. Van de fietsers komt ${a === 1 && b === 2 ? 'de helft' : a + '/' + b + ' deel'} uit een ander dorp. Hoeveel leerlingen zijn dat?`, soort: 'getal', a: x, eenheid: 'leerlingen', hint: 'Reken in twee stappen: eerst het aantal fietsers, daarna het deel daarvan.', uitleg: [`${p}% van ${n} = ${n * p / 100} fietsers.`, `${a}/${b} van ${n * p / 100} = ${x}.`] }; }
     const s = kies([[['3/5', .6], ['58%', .58], ['0,62', .62]], [['7/8', .875], ['86%', .86], ['0,87', .87]], [['2/3', 2 / 3], ['65%', .65], ['0,67', .67]]]);
     const best = s.slice().sort((p, q) => q[1] - p[1])[0][0];
     return { v: `Welk getal is het grootst?`, soort: 'mc', a: best, opties: schud(s.map(x => x[0])), hint: 'Zet alle getallen om naar dezelfde vorm, bijvoorbeeld een kommagetal.', uitleg: [s.map(x => `${x[0]} = ${nl(rond(x[1], 3))}`).join('; ') + '.', `Het grootst is ${best}.`] };
@@ -204,7 +204,7 @@
   });
   D('B.11', 'Eenvoudige kansberekening', 'B', false, true, () => {
     const t = r(0, 1);
-    if (t === 0) { const rood = r(2, 6), blauw = r(3, 7), geel = r(1, 4), n = rood + blauw + geel, g = ggd(rood, n); return { v: `In een zak zitten ${rood} rode, ${blauw} blauwe en ${geel} gele knikkers. Je pakt zonder te kijken één knikker. Hoe groot is de kans op rood? Geef je antwoord als breuk.`, soort: 'breuk', a: [rood / g, n / g], hint: 'Kans = aantal gunstige uitkomsten / aantal mogelijke uitkomsten.', uitleg: [`Er zijn ${n} knikkers, waarvan ${rood} rood.`, `De kans is ${rood}/${n}${g > 1 ? ` = ${rood / g}/${n / g}` : ''}.`] }; }
+    if (t === 0) { const rood = r(2, 6), blauw = r(3, 7), geel = r(2, 4), n = rood + blauw + geel, g = ggd(rood, n); return { v: `In een zak zitten ${rood} rode, ${blauw} blauwe en ${geel} gele knikkers. Je pakt zonder te kijken één knikker. Hoe groot is de kans op rood? Geef je antwoord als breuk.`, soort: 'breuk', a: [rood / g, n / g], hint: 'Kans = aantal gunstige uitkomsten / aantal mogelijke uitkomsten.', uitleg: [`Er zijn ${n} knikkers, waarvan ${rood} rood.`, `De kans is ${rood}/${n}${g > 1 ? ` = ${rood / g}/${n / g}` : ''}.`] }; }
     const s = kies([['een getal groter dan 4', 2], ['een even getal', 3], ['een 6', 1], ['een getal kleiner dan 3', 2]]); const g = ggd(s[1], 6);
     return { v: `Je gooit één keer met een gewone dobbelsteen. Hoe groot is de kans op ${s[0]}? Geef je antwoord als breuk.`, soort: 'breuk', a: [s[1] / g, 6 / g], hint: 'Een dobbelsteen heeft 6 uitkomsten. Hoeveel daarvan passen bij de vraag?', uitleg: [`Er zijn ${s[1]} van de 6 uitkomsten goed.`, `De kans is ${s[1]}/6${g > 1 ? ` = ${s[1] / g}/${6 / g}` : ''}.`] };
   });
@@ -212,12 +212,12 @@
   // ---------- C. Meten en meetkunde ----------
   D('C.1', 'Meetkundige vaktaal en symbolen', 'C', true, false, () => {
     const s = kies([
-      ['Hoe heet een hoek van meer dan 90° en minder dan 180°?', 'stompe hoek', ['scherpe hoek', 'rechte hoek', 'gestrekte hoek'], 'Een scherpe hoek is kleiner dan 90°, een rechte hoek is precies 90°.'],
-      ['Wat is de straal van een cirkel?', 'de afstand van het middelpunt tot de rand', ['de afstand dwars door het middelpunt', 'de lengte van de rand', 'de oppervlakte gedeeld door 2'], 'De middellijn gaat dwars door het middelpunt en is twee keer de straal.'],
-      ['Wat betekent het symbool ⊥ tussen twee lijnen?', 'De lijnen staan loodrecht op elkaar.', ['De lijnen zijn evenwijdig.', 'De lijnen zijn even lang.', 'De lijnen snijden elkaar niet.'], 'Evenwijdig schrijf je als //.'],
-      ['Hoe heet een vierhoek met vier gelijke zijden, maar zonder rechte hoeken?', 'ruit', ['rechthoek', 'trapezium', 'vierkant'], 'Een vierkant heeft ook vier gelijke zijden, maar wel rechte hoeken.']
+      ['Hoe heet een hoek van meer dan 90° en minder dan 180°?', 'stompe hoek', ['scherpe hoek', 'rechte hoek', 'gestrekte hoek'], 'Een scherpe hoek is kleiner dan 90°, een rechte hoek is precies 90°.', 'Een stompe hoek ligt tussen 90° en 180°. Scherp is kleiner dan 90°, recht is precies 90° en gestrekt is precies 180°.'],
+      ['Wat is de straal van een cirkel?', 'de afstand van het middelpunt tot de rand', ['de afstand dwars door het middelpunt', 'de lengte van de rand', 'de oppervlakte gedeeld door 2'], 'De middellijn gaat dwars door het middelpunt en is twee keer de straal.', 'De straal loopt van het middelpunt naar de rand. Dwars door het middelpunt loopt de middellijn; de lengte van de rand is de omtrek.'],
+      ['Wat betekent het symbool ⊥ tussen twee lijnen?', 'De lijnen staan loodrecht op elkaar.', ['De lijnen zijn evenwijdig.', 'De lijnen zijn even lang.', 'De lijnen snijden elkaar niet.'], 'Evenwijdig schrijf je als //.', '⊥ betekent loodrecht: de lijnen maken een hoek van 90°. Evenwijdig schrijf je als //. Over de lengte van de lijnen zegt ⊥ niets.'],
+      ['Hoe heet een vierhoek met vier gelijke zijden, maar zonder rechte hoeken?', 'ruit', ['rechthoek', 'trapezium', 'vierkant'], 'Een vierkant heeft ook vier gelijke zijden, maar wel rechte hoeken.', 'Een ruit heeft vier gelijke zijden. Een vierkant heeft rechte hoeken, een rechthoek niet altijd gelijke zijden en een trapezium één paar evenwijdige zijden.']
     ]);
-    return { v: s[0], soort: 'mc', a: s[1], opties: mc(s[1], s[2]), hint: s[3], uitleg: [`Het goede antwoord is: ${s[1]}.`, s[3]] };
+    return { v: s[0], soort: 'mc', a: s[1], opties: mc(s[1], s[2]), hint: s[3], uitleg: [s[4]] };
   });
   D('C.2', 'Metriek stelsel en eenheden omrekenen', 'C', true, false, () => {
     const s = kies([
@@ -228,13 +228,13 @@
       () => { const x = r(3, 18) * 25; return [`${x} cl = ... liter`, rond(x / 100), 'liter', '1 liter = 100 cl.', [`${x} : 100 = ${nl(rond(x / 100))} liter.`]]; },
       () => { const x = r(2, 9) / 2; return [`${nl(x)} ha = ... m²`, rond(x * 10000), 'm²', '1 ha is een vierkant van 100 m bij 100 m.', [`1 ha = 10.000 m².`, `${nl(x)} × 10.000 = ${nl(rond(x * 10000))} m².`]]; }
     ])();
-    return { v: s[0], soort: 'getal', a: s[1], eenheid: s[2], hint: s[3], uitleg: s[4] };
+    return { v: s[0], soort: 'getal', a: s[1], hint: s[3], uitleg: s[4] };
   });
   D('C.3', 'Samengestelde grootheden', 'C', true, true, (hr) => {
     const t = r(0, 2);
-    if (t === 0) { const ms = kies([5, 10, 15, 20, 25]); return { v: `Een auto rijdt ${nl(ms * 3.6)} km/u. Hoeveel meter per seconde is dat?`, soort: 'getal', a: ms, eenheid: 'm/s', hint: 'Een uur heeft 3600 seconden. Van km/u naar m/s deel je door 3,6.', uitleg: [`${nl(ms * 3.6)} km/u = ${nl(ms * 3600)} m per 3600 s.`, `${nl(ms * 3600)} : 3600 = ${ms} m/s.`] }; }
+    if (t === 0) { const ms = kies([5, 10, 15, 20, 25]); return { v: `${ms <= 5 ? 'Een fietser' : ms <= 10 ? 'Een scooter' : 'Een auto'} rijdt ${nl(ms * 3.6)} km/u. Hoeveel meter per seconde is dat?`, soort: 'getal', a: ms, eenheid: 'm/s', hint: 'Een uur heeft 3600 seconden. Van km/u naar m/s deel je door 3,6.', uitleg: [`${nl(ms * 3.6)} km/u = ${nl(ms * 3600)} m per 3600 s.`, `${nl(ms * 3600)} : 3600 = ${ms} m/s.`] }; }
     if (t === 1) { const km = kies([3, 4.5, 6, 7.5]), min = kies([15, 20, 30]); const kmu = rond(km * 60 / min); return { v: `Een fietser legt ${nl(km)} km af in ${min} minuten. Wat is de gemiddelde snelheid in km/u?`, soort: 'getal', a: kmu, eenheid: 'km/u', hint: `Hoe vaak past ${min} minuten in een uur?`, uitleg: [`60 : ${min} = ${60 / min}.`, `${nl(km)} km × ${60 / min} = ${nl(kmu)} km/u.`] }; }
-    const pkg = kies([2.4, 3.2, 4.8, 12.5]), g = kies([250, 500, 750]); return { v: `Kaas kost ${euro(pkg)} per kilo. Hoeveel betaal je voor ${g} gram?`, soort: 'getal', a: rond(pkg * g / 1000, 2), eenheid: 'euro', hint: `${g} gram is welk deel van een kilo?`, uitleg: [`${g} g = ${nl(g / 1000)} kg.`, `${nl(g / 1000)} × ${euro(pkg)} = ${euro(rond(pkg * g / 1000, 2))}.`] };
+    const pkg = kies([10.8, 12.8, 14.4, 16]), g = kies([250, 500, 750]); return { v: `Kaas kost ${euro(pkg)} per kilo. Hoeveel betaal je voor ${g} gram?`, soort: 'getal', a: rond(pkg * g / 1000, 2), eenheid: 'euro', hint: `${g} gram is welk deel van een kilo?`, uitleg: [`${g} g = ${nl(g / 1000)} kg.`, `${nl(g / 1000)} × ${euro(pkg)} = ${euro(rond(pkg * g / 1000, 2))}.`] };
   });
   D('C.4', 'Schaal en werkelijke afmetingen', 'C', true, true, (hr) => {
     const t = r(0, 1);
@@ -243,27 +243,27 @@
   });
   D('C.5', 'Plattegronden, werktekeningen en routes', 'C', true, true, () => {
     const t = r(0, 1);
-    if (t === 0) { const s = kies([['noorden', 'rechtsom', 'oosten'], ['oosten', 'rechtsom', 'zuiden'], ['noorden', 'linksom', 'westen'], ['zuiden', 'linksom', 'oosten']]); return { v: `Je kijkt naar het ${s[0]} en draait een kwartslag ${s[1]}. Welke kant kijk je nu op?`, soort: 'mc', a: s[2], opties: schud(['noorden', 'oosten', 'zuiden', 'westen']), hint: 'Rechtsom gaat zoals de wijzers van de klok: noorden, oosten, zuiden, westen.', uitleg: [`Een kwartslag ${s[1]} vanaf het ${s[0]} is het ${s[2]}.`] }; }
+    if (t === 0) { const s = kies([['noorden', 'rechtsom', 'oosten'], ['oosten', 'rechtsom', 'zuiden'], ['noorden', 'linksom', 'westen'], ['zuiden', 'linksom', 'oosten']]); return { v: `Je kijkt naar het ${s[0]} en draait een kwartslag ${s[1]}. Welke kant kijk je nu op?`, soort: 'mc', a: s[2], opties: schud(['noorden', 'oosten', 'zuiden', 'westen']), hint: 'Rechtsom gaat met de klok mee: noorden, oosten, zuiden, westen. Linksom gaat tegen de klok in: noorden, westen, zuiden, oosten.', uitleg: [s[1] === 'rechtsom' ? 'Rechtsom gaat met de klok mee: noorden → oosten → zuiden → westen → noorden.' : 'Linksom gaat tegen de klok in: noorden → westen → zuiden → oosten → noorden.', `Een kwartslag is één stap: vanaf het ${s[0]} kom je bij het ${s[2]}.`], aanpak: 'Teken een windroos met N boven. Rechtsom is met de klok mee, linksom tegen de klok in; een kwartslag is één stap.' }; }
     const l = kies([4, 5, 6]), b = kies([3, 3.5, 4.5]); const opp = rond(l * b);
-    return { v: `Op een plattegrond met schaal 1 : 100 is een kamer ${l} cm lang en ${nl(b)} cm breed. Hoe groot is de vloer in het echt?`, soort: 'getal', a: opp, eenheid: 'm²', hint: 'Reken eerst de echte lengte en breedte uit in meter. Vermenigvuldig daarna.', uitleg: [`${l} cm wordt ${l} m en ${nl(b)} cm wordt ${nl(b)} m.`, `${l} × ${nl(b)} = ${nl(opp)} m².`, `Let op: niet eerst de oppervlakte op de tekening × 100 doen.`] };
+    return { v: `Op een plattegrond met schaal 1 : 100 is een kamer ${l} cm lang en ${nl(b)} cm breed. Hoe groot is de vloer in het echt?`, soort: 'getal', a: opp, eenheid: 'm²', hint: 'Reken eerst de echte lengte en breedte uit in meter. Vermenigvuldig daarna.', uitleg: [`${l} cm wordt ${l} m en ${nl(b)} cm wordt ${nl(b)} m.`, `${l} × ${nl(b)} = ${nl(opp)} m².`, `Let op: niet eerst de oppervlakte op de tekening × 100 doen.`], aanpak: 'Reken eerst elke lengte om naar het echt en vermenigvuldig daarna. De oppervlakte op de tekening keer de schaal geeft een verkeerde uitkomst.' };
   });
   D('C.6', 'Lijnsymmetrie en draaisymmetrie', 'C', true, false, () => {
     const s = kies([
-      ['Hoeveel symmetrieassen heeft een regelmatige zeshoek?', '6', ['3', '2', '12'], 'Er gaan assen door tegenover elkaar liggende hoekpunten en door het midden van tegenover elkaar liggende zijden.'],
-      ['Hoeveel symmetrieassen heeft een rechthoek die geen vierkant is?', '2', ['4', '1', '0'], 'De diagonalen van een rechthoek zijn geen symmetrieassen: als je vouwt, vallen de hoeken niet op elkaar.'],
-      ['Een figuur valt na een draai van 120° weer op zichzelf. Welke figuur kan dat zijn?', 'een gelijkzijdige driehoek', ['een vierkant', 'een rechthoek', 'een regelmatige vijfhoek'], 'Een volledige draai is 360°. 360° : 120° = 3, dus de figuur heeft 3 gelijke delen.'],
-      ['Welke hoofdletter heeft precies één symmetrieas?', 'A', ['H', 'N', 'Z'], 'H heeft er twee. N en Z hebben geen symmetrieas, wel draaisymmetrie.']
+      ['Hoeveel symmetrieassen heeft een regelmatige zeshoek?', '6', ['3', '2', '12'], 'Er gaan assen door tegenover elkaar liggende hoekpunten en door het midden van tegenover elkaar liggende zijden.', 'Drie assen gaan door tegenover elkaar liggende hoekpunten en drie door de middens van tegenover elkaar liggende zijden. Samen zijn dat er 6.'],
+      ['Hoeveel symmetrieassen heeft een rechthoek die geen vierkant is?', '2', ['4', '1', '0'], 'De diagonalen van een rechthoek zijn geen symmetrieassen: als je vouwt, vallen de hoeken niet op elkaar.', 'Er is één as van boven naar beneden en één van links naar rechts: samen 2. Alleen bij een vierkant zijn de diagonalen ook assen.'],
+      ['Een figuur valt na een draai van 120° weer op zichzelf. Welke figuur kan dat zijn?', 'een gelijkzijdige driehoek', ['een vierkant', 'een rechthoek', 'een regelmatige vijfhoek'], 'Een volledige draai is 360°. 360° : 120° = 3, dus de figuur heeft 3 gelijke delen.', '360° : 120° = 3 gelijke delen: een gelijkzijdige driehoek. Een vierkant past na 90°, een vijfhoek na 72° en een rechthoek pas na 180°.'],
+      ['Welke hoofdletter heeft precies één symmetrieas?', 'A', ['H', 'N', 'Z'], 'H heeft er twee. N en Z hebben geen symmetrieas, wel draaisymmetrie.', 'De A heeft één as van boven naar beneden. De H heeft er twee; N en Z hebben er geen, maar passen wel na een halve draai.']
     ]);
-    return { v: s[0], soort: 'mc', a: s[1], opties: mc(s[1], s[2]), hint: s[3], uitleg: [`Het goede antwoord is: ${s[1]}.`, s[3]] };
+    return { v: s[0], soort: 'mc', a: s[1], opties: mc(s[1], s[2]), hint: s[3], uitleg: [s[4]] };
   });
   D('C.7', 'Spiegelen, uitslagen, doorsneden en aanzichten', 'C', true, false, () => {
     const s = kies([
-      ['Je zaagt een cilinder recht door, evenwijdig aan het grondvlak. Welke vorm heeft het zaagvlak?', 'een cirkel', ['een rechthoek', 'een ovaal', 'een driehoek'], 'Het zaagvlak heeft dezelfde vorm als het grondvlak.'],
-      ['Je kijkt recht van boven op een kegel die op zijn grondvlak staat. Wat zie je?', 'een cirkel met een punt in het midden', ['een driehoek', 'een vierkant', 'een halve cirkel'], 'Van boven zie je de ronde rand van het grondvlak en de top in het midden.'],
-      ['Uit hoeveel vlakken bestaat de uitslag van een driezijdige piramide (een piramide met een driehoek als grondvlak)?', '4', ['3', '5', '6'], 'Tel het grondvlak en de zijvlakken.'],
-      ['Je spiegelt het punt (3, 2) in de y-as. Waar komt het punt terecht?', '(−3, 2)', ['(3, −2)', '(−3, −2)', '(2, 3)'], 'Bij spiegelen in de y-as verandert alleen het teken van de x-coördinaat.']
+      ['Je zaagt een cilinder recht door, evenwijdig aan het grondvlak. Welke vorm heeft het zaagvlak?', 'een cirkel', ['een rechthoek', 'een ovaal', 'een driehoek'], 'Het zaagvlak heeft dezelfde vorm als het grondvlak.', 'Evenwijdig aan het grondvlak krijg je de vorm van het grondvlak: een cirkel. Een rechthoek krijg je als je van boven naar beneden zaagt, een ovaal als je schuin zaagt.'],
+      ['Je kijkt recht van boven op een kegel die op zijn grondvlak staat. Wat zie je?', 'een cirkel met een punt in het midden', ['een driehoek', 'een vierkant', 'een halve cirkel'], 'Van boven zie je de ronde rand van het grondvlak en de top in het midden.', 'Van boven zie je de ronde rand van het grondvlak, met de top als punt in het midden. Een driehoek zie je pas als je van opzij kijkt.'],
+      ['Uit hoeveel vlakken bestaat de uitslag van een driezijdige piramide (een piramide met een driehoek als grondvlak)?', '4', ['3', '5', '6'], 'Tel het grondvlak en de zijvlakken.', 'Het grondvlak is één driehoek en er zijn drie driehoekige zijvlakken: 1 + 3 = 4. Een piramide met een vierkant grondvlak heeft er 5.'],
+      ['Je spiegelt het punt (3, 2) in de y-as. Waar komt het punt terecht?', '(−3, 2)', ['(3, −2)', '(−3, −2)', '(2, 3)'], 'Bij spiegelen in de y-as verandert alleen het teken van de x-coördinaat.', 'De y-as is de verticale as. Alleen x krijgt het andere teken: (3, 2) wordt (−3, 2). (3, −2) krijg je bij spiegelen in de x-as.']
     ]);
-    return { v: s[0], soort: 'mc', a: s[1], opties: mc(s[1], s[2]), hint: s[3], uitleg: [`Het goede antwoord is: ${s[1]}.`, s[3]] };
+    return { v: s[0], soort: 'mc', a: s[1], opties: mc(s[1], s[2]), hint: s[3], uitleg: [s[4]] };
   });
   D('C.8', 'Coördinaten in een rooster', 'C', true, false, () => {
     const x = r(-3, 5), y = r(-2, 6), dx = r(2, 5), dy = r(2, 6), omhoog = r(0, 1);
@@ -282,20 +282,20 @@
     const t = hr ? r(0, 1) : r(0, 3);
     if (t === 0) { const b = kies([6, 8, 10, 12]), h = kies([5, 7, 9]); return { v: `Een driehoek heeft een basis van ${b} cm en een hoogte van ${h} cm. Wat is de oppervlakte?`, soort: 'getal', a: b * h / 2, eenheid: 'cm²', hint: 'Oppervlakte driehoek = basis × hoogte : 2.', uitleg: [`${b} × ${h} = ${b * h}.`, `${b * h} : 2 = ${nl(b * h / 2)} cm².`] }; }
     if (t === 1) { const b = kies([8, 12, 15]), h = kies([4, 6, 5]); return { v: `Een parallellogram heeft een basis van ${b} m en een hoogte van ${h} m. Wat is de oppervlakte?`, soort: 'getal', a: b * h, eenheid: 'm²', hint: 'Een parallellogram kun je ombouwen tot een rechthoek met dezelfde basis en hoogte.', uitleg: [`${b} × ${h} = ${b * h} m².`, 'Let op: gebruik de hoogte (loodrecht op de basis), niet de schuine zijde.'] }; }
-    if (t === 2) { const rr = kies([3, 4, 5, 6, 10]); return { v: `Een rond kleed heeft een straal van ${rr} dm. Bereken de oppervlakte. Rond af op een heel getal.`, soort: 'getal', a: Math.round(Math.PI * rr * rr), tol: 1, eenheid: 'dm²', hint: 'Oppervlakte cirkel = π × straal × straal.', uitleg: [`π × ${rr} × ${rr} ≈ 3,14 × ${rr * rr}.`, `≈ ${Math.round(Math.PI * rr * rr)} dm².`] }; }
+    if (t === 2) { const rr = kies([3, 4, 5, 6, 10]); return { v: `Een rond kleed heeft een straal van ${rr} dm. Bereken de oppervlakte. Gebruik de π-knop of 3,14 en rond af op een heel getal.`, soort: 'getal', a: Math.round(Math.PI * rr * rr), tol: Math.max(1, Math.abs(Math.round(Math.PI * rr * rr) - Math.round(3.14 * rr * rr))), aanpak: 'Oppervlakte cirkel = π × straal × straal. Gebruik de straal, niet de middellijn.', eenheid: 'dm²', hint: 'Oppervlakte cirkel = π × straal × straal.', uitleg: [`π × ${rr} × ${rr} = π × ${rr * rr}.`, `Met de π-knop: ≈ ${Math.round(Math.PI * rr * rr)} dm². Met 3,14: ${nl(rond(3.14 * rr * rr, 2))} ≈ ${Math.round(3.14 * rr * rr)} dm². Beide zijn goed.`] }; }
     const l = kies([4, 5, 6]), b = kies([2, 3]), h = kies([2, 3, 4]); const o = 2 * (l * b + l * h + b * h);
     return { v: `Een doos (balk) is ${l} dm lang, ${b} dm breed en ${h} dm hoog. Hoeveel dm² karton is nodig voor de hele buitenkant?`, soort: 'getal', a: o, eenheid: 'dm²', hint: 'Een balk heeft 6 vlakken: steeds twee dezelfde.', uitleg: [`Onder en boven: 2 × ${l} × ${b} = ${2 * l * b}.`, `Voor en achter: 2 × ${l} × ${h} = ${2 * l * h}.`, `Zijkanten: 2 × ${b} × ${h} = ${2 * b * h}.`, `Samen ${o} dm².`] };
   });
   D('C.11', 'Omtrek', 'C', true, true, (hr) => {
     const t = hr ? 0 : r(0, 1);
     if (t === 0) { const l = r(12, 40), b = r(5, 11); return { v: `Een moestuin is ${l} m lang en ${b} m breed. Hoeveel meter hek is nodig voor een hek rondom?`, soort: 'getal', a: 2 * (l + b), eenheid: 'm', hint: 'De omtrek is de lengte van alle zijden samen.', uitleg: [`${l} + ${b} + ${l} + ${b} = ${2 * (l + b)} m.`, `Fout is: ${l} × ${b}; dat is de oppervlakte.`] }; }
-    const d = kies([40, 60, 80, 120]); return { v: `Een ronde tafel heeft een middellijn van ${d} cm. Hoe lang is de rand van de tafel? Rond af op een heel getal.`, soort: 'getal', a: Math.round(Math.PI * d), tol: 1, eenheid: 'cm', hint: 'Omtrek cirkel = π × middellijn.', uitleg: [`π × ${d} ≈ 3,14 × ${d}.`, `≈ ${Math.round(Math.PI * d)} cm.`] };
+    const d = kies([40, 60, 80, 120]); return { v: `Een ronde tafel heeft een middellijn van ${d} cm. Hoe lang is de rand van de tafel? Gebruik de π-knop of 3,14 en rond af op een heel getal.`, soort: 'getal', a: Math.round(Math.PI * d), tol: Math.max(1, Math.abs(Math.round(Math.PI * d) - Math.round(3.14 * d))), eenheid: 'cm', hint: 'Omtrek cirkel = π × middellijn.', uitleg: [`Omtrek = π × ${d}.`, `Met de π-knop: ≈ ${Math.round(Math.PI * d)} cm. Met 3,14: ${nl(rond(3.14 * d, 2))} ≈ ${Math.round(3.14 * d)} cm. Beide zijn goed.`] };
   });
   D('C.12', 'Inhoud van balk, cilinder en bol', 'C', false, true, () => {
     const t = r(0, 2);
     if (t === 0) { const l = kies([40, 50, 60]), b = kies([30, 40]), h = kies([25, 30, 50]); const lit = l * b * h / 1000; return { v: `Een aquarium is ${l} cm lang, ${b} cm breed en ${h} cm hoog. Hoeveel liter water past erin?`, soort: 'getal', a: lit, eenheid: 'liter', hint: 'Inhoud balk = lengte × breedte × hoogte. 1000 cm³ = 1 liter.', uitleg: [`${l} × ${b} × ${h} = ${nl(l * b * h)} cm³.`, `${nl(l * b * h)} : 1000 = ${nl(lit)} liter.`] }; }
-    if (t === 1) { const rr = kies([5, 10]), h = kies([20, 30]); const cm3 = Math.PI * rr * rr * h; return { v: `Een cilindervormige pot heeft een straal van ${rr} cm en is ${h} cm hoog. Hoeveel liter past erin? Rond af op één decimaal.`, soort: 'getal', a: rond(cm3 / 1000, 1), tol: 0.1, eenheid: 'liter', hint: 'Inhoud cilinder = oppervlakte grondvlak × hoogte = π × r × r × h.', uitleg: [`π × ${rr} × ${rr} × ${h} ≈ ${nl(Math.round(cm3))} cm³.`, `${nl(Math.round(cm3))} cm³ ≈ ${nl(rond(cm3 / 1000, 1))} liter.`] }; }
-    const rr = kies([3, 6, 9]); const v = 4 / 3 * Math.PI * rr ** 3; return { v: `Een bal heeft een straal van ${rr} cm. Bereken de inhoud met de formule inhoud = 4/3 × π × r³. Rond af op een heel getal.`, soort: 'getal', a: Math.round(v), tol: Math.max(2, Math.round(v * .003)), eenheid: 'cm³', hint: `r³ = ${rr} × ${rr} × ${rr}.`, uitleg: [`r³ = ${rr ** 3}.`, `4/3 × π × ${rr ** 3} ≈ ${nl(Math.round(v))} cm³.`] };
+    if (t === 1) { const rr = kies([5, 10]), h = kies([20, 30]); const cm3 = Math.PI * rr * rr * h; return { v: `Een cilindervormige pot heeft een straal van ${rr} cm en is ${h} cm hoog. Hoeveel liter past erin? Gebruik de π-knop of 3,14 en rond af op één decimaal.`, soort: 'getal', a: rond(cm3 / 1000, 1), tol: 0.1, eenheid: 'liter', hint: 'Inhoud cilinder = oppervlakte grondvlak × hoogte = π × r × r × h.', uitleg: [`π × ${rr} × ${rr} × ${h} ≈ ${nl(Math.round(cm3))} cm³ (met 3,14: ${nl(rond(3.14 * rr * rr * h, 1))} cm³).`, `1000 cm³ = 1 liter, dus ≈ ${nl(rond(cm3 / 1000, 1))} liter.`] }; }
+    const rr = kies([3, 6, 9]); const v = 4 / 3 * Math.PI * rr ** 3; return { v: `Een bal heeft een straal van ${rr} cm. Bereken de inhoud met de formule inhoud = 4/3 × π × r³. Gebruik de π-knop of 3,14 en rond af op een heel getal.`, soort: 'getal', a: Math.round(v), tol: Math.max(1, Math.abs(Math.round(v) - Math.round(4 / 3 * 3.14 * rr ** 3))), aanpak: 'Vul de straal in de formule in: eerst r³ uitrekenen, dan keer π en daarna keer 4/3.', eenheid: 'cm³', hint: `r³ = ${rr} × ${rr} × ${rr}.`, uitleg: [`r³ = ${rr} × ${rr} × ${rr} = ${rr ** 3}.`, `4/3 × π × ${rr ** 3} ≈ ${nl(Math.round(v))} cm³ met de π-knop, of ${nl(Math.round(4 / 3 * 3.14 * rr ** 3))} cm³ met 3,14. Beide zijn goed.`] };
   });
   D('C.13', 'Vergroten: oppervlakte en inhoud', 'C', false, true, () => {
     const k = kies([2, 3, 4]), t = r(0, 1);
@@ -312,15 +312,15 @@
   // ---------- D. Verbanden en statistiek ----------
   D('D.1', 'Diagrammen, grafieken en de termen daarbij', 'D', false, true, () => {
     const t = r(0, 2);
-    if (t === 0) return { v: 'Je wilt laten zien welk deel van alle leerlingen met de fiets, de bus of lopend komt. Welk diagram past daar het best bij?', soort: 'mc', a: 'een cirkeldiagram', opties: schud(['een cirkeldiagram', 'een lijndiagram', 'een spreidingsdiagram', 'een boomdiagram']), hint: 'Het gaat om delen van een geheel.', uitleg: ['Een cirkeldiagram laat delen van een geheel zien.', 'Een lijndiagram gebruik je voor een verandering in de tijd.'] };
+    if (t === 0) return { v: 'Je wilt laten zien welk deel van alle leerlingen met de fiets, de bus of lopend komt. Welk diagram past daar het best bij?', soort: 'mc', a: 'een cirkeldiagram', opties: schud(['een cirkeldiagram', 'een lijndiagram', 'een spreidingsdiagram', 'een boomdiagram']), hint: 'Het gaat om delen van een geheel.', uitleg: ['Een cirkeldiagram laat delen van een geheel zien.', 'Een lijndiagram gebruik je voor een verandering in de tijd. Een spreidingsdiagram toont het verband tussen twee getallen, een boomdiagram alle mogelijke uitkomsten.'], aanpak: 'Vraag je af wat je wilt laten zien. Delen van een geheel: cirkeldiagram. Verandering in de tijd: lijndiagram. Aantallen vergelijken: staafdiagram.' };
     const lijst = Array.from({ length: 7 }, () => r(4, 10)).sort((p, q) => p - q);
-    if (t === 1) return { v: `Toetscijfers van zeven leerlingen: ${schud(lijst).join(', ')}. Wat is de mediaan?`, soort: 'getal', a: lijst[3], hint: 'Zet de getallen eerst op volgorde. De mediaan is het middelste getal.', uitleg: [`Op volgorde: ${lijst.join(', ')}.`, `Het middelste (vierde) getal is ${lijst[3]}.`] };
-    const s = schud([7, 7, 7, 6, 8, 9, 5].map(x => x + kies([0, 1]) * 0)); return { v: `Toetscijfers: ${s.join(', ')}. Wat is de modus?`, soort: 'getal', a: 7, hint: 'De modus is de waarde die het vaakst voorkomt.', uitleg: ['7 komt drie keer voor, de andere cijfers één keer.', 'De modus is 7.'] };
+    if (t === 1) return { v: `Toetscijfers van zeven leerlingen: ${schud(lijst).join(', ')}. Wat is de mediaan?`, soort: 'getal', a: lijst[3], hint: 'Zet de getallen eerst op volgorde. De mediaan is het middelste getal.', uitleg: [`Op volgorde: ${lijst.join(', ')}.`, `Het middelste (vierde) getal is ${lijst[3]}.`], aanpak: 'Zet de getallen eerst op volgorde. De mediaan is het middelste getal: bij zeven getallen het vierde.' };
+    const s = schud([7, 7, 7, 6, 8, 9, 5].map(x => x + kies([0, 1]) * 0)); return { v: `Toetscijfers: ${s.join(', ')}. Wat is de modus?`, soort: 'getal', a: 7, hint: 'De modus is de waarde die het vaakst voorkomt.', uitleg: ['7 komt drie keer voor, de andere cijfers één keer.', 'De modus is 7.'], aanpak: 'Tel hoe vaak elke waarde voorkomt. De modus is de waarde die het vaakst voorkomt.' };
   });
   D('D.2', 'Informatie uit grafieken en tabellen combineren', 'D', false, true, () => {
     const t = r(0, 1);
     if (t === 0) {
-      const dagen = ['ma', 'di', 'wo', 'do', 'vr'], w = dagen.map(() => r(3, 18) * 5), i = r(0, 4); let j = (i + r(1, 4)) % 5; if (w[i] === w[j]) w[j] += 10;
+      const dagen = ['ma', 'di', 'wo', 'do', 'vr'], w = dagen.map(() => r(2, 10) * 10), i = r(0, 4); let j = (i + r(1, 4)) % 5; if (w[i] === w[j]) w[j] += 10;
       return { v: `De grafiek toont hoeveel leerlingen per dag de overblijf gebruiken. Hoeveel leerlingen meer waren er op ${['maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag'][w[i] >= w[j] ? i : j]} dan op ${['maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag'][w[i] >= w[j] ? j : i]}?` + staaf('Overblijf per dag', dagen, w, 'leerlingen'), soort: 'getal', a: Math.abs(w[i] - w[j]), hint: 'Lees beide staven af en trek ze van elkaar af.', uitleg: [`De staven zijn ${Math.max(w[i], w[j])} en ${Math.min(w[i], w[j])}.`, `Verschil: ${Math.abs(w[i] - w[j])}.`] };
     }
     const prijzen = [['schrift', kies([1.2, 1.5, 1.8])], ['pen', kies([0.8, 1.1, 1.3])], ['liniaal', kies([0.6, 0.9])]], ns = [r(20, 30), r(20, 30), r(10, 15)];
@@ -329,20 +329,20 @@
   });
   D('D.3', 'Gegevens ordenen en presenteren', 'D', false, true, () => {
     const t = r(0, 1);
-    if (t === 0) { const p = kies([15, 20, 25, 30, 35, 40, 45]); return { v: `In een cirkeldiagram hoort ${p}% bij de groep "lopend". Hoe groot is de hoek van dat deel?`, soort: 'getal', a: rond(p * 3.6), eenheid: '°', hint: 'De hele cirkel is 360°. 1% is dus 3,6°.', uitleg: [`${p}% van 360° = ${p} × 3,6°.`, `= ${nl(rond(p * 3.6))}°.`] }; }
+    if (t === 0) { const p = kies([15, 20, 25, 30, 35, 40, 45]); return { v: `In een cirkeldiagram hoort ${p}% bij de groep "lopend". Hoe groot is de hoek van dat deel?`, soort: 'getal', a: rond(p * 3.6), eenheid: '°', hint: 'De hele cirkel is 360°. 1% is dus 3,6°.', uitleg: [`${p}% van 360° = ${p} × 3,6°.`, `= ${nl(rond(p * 3.6))}°.`], aanpak: 'Een hele cirkel is 360° en dat is 100%. Reken via 1% = 3,6°.' }; }
     const vervoer = ['fiets', 'lopend', 'auto', 'bus'], n = vervoer.map(() => r(2, 9)), tot = n.reduce((s, x) => s + x, 0), k = r(0, 3);
-    return { v: `Een klas noteert hoe iedereen naar school komt. Welk percentage van de klas komt ${vervoer[k] === 'lopend' ? 'lopend' : 'met de ' + vervoer[k]}? Rond af op een heel getal.` + tabel(['vervoer', 'aantal'], vervoer.map((v, i) => [v, n[i]])), soort: 'getal', a: Math.round(n[k] / tot * 100), tol: 1, eenheid: '%', hint: 'Tel eerst het totaal. Deel het aantal door het totaal.', uitleg: [`Totaal: ${n.join(' + ')} = ${tot}.`, `${n[k]} : ${tot} ≈ ${nl(rond(n[k] / tot, 3))}.`, `≈ ${Math.round(n[k] / tot * 100)}%.`] };
+    return { v: `Een klas noteert hoe iedereen naar school komt. Welk percentage van de klas komt ${vervoer[k] === 'lopend' ? 'lopend' : 'met de ' + vervoer[k]}? Rond af op een heel getal.` + tabel(['vervoer', 'aantal'], vervoer.map((v, i) => [v, n[i]])), soort: 'getal', a: Math.round(n[k] / tot * 100), tol: 1, eenheid: '%', hint: 'Tel eerst het totaal. Deel het aantal door het totaal.', uitleg: [`Totaal: ${n.join(' + ')} = ${tot}.`, `${n[k]} : ${tot} ≈ ${nl(rond(n[k] / tot, 3))}.`, `≈ ${Math.round(n[k] / tot * 100)}%.`], aanpak: 'Tel eerst het totaal. Deel het aantal door het totaal en vermenigvuldig met 100.' };
   });
   D('D.4', 'Patronen en (woord)formules', 'D', false, true, () => {
     const t = r(0, 2), start = kies([3.5, 4, 2.95]), km = kies([1.8, 2.2, 2.5]);
     if (t === 0) { const k = r(6, 18); const a = rond(start + km * k, 2); return { v: `Een taxi rekent: prijs = ${euro(start)} + ${euro(km)} × aantal kilometers. Wat kost een rit van ${k} km?`, soort: 'getal', a, eenheid: 'euro', hint: 'Vul het aantal kilometers in de formule in. Eerst keer, dan plus.', uitleg: [`${euro(km)} × ${k} = ${euro(rond(km * k, 2))}.`, `${euro(start)} + ${euro(rond(km * k, 2))} = ${euro(a)}.`] }; }
     if (t === 1) { const k = r(5, 14); const p = rond(start + km * k, 2); return { v: `Een taxi rekent: prijs = ${euro(start)} + ${euro(km)} × aantal kilometers. Een rit kost ${euro(p)}. Hoeveel kilometer was de rit?`, soort: 'getal', a: k, eenheid: 'km', hint: 'Werk terug: haal eerst het vaste bedrag eraf.', uitleg: [`${euro(p)} − ${euro(start)} = ${euro(rond(p - start, 2))}.`, `${euro(rond(p - start, 2))} : ${euro(km)} = ${k} km.`] }; }
-    const z = kies([6, 7, 8, 9, 11, 12]); return { v: `Voor een vierkant geldt: oppervlakte = zijde × zijde. In de tabel staan zijde 1, 2, 3 en 4 met oppervlakte 1, 4, 9 en 16. Wat is de oppervlakte bij zijde ${z}?`, soort: 'getal', a: z * z, hint: 'Dit verband is niet lineair: de toename wordt steeds groter.', uitleg: [`${z} × ${z} = ${z * z}.`, 'Fout is: steeds 3, 5, 7 erbij tellen zonder door te rekenen, of × 4 doen.'] };
+    const z = kies([6, 7, 8, 9, 11, 12]); return { v: `Voor een vierkant geldt: oppervlakte = zijde × zijde. Wat is de oppervlakte bij zijde ${z}?` + tabel(['zijde', '1', '2', '3', '4'], [['oppervlakte', '1', '4', '9', '16']]), soort: 'getal', a: z * z, aanpak: 'Vul het getal in de formule in. Kijk niet alleen naar de toename in de tabel: die wordt steeds groter.', hint: 'Dit verband is niet lineair: de toename wordt steeds groter.', uitleg: [`${z} × ${z} = ${z * z}.`, 'Fout is: steeds 3, 5, 7 erbij tellen zonder door te rekenen, of × 4 doen.'] };
   });
   D('D.5', 'Rekenen in verbandvraagstukken', 'D', false, true, () => {
     const v = kies([12, 15, 18, 20]), uur = [0, 0.5, 1, 1.5, 2];
     const d = rond(v * kies([2.5, 3, 3.5]));
-    return { v: `De tabel hoort bij een fietstocht met een constante snelheid. Na hoeveel uur heeft de fietser ${nl(d)} km gereden? Geef je antwoord als kommagetal.` + tabel(['tijd (uur)', ...uur.map(u => nl(u))], [['afstand (km)', ...uur.map(u => nl(v * u))]]), soort: 'getal', a: rond(d / v, 2), eenheid: 'uur', hint: 'Hoeveel km rijdt de fietser in één uur?', uitleg: [`In 1 uur: ${v} km.`, `${nl(d)} : ${v} = ${nl(rond(d / v, 2))} uur.`] };
+    return { v: `De tabel hoort bij een fietstocht met een constante snelheid. Na hoeveel uur heeft de fietser ${nl(d)} km gereden?${Number.isInteger(d / v) ? '' : ' Geef je antwoord als kommagetal.'}` + tabel(['tijd (uur)', ...uur.map(u => nl(u))], [['afstand (km)', ...uur.map(u => nl(v * u))]]), soort: 'getal', a: rond(d / v, 2), eenheid: 'uur', hint: 'Hoeveel km rijdt de fietser in één uur?', uitleg: [`In 1 uur: ${v} km.`, `${nl(d)} : ${v} = ${nl(rond(d / v, 2))} uur.`] };
   });
 
   // ---------- antwoord nakijken ----------
@@ -356,7 +356,10 @@
   function nakijken(q, in1) {
     if (q.soort === 'mc') return in1 === q.a;
     if (q.soort === 'volgorde') return Array.isArray(in1) && in1.join('|') === q.a.join('|');
-    if (q.soort === 'getal') { const x = leesGetal(in1); if (isNaN(x)) return null; if (q.exact) return rond(x, 6) === rond(q.a, 6) && (String(in1).split(/[,.]/)[1] || '').length === q.dec; return Math.abs(x - q.a) <= (q.tol || 1e-6); }
+    if (q.soort === 'getal') {
+      // Een punt kan een duizendtalpunt (6.750) of een decimaalteken (0.423) zijn: beide lezingen tellen.
+      const t = String(in1).trim(); if (!q.exact && /^-?\d{1,3}(\.\d{3})+$/.test(t.replace(/[€\s]/g, '')) && /^-?\d+\.\d+$/.test(t.replace(/[€\s]/g, '')) && Math.abs(parseFloat(t.replace(/[€\s]/g, '')) - q.a) <= (q.tol || 1e-6)) return true;
+      const x = leesGetal(in1); if (isNaN(x)) return null; if (q.exact) return rond(x, 6) === rond(q.a, 6) && (String(in1).split(/[,.]/)[1] || '').length === q.dec; return Math.abs(x - q.a) <= (q.tol || 1e-6); }
     if (q.soort === 'tijd') { const m = String(in1).trim().match(/^(\d{1,2})[:.](\d{2})$/); if (!m) return null; return +m[1] === q.a[0] && +m[2] === q.a[1]; }
     if (q.soort === 'punt') { const m = String(in1).replace(/[−–]/g, '-').replace(/\s/g, '').match(/^\(?(-?\d+)[;,](-?\d+)\)?$/); if (!m) return null; return +m[1] === q.a[0] && +m[2] === q.a[1]; }
     if (q.soort === 'breuk') { const m = String(in1).replace(/\s/g, '').match(/^(\d+)\/(\d+)$/); if (!m) return null; const t = +m[1], n = +m[2]; if (!n) return false; if (t * q.a[1] !== n * q.a[0]) return false; return q.eenvoudig ? ggd(t, n) === 1 : true; }
@@ -366,13 +369,20 @@
     if (q.soort === 'getal') return nl(q.a, q.exact ? q.dec : undefined) + (q.eenheid ? ' ' + q.eenheid : '');
     if (q.soort === 'tijd') return `${q.a[0]}:${String(q.a[1]).padStart(2, '0')}`;
     if (q.soort === 'punt') return `(${nl(q.a[0])}, ${nl(q.a[1])})`;
-    if (q.soort === 'breuk') return `${q.a[0]}/${q.a[1]}`;
-    if (q.soort === 'volgorde') return q.a.join(', ');
+    if (q.soort === 'breuk') { const g = ggd(q.a[0], q.a[1]); return `${q.a[0]}/${q.a[1]}` + (g > 1 ? ` (= ${q.a[0] / g}/${q.a[1] / g})` : ''); }
+    if (q.soort === 'volgorde') return q.a.join(' ; ');
     return q.a;
   }
   // Aanpak per eindterm: getoond bij de uitwerking, naast de stappen en de eindterm zelf.
-  const STRATEGIE = { "0.1": "Zoek eerst uit hoeveel één streepje waard is: neem het verschil tussen twee getallen op de schaal en deel door het aantal stapjes ertussen.", "0.2": "Vergelijk met een maat die je kent: een deur is ongeveer 2 m, een liter water weegt 1 kg, een stap is ongeveer 75 cm.", "A.1": "Zet negatieve getallen op een getallenlijn en tel de stappen. Bij grote getallen helpt het om ze uit te schrijven in miljoenen, duizenden en eenheden.", "A.2": "Vertaal de woorden eerst naar een som: “verschil” is aftrekken, “product” is vermenigvuldigen, “quotiënt” is delen.", "A.3": "Kijk bij afronden alleen naar het cijfer direct rechts van de plek waarop je afrondt: 5 of meer gaat omhoog, minder dan 5 blijft.", "A.4": "Houd de rekenvolgorde aan: eerst haakjes, dan machten en wortels, dan vermenigvuldigen en delen, en als laatste optellen en aftrekken.", "A.5": "Tel alle waarden op en deel door het aantal waarden. Controleer: het gemiddelde ligt altijd tussen de kleinste en de grootste waarde.", "B.1": "Lees precies welk deel bij welk geheel hoort. “3 op de 4” is 3/4 en dus 75%.", "B.2": "Kijk naar het eerste cijfer na de plek waarop je afrondt. Let op: bij geld rond je af op twee cijfers achter de komma.", "B.3": "Reken eerst zonder komma en zet de komma op het eind terug. Schat vooraf, zodat je ziet of de komma op de goede plek staat.", "B.4": "Maak alle getallen even lang achter de komma, of zet ze om naar dezelfde vorm, en vergelijk dan.", "B.5": "Zet de gegevens in een verhoudingstabel en maak steeds dezelfde stap in beide rijen, bijvoorbeeld via 1 of via een handig getal.", "B.6": "Maak bij optellen en aftrekken eerst de noemers gelijk. Bij vermenigvuldigen doe je teller keer teller en noemer keer noemer.", "B.7": "Reken via 1% of 10%, of gebruik een verhoudingstabel met 100% als geheel.", "B.8": "Onthoud een paar vaste paren (1/2 = 0,5 = 50%, 1/4 = 0,25 = 25%, 1/5 = 0,2 = 20%) en reken de rest via deling.", "B.9": "Zet alle getallen eerst om naar dezelfde vorm, bijvoorbeeld kommagetallen, en reken dan verder.", "B.10": "Bij een stijging van 20% is het nieuwe bedrag 120% van het oude, dus keer 1,2. Bij een daling van 20% is het 80%, dus keer 0,8.", "B.11": "Kans = aantal gunstige uitkomsten gedeeld door het totale aantal uitkomsten. Tel beide zorgvuldig.", "C.1": "Ken de vaste woorden: loodrecht, evenwijdig, diagonaal, straal en middellijn. Teken zo nodig een schets.", "C.2": "Gebruik het trapje: bij elke stap naar een kleinere eenheid keer 10 (lengte), keer 100 (oppervlakte) of keer 1000 (inhoud).", "C.3": "Schrijf de eenheid op als breuk, bijvoorbeeld km per uur = km : uur, en reken daarmee verder.", "C.4": "Schaal 1 : 50.000 betekent: 1 cm op de kaart is 50.000 cm in het echt. Reken daarna om naar meters of kilometers.", "C.5": "Volg de route stap voor stap op de tekening en noteer bij elke stap de richting of de afstand.", "C.6": "Zoek een lijn waarlangs je de figuur kunt vouwen, of een punt waarom je hem kunt draaien zodat hij op zichzelf past.", "C.7": "Stel je de vouw, het aanzicht of de doorsnede echt voor. Een snelle schets helpt meer dan alleen in je hoofd draaien.", "C.8": "Eerst de x (horizontaal), dan de y (verticaal): “eerst langs de gang, dan de trap op”.", "C.9": "Reken eerst door tot een heel uur en tel daarna de rest erbij. Een uur heeft 60 minuten, geen 100.", "C.10": "Rechthoek: lengte × breedte. Driehoek: de helft van basis × hoogte. Splits een lastige figuur in rechthoeken en driehoeken.", "C.11": "Tel alle zijden langs de rand op. Bij een cirkel is de omtrek π × de middellijn.", "C.12": "Balk: lengte × breedte × hoogte. Cilinder: grondvlak × hoogte. Let goed op de eenheden: 1 dm³ = 1 liter.", "C.13": "Wordt elke lengte k keer zo groot, dan wordt de oppervlakte k² keer en de inhoud k³ keer zo groot.", "C.14": "Zoek wat er bij elke stap bijkomt en controleer je regel op twee stappen voordat je verder rekent.", "D.1": "Lees eerst de titel, de assen en de eenheden. Pas daarna kijk je naar de staven of de lijn.", "D.2": "Zoek in elke grafiek of tabel alleen het getal dat je nodig hebt, schrijf het op en combineer pas daarna.", "D.3": "Zet de gegevens eerst op volgorde. Mediaan is de middelste waarde, modus de waarde die het vaakst voorkomt.", "D.4": "Vul in de formule eerst het bekende getal in en reken dan uit. Controleer met een tweede waarde uit de tabel.", "D.5": "Maak een tabel met de twee grootheden naast elkaar, of schrijf een woordformule op, en reken stap voor stap." };
-  function maak(id, hr) { const g = G[id]; const q = g.f(!!hr); q.id = id; q.domein = g.domein; q.rm = g.rm && !hr; return q; }
+  const STRATEGIE = { "0.1": "Zoek eerst uit hoeveel één streepje waard is: neem het verschil tussen twee getallen op de schaal en deel door het aantal stapjes ertussen.", "0.2": "Vergelijk met een maat die je kent: een deur is ongeveer 2 m, een liter water weegt 1 kg, een stap is ongeveer 75 cm.", "A.1": "Zet negatieve getallen op een getallenlijn en tel de stappen. Bij grote getallen helpt het om ze uit te schrijven in miljoenen, duizenden en eenheden.", "A.2": "Vertaal de woorden eerst naar een som: “verschil” is aftrekken, “product” is vermenigvuldigen, “quotiënt” is delen.", "A.3": "Kijk bij afronden alleen naar het cijfer direct rechts van de plek waarop je afrondt: 5 of meer gaat omhoog, minder dan 5 blijft.", "A.4": "Houd de rekenvolgorde aan: eerst haakjes, dan machten en wortels, dan vermenigvuldigen en delen, en als laatste optellen en aftrekken.", "A.5": "Tel alle waarden op en deel door het aantal waarden. Controleer: het gemiddelde ligt altijd tussen de kleinste en de grootste waarde.", "B.1": "Lees precies welk deel bij welk geheel hoort. “3 op de 4” is 3/4 en dus 75%.", "B.2": "Kijk naar het eerste cijfer na de plek waarop je afrondt. Let op: bij geld rond je af op twee cijfers achter de komma.", "B.3": "Reken eerst zonder komma en zet de komma op het eind terug. Schat vooraf, zodat je ziet of de komma op de goede plek staat.", "B.4": "Maak alle getallen even lang achter de komma, of zet ze om naar dezelfde vorm, en vergelijk dan.", "B.5": "Zet de gegevens in een verhoudingstabel en maak steeds dezelfde stap in beide rijen, bijvoorbeeld via 1 of via een handig getal.", "B.6": "Maak bij optellen en aftrekken eerst de noemers gelijk. Bij vermenigvuldigen doe je teller keer teller en noemer keer noemer.", "B.7": "Reken via 1% of 10%, of gebruik een verhoudingstabel met 100% als geheel.", "B.8": "Onthoud een paar vaste paren (1/2 = 0,5 = 50%, 1/4 = 0,25 = 25%, 1/5 = 0,2 = 20%) en reken de rest via deling.", "B.9": "Zet alle getallen eerst om naar dezelfde vorm, bijvoorbeeld kommagetallen, en reken dan verder.", "B.10": "Bij een stijging van 20% is het nieuwe bedrag 120% van het oude, dus keer 1,2. Bij een daling van 20% is het 80%, dus keer 0,8.", "B.11": "Kans = aantal gunstige uitkomsten gedeeld door het totale aantal uitkomsten. Tel beide zorgvuldig.", "C.1": "Ken de vaste woorden: loodrecht, evenwijdig, diagonaal, straal en middellijn. Teken zo nodig een schets.", "C.2": "Gebruik het trapje: bij elke stap naar een kleinere eenheid keer 10 (lengte), keer 100 (oppervlakte) of keer 1000 (inhoud).", "C.3": "Schrijf de eenheid op als breuk, bijvoorbeeld km per uur = km : uur, en reken daarmee verder.", "C.4": "Schaal 1 : 50.000 betekent: 1 cm op de kaart is 50.000 cm in het echt. Reken daarna om naar meters of kilometers.", "C.5": "Volg de route stap voor stap op de tekening en noteer bij elke stap de richting of de afstand.", "C.6": "Zoek een lijn waarlangs je de figuur kunt vouwen, of een punt waarom je hem kunt draaien zodat hij op zichzelf past.", "C.7": "Stel je de vouw, het aanzicht of de doorsnede echt voor. Een snelle schets helpt meer dan alleen in je hoofd draaien.", "C.8": "Eerst de x (horizontaal), dan de y (verticaal): “eerst langs de gang, dan de trap op”.", "C.9": "Reken eerst door tot een heel uur en tel daarna de rest erbij. Een uur heeft 60 minuten, geen 100.", "C.10": "Rechthoek: lengte × breedte. Driehoek: de helft van basis × hoogte. Splits een lastige figuur in rechthoeken en driehoeken.", "C.11": "Tel alle zijden langs de rand op. Bij een cirkel is de omtrek π × de middellijn.", "C.12": "Balk: lengte × breedte × hoogte. Cilinder: grondvlak × hoogte. Let goed op de eenheden: 1 dm³ = 1 liter.", "C.13": "Wordt elke lengte k keer zo groot, dan wordt de oppervlakte k² keer en de inhoud k³ keer zo groot.", "C.14": "Zoek wat er bij elke stap bijkomt en controleer je regel op twee stappen voordat je verder rekent.", "D.1": "Lees eerst de titel, de assen en de eenheden. Pas daarna kijk je naar de staven of de lijn.", "D.2": "Zoek in elke grafiek of tabel alleen het getal dat je nodig hebt, schrijf het op en combineer pas daarna.", "D.3": "Zet de gegevens eerst op volgorde. Mediaan is de middelste waarde, modus de waarde die het vaakst voorkomt.", "D.4": "Vul het bekende getal in de formule in en reken uit. Is de uitkomst gegeven, werk dan terug: haal eerst het vaste bedrag eraf en deel daarna.", "D.5": "Maak een tabel met de twee grootheden naast elkaar, of schrijf een woordformule op, en reken stap voor stap." };
+  // Geen dezelfde opgave kort na elkaar: onthoud de laatste 60 opgaven en maak zo nodig een nieuwe (hooguit 12 pogingen).
+  const RECENT = [];
+  function maak(id, hr) {
+    const g = G[id]; let q;
+    for (let p = 0; p < 12; p++) { q = g.f(!!hr); if (!RECENT.includes(q.v + '|' + antwoordTekst(q))) break; }
+    RECENT.push(q.v + '|' + antwoordTekst(q)); if (RECENT.length > 60) RECENT.shift();
+    q.id = id; q.domein = g.domein; q.rm = g.rm && !hr; return q;
+  }
 
   W.RWT = {
     G, maak, nakijken, antwoordTekst, nl, STRATEGIE,

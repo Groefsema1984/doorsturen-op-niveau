@@ -82,13 +82,13 @@ function hoogte({ titel, lijnen = [10, 20, 30, 40, 50], punten = [], steil = 'oo
 // Tijdbalk: { titel, van, tot, stap, merk:[{jaar, l}], vakken:[{van, tot, naam}] }. Negatieve jaren zijn v.C.
 function tijdbalk({ titel, van, tot, stap, merk = [], vakken = [] }) {
   const W = 560, H = 190, x0 = 30, x1 = 530, y = 110, xs = j => x0 + (j - van) / (tot - van) * (x1 - x0);
-  const jr = j => j < 0 ? `${-j} v.C.` : j === 0 ? '0' : String(j);
+  const jr = j => j < 0 ? `${-j} v.C.` : j === 0 ? 'begin jaartelling' : String(j); // er bestaat geen jaar 0
   let s = titel ? t(W / 2, 22, titel, 'font-size="15" font-weight="700" text-anchor="middle"') : '';
   const kl = ['#e8eef7', '#f6ead9'];
   vakken.forEach((v, i) => { s += `<rect x="${xs(v.van)}" y="${y - 14}" width="${xs(v.tot) - xs(v.van)}" height="28" fill="${kl[i % 2]}" stroke="#b9c2d0"/>` + t((xs(v.van) + xs(v.tot)) / 2, y + 4, v.naam, 'font-size="11" text-anchor="middle"'); });
   const ya = vakken.length ? y + 14 : y;
   s += `<line x1="${x0}" x2="${x1}" y1="${ya}" y2="${ya}" stroke="#333" stroke-width="2"/>`;
-  for (let j = van; j <= tot; j += stap) s += `<line x1="${xs(j)}" x2="${xs(j)}" y1="${ya - 6}" y2="${ya + 6}" stroke="#333"/>` + t(xs(j), ya + 22, jr(j), 'font-size="12" text-anchor="middle"');
+  for (let j = van; j <= tot; j += stap) s += `<line x1="${xs(j)}" x2="${xs(j)}" y1="${ya - 6}" y2="${ya + 6}" stroke="#333"/>` + t(xs(j), ya + (j === 0 ? 38 : 22), jr(j), 'font-size="12" text-anchor="middle"' + (j === 0 ? ' font-style="italic"' : ''));
   merk.forEach(m => { const x = xs(m.jaar); s += `<line x1="${x}" x2="${x}" y1="${y - 14}" y2="${y - 42}" stroke="#0c1d48" stroke-width="1.5"/><circle cx="${x}" cy="${y - 54}" r="12" fill="#fff" stroke="#0c1d48" stroke-width="1.6"/>` + t(x, y - 49, m.l, 'font-size="14" font-weight="700" text-anchor="middle" fill="#0c1d48"'); });
   return svg(W, H, s);
 }

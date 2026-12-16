@@ -1,6 +1,23 @@
 /* Uitleg per foute keuze ("waarom dit niet klopt") bij geschiedenis. Sleutel: context|vraag|goed antwoord. */
 (function () {
   var F = {
+/* Tijdbalkvragen: bij welk jaar de andere letters staan (keuring 16-12). */
+"|Welke letter op de tijdbalk geeft het begin van de Opstand tegen Spanje aan?|A": {"B": "B staat bij 1648; het goede jaar is 1568.", "C": "C staat bij 1795; het goede jaar is 1568.", "D": "D staat bij 1848; het goede jaar is 1568."},
+"|Welke letter geeft het jaar aan waarin Thorbecke een nieuwe grondwet schreef, met ministeriële verantwoordelijkheid?|D": {"A": "A staat bij 1568; het goede jaar is 1848.", "B": "B staat bij 1648; het goede jaar is 1848.", "C": "C staat bij 1795; het goede jaar is 1848."},
+"|Welke letter geeft het einde van de Republiek aan, toen de Bataafse Republiek werd uitgeroepen?|C": {"A": "A staat bij 1568; het goede jaar is 1795.", "B": "B staat bij 1648; het goede jaar is 1795.", "D": "D staat bij 1848; het goede jaar is 1795."},
+"|Volgens de overlevering werd Rome gesticht in 753 v.C. Welke letter geeft dat jaar aan?|B": {"A": "A staat bij 2100 v.C.; het goede jaar is 753 v.C..", "C": "C staat bij 476 n.C.; het goede jaar is 753 v.C..", "D": "D staat bij 800 n.C.; het goede jaar is 753 v.C.."},
+"|Welke letter geeft de kroning van Karel de Grote tot keizer aan?|D": {"A": "A staat bij 2100 v.C.; het goede jaar is 800 n.C..", "B": "B staat bij 753 v.C.; het goede jaar is 800 n.C..", "C": "C staat bij 476 n.C.; het goede jaar is 800 n.C.."},
+"|Welke letter geeft het einde van het West-Romeinse Rijk aan, de traditionele overgang van oudheid naar middeleeuwen?|C": {"A": "A staat bij 2100 v.C.; het goede jaar is 476 n.C..", "B": "B staat bij 753 v.C.; het goede jaar is 476 n.C..", "D": "D staat bij 800 n.C.; het goede jaar is 476 n.C.."},
+"|Welke letter geeft de Duitse inval in Nederland aan?|C": {"A": "A staat bij 1914; het goede jaar is 1940.", "B": "B staat bij 1929; het goede jaar is 1940.", "D": "D staat bij 1989; het goede jaar is 1940."},
+"|Welke letter geeft de beurskrach in New York aan, het begin van de economische crisis van de jaren dertig?|B": {"A": "A staat bij 1914; het goede jaar is 1929.", "C": "C staat bij 1940; het goede jaar is 1929.", "D": "D staat bij 1989; het goede jaar is 1929."},
+"|Welke letter geeft de val van de Berlijnse Muur aan, het begin van het einde van de Koude Oorlog?|D": {"A": "A staat bij 1914; het goede jaar is 1989.", "B": "B staat bij 1929; het goede jaar is 1989.", "C": "C staat bij 1940; het goede jaar is 1989."},
+"|Welke letter op de tijdbalk geeft de oprichting van de VOC aan?|B": {"A": "A staat bij 1517; het goede jaar is 1602.", "C": "C staat bij 1672; het goede jaar is 1602.", "D": "D staat bij 1789; het goede jaar is 1602."},
+"|Welke letter staat bij het Rampjaar, toen de Republiek werd aangevallen door Frankrijk, Engeland en twee Duitse bisdommen?|C": {"A": "A staat bij 1517; het goede jaar is 1672.", "B": "B staat bij 1602; het goede jaar is 1672.", "D": "D staat bij 1789; het goede jaar is 1672."},
+"|Bij welke letter begon de Reformatie, toen Maarten Luther zijn kritiek op de katholieke kerk bekendmaakte?|A": {"B": "B staat bij 1602; het goede jaar is 1517.", "C": "C staat bij 1672; het goede jaar is 1517.", "D": "D staat bij 1789; het goede jaar is 1517."},
+"|Welke letter geeft het begin van de Franse Revolutie aan?|D": {"A": "A staat bij 1517; het goede jaar is 1789.", "B": "B staat bij 1602; het goede jaar is 1789.", "C": "C staat bij 1672; het goede jaar is 1789."},
+"|Bij welke letter vielen Duitse troepen Nederland binnen?|B": {"A": "A staat bij 1914; het goede jaar is 1940.", "C": "C staat bij 1949; het goede jaar is 1940.", "D": "D staat bij 1989; het goede jaar is 1940."},
+"|Bij welke letter droeg Nederland de soevereiniteit over aan Indonesië?|C": {"A": "A staat bij 1914; het goede jaar is 1949.", "B": "B staat bij 1940; het goede jaar is 1949.", "D": "D staat bij 1989; het goede jaar is 1949."},
+"|Bij welke letter viel de Berlijnse Muur?|D": {"A": "A staat bij 1914; het goede jaar is 1989.", "B": "B staat bij 1940; het goede jaar is 1989.", "C": "C staat bij 1949; het goede jaar is 1989."},
 "|Waarom is deze bron niet geschikt om te weten te komen wie de watergeuzen echt waren?|De schrijver stond aan de kant van de tegenstanders van de geuzen.": {
 "De bron is veel te kort om iets over de watergeuzen te kunnen zeggen.": "Ook een korte bron kan veel zeggen; het probleem is wie hem schreef.",
 "De bron is geschreven in hetzelfde jaar als de inname.": "Een bron uit dezelfde tijd is juist vaak bruikbaar; dat is hier niet het probleem.",
@@ -160,7 +177,7 @@
 "Kleine boerendorpen zonder schrift of steden": "De Grieken en Romeinen hadden juist steden en schrift.",
 "Kastelen met slotgrachten en ophaalbruggen": "Kastelen horen bij de middeleeuwen."
 },
-"|Wat namen de Romeinen over van de Grieken?|Bouwkunst, toneel, filosofie en veel goden": {
+"|Wat namen de Romeinen over van de Grieken?|Bouwkunst, toneel, filosofie en verhalen over de goden": {
 "Het christendom en de eerste christelijke kerken": "Het christendom ontstond pas later, in het Romeinse Rijk zelf.",
 "Het leenstelsel en de horigheid": "Het leenstelsel hoort bij de middeleeuwen.",
 "Het buskruit en het kompas": "Buskruit en kompas kwamen uit China, veel later."
@@ -194,7 +211,7 @@
 "Een Friese koning die lang vocht tegen de Franken": "Willibrord was geen Fries, maar een monnik uit Engeland.",
 "Een ridder die een kruistocht naar Jeruzalem leidde": "Willibrord leefde lang vóór de kruistochten."
 },
-"|Hoe verspreidde het christendom zich na 500 in Europa?|Monniken bekeerden vorsten, en het volk volgde vaak hun vorst.": {
+"|Hoe verspreidde het christendom zich na 500 in Europa?|Geestelijken bekeerden vorsten, en het volk volgde vaak hun vorst.": {
 "De boekdrukkunst maakte de Bijbel voor iedereen beschikbaar.": "De boekdrukkunst kwam pas rond 1450.",
 "De Romeinse keizer dwong alle volken om christen te worden.": "Het West-Romeinse Rijk bestond na 476 niet meer.",
 "Arabische handelaren brachten het geloof mee naar het noorden.": "Arabische handelaren brachten de islam, niet het christendom."
@@ -448,7 +465,7 @@
 "1869": "In 1869 reden er al dertig jaar treinen.",
 "1900": "In 1900 was er al een groot spoornet."
 },
-"In de arbeidsenquête van 1887 vertelden arbeiders aan Kamerleden over werkdagen van twaalf uur of meer en over hun kleine, vochtige woningen.|Welke beschrijving past bij de leefomstandigheden van veel fabrieksarbeiders rond 1870?|Lange werkdagen, lage lonen en slechte woningen": {
+"In de arbeidsenquête van 1887 vertelden arbeiders aan Kamerleden over werkdagen van twaalf uur of meer en over hun kleine, vochtige woningen.|Welke beschrijving past bij de leefomstandigheden van veel fabrieksarbeiders rond 1885?|Lange werkdagen, lage lonen en slechte woningen": {
 "Korte werkdagen en een vrije zaterdag": "Werkdagen waren juist lang.",
 "Gratis zorg voor iedereen en een pensioen van de staat": "Er was nog geen gratis zorg of staatspensioen."
 },
@@ -536,7 +553,7 @@
 "Joodse buren aangeven bij de politie": "Joden aangeven is collaboratie, het tegenovergestelde van verzet.",
 "Werken bij de Duitse politie": "Werken bij de Duitse politie is collaboratie."
 },
-"|Wanneer werd Nederland bevrijd?|Het zuiden in 1944, de rest in mei 1945": {
+"|Wanneer werd Nederland bevrijd?|Het zuiden in 1944, de rest in het voorjaar van 1945 (het westen pas in mei)": {
 "Heel Nederland tegelijk op 5 mei 1945": "Het zuiden werd al in 1944 bevrijd.",
 "Heel Nederland in augustus 1945": "In augustus 1945 was Nederland al bevrijd.",
 "Heel Nederland in september 1944": "In september 1944 werd alleen een deel van het zuiden bevrijd."
@@ -673,7 +690,7 @@
 },
 "|Wat laat deze bron zien over de afschaffing van de slavernij door Nederland?|Ook na 1863 waren de mensen nog niet echt vrij.": {
 "De slavenhouders kregen een straf voor de slavernij.": "De slavenhouders kregen juist een vergoeding.",
-"De slaafgemaakten kregen een vergoeding van de staat.": "Niet de slaafgemaakten, maar hun eigenaren kregen geld van de staat.",
+"De tot slaaf gemaakten kregen een vergoeding van de staat.": "Niet de tot slaaf gemaakten, maar hun eigenaren kregen geld van de staat.",
 "Nederland was het eerste land dat de slavernij afschafte.": "Nederland schafte de slavernij laat af; Engeland deed het al in 1833."
 },
 "|Wat was het gevolg van deze actie van Aletta Jacobs?|De grondwet werd aangepast, zodat alleen mannen kiesrecht hadden.": {
@@ -733,7 +750,7 @@
 },
 "In 1453 veroverden de Ottomanen Constantinopel. De handel in specerijen uit Azië liep via Arabische en Italiaanse kooplieden.|Waarom zochten de Portugezen in de 15e eeuw een zeeroute naar Azië?|Om specerijen te kopen zonder tussenhandelaren in het Midden-Oosten.": {
 "Om als eersten de Noordpool te ontdekken en in kaart te brengen.": "De Noordpool werd pas eeuwen later bereikt.",
-"Om slaafgemaakten uit Azië naar hun plantages in Amerika te brengen.": "Slaafgemaakten werden uit Afrika gehaald, niet uit Azië.",
+"Om tot slaaf gemaakte mensen uit Azië naar hun plantages in Amerika te brengen.": "Tot slaaf gemaakte mensen werden uit Afrika gehaald, niet uit Azië.",
 "Om de rijke Hanzesteden aan de Oostzee via zee te kunnen veroveren.": "De Portugezen zochten handel met Azië, niet een oorlog met de Hanze."
 },
 "In Amsterdam zaten in de 17e eeuw steeds leden van dezelfde families in het stadsbestuur, zoals de families Bicker en De Graeff.|Wie hadden in de steden van de Republiek de macht?|De regenten, rijke kooplieden uit een kleine groep families": {
@@ -746,7 +763,7 @@
 "Hij werd door alle burgers gekozen voor een periode van vier jaar.": "Er waren geen verkiezingen voor de stadhouder.",
 "Hij was het hoofd van de katholieke kerk in Holland.": "De Republiek was protestants; de stadhouder was geen kerkhoofd."
 },
-"|Welke Nederlandse compagnie had in de zeventiende eeuw het alleenrecht op de handel op West-Afrika en Amerika, ook in slaafgemaakten?|De West-Indische Compagnie (WIC)": {
+"|Welke Nederlandse compagnie had in de zeventiende eeuw het alleenrecht op de handel op West-Afrika en Amerika, ook in tot slaaf gemaakte mensen?|De West-Indische Compagnie (WIC)": {
 "De Verenigde Oost-Indische Compagnie (VOC)": "De VOC handelde op Azië, niet op Afrika en Amerika.",
 "De Hanze": "De Hanze was een middeleeuws handelsverbond van steden in het noorden.",
 "De Nederlandsche Handel-Maatschappij": "De Nederlandsche Handel-Maatschappij werd pas in 1824 opgericht."
@@ -964,7 +981,7 @@
 "|Aletta Jacobs was de eerste vrouw in Nederland die …|aan een universiteit studeerde en arts werd": {
 "minister werd": "De eerste vrouwelijke minister kwam pas in 1956.",
 "een zetel in de Tweede Kamer kreeg na verkiezingen": "De eerste vrouw in de Tweede Kamer was Suze Groeneweg, in 1918.",
-"een eigen krant oprichtte": "Een eigen krant was niet haar eerste."
+"een eigen krant oprichtte": "Aletta Jacobs richtte geen eigen krant op; zij was wel de eerste vrouwelijke student en arts."
 },
 "In 1917 kregen vrouwen in Nederland passief kiesrecht: ze konden gekozen worden. Aletta Jacobs had lang voor vrouwenkiesrecht gestreden.|In welk jaar kregen vrouwen ook actief kiesrecht?|1919": {
 "1848": "In 1848 kwam de grondwet van Thorbecke, zonder vrouwenkiesrecht.",
@@ -982,9 +999,9 @@
 "Om er graan te verbouwen voor de bakkerijen en fabrieken in Nederland": "Het ging om grondstoffen, niet om graan."
 },
 "|Welke grondstof uit Nederlands-Indië was rond 1900 belangrijk voor de Europese industrie?|Rubber": {
-"Steenkool uit Limburg": "Steenkool uit Limburg komt niet uit Indië.",
-"Graan uit de Oostzee": "Graan uit de Oostzee komt niet uit Indië.",
-"IJzererts uit Zweden": "IJzererts uit Zweden komt niet uit Indië."
+"Tabak": "Tabak kwam ook uit Indië, maar was een genotmiddel en geen grondstof voor de industrie.",
+"Suiker": "Suiker kwam ook uit Indië, maar was voedsel en geen grondstof voor fabrieken.",
+"Koffie": "Koffie kwam ook uit Indië, maar was een drank en geen grondstof voor de industrie."
 },
 "Eind oktober 1929 daalden op een beurs de aandelenkoersen in een paar dagen heel sterk. Veel beleggers en banken gingen failliet.|Waar begon deze economische crisis?|In de Verenigde Staten, met de beurskrach in New York": {
 "In Duitsland, met de hoge herstelbetalingen na de oorlog": "Herstelbetalingen maakten Duitsland zwak, maar de crisis begon in New York.",
@@ -1078,7 +1095,7 @@
 },
 "|Welke landen lagen achter het ijzeren gordijn waar Churchill over sprak?|Polen, Hongarije en Tsjecho-Slowakije": {
 "Spanje, Portugal en Italië": "Spanje, Portugal en Italië lagen in het westen.",
-"Noorwegen, Denemarken en het Verenigd Koninkrijk": "Noorwegen, Denemarken en IJsland lagen in het westen.",
+"Noorwegen, Denemarken en het Verenigd Koninkrijk": "Noorwegen, Denemarken en het Verenigd Koninkrijk lagen in het westen.",
 "Ierland, België en Nederland": "Ierland, België en Nederland lagen in het westen."
 },
 "|Welke afspraak hadden de Bataven volgens Tacitus met de Romeinen?|Ze betaalden geen belasting, maar leverden soldaten aan Rome.": {

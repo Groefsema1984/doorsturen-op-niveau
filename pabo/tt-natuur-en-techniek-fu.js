@@ -21,7 +21,7 @@
 "De afstand is bij elke hoogte ongeveer gelijk.": "De afstand loopt op van 80 naar 210 cm; die is niet gelijk.",
 "Bij 30 cm rijdt het autootje precies twee keer zo ver als bij 10 cm.": "Twee keer 80 cm is 160 cm; bij 30 cm is het 210 cm, dus niet precies twee keer."
 },
-"Daan meet drie keer hoe lang een knikker over dezelfde helling rolt: 2,1 s, 2,4 s en 2,2 s.|Waarom herhaal je een meting in een onderzoek een paar keer?|Zo worden toevallige meetfouten kleiner.": {
+"Daan meet drie keer hoe lang een knikker over dezelfde helling rolt: 2,1 s, 2,4 s en 2,2 s.|Waarom herhaal je een meting in een onderzoek een paar keer?|Zo wordt de invloed van toevallige meetfouten kleiner.": {
 "Dan duurt het onderzoek lang genoeg.": "Hoe lang het onderzoek duurt, maakt niet uit. Het gaat om betrouwbare metingen.",
 "Zo krijg je altijd precies hetzelfde getal.": "Bij herhalen krijg je juist vaak net andere getallen, zoals 2,1 s en 2,4 s.",
 "Dan hoef je geen voorspelling te doen.": "Een voorspelling doe je vooraf, ook als je de meting herhaalt."
@@ -36,7 +36,7 @@
 "Alleen met de eindlengte na drie weken": "Met alleen de eindlengte zie je niet hoe de plant groeide.",
 "In een tekening van de plant zonder getallen": "Zonder getallen kun je de groei niet aflezen."
 },
-"|Wat staat er in een programma van eisen?|Waaraan het ontwerp moet voldoen, bijvoorbeeld: het moet waterdicht zijn.": {
+"|Wat staat er in een programma van eisen?|Waaraan het ontwerp moet voldoen": {
 "Hoe het ontwerp er precies uitziet als het klaar is": "Hoe het ontwerp eruitziet, bedenk je later. Eisen zeggen waaraan het moet voldoen.",
 "Welke leerling in de klas het beste ontwerp heeft gemaakt": "Een programma van eisen beoordeelt geen leerlingen, maar beschrijft het ontwerp.",
 "Een lijst met al het gereedschap en materiaal dat je op school kunt gebruiken": "Een lijst met gereedschap is geen eis aan het ontwerp."
@@ -91,9 +91,9 @@
 "Een schroevendraaier": "Met een schroevendraaier draai je schroeven in en uit.",
 "Een hamer": "Met een hamer sla je spijkers in."
 },
-"Een maatbeker heeft streepjes per 10 mL. Het water staat precies tussen de 150 en de 160.|Hoeveel water zit erin?|ongeveer 155 mL": {
-"ongeveer 15,5 mL": "15,5 mL is tien keer te weinig; de streepjes staan op 150 en 160 mL.",
-"ongeveer 1,55 L": "1,55 L is 1550 mL, tien keer te veel.",
+"Een maatbeker heeft streepjes per 10 ml. Het water staat precies tussen de 150 en de 160.|Hoeveel water zit erin?|ongeveer 155 ml": {
+"ongeveer 15,5 ml": "15,5 ml is tien keer te weinig; de streepjes staan op 150 en 160 ml.",
+"ongeveer 1,55 liter": "1,55 liter is 1550 ml, tien keer te veel.",
 "ongeveer 150 L": "150 L is een badkuip vol, veel te veel voor een maatbeker."
 },
 "|Welk onderdeel hebben plantencellen wel en dierlijke cellen niet?|Een celwand": {
@@ -151,7 +151,7 @@
 "Planten maken er water mee dat andere organismen drinken.": "Planten maken bij fotosynthese geen water; ze nemen het op.",
 "Het zorgt voor wolken en regen boven de bossen.": "Wolken en regen ontstaan door verdamping, niet door fotosynthese."
 },
-"|Wat gebeurt er bij de verbranding (dissimilatie) in je cellen?|Glucose wordt met zuurstof omgezet in energie, CO₂ en water.": {
+"|Wat gebeurt er bij de verbranding (dissimilatie) in je cellen?|Glucose reageert met zuurstof tot CO₂ en water; daarbij komt energie vrij.": {
 "Van koolstofdioxide en water wordt zuurstof gemaakt.": "Dit lijkt op de fotosynthese in planten, niet op de verbranding in je cellen.",
 "Eiwitten worden omgezet in vet voor de voorraad.": "Bij de verbranding komt energie vrij. Er wordt geen vet gemaakt.",
 "Van voedingsstoffen wordt nieuw bloed gemaakt.": "Nieuw bloed wordt in het beenmerg gemaakt. Dat is iets anders dan verbranding."
@@ -217,8 +217,8 @@
 },
 "|Hoe is een ijsbeer aangepast aan de kou?|Met een dikke vetlaag en een dichte vacht": {
 "Met grote oren om warmte af te geven": "Grote oren hebben dieren in warme gebieden, zoals de woestijnvos. Een ijsbeer heeft kleine oren.",
-"Met een dunne huid": "Een ijsbeer heeft juist een dikke laag vet onder de huid.",
-"Met kale poten": "Een ijsbeer heeft haar onder zijn poten, tegen de kou en om niet uit te glijden."
+"Met een dunne huid en weinig haar": "Een ijsbeer heeft juist een dikke laag vet onder de huid.",
+"Met kale poten en een korte staart": "Een ijsbeer heeft haar onder zijn poten, tegen de kou en om niet uit te glijden."
 },
 "Een egel eet vooral kevers, wormen en rupsen. Van november tot maart zie je hem bijna nooit.|Waarom houdt een egel een winterslaap?|In de winter is er weinig voedsel; zo verbruikt hij weinig energie.": {
 "Hij is in de winter ziek en moet herstellen.": "Een egel is niet ziek; het gaat om voedsel en energie.",
@@ -330,9 +330,9 @@
 "Verdampen": "Verdampen is van vloeibaar naar gas."
 },
 "|Bij welke faseovergang komt er warmte vrij?|Condenseren: waterdamp wordt water": {
-"Smelten": "Bij smelten is juist warmte nodig.",
-"Verdampen": "Bij verdampen is juist warmte nodig.",
-"Sublimeren: van vast direct naar gas": "Bij sublimeren is juist warmte nodig."
+"Smelten: ijs wordt water": "Bij smelten is juist warmte nodig.",
+"Verdampen: water wordt waterdamp": "Bij verdampen is juist warmte nodig.",
+"Sublimeren: vast wordt direct gas": "Bij sublimeren is juist warmte nodig."
 },
 "|Wat gebeurt er met de moleculen als water verdampt?|Ze bewegen sneller en komen ver uit elkaar.": {
 "Ze worden zelf groter.": "De moleculen zelf blijven even groot.",
@@ -353,7 +353,7 @@
 "Smelten": "Smelten verandert vast in vloeibaar. Zo scheid je niets.",
 "Verbranden": "Zand en water verbranden niet."
 },
-"|Hoe haal je zout uit zeewater?|Indampen: het water laten verdampen": {
+"|Hoe haal je zout uit zeewater?|Indampen": {
 "Filtreren door een koffiefilter": "Zout is opgelost en gaat door een filter heen.",
 "Met een sterke magneet": "Zout is niet magnetisch.",
 "Zeven met een fijne zeef": "Opgelost zout gaat door elke zeef."
@@ -420,7 +420,7 @@
 "De thermostaat in de woonkamer staat op 20 graden. Het is buiten koud en binnen nu 18 graden.|Wat doet de thermostaat van een cv-ketel?|Hij meet de temperatuur en zet de verwarming aan of uit.": {
 "Hij maakt warm water met behulp van zonlicht.": "Een thermostaat maakt geen warm water.",
 "Hij meet het gasverbruik voor de energierekening.": "Een thermostaat meet de temperatuur, niet het gasverbruik.",
-"Hij pompt water rond zonder iets te meten.": "Een thermostaat meet juist wel; dat is de pomp."
+"Hij pompt water rond zonder iets te meten.": "Rondpompen doet de pomp. Een thermostaat meet juist de temperatuur."
 },
 "|Welke van deze is een lichtbron?|Een kaarsvlam": {
 "De maan": "De maan geeft zelf geen licht. Hij weerkaatst het licht van de zon.",
@@ -600,7 +600,7 @@
 },
 "|Hoe lang doet de aarde over één rondje om de zon?|Ongeveer 365 dagen": {
 "24 uur": "24 uur duurt één draai om de eigen as: een dag.",
-"Ongeveer 29,5 dagen": "29,5 dagen duurt een rondje van de maan, van nieuwe maan tot nieuwe maan.",
+"Ongeveer 29,5 dagen": "29,5 dagen duurt het van nieuwe maan tot nieuwe maan. Een rondje om de aarde duurt ongeveer 27 dagen.",
 "Ongeveer 7 dagen": "7 dagen is een week. Dat heeft niets met de aarde en de zon te maken."
 },
 "|In deze schakeling draai je lampje L1 los. Wat gebeurt er met L2?|L2 gaat ook uit.": {
@@ -655,15 +655,15 @@
 },
 "|Welke voedselketen staat in dit voedselweb?|graan → muis → uil": {
 "gras → vos → konijn": "Een pijl wijst naar wie eet: het konijn eet gras en de vos eet het konijn.",
-"muis → graan → uil": "Een muis eet geen graan op die manier; graan staat aan het begin.",
+"muis → graan → uil": "De pijl wijst naar wie eet: graan eet geen muizen. Graan is de producent en staat aan het begin.",
 "konijn → muis → vos": "Een muis eet geen konijnen."
 },
-"|Wat gebeurt er tussen minuut 2 en minuut 6?|Het ijs smelt; de temperatuur blijft 0 °C.": {
+"|Wat gebeurt er tussen minuut 1 en minuut 5?|Het ijs smelt; de temperatuur blijft 0 °C.": {
 "Het water kookt; de temperatuur blijft gelijk.": "Water kookt bij 100 °C, niet bij 0 °C.",
 "Er wordt geen warmte meer toegevoegd.": "Er wordt wel warmte toegevoegd; die is nodig om het ijs te laten smelten.",
 "Het ijs wordt kouder.": "Het ijs wordt niet kouder; de temperatuur blijft 0 °C."
 },
-"|Na minuut 10 blijft de temperatuur 100 °C, terwijl er nog steeds wordt verwarmd. Hoe verklaar je dat met het molecuulmodel?|De energie wordt gebruikt om moleculen los van elkaar te maken: het water verdampt.": {
+"|Na minuut 13 blijft de temperatuur 100 °C, terwijl er nog steeds wordt verwarmd. Hoe verklaar je dat met het molecuulmodel?|De energie wordt gebruikt om moleculen los van elkaar te maken: het water verdampt.": {
 "De moleculen bewegen steeds langzamer, dus de temperatuur stijgt niet.": "Als moleculen langzamer bewegen, daalt de temperatuur.",
 "De moleculen worden zelf groter en nemen zo de warmte op.": "De moleculen zelf worden niet groter.",
 "Er komen nieuwe moleculen uit de lucht bij die de warmte opnemen.": "Er komen geen moleculen uit de lucht bij."
@@ -720,7 +720,7 @@
 },
 "|Een fietser rijdt 15 km in 45 minuten. Hoe hard rijdt hij gemiddeld?|20 km/h": {
 "15 km/h": "15 km/h zou het zijn als hij er een uur over deed.",
-"33 km/h": "33 km/h krijg je met een fout bij het omrekenen van 45 minuten.",
+"33 km/h": "33 km/h krijg je als je 45 minuten als 0,45 uur neemt; 45 minuten is 0,75 uur.",
 "45 km/h": "45 is het aantal minuten, niet de snelheid."
 },
 "|Welke uitspraak past bij de grafiek?|Bij groepswerk is het geluid ruim 25 dB harder dan bij stil werken.": {
@@ -1066,10 +1066,10 @@
 "Een energiebron": "Een thermostaat levert geen energie.",
 "Een parallelschakeling": "Een parallelschakeling is een manier van aansluiten."
 },
-"Je loopt met 1 meter per seconde recht op een spiegel af.|Met welke snelheid komt je spiegelbeeld naar jou toe?|2 meter per seconde": {
+"Je loopt met 1 meter per seconde recht op een spiegel af.|Hoe snel wordt de afstand tussen jou en je spiegelbeeld kleiner?|2 meter per seconde": {
 "1 meter per seconde": "Jij gaat 1 m/s, maar je spiegelbeeld komt ook 1 m/s naar de spiegel toe.",
 "0,5 meter per seconde": "0,5 m/s is te weinig; jij en je spiegelbeeld bewegen allebei.",
-"Het spiegelbeeld staat stil": "Het spiegelbeeld beweegt wel mee."
+"De afstand blijft gelijk": "Je spiegelbeeld beweegt mee naar de spiegel, dus de afstand wordt juist sneller kleiner."
 },
 "|Waarom zie je een tomaat als rood?|De tomaat weerkaatst rood licht en neemt de andere kleuren op.": {
 "De tomaat maakt zelf rood licht, net als een lamp.": "Een tomaat geeft zelf geen licht.",
@@ -1241,10 +1241,10 @@
 "25 cm": "25 cm is te lang: per 100 g komt er 2 cm bij.",
 "50 cm": "50 cm krijg je als je de massa als lengte neemt."
 },
-"|Welk ontwerp voldoet aan alle eisen?|Ontwerp B": {
-"Ontwerp A": "Ontwerp A weegt 250 g; dat is te zwaar.",
-"Ontwerp C": "Ontwerp C draagt maar 1,5 kg; dat is te weinig.",
-"Ontwerp D": "Ontwerp D overspant maar 35 cm; dat is te kort."
+"|Welk ontwerp voldoet aan alle eisen?|Ontwerp Q": {
+"Ontwerp P": "Ontwerp P weegt 250 g; dat is te zwaar.",
+"Ontwerp R": "Ontwerp R draagt maar 1,5 kg; dat is te weinig.",
+"Ontwerp S": "Ontwerp S overspant maar 35 cm; dat is te kort."
 },
 "Je prototype haalt bij het testen één eis niet.|Wat doe je volgens de ontwerpcyclus?|Je past het ontwerp aan en test het opnieuw.": {
 "Je past het programma van eisen aan, zodat het klopt.": "De eisen pas je niet aan omdat het ontwerp ze niet haalt.",
@@ -1344,7 +1344,7 @@
 "Een verschil in kookpunt tussen de stoffen.": "Een verschil in kookpunt gebruik je bij destilleren.",
 "Een verschil in deeltjesgrootte, zoals bij een filter.": "Een verschil in deeltjesgrootte gebruik je bij filtreren."
 },
-"Een wasmachine heeft een metalen behuizing en een stekker met randaarde.|Waarom is die aarding nodig?|Als er stroom op de behuizing komt, loopt die weg via de aarddraad en schakelt de aardlekschakelaar de stroom uit.": {
+"Een wasmachine heeft een metalen behuizing en een stekker met randaarde.|Waarom is die aarding nodig?|Een lekstroom loopt via de aarddraad weg en de aardlekschakelaar slaat af.": {
 "Zo gebruikt de wasmachine minder stroom.": "Aarding bespaart geen stroom.",
 "Zonder aarde kan de stroom niet rondlopen en werkt de machine niet.": "De machine werkt ook zonder aarde; aarding is voor de veiligheid."
 }

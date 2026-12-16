@@ -1,6 +1,63 @@
 /* Uitleg per foute keuze ("waarom dit niet klopt") bij aardrijkskunde. Sleutel: context|vraag|goed antwoord. */
 (function () {
   var F = {
+/* Kaartvragen: wat de andere letters zijn (keuring 16-12). */
+"|Op de kaart zijn vier steden aangegeven. Welke letter geeft de stad met de grootste zeehaven van Europa aan?|A": {"B": "B is Amsterdam: de hoofdstad, aan het IJ.","C": "C is Eindhoven: de stad van de hightechindustrie in Brabant.","D": "D is Groningen: de grootste stad van het noorden."},
+"|Welke letter geeft de stad aan die het centrum is van de hightechindustrie in Nederland (Brainport)?|C": {"A": "A is Rotterdam: de grootste haven van Europa, aan de Nieuwe Waterweg.","B": "B is Amsterdam: de hoofdstad, aan het IJ.","D": "D is Groningen: de grootste stad van het noorden."},
+"|Welke provincie bestaat bijna helemaal uit land dat in de twintigste eeuw is drooggelegd?|A": {"B": "B is Drenthe: een provincie met zandgronden en hunebedden.","C": "C is Zeeland: een provincie van eilanden en zeearmen in het zuidwesten.","D": "D is Limburg: de provincie met de heuvels en de Vaalserberg."},
+"|In welke provincie vind je heuvels van kalksteen, het hoogste deel van Europees Nederland?|D": {"A": "A is Flevoland: de jongste provincie, bijna helemaal drooggelegd in de twintigste eeuw.","B": "B is Drenthe: een provincie met zandgronden en hunebedden.","C": "C is Zeeland: een provincie van eilanden en zeearmen in het zuidwesten."},
+"|In welke provincie liggen veel hunebedden op de zandgronden?|B": {"A": "A is Flevoland: de jongste provincie, bijna helemaal drooggelegd in de twintigste eeuw.","C": "C is Zeeland: een provincie van eilanden en zeearmen in het zuidwesten.","D": "D is Limburg: de provincie met de heuvels en de Vaalserberg."},
+"|In welk gebied liggen stuwwallen uit de ijstijd, nu met bossen en heide?|A": {"B": "B is de Noordoostpolder: een vlakke polder, drooggelegd in de jaren veertig.","C": "C is de Biesbosch: een zoetwatergetijdengebied met kreken en wilgenbossen.","D": "D is Twente: een gebied in Overijssel met essen en vroeger textielindustrie."},
+"|Welk gebied is een zoetwatergetijdengebied met kreken en wilgenbossen, ontstaan na een stormvloed in 1421?|C": {"A": "A is de Veluwe: een gebied met stuwwallen, bossen en heide.","B": "B is de Noordoostpolder: een vlakke polder, drooggelegd in de jaren veertig.","D": "D is Twente: een gebied in Overijssel met essen en vroeger textielindustrie."},
+"|In welk water staat een stormvloedkering die meestal openstaat, zodat eb en vloed blijven bestaan?|B": {"A": "A is de Westerschelde: de open zeearm naar Antwerpen, zonder dam.","C": "C is het IJsselmeer: het zoetwatermeer achter de Afsluitdijk.","D": "D is de Waddenzee: het getijdengebied tussen de eilanden en de kust."},
+"|Welk water is een groot zoetwatermeer, dat ontstond toen de Afsluitdijk werd aangelegd?|C": {"A": "A is de Westerschelde: de open zeearm naar Antwerpen, zonder dam.","B": "B is de Oosterschelde: de zeearm met de stormvloedkering die meestal openstaat.","D": "D is de Waddenzee: het getijdengebied tussen de eilanden en de kust."},
+"|Welk water is een getijdengebied dat bij eb voor een deel droogvalt en op de Werelderfgoedlijst staat?|D": {"A": "A is de Westerschelde: de open zeearm naar Antwerpen, zonder dam.","B": "B is de Oosterschelde: de zeearm met de stormvloedkering die meestal openstaat.","C": "C is het IJsselmeer: het zoetwatermeer achter de Afsluitdijk."},
+"|Door welke rivier stroomt het meeste Rijnwater naar zee?|A": {"B": "B is de IJssel: de Rijntak die naar het noorden stroomt, langs Deventer en Zwolle.","C": "C is de Maas: de regenrivier uit Frankrijk.","D": "D is het Noordzeekanaal: het kanaal van Amsterdam naar IJmuiden."},
+"|Welke verbinding gaf de haven van Amsterdam een directe vaarweg naar de Noordzee?|D": {"A": "A is de Waal: de grootste Rijntak, langs Nijmegen.","B": "B is de IJssel: de Rijntak die naar het noorden stroomt, langs Deventer en Zwolle.","C": "C is de Maas: de regenrivier uit Frankrijk."},
+"|Welke rivier komt uit Frankrijk en wordt vooral door regenwater gevoed, waardoor de waterstand sterk kan wisselen?|C": {"A": "A is de Waal: de grootste Rijntak, langs Nijmegen.","B": "B is de IJssel: de Rijntak die naar het noorden stroomt, langs Deventer en Zwolle.","D": "D is het Noordzeekanaal: het kanaal van Amsterdam naar IJmuiden."},
+"|Bij welke plaats stroomt de Rijn Nederland binnen?|B": {"A": "A is Vaals: de plaats bij het drielandenpunt en de Vaalserberg.","C": "C is Ter Apel: een plaats in het oosten van Groningen, bij de Duitse grens.","D": "D is Sluis: een plaats in Zeeuws-Vlaanderen, bij de Belgische grens."},
+"|Bij welke plaats komen de grenzen van Nederland, België en Duitsland samen?|A": {"B": "B is Lobith: de plaats waar de Rijn Nederland binnenstroomt.","C": "C is Ter Apel: een plaats in het oosten van Groningen, bij de Duitse grens.","D": "D is Sluis: een plaats in Zeeuws-Vlaanderen, bij de Belgische grens."},
+"|Welke plaats was vroeger een eiland in de Zuiderzee?|A": {"B": "B is Lelystad: een nieuwe stad op drooggelegde grond in Flevoland.","C": "C is Almere: de grootste nieuwe stad van Flevoland.","D": "D is Emmeloord: het centrum van de Noordoostpolder."},
+"|Rond welke plaats liggen bollenvelden op de zandgrond achter de duinen?|A": {"B": "B is Gouda: een kaasstad in het Groene Hart.","C": "C is Kinderdijk: de plaats met de negentien molens op de Werelderfgoedlijst.","D": "D is Naaldwijk: het centrum van het Westland, met heel veel kassen."},
+"|Rond welke plaats staan heel veel kassen voor groente en bloemen?|D": {"A": "A is Lisse: het centrum van de bollenvelden achter de duinen.","B": "B is Gouda: een kaasstad in het Groene Hart.","C": "C is Kinderdijk: de plaats met de negentien molens op de Werelderfgoedlijst."},
+"|Bij welke plaats staan negentien molens die vroeger een polder droog hielden en op de Werelderfgoedlijst staan?|C": {"A": "A is Lisse: het centrum van de bollenvelden achter de duinen.","B": "B is Gouda: een kaasstad in het Groene Hart.","D": "D is Naaldwijk: het centrum van het Westland, met heel veel kassen."},
+"|Welke stad ligt in Twente en was lange tijd een centrum van de textielindustrie?|A": {"B": "B is Nijmegen: de oudste stad van Nederland, aan de Waal.","C": "C is Deventer: een Hanzestad aan de IJssel.","D": "D is Zwolle: een Hanzestad en de hoofdstad van Overijssel."},
+"|Welke stad ligt aan de Waal en geldt als de oudste stad van Nederland?|B": {"A": "A is Enschede: de grootste stad van Twente, vroeger een textielstad.","C": "C is Deventer: een Hanzestad aan de IJssel.","D": "D is Zwolle: een Hanzestad en de hoofdstad van Overijssel."},
+"|Welk Waddeneiland is het grootste en ligt vlak bij Den Helder?|A": {"B": "B is Vlieland: een klein Waddeneiland met maar één dorp.","C": "C is Terschelling: een Waddeneiland tussen Vlieland en Ameland.","D": "D is Ameland: een Waddeneiland voor de Friese kust."},
+"|In welke provincie ligt het grote aardgasveld waar door de gaswinning aardbevingen ontstonden?|A": {"B": "B is Friesland: de provincie waar ook het Fries een officiële taal is.","C": "C is Overijssel: een provincie in het oosten, met Twente en Zwolle.","D": "D is Noord-Brabant: een provincie in het zuiden, met Eindhoven."},
+"|In welke provincie is naast het Nederlands nog een officiële taal erkend?|B": {"A": "A is Groningen: de grootste stad van het noorden.","C": "C is Overijssel: een provincie in het oosten, met Twente en Zwolle.","D": "D is Noord-Brabant: een provincie in het zuiden, met Eindhoven."},
+"|Welke rivier stroomt van de Alpen naar de Noordzee en is de drukste binnenvaartroute van Europa?|A": {"B": "B is de Donau: de rivier door tien landen naar de Zwarte Zee.","C": "C is de Rhône: de rivier via Lyon naar de Middellandse Zee.","D": "D is de Elbe: de rivier door Duitsland, langs Hamburg naar de Noordzee."},
+"|Welke rivier stroomt door tien landen en mondt uit in de Zwarte Zee?|B": {"A": "A is de Rijn: de rivier van de Alpen naar de Noordzee.","C": "C is de Rhône: de rivier via Lyon naar de Middellandse Zee.","D": "D is de Elbe: de rivier door Duitsland, langs Hamburg naar de Noordzee."},
+"|Welke rivier stroomt via Lyon naar de Middellandse Zee?|C": {"A": "A is de Rijn: de rivier van de Alpen naar de Noordzee.","B": "B is de Donau: de rivier door tien landen naar de Zwarte Zee.","D": "D is de Elbe: de rivier door Duitsland, langs Hamburg naar de Noordzee."},
+"|Welk gebergte vormt een natuurlijke grens tussen Frankrijk en Spanje?|B": {"A": "A is de Alpen: het hoogste gebergte van Europa.","C": "C is de Karpaten: een gebergte in Oost-Europa, in een boog door Roemenië en Slowakije.","D": "D is de Scandinavisch Hoogland: het gebergte van Noorwegen en Zweden, met fjorden aan de kust."},
+"|Welk gebergte is het hoogste van West-Europa en ontstond doordat de Afrikaanse plaat tegen de Euraziatische plaat drukt?|A": {"B": "B is de Pyreneeën: het gebergte tussen Frankrijk en Spanje.","C": "C is de Karpaten: een gebergte in Oost-Europa, in een boog door Roemenië en Slowakije.","D": "D is de Scandinavisch Hoogland: het gebergte van Noorwegen en Zweden, met fjorden aan de kust."},
+"|In welk gebergte vind je aan de kust veel fjorden, uitgeschuurd door gletsjers in de ijstijd?|D": {"A": "A is de Alpen: het hoogste gebergte van Europa.","B": "B is de Pyreneeën: het gebergte tussen Frankrijk en Spanje.","C": "C is de Karpaten: een gebergte in Oost-Europa, in een boog door Roemenië en Slowakije."},
+"|In welke stad heeft het Europees Parlement zijn officiële zetel?|C": {"A": "A is Frankfurt: de stad van de Europese Centrale Bank.","B": "B is Brussel: de stad van de Europese Commissie.","D": "D is Genève: een Zwitserse stad met veel VN-organisaties; Zwitserland is geen lid van de EU."},
+"|In welke stad heeft de Europese Commissie haar hoofdkantoor?|B": {"A": "A is Frankfurt: de stad van de Europese Centrale Bank.","C": "C is Straatsburg: de officiële zetel van het Europees Parlement.","D": "D is Genève: een Zwitserse stad met veel VN-organisaties; Zwitserland is geen lid van de EU."},
+"|Welk van deze vier landen is lid van de Europese Unie?|D": {"A": "A is Noorwegen: geen lid van de EU; het land stemde twee keer tegen.","B": "B is Zwitserland: geen lid van de EU, met vier officiële talen.","C": "C is Verenigd Koninkrijk: sinds 2020 geen lid meer van de EU."},
+"|In welk land is Nederlands een van de officiële talen?|A": {"B": "B is Zwitserland: geen lid van de EU, met vier officiële talen.","C": "C is Portugal: het land waar Portugees de officiële taal is.","D": "D is Oostenrijk: een Alpenland waar Duits de officiële taal is."},
+"|In welk land zijn er vier officiële talen: Duits, Frans, Italiaans en Reto-Romaans?|B": {"A": "A is België: het land waar Nederlands, Frans en Duits officiële talen zijn.","C": "C is Portugal: het land waar Portugees de officiële taal is.","D": "D is Oostenrijk: een Alpenland waar Duits de officiële taal is."},
+"|Welke stad ligt in het Ruhrgebied, vroeger het grootste steenkool- en staalgebied van Europa?|A": {"B": "B is München: de grootste stad van Beieren, in het zuiden van Duitsland.","C": "C is Hamburg: de havenstad aan de Elbe.","D": "D is Berlijn: de hoofdstad van Duitsland, ver van zee."},
+"|Welke stad heeft de grootste zeehaven van Duitsland, aan de Elbe?|C": {"A": "A is Essen: een stad in het Ruhrgebied.","B": "B is München: de grootste stad van Beieren, in het zuiden van Duitsland.","D": "D is Berlijn: de hoofdstad van Duitsland, ver van zee."},
+"|Welke stad heeft een Middellandse Zeeklimaat?|A": {"B": "B is Oslo: een stad in het noorden met een koud zeeklimaat.","C": "C is Warschau: een stad in het binnenland met een landklimaat.","D": "D is Dublin: een stad met een zeeklimaat: zachte winters en koele zomers."},
+"|Welke stad heeft het grootste verschil in temperatuur tussen zomer en winter, omdat ze het verst van de oceaan ligt?|C": {"A": "A is Athene: een stad met een Middellandse Zeeklimaat.","B": "B is Oslo: een stad in het noorden met een koud zeeklimaat.","D": "D is Dublin: een stad met een zeeklimaat: zachte winters en koele zomers."},
+"|Bij welke stad ligt een actieve vulkaan?|A": {"B": "B is Wenen: de hoofdstad van Oostenrijk, aan de Donau, zonder vulkaan.","C": "C is Lyon: een Franse stad aan de Rhône, zonder actieve vulkaan.","D": "D is Krakau: een Poolse stad, zonder vulkaan."},
+"|Welk gebied heeft een tropisch regenwoudklimaat?|B": {"A": "A is de Sahara: een woestijn met hoge luchtdruk rond de keerkring.","C": "C is de Himalaya: het gebergte waar de Indische plaat tegen Azië botst.","D": "D is Siberië: een gebied met taiga en strenge winters."},
+"|Welk gebergte ontstond doordat de Indische plaat tegen de Euraziatische plaat botst?|C": {"A": "A is de Sahara: een woestijn met hoge luchtdruk rond de keerkring.","B": "B is het Amazonegebied: tropisch regenwoud rond de evenaar.","D": "D is Siberië: een gebied met taiga en strenge winters."},
+"|In welk gebied is het droog doordat er rond de keerkring vaak hoge luchtdruk ligt?|A": {"B": "B is het Amazonegebied: tropisch regenwoud rond de evenaar.","C": "C is de Himalaya: het gebergte waar de Indische plaat tegen Azië botst.","D": "D is Siberië: een gebied met taiga en strenge winters."},
+"|Welk gebied heeft vooral naaldbos (taiga) en strenge winters?|D": {"A": "A is de Sahara: een woestijn met hoge luchtdruk rond de keerkring.","B": "B is het Amazonegebied: tropisch regenwoud rond de evenaar.","C": "C is de Himalaya: het gebergte waar de Indische plaat tegen Azië botst."},
+"|Langs welke rivier wonen bijna alle mensen van een woestijnland, omdat er verder geen water is?|A": {"B": "B is de Amazone: de rivier die verreweg het meeste water naar zee voert.","C": "C is de Mississippi: de grootste rivier van de Verenigde Staten.","D": "D is de Ganges: de heilige rivier van de hindoes."},
+"|Welke rivier voert verreweg het meeste water naar zee?|B": {"A": "A is de Nijl: de rivier waarlangs bijna alle Egyptenaren wonen.","C": "C is de Mississippi: de grootste rivier van de Verenigde Staten.","D": "D is de Ganges: de heilige rivier van de hindoes."},
+"|Langs welke rivier liggen plaatsen die heilig zijn voor hindoes?|D": {"A": "A is de Nijl: de rivier waarlangs bijna alle Egyptenaren wonen.","B": "B is de Amazone: de rivier die verreweg het meeste water naar zee voert.","C": "C is de Mississippi: de grootste rivier van de Verenigde Staten."},
+"|Welk land heeft sinds 2023 de meeste inwoners van de wereld?|A": {"B": "B is China: het land met de op één na meeste inwoners, waar de bevolking nu krimpt.","C": "C is Nigeria: een land in Afrika met snelle groei door veel kinderen per vrouw.","D": "D is Brazilië: het land waar Portugees de officiële taal is."},
+"|Welk land heeft de snelste procentuele bevolkingsgroei, omdat er veel kinderen per vrouw worden geboren?|C": {"A": "A is India: sinds 2023 het land met de meeste inwoners.","B": "B is China: het land met de op één na meeste inwoners, waar de bevolking nu krimpt.","D": "D is Brazilië: het land waar Portugees de officiële taal is."},
+"|In welk land is Portugees de officiële taal?|D": {"A": "A is India: sinds 2023 het land met de meeste inwoners.","B": "B is China: het land met de op één na meeste inwoners, waar de bevolking nu krimpt.","C": "C is Nigeria: een land in Afrika met snelle groei door veel kinderen per vrouw."},
+"|In welk land wonen de meeste moslims van de wereld?|A": {"B": "B is Thailand: een land waar het boeddhisme de grootste godsdienst is.","C": "C is Italië: een Europees land waar het christendom de grootste godsdienst is.","D": "D is Suriname: het land waar Nederlands de officiële taal is."},
+"|In welk land is het boeddhisme de grootste godsdienst?|B": {"A": "A is Indonesië: het land met de meeste moslims ter wereld.","C": "C is Italië: een Europees land waar het christendom de grootste godsdienst is.","D": "D is Suriname: het land waar Nederlands de officiële taal is."},
+"|In welk land is Nederlands de officiële taal, door de koloniale geschiedenis?|D": {"A": "A is Indonesië: het land met de meeste moslims ter wereld.","B": "B is Thailand: een land waar het boeddhisme de grootste godsdienst is.","C": "C is Italië: een Europees land waar het christendom de grootste godsdienst is."},
+"|Welk land ligt op de grens van platen en heeft daardoor veel aardbevingen en vulkanen?|A": {"B": "B is Australië: een continent midden op een plaat, met weinig aardbevingen.","C": "C is Egypte: een woestijnland aan de Nijl, niet in de Sahel.","D": "D is Brazilië: het land waar Portugees de officiële taal is."},
+"|Welk land ligt in de Sahel, waar droogte en woestijnvorming grote problemen zijn?|A": {"B": "B is Zuid-Afrika: een land in het zuiden van Afrika, ver van de Sahel.","C": "C is Marokko: een land in het noordwesten van Afrika, aan de Middellandse Zee.","D": "D is Egypte: een woestijnland aan de Nijl, niet in de Sahel."},
+"|Welke stad heeft de grootste containerhaven van de wereld?|A": {"B": "B is Dubai: een grote haven aan de Perzische Golf, maar kleiner dan Sjanghai.","C": "C is Lagos: de grootste stad en haven van Nigeria.","D": "D is Mumbai: de grootste havenstad van India, kleiner dan Sjanghai."},
 "|Welke vraag is een verklarende vraag?|Waarom liggen veel grote steden aan een rivier of aan zee?": {
 "Waar ligt de haven van Rotterdam precies?": "Waar iets ligt, is een beschrijvende vraag.",
 "Hoe kunnen we overstromingen in steden voorkomen?": "Hoe je iets voorkomt, is een oplossende vraag.",
@@ -107,7 +164,7 @@
 "Het aantal toeristen per maand in een gebied": "Een klimaatgrafiek gaat over temperatuur en neerslag, niet over toeristen."
 },
 "|Hoe ontstaan de seizoenen?|Doordat de aardas scheef staat terwijl de aarde om de zon draait": {
-"Doordat de afstand tussen de aarde en de zon verandert": "De afstand tot de zon verschilt maar weinig; in januari staan we er zelfs het dichtst bij.",
+"Doordat de afstand tussen de aarde en de zon in de loop van het jaar verandert": "De afstand tot de zon verschilt maar weinig; in januari staan we er zelfs het dichtst bij.",
 "Doordat de aarde om haar as draait": "Door de draaiing om de as krijg je dag en nacht, geen seizoenen.",
 "Doordat de zon soms feller schijnt": "De zon schijnt het hele jaar ongeveer even fel."
 },
@@ -134,12 +191,12 @@
 "Warschau ligt op ongeveer dezelfde breedte als Amsterdam, maar heeft koudere winters.|Waarom?|Amsterdam ligt dicht bij zee en de wind komt vaak van zee.": {
 "Amsterdam ligt een stuk dichter bij de evenaar.": "Warschau en Amsterdam liggen ongeveer even ver van de evenaar.",
 "Warschau ligt veel hoger, midden in de bergen.": "Warschau ligt in een vlakte, niet in de bergen.",
-"In Warschau schijnt de zon in de winter minder.": "De zon schijnt op dezelfde breedte ongeveer even lang; het verschil zit in de zee."
+"In Warschau schijnt de zon in de winter minder uren per dag dan in Amsterdam.": "De zon schijnt op dezelfde breedte ongeveer even lang; het verschil zit in de zee."
 },
 "|Waarom is het in de Sahara zo droog?|Er ligt vaak hoge luchtdruk, waarbij dalende lucht weinig wolken vormt.": {
 "Er waait bijna altijd een vochtige wind vanaf de zee.": "Bij een vochtige zeewind zou het juist vaak regenen.",
 "De Sahara ligt heel hoog, waardoor wolken eronder blijven.": "De Sahara ligt grotendeels laag; wolken komen er gewoon overheen.",
-"De Sahara ligt precies op de evenaar, waar het nooit regent.": "Op de evenaar regent het juist veel; de Sahara ligt bij de keerkring."
+"De Sahara ligt precies op de evenaar, waar het door de hitte bijna nooit regent.": "Op de evenaar regent het juist veel; de Sahara ligt bij de keerkring."
 },
 "|Wat gebeurt er met de temperatuur als je een berg op gaat?|Die daalt, gemiddeld ongeveer 0,6 °C per 100 meter.": {
 "Die stijgt, want je komt dichter bij de zon.": "Hoger op de berg wordt het juist kouder; de afstand tot de zon verandert nauwelijks.",
@@ -158,7 +215,7 @@
 },
 "|Wat is de belangrijkste oorzaak van de huidige klimaatverandering?|De uitstoot van broeikasgassen zoals CO₂ door de mens": {
 "Het gat in de ozonlaag boven de Zuidpool": "Het ozongat laat meer uv-straling door, maar is niet de hoofdoorzaak van opwarming.",
-"Grote vulkaanuitbarstingen in de laatste eeuw": "Vulkanen koelen de aarde soms juist even af.",
+"Grote vulkaanuitbarstingen in de laatste honderd jaar": "Vulkanen koelen de aarde soms juist even af.",
 "De aarde komt steeds dichter bij de zon": "De afstand tot de zon is niet veranderd."
 },
 "|Wat is een gevolg van klimaatverandering voor Nederland?|De zeespiegel stijgt en er vallen vaker heftige buien.": {
@@ -168,7 +225,7 @@
 },
 "|Welke rij bestaat uit weerelementen?|Temperatuur, neerslag, wind, luchtdruk en bewolking": {
 "Bergen, rivieren, meren, zeeën en bossen": "Bergen, rivieren en bossen zijn landschapselementen.",
-"Klimaatzones, vegetatiezones en seizoenen": "Klimaat- en vegetatiezones zijn geen weerelementen.",
+"Klimaatzones, vegetatiezones, seizoenen en getijden": "Klimaat- en vegetatiezones zijn geen weerelementen.",
 "Breedtegraden, lengtegraden en tijdzones": "Breedte- en lengtegraden zijn coördinaten op een kaart."
 },
 "Op de weerkaart van vanavond nadert vanaf de Atlantische Oceaan een lagedrukgebied.|Wat voor weer kun je morgen verwachten?|Wolken, wind en regen, omdat de lucht opstijgt": {
@@ -187,14 +244,14 @@
 "Op Texel": "Texel heeft duinen, geen heuvellandschap."
 },
 "|Hoe zijn de heuvels van de Veluwe ontstaan?|Landijs duwde in een ijstijd zand en grind op tot stuwwallen.": {
-"Vulkanen bouwden er heuvels op van as en lava.": "Nederland heeft geen vulkanen.",
+"Vulkanen bouwden er heuvels op van as en lava.": "Op de Veluwe zijn nooit vulkanen geweest.",
 "De zee zette er zand af toen het land onder water lag.": "Zand van de zee vormt duinen, geen stuwwallen.",
 "Mensen groeven er veen af en lieten zandheuvels achter.": "Veen afgraven maakt meren en lage polders, geen heuvels."
 },
 "|Hoe zijn de duinen langs de Nederlandse kust ontstaan?|De wind blies zand van het strand landinwaarts.": {
 "Landijs schoof het zand op.": "Landijs maakte stuwwallen, niet de duinen.",
 "Rivieren zetten het zand af.": "Rivieren zetten zand en klei af in het rivierengebied.",
-"Door aardbevingen kwam de grond omhoog.": "Nederland heeft geen grote aardbevingen die duinen maakten."
+"Door aardbevingen kwam de grond langs de kust omhoog.": "Nederland heeft geen grote aardbevingen die duinen maakten."
 },
 "Op een kaart van Noord-Holland zie je ten noorden van Amsterdam een gebied met kaarsrechte wegen en sloten. Het ligt een paar meter onder zeeniveau en heet de Beemster.|Waarom heeft de Beemster rechte wegen, rechte sloten en rechthoekige kavels?|Het is een drooggemalen meer dat volgens een plan is ingedeeld.": {
 "De boeren hebben de sloten in de loop der eeuwen zelf gegraven.": "Sloten die boeren in de loop van de eeuwen groeven, lopen vaak krom.",
@@ -216,7 +273,7 @@
 "Noordwest-Europa": "Noordwest-Europa is dicht bevolkt."
 },
 "|Wat verklaart vooral dat er in Bangladesh zoveel mensen wonen?|Vruchtbare rivierklei en een klimaat waarin veel rijst groeit": {
-"Veel olie en gas in de bodem van het land": "Olie en gas verklaren niet dat er zoveel mensen wonen.",
+"Veel olie en gas in de bodem, waardoor er in het land veel banen in de industrie zijn": "Olie en gas verklaren niet dat er zoveel mensen wonen.",
 "Een koel klimaat met weinig ziekten": "Bangladesh heeft een warm, vochtig klimaat.",
 "Veel hooggebergte met mijnen en fabrieken": "Bangladesh is vooral laag en vlak, geen hooggebergte."
 },
@@ -228,7 +285,7 @@
 "|Wat is een oorzaak van vergrijzing in Nederland?|Mensen leven langer en er worden minder kinderen geboren.": {
 "Er komen veel jonge migranten naar Nederland.": "Jonge migranten maken de bevolking juist jonger.",
 "De kindersterfte is de laatste jaren gestegen.": "De kindersterfte is in Nederland heel laag en daalt nog.",
-"Mensen gaan steeds eerder met pensioen.": "Eerder met pensioen gaan verandert de leeftijdsopbouw niet."
+"Mensen gaan steeds eerder met pensioen en stoppen dus jonger met werken.": "Eerder met pensioen gaan verandert de leeftijdsopbouw niet."
 },
 "|Wat beschrijft het model van de demografische transitie?|De overgang van hoge naar lage geboorte- en sterftecijfers": {
 "De verhuizing van mensen van het platteland naar de stad": "Verhuizen naar de stad heet urbanisatie.",
@@ -293,12 +350,12 @@
 "|Waarom ligt er bij Rotterdam veel (petro)chemische industrie?|Grondstoffen komen per schip binnen en worden daar meteen verwerkt.": {
 "Rotterdam heeft eigen olievelden onder de stad.": "Nederland heeft geen grote olievelden onder Rotterdam; de olie komt per schip.",
 "In Rotterdam zijn de lonen het laagst van heel Europa.": "De lonen in Nederland zijn juist hoog.",
-"Fabrieken mogen in Nederland alleen aan de kust staan.": "Er is geen regel dat fabrieken aan de kust moeten staan."
+"Fabrieken mogen in Nederland volgens de wet alleen aan de kust gebouwd worden.": "Er is geen regel dat fabrieken aan de kust moeten staan."
 },
 "|Welk gebied is een centrum van de hightechindustrie in Nederland?|De regio rond Eindhoven": {
 "De Waddeneilanden": "Op de Waddeneilanden is vooral toerisme.",
 "De Veluwe": "De Veluwe is vooral natuur en toerisme.",
-"Zeeuws-Vlaanderen": "Zeeuws-Vlaanderen heeft vooral landbouw en wat industrie."
+"Zeeuws-Vlaanderen bij Terneuzen": "Zeeuws-Vlaanderen heeft vooral landbouw en wat industrie."
 },
 "|Welk gebied staat wereldwijd bekend om bedrijven in computers en internet?|Silicon Valley": {
 "Het Ruhrgebied": "Het Ruhrgebied is bekend om steenkool en staal.",
@@ -345,7 +402,7 @@
 "Ze hebben te weinig inwoners om werk te doen.": "Veel arme landen hebben juist een snel groeiende bevolking."
 },
 "In Niger, in de Sahel, krijgt een vrouw gemiddeld zes of meer kinderen. De meeste gezinnen leven van de landbouw.|Waarom hebben veel arme boerengezinnen op het platteland veel kinderen?|Kinderen helpen mee op het land en zorgen later voor hun ouders.": {
-"Ouders krijgen een uitkering van de staat per kind.": "In arme landen is er meestal geen kinderbijslag van de staat.",
+"Ouders krijgen van de staat voor elk kind een uitkering, dus meer kinderen geeft meer geld.": "In arme landen is er meestal geen kinderbijslag van de staat.",
 "Er is genoeg geld voor grote huizen met veel kamers.": "Arme gezinnen hebben juist kleine huizen.",
 "Kinderen hoeven op het platteland niet naar school.": "Kinderen gaan er vaak wel naar school; het gaat om hun hulp op het land."
 },
@@ -401,7 +458,7 @@
 "|Wat houdt de interne markt van de EU in?|Vrij verkeer van goederen, diensten, personen en kapitaal": {
 "Alle landen moeten dezelfde belastingen heffen.": "Landen houden hun eigen belastingen.",
 "Elk land mag alleen eigen producten verkopen.": "Op de interne markt mag je juist overal verkopen.",
-"Er komt één Europees leger.": "Er is geen Europees leger."
+"Er komt één Europees leger voor alle landen samen.": "Er is geen Europees leger."
 },
 "|Welke godsdienst heeft de meeste aanhangers in India?|Het hindoeïsme": {
 "De islam": "De islam is in India de tweede godsdienst.",
@@ -436,7 +493,7 @@
 "|Hoe zijn de Alpen ontstaan?|Door de botsing van de Afrikaanse en de Euraziatische plaat": {
 "Door een enorme vulkaanuitbarsting in de ijstijd": "De Alpen zijn geen vulkanen; ze zijn opgeplooid gesteente.",
 "Doordat de zee er dikke lagen zand afzette": "Afzetting van zand maakt lagen, maar geen hooggebergte.",
-"Doordat landijs alle gesteenten opstuwde": "Landijs heeft de dalen uitgeslepen, maar het gebergte niet gemaakt."
+"Doordat landijs in de ijstijd alle gesteenten tot hoge bergen opstuwde": "Landijs heeft de dalen uitgeslepen, maar het gebergte niet gemaakt."
 },
 "|Waar ontstaan de meeste vulkanen en aardbevingen?|Langs de randen van de aardplaten": {
 "Midden op de grote aardplaten": "Midden op een plaat is het juist rustig.",
@@ -453,12 +510,12 @@
 "Het ontstaan van een vulkaan op de zeebodem": "Een vulkaan op de zeebodem is geen erosie.",
 "Het omhoogkomen van de bodem door plaatbewegingen": "Omhoogkomen door platen is een endogene kracht."
 },
-"|Hoe is een rivierdelta, zoals die van de Rijn en de Maas, ontstaan?|De rivier zette bij de monding zand en klei af.": {
+"|Hoe is een rivierdelta, zoals die van de Rijn en de Maas, ontstaan?|Doordat de rivier bij de monding zand en klei afzette": {
 "Door een aardbeving": "Een aardbeving maakt geen nieuw land met lagen zand en klei.",
-"Doordat landijs het gebied uitschuurde": "Landijs schuurt juist dalen uit; een delta ontstaat door afzetting."
+"Doordat landijs in de ijstijd het hele gebied uitschuurde tot een laagte": "Landijs schuurt juist dalen uit; een delta ontstaat door afzetting."
 },
 "|Wat is een tsunami?|Een vloedgolf door een beving onder de zeebodem": {
-"Een hevige storm met veel regen en wind": "Een storm met regen is een orkaan of cycloon.",
+"Een hevige storm met veel regen en wind": "Een storm komt door wind; een tsunami ontstaat door een beving onder de zeebodem.",
 "Een overstroming van een rivier na veel regen": "Een rivier die overstroomt, is geen tsunami.",
 "Een hoge golf door eb en vloed bij volle maan": "Eb en vloed geven geen tsunami."
 },
@@ -478,7 +535,7 @@
 },
 "|Hoe is de Himalaya ontstaan?|Door de botsing van de Indische en de Euraziatische plaat": {
 "Door vulkanen op de Midden-Atlantische Rug": "De Midden-Atlantische Rug ligt in de oceaan, ver van de Himalaya.",
-"Doordat de Ganges dikke lagen zand afzette": "Een rivier maakt geen hooggebergte.",
+"Doordat de Ganges in miljoenen jaren dikke lagen zand en klei afzette": "Een rivier maakt geen hooggebergte.",
 "Door een grote meteorietinslag in Azië": "Een meteoriet maakt een krater, geen gebergte."
 },
 "|Welke energiebron is fossiel?|Aardgas": {
@@ -489,7 +546,7 @@
 "|Welke duurzame energiebron wordt in Nederland op zee steeds meer gebruikt?|Windenergie": {
 "Aardolie": "Aardolie is fossiel en niet duurzaam.",
 "Steenkool": "Steenkool is fossiel en niet duurzaam.",
-"Kernenergie": "Kernenergie wordt niet op zee opgewekt."
+"Kernenergie": "Kernenergie is geen duurzame bron: uranium raakt op. Bovendien staat er geen kerncentrale op zee."
 },
 "|Waar staat de kerncentrale die in Nederland stroom levert?|In Borssele": {
 "In Groningen": "In Groningen werd aardgas gewonnen; daar staat geen kerncentrale.",
@@ -512,7 +569,7 @@
 "|Waarom is Nederland gestopt met gaswinning uit het Groningenveld?|De gaswinning veroorzaakte aardbevingen en schade aan huizen.": {
 "Het gas in het Groningenveld was helemaal op.": "Er zit nog gas in het veld; het werd gestopt vanwege de bevingen.",
 "Gas mag in Europa niet meer gebruikt worden.": "Gas wordt in Europa nog volop gebruikt.",
-"Het gasveld lag onder een beschermd natuurgebied.": "De reden was de schade door aardbevingen, niet natuurbescherming."
+"Het gasveld lag onder een beschermd natuurgebied, de Waddenzee, waar boren verboden is.": "De reden was de schade door aardbevingen, niet natuurbescherming."
 },
 "|Welk deel van al het water op aarde is zoet?|Ongeveer 3 procent": {
 "Ongeveer 30 procent": "30 procent is veel te veel.",
@@ -522,7 +579,7 @@
 "|Waar zit het meeste zoete water op aarde?|In ijskappen en gletsjers": {
 "In rivieren en beken": "In rivieren zit maar heel weinig zoet water.",
 "In grote meren": "In meren zit minder dan in ijs en grondwater.",
-"In wolken in de lucht": "In de lucht zit maar een heel klein deel."
+"In wolken en waterdamp in de lucht": "In de lucht zit maar een heel klein deel."
 },
 "Boeren in de polders van West-Nederland merken dat hun slootwater en hun grond steeds zouter worden.|Waardoor komt dat?|Door zeespiegelstijging en bodemdaling komt zout water omhoog.": {
 "Er wordt in de winter veel zout gestrooid op de wegen.": "Strooizout komt vooral langs wegen terecht, niet in hele polders.",
@@ -547,7 +604,7 @@
 "|Welke maatregel hoort bij Ruimte voor de Rivier?|Dijken landinwaarts verleggen, zodat de rivier meer ruimte heeft": {
 "De rivier smaller maken met hoge betonnen muren": "Smaller maken geeft de rivier juist minder ruimte.",
 "De rivier in de steden helemaal overkappen": "Overkappen maakt de rivier niet breder.",
-"Meer huizen bouwen in de uiterwaarden langs de rivier": "Bouwen in de uiterwaarden neemt ruimte van de rivier af."
+"Meer huizen bouwen in de uiterwaarden, zodat de dijken beter worden onderhouden": "Bouwen in de uiterwaarden neemt ruimte van de rivier af."
 },
 "Bij Lobith, waar de Rijn Nederland binnenkomt, staat het water in het voorjaar vaak hoog.|Waardoor komt dat?|Smeltwater uit de Alpen en veel regen komen samen.": {
 "De zee duwt het water elk voorjaar de rivier op.": "De zee duwt niet tot Lobith; dat ligt ver landinwaarts.",
@@ -556,7 +613,7 @@
 },
 "|Wat is een gevolg van een gebrek aan schoon drinkwater?|Ziekten zoals diarree en cholera verspreiden zich snel.": {
 "Mensen worden juist langer en sterker.": "Vies water maakt mensen juist ziek.",
-"Er groeien juist meer gewassen op het land.": "Vies water maakt gewassen niet beter."
+"Er groeien juist meer gewassen, omdat boeren het vuile water op het land gebruiken.": "Vies water maakt gewassen niet beter."
 },
 "|Welke uitspraak beschrijft het patroon op de kaart het best?|De dichtstbevolkte provincies liggen in het westen.": {
 "De dichtstbevolkte provincies liggen aan de grens.": "De grensprovincies in het oosten zijn juist minder dicht bevolkt.",
@@ -564,7 +621,7 @@
 "Alle provincies aan zee zijn dun bevolkt.": "Noord- en Zuid-Holland liggen aan zee en zijn juist dicht bevolkt."
 },
 "|Hoe verklaar je het patroon op de kaart het best?|In het westen liggen de grote steden met veel werk, havens en voorzieningen.": {
-"In het westen is de grond hoger en dus veiliger om te wonen.": "Het westen is juist laag; veel land ligt daar onder zeeniveau.",
+"In het westen ligt de grond hoger dan in het oosten en is het dus veiliger om te wonen.": "Het westen is juist laag; veel land ligt daar onder zeeniveau.",
 "In het oosten is het klimaat te koud voor veel mensen.": "Het klimaat in het oosten verschilt nauwelijks van dat in het westen.",
 "In het oosten mag de overheid geen nieuwe huizen bouwen.": "Ook in het oosten wordt gebouwd; er is geen verbod op nieuwe huizen."
 },
@@ -584,7 +641,7 @@
 "Woestijnklimaat": "Een woestijnklimaat is heel droog; hier valt in elke maand regen."
 },
 "|Hoeveel scheelt de temperatuur ongeveer tussen de warmste en de koudste maand?|Ongeveer 25 °C": {
-"Ongeveer 13 °C": "13 °C is het verschil tussen juli en april, niet tussen de warmste en de koudste maand.",
+"Ongeveer 13 °C": "13 °C is ongeveer de temperatuur in mei. Je moet het verschil nemen tussen de warmste en de koudste maand.",
 "Ongeveer 19 °C": "19 °C is de temperatuur in juli; je moet het verschil met januari (−6 °C) nemen.",
 "Ongeveer 6 °C": "6 °C is de koudste temperatuur zonder minteken; het verschil is 19 − (−6)."
 },
@@ -626,7 +683,7 @@
 "|Wat laat de piramide van land Q zien?|Vergrijzing en ontgroening": {
 "Een geboortegolf": "Bij een geboortegolf zie je een brede band bij één leeftijdsgroep jonge kinderen; hier zijn de jongste groepen smal.",
 "Een hoge kindersterfte": "Hoge kindersterfte geeft een brede basis die snel smaller wordt; die zie je bij land Q niet.",
-"Veel jonge migranten": "Jonge migranten maken de groepen van 20 tot 35 jaar breder; hier zijn de oudere groepen het breedst."
+"Veel jonge migranten die gezinnen stichten": "Jonge migranten maken de groepen van 20 tot 35 jaar breder; hier zijn de oudere groepen het breedst."
 },
 "|In welke fase van de demografische transitie zit land Q waarschijnlijk?|De laatste fase: geboorte en sterfte zijn allebei laag.": {
 "De eerste fase: geboorte en sterfte zijn allebei hoog.": "In de eerste fase is de piramide onderaan heel breed; bij land Q is die juist smal.",
@@ -675,7 +732,7 @@
 },
 "|Waarom krijgen vrouwen in land A gemiddeld veel meer kinderen dan in land C?|Kinderen helpen mee op het land en zorgen later voor hun ouders.": {
 "In land A zijn de huizen groter dan in land C.": "De grootte van de huizen verklaart niet waarom gezinnen groter zijn.",
-"In land A hoeven kinderen niet naar school.": "Ook in arme landen gaan veel kinderen naar school; dat is niet de verklaring.",
+"In land A hoeven kinderen niet naar school, dus hebben ouders meer tijd.": "Ook in arme landen gaan veel kinderen naar school; dat is niet de verklaring.",
 "De mensen in land A worden ouder.": "De mensen in land A worden juist minder oud (62 jaar)."
 },
 "|Met hoeveel inwoners groeide deze gemeente in één jaar?|500": {
@@ -696,7 +753,7 @@
 "|Hoe hoog ligt punt A?|Hoger dan 50 meter": {
 "Tussen 40 en 50 meter": "A ligt binnen de lijn van 50 meter, dus hoger.",
 "Lager dan 10 meter": "Lager dan 10 meter is de voet van de heuvel.",
-"Precies 30 meter": "Op een hoogtelijnenkaart lees je geen precieze 30 meter af voor punt A."
+"Precies 30 meter": "Punt A ligt binnen de lijn van 50 meter. Het ligt dus hoger dan 50 meter, niet op 30 meter."
 },
 "Op een kaart met schaal 1 : 250.000 meet je 6 cm tussen twee steden.|Hoe ver is dat in werkelijkheid?|15 km": {
 "1,5 km": "Je bent een nul vergeten: 6 × 250.000 cm = 1.500.000 cm = 15 km.",
@@ -761,7 +818,7 @@
 "|Hoe ontstaat een delta?|Een rivier zet zand en klei af waar ze langzaam de zee in stroomt.": {
 "De zee slijt een baai uit in de kust.": "Als de zee een baai uitslijt, gaat er land weg in plaats van dat er land bij komt.",
 "Een gletsjer duwt zand op tot een eiland.": "Een gletsjer duwt een stuwwal op, geen delta.",
-"Een rivier slijt een diep dal uit in de bergen.": "Een diep rivierdal in de bergen ontstaat bij de bovenloop, niet bij de monding."
+"Een rivier slijt in de bergen een diep dal uit en voert het puin mee.": "Een diep rivierdal in de bergen ontstaat bij de bovenloop, niet bij de monding."
 },
 "Ongeveer twee derde van het zoete water op aarde zit vast als ijs.|Waar zit het grootste deel van de rest?|In het grondwater, diep in de bodem": {
 "In rivieren en zoetwatermeren": "In rivieren en meren zit maar een heel klein deel van het zoete water.",
@@ -771,7 +828,7 @@
 "|Waarom is schoon drinkwater de belangrijkste maatregel tegen een ziekte als cholera?|Cholera verspreidt zich via water dat vervuild is met poep.": {
 "Cholera verspreidt zich alleen via muggenbeten.": "Malaria verspreidt zich via muggen; cholera gaat via vervuild water.",
 "Met schoon water hoeven mensen niet meer te eten.": "Schoon water vervangt geen eten; het voorkomt besmetting.",
-"Cholera komt alleen voor in heel koude gebieden.": "Cholera komt juist vooral voor in warme gebieden zonder goede riolering."
+"Cholera komt alleen voor in heel koude gebieden, waar het water bevriest.": "Cholera komt juist vooral voor in warme gebieden zonder goede riolering."
 },
 "Land A en land B zijn even rijk. Toch gebruikt land A per inwoner veel minder energie.|Wat kan dat het best verklaren?|Land A heeft een mild klimaat en veel openbaar vervoer.": {
 "Land A heeft meer inwoners, dus wordt de energie meer verdeeld.": "Meer inwoners maakt het gebruik per inwoner niet kleiner.",
@@ -804,7 +861,7 @@
 "Vroeger woonden er minder mensen in de Randstad.": "Vroeger en nu vergelijken gaat over tijd."
 },
 "|Welk voorbeeld laat een relatie binnen één gebied zien?|In de Peel liggen veel varkensbedrijven, en daardoor zit er veel mest en stikstof in de bodem.": {
-"Veel Duitsers gaan in de zomer op vakantie aan de Zeeuwse kust.": "Hier gaan mensen van Duitsland naar Zeeland: een relatie tussen twee gebieden.",
+"Veel Duitsers gaan in de zomer op vakantie aan de Zeeuwse kust en brengen daar geld uit hun eigen land mee.": "Hier gaan mensen van Duitsland naar Zeeland: een relatie tussen twee gebieden.",
 "Rotterdam voert ruwe olie in uit landen in het Midden-Oosten.": "De olie komt uit het Midden-Oosten: een relatie tussen gebieden.",
 "Forensen uit Almere reizen elke dag naar hun werk in Amsterdam.": "Forensen reizen van Almere naar Amsterdam: een relatie tussen twee gebieden."
 },
@@ -821,17 +878,17 @@
 "|Op welk schaalniveau speelt het probleem van de stijgende zeespiegel?|Op alle niveaus: van de wereld tot je eigen kustplaats": {
 "Alleen op wereldniveau": "De zeespiegel stijgt wereldwijd, maar de gevolgen merk je ook in Nederland en in je eigen plaats.",
 "Alleen in Nederland": "Ook andere landen met een kust hebben met de stijgende zeespiegel te maken.",
-"Alleen in de eigen omgeving van kustbewoners": "Het probleem speelt niet alleen lokaal; de oorzaak is wereldwijd."
+"Alleen in de eigen omgeving van mensen die aan de kust wonen": "Het probleem speelt niet alleen lokaal; de oorzaak is wereldwijd."
 },
 "|Welk verschijnsel hoort het best bij het schaalniveau Europa?|Vrij reizen zonder grenscontroles tussen de Schengenlanden": {
 "De drukte van auto’s en fietsers bij jouw school": "De drukte bij je school speelt op lokaal niveau.",
 "De ligging van de Veluwe midden in Nederland": "De Veluwe speelt op het niveau van Nederland.",
 "De opwarming van de hele aarde door broeikasgassen": "Opwarming van de hele aarde speelt op wereldniveau."
 },
-"In Nederland valt het hele jaar door regen.|Welke algemene regel verklaart dat bijzondere geval?|Gebieden in de zone met westenwinden aan een oceaan krijgen het hele jaar vochtige lucht van zee.": {
+"In Nederland valt het hele jaar door regen.|Welke algemene regel verklaart dat bijzondere geval?|Westenwinden brengen het hele jaar vochtige lucht van de oceaan.": {
 "Laaggelegen landen krijgen altijd meer regen dan landen met bergen.": "Laag land krijgt niet vanzelf meer regen; bergen zorgen juist vaak voor meer regen.",
 "In landen met veel rivieren en meren regent het vanzelf vaker.": "Rivieren en meren maken niet dat het vaker regent.",
-"Hoe verder een land van de evenaar ligt, hoe meer regen er valt.": "Verder van de evenaar valt niet steeds meer regen; aan de polen is het juist droog."
+"Hoe verder een land van de evenaar ligt, hoe meer regen er het hele jaar door valt op het land.": "Verder van de evenaar valt niet steeds meer regen; aan de polen is het juist droog."
 },
 "IJsland heeft veel vulkanen en warme bronnen.|Welke algemene kennis verklaart dat?|IJsland ligt op een plaatgrens waar twee platen uit elkaar bewegen.": {
 "IJsland ligt dicht bij de Noordpool, waar de aardkorst dun is.": "Bij de Noordpool is de aardkorst niet dunner; dat verklaart de vulkanen niet.",
@@ -853,7 +910,7 @@
 "Van de wind, die de wolken maakt": "Wind verplaatst wolken, maar de energie komt van de zon.",
 "Van de warmte uit de aardkern": "De warmte uit de aardkern laat geen water verdampen."
 },
-"|Welk doel van de Verenigde Naties gaat over schoon water voor iedereen?|Duurzaam ontwikkelingsdoel 6: schoon water en sanitair": {
+"|Welk doel van de Verenigde Naties gaat over schoon water voor iedereen?|Doel 6: schoon water en sanitair": {
 "Doel 1: geen armoede": "Doel 1 gaat over armoede.",
 "Doel 7: betaalbare en duurzame energie": "Doel 7 gaat over energie.",
 "Doel 14: leven in het water": "Doel 14 gaat over leven in zee."
@@ -878,28 +935,28 @@
 "Land M: het inkomen ligt tussen de andere twee landen in.": "Land M zit in het midden; land L scoort op alle punten het laagst.",
 "Land K: daar sterven de minste kinderen.": "Weinig kindersterfte past juist bij een rijk land."
 },
-"|Waarom zijn er in IJsland wel vulkanen en in Nederland niet?|IJsland ligt op de grens van twee platen die uit elkaar gaan; Nederland ligt midden op een plaat.": {
+"|Waarom zijn er in IJsland wel vulkanen en in Europees Nederland niet?|IJsland ligt op de grens van twee platen die uit elkaar gaan; Nederland ligt midden op een plaat.": {
 "IJsland ligt dichter bij de Noordpool, waar het binnenste van de aarde veel heter is.": "Het binnenste van de aarde is onder IJsland niet heter omdat het dichter bij de pool ligt.",
 "In Nederland is de aardkorst te dik voor vulkanen.": "Niet de dikte van de korst, maar de ligging midden op een plaat verklaart het.",
 "Nederland ligt onder zeeniveau, zodat het water vulkanen dooft.": "Water in de grond dooft geen vulkanen; er is onder Nederland geen magma."
 },
-"Een containerschip vaart van Shanghai naar Rotterdam, meestal door het Suezkanaal. In maart 2021 lag het kanaal zes dagen dicht, omdat het grote schip Ever Given vastliep.|Waarom is het Suezkanaal zo belangrijk voor de handel tussen Azië en Europa?|Schepen hoeven dan niet om heel Afrika heen te varen.": {
+"Een containerschip vaart van Sjanghai naar Rotterdam, meestal door het Suezkanaal. In maart 2021 lag het kanaal zes dagen dicht, omdat het grote schip Ever Given vastliep.|Waarom is het Suezkanaal zo belangrijk voor de handel tussen Azië en Europa?|Schepen hoeven dan niet om heel Afrika heen te varen.": {
 "Het kanaal is de enige plek onderweg waar schepen kunnen tanken.": "Schepen kunnen ook in andere havens onderweg tanken.",
 "Door het kanaal mogen alleen Europese schepen varen.": "Het Suezkanaal is open voor schepen uit alle landen."
 },
 "Het Panamakanaal verbindt sinds 1914 de Atlantische Oceaan met de Grote Oceaan. Schepen gaan er met sluizen ongeveer 26 meter omhoog en aan de andere kant weer omlaag.|Welke reis over zee wordt door dit kanaal veel korter?|Van New York naar San Francisco": {
-"Van Rotterdam naar Shanghai": "Van Rotterdam naar Shanghai vaar je door het Suezkanaal, niet door het Panamakanaal.",
+"Van Rotterdam naar Sjanghai": "Van Rotterdam naar Sjanghai vaar je door het Suezkanaal, niet door het Panamakanaal.",
 "Van Kaapstad naar Buenos Aires": "Van Kaapstad naar Buenos Aires steek je de zuidelijke Atlantische Oceaan over; daar ligt geen kanaal tussen.",
 "Van Lissabon naar Rio de Janeiro": "Van Lissabon naar Rio de Janeiro blijf je in de Atlantische Oceaan."
 },
 "|Welke uitspraak past bij de tabel?|Hoe hoger het inkomen, hoe meer volwassenen kunnen lezen en schrijven.": {
 "In land Y gaan meer meisjes naar school dan in land Z.": "In land Y gaat slechts 25% van de meisjes naar de middelbare school, in land Z 80%.",
 "In land X kan bijna niemand lezen en schrijven.": "In land X kan juist bijna iedereen lezen en schrijven (99%).",
-"Inkomen en alfabetisering hebben hier geen verband.": "Er is wel een verband: het land met het hoogste inkomen heeft ook de meeste lezers."
+"Inkomen en alfabetisering hebben in deze tabel helemaal geen verband met elkaar.": "Er is wel een verband: het land met het hoogste inkomen heeft ook de meeste lezers."
 },
-"|Waarom zien ontwikkelingsorganisaties onderwijs voor meisjes als een belangrijke stap voor een land als Y?|Vrouwen die naar school zijn geweest, krijgen gemiddeld minder kinderen en verdienen meer.": {
+"|Waarom zien ontwikkelingsorganisaties onderwijs voor meisjes als een belangrijke stap voor een land als Y?|Vrouwen met een opleiding krijgen minder kinderen en verdienen meer.": {
 "Meisjes kunnen daarna allemaal in het buitenland gaan werken.": "Niet alle meisjes gaan daarna in het buitenland werken; dat is niet de reden.",
-"Het inkomen per inwoner stijgt dan al binnen een jaar.": "Het effect van onderwijs zie je pas na jaren, niet binnen een jaar."
+"Het inkomen per inwoner stijgt dan al binnen een jaar, omdat meisjes meteen gaan werken.": "Het effect van onderwijs zie je pas na jaren, niet binnen een jaar."
 },
 "In Egypte ligt bijna alle landbouwgrond langs de Nijl en in de Nijldelta. Daarbuiten is het woestijn, waar minder dan 50 mm regen per jaar valt.|Hoe kunnen boeren daar toch gewassen verbouwen?|Ze leiden water uit de rivier via kanalen naar hun akkers.": {
 "Ze kiezen gewassen die helemaal geen water nodig hebben.": "Bijna alle gewassen hebben water nodig.",
@@ -911,8 +968,8 @@
 },
 "Op Aruba werkt een groot deel van de beroepsbevolking in hotels, restaurants en andere bedrijven voor toeristen.|Bij welke sector hoort dit werk, en wat is een risico daarvan?|Tertiaire sector; het eiland is erg afhankelijk van één bron van inkomsten.": {
 "Primaire sector; de grond raakt uitgeput door de vele hotels.": "Hotels en restaurants horen bij de diensten, niet bij de primaire sector.",
-"Secundaire sector; fabrieken vervuilen het zeewater.": "Werk in hotels en restaurants is dienstverlening, geen industrie.",
-"Tertiaire sector; er komen te weinig toeristen om van te leven.": "Tertiair klopt, maar er komen juist veel toeristen; het risico is de afhankelijkheid."
+"Secundaire sector; de fabrieken van het eiland vervuilen het zeewater rondom.": "Werk in hotels en restaurants is dienstverlening, geen industrie.",
+"Tertiaire sector; toerisme levert het eiland geen banen op.": "Tertiair klopt, maar toerisme levert juist veel banen op. Het risico is de afhankelijkheid van één bron van inkomsten."
 }
 };
   ((window.TT && window.TT.vragen) || []).forEach(function (q) {
