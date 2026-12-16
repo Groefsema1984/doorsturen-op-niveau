@@ -524,19 +524,29 @@
   };
   F3['C.2'] = () => {
     let l, b, h, kr, lit;
-    do { l = kies([50, 60, 80, 100]); b = kies([30, 40]); h = kies([25, 35, 45]); kr = kies([6, 8, 10, 12, 15]); lit = l * b * h / 1000; } while (lit % kr);
+    do { l = kies([50, 60, 75, 80, 100, 120]); b = kies([30, 40, 50]); h = kies([20, 25, 30, 35, 40, 45]); kr = kies([4, 5, 6, 8, 9, 10, 12, 15]); lit = l * b * h / 1000; } while (lit % kr);
     const a = lit / kr;
     return { v: `Een bak voor de schooltuin is binnen ${l} cm lang, ${b} cm breed en ${h} cm hoog. Je vult hem met een kraan die ${kr} liter per minuut geeft. Hoeveel minuten duurt het tot de bak vol is?`, soort: 'getal', a, eenheid: 'minuten', alleen2: true,
       hint: 'Hoeveel liter past erin? Denk eraan: 1 liter = 1 dm³.',
       uitleg: [`In dm: ${nl(l / 10)} × ${nl(b / 10)} × ${nl(h / 10)} = ${nl(lit)} dm³ = ${nl(lit)} liter.`, `${nl(lit)} : ${kr} = ${nl(a)} minuten.`] };
   };
   F3['C.3'] = () => {
-    if (r(0, 1) === 0) {
+    const soortC3 = r(0, 2);
+    if (soortC3 === 1) {
+      // Eerst een tijd met een snelheid, daarna een afstand met een andere snelheid.
+      let t1, v1, d2, v2, d1, t2, a;
+      do { t1 = kies([20, 30, 40, 45]); v1 = kies([60, 72, 75, 80, 90]); d2 = kies([5, 6, 8, 9, 10, 12, 15]); v2 = kies([30, 36, 40, 45, 50]); d1 = v1 * t1 / 60; t2 = d2 / v2 * 60; a = (d1 + d2) / ((t1 + t2) / 60); }
+      while (d1 % 1 || t2 % 1 || Math.abs(a - Math.round(a)) > 1e-9 || a === (v1 + v2) / 2);
+      return { v: `Een bus rijdt eerst ${t1} minuten over de snelweg met ${v1} km per uur. Daarna rijdt hij nog ${d2} km door de stad met ${v2} km per uur. Wat is de gemiddelde snelheid over de hele rit?`, soort: 'getal', a: Math.round(a), eenheid: 'km/u',
+        hint: 'Hoeveel km rijdt de bus in totaal, en hoeveel minuten doet hij erover?',
+        uitleg: [`Snelweg: ${t1} minuten met ${v1} km/u is ${v1} × ${t1} : 60 = ${nl(d1)} km.`, `Stad: ${d2} km met ${v2} km/u duurt ${d2} : ${v2} × 60 = ${t2} minuten.`, `Samen ${nl(d1 + d2)} km in ${t1 + t2} minuten.`, `${nl(d1 + d2)} : ${t1 + t2} × 60 = ${Math.round(a)} km/u.`, `Let op: dat is niet (${v1} + ${v2}) : 2 = ${nl((v1 + v2) / 2)}.`], vsn: [v1, v2] };
+    }
+    if (soortC3 === 0) {
       // Twee even lange delen met verschillende snelheden: het gemiddelde is dan niet het gemiddelde van de twee snelheden.
       let d, v1, v2, t1, t2, a;
-      do { d = kies([20, 24, 30, 36, 40, 60]); v1 = kies([40, 45, 48, 50, 60, 72, 80, 90]); v2 = kies([40, 45, 48, 50, 60, 72, 80, 90]); t1 = d / v1 * 60; t2 = d / v2 * 60; a = 2 * d / ((t1 + t2) / 60); }
+      do { d = kies([12, 15, 18, 20, 24, 30, 36, 40]); v1 = kies([60, 70, 72, 75, 80, 90]); v2 = kies([30, 36, 40, 45, 48, 50]); t1 = d / v1 * 60; t2 = d / v2 * 60; a = 2 * d / ((t1 + t2) / 60); }
       while (v1 === v2 || t1 !== Math.round(t1) || t2 !== Math.round(t2) || Math.abs(a - Math.round(a)) > 1e-9 || a === (v1 + v2) / 2);
-      return { v: `Een bus rijdt ${d} km over de dijk met een snelheid van ${v1} km per uur. Daarna rijdt hij nog ${d} km door de stad met ${v2} km per uur. Wat is de gemiddelde snelheid over de hele rit, in km per uur?`, soort: 'getal', a: Math.round(a), eenheid: 'km/u',
+      return { v: `Een bus rijdt ${d} km over de dijk met een snelheid van ${v1} km per uur. Daarna rijdt hij nog ${d} km door de stad met ${v2} km per uur. Wat is de gemiddelde snelheid over de hele rit?`, soort: 'getal', a: Math.round(a), eenheid: 'km/u',
         hint: 'Hoe lang doet de bus over elk deel?',
         uitleg: [`Eerste deel: ${d} km met ${v1} km/u duurt ${d} : ${v1} × 60 = ${t1} minuten. Tweede deel: ${d} : ${v2} × 60 = ${t2} minuten.`, `Samen ${2 * d} km in ${t1 + t2} minuten.`, `${2 * d} : ${t1 + t2} × 60 = ${Math.round(a)} km/u.`, `Let op: dat is niet (${v1} + ${v2}) : 2 = ${nl((v1 + v2) / 2)}, want de bus rijdt langer met de lage snelheid.`], vsn: [v1, v2] };
     }
@@ -557,7 +567,7 @@
     if (r(0, 1) === 0) {
       const n = kies([5, 6, 7]), les = kies([40, 45, 50]), p1 = kies([10, 15, 20]), p2 = kies([30, 40, 45]), start = kies([8 * 60 + 15, 8 * 60 + 20, 8 * 60 + 30, 8 * 60 + 45]);
       const eind = start + n * les + p1 + p2;
-      return { v: `De laatste les van een schooldag is om ${tt(eind)} afgelopen. Die dag waren er ${n} lessen van ${les} minuten, een kleine pauze van ${p1} minuten en een middagpauze van ${p2} minuten. Hoe laat begon de eerste les?`, soort: 'tijd', a: [Math.floor(start / 60), start % 60],
+      return { v: `De laatste les van een schooldag is om ${tt(eind)} afgelopen. Die dag waren er ${n} lessen van ${les} minuten, een kleine pauze van ${p1} minuten en een middagpauze van ${p2} minuten. De lessen en pauzes volgen zonder tussentijd op elkaar. Hoe laat begon de eerste les?`, soort: 'tijd', a: [Math.floor(start / 60), start % 60],
         hint: 'Hoeveel tijd zit er tussen het begin en het einde van de dag?',
         uitleg: [`Lessen: ${n} × ${les} = ${n * les} minuten. Pauzes: ${p1} + ${p2} = ${p1 + p2} minuten.`, `Samen ${n * les + p1 + p2} minuten = ${Math.floor((n * les + p1 + p2) / 60)} uur en ${(n * les + p1 + p2) % 60} minuten.`, `Terugrekenen: ${tt(eind)} − die tijd = ${tt(start)}.`] };
     }
