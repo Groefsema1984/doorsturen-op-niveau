@@ -1,6 +1,6 @@
 /* ===== Pabo op Niveau: oefenen voor de toelatingstoetsen aardrijkskunde, geschiedenis en natuur en techniek =====
    Eén motor voor de drie vakken. De vragen staan in tt-<vak>.js (window.TT).
-   Schermen (via #): #instap (gratis instaptoets, 20 vragen), #oefenen (per thema of tijdvak), #proef (proeftoets, 60 meerkeuzevragen in 120 minuten, met terugbladeren en markeren zoals de echte toets).
+   Schermen (via #): #instap (gratis instaptoets, 20 vragen), #oefenen (per thema of tijdvak), #proef (proeftoets, 60 meerkeuzevragen in 90 minuten, of 120 met extra tijd, met terugbladeren en markeren zoals de echte toets).
    Er gaat niets naar een server. Alleen de voortgang per leerdoel blijft op dit apparaat (localStorage), zonder naam. */
 (function () {
   'use strict';
@@ -120,7 +120,7 @@
       <div class="p-keuzes">
         <a class="p-keuze" href="#instap"><b>Gratis instaptoets</b><span>20 vragen, ongeveer 20 minuten. Daarna zie je per onderdeel waar je staat.</span></a>
         <a class="p-keuze${dicht}" href="#oefenen"><b>Oefenen per ${esc(T.groepWoord)}</b><span>${T.vragen.length} vragen bij alle leerdoelen, adaptief op drie niveaus, met uitleg bij elk antwoord.</span></a>
-        <a class="p-keuze${dicht}" href="#proef"><b>Proeftoets</b><span>60 meerkeuzevragen in 120 minuten, met terugbladeren en markeren, net als de echte toets. Uitslag per onderdeel.</span></a>
+        <a class="p-keuze${dicht}" href="#proef"><b>Proeftoets</b><span>60 meerkeuzevragen in 90 minuten, met terugbladeren en markeren, net als de echte toets. Uitslag per onderdeel.</span></a>
       </div>
       ${open ? '' : '<p class="p-voet">De instaptoets is gratis. Oefenen, herhalen en de proeftoets horen bij volledige toegang: alle vier de toetsen, een jaar lang. <a href="../toegang.html">Bekijk volledige toegang</a>.</p>'}
       ${herhaalKnop(d.g)}
@@ -240,17 +240,17 @@
     S = { modus: soort, vragen: vragen.map(maak), i: 0, toets: true, antw: [], keuzes: [], markeer: [] };
     const tekst = soort === 'instap'
       ? `Twintig vragen uit alle onderdelen van de toelatingstoets ${T.vakNaam}. Je ziet de antwoorden en de uitleg aan het eind.`
-      : `Zestig meerkeuzevragen in 120 minuten, verdeeld over de onderdelen zoals in de echte toets. Net als op de toetsdag kun je terugbladeren, een vraag markeren om er later naar terug te gaan en vragen overslaan. Een vraag zonder antwoord telt als fout. Als de tijd om is, wordt de toets vanzelf afgerond.`;
+      : `Zestig meerkeuzevragen in 90 minuten, verdeeld over de onderdelen zoals in de echte toets. Net als op de toetsdag kun je terugbladeren, een vraag markeren om er later naar terug te gaan en vragen overslaan. Een vraag zonder antwoord telt als fout. Als de tijd om is, wordt de toets vanzelf afgerond. Heb je een dyslexieverklaring? Dan krijg je op de toetsdag een halfuur extra. Kies dan Start met extra tijd.`;
     doos.innerHTML = `<div class="p-kaart"><h2 tabindex="-1" id="pVraag">${soort === 'instap' ? 'Instaptoets' : 'Proeftoets'} ${esc(T.vakNaam)}</h2><p>${esc(tekst)}</p>
-      <div class="p-knoppen"><button type="button" class="on-knop on-knop-actie" id="pGo">Start</button><a class="on-knop on-knop-rand" href="#">Terug</a></div></div>`;
-    $('#pGo').onclick = () => { if (S.modus === 'proef') startKlok(); toetsVraag(); }; $('#pVraag').focus({ preventScroll: true });
+      <div class="p-knoppen"><button type="button" class="on-knop on-knop-actie" id="pGo">Start</button>${soort === 'proef' ? '<button type="button" class="on-knop on-knop-rand" id="pGoExtra">Start met extra tijd (120 minuten)</button>' : ''}<a class="on-knop on-knop-rand" href="#">Terug</a></div></div>`;
+    $('#pGo').onclick = () => { if (S.modus === 'proef') startKlok(90); toetsVraag(); };
+    if ($('#pGoExtra')) $('#pGoExtra').onclick = () => { startKlok(120); toetsVraag(); }; $('#pVraag').focus({ preventScroll: true });
   }
   // ---------- proeftoets in de vorm van de echte toets: klok, terugbladeren, markeren ----------
-  const DUUR = 120 * 60 * 1000;
   let klok = null;
   function stopProefKlok() { if (klok) clearInterval(klok); klok = null; }
-  function startKlok() {
-    stopProefKlok(); S.eind = Date.now() + DUUR;
+  function startKlok(min) {
+    stopProefKlok(); S.min = min; S.eind = Date.now() + min * 60 * 1000;
     klok = setInterval(() => {
       if (!S || S.modus !== 'proef' || !S.eind) return stopProefKlok();
       const rest = S.eind - Date.now();
@@ -333,7 +333,7 @@
     const fouten = S.antw.filter(a => !a.ok);
     doos.innerHTML = `<div class="p-kaart">
       <h2 tabindex="-1" id="pVraag">Uitslag ${S.modus === 'instap' ? 'instaptoets' : 'proeftoets'}: ${goed} van ${tot} goed (${Math.round(p * 100)}%)</h2>
-      ${S.tijdOm ? '<p class="p-melding">De 120 minuten waren om. De toets is vanzelf afgerond.</p>' : ''}
+      ${S.tijdOm ? `<p class="p-melding">De ${S.min || 90} minuten waren om. De toets is vanzelf afgerond.</p>` : ''}
       ${(() => { const l = S.antw.filter(a => a.inv == null).length; return l ? `<p class="p-melding">Je liet ${l} ${l === 1 ? 'vraag' : 'vragen'} leeg. Een lege vraag telt als fout, net als in de echte toets. Vul dus altijd iets in, ook als je twijfelt.</p>` : ''; })()}
       <div class="p-uitslag">${Object.entries(T.domeinen).map(([k, n]) => rij(k, n)).join('')}</div>
       <h3 class="p-domein">Per ${esc(T.groepWoord)}</h3>
