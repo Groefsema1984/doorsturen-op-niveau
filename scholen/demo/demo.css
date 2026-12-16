@@ -50,3 +50,5 @@
 .dm-vraag label small{font-weight:400;color:#5B6478}
 .dm-vraag input[type=text],.dm-vraag select,.dm-vraag textarea{display:block;width:100%;box-sizing:border-box;margin-top:.35rem;font:inherit;font-weight:400;padding:.55rem .7rem;border:2px solid #CDD3DF;border-radius:12px;background:#fff;color:#0C1D48;min-height:44px}
 .dm-vraag input:focus,.dm-vraag select:focus,.dm-vraag textarea:focus{outline:3px solid #22B8A7;border-color:#22B8A7}
+.dm-vraagknoppen{display:flex;gap:.75rem;flex-wrap:wrap}
+.dm-verborgen{position:fixed;left:-9999px;top:0;opacity:0}

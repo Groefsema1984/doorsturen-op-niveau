@@ -122,6 +122,7 @@ MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Lees alinea 2. Wat leerde Ebbinghaus?
 MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Omdat Ebbinghaus de toets maakte
 MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Omdat Ebbinghaus ook Engels leerde
 MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Waarom noemt de schrijver het onderzoek van Ebbinghaus?
+MORFOLOGIK_RULE_NL_NL | Eikepage | Aan: Op Niveau, Eikepage 14, 1906 DT Limmen, info@op-niveau.nl
 MORFOLOGIK_RULE_NL_NL | Eikepage | Eikepage 14, 1906 DT Limmen
 MORFOLOGIK_RULE_NL_NL | Enfant | Il est né, le divin Enfant
 MORFOLOGIK_RULE_NL_NL | Epperson | Frank Epperson liet per ongeluk limonade met een stokje buiten bevriezen, en zo ontstond de ijslolly.
@@ -620,6 +621,10 @@ NL_CHECKCASE_PABO | Pabo | Zo werkt oefenen voor de rekentoets (RWT) · Pabo op 
 NL_CHECKCASE_PABO | Pabo | Zo werkt oefenen voor de toelatingstoets aardrijkskunde · Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Zo werkt oefenen voor de toelatingstoets geschiedenis · Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Zo werkt oefenen voor de toelatingstoets natuur en techniek · Pabo op Niveau
+NL_CHECKCASE_PABO | Pabo | Geen garantie op slagen: Pabo op Niveau helpt u oefenen, maar we garanderen niet dat u de toets haalt.
+NL_CHECKCASE_PABO | Pabo | Niet van Cito of de pabo: Pabo op Niveau is niet verbonden aan Cito, de pabo's of de overheid. De oefenvragen zijn eigen werk. Welke toets u moet maken en wanne
+NL_CHECKCASE_PABO | Pabo | Pabo op Niveau (op-niveau.nl/pabo) is een oefensite voor de rekentoets van de pabo (RWT) en de toelatingstoetsen aardrijkskunde, geschiedenis en natuur en techn
+NL_CHECKCASE_PABO | Pabo | Versie 11 december 2026 (Compleet of één vak). Deze voorwaarden gelden voor het thuisabonnement op de apps van Op Niveau, voor de losse typcursus Typen op Nivea
 NL_CHECKCASE_PAPA | Papa | Er staat: "Papa mag het niet weten."
 NL_MULTITOKEN_SPELLING_TWO | Mirra Andrejeva | Mirra Andrejeva won in juni Roland Garros. Hoe oud was ze?
 NL_MULTITOKEN_SPELLING_TWO | Willem I | Willem I was koning tot 1840.
