@@ -330,6 +330,36 @@
   "titel": "De kringloop van water"
  },
  {
+  "id": "n5-stroomkring",
+  "vak": "nt",
+  "groep": 5,
+  "titel": "Een lampje laten branden"
+ },
+ {
+  "id": "n6-voedselketen",
+  "vak": "nt",
+  "groep": 6,
+  "titel": "De voedselketen"
+ },
+ {
+  "id": "n7-dag-nacht",
+  "vak": "nt",
+  "groep": 7,
+  "titel": "Dag en nacht"
+ },
+ {
+  "id": "n7-hart",
+  "vak": "nt",
+  "groep": 7,
+  "titel": "Het hart en het bloed"
+ },
+ {
+  "id": "n8-geleiders",
+  "vak": "nt",
+  "groep": 8,
+  "titel": "Geleiders en isolatoren"
+ },
+ {
   "id": "gs3-vroeger-nu",
   "vak": "geschiedenis",
   "groep": 3,
@@ -382,6 +412,36 @@
   "vak": "geschiedenis",
   "groep": 8,
   "titel": "De Tweede Wereldoorlog"
+ },
+ {
+  "id": "bs3-afspraken",
+  "vak": "burgerschap",
+  "groep": 3,
+  "titel": "Afspraken in de klas"
+ },
+ {
+  "id": "bs5-gemeente",
+  "vak": "burgerschap",
+  "groep": 5,
+  "titel": "Wat doet de gemeente?"
+ },
+ {
+  "id": "bs6-democratie",
+  "vak": "burgerschap",
+  "groep": 6,
+  "titel": "Wat is democratie?"
+ },
+ {
+  "id": "bs6-tweede-kamer",
+  "vak": "burgerschap",
+  "groep": 6,
+  "titel": "Wie bestuurt Nederland?"
+ },
+ {
+  "id": "bs7-grondwet",
+  "vak": "burgerschap",
+  "groep": 7,
+  "titel": "Artikel 1 van de Grondwet"
  },
  {
   "id": "bs7-kinderrechten",
