@@ -12,14 +12,14 @@
     if (!l || !l.tot || l.tot < new Date().toISOString().slice(0, 10)) return false;
     status.innerHTML = `<div class="p-kaart p-actief"><span class="p-label">Actief</span><h2>Volledige toegang staat open op dit apparaat</h2>
       <p>Je code <b class="p-code">${esc(l.code)}</b> is geldig tot en met ${esc(datum(l.tot))}. Bewaar de code goed, dan kun je hem op een tweede apparaat gebruiken.</p>
-      <div class="p-knoppen"><a class="on-knop on-knop-actie" href="rekentoets/#oefenen">Oefen de rekentoets</a><a class="on-knop on-knop-rand" href="./#toetsen">Kies een andere toets</a></div></div>`;
+      <div class="p-knoppen"><a class="on-knop on-knop-actie" href="voortgang/">Naar mijn dashboard</a></div></div>`;
     return true;
   }
   function toonCode(code, tot) {
     status.innerHTML = `<div class="p-kaart p-actief"><span class="p-label">Betaald</span><h2 tabindex="-1" id="pKop">Gelukt! Dit is je licentiecode</h2>
       <p class="p-code-groot">${esc(code)}</p>
       <p><b>Schrijf de code op of maak een screenshot.</b> Je hebt hem nodig om op een tweede apparaat te oefenen. Op dit apparaat staat alles nu open${tot ? `, tot en met ${esc(datum(String(tot).slice(0, 10)))}` : ''}.</p>
-      <div class="p-knoppen"><a class="on-knop on-knop-actie" href="rekentoets/#oefenen">Begin met oefenen</a><a class="on-knop on-knop-rand" href="./#toetsen">Kies een andere toets</a></div></div>`;
+      <div class="p-knoppen"><a class="on-knop on-knop-actie" href="voortgang/">Begin met oefenen</a></div></div>`;
     const k = $('#pKop'); if (k) k.focus();
   }
   // Terug van Mollie: status ophalen met het geheim dat we bij het kopen bewaarden.
