@@ -13,6 +13,8 @@ jobs:
           node-version: 22
       - name: Begrijpend lezen, inhoud (plekken, één goed antwoord, afwisseling, leesniveau)
         run: node tools/bl-controle.js
+      - name: Begrijpend lezen, verboden woorden (nooit hangen en vervoegingen)
+        run: node tools/verbodencheck.js
       - name: Begrijpend lezen, kerndoelen (elk leerdoel gekoppeld, bestand bijgewerkt)
         run: node tools/bl-kerndoelen.js --check
       - name: Zelf nakijken (gedeelde zelfcheck, telt goed, bewaart en verstuurt niets)
@@ -39,10 +41,24 @@ jobs:
         run: |
           npm install --no-save acorn@8.14.0 acorn-walk@8.3.4
           node tools/taalcheck/taalcheck.mjs
-      - name: Begrijpend lezen in de browser (noodrem, dossier, VO-teksten alleen laden als nodig, uitlegfilmpjes)
+      - name: Begrijpend lezen in de browser (noodrem, dossier, VO-teksten alleen laden als nodig, uitlegfilmpjes, begrippen herhalen, leesnorm, nakijken, voorlezen)
         run: |
           npm install --no-save playwright@1.49.1
           npx playwright install --with-deps chromium
           node tools/bl-noodremtest.js
           node tools/bl-vo-laadtest.js
           node tools/bl-filmtest.js
+          node tools/bl-begripherhaaltest.js
+          node tools/bl-leesnorm.js
+          node tools/bl-nakijktest.js
+          node tools/bl-voorleestest.js
+      - name: Lanceercheck (donkere telefoon, geen naamvraag, koppellink twee keer)
+        run: |
+          python3 -m http.server 8799 --bind 127.0.0.1 >/dev/null 2>&1 &
+          sleep 1
+          node tools/lanceercheck.js 8799 /begrijpend-lezen/
+      - name: Meldknop zonder koppeling (anoniem, geen tekstveld)
+        run: |
+          python3 -m http.server 8798 --bind 127.0.0.1 >/dev/null 2>&1 &
+          sleep 1
+          node tools/bl-meldtest.js 8798 /begrijpend-lezen/

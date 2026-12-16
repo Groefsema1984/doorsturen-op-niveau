@@ -64,5 +64,13 @@ if (BL_DEMO) {
     if (SES && SES.demo) { const s = SES; SES = null; return blDemoEinde(s) }
     return klaarOrigineel.apply(this, arguments);
   };
-  if (document.getElementById('app')) kiesGroep();
+  // ?groep=<n>: de groep is al gekozen op op-niveau.nl/demo/?vak=lezen (zelfde knoppen als de andere vakken), dan meteen de tekst
+  const voorGroep = +(new URLSearchParams(location.search).get('groep') || 0);
+  if (document.getElementById('app')) {
+    if (voorGroep >= 3 && voorGroep <= 18) {
+      B.groep = voorGroep; B.niv = nivVanGroep(voorGroep);
+      const laad = voorGroep >= 9 && typeof blLaadVo === 'function' ? blLaadVo() : Promise.resolve();
+      laad.then(() => { B.niv = nivVanGroep(voorGroep); blDemoStart() }).catch(() => kiesGroep());
+    } else kiesGroep();
+  }
 }

@@ -28,7 +28,7 @@ const SITE = /^https?:$/.test(location.protocol) && !winkelApp() ? '..' : 'https
 // Alles tekenen in <main>. Inline style-attributen mogen niet (CSP), dus kleuren gaan via data-css.
 function app(html){
   const m = document.getElementById('app');
-  const terug = /^#(kerst|nieuwjaar)$/.test(location.hash) ? `<p class="app-terug"><a href="./">← Alle vakken</a></p>` : '';
+  const terug = /^#(kerst|nieuwjaar|tieners)$/.test(location.hash) ? `<p class="app-terug"><a href="./">← Alle vakken</a></p>` : '';
   m.innerHTML = terug + html;
   m.classList.toggle('breed', html.indexOf('s-vakken') > -1);   // startscherm: op een tablet of laptop de vakken in een ruit
   m.querySelectorAll('[data-css]').forEach(el => { el.style.cssText = el.getAttribute('data-css') });
@@ -135,6 +135,14 @@ function schilKoppelCode(u){
   return '';
 }
 // Groep één keer kiezen: alleen een getal 3-14 op dit apparaat (3-8 = groep 3-8, 9-14 = klas 1-6). Elk vak leest ?groep= en kiest dan zelf de groep voor.
+// De groep die de ouder bij het aanmelden koos ("groep 5", "klas 2 havo") als getal voor het startscherm: groep 3-8 = 3-8, klas 1-6 = 9-14.
+// Alleen als hier nog geen groep staat: koos het kind zelf al een groep, dan blijft die staan.
+function schilGroepVanOuder(t){
+  const m = /^\s*(groep|klas)\s+(\d+)/i.exec(String(t || '')); if (!m) return;
+  const n = m[1].toLowerCase() === 'groep' ? +m[2] : 8 + +m[2];
+  if (n < 3 || n > 14 || schilGroep()) return;
+  try { localStorage.setItem('opn-groep', String(n)) } catch (e) {}
+}
 function schilGroep(){ try { const n = +localStorage.getItem('opn-groep'); return n >= 3 && n <= 14 ? n : 0 } catch (e) { return 0 } }
 const schilGroepNaam = n => n <= 8 ? 'groep ' + n : 'klas ' + (n - 8);
 function schilGroepKnoppen(n){
@@ -332,14 +340,21 @@ function schilGekoppeld(){
 } catch (e) {} })();
 // iPad/iPhone: een beginschermicoon met "Open als webapp" AAN heeft een eigen, lege opslag. De koppeling uit Safari is daar niet.
 // Dan leggen we uit hoe het wel goed gaat (icoon opnieuw zetten met "Open als webapp" uit).
+// Mac: Safari-webapp (Archief > Voeg toe aan Dock) heeft eigen opslag en opent koppellinks en vakken in gewone Safari
+function schilMacDock(){ try { const ua = navigator.userAgent; return /Macintosh/.test(ua) && !(navigator.maxTouchPoints > 1) && /Safari/.test(ua) && !/Chrome|Chromium|Edg|Firefox/.test(ua) && matchMedia('(display-mode: standalone)').matches } catch (e) { return false } }
 function schilWebappLet(OPEN){
-  if (winkelApp() || navigator.standalone !== true || Object.keys(OPEN).length) return '';
+  if (winkelApp() || Object.keys(OPEN).length) return '';
+  if (schilMacDock()) return `<div class="s-let" role="note"><b>Deze Dock-app ziet je koppeling niet</b>
+    <p>Een koppellink opent op de Mac altijd in Safari, niet in deze app. Gebruik daarom Safari met een bladwijzer op op-niveau.nl/app. Of open op-niveau.nl/app in Chrome of Edge en kies Installeren.</p></div>`;
+  if (navigator.standalone !== true) return '';
   return `<div class="s-let" role="note"><b>Zijn je vakken in Safari wel gekoppeld?</b>
     <p>Dit icoon kan die koppeling niet zien. Verwijder dit icoon. Open op-niveau.nl/app in Safari, tik op het deelknopje en kies Zet op beginscherm. Staat daar de schakelaar Open als webapp? Zet die dan uit.</p></div>`;
 }
 // Demo voor scholen (op-niveau.nl/scholen/demo zet 'opn-demo' klaar): alle vakken open met de democode, 30 dagen.
 // Bovenaan het startscherm staat dan een balk met "Opnieuw beginnen": dat maakt het startscherm leeg en laat elk vak bij
 // de volgende keer openen met een nieuwe proefleerling beginnen (?opnieuw=1, het vak doet dat alleen bij een proefleerling).
+// Echt gekoppeld (?gekoppeld=...): een oude schooldemo op dit apparaat mag het startscherm niet meer overnemen
+if (/[?&]gekoppeld=/.test(location.search)) { try { localStorage.removeItem('opn-demo') } catch (e) {} }
 function schilDemo(){ try { const d = JSON.parse(localStorage.getItem('opn-demo') || 'null'); return d && /^[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(d.c || '') && Date.now() - (+d.t || 0) < 30 * 864e5 ? d : null } catch (e) { return null } }
 function schilDemoNieuw(id){ const d = schilDemo(); return !!(d && id && (d.nieuw || []).includes(id)) }
 // vak geopend: de volgende keer niet nog eens opnieuw beginnen
@@ -509,6 +524,8 @@ function schilKoppelLink(){
       const sl = JSON.parse(localStorage.getItem('opn-koppel-sleutels') || '{}') || {}, vk = JSON.parse(localStorage.getItem('opn-vakken') || '{}') || {};
       for (const a in j.sleutels) { const v = SCHIL_VAKKEN.find(x => x.id === a); if (!v) continue; sl[a] = { i: j.sleutels[a].i, t: j.sleutels[a].t }; vk[a] = v.url }
       localStorage.setItem('opn-koppel-sleutels', JSON.stringify(sl)); localStorage.setItem('opn-vakken', JSON.stringify(vk));
+      schilGroepVanOuder(j.groep);
+      localStorage.removeItem('opn-demo');
       location.replace(location.pathname + (winkelApp() ? '?winkel=1&gekoppeld=1' : '?gekoppeld=1'));
     } catch (e) { fout(e.message || 'Koppelen lukte niet. Controleer je internet en probeer het opnieuw.'); knop.disabled = false; knop.textContent = 'Koppel' }
   };
@@ -578,10 +595,12 @@ function schilOpening(){
   o.onclick = weg; document.body.appendChild(o); setTimeout(weg, 1700);
 }
 // In de winkel-app: geen link naar de site met prijzen (regels App Store en Google Play).
-if (winkelApp()) { const a = document.querySelector('.app-site'); if (a) a.hidden = true; document.documentElement.classList.add('winkel') }
+// in het geïnstalleerde programma (winkel-app of beginscherm) geen link naar de website
+if (schilGeinstalleerd()) { const a = document.querySelector('.app-site'); if (a) a.hidden = true }
+if (winkelApp()) document.documentElement.classList.add('winkel')
 function route(){
   schilSluit();
-  const sp = /^#(kerst|nieuwjaar)$/.exec(location.hash);
+  const sp = /^#(kerst|nieuwjaar|tieners)$/.exec(location.hash);
   document.body.classList.remove('k-klas');
   if (sp) { kiesSpecial(sp[1]); if (!SES) kerstIntro() } else { SES = null; kiesSpecial('kerst'); schilScherm() }
 }
@@ -605,3 +624,26 @@ window.addEventListener('hashchange', route);
 })();
 schilOpening();
 route();
+
+// ---- Vakken erbij zonder opnieuw koppelen (Sander 15-12) ----
+// Stapt de ouder over naar Compleet (of zet een vak erbij), dan vraagt dit apparaat bij het openen met een sleutel die het al heeft
+// of er vakken open zijn gekomen. Die komen er meteen bij; het kind hoeft niets te doen. Hooguit één keer per 10 minuten.
+async function schilVakkenBij(){
+  if (schilDemo() || schilMaker()) return;
+  let sl = {}, vk = {};
+  try { sl = JSON.parse(localStorage.getItem('opn-koppel-sleutels') || '{}') || {}; vk = JSON.parse(localStorage.getItem('opn-vakken') || '{}') || {} } catch (e) { return }
+  const heeft = Object.keys(sl), s = heeft.map(a => sl[a]).find(x => x && x.i && x.t);
+  if (!s || SCHIL_VAKKEN.every(v => sl[v.id])) return;
+  try { if (Date.now() - (+localStorage.getItem('opn-vakkenbij') || 0) < 10 * 60e3) return; localStorage.setItem('opn-vakkenbij', String(Date.now())) } catch (e) { return }
+  try {
+    const r = await fetch(SCHIL_SERVER + '/functions/v1/app?app=alle', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ actie: 'vakkenbij', sleutel: { i: s.i, t: s.t }, heeft }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.sleutels) return;
+    let n = 0;
+    for (const a in j.sleutels) { const v = SCHIL_VAKKEN.find(x => x.id === a); if (!v || sl[a]) continue; sl[a] = { i: j.sleutels[a].i, t: j.sleutels[a].t }; vk[a] = v.url; n++ }
+    if (!n) return;
+    localStorage.setItem('opn-koppel-sleutels', JSON.stringify(sl)); localStorage.setItem('opn-vakken', JSON.stringify(vk));
+    schilScherm(); melding(n === 1 ? 'Er staat een nieuw vak voor je open.' : 'Er staan ' + n + ' nieuwe vakken voor je open.');
+  } catch (e) {}
+}
+setTimeout(schilVakkenBij, 600);
