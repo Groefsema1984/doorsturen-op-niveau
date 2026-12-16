@@ -234,7 +234,7 @@
 "|Wat is het hofstelsel?|Landbouw op het domein van een heer, met horige boeren": {
 "Handel tussen steden die samenwerkten in een verbond": "Een verbond van handelssteden is de Hanze.",
 "Een rechtbank aan het hof van de koning of keizer": "Een rechtbank is geen landbouwstelsel.",
-"Een stelsel waarin boeren belasting in geld betaalden": "In het hofstelsel betaalden boeren vooral met werk en producten."
+"Een stelsel waarin boeren hun belasting alleen in geld betaalden": "In het hofstelsel betaalden boeren vooral met werk en producten."
 },
 "|Wat is het leenstelsel?|Een koning gaf land aan edelen in ruil voor trouw en steun.": {
 "Boeren leenden geld van rijke kooplieden in de stad.": "Geld lenen bij kooplieden is geen leenstelsel.",
@@ -254,7 +254,7 @@
 "Rond het jaar 1000 kwamen er betere ploegen en werd er meer land ontgonnen. Langs rivieren als de IJssel groeiden plaatsen als Deventer en Zutphen.|Waarom ontstonden er vanaf de 11e eeuw weer meer steden?|De landbouw leverde meer op, de bevolking groeide en de handel nam toe.": {
 "De Romeinen kwamen terug en bouwden de oude steden weer op.": "De Romeinen kwamen niet terug; hun rijk was al eeuwen voorbij.",
 "Door de boekdrukkunst konden kooplieden beter rekenen.": "De boekdrukkunst kwam pas rond 1450.",
-"De pest maakte het platteland leeg, zodat iedereen naar de stad trok.": "De grote pest was in 1347–1351, later dan de 11e eeuw."
+"De pest maakte het platteland leeg, zodat bijna iedereen naar de stad trok.": "De grote pest was in 1347–1351, later dan de 11e eeuw."
 },
 "|Wat was de Hanze?|Een verbond van handelssteden rond Noordzee en Oostzee": {
 "Een Duits koningshuis dat over de Oostzeelanden regeerde": "De Hanze was geen koningshuis.",
@@ -269,7 +269,7 @@
 "|Wat waren stadsrechten?|Rechten zoals een eigen bestuur, rechtspraak en een muur": {
 "Rechten van boeren om hun eigen land te bezitten": "Stadsrechten gingen over de stad, niet over boeren.",
 "Regels van de kerk voor het leven in de stad": "Stadsrechten kwamen van de heer, niet van de kerk.",
-"Rechten van de koning om in de stad belasting te heffen": "De rechten waren juist voor de stad zelf."
+"Rechten van de koning om in de stad zelf belasting te heffen": "De rechten waren juist voor de stad zelf."
 },
 "In de 13e eeuw gaven de graven van Holland stadsrechten aan plaatsen als Alkmaar, Delft en Leiden.|Waarom gaf een heer zoals een graaf stadsrechten aan een stad?|In ruil kreeg hij geld en steun van de rijke burgers.": {
 "De paus dwong hem daartoe.": "De paus had niets te maken met stadsrechten van een graaf.",
@@ -302,7 +302,7 @@
 "Het vliegtuig, waarmee de kust werd verkend": "Het vliegtuig bestond nog lang niet."
 },
 "|Welke kritiek had Maarten Luther op de katholieke kerk?|Hij vond dat je vergeving van zonden niet kon kopen met aflaten.": {
-"Hij vond dat de paus meer macht over de vorsten moest krijgen.": "Luther wilde de paus juist minder macht geven.",
+"Hij vond dat de paus nog meer macht over alle vorsten moest krijgen.": "Luther wilde de paus juist minder macht geven.",
 "Hij wilde dat de Bijbel alleen in het Latijn gelezen werd.": "Luther vertaalde de Bijbel juist in het Duits.",
 "Hij vond dat monniken meer kloosters moesten bouwen.": "Luther vond kloosters juist niet nodig."
 },
@@ -317,7 +317,7 @@
 "Kunstenaars staakten omdat ze geen beelden meer mochten maken.": "Kunstenaars staakten niet."
 },
 "|Waarom kwamen de Nederlanden in opstand tegen Filips II?|Om geloofsvervolging, hogere belastingen en minder eigen rechten": {
-"Omdat Filips de handel van de Hollandse steden met Azië verbood": "Filips verbood de handel met Azië niet.",
+"Omdat Filips de handel van de Hollandse steden met Azië helemaal verbood": "Filips verbood de handel met Azië niet.",
 "Omdat Filips zelf protestant werd en de kerk veranderde": "Filips bleef katholiek.",
 "Omdat Filips de slavernij in de Nederlanden afschafte": "Er was toen geen slavernij in de Nederlanden om af te schaffen."
 },
@@ -337,7 +337,7 @@
 "Hij richtte de VOC op.": "De VOC werd opgericht door kooplieden, na zijn dood."
 },
 "Rond 1600 voeren schepen van verschillende Nederlandse compagnieën naar Azië. Ze kochten daar tegen elkaar op, waardoor de inkoop duurder werd.|Waarom werd in 1602 de VOC opgericht?|Om samen op Azië te handelen en concurrentie te voorkomen": {
-"Om de handel in tot slaaf gemaakte mensen te organiseren": "De VOC handelde in Azië; de slavenhandel op Amerika was vooral van de WIC.",
+"Om de handel in tot slaaf gemaakte mensen samen te organiseren": "De VOC handelde in Azië; de slavenhandel op Amerika was vooral van de WIC.",
 "Om met een eigen vloot oorlog te voeren tegen Engeland": "De VOC was opgericht voor handel, niet voor oorlog met Engeland.",
 "Om koloniën en plantages in Noord-Amerika te stichten": "Noord-Amerika was voor de WIC."
 },
@@ -357,7 +357,7 @@
 "Door alle inwoners gekozen arbeiders": "Gewone mensen mochten niet kiezen."
 },
 "|Waarin was de Republiek in de 17e eeuw anders dan de meeste andere Europese landen?|Er was geen koning; regenten en gewesten hadden de macht.": {
-"Er was een absolute vorst die alle macht in handen had.": "Een absolute vorst past bij Frankrijk, niet bij de Republiek.",
+"Er was een absolute vorst die zelf alle macht in handen had.": "Een absolute vorst past bij Frankrijk, niet bij de Republiek.",
 "Alle volwassen inwoners hadden stemrecht.": "Gewone mensen hadden geen stemrecht.",
 "De gereformeerde kerk bestuurde het land.": "De kerk bestuurde het land niet."
 },
@@ -453,7 +453,7 @@
 "|Waardoor kreeg de burgerij in de 19e eeuw steeds meer politieke invloed?|Het kiesrecht werd uitgebreid en de koning kreeg minder macht.": {
 "De adel kreeg steeds meer zetels in het parlement.": "De adel verloor juist invloed.",
 "De stadhouder kwam terug en deelde de macht.": "Na 1813 was er geen stadhouder meer, maar een koning.",
-"Er kwamen minder verkiezingen en meer koninklijke besluiten.": "Er kwamen juist meer verkiezingen."
+"Er kwamen minder verkiezingen en steeds meer koninklijke besluiten.": "Er kwamen juist meer verkiezingen."
 },
 "|Welke uitvinding was het belangrijkst voor de industriële revolutie?|De stoommachine": {
 "De boekdrukkunst": "De boekdrukkunst kwam rond 1450.",
@@ -530,7 +530,7 @@
 },
 "|Wat waren de Neurenberger rassenwetten van 1935?|Wetten die Joden hun burgerrechten afnamen": {
 "Wetten om de werkloosheid te bestrijden": "Het waren rassenwetten, geen werkgelegenheidswetten.",
-"Wetten om nazi’s na de oorlog te straffen": "Na de oorlog was er het Neurenberger proces, geen rassenwetten.",
+"Wetten om nazi’s na de oorlog snel te straffen": "Na de oorlog was er het Neurenberger proces, geen rassenwetten.",
 "Wetten over de bouw van snelwegen": "Snelwegen hebben er niets mee te maken."
 },
 "Op 25 februari 1941 legden in Amsterdam duizenden mensen het werk neer. Trams reden niet meer en fabrieken lagen stil.|Wat was deze Februaristaking?|Een protest in Amsterdam tegen de razzia’s op Joden": {
@@ -550,7 +550,7 @@
 },
 "Tijdens de Duitse bezetting moesten vanaf 1942 veel mensen onderduiken, zoals Joden en jongemannen die in Duitsland moesten gaan werken.|Welk voorbeeld past bij verzet?|Onderduikers aan voedselbonnen helpen": {
 "Lid worden van de NSB": "Lid worden van de NSB is collaboratie.",
-"Joodse buren aangeven bij de politie": "Joden aangeven is collaboratie, het tegenovergestelde van verzet.",
+"Joodse buren aangeven bij de Duitse politie": "Joden aangeven is collaboratie, het tegenovergestelde van verzet.",
 "Werken bij de Duitse politie": "Werken bij de Duitse politie is collaboratie."
 },
 "|Wanneer werd Nederland bevrijd?|Het zuiden in 1944, de rest in het voorjaar van 1945 (het westen pas in mei)": {
@@ -769,7 +769,7 @@
 "De Nederlandsche Handel-Maatschappij": "De Nederlandsche Handel-Maatschappij werd pas in 1824 opgericht."
 },
 "|Wat veranderde er door de grondwet van 1848?|Voortaan waren de ministers verantwoordelijk, en niet de koning.": {
-"Alle mannen en vrouwen van 21 jaar en ouder kregen kiesrecht.": "Algemeen kiesrecht kwam pas in 1917 en 1919.",
+"Alle mannen en vrouwen van 21 jaar en ouder kregen meteen kiesrecht.": "Algemeen kiesrecht kwam pas in 1917 en 1919.",
 "De koning kreeg meer macht en mocht zelf de wetten maken.": "De koning kreeg juist minder macht.",
 "Nederland werd een republiek zonder koning, met een president.": "Nederland bleef een koninkrijk."
 },
@@ -779,7 +779,7 @@
 "Het parlement mag geen wetten wijzigen.": "Het parlement mag juist wetten wijzigen."
 },
 "Vóór 1800 stonden molens en werkplaatsen vaak bij stromend water of op een winderige plek. In de 19e eeuw kwamen er fabrieken met stoommachines.|Wat maakte de stoommachine mogelijk?|Fabrieken konden overal staan en veel meer produceren.": {
-"Mensen konden voor het eerst elektriciteit gebruiken.": "Elektriciteit kwam pas later in de 19e eeuw.",
+"Mensen konden thuis voor het eerst elektriciteit gebruiken.": "Elektriciteit kwam pas later in de 19e eeuw.",
 "Schepen konden voor het eerst de oceaan oversteken.": "Zeilschepen staken al eeuwen de oceaan over.",
 "Boeren hoefden geen paarden meer te houden.": "Boeren hielden nog lang paarden."
 },
@@ -970,7 +970,7 @@
 },
 "|Waarom kwam de industrialisatie in Nederland later op gang dan in Engeland?|Nederland had weinig steenkool en verdiende al goed aan handel.": {
 "In Nederland was de stoommachine lange tijd verboden.": "De stoommachine was in Nederland niet verboden.",
-"Nederland had in die tijd te weinig arbeiders voor fabrieken.": "Er waren genoeg arbeiders, ook veel arme mensen.",
+"Nederland had in die tijd veel te weinig arbeiders voor nieuwe fabrieken.": "Er waren genoeg arbeiders, ook veel arme mensen.",
 "Nederland had geen havens om grondstoffen in te voeren.": "Nederland had juist grote havens."
 },
 "Rond 1860 werkten in Nederland duizenden kinderen jonger dan twaalf jaar in fabrieken, soms twaalf uur per dag.|Waarom werkten zoveel kinderen in fabrieken?|Het loon van de ouders was te laag om het gezin te onderhouden.": {
@@ -1046,7 +1046,7 @@
 "|Wat is een anachronisme?|Iets wat niet in een tijd past, zoals een ridder met een horloge": {
 "Een bron die uit dezelfde tijd komt als de gebeurtenis zelf": "Een bron uit dezelfde tijd is een primaire bron.",
 "Een verandering in de geschiedenis die heel langzaam verloopt": "Een langzame verandering is een geleidelijke ontwikkeling.",
-"Een gebeurtenis die in de geschiedenis steeds opnieuw terugkomt": "Iets wat steeds terugkomt, is een herhaling, geen anachronisme."
+"Een gebeurtenis die in de geschiedenis steeds opnieuw op dezelfde manier terugkomt": "Iets wat steeds terugkomt, is een herhaling, geen anachronisme."
 },
 "|In welk tijdvak valt het moment bij letter A, het begin van de Eerste Wereldoorlog?|Tijd van wereldoorlogen": {
 "Tijd van burgers en stoommachines": "Dat tijdvak loopt van 1800 tot 1900; A staat bij 1914.",
@@ -1154,7 +1154,7 @@
 "Ze weigerden Latijn te spreken in het openbaar.": "Het ging om het geloof, niet om de taal."
 },
 "|Wat laat deze bron zien over de kerstening van de Friezen?|Niet alle Friezen wilden het christendom: er was verzet.": {
-"Alle Friezen waren in 754 al lang christen geworden.": "Bonifatius werd in 754 juist vermoord door Friezen.",
+"Alle Friezen waren in 754 al lang vrijwillig christen geworden.": "Bonifatius werd in 754 juist vermoord door Friezen.",
 "Bonifatius kwam naar Friesland om er handel te drijven.": "Bonifatius kwam om de Friezen te bekeren, niet voor handel.",
 "De Friezen werden door Romeinse soldaten bekeerd.": "De Romeinen waren al eeuwen weg."
 },
@@ -1196,7 +1196,7 @@
 "|Welk doel had dit plan volgens de bron?|Een nieuwe oorlog tussen Frankrijk en Duitsland onmogelijk maken": {
 "De Sovjet-Unie helpen om haar industrie op te bouwen": "De Sovjet-Unie deed niet mee.",
 "Duitsland straffen voor de Tweede Wereldoorlog": "Het plan wilde samenwerken, niet straffen.",
-"De Franse en Duitse kolenmijnen sluiten om het milieu te sparen": "Het ging om vrede, niet om het milieu."
+"De Franse en Duitse kolenmijnen sluiten om het milieu in Europa te sparen": "Het ging om vrede, niet om het milieu."
 },
 "|Bij welke verandering in Nederland past deze bron?|De tweede feministische golf, waarin vrouwen gelijke kansen eisten": {
 "De eerste feministische golf, waarin vrouwen kiesrecht eisten": "De eerste golf ging rond 1900 over kiesrecht.",

@@ -97,6 +97,10 @@ for (const vak of ['aardrijkskunde', 'geschiedenis', 'natuur-en-techniek']) {
   const mcs = T.vragen.filter(q => q.soort === 'mc' && !q.vast);
   const cue = mcs.filter(q => { const m = Math.max(...q.opties.filter(o => o !== q.goed).map(o => o.length)); return q.goed.length > 1.25 * m && q.goed.length > 15; }).length;
   if (cue / mcs.length > 0.15) fout(`${vak}: bij ${cue} van ${mcs.length} meerkeuzevragen is het goede antwoord opvallend langer (max 15%)`);
+  // Norm kwaliteitsstandaard: het goede antwoord is bij hooguit 40% van de tekstvragen het langste (geen letters A-D, geen korte namen, geen combinatievragen).
+  const tekstMc = T.vragen.filter(q => q.soort === 'mc' && !q.combi && !q.opties.every(o => /^[A-D]$/.test(o)) && !q.opties.every(o => o.length <= 12));
+  const langst = tekstMc.filter(q => q.opties.every(o => o === q.goed || o.length < q.goed.length)).length;
+  if (tekstMc.length && langst / tekstMc.length > 0.40) fout(`${vak}: bij ${langst} van ${tekstMc.length} tekstvragen is het goede antwoord het langste (max 40%)`);
   console.log(`${vak}: ${T.vragen.length} vragen (${Math.round(100 * metBron / T.vragen.length)}% met bron), ${T.groepen.length} onderdelen, ${Object.keys(T.doelen).length} leerdoelen, uitleg per foute keuze bij ${fuKlaar} van ${fuNodig.length} vragen (${Math.round(100 * fuAlle / alleMc.length)}% van alle meerkeuze)`);
 }
 // Verboden woord ook op alle pabopagina's en in alle pabo-scripts.

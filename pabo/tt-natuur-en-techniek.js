@@ -17,7 +17,7 @@
     'Je verandert maar één ding: het licht. Al het andere houd je gelijk. Anders weet je niet waardoor een verschil komt.', { ctx: 'Sanne onderzoekt of tuinkers sneller groeit in het licht dan in het donker.' });
   mc('A.1.2', 'b', 'Welke vraag is een goede onderzoeksvraag?', 'Lost suiker sneller op in warm water dan in koud water?', ['Vinden kinderen suiker in thee lekker?', 'Wat vind jij van suiker in je eten?', 'Waarom bestaat er eigenlijk suiker en waar komt het vandaan?'],
     'Een goede onderzoeksvraag kun je beantwoorden door te meten of waar te nemen. Smaak en mening kun je niet objectief onderzoeken.', { ctx: 'Een leerling wil een onderzoek doen over suiker. Hij schrijft vier vragen op.' });
-  mc('A.1.1', 't', 'Bij welke vraag past het best een waarnemingsonderzoek in plaats van een experiment?', 'Welke vogels komen in de winter in onze schooltuin?', ['Smelt ijs sneller als je er zout op strooit?', 'Rolt een knikker verder van een steilere helling?', 'Groeit een plant beter met meststof?'],
+  mc('A.1.1', 't', 'Bij welke vraag past het best een waarnemingsonderzoek in plaats van een experiment?', 'Welke vogels komen in de winter in onze schooltuin?', ['Smelt ijs sneller als je er zout op strooit?', 'Rolt een knikker verder als je hem van een steilere helling laat rollen?', 'Groeit een plant beter met meststof?'],
     'Bij de vogelvraag verander je zelf niets: je kijkt en telt. Bij de andere vragen verander je één factor en meet je het effect, dat is een experiment.', { ctx: 'Groep 6 wil onderzoek doen in en rond de school. De kinderen bedenken vier onderzoeksvragen.' });
   mc('A.1.2', 't', 'Tom voorspelt: “Hoe hoger de helling, hoe verder het autootje rijdt.” Welke conclusie past bij zijn metingen?', 'De voorspelling klopt: hoe hoger de helling, hoe verder het autootje rijdt.', ['De voorspelling klopt niet.', 'De afstand is bij elke hoogte ongeveer gelijk.', 'Bij 30 cm rijdt het autootje precies twee keer zo ver als bij 10 cm.'],
     'De afstand neemt toe met de hoogte, dus de voorspelling klopt. 210 cm is ruim 2,5 keer zoveel als 80 cm, dus niet precies twee keer.',
@@ -115,7 +115,7 @@
     'Zintuigen vangen prikkels op, zoals licht, geluid of warmte. Via zenuwen gaat de informatie naar de hersenen of het ruggenmerg.');
   mc('B.3.1', 't', 'Hoe heet dit?', 'Een reflex', ['Een aangeleerde gewoonte', 'Een hormoonreactie', 'Een bewuste keuze'],
     'Bij een reflex gaat het signaal via het ruggenmerg direct naar de spier, zonder eerst langs de hersenen. Daardoor is de reactie heel snel.', { ctx: 'Je trekt je hand al terug van een hete pan voordat je de pijn voelt.' });
-  mc('B.3.2', 't', 'Waarom trekken zwaluwen in het najaar naar Afrika?', 'In de winter zijn hier te weinig vliegende insecten.', ['In de herfst kunnen ze hier geen nest meer bouwen.', 'Ze worden in de herfst verjaagd door ooievaars.'],
+  mc('B.3.2', 't', 'Waarom trekken zwaluwen in het najaar naar Afrika?', 'In de winter zijn hier te weinig vliegende insecten.', ['In de herfst kunnen ze hier geen goed nest meer bouwen.', 'Ze worden in de herfst verjaagd door ooievaars.'],
     'Gedrag past bij de omgeving: zwaluwen vangen insecten in de lucht. In de winter zijn die er hier nauwelijks.', { ctx: 'In april komen de boerenzwaluwen terug in Nederland. Ze vangen hun voedsel in de vlucht. In september vertrekken ze weer naar Afrika.' });
   mc('B.3.3', 't', 'Waarom heeft een cactus stekels in plaats van gewone bladeren?', 'Zo verdampt er minder water.', ['Zo kan hij beter fotosynthese doen.', 'Zo groeit hij sneller.', 'Zo lokt hij insecten.'],
     'In de woestijn is water schaars. Stekels hebben een klein oppervlak, zodat er weinig water verdampt. Ook beschermen ze tegen vraat.', { ctx: 'Een cactus groeit in de woestijn, waar het soms maanden niet regent.' });
@@ -123,7 +123,7 @@
     'Vet en een dichte vacht isoleren goed. Dieren in warme gebieden hebben juist vaak grote oren om warmte kwijt te raken.');
   mc('B.3.2', 't', 'Waarom houdt een egel een winterslaap?', 'In de winter is er weinig voedsel; zo verbruikt hij weinig energie.', ['Hij is in de winter ziek en moet herstellen.', 'Hij beschermt zo zijn jongen, die in de winter geboren worden, tegen de kou.', 'Het is in de winter te licht om wakker te blijven.'],
     'Tijdens de winterslaap dalen de lichaamstemperatuur en de hartslag sterk. Zo komt de egel de winter door op zijn vetvoorraad.', { ctx: 'Een egel eet vooral kevers, wormen en rupsen. Van november tot maart zie je hem bijna nooit.' });
-  mc('B.3.3', 'b', 'Welke factor is een biotische factor waaraan een dier zich moet aanpassen?', 'De aanwezigheid van roofdieren', ['De temperatuur in de winter', 'De hoeveelheid regen per jaar', 'De zuurgraad van de bodem'],
+  mc('B.3.3', 'b', 'Welke factor is een biotische factor waaraan een dier zich moet aanpassen?', 'De aanwezigheid van roofdieren', ['De temperatuur in de winter', 'De hoeveelheid regen die er per jaar valt', 'De zuurgraad van de bodem'],
     'Biotische factoren zijn levende factoren, zoals roofdieren, prooien en concurrenten. De andere drie zijn abiotisch.');
   mc('B.3.2', 'b', 'Waarvoor dient dit?', 'Om vrouwtjes te lokken en andere mannetjes af te schrikken', ['Om zich tussen de waterplanten te verstoppen voor vijanden', 'Om in de paartijd extra warmte van de zon op te vangen', 'Om in troebel water makkelijker voedsel te kunnen vinden'],
     'Dit is gedrag dat bij de voortplanting hoort. De rode kleur is een signaal voor soortgenoten.', { ctx: 'Het mannetje van de driedoornige stekelbaars krijgt in de paartijd een rode buik.' });
@@ -143,7 +143,7 @@
     'Veel eitjes en kikkervisjes worden opgegeten. Door er veel te leggen, overleven er toch genoeg.', { ctx: 'Een kikker legt in het voorjaar een grote klomp kikkerdril in een sloot. Na een paar maanden zijn er maar een paar kleine kikkertjes over.' });
   mc('B.4.3', 'b', 'Hoeveel chromosomen zitten er in een menselijke geslachtscel?', '23', ['46', '92', '12'],
     'Een gewone lichaamscel heeft 46 chromosomen (23 paren). Een eicel en een zaadcel hebben er de helft: 23.');
-  mc('B.4.3', 't', 'Waarom hebben geslachtscellen de helft van het gewone aantal chromosomen?', 'Zo heeft de bevruchte eicel weer het normale aantal.', ['Zo kunnen de zaadcellen sneller zwemmen.', 'Omdat de andere helft in de baarmoeder blijft.', 'Zo wordt het kind een precieze kopie van de moeder.'],
+  mc('B.4.3', 't', 'Waarom hebben geslachtscellen de helft van het gewone aantal chromosomen?', 'Zo heeft de bevruchte eicel weer het normale aantal.', ['Zo kunnen de zaadcellen sneller zwemmen.', 'Omdat de andere helft in de baarmoeder blijft.', 'Zo wordt het kind een precieze kopie van de eigen moeder.'],
     '23 van de moeder plus 23 van de vader is 46. Daardoor lijkt een kind op allebei de ouders.');
   mc('B.4.3', 'b', 'Welke geslachtschromosomen heeft een man meestal?', 'XY', ['XX', 'YY', 'Alleen X'],
     'Vrouwen hebben meestal XX, mannen XY. De zaadcel bepaalt dus of het een jongen of een meisje wordt.');
@@ -155,7 +155,7 @@
     'Een zwangerschap duurt ongeveer 40 weken, gerekend vanaf de eerste dag van de laatste menstruatie. Dat is ruim 9 maanden.');
   mc('B.5.1', 'b', 'Wat is de functie van de placenta?', 'Uitwisselen van stoffen tussen het bloed van moeder en kind', ['Het kind beschermen tegen stoten van buitenaf', 'Het kind al in de baarmoeder met de longen laten ademen', 'Melk maken voor het kind na de geboorte'],
     'Via de navelstreng en de placenta krijgt het kind voedsel en zuurstof. Het vruchtwater beschermt het kind tegen stoten.');
-  mc('B.5.2', 'b', 'Wat heeft een zaadje nodig om te ontkiemen?', 'Water, zuurstof en een geschikte temperatuur', ['Licht, mest en voedingsstoffen uit de grond', 'Licht, water en een warme, droge plek', 'Koolstofdioxide, zonlicht en zand'],
+  mc('B.5.2', 'b', 'Wat heeft een zaadje nodig om te ontkiemen?', 'Water, zuurstof en een geschikte temperatuur', ['Licht, mest en voedingsstoffen uit de grond om hen heen', 'Licht, water en een warme, droge plek', 'Koolstofdioxide, zonlicht en zand'],
     'De meeste zaden ontkiemen ook in het donker: ze teren eerst op hun eigen reservevoedsel. Licht hebben ze pas nodig als er blaadjes zijn.');
   vo('B.5.3', 'Zet de levenscyclus van een vlinder in de goede volgorde.', ['Eitje', 'Rups', 'Pop', 'Vlinder'],
     'Een vlinder heeft een volledige gedaanteverwisseling: ei, larve (rups), pop en volwassen dier.');
@@ -179,7 +179,7 @@
     'De materiaalkeuze past bij de functie: geleiden waar dat nodig is en isoleren waar je de pan vastpakt.', { ctx: 'In een keukenwinkel zijn bijna alle pannen van metaal, met een handvat van kunststof.' });
   mc('B.6.3', 'b', 'Hoe heet de overgang van vast naar vloeibaar?', 'Smelten', ['Stollen', 'Condenseren', 'Verdampen'],
     'Stollen is van vloeibaar naar vast, verdampen van vloeibaar naar gas en condenseren van gas naar vloeibaar.');
-  mc('B.6.3', 't', 'Bij welke faseovergang komt er warmte vrij?', 'Condenseren: waterdamp wordt water', ['Smelten: ijs wordt water', 'Verdampen: water wordt waterdamp', 'Sublimeren: vast wordt direct gas'],
+  mc('B.6.3', 't', 'Bij welke faseovergang komt er warmte vrij?', 'Condenseren: waterdamp wordt water', ['Smelten: ijs wordt water', 'Verdampen: water wordt waterdamp', 'Sublimeren: vaste stof wordt direct gas'],
     'Voor smelten, verdampen en sublimeren is energie nodig. Bij condenseren en stollen komt die energie weer vrij.');
   mc('B.6.4', 't', 'Wat gebeurt er met de moleculen als water verdampt?', 'Ze bewegen sneller en komen ver uit elkaar.', ['Ze worden zelf groter.', 'Ze bewegen langzamer en komen dichter bij elkaar.'],
     'Door de toegevoerde warmte bewegen de moleculen sneller. In een gas zijn ze ver van elkaar en bewegen ze vrij.');
@@ -213,11 +213,11 @@
     'Door wrijven gaan er elektronen van je haar naar de ballon. De ballon wordt negatief en je haar positief geladen: statische elektriciteit.', { ctx: 'Je wrijft een ballon over je haar. Daarna trekt de ballon je haren aan.' });
   mc('B.7.6', 'b', 'Wanneer brandt een lampje dat op een batterij is aangesloten?', 'Als de stroomkring gesloten is, zodat er stroom door het lampje kan lopen', ['Als de kring ergens open is', 'Als je een draad van de minpool direct naar de pluspool legt', 'Als er alleen een schakelaar is, zonder batterij'],
     'Stroom loopt alleen in een gesloten kring met een spanningsbron. Een draad langs het lampje veroorzaakt kortsluiting: dan gaat de stroom niet door het lampje.');
-  mc('B.7.6', 't', 'Met welk instrument meet hij dat, en hoe sluit hij het aan?', 'Een ampèremeter, in serie in de stroomkring', ['Een voltmeter, in serie in de stroomkring', 'Een ampèremeter, parallel over het lampje', 'Een thermometer, naast de draad'],
+  mc('B.7.6', 't', 'Met welk instrument meet hij dat, en hoe sluit hij het aan?', 'Een ampèremeter, in serie in de stroomkring', ['Een voltmeter, in serie geschakeld in de stroomkring', 'Een ampèremeter, parallel over het lampje', 'Een thermometer, naast de draad'],
     'Een ampèremeter zet je in de kring, zodat alle stroom erdoorheen gaat. Een voltmeter zet je parallel over een onderdeel.', { ctx: 'Een leerling wil weten hoeveel stroom er door een lampje in een stroomkring loopt.' });
   mc('B.7.6', 'b', 'Wat is de eenheid van elektrische spanning?', 'volt (V)', ['ampère (A)', 'watt (W)', 'joule (J)'],
     'Spanning meet je in volt, stroomsterkte in ampère, vermogen in watt en energie in joule.');
-  mc('B.7.7', 'b', 'Wat gebeurt er als je stroom laat lopen door een draad die om een ijzeren spijker is gewikkeld?', 'De spijker wordt een elektromagneet.', ['De spijker smelt door de warmte.', 'De spijker wordt zelf een batterij.'],
+  mc('B.7.7', 'b', 'Wat gebeurt er als je stroom laat lopen door een draad die om een ijzeren spijker is gewikkeld?', 'De spijker wordt een elektromagneet.', ['De spijker smelt door de warmte.', 'De spijker wordt zelf een kleine batterij.'],
     'Een stroom wekt een magnetisch veld op. Met een ijzeren kern wordt dat veld sterker. Zet je de stroom uit, dan is het magnetisme weg.');
   mc('B.7.8', 't', 'Wat doet de thermostaat van een cv-ketel?', 'Hij meet de temperatuur en zet de verwarming aan of uit.', ['Hij maakt warm water met behulp van zonlicht.', 'Hij meet het gasverbruik voor de energierekening.', 'Hij pompt water rond zonder iets te meten.'],
     'Dit is een regelsysteem: meten, vergelijken met de gewenste waarde en bijsturen. Zo blijft de temperatuur ongeveer gelijk.', { ctx: 'De thermostaat in de woonkamer staat op 20 graden. Het is buiten koud en binnen nu 18 graden.' });
@@ -261,7 +261,7 @@
     'Druk = kracht : oppervlakte = 600 N : 2 m² = 300 N/m². Dat is 300 pascal.', { ctx: 'Een kist met een gewicht van 600 N staat op een oppervlak van 2 m².' });
   mc('B.9.1', 't', 'Waarom zakken ze minder diep weg dan met gewone schoenen?', 'Hun gewicht is verdeeld over een groter oppervlak.', ['Met sneeuwschoenen ben je een stuk lichter.', 'Sneeuwschoenen maken de sneeuw eronder harder.', 'De zwaartekracht is dan kleiner op de sneeuw.'],
     'De kracht blijft gelijk, het oppervlak wordt groter. Daardoor wordt de druk op de sneeuw kleiner.', { ctx: 'In Canada lopen mensen in de winter met brede sneeuwschoenen over een dikke laag verse sneeuw.' });
-  mc('B.9.2', 't', 'Wat weet je over de krachten?', 'De motorkracht is even groot als de wrijving.', ['De motorkracht is groter dan de wrijving.', 'Er werken helemaal geen krachten op de auto.', 'De wrijving is groter dan de motorkracht.'],
+  mc('B.9.2', 't', 'Wat weet je over de krachten?', 'De motorkracht is even groot als de wrijving.', ['De motorkracht is groter dan de wrijving.', 'Er werken helemaal geen krachten op de auto.', 'De wrijving is veel groter dan de motorkracht.'],
     'Bij een constante snelheid in een rechte lijn heffen de krachten elkaar op. Is de motorkracht groter, dan versnelt de auto.', { ctx: 'Een auto rijdt met constante snelheid over een rechte weg.' });
   mc('B.9.3', 't', 'Waardoor?', 'Door wrijving werkt er een kracht tegen de beweging in.', ['Er werkt helemaal geen kracht meer op de fiets.', 'De zwaartekracht op de fiets neemt toe.', 'De fiets heeft geen energie meer om te rollen.'],
     'Luchtweerstand en rolweerstand werken tegen de beweging in. Als er geen trapkracht tegenover staat, remt de fiets af.', { ctx: 'Een fietser stopt met trappen op een vlakke weg en gaat langzamer.' });
@@ -289,7 +289,7 @@
     'Een barometer meet de luchtdruk. Dalende luchtdruk betekent vaak dat er slecht weer aankomt.');
   mc('B.10.1', 'b', 'Hoe ontstaat regen?', 'Waterdamp koelt af en condenseert tot druppels in de wolken.', ['Wolken worden door de wind uit elkaar geblazen en lopen leeg.', 'De zon trekt water uit de zee en laat het direct vallen.', 'Water verdampt uit de wolken naar beneden.'],
     'Warme, vochtige lucht stijgt op en koelt af. De waterdamp condenseert en de druppeltjes groeien tot ze naar beneden vallen.');
-  mc('B.10.1', 't', 'Waarom is het in Nederland in de zomer warmer dan in de winter?', 'De aardas staat scheef, waardoor de zon in de zomer hoger staat.', ['In de zomer staat de aarde dichter bij de zon dan in de winter.', 'De zon geeft in de zomer zelf meer licht en warmte.', 'In de zomer draait de aarde sneller om haar as.'],
+  mc('B.10.1', 't', 'Waarom is het in Nederland in de zomer warmer dan in de winter?', 'De aardas staat scheef, waardoor de zon in de zomer hoger staat.', ['In de zomer staat de aarde veel dichter bij de zon dan in de winter.', 'De zon geeft in de zomer zelf meer licht en warmte.', 'In de zomer draait de aarde sneller om haar as.'],
     'De aarde staat begin januari zelfs het dichtst bij de zon. Het verschil komt door de scheve aardas: de hoek van de zonnestralen en de daglengte.');
   mc('B.10.1', 'b', 'Wind waait van …', 'een gebied met hoge luchtdruk naar een gebied met lage luchtdruk', ['een gebied met lage luchtdruk naar een gebied met hoge luchtdruk', 'de zee naar het land, altijd', 'het noorden naar het zuiden, altijd'],
     'Lucht stroomt van hoge naar lage druk. Hoe groter het drukverschil, hoe harder het waait.', { ctx: 'Op een weerkaart ligt boven Scandinavië een hogedrukgebied en boven Engeland een lagedrukgebied.' });
@@ -395,7 +395,7 @@
   // Biologie: vorm en functie, systemen, ontwikkeling
   mc('B.1.2', 't', 'Waarom hebben de longen heel veel kleine longblaasjes?', 'Zo is het oppervlak groot en kan er veel zuurstof in het bloed komen.', ['Zo kunnen de longen veel lucht lang vasthouden voor later.', 'Zo wordt de ingeademde lucht snel warm en vochtig gemaakt.', 'Zo kan er via de longen ook veel voedsel in het bloed komen.'],
     'Alle longblaasjes samen hebben een oppervlak van tientallen vierkante meters. Daardoor kan de gaswisseling snel gaan.');
-  mc('B.1.2', 't', 'Waarom hebben plantenwortels veel wortelharen?', 'Ze vergroten het oppervlak, zodat de plant meer water kan opnemen.', ['Ze beschermen de wortel tegen insecten en schimmels in de grond.', 'Ze maken onder de grond suiker met behulp van een beetje licht.', 'Ze houden de wortel in de winter warm, zodat hij niet bevriest.'],
+  mc('B.1.2', 't', 'Waarom hebben plantenwortels veel wortelharen?', 'Ze vergroten het oppervlak, zodat de plant meer water kan opnemen.', ['Ze beschermen de wortel tegen insecten en schimmels in de grond.', 'Ze maken onder de grond suiker met behulp van een klein beetje licht.', 'Ze houden de wortel in de winter warm, zodat hij niet bevriest.'],
     'Ook hier past de vorm bij de functie: hoe groter het oppervlak, hoe meer water en mineralen de plant kan opnemen.');
   mc('B.2.4', 'b', 'Waarom werken spieren altijd in paren, zoals de biceps en de triceps?', 'Een spier kan alleen trekken, niet duwen.', ['Eén spier is te zwak voor een arm.', 'De ene spier rust altijd terwijl de andere werkt.', 'Zo kunnen de botten niet breken.'],
     'De biceps trekt je onderarm omhoog. Om hem weer te strekken, moet de triceps aan de andere kant trekken.');
@@ -409,9 +409,9 @@
     'Beide plekken zijn donker en de zaadjes hebben allebei water. Alleen de temperatuur verschilt. Dus de temperatuur maakt het verschil.', { ctx: 'Sanne legt tuinkerszaadjes op nat watten in een donkere doos in de klas en in de koelkast. Alleen de zaadjes in de klas kiemen.' });
   vo('B.5.3', 'Zet de levenscyclus van de kikker in de goede volgorde.', ['Eitjes (kikkerdril)', 'Kikkervisje met kieuwen', 'Kikkervisje met poten', 'Jonge kikker'],
     'Een kikker heeft een gedaanteverwisseling. Het kikkervisje leeft in het water en ademt met kieuwen. De kikker ademt met longen en door zijn huid.');
-  mc('B.5.4', 't', 'Waarom leggen vissen zoals de haring duizenden eitjes?', 'Ze zorgen niet voor de eitjes, en de meeste worden opgegeten.', ['De eitjes zijn zo klein dat er veel nodig zijn voor één vis.', 'Het mannetje eet de helft van de eitjes op.', 'Uit één eitje komen nooit vissen.'],
+  mc('B.5.4', 't', 'Waarom leggen vissen zoals de haring duizenden eitjes?', 'Ze zorgen niet voor de eitjes, en de meeste worden opgegeten.', ['De eitjes zijn zo klein dat er heel veel nodig zijn voor één vis.', 'Het mannetje eet de helft van de eitjes op.', 'Uit één eitje komen nooit vissen.'],
     'Dieren die weinig broedzorg geven, krijgen veel nakomelingen. Dieren die goed voor hun jongen zorgen, zoals zoogdieren, krijgen er weinig.');
-  mc('B.5.4', 'b', 'Wat is bijzonder aan de broedzorg van de koekoek?', 'Hij legt zijn eieren in het nest van andere vogels.', ['Het mannetje broedt de eieren uit in zijn buidel.', 'De jongen leven meteen zelfstandig in het water.', 'Hij bouwt elk jaar drie nesten.'],
+  mc('B.5.4', 'b', 'Wat is bijzonder aan de broedzorg van de koekoek?', 'Hij legt zijn eieren in het nest van andere vogels.', ['Het mannetje broedt de eieren zelf uit in zijn buidel.', 'De jongen leven meteen zelfstandig in het water.', 'Hij bouwt elk jaar drie nesten.'],
     'De andere vogels broeden het koekoeksei uit en voeren het jong, ook als het veel groter wordt dan zij zelf.');
   mc('B.5.5', 't', 'Hoe komt dat?', 'Ook de omgeving, zoals voeding, bepaalt hoe je je ontwikkelt.', ['Eeneiige tweelingen hebben verschillende genen.', 'De lengte en het uiterlijk worden alleen door de omgeving bepaald.', 'Een van beiden heeft een chromosoom minder.'],
     'Eeneiige tweelingen hebben dezelfde genen (aanleg). Verschillen ontstaan door de omgeving, zoals voeding, ziekte en beweging.', { ctx: 'Een eeneiige tweeling groeit apart op. Als volwassenen zijn ze niet precies even lang.' });
@@ -427,7 +427,7 @@
     'Zand blijft in het filter achter. Het zout is opgelost en gaat door het filter. Als het water verdampt, blijft het zout over.');
   mc('B.7.1', 'b', 'Welke energiebron is niet duurzaam?', 'Aardgas', ['Zonne-energie', 'Windenergie', 'Waterkracht'],
     'Aardgas is een fossiele brandstof: de voorraad raakt op en bij verbranden komt CO₂ vrij.');
-  mc('B.7.2', 't', 'Hoe komt dat?', 'Een deel van zijn bewegingsenergie wordt omgezet in elektrische energie voor de lamp.', ['De dynamo maakt de fiets zwaarder.', 'De dynamo maakt nieuwe energie uit het niets, maar het aanzetten ervan kost kracht.', 'De lamp maakt de lucht warmer, waardoor er meer wind is.'],
+  mc('B.7.2', 't', 'Hoe komt dat?', 'Een deel van zijn bewegingsenergie wordt omgezet in elektrische energie voor de lamp.', ['De dynamo maakt de fiets zwaarder.', 'De dynamo maakt nieuwe energie uit het niets, maar het aanzetten ervan kost wel wat extra kracht.', 'De lamp maakt de lucht warmer, waardoor er meer wind is.'],
     'Energie gaat niet verloren en ontstaat ook niet uit het niets. De energie voor de lamp komt uit de beweging, dus uit de spieren van de fietser.', { ctx: 'Een fietser zet zijn dynamo aan en moet daardoor iets harder trappen.' });
   mc('B.7.3', 'v', 'Waarom voelt de klink toch kouder aan?', 'Metaal geleidt de warmte van je hand sneller weg dan hout.', ['Metaal is altijd kouder dan hout in dezelfde ruimte.', 'Hout maakt zelf een beetje warmte.', 'Metaal trekt de kou uit de lucht aan.'],
     'Je voelt niet de temperatuur zelf, maar hoe snel je hand warmte verliest. Metaal is een goede warmtegeleider en voert de warmte snel af, hout is een isolator.', { ctx: 'Een metalen deurklink en een houten deur zijn even warm.' });
@@ -435,13 +435,13 @@
     'Meer windingen en een grotere stroom geven een sterker magnetisch veld. Een ijzeren kern maakt het veld nog sterker.');
   mc('B.7.7', 'b', 'Waarom wijst een kompasnaald naar het noorden?', 'De aarde gedraagt zich als een grote magneet.', ['De naald wordt door de zon aangetrokken.', 'Aan de Noordpool staat een grote ijzeren paal.', 'De wind draait de naald altijd naar het noorden.'],
     'De kompasnaald is een klein magneetje dat zich richt naar het magnetisch veld van de aarde.');
-  mc('B.7.8', 't', 'Wat is het verschil tussen een broodrooster met een tijdknop en een cv-ketel met een thermostaat?', 'De thermostaat meet de temperatuur en past de verwarming aan; de broodrooster doet dat niet.', ['De broodrooster meet hoe bruin het brood is en stopt dan vanzelf.', 'De thermostaat werkt alleen met een vaste tijd, net als de tijdknop van de broodrooster.', 'Er is geen verschil: allebei meten ze iets en sturen ze zichzelf bij.'],
+  mc('B.7.8', 't', 'Wat is het verschil tussen een broodrooster met een tijdknop en een cv-ketel met een thermostaat?', 'De thermostaat meet de temperatuur en past de verwarming aan; de broodrooster doet dat niet.', ['De broodrooster meet hoe bruin het brood is en stopt dan vanzelf.', 'De thermostaat werkt alleen met een vaste tijd, net als de tijdknop van de broodrooster in de keuken.', 'Er is geen verschil: allebei meten ze iets en sturen ze zichzelf bij.'],
     'Bij sturen gaat een apparaat aan en uit zonder te meten (broodrooster met tijd). Bij regelen meet een sensor en wordt er bijgestuurd: terugkoppeling.');
   mc('B.7.8', 'b', 'Welk onderdeel van een regelsysteem is de sensor bij een automatische deur?', 'De bewegingsmelder', ['De motor die de deur opent', 'De deur zelf', 'De stroomkabel'],
     'Een regelsysteem heeft een sensor (meet), een verwerker (beslist) en een actuator (doet iets, zoals de motor).');
   mc('B.8.2', 'b', 'Hoe ver is je spiegelbeeld van je af?', '4 meter', ['2 meter', '1 meter', '8 meter'],
     'Het spiegelbeeld staat even ver achter de spiegel als jij ervoor staat: 2 + 2 = 4 meter.', { ctx: 'Je staat 2 meter voor een spiegel.' });
-  mc('B.8.2', 't', 'Waarom staat op de voorkant van een ambulance het woord AMBULANCE in spiegelschrift?', 'Zo kun je het in je achteruitkijkspiegel gewoon lezen.', ['Zo is het in het donker en bij regen beter te lezen.', 'Zo weet je dat de ambulance achteruitrijdt.', 'Zo is het woord korter.'],
+  mc('B.8.2', 't', 'Waarom staat op de voorkant van een ambulance het woord AMBULANCE in spiegelschrift?', 'Zo kun je het in je achteruitkijkspiegel gewoon lezen.', ['Zo is het in het donker en bij regen veel beter te lezen.', 'Zo weet je dat de ambulance achteruitrijdt.', 'Zo is het woord korter.'],
     'Een spiegel keert links en rechts om. Spiegelschrift in een spiegel wordt weer gewoon schrift.');
   mc('B.8.4', 'v', 'Wat gebeurt er?', 'Hij mist, want door breking zit de vis dieper dan hij lijkt.', ['Hij raakt de vis, want licht gaat altijd rechtdoor.', 'Hij mist, want de vis lijkt dieper dan hij echt zit.', 'Hij raakt de vis, want water vergroot alles.'],
     'Licht breekt bij het wateroppervlak. Daardoor lijkt de vis hoger te zitten dan in werkelijkheid. De visser moet dus lager mikken.', { ctx: 'Een visser ziet een vis schuin voor zich in het water en mikt met een speer precies op de plek waar hij de vis ziet.' });
@@ -503,7 +503,7 @@
   mc('B.2.3', 'v', 'Welke voedingsstof levert de pasta vooral?', 'Koolhydraten, als brandstof', ['Eiwitten, als bouwstof', 'Vitamines, als beschermende stof', 'Mineralen, als bouwstof voor botten'],
     'Pasta bestaat vooral uit zetmeel, een koolhydraat. Koolhydraten zijn brandstof en leveren energie voor het sporten.', { ctx: 'Een sporter eet de avond voor een lange wedstrijd veel pasta.' });
   mc('B.2.3', 't', 'Waarom is het belangrijk om genoeg vezels te eten?',
-    'Vezels zorgen voor een goede darmwerking.', ['Vezels leveren de meeste energie.', 'Vezels maken je botten sterk.', 'Vezels vervoeren zuurstof in het bloed.'],
+    'Vezels zorgen voor een goede darmwerking.', ['Vezels leveren de meeste energie.', 'Vezels maken je botten sterk.', 'Vezels vervoeren zuurstof in het bloed naar je spieren.'],
     'Vezels uit volkorenproducten, groente en fruit worden niet verteerd, maar houden de darmen goed werkend.');
   mc('B.2.4', 'v', 'Wat doen de biceps en de triceps dan?', 'De biceps trekt samen, de triceps ontspant.', ['De triceps trekt samen, de biceps ontspant.', 'Beide spieren trekken tegelijk samen.', 'De biceps duwt de onderarm omhoog.'],
     'Een spier kan alleen trekken. Bij buigen trekt de biceps samen en wordt de triceps uitgerekt. Bij strekken is het andersom.', { ctx: 'Je buigt je arm bij de elleboog.' });
@@ -570,7 +570,7 @@
     'Die wordt in de remmen omgezet in warmte.', ['Die verdwijnt.', 'Die wordt omgezet in elektrische energie.', 'Die wordt opgeslagen in de banden.'],
     'Energie gaat nooit verloren, maar wordt omgezet. Voel maar aan een velg na een lange afdaling: die is warm.');
   mc('B.7.3', 't', 'Waarom voelt een metalen leuning in de winter kouder aan dan een houten leuning, terwijl ze even koud zijn?',
-    'Metaal geleidt warmte goed en voert de warmte van je hand snel af.', ['Metaal is altijd kouder dan hout, ook bij dezelfde temperatuur.', 'Hout maakt zelf een beetje warmte, metaal doet dat niet.', 'Metaal trekt de kou aan en geeft die door aan je hand.'],
+    'Metaal geleidt warmte goed en voert de warmte van je hand snel af.', ['Metaal is altijd kouder dan hout, ook als ze dezelfde temperatuur hebben.', 'Hout maakt zelf een beetje warmte, metaal doet dat niet.', 'Metaal trekt de kou aan en geeft die door aan je hand.'],
     'Beide hebben dezelfde temperatuur. Je voelt hoe snel warmte uit je hand wegstroomt, en dat gaat bij een goede geleider zoals metaal veel sneller. Kou is geen stof die je aantrekt.');
   mc('B.7.5', 'b', 'Hoe komt dat?',
     'De ballon is elektrisch geladen door het wrijven.', ['De ballon is door het wrijven magnetisch geworden.', 'Er is door het wrijven een kleverig laagje op de ballon gekomen.', 'De ballon is door het wrijven warm geworden.'],
@@ -662,7 +662,7 @@
   const suiker = { tabel: { titel: 'Hoeveel suiker lost op in 100 g water?', kop: ['Temperatuur van het water', 'Suiker die oplost'], rijen: [['20 °C', '204 g'], ['40 °C', '238 g'], ['60 °C', '287 g'], ['80 °C', '362 g']] } };
   fmc('B.6.5', 't', 'Welke conclusie past bij de tabel?', 'Hoe warmer het water, hoe meer suiker erin oplost.', ['Suiker lost alleen op in warm water.', 'Bij 80 °C lost er twee keer zoveel suiker op als bij 20 °C.', 'De temperatuur heeft geen invloed.'], suiker,
     'De hoeveelheid stijgt van 204 g naar 362 g. Dat is meer, maar geen twee keer zoveel (dat zou 408 g zijn).');
-  fmc('B.6.5', 'v', 'In 100 g water van 60 °C is 287 g suiker opgelost. Het water koelt af tot 20 °C. Wat gebeurt er?', 'Er komt ongeveer 83 g suiker als kristallen uit de oplossing.', ['Alle 287 g suiker blijft opgelost in het afgekoelde water.', 'Alle suiker komt als kristallen terug op de bodem.', 'Het water verdampt tot er nog 204 g oplossing over is.'], suiker,
+  fmc('B.6.5', 'v', 'In 100 g water van 60 °C is 287 g suiker opgelost. Het water koelt af tot 20 °C. Wat gebeurt er?', 'Er komt ongeveer 83 g suiker als kristallen uit de oplossing.', ['Alle 287 g suiker blijft gewoon opgelost in het afgekoelde water.', 'Alle suiker komt als kristallen terug op de bodem.', 'Het water verdampt tot er nog 204 g oplossing over is.'], suiker,
     'Bij 20 °C kan er maar 204 g opgelost blijven. 287 − 204 = 83 g kristalliseert uit.');
 
   const smelt2 = { tabel: { titel: 'Smeltpunt en kookpunt', kop: ['Stof', 'Smeltpunt', 'Kookpunt'], rijen: [['water', '0 °C', '100 °C'], ['alcohol', '−114 °C', '78 °C'], ['kwik', '−39 °C', '357 °C'], ['ijzer', '1538 °C', '2862 °C']] } };
@@ -696,7 +696,7 @@
     'Ontwerp P is te zwaar, ontwerp R draagt te weinig en ontwerp S overspant de 40 cm niet. Alleen Q haalt alle drie de eisen.', { tabel: { titel: 'Testresultaten van vier bruggen. Eisen: minstens 2 kg dragen, hooguit 200 gram wegen, 40 cm overspannen.', kop: ['Ontwerp', 'Draagt', 'Weegt', 'Overspant'], rijen: [['P', '3 kg', '250 g', '40 cm'], ['Q', '2,5 kg', '180 g', '40 cm'], ['R', '1,5 kg', '120 g', '45 cm'], ['S', '4 kg', '190 g', '35 cm']] } });
   mc('A.2.1', 'v', 'Wat doe je volgens de ontwerpcyclus?', 'Je past het ontwerp aan en test het opnieuw.', ['Je past het programma van eisen aan, zodat het klopt.', 'Je presenteert het ontwerp toch als eindproduct.', 'Je begint met een heel nieuw probleem.'],
     'De ontwerpcyclus is een kringloop: na het testen verbeter je het ontwerp en test je opnieuw, tot het aan de eisen voldoet. De eisen zelf pas je niet zomaar aan.', { ctx: 'Je prototype haalt bij het testen één eis niet.' });
-  mc('B.10.1', 'v', 'Waar op aarde is het dan winter?', 'Op het zuidelijk halfrond, bijvoorbeeld in Australië', ['Op het noordelijk halfrond, bijvoorbeeld in Canada', 'Rond de evenaar, bijvoorbeeld in Indonesië', 'Nergens, want rond 21 juni is het overal zomer'],
+  mc('B.10.1', 'v', 'Waar op aarde is het dan winter?', 'Op het zuidelijk halfrond, bijvoorbeeld in Australië', ['Op het noordelijk halfrond, bijvoorbeeld in Canada en Rusland', 'Rond de evenaar, bijvoorbeeld in Indonesië', 'Nergens, want rond 21 juni is het overal zomer'],
     'Door de schuine aardas is het noordelijk halfrond in juni naar de zon toe gekanteld en het zuidelijk halfrond ervan af. Als het bij ons zomer is, is het in Australië winter. Rond de evenaar zijn er nauwelijks seizoenen in temperatuur.', { ctx: 'Rond 21 juni staat de zon in Nederland het hoogst van het hele jaar.' });
   mc('B.10.3', 'v', 'Waarom kan een maansverduistering alleen bij volle maan plaatsvinden?', 'Alleen dan staat de aarde tussen de zon en de maan.', ['Alleen dan staat de maan tussen de zon en de aarde.', 'Alleen bij volle maan is de maan dicht genoeg bij de aarde.', 'Bij volle maan draait de maan het snelst om de aarde.'],
     'Bij een maansverduistering valt de schaduw van de aarde op de maan. Dat kan alleen als de aarde tussen zon en maan staat, en dat is bij volle maan. Staat de maan tussen zon en aarde, dan is het een zonsverduistering.');
@@ -712,7 +712,7 @@
     'Bij 20 °C lost er maar 204 g op in plaats van 362 g. De suiker die te veel is, komt weer vrij als vaste stof. Zo maak je bijvoorbeeld kandijsuiker.', { tabel: { titel: 'Hoeveel suiker lost op in 100 g water?', kop: ['Temperatuur van het water', 'Opgeloste suiker'], rijen: [['20 °C', '204 g'], ['40 °C', '238 g'], ['60 °C', '287 g'], ['80 °C', '362 g']] } });
   mc('B.1.2', 't', 'Waarom gaat de hartslag van Noor omhoog als ze rent?', 'Haar spieren hebben meer zuurstof en voedingsstoffen nodig.', ['Haar hart wordt groter als ze rent.', 'Door het rennen komt er minder bloed in haar lichaam.', 'Haar longen nemen minder zuurstof op als ze rent.'],
     'Werkende spieren verbruiken meer energie. Daarvoor is extra zuurstof en glucose nodig. Het hart pompt dan sneller, zodat het bloed die stoffen sneller aanvoert.', { tabel: { titel: 'Hartslag van Noor (slagen per minuut)', kop: ['Moment', 'Hartslag'], rijen: [['In rust', '70'], ['Direct na 5 minuten rennen', '150'], ['2 minuten na het rennen', '110'], ['5 minuten na het rennen', '80']] } });
-  mc('B.1.2', 'v', 'Wat laat de tabel zien over het herstel na het rennen?', 'De hartslag zakt eerst snel en daarna langzamer terug naar rust.', ['De hartslag blijft na het rennen nog minstens een uur op 150.', 'De hartslag zakt meteen terug naar 70.', 'De hartslag zakt elke minuut met precies 10 slagen.'],
+  mc('B.1.2', 'v', 'Wat laat de tabel zien over het herstel na het rennen?', 'De hartslag zakt eerst snel en daarna langzamer terug naar rust.', ['De hartslag blijft na het rennen nog minstens een heel uur op 150.', 'De hartslag zakt meteen terug naar 70.', 'De hartslag zakt elke minuut met precies 10 slagen.'],
     'In de eerste 2 minuten zakt de hartslag 40 slagen (150 naar 110), in de 3 minuten daarna nog 30 (110 naar 80). Het herstel gaat dus eerst snel en dan langzamer.', { tabel: { titel: 'Hartslag van Noor (slagen per minuut)', kop: ['Moment', 'Hartslag'], rijen: [['In rust', '70'], ['Direct na 5 minuten rennen', '150'], ['2 minuten na het rennen', '110'], ['5 minuten na het rennen', '80']] } });
   mc('B.5.2', 'v', 'Welke conclusie kun je trekken uit de bakjes 1, 2 en 4?', 'Bonen hebben water nodig om te kiemen, maar geen licht.', ['Bonen hebben licht en water nodig om te kiemen.', 'Bonen hebben licht nodig, maar geen water.', 'Bonen kiemen alleen bij een lage temperatuur.'],
     'Bakje 2 (geen water) kiemt niet, dus water is nodig. Bakje 4 (geen licht) kiemt net zo goed als bakje 1, dus licht is niet nodig. Bakje 3 laat zien dat het ook warm genoeg moet zijn.', { tabel: { titel: 'Kiemproef met 20 bonen per bakje (na 7 dagen)', kop: ['Bakje', 'Water', 'Temperatuur', 'Licht', 'Gekiemd'], rijen: [['1', 'ja', '20 °C', 'ja', '18'], ['2', 'nee', '20 °C', 'ja', '0'], ['3', 'ja', '4 °C', 'nee', '1'], ['4', 'ja', '20 °C', 'nee', '19']] } });

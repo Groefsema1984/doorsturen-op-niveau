@@ -13,7 +13,7 @@
 },
 "Groep 6 wil onderzoek doen in en rond de school. De kinderen bedenken vier onderzoeksvragen.|Bij welke vraag past het best een waarnemingsonderzoek in plaats van een experiment?|Welke vogels komen in de winter in onze schooltuin?": {
 "Smelt ijs sneller als je er zout op strooit?": "Dat test je met een experiment: met en zonder zout.",
-"Rolt een knikker verder van een steilere helling?": "Dat test je met een experiment: je verandert de helling.",
+"Rolt een knikker verder als je hem van een steilere helling laat rollen?": "Dat test je met een experiment: je verandert de helling.",
 "Groeit een plant beter met meststof?": "Dat test je met een experiment: met en zonder meststof."
 },
 "|Tom voorspelt: “Hoe hoger de helling, hoe verder het autootje rijdt.” Welke conclusie past bij zijn metingen?|De voorspelling klopt: hoe hoger de helling, hoe verder het autootje rijdt.": {
@@ -207,7 +207,7 @@
 "Een bewuste keuze": "Je kiest niet bewust; je hand gaat al terug."
 },
 "In april komen de boerenzwaluwen terug in Nederland. Ze vangen hun voedsel in de vlucht. In september vertrekken ze weer naar Afrika.|Waarom trekken zwaluwen in het najaar naar Afrika?|In de winter zijn hier te weinig vliegende insecten.": {
-"In de herfst kunnen ze hier geen nest meer bouwen.": "Het gaat om voedsel, niet om het nest.",
+"In de herfst kunnen ze hier geen goed nest meer bouwen.": "Het gaat om voedsel, niet om het nest.",
 "Ze worden in de herfst verjaagd door ooievaars.": "Ooievaars verjagen geen zwaluwen."
 },
 "Een cactus groeit in de woestijn, waar het soms maanden niet regent.|Waarom heeft een cactus stekels in plaats van gewone bladeren?|Zo verdampt er minder water.": {
@@ -227,7 +227,7 @@
 },
 "|Welke factor is een biotische factor waaraan een dier zich moet aanpassen?|De aanwezigheid van roofdieren": {
 "De temperatuur in de winter": "Temperatuur is niet-levend: een abiotische factor.",
-"De hoeveelheid regen per jaar": "Regen is niet-levend: een abiotische factor.",
+"De hoeveelheid regen die er per jaar valt": "Regen is niet-levend: een abiotische factor.",
 "De zuurgraad van de bodem": "De zuurgraad van de bodem is een abiotische factor."
 },
 "Het mannetje van de driedoornige stekelbaars krijgt in de paartijd een rode buik.|Waarvoor dient dit?|Om vrouwtjes te lokken en andere mannetjes af te schrikken": {
@@ -268,7 +268,7 @@
 "|Waarom hebben geslachtscellen de helft van het gewone aantal chromosomen?|Zo heeft de bevruchte eicel weer het normale aantal.": {
 "Zo kunnen de zaadcellen sneller zwemmen.": "De snelheid van zaadcellen heeft niets met chromosomen te maken.",
 "Omdat de andere helft in de baarmoeder blijft.": "Er blijft geen helft achter in de baarmoeder.",
-"Zo wordt het kind een precieze kopie van de moeder.": "Een kind krijgt van beide ouders erfelijk materiaal, het is geen kopie."
+"Zo wordt het kind een precieze kopie van de eigen moeder.": "Een kind krijgt van beide ouders erfelijk materiaal, het is geen kopie."
 },
 "|Welke geslachtschromosomen heeft een man meestal?|XY": {
 "XX": "XX heeft een vrouw meestal.",
@@ -286,7 +286,7 @@
 "Melk maken voor het kind na de geboorte": "Melk wordt na de geboorte in de borsten van de moeder gemaakt."
 },
 "|Wat heeft een zaadje nodig om te ontkiemen?|Water, zuurstof en een geschikte temperatuur": {
-"Licht, mest en voedingsstoffen uit de grond": "Een zaadje heeft eigen voedsel. Licht en mest zijn nodig na het ontkiemen.",
+"Licht, mest en voedingsstoffen uit de grond om hen heen": "Een zaadje heeft eigen voedsel. Licht en mest zijn nodig na het ontkiemen.",
 "Licht, water en een warme, droge plek": "Op een droge plek ontkiemt een zaadje juist niet. Licht is nog niet nodig.",
 "Koolstofdioxide, zonlicht en zand": "Koolstofdioxide en zonlicht heeft de plant pas nodig als hij bladeren heeft."
 },
@@ -332,7 +332,7 @@
 "|Bij welke faseovergang komt er warmte vrij?|Condenseren: waterdamp wordt water": {
 "Smelten: ijs wordt water": "Bij smelten is juist warmte nodig.",
 "Verdampen: water wordt waterdamp": "Bij verdampen is juist warmte nodig.",
-"Sublimeren: vast wordt direct gas": "Bij sublimeren is juist warmte nodig."
+"Sublimeren: vaste stof wordt direct gas": "Bij sublimeren is juist warmte nodig."
 },
 "|Wat gebeurt er met de moleculen als water verdampt?|Ze bewegen sneller en komen ver uit elkaar.": {
 "Ze worden zelf groter.": "De moleculen zelf blijven even groot.",
@@ -404,7 +404,7 @@
 "Als er alleen een schakelaar is, zonder batterij": "Zonder batterij is er geen spanning, dus geen stroom."
 },
 "Een leerling wil weten hoeveel stroom er door een lampje in een stroomkring loopt.|Met welk instrument meet hij dat, en hoe sluit hij het aan?|Een ampèremeter, in serie in de stroomkring": {
-"Een voltmeter, in serie in de stroomkring": "Een voltmeter meet spanning, geen stroom.",
+"Een voltmeter, in serie geschakeld in de stroomkring": "Een voltmeter meet spanning, geen stroom.",
 "Een ampèremeter, parallel over het lampje": "Een ampèremeter sluit je in serie aan, niet parallel.",
 "Een thermometer, naast de draad": "Een thermometer meet temperatuur."
 },
@@ -415,7 +415,7 @@
 },
 "|Wat gebeurt er als je stroom laat lopen door een draad die om een ijzeren spijker is gewikkeld?|De spijker wordt een elektromagneet.": {
 "De spijker smelt door de warmte.": "Een spijker smelt niet door het kleine stroompje van een batterij.",
-"De spijker wordt zelf een batterij.": "Een spijker kan geen elektrische energie opslaan."
+"De spijker wordt zelf een kleine batterij.": "Een spijker kan geen elektrische energie opslaan."
 },
 "De thermostaat in de woonkamer staat op 20 graden. Het is buiten koud en binnen nu 18 graden.|Wat doet de thermostaat van een cv-ketel?|Hij meet de temperatuur en zet de verwarming aan of uit.": {
 "Hij maakt warm water met behulp van zonlicht.": "Een thermostaat maakt geen warm water.",
@@ -504,7 +504,7 @@
 "Een auto rijdt met constante snelheid over een rechte weg.|Wat weet je over de krachten?|De motorkracht is even groot als de wrijving.": {
 "De motorkracht is groter dan de wrijving.": "Als de motorkracht groter is, versnelt de auto.",
 "Er werken helemaal geen krachten op de auto.": "Er werken wel krachten, maar ze heffen elkaar op.",
-"De wrijving is groter dan de motorkracht.": "Als de wrijving groter is, remt de auto af."
+"De wrijving is veel groter dan de motorkracht.": "Als de wrijving groter is, remt de auto af."
 },
 "Een fietser stopt met trappen op een vlakke weg en gaat langzamer.|Waardoor?|Door wrijving werkt er een kracht tegen de beweging in.": {
 "Er werkt helemaal geen kracht meer op de fiets.": "Wrijving is ook een kracht.",
@@ -561,7 +561,7 @@
 "Water verdampt uit de wolken naar beneden.": "Regen is vallend water, geen verdamping."
 },
 "|Waarom is het in Nederland in de zomer warmer dan in de winter?|De aardas staat scheef, waardoor de zon in de zomer hoger staat.": {
-"In de zomer staat de aarde dichter bij de zon dan in de winter.": "De afstand tot de zon verschilt maar weinig; in januari staat de aarde zelfs het dichtst bij de zon.",
+"In de zomer staat de aarde veel dichter bij de zon dan in de winter.": "De afstand tot de zon verschilt maar weinig; in januari staat de aarde zelfs het dichtst bij de zon.",
 "De zon geeft in de zomer zelf meer licht en warmte.": "De zon geeft het hele jaar ongeveer evenveel licht.",
 "In de zomer draait de aarde sneller om haar as.": "De aarde draait het hele jaar even snel om haar as."
 },
@@ -740,7 +740,7 @@
 },
 "|Waarom hebben plantenwortels veel wortelharen?|Ze vergroten het oppervlak, zodat de plant meer water kan opnemen.": {
 "Ze beschermen de wortel tegen insecten en schimmels in de grond.": "Wortelharen dienen niet tegen insecten.",
-"Ze maken onder de grond suiker met behulp van een beetje licht.": "Onder de grond is er geen licht voor fotosynthese.",
+"Ze maken onder de grond suiker met behulp van een klein beetje licht.": "Onder de grond is er geen licht voor fotosynthese.",
 "Ze houden de wortel in de winter warm, zodat hij niet bevriest.": "Wortelharen houden de wortel niet warm."
 },
 "|Waarom werken spieren altijd in paren, zoals de biceps en de triceps?|Een spier kan alleen trekken, niet duwen.": {
@@ -769,12 +769,12 @@
 "In de koelkast is te weinig zuurstof om te kiemen.": "In de koelkast is genoeg zuurstof; het verschil is de temperatuur."
 },
 "|Waarom leggen vissen zoals de haring duizenden eitjes?|Ze zorgen niet voor de eitjes, en de meeste worden opgegeten.": {
-"De eitjes zijn zo klein dat er veel nodig zijn voor één vis.": "De grootte van de eitjes is niet de reden.",
+"De eitjes zijn zo klein dat er heel veel nodig zijn voor één vis.": "De grootte van de eitjes is niet de reden.",
 "Het mannetje eet de helft van de eitjes op.": "Het mannetje eet de eitjes niet op.",
 "Uit één eitje komen nooit vissen.": "Uit eitjes komen wel vissen."
 },
 "|Wat is bijzonder aan de broedzorg van de koekoek?|Hij legt zijn eieren in het nest van andere vogels.": {
-"Het mannetje broedt de eieren uit in zijn buidel.": "Een buidel om eieren in te broeden heeft het zeepaardje. De koekoek niet.",
+"Het mannetje broedt de eieren zelf uit in zijn buidel.": "Een buidel om eieren in te broeden heeft het zeepaardje. De koekoek niet.",
 "De jongen leven meteen zelfstandig in het water.": "Koekoeken zijn vogels. De jongen leven niet in het water.",
 "Hij bouwt elk jaar drie nesten.": "De koekoek bouwt juist geen eigen nest."
 },
@@ -809,7 +809,7 @@
 },
 "Een fietser zet zijn dynamo aan en moet daardoor iets harder trappen.|Hoe komt dat?|Een deel van zijn bewegingsenergie wordt omgezet in elektrische energie voor de lamp.": {
 "De dynamo maakt de fiets zwaarder.": "De dynamo maakt de fiets nauwelijks zwaarder.",
-"De dynamo maakt nieuwe energie uit het niets, maar het aanzetten ervan kost kracht.": "Energie ontstaat niet uit het niets.",
+"De dynamo maakt nieuwe energie uit het niets, maar het aanzetten ervan kost wel wat extra kracht.": "Energie ontstaat niet uit het niets.",
 "De lamp maakt de lucht warmer, waardoor er meer wind is.": "De lamp maakt geen wind."
 },
 "Een metalen deurklink en een houten deur zijn even warm.|Waarom voelt de klink toch kouder aan?|Metaal geleidt de warmte van je hand sneller weg dan hout.": {
@@ -828,7 +828,7 @@
 },
 "|Wat is het verschil tussen een broodrooster met een tijdknop en een cv-ketel met een thermostaat?|De thermostaat meet de temperatuur en past de verwarming aan; de broodrooster doet dat niet.": {
 "De broodrooster meet hoe bruin het brood is en stopt dan vanzelf.": "Een gewone broodrooster met tijdknop meet niets.",
-"De thermostaat werkt alleen met een vaste tijd, net als de tijdknop van de broodrooster.": "Een thermostaat meet juist de temperatuur.",
+"De thermostaat werkt alleen met een vaste tijd, net als de tijdknop van de broodrooster in de keuken.": "Een thermostaat meet juist de temperatuur.",
 "Er is geen verschil: allebei meten ze iets en sturen ze zichzelf bij.": "Er is wel een verschil: alleen de thermostaat meet en stuurt bij."
 },
 "|Welk onderdeel van een regelsysteem is de sensor bij een automatische deur?|De bewegingsmelder": {
@@ -842,7 +842,7 @@
 "8 meter": "8 meter is te veel: 2 meter tot de spiegel en 2 meter erachter."
 },
 "|Waarom staat op de voorkant van een ambulance het woord AMBULANCE in spiegelschrift?|Zo kun je het in je achteruitkijkspiegel gewoon lezen.": {
-"Zo is het in het donker en bij regen beter te lezen.": "Spiegelschrift is niet beter leesbaar in het donker of bij regen.",
+"Zo is het in het donker en bij regen veel beter te lezen.": "Spiegelschrift is niet beter leesbaar in het donker of bij regen.",
 "Zo weet je dat de ambulance achteruitrijdt.": "Spiegelschrift zegt niets over achteruitrijden.",
 "Zo is het woord korter.": "Het woord blijft even lang."
 },
@@ -954,7 +954,7 @@
 "|Waarom is het belangrijk om genoeg vezels te eten?|Vezels zorgen voor een goede darmwerking.": {
 "Vezels leveren de meeste energie.": "Vezels leveren weinig energie.",
 "Vezels maken je botten sterk.": "Calcium maakt je botten sterk, geen vezels.",
-"Vezels vervoeren zuurstof in het bloed.": "Rode bloedcellen vervoeren zuurstof."
+"Vezels vervoeren zuurstof in het bloed naar je spieren.": "Rode bloedcellen vervoeren zuurstof."
 },
 "Je buigt je arm bij de elleboog.|Wat doen de biceps en de triceps dan?|De biceps trekt samen, de triceps ontspant.": {
 "De triceps trekt samen, de biceps ontspant.": "Dat gebeurt bij strekken, niet bij buigen.",
@@ -1047,7 +1047,7 @@
 "Die wordt opgeslagen in de banden.": "De banden slaan geen energie op."
 },
 "|Waarom voelt een metalen leuning in de winter kouder aan dan een houten leuning, terwijl ze even koud zijn?|Metaal geleidt warmte goed en voert de warmte van je hand snel af.": {
-"Metaal is altijd kouder dan hout, ook bij dezelfde temperatuur.": "Ze zijn even koud; dat staat in de vraag.",
+"Metaal is altijd kouder dan hout, ook als ze dezelfde temperatuur hebben.": "Ze zijn even koud; dat staat in de vraag.",
 "Hout maakt zelf een beetje warmte, metaal doet dat niet.": "Hout maakt zelf geen warmte.",
 "Metaal trekt de kou aan en geeft die door aan je hand.": "Kou wordt niet aangetrokken; de warmte van je hand stroomt weg."
 },
@@ -1197,7 +1197,7 @@
 "De temperatuur heeft geen invloed.": "De hoeveelheid verandert duidelijk met de temperatuur."
 },
 "|In 100 g water van 60 °C is 287 g suiker opgelost. Het water koelt af tot 20 °C. Wat gebeurt er?|Er komt ongeveer 83 g suiker als kristallen uit de oplossing.": {
-"Alle 287 g suiker blijft opgelost in het afgekoelde water.": "Bij 20 °C kan maar 204 g oplossen; de rest moet eruit.",
+"Alle 287 g suiker blijft gewoon opgelost in het afgekoelde water.": "Bij 20 °C kan maar 204 g oplossen; de rest moet eruit.",
 "Alle suiker komt als kristallen terug op de bodem.": "Er blijft 204 g opgelost; alleen het teveel komt eruit.",
 "Het water verdampt tot er nog 204 g oplossing over is.": "Het water verdampt niet door afkoelen."
 },
@@ -1252,7 +1252,7 @@
 "Je begint met een heel nieuw probleem.": "Het probleem is hetzelfde; je verbetert het ontwerp."
 },
 "Rond 21 juni staat de zon in Nederland het hoogst van het hele jaar.|Waar op aarde is het dan winter?|Op het zuidelijk halfrond, bijvoorbeeld in Australië": {
-"Op het noordelijk halfrond, bijvoorbeeld in Canada": "Canada ligt op het noordelijk halfrond; daar is het dan zomer.",
+"Op het noordelijk halfrond, bijvoorbeeld in Canada en Rusland": "Canada ligt op het noordelijk halfrond; daar is het dan zomer.",
 "Rond de evenaar, bijvoorbeeld in Indonesië": "Rond de evenaar zijn er geen echte seizoenen.",
 "Nergens, want rond 21 juni is het overal zomer": "Op het zuidelijk halfrond is het dan juist winter."
 },
@@ -1287,7 +1287,7 @@
 "Haar longen nemen minder zuurstof op als ze rent.": "Je longen nemen juist meer zuurstof op."
 },
 "|Wat laat de tabel zien over het herstel na het rennen?|De hartslag zakt eerst snel en daarna langzamer terug naar rust.": {
-"De hartslag blijft na het rennen nog minstens een uur op 150.": "Na 5 minuten is de hartslag al 80.",
+"De hartslag blijft na het rennen nog minstens een heel uur op 150.": "Na 5 minuten is de hartslag al 80.",
 "De hartslag zakt meteen terug naar 70.": "Na 2 minuten is de hartslag nog 110.",
 "De hartslag zakt elke minuut met precies 10 slagen.": "Het zakt eerst 40 slagen in 2 minuten, daarna 30 in 3 minuten."
 },
