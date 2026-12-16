@@ -30,6 +30,11 @@ for (const g of R.lijst()) for (let i = 0; i < 400; i++) for (const hr of [false
   if (/verhouding (\d+) : \1\b/.test(q.v)) fout('verhouding met twee gelijke delen');
   // Bedragen met een spatie na het euroteken (Taaladvies: € 3,60).
   if (/€\d/.test(JSON.stringify(q))) fout('euroteken zonder spatie');
+  // Gemiddelde snelheid: realistische snelheden, en het gewone gemiddelde van de snelheden mag niet ook goed zijn.
+  if (q.vsn) { if (q.vsn.some(v => v > 100)) fout('snelheid boven 100 km/u'); if (q.a === (q.vsn[0] + q.vsn[1]) / 2) fout('gemiddelde snelheid is gelijk aan het gewone gemiddelde'); }
+  if (hr === '3f' && /gemiddelde snelheid/.test(q.v) && !q.vsn) fout('opgave over gemiddelde snelheid zonder controle op de snelheden');
+  // Enkelvoud bij 1: "1 schrift", niet "1 schriften".
+  if (/(^|[^0-9,])1 (schriften|leerlingen|glazen|dozen|emmers|paaltjes|bomen|tegels|minuten|personen)\b/.test(R.antwoordTekst(q) + ' ' + q.uitleg.join(' '))) fout('meervoud na 1');
   if (fouten.length > 20) break;
 }
 if (fouten.length) { console.error(fouten.slice(0, 20).join('\n')); process.exit(1); }

@@ -422,6 +422,7 @@ MORFOLOGIK_RULE_NL_NL | four | One, two, three, four: één, twee, drie, vier.
 MORFOLOGIK_RULE_NL_NL | gokkersfout | De gokkersfout is niet alleen een grappig rekenraadsel.
 MORFOLOGIK_RULE_NL_NL | gokkersfout | Deze denkfout heet de gokkersfout.
 MORFOLOGIK_RULE_NL_NL | gradennet | Je zoekt in de atlas een stad aan de Middellandse Zee met behulp van het gradennet.
+MORFOLOGIK_RULE_NL_NL | gradennet | Je zoekt in de atlas een stad in Zuid-Europa met behulp van het gradennet.
 MORFOLOGIK_RULE_NL_NL | has | I has a brother.
 MORFOLOGIK_RULE_NL_NL | hefboomwet | Dit is de hefboomwet: kracht × arm aan de ene kant = kracht × arm aan de andere kant. Een langere arm betekent een kleinere kracht.
 MORFOLOGIK_RULE_NL_NL | hefboomwet | Dit is de hefboomwet: kracht × arm aan de ene kant is gelijk aan kracht × arm aan de andere kant. Een lange arm geeft een kleine kracht.

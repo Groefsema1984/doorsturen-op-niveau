@@ -925,7 +925,7 @@
 "Dorpen ver van een station groeien juist sneller.": "Dorpen ver van een station (A en C) groeien juist het minst.",
 "Alle dorpen groeien ongeveer even snel.": "B en D groeien met ongeveer 2000 inwoners, A en C maar met 100."
 },
-"|Welk land is waarschijnlijk het rijkst?|Land Q, want bijna iedereen werkt in de dienstensector.": {
+"|Welk land is waarschijnlijk het rijkst?|Land Q, want de meeste mensen werken in de dienstensector.": {
 "Land P, want daar werken de meeste mensen in de landbouw.": "Veel mensen in de landbouw past juist bij een arm land.",
 "Land R, want daar is de industrie het grootst.": "Land R heeft de grootste industrie, maar land Q heeft de meeste diensten; dat past bij het rijkste land.",
 "Dat kun je uit deze tabel niet afleiden.": "Je kunt het wel afleiden: een grote dienstensector hoort bij een rijk land."
