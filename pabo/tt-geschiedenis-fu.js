@@ -2,7 +2,7 @@
 (function () {
   var F = {
 "|Waarom is deze bron niet geschikt om te weten te komen wie de watergeuzen echt waren?|De schrijver stond aan de kant van de tegenstanders van de geuzen.": {
-"De bron is te kort om iets over de watergeuzen te zeggen.": "Ook een korte bron kan veel zeggen; het probleem is wie hem schreef.",
+"De bron is veel te kort om iets over de watergeuzen te kunnen zeggen.": "Ook een korte bron kan veel zeggen; het probleem is wie hem schreef.",
 "De bron is geschreven in hetzelfde jaar als de inname.": "Een bron uit dezelfde tijd is juist vaak bruikbaar; dat is hier niet het probleem.",
 "De schrijver gebruikt woorden die we nu niet meer kennen.": "Oude woorden kun je opzoeken; het probleem is dat de schrijver partijdig is."
 },
@@ -63,7 +63,7 @@
 },
 "In Egypte schreven mensen rond 3200 v.C. al met hiërogliefen. In ons land zijn de oudste geschreven teksten pas van rond het begin van de jaartelling, uit de tijd van de Romeinen.|Wanneer eindigt de prehistorie in een gebied?|Als mensen daar het schrift gaan gebruiken": {
 "Als de landbouw daar ontstaat": "De landbouw ontstond lang vóór het schrift.",
-"Als de eerste kerken worden gebouwd": "Kerken kwamen pas veel later.",
+"Als daar de eerste kerken en kloosters worden gebouwd": "Kerken kwamen pas veel later.",
 "Als er een koning komt": "Een koning is geen grens; het gaat om het schrift."
 },
 "Rond 1850 verschenen in Twente en Brabant steeds meer textielfabrieken met stoommachines. Volwassenen en kinderen werkten er lange dagen.|Bij welk tijdvak hoort deze ontwikkeling als kenmerkend aspect?|Tijd van burgers en stoommachines (1800–1900)": {
@@ -140,7 +140,7 @@
 "Mensen trokken voortaan vaker rond, op zoek naar akkers.": "Boeren gingen juist minder rondtrekken.",
 "Mensen hoefden geen werktuigen meer te gebruiken.": "Boeren gebruikten juist nieuwe werktuigen, zoals sikkels."
 },
-"|Waarom kon de bevolking groeien nadat de landbouw was ontstaan?|Boeren konden meer voedsel maken dan nodig was en een voorraad aanleggen.": {
+"|Waarom kon de bevolking groeien nadat de landbouw was ontstaan?|Boeren konden een voorraad voedsel aanleggen.": {
 "Er kwamen geneesmiddelen, zodat er geen ziekten meer waren.": "Echte geneesmiddelen kwamen pas duizenden jaren later.",
 "Mensen gingen weer jagen, zodat er meer vlees was.": "Na het ontstaan van de landbouw gingen mensen juist minder jagen.",
 "Het klimaat werd veel warmer, zodat mensen minder ziek werden.": "Het ging om meer voedsel en voorraad, niet om een warmer klimaat."
@@ -161,7 +161,7 @@
 "Kastelen met slotgrachten en ophaalbruggen": "Kastelen horen bij de middeleeuwen."
 },
 "|Wat namen de Romeinen over van de Grieken?|Bouwkunst, toneel, filosofie en veel goden": {
-"Het christendom en de eerste kerken": "Het christendom ontstond pas later, in het Romeinse Rijk zelf.",
+"Het christendom en de eerste christelijke kerken": "Het christendom ontstond pas later, in het Romeinse Rijk zelf.",
 "Het leenstelsel en de horigheid": "Het leenstelsel hoort bij de middeleeuwen.",
 "Het buskruit en het kompas": "Buskruit en kompas kwamen uit China, veel later."
 },
@@ -174,12 +174,12 @@
 "Ze namen het Latijn over en vergaten hun eigen taal.": "De Germanen bleven hun eigen taal spreken.",
 "Ze werden allemaal Romeins burger en betaalden geen belasting.": "Germanen ten noorden van de Rijn woonden buiten het rijk en werden geen Romeins burger."
 },
-"|Welk voorbeeld laat zien dat de Romeinse cultuur nu nog invloed heeft?|Veel Nederlandse woorden komen uit het Latijn, zoals muur (murus).": {
+"|Welk voorbeeld laat zien dat de Romeinse cultuur nu nog invloed heeft?|Veel Nederlandse woorden komen uit het Latijn, zoals muur.": {
 "Wij rekenen met de jaartelling van de oude Egyptenaren.": "Onze jaartelling komt van Christus’ geboorte, niet van de Egyptenaren.",
 "Wij schrijven nog steeds met runen van de Germanen.": "Runen gebruiken we al eeuwen niet meer.",
 "Wij gebruiken het Griekse alfabet in onze taal.": "Wij schrijven met het Latijnse alfabet, niet het Griekse."
 },
-"|Hoe veranderde de positie van het christendom in het Romeinse Rijk tussen ongeveer 100 en 400 n.C.?|Van een verboden en vervolgd geloof werd het de enige toegestane godsdienst.": {
+"|Hoe veranderde de positie van het christendom in het Romeinse Rijk tussen ongeveer 100 en 400 n.C.?|Van een vervolgd geloof werd het de enige toegestane godsdienst.": {
 "Van de enige toegestane godsdienst werd het een verboden geloof.": "Het ging juist van verboden naar toegestaan.",
 "Het bleef de hele periode verboden, tot het rijk viel.": "Het bleef niet verboden; in 313 kwam vrijheid.",
 "Het was vanaf het begin de godsdienst van de keizer.": "In het begin werden christenen juist vervolgd."
@@ -256,7 +256,7 @@
 },
 "In de 13e eeuw gaven de graven van Holland stadsrechten aan plaatsen als Alkmaar, Delft en Leiden.|Waarom gaf een heer zoals een graaf stadsrechten aan een stad?|In ruil kreeg hij geld en steun van de rijke burgers.": {
 "De paus dwong hem daartoe.": "De paus had niets te maken met stadsrechten van een graaf.",
-"Hij wilde de handel juist tegengaan.": "De graaf wilde de handel juist bevorderen.",
+"Hij wilde de handel in zijn gebied juist zoveel mogelijk tegengaan.": "De graaf wilde de handel juist bevorderen.",
 "Het kostte hem niets en leverde ook niets op.": "Het leverde de graaf geld en steun op."
 },
 "|Wat bedoelde men met de middeleeuwse uitdrukking “stadslucht maakt vrij”?|Een horige die lang genoeg in de stad woonde, werd vrij.": {
@@ -271,7 +271,7 @@
 },
 "|Wat bedoelen we met centralisatie?|De macht komt meer bij één centraal bestuur te liggen.": {
 "Steden krijgen meer zelfstandigheid.": "Meer zelfstandigheid voor steden is juist het tegendeel.",
-"De macht wordt verdeeld over veel kleine heren.": "Verdeling over kleine heren is het tegendeel.",
+"De macht wordt verdeeld over veel kleine heren en steden.": "Verdeling over kleine heren is het tegendeel.",
 "De kerk neemt het bestuur over.": "Het gaat om de staat, niet om de kerk."
 },
 "Peper, kaneel en nootmuskaat kwamen in de 15e eeuw via Arabische en Italiaanse handelaren naar Europa. Ze waren daardoor heel duur.|Wat was daarom een belangrijke reden voor Portugal en Spanje om ontdekkingsreizen te maken?|Ze zochten een zeeroute naar Azië om specerijen te halen.": {
@@ -300,7 +300,7 @@
 "Kunstenaars staakten omdat ze geen beelden meer mochten maken.": "Kunstenaars staakten niet."
 },
 "|Waarom kwamen de Nederlanden in opstand tegen Filips II?|Om geloofsvervolging, hogere belastingen en minder eigen rechten": {
-"Omdat Filips de handel van de steden met Azië verbood": "Filips verbood de handel met Azië niet.",
+"Omdat Filips de handel van de Hollandse steden met Azië verbood": "Filips verbood de handel met Azië niet.",
 "Omdat Filips zelf protestant werd en de kerk veranderde": "Filips bleef katholiek.",
 "Omdat Filips de slavernij in de Nederlanden afschafte": "Er was toen geen slavernij in de Nederlanden om af te schaffen."
 },
@@ -380,7 +380,7 @@
 "Om in Amerika een eigen stad te stichten": "Ze werden gedwongen te werken, niet om steden te stichten."
 },
 "|Wat is abolitionisme?|De beweging die de slavernij wilde afschaffen": {
-"De beweging voor vrouwenkiesrecht": "Vrouwenkiesrecht is de vrouwenbeweging.",
+"De beweging die kiesrecht voor vrouwen wilde invoeren": "Vrouwenkiesrecht is de vrouwenbeweging.",
 "Het streven naar absolute macht": "Absolute macht is absolutisme.",
 "De handel in tot slaaf gemaakte mensen": "Abolitionisme was juist tegen de slavenhandel."
 },
@@ -416,7 +416,7 @@
 "|Wat gebeurde er in 1795 in Nederland?|De Bataafse Republiek werd uitgeroepen en de stadhouder vluchtte.": {
 "Nederland werd een koninkrijk met Willem I als koning.": "Willem I werd pas in 1815 koning.",
 "De Vrede van Münster maakte een einde aan de oorlog.": "De Vrede van Münster was in 1648.",
-"De slavernij werd in de koloniën afgeschaft.": "De slavernij werd pas in 1863 afgeschaft."
+"De slavernij werd in alle Nederlandse koloniën meteen afgeschaft.": "De slavernij werd pas in 1863 afgeschaft."
 },
 "|Wat regelde de Grondwet van 1848?|De ministers werden verantwoordelijk, niet de koning.": {
 "Alle mannen en vrouwen kregen kiesrecht voor de Kamer.": "Algemeen kiesrecht kwam pas in 1917 en 1919.",
@@ -450,10 +450,10 @@
 },
 "In de arbeidsenquête van 1887 vertelden arbeiders aan Kamerleden over werkdagen van twaalf uur of meer en over hun kleine, vochtige woningen.|Welke beschrijving past bij de leefomstandigheden van veel fabrieksarbeiders rond 1870?|Lange werkdagen, lage lonen en slechte woningen": {
 "Korte werkdagen en een vrije zaterdag": "Werkdagen waren juist lang.",
-"Gratis zorg en een pensioen van de staat": "Er was nog geen gratis zorg of staatspensioen."
+"Gratis zorg voor iedereen en een pensioen van de staat": "Er was nog geen gratis zorg of staatspensioen."
 },
 "Samuel van Houten, lid van de Tweede Kamer, vond dat jonge kinderen niet in fabrieken hoorden. In 1874 werd zijn wetsvoorstel aangenomen.|Wat regelde dit Kinderwetje?|Kinderen onder de 12 jaar mochten niet meer in fabrieken werken.": {
-"Alle kinderen moesten naar de middelbare school.": "Er kwam geen plicht om naar de middelbare school te gaan.",
+"Alle kinderen moesten tot hun zestiende naar de middelbare school.": "Er kwam geen plicht om naar de middelbare school te gaan.",
 "Kinderen kregen kiesrecht.": "Kinderen kregen geen kiesrecht.",
 "Alle kinderarbeid, ook op de boerderij, werd verboden.": "Werk op de boerderij bleef toegestaan."
 },
@@ -504,7 +504,7 @@
 "|Wat is een kenmerk van het nationaalsocialisme?|Een sterke leider, rassenleer en haat tegen Joden": {
 "Een democratie met vrije verkiezingen": "Het nationaalsocialisme schafte vrije verkiezingen af.",
 "Gelijke rechten voor alle mensen": "Het nationaalsocialisme was tegen gelijke rechten.",
-"Vrijheid van meningsuiting en pers": "Kranten en radio werden gecontroleerd."
+"Vrijheid van meningsuiting, van pers en van godsdienst": "Kranten en radio werden gecontroleerd."
 },
 "|In welk jaar kwam Hitler aan de macht in Duitsland?|1933": {
 "1929": "In 1929 begon de crisis.",
@@ -524,7 +524,7 @@
 "|Wat is collaboratie?|Samenwerken met de vijand, zoals de NSB deed": {
 "Verzet plegen tegen de Duitse bezetter": "Verzet is juist het tegendeel.",
 "Onderduikers verbergen en eten geven": "Onderduikers helpen is verzet.",
-"Vluchten naar Engeland om te helpen": "Vluchten naar Engeland om te helpen is geen collaboratie."
+"Vluchten naar Engeland om de geallieerden te helpen": "Vluchten naar Engeland om te helpen is geen collaboratie."
 },
 "Tijdens de Duitse bezetting (1940-1945) moesten Nederlanders steeds kiezen hoe ze met de bezetter omgingen.|Welk voorbeeld past bij aanpassing?|Gewoon doorwerken en de regels van de bezetter volgen": {
 "Een verzetskrant maken en in de buurt verspreiden": "Een verzetskrant maken is verzet, geen aanpassing.",
@@ -559,7 +559,7 @@
 "|Welke rol speelde de nationalistische beweging in Indonesië?|Ze streefde naar onafhankelijkheid en riep die in 1945 uit.": {
 "Ze wilde dat Indonesië altijd bij Nederland bleef.": "De nationalisten wilden juist los van Nederland.",
 "Ze ontstond pas na de onafhankelijkheid in 1949.": "De beweging bestond al vanaf het begin van de 20e eeuw.",
-"Ze kreeg de onafhankelijkheid zonder enig conflict.": "Er volgde een gewelddadige strijd van 1945 tot 1949."
+"Ze kreeg de onafhankelijkheid zonder enig conflict met Nederland.": "Er volgde een gewelddadige strijd van 1945 tot 1949."
 },
 "|Wanneer werd Suriname onafhankelijk?|1975": {
 "1863": "In 1863 werd de slavernij afgeschaft.",
@@ -567,7 +567,7 @@
 "2010": "In 2010 werden de Antillen anders ingedeeld."
 },
 "|Wat was de Koude Oorlog?|Spanning tussen de VS en de Sovjet-Unie, zonder directe oorlog": {
-"De oorlog tussen Nederland en Indonesië na 1945": "Dat was een echte oorlog met gevechten.",
+"De oorlog tussen Nederland en Indonesië in de jaren na 1945": "Dat was een echte oorlog met gevechten.",
 "De strijd in Noorwegen in de Tweede Wereldoorlog": "Dat was een deel van de Tweede Wereldoorlog.",
 "Een oorlog tussen Frankrijk en Duitsland in de winter": "De naam gaat niet over het weer."
 },
@@ -588,18 +588,18 @@
 },
 "|Wat was de verzuiling?|Verdeling in groepen met eigen scholen, kranten en omroepen": {
 "Het bouwen van zuilen bij nieuwe kerken en paleizen": "Verzuiling gaat niet over bouwkunst.",
-"De verdeling van Nederland in twaalf provincies": "Het gaat om groepen in de samenleving, niet om provincies.",
+"De verdeling van Nederland in twaalf provincies met elk een bestuur": "Het gaat om groepen in de samenleving, niet om provincies.",
 "Een periode met veel overstromingen langs de kust": "Het gaat niet over overstromingen."
 },
 "|Wat veranderde er in Nederland vanaf de jaren zestig?|De verzuiling nam af en mensen kregen meer vrijheid.": {
 "De verzuiling werd juist sterker dan ooit.": "De verzuiling werd juist zwakker.",
 "Vrouwen verloren het kiesrecht dat ze hadden.": "Vrouwen hielden hun kiesrecht; dat hadden ze sinds 1919.",
-"Kerken kregen meer invloed op de politiek.": "Kerken verloren juist invloed."
+"Kerken kregen juist meer invloed op de politiek en de scholen.": "Kerken verloren juist invloed."
 },
 "|Waardoor werd Nederland na 1960 een meer pluriforme samenleving?|Door migratie, onder meer uit Turkije, Marokko en Suriname": {
 "Doordat iedereen hetzelfde geloof aannam": "Het werd juist pluriformer: meer verschillende geloven.",
 "Doordat de grenzen voor migranten dichtgingen": "De grenzen gingen juist open voor gastarbeiders.",
-"Doordat de televisie alleen nog Nederlands uitzond": "Er kwamen juist meer zenders en meer verschillende stemmen."
+"Doordat de televisie voortaan alleen nog Nederlands uitzond": "Er kwamen juist meer zenders en meer verschillende stemmen."
 },
 "|Wat deden de opstandige gewesten met deze bron?|Ze zwoeren Filips II af als hun vorst.": {
 "Ze erkenden Filips II opnieuw als hun koning.": "De gewesten zwoeren Filips juist af.",
@@ -609,7 +609,7 @@
 "|Hoe probeerden de schrijvers het afzweren van hun koning te rechtvaardigen?|Ze stelden dat de koning zelf zijn plichten had geschonden.": {
 "Ze stelden dat de koning geen katholiek meer was.": "Het geloof van Filips was niet het argument; het ging om zijn plichten als vorst.",
 "Ze stelden dat de paus het had bevolen.": "De paus had er niets mee te maken; hij steunde Filips juist.",
-"Ze stelden dat de koning te jong was om te regeren.": "Filips II was in 1581 een volwassen man van ruim vijftig."
+"Ze stelden dat de koning nog te jong was om zelf te regeren.": "Filips II was in 1581 een volwassen man van ruim vijftig."
 },
 "|Bij welke ideeën sluit deze bron aan?|De ideeën van de Verlichting": {
 "De ideeën van het absolutisme": "Het absolutisme geeft alle macht aan de vorst; deze bron wil juist rechten voor iedereen.",
@@ -626,7 +626,7 @@
 "Het leenstelsel": "Het leenstelsel hoort bij de middeleeuwen.",
 "Het handelskapitalisme van de VOC": "De VOC bestond in 1860 al lang niet meer."
 },
-"|Multatuli was zelf ambtenaar op Java geweest. Wat zegt dat over deze bron?|Hij kende de situatie uit eigen ervaring, maar was ook boos en dus niet neutraal.": {
+"|Multatuli was zelf ambtenaar op Java geweest. Wat zegt dat over deze bron?|Hij kende de situatie zelf, maar was boos en dus niet neutraal.": {
 "Hij kende de situatie niet en de bron is daarom onbruikbaar.": "Hij kende de situatie juist van dichtbij.",
 "Een roman is altijd verzonnen, dus de bron zegt niets.": "Ook een roman kan veel zeggen over de echte situatie.",
 "Omdat hij ambtenaar was, is de bron volledig objectief.": "Een ambtenaar is niet vanzelf objectief; Multatuli was juist boos."
@@ -641,7 +641,7 @@
 "De bezetter liet de Joden in Nederland met rust.": "De bezetter vervolgde de Joden juist.",
 "De staking werd door de Duitsers georganiseerd.": "De staking werd door Nederlanders georganiseerd, tegen de Duitsers."
 },
-"|Wat bedoelde Churchill met het ijzeren gordijn?|De scheiding tussen het communistische Oost-Europa en het democratische West-Europa": {
+"|Wat bedoelde Churchill met het ijzeren gordijn?|De grens tussen communistisch Oost-Europa en democratisch West-Europa": {
 "De muur die in 1946 dwars door Berlijn werd gebouwd tussen oost en west": "De Berlijnse Muur kwam pas in 1961.",
 "De nieuwe grens tussen Frankrijk en Duitsland na de Tweede Wereldoorlog": "Het gaat niet om Frankrijk en Duitsland, maar om oost tegen west.",
 "Het verbod van de Sovjet-Unie op handel met de Verenigde Staten": "Het gaat om een scheiding tussen twee blokken, niet om een handelsverbod."
@@ -651,7 +651,7 @@
 "Ze mochten gratis met de trein reizen.": "Het ging om geld voor ouderen, niet om gratis reizen.",
 "Ze moesten belasting betalen aan minister Drees.": "Drees gaf juist geld; ouderen betaalden niet aan hem."
 },
-"|Wat drukt deze spreuk uit?|Veel Nederlanders vonden dat Nederland Indië nodig had voor zijn welvaart.": {
+"|Wat drukt deze spreuk uit?|Veel Nederlanders vonden Indië nodig voor de welvaart.": {
 "Nederlanders wilden Indië zo snel mogelijk onafhankelijk maken.": "De spreuk zegt juist dat Nederland Indië wilde houden.",
 "Indië had Nederland vooral geld gekost.": "De spreuk zegt juist dat Indië veel opleverde.",
 "De Indonesische nationalisten wilden bij Nederland blijven.": "De nationalisten wilden juist onafhankelijk worden."
@@ -661,10 +661,10 @@
 "Het lezen van de Bijbel in het Latijn": "Het Latijn werd ook bekritiseerd, maar deze kritiek gaat over geld voor vergeving.",
 "Het bouwen van kloosters op het platteland": "Het bouwen van kloosters was niet het punt van kritiek."
 },
-"|Waarom was deze wet maar een eerste stap?|Kinderen mochten nog wel op het land en in de huishouding werken.": {
+"|Waarom was deze wet maar een eerste stap?|Kinderen mochten nog wel thuis en op het land werken.": {
 "De wet gold alleen voor kinderen van rijke ouders.": "De wet gold voor alle kinderen onder de 12 in fabrieken.",
 "Kinderen moesten nu nog langer in de fabriek werken.": "Kinderen onder de 12 mochten juist niet meer in fabrieken werken.",
-"De wet werd al na één jaar weer afgeschaft.": "De wet bleef bestaan; later kwamen er strengere wetten bij."
+"De wet werd al na één jaar door het parlement weer afgeschaft.": "De wet bleef bestaan; later kwamen er strengere wetten bij."
 },
 "|Hoe reageerde Nederland eerst op deze verklaring?|Nederland stuurde soldaten om het gezag te herstellen.": {
 "Nederland erkende Indonesië dezelfde dag.": "Nederland erkende Indonesië pas in 1949.",
@@ -679,12 +679,12 @@
 "|Wat was het gevolg van deze actie van Aletta Jacobs?|De grondwet werd aangepast, zodat alleen mannen kiesrecht hadden.": {
 "Vrouwen kregen in 1884 kiesrecht.": "Vrouwen kregen pas in 1919 actief kiesrecht.",
 "Aletta Jacobs werd gekozen in de Tweede Kamer.": "Aletta Jacobs werd nooit Kamerlid.",
-"Het kiesrecht werd voor iedereen afgeschaft.": "Het kiesrecht werd niet afgeschaft; het werd voor mannen later juist uitgebreid."
+"Het kiesrecht werd voor alle mannen en vrouwen helemaal afgeschaft.": "Het kiesrecht werd niet afgeschaft; het werd voor mannen later juist uitgebreid."
 },
 "Jagers-verzamelaars trokken soms wel tien keer per jaar naar een nieuwe plek.|Waarom hadden zij maar weinig spullen?|Ze trokken steeds verder en moesten alles kunnen meenemen.": {
 "Ze mochten van hun leider niets bezitten.": "Er was geen regel van een leider; het ging om het meenemen.",
 "Er was nog geen materiaal om iets van te maken.": "Ze maakten wel spullen, van steen, bot en hout.",
-"Ze ruilden alles direct voor graan.": "Graan kwam pas met de boeren; jagers-verzamelaars verbouwden geen graan."
+"Ze ruilden al hun spullen meteen voor graan bij de eerste boeren.": "Graan kwam pas met de boeren; jagers-verzamelaars verbouwden geen graan."
 },
 "|Wat was een belangrijk gevolg van de landbouwrevolutie?|Er ontstonden vaste dorpen en er kwam bezit en handel.": {
 "Mensen gingen weer rondtrekken.": "Mensen gingen juist op een vaste plek wonen.",
@@ -714,7 +714,7 @@
 "|Hoe kwam de islam in Spanje terecht?|Islamitische legers staken in 711 vanuit Noord-Afrika over.": {
 "Kooplieden uit de Hanze brachten hem mee.": "De Hanze was een handelsverbond in het noorden, eeuwen later.",
 "Karel de Grote verspreidde hem.": "Karel de Grote was christen en vocht tegen de islamitische legers.",
-"Kruisvaarders namen hem mee terug.": "Kruisvaarders waren christenen die naar het Midden-Oosten trokken."
+"Kruisvaarders namen hem na hun tochten mee terug naar Europa.": "Kruisvaarders waren christenen die naar het Midden-Oosten trokken."
 },
 "|Waarom was het hofstelsel nodig in de vroege middeleeuwen?|Er was weinig handel, dus moest een domein zelf alles maken wat het nodig had.": {
 "De steden waren te groot en te druk, dus gingen mensen op het land wonen.": "In de vroege middeleeuwen waren de steden juist klein of verdwenen.",
@@ -729,7 +729,7 @@
 "|Wat deden de Bourgondische hertogen om hun gebieden meer tot één staat te maken?|Ze stelden centrale instellingen in, zoals de Staten-Generaal.": {
 "Ze schaften alle belastingen af.": "De hertogen voerden juist nieuwe belastingen in.",
 "Ze gaven elke stad een eigen koning.": "Er kwam één vorst voor alle gewesten, geen koning per stad.",
-"Ze lieten de gewesten oorlog met elkaar voeren.": "Ze wilden juist eenheid en vrede tussen de gewesten."
+"Ze lieten de gewesten voortaan onderling oorlog voeren om de macht.": "Ze wilden juist eenheid en vrede tussen de gewesten."
 },
 "In 1453 veroverden de Ottomanen Constantinopel. De handel in specerijen uit Azië liep via Arabische en Italiaanse kooplieden.|Waarom zochten de Portugezen in de 15e eeuw een zeeroute naar Azië?|Om specerijen te kopen zonder tussenhandelaren in het Midden-Oosten.": {
 "Om als eersten de Noordpool te ontdekken en in kaart te brengen.": "De Noordpool werd pas eeuwen later bereikt.",
@@ -738,7 +738,7 @@
 },
 "In Amsterdam zaten in de 17e eeuw steeds leden van dezelfde families in het stadsbestuur, zoals de families Bicker en De Graeff.|Wie hadden in de steden van de Republiek de macht?|De regenten, rijke kooplieden uit een kleine groep families": {
 "De adel, die het meeste land rond de stad bezat": "De adel had in de Republiek weinig macht in de steden.",
-"De stadhouder, die alle stadsbesturen zelf koos": "De stadhouder benoemde soms bestuurders, maar koos niet alle stadsbesturen.",
+"De stadhouder, die alle stadsbesturen in de Republiek zelf koos": "De stadhouder benoemde soms bestuurders, maar koos niet alle stadsbesturen.",
 "Alle inwoners van de stad, die elk jaar stemden": "Gewone inwoners mochten niet stemmen."
 },
 "|Welke rol had de stadhouder in de Republiek?|Hij was legeraanvoerder en werd benoemd door de Staten van een gewest.": {
@@ -751,14 +751,14 @@
 "De Hanze": "De Hanze was een middeleeuws handelsverbond van steden in het noorden.",
 "De Nederlandsche Handel-Maatschappij": "De Nederlandsche Handel-Maatschappij werd pas in 1824 opgericht."
 },
-"|Wat veranderde er door de grondwet van 1848?|De ministers werden verantwoordelijk tegenover het parlement in plaats van de koning.": {
+"|Wat veranderde er door de grondwet van 1848?|Voortaan waren de ministers verantwoordelijk, en niet de koning.": {
 "Alle mannen en vrouwen van 21 jaar en ouder kregen kiesrecht.": "Algemeen kiesrecht kwam pas in 1917 en 1919.",
 "De koning kreeg meer macht en mocht zelf de wetten maken.": "De koning kreeg juist minder macht.",
 "Nederland werd een republiek zonder koning, met een president.": "Nederland bleef een koninkrijk."
 },
-"In februari 2010 stapte de PvdA uit het kabinet-Balkenende IV. Het kabinet had daardoor geen meerderheid meer in de Tweede Kamer en viel.|Wat betekent het dat Nederland een parlementair stelsel heeft?|Een kabinet kan alleen regeren als het steun heeft van een meerderheid in het parlement.": {
+"In februari 2010 stapte de PvdA uit het kabinet-Balkenende IV. Het kabinet had daardoor geen meerderheid meer in de Tweede Kamer en viel.|Wat betekent het dat Nederland een parlementair stelsel heeft?|Een kabinet heeft de steun van een meerderheid in het parlement nodig.": {
 "Het parlement wordt benoemd door de koning.": "Het parlement wordt door het volk gekozen.",
-"De minister-president wordt rechtstreeks door het volk gekozen.": "De minister-president wordt niet rechtstreeks gekozen.",
+"De minister-president wordt elke vier jaar rechtstreeks door het volk gekozen.": "De minister-president wordt niet rechtstreeks gekozen.",
 "Het parlement mag geen wetten wijzigen.": "Het parlement mag juist wetten wijzigen."
 },
 "Vóór 1800 stonden molens en werkplaatsen vaak bij stromend water of op een winderige plek. In de 19e eeuw kwamen er fabrieken met stoommachines.|Wat maakte de stoommachine mogelijk?|Fabrieken konden overal staan en veel meer produceren.": {
@@ -771,7 +771,7 @@
 "Ze hadden te weinig inwoners in eigen land en zochten nieuwe arbeiders.": "De bevolking groeide juist; er waren genoeg arbeiders.",
 "Ze wilden af van hun eigen industrie en weer gaan leven van landbouw.": "Ze wilden hun industrie juist laten groeien."
 },
-"|Welk kenmerk hoort bij het nationaalsocialisme?|Een leider met alle macht en het idee dat het eigen volk beter is dan andere volken": {
+"|Welk kenmerk hoort bij het nationaalsocialisme?|Een leider met alle macht en het idee dat het eigen volk beter is": {
 "Vrije verkiezingen waarbij meerdere partijen meedoen aan de macht": "Het nationaalsocialisme schafte vrije verkiezingen juist af.",
 "Gelijke rechten voor alle mensen, welk volk of geloof ze ook hebben": "Het nationaalsocialisme was juist tegen gelijke rechten.",
 "Vreedzame samenwerking met andere landen in de Volkenbond": "Hitler stapte uit de Volkenbond en zocht oorlog."
@@ -781,8 +781,8 @@
 "Fabrieken verhuisden juist naar kleine dorpen op het platteland.": "De fabrieken stonden vooral in de steden.",
 "De steden werden kleiner en rustiger.": "De steden groeiden juist en werden drukker."
 },
-"Historici zoeken verklaringen voor de vraag waarom de Republiek rond 1600 zo snel rijk werd.|Welke uitspraak noemt een oorzaak van de Gouden Eeuw van de Republiek?|Na de Val van Antwerpen in 1585 trokken veel rijke kooplieden naar Amsterdam.": {
-"In de Gouden Eeuw werden veel mooie schilderijen gemaakt.": "De schilderijen zijn een kenmerk van de rijkdom, geen oorzaak.",
+"Historici zoeken verklaringen voor de vraag waarom de Republiek rond 1600 zo snel rijk werd.|Welke uitspraak noemt een oorzaak van de Gouden Eeuw van de Republiek?|Na de Val van Antwerpen (1585) vluchtten veel kooplieden naar Amsterdam.": {
+"In de Gouden Eeuw werden er in Amsterdam heel veel mooie schilderijen gemaakt.": "De schilderijen zijn een kenmerk van de rijkdom, geen oorzaak.",
 "De VOC werd in 1799 opgeheven.": "1799 is ver na de Gouden Eeuw; dat is een einde, geen oorzaak.",
 "Amsterdam groeide in de zeventiende eeuw sterk.": "De groei van Amsterdam is een gevolg, geen oorzaak."
 },
@@ -811,7 +811,7 @@
 "“Geen belasting zonder vertegenwoordiging.”": "Dit is een leus uit de Amerikaanse revolutie.",
 "“De macht ligt bij het volk.”": "Volkssoevereiniteit is juist het tegendeel van absolutisme."
 },
-"Een groep jagers-verzamelaars trekt in de herfst naar een rivierdal waar veel hazelnoten groeien.|Wat zegt dit over hun manier van leven?|Ze volgden de seizoenen en gingen naar plekken waar op dat moment voedsel was.": {
+"Een groep jagers-verzamelaars trekt in de herfst naar een rivierdal waar veel hazelnoten groeien.|Wat zegt dit over hun manier van leven?|Ze trokken met de seizoenen mee naar plekken met voedsel.": {
 "Ze hadden vaste akkers in het rivierdal waar ze noten verbouwden.": "Jagers-verzamelaars hadden geen akkers.",
 "Ze ruilden hun noten op een vaste markt met boeren uit de stad.": "Er waren nog geen steden of vaste markten.",
 "Ze bleven het hele jaar op één plek wonen, vlak bij het voedsel.": "Ze trokken juist steeds verder."
@@ -819,7 +819,7 @@
 "|Waarom bouwden jagers-verzamelaars meestal geen stevige huizen?|Ze bleven maar korte tijd op dezelfde plek.": {
 "Ze kenden het vuur nog niet.": "Ze kenden het vuur wel.",
 "Er groeiden nog geen bomen in Europa.": "Er groeiden wel bomen.",
-"Ze woonden altijd in grotten.": "Ze woonden niet altijd in grotten; ze bouwden tenten en hutten."
+"Ze woonden altijd in grotten en hutten van steen.": "Ze woonden niet altijd in grotten; ze bouwden tenten en hutten."
 },
 "Een gebouw uit 1850 heeft een voorgevel met zuilen en een driehoekig fronton.|Van welke cultuur is deze bouwstijl afgeleid?|De Grieks-Romeinse cultuur": {
 "De cultuur van de Germanen": "De Germanen bouwden met hout, niet met zuilen en frontons.",
@@ -846,8 +846,8 @@
 "Nijmegen": "Nijmegen werd geen bisschopsstad.",
 "Dorestad": "Dorestad was een handelsplaats, geen bisschopszetel."
 },
-"|Waarom werkten missionarissen als Willibrord en Bonifatius graag samen met de Frankische koningen?|De Frankische koningen beschermden hen en wilden dat de volken die zij veroverden christen werden.": {
-"De Frankische koningen waren nog heidens en moesten zelf bekeerd worden.": "De Frankische koningen waren al christen.",
+"|Waarom werkten missionarissen als Willibrord en Bonifatius graag samen met de Frankische koningen?|De Frankische koningen beschermden hen en wilden de veroverde volken bekeren.": {
+"De Frankische koningen waren nog heidens en moesten zelf eerst bekeerd worden.": "De Frankische koningen waren al christen.",
 "De paus had de Franken verboden zelf te bekeren.": "De paus steunde de bekering juist.",
 "De missionarissen kregen alleen zo een eigen leger.": "De missionarissen kregen bescherming, maar geen eigen leger."
 },
@@ -868,13 +868,13 @@
 },
 "|Hoe raakte de kennis van Griekse geleerden zoals Aristoteles in de middeleeuwen weer bekend in West-Europa?|Via vertalingen uit het Arabisch, onder andere in Spanje": {
 "Via de Vikingen, die Griekenland plunderden": "De Vikingen plunderden niet in Griekenland en brachten geen geleerde boeken mee.",
-"Via de Germanen, die de boeken hadden bewaard": "De Germanen hadden de Griekse boeken niet bewaard.",
+"Via de Germanen, die de oude boeken in hun dorpen hadden bewaard": "De Germanen hadden de Griekse boeken niet bewaard.",
 "Via de jagers-verzamelaars in Scandinavië": "Jagers-verzamelaars hadden geen boeken."
 },
 "|Waarom trokken horigen van het platteland graag naar een stad met stadsrechten?|Wie een jaar en een dag in de stad woonde, werd vrij van zijn heer.": {
 "In de stad hoefde niemand ooit belasting te betalen.": "Burgers betaalden wel belasting aan de stad.",
 "Horigen kregen in de stad gratis grond om te boeren.": "In de stad werkte je als ambachtsman of koopman, niet als boer op eigen grond.",
-"De graaf betaalde iedere nieuwe inwoner een beloning.": "De graaf betaalde nieuwe inwoners niets."
+"De graaf betaalde iedere nieuwe inwoner van de stad een flinke beloning in geld.": "De graaf betaalde nieuwe inwoners niets."
 },
 "|Welke Bourgondische hertog bracht in de 15e eeuw een groot deel van de Nederlanden onder één bestuur?|Filips de Goede": {
 "Karel de Grote": "Karel de Grote leefde rond 800.",
@@ -886,7 +886,7 @@
 "De Raad van State": "De Raad van State werd pas in 1531 ingesteld en is een adviesorgaan.",
 "De Hanze": "De Hanze was een handelsverbond van steden."
 },
-"|Waarom konden Europese schepen rond 1500 verder de oceaan op dan eerder?|Ze hadden betere schepen (karvelen) en hulpmiddelen zoals het kompas en het astrolabium.": {
+"|Waarom konden Europese schepen rond 1500 verder de oceaan op dan eerder?|Ze hadden betere schepen en hulpmiddelen zoals kompas en astrolabium.": {
 "Ze voeren al met stoomschepen, die niet meer afhankelijk waren van de wind.": "Stoomschepen kwamen pas in de 19e eeuw.",
 "De oceanen waren rond 1500 veel rustiger en kleiner dan in de middeleeuwen.": "De oceanen waren niet rustiger of kleiner.",
 "De paus gaf hun kaarten van de hele wereld.": "De paus had geen kaart van de hele wereld; die moest nog ontdekt worden."
@@ -933,13 +933,13 @@
 },
 "Montesquieu wilde de macht in een staat verdelen over drie machten.|Welke drie zijn dat?|De wetgevende, de uitvoerende en de rechterlijke macht": {
 "De koning, de kerk en de adel": "Koning, kerk en adel waren juist de standen die de macht hadden.",
-"De gemeente, de provincie en het rijk": "Gemeente, provincie en rijk zijn bestuurslagen, geen machten.",
+"De gemeentelijke, de provinciale en de landelijke macht": "Gemeente, provincie en rijk zijn bestuurslagen, geen machten.",
 "Het leger, de politie en de rechters": "Leger en politie horen bij de uitvoerende macht."
 },
 "|Wat betekent ministeriële verantwoordelijkheid, sinds 1848 in de Grondwet?|De ministers zijn verantwoordelijk voor het beleid; de koning is onschendbaar.": {
 "De koning is verantwoordelijk en de ministers zijn onschendbaar.": "Het is juist andersom: de koning is onschendbaar.",
 "De ministers worden door het volk gekozen.": "Ministers worden niet door het volk gekozen.",
-"De ministers mogen alleen wetten maken als de koning dat goedvindt.": "Ministers zijn verantwoordelijk tegenover het parlement, niet de koning."
+"De ministers mogen alleen wetten maken als de koning dat zelf eerst goedvindt.": "Ministers zijn verantwoordelijk tegenover het parlement, niet de koning."
 },
 "Een kabinet verliest de steun van de meerderheid in de Tweede Kamer.|Wat gebeurt er dan meestal?|Het kabinet biedt zijn ontslag aan.": {
 "De koning ontbindt de Eerste Kamer.": "De Eerste Kamer heeft hier niets mee te maken.",
@@ -963,7 +963,7 @@
 },
 "|Aletta Jacobs was de eerste vrouw in Nederland die …|aan een universiteit studeerde en arts werd": {
 "minister werd": "De eerste vrouwelijke minister kwam pas in 1956.",
-"in de Tweede Kamer werd gekozen": "De eerste vrouw in de Tweede Kamer was Suze Groeneweg, in 1918.",
+"een zetel in de Tweede Kamer kreeg na verkiezingen": "De eerste vrouw in de Tweede Kamer was Suze Groeneweg, in 1918.",
 "een eigen krant oprichtte": "Een eigen krant was niet haar eerste."
 },
 "In 1917 kregen vrouwen in Nederland passief kiesrecht: ze konden gekozen worden. Aletta Jacobs had lang voor vrouwenkiesrecht gestreden.|In welk jaar kregen vrouwen ook actief kiesrecht?|1919": {
@@ -971,7 +971,7 @@
 "1917": "In 1917 kregen vrouwen passief kiesrecht, nog geen actief kiesrecht.",
 "1945": "In 1945 hadden vrouwen al lang kiesrecht."
 },
-"In de 19e eeuw ontstonden nieuwe staten, zoals België (1830), Italië (1861) en Duitsland (1871).|Wat bedoelen we met nationalisme in de 19e eeuw?|Het streven dat een volk met een eigen taal en cultuur een eigen staat heeft": {
+"In de 19e eeuw ontstonden nieuwe staten, zoals België (1830), Italië (1861) en Duitsland (1871).|Wat bedoelen we met nationalisme in de 19e eeuw?|Het streven naar een eigen staat voor een volk met een eigen taal": {
 "Het streven om alle landen samen te voegen tot één wereldrijk": "Nationalisme gaat over een eigen staat, niet over één wereldrijk.",
 "Het idee dat de koning alle macht moet hebben": "Dat is het absolutisme.",
 "Het idee dat arbeiders van alle landen moeten samenwerken": "Dat is het socialisme."
@@ -987,7 +987,7 @@
 "IJzererts uit Zweden": "IJzererts uit Zweden komt niet uit Indië."
 },
 "Eind oktober 1929 daalden op een beurs de aandelenkoersen in een paar dagen heel sterk. Veel beleggers en banken gingen failliet.|Waar begon deze economische crisis?|In de Verenigde Staten, met de beurskrach in New York": {
-"In Duitsland, met de hoge herstelbetalingen": "Herstelbetalingen maakten Duitsland zwak, maar de crisis begon in New York.",
+"In Duitsland, met de hoge herstelbetalingen na de oorlog": "Herstelbetalingen maakten Duitsland zwak, maar de crisis begon in New York.",
 "In Nederland, met de val van de gulden": "De gulden viel niet in 1929.",
 "In Japan, met een grote bankencrisis in Tokio": "De crisis begon niet in Japan."
 },
@@ -1008,7 +1008,7 @@
 },
 "|Wat is een gevolg, en geen oorzaak, van de Franse Revolutie?|Het einde van de voorrechten van de adel in Frankrijk": {
 "De hoge broodprijzen in 1788": "De hoge broodprijzen waren een oorzaak, van vóór de revolutie.",
-"De ideeën van de Verlichting": "De Verlichting was een oorzaak; die ideeën waren er al eerder.",
+"De nieuwe ideeën van de Verlichting over vrijheid en gelijkheid": "De Verlichting was een oorzaak; die ideeën waren er al eerder.",
 "De grote schulden van de Franse staat": "De schulden van de staat waren een oorzaak."
 },
 "|Welke van deze is een diepere oorzaak van de Tweede Wereldoorlog, en niet de aanleiding?|De harde vredesvoorwaarden van Versailles en de wraakgevoelens in Duitsland": {
@@ -1026,7 +1026,7 @@
 "Alle kinderen gingen naar school.": "Algemene leerplicht kwam pas in 1901.",
 "Iedereen mocht stemmen.": "Algemeen kiesrecht kwam pas in de 20e eeuw."
 },
-"|Wat is een anachronisme?|Iets wat niet in een bepaalde tijd past, zoals een ridder met een polshorloge": {
+"|Wat is een anachronisme?|Iets wat niet in een tijd past, zoals een ridder met een horloge": {
 "Een bron die uit dezelfde tijd komt als de gebeurtenis zelf": "Een bron uit dezelfde tijd is een primaire bron.",
 "Een verandering in de geschiedenis die heel langzaam verloopt": "Een langzame verandering is een geleidelijke ontwikkeling.",
 "Een gebeurtenis die in de geschiedenis steeds opnieuw terugkomt": "Iets wat steeds terugkomt, is een herhaling, geen anachronisme."
@@ -1046,22 +1046,22 @@
 "Kiesrecht voor alle mannen vanaf 25 jaar (1917)": "In 1917 kregen alle mannen kiesrecht; Jacobs streed voor vrouwen.",
 "Afschaffing van het kiesrecht voor rijke mannen": "Jacobs wilde het kiesrecht uitbreiden, niet afschaffen."
 },
-"|In 1917 werd algemeen mannenkiesrecht ingevoerd. Wat werd in hetzelfde jaar ook geregeld?|Openbare en bijzondere (vaak religieuze) scholen kregen evenveel geld van de overheid.": {
+"|In 1917 werd algemeen mannenkiesrecht ingevoerd. Wat werd in hetzelfde jaar ook geregeld?|Openbare en bijzondere scholen kregen evenveel geld van de overheid.": {
 "De koning kreeg weer de macht over de ministers.": "De koning kreeg juist geen macht over de ministers terug.",
 "Nederland werd een republiek.": "Nederland bleef een koninkrijk.",
 "De leerplicht voor kinderen van zes tot twaalf jaar werd weer afgeschaft.": "De leerplicht bleef bestaan."
 },
 "|Wat rechtvaardigden de Staten-Generaal met deze tekst?|Dat zij Filips II niet langer als hun vorst erkenden": {
 "Dat zij een nieuwe koning uit Spanje wilden": "Ze wilden juist geen vorst uit Spanje meer.",
-"Dat zij de katholieke kerk wilden verbieden": "De tekst gaat over het afzweren van de vorst, niet over het geloof.",
+"Dat zij de katholieke kerk in hun gewesten wilden verbieden": "De tekst gaat over het afzweren van de vorst, niet over het geloof.",
 "Dat zij de VOC wilden oprichten": "De VOC werd pas in 1602 opgericht."
 },
-"|Waarom is deze bron niet geschikt om te weten hoe Filips II zelf over zijn bestuur dacht?|De tekst is geschreven door zijn tegenstanders, die hun opstand wilden goedpraten.": {
+"|Waarom is deze bron niet geschikt om te weten hoe Filips II zelf over zijn bestuur dacht?|De tekst komt van zijn tegenstanders, die hun opstand wilden goedpraten.": {
 "De tekst is veel te kort om er iets over Filips te kunnen zeggen.": "Ook een korte tekst kan bruikbaar zijn; het gaat om wie hem schreef.",
 "De tekst is pas eeuwen na de opstand geschreven door historici.": "De tekst is uit 1581, uit de tijd zelf.",
 "De tekst gaat alleen over de handel en niet over het bestuur.": "De tekst gaat juist over het bestuur van Filips."
 },
-"|Waartegen protesteerde Multatuli met dit boek?|Tegen de uitbuiting van de bevolking op Java door het Nederlandse koloniale bestuur": {
+"|Waartegen protesteerde Multatuli met dit boek?|Tegen de uitbuiting van de bevolking op Java door het koloniale bestuur": {
 "Tegen de slavernij op de plantages in Suriname en op de Antillen": "Max Havelaar gaat over Java, niet over Suriname.",
 "Tegen de Franse bezetting van Nederland onder keizer Napoleon": "De Franse bezetting was al voorbij in 1813.",
 "Tegen de komst van fabrieken en de kinderarbeid in Nederland": "Het boek gaat over Java, niet over fabrieken in Nederland."
@@ -1069,7 +1069,7 @@
 "|Waartegen protesteerden de stakers in Amsterdam in februari 1941?|Tegen de razzia’s en de vervolging van Joodse Amsterdammers": {
 "Tegen te lage lonen in de fabrieken": "Het ging om de Jodenvervolging, niet om lonen.",
 "Tegen de terugkeer van koningin Wilhelmina": "Wilhelmina zat in Londen; daar ging de staking niet over.",
-"Tegen het tekort aan voedsel in de Hongerwinter": "De Hongerwinter was pas in 1944–1945."
+"Tegen het grote tekort aan voedsel en brandstof in de Hongerwinter": "De Hongerwinter was pas in 1944–1945."
 },
 "|Wat was een gevolg van de Februaristaking?|De bezetter sloeg de staking hard neer: er vielen doden en er werden mensen opgepakt.": {
 "De Duitsers stopten na de staking met de vervolging van de Joden in Nederland.": "De vervolging ging juist door.",
@@ -1078,17 +1078,17 @@
 },
 "|Welke landen lagen volgens deze toespraak achter het ijzeren gordijn?|Polen, Hongarije en Tsjecho-Slowakije": {
 "Spanje, Portugal en Italië": "Spanje, Portugal en Italië lagen in het westen.",
-"Noorwegen, Denemarken en IJsland": "Noorwegen, Denemarken en IJsland lagen in het westen.",
+"Noorwegen, Denemarken en het Verenigd Koninkrijk": "Noorwegen, Denemarken en IJsland lagen in het westen.",
 "Ierland, België en Nederland": "Ierland, België en Nederland lagen in het westen."
 },
-"|Welke afspraak hadden de Bataven volgens Tacitus met de Romeinen?|Ze betaalden geen belasting, maar leverden soldaten aan het Romeinse leger.": {
+"|Welke afspraak hadden de Bataven volgens Tacitus met de Romeinen?|Ze betaalden geen belasting, maar leverden soldaten aan Rome.": {
 "Ze betaalden extra belasting en hoefden niet te vechten.": "De bron zegt juist dat ze geen belasting betaalden.",
 "Ze bewaakten de wapens van de Romeinen in hun dorpen.": "Ze leverden soldaten, geen opslag voor wapens.",
 "Ze mochten niet in het Romeinse leger dienen.": "Ze waren juist bekende soldaten in het Romeinse leger."
 },
 "|Wat regelde deze wet uit 1874?|Kinderen onder de twaalf mochten niet in fabrieken werken.": {
 "Alle kinderen moesten naar school.": "De leerplicht kwam pas in 1901.",
-"Kinderen mochten maximaal acht uur per dag werken.": "De wet ging niet over het aantal uren.",
+"Kinderen mochten voortaan maximaal acht uur per dag werken.": "De wet ging niet over het aantal uren.",
 "Kinderen kregen een minimumloon.": "Er kwam geen minimumloon voor kinderen."
 },
 "|Waarom was deze wet maar een eerste stap tegen kinderarbeid?|Werk op het land en in de huishouding bleef toegestaan, en er was weinig controle.": {
@@ -1116,7 +1116,7 @@
 "De eerste spoorlijn van Nederland werd aangelegd.": "De eerste spoorlijn kwam in 1839.",
 "De Eerste Wereldoorlog kwam ten einde.": "De Eerste Wereldoorlog eindigde in 1918."
 },
-"|Waarom wordt de Koude Oorlog zo genoemd?|De VS en de Sovjet-Unie vochten nooit rechtstreeks met elkaar, al was er wel dreiging.": {
+"|Waarom wordt de Koude Oorlog zo genoemd?|De VS en de Sovjet-Unie vochten nooit rechtstreeks tegen elkaar.": {
 "Hij werd vooral in de winter en rond de Noordpool uitgevochten.": "De naam gaat niet over het weer.",
 "Er werden alleen oude wapens uit de Tweede Wereldoorlog gebruikt.": "Er werden juist steeds nieuwe wapens gemaakt.",
 "Beide landen hadden samen een vriendschapsverdrag gesloten.": "Ze waren tegenstanders."
@@ -1131,12 +1131,12 @@
 "Oligarchie: een kleine groep rijke families regeert.": "Een oligarchie is bestuur door weinigen; Pericles zegt het tegendeel.",
 "Theocratie: de priesters bepalen hoe het land wordt bestuurd.": "In de bron bestuurt het volk, geen priesters."
 },
-"|Waarom werden christenen volgens deze bron gestraft?|Ze weigerden offers te brengen aan de keizer en de Romeinse goden.": {
+"|Waarom werden christenen volgens deze bron gestraft?|Ze weigerden te offeren aan de keizer en de Romeinse goden.": {
 "Ze betaalden geen belasting aan de Romeinse staat.": "De bron noemt geen belasting.",
 "Ze kwamen in opstand tegen het Romeinse leger.": "De christenen kwamen niet in opstand.",
 "Ze weigerden Latijn te spreken in het openbaar.": "Het ging om het geloof, niet om de taal."
 },
-"|Wat laat deze bron zien over de kerstening van de Friezen?|Die ging niet zonder verzet: niet alle Friezen wilden het christendom.": {
+"|Wat laat deze bron zien over de kerstening van de Friezen?|Niet alle Friezen wilden het christendom: er was verzet.": {
 "Alle Friezen waren in 754 al lang christen geworden.": "Bonifatius werd in 754 juist vermoord door Friezen.",
 "Bonifatius kwam naar Friesland om er handel te drijven.": "Bonifatius kwam om de Friezen te bekeren, niet voor handel.",
 "De Friezen werden door Romeinse soldaten bekeerd.": "De Romeinen waren al eeuwen weg."
@@ -1156,8 +1156,8 @@
 "De plicht om al haar winst aan de stadhouder te geven": "De VOC hield haar winst en keerde die uit aan aandeelhouders.",
 "Het alleenrecht op de handel met Amerika en Afrika": "Amerika en Afrika waren voor de WIC."
 },
-"|Welk kenmerk van de Republiek zie je in deze bron?|De gewesten hielden veel eigen macht en werkten vooral samen tegen de vijand.": {
-"Er kwam een koning die de zeven gewesten samen ging besturen.": "De Republiek kreeg juist geen koning.",
+"|Welk kenmerk van de Republiek zie je in deze bron?|De gewesten hielden veel eigen macht en werkten samen tegen de vijand.": {
+"Er kwam een koning die de zeven gewesten voortaan samen ging besturen.": "De Republiek kreeg juist geen koning.",
 "Iedereen in de gewesten moest voortaan katholiek worden.": "De bron zegt juist dat iedereen vrij blijft in zijn geloof.",
 "De gewesten gaven al hun macht af aan de stad Amsterdam.": "De gewesten hielden hun eigen macht."
 },
@@ -1166,7 +1166,7 @@
 "De gevangenneming van mensen door Europese soldaten in Afrika": "Het gaat om de overtocht, niet om het gevangennemen.",
 "Het leven van matrozen op een schip van de VOC naar Azië": "Het gaat om gevangen Afrikanen, niet om matrozen van de VOC."
 },
-"|Wat betekent deze regel uit de grondwet van 1848?|Niet de koning, maar de ministers moeten zich verantwoorden voor het beleid.": {
+"|Wat betekent deze regel uit de grondwet van 1848?|Niet de koning, maar de ministers verantwoorden het beleid.": {
 "De koning mag voortaan zelf alle wetten maken, zonder parlement.": "De koning kreeg juist minder macht.",
 "De ministers worden voortaan rechtstreeks door het volk gekozen.": "Ministers worden niet gekozen door het volk.",
 "De koning kan zijn ministers voortaan niet meer zelf benoemen.": "De koning benoemt de ministers nog steeds."
@@ -1179,14 +1179,14 @@
 "|Welk doel had dit plan volgens de bron?|Een nieuwe oorlog tussen Frankrijk en Duitsland onmogelijk maken": {
 "De Sovjet-Unie helpen om haar industrie op te bouwen": "De Sovjet-Unie deed niet mee.",
 "Duitsland straffen voor de Tweede Wereldoorlog": "Het plan wilde samenwerken, niet straffen.",
-"De Franse kolenmijnen sluiten om het milieu te sparen": "Het ging om vrede, niet om het milieu."
+"De Franse en Duitse kolenmijnen sluiten om het milieu te sparen": "Het ging om vrede, niet om het milieu."
 },
 "|Bij welke verandering in Nederland past deze bron?|De tweede feministische golf, waarin vrouwen gelijke kansen eisten": {
 "De eerste feministische golf, waarin vrouwen kiesrecht eisten": "De eerste golf ging rond 1900 over kiesrecht.",
 "De verzuiling, waarin elke groep een eigen wereld had": "De verzuiling past niet bij vrouwen die gelijke kansen eisen.",
 "De wederopbouw, waarin iedereen hard werkte voor het land": "De wederopbouw was in de jaren vijftig."
 },
-"In oktober 1962 ontdekten Amerikaanse verkenningsvliegtuigen op Cuba lanceerplaatsen voor raketten uit de Sovjet-Unie. De VS legden een blokkade rond het eiland.|Waarom was deze crisis zo gevaarlijk?|Hij kon uitlopen op een kernoorlog tussen de VS en de Sovjet-Unie.": {
+"In oktober 1962 ontdekten Amerikaanse verkenningsvliegtuigen op Cuba lanceerplaatsen voor raketten uit de Sovjet-Unie. De VS legden een blokkade rond het eiland.|Waarom was deze crisis zo gevaarlijk?|Hij kon uitlopen op een kernoorlog.": {
 "Cuba dreigde de VS binnen te vallen met een groot leger.": "Cuba had geen leger om de VS binnen te vallen.",
 "De Sovjet-Unie wilde het Panamakanaal veroveren.": "Het ging om kernraketten, niet om het Panamakanaal."
 },
@@ -1199,7 +1199,7 @@
 "Hij wilde de katholieke kerk afschaffen en een nieuwe kerk stichten.": "Erasmus brak niet met de kerk; dat deed Luther.",
 "Hij vond dat er in de kerk niets hoefde te veranderen.": "Erasmus spotte juist met misstanden."
 },
-"Bij Rijckholt in Zuid-Limburg hebben archeologen mijngangen gevonden waar mensen rond 4000 v.C. vuursteen uit de grond haalden.|Waarvoor gebruikten mensen in de prehistorie vuursteen vooral?|Om scherpe werktuigen te maken, zoals bijlen, messen en pijlpunten.": {
+"Bij Rijckholt in Zuid-Limburg hebben archeologen mijngangen gevonden waar mensen rond 4000 v.C. vuursteen uit de grond haalden.|Waarvoor gebruikten mensen in de prehistorie vuursteen vooral?|Om er scherpe werktuigen van te maken, zoals bijlen.": {
 "Om er sieraden van te maken die ze als geld gebruikten.": "Vuursteen was geen geld.",
 "Om er huizen en grafheuvels van te bouwen.": "Hunebedden zijn van zwerfkeien, niet van vuursteen."
 },
@@ -1208,9 +1208,9 @@
 "Stadhouder": "De stadhouder was legeraanvoerder van een gewest.",
 "Raadpensionaris": "De raadpensionaris was een hoge ambtenaar van het gewest Holland."
 },
-"Vóór 1820 had bijna elke stad in Nederland eigen maten: een Amsterdamse el was korter dan een Brabantse el. Vanaf 1820 moest overal het metrieke stelsel gebruikt worden.|Welk gevolg had deze verandering voor de handel?|Kooplieden konden makkelijker prijzen en hoeveelheden uit verschillende steden vergelijken.": {
+"Vóór 1820 had bijna elke stad in Nederland eigen maten: een Amsterdamse el was korter dan een Brabantse el. Vanaf 1820 moest overal het metrieke stelsel gebruikt worden.|Welk gevolg had deze verandering voor de handel?|Kooplieden konden prijzen en hoeveelheden uit andere steden beter vergelijken.": {
 "Kooplieden mochten geen handel meer drijven met het buitenland.": "Handel met het buitenland bleef gewoon mogelijk.",
-"Alle prijzen werden vanaf toen door de koning vastgesteld.": "De koning stelde de prijzen niet vast."
+"Alle prijzen en maten in het land werden vanaf toen door de koning zelf vastgesteld.": "De koning stelde de prijzen niet vast."
 }
 };
   ((window.TT && window.TT.vragen) || []).forEach(function (q) {

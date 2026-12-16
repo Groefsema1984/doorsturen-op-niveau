@@ -95,6 +95,8 @@ MORFOLOGIK_RULE_NL_NL | Ded | Engeland: Father Christmas. Frankrijk: Père Noël
 MORFOLOGIK_RULE_NL_NL | Ded | In Italië brengt de heks La Befana cadeaus op 6 januari, in Rusland Ded Moroz (Vadertje Vorst) met oud en nieuw, in delen van Duitsland het Christkind en in Spa
 MORFOLOGIK_RULE_NL_NL | Ded | In Rusland brengt Ded Moroz de cadeaus met oud en nieuw. Kerst zelf viert de orthodoxe kerk op 7 januari.
 MORFOLOGIK_RULE_NL_NL | Ded | La Befana komt in Italië pas in de nacht voor Driekoningen. Ded Moroz betekent Grootvader Vorst.
+MORFOLOGIK_RULE_NL_NL | Djabal | De rots Gibraltar heet in het Arabisch Djabal Tariq, “berg van Tariq”, naar de legeraanvoerder die er aan land ging.
+MORFOLOGIK_RULE_NL_NL | Djibriel | Volgens de islamitische traditie kreeg een koopman uit Mekka rond 610 zijn eerste openbaring van de engel Djibriel (Gabriël).
 MORFOLOGIK_RULE_NL_NL | Dunlosky | Dunlosky e.a. (2013), Improving students' learning with effective learning techniques: psychologicalscience.org
 MORFOLOGIK_RULE_NL_NL | Dyscalculiemodus | Dyscalculiemodus: extra tijd, hulpkaarten bij rekenen en uitleg in kleine stapjes.
 MORFOLOGIK_RULE_NL_NL | Dyscalculiemodus | Ja. In uw account zet u per kind de dyslexiemodus of de dyscalculiemodus aan. Dyslexiemodus: in de meeste vakken worden de vragen voorgelezen, uw kind krijgt ex
@@ -153,6 +155,7 @@ MORFOLOGIK_RULE_NL_NL | Ied | Ied al-Fitr
 MORFOLOGIK_RULE_NL_NL | Il | Il est né, le divin Enfant
 MORFOLOGIK_RULE_NL_NL | Il | Uit Oostenrijk komt "Stille Nacht". Uit de Verenigde Staten komt "Jingle Bells". Uit Duitsland komt "O Tannenbaum" en uit Frankrijk "Il est né".
 MORFOLOGIK_RULE_NL_NL | Instruction | Rosenshine (2012), Principles of Instruction: aft.org
+MORFOLOGIK_RULE_NL_NL | Jathrib | In Mekka werden Mohammed en zijn volgelingen bedreigd. De inwoners van Jathrib, een stad verder naar het noorden, nodigden hen uit.
 MORFOLOGIK_RULE_NL_NL | Jiankui | In 2018 maakte de Chinese onderzoeker He Jiankui bekend dat er een tweeling was geboren van wie hij het DNA als embryo had aangepast.
 MORFOLOGIK_RULE_NL_NL | Jiankui | Volgens de schrijver heeft de tweeling van He Jiankui later gezondheidsproblemen gekregen.
 MORFOLOGIK_RULE_NL_NL | Jiankui | Waarom begint de schrijver met het verhaal van He Jiankui?
@@ -160,6 +163,7 @@ MORFOLOGIK_RULE_NL_NL | Jólabókaflóð | In IJsland krijgen veel mensen op ker
 MORFOLOGIK_RULE_NL_NL | Jólabókaflóð | In welk land is het een gewoonte om op kerstavond een boek cadeau te geven en de avond te lezen (Jólabókaflóð)?
 MORFOLOGIK_RULE_NL_NL | Jólasveinar | Klopt. In IJsland komen in de verhalen in de dertien nachten voor kerst de Jólasveinar (Yule Lads). Kinderen zetten hun schoen in de vensterbank.
 MORFOLOGIK_RULE_NL_NL | Katniss | Katniss moet overleven in een wrede wedstrijd.
+MORFOLOGIK_RULE_NL_NL | Kaäba | Volgens de islamitische traditie kwam de eerste openbaring in de grot Hira, op een berg bij de stad waar de Kaäba staat.
 MORFOLOGIK_RULE_NL_NL | Kiritimati | De naam "Kiritimati" (Christmaseiland in Kiribati) komt van het Engelse woord Christmas.
 MORFOLOGIK_RULE_NL_NL | Kiritimati | Encyclopaedia Britannica, Kiritimati
 MORFOLOGIK_RULE_NL_NL | Kiritimati | Kijk het filmpje. Op Kiritimati (UTC+14) begint kerst als een van de eerste plekken ter wereld. Hoe laat is het dan in Nederland (UTC+1)? Geef alleen het uur, b
@@ -206,6 +210,7 @@ MORFOLOGIK_RULE_NL_NL | Nazaret | In Nazaret komt Gabriël bij Maria, in Bethleh
 MORFOLOGIK_RULE_NL_NL | Nazaret | Maria woonde in Nazaret, in Galilea. Jezus werd later in Bethlehem geboren.
 MORFOLOGIK_RULE_NL_NL | Nazaret | Na de dood van Herodes kwam het gezin terug uit Egypte en ging in Nazaret in Galilea wonen.
 MORFOLOGIK_RULE_NL_NL | Nazaret | Volgens de Bijbel werd Jezus geboren in Bethlehem. Hij groeide later op in Nazaret.
+MORFOLOGIK_RULE_NL_NL | Nazcaplaat | Langs de westkust van Zuid-Amerika schuift de Nazcaplaat onder de Zuid-Amerikaanse plaat. Daar liggen de hoogste toppen van het continent.
 MORFOLOGIK_RULE_NL_NL | Nemecek | Poore en Nemecek (2018), wereldwijd gemiddelde
 MORFOLOGIK_RULE_NL_NL | Never | Never staat tussen have en been.
 MORFOLOGIK_RULE_NL_NL | Nieuwswekker | NOS Jeugdjournaal, Nieuwswekker 16 januari 2026
@@ -269,16 +274,20 @@ MORFOLOGIK_RULE_NL_NL | Television | Sveriges Television (SVT)
 MORFOLOGIK_RULE_NL_NL | Thank | Thank you
 MORFOLOGIK_RULE_NL_NL | Theodosius | In 313 kregen christenen onder Constantijn vrijheid van godsdienst. Rond 380 maakte keizer Theodosius het christendom tot staatsgodsdienst. Nero vervolgde juist
 MORFOLOGIK_RULE_NL_NL | Theodosius | Keizer Theodosius maakte het rond 380 tot staatsgodsdienst.
+MORFOLOGIK_RULE_NL_NL | Theodosius | Twee gebeurtenissen: rond 112 liet de bestuurder Plinius christenen straffen die weigerden te offeren. In 380 bepaalde keizer Theodosius welk geloof alle onderd
 MORFOLOGIK_RULE_NL_NL | Thrift | Hij is bekend van het nummer "Thrift Shop".
 MORFOLOGIK_RULE_NL_NL | Thucydides | De Atheense leider Pericles in een toespraak uit 431 v.C., zoals de geschiedschrijver Thucydides die opschreef (vrij vertaald): “Onze staatsvorm heet democratie
+MORFOLOGIK_RULE_NL_NL | Thucydides | De Atheense leider Pericles zei in 431 v.C. volgens Thucydides (vrij vertaald): “Onze staatsvorm heet democratie, omdat het bestuur in handen is van velen.”
 MORFOLOGIK_RULE_NL_NL | Timeanddate | Timeanddate, zonnewende in december
 MORFOLOGIK_RULE_NL_NL | Tió | De Tió de Nadal is een houtblok met een gezicht en een dekentje. Kinderen "voeren" het in december. Met kerst slaan ze erop en zingen ze, en dan "geeft" het sno
 MORFOLOGIK_RULE_NL_NL | Tió | Wat is de Tió de Nadal, een gewoonte in Catalonië (Spanje)?
 MORFOLOGIK_RULE_NL_NL | Toetsklaar | Toetsklaar: één poging en geen hint, net als in de echte toets.
 MORFOLOGIK_RULE_NL_NL | Topo-overhoring | Topo-overhoring oefenen
+MORFOLOGIK_RULE_NL_NL | Tordesillas | Rond 1500 verdeelden Spanje en Portugal in het Verdrag van Tordesillas de nieuw ontdekte gebieden. Brazilië viel aan de kant van Portugal.
 MORFOLOGIK_RULE_NL_NL | Traiectum | Rond het jaar 50 bouwden de Romeinen een fort, Traiectum, bij een plek waar je de Rijn kon oversteken.
 MORFOLOGIK_RULE_NL_NL | Traiectum | Utrecht begon rond het jaar 50 als het Romeinse fort Traiectum, bij een oversteekplaats over de Rijn.
 MORFOLOGIK_RULE_NL_NL | Varanasi | De Ganges (D) in India is voor hindoes een heilige rivier. In Varanasi baden pelgrims in het water.
+MORFOLOGIK_RULE_NL_NL | Varanasi | In de stad Varanasi aan de Ganges baden elke dag duizenden gelovigen in de heilige rivier.
 MORFOLOGIK_RULE_NL_NL | Vondelkerk | Brand in de toren van de Vondelkerk, Amsterdam (1 januari 2026)
 MORFOLOGIK_RULE_NL_NL | Vondelkerk | De Vondelkerk
 MORFOLOGIK_RULE_NL_NL | Vondelkerk | Het ging om de Vondelkerk in Amsterdam, bij het Vondelpark.
@@ -387,6 +396,7 @@ MORFOLOGIK_RULE_NL_NL | excuse | Excuse me, where is the station? Met excuse me 
 MORFOLOGIK_RULE_NL_NL | factcheckorganisaties | Ze gebruikten het oordeel van onafhankelijke factcheckorganisaties om te bepalen welke verhalen waar en welke onwaar waren.
 MORFOLOGIK_RULE_NL_NL | factcheckorganisaties | Ze gebruikten het oordeel van onafhankelijke factcheckorganisaties.
 MORFOLOGIK_RULE_NL_NL | factcheckorganisaties | Zoek de zin over factcheckorganisaties.
+MORFOLOGIK_RULE_NL_NL | fenestra | Een paar Latijnse woorden met hun betekenis: murus (muur), fenestra (venster), tegula (tegel), vinum (wijn).
 MORFOLOGIK_RULE_NL_NL | fish | Dog is hond, cat is kat en fish is vis.
 MORFOLOGIK_RULE_NL_NL | flóð | Het woord flóð betekent vloed: een boekenvloed.
 MORFOLOGIK_RULE_NL_NL | four | One, two, three, four: één, twee, drie, vier.
@@ -414,7 +424,10 @@ MORFOLOGIK_RULE_NL_NL | klassenapp | Als ik mijn leerlingen vraag hoe hun weeken
 MORFOLOGIK_RULE_NL_NL | le | Il est né, le divin Enfant
 MORFOLOGIK_RULE_NL_NL | lived | 've lived
 MORFOLOGIK_RULE_NL_NL | lived | ’ve lived
+MORFOLOGIK_RULE_NL_NL | lois | Uit De l’esprit des lois (1748), vrij vertaald: “Er is geen vrijheid als de rechtsprekende macht niet gescheiden is van de wetgevende en de uitvoerende macht.”
+MORFOLOGIK_RULE_NL_NL | l’esprit | Uit De l’esprit des lois (1748), vrij vertaald: “Er is geen vrijheid als de rechtsprekende macht niet gescheiden is van de wetgevende en de uitvoerende macht.”
 MORFOLOGIK_RULE_NL_NL | mierenweg | Zo ontstaat er een echte mierenweg.
+MORFOLOGIK_RULE_NL_NL | murus | Een paar Latijnse woorden met hun betekenis: murus (muur), fenestra (venster), tegula (tegel), vinum (wijn).
 MORFOLOGIK_RULE_NL_NL | murus | Over de grens heen werd gehandeld. Germanen dienden ook in het Romeinse leger. Zo kwamen bijvoorbeeld Latijnse woorden als muur (murus) in onze taal.
 MORFOLOGIK_RULE_NL_NL | murus | Veel Nederlandse woorden komen uit het Latijn, zoals muur (murus).
 MORFOLOGIK_RULE_NL_NL | natalis | Kerst komt van Christus (Grieks: de gezalfde), Noël van het Latijnse natalis, Yule van een Oudgermaans midwinterfeest en Messias uit het Hebreeuws.
@@ -478,6 +491,7 @@ MORFOLOGIK_RULE_NL_NL | stocking | In Engeland en Amerika maken kinderen een gro
 MORFOLOGIK_RULE_NL_NL | stockings | In welk land zetten kinderen met kerst vaak hun sokken klaar voor cadeautjes, de "stockings"?
 MORFOLOGIK_RULE_NL_NL | strata | Met de Romeinen kwamen nieuwe dingen en woorden: muur, straat (strata), kelder en venster komen uit het Latijn.
 MORFOLOGIK_RULE_NL_NL | summer | House is huis, book is boek en summer is zomer. Engels en Nederlands zijn familie, daarom lijken veel woorden op elkaar.
+MORFOLOGIK_RULE_NL_NL | tegula | Een paar Latijnse woorden met hun betekenis: murus (muur), fenestra (venster), tegula (tegel), vinum (wijn).
 MORFOLOGIK_RULE_NL_NL | the | Encyclopaedia Britannica, Rudolph the Red-Nosed Reindeer
 MORFOLOGIK_RULE_NL_NL | the | Excuse me, where is the station? Met excuse me vraag je beleefd om aandacht.
 MORFOLOGIK_RULE_NL_NL | the | In "How the Grinch Stole Christmas!" van Dr. Seuss wil de groene Grinch kerst stelen van de inwoners van Whoville.
@@ -496,6 +510,7 @@ MORFOLOGIK_RULE_NL_NL | tussengesprek | Na zes weken een tussengesprek en aan he
 MORFOLOGIK_RULE_NL_NL | two | One, two, three, four: één, twee, drie, vier.
 MORFOLOGIK_RULE_NL_NL | uitgiftedag | Op de uitgiftedag zorgen ze ervoor dat iedereen zijn pakket krijgt.
 MORFOLOGIK_RULE_NL_NL | verbandvraagstukken | Rekenen in verbandvraagstukken
+MORFOLOGIK_RULE_NL_NL | vinum | Een paar Latijnse woorden met hun betekenis: murus (muur), fenestra (venster), tegula (tegel), vinum (wijn).
 MORFOLOGIK_RULE_NL_NL | vänner | Klopt. Sinds 1960 zendt de Zweedse tv op kerstavond om 15.00 uur "Kalle Anka och hans vänner önskar God Jul" uit. Miljoenen Zweden kijken.
 MORFOLOGIK_RULE_NL_NL | x-coördinaat | Bij spiegelen in de y-as verandert alleen het teken van de x-coördinaat.
 MORFOLOGIK_RULE_NL_NL | x-coördinaat | Naar rechts verandert de x-coördinaat, omhoog of omlaag verandert de y-coördinaat.
@@ -504,6 +519,8 @@ MORFOLOGIK_RULE_NL_NL | you | I am ten years old. Bij I hoort am, bij you hoort 
 MORFOLOGIK_RULE_NL_NL | you | Thank you
 MORFOLOGIK_RULE_NL_NL | Óf | Je doet alsof er maar twee keuzes zijn, terwijl er meer zijn. "Óf je doet mee, óf je bent tegen ons."
 MORFOLOGIK_RULE_NL_NL | Óf | Óf we verbieden alle auto's in de binnenstad, óf de lucht wordt zo vies dat niemand er meer kan wonen.
+MORFOLOGIK_RULE_NL_NL | Þingvellir | In IJsland kun je in het nationaal park Þingvellir door een kloof lopen die elk jaar ongeveer 2 centimeter breder wordt.
+MORFOLOGIK_RULE_NL_NL | église | In het zuiden van België liggen steden als Luik, Charleroi en Namen. Daar heet een kerk “église” en een station “gare”.
 MORFOLOGIK_RULE_NL_NL | önskar | Klopt. Sinds 1960 zendt de Zweedse tv op kerstavond om 15.00 uur "Kalle Anka och hans vänner önskar God Jul" uit. Miljoenen Zweden kijken.
 NAAM_FOUT_GESPELD | Michail Gorbatsjov | Vanaf 1985 voerde Michail Gorbatsjov hervormingen door in de Sovjet-Unie. In Oost-Europa gingen mensen de straat op voor meer vrijheid.
 NL_CHECKCASE_ANNO_DOMINI | Anno Domini | Encyclopaedia Britannica, Anno Domini

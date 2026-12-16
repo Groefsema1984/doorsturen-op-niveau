@@ -73,13 +73,13 @@
 },
 "|Je verwarmt water en meet de temperatuur. Hoeveel stijgt de temperatuur per minuut?|7,5 °C": {
 "15 °C": "15 °C is de stijging per 2 minuten, niet per minuut.",
-"3,75 °C": "3,75 °C is de stijging per 2 minuten gedeeld door 4; reken 15 : 2.",
+"3,75 °C": "3,75 °C is de helft van het goede antwoord: 15 °C in 2 minuten is 7,5 °C per minuut.",
 "60 °C": "60 °C is de totale stijging na 8 minuten."
 },
 "Een fietser legt 12 km af in een half uur.|Wat is de gemiddelde snelheid? Gebruik: snelheid = afstand : tijd.|24 km/h": {
 "6 km/h": "6 km/h krijg je als je 12 door 2 deelt; je moet delen door een half uur.",
 "12,5 km/h": "12,5 km/h is 12 + 0,5; je moet delen, niet optellen.",
-"60 km/h": "60 km/h krijg je als je de minuten als tijd gebruikt; reken met uren."
+"60 km/h": "60 km/h is veel te hard: 12 km in een half uur is 24 km per uur."
 },
 "Je wilt met de klas een kikker uit de sloot bekijken.|Wat is een goede manier?|Kort bekijken in een bak slootwater en daarna terugzetten waar je hem vond": {
 "Mee naar school nemen in een droge, afgesloten pot": "In een droge, dichte pot droogt de kikker uit en krijgt hij te weinig lucht.",
@@ -386,12 +386,12 @@
 "Een waterkoker van 2000 W staat 3 minuten aan.|Hoeveel elektrische energie gebruikt hij?|0,1 kWh": {
 "6 kWh": "6 kWh krijg je met 2 kW × 3 uur; het is maar 3 minuten.",
 "0,6 kWh": "0,6 kWh is 2 × 0,3; 3 minuten is 0,05 uur, niet 0,3 uur.",
-"6000 kWh": "6000 kWh is veel te veel; reken met kW en uren."
+"6000 kWh": "6000 krijg je met watt × minuten; reken met kW en uren."
 },
 "Een televisie van 100 W staat 5 uur per dag aan. Een kWh kost €0,30.|Wat kost dat per dag?|€0,15": {
 "€1,50": "€1,50 is tien keer te veel; 0,5 kWh × €0,30 = €0,15.",
 "€0,50": "€0,50 is het aantal kWh, niet de prijs.",
-"€15,00": "€15,00 krijg je als je met W rekent in plaats van met kW."
+"€15,00": "€15,00 is honderd keer te veel: 0,5 kWh × €0,30 = €0,15."
 },
 "Je wrijft een ballon over je haar. Daarna trekt de ballon je haren aan.|Waardoor?|Ballon en haar zijn tegengesteld geladen.": {
 "De ballon is door het wrijven magnetisch geworden.": "Een ballon wordt niet magnetisch door wrijven.",
@@ -705,13 +705,13 @@
 },
 "|Een waterkoker van 2000 W staat elke dag 15 minuten aan. Hoeveel kWh gebruikt hij per week?|3,5 kWh": {
 "0,5 kWh": "0,5 kWh is het gebruik van één dag; de vraag is per week.",
-"30 kWh": "30 kWh krijg je met 2000 W in plaats van 2 kW, en zonder de week.",
+"30 kWh": "30 krijg je met minuten in plaats van uren, en dan nog zonder de week.",
 "210 kWh": "210 kWh krijg je met minuten in plaats van uren."
 },
-"|Een lamp van 10 W brandt 100 uur. Eén kWh kost €0,30. Wat kost dat?|€0,30": {
-"€3,00": "€3,00 is tien keer te veel: 10 W × 100 uur = 1 kWh.",
-"€0,03": "€0,03 is tien keer te weinig: het is 1 kWh.",
-"€30,00": "€30,00 krijg je als je met W rekent in plaats van met kW."
+"|Een lamp van 10 W brandt 200 uur. Eén kWh kost €0,30. Wat kost dat?|€0,60": {
+"€6,00": "€6,00 is tien keer te veel: 10 W × 200 uur = 2 kWh.",
+"€0,06": "€0,06 is tien keer te weinig: het is 2 kWh.",
+"€60,00": "€60,00 krijg je als je alleen 200 uur × €0,30 doet en de 10 W vergeet."
 },
 "|Een kist met een gewicht van 600 N staat op een vlak van 0,2 m². Hoe groot is de druk op de grond?|3000 Pa": {
 "120 Pa": "120 krijg je met 600 × 0,2; je moet delen.",

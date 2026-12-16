@@ -42,6 +42,10 @@ for (const vak of ['aardrijkskunde', 'geschiedenis', 'natuur-en-techniek']) {
     if (t.alle < 5) fout(`${vak} ${g.id}: minder dan 5 vragen om te oefenen`);
   }
   // Uitleg per foute keuze: elke sleutel moet een echte foute keuze zijn, en alle niveau 2- en 3-vragen hebben er een.
+  // Net als in de echte toets heeft minstens de helft van de vragen een bron (tekst, kaart, grafiek of tabel).
+  if (window.TT_BRONFOUT) fout(`${vak}: bron hoort bij een vraag die niet (meer) bestaat: ${window.TT_BRONFOUT.join(' | ')}`);
+  const metBron = T.vragen.filter(q => q.bron || q.fig || q.tabel).length;
+  if (metBron * 2 < T.vragen.length) fout(`${vak}: maar ${metBron} van ${T.vragen.length} vragen hebben een bron; dat moet minstens de helft zijn`);
   const fuNodig = T.vragen.filter(q => q.soort === 'mc' && !q.vast);
   T.vragen.forEach((q, i) => { if (q.fu) for (const k of Object.keys(q.fu)) if (k === q.goed || !q.opties.includes(k) || !q.fu[k]) fout(`${vak} vraag ${i + 1}: uitleg bij foute keuze "${k}" hoort niet bij een foute keuze`); });
   const fuKlaar = fuNodig.filter(q => q.fu && q.opties.every(o => o === q.goed || q.fu[o])).length;
@@ -72,7 +76,7 @@ for (const vak of ['aardrijkskunde', 'geschiedenis', 'natuur-en-techniek']) {
   const mcs = T.vragen.filter(q => q.soort === 'mc' && !q.vast);
   const cue = mcs.filter(q => { const m = Math.max(...q.opties.filter(o => o !== q.goed).map(o => o.length)); return q.goed.length > 1.25 * m && q.goed.length > 15; }).length;
   if (cue / mcs.length > 0.15) fout(`${vak}: bij ${cue} van ${mcs.length} meerkeuzevragen is het goede antwoord opvallend langer (max 15%)`);
-  console.log(`${vak}: ${T.vragen.length} vragen, ${T.groepen.length} onderdelen, ${Object.keys(T.doelen).length} leerdoelen, uitleg per foute keuze bij ${fuKlaar} van ${fuNodig.length} vragen (${Math.round(100 * fuAlle / alleMc.length)}% van alle meerkeuze)`);
+  console.log(`${vak}: ${T.vragen.length} vragen (${Math.round(100 * metBron / T.vragen.length)}% met bron), ${T.groepen.length} onderdelen, ${Object.keys(T.doelen).length} leerdoelen, uitleg per foute keuze bij ${fuKlaar} van ${fuNodig.length} vragen (${Math.round(100 * fuAlle / alleMc.length)}% van alle meerkeuze)`);
 }
 // Verboden woord ook op alle pabopagina's en in alle pabo-scripts.
 const alle = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? (e.name === 'media' || e.name === 'fig' ? [] : alle(path.join(d, e.name))) : [path.join(d, e.name)]);
