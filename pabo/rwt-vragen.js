@@ -416,19 +416,20 @@
         hint: `Hoe warm is het om ${h1} uur in Oslo? En om ${h2} uur?`,
         uitleg: [`Oslo, van 6 tot ${h1} uur: ${h1 - 6} × ${nl(s)} = ${nl(rond((h1 - 6) * s))} °C erbij, dus ${nl(t0)} + ${nl(rond((h1 - 6) * s))} = ${nl(top)} °C.`, `Van ${h1} tot ${h2} uur: ${h2 - h1} × ${nl(d)} = ${nl(rond((h2 - h1) * d))} °C eraf, dus ${nl(oslo)} °C.`, `Verschil: ${nl(Math.max(ams, oslo))} − ${ws(Math.min(ams, oslo))} = ${nl(a)} °C. In ${ams > oslo ? 'Amsterdam' : 'Oslo'} is het warmer.`] };
     }
-    let mln, ll, a;
-    do { mln = kies([0.6, 0.72, 0.9, 1.2, 1.5]); ll = kies([2000, 2500, 3000, 4000, 5000]); a = mln * 1e6 / ll / 12; } while (Math.abs(a * 100 - Math.round(a * 100)) > 1e-6);
-    return { v: `Een schoolbestuur heeft ${nl(mln)} miljoen euro per jaar voor leermiddelen. Er zitten ${nl(ll)} leerlingen op de scholen van het bestuur. Hoeveel euro is dat per leerling per maand?`, soort: 'getal', a: rond(a, 2), eenheid: 'euro', tol: 0.011,
-      hint: 'Schrijf het bedrag eerst helemaal uit in euro.',
-      uitleg: [`${nl(mln)} miljoen = ${nl(mln * 1e6)} euro.`, `Per leerling per jaar: ${nl(mln * 1e6)} : ${nl(ll)} = ${euro(mln * 1e6 / ll)}.`, `Per maand: ${euro(mln * 1e6 / ll)} : 12 = ${euro(rond(a, 2))}.`] };
+    // Verzonnen bedragen; grote getallen met miljard en miljoen.
+    let mld, mln, dagen, per, a;
+    do { mld = kies([10.5, 11.2, 12, 12.6, 14.4]); mln = kies([1.2, 1.4, 1.5, 1.6]); dagen = kies([180, 200]); per = mld * 1e9 / (mln * 1e6); a = per / dagen; } while (Math.abs(per - Math.round(per)) > 1e-6 || Math.abs(a * 100 - Math.round(a * 100)) > 1e-6);
+    return { v: `Een land geeft in een jaar ${nl(mld)} miljard euro uit aan het basisonderwijs. Er zitten ${nl(mln)} miljoen kinderen op de basisschool. Een schooljaar heeft ${dagen} schooldagen. Hoeveel euro is dat per kind per schooldag? (De bedragen zijn verzonnen.)`, soort: 'getal', a: rond(a, 2), eenheid: 'euro', tol: 0.005,
+      hint: 'Hoeveel nullen heeft een miljard, en hoeveel een miljoen?',
+      uitleg: [`${nl(mld)} miljard = ${nl(mld * 1e9)} euro; ${nl(mln)} miljoen = ${nl(mln * 1e6)} kinderen.`, `Per kind per jaar: ${nl(mld * 1e9)} : ${nl(mln * 1e6)} = ${euro(per)}.`, `Per schooldag: ${euro(per)} : ${dagen} = ${euro(rond(a, 2))}.`] };
   };
   F3['A.3'] = () => {
     let ll, per, doos, tot, a;
     do { ll = r(380, 620); per = kies([3, 4, 5]); doos = kies([24, 25, 36, 50]); tot = ll * per; } while (tot % doos === 0);
     a = Math.ceil(tot / doos) * doos - tot;
-    return { v: `Een school met ${ll} leerlingen bestelt voor elke leerling ${per} schriften. De schriften worden alleen per doos van ${doos} geleverd. De school bestelt zo weinig mogelijk dozen. Hoeveel schriften blijven er over?`, soort: 'getal', a, eenheid: 'schriften',
+    return { v: `Een school met ${ll} leerlingen bestelt voor elke leerling ${per} schriften. De schriften worden alleen per doos van ${doos} geleverd. De school bestelt zo weinig mogelijk dozen. Hoeveel schriften blijven er over?`, soort: 'getal', a, eenheid: a === 1 ? 'schrift' : 'schriften',
       hint: 'Hoeveel schriften zijn er nodig? Is een deel van een doos genoeg?',
-      uitleg: [`${ll} × ${per} = ${nl(tot)} schriften nodig.`, `${nl(tot)} : ${doos} = ${nl(rond(tot / doos, 2))}, dus ${Math.ceil(tot / doos)} dozen: ${Math.ceil(tot / doos)} × ${doos} = ${nl(Math.ceil(tot / doos) * doos)} schriften.`, `Over: ${nl(Math.ceil(tot / doos) * doos)} − ${nl(tot)} = ${a} schriften.`] };
+      uitleg: [`${ll} × ${per} = ${nl(tot)} schriften nodig.`, `${nl(tot)} : ${doos} ≈ ${nl(rond(tot / doos, 2))}, dus ${Math.ceil(tot / doos)} dozen: ${Math.ceil(tot / doos)} × ${doos} = ${nl(Math.ceil(tot / doos) * doos)} schriften.`, `Over: ${nl(Math.ceil(tot / doos) * doos)} − ${nl(tot)} = ${a} ${a === 1 ? 'schrift' : 'schriften'}.`] };
   };
   F3['A.4'] = () => {
     const k = kies([12, 13, 14, 15, 20]), w = kies([[64, 8], [81, 9], [100, 10], [121, 11], [144, 12]]), m = kies([2, 3, 4]), p = kies([2, 3, 4, 5]);
@@ -446,13 +447,11 @@
   };
   F3['B.3'] = () => {
     // Prijzen met hooguit één decimaal en gewichten in hele 100 g: elk bedrag komt uit op hele centen.
-    const w1 = kies([300, 400, 600, 700]), p1 = kies([16.8, 18.9, 21.5]), w2 = kies([200, 300, 500]), p2 = kies([24.6, 28, 32.5]), bt = kies([20, 50]);
-    const c1 = Math.round(w1 / 100 * p1 * 10), c2 = Math.round(w2 / 100 * p2 * 10);
-    if (c1 + c2 >= bt * 100) return F3['B.3']();
-    const a = (bt * 100 - c1 - c2) / 100;
-    return { v: `Bij de kaasboer kost jonge kaas ${euro(p1)} per kilo en oude kaas ${euro(p2)} per kilo. Je koopt ${w1} gram jonge en ${w2} gram oude kaas en betaalt met een briefje van € ${bt}. Hoeveel krijg je terug?`, soort: 'getal', a, eenheid: 'euro', tol: 0.005,
-      hint: 'Welk deel van een kilo is ' + w1 + ' gram?',
-      uitleg: [`${w1} gram = ${nl(w1 / 1000)} kg: ${nl(w1 / 1000)} × ${euro(p1)} = ${euro(c1 / 100)}.`, `${w2} gram = ${nl(w2 / 1000)} kg: ${nl(w2 / 1000)} × ${euro(p2)} = ${euro(c2 / 100)}.`, `Samen ${euro((c1 + c2) / 100)}; terug: € ${bt},00 − ${euro((c1 + c2) / 100)} = ${euro(a)}.`] };
+    const w1 = kies([300, 400, 600, 700]), p1 = kies([14.5, 15.2, 15.9]), p2 = kies([22.8, 24.5, 25.9]), bt = kies([20, 25, 30]);
+    const c1 = Math.round(w1 / 100 * p1 * 10), rest = bt * 100 - c1, a = Math.floor(rest / (p2 * 100) * 1000);
+    return { v: `Bij de kaasboer kost jonge kaas ${euro(p1)} per kilo en oude kaas ${euro(p2)} per kilo. Je hebt € ${bt},00. Je koopt eerst ${w1} gram jonge kaas. Hoeveel gram oude kaas kun je nog kopen van het geld dat over is? Rond af op hele grammen naar beneden.`, soort: 'getal', a, eenheid: 'gram',
+      hint: 'Hoeveel geld heb je nog na de jonge kaas? Wat kost 1 gram oude kaas?',
+      uitleg: [`${w1} gram = ${nl(w1 / 1000)} kg: ${nl(w1 / 1000)} × ${euro(p1)} = ${euro(c1 / 100)}.`, `Over: € ${bt},00 − ${euro(c1 / 100)} = ${euro(rest / 100)}.`, `${euro(rest / 100)} : ${euro(p2)} ≈ ${nl(rond(rest / (p2 * 100), 4))} kg ≈ ${nl(rond(rest / (p2 * 100) * 1000, 1))} gram; naar beneden: ${a} gram.`] };
   };
   F3['B.5'] = () => {
     if (r(0, 1) === 0) {
@@ -470,19 +469,19 @@
     const [a, b] = kies([[1, 3], [2, 5], [1, 4], [3, 8], [2, 7]]), [c, d] = kies([[1, 2], [1, 3], [2, 3], [1, 4], [3, 4]]);
     const T = (b - a) * (d - c), N = b * d, g = ggd(T, N);
     return { v: `Van een rol stof gebruikt een juf ${a}/${b} voor gordijnen. Van wat overblijft, gebruikt ze ${c}/${d} voor kussens. Welk deel van de hele rol is daarna nog over? Geef je antwoord als breuk.`, soort: 'breuk', a: [T / g, N / g],
-      hint: 'Welk deel blijft er over na de gordijnen? Neem daarvan het deel dat niet naar de kussens gaat.',
+      hint: 'Welk deel van de rol is er na de gordijnen nog?',
       uitleg: [`Na de gordijnen is ${b - a}/${b} over.`, `Daarvan blijft ${d - c}/${d} over na de kussens.`, `${d - c}/${d} × ${b - a}/${b} = ${T}/${N}${g > 1 ? ` = ${T / g}/${N / g}` : ''}.`] };
   };
   F3['B.7'] = () => {
     if (r(0, 1) === 0) {
       const ex = kies([40, 50, 60, 80, 120, 150]), inc = rond(ex * 1.21, 2);
       return { v: `Een rekenmethode kost ${euro(inc)}, inclusief 21% btw. Hoeveel kost de methode zonder btw?`, soort: 'getal', a: ex, eenheid: 'euro',
-        hint: 'De prijs met btw is 121% van de prijs zonder btw.',
+        hint: 'Hoeveel procent van de prijs zonder btw is de prijs met btw?',
         uitleg: ['Zonder btw = 100%, met btw = 121%.', `1% = ${euro(inc)} : 121 = ${euro(rond(inc / 121, 4))}.`, `100% = ${euro(ex)}.`] };
     }
     const p1 = kies([10, 20, 25, 30]), p2 = kies([10, 20, 50]); const a = rond(100 - (100 - p1) * (100 - p2) / 100);
     return { v: `Een winkel geeft ${p1}% korting. Aan de kassa krijg je nog eens ${p2}% korting op de nieuwe prijs. Hoeveel procent korting heb je in totaal gekregen?`, soort: 'getal', a, eenheid: '%',
-      hint: 'Neem een prijs van € 100 en reken beide kortingen na elkaar uit.',
+      hint: 'Wat betaal je van € 100 na de eerste korting?',
       uitleg: [`Stel de prijs is € 100. Na ${p1}% korting: ${euro(100 - p1)}.`, `${p2}% van ${euro(100 - p1)} is ${euro(rond((100 - p1) * p2 / 100, 2))}; je betaalt ${euro(rond((100 - p1) * (100 - p2) / 100, 2))}.`, `Totale korting: ${nl(a)}%, dus niet ${p1 + p2}%.`] };
   };
   F3['B.9'] = () => {
@@ -498,12 +497,12 @@
         hint: 'Hoeveel procent van de oude prijs is de nieuwe prijs?',
         uitleg: [`${euro(nw)} is ${100 + p}%.`, `1% = ${euro(nw)} : ${100 + p} = ${euro(rond(nw / (100 + p), 4))}.`, `100% = ${euro(oud)}.`] };
     }
-    const b = kies([200, 400, 500, 800, 1000, 1200]), p = kies([5, 10, 15, 20]), j = kies([2, 3]);
-    let x = b; const st = []; for (let i = 1; i <= j; i++) { const nx = rond(x * (1 + p / 100), 3); st.push(`Na ${i} jaar: ${nl(x)} × ${nl(1 + p / 100)} = ${nl(nx)}.`); x = nx; }
-    const a = Math.round(x);
-    return { v: `Een gemeente heeft ${nl(b)} bomen. Elk jaar komen er ${p}% bij, gerekend over het aantal van dat moment. Hoeveel bomen zijn er na ${j} jaar? Rond af op een heel aantal.`, soort: 'getal', a, eenheid: 'bomen', tol: 0.5,
+    // Alleen combinaties met een heel aantal bomen: geen afronding nodig.
+    let b, p, j, x, st;
+    do { b = kies([400, 500, 800, 1000, 1200, 2000]); p = kies([5, 10, 15, 20]); j = kies([2, 3]); x = b; st = []; for (let i = 1; i <= j; i++) { const nx = rond(x * (1 + p / 100), 6); st.push(`Na ${i} jaar: ${nl(x)} × ${nl(1 + p / 100)} = ${nl(nx)}.`); x = nx; } } while (Math.abs(x - Math.round(x)) > 1e-6);
+    return { v: `Een gemeente heeft ${nl(b)} bomen. Elk jaar komen er ${p}% bij, gerekend over het aantal van dat moment. Hoeveel bomen zijn er na ${j} jaar?`, soort: 'getal', a: Math.round(x), eenheid: 'bomen',
       hint: 'Over welk aantal neem je in het tweede jaar het percentage?',
-      uitleg: [...st, `Afgerond: ${nl(a)} bomen.`] };
+      uitleg: st };
   };
   F3['B.11'] = () => {
     const t = r(0, 2);
@@ -525,7 +524,7 @@
   };
   F3['C.2'] = () => {
     let l, b, h, kr, lit;
-    do { l = kies([50, 60, 80]); b = kies([40, 50]); h = kies([40, 50, 60]); kr = kies([8, 10, 12, 15]); lit = l * b * h / 1000; } while (lit % kr);
+    do { l = kies([50, 60, 80, 100]); b = kies([30, 40]); h = kies([25, 35, 45]); kr = kies([6, 8, 10, 12, 15]); lit = l * b * h / 1000; } while (lit % kr);
     const a = lit / kr;
     return { v: `Een bak voor de schooltuin is binnen ${l} cm lang, ${b} cm breed en ${h} cm hoog. Je vult hem met een kraan die ${kr} liter per minuut geeft. Hoeveel minuten duurt het tot de bak vol is?`, soort: 'getal', a, eenheid: 'minuten',
       hint: 'Hoeveel liter past erin? Denk eraan: 1 liter = 1 dm³.',
@@ -534,21 +533,22 @@
   F3['C.3'] = () => {
     if (r(0, 1) === 0) {
       let d1, t1, d2, t2, a;
-      do { t1 = kies([20, 30, 40]); t2 = kies([20, 30, 40, 50]); d1 = kies([10, 15, 20, 30, 40]); d2 = kies([30, 40, 45, 50, 60]); a = (d1 + d2) / ((t1 + t2) / 60); } while (a !== Math.round(a) || a > 110 || a < 30);
+      do { t1 = kies([20, 30, 40]); t2 = kies([20, 30, 40, 50]); d1 = kies([10, 15, 20, 30]); d2 = kies([20, 30, 40, 45, 50]); a = (d1 + d2) / ((t1 + t2) / 60); } while (a !== Math.round(a) || a > 80 || a < 30 || d1 * t2 === d2 * t1);
       return { v: `Een bus rijdt eerst ${d1} km in ${t1} minuten en daarna ${d2} km in ${t2} minuten. Wat is de gemiddelde snelheid van de bus over de hele rit, in km per uur?`, soort: 'getal', a, eenheid: 'km/u',
         hint: 'Gemiddelde snelheid = totale afstand gedeeld door totale tijd.',
-        uitleg: [`Totale afstand: ${d1} + ${d2} = ${d1 + d2} km.`, `Totale tijd: ${t1} + ${t2} = ${t1 + t2} minuten.`, `${d1 + d2} km in ${t1 + t2} minuten is ${d1 + d2} : ${t1 + t2} × 60 = ${a} km in 60 minuten, dus ${a} km/u.`] };
+        uitleg: [`Totale afstand: ${d1} + ${d2} = ${d1 + d2} km.`, `Totale tijd: ${t1} + ${t2} = ${t1 + t2} minuten.`, `${d1 + d2} km in ${t1 + t2} minuten is ${d1 + d2} : ${t1 + t2} × 60 = ${a} km in 60 minuten, dus ${a} km/u.`, `Let op: dat is niet het gemiddelde van de twee snelheden.`] };
     }
-    const km = kies([360, 450, 540, 630]), z = kies([15, 18]), pr = kies([1.85, 1.95, 2.05]); const l = rond(km / z, 2), a = rond(l * pr, 2);
-    return { v: `Een auto rijdt 1 op ${z}: met 1 liter benzine kom je ${z} km ver. Een liter benzine kost ${euro(pr)}. Wat kost de benzine voor een rit van ${km} km?`, soort: 'getal', a, eenheid: 'euro', tol: 0.011,
-      hint: 'Hoeveel liter benzine heeft de auto nodig?',
-      uitleg: [`${km} : ${z} = ${nl(l)} liter.`, `${nl(l)} × ${euro(pr)} = ${euro(a)}.`] };
+    const z = kies([15, 18, 20]), pr = kies([1.85, 1.95, 2.05]), lit = kies([30, 36, 40, 45]); const bedrag = rond(lit * pr, 2), a = lit * z;
+    return { v: `Een auto rijdt 1 op ${z}: met 1 liter benzine kom je ${z} km ver. Een liter benzine kost ${euro(pr)}. Je tankt voor ${euro(bedrag)}. Hoeveel kilometer kun je met die benzine rijden?`, soort: 'getal', a, eenheid: 'km',
+      hint: 'Hoeveel liter heb je voor dat bedrag getankt?',
+      uitleg: [`${euro(bedrag)} : ${euro(pr)} = ${lit} liter.`, `${lit} × ${z} = ${nl(a)} km.`] };
   };
   F3['C.4'] = () => {
-    const s = kies([25000, 50000]), cm = kies([12, 15, 18, 24]), v = kies([12, 15, 18]); const km = rond(cm * s / 100000, 3), a = rond(km / v * 60);
-    return { v: `Op een kaart met schaal 1 : ${nl(s)} is een fietsroute ${cm} cm lang. Je fietst ${v} km per uur. Hoeveel minuten ben je onderweg?`, soort: 'getal', a, eenheid: 'minuten', tol: 0.5,
-      hint: 'Reken eerst de echte lengte van de route uit, in kilometers.',
-      uitleg: [`1 cm op de kaart is ${nl(s)} cm = ${nl(s / 100000)} km.`, `${cm} cm is ${cm} × ${nl(s / 100000)} = ${nl(km)} km.`, `${v} km per uur is ${v} km in 60 minuten; ${nl(km)} km duurt ${nl(km)} : ${v} × 60 = ${nl(a)} minuten.`] };
+    let s, cm, v, km, a;
+    do { s = kies([25000, 50000]); cm = kies([12, 15, 18, 20, 24]); v = kies([12, 15, 18, 20]); km = rond(cm * s / 100000, 3); a = km / v * 60; } while (Math.abs(a - Math.round(a)) > 1e-9);
+    return { v: `Op een kaart met schaal 1 : ${nl(s)} is een fietsroute ${cm} cm lang. Je fietst ${v} km per uur. Hoeveel minuten ben je onderweg?`, soort: 'getal', a: Math.round(a), eenheid: 'minuten',
+      hint: 'Hoe lang is de route in het echt, in kilometers?',
+      uitleg: [`1 cm op de kaart is ${nl(s)} cm = ${nl(s / 100000)} km.`, `${cm} cm is ${cm} × ${nl(s / 100000)} = ${nl(km)} km.`, `${v} km per uur is ${v} km in 60 minuten; ${nl(km)} km duurt ${nl(km)} : ${v} × 60 = ${Math.round(a)} minuten.`] };
   };
   F3['C.9'] = () => {
     const tt = (m) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
@@ -611,7 +611,7 @@
         uitleg: [`${nl(f)} − 32 = ${nl(rond(f - 32))}.`, `${nl(rond(f - 32))} : 1,8 = ${nl(c)} °C.`] }; }
     const pat = kies([{ f: n => n * n + 1, z: 'n × n + 1' }, { f: n => n * (n + 1), z: 'n × (n + 1)' }, { f: n => n * n + 2 * n, z: 'n × n + 2 × n' }]); const m = kies([10, 12, 15, 20]);
     return { v: `Een tegelpatroon groeit zo:` + tabel(['figuur', '1', '2', '3', '4'], [['aantal tegels', ...[1, 2, 3, 4].map(n => String(pat.f(n)))]]) + `De toename wordt steeds groter. Hoeveel tegels heeft figuur ${m}?`, soort: 'getal', a: pat.f(m), eenheid: 'tegels',
-      hint: 'Vergelijk het aantal tegels met figuur × figuur (1, 4, 9, 16). Wat is het verschil steeds?',
+      hint: 'Kijk naar de toenames. Welk bekend rijtje getallen lijkt op de tabel?',
       uitleg: [`De toename is niet steeds even groot, dus het patroon is niet lineair.`, `Het aantal tegels is ${pat.z}; controleer: figuur 3 geeft ${pat.f(3)}.`, `Figuur ${m}: ${pat.z.replace(/n/g, m)} = ${nl(pat.f(m))}.`] };
   };
   F3['D.5'] = () => {
@@ -624,17 +624,25 @@
   F3['D.2'] = () => {
     // Afstanden per spoor vanaf Amsterdam, afgerond.
     const ritten = [['Alkmaar', 37], ['Utrecht', 36], ['Zwolle', 104]], tar = kies([[0.21, 0.19], [0.23, 0.2], [0.25, 0.22]]);
-    const [stad, km] = kies(ritten), klas = r(0, 1), prijs = rond(km * tar[klas], 2), n = kies([2, 3, 4]), a = rond(prijs * n * 2, 2);
-    return { v: 'Vanuit Amsterdam gelden deze afstanden en tarieven (verzonnen tarieven):' + tabel(['Bestemming', ...ritten.map(x => x[0])], [['Afstand (km, ongeveer)', ...ritten.map(x => String(x[1]))]]) + tabel(['Tarief', 'Volwassene', 'Student'], [['Per km', euro(tar[0]), euro(tar[1])]]) + `${n} ${klas ? 'studenten' : 'volwassenen'} reizen heen en terug naar ${stad}. Wat kost dat samen?`, soort: 'getal', a, eenheid: 'euro', tol: 0.011,
-      hint: 'Welke gegevens uit de twee tabellen heb je nodig?',
-      uitleg: [`Afstand naar ${stad}: ${km} km; tarief ${klas ? 'student' : 'volwassene'}: ${euro(tar[klas])} per km.`, `Enkele reis: ${km} × ${euro(tar[klas])} = ${euro(prijs)}.`, `Heen en terug voor ${n} personen: ${euro(prijs)} × 2 × ${n} = ${euro(a)}.`] };
+    const [stad, km] = kies(ritten), nv = kies([1, 2, 3]), ns = kies([2, 3, 4, 5]);
+    const pv = rond(km * tar[0], 2), ps = rond(km * tar[1], 2), a = rond(2 * (nv * pv + ns * ps), 2);
+    return { v: 'Vanuit Amsterdam gelden deze afstanden en tarieven (verzonnen tarieven):' + tabel(['Bestemming', ...ritten.map(x => x[0])], [['Afstand (km, ongeveer)', ...ritten.map(x => String(x[1]))]]) + tabel(['Tarief', 'Volwassene', 'Student'], [['Per km', euro(tar[0]), euro(tar[1])]]) + `Een groep van ${nv} ${nv === 1 ? 'docent (volwassene)' : 'docenten (volwassenen)'} en ${ns} studenten reist heen en terug naar ${stad}. Wat kost dat samen?`, soort: 'getal', a, eenheid: 'euro', tol: 0.011,
+      hint: 'Welke gegevens uit de twee tabellen heb je nodig? Gelden voor iedereen dezelfde tarieven?',
+      uitleg: [`Afstand naar ${stad}: ${km} km.`, `Enkele reis volwassene: ${km} × ${euro(tar[0])} = ${euro(pv)}; student: ${km} × ${euro(tar[1])} = ${euro(ps)}.`, `Enkele reis voor de groep: ${nv} × ${euro(pv)} + ${ns} × ${euro(ps)} = ${euro(rond(nv * pv + ns * ps, 2))}.`, `Heen en terug: × 2 = ${euro(a)}.`] };
   };
   F3['D.3'] = () => {
-    let f, tot, n, a;
-    do { f = [r(1, 4), r(3, 7), r(5, 9), r(3, 7), r(1, 4)]; n = f.reduce((x, y) => x + y, 0); tot = f.reduce((x, y, i) => x + y * (i + 4), 0); a = rond(tot / n, 1); } while (Math.abs(a - tot / n) > 1e-9 || (f[0] === f[4] && f[1] === f[3]) || a === 6);
-    return { v: 'Een klas heeft een toets gemaakt. De tabel laat zien hoeveel leerlingen elk cijfer haalden.' + tabel(['Cijfer', '4', '5', '6', '7', '8'], [['Aantal leerlingen', ...f.map(String)]]) + 'Wat is het gemiddelde cijfer van de klas?', soort: 'getal', a,
-      hint: 'Hoeveel punten zijn er in totaal gehaald, en door hoeveel leerlingen?',
-      uitleg: [`Totaal: ${f.map((x, i) => `${i + 4} × ${x}`).join(' + ')} = ${tot}.`, `Aantal leerlingen: ${f.join(' + ')} = ${n}.`, `${tot} : ${n} = ${nl(a)}.`] };
+    if (r(0, 1) === 0) {
+      let f, tot, n, a;
+      do { f = [r(1, 4), r(3, 7), r(5, 9), r(3, 7), r(1, 4)]; n = f.reduce((x, y) => x + y, 0); tot = f.reduce((x, y, i) => x + y * (i + 4), 0); a = rond(tot / n, 1); } while (Math.abs(a - tot / n) > 1e-9 || (f[0] === f[4] && f[1] === f[3]) || a === 6);
+      return { v: 'Een klas heeft een toets gemaakt. De tabel laat zien hoeveel leerlingen elk cijfer haalden.' + tabel(['Cijfer', '4', '5', '6', '7', '8'], [['Aantal leerlingen', ...f.map(String)]]) + 'Wat is het gemiddelde cijfer van de klas?', soort: 'getal', a,
+        hint: 'Hoeveel punten zijn er in totaal gehaald, en door hoeveel leerlingen?',
+        uitleg: [`Totaal: ${f.map((x, i) => `${i + 4} × ${x}`).join(' + ')} = ${tot}.`, `Aantal leerlingen: ${f.join(' + ')} = ${n}.`, `${tot} : ${n} = ${nl(a)}.`] };
+    }
+    let f, x, n, s, g;
+    do { f = [r(1, 3), r(2, 6), r(4, 8), r(3, 6)]; x = r(1, 6); n = f.reduce((p, q) => p + q, 0); s = f.reduce((p, q, i) => p + q * (i + 4), 0); g = (s + 8 * x) / (n + x); } while (Math.abs(g * 10 - Math.round(g * 10)) > 1e-9 || g === Math.round(g));
+    return { v: 'Een klas heeft een toets gemaakt. Bij het cijfer 8 is het aantal leerlingen weggevallen.' + tabel(['Cijfer', '4', '5', '6', '7', '8'], [['Aantal leerlingen', ...f.map(String), '?']]) + `Het gemiddelde cijfer van de klas is ${nl(g, 1)}. Hoeveel leerlingen haalden een 8?`, soort: 'getal', a: x, eenheid: 'leerlingen',
+      hint: 'Noem het onbekende aantal x. Hoe hoog is het totaal aan punten met en zonder de achten?',
+      uitleg: [`Zonder de achten: ${f.map((y, i) => `${i + 4} × ${y}`).join(' + ')} = ${s} punten van ${n} leerlingen.`, `Met x achten: (${s} + 8x) : (${n} + x) = ${nl(g, 1)}, dus ${s} + 8x = ${nl(g, 1)} × (${n} + x).`, `Elke acht ligt ${nl(rond(8 - g, 1))} boven het gemiddelde en moet het tekort van de rest goedmaken: ${nl(rond(g * n, 1))} − ${s} = ${nl(rond(g * n - s, 1))} punten.`, `${nl(rond(g * n - s, 1))} : ${nl(rond(8 - g, 1))} = ${x} leerlingen. Controle: (${s} + ${8 * x}) : ${n + x} = ${nl(g, 1)}.`] };
   };
   // Aanpak per eindterm: getoond bij de uitwerking, naast de stappen en de eindterm zelf.
   const STRATEGIE = { "0.1": "Zoek eerst uit hoeveel één streepje waard is: neem het verschil tussen twee getallen op de schaal en deel door het aantal stapjes ertussen.", "0.2": "Vergelijk met een maat die je van jezelf kent, zoals je eigen lengte, je stap of een pak suiker, en schat vanuit die maat.", "A.1": "Zet negatieve getallen op een getallenlijn en tel de stappen. Bij grote getallen helpt het om ze uit te schrijven in miljoenen, duizenden en eenheden.", "A.2": "Vertaal de woorden eerst naar een som: “verschil” is aftrekken, “product” is vermenigvuldigen, “quotiënt” is delen.", "A.3": "Kijk bij afronden alleen naar het cijfer direct rechts van de plek waarop je afrondt: 5 of meer gaat omhoog, minder dan 5 blijft.", "A.4": "Houd de rekenvolgorde aan: eerst haakjes, dan machten en wortels, dan vermenigvuldigen en delen, en als laatste optellen en aftrekken.", "A.5": "Tel alle waarden op en deel door het aantal waarden. Controleer: het gemiddelde ligt altijd tussen de kleinste en de grootste waarde.", "B.1": "Lees precies welk deel bij welk geheel hoort. “3 op de 4” is 3/4 en dus 75%.", "B.2": "Kijk naar het eerste cijfer na de plek waarop je afrondt. Let op: bij geld rond je af op twee cijfers achter de komma.", "B.3": "Reken eerst zonder komma en zet de komma op het eind terug. Schat vooraf, zodat je ziet of de komma op de goede plek staat.", "B.4": "Maak alle getallen even lang achter de komma, of zet ze om naar dezelfde vorm, en vergelijk dan.", "B.5": "Zet de gegevens in een verhoudingstabel en maak steeds dezelfde stap in beide rijen, bijvoorbeeld via 1 of via een handig getal.", "B.6": "Maak bij optellen en aftrekken eerst de noemers gelijk. Bij vermenigvuldigen doe je teller keer teller en noemer keer noemer.", "B.7": "Reken via 1% of 10%, of gebruik een verhoudingstabel met 100% als geheel.", "B.8": "Onthoud vaste paren, zoals 1/2 = 0,5 = 50% en 1/4 = 0,25 = 25%. Reken de rest uit met een deling.", "B.9": "Zet alle getallen eerst om naar dezelfde vorm, bijvoorbeeld kommagetallen, en reken dan verder.", "B.10": "Bij een stijging van 20% is het nieuwe bedrag 120% van het oude, dus keer 1,2. Bij een daling van 20% is het 80%, dus keer 0,8.", "B.11": "Kans = aantal gunstige uitkomsten gedeeld door het totale aantal uitkomsten. Tel beide zorgvuldig.", "C.1": "Ken de vaste woorden: loodrecht, evenwijdig, diagonaal, straal en middellijn. Teken zo nodig een schets.", "C.2": "Gebruik het trapje: naar een kleinere eenheid vermenigvuldig je, naar een grotere eenheid deel je (10, 100 of 1000 per stap).", "C.3": "Schrijf de eenheid op als breuk, bijvoorbeeld km per uur = km : uur, en reken daarmee verder.", "C.4": "Schaal 1 : 50.000 betekent: 1 cm op de kaart is 50.000 cm in het echt. Reken daarna om naar meters of kilometers.", "C.5": "Volg de route stap voor stap op de tekening en noteer bij elke stap de richting of de afstand.", "C.6": "Zoek een lijn waarlangs je de figuur kunt vouwen, of een punt waarom je hem kunt draaien zodat hij op zichzelf past.", "C.7": "Stel je de vouw, het aanzicht of de doorsnede echt voor. Een snelle schets helpt meer dan alleen in je hoofd draaien.", "C.8": "Eerst de x (horizontaal), dan de y (verticaal): “eerst langs de gang, dan de trap op”.", "C.9": "Reken eerst door tot een heel uur en tel daarna de rest erbij. Een uur heeft 60 minuten, geen 100.", "C.10": "Rechthoek: lengte × breedte. Driehoek: de helft van basis × hoogte. Splits een lastige figuur in rechthoeken en driehoeken.", "C.11": "Tel alle zijden langs de rand op. Bij een cirkel is de omtrek π × de middellijn.", "C.12": "Balk: lengte × breedte × hoogte. Cilinder: grondvlak × hoogte. Let goed op de eenheden: 1 dm³ = 1 liter.", "C.13": "Wordt elke lengte k keer zo groot, dan wordt de oppervlakte k² keer en de inhoud k³ keer zo groot.", "C.14": "Zoek wat er bij elke stap bijkomt en controleer je regel op twee stappen voordat je verder rekent.", "D.1": "Lees eerst de titel, de assen en de eenheden. Pas daarna kijk je naar de staven of de lijn.", "D.2": "Zoek in elke grafiek of tabel alleen het getal dat je nodig hebt, schrijf het op en combineer pas daarna.", "D.3": "Zet de gegevens eerst op volgorde. Mediaan is de middelste waarde, modus de waarde die het vaakst voorkomt.", "D.4": "Vul het bekende getal in de formule in en reken uit. Is de uitkomst gegeven, werk dan terug: haal eerst het vaste bedrag eraf en deel daarna.", "D.5": "Maak een tabel met de twee grootheden naast elkaar, of schrijf een woordformule op, en reken stap voor stap." };
