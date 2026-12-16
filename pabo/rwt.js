@@ -121,29 +121,12 @@
     const n = window.PH && PH.alles ? PH.teHerhalen(lijst).length : 0;
     return n ? `<p class="p-herhaal"><a class="on-knop on-knop-actie" href="#herhaal">Herhaal vandaag ${n} ${n === 1 ? 'onderdeel' : 'onderdelen'}</a> <span class="zacht">Kort ophalen wat je eerder oefende, zodat je het onthoudt.</span></p>` : '';
   }
-  // Het overzicht van de rekentoets, net als het dashboard in de vakken van Op Niveau: één knop "Ga verder" en een cirkel per domein.
+  // Het overzicht van alle onderdelen staat op Mijn dashboard (../voortgang/). Zonder # ga je daarheen, naar het kader van deze toets.
   function menu() {
     stopKlok(); S = null;
-    const d = lees(), open = window.PH && PH.alles, mag = !window.PH || PH.instapMag();
-    const doms = window.PH ? PH.cirkels('rekentoets', Object.fromEntries(R.lijst().map(g => [g.id, g.naam]))) : [];
-    const nu = window.PH ? PH.teHerhalen(d.et).length : 0;
-    let hoofd;
-    if (!d.instap) hoofd = '';
-    else if (open) hoofd = `<a class="on-knop on-knop-actie p-gaverder" href="#gaverder">Ga verder</a><p>${nu ? `Eerst herhaal je wat vandaag terugkomt (${nu} ${nu === 1 ? 'onderwerp' : 'onderwerpen'}). ` : ''}We kiezen zelf de onderwerpen waar je nu de meeste winst haalt, op jouw niveau. 10 opgaven.</p>`;
-    else hoofd = `<a class="on-knop on-knop-actie p-gaverder" href="../toegang.html">Oefen verder met volledige toegang</a><p>Met volledige toegang lopen je cirkels verder vol: adaptief oefenen, hoofdrekenen op tempo, herhalen en vier proefexamens.</p>`;
-    doos.innerHTML = `<div class="p-kaart p-dash">
-      <div class="p-dash-kop"><img src="../../huisstijl/logo/vak/rekenen.svg" alt="" width="56" height="56"><div><h2 tabindex="-1" id="pVraag">Jouw overzicht</h2><p class="zacht">${d.instap ? `Instaptoets: ${Math.round(d.instap.totaal * 100)}% goed` : 'Nog geen instaptoets gedaan'}</p></div></div>
-      ${hoofd ? `<div class="p-dash-hoofd">${hoofd}</div>` : ''}
-      ${window.PH ? PH.ringenOfSlot(doms, d.et, esc, !!d.instap, '#instap', '../toegang.html') : ''}
-      <div class="p-tegels">
-        <a class="p-tegel${open ? '' : ' dicht'}" href="#oefenen"><b>Kies zelf een onderwerp</b><span>Alle 37 eindtermen, op drie niveaus</span></a>
-        <a class="p-tegel${open ? '' : ' dicht'}" href="#tempo"><b>Hoofdrekenen op tempo</b><span>10 sommen, 1 minuut per som</span></a>
-        <a class="p-tegel${open ? '' : ' dicht'}" href="#proef"><b>Vier proefexamens</b><span>55 opgaven in 2 uur, zoals de echte</span></a>
-        ${d.instap && open ? '<a class="p-tegel" href="#instap"><b>Instaptoets opnieuw</b><span>20 opgaven, zet je startniveau opnieuw</span></a>' : ''}
-      </div>
-      <p class="p-voet"><a href="uitleg/">Hoe werkt de rekentoets?</a> · <a href="../voortgang/">Mijn voortgang over alle toetsen</a> · Je voortgang blijft op dit apparaat, zonder naam of e-mailadres.</p>
-    </div>`;
+    location.replace('../voortgang/#' + 'rekentoets');
   }
+
 
   // ---------- oefenen per eindterm ----------
   function oefenOverzicht() {

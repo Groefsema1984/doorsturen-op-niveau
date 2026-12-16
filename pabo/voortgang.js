@@ -1,4 +1,4 @@
-/* Pabo op Niveau: Mijn voortgang. Vier kaders, één per toets, met vier cirkels die vollopen van rood (niveau 1)
+/* Pabo op Niveau: Mijn dashboard. Vier kaders, één per onderdeel (rekentoets en de drie toelatingstoetsen), met vier cirkels die vollopen van rood (niveau 1)
    via oranje (niveau 2) naar groen (niveau 3, toetsklaar). Zie herhaal.js voor de berekening.
    Leest alleen wat op dit apparaat staat (localStorage). Er gaat niets naar een server. */
 (function () {
@@ -8,10 +8,10 @@
   const lees = k => { try { return JSON.parse(localStorage.getItem(k)) || null; } catch (e) { return null; } };
   const laad = src => new Promise((ok, nee) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = nee; document.body.appendChild(s); });
   const TOETSEN = [
-    { id: 'rekentoets', naam: 'Rekenen en wiskunde', icoon: 'rekenen', sleutel: 'pabo-rwt-v1', veld: 'et', data: '../rwt-vragen.js?v=7' },
-    { id: 'aardrijkskunde', naam: 'Aardrijkskunde', icoon: 'aardrijkskunde', sleutel: 'pabo-ak-v1', veld: 'g', data: '../tt-aardrijkskunde.js?v=12' },
-    { id: 'geschiedenis', naam: 'Geschiedenis', icoon: 'geschiedenis', sleutel: 'pabo-gs-v1', veld: 'g', data: '../tt-geschiedenis.js?v=12' },
-    { id: 'natuur-en-techniek', naam: 'Natuur en techniek', icoon: 'natuur', sleutel: 'pabo-nt-v1', veld: 'g', data: '../tt-natuur-en-techniek.js?v=12' }
+    { id: 'rekentoets', naam: 'Rekenen en wiskunde', icoon: 'rekenen', tempo: true, n: 'Alle 37 eindtermen', proef: '55 opgaven in 2 uur', sleutel: 'pabo-rwt-v1', veld: 'et', data: '../rwt-vragen.js?v=7' },
+    { id: 'aardrijkskunde', proef: '60 vragen in 120 minuten', naam: 'Aardrijkskunde', icoon: 'aardrijkskunde', sleutel: 'pabo-ak-v1', veld: 'g', data: '../tt-aardrijkskunde.js?v=12' },
+    { id: 'geschiedenis', proef: '60 vragen in 120 minuten', naam: 'Geschiedenis', icoon: 'geschiedenis', sleutel: 'pabo-gs-v1', veld: 'g', data: '../tt-geschiedenis.js?v=12' },
+    { id: 'natuur-en-techniek', proef: '60 vragen in 120 minuten', naam: 'Natuur en techniek', icoon: 'natuur', sleutel: 'pabo-nt-v1', veld: 'g', data: '../tt-natuur-en-techniek.js?v=12' }
   ];
   const datum = v => { const [j, m, d] = v.split('-').map(Number); return new Date(j, m - 1, d).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long' }); };
   async function namen(t) {
@@ -29,10 +29,17 @@
     let knop;
     if (!d.instap) knop = PH.instapMag() ? `<a class="on-knop on-knop-actie" href="../${t.id}/#instap">Start de instaptoets</a>` : `<a class="on-knop on-knop-rand" href="../toegang.html">Instaptoets met volledige toegang</a>`;
     else knop = open ? `<a class="on-knop on-knop-actie" href="../${t.id}/#${nu ? 'herhaal' : 'gaverder'}">${nu ? `Herhaal vandaag (${nu})` : 'Ga verder'}</a>` : '<a class="on-knop on-knop-actie" href="../toegang.html">Oefen verder</a>';
-    return `<div class="p-kaart">
-      <div class="p-vgd-kop"><img src="../../huisstijl/logo/vak/${t.icoon}.svg" alt="" width="44" height="44"><h2>${esc(t.naam)}</h2><a href="../${t.id}/">Naar de toets</a></div>
+    const dicht = open ? '' : ' dicht', tegels = d.instap ? `<div class="p-tegels">
+        <a class="p-tegel${dicht}" href="../${t.id}/#oefenen"><b>Kies zelf een onderwerp</b><span>${t.n || 'Alle onderdelen'}, op drie niveaus</span></a>
+        ${t.tempo ? `<a class="p-tegel${dicht}" href="../${t.id}/#tempo"><b>Hoofdrekenen op tempo</b><span>10 sommen, 1 minuut per som</span></a>` : ''}
+        <a class="p-tegel${dicht}" href="../${t.id}/#proef"><b>Vier proefexamens</b><span>${t.proef}, zoals de echte</span></a>
+        ${open ? `<a class="p-tegel" href="../${t.id}/#instap"><b>Instaptoets opnieuw</b><span>Zet je startniveau opnieuw</span></a>` : ''}
+      </div>` : '';
+    return `<div class="p-kaart" id="${t.id}" tabindex="-1">
+      <div class="p-vgd-kop"><img src="../../huisstijl/logo/vak/${t.icoon}.svg" alt="" width="44" height="44"><h2>${esc(t.naam)}</h2><a href="../${t.id}/uitleg/">Hoe werkt het?</a></div>
       ${d.instap ? `<div class="p-vgd-tot">${PH.ring(tot, t.naam + ' totaal', true)}<div><b>Instaptoets: ${Math.round(d.instap.totaal * 100)}% goed</b><br><span class="zacht">${datum(d.instap.datum)}${ex.length ? ' · Proef' + ex.join(', ') : ''}</span><div class="p-knoppen">${knop}</div></div></div>` : ''}
       ${PH.ringenOfSlot(doms, per, esc, !!d.instap, `../${t.id}/#instap`, '../toegang.html').replace(/<p class="p-ringuitleg">[\s\S]*?<\/p>/, '')}
+      ${tegels}
     </div>`;
   }
   async function toon() {
@@ -41,12 +48,12 @@
     const totaalNu = PH.alles ? TOETSEN.reduce((n, t) => { const d = lees(t.sleutel); return n + (d ? PH.teHerhalen(d[t.veld]).length : 0); }, 0) : 0;
     const iets = TOETSEN.some(t => lees(t.sleutel));
     doos.innerHTML = `<div class="p-kaart p-vg-top">
-        <h2>${totaalNu ? `Vandaag ${totaalNu} ${totaalNu === 1 ? 'onderdeel' : 'onderdelen'} herhalen` : iets ? 'Jouw voortgang' : 'Nog niets gedaan op dit apparaat'}</h2>
-        <p>Elke cirkel loopt vol als je oefent. Tik op een cirkel om de onderdelen te zien.</p>
+        <h2>${totaalNu ? `Vandaag ${totaalNu} ${totaalNu === 1 ? 'onderwerp' : 'onderwerpen'} herhalen` : 'Je voortgang'}</h2>
+        <p>${iets ? 'Elke cirkel loopt vol als je oefent. Tik op een cirkel om te zien hoe je op elk onderwerp staat.' : 'Doe de eerste instaptoets: kies hieronder rekenen, aardrijkskunde, geschiedenis of natuur en techniek. Daarna zie je per onderdeel waar je staat.'}</p>
         <p class="p-ringuitleg"><span><i class="p-stip rood"></i>0 tot 50%: niveau 1, basis</span><span><i class="p-stip oranje"></i>50 tot 80%: niveau 2, toetsniveau</span><span><i class="p-stip groen"></i>80 tot 100%: niveau 3, toetsklaar</span></p>
       </div>
       <div class="p-vgd">${TOETSEN.map((t, i) => kaart(t, nm[i])).join('')}</div>
       <p class="p-voet">Dit zijn oefenscores op basis van eigen opgaven van Op Niveau. Ze voorspellen je uitslag op de echte toets niet. Je voortgang staat alleen op dit apparaat; we vragen geen naam en geen e-mailadres.</p>`;
   }
-  toon();
+  toon().then(() => { const h = location.hash.slice(1), el = h && document.getElementById(h); if (el) { el.scrollIntoView({ block: 'start' }); el.focus({ preventScroll: true }); } });
 })();

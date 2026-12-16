@@ -113,29 +113,12 @@
     const n = window.PH && PH.alles ? PH.teHerhalen(lijst).length : 0;
     return n ? `<p class="p-herhaal"><a class="on-knop on-knop-actie" href="#herhaal">Herhaal vandaag ${n} ${n === 1 ? 'onderdeel' : 'onderdelen'}</a> <span class="zacht">Kort ophalen wat je eerder oefende, zodat je het onthoudt.</span></p>` : '';
   }
-  // Het overzicht van deze toets, net als het dashboard in de vakken van Op Niveau: één knop "Ga verder" en een cirkel per domein.
-  const ICOON = { aardrijkskunde: 'aardrijkskunde', geschiedenis: 'geschiedenis', 'natuur-en-techniek': 'natuur' };
+  // Het overzicht van alle onderdelen staat op Mijn dashboard (../voortgang/). Zonder # ga je daarheen, naar het kader van deze toets.
   function menu() {
     S = null;
-    const d = lees(), open = window.PH && PH.alles, mag = !window.PH || PH.instapMag();
-    const doms = window.PH ? PH.cirkels(VAK, Object.fromEntries(T.groepen.map(g => [g.id, g.naam]))) : [];
-    const nu = window.PH ? PH.teHerhalen(d.g).length : 0;
-    let hoofd;
-    if (!d.instap) hoofd = '';
-    else if (open) hoofd = `<a class="on-knop on-knop-actie p-gaverder" href="#gaverder">Ga verder</a><p>${nu ? `Eerst herhaal je wat vandaag terugkomt (${nu} ${nu === 1 ? 'onderdeel' : 'onderdelen'}). ` : ''}We kiezen zelf de onderdelen waar je nu de meeste winst haalt, op jouw niveau. 10 vragen.</p>`;
-    else hoofd = `<a class="on-knop on-knop-actie p-gaverder" href="../toegang.html">Oefen verder met volledige toegang</a><p>Met volledige toegang loopt je cirkel verder vol: adaptief oefenen, herhalen en vier proefexamens.</p>`;
-    doos.innerHTML = `<div class="p-kaart p-dash">
-      <div class="p-dash-kop"><img src="../../huisstijl/logo/vak/${ICOON[VAK] || 'natuur'}.svg" alt="" width="56" height="56"><div><h2 tabindex="-1" id="pVraag">Jouw overzicht</h2><p class="zacht">${d.instap ? `Instaptoets: ${Math.round(d.instap.totaal * 100)}% goed` : 'Nog geen instaptoets gedaan'}</p></div></div>
-      ${hoofd ? `<div class="p-dash-hoofd">${hoofd}</div>` : ''}
-      ${window.PH ? PH.ringenOfSlot(doms, d.g, esc, !!d.instap, '#instap', '../toegang.html') : ''}
-      <div class="p-tegels">
-        <a class="p-tegel${open ? '' : ' dicht'}" href="#oefenen"><b>Kies zelf een onderdeel</b><span>Alle ${T.groepen.length} onderdelen, op drie niveaus</span></a>
-        <a class="p-tegel${open ? '' : ' dicht'}" href="#proef"><b>Vier proefexamens</b><span>60 vragen in 120 minuten, zoals de echte</span></a>
-        ${d.instap && open ? '<a class="p-tegel" href="#instap"><b>Instaptoets opnieuw</b><span>20 vragen, zet je startniveau opnieuw</span></a>' : ''}
-      </div>
-      <p class="p-voet"><a href="uitleg/">Hoe werkt ${esc(T.vakNaam)}?</a> · <a href="../voortgang/">Mijn voortgang over alle toetsen</a> · Je voortgang blijft op dit apparaat, zonder naam of e-mailadres.</p>
-    </div>`;
+    location.replace('../voortgang/#' + VAK);
   }
+
 
   // ---------- oefenen ----------
   function oefenOverzicht() {

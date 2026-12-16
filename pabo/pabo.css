@@ -404,3 +404,16 @@ body.pabo .on-balk nav .on-tab{padding-left:.55rem;padding-right:.55rem}
 .p-ringslot span{font-size:.9rem;color:#3A4458}
 .p-ringslot.op-slot{border-color:#C9CED8;background:#FBFAF7}
 .p-tekst{max-width:760px}.p-tekst h2{margin-top:1.6rem}.p-tekst p{line-height:1.7}
+
+/* ===== Ronde 2 (16-12 avond): film boven/onder, gelijke stappen, gekantelde toestellen ===== */
+.p-film{display:block;grid-template-columns:none}
+.p-film .p-video{display:block;width:100%;margin:1rem 0 .8rem}
+.p-film .p-int{margin:0}
+.p-stap.p-stap4{grid-auto-rows:1fr}
+.p-stap.p-stap4>*{height:100%;box-sizing:border-box}
+.p-mac{width:76%;right:0;top:0;transform:rotate(2.5deg);transform-origin:center}
+.p-ipadpro{width:47%;left:2%;bottom:0;transform:rotate(-4deg);z-index:2}
+@media (max-width:640px){.p-mac{width:78%}.p-ipadpro{width:46%}}
+.p-ipadpro{bottom:auto;top:38%;left:0}
+.p-mac{top:2%}
+#filmpje .p-uitlegkop{margin-top:2.6rem}
