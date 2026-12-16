@@ -1,12 +1,12 @@
 /* Pabo op Niveau: de socialknoppen (van js/sociaal.js) wijzen hier naar de eigen pabokanalen.
    Laden NA js/sociaal.js. Een kanaal zonder adres (leeg) krijgt geen knop.
-   - Facebook: adres van de pagina "Pabo op Niveau" nog invullen.
+   - Facebook: pagina "Pabo op Niveau" (de @-naam volgt nog).
    - TikTok: account bestaat nog niet. */
 (function () {
   if (typeof document === 'undefined') return;
   var PABO = {
     Instagram: 'https://www.instagram.com/paboopniveau/',
-    Facebook: '',
+    Facebook: 'https://www.facebook.com/profile.php?id=61597294417914',
     TikTok: '',
     LinkedIn: 'https://www.linkedin.com/showcase/paboopniveau/',
     YouTube: 'https://www.youtube.com/@paboopniveau'
