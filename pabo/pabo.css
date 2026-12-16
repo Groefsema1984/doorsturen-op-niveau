@@ -450,3 +450,6 @@ body.pabo .on-balk nav .on-tab{padding-left:.55rem;padding-right:.55rem}
 .p-vgd .p-ringwrap{align-self:start}
 @media (max-width:640px){body.pabo .wrap,body.pabo .vp-held{padding-left:18px!important;padding-right:18px!important;box-sizing:border-box}}
 @media (max-width:640px){.p-stap.p-stap4{grid-auto-rows:auto}}
+
+/* Feedbackronde 16-12 avond: prijsregel onder de knoppen bovenaan */
+.vp-prijsregel{margin:.7rem 0 0;font-size:.95rem;color:#3A4458}

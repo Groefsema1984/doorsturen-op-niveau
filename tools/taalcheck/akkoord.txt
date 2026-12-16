@@ -9,6 +9,7 @@ DER | der | De boeren hebben de sloten in de loop der eeuwen zelf gegraven.
 DER | der | De koning der koningen
 DER | der | De toets bestaat uit 60 digitale meerkeuzevragen. Acht kernthema’s: aarde, klimaat en landschappen, bevolking en ruimte, bestaansmiddelen, arm en rijk, grenzen 
 DER | der | Dit heet de scheiding der machten (trias politica). Zo kan niemand alle macht krijgen.
+DER | der | Hoe ziet de echte toets eruit? De toets bestaat uit 60 digitale meerkeuzevragen. Acht kernthema’s: aarde, klimaat en landschappen, bevolking en ruimte, bestaans
 DER | der | Hoe ziet de toets eruit? De toets bestaat uit 60 digitale meerkeuzevragen. Acht kernthema’s: aarde, klimaat en landschappen, bevolking en ruimte, bestaansmiddel
 DER | der | Krachten der aarde
 DER | der | Montesquieu vond dat de macht verdeeld moest worden: wetten maken, wetten uitvoeren en rechtspreken in verschillende handen. Zo kan niemand de macht misbruiken.
@@ -473,6 +474,7 @@ MORFOLOGIK_RULE_NL_NL | on-knop-rand | on-knop-rand donker
 MORFOLOGIK_RULE_NL_NL | orgaan-op-een-chip | "Zulke methoden" zijn de orgaantjes uit menselijke cellen en de orgaan-op-een-chip.
 MORFOLOGIK_RULE_NL_NL | orgaan-op-een-chip | Onderzoekers kweken tegenwoordig minuscule orgaantjes uit menselijke cellen, en met een zogenoemde orgaan-op-een-chip kunnen ze nabootsen hoe een menselijk orga
 MORFOLOGIK_RULE_NL_NL | pabotoetsen | Haal je pabotoetsen in één keer.
+MORFOLOGIK_RULE_NL_NL | pabotoetsen | Slaag in één keer voor je pabotoetsen.
 MORFOLOGIK_RULE_NL_NL | panettone | Encyclopaedia Britannica, panettone
 MORFOLOGIK_RULE_NL_NL | panettone | In Italië eten veel mensen met kerst panettone, een zoet brood. Welke vlag is van Italië?
 MORFOLOGIK_RULE_NL_NL | panettone | In welk land wordt met kerst vaak een "panettone" gegeten, een hoge cake met rozijnen?
@@ -589,16 +591,27 @@ NL_CHECKCASE_OMA | Oma | Wij vieren Kerst bij Opa en Oma.
 NL_CHECKCASE_OPA | Opa | In alinea 2 staat: "Opa keek me aan alsof ik had voorgesteld om zelf de koeien te gaan melken." Wat bedoelt de schrijver?
 NL_CHECKCASE_OPA | Opa | Wij vieren Kerst bij Opa en Oma.
 NL_CHECKCASE_PABO | Pabo | Contact · Pabo op Niveau
+NL_CHECKCASE_PABO | Pabo | Geen garantie op slagen: Pabo op Niveau helpt u oefenen, maar we garanderen niet dat u de toets haalt.
 NL_CHECKCASE_PABO | Pabo | Hoe Pabo op Niveau met gegevens omgaat: geen account, geen naam, voortgang alleen op je eigen apparaat.
+NL_CHECKCASE_PABO | Pabo | Hoe vaak mag ik de echte toets maken? Je kunt de toets één keer maken voordat je opleiding begint en daarna nog twee keer in het eerste jaar. Haal je hem niet, 
+NL_CHECKCASE_PABO | Pabo | Hoe vaak mag ik de echte toets maken? Je mag de toets één keer maken voordat je opleiding begint. Hoeveel kansen je daarna in het eerste jaar krijgt, staat in d
+NL_CHECKCASE_PABO | Pabo | Je kunt de toets één keer maken voordat je opleiding begint en daarna nog twee keer in het eerste jaar. Haal je hem niet, dan kun je niet verder met de opleidin
+NL_CHECKCASE_PABO | Pabo | Je mag de toets één keer maken voordat je opleiding begint. Hoeveel kansen je daarna in het eerste jaar krijgt, staat in de onderwijs- en examenregeling van je 
 NL_CHECKCASE_PABO | Pabo | Met Pabo op Niveau oefen je gericht voor de landelijke reken- en wiskundetoets voor de pabo (RWT). Je begint met een gratis instaptoets. Daarna oefen je alleen 
+NL_CHECKCASE_PABO | Pabo | Met Pabo op Niveau oefen je gericht voor de landelijke reken- en wiskundetoets voor de pabo (RWT). Je begint met een instaptoets. Daarna oefen je alleen wat nog
 NL_CHECKCASE_PABO | Pabo | Met Pabo op Niveau oefen je gericht voor de reken- en wiskundetoets (RWT). Je begint met een gratis instaptoets. Daarna oefen je alleen wat nog niet goed gaat, 
 NL_CHECKCASE_PABO | Pabo | Met Pabo op Niveau oefen je gericht voor de toelatingstoets aardrijkskunde. Je begint met een gratis instaptoets. Daarna oefen je alleen wat nog niet goed gaat,
+NL_CHECKCASE_PABO | Pabo | Met Pabo op Niveau oefen je gericht voor de toelatingstoets aardrijkskunde. Je begint met een instaptoets. Daarna oefen je alleen wat nog niet goed gaat, op je 
 NL_CHECKCASE_PABO | Pabo | Met Pabo op Niveau oefen je gericht voor de toelatingstoets geschiedenis. Je begint met een gratis instaptoets. Daarna oefen je alleen wat nog niet goed gaat, o
+NL_CHECKCASE_PABO | Pabo | Met Pabo op Niveau oefen je gericht voor de toelatingstoets geschiedenis. Je begint met een instaptoets. Daarna oefen je alleen wat nog niet goed gaat, op je ei
 NL_CHECKCASE_PABO | Pabo | Met Pabo op Niveau oefen je gericht voor de toelatingstoets natuur en techniek. Je begint met een gratis instaptoets. Daarna oefen je alleen wat nog niet goed g
+NL_CHECKCASE_PABO | Pabo | Met Pabo op Niveau oefen je gericht voor de toelatingstoets natuur en techniek. Je begint met een instaptoets. Daarna oefen je alleen wat nog niet goed gaat, op
 NL_CHECKCASE_PABO | Pabo | Mijn dashboard · Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Mijn voortgang · Pabo op Niveau
+NL_CHECKCASE_PABO | Pabo | Niet van Cito of de pabo: Pabo op Niveau is niet verbonden aan Cito, de pabo's of de overheid. De oefenvragen zijn eigen werk. Welke toets u moet maken en wanne
 NL_CHECKCASE_PABO | Pabo | Over Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Over Pabo op Niveau en contact: oefenen voor de reken- en wiskundetoets en de toelatingstoetsen van de pabo. Mail info@op-niveau.nl.
+NL_CHECKCASE_PABO | Pabo | Pabo op Niveau (op-niveau.nl/pabo) is een oefensite voor de rekentoets van de pabo (RWT) en de toelatingstoetsen aardrijkskunde, geschiedenis en natuur en techn
 NL_CHECKCASE_PABO | Pabo | Privacy bij Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Privacy · Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Rekentoets pabo oefenen · gratis instaptoets en proeftoets · Pabo op Niveau
@@ -606,25 +619,36 @@ NL_CHECKCASE_PABO | Pabo | Toelatingstoets aardrijkskunde pabo oefenen · gratis
 NL_CHECKCASE_PABO | Pabo | Toelatingstoets geschiedenis pabo oefenen · gratis instaptoets en proeftoets · Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Toelatingstoets natuur en techniek pabo oefenen · gratis instaptoets en proeftoets · Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Van instaptoets naar oefenen op jouw niveau: zo ziet Pabo op Niveau eruit op je laptop.
+NL_CHECKCASE_PABO | Pabo | Versie 11 december 2026 (Compleet of één vak). Deze voorwaarden gelden voor het thuisabonnement op de apps van Op Niveau, voor de losse typcursus Typen op Nivea
+NL_CHECKCASE_PABO | Pabo | Vier domeinen: hele getallen (30%), verhoudingen, procenten, breuken en kommagetallen (28%), meten en meetkunde (24%) en verbanden en statistiek (18%). Het nive
 NL_CHECKCASE_PABO | Pabo | Volledige toegang tot Pabo op Niveau: adaptief oefenen voor de rekentoets en de toelatingstoetsen van de pabo, met proeftoetsen. €39 eenmalig, 12 maanden, zonde
 NL_CHECKCASE_PABO | Pabo | Volledige toegang tot Pabo op Niveau: adaptief oefenen voor de rekentoets en de toelatingstoetsen van de pabo, met vier proefexamens per toets. €39 eenmalig, 12
+NL_CHECKCASE_PABO | Pabo | Volledige toegang tot Pabo op Niveau: adaptief oefenen voor de rekentoets en de toelatingstoetsen van de pabo, met vier proefexamens per toets. €49 eenmalig, 12
 NL_CHECKCASE_PABO | Pabo | Volledige toegang · Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Voor veel pabostudenten is de eigen vaardigheid een struikelblok. Met Pabo op Niveau zie je snel waar je staat en oefen je precies wat je nog nodig hebt.
 NL_CHECKCASE_PABO | Pabo | Wat kost Pabo op Niveau? De instaptoetsen zijn gratis. Volledige toegang kost €39, één keer betalen, voor 12 maanden en alle vier de toetsen. Geen abonnement en
+NL_CHECKCASE_PABO | Pabo | Wat kost Pabo op Niveau? Eén instaptoets is gratis, bij een toets naar keuze. Met volledige toegang betaal je één keer en oefen je 12 maanden voor alle vier de 
+NL_CHECKCASE_PABO | Pabo | Welke onderwerpen komen in de echte toets? Vier domeinen: hele getallen (30%), verhoudingen, procenten, breuken en kommagetallen (28%), meten en meetkunde (24%)
+NL_CHECKCASE_PABO | Pabo | Zijn de opgaven van Pabo op Niveau echte toetsopgaven?
+NL_CHECKCASE_PABO | Pabo | Zijn de opgaven van Pabo op Niveau echte toetsopgaven? Nee. Alle opgaven zijn eigen opgaven van Op Niveau, gemaakt bij de officiële eindtermen. Elke keer krijg 
+NL_CHECKCASE_PABO | Pabo | Zijn de vragen van Pabo op Niveau echte toetsvragen?
+NL_CHECKCASE_PABO | Pabo | Zijn de vragen van Pabo op Niveau echte toetsvragen? Nee. Alle vragen zijn eigen vragen van Op Niveau, gemaakt bij de officiële leerdoelen van de toets. Bij elk
+NL_CHECKCASE_PABO | Pabo | Zijn de vragen van Pabo op Niveau echte toetsvragen? Nee. Alle vragen zijn eigen vragen van Op Niveau, gemaakt bij de officiële leerdoelen van de toets. Na een 
 NL_CHECKCASE_PABO | Pabo | Zo krijg je Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Zo krijg je Pabo op Niveau: als student begin je direct met de gratis instaptoetsen, als opleiding vraag je een licentie aan voor je eerstejaars. Zonder student
+NL_CHECKCASE_PABO | Pabo | Zo krijg je Pabo op Niveau: als student begin je direct met een gratis instaptoets, als opleiding vraag je een licentie aan voor je eerstejaars. Zonder studentg
+NL_CHECKCASE_PABO | Pabo | Zo oefen je met Pabo op Niveau voor de reken- en wiskundetoets van de pabo: een instaptoets, oefenen per eindterm op drie niveaus, uitwerking in stappen en een 
 NL_CHECKCASE_PABO | Pabo | Zo oefen je met Pabo op Niveau voor de reken- en wiskundetoets van de pabo: gratis instaptoets, oefenen per eindterm op drie niveaus, uitwerking in stappen en e
+NL_CHECKCASE_PABO | Pabo | Zo oefen je met Pabo op Niveau voor de toelatingstoets aardrijkskunde: een instaptoets, oefenen op drie niveaus met uitleg bij elke fout, en een proeftoets zoal
 NL_CHECKCASE_PABO | Pabo | Zo oefen je met Pabo op Niveau voor de toelatingstoets aardrijkskunde: gratis instaptoets, oefenen op drie niveaus met uitleg bij elke fout, en een proeftoets z
+NL_CHECKCASE_PABO | Pabo | Zo oefen je met Pabo op Niveau voor de toelatingstoets geschiedenis: een instaptoets, oefenen op drie niveaus met uitleg bij elke fout, en een proeftoets zoals 
 NL_CHECKCASE_PABO | Pabo | Zo oefen je met Pabo op Niveau voor de toelatingstoets geschiedenis: gratis instaptoets, oefenen op drie niveaus met uitleg bij elke fout, en een proeftoets zoa
+NL_CHECKCASE_PABO | Pabo | Zo oefen je met Pabo op Niveau voor de toelatingstoets natuur en techniek: een instaptoets, oefenen op drie niveaus met uitleg bij elke fout, en een proeftoets 
 NL_CHECKCASE_PABO | Pabo | Zo oefen je met Pabo op Niveau voor de toelatingstoets natuur en techniek: gratis instaptoets, oefenen op drie niveaus met uitleg bij elke fout, en een proeftoe
 NL_CHECKCASE_PABO | Pabo | Zo werkt oefenen voor de rekentoets (RWT) · Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Zo werkt oefenen voor de toelatingstoets aardrijkskunde · Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Zo werkt oefenen voor de toelatingstoets geschiedenis · Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Zo werkt oefenen voor de toelatingstoets natuur en techniek · Pabo op Niveau
-NL_CHECKCASE_PABO | Pabo | Geen garantie op slagen: Pabo op Niveau helpt u oefenen, maar we garanderen niet dat u de toets haalt.
-NL_CHECKCASE_PABO | Pabo | Niet van Cito of de pabo: Pabo op Niveau is niet verbonden aan Cito, de pabo's of de overheid. De oefenvragen zijn eigen werk. Welke toets u moet maken en wanne
-NL_CHECKCASE_PABO | Pabo | Pabo op Niveau (op-niveau.nl/pabo) is een oefensite voor de rekentoets van de pabo (RWT) en de toelatingstoetsen aardrijkskunde, geschiedenis en natuur en techn
-NL_CHECKCASE_PABO | Pabo | Versie 11 december 2026 (Compleet of één vak). Deze voorwaarden gelden voor het thuisabonnement op de apps van Op Niveau, voor de losse typcursus Typen op Nivea
 NL_CHECKCASE_PAPA | Papa | Er staat: "Papa mag het niet weten."
 NL_MULTITOKEN_SPELLING_TWO | Mirra Andrejeva | Mirra Andrejeva won in juni Roland Garros. Hoe oud was ze?
 NL_MULTITOKEN_SPELLING_TWO | Willem I | Willem I was koning tot 1840.
