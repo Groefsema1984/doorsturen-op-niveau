@@ -48,7 +48,7 @@
     const totaalNu = PH.alles ? TOETSEN.reduce((n, t) => { const d = lees(t.sleutel); return n + (d ? PH.teHerhalen(d[t.veld]).length : 0); }, 0) : 0;
     const iets = TOETSEN.some(t => lees(t.sleutel));
     doos.innerHTML = `<div class="p-kaart p-vg-top">
-        <h2>${totaalNu ? `Vandaag ${totaalNu} ${totaalNu === 1 ? 'onderwerp' : 'onderwerpen'} herhalen` : 'Je voortgang'}</h2>
+        <h2>${totaalNu ? `Vandaag ${totaalNu} ${totaalNu === 1 ? 'onderwerp' : 'onderwerpen'} herhalen` : 'Je voortgang per toets'}</h2>
         <p>${iets ? 'Elke cirkel loopt vol als je oefent. Tik op een cirkel om de onderwerpen te zien, en tik op een onderwerp om het meteen te oefenen.' : 'Doe eerst een instaptoets. Kies hieronder rekenen en wiskunde, aardrijkskunde, geschiedenis of natuur en techniek. Daarna zie je per onderdeel wat je niveau is.'}</p>
         <p class="p-ringuitleg"><span><i class="p-stip rood"></i>0 tot 50% beheersing: niveau 1, basis</span><span><i class="p-stip oranje"></i>50 tot 80% beheersing: niveau 2, toetsniveau</span><span><i class="p-stip groen"></i>80 tot 100% beheersing: niveau 3, toetsklaar</span></p>
       </div>

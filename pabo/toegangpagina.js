@@ -51,7 +51,7 @@
       const j = await PT.server({ actie: 'pabo_kopen', akkoord: voorwaarden, afstand: true });
       PT.ls.set(PT.GEHEIM, j.geheim);
       location.href = j.betaalUrl;
-    } catch (e) { meld.textContent = e.message; knop.textContent = 'Betaal €39 met iDEAL'; klaar(); }
+    } catch (e) { meld.textContent = e.message; knop.textContent = 'Betaal €49 met iDEAL'; klaar(); }
   };
   // Code gebruiken
   const cin = $('#cIn'), cmeld = $('#cMeld');
