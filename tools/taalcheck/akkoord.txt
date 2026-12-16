@@ -1,6 +1,9 @@
 # Goedgekeurde taalcheck-meldingen: nagekeken, geen fout (bijv. eigennaam, vakterm of bewust foute zin in een oefening).
 # Elke regel: regel | gemarkeerd woord | tekst
 DD | dd | Het woord is kerstavonddiner, met dd in het midden: kerstavond + diner.
+DEN | den | Bij bedektzadigen groeit de vrucht uit het vruchtbeginsel van de bloem, en de zaden zitten daarin verstopt. Bij naaktzadigen, zoals de den, liggen de zaden open
+DEN | den | De den is een zaadplant: de zaden liggen op de schubben van de kegel.
+DEN | den | Varens en mossen zijn sporenplanten. Aan de onderkant van varenbladeren zie je bruine bolletjes vol sporen. De den, de zonnebloem en het gras zijn zaadplanten.
 DER | der | Bovendien bleek dat bepaalde pigmenten in de loop der eeuwen van kleur zijn veranderd, waardoor het schilderij er nu anders uitziet dan Rembrandt het bedoelde.
 DER | der | De boeren hebben de sloten in de loop der eeuwen zelf gegraven.
 DER | der | De koning der koningen
