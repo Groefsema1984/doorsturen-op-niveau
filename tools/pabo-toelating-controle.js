@@ -10,6 +10,9 @@ for (const vak of ['aardrijkskunde', 'geschiedenis', 'natuur-en-techniek']) {
   global.window = {};
   delete require.cache[require.resolve(path.resolve('pabo/tt-' + vak + '.js'))];
   require(path.resolve('pabo/tt-' + vak + '.js'));
+  // Vragen bij een echte afbeelding (pabo/tt-<vak>-beeld.js) komen achteraan in de vragenbank.
+  const beeldBestand = path.resolve('pabo/tt-' + vak + '-beeld.js');
+  if (fs.existsSync(beeldBestand)) { delete require.cache[require.resolve(beeldBestand)]; require(beeldBestand); }
   const fuBestand = path.resolve('pabo/tt-' + vak + '-fu.js');
   if (!fs.existsSync(fuBestand)) fout(`${vak}: pabo/tt-${vak}-fu.js (uitleg per foute keuze) ontbreekt`);
   else { delete require.cache[require.resolve(fuBestand)]; require(fuBestand); }
@@ -20,8 +23,9 @@ for (const vak of ['aardrijkskunde', 'geschiedenis', 'natuur-en-techniek']) {
     if (!T.doelen[q.ld]) fout(`${w}: onbekend leerdoel`);
     if (!ids.has(groep(q.ld))) fout(`${w}: onbekende groep`);
     if (!q.v || !q.uitleg) fout(`${w}: vraag of uitleg ontbreekt`);
-    const sleutel = JSON.stringify([q.v, q.ctx, q.bron, q.stellingen, q.items, q.fig && q.fig.id, q.tabel]);
+    const sleutel = JSON.stringify([q.v, q.ctx, q.bron, q.stellingen, q.items, q.fig && q.fig.id, q.tabel, q.beeld && q.beeld.id]);
     if (q.fig && (!q.fig.alt || !fs.existsSync(path.resolve('pabo/fig/' + q.fig.id + '.svg')))) fout(`${w}: figuur ${q.fig.id} ontbreekt of heeft geen alt-tekst (draai node tools/pabo-fig/maak.js)`);
+    if (q.beeld && (!q.beeld.alt || !q.beeld.bron || !/(Publiek domein|CC0|CC BY)/.test(q.beeld.bron) || !fs.existsSync(path.resolve('pabo/beeld/' + q.beeld.id + '.jpg')))) fout(`${w}: afbeelding ${q.beeld.id} ontbreekt, of mist alt-tekst of bron met licentie`);
     if (gezien.has(sleutel)) fout(`${w}: dubbele vraag`); gezien.add(sleutel);
     if (q.soort === 'mc') {
       if (![3, 4].includes(q.opties.length) || new Set(q.opties).size !== q.opties.length) fout(`${w}: meerkeuze moet 3 of 4 verschillende antwoorden hebben (drie- of vierkeuze, zoals in de toets)`);
@@ -73,7 +77,7 @@ for (const vak of ['aardrijkskunde', 'geschiedenis', 'natuur-en-techniek']) {
   if (fuKlaar < fuNodig.length) fout(`${vak}: ${fuNodig.length - fuKlaar} meerkeuzevragen missen uitleg bij een foute keuze`);
   const alleMc = T.vragen.filter(q => q.soort === 'mc' && !q.vast), fuAlle = alleMc.filter(q => q.fu).length;
   // Verboden woord (vaste regel): nergens "hangen", ook niet als deel van een woord.
-  const tekst = fs.readFileSync(path.resolve('pabo/tt-' + vak + '.js'), 'utf8') + (fs.existsSync(fuBestand) ? fs.readFileSync(fuBestand, 'utf8') : '');
+  const tekst = fs.readFileSync(path.resolve('pabo/tt-' + vak + '.js'), 'utf8') + (fs.existsSync(fuBestand) ? fs.readFileSync(fuBestand, 'utf8') : '') + (fs.existsSync(beeldBestand) ? fs.readFileSync(beeldBestand, 'utf8') : '');
   if (/hang(en|t|end)\b|hing|gehangen|ophang/i.test(tekst)) fout(`${vak}: het woord "hangen" (of een vorm ervan) komt voor; gebruik een ander woord`);
   // Tweelingen: vragen die bijna hetzelfde vragen (veel dezelfde woorden, of hetzelfde antwoord met veel overlap) moeten
   // dezelfde tweelingcode (q.tw) hebben, zodat ze nooit samen in één oefenronde of toets komen. Vragen bij dezelfde bron

@@ -76,6 +76,7 @@ MORFOLOGIK_RULE_NL_NL | Befana | Encyclopaedia Britannica, Befana
 MORFOLOGIK_RULE_NL_NL | Befana | La Befana
 MORFOLOGIK_RULE_NL_NL | Befana | La Befana is een heks op een bezem.
 MORFOLOGIK_RULE_NL_NL | Befana | La Befana komt in Italië pas in de nacht voor Driekoningen. Ded Moroz betekent Grootvader Vorst.
+MORFOLOGIK_RULE_NL_NL | Benh | Pont du Gard, Frankrijk, foto Benh Lieu Song, 2014. CC BY-SA 3.0
 MORFOLOGIK_RULE_NL_NL | Birthday | Happy Birthday
 MORFOLOGIK_RULE_NL_NL | Bodhana | Bodhana Sivanandan uit Engeland kreeg als jongste ooit de schaaktitel vrouwelijke grootmeester. Hoe oud was ze?
 MORFOLOGIK_RULE_NL_NL | Bodhana | Bodhana Sivanandan uit Engeland werd de jongste vrouwelijke schaakgrootmeester ooit. Hoe oud was ze?
@@ -117,6 +118,10 @@ MORFOLOGIK_RULE_NL_NL | Dyslexiemodus | Dyslexiemodus: de vragen worden voorgele
 MORFOLOGIK_RULE_NL_NL | Dyslexiemodus | Dyslexiemodus: in de meeste vakken worden de vragen voorgelezen, uw kind krijgt extra tijd en de tekst krijgt meer ruimte.
 MORFOLOGIK_RULE_NL_NL | Dyslexiemodus | Ja. In uw account zet u per kind de dyslexiemodus of de dyscalculiemodus aan. Dyslexiemodus: in de meeste vakken worden de vragen voorgelezen, uw kind krijgt ex
 MORFOLOGIK_RULE_NL_NL | Día | In Spanje brengen de Drie Koningen in de nacht naar 6 januari de cadeaus. Die dag heet daar Día de Reyes.
+MORFOLOGIK_RULE_NL_NL | Dürer | Een schilder kiest zelf wat hij laat zien. Dürer had Karel nooit gezien.
+MORFOLOGIK_RULE_NL_NL | Dürer | Ja, want Dürer was een bekende en goede schilder.
+MORFOLOGIK_RULE_NL_NL | Dürer | Karel de Grote stierf in 814. Dürer had hem dus nooit gezien. Het schilderij laat vooral zien hoe men rond 1500 over Karel dacht.
+MORFOLOGIK_RULE_NL_NL | Dürer | Nee, Dürer leefde ongeveer 700 jaar na Karel de Grote.
 MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Ebbinghaus leerde ook zelf Engelse woordjes.
 MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Ebbinghaus ontdekte ook hoe je het vergeten tegengaat: door te herhalen.
 MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Lees alinea 2. Wat leerde Ebbinghaus?
@@ -213,7 +218,9 @@ MORFOLOGIK_RULE_NL_NL | Luciafeest | Het Luciafeest is vóór kerst, de orthodox
 MORFOLOGIK_RULE_NL_NL | Luciafeest | Op 13 december is in Zweden het Luciafeest, met kaarsjes en liedjes. Welke vlag is van Zweden?
 MORFOLOGIK_RULE_NL_NL | Mandeville | In het ziekenhuis van Stoke Mandeville liet hij zijn patiënten sporten: boogschieten, basketbal in een rolstoel en tafeltennis.
 MORFOLOGIK_RULE_NL_NL | Meerkeuze | Afwisselend. Meerkeuze, waar of niet waar, invullen, op volgorde zetten, koppelen en vragen met plaatjes.
+MORFOLOGIK_RULE_NL_NL | Minko | Hunebed D27 in Borger, foto Minko Soomers, 2021. CC0
 MORFOLOGIK_RULE_NL_NL | Moyo | De Zambiaanse econoom Dambisa Moyo betoogde in 2009 dat jarenlange hulp in sommige Afrikaanse landen corruptie in de hand heeft gewerkt en regeringen afhankelij
+MORFOLOGIK_RULE_NL_NL | Myrabella | Tapijt van Bayeux, rond 1070, foto Myrabella. Publiek domein
 MORFOLOGIK_RULE_NL_NL | Naré | Armenië won met Naré en het lied "BOO!". Spanje werd tweede en Frankrijk derde.
 MORFOLOGIK_RULE_NL_NL | Naré | De zangeres heet Naré.
 MORFOLOGIK_RULE_NL_NL | Navidad | Engels: Merry Christmas. Duits: Frohe Weihnachten. Frans: Joyeux Noël. Spaans: Feliz Navidad.

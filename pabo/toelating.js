@@ -91,7 +91,9 @@
   }
   // Bij een vraag kan een tekstbron, een figuur (kaart of grafiek, als SVG in pabo/fig/) en een tabel horen.
   const tabel = tb => `<div class="p-tabelwrap"><table class="p-tabel">${tb.titel ? `<caption>${esc(tb.titel)}</caption>` : ''}<thead><tr>${tb.kop.map(k => `<th scope="col">${esc(k)}</th>`).join('')}</tr></thead><tbody>${tb.rijen.map(r => `<tr>${r.map((c, i) => i ? `<td${/^[-−+€±~]?\s?[\d.,]+(\s?\S{0,4})?$/.test(String(c).trim()) ? ' class="num"' : ''}>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table>${tb.bron ? `<p class="p-bijschrift">Bron: ${esc(tb.bron)}</p>` : ''}</div>`;
-  const bron = q => (q.ctx ? `<p class="p-context">${esc(q.ctx)}</p>` : '') + (q.fig ? `<figure class="p-fig"><img src="../fig/${q.fig.id}.svg" alt="${esc(q.fig.alt)}">${q.fig.bijschrift ? `<figcaption class="p-bijschrift">${esc(q.fig.bijschrift)}</figcaption>` : ''}</figure>` : '')
+  // Echte afbeelding (foto, kunstwerk, affiche, kaart) met bron en licentie eronder: pabo/beeld/<id>.jpg (zie tt-<vak>-beeld.js).
+  const beeld = b => `<figure class="p-fig p-beeld"><img src="../beeld/${b.id}.jpg" alt="${esc(b.alt)}" loading="lazy">${b.bijschrift ? `<figcaption class="p-bijschrift">${esc(b.bijschrift)}<small class="p-beeldbron">Bron: ${esc(b.bron)}</small></figcaption>` : `<figcaption class="p-bijschrift"><small class="p-beeldbron">Bron: ${esc(b.bron)}</small></figcaption>`}</figure>`;
+  const bron = q => (q.ctx ? `<p class="p-context">${esc(q.ctx)}</p>` : '') + (q.beeld ? beeld(q.beeld) : '') + (q.fig ? `<figure class="p-fig"><img src="../fig/${q.fig.id}.svg" alt="${esc(q.fig.alt)}">${q.fig.bijschrift ? `<figcaption class="p-bijschrift">${esc(q.fig.bijschrift)}</figcaption>` : ''}</figure>` : '')
     + (q.tabel ? tabel(q.tabel) : '') + (q.bron ? `<blockquote class="p-bron">${esc(q.bron)}</blockquote>` : '');
   function vraagHtml(q, kop, knoppen) {
     return `<div class="p-kaart">
@@ -141,7 +143,7 @@
   // Niveau 1 = basisvragen, 2 = vragen op toetsniveau, 3 = de moeilijkste vragen (vooral met een bron of figuur), één poging.
   // Vragen die eerder fout gingen komen eerst terug, en nooit meer dan twee meerkeuzevragen achter elkaar als er iets anders is.
   const niv = id => ((lees().g[id] || {}).niv) || 1;
-  function opNiv(q, n) { return n === 1 ? q.niv === 'b' : n === 2 ? q.niv === 't' : (q.niv === 'v' || (q.niv === 't' && !!(q.fig || q.bron || q.tabel))); }
+  function opNiv(q, n) { return n === 1 ? q.niv === 'b' : n === 2 ? q.niv === 't' : (q.niv === 'v' || (q.niv === 't' && !!(q.beeld || q.fig || q.bron || q.tabel))); }
   function kiesVolgende() {
     const d = lees(), id = S.ids[S.n % S.ids.length], n = niv(id), fout = new Set((d.g[id] || {}).fout || []);
     // Een tweelingvraag (zelfde feit, andere vorm of woorden) komt nooit twee keer in één oefenronde.
@@ -152,7 +154,7 @@
     let passend = pool.filter(q => opNiv(q, n));
     if (!passend.length) passend = pool.filter(q => opNiv(q, n === 3 ? 2 : n === 1 ? 2 : 1));
     if (!passend.length) passend = pool;
-    passend = schud(passend).sort((x, y) => (fout.has(y.nr) ? 1 : 0) - (fout.has(x.nr) ? 1 : 0));
+    passend = schud(passend).sort((x, y) => (fout.has(y.nr) ? 1 : 0) - (fout.has(x.nr) ? 1 : 0) || (y.beeld ? 1 : 0) - (x.beeld ? 1 : 0));
     const tweeMc = S.vorige.length >= 2 && S.vorige.slice(-2).every(x => x === 'mc');
     let q = tweeMc ? passend.find(x => x.soort !== 'mc') || pool.find(x => x.soort !== 'mc' && Math.abs('btv'.indexOf(x.niv) - (n - 1)) <= 1) : null;
     q = q || passend[0];
@@ -197,11 +199,13 @@
   }
 
   // ---------- toetsen: instaptoets en proeftoets ----------
+  // Vragen met een echte afbeelding gaan voor; de rest komt erachter (die blijven voor herhaling en aanvulling).
+  const metBeeldEerst = l => l.filter(q => q.beeld).concat(l.filter(q => !q.beeld));
   function trek(verdeling, alleenMc) {
     // Nooit twee vragen van dezelfde tweeling in één toets.
     const uit = [], tw = new Set();
     for (const [id, n] of Object.entries(verdeling)) {
-      const pool = schud(vanGroep(id).filter(q => !alleenMc || q.soort === 'mc')), deze = [];
+      const pool = metBeeldEerst(schud(vanGroep(id).filter(q => !alleenMc || q.soort === 'mc'))), deze = [];
       for (const q of pool) { if (deze.length >= n) break; if (q.tw && tw.has(q.tw)) continue; if (q.tw) tw.add(q.tw); deze.push(q); }
       if (deze.length < n) throw new Error(`Te weinig vragen in ${id}`);
       uit.push(...deze);
@@ -214,7 +218,12 @@
     const uit = [], tw = new Set();
     for (const [id, n] of Object.entries(verdeling)) {
       const pool = PH.metZaad(PH.zaadVan(VAK + ':' + id, 0), () => schud(vanGroep(id).filter(q => q.soort === 'mc'))), deze = [];
-      for (let i = 0; i < pool.length && deze.length < n; i++) { const q = pool[((k - 1) * n + i) % pool.length]; if (deze.includes(q) || (q.tw && tw.has(q.tw))) continue; if (q.tw) tw.add(q.tw); deze.push(q); }
+      // Eerst de vragen met een echte afbeelding (elk examen een ander stuk daarvan), daarna de rest.
+      const mb = pool.filter(q => q.beeld), zb = pool.filter(q => !q.beeld), nb = Math.min(n, mb.length);
+      const neem = (lijst, start, max) => { for (let i = 0; i < lijst.length && deze.length < max; i++) { const q = lijst[(start + i) % lijst.length]; if (deze.includes(q) || (q.tw && tw.has(q.tw))) continue; if (q.tw) tw.add(q.tw); deze.push(q); } };
+      if (mb.length) neem(mb, (k - 1) * nb, nb);
+      neem(zb.length ? zb : pool, (k - 1) * Math.max(1, n - deze.length), n);
+      neem(pool, 0, n);
       if (deze.length < n) throw new Error(`Te weinig vragen in ${id}`);
       uit.push(...deze);
     }
