@@ -14,6 +14,23 @@ const fout = m => { fouten++; console.log('FOUT  ' + m) };
 const let_op = m => { waarsch++; console.log('let op ' + m) };
 const ids = new Set();
 function plek(t, p, wie){ if (!Array.isArray(p) || !t.al[p[0]] || t.al[p[0]][p[1]] == null) { fout(`${wie}: plek ${JSON.stringify(p)} bestaat niet`); return false } return true }
+// Een hint die naar "de eerste/laatste/... zin van alinea N" wijst, moet naar een sleutel- of bewijszin wijzen
+// (checkronde 17-12: hints wezen naar "de laatste zin" terwijl er een zin achter was gezet).
+const RANG = ['eerste', 'tweede', 'derde', 'vierde', 'vijfde', 'zesde', 'zevende', 'achtste', 'negende', 'tiende'];
+function hintPlek(t, q, wie){
+  const r = `(?:${RANG.join('|')}|laatste)`, m = new RegExp(`de (${r}(?: en (?:de )?${r})?) zin(?:nen)? van alinea (\\d+)`).exec(q.hint || '');
+  if (!m) return;
+  const a = Number(m[2]) - 1, al = t.al[a];
+  if (!al) { fout(`${wie}: hint noemt alinea ${a + 1}, die bestaat niet`); return }
+  const zinnen = m[1].split(/ en (?:de )?/).map(w => w === 'laatste' ? al.length - 1 : RANG.indexOf(w));
+  if (zinnen.some(z => z < 0 || z >= al.length)) { fout(`${wie}: hint noemt een zin die niet bestaat in alinea ${a + 1}`); return }
+  const doel = [];
+  if (Array.isArray(q.bw)) doel.push(q.bw);
+  if (Array.isArray(q.ok)) q.ok.forEach(o => Array.isArray(o) && doel.push(o));
+  if (Array.isArray(q.plek)) doel.push(q.plek);
+  const hier = doel.filter(d => d[0] === a).map(d => d[1]);
+  if (hier.length && !zinnen.some(z => hier.includes(z))) fout(`${wie}: hint wijst naar zin ${zinnen.map(z => z + 1).join(' en ')} van alinea ${a + 1}, maar het antwoord staat in zin ${hier.map(z => z + 1).join(' of ')}`);
+}
 function vraag(t, q, wie, niv, toets){
   const vh = q.vh || t.vh;
   if (!VH.includes(vh)) fout(`${wie}: onbekende deelvaardigheid ${vh}`);
@@ -51,6 +68,7 @@ function vraag(t, q, wie, niv, toets){
     });
     if (q.al != null && !t.al[q.al]) fout(`${wie}: alinea ${q.al} bestaat niet`);
   } else fout(`${wie}: onbekende vorm ${q.vorm}`);
+  hintPlek(t, q, wie);
   // leesniveau van de vraag (KWALITEIT.md punt 3): zinnen in de vraag niet te lang
   const max = (NORM[niv] || NORM[6]).vraagzin;
   String(q.v).replace(/"[^"]*"/g, 'X').split(/[.?!:]\s/).forEach(z => { const n = z.trim().split(/\s+/).filter(Boolean).length; if (n > max) let_op(`${wie}: vraagzin van ${n} woorden (richtlijn ${max}): ${z.trim()}`) });
