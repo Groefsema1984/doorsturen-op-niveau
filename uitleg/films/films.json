@@ -450,6 +450,18 @@
   "titel": "Kinderrechten"
  },
  {
+  "id": "bs8-nepnieuws",
+  "vak": "burgerschap",
+  "groep": 8,
+  "titel": "Echt of nep?"
+ },
+ {
+  "id": "bs8-verkiezingen",
+  "vak": "burgerschap",
+  "groep": 8,
+  "titel": "Hoe werken verkiezingen?"
+ },
+ {
   "id": "e3-groeten",
   "vak": "engels",
   "groep": 3,
@@ -546,9 +558,21 @@
   "titel": "Oorzaak en gevolg"
  },
  {
+  "id": "v3-oversteken",
+  "vak": "verkeer",
+  "groep": 3,
+  "titel": "Veilig oversteken"
+ },
+ {
   "id": "v5-rechts-gaat-voor",
   "vak": "verkeer",
   "groep": 5,
   "titel": "Rechts gaat voor"
+ },
+ {
+  "id": "v7-dode-hoek",
+  "vak": "verkeer",
+  "groep": 7,
+  "titel": "De dode hoek"
  }
 ]
