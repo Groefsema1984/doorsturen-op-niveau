@@ -304,7 +304,7 @@ const BL_TEKSTEN = [
       ['Bij Kinderdijk, in Zuid-Holland, staan negentien oude windmolens bij elkaar.', 'Ze zijn bijna driehonderd jaar oud.', 'Toeristen uit de hele wereld komen ernaar kijken.'],
       ['Vroeger hadden die molens een belangrijke taak.', 'Ze pompten water uit de lage polders omhoog, naar de rivier.', 'Zo bleef het land droog genoeg om op te wonen en om koeien te laten grazen.'],
       ['Een molen werkt alleen als het waait.', 'Als het windstil was, kon de molenaar niets doen.', 'Daarom bouwden mensen later gemalen met een stoommachine.', 'Die konden altijd pompen, ook zonder wind.'],
-      ['Tegenwoordig pompen elektrische gemalen het water weg.', 'Toch staan de molens van Kinderdijk er nog.', 'Er wonen molenaars in en ze draaien regelmatig.', 'Sinds 1997 zijn ze Werelderfgoed: een heel bijzondere plek.']
+      ['Tegenwoordig pompen elektrische gemalen het water weg.', 'Toch staan de molens van Kinderdijk er nog.', 'Er wonen molenaars in en ze draaien regelmatig.', 'Sinds 1997 horen ze bij het Werelderfgoed: heel bijzondere plekken.']
     ],
     vragen: [
       { vh: 'verwijzen', vorm: 'mc', v: 'In alinea 3 staat: "Die konden altijd pompen." Wat bedoelt de schrijver met "Die"?',
@@ -6187,7 +6187,7 @@ BL_TEKSTEN.push(
     al: [
       ['Op aarde duurt een dag ongeveer 24 uur.', 'Zo lang doet de aarde erover om één keer om haar eigen as te draaien.', 'De kant die naar de zon gekeerd is, heeft dag.', 'Aan de andere kant is het nacht.'],
       ['Andere planeten draaien ook om hun as, maar niet even snel.', 'Jupiter is de grootste planeet, en toch draait hij het snelst.', 'Een dag op Jupiter duurt nog geen tien uur.', 'Op Mars lijkt een dag juist erg op een dag hier: hij is maar een klein beetje langer.'],
-      ['Venus is een vreemde planeet.', 'Ze draait heel langzaam: één draai duurt langer dan een jaar.', 'Bovendien draait ze de andere kant op dan de aarde.', 'Op Venus komt de zon dus op in het westen.'],
+      ['Venus is een vreemde planeet.', 'Eén draai om haar as duurt langer dan een jaar op Venus.', 'Bovendien draait ze de andere kant op dan de aarde.', 'Op Venus komt de zon dus op in het westen.'],
       ['In de tabel hieronder zie je hoe lang een draai om de as duurt op vier planeten.', 'Vergelijk de getallen maar eens met elkaar.', 'Welke planeet valt jou het meest op?']
     ],
     tabel: { titel: 'Eén keer om de eigen as draaien', kop: ['Planeet', 'Hoe lang duurt het?'], rijen: [['Jupiter', 'bijna 10 uur'], ['Aarde', 'bijna 24 uur'], ['Mars', 'ruim 24,5 uur'], ['Venus', '243 aardse dagen']] },
@@ -6210,7 +6210,7 @@ BL_TEKSTEN.push(
       { vh: 'infereren', vorm: 'mc', v: 'Wat kun je afleiden over Venus?',
         o: [{ t: 'Een nacht duurt er heel lang.', ok: 1 }, { t: 'Venus is de grootste planeet.', f: 'verkeerdeplek' }, { t: 'Daar komt de zon op in het oosten.', f: 'omgekeerd' }, { t: 'Er is altijd dag.', f: 'eigen' }],
         bw: [2, 1], hint: 'Venus draait heel langzaam. Wat betekent dat voor de kant die van de zon af ligt?',
-        uitleg: 'Venus draait heel langzaam. Dan ligt een kant ook heel lang van de zon af. Een nacht duurt daar dus ook heel lang.' },
+        uitleg: 'Venus draait heel langzaam. Eén draai duurt er langer dan een jaar op Venus. Dan ligt een kant ook heel lang van de zon af. Een nacht duurt daar dus ook heel lang.' },
       { vh: 'bewaken', vorm: 'wn', v: 'Op Jupiter kunnen mensen wonen.', ok: 'staat',
         hint: 'Zoek in de tekst iets over mensen op Jupiter.',
         uitleg: 'De tekst gaat over hoe lang een dag duurt. Over mensen die er wonen, staat niets.' }
