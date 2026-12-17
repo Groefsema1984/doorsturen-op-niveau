@@ -1,0 +1,220 @@
+/* Pabo op Niveau: natuur- en techniekvragen bij een ECHTE foto, zoals in de toelatingstoets.
+   Laden NA tt-natuur-en-techniek.js en VÓÓR tt-natuur-en-techniek-fu.js. De vragen komen achteraan in de vragenbank (nummers van oude vragen blijven gelijk).
+   Afbeelding: pabo/beeld/<id>.jpg. Bij elke afbeelding staan maker, jaar en licentie (bron), zichtbaar onder het beeld.
+   Alleen afbeeldingen die vrij te gebruiken zijn (publiek domein, CC0, CC BY of CC BY-SA, via Wikimedia Commons).
+   fu: uitleg per foute keuze. Het eerste antwoord is het goede (de motor schudt de volgorde). */
+(function () {
+  'use strict';
+  const T = window.TT; if (!T) return;
+  const WC = ', via Wikimedia Commons';
+  const B = {
+    'nt-b01': { alt: 'Foto van een zwarte schijf voor de zon, met een witte stralenkrans eromheen tegen een zwarte hemel.', bron: 'Luc Viatour, 11 augustus 1999. CC BY-SA 3.0' + WC },
+    'nt-b02': { alt: 'Foto van een groen berglandschap met een felle regenboog en daarboven een tweede, zwakkere regenboog. Een man staat in het midden met zijn armen omhoog.', bron: 'Eric Rolph. CC BY-SA 2.5' + WC },
+    'nt-b03': { alt: 'Foto van drie bliksemschichten boven de daken van een stad in de avond.', bron: 'Mircea Madau, 2005. Publiek domein' + WC },
+    'nt-b04': { alt: 'Foto van een hoge windturbine met drie wieken, op een paal in zee. Verder weg staan meer turbines.', bron: 'Hans Hillewaert, 2008. CC BY-SA 4.0' + WC },
+    'nt-b05': { alt: 'Foto van de hele aarde vanuit de ruimte: blauwe zee, witte wolken, bruin land van Afrika en wit ijs onderaan.', bron: 'NASA, bemanning Apollo 17, 7 december 1972. Publiek domein' + WC },
+    'nt-b06': { alt: 'Foto van een lichtgele planeet met brede, platte ringen eromheen, tegen een zwarte achtergrond.', bron: 'NASA, JPL en Space Science Institute (Cassini), 2008. Publiek domein' + WC },
+    'nt-b07': { alt: 'Close-up van een honingbij op een gele bloem. Aan haar achterpoot zit een oranje bolletje stuifmeel.', bron: 'Andreas Trepte, 2009. CC BY-SA 2.5' + WC },
+    'nt-b08': { alt: 'Zwart-witfoto van ijzervijlsel op papier. In het midden ligt een staafmagneet. Het vijlsel vormt lijnen van het ene uiteinde naar het andere, en dicht opeen bij de uiteinden.', bron: 'Newton Henry Black, 1913. Publiek domein' + WC },
+    'nt-b09': { alt: 'Foto van een dikke ijzeren ketting die bruin en ruw is van de roest.', bron: 'fujikumo, 2008. CC BY 3.0' + WC },
+    'nt-b10': { alt: 'Close-up van een spinnenweb vol kleine waterdruppels in het ochtendlicht.', bron: 'Luc Viatour, 2007. CC BY-SA 3.0' + WC },
+    'nt-b11': { alt: 'Foto van de bijna volle maan met lichte en donkere vlekken en kraters.', bron: 'Luc Viatour, 2006. CC BY-SA 3.0' + WC },
+    'nt-b12': { alt: 'Foto van groene lichtbanen aan een nachtelijke hemel boven een besneeuwd landschap met bomen.', bron: 'Joshua Strang, Amerikaanse luchtmacht, 2005. Publiek domein' + WC },
+    'nt-b13': { alt: 'Foto van witte stapelwolken met platte onderkanten tegen een blauwe lucht.', bron: 'Michael Jastremski, 2004. CC BY-SA 2.0' + WC }
+  };
+  const V = [];
+  // q(ld, niv, beeld-id, bijschrift, vraag, goed, [fout, uitleg bij die fout] x3, uitleg, extra)
+  const q = (ld, niv, id, bijschrift, v, goed, fouten, uitleg, extra) => {
+    const fu = {}; fouten.forEach(([f, u]) => { fu[f] = u; });
+    V.push(Object.assign({ soort: 'mc', ld, niv, v, goed, opties: [goed, ...fouten.map(f => f[0])], uitleg, fu, beeld: Object.assign({ id, bijschrift }, B[id]) }, extra || {}));
+  };
+
+  // ===== Zonsverduistering =====
+  q('B.10.3', 'b', 'nt-b01', 'Een totale zonsverduistering in Frankrijk, 11 augustus 1999.',
+    'Wat staat er tijdens een zonsverduistering tussen de zon en de aarde?',
+    'De maan',
+    [['De aarde zelf', 'De aarde kan niet tussen de zon en zichzelf staan.'],
+     ['Een wolk van stof', 'Een wolk kan de zon bedekken, maar dan zie je geen stralenkrans.'],
+     ['De planeet Venus', 'Venus staat te ver weg en lijkt veel te klein om de zon te bedekken.']],
+    'Bij een zonsverduistering schuift de maan precies voor de zon. Op een smalle strook op aarde valt dan de schaduw van de maan.');
+  q('B.10.3', 't', 'nt-b01', 'Een totale zonsverduistering in Frankrijk, 11 augustus 1999.',
+    'Bij welke stand van de maan kan er een zonsverduistering zijn?',
+    'Bij nieuwe maan',
+    [['Bij volle maan', 'Bij volle maan staat de aarde tussen zon en maan. Dan kan er juist een maansverduistering zijn.'],
+     ['Bij eerste kwartier', 'Dan staat de maan haaks op de lijn van de zon naar de aarde. Hij kan de zon dan niet bedekken.'],
+     ['Bij elke stand even vaak', 'Alleen als de maan tussen zon en aarde staat, kan hij de zon bedekken.']],
+    'Bij nieuwe maan staat de maan tussen de zon en de aarde. Omdat de baan van de maan iets scheef ligt, is er niet elke maand een verduistering.');
+
+  // ===== Regenboog =====
+  q('B.8.4', 't', 'nt-b02', 'Een dubbele regenboog in Alaska.',
+    'Hoe ontstaat een regenboog?',
+    'Zonlicht breekt in druppels en splitst in kleuren.',
+    [['Regendruppels hebben zelf verschillende kleuren.', 'Druppels zijn kleurloos. De kleuren zitten al in het witte zonlicht.'],
+     ['De wolken weerkaatsen het licht van de lucht.', 'Een regenboog ontstaat in de druppels, niet in de wolken.'],
+     ['Het zonlicht wordt door de druppels geel en blauw gekleurd.', 'Druppels kleuren het licht niet. Ze splitsen wit licht in alle kleuren.']],
+    'Wit licht bestaat uit alle kleuren. In een druppel breekt elke kleur een beetje anders. Daardoor waaieren de kleuren uit.');
+  q('B.8.4', 'v', 'nt-b02', 'Een dubbele regenboog in Alaska.',
+    'Waar moet de zon staan als je een regenboog wilt zien?',
+    'Achter je, met regen voor je',
+    [['Recht voor je, achter de regen', 'Dan kijk je tegen de zon in. Het licht moet juist terugkomen uit de druppels naar jou.'],
+     ['Precies boven je hoofd', 'Als de zon heel hoog staat, ligt de regenboog onder de horizon en zie je hem niet.'],
+     ['Het maakt niet uit waar de zon staat', 'Het maakt wel uit: zon, jij en het midden van de boog liggen op één lijn.']],
+    'Je ziet een regenboog als de zon achter je staat en het voor je regent. Daarom zie je regenbogen vaak laat in de middag.');
+
+  // ===== Bliksem =====
+  q('B.7.5', 'b', 'nt-b03', 'Bliksem boven Oradea, Roemenië, 2005.',
+    'Wat is bliksem?',
+    'Een grote vonk van statische elektriciteit',
+    [['Brandend gas in de wolken', 'Er brandt niets in de wolken. Bliksem is een elektrische ontlading.'],
+     ['Zonlicht dat door de wolken breekt', 'Bliksem is er ook ’s nachts. Het licht komt niet van de zon.'],
+     ['Een stroom van regendruppels die oplichten', 'De druppels lichten niet zelf op. De lucht wordt door de stroom heel heet en gaat gloeien.']],
+    'In een onweerswolk ontstaat lading door botsende ijsdeeltjes. Is het verschil groot genoeg, dan springt er een enorme vonk over.');
+  q('B.8.6', 't', 'nt-b03', 'Bliksem boven Oradea, Roemenië, 2005.',
+    'Je ziet de bliksem en hoort 6 seconden later de donder. Hoe ver weg was de inslag ongeveer?',
+    'Ongeveer 2 kilometer',
+    [['Ongeveer 6 kilometer', 'Geluid legt niet 1 kilometer per seconde af, maar ongeveer 340 meter.'],
+     ['Ongeveer 200 meter', 'In 6 seconden legt geluid veel meer af dan 200 meter: ruim 2000 meter.'],
+     ['Dat kun je niet uitrekenen', 'Dat kan wel, want licht is bijna meteen bij je en geluid gaat ongeveer 340 m/s.']],
+    'Licht komt vrijwel meteen aan. Geluid gaat ongeveer 340 meter per seconde, dus in 6 seconden ongeveer 2 kilometer.');
+
+  // ===== Windturbine =====
+  q('B.7.2', 'b', 'nt-b04', 'Windturbines in de Noordzee, op de Thorntonbank voor de Belgische kust.',
+    'Welke energieomzetting vindt plaats in een windturbine?',
+    'Bewegingsenergie wordt elektrische energie.',
+    [['Elektrische energie wordt bewegingsenergie.', 'Dat gebeurt in een elektromotor, zoals in een ventilator. Een turbine doet het omgekeerde.'],
+     ['Warmte wordt elektrische energie.', 'Een windturbine gebruikt de beweging van de lucht, niet de warmte.'],
+     ['Chemische energie wordt bewegingsenergie.', 'Dat gebeurt bij het verbranden van brandstof, bijvoorbeeld in een automotor.']],
+    'De wind laat de wieken draaien. De generator zet die beweging om in elektriciteit.');
+  q('B.7.1', 't', 'nt-b04', 'Windturbines in de Noordzee, op de Thorntonbank voor de Belgische kust.',
+    'Waarom noemen we wind een duurzame energiebron?',
+    'Wind raakt niet op en geeft bij gebruik geen CO₂.',
+    [['Windturbines gaan nooit kapot en blijven eeuwig staan.', 'Een turbine gaat zo’n 25 jaar mee. Duurzaam gaat over de bron, niet over de machine.'],
+     ['Windenergie is altijd beschikbaar, ook als het windstil is.', 'Bij windstilte levert een turbine niets. Daarom is opslag of een andere bron nodig.'],
+     ['Wind is goedkoper dan alle andere energiebronnen.', 'De prijs bepaalt niet of een bron duurzaam is.']],
+    'Een duurzame bron raakt niet op en is niet schadelijk voor het milieu. Wind, zon en water zijn duurzame bronnen.');
+
+  // ===== Aarde =====
+  q('B.10.2', 'b', 'nt-b05', 'De aarde, gefotografeerd vanuit Apollo 17 op weg naar de maan, 1972.',
+    'Wat is het grootste deel van het aardoppervlak?',
+    'Water',
+    [['Land', 'Op de foto zie je veel meer zee dan land. Ongeveer 70% van het oppervlak is water.'],
+     ['IJs', 'IJs zie je alleen aan de polen. Dat is maar een klein deel.'],
+     ['Woestijn', 'Woestijnen zijn een deel van het land, en land is maar 30% van het oppervlak.']],
+    'Ongeveer 70% van het aardoppervlak is bedekt met water. Daarom heet de aarde ook wel de blauwe planeet.');
+  q('B.10.3', 'v', 'nt-b05', 'De aarde, gefotografeerd vanuit Apollo 17 op 7 december 1972. Onderaan zie je Antarctica, het gebied rond de zuidpool.',
+    'Op de foto is Antarctica helemaal verlicht. Waarom kan dat in december?',
+    'Het is er zomer: de zuidpool helt naar de zon.',
+    [['Het is daar winter, en dan schijnt de zon het meest.', 'In de winter is het bij de pool juist lang of altijd donker.'],
+     ['Antarctica ligt het dichtst bij de evenaar.', 'Antarctica ligt juist het verst van de evenaar, rond de zuidpool.'],
+     ['Antarctica weerkaatst licht van de maan.', 'Op de foto is het dag. Het licht komt van de zon.']],
+    'De aardas staat scheef. In december is het zuidelijk halfrond naar de zon gekanteld. Rond de zuidpool gaat de zon dan niet onder.');
+
+  // ===== Saturnus =====
+  q('B.10.2', 'b', 'nt-b06', 'De planeet Saturnus, gefotografeerd door de ruimtesonde Cassini, 2008.',
+    'Waar bestaan de ringen van Saturnus vooral uit?',
+    'Brokjes ijs en steen',
+    [['Eén harde, platte schijf van metaal', 'De ringen zijn geen vaste schijf. Ze bestaan uit miljarden losse brokjes.'],
+     ['Licht van de zon dat weerkaatst', 'Het licht laat de ringen zien, maar het is niet waar ze uit bestaan.'],
+     ['Gas dat uit de planeet ontsnapt', 'De ringen bestaan uit vaste brokjes, vooral ijs.']],
+    'De ringen bestaan uit ontelbaar veel brokjes ijs en steen. Ze draaien in een dunne, platte laag om de planeet.');
+
+  // ===== Bij =====
+  q('B.4.1', 'b', 'nt-b07', 'Een honingbij op een bloem.',
+    'Wat doet de bij voor de plant als ze van bloem naar bloem vliegt?',
+    'Ze brengt stuifmeel naar andere bloemen: bestuiving.',
+    [['Ze eet de schadelijke insecten op de plant op.', 'Een bij eet nectar en stuifmeel, geen andere insecten.'],
+     ['Ze legt eitjes in de bloem, zodat er zaden komen.', 'Zaden komen uit de bloem zelf, na bestuiving. De bij legt haar eitjes in de korf.'],
+     ['Ze haalt water uit de bloem, zodat de plant niet rot.', 'Een bij haalt nectar uit de bloem. Dat helpt de plant niet tegen rotten.']],
+    'Stuifmeel blijft aan de haren van de bij zitten. In de volgende bloem komt een deel op de stamper. Zo wordt de bloem bestoven en kan er zaad ontstaan.');
+  q('B.2.6', 't', 'nt-b07', 'Een honingbij op een bloem.',
+    'Wat is een gevolg als er in een gebied veel minder bijen komen?',
+    'Veel planten geven minder vruchten en zaden.',
+    [['Er komen meer bloemen, want de bijen eten ze niet meer op.', 'Bijen eten geen bloemen. Ze halen er nectar en stuifmeel uit.'],
+     ['Er verandert niets, want planten bestuiven zichzelf.', 'Veel planten hebben insecten nodig voor de bestuiving.'],
+     ['Er komt meer honing, want er zijn minder eters.', 'Honing wordt door bijen gemaakt. Minder bijen is minder honing.']],
+    'Bijen bestuiven veel wilde planten en gewassen. Zonder bestuiving vormen die planten minder vruchten en zaden. Dat raakt ook dieren die daarvan eten.');
+
+  // ===== Magneet =====
+  q('B.7.7', 'b', 'nt-b08', 'IJzervijlsel rond een staafmagneet, uit een natuurkundeboek van 1913.',
+    'Waar is de magnetische kracht van deze magneet het sterkst?',
+    'Bij de twee uiteinden, de polen',
+    [['Precies in het midden van de magneet', 'In het midden ligt bijna geen vijlsel. Daar is de kracht juist het zwakst.'],
+     ['Overal even sterk', 'Het vijlsel ligt bij de uiteinden veel dichter op elkaar. De kracht is dus niet overal gelijk.'],
+     ['Ver van de magneet, aan de rand van het papier', 'Hoe verder weg, hoe zwakker de kracht.']],
+    'Een magneet heeft een noord- en een zuidpool. Daar is de kracht het sterkst. Het ijzervijlsel laat de veldlijnen zien.');
+  q('B.7.7', 't', 'nt-b08', 'IJzervijlsel rond een staafmagneet, uit een natuurkundeboek van 1913.',
+    'Welk voorwerp wordt NIET aangetrokken door deze magneet?',
+    'Een stukje koperdraad',
+    [['Een ijzeren spijker', 'IJzer is magnetisch. De spijker wordt aangetrokken, net als het vijlsel.'],
+     ['Een stalen paperclip', 'Staal bestaat vooral uit ijzer. Een paperclip wordt dus aangetrokken.'],
+     ['Een plaatje van nikkel', 'Nikkel is, net als ijzer en kobalt, magnetisch.']],
+    'Alleen voorwerpen met ijzer, nikkel of kobalt worden door een magneet aangetrokken. Koper, aluminium en goud niet.');
+
+  // ===== Roest =====
+  q('B.6.1', 't', 'nt-b09', 'Een verroeste ijzeren ketting.',
+    'Wat is er nodig om ijzer te laten roesten?',
+    'Zuurstof en water',
+    [['Alleen zonlicht', 'Roest ontstaat ook in het donker. Zonlicht is niet nodig.'],
+     ['Alleen zand', 'Zand schuurt, maar zorgt niet voor roest.'],
+     ['Alleen warmte van de zon', 'Ook bij kou roest ijzer, als er water en zuurstof zijn.']],
+    'IJzer reageert met zuurstof uit de lucht als er water bij is. Er ontstaat een nieuwe stof: roest. Zout water versnelt dat, zoals aan zee.');
+  q('B.6.4', 'v', 'nt-b09', 'Een verroeste ijzeren ketting.',
+    'Waarom is roesten een scheikundige verandering en geen faseovergang?',
+    'Er ontstaat een nieuwe stof.',
+    [['Het ijzer wordt van vast vloeibaar.', 'Het ijzer smelt niet. Het blijft vast, maar wordt een andere stof.'],
+     ['De ketting wordt alleen van kleur anders.', 'Niet alleen de kleur verandert. Roest is bros en niet sterk meer.'],
+     ['Je kunt roest weer tot ijzer smelten.', 'Smelten maakt geen ijzer van roest. Daar is een scheikundige reactie voor nodig.']],
+    'Bij een faseovergang blijft de stof dezelfde. Bij roesten ontstaat ijzeroxide: een nieuwe stof die bros is en niet meer glanst.');
+
+  // ===== Dauw =====
+  q('B.6.3', 'b', 'nt-b10', 'Dauwdruppels op een spinnenweb bij zonsopgang.',
+    'Hoe zijn deze druppels ontstaan?',
+    'Waterdamp is ’s nachts gecondenseerd.',
+    [['Het heeft ’s nachts geregend.', 'Dauw ontstaat ook in nachten zonder regen.'],
+     ['De spin heeft de druppels zelf gemaakt.', 'Een spin maakt draad, geen water.'],
+     ['IJs is in de zon gesmolten.', 'Er was geen ijs. De druppels ontstonden uit waterdamp in de lucht.']],
+    'Koude lucht kan minder waterdamp bevatten. ’s Nachts koelen web en gras af. De waterdamp condenseert dan tot druppels: dauw.');
+  q('B.6.3', 't', 'nt-b10', 'Dauwdruppels op een spinnenweb bij zonsopgang.',
+    'Later op de dag zijn de druppels verdwenen. Welke faseovergang is dat?',
+    'Verdampen',
+    [['Condenseren', 'Condenseren is van gas naar vloeistof. Dat gebeurde ’s nachts.'],
+     ['Smelten', 'Smelten is van vast naar vloeistof. Er was geen ijs.'],
+     ['Stollen', 'Stollen is van vloeistof naar vast. De druppels werden geen ijs.']],
+    'Als de zon het web opwarmt, gaat het water over in waterdamp. Dat heet verdampen. Daar is warmte voor nodig.');
+
+  // ===== Maan =====
+  q('B.10.3', 'b', 'nt-b11', 'De bijna volle maan, gefotografeerd vanuit België, 2006.',
+    'Waarom kunnen we de maan zien?',
+    'De maan weerkaatst het licht van de zon.',
+    [['De maan geeft zelf licht, net als de zon.', 'De maan is een koude bol van steen. Hij geeft zelf geen licht.'],
+     ['De maan weerkaatst het licht van de aarde.', 'Er komt wel wat aardlicht op de maan, maar het meeste licht komt van de zon.'],
+     ['De maan gloeit door de hitte van zijn kraters.', 'De kraters zijn gaten van inslagen. Ze gloeien niet.']],
+    'De maan is geen lichtbron. We zien de helft die door de zon wordt beschenen, voor zover die naar de aarde is gekeerd.');
+  q('B.10.3', 't', 'nt-b11', 'De bijna volle maan, gefotografeerd vanuit België, 2006.',
+    'Hoe lang duurt het van de ene volle maan tot de volgende?',
+    'Ongeveer 29,5 dag',
+    [['Precies 7 dagen', 'In 7 dagen gaat de maan van nieuwe maan naar eerste kwartier.'],
+     ['Ongeveer 365 dagen', 'Zoveel tijd heeft de aarde nodig voor een rondje om de zon.'],
+     ['Ongeveer 1 dag', 'In 1 dag draait de aarde om haar as. De maanfasen veranderen veel langzamer.']],
+    'De maan doet ongeveer 29,5 dag over alle fasen: van nieuwe maan via volle maan weer naar nieuwe maan.');
+
+  // ===== Noorderlicht =====
+  q('B.10.2', 't', 'nt-b12', 'Noorderlicht boven Alaska, januari 2005.',
+    'Waarom zie je noorderlicht vooral dicht bij de noordpool?',
+    'Het magneetveld van de aarde stuurt zonnedeeltjes naar de polen.',
+    [['Bij de polen weerkaatst het ijs het licht van de zon tegen de lucht.', 'Noorderlicht is er ook boven land zonder ijs. Het ontstaat hoog in de lucht.'],
+     ['Bij de polen staat de maan dichter bij de aarde dan elders.', 'De afstand tot de maan is overal op aarde ongeveer gelijk.'],
+     ['Bij de polen is de lucht warmer, waardoor ze gaat gloeien.', 'Bij de polen is het juist koud. Het gloeien komt door botsende deeltjes.']],
+    'De zon stoot geladen deeltjes uit. Het magneetveld van de aarde stuurt ze naar de polen. Daar botsen ze met de lucht, die dan oplicht.');
+
+  // ===== Stapelwolken =====
+  q('B.10.1', 'b', 'nt-b13', 'Stapelwolken (cumulus) bij mooi weer.',
+    'Waaruit bestaan deze wolken?',
+    'Kleine waterdruppeltjes',
+    [['Waterdamp', 'Waterdamp is een gas en onzichtbaar. Een wolk zie je omdat de damp al druppeltjes is geworden.'],
+     ['Rook en stof', 'Stofjes helpen druppels te vormen, maar de wolk zelf is vooral water.'],
+     ['Grote, zware regendruppels', 'Grote druppels vallen naar beneden als regen. Wolkendruppels zijn piepklein.']],
+    'Warme lucht stijgt op en koelt af. De waterdamp condenseert tot heel veel piepkleine druppeltjes. Die zie je als wolk.');
+
+  T.vragen.push(...V);
+})();

@@ -59,16 +59,19 @@ MORFOLOGIK_RULE_NL_NL | -te | De stam werk eindigt op een k. Die zit in ’t kof
 MORFOLOGIK_RULE_NL_NL | -ten | De stam dans eindigt op een s. Die zit in ’t kofschip, dus -te. Meervoud: -ten. Wij dansten.
 MORFOLOGIK_RULE_NL_NL | -uis | Boom en droom eindigen op -oom, huis en muis op -uis, kat en mat op -at.
 MORFOLOGIK_RULE_NL_NL | Afstand-tijdgrafiek | Afstand-tijdgrafiek: na 10 minuten 3 km, na 20 minuten 6 km, na 30 minuten nog steeds 6 km, na 40 minuten 10 km.
+MORFOLOGIK_RULE_NL_NL | Aletschgletsjer | De Grote Aletschgletsjer in Zwitserland, 2008.
 MORFOLOGIK_RULE_NL_NL | Anchrit | In 2011 introduceerden de bestuurskundigen Mark Bovens en Anchrit Wille de term diplomademocratie om te beschrijven hoe sterk hoogopgeleiden het politieke leven
 MORFOLOGIK_RULE_NL_NL | Antonela | Antonela Roccuzzo
 MORFOLOGIK_RULE_NL_NL | Antonela | Antonela Roccuzzo is de vrouw van Messi.
 MORFOLOGIK_RULE_NL_NL | Archaeology | Archaeology Magazine, oudste scheepswrak gevonden (15 oktober 2026)
 MORFOLOGIK_RULE_NL_NL | Artemis-astronauten | De eerste Artemis-astronauten landen in 2030 op de maan.
+MORFOLOGIK_RULE_NL_NL | Banaue | Rijstterrassen bij Banaue, op de Filipijnen.
 MORFOLOGIK_RULE_NL_NL | Bandkeramiekers | Bandkeramiekers, de eerste boeren in Limburg
 MORFOLOGIK_RULE_NL_NL | Bandkeramiekers | Lange huizen, tarwe en botten van vee laten zien dat deze mensen boeren waren die op een vaste plek woonden. Archeologen noemen hen Bandkeramiekers, naar de ver
 MORFOLOGIK_RULE_NL_NL | Bandkeramiekers | Lange huizen, tarwe en maalstenen laten zien dat deze mensen boeren waren die op een vaste plek woonden. Archeologen noemen hen Bandkeramiekers, naar de versier
 MORFOLOGIK_RULE_NL_NL | Bandkeramiekers | Rendierjagers leefden hier ruim 12.000 jaar geleden. De Bandkeramiekers kwamen rond 5300 v.C. Het Trechterbekervolk bouwde de hunebedden rond 3400-3000 v.C. De 
 MORFOLOGIK_RULE_NL_NL | Bandkeramiekers | Rendierjagers leefden hier ruim 12.000 jaar geleden. De Bandkeramiekers kwamen rond 5300 v.C., het Trechterbekervolk bouwde de hunebedden rond 3400-3000 v.C. De
+MORFOLOGIK_RULE_NL_NL | Bangaliboy | Bangaliboy, 2005. Publiek domein
 MORFOLOGIK_RULE_NL_NL | Bangaranga | "Bangaranga" van Dara uit Bulgarije won. Euphoria (2012), Arcade (2019) en Tattoo (2023) wonnen eerder.
 MORFOLOGIK_RULE_NL_NL | Bangaranga | Bulgarije won, met zangeres Dara en het lied "Bangaranga". Het was de eerste keer dat Bulgarije won.
 MORFOLOGIK_RULE_NL_NL | Bangaranga | Het lied heette "Bangaranga". Het Songfestival was in Wenen. Nederland deed niet mee.
@@ -76,6 +79,7 @@ MORFOLOGIK_RULE_NL_NL | Befana | Encyclopaedia Britannica, Befana
 MORFOLOGIK_RULE_NL_NL | Befana | La Befana
 MORFOLOGIK_RULE_NL_NL | Befana | La Befana is een heks op een bezem.
 MORFOLOGIK_RULE_NL_NL | Befana | La Befana komt in Italië pas in de nacht voor Driekoningen. Ded Moroz betekent Grootvader Vorst.
+MORFOLOGIK_RULE_NL_NL | Benh | Pont du Gard, Frankrijk, foto Benh Lieu Song, 2014. CC BY-SA 3.0
 MORFOLOGIK_RULE_NL_NL | Birthday | Happy Birthday
 MORFOLOGIK_RULE_NL_NL | Bodhana | Bodhana Sivanandan uit Engeland kreeg als jongste ooit de schaaktitel vrouwelijke grootmeester. Hoe oud was ze?
 MORFOLOGIK_RULE_NL_NL | Bodhana | Bodhana Sivanandan uit Engeland werd de jongste vrouwelijke schaakgrootmeester ooit. Hoe oud was ze?
@@ -117,6 +121,11 @@ MORFOLOGIK_RULE_NL_NL | Dyslexiemodus | Dyslexiemodus: de vragen worden voorgele
 MORFOLOGIK_RULE_NL_NL | Dyslexiemodus | Dyslexiemodus: in de meeste vakken worden de vragen voorgelezen, uw kind krijgt extra tijd en de tekst krijgt meer ruimte.
 MORFOLOGIK_RULE_NL_NL | Dyslexiemodus | Ja. In uw account zet u per kind de dyslexiemodus of de dyscalculiemodus aan. Dyslexiemodus: in de meeste vakken worden de vragen voorgelezen, uw kind krijgt ex
 MORFOLOGIK_RULE_NL_NL | Día | In Spanje brengen de Drie Koningen in de nacht naar 6 januari de cadeaus. Die dag heet daar Día de Reyes.
+MORFOLOGIK_RULE_NL_NL | Dürer | Een schilder kiest zelf wat hij laat zien. Dürer had Karel nooit gezien.
+MORFOLOGIK_RULE_NL_NL | Dürer | Ja, want Dürer was een bekende en goede schilder.
+MORFOLOGIK_RULE_NL_NL | Dürer | Karel de Grote stierf in 814. Dürer had hem dus nooit gezien. Het schilderij laat vooral zien hoe men rond 1500 over Karel dacht.
+MORFOLOGIK_RULE_NL_NL | Dürer | Nee, Dürer leefde ongeveer 700 jaar na Karel de Grote.
+MORFOLOGIK_RULE_NL_NL | Dürer | Nee, want Dürer leefde 700 jaar na Karel.
 MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Ebbinghaus leerde ook zelf Engelse woordjes.
 MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Ebbinghaus ontdekte ook hoe je het vergeten tegengaat: door te herhalen.
 MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Lees alinea 2. Wat leerde Ebbinghaus?
@@ -167,6 +176,7 @@ MORFOLOGIK_RULE_NL_NL | Hefboomwet | Hefboomwet: 30 × 2 = 60. Dus 40 × afstand
 MORFOLOGIK_RULE_NL_NL | Helgo | Het eiland begint met "Helgo".
 MORFOLOGIK_RULE_NL_NL | Heutsz | Van Heutsz
 MORFOLOGIK_RULE_NL_NL | Heutsz | Van Heutsz was een Nederlandse generaal.
+MORFOLOGIK_RULE_NL_NL | Hillewaert | Hans Hillewaert, 2008. CC BY-SA 4.0
 MORFOLOGIK_RULE_NL_NL | Ied | Ied al-Fitr
 MORFOLOGIK_RULE_NL_NL | Il | Il est né, le divin Enfant
 MORFOLOGIK_RULE_NL_NL | Il | Uit Oostenrijk komt "Stille Nacht". Uit de Verenigde Staten komt "Jingle Bells". Uit Duitsland komt "O Tannenbaum" en uit Frankrijk "Il est né".
@@ -211,9 +221,13 @@ MORFOLOGIK_RULE_NL_NL | Luciafeest | Engeland: Boxing Day. Australië: kerst in 
 MORFOLOGIK_RULE_NL_NL | Luciafeest | Het Luciafeest is op 13 december. Een meisje met een krans met kaarsjes op het hoofd loopt dan voorop in een optocht.
 MORFOLOGIK_RULE_NL_NL | Luciafeest | Het Luciafeest is vóór kerst, de orthodoxe kerst ná Driekoningen.
 MORFOLOGIK_RULE_NL_NL | Luciafeest | Op 13 december is in Zweden het Luciafeest, met kaarsjes en liedjes. Welke vlag is van Zweden?
+MORFOLOGIK_RULE_NL_NL | Madau | Mircea Madau, 2005. Publiek domein
 MORFOLOGIK_RULE_NL_NL | Mandeville | In het ziekenhuis van Stoke Mandeville liet hij zijn patiënten sporten: boogschieten, basketbal in een rolstoel en tafeltennis.
 MORFOLOGIK_RULE_NL_NL | Meerkeuze | Afwisselend. Meerkeuze, waar of niet waar, invullen, op volgorde zetten, koppelen en vragen met plaatjes.
+MORFOLOGIK_RULE_NL_NL | Minko | Hunebed D27 in Borger, foto Minko Soomers, 2021. CC0
+MORFOLOGIK_RULE_NL_NL | Mircea | Mircea Madau, 2005. Publiek domein
 MORFOLOGIK_RULE_NL_NL | Moyo | De Zambiaanse econoom Dambisa Moyo betoogde in 2009 dat jarenlange hulp in sommige Afrikaanse landen corruptie in de hand heeft gewerkt en regeringen afhankelij
+MORFOLOGIK_RULE_NL_NL | Myrabella | Tapijt van Bayeux, rond 1070, foto Myrabella. Publiek domein
 MORFOLOGIK_RULE_NL_NL | Naré | Armenië won met Naré en het lied "BOO!". Spanje werd tweede en Frankrijk derde.
 MORFOLOGIK_RULE_NL_NL | Naré | De zangeres heet Naré.
 MORFOLOGIK_RULE_NL_NL | Navidad | Engels: Merry Christmas. Duits: Frohe Weihnachten. Frans: Joyeux Noël. Spaans: Feliz Navidad.
@@ -246,6 +260,7 @@ MORFOLOGIK_RULE_NL_NL | Olaudah | In 1789 verscheen in Engeland het boek van Ola
 MORFOLOGIK_RULE_NL_NL | Olaudah | Olaudah Equiano werd als kind in Afrika gevangen en verkocht. In zijn boek uit 1789 schrijft hij over de reis (in eigen woorden): we lagen zo dicht op elkaar da
 MORFOLOGIK_RULE_NL_NL | Olaudah | Olaudah Equiano werd als kind in Afrika gevangen en verkocht. In zijn boek uit 1789 schrijft hij over de reis. In eigen woorden: we lagen zo dicht op elkaar dat
 MORFOLOGIK_RULE_NL_NL | One | One, two, three, four: één, twee, drie, vier.
+MORFOLOGIK_RULE_NL_NL | Oradea | Bliksem boven Oradea, Roemenië, 2005.
 MORFOLOGIK_RULE_NL_NL | Oudfranse | Het Oudfranse carole was iets wat je met elkaar deed in een kring.
 MORFOLOGIK_RULE_NL_NL | Oudgermaans | Kerst komt van Christus (Grieks: de gezalfde), Noël van het Latijnse natalis, Yule van een Oudgermaans midwinterfeest en Messias uit het Hebreeuws.
 MORFOLOGIK_RULE_NL_NL | Panettone | De vlag van Italië is groen, wit en rood. Panettone komt uit Milaan, in Italië.
@@ -272,6 +287,7 @@ MORFOLOGIK_RULE_NL_NL | Rathausplatz | Christkindlmarkt op het Rathausplatz
 MORFOLOGIK_RULE_NL_NL | Rathausplatz | Dresden heeft de Striezelmarkt (sinds 1434), Neurenberg de Christkindlesmarkt, Straatsburg de Christkindelsmärik en Wenen de markt op het Rathausplatz.
 MORFOLOGIK_RULE_NL_NL | Regionalverband | Historisch feit: Ruhrgebied, steenkool en staal in de 19e en 20e eeuw (Regionalverband Ruhr)
 MORFOLOGIK_RULE_NL_NL | Reindeer | Encyclopaedia Britannica, Rudolph the Red-Nosed Reindeer
+MORFOLOGIK_RULE_NL_NL | Riederalp | Jo in Riederalp, 2008. Publiek domein
 MORFOLOGIK_RULE_NL_NL | Rijntak | A is de Waal: de grootste Rijntak, langs Nijmegen.
 MORFOLOGIK_RULE_NL_NL | Rijntak | B is de IJssel: de Rijntak die naar het noorden stroomt, langs Deventer en Zwolle.
 MORFOLOGIK_RULE_NL_NL | Roccuzzo | Antonela Roccuzzo
@@ -285,6 +301,7 @@ MORFOLOGIK_RULE_NL_NL | Saturnalia | De Romeinen vierden in december het feest S
 MORFOLOGIK_RULE_NL_NL | Saturnalia | Encyclopaedia Britannica, Saturnalia
 MORFOLOGIK_RULE_NL_NL | Saturnalia | Klopt. Saturnalia was een Romeins feest in december, met feestmaaltijden en cadeautjes.
 MORFOLOGIK_RULE_NL_NL | She | Vul in: She … to school every day. (walk)
+MORFOLOGIK_RULE_NL_NL | Shibuya-kruispunt | Het Shibuya-kruispunt in Tokio, Japan.
 MORFOLOGIK_RULE_NL_NL | Sivanandan | Bodhana Sivanandan uit Engeland kreeg als jongste ooit de schaaktitel vrouwelijke grootmeester. Hoe oud was ze?
 MORFOLOGIK_RULE_NL_NL | Sivanandan | Bodhana Sivanandan uit Engeland werd de jongste vrouwelijke schaakgrootmeester ooit. Hoe oud was ze?
 MORFOLOGIK_RULE_NL_NL | Slave | Slave Voyages database (Trans-Atlantic Slave Trade Database): ongeveer 12,5 miljoen ingescheept, Nederlandse schepen ruim 550.000
@@ -298,6 +315,7 @@ MORFOLOGIK_RULE_NL_NL | Thank | Thank you
 MORFOLOGIK_RULE_NL_NL | Theodosius | In 313 kregen christenen onder Constantijn vrijheid van godsdienst. Rond 380 maakte keizer Theodosius het christendom tot staatsgodsdienst. Nero vervolgde juist
 MORFOLOGIK_RULE_NL_NL | Theodosius | Keizer Theodosius maakte het rond 380 tot staatsgodsdienst.
 MORFOLOGIK_RULE_NL_NL | Theodosius | Twee gebeurtenissen: rond 112 liet de bestuurder Plinius christenen straffen die weigerden te offeren. In 380 bepaalde keizer Theodosius welk geloof alle onderd
+MORFOLOGIK_RULE_NL_NL | Thorntonbank | Windturbines in de Noordzee, op de Thorntonbank voor de Belgische kust.
 MORFOLOGIK_RULE_NL_NL | Thrift | Hij is bekend van het nummer "Thrift Shop".
 MORFOLOGIK_RULE_NL_NL | Thucydides | De Atheense leider Pericles hield in 431 v.C. een toespraak. De geschiedschrijver Thucydides schreef op (vrij vertaald): “Onze staatsvorm heet democratie, omdat
 MORFOLOGIK_RULE_NL_NL | Thucydides | De Atheense leider Pericles in een toespraak uit 431 v.C., zoals de geschiedschrijver Thucydides die opschreef (vrij vertaald): “Onze staatsvorm heet democratie
@@ -310,6 +328,8 @@ MORFOLOGIK_RULE_NL_NL | Topo-overhoring | Topo-overhoring oefenen
 MORFOLOGIK_RULE_NL_NL | Tordesillas | Rond 1500 verdeelden Spanje en Portugal in het Verdrag van Tordesillas de nieuw ontdekte gebieden. Brazilië viel aan de kant van Portugal.
 MORFOLOGIK_RULE_NL_NL | Traiectum | Rond het jaar 50 bouwden de Romeinen een fort, Traiectum, bij een plek waar je de Rijn kon oversteken.
 MORFOLOGIK_RULE_NL_NL | Traiectum | Utrecht begon rond het jaar 50 als het Romeinse fort Traiectum, bij een oversteekplaats over de Rijn.
+MORFOLOGIK_RULE_NL_NL | U-dal | Een gletsjer maakt een breed U-dal. Deze rechte wand is een breuk in de aardkorst.
+MORFOLOGIK_RULE_NL_NL | V-dal | Een V-dal wordt uitgeslepen door een rivier, niet door ijs.
 MORFOLOGIK_RULE_NL_NL | Varanasi | De Ganges (D) in India is voor hindoes een heilige rivier. In Varanasi baden pelgrims in het water.
 MORFOLOGIK_RULE_NL_NL | Varanasi | In de stad Varanasi aan de Ganges baden elke dag duizenden gelovigen in de heilige rivier.
 MORFOLOGIK_RULE_NL_NL | Vondelkerk | Brand in de toren van de Vondelkerk, Amsterdam (1 januari 2026)
@@ -533,6 +553,7 @@ MORFOLOGIK_RULE_NL_NL | toetsklaar | 0 tot 50%: niveau 1, basis50 tot 80%: nivea
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. Maak je 4 van de 5 vragen goed, dan ga je een niveau omhoog en worden de vragen moeilijker. 
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. Maak je 4 van de 5 vragen goed, dan worden ze moeilijker. Vragen die fout gingen, komen late
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. Op basis krijg je eerst een tip. Maak je 4 van de 5 opgaven goed, dan ga je een niveau omhoo
+MORFOLOGIK_RULE_NL_NL | toetsklaar | Gemiddeld toetsklaar (groen): 3Proefexamens gemaakt: 3
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Is het oefenen adaptief? Ja. Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. De instaptoets bepaalt waar je begint. Maak je 4 van de 5 opgav
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Kies een eindterm. Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. Maak je 4 van de 5 opgaven goed, dan ga je een niveau omhoog. Gaat het va
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Kies een onderdeel. Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. Maak je 4 van de 5 vragen goed, dan worden ze moeilijker. Vragen die fou
@@ -562,6 +583,9 @@ MORFOLOGIK_RULE_NL_NL | °F | Je rekent graden Celsius om naar graden Fahrenheit
 MORFOLOGIK_RULE_NL_NL | °F | Je rekent graden Celsius om naar graden Fahrenheit met: F = 1,8 × C + 32. In New York is het 3 °F. Hoeveel graden Celsius is dat?
 MORFOLOGIK_RULE_NL_NL | Óf | Je doet alsof er maar twee keuzes zijn, terwijl er meer zijn. "Óf je doet mee, óf je bent tegen ons."
 MORFOLOGIK_RULE_NL_NL | Óf | Óf we verbieden alle auto's in de binnenstad, óf de lucht wordt zo vies dat niemand er meer kan wonen.
+MORFOLOGIK_RULE_NL_NL | Þingvellir | Bij Þingvellir schuiven twee platen elk jaar een paar centimeter uit elkaar. Daardoor ontstaan breuken, scheuren en vulkanen.
+MORFOLOGIK_RULE_NL_NL | Þingvellir | Een lange rotswand bij Þingvellir in IJsland, op de grens van twee aardplaten.
+MORFOLOGIK_RULE_NL_NL | Þingvellir | Een lange rotswand bij Þingvellir in IJsland. IJsland ligt op de grens van de Noord-Amerikaanse en de Euraziatische plaat.
 MORFOLOGIK_RULE_NL_NL | Þingvellir | In IJsland kun je in het nationaal park Þingvellir door een kloof lopen die elk jaar ongeveer 2 centimeter breder wordt.
 MORFOLOGIK_RULE_NL_NL | Þingvellir | Uit een reisgids: “Bij Þingvellir loop je door een kloof tussen twee aardplaten. Elk jaar wordt de kloof ongeveer twee centimeter breder.”
 MORFOLOGIK_RULE_NL_NL | église | In het zuiden van België liggen steden als Luik, Charleroi en Namen. Daar heet een kerk “église” en een station “gare”.
@@ -591,6 +615,7 @@ NL_CHECKCASE_OMA | Oma | Wij vieren Kerst bij Opa en Oma.
 NL_CHECKCASE_OPA | Opa | In alinea 2 staat: "Opa keek me aan alsof ik had voorgesteld om zelf de koeien te gaan melken." Wat bedoelt de schrijver?
 NL_CHECKCASE_OPA | Opa | Wij vieren Kerst bij Opa en Oma.
 NL_CHECKCASE_PABO | Pabo | Contact · Pabo op Niveau
+NL_CHECKCASE_PABO | Pabo | Demo groepsoverzicht · Pabo op Niveau voor opleidingen
 NL_CHECKCASE_PABO | Pabo | Geen garantie op slagen: Pabo op Niveau helpt u oefenen, maar we garanderen niet dat u de toets haalt.
 NL_CHECKCASE_PABO | Pabo | Hoe Pabo op Niveau met gegevens omgaat: geen account, geen naam, voortgang alleen op je eigen apparaat.
 NL_CHECKCASE_PABO | Pabo | Hoe vaak mag ik de echte toets maken? Je kunt de toets één keer maken voordat je opleiding begint en daarna nog twee keer in het eerste jaar. Haal je hem niet, 
