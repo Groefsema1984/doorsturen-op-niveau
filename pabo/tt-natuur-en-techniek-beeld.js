@@ -103,7 +103,7 @@
     'Ongeveer 70% van het aardoppervlak is bedekt met water. Daarom heet de aarde ook wel de blauwe planeet.');
   q('B.10.3', 'v', 'nt-b05', 'De aarde, gefotografeerd vanuit Apollo 17 op 7 december 1972. Onderaan zie je Antarctica, het gebied rond de zuidpool.',
     'Op de foto is Antarctica helemaal verlicht. Waarom kan dat in december?',
-    'Het is er zomer: de zuidpool wijst naar de zon.',
+    'Het is er zomer: de zuidpool helt naar de zon.',
     [['Het is daar winter, en dan schijnt de zon het meest.', 'In de winter is het bij de pool juist lang of altijd donker.'],
      ['Antarctica ligt het dichtst bij de evenaar.', 'Antarctica ligt juist het verst van de evenaar, rond de zuidpool.'],
      ['Antarctica weerkaatst licht van de maan.', 'Op de foto is het dag. Het licht komt van de zon.']],

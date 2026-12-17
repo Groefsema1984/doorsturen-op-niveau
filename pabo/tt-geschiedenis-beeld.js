@@ -165,10 +165,10 @@
   q('B.7.2', 't', 'gs-b15', 'Een prent van rond 1789 van tegenstanders van de slavenhandel.',
     'Waarom lieten tegenstanders van de slavenhandel deze prent maken?',
     'Om te laten zien hoe wreed de mensen werden vervoerd.',
-    [['Om scheepsbouwers te leren hoe ze schepen moesten bouwen.', 'Het affiche was bedoeld voor het publiek, om mensen tegen de slavenhandel te krijgen.'],
+    [['Om scheepsbouwers te leren hoe ze schepen moesten bouwen.', 'De prent was bedoeld voor het publiek, om mensen tegen de slavenhandel te krijgen.'],
      ['Om reclame te maken voor de handel in mensen.', 'De makers waren juist tegen de slavenhandel.'],
      ['Om te laten zien hoe veilig de reis voor iedereen was.', 'De tekening laat zien dat mensen als vracht werden opgestapeld.']],
-    'De tekening van het slavenschip Brookes werd overal verspreid. Mensen zagen hoe de gevangenen opeengepakt lagen. Dat hielp de strijd tegen de slavenhandel.');
+    'De prent van het slavenschip Brookes werd overal verspreid. Mensen zagen hoe de gevangenen opeengepakt lagen. Dat hielp de strijd tegen de slavenhandel.');
   q('B.7.4', 'b', 'gs-b14', 'Een aquarel uit 1789 over 14 juli 1789 in Parijs.',
     'Waarom is 14 juli in Frankrijk nog elk jaar een feestdag?',
     'Die dag bestormde het volk de Bastille.',
@@ -194,7 +194,7 @@
      ['De wedloop tussen Europa en China om de eerste raket', 'In de jaren zestig ging de strijd tussen de VS en de Sovjet-Unie.'],
      ['De wedloop tussen Nederland en België om nieuwe techniek', 'Nederland en België speelden geen rol in de ruimtevaart van toen.']],
     'Tijdens de Koude Oorlog wilden de VS en de Sovjet-Unie laten zien wie het sterkst was. De Sovjet-Unie had de eerste satelliet, de VS waren als eerste op de maan.');
-  q('B.10.2', 'b', 'gs-b19', 'De Berlijnse Muur, gezien vanuit West-Berlijn, 1986. Aan de oostkant ligt een lege, bewaakte strook.',
+  q('B.10.2', 'b', 'gs-b19', 'De Berlijnse Muur, gezien vanuit West-Berlijn, 1986. Aan de oostkant ligt een kale, bewaakte strook.',
     'Waarom bouwde de DDR in 1961 deze muur?',
     'Om te voorkomen dat inwoners naar het Westen vluchtten',
     [['Om West-Berlijn te beschermen tegen een aanval', 'De DDR bouwde de muur. De bewaakte strook ligt aan de oostkant: de muur moest vooral de eigen inwoners tegenhouden.'],
