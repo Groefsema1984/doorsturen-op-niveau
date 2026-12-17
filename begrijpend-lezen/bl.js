@@ -448,7 +448,7 @@ function ordenTekstHtml(tekst){
 }
 function vraagHtml(q){
   if (q.vorm === 'mc') { SES.volg = schud(q.o.map((_, i) => i)); return `<div class="k-opties" role="group" aria-labelledby="blV">${SES.volg.map(i => `<button class="k-optie" data-i="${i}">${esc(q.o[i].t)}</button>`).join('')}</div>` }
-  if (q.vorm === 'wn') return `<p class="zacht klein">Klopt deze zin met de tekst?</p><div class="k-opties ${B.niv <= 1 ? 'bl-twee' : 'bl-drie'}" role="group" aria-labelledby="blV"><button class="k-optie" data-k="waar">Waar</button><button class="k-optie" data-k="niet">Niet waar</button>${B.niv <= 1 ? '' : '<button class="k-optie" data-k="staat">Staat niet in de tekst</button>'}</div>`;   // groep 3: alleen waar of niet waar
+  if (q.vorm === 'wn') return `<p class="zacht klein">Klopt deze zin met de tekst?</p><div class="k-opties ${(B.niv <= 1 || q.twee) ? 'bl-twee' : 'bl-drie'}" role="group" aria-labelledby="blV"><button class="k-optie" data-k="waar">Waar</button><button class="k-optie" data-k="niet">Niet waar</button>${(B.niv <= 1 || q.twee) ? '' : '<button class="k-optie" data-k="staat">Staat niet in de tekst</button>'}</div>`;   // groep 3 (en vragen met twee: 1, zoals 'hoort dit in een samenvatting'): alleen waar of niet waar
   if (q.vorm === 'gat') { SES.volg = schud(q.o.map((_, i) => i)); return `<p class="zacht klein">Welk woord hoort op de lege plek in de tekst?</p><div class="k-opties bl-gatopties" role="group" aria-labelledby="blV">${SES.volg.map(i => `<button class="k-optie" data-i="${i}">${esc(q.o[i].t)}</button>`).join('')}</div>` }
   if (q.vorm === 'schema') return `<ol class="bl-rij bl-schema" id="blRij" aria-live="polite"></ol><div class="k-opties" id="blPool">${SES.orden.map(i => `<button class="k-optie bl-zinknop" data-i="${i}">${esc(q.items[i])}</button>`).join('')}</div><button class="bl-link" id="blLeeg">Opnieuw beginnen</button><div class="k-knoppen"><button class="on-knop on-knop-vak" id="blCheck" disabled>${SES.modus === 'toets' ? 'Volgende vraag →' : 'Controleer het schema'}</button></div>`;
   if (q.vorm === 'orden') return `<div class="k-opties" id="blPool">${SES.orden.map(i => `<button class="k-optie bl-zinknop" data-i="${i}">${esc(SES.item.tekst.al[0][i])}</button>`).join('')}</div><button class="bl-link" id="blLeeg">Opnieuw beginnen</button><div class="k-knoppen"><button class="on-knop on-knop-vak" id="blCheck" disabled>${SES.modus === 'toets' ? 'Volgende vraag →' : 'Controleer de volgorde'}</button></div>`;
@@ -470,7 +470,7 @@ function toonVraag(item, isExtra){
       </section>
       <section class="bl-vraagvak k-kaart" aria-live="polite">
         <span class="k-cat">${item.begrip && begripVan(item.begrip) ? `Examenbegrip · ${esc(begripVan(item.begrip).naam)}` : esc(BL_VH[q.vh || tekst.vh].naam)}</span>
-        ${q.vorm === 'wn' ? `<h3 id="blV" class="bl-vraag">${B.niv <= 1 ? 'Waar of niet waar?' : 'Waar, niet waar, of staat het niet in de tekst?'}</h3>` : ''}${stelling}
+        ${q.vorm === 'wn' ? `<h3 id="blV" class="bl-vraag">${(B.niv <= 1 || q.twee) ? 'Waar of niet waar?' : 'Waar, niet waar, of staat het niet in de tekst?'}</h3>` : ''}${stelling}
         ${kanVoorlezen() ? `<button class="bl-link" id="blVoorVraag">🔊 Lees de vraag voor</button>` : ''}
         <div id="blAntw">${vraagHtml(q)}</div><div id="blFb"></div><div class="k-knoppen" id="blKnoppen"></div>
       </section>

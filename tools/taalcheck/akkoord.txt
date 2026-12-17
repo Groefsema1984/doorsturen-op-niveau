@@ -92,6 +92,7 @@ MORFOLOGIK_RULE_NL_NL | Bûche | Bûche betekent blok hout.
 MORFOLOGIK_RULE_NL_NL | Bûche | Bûche de Noël
 MORFOLOGIK_RULE_NL_NL | Chain | 1928 Fleming, rond 1940 Florey en Chain, 1944 Normandië en 1945 de Nobelprijs.
 MORFOLOGIK_RULE_NL_NL | Chain | Florey en Chain maken de stof zuiver
+MORFOLOGIK_RULE_NL_NL | Chain | Florey en Chain ontdekten hoe je genoeg penicilline kon maken. Dat klopt dus.
 MORFOLOGIK_RULE_NL_NL | Chain | Florey en Chain ontdekten hoe je genoeg penicilline kon maken. Fleming deed het dus niet alleen.
 MORFOLOGIK_RULE_NL_NL | Chain | In 1945 kregen Fleming, Florey en Chain samen de Nobelprijs.
 MORFOLOGIK_RULE_NL_NL | Chain | In 1945 ontvingen Fleming, Florey en Chain samen de Nobelprijs voor de Geneeskunde.
@@ -150,6 +151,7 @@ MORFOLOGIK_RULE_NL_NL | Faaah | Klopt. "Faaah" werd het Kinderwoord van het Jaar
 MORFOLOGIK_RULE_NL_NL | Fitr | Eid al Fitr
 MORFOLOGIK_RULE_NL_NL | Florey | 1928 Fleming, rond 1940 Florey en Chain, 1944 Normandië en 1945 de Nobelprijs.
 MORFOLOGIK_RULE_NL_NL | Florey | Florey en Chain maken de stof zuiver
+MORFOLOGIK_RULE_NL_NL | Florey | Florey en Chain ontdekten hoe je genoeg penicilline kon maken. Dat klopt dus.
 MORFOLOGIK_RULE_NL_NL | Florey | Florey en Chain ontdekten hoe je genoeg penicilline kon maken. Fleming deed het dus niet alleen.
 MORFOLOGIK_RULE_NL_NL | Florey | In 1945 kregen Fleming, Florey en Chain samen de Nobelprijs.
 MORFOLOGIK_RULE_NL_NL | Florey | In 1945 ontvingen Fleming, Florey en Chain samen de Nobelprijs voor de Geneeskunde.
