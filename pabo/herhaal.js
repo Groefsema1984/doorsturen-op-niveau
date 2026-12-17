@@ -49,7 +49,7 @@
   } catch (e) { /* geen opslag: dicht */ }
   const DICHT = ['oefenen', 'oefen', 'proef', 'tempo', 'herhaal', 'gaverder'];
   const slot = (wat, aanvragen) => `<div class="p-kaart p-slot"><span class="p-label">Volledige toegang</span><h2 tabindex="-1" id="pVraag">${wat} hoort bij volledige toegang</h2>
-    <p>De instaptoets is gratis. Met volledige toegang oefen je adaptief op drie niveaus per onderdeel, met uitleg bij elke fout, herhaalmomenten en proeftoetsen zoals de echte. Voor alle vier de toetsen, een jaar lang, voor €39.</p>
+    <p>De instaptoets is gratis. Met volledige toegang oefen je adaptief op drie niveaus per onderdeel, met uitleg bij elke fout, herhaalmomenten en proeftoetsen zoals de echte. Voor alle vier de toetsen, een jaar lang, voor €49.</p>
     <div class="p-knoppen"><a class="on-knop on-knop-actie" href="${aanvragen.replace('aanvragen.html', 'toegang.html')}">Bekijk volledige toegang</a><a class="on-knop on-knop-rand" href="#instap">Doe eerst de gratis instaptoets</a></div></div>`;
   // Eén gratis instaptoets: zonder volledige toegang kun je bij één van de vier toetsen één keer de instaptoets doen.
   // We onthouden alleen welke toets dat was, op dit apparaat.
