@@ -19,7 +19,7 @@
     'ak-b09': { alt: 'Satellietfoto van een kustgebied: veel rivieren en kreken splitsen zich in een groot, plat gebied en monden uit in zee.', bron: 'NASA, 1994. Publiek domein' + WC },
     'ak-b10': { alt: 'Luchtfoto van een brede waterweg met aan beide kanten een enorme witte, gebogen deur in een droog dok. Een schip vaart ertussendoor.', bron: 'Eszter Simonfi, DeltaWorks Online. CC BY-SA 3.0' + WC },
     'ak-b11': { alt: 'Foto vanuit de ruimte van een zeer hoge wolk met een plat, breed uitlopende top, boven een laag van kleinere wolken.', bron: 'NASA, 2008. Publiek domein' + WC },
-    'ak-b12': { alt: 'Foto van een akker op een helling met een diepe, modderige geul die door stromend water is uitgeslepen. Een man staat ernaast.', bron: 'Maker onbekend. Publiek domein' + WC }
+    'ak-b12': { alt: 'Foto van een akker op een helling met een diepe, modderige geul die door stromend water is uitgeslepen. Een man staat ernaast.', bron: 'USDA NRCS. Publiek domein' + WC }
   };
   const V = [];
   // q(ld, niv, beeld-id, bijschrift, vraag, goed, [fout, uitleg bij die fout] x3, uitleg, extra)
@@ -134,7 +134,7 @@
     'Tokio is een van de grootste steden ter wereld. Veel mensen wonen en werken er dicht op elkaar: een hoge bevolkingsdichtheid.');
   q('B.3.1', 't', 'ak-b07', 'Het Shibuya-kruispunt in Tokio, Japan.',
     'In welke sector werken de meeste mensen in een wijk als deze?',
-    'In de tertiaire sector: winkels en kantoren',
+    'In de tertiaire sector, winkels en kantoren',
     [['In de primaire sector, de landbouw en visserij', 'In het centrum van een wereldstad is geen ruimte voor akkers of vissersboten.'],
      ['In de secundaire sector, de industrie', 'Fabrieken liggen meestal buiten het centrum, waar de grond goedkoper is.'],
      ['In de quartaire sector, alleen de overheid', 'Je ziet vooral winkels, reclame en bedrijven. Dat zijn commerciële diensten.']],
@@ -149,7 +149,7 @@
      ['Een vlakke delta', 'Een delta ontstaat waar een rivier in zee uitmondt.']],
     'Een gletsjer is een dikke laag ijs die heel langzaam naar beneden schuift. Het ijs schuurt het dal breed uit tot een U-vorm.');
   q('B.1.5', 't', 'ak-b08', 'De Grote Aletschgletsjer in Zwitserland, 2008.',
-    'Deze gletsjer is sinds 1850 meer dan drie kilometer korter geworden. Wat is daarvan een gevolg voor rivieren als de Rijn?',
+    'Deze gletsjer is sinds 1870 ruim drie kilometer korter geworden. Wat is daarvan een gevolg voor rivieren als de Rhône?',
     'Er komt minder smeltwater in droge zomers.',
     [['De rivier krijgt het hele jaar door meer water.', 'Eerst is er even meer smeltwater, maar als het ijs op is, is de voorraad weg.'],
      ['De rivier wordt zouter.', 'Smeltwater van een gletsjer is zoet water.'],

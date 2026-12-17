@@ -16,7 +16,7 @@
     'nt-b06': { alt: 'Foto van een lichtgele planeet met brede, platte ringen eromheen, tegen een zwarte achtergrond.', bron: 'NASA, JPL en Space Science Institute (Cassini), 2008. Publiek domein' + WC },
     'nt-b07': { alt: 'Close-up van een honingbij op een gele bloem. Aan haar achterpoot zit een oranje bolletje stuifmeel.', bron: 'Andreas Trepte, 2009. CC BY-SA 2.5' + WC },
     'nt-b08': { alt: 'Zwart-witfoto van ijzervijlsel op papier. In het midden ligt een staafmagneet. Het vijlsel vormt lijnen van het ene uiteinde naar het andere, en dicht opeen bij de uiteinden.', bron: 'Newton Henry Black, 1913. Publiek domein' + WC },
-    'nt-b09': { alt: 'Zwart-witfoto van een dikke ketting met een ruw, aangevreten oppervlak op een strand.', bron: 'Sjur, 2014. CC BY-SA 3.0' + WC },
+    'nt-b09': { alt: 'Foto van een dikke ijzeren ketting die bruin en ruw is van de roest.', bron: 'fujikumo, 2008. CC BY 3.0' + WC },
     'nt-b10': { alt: 'Close-up van een spinnenweb vol kleine waterdruppels in het ochtendlicht.', bron: 'Luc Viatour, 2007. CC BY-SA 3.0' + WC },
     'nt-b11': { alt: 'Foto van de bijna volle maan met lichte en donkere vlekken en kraters.', bron: 'Luc Viatour, 2006. CC BY-SA 3.0' + WC },
     'nt-b12': { alt: 'Foto van groene lichtbanen aan een nachtelijke hemel boven een besneeuwd landschap met bomen.', bron: 'Joshua Strang, Amerikaanse luchtmacht, 2005. Publiek domein' + WC },
@@ -48,14 +48,14 @@
   // ===== Regenboog =====
   q('B.8.4', 't', 'nt-b02', 'Een dubbele regenboog in Alaska.',
     'Hoe ontstaat een regenboog?',
-    'Zonlicht breekt in regendruppels en splitst zich in kleuren.',
+    'Zonlicht breekt in druppels en splitst in kleuren.',
     [['Regendruppels hebben zelf verschillende kleuren.', 'Druppels zijn kleurloos. De kleuren zitten al in het witte zonlicht.'],
      ['De wolken weerkaatsen het licht van de lucht.', 'Een regenboog ontstaat in de druppels, niet in de wolken.'],
      ['Het zonlicht wordt door de druppels geel en blauw gekleurd.', 'Druppels kleuren het licht niet. Ze splitsen wit licht in alle kleuren.']],
     'Wit licht bestaat uit alle kleuren. In een druppel breekt elke kleur een beetje anders. Daardoor waaieren de kleuren uit.');
-  q('B.8.4', 'v', 'nt-b02', 'Een dubbele regenboog in Alaska. De foto is gemaakt met de zon in de rug.',
+  q('B.8.4', 'v', 'nt-b02', 'Een dubbele regenboog in Alaska.',
     'Waar moet de zon staan als je een regenboog wilt zien?',
-    'Achter je, terwijl het voor je regent',
+    'Achter je, met regen voor je',
     [['Recht voor je, achter de regen', 'Dan kijk je tegen de zon in. Het licht moet juist terugkomen uit de druppels naar jou.'],
      ['Precies boven je hoofd', 'Als de zon heel hoog staat, ligt de regenboog onder de horizon en zie je hem niet.'],
      ['Het maakt niet uit waar de zon staat', 'Het maakt wel uit: zon, jij en het midden van de boog liggen op één lijn.']],
@@ -103,7 +103,7 @@
     'Ongeveer 70% van het aardoppervlak is bedekt met water. Daarom heet de aarde ook wel de blauwe planeet.');
   q('B.10.3', 'v', 'nt-b05', 'De aarde, gefotografeerd vanuit Apollo 17 op 7 december 1972. Onderaan zie je Antarctica, het gebied rond de zuidpool.',
     'Op de foto is Antarctica helemaal verlicht. Waarom kan dat in december?',
-    'Het is daar zomer: de zuidpool is naar de zon gekanteld.',
+    'Het is er zomer: de zuidpool wijst naar de zon.',
     [['Het is daar winter, en dan schijnt de zon het meest.', 'In de winter is het bij de pool juist lang of altijd donker.'],
      ['Antarctica ligt het dichtst bij de evenaar.', 'Antarctica ligt juist het verst van de evenaar, rond de zuidpool.'],
      ['Antarctica weerkaatst licht van de maan.', 'Op de foto is het dag. Het licht komt van de zon.']],
@@ -113,13 +113,13 @@
   q('B.10.2', 'b', 'nt-b06', 'De planeet Saturnus, gefotografeerd door de ruimtesonde Cassini, 2008.',
     'Waar bestaan de ringen van Saturnus vooral uit?',
     'Brokjes ijs en steen',
-    [['Één harde, platte schijf van metaal', 'De ringen zijn geen vaste schijf. Ze bestaan uit miljarden losse brokjes.'],
+    [['Eén harde, platte schijf van metaal', 'De ringen zijn geen vaste schijf. Ze bestaan uit miljarden losse brokjes.'],
      ['Licht van de zon dat weerkaatst', 'Het licht laat de ringen zien, maar het is niet waar ze uit bestaan.'],
      ['Gas dat uit de planeet ontsnapt', 'De ringen bestaan uit vaste brokjes, vooral ijs.']],
     'De ringen bestaan uit ontelbaar veel brokjes ijs en steen. Ze draaien in een dunne, platte laag om de planeet.');
 
   // ===== Bij =====
-  q('B.4.1', 'b', 'nt-b07', 'Een honingbij op een bloem. Aan haar achterpoot zit een bolletje stuifmeel.',
+  q('B.4.1', 'b', 'nt-b07', 'Een honingbij op een bloem.',
     'Wat doet de bij voor de plant als ze van bloem naar bloem vliegt?',
     'Ze brengt stuifmeel naar andere bloemen: bestuiving.',
     [['Ze eet de schadelijke insecten op de plant op.', 'Een bij eet nectar en stuifmeel, geen andere insecten.'],
@@ -144,34 +144,34 @@
     'Een magneet heeft een noord- en een zuidpool. Daar is de kracht het sterkst. Het ijzervijlsel laat de veldlijnen zien.');
   q('B.7.7', 't', 'nt-b08', 'IJzervijlsel rond een staafmagneet, uit een natuurkundeboek van 1913.',
     'Welk voorwerp wordt NIET aangetrokken door deze magneet?',
-    'Een koperen munt',
+    'Een stukje koperdraad',
     [['Een ijzeren spijker', 'IJzer is magnetisch. De spijker wordt aangetrokken, net als het vijlsel.'],
      ['Een stalen paperclip', 'Staal bestaat vooral uit ijzer. Een paperclip wordt dus aangetrokken.'],
-     ['Een nikkelen plaatje', 'Nikkel is, net als ijzer en kobalt, magnetisch.']],
+     ['Een plaatje van nikkel', 'Nikkel is, net als ijzer en kobalt, magnetisch.']],
     'Alleen voorwerpen met ijzer, nikkel of kobalt worden door een magneet aangetrokken. Koper, aluminium en goud niet.');
 
   // ===== Roest =====
-  q('B.6.1', 't', 'nt-b09', 'Een verroeste ketting op een strand.',
+  q('B.6.1', 't', 'nt-b09', 'Een verroeste ijzeren ketting.',
     'Wat is er nodig om ijzer te laten roesten?',
     'Zuurstof en water',
     [['Alleen zonlicht', 'Roest ontstaat ook in het donker. Zonlicht is niet nodig.'],
      ['Alleen zand', 'Zand schuurt, maar zorgt niet voor roest.'],
-     ['Alleen warmte', 'Ook bij kou roest ijzer, als er water en zuurstof zijn.']],
+     ['Alleen warmte van de zon', 'Ook bij kou roest ijzer, als er water en zuurstof zijn.']],
     'IJzer reageert met zuurstof uit de lucht als er water bij is. Er ontstaat een nieuwe stof: roest. Zout water versnelt dat, zoals aan zee.');
-  q('B.6.4', 'v', 'nt-b09', 'Een verroeste ketting op een strand.',
+  q('B.6.4', 'v', 'nt-b09', 'Een verroeste ijzeren ketting.',
     'Waarom is roesten een scheikundige verandering en geen faseovergang?',
-    'Er ontstaat een nieuwe stof met andere eigenschappen.',
+    'Er ontstaat een nieuwe stof.',
     [['Het ijzer wordt van vast vloeibaar.', 'Het ijzer smelt niet. Het blijft vast, maar wordt een andere stof.'],
      ['De ketting wordt alleen van kleur anders.', 'Niet alleen de kleur verandert. Roest is bros en niet sterk meer.'],
-     ['Je kunt roest weer terug laten smelten tot ijzer.', 'Smelten maakt geen ijzer van roest. Daar is een scheikundige reactie voor nodig.']],
+     ['Je kunt roest weer tot ijzer smelten.', 'Smelten maakt geen ijzer van roest. Daar is een scheikundige reactie voor nodig.']],
     'Bij een faseovergang blijft de stof dezelfde. Bij roesten ontstaat ijzeroxide: een nieuwe stof die bros is en niet meer glanst.');
 
   // ===== Dauw =====
   q('B.6.3', 'b', 'nt-b10', 'Dauwdruppels op een spinnenweb bij zonsopgang.',
     'Hoe zijn deze druppels ontstaan?',
-    'Waterdamp is in de koude nacht gecondenseerd.',
+    'Waterdamp is ’s nachts gecondenseerd.',
     [['Het heeft ’s nachts geregend.', 'Dauw ontstaat ook in nachten zonder regen.'],
-     ['De spin heeft de druppels gemaakt.', 'Een spin maakt draad, geen water.'],
+     ['De spin heeft de druppels zelf gemaakt.', 'Een spin maakt draad, geen water.'],
      ['IJs is in de zon gesmolten.', 'Er was geen ijs. De druppels ontstonden uit waterdamp in de lucht.']],
     'Koude lucht kan minder waterdamp bevatten. ’s Nachts koelen web en gras af. De waterdamp condenseert dan tot druppels: dauw.');
   q('B.6.3', 't', 'nt-b10', 'Dauwdruppels op een spinnenweb bij zonsopgang.',
@@ -201,7 +201,7 @@
   // ===== Noorderlicht =====
   q('B.10.2', 't', 'nt-b12', 'Noorderlicht boven Alaska, januari 2005.',
     'Waarom zie je noorderlicht vooral dicht bij de noordpool?',
-    'Het magneetveld van de aarde leidt deeltjes van de zon naar de polen.',
+    'Het magneetveld van de aarde stuurt zonnedeeltjes naar de polen.',
     [['Bij de polen weerkaatst het ijs het licht van de zon tegen de lucht.', 'Noorderlicht is er ook boven land zonder ijs. Het ontstaat hoog in de lucht.'],
      ['Bij de polen staat de maan dichter bij de aarde dan elders.', 'De afstand tot de maan is overal op aarde ongeveer gelijk.'],
      ['Bij de polen is de lucht warmer, waardoor ze gaat gloeien.', 'Bij de polen is het juist koud. Het gloeien komt door botsende deeltjes.']],
@@ -210,10 +210,10 @@
   // ===== Stapelwolken =====
   q('B.10.1', 'b', 'nt-b13', 'Stapelwolken (cumulus) bij mooi weer.',
     'Waaruit bestaan deze wolken?',
-    'Heel kleine waterdruppeltjes',
+    'Kleine waterdruppeltjes',
     [['Waterdamp', 'Waterdamp is een gas en onzichtbaar. Een wolk zie je omdat de damp al druppeltjes is geworden.'],
      ['Rook en stof', 'Stofjes helpen druppels te vormen, maar de wolk zelf is vooral water.'],
-     ['Grote regendruppels', 'Grote druppels vallen naar beneden als regen. Wolkendruppels zijn piepklein.']],
+     ['Grote, zware regendruppels', 'Grote druppels vallen naar beneden als regen. Wolkendruppels zijn piepklein.']],
     'Warme lucht stijgt op en koelt af. De waterdamp condenseert tot heel veel piepkleine druppeltjes. Die zie je als wolk.');
 
   T.vragen.push(...V);

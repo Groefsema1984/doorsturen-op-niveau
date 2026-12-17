@@ -22,11 +22,11 @@
     'gs-b12': { alt: 'Portret van een man met een zwarte baret en een zwart gewaad.', bron: 'Lucas Cranach de Oude, 1529. Publiek domein' + WC },
     'gs-b13': { alt: 'Foto van een stenen brug met drie rijen bogen boven een rivier.', bron: 'Pont du Gard, Frankrijk, foto Benh Lieu Song, 2014. CC BY-SA 3.0' + WC },
     'gs-b14': { alt: 'Tekening van een grote burcht met torens, rook en een menigte met geweren en kanonnen ervoor.', bron: 'Jean-Pierre Houël, 1789. Publiek domein' + WC },
-    'gs-b15': { alt: 'Bouwtekening van een schip van boven en van opzij, vol liggende mensen die dicht naast elkaar zijn getekend.', bron: 'Affiche van tegenstanders van de slavenhandel, Plymouth, 1788. Publiek domein' + WC },
+    'gs-b15': { alt: 'Bouwtekening van een schip van boven en van opzij, vol liggende mensen die dicht naast elkaar zijn getekend.', bron: 'Prent van tegenstanders van de slavenhandel, Londen, rond 1789. Publiek domein' + WC },
     'gs-b16': { alt: 'Marmeren beeld van een man in een harnas die zijn arm opheft.', bron: 'Augustus van Prima Porta, Vaticaanse Musea, foto Till Niermann. Publiek domein' + WC },
     'gs-b17': { alt: 'Foto van een grote tempel met zuilen op een rotsachtige heuvel.', bron: 'Foto Steve Swayne, 1978. CC BY 2.0' + WC },
     'gs-b18': { alt: 'Schilderij van een stad aan het water, met kerktorens, poorten en grote wolken.', bron: 'Johannes Vermeer, 1660-1661, Mauritshuis Den Haag. Publiek domein' + WC },
-    'gs-b19': { alt: 'Foto van een grote menigte mensen bovenop een muur met graffiti, met een poort met zuilen erachter.', bron: 'Brandenburger Tor, Berlijn, 1989, fotograaf onbekend. CC BY-SA 3.0' + WC }
+    'gs-b19': { alt: 'Foto van een lange betonnen muur vol kleurige schilderingen. Aan de andere kant ligt een kale strook grond met soldaten en een tweede muur.', bron: 'Thierry Noir, 1986. CC BY-SA 3.0' + WC }
   };
   const V = [];
   // q(ld, niv, beeld-id, bijschrift, vraag, goed, [fout, uitleg bij die fout] x3, uitleg, extra)
@@ -38,14 +38,14 @@
   // ===== A. Vaardigheden =====
   q('A.1', 't', 'gs-b01', 'Albrecht Dürer schilderde dit portret van Karel de Grote rond 1512.',
     'Is dit schilderij een betrouwbare bron om te weten hoe Karel de Grote eruitzag?',
-    'Nee, Dürer leefde ongeveer 700 jaar na Karel de Grote.',
+    'Nee, want Dürer leefde 700 jaar na Karel.',
     [['Ja, want Dürer was een bekende en goede schilder.', 'Ook een goede schilder kan niet weten hoe iemand eruitzag die 700 jaar eerder leefde.'],
      ['Ja, want een schilderij laat altijd precies zien wat er was.', 'Een schilder kiest zelf wat hij laat zien. Dürer had Karel nooit gezien.'],
      ['Nee, want schilderijen zijn nooit bruikbaar als bron.', 'Schilderijen kunnen wel bruikbaar zijn, bijvoorbeeld voor wat mensen in de tijd van de maker dachten.']],
     'Karel de Grote stierf in 814. Dürer had hem dus nooit gezien. Het schilderij laat vooral zien hoe men rond 1500 over Karel dacht.');
   q('A.1', 't', 'gs-b04', 'Een prent over de Beeldenstorm van 1566. De prent werd gemaakt in 1882.',
     'Wat voor bron is deze prent voor de Beeldenstorm?',
-    'Een secundaire bron, want hij is lang na de gebeurtenis gemaakt.',
+    'Een secundaire bron, want hij is veel later gemaakt.',
     [['Een primaire bron, want hij laat de Beeldenstorm zelf zien.', 'Een bron is primair als hij uit de tijd zelf komt. Deze prent is ruim 300 jaar later gemaakt.'],
      ['Een primaire bron, want het is een afbeelding en geen tekst.', 'Of een bron primair is, bepaal je niet met tekst of beeld, maar met wanneer hij gemaakt is.'],
      ['Een secundaire bron, want er staan geen jaartallen op.', 'Het gaat om wanneer de prent gemaakt is, niet om jaartallen op de prent.']],
@@ -91,14 +91,14 @@
     'Het Parthenon staat op de Akropolis in Athene. De Grieken bouwden het voor de godin Athena.');
   q('B.2.1', 't', 'gs-b13', 'Een Romeins bouwwerk in het zuiden van Frankrijk, uit de 1e eeuw na Christus.',
     'Waarvoor diende dit Romeinse bouwwerk, een aquaduct?',
-    'Om water van ver naar een stad te brengen',
+    'Om water naar een stad te brengen',
     [['Om de grens van het rijk te bewaken', 'Daarvoor hadden de Romeinen de limes met forten en wachttorens.'],
      ['Om schepen te laten aanmeren', 'Een aquaduct is een waterleiding, geen haven.'],
      ['Om de goden te eren', 'Daarvoor bouwden de Romeinen tempels.']],
     'Bovenop de bogen liep een goot. Daardoor stroomde water over vele kilometers naar de stad Nîmes.');
   q('B.2.1', 't', 'gs-b16', 'Een beeld van keizer Augustus, die regeerde van 27 v.C. tot 14 n.C.',
     'Welk kenmerk van de Grieks-Romeinse kunst zie je aan dit beeld?',
-    'Het menselijk lichaam is natuurgetrouw in marmer uitgebeeld.',
+    'Het menselijk lichaam is levensecht uitgebeeld.',
     [['Het beeld is plat en heeft geen diepte.', 'Het is juist een beeld van alle kanten, met diepte.'],
      ['Het beeld laat een heilige uit de Bijbel zien.', 'Het is een Romeinse keizer, geen heilige.'],
      ['Het beeld is gemaakt van brons dat is beschilderd met goud.', 'Het beeld is van marmer.']],
@@ -107,16 +107,16 @@
   // ===== B.3 Monniken en ridders =====
   q('B.3.4', 't', 'gs-b01', 'Karel de Grote, geschilderd door Albrecht Dürer rond 1512.',
     'Hoe bestuurde Karel de Grote zijn grote rijk?',
-    'Hij gaf land in leen aan edelen die voor hem bestuurden en vochten.',
+    'Hij gaf edelen land in leen; zij bestuurden voor hem.',
     [['Hij liet het volk elk jaar een parlement kiezen.', 'Verkiezingen voor een parlement bestonden toen nog niet.'],
-     ['Hij liet alles door de paus in Rome besturen.', 'De paus kroonde Karel wel, maar Karel bestuurde zelf, met zijn edelen.'],
+     ['Hij liet zijn hele rijk door de paus in Rome besturen.', 'De paus kroonde Karel wel, maar Karel bestuurde zelf, met zijn edelen.'],
      ['Hij betaalde ambtenaren met geld uit belastingen.', 'Er was te weinig geld in omloop. Daarom betaalde hij met land.']],
     'Dat heet het leenstelsel. Een leenman kreeg land en beloofde trouw en hulp in oorlog.');
 
   // ===== B.4 Steden en staten =====
   q('B.4.1', 't', 'gs-b05', 'Inwoners van Doornik begraven hun doden. Tekening uit een kroniek van rond 1350.',
     'Welke ramp is hier te zien, en hoe verspreidde die zich zo snel?',
-    'De pest, die zich via de handelsroutes tussen steden verspreidde',
+    'De pest, die zich via handelsroutes verspreidde',
     [['De Sint-Elisabethsvloed, die vanaf de Noordzee kwam', 'Die overstroming was in 1421, en zij trof vooral Holland en Zeeland.'],
      ['De Spaanse griep, die soldaten meenamen uit de oorlog', 'De Spaanse griep was in 1918, na de Eerste Wereldoorlog.'],
      ['De Beeldenstorm, die van stad naar stad trok', 'De Beeldenstorm was in 1566, en daarbij vielen geen duizenden doden.']],
@@ -132,7 +132,7 @@
     'Dit is Maarten Luther. Hij vond dat je vergeving van zonden niet kon kopen met een aflaat. Daarmee begon de Reformatie.');
   q('B.5.2', 't', 'gs-b04', 'Prent uit 1882 over de Beeldenstorm van 1566.',
     'Waarom vernielden protestanten in 1566 beelden in kerken?',
-    'Zij vonden dat beelden van heiligen afleidden van God en de Bijbel.',
+    'Zij vonden dat heiligenbeelden afleidden van God.',
     [['Zij wilden de beelden verkopen om een oorlog te betalen.', 'Het ging om geloof: de beelden werden kapotgeslagen, niet verkocht.'],
      ['De Spaanse koning had opdracht gegeven tot het vernielen.', 'Filips II was katholiek en strafte de beeldenstormers juist streng.'],
      ['De beelden waren te oud en moesten worden vervangen.', 'De protestanten wilden helemaal geen beelden meer in de kerk.']],
@@ -141,10 +141,10 @@
   // ===== B.6 Regenten en vorsten =====
   q('B.6.2', 't', 'gs-b09', 'Een groot groepsportret uit 1642 van Rembrandt, nu bekend als De Nachtwacht.',
     'Wie gaven in de Republiek opdracht voor dit soort grote groepsportretten?',
-    'Rijke burgers, zoals de leden van een schutterij',
+    'Rijke burgers, zoals schutters',
     [['De koning van de Republiek', 'De Republiek had geen koning. Burgers en regenten hadden de macht.'],
      ['De katholieke kerk, voor in de kerk', 'Na de Reformatie kwamen er in de Republiek bijna geen schilderijen meer in de kerken.'],
-     ['De VOC, voor op haar schepen', 'Zo’n groot schilderij was bedoeld voor het gebouw van de schutters, niet voor een schip.']],
+     ['De VOC, voor in haar kantoren en schepen', 'Zo’n groot schilderij was bedoeld voor het gebouw van de schutters, niet voor een schip.']],
     'In de Republiek waren rijke burgers de belangrijkste kopers van kunst. Schutters lieten zich samen schilderen voor hun eigen gebouw, de doelen.');
   q('B.6.2', 't', 'gs-b18', 'Een schilderij van Johannes Vermeer, rond 1660.',
     'Wat laat dit schilderij zien over de kunst in de Republiek?',
@@ -162,25 +162,25 @@
     'Een absolute vorst had alle macht. De dure mantel, de kroon en de scepter moesten dat aan iedereen laten zien.');
 
   // ===== B.7 Pruiken en revoluties =====
-  q('B.7.2', 't', 'gs-b15', 'Een affiche uit 1788 van tegenstanders van de slavenhandel.',
-    'Waarom lieten tegenstanders van de slavenhandel deze tekening maken?',
-    'Om te laten zien hoe onmenselijk tot slaaf gemaakte mensen werden vervoerd.',
+  q('B.7.2', 't', 'gs-b15', 'Een prent van rond 1789 van tegenstanders van de slavenhandel.',
+    'Waarom lieten tegenstanders van de slavenhandel deze prent maken?',
+    'Om te laten zien hoe wreed de mensen werden vervoerd.',
     [['Om scheepsbouwers te leren hoe ze schepen moesten bouwen.', 'Het affiche was bedoeld voor het publiek, om mensen tegen de slavenhandel te krijgen.'],
      ['Om reclame te maken voor de handel in mensen.', 'De makers waren juist tegen de slavenhandel.'],
      ['Om te laten zien hoe veilig de reis voor iedereen was.', 'De tekening laat zien dat mensen als vracht werden opgestapeld.']],
     'De tekening van het slavenschip Brookes werd overal verspreid. Mensen zagen hoe de gevangenen opeengepakt lagen. Dat hielp de strijd tegen de slavenhandel.');
-  q('B.7.4', 'b', 'gs-b14', 'Een tekening van 14 juli 1789 in Parijs.',
+  q('B.7.4', 'b', 'gs-b14', 'Een aquarel uit 1789 over 14 juli 1789 in Parijs.',
     'Waarom is 14 juli in Frankrijk nog elk jaar een feestdag?',
-    'Die dag begon de Franse Revolutie.',
+    'Die dag bestormde het volk de Bastille.',
     [['Die dag werd Napoleon keizer.', 'Napoleon werd pas in 1804 keizer.'],
-     ['Die dag won Frankrijk een oorlog van Engeland.', 'Op 14 juli 1789 bestormde het volk de Bastille, een gevangenis in Parijs.'],
+     ['Die dag won Frankrijk een oorlog van Engeland.', 'Er was die dag geen overwinning op Engeland. Het ging om een opstand in Parijs.'],
      ['Die dag gaf de koning het volk kiesrecht.', 'De koning gaf niets vrijwillig. Het volk kwam in opstand.']],
     'Op 14 juli 1789 bestormden inwoners van Parijs de Bastille. Dat werd het symbool van het begin van de Franse Revolutie.');
 
   // ===== B.8 Burgers en stoommachines =====
   q('B.8.1', 'v', 'gs-b06', 'Eugène Delacroix schilderde dit in 1830, toen burgers in Parijs in opstand kwamen tegen de koning.',
     'Waarvoor staat de vrouw met de vlag op dit schilderij?',
-    'Voor de vrijheid, waarvoor de burgers vechten',
+    'Voor de vrijheid van de burgers',
     [['Voor de koningin van Frankrijk', 'De burgers vochten juist tegen de koning. De vrouw is geen echte persoon.'],
      ['Voor de katholieke kerk', 'Op het schilderij is niets van de kerk te zien. Het gaat om een politieke opstand.'],
      ['Voor de adel, die de opstand leidde', 'Op het schilderij vechten vooral burgers en arbeiders, geen edelen.']],
@@ -189,18 +189,18 @@
   // ===== B.10 Televisie en computer =====
   q('B.10.2', 't', 'gs-b02', 'Een voetafdruk op de maan, 21 juli 1969.',
     'De maanlanding was ook een overwinning in een wedstrijd. Welke wedstrijd?',
-    'De ruimtewedloop tussen de Verenigde Staten en de Sovjet-Unie',
+    'De ruimtewedloop tussen de VS en de Sovjet-Unie',
     [['De wapenwedloop tussen Duitsland en Engeland', 'Die wedloop was er vóór de Eerste Wereldoorlog, met oorlogsschepen.'],
      ['De wedloop tussen Europa en China om de eerste raket', 'In de jaren zestig ging de strijd tussen de VS en de Sovjet-Unie.'],
      ['De wedloop tussen Nederland en België om nieuwe techniek', 'Nederland en België speelden geen rol in de ruimtevaart van toen.']],
     'Tijdens de Koude Oorlog wilden de VS en de Sovjet-Unie laten zien wie het sterkst was. De Sovjet-Unie had de eerste satelliet, de VS waren als eerste op de maan.');
-  q('B.10.2', 'b', 'gs-b19', 'Mensen bovenop de Berlijnse Muur bij de Brandenburger Tor, november 1989.',
-    'Wat vierden deze mensen in november 1989?',
-    'De grens tussen Oost- en West-Berlijn ging open.',
-    [['Het einde van de Tweede Wereldoorlog.', 'Die oorlog eindigde in 1945.'],
-     ['De bouw van de Berlijnse Muur.', 'De muur werd gebouwd in 1961. Daar waren de mensen niet blij mee.'],
-     ['Duitsland werd die dag weer één land.', 'Duitsland werd pas in oktober 1990 weer één land.']],
-    'Op 9 november 1989 ging de Berlijnse Muur open. Dat was het begin van het einde van de Koude Oorlog.');
+  q('B.10.2', 'b', 'gs-b19', 'De Berlijnse Muur, gezien vanuit West-Berlijn, 1986. Aan de oostkant ligt een lege, bewaakte strook.',
+    'Waarom bouwde de DDR in 1961 deze muur?',
+    'Om te voorkomen dat inwoners naar het Westen vluchtten',
+    [['Om West-Berlijn te beschermen tegen een aanval', 'De DDR bouwde de muur. De bewaakte strook ligt aan de oostkant: de muur moest vooral de eigen inwoners tegenhouden.'],
+     ['Om de grens tussen Duitsland en Polen te markeren', 'De muur liep dwars door Berlijn, tussen Oost- en West-Berlijn.'],
+     ['Om de stad te beschermen tegen overstromingen van de rivier', 'De muur stond midden in de stad en was een grens tussen twee landen, geen dijk.']],
+    'Na 1945 vluchtten veel Oost-Duitsers via Berlijn naar het Westen. In 1961 bouwde de DDR de muur om dat te stoppen. In 1989 ging de muur open.');
 
   T.vragen.push(...V);
 })();

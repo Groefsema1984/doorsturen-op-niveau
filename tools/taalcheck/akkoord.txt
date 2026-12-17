@@ -125,6 +125,7 @@ MORFOLOGIK_RULE_NL_NL | Dürer | Een schilder kiest zelf wat hij laat zien. Dür
 MORFOLOGIK_RULE_NL_NL | Dürer | Ja, want Dürer was een bekende en goede schilder.
 MORFOLOGIK_RULE_NL_NL | Dürer | Karel de Grote stierf in 814. Dürer had hem dus nooit gezien. Het schilderij laat vooral zien hoe men rond 1500 over Karel dacht.
 MORFOLOGIK_RULE_NL_NL | Dürer | Nee, Dürer leefde ongeveer 700 jaar na Karel de Grote.
+MORFOLOGIK_RULE_NL_NL | Dürer | Nee, want Dürer leefde 700 jaar na Karel.
 MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Ebbinghaus leerde ook zelf Engelse woordjes.
 MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Ebbinghaus ontdekte ook hoe je het vergeten tegengaat: door te herhalen.
 MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Lees alinea 2. Wat leerde Ebbinghaus?
