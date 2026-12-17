@@ -32,5 +32,6 @@
  "m6-sign-4#q~m6-sign-5#q": "andere korte tekst (algemene vraagzin) | m6-sign-4 gat: Welk woord past op de lege plek? <> m6-sign-5 gat: Welk woord past op de lege plek?",
  "sv5-egel#0~sv5-egel#2": "bewuste opbouwstap Leer samenvatten (kernen per alinea, dan samenvatting kiezen) | sv5-egel schema: Zet bij elke alinea de zin die zegt waar die alinea over gaat. <> sv5-egel mc: Welke samenvatting past het best bij de hele tekst?",
  "sv6-fiets#0~sv6-fiets#2": "bewuste opbouwstap Leer samenvatten (kernen per alinea, dan samenvatting kiezen) | sv6-fiets schema: Zet bij elke alinea de zin die zegt waar die alinea over gaat. <> sv6-fiets mc: Welke samenvatting past het best bij de hele tekst?",
- "sv7-plastic#0~sv7-plastic#2": "bewuste opbouwstap Leer samenvatten (kernen per alinea, dan samenvatting kiezen) | sv7-plastic schema: Zet bij elke alinea de zin die de kern het best samenvat. <> sv7-plastic mc: Welke samenvatting past het best bij de hele tekst?"
+ "sv7-plastic#0~sv7-plastic#2": "bewuste opbouwstap Leer samenvatten (kernen per alinea, dan samenvatting kiezen) | sv7-plastic schema: Zet bij elke alinea de zin die de kern het best samenvat. <> sv7-plastic mc: Welke samenvatting past het best bij de hele tekst?",
+ "ex1-2#0~ex1-2#open0": "ex1-2: meerkeuze vraagt het standpunt, de open vraag de twee argumenten. Geen tweeling (17-12). | ex1-2 mc: Wat is het standpunt van de schrijver? <> ex1-2 open: De schrijver geeft twee argumenten voor zijn standpunt. Schrijf die twee argumenten op in je eigen woorden."
 }
