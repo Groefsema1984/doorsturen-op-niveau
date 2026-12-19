@@ -312,6 +312,24 @@
   "titel": "Een moeilijk woord snappen"
  },
  {
+  "id": "b6-signaalwoorden",
+  "vak": "lezen",
+  "groep": 6,
+  "titel": "Signaalwoorden"
+ },
+ {
+  "id": "b6-hoofdgedachte",
+  "vak": "lezen",
+  "groep": 6,
+  "titel": "De hoofdgedachte"
+ },
+ {
+  "id": "b7-feit-mening",
+  "vak": "lezen",
+  "groep": 7,
+  "titel": "Feit of mening"
+ },
+ {
   "id": "n3-plant",
   "vak": "nt",
   "groep": 3,
