@@ -312,6 +312,72 @@
   "titel": "Een moeilijk woord snappen"
  },
  {
+  "id": "b6-signaalwoorden",
+  "vak": "lezen",
+  "groep": 6,
+  "titel": "Signaalwoorden"
+ },
+ {
+  "id": "b6-hoofdgedachte",
+  "vak": "lezen",
+  "groep": 6,
+  "titel": "De hoofdgedachte"
+ },
+ {
+  "id": "b7-feit-mening",
+  "vak": "lezen",
+  "groep": 7,
+  "titel": "Feit of mening"
+ },
+ {
+  "id": "n3-plant",
+  "vak": "nt",
+  "groep": 3,
+  "titel": "Wat heeft een plant nodig?"
+ },
+ {
+  "id": "n4-drijven-zinken",
+  "vak": "nt",
+  "groep": 4,
+  "titel": "Drijven of zinken"
+ },
+ {
+  "id": "n5-waterkringloop",
+  "vak": "nt",
+  "groep": 5,
+  "titel": "De kringloop van water"
+ },
+ {
+  "id": "n5-stroomkring",
+  "vak": "nt",
+  "groep": 5,
+  "titel": "Een lampje laten branden"
+ },
+ {
+  "id": "n6-voedselketen",
+  "vak": "nt",
+  "groep": 6,
+  "titel": "De voedselketen"
+ },
+ {
+  "id": "n7-dag-nacht",
+  "vak": "nt",
+  "groep": 7,
+  "titel": "Dag en nacht"
+ },
+ {
+  "id": "n7-hart",
+  "vak": "nt",
+  "groep": 7,
+  "titel": "Het hart en het bloed"
+ },
+ {
+  "id": "n8-geleiders",
+  "vak": "nt",
+  "groep": 8,
+  "titel": "Geleiders en isolatoren"
+ },
+ {
   "id": "gs3-vroeger-nu",
   "vak": "geschiedenis",
   "groep": 3,
@@ -366,6 +432,102 @@
   "titel": "De Tweede Wereldoorlog"
  },
  {
+  "id": "bs3-afspraken",
+  "vak": "burgerschap",
+  "groep": 3,
+  "titel": "Afspraken in de klas"
+ },
+ {
+  "id": "bs5-gemeente",
+  "vak": "burgerschap",
+  "groep": 5,
+  "titel": "Wat doet de gemeente?"
+ },
+ {
+  "id": "bs6-democratie",
+  "vak": "burgerschap",
+  "groep": 6,
+  "titel": "Wat is democratie?"
+ },
+ {
+  "id": "bs6-tweede-kamer",
+  "vak": "burgerschap",
+  "groep": 6,
+  "titel": "Wie bestuurt Nederland?"
+ },
+ {
+  "id": "bs7-grondwet",
+  "vak": "burgerschap",
+  "groep": 7,
+  "titel": "Artikel 1 van de Grondwet"
+ },
+ {
+  "id": "bs7-kinderrechten",
+  "vak": "burgerschap",
+  "groep": 7,
+  "titel": "Kinderrechten"
+ },
+ {
+  "id": "bs8-nepnieuws",
+  "vak": "burgerschap",
+  "groep": 8,
+  "titel": "Echt of nep?"
+ },
+ {
+  "id": "bs8-verkiezingen",
+  "vak": "burgerschap",
+  "groep": 8,
+  "titel": "Hoe werken verkiezingen?"
+ },
+ {
+  "id": "e3-groeten",
+  "vak": "engels",
+  "groep": 3,
+  "titel": "Hallo en dag in het Engels"
+ },
+ {
+  "id": "e4-tellen",
+  "vak": "engels",
+  "groep": 4,
+  "titel": "Tellen tot tien"
+ },
+ {
+  "id": "e5-kleuren",
+  "vak": "engels",
+  "groep": 5,
+  "titel": "Kleuren in het Engels"
+ },
+ {
+  "id": "e6-a-an",
+  "vak": "engels",
+  "groep": 6,
+  "titel": "a of an"
+ },
+ {
+  "id": "e6-to-be",
+  "vak": "engels",
+  "groep": 6,
+  "titel": "Zijn in het Engels"
+ },
+ {
+  "id": "e7-he-plays",
+  "vak": "engels",
+  "groep": 7,
+  "titel": "Een s bij hij, zij en het"
+ },
+ {
+  "id": "e8-past-ed",
+  "vak": "engels",
+  "groep": 8,
+  "titel": "De Engelse verleden tijd"
+ },
+ {
+  "id": "e8-vragen-do",
+  "vak": "engels",
+  "groep": 8,
+  "titel": "Vragen maken in het Engels"
+ },
+ {
   "id": "gs5-tien-tijdvakken",
   "vak": "geschiedenis",
   "groep": 5,
@@ -412,5 +574,23 @@
   "vak": "geschiedenis",
   "groep": 7,
   "titel": "Oorzaak en gevolg"
+ },
+ {
+  "id": "v3-oversteken",
+  "vak": "verkeer",
+  "groep": 3,
+  "titel": "Veilig oversteken"
+ },
+ {
+  "id": "v5-rechts-gaat-voor",
+  "vak": "verkeer",
+  "groep": 5,
+  "titel": "Rechts gaat voor"
+ },
+ {
+  "id": "v7-dode-hoek",
+  "vak": "verkeer",
+  "groep": 7,
+  "titel": "De dode hoek"
  }
 ]
