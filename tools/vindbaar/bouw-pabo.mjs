@@ -24,9 +24,18 @@ const zaad = n => vm.runInContext(`__s = ${n};`, ctx);
 
 // Eén opgave. De vraagtekst (q.v) is HTML uit onze eigen generator, net als in de app (rwt.js):
 // grafieken en tabellen staan er als svg of tabel in. Uitleg en antwoorden worden ge-escapet.
-function opgave(id, startzaad) {
-  zaad(startzaad);
-  return RWT.G[id].f(false);
+// moet: verplicht patroon in de vraag, zodat het voorbeeld bij de aanpak past (D.3: mediaan of modus).
+const MOET = {};
+// Aanpak die op deze pagina's bij het voorbeeld past (keuring 16, 20-12): de generator van D.3 maakt
+// cirkeldiagramvragen, terwijl STRATEGIE['D.3'] alleen over mediaan en modus gaat.
+const AANPAK = { 'D.3': 'Zet de gegevens eerst op volgorde of in een tabel. Mediaan is de middelste waarde, modus de waarde die het vaakst voorkomt. In een cirkeldiagram hoort bij 1% een hoek van 3,6°, want 360° : 100 = 3,6°.' };
+function opgave(id, startzaad, f3) {
+  for (let p = 0; p < 60; p++) {
+    zaad(startzaad + p * 7919);
+    const q = f3 ? RWT.F3[id]() : RWT.G[id].f(false);
+    if (!MOET[id] || MOET[id].test(q.v)) return q;
+  }
+  return null;
 }
 
 const DOMEINEN = [
@@ -37,7 +46,7 @@ const DOMEINEN = [
   { d: 'B', slug: 'procenten-breuken-kommagetallen', kort: 'verhoudingen, procenten, breuken en kommagetallen',
     titel: 'Pabo-rekentoets (RWT) oefenen: procenten, breuken, kommagetallen en verhoudingen',
     omschr: 'Oefen domein B van de pabo-rekentoets (RWT): procenten, breuken, kommagetallen, verhoudingen en kans. Per eindterm een voorbeeld met uitwerking.',
-    intro: 'Domein B is het grootste domein van de RWT: verhoudingen, procenten, breuken en kommagetallen, en hoe je ze in elkaar omzet. Wie de vaste paren kent, zoals 1/4 = 0,25 = 25%, rekent hier veel sneller.' },
+    intro: 'Domein B gaat over verhoudingen, procenten, breuken en kommagetallen, en hoe je ze in elkaar omzet. Wie de vaste paren kent, zoals 1/4 = 0,25 = 25%, rekent hier veel sneller.' },
   { d: 'C', slug: 'meten-en-meetkunde', kort: 'meten en meetkunde',
     titel: 'Pabo-rekentoets (RWT) oefenen: meten, meetkunde, oppervlakte en inhoud',
     omschr: 'Oefen domein C van de pabo-rekentoets (RWT): eenheden omrekenen, schaal, tijd, oppervlakte, omtrek en inhoud. Per eindterm een voorbeeld met uitwerking.',
@@ -108,13 +117,13 @@ for (const [di, dom] of DOMEINEN.entries()) {
     const q = opgave(g.id, 1000 * (di + 1) + i);
     if (!q) { fouten.push(`${g.id}: geen opgave zonder plaatje gevonden`); return ''; }
     return `  <h3>${esc(g.id)} ${esc(g.naam)}</h3>
-  <p>${esc(RWT.STRATEGIE[g.id] || '')}</p>
+  <p>${esc(AANPAK[g.id] || RWT.STRATEGIE[g.id] || '')}</p>
   <div class="vb-opgave"><p><em>Voorbeeld</em></p><div class="p-vraag vb-vraag">${q.v}</div>${antwoordBlok(q)}</div>`;
   }).join('\n');
   const url = `${SITE}pabo/rekentoets/${dom.slug}/`;
   const andere = DOMEINEN.filter(x => x !== dom).map(x => `<a href="../${x.slug}/">${esc(x.kort)}</a>`).join(', ');
   uit[`pabo/rekentoets/${dom.slug}/index.html`] = pagina(dom.slug, dom.titel, dom.omschr, ldPagina(url, dom.titel, dom.omschr), `  <p class="intro">${esc(dom.intro)}</p>
-  <p>Hieronder staan alle ${termen.length} eindtermen van domein ${dom.d} uit de handreiking van Cito, elk met een aanpak en een voorbeeldopgave met uitwerking. Dit zijn eigen opgaven van Pabo op Niveau, geen Cito-opgaven. In de app krijg je bij elke eindterm steeds nieuwe getallen.</p>
+  <p>Hieronder staan ${dom.d === 'A' ? `de ${termen.length - 2} eindtermen van domein A en de 2 algemene eindtermen (0.1 en 0.2)` : `alle ${termen.length} eindtermen van domein ${dom.d}`} uit de handreiking van Cito, elk met een aanpak en een voorbeeldopgave met uitwerking. Dit zijn eigen opgaven van Pabo op Niveau, geen Cito-opgaven. In de app krijg je bij elke eindterm steeds nieuwe getallen.</p>
   <h2>De eindtermen van domein ${dom.d}</h2>
 ${blokken}
   <h2>De andere domeinen</h2>
@@ -124,16 +133,18 @@ ${blokken}
 
 // gratis oefentoets: 12 opgaven verspreid over de vier domeinen
 {
-  const keuze = ['A.1', 'A.4', 'A.5', 'B.3', 'B.6', 'B.7', 'B.8', 'B.10', 'C.2', 'C.4', 'C.10', 'D.4'];
+  // alleen eindtermen met een 3F-opgave in meer stappen (RWT.F3), zoals op de echte toets
+  const keuze = ['A.1', 'A.4', 'A.5', 'B.3', 'B.6', 'B.7', 'B.9', 'B.10', 'C.2', 'C.4', 'C.10', 'D.4'];
   const lijst = keuze.map((id, i) => {
-    const q = opgave(id, 50000 + i * 13);
+    if (!RWT.F3[id]) { fouten.push(`oefentoets ${id}: geen 3F-opgave`); return ''; }
+    const q = opgave(id, 50000 + i * 13, true);
     if (!q) { fouten.push(`oefentoets ${id}: geen opgave`); return ''; }
     return `    <li><div class="p-vraag vb-vraag">${q.v}</div>${antwoordBlok(q)}</li>`;
   }).join('\n');
   const slug = 'gratis-oefentoets';
   const titel = 'Gratis oefentoets pabo-rekentoets (RWT) met uitwerking';
   const omschr = 'Maak gratis 12 oefenopgaven voor de pabo-rekentoets (RWT), verspreid over alle vier de domeinen, met antwoord en uitwerking in stappen. Zonder account.';
-  uit[`pabo/rekentoets/${slug}/index.html`] = pagina(slug, titel, omschr, ldPagina(SITE + `pabo/rekentoets/${slug}/`, titel, omschr), `  <p class="intro">Twaalf opgaven op het niveau van de RWT, uit alle vier de domeinen. Pak pen en papier, reken eerst zelf en kijk daarna de uitwerking.</p>
+  uit[`pabo/rekentoets/${slug}/index.html`] = pagina(slug, titel, omschr, ldPagina(SITE + `pabo/rekentoets/${slug}/`, titel, omschr), `  <p class="intro">Twaalf opgaven op toetsniveau (3F), uit alle vier de domeinen, de meeste in meer stappen. Pak pen en papier, reken eerst zelf en kijk daarna de uitwerking.</p>
   <p>Wil je weten op welk niveau je per eindterm zit? Doe dan de gratis instaptoets: die laat per domein zien wat al goed gaat en wat je nog moet oefenen.</p>
   <h2>De opgaven</h2>
   <ol class="vb-vragen vb-toets">
