@@ -86,6 +86,10 @@
     var ol = el('ol');
     o.stappen.forEach(function (s) { ol.appendChild(el('li', null, s)); });
     blok.appendChild(ol);
+    /* Meldknop (laag 7): opent alleen een e-mail met de som zelf; de app slaat niets op en stuurt niets mee over de student. */
+    var meld = el('a', 'm-meld', 'Klopt er iets niet aan deze som? Meld het');
+    meld.href = 'mailto:info@op-niveau.nl?subject=' + encodeURIComponent('Melding Medisch Rekenen (' + o.id + ')') + '&body=' + encodeURIComponent('Som: ' + o.tekst + '\nGoed antwoord volgens de app: ' + o.opties.filter(function (y) { return y.goed; })[0].tekst + '\n\nWat klopt er niet?\n');
+    blok.appendChild(meld);
     return blok;
   }
 
