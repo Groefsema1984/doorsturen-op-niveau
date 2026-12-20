@@ -1,0 +1,36 @@
+# Op Niveau
+
+> Op Niveau is een Nederlandse oefenapp en website voor kinderen en jongeren van groep 3 tot en met 6 vwo. Elk kind oefent op het eigen niveau, niet op dat van de klas. Bij elke fout krijgt het kind uitleg, en wat al goed gaat komt na 2 dagen, 1 week, 2 weken, 1 maand en 2 maanden terug, zodat het onthouden wordt. Op Niveau is reclamevrij en anoniem door ontwerp: er worden geen namen of persoonsgegevens van kinderen opgeslagen.
+
+Op Niveau is bedoeld als extra oefening naast school, voor ouders die hun kind thuis willen helpen. Het is geen volledige lesmethode. Ouders kunnen 7 dagen gratis proberen; een korte demo werkt zonder account.
+
+## Vakken
+
+- [Rekenen](https://rekenenopniveau.nl/uitleg/): groep 3 tot en met 6 vwo, in 12 niveaus
+- [Taal](https://taal-op-niveau.nl/uitleg/): spelling, werkwoordspelling, woordenschat, groep 3 tot en met 6 vwo
+- [Begrijpend Lezen](https://op-niveau.nl/begrijpend-lezen/uitleg/): groep 3 tot en met 6 vwo
+- [Engels](https://engelsopniveau.nl/uitleg/): groep 3 tot en met 6 vwo
+- [Topo](https://topoopniveau.nl/uitleg/): topografie van Nederland, Europa en de wereld, groep 4 tot en met de brugklas
+- [Typen](https://typenopniveau.nl/uitleg/): blind typen, vanaf groep 5
+- [Natuur & Techniek](https://natuurentechniekopniveau.nl/uitleg/): groep 3 tot en met klas 3
+- [Geschiedenis](https://geschiedenisopniveau.nl/uitleg/): groep 5 tot en met klas 3
+- [Verkeer](https://verkeeropniveau.nl/uitleg/): groep 3 tot en met klas 4
+- [Burgerschap](https://burgerschapopniveau.nl/uitleg/): groep 3 tot en met 6 vwo
+
+## Oefenen per groep
+
+- [Overzicht oefenen per groep](https://op-niveau.nl/oefenen/)
+- [Rekenen groep 3](https://op-niveau.nl/rekenen/groep-3/), [groep 4](https://op-niveau.nl/rekenen/groep-4/), [groep 5](https://op-niveau.nl/rekenen/groep-5/), [groep 6](https://op-niveau.nl/rekenen/groep-6/), [groep 7](https://op-niveau.nl/rekenen/groep-7/), [groep 8](https://op-niveau.nl/rekenen/groep-8/), [brugklas](https://op-niveau.nl/rekenen/brugklas/)
+
+## Pabo op Niveau
+
+- [Pabo op Niveau](https://op-niveau.nl/pabo/): oefenen voor de landelijke reken- en wiskundetoets van de pabo (RWT) en de toelatingstoetsen aardrijkskunde, geschiedenis en natuur en techniek, op het eigen niveau, met uitleg en proefexamens.
+
+## Meer
+
+- [Gratis demo zonder account](https://op-niveau.nl/demo/)
+- [Waarom het werkt (onderzoek)](https://op-niveau.nl/wetenschap.html)
+- [Voor scholen](https://op-niveau.nl/scholen.html)
+- [Wie zit erachter](https://op-niveau.nl/over.html)
+- [App in de App Store](https://apps.apple.com/nl/app/id6844096679) en [Google Play](https://play.google.com/store/apps/details?id=nl.opniveau.app)
+- Contact: info@op-niveau.nl

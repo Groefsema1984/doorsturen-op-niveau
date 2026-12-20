@@ -1,0 +1,9 @@
+/* Zoekpagina's (oefenen per groep), thread 25 Vindbaarheid */
+.vb-kruimel{font-size:.9rem;opacity:.8;margin-bottom:1rem}
+.vb-vragen{padding-left:1.4rem}
+.vb-vragen li{margin:.6rem 0}
+.vb-vragen summary{cursor:pointer;font-weight:600;padding:.5rem .75rem;border-radius:.6rem;background:#F4F6FB}
+.vb-vragen details[open] summary{background:#FFF4CC}
+.vb-vragen details p{margin:.4rem .75rem}
+.vb-buren{display:flex;justify-content:space-between;gap:1rem;margin-top:2rem;font-weight:600}
+.vb-lijst li{margin:.5rem 0}

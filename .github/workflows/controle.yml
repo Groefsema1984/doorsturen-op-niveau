@@ -33,6 +33,8 @@ jobs:
         run: node tools/quizcheck.mjs
       - name: Uitlegfilmpjes (bestanden compleet, koppeling klopt)
         run: node tools/uitleg-check.mjs
+      - name: Zoekpagina's (oefenen per groep gebouwd, in sitemap, eigen titels, geen prijzen)
+        run: node tools/vindbaar/bouw.mjs --check
       - name: Site (knoppen Instaptoets en Meer over, menu's, links, prijzen, toegankelijkheid met axe)
         run: |
           npm install --no-save playwright@1.49.1 axe-core@4.10.2
