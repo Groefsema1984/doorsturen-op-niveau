@@ -40,7 +40,7 @@ for (const id of Object.keys(MR.SJ)) {
       if (/hang/i.test(o.tekst + o.stappen.join(' '))) meld(id + ': verboden woord');
       if (o.middel && !Object.values(MR.MIDDELEN).some((m) => m.naam === o.middel)) meld(id + ': middel ' + o.middel + ' staat niet in de waardelijst');
       if (o.eenheid === 'tabletten' && (o.juist < 0.5 || o.juist > (id === 'VM02' ? 8 : 3) || o.juist * 2 !== Math.round(o.juist * 2))) meld(id + ': aantal tabletten ' + o.juist);
-      if (o.eenheid === 'tabletten' && o.juist % 1 && !/breukstreep/.test(o.tekst)) meld(id + ': halve tablet zonder breukstreep');
+      if (o.eenheid === 'tabletten' && o.juist % 1 && !/mag je deze tablet halveren/.test(o.tekst)) meld(id + ': halve tablet zonder dat de vraag zegt dat halveren mag');
       telling[id + '/' + route] = (telling[id + '/' + route] || 0) + 1;
       if (o.opties.some((x) => x.vul)) vul[id + '/' + route] = (vul[id + '/' + route] || 0) + 1;
     }
