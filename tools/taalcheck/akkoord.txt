@@ -527,6 +527,7 @@ MORFOLOGIK_RULE_NL_NL | pushfactor | Welke factor is een pushfactor bij migratie
 MORFOLOGIK_RULE_NL_NL | père | père noël
 MORFOLOGIK_RULE_NL_NL | reduce | (prefers-reduced-motion: reduce)
 MORFOLOGIK_RULE_NL_NL | rekenapp | Op Niveau is gemaakt door Sander, docent en vader. Hoe een rekenapp voor zijn dochter uitgroeide tot Op Niveau.
+MORFOLOGIK_RULE_NL_NL | retard- | Breken waar het niet mag. Een halve tablet alleen bij een breukstreep, nooit bij een retard- of maagsapresistente tablet.
 MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Noord-Brabant: ’s-Hertogenbosch (Den Bosch). Overijssel: Zwolle. Gelderland: Arnhem.
 MORFOLOGIK_RULE_NL_NL | s-t-e-r | Zeg het langzaam: s-t-e-r.
 MORFOLOGIK_RULE_NL_NL | s-t-e-r | Zeg het woord langzaam: s-t-e-r.

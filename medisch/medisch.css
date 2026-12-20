@@ -39,3 +39,13 @@ details.m-regel .m-uitleg{background:#fff;margin-top:.6rem}
 .m-goed{color:#1E8E3E;margin:1rem 0 .4rem}
 .m-fout{color:#C5221F;margin:1rem 0 .4rem}
 .m-tip{margin:.5rem 0 0;font-size:.92rem;color:var(--p-zacht)}
+
+.m-inhoud ul{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin:1.5rem 0}
+.m-inhoud a{display:inline-block;padding:.4rem .8rem;border-radius:999px;background:#EEF0F5;color:#0C1D48;text-decoration:none;font-weight:600}
+.m-uitleg{border-top:1px solid #E3E7EF}
+.m-tabel{border-collapse:collapse;margin:1rem 0}
+.m-tabel th,.m-tabel td{padding:.4rem .9rem;border-bottom:1px solid #E3E7EF;text-align:left}
+.m-tabel .num{text-align:right}
+.m-voorbeeld{background:#F4F7FB;border-left:4px solid #0C1D48;border-radius:8px;padding:1rem 1.25rem;margin:1rem 0}
+.m-voorbeeld h3{margin-top:0}
+.m-fouten li{margin:.35rem 0}

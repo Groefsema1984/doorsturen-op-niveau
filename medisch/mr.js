@@ -347,6 +347,10 @@
 
   var m = /route-(\d)/.exec(location.hash);
   if (m && MR.ROUTES.some(function (x) { return x.id === +m[1]; })) { zetRoute(+m[1]); dashboard(); }
-  else if (staat.route) { zetRoute(staat.route); dashboard(); }
+  else if (staat.route) {
+    zetRoute(staat.route);
+    var d = /oefen-([a-z]+)/.exec(location.hash);
+    if (d && MR.DOMEINEN.some(function (x) { return x.id === d[1]; }) && MR.sjablonenVoor(staat.route, d[1]).length) oefen(d[1]); else dashboard();
+  }
   else kiesRoute();
 })();
