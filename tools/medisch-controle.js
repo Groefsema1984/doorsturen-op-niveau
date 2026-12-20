@@ -34,6 +34,8 @@ for (const id of Object.keys(MR.SJ)) {
       if (/druppel/.test(o.eenheid) && !/1 ml = (18|20) druppels/.test(o.tekst)) meld(id + ': druppelfactor staat niet in de vraag');
       if (/Rond|afgerond/.test(o.stappen.join(' ')) || ['TR01', 'IN01', 'GA03', 'IN08'].includes(id)) { if (!/Rond .*af/.test(o.tekst)) meld(id + ': afronding staat niet in de vraag'); }
       if (o.domein === 'gassen' && !/restdruk/.test(o.tekst)) meld(id + ': restdruk staat niet in de vraag');
+      const allesTekst = o.tekst + ' ' + o.stappen.join(' ') + ' ' + o.opties.map((x) => x.tekst).join(' ');
+      if (/\d\.\d{1,2}(?!\d)|\d\.\d{4,}/.test(allesTekst)) meld(id + ': decimale punt in plaats van komma in "' + allesTekst.slice(0, 120) + '"');
       if (/hang/i.test(o.tekst + o.stappen.join(' '))) meld(id + ': verboden woord');
       if (o.middel && !Object.values(MR.MIDDELEN).some((m) => m.naam === o.middel)) meld(id + ': middel ' + o.middel + ' staat niet in de waardelijst');
       if (o.eenheid === 'tabletten' && (o.juist < 0.5 || o.juist > (id === 'VM02' ? 8 : 3) || o.juist * 2 !== Math.round(o.juist * 2))) meld(id + ': aantal tabletten ' + o.juist);

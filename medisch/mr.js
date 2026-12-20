@@ -103,6 +103,8 @@
     var onder = el('div', 'm-balk');
     onder.appendChild(knop('Andere opleiding', 'on-knop vp-knop-navy', kiesRoute));
     if (r().instap) onder.appendChild(knop('Instaptoets opnieuw', 'on-knop vp-knop-navy', instap));
+    if (r().instap) balk.appendChild(knop('Proeftoets (40 sommen)', 'on-knop vp-knop-navy', proeftoets));
+    if (r().proef) app.insertBefore(el('p', 'm-meta', 'Laatste proeftoets: ' + r().proef.goed + ' van de ' + r().proef.van + ' goed (' + r().proef.datum.split('-').reverse().join('-') + ').'), ringen);
     app.appendChild(onder);
   }
 
@@ -154,6 +156,80 @@
       tabel.appendChild(regel);
     });
     app.appendChild(tabel);
+    var balk = el('div', 'm-balk');
+    balk.appendChild(knop('Naar mijn dashboard', 'on-knop on-knop-actie', dashboard));
+    app.appendChild(balk);
+  }
+
+  /* Proeftoets in de vorm van de landelijke toets: 40 meerkeuzesommen verdeeld over de domeinen, klok van 120 minuten,
+   * geen uitleg tussendoor. Toetsklaar bij 90% of meer (eigen norm, zoals de deeltoetsen op veel opleidingen een 9 vragen). */
+  function proeftoets() {
+    var doms = domeinen().filter(function (d) { return d.id !== 'basis'; });
+    var lijst = [];
+    for (var i = 0; i < 40; i++) {
+      var d = doms[i % doms.length];
+      var ids = MR.sjablonenVoor(staat.route, d.id);
+      var hoog = ids.filter(function (id) { return MR.SJ[id].trede > 1; });
+      var pool = hoog.length && i % 3 ? hoog : ids, o = null;
+      /* Nooit twee keer dezelfde som en hoogstens drie keer hetzelfde sjabloon in één proeftoets. */
+      for (var poging = 0; poging < 25; poging++) {
+        var kandidaat = MR.maak(pool[Math.floor(Math.random() * pool.length)], staat.route);
+        var zelfde = lijst.filter(function (x) { return x.id === kandidaat.id; }).length;
+        o = kandidaat;
+        if (zelfde < 3 && !lijst.some(function (x) { return x.tekst === kandidaat.tekst; })) break;
+      }
+      lijst.push(o);
+    }
+    for (var j = lijst.length - 1; j > 0; j--) { var k = Math.floor(Math.random() * (j + 1)); var tmp = lijst[j]; lijst[j] = lijst[k]; lijst[k] = tmp; }
+    var antwoorden = [], eind = Date.now() + 120 * 60000, klok = null;
+    function tik() {
+      var rest = Math.max(0, eind - Date.now()), m = Math.floor(rest / 60000), s = Math.floor(rest / 1000) % 60;
+      var k2 = document.getElementById('m-klok'); if (k2) k2.textContent = 'Nog ' + m + ':' + (s < 10 ? '0' : '') + s;
+      if (!rest) { clearInterval(klok); while (antwoorden.length < lijst.length) antwoorden.push({ goed: false, fout: 'REK', tekst: 'geen antwoord' }); klaar(); }
+    }
+    function klaar() { clearInterval(klok); proefUitslag(lijst, antwoorden); }
+    function vraag(n) {
+      if (n >= lijst.length) return klaar();
+      leeg();
+      var o = lijst[n];
+      var kaart = el('div', 'm-kaart');
+      var kop = el('div', 'm-meta', 'Proeftoets · som ' + (n + 1) + ' van ' + lijst.length + ' · ');
+      var kl = el('span', null, ''); kl.id = 'm-klok'; kop.appendChild(kl);
+      kaart.appendChild(kop);
+      kaart.appendChild(el('p', 'm-vraag', o.tekst));
+      var opties = el('div', 'm-opties');
+      o.opties.forEach(function (x) { opties.appendChild(knop(x.tekst, 'm-optie', function () { antwoorden.push(x); vraag(n + 1); })); });
+      kaart.appendChild(opties);
+      app.appendChild(kaart);
+      tik();
+    }
+    klok = setInterval(tik, 1000);
+    vraag(0);
+  }
+
+  function proefUitslag(lijst, antwoorden) {
+    var goed = antwoorden.filter(function (x) { return x.goed; }).length;
+    r().proef = { datum: new Date().toISOString().slice(0, 10), goed: goed, van: lijst.length };
+    var tel = {};
+    lijst.forEach(function (o, i) { var x = antwoorden[i]; telAntwoord(o.domein, x.goed); if (!x.goed && x.fout !== 'REK') tel[x.fout] = (tel[x.fout] || 0) + 1; r().fouten[x.fout] = (r().fouten[x.fout] || 0) + (x.goed ? 0 : 1); });
+    bewaar();
+    leeg();
+    var pct = Math.round(goed / lijst.length * 100);
+    app.appendChild(el('div', 'p-sk', 'Uitslag proeftoets'));
+    app.appendChild(el('h1', null, goed + ' van de ' + lijst.length + ' goed (' + pct + '%)'));
+    app.appendChild(el('p', 'p-int', pct >= 90 ? 'Toetsklaar: je haalt 90% of meer. Houd het bij met af en toe een proeftoets.' : 'Nog niet toetsklaar: daarvoor heb je 90% of meer nodig. Oefen eerst de domeinen met de laagste cirkel.'));
+    var labels = Object.keys(tel).sort(function (a, b) { return tel[b] - tel[a]; });
+    if (labels.length) app.appendChild(el('p', 'p-int', 'Meest gemaakte denkfouten: ' + labels.slice(0, 3).map(function (k) { return MR.FOUTEN[k].naam.toLowerCase() + ' (' + tel[k] + '×)'; }).join(', ') + '.'));
+    var tabel = el('div', 'm-kaart');
+    lijst.forEach(function (o, i) {
+      var x = antwoorden[i];
+      if (x.goed) return;
+      var regel = el('p', 'm-regel fout');
+      regel.appendChild(el('strong', null, '✗ ' + domNaam(o.domein) + ': '));
+      regel.appendChild(document.createTextNode(o.tekst + ' Jouw antwoord: ' + x.tekst + '. Goed is: ' + o.opties.filter(function (y) { return y.goed; })[0].tekst + '.'));
+      tabel.appendChild(regel);
+    });
+    if (tabel.childNodes.length) app.appendChild(tabel);
     var balk = el('div', 'm-balk');
     balk.appendChild(knop('Naar mijn dashboard', 'on-knop on-knop-actie', dashboard));
     app.appendChild(balk);

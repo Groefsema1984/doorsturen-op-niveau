@@ -325,6 +325,7 @@ MORFOLOGIK_RULE_NL_NL | Thucydides | De Atheense leider Pericles zei in 431 v.C.
 MORFOLOGIK_RULE_NL_NL | Timeanddate | Timeanddate, zonnewende in december
 MORFOLOGIK_RULE_NL_NL | Tió | De Tió de Nadal is een houtblok met een gezicht en een dekentje. Kinderen "voeren" het in december. Met kerst slaan ze erop en zingen ze, en dan "geeft" het sno
 MORFOLOGIK_RULE_NL_NL | Tió | Wat is de Tió de Nadal, een gewoonte in Catalonië (Spanje)?
+MORFOLOGIK_RULE_NL_NL | Toetsklaar | Toetsklaar: je haalt 90% of meer. Houd het bij met af en toe een proeftoets.
 MORFOLOGIK_RULE_NL_NL | Toetsklaar | Toetsklaar: één poging en geen hint, net als in de echte toets.
 MORFOLOGIK_RULE_NL_NL | Topo-overhoring | Topo-overhoring oefenen
 MORFOLOGIK_RULE_NL_NL | Tordesillas | Rond 1500 verdeelden Spanje en Portugal in het Verdrag van Tordesillas de nieuw ontdekte gebieden. Brazilië viel aan de kant van Portugal.
@@ -508,6 +509,7 @@ MORFOLOGIK_RULE_NL_NL | panettone | In Italië eten veel mensen met kerst panett
 MORFOLOGIK_RULE_NL_NL | panettone | In welk land wordt met kerst vaak een "panettone" gegeten, een hoge cake met rozijnen?
 MORFOLOGIK_RULE_NL_NL | panettone | Italië: panettone. Frankrijk: bûche de Noël. Duitsland: Stollen. Engeland: Christmas pudding.
 MORFOLOGIK_RULE_NL_NL | pannakooi | Daarom vragen wij u om op het grasveld aan de Lindelaan een sportveldje met hekken eromheen te maken, een zogenoemde Cruyff Court of pannakooi.
+MORFOLOGIK_RULE_NL_NL | paracetamoldrank | kg krijgt paracetamol: 60 mg per kg per dag, verdeeld over 4 giften. Je hebt paracetamoldrank van 24 mg/ml. Hoeveel ml geef je per gift?
 MORFOLOGIK_RULE_NL_NL | parol | Een parol is een lantaarn in de vorm van een ster. Hij stelt de ster van Bethlehem voor. De Filipijnen hebben een van de langste kersttijden ter wereld.
 MORFOLOGIK_RULE_NL_NL | parols | Waarom zie je in de Filipijnen in december overal grote, verlichte sterren (parols)?
 MORFOLOGIK_RULE_NL_NL | plas-drasgebieden | Op plekken waar het waterpeil in het voorjaar hoog wordt gehouden, de zogenoemde plas-drasgebieden, vinden de vogels veel voedsel.
@@ -568,6 +570,7 @@ MORFOLOGIK_RULE_NL_NL | toetsklaar | Kies een onderdeel. Elk onderdeel heeft dri
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Kies een onderdeel. Je krijgt 10 vragen, met uitleg na elk antwoord. Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. Maak je 4 van de 5 vrag
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Kies een vaardigheid of een tijdvak. Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. Maak je 4 van de 5 vragen goed, dan worden ze moeilijke
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Niveau 3: toetsklaar
+MORFOLOGIK_RULE_NL_NL | toetsklaar | Nog niet toetsklaar: daarvoor heb je 90% of meer nodig. Oefen eerst de domeinen met de laagste cirkel.
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Op Mijn dashboard staan alle vier de onderdelen op één plek. Per onderdeel zie je vier cirkels, één per deel van de toets. Elke cirkel loopt vol als je oefent: 
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Op de pagina van de toets zie je vier cirkels, één per deel van de toets. Elke cirkel loopt vol als je oefent: rood tot 50% (niveau 1), oranje tot 80% (niveau 2
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Tik op een cirkel om dat domein te oefenen. Een cirkel loopt vol als je oefent: rood is basis, oranje is toetsniveau, groen is toetsklaar.

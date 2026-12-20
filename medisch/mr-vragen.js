@@ -377,10 +377,10 @@
   SJ.IN06 = { domein: 'infusie', routes: [2, 3], trede: 3, titel: 'Spuitpomp in mg per uur', maak: function (r) {
     var mgSpuit = kies(r, [50, 100]); var mlSpuit = 50; var mgu = kies(r, [0.5, 1, 1.5, 2]);
     var a = mgu / (mgSpuit / mlSpuit);
-    return { tekst: 'In een spuit zit ' + mgSpuit + ' mg morfine in ' + mlSpuit + ' ml. Voorschrift: ' + mgu + ' mg per uur. Op welke stand zet je de spuitpomp, in ml per uur?', eenheid: 'ml per uur', middel: 'morfine',
+    return { tekst: 'In een spuit zit ' + mgSpuit + ' mg morfine in ' + mlSpuit + ' ml. Voorschrift: ' + nl(mgu) + ' mg per uur. Op welke stand zet je de spuitpomp, in ml per uur?', eenheid: 'ml per uur', middel: 'morfine',
       routes: [a, mgu * mlSpuit / mgSpuit, naar(per(per(q(mgu, 'mg'), q(1, 'uur')), per(q(mgSpuit, 'mg'), q(mlSpuit, 'ml'))), { ml: 1, uur: -1 })],
       fouten: [['OMG', rond(mgSpuit / mlSpuit / mgu, 2)], ['F10', a * 10], ['T60', rond(a / 60, 2)]],
-      stappen: ['Concentratie: ' + mgSpuit + ' mg : ' + mlSpuit + ' ml = ' + nl(mgSpuit / mlSpuit) + ' mg per ml.', mgu + ' mg per uur : ' + nl(mgSpuit / mlSpuit) + ' mg/ml = ' + nl(a) + ' ml per uur.'] };
+      stappen: ['Concentratie: ' + mgSpuit + ' mg : ' + mlSpuit + ' ml = ' + nl(mgSpuit / mlSpuit) + ' mg per ml.', nl(mgu) + ' mg per uur : ' + nl(mgSpuit / mlSpuit) + ' mg/ml = ' + nl(a) + ' ml per uur.'] };
   } };
 
   SJ.IN11 = { domein: 'infusie', routes: [2, 3], trede: 1, titel: 'Sondevoeding via een pomp', maak: function (r) {
@@ -415,6 +415,46 @@
       routes: [a, drink + stand * 12 * 2, naar(maal(per(q(stand, 'ml'), q(1, 'uur')), q(24, 'uur')), { ml: 1 }) + drink],
       fouten: [['T60', stand + drink], ['VOL', stand * 24], ['REK', stand * 12 + drink]],
       stappen: ['Infuus: ' + stand + ' × 24 = ' + nl(stand * 24) + ' ml.', 'Totaal: ' + nl(stand * 24) + ' + ' + nl(drink) + ' = ' + nl(a) + ' ml.'] };
+  } };
+
+
+  SJ.VM06 = { domein: 'vloeibaar', routes: [3], trede: 3, titel: 'Kind: dosis per kg per dag', maak: function (r) {
+    var kg = kies(r, [8, 10, 12, 14, 16, 18, 20]); var giften = 4; var mgkgdag = 60;
+    var perGift = kg * mgkgdag / giften; var a = perGift / 24;
+    if (a * 2 !== Math.round(a * 2)) return null;
+    return { tekst: 'Een kind van ' + kg + ' kg krijgt paracetamol: 60 mg per kg per dag, verdeeld over 4 giften. Je hebt paracetamoldrank van 24 mg/ml. Hoeveel ml geef je per gift?', eenheid: 'ml', middel: 'paracetamol',
+      routes: [a, kg * 60 / 24 / 4, naar(per(per(maal(per(q(60, 'mg'), q(1, 'kg')), q(kg, 'kg')), { w: 4, e: {} }), per(q(24, 'mg'), q(1, 'ml'))), { ml: 1 })],
+      fouten: [['DAG', a * 4], ['OMG', rond(24 / perGift, 2)], ['DAG', rond(kg * 60 / 24 / 3, 2) === a ? a + 1 : rond(kg * 60 / 24 / 3, 2)]],
+      stappen: ['Per dag: ' + kg + ' kg × 60 mg = ' + nl(kg * 60) + ' mg.', 'Per gift: ' + nl(kg * 60) + ' : 4 = ' + nl(perGift) + ' mg.', nl(perGift) + ' mg : 24 mg/ml = ' + nl(a) + ' ml.'] };
+  } };
+
+  SJ.VL08 = { domein: 'vloeibaar', routes: [3], trede: 3, titel: 'Kind: suspensie per kg', maak: function (r) {
+    var kg = kies(r, [10, 12, 15, 18, 20]); var mgkgdag = 50; var giften = 3;
+    var perGift = kg * mgkgdag / giften; var a = rond(perGift / 50, 2);
+    if (Math.abs(a * 10 - Math.round(a * 10)) > 1e-9) return null;
+    return { tekst: 'Een kind van ' + kg + ' kg krijgt amoxicilline: 50 mg per kg per dag, verdeeld over 3 giften. Je hebt amoxicilline (suspensie, 50 mg/ml). Hoeveel ml geef je per gift?', eenheid: 'ml', middel: 'amoxicilline',
+      routes: [a, rond(kg / 3, 2), rond(naar(per(per(maal(per(q(50, 'mg'), q(1, 'kg')), q(kg, 'kg')), { w: 3, e: {} }), per(q(50, 'mg'), q(1, 'ml'))), { ml: 1 }), 2)],
+      fouten: [['DAG', kg], ['OMG', rond(50 / perGift, 2)], ['F10', rond(a * 10, 2)]],
+      stappen: ['Per dag: ' + kg + ' kg × 50 mg = ' + nl(kg * 50) + ' mg.', 'Per gift: ' + nl(kg * 50) + ' : 3 = ' + nl(perGift) + ' mg.', nl(perGift) + ' mg : 50 mg/ml = ' + nl(a) + ' ml.'] };
+  } };
+
+  SJ.IN09 = { domein: 'infusie', routes: [3], trede: 3, titel: 'Pompstand terug naar microgram/kg/min (IC-casus)', maak: function (r) {
+    var kg = kies(r, [65, 75, 80]); var dosis = kies(r, [2, 4, 5, 8, 10]);
+    var stand = kg * dosis * 60 / 4000; if (Math.abs(stand * 100 - Math.round(stand * 100)) > 1e-9) return null;
+    return { tekst: 'IC-casus. De spuitpomp met dopamine (200 mg in 50 ml) staat op ' + nl(stand) + ' ml per uur. De patiënt weegt ' + kg + ' kg. Hoeveel microgram/kg/min krijgt de patiënt?', eenheid: 'microgram/kg/min', middel: 'dopamine',
+      routes: [dosis, stand * 4000 / 60 / kg, naar(per(maal(per(q(stand, 'ml'), q(1, 'uur')), per(q(200, 'mg'), q(50, 'ml'))), q(kg, 'kg')), { microgram: 1, kg: -1, min: -1 })],
+      fouten: [['T60', dosis * 60], ['F1000', rond(dosis / 1000, 3) || 0.01], ['REK', rond(stand * 4000 / 60, 2)]],
+      stappen: ['Per uur: ' + nl(stand) + ' ml × 4.000 microgram/ml = ' + nl(stand * 4000) + ' microgram.', 'Per minuut: ' + nl(stand * 4000) + ' : 60 = ' + nl(stand * 4000 / 60) + ' microgram.', 'Per kg: ' + nl(stand * 4000 / 60) + ' : ' + kg + ' = ' + nl(dosis) + ' microgram/kg/min.'] };
+  } };
+
+  SJ.GA05 = { domein: 'gassen', routes: [3], trede: 3, titel: 'Genoeg zuurstof voor een rit', maak: function (r) {
+    var vc = kies(r, [2, 5]); var lmin = kies(r, [2, 4, 5, 6]); var min = kies(r, [30, 45, 60, 90]); var rest = 20;
+    var nodig = lmin * min; var a = Math.ceil(nodig / vc + rest);
+    if (a > 200) return null;
+    return { tekst: 'Een patiënt gaat ' + min + ' minuten met ' + lmin + ' liter zuurstof per minuut naar de röntgenafdeling. De cilinder is ' + vc + ' liter, restdruk ' + rest + ' bar. Hoeveel bar moet de cilinder minstens hebben bij vertrek? Rond naar boven af op hele bar.', eenheid: 'bar',
+      routes: [a, Math.ceil((lmin * min + vc * rest) / vc), Math.ceil(naar(per(maal(per(q(lmin, 'l'), q(1, 'min')), q(min, 'min')), q(vc, 'l')), {}) + rest - 1e-9)],
+      fouten: [['REST', Math.ceil(nodig / vc)], ['AFR', Math.floor(nodig / vc + rest) === a ? a - 1 : Math.floor(nodig / vc + rest)], ['OMG', Math.ceil(nodig * vc / 10 + rest)]],
+      stappen: ['Nodig: ' + lmin + ' × ' + min + ' = ' + nl(nodig) + ' liter.', 'Druk voor de rit: ' + nl(nodig) + ' : ' + vc + ' = ' + nl(rond(nodig / vc, 2)) + ' bar.', 'Plus restdruk: ' + nl(rond(nodig / vc, 2)) + ' + ' + rest + ' = ' + nl(rond(nodig / vc + rest, 2)) + '. Naar boven afgerond is dat ' + a + ' bar.'] };
   } };
 
   /* Maak een opgave met vier keuzes; afleiders komen uit de denkfouten (laag 4). */
