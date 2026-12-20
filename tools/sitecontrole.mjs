@@ -15,7 +15,8 @@ const ont = s => s.replace(/&amp;/g, '&');
 const PAGINAS = ['index.html', 'prijzen.html', 'scholen.html', 'over.html', 'wetenschap.html', 'contact.html',
   'privacy.html', 'voorwaarden.html', 'demo/index.html', 'begrijpend-lezen/uitleg/index.html',
   'scholen/uitleg/index.html', 'scholen/demo/index.html', 'uitleg/index.html', 'oefenen/index.html',
-  ...['groep-3', 'groep-4', 'groep-5', 'groep-6', 'groep-7', 'groep-8', 'brugklas'].map(g => `rekenen/${g}/index.html`)];
+  ...['rekenen', 'taal'].flatMap(v => ['groep-3', 'groep-4', 'groep-5', 'groep-6', 'groep-7', 'groep-8', 'brugklas'].map(g => `${v}/${g}/index.html`)),
+  ...['groep-3', 'groep-4', 'groep-5', 'groep-6', 'groep-7', 'groep-8'].map(g => `begrijpend-lezen-oefenen/${g}/index.html`)];
 const MENU = ['De vakken', 'Zo werkt het', 'Prijzen', 'Voor scholen'];
 const EIGEN_MENU = ['scholen/demo/index.html'];
 const ONDERAAN = ['Prijzen', 'Voor scholen', 'Over', 'Waarom het werkt', 'Contact', 'Privacy', 'Voorwaarden'];

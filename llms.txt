@@ -20,11 +20,14 @@ Op Niveau is bedoeld als extra oefening naast school, voor ouders die hun kind t
 ## Oefenen per groep
 
 - [Overzicht oefenen per groep](https://op-niveau.nl/oefenen/)
-- [Rekenen groep 3](https://op-niveau.nl/rekenen/groep-3/), [groep 4](https://op-niveau.nl/rekenen/groep-4/), [groep 5](https://op-niveau.nl/rekenen/groep-5/), [groep 6](https://op-niveau.nl/rekenen/groep-6/), [groep 7](https://op-niveau.nl/rekenen/groep-7/), [groep 8](https://op-niveau.nl/rekenen/groep-8/), [brugklas](https://op-niveau.nl/rekenen/brugklas/)
+- Rekenen: [groep 3](https://op-niveau.nl/rekenen/groep-3/), [groep 4](https://op-niveau.nl/rekenen/groep-4/), [groep 5](https://op-niveau.nl/rekenen/groep-5/), [groep 6](https://op-niveau.nl/rekenen/groep-6/), [groep 7](https://op-niveau.nl/rekenen/groep-7/), [groep 8](https://op-niveau.nl/rekenen/groep-8/), [brugklas](https://op-niveau.nl/rekenen/brugklas/)
+- Taal: [groep 3](https://op-niveau.nl/taal/groep-3/), [groep 4](https://op-niveau.nl/taal/groep-4/), [groep 5](https://op-niveau.nl/taal/groep-5/), [groep 6](https://op-niveau.nl/taal/groep-6/), [groep 7](https://op-niveau.nl/taal/groep-7/), [groep 8](https://op-niveau.nl/taal/groep-8/), [brugklas](https://op-niveau.nl/taal/brugklas/)
+- Begrijpend lezen: [groep 3](https://op-niveau.nl/begrijpend-lezen-oefenen/groep-3/), [groep 4](https://op-niveau.nl/begrijpend-lezen-oefenen/groep-4/), [groep 5](https://op-niveau.nl/begrijpend-lezen-oefenen/groep-5/), [groep 6](https://op-niveau.nl/begrijpend-lezen-oefenen/groep-6/), [groep 7](https://op-niveau.nl/begrijpend-lezen-oefenen/groep-7/), [groep 8](https://op-niveau.nl/begrijpend-lezen-oefenen/groep-8/)
 
 ## Pabo op Niveau
 
 - [Pabo op Niveau](https://op-niveau.nl/pabo/): oefenen voor de landelijke reken- en wiskundetoets van de pabo (RWT) en de toelatingstoetsen aardrijkskunde, geschiedenis en natuur en techniek, op het eigen niveau, met uitleg en proefexamens.
+- [Pabo-rekentoets per domein](https://op-niveau.nl/pabo/rekentoets/hele-getallen/) en [gratis RWT-oefentoets met uitwerking](https://op-niveau.nl/pabo/rekentoets/gratis-oefentoets/)
 
 ## Meer
 

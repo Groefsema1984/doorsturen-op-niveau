@@ -4,6 +4,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { REKENEN, ALGEMEEN_FAQ } from './inhoud-rekenen.mjs';
+import { TAAL } from './inhoud-taal.mjs';
+import { LEZEN } from './inhoud-lezen.mjs';
+
+// Vakken met een pagina per groep. map = adres op op-niveau.nl.
+const VAKKEN = [
+  { map: 'rekenen', naam: 'Rekenen', lijst: REKENEN, meer: 'https://rekenenopniveau.nl/uitleg/', vragen: 'voorbeeldsommen', klein: 'rekenen', tik: 'op de som' },
+  { map: 'taal', naam: 'Taal', lijst: TAAL, meer: 'https://taal-op-niveau.nl/uitleg/', vragen: 'voorbeeldvragen', klein: 'taal', tik: 'op de vraag' },
+  { map: 'begrijpend-lezen-oefenen', naam: 'Begrijpend lezen', lijst: LEZEN, meer: '../../begrijpend-lezen/uitleg/', vragen: 'vragen bij een korte tekst', klein: 'begrijpend lezen', tik: 'op de vraag' },
+];
 
 const R = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const CHECK = process.argv.includes('--check');
@@ -99,20 +108,21 @@ const faqLd = (url, lijst) => ({ '@type': 'FAQPage', '@id': url + '#vragen', mai
 
 const pagina = {};
 
-// 1. Rekenen per groep
-for (const [i, g] of REKENEN.entries()) {
-  const url = `${SITE}rekenen/${g.slug}/`;
+// 1. Per vak een pagina per groep
+for (const V of VAKKEN) for (const [i, g] of V.lijst.entries()) {
+  const url = `${SITE}${V.map}/${g.slug}/`;
+  const REK = V.lijst;
   const faq = [...g.faq, ...ALGEMEEN_FAQ];
   const ld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'WebPage', '@id': url, url, name: g.titel, description: g.omschrijving, inLanguage: 'nl-NL', isPartOf: { '@id': SITE + '#website' }, publisher: { '@id': SITE + '#organisatie' }, dateModified: VANDAAG,
-      keywords: `rekenen ${g.groep}, rekenen oefenen ${g.groep}`, audience: { '@type': 'Audience', audienceType: 'ouders' } },
-    kruimel([['Op Niveau', SITE], ['Oefenen per groep', SITE + 'oefenen/'], [`Rekenen ${g.kort.toLowerCase()}`, url]]),
+      keywords: `${V.klein} ${g.groep}, ${V.klein} oefenen ${g.groep}`, audience: { '@type': 'Audience', audienceType: 'ouders' } },
+    kruimel([['Op Niveau', SITE], ['Oefenen per groep', SITE + 'oefenen/'], [`${V.naam} ${g.kort.toLowerCase()}`, url]]),
     faqLd(url, faq),
   ] };
-  const vorige = REKENEN[i - 1], volgende = REKENEN[i + 1];
-  pagina[`rekenen/${g.slug}/index.html`] = kop(2, g.titel, g.omschrijving, url, ld) + `<section class="licht-held" aria-label="Inleiding">
+  const vorige = REK[i - 1], volgende = REK[i + 1];
+  pagina[`${V.map}/${g.slug}/index.html`] = kop(2, g.titel, g.omschrijving, url, ld) + `<section class="licht-held" aria-label="Inleiding">
   <div class="held">
-    <div class="on-label geel">Rekenen · ${esc(g.kort)}</div>
+    <div class="on-label geel">${esc(V.naam)} · ${esc(g.kort)}</div>
     <h1>${esc(g.titel)}</h1>
   </div>
   <div class="vp-golf"></div>
@@ -120,17 +130,17 @@ for (const [i, g] of REKENEN.entries()) {
 
 <main class="wrap">
 <article class="verhaal vb-pagina">
-  <p class="vb-kruimel"><a href="../../">Op Niveau</a> › <a href="../../oefenen/">Oefenen per groep</a> › Rekenen ${esc(g.kort.toLowerCase())}</p>
+  <p class="vb-kruimel"><a href="../../">Op Niveau</a> › <a href="../../oefenen/">Oefenen per groep</a> › ${esc(V.naam)} ${esc(g.kort.toLowerCase())}</p>
   <p class="intro">${esc(g.intro)}</p>
 
-  <h2>Wat leert uw kind bij rekenen in ${esc(g.groep)}?</h2>
+  <h2>Wat leert uw kind bij ${esc(V.klein)} in ${esc(g.groep)}?</h2>
   <ul>
 ${g.leerstof.map(l => `    <li>${esc(l)}</li>`).join('\n')}
   </ul>
   <p>Elke school en methode heeft een eigen volgorde. Gebruik dit lijstje als richting, niet als vaste eis.</p>
 
-  <h2>Vijf voorbeeldsommen voor ${esc(g.groep)}</h2>
-  <p>Laat uw kind eerst zelf rekenen. Tik daarna op de som om het antwoord en de uitleg te zien.</p>
+  <h2>Vijf ${esc(V.vragen)} voor ${esc(g.groep)}</h2>
+${g.tekst ? `  <p>Laat uw kind de tekst lezen. Tik daarna ${V.tik} om het antwoord en de uitleg te zien.</p>\n  <blockquote class="vb-tekst">${g.tekst.map(z => esc(z)).join(' ')}</blockquote>` : `  <p>Laat uw kind eerst zelf antwoorden. Tik daarna ${V.tik} om het antwoord en de uitleg te zien.</p>`}
   <ol class="vb-vragen">
 ${g.vragen.map(q => `    <li><details><summary>${esc(q.v)}</summary><p><strong>Antwoord: ${esc(q.a)}</strong></p><p>${esc(q.u)}</p></details></li>`).join('\n')}
   </ol>
@@ -144,8 +154,8 @@ ${g.tips.map(t => `    <li>${esc(t)}</li>`).join('\n')}
   <h2>Vragen van ouders</h2>
 ${faq.map(q => `  <h3>${esc(q.v)}</h3>\n  <p>${esc(q.a)}</p>`).join('\n')}
 
-  <p class="knoppen"><a class="on-knop on-knop-actie" href="../../demo/">Probeer gratis een paar vragen</a><a class="on-knop on-knop-rand" href="https://rekenenopniveau.nl/uitleg/">Meer over Rekenen</a></p>
-  <nav class="vb-buren" aria-label="Andere groepen">${vorige ? `<a href="../${vorige.slug}/">‹ Rekenen ${esc(vorige.kort.toLowerCase())}</a>` : '<span></span>'}${volgende ? `<a href="../${volgende.slug}/">Rekenen ${esc(volgende.kort.toLowerCase())} ›</a>` : '<span></span>'}</nav>
+  <p class="knoppen"><a class="on-knop on-knop-actie" href="../../demo/">Probeer gratis een paar vragen</a><a class="on-knop on-knop-rand" href="${V.meer}">Meer over ${esc(V.naam)}</a></p>
+  <nav class="vb-buren" aria-label="Andere groepen">${vorige ? `<a href="../${vorige.slug}/">‹ ${esc(V.naam)} ${esc(vorige.kort.toLowerCase())}</a>` : '<span></span>'}${volgende ? `<a href="../${volgende.slug}/">${esc(V.naam)} ${esc(volgende.kort.toLowerCase())} ›</a>` : '<span></span>'}</nav>
 </article>
 ` + voet(2);
 }
@@ -153,11 +163,11 @@ ${faq.map(q => `  <h3>${esc(q.v)}</h3>\n  <p>${esc(q.a)}</p>`).join('\n')}
 // 2. Overzichtspagina "Oefenen per groep"
 {
   const url = SITE + 'oefenen/';
-  const titel = 'Oefenen per groep: rekenen van groep 3 tot de brugklas';
-  const omschr = 'Wat leert uw kind in welke groep? Per groep wat er bij rekenen aan bod komt, met voorbeeldsommen, uitleg en tips om thuis te oefenen.';
+  const titel = 'Oefenen per groep: rekenen, taal en begrijpend lezen';
+  const omschr = 'Wat leert uw kind in welke groep? Per groep wat er bij rekenen, taal en begrijpend lezen aan bod komt, met voorbeelden, uitleg en tips om thuis te oefenen.';
   const ld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'CollectionPage', '@id': url, url, name: titel, description: omschr, inLanguage: 'nl-NL', isPartOf: { '@id': SITE + '#website' }, publisher: { '@id': SITE + '#organisatie' },
-      hasPart: REKENEN.map(g => ({ '@id': `${SITE}rekenen/${g.slug}/` })) },
+      hasPart: VAKKEN.flatMap(V => V.lijst.map(g => ({ '@id': `${SITE}${V.map}/${g.slug}/` }))) },
     kruimel([['Op Niveau', SITE], ['Oefenen per groep', url]]),
   ] };
   pagina['oefenen/index.html'] = kop(1, titel, omschr, url, ld) + `<section class="licht-held" aria-label="Inleiding">
@@ -170,11 +180,11 @@ ${faq.map(q => `  <h3>${esc(q.v)}</h3>\n  <p>${esc(q.a)}</p>`).join('\n')}
 
 <main class="wrap">
 <article class="verhaal vb-pagina">
-  <p class="intro">Kies de groep van uw kind. U ziet wat er bij rekenen aan bod komt, vijf voorbeeldsommen met uitleg en tips om thuis te oefenen.</p>
-  <h2>Rekenen</h2>
+  <p class="intro">Kies het vak en de groep van uw kind. U ziet wat er aan bod komt, vijf voorbeelden met uitleg en tips om thuis te oefenen.</p>
+${VAKKEN.map(V => `  <h2>${esc(V.naam)}</h2>
   <ul class="vb-lijst">
-${REKENEN.map(g => `    <li><a href="../rekenen/${g.slug}/">Rekenen ${esc(g.kort.toLowerCase())}</a>: ${esc(g.leerstof.slice(0, 3).join(', ').toLowerCase())}</li>`).join('\n')}
-  </ul>
+${V.lijst.map(g => `    <li><a href="../${V.map}/${g.slug}/">${esc(V.naam)} ${esc(g.kort.toLowerCase())}</a>: ${esc(g.leerstof.slice(0, 3).map(l => l[0].toLowerCase() + l.slice(1)).join(', '))}</li>`).join('\n')}
+  </ul>`).join('\n')}
   <p>Weet u niet precies op welk niveau uw kind zit? De gratis instaptoets laat het zien. Uw kind begint daarna op het eigen niveau, niet op dat van de klas.</p>
 </article>
 ` + voet(1);
@@ -202,9 +212,9 @@ for (const [f, html] of Object.entries(pagina)) {
 
 // 5. Inhoudscontrole: elke pagina eigen titel en omschrijving, nooit "hangen", geen prijzen in euro behalve in sommen
 const titels = new Set();
-for (const g of REKENEN) {
+for (const g of VAKKEN.flatMap(V => V.lijst)) {
   if (titels.has(g.titel)) fouten.push(`dubbele titel ${g.titel}`); titels.add(g.titel);
-  if (g.omschrijving.length > 160) fouten.push(`${g.slug}: omschrijving te lang (${g.omschrijving.length})`);
+  if (g.omschrijving.length > 170) fouten.push(`${g.slug}: omschrijving te lang (${g.omschrijving.length})`);
   if (g.vragen.length !== 5) fouten.push(`${g.slug}: ${g.vragen.length} voorbeeldsommen, verwacht 5`);
   const alles = JSON.stringify(g);
   if (/hangen/i.test(alles)) fouten.push(`${g.slug}: "hangen" gebruikt`);

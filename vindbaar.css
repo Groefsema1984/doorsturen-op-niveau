@@ -8,3 +8,4 @@
 .vb-buren{display:flex;justify-content:space-between;gap:1rem;margin-top:2rem;font-weight:600}
 .vb-lijst li{margin:.5rem 0}
 .vb-vraag{font-size:1rem;font-weight:500;margin:.3rem 0}
+.vb-tekst{background:#FFFBEA;border-left:4px solid #F2B705;padding:.8rem 1rem;margin:1rem 0;font-size:1.05rem;line-height:1.7}

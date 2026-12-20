@@ -134,6 +134,6 @@ export const REKENEN = [
 
 // Vragen die op elke pagina terugkomen (kort en algemeen).
 export const ALGEMEEN_FAQ = [
-  { v: 'Hoe lang moet mijn kind per dag oefenen?', a: 'Kort en vaak werkt het best. Tien tot vijftien minuten per dag is genoeg. Op Niveau herhaalt sommen die al goed gaan na 2 dagen, 1 week, 2 weken, 1 maand en 2 maanden, zodat uw kind ze onthoudt.' },
+  { v: 'Hoe lang moet mijn kind per dag oefenen?', a: 'Kort en vaak werkt het best. Tien tot vijftien minuten per dag is genoeg. Op Niveau herhaalt wat al goed gaat na 2 dagen, 1 week, 2 weken, 1 maand en 2 maanden, zodat uw kind ze onthoudt.' },
   { v: 'Kan ik Op Niveau eerst gratis proberen?', a: 'Ja. Op de demopagina maakt uw kind meteen een paar vragen, zonder account. Daarna kunt u 7 dagen gratis proberen.' },
 ];

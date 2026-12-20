@@ -32,7 +32,7 @@ export const TAAL = [
       { v: 'Ko...ing: ng of nk?', a: 'koning', u: 'Zeg het woord langzaam: ko-ning. Je hoort ng.' },
       { v: 'ik woon in alkmaar. Welke woorden krijgen een hoofdletter?', a: 'Ik en Alkmaar', u: 'Een zin begint met een hoofdletter. Een plaatsnaam ook.' },
     ],
-    tips: ['Laat uw kind een boodschappenlijstje schrijven en zoek samen de ei- en ij-woorden.', 'Twijfelt uw kind tussen d en t? Laat het woord langer maken: hond, honden.', 'Lees samen en laat uw kind af en toe een stukje voorlezen.'],
+    tips: ['Laat uw kind een boodschappenlijstje schrijven en zoek samen de woorden met ei en ij.', 'Twijfelt uw kind tussen d en t? Laat het woord langer maken: hond, honden.', 'Lees samen en laat uw kind af en toe een stukje voorlezen.'],
     faq: [{ v: 'Hoe leert mijn kind ei en ij uit elkaar houden?', a: 'Daar is geen regel voor: het moet het woordbeeld onthouden. Vaak lezen en de woorden na een paar dagen opnieuw oefenen helpt het meest.' }],
   },
   {
@@ -55,7 +55,7 @@ export const TAAL = [
     slug: 'groep-6', groep: 'groep 6', kort: 'Groep 6',
     titel: 'Taal oefenen groep 6: werkwoordspelling, \'t kofschip en zinsdelen',
     omschrijving: 'Taal in groep 6: werkwoordspelling met word en wordt, de verleden tijd met \'t kofschip, de persoonsvorm en leenwoorden. Met voorbeelden, uitleg en tips.',
-    intro: 'In groep 6 begint de echte werkwoordspelling. Uw kind leert wanneer het word of wordt schrijft en hoe de verleden tijd werkt met \'t kofschip. Ook leert het de persoonsvorm in een zin te vinden.',
+    intro: 'In groep 6 begint de echte werkwoordspelling. Uw kind leert de keuze tussen word en wordt, en hoe de verleden tijd werkt met \'t kofschip. Ook leert het de persoonsvorm in een zin te vinden.',
     leerstof: ['Tegenwoordige tijd: word of wordt', 'Verleden tijd met \'t kofschip (werkte, speelde)', 'De persoonsvorm vinden', 'Leenwoorden en meervoud met \'s (baby\'s)', 'Leestekens'],
     vragen: [
       { v: 'Jij ... morgen tien jaar. (worden)', a: 'wordt', u: 'Jij staat voor het werkwoord. Dan schrijf je de ik-vorm plus t: word + t.' },
@@ -75,7 +75,7 @@ export const TAAL = [
     leerstof: ['Voltooid deelwoord met d of t (gefietst, gehoord)', 'Word jij of wordt jij', 'Onderwerp en persoonsvorm', 'Komma\'s en aanhalingstekens', 'Spreekwoorden en uitdrukkingen'],
     vragen: [
       { v: 'Ik heb hard ... (fietsen)', a: 'gefietst', u: 'De ik-vorm is fiets. De s zit in \'t kofschip. Dus eindigt het op een t: gefietst.' },
-      { v: 'Hij heeft het nieuws ... (horen)', a: 'gehoord', u: 'De ik-vorm is hoor. De r zit niet in \'t kofschip. Dus eindigt het op een d: gehoord.' },
+      { v: 'Hij heeft het nieuws ... (horen)', a: 'gehoord', u: 'Hoor is de ik-vorm. De r zit niet in \'t kofschip. Dus eindigt het op een d: gehoord.' },
       { v: '... jij ook opgehaald? (worden)', a: 'Word', u: 'Staat jij achter de persoonsvorm, dan valt de t weg: word jij.' },
       { v: 'Wat is het onderwerp in: "De hond van de buren blaft hard."?', a: 'De hond van de buren', u: 'Vraag: wie blaft er? De hond van de buren. Dat is het onderwerp.' },
       { v: 'Zet de komma: "Ik koop appels peren en bananen."', a: 'Ik koop appels, peren en bananen.', u: 'In een opsomming zet je een komma tussen de woorden. Voor "en" komt geen komma.' },
