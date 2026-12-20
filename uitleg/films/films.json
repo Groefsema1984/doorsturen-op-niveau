@@ -234,6 +234,12 @@
   "titel": "Word of wordt"
  },
  {
+  "id": "t8-aanhalingstekens",
+  "vak": "taal",
+  "groep": 8,
+  "titel": "Schrijven wat iemand zegt"
+ },
+ {
   "id": "g3-geld",
   "vak": "rekenen",
   "groep": 3,
@@ -282,6 +288,12 @@
   "titel": "Het gemiddelde"
  },
  {
+  "id": "g8-schaal",
+  "vak": "rekenen",
+  "groep": 8,
+  "titel": "Rekenen met schaal"
+ },
+ {
   "id": "g8-inhoud",
   "vak": "rekenen",
   "groep": 8,
@@ -328,6 +340,12 @@
   "vak": "lezen",
   "groep": 7,
   "titel": "Feit of mening"
+ },
+ {
+  "id": "b8-tekstdoel",
+  "vak": "lezen",
+  "groep": 8,
+  "titel": "Waarom is een tekst geschreven?"
  },
  {
   "id": "n3-plant",
@@ -592,5 +610,101 @@
   "vak": "verkeer",
   "groep": 7,
   "titel": "De dode hoek"
+ },
+ {
+  "id": "g7-komma-vergelijken",
+  "vak": "rekenen",
+  "groep": 7,
+  "titel": "Kommagetallen vergelijken"
+ },
+ {
+  "id": "g7-procent-anker",
+  "vak": "rekenen",
+  "groep": 7,
+  "titel": "Procenten handig uitrekenen"
+ },
+ {
+  "id": "g8-procent-duurder",
+  "vak": "rekenen",
+  "groep": 8,
+  "titel": "Hoeveel procent duurder?"
+ },
+ {
+  "id": "g8-hoeken",
+  "vak": "rekenen",
+  "groep": 8,
+  "titel": "Hoeken uitrekenen"
+ },
+ {
+  "id": "k1-reistijd",
+  "vak": "rekenen",
+  "groep": 9,
+  "titel": "Reistijd in minuten"
+ },
+ {
+  "id": "k2-deel-van-deel",
+  "vak": "rekenen",
+  "groep": 10,
+  "titel": "Een deel van een deel"
+ },
+ {
+  "id": "t7-onderwerp",
+  "vak": "taal",
+  "groep": 7,
+  "titel": "Het onderwerp vinden"
+ },
+ {
+  "id": "t7-gezegde",
+  "vak": "taal",
+  "groep": 7,
+  "titel": "Het werkwoordelijk gezegde"
+ },
+ {
+  "id": "t7-jou-jouw",
+  "vak": "taal",
+  "groep": 7,
+  "titel": "Jou of jouw"
+ },
+ {
+  "id": "t7-dubbelop",
+  "vak": "taal",
+  "groep": 7,
+  "titel": "Dubbelop"
+ },
+ {
+  "id": "t7-hij-vindt",
+  "vak": "taal",
+  "groep": 7,
+  "titel": "Hij vindt: d plus t"
+ },
+ {
+  "id": "t8-lijdend-voorwerp",
+  "vak": "taal",
+  "groep": 8,
+  "titel": "Het lijdend voorwerp"
+ },
+ {
+  "id": "t8-verbrande",
+  "vak": "taal",
+  "groep": 8,
+  "titel": "Verbrande of verbrandde"
+ },
+ {
+  "id": "t8-want-omdat",
+  "vak": "taal",
+  "groep": 8,
+  "titel": "Want of omdat"
+ },
+ {
+  "id": "t8-alinea",
+  "vak": "taal",
+  "groep": 8,
+  "titel": "Een alinea opbouwen"
+ },
+ {
+  "id": "t8-voorzetsels",
+  "vak": "taal",
+  "groep": 8,
+  "titel": "Voorzetsels"
  }
 ]
