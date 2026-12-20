@@ -567,8 +567,10 @@ MORFOLOGIK_RULE_NL_NL | toetsklaar | Kies een eindterm. Elk onderdeel heeft drie
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Kies een onderdeel. Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. Maak je 4 van de 5 vragen goed, dan worden ze moeilijker. Vragen die fou
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Kies een onderdeel. Je krijgt 10 vragen, met uitleg na elk antwoord. Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. Maak je 4 van de 5 vrag
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Kies een vaardigheid of een tijdvak. Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. Maak je 4 van de 5 vragen goed, dan worden ze moeilijke
+MORFOLOGIK_RULE_NL_NL | toetsklaar | Niveau 3: toetsklaar
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Op Mijn dashboard staan alle vier de onderdelen op één plek. Per onderdeel zie je vier cirkels, één per deel van de toets. Elke cirkel loopt vol als je oefent: 
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Op de pagina van de toets zie je vier cirkels, één per deel van de toets. Elke cirkel loopt vol als je oefent: rood tot 50% (niveau 1), oranje tot 80% (niveau 2
+MORFOLOGIK_RULE_NL_NL | toetsklaar | Tik op een cirkel om dat domein te oefenen. Een cirkel loopt vol als je oefent: rood is basis, oranje is toetsniveau, groen is toetsklaar.
 MORFOLOGIK_RULE_NL_NL | topo-overhoring | Mijn oudste dochter is gek op rekenen en gaat met veel plezier naar school, maar vond bij rekenen te weinig uitdaging. Daarom creëerde ik voor haar een oplossin
 MORFOLOGIK_RULE_NL_NL | tuinkersonderzoek | Het tuinkersonderzoek van klas 2C
 MORFOLOGIK_RULE_NL_NL | tussengesprek | Na zes weken een tussengesprek en aan het eind een evaluatie, met de cijfers uit het dashboard.

@@ -26,3 +26,10 @@ body.medisch{--p-vak:#0E7C66;--k:#0E7C66}
 .m-zorg{font-size:.88rem;color:var(--p-zacht);border-top:1px solid #E3E6EE;margin-top:2rem;padding-top:1rem}
 @media (max-width:760px){.m-routes{grid-template-columns:1fr}}
 .on-banner .m-woordmerk,.on-banner .m-woordmerk:visited{color:#fff}
+.m-ringen{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr));gap:1rem;margin-top:1.4rem}
+.m-ringvak{display:flex;flex-direction:column;align-items:center;gap:.4rem;background:#fff;border:2px solid #E3E6EE;border-radius:16px;padding:1rem .8rem;font:inherit;cursor:pointer;text-align:center;color:#1B2433}
+.m-ringvak:hover,.m-ringvak:focus-visible{border-color:#0E7C66}
+.m-ringvak small{color:var(--p-zacht)}
+.m-regel{margin:.5rem 0;padding:.6rem .8rem;border-radius:10px;line-height:1.5}
+.m-regel.goed{background:#E8F5EC}
+.m-regel.fout{background:#FCE8E6}

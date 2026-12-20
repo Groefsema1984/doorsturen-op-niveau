@@ -36,7 +36,7 @@ for (const id of Object.keys(MR.SJ)) {
       if (o.domein === 'gassen' && !/restdruk/.test(o.tekst)) meld(id + ': restdruk staat niet in de vraag');
       if (/hang/i.test(o.tekst + o.stappen.join(' '))) meld(id + ': verboden woord');
       if (o.middel && !Object.values(MR.MIDDELEN).some((m) => m.naam === o.middel)) meld(id + ': middel ' + o.middel + ' staat niet in de waardelijst');
-      if (o.eenheid === 'tabletten' && (o.juist < 0.5 || o.juist > 3 || o.juist * 2 !== Math.round(o.juist * 2))) meld(id + ': aantal tabletten ' + o.juist);
+      if (o.eenheid === 'tabletten' && (o.juist < 0.5 || o.juist > (id === 'VM02' ? 8 : 3) || o.juist * 2 !== Math.round(o.juist * 2))) meld(id + ': aantal tabletten ' + o.juist);
       if (o.eenheid === 'tabletten' && o.juist % 1 && !/breukstreep/.test(o.tekst)) meld(id + ': halve tablet zonder breukstreep');
       telling[id + '/' + route] = (telling[id + '/' + route] || 0) + 1;
     }
