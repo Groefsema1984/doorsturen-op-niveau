@@ -121,7 +121,14 @@
       stappen: ['1 mg = 1000 microgram.', nl(mg) + ' × 1000 = ' + nl(a) + ' microgram.'] };
   } };
 
-  SJ.B03 = { domein: 'basis', routes: [1, 2, 3], trede: 1, titel: 'Uren en minuten', maak: function (r) {
+  SJ.B03 = { domein: 'basis', routes: [1, 2, 3], trede: 1, titel: 'Uren en minuten', maak: function (r, route) {
+    if (route === 3) {
+      var min = kies(r, [90, 135, 165, 195, 225, 255, 285, 315]); var h = min / 60; var hu = Math.floor(h), hm = min - hu * 60;
+      return { tekst: 'Een infuus loopt ' + min + ' minuten. Hoeveel uur is dat? Geef je antwoord als kommagetal.', eenheid: 'uur',
+        routes: [h, min / 6 / 10, naar(q(min, 'min'), { uur: 1 })],
+        fouten: [['T60', hu + hm / 100, 'Je schreef ' + hu + ' uur en ' + hm + ' minuten als ' + nl(hu + hm / 100) + '. Maar ' + hm + ' minuten is ' + nl(hm / 60) + ' uur, want je deelt door 60.'], ['T60', min / 100, 'Je deelde door 100. Een uur heeft 60 minuten: deel door 60.'], ['OMG', min * 60, 'Je vermenigvuldigde met 60. Van minuten naar uren deel je door 60.']],
+        stappen: [min + ' : 60 = ' + nl(h) + ' uur.', 'Controle: ' + nl(h) + ' uur is ' + hu + ' uur en ' + nl(hm / 60) + ' × 60 = ' + hm + ' minuten. ' + (hu * 60) + ' + ' + hm + ' = ' + min + ' minuten.'] };
+    }
     var u = kies(r, [1.5, 2.5, 3, 4, 6, 8, 12]);
     var a = u * 60;
     return { tekst: 'Een infuus loopt ' + nl(u) + ' uur. Hoeveel minuten is dat?', eenheid: 'minuten',
@@ -130,9 +137,9 @@
       stappen: ['1 uur = 60 minuten.', nl(u) + ' × 60 = ' + nl(a) + ' minuten.'] };
   } };
 
-  SJ.B05 = { domein: 'basis', routes: [1, 2, 3], trede: 1, titel: 'Verhoudingstabel', maak: function (r) {
+  SJ.B05 = { domein: 'basis', routes: [1, 2, 3], trede: 1, titel: 'Verhoudingstabel', maak: function (r, route) {
     var ml = kies(r, [5, 10]); var mg = kies(r, [100, 125, 250]) * (ml / 5);
-    var wil = kies(r, [0.5, 2, 3, 4]) * mg;
+    var wil = kies(r, route === 3 ? [0.6, 0.8, 1.2, 1.4, 2.4] : [0.5, 2, 3, 4]) * mg; if (Math.abs(rond(wil, 1) - wil) > 1e-9) return null;
     var a = wil / mg * ml;
     return { tekst: 'In ' + nl(ml) + ' ml drank zit ' + nl(mg) + ' mg. Hoeveel ml bevat ' + nl(wil) + ' mg?', eenheid: 'ml',
       routes: [a, wil / (mg / ml), naar(per(q(wil, 'mg'), per(q(mg, 'mg'), q(ml, 'ml'))), { ml: 1 })],
@@ -199,9 +206,9 @@
       stappen: ['In 1 ml zit ' + mid.per_ml + ' mg.', nl(mg) + ' mg : ' + mid.per_ml + ' mg/ml = ' + nl(ml) + ' ml.', 'Controle: dat past in één ampul van ' + mid.ampul_ml + ' ml.'] };
   } };
 
-  SJ.VL07 = { domein: 'vloeibaar', routes: [1, 2, 3], trede: 2, titel: 'Heparine in IE', maak: function (r) {
+  SJ.VL07 = { domein: 'vloeibaar', routes: [2, 3], trede: 2, titel: 'Heparine in IE', maak: function (r) {
     var ml = kies(r, [0.4, 0.5, 1.5, 2]); var ie = ml * 5000;
-    return { tekst: 'Voorschrift: ' + nl(ie) + ' IE heparine, subcutaan. De flacon bevat 5000 IE/ml. Hoeveel ml trek je op?', eenheid: 'ml', middel: 'heparine',
+    return { tekst: 'Voorschrift: ' + nl(ie) + ' IE heparine. De flacon bevat 5000 IE/ml. Hoeveel ml trek je op?', eenheid: 'ml', middel: 'heparine',
       routes: [ie / 5000, ml, naar(per(q(ie, 'IE'), per(q(5000, 'IE'), q(1, 'ml'))), { ml: 1 })],
       fouten: [['OMG', 5000 / ie, "Je deelde 5000 door het voorschrift. Het moet andersom: voorschrift gedeeld door 5000 IE per ml."], ['F10', ml / 10, "Je antwoord is 10 keer te klein. Reken met 5000 IE per ml, niet met 50.000."], ['F10', ml * 10, "Je antwoord is 10 keer te groot. Reken met 5000 IE per ml, niet met 500."]],
       stappen: ['In 1 ml zit 5000 IE.', nl(ie) + ' IE : 5000 IE/ml = ' + nl(ml) + ' ml.'] };
@@ -516,13 +523,13 @@
   SJ.VL09 = { domein: 'vloeibaar', routes: [2, 3], trede: 3, titel: 'Concentratie na toevoegen', maak: function (r, route) {
     var d = kies(r, [1000, 2000]); var v1 = d / 100; var tot = kies(r, [50, 100]);
     var a = d / tot; if (Math.abs(rond(a, 3) - a) > 1e-9) return null;
-    var basis = 'Voorschrift: ' + nl(d) + ' mg ceftriaxon in een infuus. Je lost ' + (d / 1000) + (d === 1000 ? ' flacon van 1000 mg op in ' : ' flacons van 1000 mg op in samen ') + v1 + ' ml. Je haalt eerst ' + v1 + ' ml uit een zakje van ' + tot + ' ml NaCl 0,9% en spuit daarna de opgeloste ceftriaxon in het zakje. ';
+    var basis = 'Voorschrift: ' + nl(d) + ' mg ceftriaxon in een infuus. Je lost ' + (d / 1000) + (d === 1000 ? ' flacon van 1000 mg op in ' : ' flacons van 1000 mg op in samen ') + v1 + ' ml water voor injectie. Je haalt eerst ' + v1 + ' ml uit een zakje van ' + tot + ' ml NaCl 0,9% en spuit daarna de opgeloste ceftriaxon in het zakje. ';
     if (route === 3) {
       var inl = kies(r, [10, 20, 30]); var b = a * inl; if (Math.abs(rond(b, 2) - b) > 1e-9) return null;
       return { tekst: basis + 'Hoeveel mg heeft de patiënt gekregen als er ' + inl + ' ml is ingelopen?', eenheid: 'mg', middel: 'ceftriaxon',
         routes: [b, d * inl / tot, naar(maal(per(q(d, 'mg'), q(tot, 'ml')), q(inl, 'ml')), { mg: 1 })],
         fouten: [['VOL', d / (tot - v1) * inl, 'Je deelde door ' + (tot - v1) + ' ml. Je haalde eerst ' + v1 + ' ml weg en spoot er ' + v1 + ' ml bij: er zit weer ' + tot + ' ml in het zakje.'], ['STAP', a, 'Je rekende alleen de concentratie in mg per ml uit. Doe die nog × ' + inl + ' ml.'], ['STAP', d / v1 * inl, 'Je rekende met de concentratie in de spuit, niet in het zakje.']],
-        stappen: ['In het zakje: ' + (tot - v1) + ' + ' + v1 + ' = ' + tot + ' ml.', 'Concentratie: ' + nl(d) + ' mg : ' + tot + ' ml = ' + nl(a) + ' mg per ml.', 'Ingelopen: ' + inl + ' ml × ' + nl(a) + ' = ' + nl(b) + ' mg.'] };
+        stappen: ['In het zakje: ' + (tot - v1) + ' + ' + v1 + ' = ' + tot + ' ml.', 'Concentratie: ' + nl(d) + ' mg : ' + tot + ' ml = ' + nl(a) + ' mg per ml.', 'Ingelopen: ' + inl + ' ml × ' + nl(a) + ' mg per ml = ' + nl(b) + ' mg. De hele dosis is pas binnen als alles is ingelopen.'] };
     }
     return { tekst: basis + 'Hoeveel mg per ml zit er daarna in het zakje?', eenheid: 'mg per ml', middel: 'ceftriaxon',
       routes: [a, d / ((tot - v1) + v1), naar(per(q(d, 'mg'), q(tot, 'ml')), { mg: 1, ml: -1 })],
