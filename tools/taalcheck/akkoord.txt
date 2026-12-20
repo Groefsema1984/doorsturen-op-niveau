@@ -106,6 +106,7 @@ MORFOLOGIK_RULE_NL_NL | Cito-opgaven | Hieronder staan alle 11 eindtermen van do
 MORFOLOGIK_RULE_NL_NL | Cito-opgaven | Hieronder staan alle 14 eindtermen van domein C uit de handreiking van Cito, elk met een aanpak en een voorbeeldopgave met uitwerking. Dit zijn eigen opgaven va
 MORFOLOGIK_RULE_NL_NL | Cito-opgaven | Hieronder staan alle 5 eindtermen van domein D uit de handreiking van Cito, elk met een aanpak en een voorbeeldopgave met uitwerking. Dit zijn eigen opgaven van
 MORFOLOGIK_RULE_NL_NL | Cito-opgaven | Hieronder staan alle 7 eindtermen van domein A uit de handreiking van Cito, elk met een aanpak en een voorbeeldopgave met uitwerking. Dit zijn eigen opgaven van
+MORFOLOGIK_RULE_NL_NL | Cito-opgaven | Hieronder staan de 5 eindtermen van domein A en de 2 algemene eindtermen (0.1 en 0.2) uit de handreiking van Cito, elk met een aanpak en een voorbeeldopgave met
 MORFOLOGIK_RULE_NL_NL | Coțofenești | Het is de gouden helm van Coțofenești uit Roemenië. Op 2 april werd hij in Assen teruggegeven aan Roemenië.
 MORFOLOGIK_RULE_NL_NL | Coțofenești | In april kwam de gestolen gouden helm van Coțofenești terug in het Drents Museum. Uit welk land komt die helm?
 MORFOLOGIK_RULE_NL_NL | Dambisa | De Zambiaanse econoom Dambisa Moyo betoogde in 2009 dat jarenlange hulp in sommige Afrikaanse landen corruptie in de hand heeft gewerkt en regeringen afhankelij
@@ -650,6 +651,7 @@ NL_CHECKCASE_PABO | Pabo | Hieronder staan alle 11 eindtermen van domein B uit d
 NL_CHECKCASE_PABO | Pabo | Hieronder staan alle 14 eindtermen van domein C uit de handreiking van Cito, elk met een aanpak en een voorbeeldopgave met uitwerking. Dit zijn eigen opgaven va
 NL_CHECKCASE_PABO | Pabo | Hieronder staan alle 5 eindtermen van domein D uit de handreiking van Cito, elk met een aanpak en een voorbeeldopgave met uitwerking. Dit zijn eigen opgaven van
 NL_CHECKCASE_PABO | Pabo | Hieronder staan alle 7 eindtermen van domein A uit de handreiking van Cito, elk met een aanpak en een voorbeeldopgave met uitwerking. Dit zijn eigen opgaven van
+NL_CHECKCASE_PABO | Pabo | Hieronder staan de 5 eindtermen van domein A en de 2 algemene eindtermen (0.1 en 0.2) uit de handreiking van Cito, elk met een aanpak en een voorbeeldopgave met
 NL_CHECKCASE_PABO | Pabo | Hoe Pabo op Niveau met gegevens omgaat: geen account, geen naam, voortgang alleen op je eigen apparaat.
 NL_CHECKCASE_PABO | Pabo | Hoe vaak mag ik de echte toets maken? Je kunt de toets één keer maken voordat je opleiding begint en daarna nog twee keer in het eerste jaar. Haal je hem niet, 
 NL_CHECKCASE_PABO | Pabo | Hoe vaak mag ik de echte toets maken? Je mag de toets één keer maken voordat je opleiding begint. Hoeveel kansen je daarna in het eerste jaar krijgt, staat in d
