@@ -515,6 +515,7 @@ MORFOLOGIK_RULE_NL_NL | pabo-rekentoets | Oefen domein B van de pabo-rekentoets 
 MORFOLOGIK_RULE_NL_NL | pabo-rekentoets | Oefen domein C van de pabo-rekentoets (RWT): eenheden omrekenen, schaal, tijd, oppervlakte, omtrek en inhoud. Per eindterm een voorbeeld met uitwerking.
 MORFOLOGIK_RULE_NL_NL | pabo-rekentoets | Oefen domein D van de pabo-rekentoets (RWT): grafieken en tabellen lezen, mediaan en modus, woordformules en verbanden. Per eindterm een voorbeeld met uitwerkin
 MORFOLOGIK_RULE_NL_NL | pabo-rekentoets | Pabo op Niveau › Rekentoets (RWT) › Gratis oefentoets pabo-rekentoets (RWT) met uitwerking
+MORFOLOGIK_RULE_NL_NL | pabo-rekentoets | pabo-rekentoets, RWT, reken- en wiskundetoets pabo
 MORFOLOGIK_RULE_NL_NL | pabotoetsen | Haal je pabotoetsen in één keer.
 MORFOLOGIK_RULE_NL_NL | pabotoetsen | Slaag in één keer voor je pabotoetsen.
 MORFOLOGIK_RULE_NL_NL | panettone | Encyclopaedia Britannica, panettone
