@@ -334,26 +334,64 @@
     var kaart = el('div', 'm-kaart');
     kaart.appendChild(el('div', 'm-meta', (basis ? 'Eerst de basis · ' : domNaam(dom) + ' · ') + o.titel));
     kaart.appendChild(el('p', 'm-vraag', o.tekst));
-    var opties = el('div', 'm-opties');
-    o.opties.forEach(function (x) { x.knop = knop(x.tekst, 'm-optie', function () { nakijken(o, x, kaart, dom, basis); }); opties.appendChild(x.knop); });
-    kaart.appendChild(opties);
-    app.appendChild(kaart);
+    /* Open invoer (ronde 3): vanaf trede 2 typ je de helft van de keren zelf het antwoord. Zo kun je niet
+     * gokken, en de app herkent ook dan de denkfout. Op de toets is het meerkeuze, dus dat blijft ook. */
+    if (!basis && o.trede >= 2 && Math.random() < 0.5) {
+      var vorm = el('form', 'm-open');
+      var lab = el('label', 'm-meta', 'Typ je antwoord' + (o.eenheid === 'tijd' ? ' (bijvoorbeeld 14:30)' : ''));
+      var veld = el('input', 'm-invoer'); veld.type = 'text'; veld.setAttribute('inputmode', o.eenheid === 'tijd' ? 'text' : 'decimal'); veld.setAttribute('autocomplete', 'off'); veld.id = 'm-invoer';
+      lab.setAttribute('for', 'm-invoer');
+      var rij2 = el('div', 'm-invoerrij'); rij2.appendChild(veld);
+      if (o.eenheid && o.eenheid !== 'tijd') rij2.appendChild(el('span', 'm-eenheid', o.eenheid));
+      if (o.eenheid === 'tijd') rij2.appendChild(el('span', 'm-eenheid', 'uur'));
+      var controleer = el('button', 'on-knop on-knop-actie', 'Controleer'); controleer.type = 'submit';
+      rij2.appendChild(controleer);
+      var melding = el('p', 'm-meta'); melding.setAttribute('aria-live', 'polite');
+      vorm.appendChild(lab); vorm.appendChild(rij2); vorm.appendChild(melding);
+      vorm.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        if (veld.disabled) return;
+        var w = MR.leesGetal(veld.value, o.eenheid);
+        if (w == null) { melding.textContent = o.eenheid === 'tijd' ? 'Typ een tijd, zoals 14:30.' : 'Typ een getal, bijvoorbeeld 12,5.'; veld.focus(); return; }
+        melding.textContent = ''; veld.disabled = true; controleer.disabled = true;
+        nakijken(o, openAntwoord(o, w), kaart, dom, basis);
+      });
+      kaart.appendChild(vorm);
+      app.appendChild(kaart);
+      veld.focus();
+    } else {
+      var opties = el('div', 'm-opties');
+      o.opties.forEach(function (x) { x.knop = knop(x.tekst, 'm-optie', function () { nakijken(o, x, kaart, dom, basis); }); opties.appendChild(x.knop); });
+      kaart.appendChild(opties);
+      app.appendChild(kaart);
+    }
     var balk = el('div', 'm-balk');
     balk.appendChild(knop('Naar mijn dashboard', 'on-knop vp-knop-navy', dashboard));
     app.appendChild(balk);
   }
 
+  /* Getypt antwoord nakijken: goed binnen de afronding, anders zoeken welke denkfout erbij hoort. */
+  function openAntwoord(o, w) {
+    var tol = function (doel) { return o.dec ? 0.5 * Math.pow(10, -o.dec) + 1e-9 : Math.max(1e-6, Math.abs(doel) * 0.002); };
+    var tekst = MR.metEenheid(w, o.eenheid, o.dec);
+    if (Math.abs(w - o.juist) <= tol(o.juist)) return { goed: true, w: w, tekst: tekst };
+    var hit = (o.denkfouten || []).filter(function (x) { return Math.abs(w - x.w) <= tol(x.w); })[0];
+    if (hit) return { goed: false, w: w, tekst: tekst, fout: hit.fout, uitleg: hit.uitleg };
+    return { goed: false, w: w, tekst: tekst, fout: 'REK', uitleg: 'Je antwoord ' + tekst + ' klopt niet, en het past niet bij een bekende denkfout. Kijk stap voor stap in de uitwerking waar het misging.' };
+  }
+
   function nakijken(o, gekozen, kaart, dom, basis) {
-    o.opties.forEach(function (x) { x.knop.disabled = true; if (x.goed) x.knop.classList.add('goed'); });
+    o.opties.forEach(function (x) { if (!x.knop) return; x.knop.disabled = true; if (x.goed) x.knop.classList.add('goed'); });
     if (!basis) telAntwoord(dom, gekozen.goed, o.trede);
     var uitleg = el('div');
+    if (!gekozen.knop && gekozen.tekst) uitleg.appendChild(el('p', 'm-meta', 'Jouw antwoord: ' + gekozen.tekst));
     if (gekozen.goed) {
       uitleg.appendChild(el('h3', 'm-goed', 'Goed!'));
       /* Basisopgave goed: de denkfout telt minder zwaar mee in "Jouw denkfouten". */
       if (basis && staat.basisVoor) { var tl = r().fouten; tl[staat.basisVoor] = Math.max(0, (tl[staat.basisVoor] || 0) - 2); if (!tl[staat.basisVoor]) delete tl[staat.basisVoor]; staat.basisVoor = null; }
     }
     else {
-      gekozen.knop.classList.add('fout');
+      if (gekozen.knop) gekozen.knop.classList.add('fout');
       var f = MR.FOUTEN[gekozen.fout];
       uitleg.appendChild(el('h3', 'm-fout', 'Niet goed. Het antwoord is ' + o.opties.filter(function (x) { return x.goed; })[0].tekst + '.'));
       var tel = r().fouten; tel[gekozen.fout] = (tel[gekozen.fout] || 0) + 1;

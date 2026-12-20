@@ -850,6 +850,7 @@
       /* Kies 3 afleiders zo dat het goede antwoord niet steeds in het midden ligt: neem een
        * willekeurige plek (kleinste t/m grootste) die kan, en vul met de eerste denkfouten aan
        * die kant. Zo levert "kies het op één na grootste" geen voordeel op. */
+      var alle = opties.slice(1).filter(function (x) { return !x.vul; }); /* voor open invoer: herken ook denkfouten die niet als keuze staan */
       var onder = opties.slice(1).filter(function (x) { return x.w < juist; }), boven = opties.slice(1).filter(function (x) { return x.w > juist; });
       var lo = Math.max(0, 3 - boven.length), hi = Math.min(3, onder.length);
       var plek = lo + Math.floor(r() * (hi - lo + 1));
@@ -857,7 +858,7 @@
       if (o.middel && /^(heparine|morfine|kaliumchloride|insuline|dopamine)/.test(o.middel)) o.stappen = o.stappen.concat('Dit is een hoogrisicomiddel. Op de afdeling laat je de berekening altijd dubbel controleren door een collega.');
       for (var j = opties.length - 1; j > 0; j--) { var k = Math.floor(r() * (j + 1)); var t = opties[j]; opties[j] = opties[k]; opties[k] = t; }
       return { id: id, domein: sj.domein, titel: sj.titel, trede: sj.trede, tekst: o.tekst, eenheid: o.eenheid, middel: o.middel || null,
-        juist: juist, routes: o.routes, opties: opties.map(function (x) { return { tekst: metEenheid(x.w, o.eenheid, o.dec), w: x.w, goed: !!x.goed, fout: x.fout || null, uitleg: x.uitleg || null, vul: !!x.vul }; }),
+        juist: juist, routes: o.routes, dec: o.dec || 0, denkfouten: alle.map(function (x) { return { w: x.w, fout: x.fout, uitleg: x.uitleg }; }), opties: opties.map(function (x) { return { tekst: metEenheid(x.w, o.eenheid, o.dec), w: x.w, goed: !!x.goed, fout: x.fout || null, uitleg: x.uitleg || null, vul: !!x.vul }; }),
         stappen: o.stappen };
     }
     return null;
@@ -880,10 +881,20 @@
     return getal + ' ' + eenheid;
   }
 
+  /* Open invoer: lees een getal zoals een student het typt (komma of punt, spaties, eenheid erachter, of een tijd als 14:30). */
+  function leesGetal(s, eenheid) {
+    s = String(s || '').trim().toLowerCase();
+    if (eenheid === 'tijd') { var m = /^(\d{1,2})[:.](\d{2})/.exec(s); return m && +m[1] < 24 && +m[2] < 60 ? +m[1] * 60 + +m[2] : null; }
+    s = s.replace(/\s/g, '').replace(/^½/, '0,5').replace(/½/, ',5').replace(/^een ?halve/, '0,5').replace(/[a-zµ%/].*$/, '');
+    if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s = s.replace(/\./g, '');
+    s = s.replace('−', '-').replace(',', '.');
+    if (!/^-?\d*\.?\d+$/.test(s)) return null;
+    return parseFloat(s);
+  }
   function sjablonenVoor(route, domein) {
     return Object.keys(SJ).filter(function (id) { return SJ[id].routes.indexOf(route) >= 0 && (!domein || SJ[id].domein === domein); });
   }
 
-  var MR = { MIDDELEN: MIDDELEN, DOMEINEN: DOMEINEN, ROUTES: ROUTES, FOUTEN: FOUTEN, SJ: SJ, maak: maak, sjablonenVoor: sjablonenVoor, nl: nl, metEenheid: metEenheid, gelijk: gelijk };
+  var MR = { MIDDELEN: MIDDELEN, DOMEINEN: DOMEINEN, ROUTES: ROUTES, FOUTEN: FOUTEN, SJ: SJ, maak: maak, sjablonenVoor: sjablonenVoor, leesGetal: leesGetal, nl: nl, metEenheid: metEenheid, gelijk: gelijk };
   if (typeof module !== 'undefined' && module.exports) module.exports = MR; else wereld.MR = MR;
 })(this);
