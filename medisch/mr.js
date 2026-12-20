@@ -10,6 +10,17 @@
   var MIN_KLAAR = 10;         /* toetsklaar pas na minstens 10 antwoorden in het venster ... */
   var MIN_HOOG = 4;           /* ... waarvan minstens 4 goed op de hoogste trede van het domein */
   var staat = laad();
+  /* Oude of kapotte opslag (onbekende opleiding of denkfout) mag de app nooit laten vastlopen. */
+  (function schoon() {
+    if (staat.route && !MR.ROUTES.some(function (x) { return x.id === staat.route; })) staat.route = null;
+    var rs = staat.routes || {};
+    Object.keys(rs).forEach(function (k) {
+      var x = rs[k] || {}; x.dom = x.dom || {}; x.fouten = x.fouten || {};
+      Object.keys(x.fouten).forEach(function (l) { if (!MR.FOUTEN[l]) delete x.fouten[l]; });
+      Object.keys(x.dom).forEach(function (d) { if (!Array.isArray(x.dom[d])) delete x.dom[d]; });
+      rs[k] = x;
+    });
+  })();
 
   function laad() { try { return JSON.parse(localStorage.getItem(OPSLAG)) || {}; } catch (e) { return {}; } }
   function bewaar() { try { localStorage.setItem(OPSLAG, JSON.stringify(staat)); } catch (e) { /* privémodus */ } }
@@ -185,7 +196,8 @@
       kaart.appendChild(el('div', 'm-meta', 'Instaptoets · som ' + (n + 1) + ' van ' + lijst.length + ' · ' + domNaam(o.domein)));
       kaart.appendChild(el('p', 'm-vraag', o.tekst));
       var opties = el('div', 'm-opties');
-      o.opties.forEach(function (x) { opties.appendChild(knop(x.tekst, 'm-optie', function () { antwoorden.push(x); vraag(n + 1); })); });
+      var gekozen = false; /* dubbelklik telt maar één keer */
+      o.opties.forEach(function (x) { opties.appendChild(knop(x.tekst, 'm-optie', function () { if (gekozen) return; gekozen = true; antwoorden.push(x); vraag(n + 1); })); });
       kaart.appendChild(opties);
       app.appendChild(kaart);
     }
@@ -262,7 +274,8 @@
       kaart.appendChild(kop);
       kaart.appendChild(el('p', 'm-vraag', o.tekst));
       var opties = el('div', 'm-opties');
-      o.opties.forEach(function (x) { opties.appendChild(knop(x.tekst, 'm-optie', function () { antwoorden.push(x); vraag(n + 1); })); });
+      var gekozen = false; /* dubbelklik telt maar één keer */
+      o.opties.forEach(function (x) { opties.appendChild(knop(x.tekst, 'm-optie', function () { if (gekozen) return; gekozen = true; antwoorden.push(x); vraag(n + 1); })); });
       kaart.appendChild(opties);
       app.appendChild(kaart);
       tik();

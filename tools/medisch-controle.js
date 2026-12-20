@@ -8,6 +8,7 @@
  *  - afspraken die ontbreken in de vraag (druppelfactor, afronden, restdruk) (laag 5);
  *  - het woord "hangen" in een tekst. */
 'use strict';
+const fs = require('fs');
 const MR = require('../medisch/mr-vragen.js');
 let fouten = 0; const meld = (m) => { fouten++; if (fouten < 40) console.error('FOUT ' + m); };
 function zaad(s) { return () => { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; }; }
@@ -37,7 +38,7 @@ for (const id of Object.keys(MR.SJ)) {
       if (o.domein === 'gassen' && !/restdruk/.test(o.tekst)) meld(id + ': restdruk staat niet in de vraag');
       const allesTekst = o.tekst + ' ' + o.stappen.join(' ') + ' ' + o.opties.map((x) => x.tekst).join(' ');
       if (/\d\.\d{1,2}(?!\d)|\d\.\d{4,}/.test(allesTekst)) meld(id + ': decimale punt in plaats van komma in "' + allesTekst.slice(0, 120) + '"');
-      if (/hang/i.test(o.tekst + o.stappen.join(' '))) meld(id + ': verboden woord');
+      if (/hang/i.test(o.tekst + o.stappen.join(' ') + o.opties.map((x) => x.uitleg || '').join(' '))) meld(id + ': verboden woord');
       if (o.middel && !Object.values(MR.MIDDELEN).some((m) => m.naam === o.middel)) meld(id + ': middel ' + o.middel + ' staat niet in de waardelijst');
       if (o.eenheid === 'tabletten' && (o.juist < 0.5 || o.juist > (id === 'VM02' ? 8 : 3) || o.juist * 2 !== Math.round(o.juist * 2))) meld(id + ': aantal tabletten ' + o.juist);
       if (o.eenheid === 'tabletten' && o.juist % 1 && !/mag je deze tablet halveren/.test(o.tekst)) meld(id + ': halve tablet zonder dat de vraag zegt dat halveren mag');
@@ -47,6 +48,20 @@ for (const id of Object.keys(MR.SJ)) {
   }
 }
 for (const k of Object.keys(vul)) if (vul[k] > 0.02 * telling[k]) meld(k + ': ' + vul[k] + ' van ' + telling[k] + ' opgaven hebben een opvul-afleider zonder echte denkfout (max 2%)');
+/* Geen absurde afleiders en geen vaste plek van het goede antwoord. */
+for (const id of Object.keys(MR.SJ)) for (const route of MR.SJ[id].routes) for (let k = 0; k < 300; k++) {
+  const o = MR.maak(id, route); if (MR.SJ[id].domein === 'basis') continue;
+  const j = o.opties.find((x) => x.goed).w;
+  for (const x of o.opties) if (!x.goed && j > 0 && x.w > 0 && Math.max(x.w / j, j / x.w) > 60) { meld(id + '/' + route + ': afleider ' + x.tekst + ' ligt meer dan 60 keer van het antwoord'); break; }
+  if (/^tabletten( per dag)?$/.test(o.eenheid) && o.opties.some((x) => x.w * 2 !== Math.round(x.w * 2))) meld(id + '/' + route + ': afleider met een deel van een tablet dat niet kan');
+}
+const plek = [0, 0, 0, 0]; let nPlek = 0;
+for (const id of Object.keys(MR.SJ)) for (const route of MR.SJ[id].routes) for (let k = 0; k < 100; k++) {
+  const o = MR.maak(id, route); if (o.eenheid === 'tijd') continue;
+  const s = o.opties.map((x) => x.w).sort((a, b) => a - b); plek[s.indexOf(o.juist)]++; nPlek++;
+}
+if (Math.max(...plek) / nPlek > 0.45) meld('het goede antwoord staat te vaak op dezelfde plek in grootte (' + plek.map((x) => Math.round(x / nPlek * 100) + '%').join(' ') + ')');
+for (const f of fs.readdirSync('medisch', { recursive: true })) if (/\.(html|js)$/.test(f) && /\bhang/i.test(fs.readFileSync('medisch/' + f, 'utf8'))) meld('medisch/' + f + ': verboden woord');
 for (const route of MR.ROUTES) {
   const ids = MR.sjablonenVoor(route.id);
   const dom = new Set(ids.map((id) => MR.SJ[id].domein));
