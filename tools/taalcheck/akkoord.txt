@@ -51,6 +51,7 @@ LICHT_AMANDELGEUR | fout krijg | Vond je het leuk om op je eigen niveau te oefen
 LOOPT_IK | betekent ik | I have a brother. I am betekent ik ben. Has gebruik je bij he, she en it.
 MORFOLOGIK_RULE_NL_NL | -at | Boom en droom eindigen op -oom, huis en muis op -uis, kat en mat op -at.
 MORFOLOGIK_RULE_NL_NL | -de | De ik-vorm is speel. De l zit niet in 't kofschip, dus -de: speelde.
+MORFOLOGIK_RULE_NL_NL | -de | Een ezelsbruggetje voor de verleden tijd. Eindigt de ik-vorm op een medeklinker uit 't kofschip (t, k, f, s, ch, p) of op een x, dan krijgt de verleden tijd -te
 MORFOLOGIK_RULE_NL_NL | -de | Een ezelsbruggetje voor de verleden tijd. Eindigt de ik-vorm op een medeklinker uit 't kofschip (t, k, f, s, ch, p), dan krijgt de verleden tijd -te. Anders -de
 MORFOLOGIK_RULE_NL_NL | -den | De ik-vorm is beantwoord. De d zit niet in 't kofschip, dus -den erachter: beantwoordden.
 MORFOLOGIK_RULE_NL_NL | -eau | Het meervoud van cadeau is cadeaus. Woorden op -eau krijgen gewoon een s.
@@ -75,6 +76,7 @@ MORFOLOGIK_RULE_NL_NL | -s | He doesn’t like football. Bij he, she en it is he
 MORFOLOGIK_RULE_NL_NL | -te | De ik-vorm is werk. De k zit in 't kofschip, dus -te: werkte.
 MORFOLOGIK_RULE_NL_NL | -te | De stam dans eindigt op een s. Die zit in ’t kofschip, dus -te. Meervoud: -ten. Wij dansten.
 MORFOLOGIK_RULE_NL_NL | -te | De stam werk eindigt op een k. Die zit in ’t kofschip, dus schrijf je -te: werkte.
+MORFOLOGIK_RULE_NL_NL | -te | Een ezelsbruggetje voor de verleden tijd. Eindigt de ik-vorm op een medeklinker uit 't kofschip (t, k, f, s, ch, p) of op een x, dan krijgt de verleden tijd -te
 MORFOLOGIK_RULE_NL_NL | -te | Een ezelsbruggetje voor de verleden tijd. Eindigt de ik-vorm op een medeklinker uit 't kofschip (t, k, f, s, ch, p), dan krijgt de verleden tijd -te. Anders -de
 MORFOLOGIK_RULE_NL_NL | -ten | De stam dans eindigt op een s. Die zit in ’t kofschip, dus -te. Meervoud: -ten. Wij dansten.
 MORFOLOGIK_RULE_NL_NL | -uis | Boom en droom eindigen op -oom, huis en muis op -uis, kat en mat op -at.
@@ -438,6 +440,7 @@ MORFOLOGIK_RULE_NL_NL | bûche | Italië: panettone. Frankrijk: bûche de Noël.
 MORFOLOGIK_RULE_NL_NL | bûche | Klopt. Een bûche de Noël is een opgerolde cake die eruitziet als een houtblok.
 MORFOLOGIK_RULE_NL_NL | carole | Het Oudfranse carole was iets wat je met elkaar deed in een kring.
 MORFOLOGIK_RULE_NL_NL | caseresources | Kirschner, Sweller en Clark (2006), Why minimal guidance during instruction does not work: caseresources.hsph.harvard.edu
+MORFOLOGIK_RULE_NL_NL | ch | Een ezelsbruggetje voor de verleden tijd. Eindigt de ik-vorm op een medeklinker uit 't kofschip (t, k, f, s, ch, p) of op een x, dan krijgt de verleden tijd -te
 MORFOLOGIK_RULE_NL_NL | ch | Een ezelsbruggetje voor de verleden tijd. Eindigt de ik-vorm op een medeklinker uit 't kofschip (t, k, f, s, ch, p), dan krijgt de verleden tijd -te. Anders -de
 MORFOLOGIK_RULE_NL_NL | christmas | In Engeland eten veel mensen kalkoen en daarna Christmas pudding. Aan tafel trekken ze christmas crackers open.
 MORFOLOGIK_RULE_NL_NL | christmas | In welk land eten veel mensen met kerst een kalkoen met pudding toe, en trekken ze aan christmas crackers?
@@ -532,6 +535,8 @@ MORFOLOGIK_RULE_NL_NL | never | I have never been to Scotland. Woordjes als neve
 MORFOLOGIK_RULE_NL_NL | ng | Groep 4 4 filmpjes Uw browser kan dit filmpje niet afspelen. d of t aan het eind Uw browser kan dit filmpje niet afspelen. ei of ij Uw browser kan dit filmpje n
 MORFOLOGIK_RULE_NL_NL | ng | Ko...ing: ng of nk?
 MORFOLOGIK_RULE_NL_NL | ng | Ko...ing: ng of nk? Antwoord: koning
+MORFOLOGIK_RULE_NL_NL | ng | Koni...: ng of nk?
+MORFOLOGIK_RULE_NL_NL | ng | Koni...: ng of nk? Antwoord: koning
 MORFOLOGIK_RULE_NL_NL | ng | Taal groep 4: woorden met ei en ij, au en ou, woorden met ng en nk, een d of een t aan het eind (hond, kat)
 MORFOLOGIK_RULE_NL_NL | ng | Taal in groep 4: woorden met ei en ij, au en ou, ng en nk, d of t aan het eind, meervoud en hoofdletters. Met voorbeelden, uitleg en tips voor thuis.
 MORFOLOGIK_RULE_NL_NL | ng | Woorden met ng en nk
@@ -539,6 +544,8 @@ MORFOLOGIK_RULE_NL_NL | ng | Zeg het woord langzaam: ko-ning. Je hoort ng.
 MORFOLOGIK_RULE_NL_NL | nk | Groep 4 4 filmpjes Uw browser kan dit filmpje niet afspelen. d of t aan het eind Uw browser kan dit filmpje niet afspelen. ei of ij Uw browser kan dit filmpje n
 MORFOLOGIK_RULE_NL_NL | nk | Ko...ing: ng of nk?
 MORFOLOGIK_RULE_NL_NL | nk | Ko...ing: ng of nk? Antwoord: koning
+MORFOLOGIK_RULE_NL_NL | nk | Koni...: ng of nk?
+MORFOLOGIK_RULE_NL_NL | nk | Koni...: ng of nk? Antwoord: koning
 MORFOLOGIK_RULE_NL_NL | nk | Taal groep 4: woorden met ei en ij, au en ou, woorden met ng en nk, een d of een t aan het eind (hond, kat)
 MORFOLOGIK_RULE_NL_NL | nk | Taal in groep 4: woorden met ei en ij, au en ou, ng en nk, d of t aan het eind, meervoud en hoofdletters. Met voorbeelden, uitleg en tips voor thuis.
 MORFOLOGIK_RULE_NL_NL | nk | Woorden met ng en nk
@@ -774,6 +781,7 @@ NL_SIMPLE_REPLACE_EN_T | en t | Werkwoordsvormen met d en t (vindt, vind jij)
 NL_SIMPLE_REPLACE_EUROPA | europa | Europese Unie, lijst van lidstaten (european-union.europa.eu)
 NL_SIMPLE_REPLACE_EUROPA | europa | Europese Unie, lijst van lidstaten (european-union.europa.eu): Noorwegen en Zwitserland geen lid
 NL_SIMPLE_REPLACE_FF | ff | Aan iemand die je niet goed kent, schrijf je netjes en zonder afkortingen zoals "hoi" of "ff".
+NL_SIMPLE_REPLACE_FF | ff | Aan iemand die je niet goed kent, schrijf je netjes en zonder woorden als "hoi" en afkortingen als "ff".
 NL_SIMPLE_REPLACE_FF | ff | Als ik mijn leerlingen vraag hoe hun weekend was, krijg ik in de klassenapp een duim, een lachend gezichtje of hooguit "ff chillen".
 NL_SIMPLE_REPLACE_FRYSLÂN | Fryslân | Dokkum ligt in Friesland (Fryslân). Het is een van de elf steden van de Elfstedentocht.
 NL_SIMPLE_REPLACE_MET_WORD | met word | Taal in groep 6: werkwoordspelling met word en wordt, de verleden tijd met 't kofschip, de persoonsvorm en leenwoorden. Met voorbeelden, uitleg en tips.
@@ -824,6 +832,7 @@ T2 | 't | De ik-vorm is beantwoord. De d zit niet in 't kofschip, dus -den erach
 T2 | 't | De ik-vorm is fiets. De s zit in 't kofschip. Dus eindigt het op een t: gefietst.
 T2 | 't | De ik-vorm is speel. De l zit niet in 't kofschip, dus -de: speelde.
 T2 | 't | De ik-vorm is werk. De k zit in 't kofschip, dus -te: werkte.
+T2 | 't | Een ezelsbruggetje voor de verleden tijd. Eindigt de ik-vorm op een medeklinker uit 't kofschip (t, k, f, s, ch, p) of op een x, dan krijgt de verleden tijd -te
 T2 | 't | Een ezelsbruggetje voor de verleden tijd. Eindigt de ik-vorm op een medeklinker uit 't kofschip (t, k, f, s, ch, p), dan krijgt de verleden tijd -te. Anders -de
 T2 | 't | Hoor is de ik-vorm. De r zit niet in 't kofschip. Dus eindigt het op een d: gehoord.
 T2 | 't | In groep 6 begint de echte werkwoordspelling. Uw kind leert de keuze tussen word en wordt, en hoe de verleden tijd werkt met 't kofschip. Ook leert het de perso
