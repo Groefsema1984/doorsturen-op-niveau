@@ -15,7 +15,7 @@
   var MIDDELEN = {
     M01: { naam: 'paracetamol', vorm: 'tablet', sterkte: [500], eenheid: 'mg', breken: false },
     M03: { naam: 'paracetamol', vorm: 'drank', per_ml: 24, eenheid: 'mg' },
-    M05: { naam: 'metoprolol', vorm: 'tablet', sterkte: [50, 100], eenheid: 'mg', breken: true },
+    M05: { naam: 'metoprololtartraat', vorm: 'tablet', sterkte: [50, 100], eenheid: 'mg', breken: true },
     M06: { naam: 'furosemide', vorm: 'tablet', sterkte: [40], eenheid: 'mg', breken: true },
     M07: { naam: 'furosemide', vorm: 'injectievloeistof', per_ml: 10, eenheid: 'mg', ampul_ml: 2 },
     M08: { naam: 'morfine', vorm: 'injectievloeistof', per_ml: 10, eenheid: 'mg', ampul_ml: 1 },
@@ -219,7 +219,7 @@
     var mid = MIDDELEN[kies(r, ['M03', 'M13'])];
     var ml = kies(r, mid.per_ml === 24 ? [5, 7.5, 10, 12.5, 15] : [2.5, 5, 7.5, 10]);
     var mg = ml * mid.per_ml;
-    return { tekst: 'Voorschrift: ' + nl(mg) + ' mg ' + mid.naam + ' per keer. Op het etiket staat: ' + mid.per_ml + ' mg/ml. Hoeveel ml geef je?', eenheid: 'ml', middel: mid.naam, beeld: { soort: 'fles', naam: mid.naam, vorm: 'drank', sterkte: mid.per_ml + ' mg/ml' },
+    return { tekst: 'Voorschrift: ' + nl(mg) + ' mg ' + mid.naam + ' per keer. Op het etiket staat: ' + mid.per_ml + ' mg/ml. Hoeveel ml geef je?', eenheid: 'ml', middel: mid.naam, beeld: { soort: 'fles', naam: mid.naam, vorm: mid.vorm, sterkte: mid.per_ml + ' mg/ml', extra: mid.vorm === 'suspensie' ? 'schudden voor gebruik' : '' },
       routes: [mg / mid.per_ml, ml, naar(per(q(mg, 'mg'), per(q(mid.per_ml, 'mg'), q(1, 'ml'))), { ml: 1 })],
       fouten: [['OMG', mid.per_ml / mg, "Je deelde de sterkte per ml door het voorschrift. Het moet andersom: voorschrift gedeeld door de sterkte per ml."], ['F10', ml * 10, "Je antwoord is 10 keer te groot. Zoveel ml drank per keer is niet logisch; schat eerst."], ['REK', mg * mid.per_ml, "Je vermenigvuldigde in plaats van te delen. Om het aantal ml te vinden, deel je het voorschrift door de sterkte per ml."], ['ETK', rond(ml / 2, 2), 'Je rekende met het dubbele van de sterkte. Op het etiket staat ' + mid.per_ml + ' mg per ml.'], ['ETK', ml * 2, 'Je rekende met de helft van de sterkte. Op het etiket staat ' + mid.per_ml + ' mg per ml.']],
       stappen: ['In 1 ml zit ' + mid.per_ml + ' mg.', nl(mg) + ' mg : ' + mid.per_ml + ' mg/ml = ' + nl(ml) + ' ml.'] };
@@ -247,7 +247,7 @@
 
   SJ.VL07 = { domein: 'vloeibaar', routes: [2, 3], trede: 2, titel: 'Heparine in IE', maak: function (r) {
     var ml = kies(r, [0.4, 0.5, 1.5, 2]); var ie = ml * 5000;
-    return { tekst: 'Voorschrift: ' + nl(ie) + ' IE heparine. De flacon bevat 5000 IE/ml. Hoeveel ml trek je op?', eenheid: 'ml', middel: 'heparine', beeld: { soort: 'flacon', naam: 'heparine', vorm: 'injectievloeistof', sterkte: '5000 IE/ml', extra: '5 ml' },
+    return { tekst: 'Voorschrift: ' + nl(ie) + ' IE heparine. De flacon bevat 5000 IE/ml. Hoeveel ml trek je op?', eenheid: 'ml', middel: 'heparine', beeld: { soort: 'flacon', naam: 'heparine', vorm: 'injectievloeistof', sterkte: '5000 IE/ml', extra: '5 ml (25.000 IE)' },
       routes: [ie / 5000, ml, naar(per(q(ie, 'IE'), per(q(5000, 'IE'), q(1, 'ml'))), { ml: 1 })],
       fouten: [['OMG', 5000 / ie, "Je deelde 5000 door het voorschrift. Het moet andersom: voorschrift gedeeld door 5000 IE per ml."], ['F10', ml / 10, "Je antwoord is 10 keer te klein. Reken met 5000 IE per ml, niet met 50.000."], ['F10', ml * 10, "Je antwoord is 10 keer te groot. Reken met 5000 IE per ml, niet met 500."]],
       stappen: ['In 1 ml zit 5000 IE.', nl(ie) + ' IE : 5000 IE/ml = ' + nl(ml) + ' ml.'] };
@@ -377,7 +377,7 @@
 
   SJ.VL02 = { domein: 'vloeibaar', routes: [1, 2, 3], trede: 1, titel: 'Milligram in milliliter drank', maak: function (r) {
     var mid = MIDDELEN.M13; var ml = kies(r, [2.5, 5, 7.5, 10]); var a = ml * mid.per_ml;
-    return { tekst: 'Een kind krijgt ' + nl(ml) + ' ml amoxicilline (suspensie, 50 mg/ml). Hoeveel mg amoxicilline is dat?', eenheid: 'mg', middel: mid.naam, beeld: { soort: 'fles', naam: 'amoxicilline', vorm: 'suspensie', sterkte: '50 mg/ml' },
+    return { tekst: 'Een kind krijgt ' + nl(ml) + ' ml amoxicilline (suspensie, 50 mg/ml). Hoeveel mg amoxicilline is dat?', eenheid: 'mg', middel: mid.naam, beeld: { soort: 'fles', naam: 'amoxicilline', vorm: 'suspensie', sterkte: '50 mg/ml', extra: 'schudden voor gebruik' },
       routes: [a, mid.per_ml * ml, naar(maal(q(ml, 'ml'), per(q(mid.per_ml, 'mg'), q(1, 'ml'))), { mg: 1 })],
       fouten: [['OMG', ml / mid.per_ml, "Je deelde de ml door de sterkte. Om mg te vinden doe je ml × mg per ml."], ['F10', a * 10, "Je antwoord is 10 keer te groot. Kijk waar de komma staat."], ['F10', a / 10, "Je antwoord is 10 keer te klein. Kijk waar de komma staat."], ['REK', ml + mid.per_ml, "Je telde de ml en de sterkte bij elkaar op. Om mg te vinden doe je ml × mg per ml."], ['STAP', mid.per_ml, "Je gaf de sterkte per ml. De patiënt krijgt " + nl(ml) + " ml: doe nog × " + nl(ml) + "."]],
       stappen: ['In 1 ml zit 50 mg.', nl(ml) + ' ml × 50 mg = ' + nl(a) + ' mg.'] };
@@ -704,7 +704,7 @@
     if (pk === 2) f.push(['OMG', freq * 4, 'Je rekende met een halve tablet per 25 mg. Reken dosis : sterkte: per keer zijn het 2 tabletten.']);
     if (pk % 1) f.splice(2, 0, ['AFR', freq * Math.ceil(pk), 'Je rondde af naar hele tabletten. Deze tablet mag je volgens de bijsluiter halveren, dus een halve tablet kan.']);
     if (freq === 1) f[0] = ['DAG', 2 * pk, 'Je las 1 dd als twee keer per dag. 1 dd betekent één keer per dag.'];
-    return { tekst: 'Voorschrift: metoprolol ' + freq + ' dd ' + dosis + ' mg. De tabletten zijn ' + st + ' mg. Volgens de bijsluiter mag je deze tablet halveren. Hoeveel tabletten krijgt de patiënt per dag?', eenheid: 'tabletten per dag', middel: 'metoprolol',
+    return { tekst: 'Voorschrift: metoprololtartraat ' + freq + ' dd ' + dosis + ' mg. De tabletten zijn ' + st + ' mg. Volgens de bijsluiter mag je deze tablet halveren. Hoeveel tabletten krijgt de patiënt per dag?', eenheid: 'tabletten per dag', middel: 'metoprololtartraat',
       routes: [a, freq * dosis / st, naar(maal(per(q(dosis, 'mg'), per(q(st, 'mg'), q(1, 'tablet'))), { w: freq, e: {} }), { tablet: 1 })],
       fouten: f,
       stappen: [freq + ' dd betekent ' + freq + ' keer per dag.', 'Per keer: ' + dosis + ' : ' + st + ' = ' + nl(pk) + ' tablet.', 'Per dag: ' + freq + ' × ' + nl(pk) + ' = ' + nl(a) + ' tablet' + (a === 1 ? '' : 'ten') + '.'] };
@@ -864,11 +864,11 @@
     return null;
   }
 
-  /* Getal met eenheid in goed Nederlands: 1 druppel, een halve tablet, 1½ tablet. */
+  /* Getal met eenheid in goed Nederlands: 1 druppel, ½ tablet, 1½ tablet. */
   function metEenheid(w, eenheid, dec) {
     if (/^tabletten/.test(eenheid)) { /* ook 'tabletten per dag': 1 tablet per dag */
       var rest = eenheid.slice('tabletten'.length);
-      if (w === 0.5) return 'een halve tablet' + rest;
+      if (w === 0.5) return '½ tablet' + rest;
       if (w === 1) return '1 tablet' + rest;
       if (w % 1 === 0.5 && w < 10) return Math.floor(w) + '½ tablet' + rest;
       return nl(w) + ' tabletten' + rest;
