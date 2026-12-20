@@ -46,7 +46,7 @@ function kop(diepte, titel, omschrijving, url, ld) {
 <link rel="stylesheet" href="${p}huisstijl/op-niveau.css">
 <link rel="stylesheet" href="${p}site.css?v=34">
 <link rel="stylesheet" href="${p}voorpagina.css?v=18">
-<link rel="stylesheet" href="${p}vindbaar.css?v=1">
+<link rel="stylesheet" href="${p}vindbaar.css?v=2">
 <script src="${p}js/winkel.js"></script>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
