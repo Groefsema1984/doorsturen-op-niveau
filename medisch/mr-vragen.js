@@ -572,7 +572,7 @@
   SJ.VB06 = { domein: 'vocht', routes: [2, 3], trede: 3, titel: 'Vochtbeperking: hoeveel mag nog', maak: function (r) {
     var max = kies(r, [1000, 1500]); var drink = kies(r, [300, 450, 600]); var stand = kies(r, [10, 20]); var uur = kies(r, [8, 12]);
     var inf = stand * uur; var a = max - drink - inf; if (a <= 0) return null;
-    return { tekst: 'Een patiënt heeft een vochtbeperking van ' + max + ' ml per 24 uur. Sinds 00:00 uur dronk hij ' + drink + ' ml en liep er ' + uur + ' uur een infuus op ' + stand + ' ml per uur. Hoeveel ml mag hij de rest van het etmaal nog binnenkrijgen?', eenheid: 'ml',
+    return { tekst: 'Een patiënt heeft een vochtbeperking van ' + max + ' ml per 24 uur. Sinds 00:00 uur dronk de patiënt ' + drink + ' ml en liep er ' + uur + ' uur een infuus op ' + stand + ' ml per uur. Hoeveel ml mag hij de rest van het etmaal nog binnenkrijgen?', eenheid: 'ml',
       routes: [a, max - (drink + stand * uur), naar(q(max - drink, 'ml'), { ml: 1 }) - naar(maal(per(q(stand, 'ml'), q(1, 'uur')), q(uur, 'uur')), { ml: 1 })],
       fouten: [['VOL', max - drink, 'Je vergat het infuus mee te tellen. Ook infuusvocht telt mee in de vochtbeperking.'], ['STAP', max - drink - stand, 'Je telde het infuus maar één uur mee. Het liep ' + uur + ' uur: ' + stand + ' × ' + uur + '.'], ['STAP', drink + inf, 'Je gaf hoeveel de patiënt al binnen heeft. De vraag is hoeveel er nog mag.']],
       stappen: ['Infuus: ' + stand + ' × ' + uur + ' = ' + inf + ' ml.', 'Al binnen: ' + drink + ' + ' + inf + ' = ' + (drink + inf) + ' ml.', 'Nog toegestaan: ' + max + ' − ' + (drink + inf) + ' = ' + nl(a) + ' ml.'] };
@@ -632,26 +632,37 @@
     var basis = 'Een zuurstofcilinder van ' + vc + ' liter staat op ' + p + ' bar. De patiënt krijgt ' + min + ' minuten lang ' + lmin + ' liter per minuut. Reken zonder restdruk. ';
     if (route === 3) return { tekst: basis + 'Wat geeft de manometer daarna aan, in bar?', eenheid: 'bar',
       routes: [p - bar, p - lmin * min / vc, naar(per(maal(q(p, 'bar'), q(vc, 'l')), q(vc, 'l')), { bar: 1 }) - bar],
-      fouten: [['STAP', bar, 'Je gaf hoeveel bar er is gebruikt. Trek dat nog af van de begindruk.'], (p - l > 0 ? ['EEN', p - l, 'Je trok de liters af van de bar. Reken eerst om: liters : inhoud = bar.'] : ['EEN', l, 'Je gaf het aantal liter dat is verbruikt. Reken om naar bar (liters : inhoud) en trek dat af van de begindruk.']), ['TEK', p + bar, 'Je telde het verbruik erbij op. Verbruik gaat eraf.']],
+      fouten: [['STAP', bar, 'Je gaf hoeveel bar er is gebruikt. Trek dat nog af van de begindruk.'], (p - l > 0 ? ['EEN', p - l, 'Je trok de liters af van de bar. Reken eerst om: liters : inhoud = bar.'] : ['F10', p - bar * 2 > 0 ? p - bar * 2 : p - bar / 2, 'Je rekende het verbruik verkeerd om naar bar. Liters : inhoud van de cilinder = bar.']), ['T60', p - rond(l / 60 / vc, 1), 'Je deelde de minuten door 60. Het verbruik is liter per minuut × het aantal minuten.'], ['F10', p - bar / 10, 'Je verbruik is 10 keer te klein. Reken na: liters : inhoud = bar.']],
       stappen: ['Verbruikt: ' + min + ' × ' + lmin + ' = ' + l + ' liter.', 'In bar: ' + l + ' : ' + vc + ' = ' + bar + ' bar.', p + ' − ' + bar + ' = ' + (p - bar) + ' bar.'] };
     return { tekst: basis + 'Hoeveel bar is er verbruikt?', eenheid: 'bar',
       routes: [bar, lmin * min / vc, naar(per(maal(per(q(lmin, 'l'), q(1, 'min')), q(min, 'min')), q(vc, 'l')), {}) ],
-      fouten: [['EEN', l, 'Je gaf het aantal liter. Deel door de inhoud van de cilinder om bar te krijgen.'], ['OMG', l * vc, 'Je vermenigvuldigde met de inhoud. Van liters naar bar deel je door de inhoud.'], ['TEK', p - bar, 'Je gaf wat er nog over is. De vraag is hoeveel er verbruikt is.']],
+      fouten: [(l < p ? ['EEN', l, 'Je gaf het aantal liter. Deel door de inhoud van de cilinder om bar te krijgen.'] : ['T60', rond(l / 60 / vc, 1), 'Je deelde de minuten door 60. Het verbruik is liter per minuut × het aantal minuten.']), ['TEK', p - bar, 'Je gaf wat er nog over is. De vraag is hoeveel er verbruikt is.'], ['F10', bar * 10 < p ? bar * 10 : rond(bar / 10, 1), bar * 10 < p ? 'Je verbruik is 10 keer te groot. Reken na: liters : inhoud = bar.' : 'Je verbruik is 10 keer te klein. Reken na: liters : inhoud = bar.']],
       stappen: ['Verbruikt: ' + min + ' × ' + lmin + ' = ' + l + ' liter.', 'In bar: ' + l + ' : ' + vc + ' = ' + bar + ' bar.'] };
   } };
 
-  SJ.VM08 = { domein: 'vast', routes: [1, 2, 3], trede: 1, titel: 'Tabletten voor een periode', maak: function (r) {
-    var freq = kies(r, [3, 4]); var pk = kies(r, [1, 2]); var dagen = kies(r, [3, 5, 7]); var a = freq * pk * dagen;
-    return { tekst: 'Voorschrift: ' + freq + ' dd ' + pk + ' tablet' + (pk > 1 ? 'ten' : '') + ' paracetamol 500 mg (' + freq + ' keer per dag ' + pk + (pk > 1 ? ' tabletten' : ' tablet') + '). Hoeveel tabletten heb je nodig voor ' + dagen + ' dagen?', eenheid: 'tabletten in totaal', middel: 'paracetamol',
+  SJ.VM08 = { domein: 'vast', routes: [1, 2, 3], trede: 1, titel: 'Tabletten voor een periode', maak: function (r, route) {
+    var pk = kies(r, [1, 2]); var uurTussen = route === 3 ? kies(r, [6, 8]) : 0; var freq = route === 3 ? 24 / uurTussen : kies(r, [3, 4]);
+    var dagen = route === 3 ? kies(r, [10, 14]) : kies(r, [3, 5, 7]); var a = freq * pk * dagen;
+    var vs = route === 3 ? 'elke ' + uurTussen + ' uur ' + pk + ' tablet' + (pk > 1 ? 'ten' : '') + ' paracetamol 500 mg' : freq + ' dd ' + pk + ' tablet' + (pk > 1 ? 'ten' : '') + ' paracetamol 500 mg (' + freq + ' keer per dag ' + pk + (pk > 1 ? ' tabletten' : ' tablet') + ')';
+    var f = [['DAG', freq * pk, 'Je rekende maar één dag uit. Doe dat nog × ' + dagen + ' dagen.'], ['DAG', freq * pk * (dagen - 1), 'Je telde een dag te weinig. Het gaat om ' + dagen + ' hele dagen: × ' + dagen + '.']];
+    if (route === 3) f.unshift(['DAG', uurTussen * pk * dagen, 'Je las "elke ' + uurTussen + ' uur" als ' + uurTussen + ' keer per dag. Elke ' + uurTussen + ' uur is 24 : ' + uurTussen + ' = ' + freq + ' keer per dag.']);
+    if (pk > 1) f.push(['DAG', freq * dagen, 'Je vergat dat de patiënt per keer ' + pk + ' tabletten krijgt.']);
+    f.push(['DAG', pk * dagen, 'Je vergat dat de patiënt ' + freq + ' keer per dag tabletten krijgt.']);
+    f.push(['DAG', freq * pk * (dagen + 1), 'Je telde een dag te veel. Het gaat om ' + dagen + ' dagen: × ' + dagen + '.']);
+    return { tekst: 'Voorschrift: ' + vs + '. Hoeveel tabletten heb je nodig voor ' + dagen + ' dagen?', eenheid: 'tabletten in totaal', middel: 'paracetamol',
       routes: [a, dagen * freq * pk, naar(maal(per(q(freq * pk, 'tablet'), q(24, 'uur')), q(dagen * 24, 'uur')), { tablet: 1 })],
-      fouten: [['DAG', freq * pk, 'Je rekende maar één dag uit. Doe dat nog × ' + dagen + ' dagen.'], ['DAG', freq * dagen, 'Je vergat dat de patiënt per keer ' + pk + ' tabletten krijgt.'], ['DAG', pk * dagen, 'Je vergat dat de patiënt ' + freq + ' keer per dag tabletten krijgt.']],
-      stappen: ['Per dag: ' + freq + ' × ' + pk + ' = ' + (freq * pk) + ' tabletten.', (freq * pk) + ' × ' + dagen + ' dagen = ' + a + ' tabletten.'] };
+      fouten: f,
+      stappen: (route === 3 ? ['Elke ' + uurTussen + ' uur: 24 : ' + uurTussen + ' = ' + freq + ' keer per dag.'] : []).concat(['Per dag: ' + freq + ' × ' + pk + ' = ' + (freq * pk) + ' tablet' + (freq * pk > 1 ? 'ten' : '') + '.', (freq * pk) + ' × ' + dagen + ' dagen = ' + a + ' tabletten.']) };
   } };
 
   SJ.VM09 = { domein: 'vast', routes: [2, 3], trede: 2, titel: 'Tabletten per dag met dd-voorschrift', maak: function (r) {
     var dosis = kies(r, [25, 50, 100]); var st = kies(r, [50, 100]); var freq = kies(r, [1, 2]); var pk = dosis / st;
     if ([0.5, 1, 2].indexOf(pk) < 0) return null; var a = freq * pk;
-    var f = [['DAG', pk, 'Je rekende per keer. Het voorschrift is ' + freq + ' dd: doe nog × ' + freq + '.'], ['OMG', freq * st / dosis, 'Je deelde de sterkte door de dosis. Het aantal tabletten = dosis : sterkte.'], ['EEN', freq * dosis, 'Je gaf het aantal mg per dag, niet het aantal tabletten.']];
+    var f = [['DAG', pk, 'Je rekende per keer. Het voorschrift is ' + freq + ' dd: doe nog × ' + freq + '.'], ['OMG', freq * st / dosis, 'Je deelde de sterkte door de dosis. Het aantal tabletten = dosis : sterkte.'], ['DAG', 3 * pk, 'Je las het voorschrift als drie keer per dag. ' + freq + ' dd betekent ' + freq + ' keer per dag.']];
+    if (pk === 1) f.push(['OMG', freq / 2, 'Je halveerde de tablet, maar de dosis is gelijk aan de sterkte. Per keer is het 1 hele tablet.']);
+    f.push(['DAG', 4 * pk, 'Je las het voorschrift als vier keer per dag. ' + freq + ' dd betekent ' + freq + ' keer per dag.']);
+    if (pk === 2) f.push(['OMG', freq * 4, 'Je rekende met een halve tablet per 25 mg. Reken dosis : sterkte: per keer zijn het 2 tabletten.']);
+    if (pk % 1) f.splice(2, 0, ['AFR', freq * Math.ceil(pk), 'Je rondde af naar hele tabletten. Deze tablet mag je volgens de bijsluiter halveren, dus een halve tablet kan.']);
     if (freq === 1) f[0] = ['DAG', 2 * pk, 'Je las 1 dd als twee keer per dag. 1 dd betekent één keer per dag.'];
     return { tekst: 'Voorschrift: metoprolol ' + freq + ' dd ' + dosis + ' mg. De tabletten zijn ' + st + ' mg. Volgens de bijsluiter mag je deze tablet halveren. Hoeveel tabletten krijgt de patiënt per dag?', eenheid: 'tabletten per dag', middel: 'metoprolol',
       routes: [a, freq * dosis / st, naar(maal(per(q(dosis, 'mg'), per(q(st, 'mg'), q(1, 'tablet'))), { w: freq, e: {} }), { tablet: 1 })],
@@ -670,10 +681,10 @@
   SJ.VB08 = { domein: 'vocht', routes: [3], trede: 3, titel: 'Urineproductie in ml/kg/uur', maak: function (r) {
     var kg = kies(r, [60, 70, 80, 90, 100]); var uur = kies(r, [4, 6, 8]); var urine = kies(r, [160, 200, 240, 300, 360, 480]);
     var exact = urine / uur / kg; var a = rond(exact, 2); if (exact < 0.2 || exact > 2) return null;
-    return { tekst: 'Een patiënt van ' + kg + ' kg heeft in ' + uur + ' uur ' + urine + ' ml urine geproduceerd. Hoeveel ml/kg/uur is dat? Rond af op twee decimalen. (Ter informatie: minder dan 0,5 ml/kg/uur meld je volgens het protocol.)', eenheid: 'ml/kg/uur',
+    return { tekst: 'Een patiënt van ' + kg + ' kg heeft in ' + uur + ' uur ' + urine + ' ml urine geproduceerd. Hoeveel ml/kg/uur is dat? Rond af op twee decimalen. (Ter informatie: minder dan 0,5 ml/kg/uur meld je volgens het protocol.)', eenheid: 'ml/kg/uur', dec: 2,
       routes: [a, rond(urine / kg / uur, 2), rond(naar(per(per(q(urine, 'ml'), q(uur, 'uur')), q(kg, 'kg')), { ml: 1, uur: -1, kg: -1 }), 2)],
       fouten: [['STAP', rond(urine / uur, 2), 'Je rekende ml per uur uit. Deel nog door het gewicht.'], ['STAP', rond(urine / kg, 2), 'Je vergat te delen door het aantal uren.'], ['OMG', rond(kg * uur / urine, 2), 'Je draaide de deling om. Ml/kg/uur = ml : uren : kg.']],
-      stappen: ['Per uur: ' + urine + ' : ' + uur + ' = ' + nl(rond(urine / uur, 2)) + ' ml.', 'Per kg: ' + nl(rond(urine / uur, 2)) + ' : ' + kg + ' = ' + nl(rond(exact, 4)) + '.', 'Afgerond: ' + nl(a) + ' ml/kg/uur.'] };
+      stappen: ['Per uur: ' + urine + ' : ' + uur + ' = ' + nl(rond(urine / uur, 2)) + ' ml.', 'Per kg: ' + nl(rond(urine / uur, 2)) + ' : ' + kg + ' = ' + nl(rond(exact, 4)) + '.', 'Afgerond op twee decimalen: ' + metEenheid(a, 'ml/kg/uur', 2) + '.'] };
   } };
 
   SJ.CA05 = { domein: 'infusie', routes: [3], trede: 3, titel: 'Casus: pomp stond stil', maak: function (r) {
@@ -697,16 +708,16 @@
   SJ.EX01 = { domein: 'basis', routes: [1, 2, 3], trede: 2, titel: 'BMI berekenen', maak: function (r, route) {
     var m = kies(r, [1.6, 1.65, 1.7, 1.75, 1.8]); var kg = 50 + Math.floor(r() * 56); var dec = route === 3 ? 1 : 0;
     var mm = m * m; var bmi = rond(kg / mm, dec); if (bmi < 17 || bmi > 35) return null;
-    return { tekst: 'Een patiënt weegt ' + kg + ' kg en is ' + nl(m) + ' meter lang. Wat is de BMI? BMI = gewicht in kg : (lengte in m × lengte in m). Rond af op ' + (dec ? 'één decimaal' : 'een heel getal') + '.', eenheid: '',
+    return { tekst: 'Een patiënt weegt ' + kg + ' kg en is ' + nl(m) + ' meter lang. Wat is de BMI? BMI = gewicht in kg : (lengte in m × lengte in m). Rond af op ' + (dec ? 'één decimaal' : 'een heel getal') + '.', eenheid: '', dec: dec,
       routes: [bmi, rond(kg / m / m, dec), rond(kg * 10000 / Math.round(mm * 10000), dec)],
       fouten: [['STAP', rond(kg / m, dec), 'Je deelde maar één keer door de lengte. BMI = gewicht : (lengte × lengte).'], ['REK', rond(kg / (2 * m), dec), 'Je rekende lengte × 2 in plaats van lengte × lengte.'], ['OMG', rond(kg * mm, dec), 'Je vermenigvuldigde met lengte × lengte in plaats van erdoor te delen.']],
-      stappen: ['Lengte × lengte: ' + nl(m) + ' × ' + nl(m) + ' = ' + nl(rond(mm, 4)) + '.', kg + ' : ' + nl(rond(mm, 4)) + ' = ' + nl(rond(kg / mm, 3)) + '. Rond pas aan het eind af.', 'Afgerond op ' + (dec ? 'één decimaal' : 'een heel getal') + ': ' + nl(bmi) + '.'] };
+      stappen: ['Lengte × lengte: ' + nl(m) + ' × ' + nl(m) + ' = ' + nl(rond(mm, 4)) + '.', kg + ' : ' + nl(rond(mm, 4)) + ' = ' + nl(rond(kg / mm, 3)) + '. Rond pas aan het eind af.', 'Afgerond op ' + (dec ? 'één decimaal' : 'een heel getal') + ': ' + metEenheid(bmi, '', dec) + '.'] };
   } };
 
   SJ.EX02 = { domein: 'basis', routes: [1, 2, 3], trede: 2, titel: 'Gewichtsverlies in procent', maak: function (r) {
     var oud = kies(r, [50, 60, 75, 80, 100]); var pr = kies(r, [4, 5, 10, 20]); var verschil = oud * pr / 100; var nieuw = oud - verschil;
     if (Math.abs(rond(verschil, 1) - verschil) > 1e-9) return null;
-    return { tekst: 'Een patiënt woog ' + nl(oud) + ' kg en weegt nu ' + nl(nieuw) + ' kg. Hoeveel procent is hij afgevallen?', eenheid: '%',
+    return { tekst: 'Een patiënt woog ' + nl(oud) + ' kg en weegt nu ' + nl(nieuw) + ' kg. Hoeveel procent is de patiënt afgevallen?', eenheid: '%',
       routes: [pr, verschil / oud * 100, (oud - nieuw) * 100 / oud],
       fouten: [['PRC', verschil, 'Je gaf het aantal kg dat de patiënt afviel, niet het procent. Deel het verschil door het oude gewicht en doe × 100.'], ['OMG', verschil / nieuw * 100, 'Je deelde door het nieuwe gewicht. Procent verlies reken je uit tegen het oude gewicht.'], ['PRC', verschil / oud, 'Je vergat × 100. ' + nl(verschil / oud) + ' is een deel van het geheel, nog geen procent.']],
       stappen: ['Afgevallen: ' + nl(oud) + ' − ' + nl(nieuw) + ' = ' + nl(verschil) + ' kg.', nl(verschil) + ' : ' + nl(oud) + ' × 100 = ' + nl(pr) + '%.'] };
@@ -748,25 +759,27 @@
       if (o.middel && /^(heparine|morfine|kaliumchloride|insuline|dopamine)/.test(o.middel)) o.stappen = o.stappen.concat('Dit is een hoogrisicomiddel. Op de afdeling laat je de berekening altijd dubbel controleren door een collega.');
       for (var j = opties.length - 1; j > 0; j--) { var k = Math.floor(r() * (j + 1)); var t = opties[j]; opties[j] = opties[k]; opties[k] = t; }
       return { id: id, domein: sj.domein, titel: sj.titel, trede: sj.trede, tekst: o.tekst, eenheid: o.eenheid, middel: o.middel || null,
-        juist: juist, routes: o.routes, opties: opties.map(function (x) { return { tekst: metEenheid(x.w, o.eenheid), w: x.w, goed: !!x.goed, fout: x.fout || null, uitleg: x.uitleg || null, vul: !!x.vul }; }),
+        juist: juist, routes: o.routes, opties: opties.map(function (x) { return { tekst: metEenheid(x.w, o.eenheid, o.dec), w: x.w, goed: !!x.goed, fout: x.fout || null, uitleg: x.uitleg || null, vul: !!x.vul }; }),
         stappen: o.stappen };
     }
     return null;
   }
 
   /* Getal met eenheid in goed Nederlands: 1 druppel, een halve tablet, 1½ tablet. */
-  function metEenheid(w, eenheid) {
-    if (eenheid === 'tabletten') {
-      if (w === 0.5) return 'een halve tablet';
-      if (w === 1) return '1 tablet';
-      if (w % 1 === 0.5 && w < 10) return Math.floor(w) + '½ tablet';
-      return nl(w) + ' tabletten';
+  function metEenheid(w, eenheid, dec) {
+    if (/^tabletten/.test(eenheid)) { /* ook 'tabletten per dag': 1 tablet per dag */
+      var rest = eenheid.slice('tabletten'.length);
+      if (w === 0.5) return 'een halve tablet' + rest;
+      if (w === 1) return '1 tablet' + rest;
+      if (w % 1 === 0.5 && w < 10) return Math.floor(w) + '½ tablet' + rest;
+      return nl(w) + ' tabletten' + rest;
     }
     if (eenheid === 'tijd') return klok(w) + ' uur';
-    if (!eenheid) return nl(w);
-    if (eenheid === '%') return nl(w) + '%';
+    var getal = dec ? w.toFixed(dec).replace('.', ',') : nl(w); /* 31,0 of 0,20 als de vraag om decimalen vraagt */
+    if (!eenheid) return getal;
+    if (eenheid === '%') return getal + '%';
     if (/^druppels/.test(eenheid) && w === 1) return '1 ' + eenheid.replace('druppels', 'druppel');
-    return nl(w) + ' ' + eenheid;
+    return getal + ' ' + eenheid;
   }
 
   function sjablonenVoor(route, domein) {

@@ -224,21 +224,26 @@
    * geen uitleg tussendoor. Toetsklaar bij 90% of meer (eigen norm, zoals de deeltoetsen op veel opleidingen een 9 vragen). */
   function proeftoets() {
     var doms = domeinen().filter(function (d) { return d.id !== 'basis'; });
-    var lijst = [];
-    for (var i = 0; i < 40; i++) {
-      var d = doms[i % doms.length];
-      var ids = MR.sjablonenVoor(staat.route, d.id);
-      var hoog = ids.filter(function (id) { return MR.SJ[id].trede > 1; });
-      var pool = hoog.length && i % 3 ? hoog : ids, o = null;
-      /* Nooit twee keer dezelfde som en hoogstens drie keer hetzelfde sjabloon in één proeftoets. */
-      for (var poging = 0; poging < 25; poging++) {
-        var kandidaat = MR.maak(pool[Math.floor(Math.random() * pool.length)], staat.route);
-        var zelfde = lijst.filter(function (x) { return x.id === kandidaat.id; }).length;
-        o = kandidaat;
-        if (zelfde < 3 && !lijst.some(function (x) { return x.tekst === kandidaat.tekst; })) break;
+    /* Eerlijke trekking: elk domein krijgt (bijna) evenveel sommen, binnen een domein komt eerst elk
+     * sjabloon aan de beurt voordat er een terugkomt (zwaardere tredes twee keer in de zak), en nooit
+     * twee keer dezelfde som. */
+    function schud(a) { for (var j = a.length - 1; j > 0; j--) { var k = Math.floor(Math.random() * (j + 1)); var tmp = a[j]; a[j] = a[k]; a[k] = tmp; } return a; }
+    var lijst = [], aantal = {}, volgorde = schud(doms.slice());
+    doms.forEach(function (d) { aantal[d.id] = Math.floor(40 / doms.length); });
+    for (var x = 0; x < 40 % doms.length; x++) aantal[volgorde[x].id]++;
+    doms.forEach(function (d) {
+      var ids = MR.sjablonenVoor(staat.route, d.id), zak = [];
+      function vul() { ids.forEach(function (id) { zak.push(id); if (MR.SJ[id].trede > 1) zak.push(id); }); schud(zak); }
+      for (var i = 0; i < aantal[d.id]; i++) {
+        var o = null;
+        for (var poging = 0; poging < 25; poging++) {
+          if (!zak.length) vul();
+          o = MR.maak(zak.pop(), staat.route);
+          if (!lijst.some(function (y) { return y.tekst === o.tekst; })) break;
+        }
+        lijst.push(o);
       }
-      lijst.push(o);
-    }
+    });
     for (var j = lijst.length - 1; j > 0; j--) { var k = Math.floor(Math.random() * (j + 1)); var tmp = lijst[j]; lijst[j] = lijst[k]; lijst[k] = tmp; }
     var antwoorden = [], eind = Date.now() + 120 * 60000, klok = null;
     function tik() {
@@ -296,6 +301,8 @@
    * Twee keer dezelfde denkfout? Dan eerst de basisopgave die erbij hoort. */
   function kiesSjabloon(dom) {
     var ids = MR.sjablonenVoor(staat.route, dom), niv = niveau(dom);
+    /* Bijna toetsklaar (score >= 80%): oefen op de hoogste trede, anders is groen nooit te halen. */
+    if (bijna(dom)) niv = hoogsteTrede(dom);
     var op = ids.filter(function (id) { return MR.SJ[id].trede === niv; });
     var tot = ids.filter(function (id) { return MR.SJ[id].trede <= niv; });
     var pool = op.length && Math.random() < 0.7 ? op : tot.length ? tot : ids;
