@@ -97,7 +97,7 @@ ${VOET}`;
 const ldPagina = (url, naam, omschr, extra = {}) => ({ '@context': 'https://schema.org', '@graph': [
   { '@type': 'LearningResource', '@id': url, url, name: naam, description: omschr, inLanguage: 'nl-NL', isPartOf: { '@id': SITE + '#website' }, publisher: { '@id': SITE + '#organisatie' },
     educationalLevel: 'hbo (pabo, eerste jaar)', learningResourceType: 'oefenopgaven met uitwerking', isAccessibleForFree: true, dateModified: VANDAAG,
-    about: { '@type': 'Thing', name: 'Landelijke reken- en wiskundetoets pabo (RWT)' }, ...extra },
+    keywords: 'pabo-rekentoets, RWT, reken- en wiskundetoets pabo', ...extra },
   { '@type': 'BreadcrumbList', itemListElement: [['Pabo op Niveau', SITE + 'pabo/'], ['Rekentoets (RWT)', SITE + 'pabo/rekentoets/'], [naam, url]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: u })) },
 ] });
 

@@ -105,7 +105,7 @@ for (const [i, g] of REKENEN.entries()) {
   const faq = [...g.faq, ...ALGEMEEN_FAQ];
   const ld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'WebPage', '@id': url, url, name: g.titel, description: g.omschrijving, inLanguage: 'nl-NL', isPartOf: { '@id': SITE + '#website' }, publisher: { '@id': SITE + '#organisatie' }, dateModified: VANDAAG,
-      about: { '@type': 'Thing', name: `Rekenen ${g.groep}` }, audience: { '@type': 'Audience', audienceType: 'ouders' } },
+      keywords: `rekenen ${g.groep}, rekenen oefenen ${g.groep}`, audience: { '@type': 'Audience', audienceType: 'ouders' } },
     kruimel([['Op Niveau', SITE], ['Oefenen per groep', SITE + 'oefenen/'], [`Rekenen ${g.kort.toLowerCase()}`, url]]),
     faqLd(url, faq),
   ] };
