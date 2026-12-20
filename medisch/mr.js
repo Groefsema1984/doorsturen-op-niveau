@@ -77,6 +77,57 @@
   }
 
 
+  /* Ronde 3: een oefenetiket als plaatje bij de som, zodat je leert lezen wat er op een verpakking staat.
+   * Verzonnen opmaak zonder merknaam; alles als SVG-attributen (de CSP staat geen inline style toe). */
+  function etiket(b) {
+    var svg = document.createElementNS(SVG, 'svg');
+    svg.setAttribute('viewBox', '0 0 340 132'); svg.setAttribute('class', 'm-etiket'); svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', 'Etiket: ' + b.naam + ', ' + b.vorm + ', ' + b.sterkte + (b.extra ? ', ' + b.extra : ''));
+    function v(tag, at, tekst) { var e = document.createElementNS(SVG, tag); Object.keys(at).forEach(function (k) { e.setAttribute(k, at[k]); }); if (tekst != null) e.textContent = tekst; svg.appendChild(e); return e; }
+    var kl = b.let ? '#C5221F' : '#0C1D48';
+    /* verpakking links */
+    if (b.soort === 'fles') { v('rect', { x: 26, y: 8, width: 24, height: 14, rx: 3, fill: '#5A6478' }); v('path', { d: 'M18 28 Q18 22 26 22 L50 22 Q58 22 58 28 L58 120 Q58 126 52 126 L24 126 Q18 126 18 120 Z', fill: '#E9C99A', stroke: '#8A6D3B', 'stroke-width': 2 }); }
+    else if (b.soort === 'doos') { v('rect', { x: 8, y: 30, width: 62, height: 80, rx: 4, fill: '#EEF0F5', stroke: '#5A6478', 'stroke-width': 2 }); v('rect', { x: 8, y: 30, width: 62, height: 14, fill: kl }); v('circle', { cx: 39, cy: 80, r: 14, fill: '#fff', stroke: '#5A6478', 'stroke-width': 2 }); if (b.extra) v('line', { x1: 25, y1: 80, x2: 53, y2: 80, stroke: '#5A6478', 'stroke-width': 2 }); }
+    else if (b.soort === 'ampul') { v('path', { d: 'M32 10 L46 10 L46 30 Q54 36 54 46 L54 118 Q54 124 48 124 L30 124 Q24 124 24 118 L24 46 Q24 36 32 30 Z', fill: '#DDEBF7', stroke: '#5A7FA6', 'stroke-width': 2 }); v('line', { x1: 28, y1: 34, x2: 50, y2: 34, stroke: kl, 'stroke-width': 3 }); }
+    else { v('rect', { x: 22, y: 10, width: 34, height: 12, rx: 2, fill: kl }); v('rect', { x: 16, y: 22, width: 46, height: 102, rx: 6, fill: '#DDEBF7', stroke: '#5A7FA6', 'stroke-width': 2 }); }
+    /* etiket rechts */
+    v('rect', { x: 82, y: 6, width: 250, height: 120, rx: 8, fill: '#fff', stroke: kl, 'stroke-width': 2 });
+    v('rect', { x: 82, y: 6, width: 250, height: 26, rx: 8, fill: kl });
+    v('rect', { x: 82, y: 22, width: 250, height: 10, fill: kl });
+    v('text', { x: 94, y: 25, fill: '#fff', 'font-size': 15, 'font-weight': 700 }, b.naam.toUpperCase());
+    v('text', { x: 94, y: 52, fill: '#1B2433', 'font-size': 13 }, b.vorm);
+    v('text', { x: 94, y: 82, fill: '#1B2433', 'font-size': 24, 'font-weight': 700 }, b.sterkte);
+    if (b.extra) v('text', { x: 94, y: 104, fill: b.let ? '#C5221F' : '#1B2433', 'font-size': 13, 'font-weight': b.let ? 700 : 400 }, b.extra);
+    v('text', { x: 94, y: 120, fill: '#6B7385', 'font-size': 9 }, 'Oefenetiket, geen echt product');
+    return svg;
+  }
+
+  /* Rekenmachine (ronde 3): dezelfde kern als Pabo op Niveau (rekenmachine.js, OPN_RM; wijzigingen kopiëren en
+   * thread 11 inlichten). Alleen de toetsen van een gewone rekenmachine, zoals bij de toets medisch rekenen. */
+  var RM_TOETSEN = ['7', '8', '9', ':', '4', '5', '6', '×', '1', '2', '3', '−', '0', ',', '(', '+', ')', '⌫', 'C', '='];
+  function rekenmachine() {
+    var vak = el('div', 'm-rmvak');
+    var open = el('button', 'on-knop vp-knop-navy m-rmknop', 'Rekenmachine'); open.type = 'button'; open.setAttribute('aria-expanded', 'false');
+    vak.appendChild(open);
+    open.addEventListener('click', function () {
+      var bestaand = vak.querySelector('.m-rm');
+      if (bestaand) { bestaand.hidden = !bestaand.hidden; open.setAttribute('aria-expanded', String(!bestaand.hidden)); return; }
+      if (!window.OPN_RM) return;
+      var rm = window.OPN_RM.nieuw();
+      var doos = el('div', 'm-rm'); doos.setAttribute('role', 'group'); doos.setAttribute('aria-label', 'Rekenmachine');
+      var uit = el('output', null, '0'); uit.setAttribute('aria-live', 'polite'); doos.appendChild(uit);
+      var raster = el('div');
+      RM_TOETSEN.forEach(function (k) {
+        var b = el('button', /[0-9,]/.test(k) ? '' : 'op', k); b.type = 'button';
+        if (k === '⌫') b.setAttribute('aria-label', 'Wis het laatste teken'); if (k === 'C') b.setAttribute('aria-label', 'Wis alles');
+        b.addEventListener('click', function () { uit.textContent = rm.druk(k).scherm() || '0'; uit.scrollLeft = uit.scrollWidth; });
+        raster.appendChild(b);
+      });
+      doos.appendChild(raster); vak.appendChild(doos); open.setAttribute('aria-expanded', 'true');
+    });
+    return vak;
+  }
+
   /* Uitleg bij een som: bij een fout de denkfout met uitleg, en altijd de uitwerking in stappen. */
   function uitlegBlok(o, x) {
     var blok = el('div', 'm-uitleg');
@@ -168,7 +219,17 @@
     var onder = el('div', 'm-balk');
     onder.appendChild(knop('Andere opleiding', 'on-knop vp-knop-navy', kiesRoute));
     if (getoetst.length) onder.appendChild(knop('Volledige instaptoets opnieuw', 'on-knop vp-knop-navy', function () { instap(); }));
-    if (getoetst.length) balk.appendChild(knop('Proeftoets (40 sommen)', 'on-knop vp-knop-navy', proeftoets));
+    if (getoetst.length) {
+      balk.appendChild(knop('Willekeurige proeftoets (40 sommen)', 'on-knop vp-knop-navy', function () { proeftoets(0); }));
+      var ex = el('div', 'm-examens'); ex.appendChild(el('h2', null, 'Vaste proeftoetsen'));
+      ex.appendChild(el('p', 'm-meta', 'Elke vaste proeftoets heeft altijd dezelfde 40 sommen. Zo zie je of je vooruitgaat.'));
+      var rij3 = el('div', 'm-balk');
+      [1, 2, 3, 4].forEach(function (n) {
+        var u = (r().examens || {})[n];
+        rij3.appendChild(knop('Proeftoets ' + n + (u ? ' (' + Math.round(u.goed / u.van * 100) + '%)' : ''), 'on-knop vp-knop-navy', function () { proeftoets(n); }));
+      });
+      ex.appendChild(rij3); app.appendChild(ex);
+    }
     if (r().proef) app.insertBefore(el('p', 'm-meta', 'Laatste proeftoets: ' + r().proef.goed + ' van de ' + r().proef.van + ' goed (' + r().proef.datum.split('-').reverse().join('-') + ').'), ringen);
     app.appendChild(onder);
   }
@@ -194,11 +255,13 @@
       var o = lijst[n];
       var kaart = el('div', 'm-kaart');
       kaart.appendChild(el('div', 'm-meta', 'Instaptoets · som ' + (n + 1) + ' van ' + lijst.length + ' · ' + domNaam(o.domein)));
+      if (o.beeld) kaart.appendChild(etiket(o.beeld));
       kaart.appendChild(el('p', 'm-vraag', o.tekst));
       var opties = el('div', 'm-opties');
       var gekozen = false; /* dubbelklik telt maar één keer */
       o.opties.forEach(function (x) { opties.appendChild(knop(x.tekst, 'm-optie', function () { if (gekozen) return; gekozen = true; antwoorden.push(x); vraag(n + 1); })); });
       kaart.appendChild(opties);
+      kaart.appendChild(rekenmachine());
       app.appendChild(kaart);
     }
     vraag(0);
@@ -234,12 +297,17 @@
 
   /* Proeftoets in de vorm van de landelijke toets: 40 meerkeuzesommen verdeeld over de domeinen, klok van 120 minuten,
    * geen uitleg tussendoor. Toetsklaar bij 90% of meer (eigen norm, zoals de deeltoetsen op veel opleidingen een 9 vragen). */
-  function proeftoets() {
+  /* Vaste proeftoetsen (ronde 3): proeftoets 1 t/m 4 heeft per opleiding altijd dezelfde 40 sommen (vast zaad),
+   * zodat je kunt zien of je vooruitgaat en een docent naar dezelfde toets kan verwijzen. Zonder nummer: willekeurig. */
+  function zaadRng(z) { return function () { z = (z + 0x6D2B79F5) | 0; var x = Math.imul(z ^ (z >>> 15), 1 | z); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }; }
+  function proeftoets(nummer) {
+    nummer = typeof nummer === 'number' ? nummer : 0;
+    var rnd = nummer ? zaadRng(staat.route * 1000 + nummer * 37) : Math.random;
     var doms = domeinen().filter(function (d) { return d.id !== 'basis'; });
     /* Eerlijke trekking: elk domein krijgt (bijna) evenveel sommen, binnen een domein komt eerst elk
      * sjabloon aan de beurt voordat er een terugkomt (zwaardere tredes twee keer in de zak), en nooit
      * twee keer dezelfde som. */
-    function schud(a) { for (var j = a.length - 1; j > 0; j--) { var k = Math.floor(Math.random() * (j + 1)); var tmp = a[j]; a[j] = a[k]; a[k] = tmp; } return a; }
+    function schud(a) { for (var j = a.length - 1; j > 0; j--) { var k = Math.floor(rnd() * (j + 1)); var tmp = a[j]; a[j] = a[k]; a[k] = tmp; } return a; }
     var lijst = [], aantal = {}, volgorde = schud(doms.slice());
     doms.forEach(function (d) { aantal[d.id] = Math.floor(40 / doms.length); });
     for (var x = 0; x < 40 % doms.length; x++) aantal[volgorde[x].id]++;
@@ -250,20 +318,20 @@
         var o = null;
         for (var poging = 0; poging < 25; poging++) {
           if (!zak.length) vul();
-          o = MR.maak(zak.pop(), staat.route);
+          o = MR.maak(zak.pop(), staat.route, nummer ? rnd : undefined);
           if (!lijst.some(function (y) { return y.tekst === o.tekst; })) break;
         }
         lijst.push(o);
       }
     });
-    for (var j = lijst.length - 1; j > 0; j--) { var k = Math.floor(Math.random() * (j + 1)); var tmp = lijst[j]; lijst[j] = lijst[k]; lijst[k] = tmp; }
+    for (var j = lijst.length - 1; j > 0; j--) { var k = Math.floor(rnd() * (j + 1)); var tmp = lijst[j]; lijst[j] = lijst[k]; lijst[k] = tmp; }
     var antwoorden = [], eind = Date.now() + 120 * 60000, klok = null;
     function tik() {
       var rest = Math.max(0, eind - Date.now()), m = Math.floor(rest / 60000), s = Math.floor(rest / 1000) % 60;
       var k2 = document.getElementById('m-klok'); if (k2) k2.textContent = 'Nog ' + m + ':' + (s < 10 ? '0' : '') + s;
       if (!rest) { clearInterval(klok); while (antwoorden.length < lijst.length) antwoorden.push({ goed: false, fout: 'GEEN', tekst: 'geen antwoord' }); klaar(); }
     }
-    function klaar() { clearInterval(klok); proefUitslag(lijst, antwoorden); }
+    function klaar() { clearInterval(klok); proefUitslag(lijst, antwoorden, nummer); }
     function vraag(n) {
       if (n >= lijst.length) return klaar();
       leeg();
@@ -272,11 +340,13 @@
       var kop = el('div', 'm-meta', 'Proeftoets · som ' + (n + 1) + ' van ' + lijst.length + ' · ');
       var kl = el('span', null, ''); kl.id = 'm-klok'; kop.appendChild(kl);
       kaart.appendChild(kop);
+      if (o.beeld) kaart.appendChild(etiket(o.beeld));
       kaart.appendChild(el('p', 'm-vraag', o.tekst));
       var opties = el('div', 'm-opties');
       var gekozen = false; /* dubbelklik telt maar één keer */
       o.opties.forEach(function (x) { opties.appendChild(knop(x.tekst, 'm-optie', function () { if (gekozen) return; gekozen = true; antwoorden.push(x); vraag(n + 1); })); });
       kaart.appendChild(opties);
+      kaart.appendChild(rekenmachine());
       app.appendChild(kaart);
       tik();
     }
@@ -284,9 +354,10 @@
     vraag(0);
   }
 
-  function proefUitslag(lijst, antwoorden) {
+  function proefUitslag(lijst, antwoorden, nummer) {
     var goed = antwoorden.filter(function (x) { return x.goed; }).length;
     r().proef = { datum: new Date().toISOString().slice(0, 10), goed: goed, van: lijst.length };
+    if (nummer) { r().examens = r().examens || {}; r().examens[nummer] = { goed: goed, van: lijst.length, datum: r().proef.datum }; }
     var tel = {};
     lijst.forEach(function (o, i) { var x = antwoorden[i]; telAntwoord(o.domein, x.goed, o.trede); if (!x.goed && x.fout !== 'REK' && x.fout !== 'GEEN') tel[x.fout] = (tel[x.fout] || 0) + 1; if (!x.goed && x.fout !== 'GEEN') r().fouten[x.fout] = (r().fouten[x.fout] || 0) + 1; });
     bewaar();
@@ -333,6 +404,7 @@
     leeg();
     var kaart = el('div', 'm-kaart');
     kaart.appendChild(el('div', 'm-meta', (basis ? 'Eerst de basis · ' : domNaam(dom) + ' · ') + o.titel));
+    if (o.beeld) kaart.appendChild(etiket(o.beeld));
     kaart.appendChild(el('p', 'm-vraag', o.tekst));
     /* Open invoer (ronde 3): vanaf trede 2 typ je de helft van de keren zelf het antwoord. Zo kun je niet
      * gokken, en de app herkent ook dan de denkfout. Op de toets is het meerkeuze, dus dat blijft ook. */
@@ -365,6 +437,7 @@
       kaart.appendChild(opties);
       app.appendChild(kaart);
     }
+    kaart.appendChild(rekenmachine());
     var balk = el('div', 'm-balk');
     balk.appendChild(knop('Naar mijn dashboard', 'on-knop vp-knop-navy', dashboard));
     app.appendChild(balk);

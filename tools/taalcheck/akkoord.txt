@@ -266,6 +266,7 @@ MORFOLOGIK_RULE_NL_NL | Nordmann-den | Klopt. De Nordmann-den groeit van nature 
 MORFOLOGIK_RULE_NL_NL | Nordmannspar | De Nordmann-den (Nordmannspar) is de populairste kerstboom. Hij verliest weinig naalden. Eik, berk en wilg zijn loofbomen.
 MORFOLOGIK_RULE_NL_NL | Noviomagus | Nijmegen heette bij de Romeinen Noviomagus. De hoofdstad van het Romeinse Rijk was Rome.
 MORFOLOGIK_RULE_NL_NL | Odido-hack | ShinyHunters zei de FBI te hebben gehackt. Deze groep zat ook achter de Odido-hack.
+MORFOLOGIK_RULE_NL_NL | Oefenetiket | Oefenetiket, geen echt product
 MORFOLOGIK_RULE_NL_NL | Olaudah | In 1789 verscheen in Engeland het boek van Olaudah Equiano, een man die als kind tot slaaf was gemaakt. Hij beschreef de wreedheid van de slavernij en vroeg om 
 MORFOLOGIK_RULE_NL_NL | Olaudah | Olaudah Equiano werd als kind in Afrika gevangen en verkocht. In zijn boek uit 1789 schrijft hij over de reis (in eigen woorden): we lagen zo dicht op elkaar da
 MORFOLOGIK_RULE_NL_NL | Olaudah | Olaudah Equiano werd als kind in Afrika gevangen en verkocht. In zijn boek uit 1789 schrijft hij over de reis. In eigen woorden: we lagen zo dicht op elkaar dat
@@ -496,6 +497,7 @@ MORFOLOGIK_RULE_NL_NL | lived | 've lived
 MORFOLOGIK_RULE_NL_NL | lived | ’ve lived
 MORFOLOGIK_RULE_NL_NL | lois | Uit De l’esprit des lois (1748), vrij vertaald: “Er is geen vrijheid als de rechtsprekende macht niet gescheiden is van de wetgevende en de uitvoerende macht.”
 MORFOLOGIK_RULE_NL_NL | l’esprit | Uit De l’esprit des lois (1748), vrij vertaald: “Er is geen vrijheid als de rechtsprekende macht niet gescheiden is van de wetgevende en de uitvoerende macht.”
+MORFOLOGIK_RULE_NL_NL | m-rmknop | on-knop vp-knop-navy m-rmknop
 MORFOLOGIK_RULE_NL_NL | metoprololtartraat | De arts schrijft 75 mg metoprololtartraat voor. Een tablet bevat 50 mg en volgens de bijsluiter mag je hem halveren. Hoeveel tabletten geef je?
 MORFOLOGIK_RULE_NL_NL | mierenweg | Zo ontstaat er een echte mierenweg.
 MORFOLOGIK_RULE_NL_NL | murus | Een paar Latijnse woorden met hun betekenis: murus (muur), fenestra (venster), tegula (tegel), vinum (wijn).
@@ -515,6 +517,7 @@ MORFOLOGIK_RULE_NL_NL | né | Il est né, le divin Enfant
 MORFOLOGIK_RULE_NL_NL | né | Uit Oostenrijk komt "Stille Nacht". Uit de Verenigde Staten komt "Jingle Bells". Uit Duitsland komt "O Tannenbaum" en uit Frankrijk "Il est né".
 MORFOLOGIK_RULE_NL_NL | on-knop | on-knop on-knop-actie
 MORFOLOGIK_RULE_NL_NL | on-knop | on-knop vp-knop-navy
+MORFOLOGIK_RULE_NL_NL | on-knop | on-knop vp-knop-navy m-rmknop
 MORFOLOGIK_RULE_NL_NL | on-knop-actie | on-knop on-knop-actie
 MORFOLOGIK_RULE_NL_NL | on-knop-rand | on-knop-rand donker
 MORFOLOGIK_RULE_NL_NL | orgaan-op-een-chip | "Zulke methoden" zijn de orgaantjes uit menselijke cellen en de orgaan-op-een-chip.
@@ -600,6 +603,7 @@ MORFOLOGIK_RULE_NL_NL | uitgiftedag | Op de uitgiftedag zorgen ze ervoor dat ied
 MORFOLOGIK_RULE_NL_NL | verbandvraagstukken | Rekenen in verbandvraagstukken
 MORFOLOGIK_RULE_NL_NL | vinum | Een paar Latijnse woorden met hun betekenis: murus (muur), fenestra (venster), tegula (tegel), vinum (wijn).
 MORFOLOGIK_RULE_NL_NL | vp-knop-navy | on-knop vp-knop-navy
+MORFOLOGIK_RULE_NL_NL | vp-knop-navy | on-knop vp-knop-navy m-rmknop
 MORFOLOGIK_RULE_NL_NL | vraagraster | De proeftoets heeft zestig meerkeuzevragen in 120 minuten, verdeeld over de onderdelen zoals in de echte toets. Je kunt terugbladeren, vragen markeren en via he
 MORFOLOGIK_RULE_NL_NL | vraagraster | De proeftoets: klok, markeren en het vraagraster.
 MORFOLOGIK_RULE_NL_NL | vraagraster | Er zijn vier vaste proefexamens. Elk proefexamen heeft zestig meerkeuzevragen in 120 minuten, verdeeld over de onderdelen zoals in de echte toets. Je kunt terug

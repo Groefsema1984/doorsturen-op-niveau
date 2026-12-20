@@ -193,7 +193,7 @@
     var vs = st * aantal;
     if (aantal < 0.5 || aantal > 3) return null;
     var halfTekst = mid.breken ? ' Volgens de bijsluiter mag je deze tablet halveren.' : '';
-    return { tekst: 'Voorschrift: ' + nl(vs) + ' mg ' + mid.naam + ' per keer. Op de afdeling zijn tabletten van ' + nl(st) + ' mg.' + halfTekst + ' Hoeveel tabletten geef je per keer?', eenheid: 'tabletten', middel: mid.naam,
+    return { tekst: 'Voorschrift: ' + nl(vs) + ' mg ' + mid.naam + ' per keer. Op de afdeling zijn tabletten van ' + nl(st) + ' mg.' + halfTekst + ' Hoeveel tabletten geef je per keer?', eenheid: 'tabletten', beeld: { soort: 'doos', naam: mid.naam, vorm: 'tabletten', sterkte: nl(st) + ' mg per tablet', extra: mid.breken ? 'met breukstreep' : '' }, middel: mid.naam,
       routes: [vs / st, aantal, naar(per(q(vs, 'mg'), per(q(st, 'mg'), q(1, 'tablet'))), { tablet: 1 })],
       fouten: [['OMG', st / vs, "Je deelde de sterkte door het voorschrift. Het moet andersom: voorschrift gedeeld door sterkte."], ['F10', vs / st * 10, "Je antwoord is 10 keer te groot. Zoveel tabletten per keer geef je nooit; schat altijd eerst."], ['EEN', vs, "Je nam het aantal mg als aantal tabletten. Deel het voorschrift door de sterkte van één tablet."], ['DAG', aantal * 2, 'Je rekende voor twee keer. De vraag is hoeveel tabletten per keer.'], ['DAG', aantal * 3, 'Je rekende voor de hele dag (3 keer). De vraag is per keer.']],
       stappen: ['Voorschrift gedeeld door sterkte.', nl(vs) + ' mg : ' + nl(st) + ' mg = ' + metEenheid(vs / st, 'tabletten') + '.', vs === st ? 'Schatting: het voorschrift is gelijk aan de sterkte, dus precies één tablet.' : 'Schatting: het voorschrift is ' + (vs > st ? 'meer' : 'minder') + ' dan de sterkte van één tablet, dus ' + (vs > st ? 'meer' : 'minder') + ' dan één tablet.'] };
@@ -219,7 +219,7 @@
     var mid = MIDDELEN[kies(r, ['M03', 'M13'])];
     var ml = kies(r, mid.per_ml === 24 ? [5, 7.5, 10, 12.5, 15] : [2.5, 5, 7.5, 10]);
     var mg = ml * mid.per_ml;
-    return { tekst: 'Voorschrift: ' + nl(mg) + ' mg ' + mid.naam + ' per keer. Op het etiket staat: ' + mid.per_ml + ' mg/ml. Hoeveel ml geef je?', eenheid: 'ml', middel: mid.naam,
+    return { tekst: 'Voorschrift: ' + nl(mg) + ' mg ' + mid.naam + ' per keer. Op het etiket staat: ' + mid.per_ml + ' mg/ml. Hoeveel ml geef je?', eenheid: 'ml', middel: mid.naam, beeld: { soort: 'fles', naam: mid.naam, vorm: 'drank', sterkte: mid.per_ml + ' mg/ml' },
       routes: [mg / mid.per_ml, ml, naar(per(q(mg, 'mg'), per(q(mid.per_ml, 'mg'), q(1, 'ml'))), { ml: 1 })],
       fouten: [['OMG', mid.per_ml / mg, "Je deelde de sterkte per ml door het voorschrift. Het moet andersom: voorschrift gedeeld door de sterkte per ml."], ['F10', ml * 10, "Je antwoord is 10 keer te groot. Zoveel ml drank per keer is niet logisch; schat eerst."], ['REK', mg * mid.per_ml, "Je vermenigvuldigde in plaats van te delen. Om het aantal ml te vinden, deel je het voorschrift door de sterkte per ml."], ['ETK', rond(ml / 2, 2), 'Je rekende met het dubbele van de sterkte. Op het etiket staat ' + mid.per_ml + ' mg per ml.'], ['ETK', ml * 2, 'Je rekende met de helft van de sterkte. Op het etiket staat ' + mid.per_ml + ' mg per ml.']],
       stappen: ['In 1 ml zit ' + mid.per_ml + ' mg.', nl(mg) + ' mg : ' + mid.per_ml + ' mg/ml = ' + nl(ml) + ' ml.'] };
@@ -239,7 +239,7 @@
     var ml = mid.ampul_ml === 2 ? kies(r, [0.5, 1.5, 2]) : kies(r, [0.25, 0.5, 0.75]);
     var mg = ml * mid.per_ml;
     if (ml > mid.ampul_ml) return null;
-    return { tekst: 'Voorschrift: ' + nl(mg) + ' mg ' + mid.naam + '. De ampul bevat ' + mid.per_ml + ' mg/ml, ' + mid.ampul_ml + ' ml per ampul. Hoeveel ml trek je op?', eenheid: 'ml', middel: mid.naam,
+    return { tekst: 'Voorschrift: ' + nl(mg) + ' mg ' + mid.naam + '. De ampul bevat ' + mid.per_ml + ' mg/ml, ' + mid.ampul_ml + ' ml per ampul. Hoeveel ml trek je op?', eenheid: 'ml', middel: mid.naam, beeld: { soort: 'ampul', naam: mid.naam, vorm: 'injectievloeistof', sterkte: mid.per_ml + ' mg/ml', extra: mid.ampul_ml + ' ml' },
       routes: [mg / mid.per_ml, ml, naar(per(q(mg, 'mg'), per(q(mid.per_ml, 'mg'), q(1, 'ml'))), { ml: 1 })],
       fouten: [['OMG', mid.per_ml / mg, "Je deelde de sterkte door het voorschrift. Het moet andersom: voorschrift gedeeld door de sterkte per ml."], ['EEN', mg, "Je nam het aantal mg als aantal ml. Deel het voorschrift door de sterkte per ml. Zoveel ml past niet eens in de ampul."], ['STAP', mg / (mid.per_ml * mid.ampul_ml), 'Je rekende uit welk deel van een ampul je nodig hebt. De vraag gaat over ml: één ampul is ' + mid.ampul_ml + ' ml.']],
       stappen: ['In 1 ml zit ' + mid.per_ml + ' mg.', nl(mg) + ' mg : ' + mid.per_ml + ' mg/ml = ' + nl(ml) + ' ml.', 'Controle: dat past in één ampul van ' + mid.ampul_ml + ' ml.'] };
@@ -247,7 +247,7 @@
 
   SJ.VL07 = { domein: 'vloeibaar', routes: [2, 3], trede: 2, titel: 'Heparine in IE', maak: function (r) {
     var ml = kies(r, [0.4, 0.5, 1.5, 2]); var ie = ml * 5000;
-    return { tekst: 'Voorschrift: ' + nl(ie) + ' IE heparine. De flacon bevat 5000 IE/ml. Hoeveel ml trek je op?', eenheid: 'ml', middel: 'heparine',
+    return { tekst: 'Voorschrift: ' + nl(ie) + ' IE heparine. De flacon bevat 5000 IE/ml. Hoeveel ml trek je op?', eenheid: 'ml', middel: 'heparine', beeld: { soort: 'flacon', naam: 'heparine', vorm: 'injectievloeistof', sterkte: '5000 IE/ml', extra: '5 ml' },
       routes: [ie / 5000, ml, naar(per(q(ie, 'IE'), per(q(5000, 'IE'), q(1, 'ml'))), { ml: 1 })],
       fouten: [['OMG', 5000 / ie, "Je deelde 5000 door het voorschrift. Het moet andersom: voorschrift gedeeld door 5000 IE per ml."], ['F10', ml / 10, "Je antwoord is 10 keer te klein. Reken met 5000 IE per ml, niet met 50.000."], ['F10', ml * 10, "Je antwoord is 10 keer te groot. Reken met 5000 IE per ml, niet met 500."]],
       stappen: ['In 1 ml zit 5000 IE.', nl(ie) + ' IE : 5000 IE/ml = ' + nl(ml) + ' ml.'] };
@@ -377,7 +377,7 @@
 
   SJ.VL02 = { domein: 'vloeibaar', routes: [1, 2, 3], trede: 1, titel: 'Milligram in milliliter drank', maak: function (r) {
     var mid = MIDDELEN.M13; var ml = kies(r, [2.5, 5, 7.5, 10]); var a = ml * mid.per_ml;
-    return { tekst: 'Een kind krijgt ' + nl(ml) + ' ml amoxicilline (suspensie, 50 mg/ml). Hoeveel mg amoxicilline is dat?', eenheid: 'mg', middel: mid.naam,
+    return { tekst: 'Een kind krijgt ' + nl(ml) + ' ml amoxicilline (suspensie, 50 mg/ml). Hoeveel mg amoxicilline is dat?', eenheid: 'mg', middel: mid.naam, beeld: { soort: 'fles', naam: 'amoxicilline', vorm: 'suspensie', sterkte: '50 mg/ml' },
       routes: [a, mid.per_ml * ml, naar(maal(q(ml, 'ml'), per(q(mid.per_ml, 'mg'), q(1, 'ml'))), { mg: 1 })],
       fouten: [['OMG', ml / mid.per_ml, "Je deelde de ml door de sterkte. Om mg te vinden doe je ml × mg per ml."], ['F10', a * 10, "Je antwoord is 10 keer te groot. Kijk waar de komma staat."], ['F10', a / 10, "Je antwoord is 10 keer te klein. Kijk waar de komma staat."], ['REK', ml + mid.per_ml, "Je telde de ml en de sterkte bij elkaar op. Om mg te vinden doe je ml × mg per ml."], ['STAP', mid.per_ml, "Je gaf de sterkte per ml. De patiënt krijgt " + nl(ml) + " ml: doe nog × " + nl(ml) + "."]],
       stappen: ['In 1 ml zit 50 mg.', nl(ml) + ' ml × 50 mg = ' + nl(a) + ' mg.'] };
@@ -394,7 +394,7 @@
   SJ.VL12 = { domein: 'vloeibaar', routes: [3], trede: 3, titel: 'Kalium toevoegen', maak: function (r) {
     var mmol = kies(r, [10, 20, 30, 40]); var sterk = kies(r, [1, 2]);
     var a = mmol / sterk;
-    return { tekst: 'Voorschrift: ' + mmol + ' mmol kaliumchloride toevoegen aan 1 liter NaCl 0,9%. Op de ampul staat: ' + sterk + ' mmol/ml. Hoeveel ml voeg je toe? (Protocol van deze afdeling: maximaal 40 mmol per liter.)', eenheid: 'ml', middel: 'kaliumchloride',
+    return { tekst: 'Voorschrift: ' + mmol + ' mmol kaliumchloride toevoegen aan 1 liter NaCl 0,9%. Op de ampul staat: ' + sterk + ' mmol/ml. Hoeveel ml voeg je toe? (Protocol van deze afdeling: maximaal 40 mmol per liter.)', eenheid: 'ml', middel: 'kaliumchloride', beeld: { soort: 'ampul', naam: 'kaliumchloride', vorm: 'concentraat voor infusie', sterkte: sterk + ' mmol/ml', extra: 'eerst verdunnen', let: true },
       routes: [a, mmol * (1 / sterk), mmol / sterk],
       fouten: [['OMG', sterk / mmol, "Je deelde de sterkte van de ampul door het voorschrift. Het moet andersom."], ['REK', mmol * sterk, "Je vermenigvuldigde met de sterkte in plaats van te delen. Lees goed hoeveel mmol er in 1 ml zit."], ['F10', a * 10, "Je antwoord is 10 keer te groot. Schat eerst: het voorschrift in mmol gedeeld door de sterkte per ml."], ['PROT', 40 / sterk, "Je nam het maximum uit het protocol (40 mmol) in plaats van het voorschrift. Het voorschrift is leidend; het maximum is alleen ter controle."], ['STAP', mmol * 2 / sterk, 'Je rekende met de helft van de sterkte. Lees goed: ' + sterk + ' mmol per ml.'], ['REK', mmol + sterk, 'Je telde op in plaats van te delen. Ml = mmol : sterkte per ml.']],
       stappen: ['In 1 ml zit ' + sterk + ' mmol.', mmol + ' mmol : ' + sterk + ' mmol/ml = ' + nl(a) + ' ml.', 'Controle: ' + mmol + ' mmol per liter is niet meer dan 40 mmol per liter. Kijk altijd goed welke sterkte op de ampul staat.'] };
@@ -858,7 +858,7 @@
       if (o.middel && /^(heparine|morfine|kaliumchloride|insuline|dopamine)/.test(o.middel)) o.stappen = o.stappen.concat('Dit is een hoogrisicomiddel. Op de afdeling laat je de berekening altijd dubbel controleren door een collega.');
       for (var j = opties.length - 1; j > 0; j--) { var k = Math.floor(r() * (j + 1)); var t = opties[j]; opties[j] = opties[k]; opties[k] = t; }
       return { id: id, domein: sj.domein, titel: sj.titel, trede: sj.trede, tekst: o.tekst, eenheid: o.eenheid, middel: o.middel || null,
-        juist: juist, routes: o.routes, dec: o.dec || 0, denkfouten: alle.map(function (x) { return { w: x.w, fout: x.fout, uitleg: x.uitleg }; }), opties: opties.map(function (x) { return { tekst: metEenheid(x.w, o.eenheid, o.dec), w: x.w, goed: !!x.goed, fout: x.fout || null, uitleg: x.uitleg || null, vul: !!x.vul }; }),
+        juist: juist, routes: o.routes, dec: o.dec || 0, beeld: o.beeld || null, denkfouten: alle.map(function (x) { return { w: x.w, fout: x.fout, uitleg: x.uitleg }; }), opties: opties.map(function (x) { return { tekst: metEenheid(x.w, o.eenheid, o.dec), w: x.w, goed: !!x.goed, fout: x.fout || null, uitleg: x.uitleg || null, vul: !!x.vul }; }),
         stappen: o.stappen };
     }
     return null;

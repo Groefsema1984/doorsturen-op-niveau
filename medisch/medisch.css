@@ -58,3 +58,13 @@ details.m-regel .m-uitleg{background:#fff;margin-top:.6rem}
 .m-invoer:focus{outline:3px solid #F5A623;outline-offset:1px;border-color:#0C1D48}
 .m-invoer:disabled{background:#F3F5F9}
 .m-eenheid{font-weight:600;color:#1B2433}
+/* Oefenetiket */
+.m-etiket{display:block;width:100%;max-width:360px;height:auto;margin:.2rem 0 .6rem}
+.m-examens{margin-top:1.4rem}
+/* Rekenmachine (kern gedeeld met Pabo: rekenmachine.js) */
+.m-rmvak{margin-top:1rem}
+.m-rm{margin-top:.6rem;border:1px solid #D5DAE5;border-radius:12px;padding:.7rem;max-width:300px;background:#F7F8FB}
+.m-rm output{display:block;font-size:1.3rem;text-align:right;padding:.4rem .6rem;background:#fff;border:1px solid #D5DAE5;border-radius:6px;min-height:2.2rem;margin-bottom:.5rem;overflow-x:auto;white-space:nowrap}
+.m-rm div{display:grid;grid-template-columns:repeat(4,1fr);gap:.35rem}
+.m-rm button{min-height:44px;font:inherit;font-size:1.05rem;border:1px solid #D5DAE5;border-radius:6px;background:#fff;color:#1B2433;cursor:pointer}
+.m-rm button.op{background:#EEF0F5}
