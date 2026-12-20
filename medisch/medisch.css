@@ -33,3 +33,9 @@ body.medisch{--p-vak:#0E7C66;--k:#0E7C66}
 .m-regel{margin:.5rem 0;padding:.6rem .8rem;border-radius:10px;line-height:1.5}
 .m-regel.goed{background:#E8F5EC}
 .m-regel.fout{background:#FCE8E6}
+details.m-regel summary{cursor:pointer;list-style:none}
+details.m-regel summary::-webkit-details-marker{display:none}
+details.m-regel .m-uitleg{background:#fff;margin-top:.6rem}
+.m-goed{color:#1E8E3E;margin:1rem 0 .4rem}
+.m-fout{color:#C5221F;margin:1rem 0 .4rem}
+.m-tip{margin:.5rem 0 0;font-size:.92rem;color:var(--p-zacht)}

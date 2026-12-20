@@ -28,6 +28,7 @@ for (const id of Object.keys(MR.SJ)) {
       if (teksten.size !== o.opties.length) meld(id + ': dubbele opties ' + [...teksten].join(' | ') + ' in "' + o.tekst + '"');
       for (const x of o.opties) {
         if (!x.goed && !MR.FOUTEN[x.fout]) meld(id + ': fout antwoord zonder denkfout-label');
+        if (!x.goed && !(x.uitleg && x.uitleg.length > 20)) meld(id + ': fout antwoord zonder eigen uitleg');
         if (!x.goed && MR.gelijk(x.w, o.juist)) meld(id + ': afleider gelijk aan het antwoord');
         if (!x.goed && x.w <= 0 && o.domein !== 'vocht') meld(id + ': afleider nul of negatief in "' + o.tekst + '"');
       }

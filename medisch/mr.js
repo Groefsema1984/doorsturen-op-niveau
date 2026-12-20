@@ -3,9 +3,12 @@
 (function () {
   'use strict';
   var app = document.getElementById('app');
-  var OPSLAG = 'mr-oefen-2';
-  var VENSTER = 10;          /* score = deel goed van de laatste 10 antwoorden per domein */
-  var INSTAP_PER_DOMEIN = 2;
+  var OPSLAG = 'mr-oefen-3';
+  var VENSTER = 12;          /* score = deel goed van de laatste 12 antwoorden per domein */
+  var INSTAP_PER_DOMEIN = 6;  /* volledige instaptoets: 2 sommen per trede per domein */
+  var INSTAP_DOMEIN = 9;      /* instaptoets van één domein: 3 per trede */
+  var MIN_KLAAR = 10;         /* toetsklaar pas na minstens 10 antwoorden in het venster ... */
+  var MIN_HOOG = 4;           /* ... waarvan minstens 4 goed op de hoogste trede van het domein */
   var staat = laad();
 
   function laad() { try { return JSON.parse(localStorage.getItem(OPSLAG)) || {}; } catch (e) { return {}; } }
@@ -25,17 +28,28 @@
   }
 
   /* Score en niveau per domein: rood 0-50% = basis, oranje 50-80% = toetsniveau, groen 80-100% = toetsklaar. */
-  function score(dom) { var a = r().dom[dom] || []; if (!a.length) return null; return a.reduce(function (s, x) { return s + x; }, 0) / a.length; }
-  function niveau(dom) { var s = score(dom); return s == null || s < 0.5 ? 1 : s < 0.8 ? 2 : 3; }
-  function kleur(s) { return s == null ? '#D5DAE5' : s < 0.5 ? '#C5221F' : s < 0.8 ? '#E8710A' : '#1E8E3E'; }
-  function telAntwoord(dom, goed) { var a = r().dom[dom] = r().dom[dom] || []; a.push(goed ? 1 : 0); while (a.length > VENSTER) a.shift(); }
+  function rij(dom) { var a = r().dom[dom] = (r().dom[dom] || []).map(function (x) { return typeof x === 'number' ? { g: x, t: 1 } : x; }); return a; }
+  function score(dom) { var a = rij(dom); if (!a.length) return null; return a.reduce(function (s, x) { return s + x.g; }, 0) / a.length; }
+  function hoogsteTrede(dom) { return Math.max.apply(null, MR.sjablonenVoor(staat.route, dom).map(function (id) { return MR.SJ[id].trede; })); }
+  /* Niveau: rood (<50%) = 1, oranje = 2, groen = 3. Groen alleen met genoeg bewijs: minstens MIN_KLAAR antwoorden
+   * en MIN_HOOG goed op de hoogste trede. Een instaptoets alleen geeft dus nooit meteen toetsklaar. */
+  function niveau(dom) {
+    var s = score(dom); if (s == null || s < 0.5) return 1;
+    if (s < 0.8) return 2;
+    var a = rij(dom), ht = hoogsteTrede(dom);
+    var hoogGoed = a.filter(function (x) { return x.g && x.t >= ht; }).length;
+    return a.length >= MIN_KLAAR && hoogGoed >= MIN_HOOG ? 3 : 2;
+  }
+  function bijna(dom) { return score(dom) != null && score(dom) >= 0.8 && niveau(dom) === 2; }
+  function kleur(s, niv) { return s == null ? '#D5DAE5' : niv === 1 ? '#C5221F' : niv === 2 ? '#E8710A' : '#1E8E3E'; }
+  function telAntwoord(dom, goed, trede) { var a = rij(dom); a.push({ g: goed ? 1 : 0, t: trede || 1 }); while (a.length > VENSTER) a.shift(); }
 
   var SVG = 'http://www.w3.org/2000/svg';
-  function ring(s) {
+  function ring(s, niv) {
     var svg = document.createElementNS(SVG, 'svg');
     svg.setAttribute('viewBox', '0 0 120 120'); svg.setAttribute('width', '110'); svg.setAttribute('height', '110'); svg.setAttribute('aria-hidden', 'true');
     var omtrek = 2 * Math.PI * 50;
-    [['#EEF0F5', 1], [kleur(s), s || 0]].forEach(function (laag) {
+    [['#EEF0F5', 1], [kleur(s, niv), s || 0]].forEach(function (laag) {
       if (laag[1] <= 0) return;
       var c = document.createElementNS(SVG, 'circle');
       c.setAttribute('cx', '60'); c.setAttribute('cy', '60'); c.setAttribute('r', '50'); c.setAttribute('fill', 'none');
@@ -49,6 +63,41 @@
     t.textContent = s == null ? '–' : Math.round(s * 100) + '%';
     svg.appendChild(t);
     return svg;
+  }
+
+
+  /* Uitleg bij een som: bij een fout de denkfout met uitleg, en altijd de uitwerking in stappen. */
+  function uitlegBlok(o, x) {
+    var blok = el('div', 'm-uitleg');
+    if (!x.goed) {
+      var f = MR.FOUTEN[x.fout] || MR.FOUTEN.REK;
+      var d = el('div', 'm-denkfout');
+      d.appendChild(el('strong', null, (x.fout === 'GEEN' ? 'Geen antwoord gegeven.' : 'Wat ging er mis? ')));
+      if (x.fout !== 'GEEN') {
+        d.appendChild(document.createTextNode(x.uitleg || f.uitleg));
+        var tip = el('p', 'm-tip');
+        tip.appendChild(el('strong', null, 'Denkfout: ' + f.naam + '. '));
+        tip.appendChild(document.createTextNode(f.uitleg));
+        d.appendChild(tip);
+      }
+      blok.appendChild(d);
+    }
+    blok.appendChild(el('strong', null, 'Uitwerking'));
+    var ol = el('ol');
+    o.stappen.forEach(function (s) { ol.appendChild(el('li', null, s)); });
+    blok.appendChild(ol);
+    return blok;
+  }
+
+  function regelMetUitleg(o, x) {
+    var det = el('details', 'm-regel ' + (x.goed ? 'goed' : 'fout'));
+    if (!x.goed) det.open = true;
+    var sum = el('summary');
+    sum.appendChild(el('strong', null, (x.goed ? '✓ ' : '✗ ') + domNaam(o.domein) + ': '));
+    sum.appendChild(document.createTextNode(o.tekst + ' Jouw antwoord: ' + x.tekst + '.' + (x.goed ? '' : ' Goed is: ' + o.opties.filter(function (y) { return y.goed; })[0].tekst + '.')));
+    det.appendChild(sum);
+    det.appendChild(uitlegBlok(o, x));
+    return det;
   }
 
   /* Schermen */
@@ -72,21 +121,22 @@
     app.appendChild(el('div', 'p-sk', routeNaam()));
     app.appendChild(el('h1', null, 'Mijn dashboard'));
     var balk = el('div', 'm-balk');
-    if (!r().instap) {
-      app.appendChild(el('p', 'p-int', 'Doe eerst de instaptoets: ' + domeinen().length * INSTAP_PER_DOMEIN + ' sommen, ongeveer 15 minuten. Daarna zie je per domein waar je staat en welke denkfouten je maakt.'));
-      balk.appendChild(knop('▶ Start de instaptoets', 'on-knop on-knop-actie', instap));
+    var getoetst = domeinen().filter(function (d) { return score(d.id) != null; });
+    if (!getoetst.length) {
+      app.appendChild(el('p', 'p-int', 'Doe eerst de instaptoets: ' + domeinen().length * INSTAP_PER_DOMEIN + ' sommen over alle domeinen, ongeveer ' + Math.round(domeinen().length * INSTAP_PER_DOMEIN * 1.2 / 5) * 5 + ' minuten. Weinig tijd? Tik dan op één cirkel en doe alleen de instaptoets van dat domein (' + INSTAP_DOMEIN + ' sommen).'));
+      balk.appendChild(knop('▶ Start de volledige instaptoets', 'on-knop on-knop-actie', function () { instap(); }));
     } else {
-      var laagste = domeinen().slice().sort(function (a, b) { return (score(a.id) || 0) - (score(b.id) || 0); })[0];
+      var laagste = getoetst.slice().sort(function (a, b) { return (score(a.id) || 0) - (score(b.id) || 0); })[0];
       app.appendChild(el('p', 'p-int', 'Tik op een cirkel om dat domein te oefenen. Een cirkel loopt vol als je oefent: rood is basis, oranje is toetsniveau, groen is toetsklaar.'));
       balk.appendChild(knop('▶ Ga verder: ' + laagste.naam, 'on-knop on-knop-actie', function () { oefen(laagste.id); }));
     }
     app.appendChild(balk);
     var ringen = el('div', 'm-ringen');
     domeinen().forEach(function (d) {
-      var b = knop('', 'm-ringvak', function () { if (r().instap) oefen(d.id); else instap(); });
-      b.appendChild(ring(score(d.id)));
+      var b = knop('', 'm-ringvak', function () { if (score(d.id) != null) oefen(d.id); else instap(d.id); });
+      b.appendChild(ring(score(d.id), niveau(d.id)));
       b.appendChild(el('strong', null, d.naam));
-      b.appendChild(el('small', null, score(d.id) == null ? 'Nog niet geoefend' : ['', 'Niveau 1: basis', 'Niveau 2: toetsniveau', 'Niveau 3: toetsklaar'][niveau(d.id)]));
+      b.appendChild(el('small', null, score(d.id) == null ? 'Nog niet getoetst: tik voor de instaptoets van dit domein' : bijna(d.id) ? 'Niveau 2: goed bezig, oefen door op het hoogste niveau' : ['', 'Niveau 1: basis', 'Niveau 2: toetsniveau', 'Niveau 3: toetsklaar'][niveau(d.id)]));
       ringen.appendChild(b);
     });
     app.appendChild(ringen);
@@ -102,24 +152,29 @@
     }
     var onder = el('div', 'm-balk');
     onder.appendChild(knop('Andere opleiding', 'on-knop vp-knop-navy', kiesRoute));
-    if (r().instap) onder.appendChild(knop('Instaptoets opnieuw', 'on-knop vp-knop-navy', instap));
-    if (r().instap) balk.appendChild(knop('Proeftoets (40 sommen)', 'on-knop vp-knop-navy', proeftoets));
+    if (getoetst.length) onder.appendChild(knop('Volledige instaptoets opnieuw', 'on-knop vp-knop-navy', function () { instap(); }));
+    if (getoetst.length) balk.appendChild(knop('Proeftoets (40 sommen)', 'on-knop vp-knop-navy', proeftoets));
     if (r().proef) app.insertBefore(el('p', 'm-meta', 'Laatste proeftoets: ' + r().proef.goed + ' van de ' + r().proef.van + ' goed (' + r().proef.datum.split('-').reverse().join('-') + ').'), ringen);
     app.appendChild(onder);
   }
 
-  /* Instaptoets: per domein twee sommen (één basis, één hoger), zonder tussentijdse uitleg. */
-  function instap() {
+  /* Instaptoets: volledig (2 sommen per trede per domein) of voor één domein (3 per trede). Geen uitleg tussendoor. */
+  function instap(alleenDom) {
     var lijst = [];
-    domeinen().forEach(function (d) {
+    var doms = alleenDom ? domeinen().filter(function (d) { return d.id === alleenDom; }) : domeinen();
+    var perDom = alleenDom ? INSTAP_DOMEIN : INSTAP_PER_DOMEIN;
+    doms.forEach(function (d) {
       var ids = MR.sjablonenVoor(staat.route, d.id);
-      var laag = ids.filter(function (id) { return MR.SJ[id].trede === 1; }), hoog = ids.filter(function (id) { return MR.SJ[id].trede > 1; });
-      var keuze = [laag.length ? laag : ids, hoog.length ? hoog : ids];
-      for (var i = 0; i < INSTAP_PER_DOMEIN; i++) { var pool = keuze[i % 2]; lijst.push(MR.maak(pool[Math.floor(Math.random() * pool.length)], staat.route)); }
+      var treden = [1, 2, 3].map(function (tr) { return ids.filter(function (id) { return MR.SJ[id].trede === tr; }); }).filter(function (x) { return x.length; });
+      for (var i = 0; i < perDom; i++) {
+        var pool = treden[Math.floor(i * treden.length / perDom)], o = null;
+        for (var p2 = 0; p2 < 20; p2++) { o = MR.maak(pool[Math.floor(Math.random() * pool.length)], staat.route); if (!lijst.some(function (x) { return x.tekst === o.tekst; })) break; }
+        lijst.push(o);
+      }
     });
     var antwoorden = [];
     function vraag(n) {
-      if (n >= lijst.length) return uitslag(lijst, antwoorden);
+      if (n >= lijst.length) return uitslag(lijst, antwoorden, alleenDom);
       leeg();
       var o = lijst[n];
       var kaart = el('div', 'm-kaart');
@@ -133,26 +188,26 @@
     vraag(0);
   }
 
-  function uitslag(lijst, antwoorden) {
-    var rr = r(); rr.dom = {}; rr.fouten = {};
+  function uitslag(lijst, antwoorden, alleenDom) {
+    var rr = r();
+    if (alleenDom) rr.dom[alleenDom] = []; else { rr.dom = {}; rr.fouten = {}; }
     lijst.forEach(function (o, i) {
-      var x = antwoorden[i]; telAntwoord(o.domein, x.goed);
+      var x = antwoorden[i]; telAntwoord(o.domein, x.goed, o.trede);
       if (!x.goed) rr.fouten[x.fout] = (rr.fouten[x.fout] || 0) + 1;
     });
     var goed = antwoorden.filter(function (x) { return x.goed; }).length;
-    rr.instap = { datum: new Date().toISOString().slice(0, 10), goed: goed, van: lijst.length };
+    if (!alleenDom) rr.instap = { datum: new Date().toISOString().slice(0, 10), goed: goed, van: lijst.length };
     bewaar();
     leeg();
     app.appendChild(el('div', 'p-sk', 'Uitslag instaptoets'));
-    app.appendChild(el('h1', null, goed + ' van de ' + lijst.length + ' sommen goed'));
+    app.appendChild(el('h1', null, goed + ' van de ' + lijst.length + ' sommen goed' + (alleenDom ? ' (' + domNaam(alleenDom).toLowerCase() + ')' : '')));
+    app.appendChild(el('p', 'p-int', 'De instaptoets bepaalt waar je begint: op niveau 1 of 2. Toetsklaar word je pas als je genoeg sommen op het hoogste niveau goed maakt tijdens het oefenen.'));
     var labels = Object.keys(rr.fouten).filter(function (k) { return k !== 'REK'; });
     app.appendChild(el('p', 'p-int', labels.length ? 'De app zag ' + (labels.length === 1 ? 'deze denkfout' : 'deze denkfouten') + ': ' + labels.map(function (k) { return MR.FOUTEN[k].naam.toLowerCase(); }).join(', ') + '. Daar begin je mee.' : 'Geen vaste denkfouten gezien. Mooi! Je oefent verder op toetsniveau.'));
     var tabel = el('div', 'm-kaart');
     lijst.forEach(function (o, i) {
       var x = antwoorden[i];
-      var regel = el('p', 'm-regel ' + (x.goed ? 'goed' : 'fout'));
-      regel.appendChild(el('strong', null, (x.goed ? '✓ ' : '✗ ') + domNaam(o.domein) + ': '));
-      regel.appendChild(document.createTextNode(o.tekst + ' Jouw antwoord: ' + x.tekst + '.' + (x.goed ? '' : ' Goed is: ' + o.opties.filter(function (y) { return y.goed; })[0].tekst + '. ' + MR.FOUTEN[x.fout].naam + '.')));
+      var regel = regelMetUitleg(o, x);
       tabel.appendChild(regel);
     });
     app.appendChild(tabel);
@@ -185,7 +240,7 @@
     function tik() {
       var rest = Math.max(0, eind - Date.now()), m = Math.floor(rest / 60000), s = Math.floor(rest / 1000) % 60;
       var k2 = document.getElementById('m-klok'); if (k2) k2.textContent = 'Nog ' + m + ':' + (s < 10 ? '0' : '') + s;
-      if (!rest) { clearInterval(klok); while (antwoorden.length < lijst.length) antwoorden.push({ goed: false, fout: 'REK', tekst: 'geen antwoord' }); klaar(); }
+      if (!rest) { clearInterval(klok); while (antwoorden.length < lijst.length) antwoorden.push({ goed: false, fout: 'GEEN', tekst: 'geen antwoord' }); klaar(); }
     }
     function klaar() { clearInterval(klok); proefUitslag(lijst, antwoorden); }
     function vraag(n) {
@@ -211,7 +266,7 @@
     var goed = antwoorden.filter(function (x) { return x.goed; }).length;
     r().proef = { datum: new Date().toISOString().slice(0, 10), goed: goed, van: lijst.length };
     var tel = {};
-    lijst.forEach(function (o, i) { var x = antwoorden[i]; telAntwoord(o.domein, x.goed); if (!x.goed && x.fout !== 'REK') tel[x.fout] = (tel[x.fout] || 0) + 1; r().fouten[x.fout] = (r().fouten[x.fout] || 0) + (x.goed ? 0 : 1); });
+    lijst.forEach(function (o, i) { var x = antwoorden[i]; telAntwoord(o.domein, x.goed, o.trede); if (!x.goed && x.fout !== 'REK' && x.fout !== 'GEEN') tel[x.fout] = (tel[x.fout] || 0) + 1; if (!x.goed && x.fout !== 'GEEN') r().fouten[x.fout] = (r().fouten[x.fout] || 0) + 1; });
     bewaar();
     leeg();
     var pct = Math.round(goed / lijst.length * 100);
@@ -224,9 +279,7 @@
     lijst.forEach(function (o, i) {
       var x = antwoorden[i];
       if (x.goed) return;
-      var regel = el('p', 'm-regel fout');
-      regel.appendChild(el('strong', null, '✗ ' + domNaam(o.domein) + ': '));
-      regel.appendChild(document.createTextNode(o.tekst + ' Jouw antwoord: ' + x.tekst + '. Goed is: ' + o.opties.filter(function (y) { return y.goed; })[0].tekst + '.'));
+      var regel = regelMetUitleg(o, x);
       tabel.appendChild(regel);
     });
     if (tabel.childNodes.length) app.appendChild(tabel);
@@ -268,17 +321,13 @@
 
   function nakijken(o, gekozen, kaart, dom, basis) {
     o.opties.forEach(function (x) { x.knop.disabled = true; if (x.goed) x.knop.classList.add('goed'); });
-    if (!basis) telAntwoord(dom, gekozen.goed);
-    var uitleg = el('div', 'm-uitleg');
-    if (gekozen.goed) uitleg.appendChild(el('h3', null, 'Goed!'));
+    if (!basis) telAntwoord(dom, gekozen.goed, o.trede);
+    var uitleg = el('div');
+    if (gekozen.goed) uitleg.appendChild(el('h3', 'm-goed', 'Goed!'));
     else {
       gekozen.knop.classList.add('fout');
       var f = MR.FOUTEN[gekozen.fout];
-      uitleg.appendChild(el('h3', null, 'Niet goed. Het antwoord is ' + o.opties.filter(function (x) { return x.goed; })[0].tekst + '.'));
-      var d = el('div', 'm-denkfout');
-      d.appendChild(el('strong', null, 'Denkfout: ' + f.naam + '. '));
-      d.appendChild(document.createTextNode(f.uitleg));
-      uitleg.appendChild(d);
+      uitleg.appendChild(el('h3', 'm-fout', 'Niet goed. Het antwoord is ' + o.opties.filter(function (x) { return x.goed; })[0].tekst + '.'));
       var tel = r().fouten; tel[gekozen.fout] = (tel[gekozen.fout] || 0) + 1;
       staat.reeks = staat.reeks || {}; staat.reeks[gekozen.fout] = (staat.reeks[gekozen.fout] || 0) + 1;
       if (staat.reeks[gekozen.fout] >= 2 && gekozen.fout !== 'REK' && f.basis) {
@@ -287,10 +336,7 @@
       }
     }
     bewaar();
-    uitleg.appendChild(el('strong', null, 'Uitwerking'));
-    var ol = el('ol');
-    o.stappen.forEach(function (s) { ol.appendChild(el('li', null, s)); });
-    uitleg.appendChild(ol);
+    uitleg.appendChild(uitlegBlok(o, gekozen));
     kaart.appendChild(uitleg);
     var balk = el('div', 'm-balk');
     var verder = knop('Volgende som', 'on-knop on-knop-actie', function () { oefen(dom); });
