@@ -347,7 +347,11 @@
     o.opties.forEach(function (x) { x.knop.disabled = true; if (x.goed) x.knop.classList.add('goed'); });
     if (!basis) telAntwoord(dom, gekozen.goed, o.trede);
     var uitleg = el('div');
-    if (gekozen.goed) uitleg.appendChild(el('h3', 'm-goed', 'Goed!'));
+    if (gekozen.goed) {
+      uitleg.appendChild(el('h3', 'm-goed', 'Goed!'));
+      /* Basisopgave goed: de denkfout telt minder zwaar mee in "Jouw denkfouten". */
+      if (basis && staat.basisVoor) { var tl = r().fouten; tl[staat.basisVoor] = Math.max(0, (tl[staat.basisVoor] || 0) - 2); if (!tl[staat.basisVoor]) delete tl[staat.basisVoor]; staat.basisVoor = null; }
+    }
     else {
       gekozen.knop.classList.add('fout');
       var f = MR.FOUTEN[gekozen.fout];
@@ -355,8 +359,9 @@
       var tel = r().fouten; tel[gekozen.fout] = (tel[gekozen.fout] || 0) + 1;
       staat.reeks = staat.reeks || {}; staat.reeks[gekozen.fout] = (staat.reeks[gekozen.fout] || 0) + 1;
       if (staat.reeks[gekozen.fout] >= 2 && gekozen.fout !== 'REK' && f.basis) {
-        staat.basisNodig = f.basis; staat.reeks[gekozen.fout] = 0;
-        uitleg.appendChild(el('div', 'm-basis', 'Je maakte deze denkfout vaker. Daarom krijg je nu eerst een basisopgave: ' + MR.SJ[f.basis].titel + '.'));
+        var bs = MR.sjablonenVoor(staat.route, 'basis').indexOf(f.basis) >= 0 ? f.basis : 'B05';
+        staat.basisNodig = bs; staat.basisVoor = gekozen.fout; staat.reeks[gekozen.fout] = 0;
+        uitleg.appendChild(el('div', 'm-basis', 'Je maakte deze denkfout vaker. Daarom krijg je nu eerst een basisopgave: ' + MR.SJ[bs].titel + '.'));
       }
     }
     bewaar();

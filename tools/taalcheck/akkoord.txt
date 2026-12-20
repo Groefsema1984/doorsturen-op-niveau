@@ -1,7 +1,12 @@
 # Goedgekeurde taalcheck-meldingen: nagekeken, geen fout (bijv. eigennaam, vakterm of bewust foute zin in een oefening).
 # Elke regel: regel | gemarkeerd woord | tekst
+DD | dd | Dit is de hoeveelheid per dag. De vraag is per keer: dat staat in het voorschrift na "dd".
 DD | dd | Het woord is kerstavonddiner, met dd in het midden: kerstavond + diner.
+DD | dd | Je deelde de hoeveelheid per keer door 2. Per keer is precies wat na "dd" staat.
 DD | dd | Je las 1 dd als twee keer per dag. 1 dd betekent één keer per dag.
+DD | dd | Je verdubbelde. Per keer is precies wat na "dd" staat.
+DD | dd | dd" betekent
+DD | dd | dd" staat de hoeveelheid per keer:
 DD | dd | dd: doe nog ×
 DEN | den | Bij bedektzadigen groeit de vrucht uit het vruchtbeginsel van de bloem, en de zaden zitten daarin verstopt. Bij naaktzadigen, zoals de den, liggen de zaden open
 DEN | den | De den is een zaadplant: de zaden liggen op de schubben van de kegel.
@@ -428,6 +433,8 @@ MORFOLOGIK_RULE_NL_NL | doesn’t | He doesn’t like football.
 MORFOLOGIK_RULE_NL_NL | doesn’t | He doesn’t like football. Bij he, she en it is het does not, kort doesn’t. Het werkwoord like krijgt dan geen -s.
 MORFOLOGIK_RULE_NL_NL | don’t | He don’t like football.
 MORFOLOGIK_RULE_NL_NL | draisine | Mensen noemden hem ook wel een draisine.
+MORFOLOGIK_RULE_NL_NL | druppelfactor | Je deelde door de druppelfactor. Van ml naar druppels vermenigvuldig je.
+MORFOLOGIK_RULE_NL_NL | druppelfactor | Je gebruikte de verkeerde druppelfactor. Hier is 1 ml
 MORFOLOGIK_RULE_NL_NL | druppelfactor | Verkeerde druppelfactor
 MORFOLOGIK_RULE_NL_NL | dyscalculiemodus | Dyslexie- en dyscalculiemodus
 MORFOLOGIK_RULE_NL_NL | dyscalculiemodus | Dyslexiemodus en dyscalculiemodus inbegrepen. Bij elk abonnement, zonder meerprijs. Wat houdt het in?

@@ -52,17 +52,17 @@
     F100: { naam: 'Factor 100 mis', uitleg: 'Je antwoord is 100 keer te groot of te klein. Kijk goed hoeveel eenheden er in 1 ml zitten.', basis: 'B01' },
     F1000: { naam: 'Factor 1000 mis', uitleg: 'Je hebt gram, milligram en microgram door elkaar gehaald. 1 g = 1000 mg en 1 mg = 1000 microgram. Zet eerst alles in dezelfde eenheid.', basis: 'B01' },
     OMG: { naam: 'Verhouding omgedraaid', uitleg: 'Je hebt de sterkte gedeeld door het voorschrift, in plaats van het voorschrift door de sterkte. Vraag jezelf: heb ik meer of minder dan 1 tablet of 1 ml nodig?', basis: 'B05' },
-    DAG: { naam: 'Per dag en per keer verwisseld', uitleg: 'Lees het voorschrift nog eens: gaat het om één keer geven of om de hele dag?', basis: 'B05' },
+    DAG: { naam: 'Per dag en per keer verwisseld', uitleg: 'Lees het voorschrift nog eens: gaat het om één keer geven of om de hele dag?', basis: 'B07' },
     T60: { naam: 'Minuten en uren verwisseld', uitleg: 'Een uur heeft 60 minuten. Druppels tel je per minuut, een pomp stel je in per uur.', basis: 'B03' },
-    DRF: { naam: 'Verkeerde druppelfactor', uitleg: 'Bij een gewoon infuus is 1 ml 20 druppels. Bij een bloedtransfusie is 1 ml 18 druppels. Kijk welke afspraak in de vraag staat.', basis: 'B05' },
+    DRF: { naam: 'Verkeerde druppelfactor', uitleg: 'Bij een gewoon infuus is 1 ml 20 druppels. Bij een bloedtransfusie is 1 ml 18 druppels. Kijk welke afspraak in de vraag staat.', basis: 'B10' },
     REST: { naam: 'Restdruk vergeten', uitleg: 'Een cilinder mag nooit helemaal leeg. Trek de restdruk eerst af van de druk op de meter.', basis: 'B05' },
-    AFR: { naam: 'Verkeerd afgerond', uitleg: 'Lees de afspraak over afronden in de vraag. Zuurstofminuten rond je naar beneden af, druppels op een heel getal.', basis: 'B05' },
-    VOL: { naam: 'Iets vergeten mee te tellen', uitleg: 'Tel alles mee wat erin gaat: drinken, eten, sondevoeding en infuus.', basis: 'B05' },
+    AFR: { naam: 'Verkeerd afgerond', uitleg: 'Lees de afspraak over afronden in de vraag. Zuurstofminuten rond je naar beneden af, druppels op een heel getal.', basis: 'B09' },
+    VOL: { naam: 'Iets vergeten mee te tellen', uitleg: 'Tel alles mee wat erin gaat: drinken, eten, sondevoeding en infuus.', basis: 'B08' },
     PRC: { naam: 'Procent verkeerd omgezet', uitleg: 'Procent betekent per honderd. 1% van een hoeveelheid is die hoeveelheid gedeeld door 100. Bij een oplossing is 1% gelijk aan 1 gram per 100 ml.', basis: 'B04' },
     EEN: { naam: 'Eenheid niet omgerekend', uitleg: 'Je veranderde de eenheid, maar niet het getal. Zet alles eerst in dezelfde eenheid en reken dan.', basis: 'B01' },
     STAP: { naam: 'Een stap vergeten', uitleg: 'Je rekende een tussenstap uit, maar niet het eindantwoord. Lees nog eens wat er gevraagd wordt en maak de laatste stap.', basis: 'B05' },
     PROT: { naam: 'Verkeerd getal uit de vraag', uitleg: 'Je gebruikte een getal uit de vraag dat alleen ter controle is. Reken met het voorschrift.', basis: 'B05' },
-    TEK: { naam: 'In en uit verwisseld', uitleg: 'Balans = wat erin gaat min wat eruit komt. Meer uit dan in? Dan is de balans negatief.', basis: 'B05' },
+    TEK: { naam: 'In en uit verwisseld', uitleg: 'Balans = wat erin gaat min wat eruit komt. Meer uit dan in? Dan is de balans negatief.', basis: 'B08' },
     ETK: { naam: 'Etiket verkeerd gelezen', uitleg: 'Lees op het etiket precies hoeveel werkzame stof er in 1 ml of in 1 tablet zit, en reken daarmee.', basis: 'B05' },
     REK: { naam: 'Rekenfout', uitleg: 'Je aanpak klopt misschien, maar ergens ging een stap mis. Reken de stappen nog eens na.', basis: 'B05' }
   };
@@ -146,6 +146,44 @@
       routes: [a, wil / (mg / ml), naar(per(q(wil, 'mg'), per(q(mg, 'mg'), q(ml, 'ml'))), { ml: 1 })],
       fouten: [['OMG', mg / wil * ml, "Je draaide de verhouding om: je deelde de bekende hoeveelheid door de gevraagde hoeveelheid."], ['REK', wil / mg, "Je rekende uit hoeveel keer zoveel het is, maar vergat dat getal nog keer de ml te doen."], ['F10', a * 10, "De komma staat één plek verkeerd: je antwoord is 10 keer te groot."]],
       stappen: ['Maak een verhoudingstabel: ' + nl(mg) + ' mg hoort bij ' + nl(ml) + ' ml.', nl(wil) + ' mg is ' + nl(wil / mg) + ' keer zoveel.', nl(wil / mg) + ' × ' + nl(ml) + ' ml = ' + nl(a) + ' ml.'] };
+  } };
+
+  /* Basissommen per denkfout (ronde 2): wie een denkfout twee keer maakt, oefent eerst deze kale som. */
+  SJ.B07 = { domein: 'basis', routes: [1, 2, 3], trede: 1, titel: 'Per keer en per dag', maak: function (r, route) {
+    var keer = kies(r, [2, 3, 4]); var pk = kies(r, route === 1 ? [1, 2] : [1, 2, 250, 500]); var eh = pk > 10 ? 'mg' : 'tablet' + (pk > 1 ? 'ten' : '');
+    var vraagDag = r() < 0.5; var a = vraagDag ? keer * pk : pk;
+    var vs = keer + ' dd ' + pk + ' ' + eh;
+    return { tekst: 'Voorschrift: ' + vs + '. "' + keer + ' dd" betekent ' + keer + ' keer per dag. ' + (vraagDag ? 'Hoeveel ' + (pk > 10 ? 'mg' : 'tabletten') + ' krijgt de patiënt per dag?' : 'Hoeveel ' + (pk > 10 ? 'mg' : 'tabletten') + ' geef je per keer?'), eenheid: pk > 10 ? 'mg' : vraagDag ? 'tabletten per dag' : 'tabletten',
+      routes: [a, vraagDag ? pk * keer : keer * pk / keer, vraagDag ? keer * pk : pk],
+      fouten: vraagDag ? [['DAG', pk, 'Dit is de hoeveelheid per keer. Per dag doe je nog × ' + keer + '.'], ['DAG', pk * (keer + 1), 'Je rekende met ' + (keer + 1) + ' keer per dag. ' + keer + ' dd is ' + keer + ' keer per dag.'], ['DAG', pk * (keer - 1), 'Je rekende met ' + (keer - 1) + ' keer per dag. ' + keer + ' dd is ' + keer + ' keer per dag.'], ['DAG', keer + pk, 'Je telde op. Per dag = aantal keer × hoeveelheid per keer.'], ['DAG', keer * pk * 2, 'Je rekende elke keer het dubbele. Per keer is ' + pk + ', dus per dag ' + keer + ' × ' + pk + '.']]
+        : [['DAG', keer * pk, 'Dit is de hoeveelheid per dag. De vraag is per keer: dat staat in het voorschrift na "dd".'], ['DAG', keer, 'Je gaf het aantal keer per dag. De vraag is hoeveel per keer.'], ['DAG', pk * 2, 'Je verdubbelde. Per keer is precies wat na "dd" staat.'], ['DAG', pk * (keer + 1), 'Je rekende uit hoeveel er per dag nodig is, plus één keer extra. De vraag is per keer.'], ['DAG', pk / 2, 'Je deelde de hoeveelheid per keer door 2. Per keer is precies wat na "dd" staat.']],
+      stappen: vraagDag ? [keer + ' dd = ' + keer + ' keer per dag, elke keer ' + pk + ' ' + eh + '.', keer + ' × ' + pk + ' = ' + a + ' per dag.'] : ['Na "' + keer + ' dd" staat de hoeveelheid per keer: ' + pk + ' ' + eh + '.'] };
+  } };
+
+  SJ.B08 = { domein: 'basis', routes: [1, 2, 3], trede: 1, titel: 'Erin en eruit: de balans', maak: function (r) {
+    var inn = kies(r, [1500, 1800, 2000, 2200, 2500]); var uit = kies(r, [1400, 1700, 1900, 2100, 2600]); var a = inn - uit; if (!a) return null;
+    return { tekst: 'Er ging vandaag ' + nl(inn) + ' ml vocht in de patiënt en er kwam ' + nl(uit) + ' ml uit. Wat is de vochtbalans in ml? Balans = in − uit. Gebruik een min-teken als de balans negatief is.', eenheid: 'ml',
+      routes: [a, -(uit - inn), inn + (-uit)],
+      fouten: [['TEK', -a, 'Je rekende uit − in. De balans is in − uit.'], ['REK', a + (a > 0 ? -1000 : 1000), 'Je rekende met de duizendtallen verkeerd. ' + nl(inn) + ' − ' + nl(uit) + ' = ' + nl(a) + '.'], ['REK', a + (a > 0 ? 100 : -100), 'Je rekende verkeerd af. ' + nl(inn) + ' − ' + nl(uit) + ' = ' + nl(a) + '.']],
+      stappen: ['In − uit = ' + nl(inn) + ' − ' + nl(uit) + ' = ' + nl(a) + ' ml.', a > 0 ? 'Positief: er bleef vocht in het lichaam.' : 'Negatief: er ging meer uit dan erin.'] };
+  } };
+
+  SJ.B09 = { domein: 'basis', routes: [1, 2, 3], trede: 1, titel: 'Afronden', maak: function (r) {
+    var x = rond(kies(r, [3, 7, 12, 24, 31, 42]) + kies(r, [0.15, 0.35, 0.45, 0.55, 0.65, 0.85]), 2); var heel = r() < 0.5;
+    var a = heel ? Math.round(x) : Math.floor(x);
+    return { tekst: 'Je rekende ' + nl(x) + ' uit. ' + (heel ? 'Rond af op een heel getal, zoals bij druppels per minuut.' : 'Rond af naar beneden op hele dagen, want op de laatste dag is er niet genoeg meer.') + ' Wat is het antwoord?', eenheid: '', geheel: true,
+      routes: [a, heel ? Math.floor(x + 0.5) : x - (x % 1), heel ? Number(x.toFixed(0)) : Math.trunc(x)],
+      fouten: heel ? [['AFR', Math.floor(x) === a ? a + 1 : Math.floor(x), 'Bij afronden kijk je naar het cijfer na de komma: 5 of meer gaat omhoog, minder dan 5 gaat omlaag.'], ['AFR', Math.floor(x) === a ? a - 1 : a + 1, 'Je rondde een hele stap te ver af. Kies het hele getal dat het dichtst bij ' + nl(x) + ' ligt.'], ['AFR', Math.floor(x) === a ? a + 2 : a - 2, 'Je rondde te ver af. Het antwoord ligt vlak bij ' + nl(x) + '.']]
+        : [['AFR', a + 1, 'Je rondde naar boven af. Bij dagen voorraad rond je altijd naar beneden af.'], ['AFR', a - 1, 'Je rondde een dag te veel naar beneden af. Laat alleen het deel na de komma weg.'], ['AFR', a + 2, 'Je rondde naar boven af, en nog een dag te ver. Bij dagen voorraad rond je naar beneden af.']],
+      stappen: [heel ? 'Kijk naar het eerste cijfer na de komma: ' + String(x).split('.')[1][0] + '. ' + (x % 1 >= 0.5 ? 'Dat is 5 of meer: omhoog.' : 'Dat is minder dan 5: omlaag.') : 'Naar beneden afronden: je laat alles na de komma weg.', 'Antwoord: ' + a + '.'] };
+  } };
+
+  SJ.B10 = { domein: 'basis', routes: [2, 3], trede: 1, titel: 'Druppels en milliliter', maak: function (r) {
+    var bloed = r() < 0.3; var f = bloed ? 18 : 20; var ml = kies(r, [2, 3, 5, 10, 15]); var a = ml * f;
+    return { tekst: 'Afspraak bij ' + (bloed ? 'bloed: 1 ml = 18 druppels' : 'een gewoon infuus: 1 ml = 20 druppels') + '. Hoeveel druppels zijn ' + ml + ' ml?', eenheid: 'druppels',
+      routes: [a, f * ml, naar(maal(q(ml, 'ml'), per(q(f, 'druppel'), q(1, 'ml'))), { druppel: 1 })],
+      fouten: [['DRF', ml * (bloed ? 20 : 18), 'Je gebruikte de verkeerde druppelfactor. Hier is 1 ml ' + f + ' druppels.'], ['DRF', ml * 15, 'Je rekende met 15 druppels per ml. Gebruik altijd de afspraak uit de vraag: ' + f + '.'], ['OMG', rond(ml / f, 2), 'Je deelde door de druppelfactor. Van ml naar druppels vermenigvuldig je.'], ['DRF', ml * 60, 'Je rekende met 60 druppels per ml (een microdruppelsysteem). Hier is 1 ml ' + f + ' druppels.']],
+      stappen: ['1 ml = ' + f + ' druppels.', ml + ' × ' + f + ' = ' + a + ' druppels.'] };
   } };
 
   SJ.VM01 = { domein: 'vast', routes: [1, 2, 3], trede: 1, titel: 'Tabletten per keer', maak: function (r) {
@@ -239,7 +277,7 @@
     var ml = kies(r, [250, 500, 1000]); var uur = kies(r, [2, 4, 5, 8, 10]);
     var a = ml / uur;
     if (a < 10 || a > 250 || a !== Math.round(a)) return null;
-    return { tekst: 'Er moet ' + nl(ml) + ' ml glucose 5% in ' + uur + ' uur inlopen via een infuuspomp. Op welke stand zet je de pomp, in ml per uur?', eenheid: 'ml per uur',
+    return { tekst: 'Er moet ' + nl(ml) + ' ml ' + (uur >= 8 ? 'glucose 5%' : 'NaCl 0,9%') + ' in ' + uur + ' uur inlopen via een infuuspomp. Op welke stand zet je de pomp, in ml per uur?', eenheid: 'ml per uur',
       routes: [a, ml / (uur * 60) * 60, naar(per(q(ml, 'ml'), q(uur, 'uur')), { ml: 1, uur: -1 })],
       fouten: [['T60', ml / (uur * 60), "Je deelde door de minuten. Een pomp stel je in per uur."], ['REK', ml * uur, "Je vermenigvuldigde volume en uren. Pompstand = volume : uren."], ['REK', ml / (uur + 1), "Je deelde door een uur te veel. Deel door precies het aantal uren."], ['STAP', ml, 'Je nam het hele volume als pompstand. Deel nog door het aantal uren.'], ['REK', ml / (uur - 1), 'Je deelde door een uur te weinig. Deel door precies ' + uur + ' uur.']],
       stappen: ['Pompstand = volume : uren.', nl(ml) + ' ml : ' + uur + ' uur = ' + nl(a) + ' ml per uur.'] };
@@ -259,7 +297,7 @@
     var conc = 200 * 1000 / 50; /* 200 mg dopamine in 50 ml = 4000 microgram/ml */
     var a = rond(kg * dosis * 60 / conc, 2);
     if (a < 0.5 || a > 30) return null;
-    return { tekst: 'IC-casus. Een patiënt van ' + kg + ' kg krijgt dopamine ' + dosis + ' microgram/kg/min. In de spuit zit 200 mg dopamine in 50 ml. Op welke stand zet je de spuitpomp, in ml per uur? Rond af op twee decimalen.', eenheid: 'ml per uur', middel: 'dopamine',
+    return { tekst: 'IC-casus. Een patiënt van ' + kg + ' kg krijgt dopamine ' + dosis + ' microgram/kg/min. In de spuit zit 200 mg dopamine in 50 ml. Op welke stand zet je de spuitpomp, in ml per uur? Rond af op twee decimalen.', eenheid: 'ml per uur', dec: 2, middel: 'dopamine',
       routes: [a, rond(kg * dosis * 60 / 1000 * 50 / 200, 2), rond(naar(per(maal(per(q(dosis, 'microgram'), maal(q(1, 'kg'), q(1, 'min'))), q(kg, 'kg')), per(q(200, 'mg'), q(50, 'ml'))), { ml: 1, uur: -1 }), 2)],
       fouten: [['T60', kg * dosis / conc, "Je vergat × 60: de dosis is per minuut, de pomp per uur."], ['F1000', kg * dosis * 60 / (conc / 1000), "Je rekende de concentratie in mg per ml in plaats van in microgram per ml (factor 1000)."], ['OMG', conc / (kg * dosis * 60), "Je draaide de deling om: concentratie gedeeld door de dosis."], ['STAP', rond(4 * a, 2), 'Je gaf het aantal mg dopamine per uur. Deel nog door de concentratie: 4 mg per ml.']],
       stappen: ['Per minuut: ' + kg + ' kg × ' + dosis + ' = ' + nl(kg * dosis) + ' microgram.', 'Per uur: ' + nl(kg * dosis) + ' × 60 = ' + nl(kg * dosis * 60) + ' microgram.', 'Concentratie: 200 mg in 50 ml = 4 mg/ml = 4000 microgram/ml.', nl(kg * dosis * 60) + ' : 4000 = ' + nl(a) + ' ml per uur.'] };
@@ -329,11 +367,11 @@
   } };
 
   SJ.VM03 = { domein: 'vast', routes: [1, 2, 3], trede: 2, titel: 'Hoe lang doe je met een voorraad', maak: function (r) {
-    var voorraad = kies(r, [20, 30, 50, 60]); var perDag = kies(r, [2, 3, 4, 6]);
+    var voorraad = kies(r, [30, 60, 90]); var perDag = kies(r, [2, 3]);
     var a = Math.floor(voorraad / perDag); if (voorraad % perDag) return null;
     return { tekst: 'Er zijn nog ' + voorraad + ' tabletten furosemide. De patiënt krijgt er ' + perDag + ' per dag. Voor hoeveel hele dagen is er genoeg?', eenheid: 'dagen', middel: 'furosemide',
       routes: [a, voorraad / perDag, naar(per(q(voorraad, 'tablet'), per(q(perDag, 'tablet'), q(24, 'uur'))), { uur: 1 }) / 24],
-      fouten: [['OMG', perDag / voorraad, "Je deelde het aantal per dag door de voorraad. Het moet andersom."], ['DAG', voorraad, "Je rekende alsof de patiënt één tablet per dag krijgt."], ['REK', voorraad - perDag, "Je trok het aantal per dag af in plaats van te delen."]],
+      fouten: [['OMG', perDag / voorraad, "Je deelde het aantal per dag door de voorraad. Het moet andersom."], ['DAG', voorraad, "Je rekende alsof de patiënt één tablet per dag krijgt."], ['REK', voorraad - perDag, "Je trok het aantal per dag af in plaats van te delen."], ['DAG', voorraad / (perDag * 2), 'Je rekende alsof de patiënt twee keer per dag ' + perDag + ' tabletten krijgt. Het zijn ' + perDag + ' tabletten per dag in totaal.'], ['DAG', voorraad / (perDag + 1), 'Je rekende met ' + (perDag + 1) + ' tabletten per dag. Het zijn er ' + perDag + '.'], ['DAG', voorraad / (perDag - 1), 'Je rekende met ' + (perDag - 1) + ' tablet' + (perDag - 1 > 1 ? 'ten' : '') + ' per dag. Het zijn er ' + perDag + '.']],
       stappen: [voorraad + ' tabletten : ' + perDag + ' per dag = ' + a + ' dagen.'] };
   } };
 
@@ -549,9 +587,9 @@
 
   SJ.VL11 = { domein: 'vloeibaar', routes: [3], trede: 2, titel: 'Gram stof in een procentuele oplossing', maak: function (r) {
     var pr = kies(r, [5, 10, 20]); var v = kies(r, [250, 500, 1000]); var a = pr * v / 100;
-    return { tekst: 'Hoeveel gram glucose zit er in ' + nl(v) + ' ml glucose ' + pr + '%? Afspraak: ' + pr + '% betekent ' + pr + ' gram per 100 ml.', eenheid: 'gram',
+    return { tekst: 'Hoeveel gram glucose zit er in ' + nl(v) + ' ml glucose ' + pr + '%? Afspraak: ' + pr + '% betekent ' + pr + ' gram per 100 ml.', eenheid: 'gram', max: v / 4,
       routes: [a, v / 100 * pr, naar(maal(q(v, 'ml'), per(q(pr, 'g'), q(100, 'ml'))), { g: 1 })],
-      fouten: [['PRC', pr * v, 'Je vergat te delen door 100. ' + pr + '% is ' + pr + ' gram per 100 ml, niet per ml.'], ['PRC', v / pr, 'Je deelde het volume door het procent. Reken: volume : 100 × procent.'], ['F10', a * 10, 'Je antwoord is 10 keer te groot. Je deelde door 10 in plaats van door 100.'], ['STAP', pr, 'Je gaf het aantal gram in 100 ml. Reken nog om naar ' + nl(v) + ' ml.'], ['PRC', pr * v / 10, 'Je deelde door 10 in plaats van door 100.'], ['REK', v / 100, 'Je rekende met 1 gram per 100 ml. Het is ' + pr + ' gram per 100 ml: doe nog × ' + pr + '.'], ['PRC', v - a, 'Je rekende het water uit, niet de glucose. ' + pr + '% van ' + nl(v) + ' ml is ' + nl(a) + ' gram glucose.']],
+      fouten: [['PRC', pr * v, 'Je vergat te delen door 100. ' + pr + '% is ' + pr + ' gram per 100 ml, niet per ml.'], ['PRC', v / pr, 'Je deelde het volume door het procent. Reken: volume : 100 × procent.'], ['F10', a * 10, 'Je antwoord is 10 keer te groot. Je deelde door 10 in plaats van door 100.'], ['STAP', pr, 'Je gaf het aantal gram in 100 ml. Reken nog om naar ' + nl(v) + ' ml.'], ['PRC', pr * v / 10, 'Je deelde door 10 in plaats van door 100.'], ['PRC', a / 10, 'Je deelde door 1000 in plaats van door 100. ' + pr + '% is ' + pr + ' gram per 100 ml.'], ['PRC', rond(a / 2, 2), 'Je rekende met ' + nl(pr / 2) + '%. Lees het etiket goed: ' + pr + '%.'], ['PRC', a * 1.5, 'Je rekende met ' + nl(pr * 1.5) + '%. Lees het etiket goed: ' + pr + '%.'], ['REK', v / 100, 'Je rekende met 1 gram per 100 ml. Het is ' + pr + ' gram per 100 ml: doe nog × ' + pr + '.']],
       stappen: [nl(v) + ' ml is ' + nl(v / 100) + ' keer 100 ml.', nl(v / 100) + ' × ' + pr + ' gram = ' + nl(a) + ' gram glucose.'] };
   } };
 
@@ -689,6 +727,42 @@
       stappen: ['Per uur: ' + urine + ' : ' + uur + ' = ' + nl(rond(urine / uur, 2)) + ' ml.', 'Per kg: ' + nl(rond(urine / uur, 2)) + ' : ' + kg + ' = ' + nl(rond(exact, 4)) + '.', 'Afgerond op twee decimalen: ' + metEenheid(a, 'ml/kg/uur', 2) + '.'] };
   } };
 
+  /* Ronde 2 (20-12): aanvulling VIG en alle routes: insulinepen, sondevoeding, vochtbalans met sondevoeding. */
+  SJ.VL13 = { domein: 'vloeibaar', routes: [1, 2, 3], trede: 2, titel: 'Insulinepen: vaste dosis plus correctie', maak: function (r) {
+    var vast = kies(r, [6, 8, 10, 12, 14]); var gl = kies(r, [9, 11, 13, 15, 17]);
+    var extra = gl < 10 ? 0 : gl < 12 ? 2 : gl < 15 ? 4 : 6; var a = vast + extra;
+    return { tekst: 'Vóór het eten krijgt een patiënt ' + vast + ' E kortwerkende insuline met de pen. Volgens het correctieschema komt er extra bij: glucose 10 tot 12 mmol/l: 2 E; 12 tot 15 mmol/l: 4 E; 15 mmol/l of hoger: 6 E. De glucose is nu ' + gl + ' mmol/l. Hoeveel eenheden draai je in op de pen?', eenheid: 'E', middel: 'insuline (kortwerkend)',
+      routes: [a, vast + (gl >= 15 ? 6 : gl >= 12 ? 4 : gl >= 10 ? 2 : 0), naar(maal(q(1, 'IE'), { w: vast + extra, e: {} }), { IE: 1 })],
+      fouten: [['STAP', vast, 'Je vergat de correctie. Kijk in het schema hoeveel E er bij een glucose van ' + gl + ' mmol/l bij komt.'], ['STAP', extra || vast + 2, extra ? 'Je gaf alleen de correctie. Tel de vaste dosis van ' + vast + ' E er nog bij.' : 'Bij ' + gl + ' mmol/l komt er volgens het schema niets bij. Het blijft ' + vast + ' E.'], ['TEK', vast + [0, 2, 4, 6, 6][[0, 2, 4, 6].indexOf(extra) + 1], 'Je las het schema een regel te hoog. ' + gl + ' mmol/l hoort bij ' + (extra ? extra + ' E extra' : 'geen extra insuline') + '.'], ['TEK', vast + [0, 0, 2, 4][[0, 2, 4, 6].indexOf(extra)], 'Je las het schema een regel te laag. ' + gl + ' mmol/l hoort bij ' + (extra ? extra + ' E extra' : 'geen extra insuline') + '.'], ['DAG', a * 2, 'Je verdubbelde de dosis. Je geeft ' + a + ' E voor deze maaltijd.'], ['TEK', Math.max(vast - (extra || 2), 1), extra ? 'Je trok de correctie af. Bij een hoge glucose komt er insuline bij.' : 'Je trok 2 E af. Onder 10 mmol/l komt er volgens dit schema niets bij en gaat er niets af.']],
+      stappen: ['Glucose ' + gl + ' mmol/l: volgens het schema ' + (extra ? extra + ' E extra' : 'geen extra insuline') + '.', vast + ' + ' + extra + ' = ' + a + ' E.', 'Met een pen draai je eenheden in, je rekent niet in ml.'] };
+  } };
+
+  SJ.VL14 = { domein: 'vloeibaar', routes: [1, 2, 3], trede: 3, titel: 'Insulinepen: voor hoeveel dagen', maak: function (r) {
+    var inh = 300; var perDag = kies(r, [16, 20, 24, 28, 32, 36]); var prime = 2; var keer = kies(r, [1, 2]);
+    var gebruik = perDag + prime * keer; var a = Math.floor(inh / gebruik); if (inh / gebruik === a) return null;
+    return { tekst: 'Een insulinepen bevat 3 ml met 100 E per ml. De patiënt spuit ' + (keer === 1 ? '1 keer per dag ' + perDag + ' E' : perDag + ' E per dag, verdeeld over 2 keer') + '. Vóór elke injectie draai je 2 E weg om de naald te vullen (de "luchtshot"). Voor hoeveel hele dagen is de pen genoeg? Rond af naar beneden.', eenheid: 'dagen', middel: 'insuline (kortwerkend)',
+      routes: [a, Math.floor(300 / (perDag + 2 * keer)), Math.floor(naar(per(q(3 * 100, 'IE'), per(q(gebruik, 'IE'), q(24, 'uur'))), { uur: 1 }) / 24 + 1e-9)],
+      fouten: [['STAP', Math.floor(inh / perDag), 'Je vergat de 2 E per injectie die je wegdraait. Per dag gebruik je ' + perDag + ' + ' + (prime * keer) + ' = ' + gebruik + ' E.'], ['AFR', a + 1, 'Je rondde naar boven af. Op de laatste dag is er niet genoeg meer: rond af naar beneden.'], ['EEN', Math.floor(100 / gebruik), 'Je rekende met 100 E in de pen. In de pen zit 3 ml × 100 E = 300 E.'], ['REK', a - 1, 'Je rondde een dag te veel naar beneden af. 300 : ' + gebruik + ' = ' + nl(rond(inh / gebruik, 2)) + ', dus ' + a + ' hele dagen.'], ['STAP', Math.floor(inh / (perDag + prime)), 'Je telde de 2 E maar één keer per dag. Je spuit ' + keer + ' keer per dag.']],
+      stappen: ['In de pen: 3 × 100 = 300 E.', 'Per dag: ' + perDag + ' + ' + keer + ' × 2 = ' + gebruik + ' E.', '300 : ' + gebruik + ' = ' + nl(rond(inh / gebruik, 2)) + ', dus ' + a + ' hele dagen.'] };
+  } };
+
+  SJ.VB09 = { domein: 'vocht', routes: [1, 2, 3], trede: 3, titel: 'Vochtbalans met sondevoeding', maak: function (r) {
+    var stand = kies(r, [50, 60, 75, 80, 100]); var uur = kies(r, [16, 20]); var spoel = kies(r, [150, 200, 250]); var drink = kies(r, [300, 400, 500]);
+    var urine = kies(r, [1200, 1400, 1600, 1800]); var sonde = stand * uur; var inn = sonde + spoel + drink; var a = inn - urine; if (a === 0) return null;
+    return { tekst: 'Een patiënt krijgt sondevoeding via een pomp op ' + stand + ' ml per uur, ' + uur + ' uur per dag. Voor en na de voeding spoel je de sonde met in totaal ' + spoel + ' ml water. De patiënt drinkt ook nog ' + drink + ' ml. Er komt ' + nl(urine) + ' ml urine uit. Wat is de vochtbalans in ml? Tel de sondevoeding mee als vocht. Gebruik een min-teken als de balans negatief is.', eenheid: 'ml',
+      routes: [a, stand * uur + spoel + drink - urine, naar(maal(per(q(stand, 'ml'), q(1, 'uur')), q(uur, 'uur')), { ml: 1 }) + spoel + drink - urine],
+      fouten: [['VOL', spoel + drink - urine, 'Je vergat de sondevoeding mee te tellen. ' + stand + ' ml × ' + uur + ' uur = ' + nl(sonde) + ' ml.'], ['VOL', sonde + drink - urine, 'Je vergat het spoelwater. Dat is ook vocht dat erin gaat.'], ['T60', stand * 24 + spoel + drink - urine, 'Je rekende met 24 uur sondevoeding. De pomp loopt ' + uur + ' uur.'], ['TEK', -a, 'Je rekende uit min in. Balans = in − uit.']],
+      stappen: ['Sondevoeding: ' + stand + ' × ' + uur + ' = ' + nl(sonde) + ' ml.', 'In: ' + nl(sonde) + ' + ' + spoel + ' + ' + drink + ' = ' + nl(inn) + ' ml.', 'Balans: ' + nl(inn) + ' − ' + nl(urine) + ' = ' + nl(a) + ' ml.'] };
+  } };
+
+  SJ.VB10 = { domein: 'vocht', routes: [1, 2, 3], trede: 2, titel: 'Sondevoeding: hoe lang loopt de fles', maak: function (r) {
+    var fles = kies(r, [500, 750, 1000, 1250, 1500]); var stand = kies(r, [50, 60, 75, 80, 90, 100, 120, 125, 150]); var a = fles / stand; if (a * 4 !== Math.round(a * 4) || a > 20) return null;
+    return { tekst: 'Een fles sondevoeding van ' + nl(fles) + ' ml loopt via een voedingspomp op ' + stand + ' ml per uur. Na hoeveel uur is de fles leeg?', eenheid: 'uur',
+      routes: [a, fles / stand, naar(per(q(fles, 'ml'), per(q(stand, 'ml'), q(1, 'uur'))), { uur: 1 })],
+      fouten: [['OMG', rond(stand / fles * 10, 2) === a ? a + 1 : rond(stand / fles * 10, 2), 'Je deelde de pompstand door de fles. Looptijd = volume : pompstand.'], ['T60', rond(a * 60 / 100, 2), 'Je rekende het aantal minuten om met 100 minuten in een uur. Een uur heeft 60 minuten.'], ['STAP', a * 2, 'Je rekende met de helft van de pompstand. De pomp loopt ' + stand + ' ml per uur.'], ['REK', a + 1, 'Je telde een uur te veel. ' + nl(fles) + ' : ' + stand + ' = ' + nl(a) + '.']],
+      stappen: [nl(fles) + ' ml : ' + stand + ' ml per uur = ' + nl(a) + ' uur.'].concat(a % 1 ? [nl(a) + ' uur is ' + Math.floor(a) + ' uur en ' + Math.round(a % 1 * 60) + ' minuten.'] : []) };
+  } };
+
   SJ.CA05 = { domein: 'infusie', routes: [3], trede: 3, titel: 'Casus: pomp stond stil', maak: function (r) {
     var stand = kies(r, [80, 100, 125]); var stil = kies(r, [30, 60]); var T = kies(r, [5, 6]);
     var inl = stand * (T - stil / 60); var a = 1000 - inl; if (a <= 0 || Math.abs(rond(a, 1) - a) > 1e-9) return null;
@@ -736,20 +810,23 @@
       var opties = [{ w: juist, goed: true }];
       /* Geen absurde afleiders: buiten het domein basis (waar de factor-1000-fout juist de les is)
        * ligt een afleider hoogstens 60 keer (de uur-minuutfout) van het goede antwoord en binnen wat in de zorg kan. */
-      var plausibel = function (w) {
-        if (sj.domein === 'basis') return true;
-        if (juist > 0 && w > 0 && Math.max(w / juist, juist / w) > 60) return false;
+      var plausibel = function (w, eigen) {
+        if (!(sj.domein === 'basis' && eigen) && juist > 0 && w > 0 && Math.max(w / juist, juist / w) > 60) return false;
+        if (o.max != null && w > o.max) return false;
+        if (o.geheel && w % 1) return false;
         var e = o.eenheid || '';
         if ((e === 'tabletten' || e === 'tabletten per dag') && w > 20) return false;
         if ((e === 'tabletten' || e === 'tabletten per dag') && Math.abs(w * 2 - Math.round(w * 2)) > 1e-9) return false; /* geen 0,33 tablet */
         if (e === 'druppels per minuut' && w > 250) return false;
         if (e === 'ml per uur' && w > 1000) return false;
         if (e === '%' && w > 100) return false;
+        if ((e === 'E' || e === 'dagen') && (w % 1 || w > (e === 'E' ? 60 : 120))) return false; /* hele eenheden en dagen */
+        if (e === 'uur' && w > 48) return false;
         return true;
       };
       o.fouten.forEach(function (f) {
-        var w = toonbaar(f[1]);
-        if (!(w > -1e7) || w === 0 && juist !== 0 || !plausibel(w)) return;
+        var w = o.dec ? rond(f[1], o.dec) : toonbaar(f[1]); /* met vaste decimalen: vergelijk zoals het op het scherm staat */
+        if (!(w > -1e7) || w === 0 && juist !== 0 || !plausibel(w, true)) return;
         if (o.eenheid === 'tijd' && (w < 0 || w >= 24 * 60)) return;
         if (opties.some(function (x) { return gelijk(x.w, w); })) return;
         opties.push({ w: w, fout: f[0], uitleg: f[2] || null });
@@ -757,8 +834,8 @@
       /* Reserve-afleiders met een echte denkfout: de komma staat een plek verkeerd. */
       [[juist * 10, 'Je antwoord is 10 keer te groot: de komma staat een plek te ver naar rechts. Schat eerst hoe groot het antwoord ongeveer moet zijn.'],
        [juist / 10, 'Je antwoord is 10 keer te klein: de komma staat een plek te ver naar links. Schat eerst hoe groot het antwoord ongeveer moet zijn.']].forEach(function (f) {
-        if (o.eenheid === 'tijd') return; /* ook bij genoeg denkfouten: reserve voor de kant die tekortkomt */
-        var w3 = toonbaar(f[0]);
+        if (o.eenheid === 'tijd' || o.eenheid === 'dagen' || o.eenheid === 'E' || o.geheel) return; /* ook bij genoeg denkfouten: reserve voor de kant die tekortkomt; niet bij tellingen */
+        var w3 = o.dec ? rond(f[0], o.dec) : toonbaar(f[0]);
         if (w3 <= 0 || !plausibel(w3) || opties.some(function (x) { return gelijk(x.w, w3); })) return;
         opties.push({ w: w3, fout: 'F10', uitleg: f[1] });
       });
@@ -766,7 +843,7 @@
         var extra = [juist * 2, juist / 2, juist + 1];
         for (var i = 0; i < extra.length && opties.length < 4; i++) {
           var w2 = rond(extra[i], 2);
-          if (w2 > 0 && !opties.some(function (x) { return gelijk(x.w, w2); })) opties.push({ w: w2, fout: 'REK', vul: true, uitleg: w2 > juist ? 'Je antwoord is te groot. Reken de stappen in de uitwerking na.' : 'Je antwoord is te klein. Reken de stappen in de uitwerking na.' });
+          if (w2 > 0 && plausibel(w2) && !opties.some(function (x) { return gelijk(x.w, w2); })) opties.push({ w: w2, fout: 'REK', vul: true, uitleg: w2 > juist ? 'Je antwoord is te groot. Reken de stappen in de uitwerking na.' : 'Je antwoord is te klein. Reken de stappen in de uitwerking na.' });
         }
       }
       if (opties.length < 4) continue;

@@ -31,7 +31,7 @@ for (const id of Object.keys(MR.SJ)) {
         if (!x.goed && !MR.FOUTEN[x.fout]) meld(id + ': fout antwoord zonder denkfout-label');
         if (!x.goed && !(x.uitleg && x.uitleg.length > 20)) meld(id + ': fout antwoord zonder eigen uitleg');
         if (!x.goed && MR.gelijk(x.w, o.juist)) meld(id + ': afleider gelijk aan het antwoord');
-        if (!x.goed && x.w <= 0 && o.domein !== 'vocht') meld(id + ': afleider nul of negatief in "' + o.tekst + '"');
+        if (!x.goed && x.w <= 0 && o.domein !== 'vocht' && !/balans/.test(o.tekst)) meld(id + ': afleider nul of negatief in "' + o.tekst + '"');
       }
       if (/druppel/.test(o.eenheid) && !/1 ml = (18|20) druppels/.test(o.tekst)) meld(id + ': druppelfactor staat niet in de vraag');
       if (/Rond|afgerond/.test(o.stappen.join(' ')) || ['TR01', 'IN01', 'GA03', 'IN08'].includes(id)) { if (!/Rond .*af/.test(o.tekst)) meld(id + ': afronding staat niet in de vraag'); }
