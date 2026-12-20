@@ -35,32 +35,15 @@
 
   // ---------- rekenmachine (alleen bij opgaven waar die in de echte toets ook is) ----------
   // Rekenmachine zoals in de toets: + − × :, haakjes, π, machtsverheffen (xʸ en x²) en wortel.
-  function berekenen(t) {
-    const s = t.replace(/×/g, '*').replace(/:/g, '/').replace(/−/g, '-').replace(/,/g, '.').replace(/π/g, 'p');
-    let i = 0;
-    const kijk = () => s[i], neem = () => s[i++];
-    function getal() { let b = i; while (/[0-9.]/.test(s[i] || '')) i++; if (b === i) throw 0; return parseFloat(s.slice(b, i)); }
-    function atoom() { if (kijk() === '(') { neem(); const v = som(); if (neem() !== ')') throw 0; return v; } if (kijk() === 'p') { neem(); return Math.PI; } return getal(); }
-    function macht() { const v = atoom(); if (kijk() === '^') { neem(); return Math.pow(v, factor()); } return v; }
-    function factor() { if (kijk() === '-') { neem(); return -factor(); } if (kijk() === '√') { neem(); const w = factor(); if (w < 0) throw 0; return Math.sqrt(w); } return macht(); }
-    function term() { let v = factor(); while (kijk() === '*' || kijk() === '/') { const o = neem(), w = factor(); v = o === '*' ? v * w : v / w; } return v; }
-    function som() { let v = term(); while (kijk() === '+' || kijk() === '-') { const o = neem(), w = term(); v = o === '+' ? v + w : v - w; } return v; }
-    const v = som(); if (i !== s.length || !isFinite(v)) throw 0; return v;
-  }
+  // De rekenlogica staat in rekenmachine.js (OPN_RM), met een eigen testreeks.
   const RM_KNOPPEN = [['7'], ['8'], ['9'], [':'], ['4'], ['5'], ['6'], ['×'], ['1'], ['2'], ['3'], ['−'], ['0'], [','], ['('], ['+'], [')'], ['π'], ['^', 'xʸ', 'Tot de macht'], ['²', 'x²', 'Kwadraat'], ['√', '√', 'Wortel'], ['⌫', '⌫', 'Wis het laatste teken'], ['C', 'C', 'Alles wissen'], ['=']];
   function rekenmachine() {
     return `<div class="p-rm" role="group" aria-label="Rekenmachine"><output id="rmUit" aria-live="polite"></output><div>${RM_KNOPPEN.map(([k, l, a]) => `<button type="button" data-k="${k}" class="${/[0-9,]/.test(k) ? '' : 'op'}"${a ? ` aria-label="${a}"` : ''}>${l || k}</button>`).join('')}</div></div>`;
   }
   function koppelRekenmachine() {
-    const uit = $('#rmUit'); if (!uit) return; let t = '';
-    $$('.p-rm button').forEach(b => b.onclick = () => {
-      const k = b.dataset.k;
-      if (t === 'Fout' && k !== '=') t = '';
-      if (k === 'C') t = ''; else if (k === '⌫') t = t.slice(0, -1);
-      else if (k === '=') { try { t = R.nl(Math.round(berekenen(t) * 1e8) / 1e8); } catch (e) { t = 'Fout'; } }
-      else t += k === '²' ? '^2' : k;
-      uit.textContent = t;
-    });
+    const uit = $('#rmUit'); if (!uit) return; const rm = window.OPN_RM.nieuw();
+    uit.textContent = '0';
+    $$('.p-rm button').forEach(b => b.onclick = () => { uit.textContent = rm.druk(b.dataset.k).scherm() || '0'; uit.scrollLeft = uit.scrollWidth; });   // eind van een lange som blijft in beeld
   }
 
   // ---------- een opgave tonen ----------
