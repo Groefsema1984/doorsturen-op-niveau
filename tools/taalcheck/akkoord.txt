@@ -102,6 +102,10 @@ MORFOLOGIK_RULE_NL_NL | Christkindelsmärik | Dresden heeft de Striezelmarkt (si
 MORFOLOGIK_RULE_NL_NL | Christkindlesmarkt | Dresden heeft de Striezelmarkt (sinds 1434), Neurenberg de Christkindlesmarkt, Straatsburg de Christkindelsmärik en Wenen de markt op het Rathausplatz.
 MORFOLOGIK_RULE_NL_NL | Christkindlmarkt | Christkindlmarkt op het Rathausplatz
 MORFOLOGIK_RULE_NL_NL | Chwalińska | Andrejeva was 19 jaar. Ze won de finale van Chwalińska, die via de kwalificatie in het toernooi kwam.
+MORFOLOGIK_RULE_NL_NL | Cito-opgaven | Hieronder staan alle 11 eindtermen van domein B uit de handreiking van Cito, elk met een aanpak en een voorbeeldopgave met uitwerking. Dit zijn eigen opgaven va
+MORFOLOGIK_RULE_NL_NL | Cito-opgaven | Hieronder staan alle 14 eindtermen van domein C uit de handreiking van Cito, elk met een aanpak en een voorbeeldopgave met uitwerking. Dit zijn eigen opgaven va
+MORFOLOGIK_RULE_NL_NL | Cito-opgaven | Hieronder staan alle 5 eindtermen van domein D uit de handreiking van Cito, elk met een aanpak en een voorbeeldopgave met uitwerking. Dit zijn eigen opgaven van
+MORFOLOGIK_RULE_NL_NL | Cito-opgaven | Hieronder staan alle 7 eindtermen van domein A uit de handreiking van Cito, elk met een aanpak en een voorbeeldopgave met uitwerking. Dit zijn eigen opgaven van
 MORFOLOGIK_RULE_NL_NL | Coțofenești | Het is de gouden helm van Coțofenești uit Roemenië. Op 2 april werd hij in Assen teruggegeven aan Roemenië.
 MORFOLOGIK_RULE_NL_NL | Coțofenești | In april kwam de gestolen gouden helm van Coțofenești terug in het Drents Museum. Uit welk land komt die helm?
 MORFOLOGIK_RULE_NL_NL | Dambisa | De Zambiaanse econoom Dambisa Moyo betoogde in 2009 dat jarenlange hulp in sommige Afrikaanse landen corruptie in de hand heeft gewerkt en regeringen afhankelij
@@ -265,6 +269,14 @@ MORFOLOGIK_RULE_NL_NL | One | One, two, three, four: één, twee, drie, vier.
 MORFOLOGIK_RULE_NL_NL | Oradea | Bliksem boven Oradea, Roemenië, 2005.
 MORFOLOGIK_RULE_NL_NL | Oudfranse | Het Oudfranse carole was iets wat je met elkaar deed in een kring.
 MORFOLOGIK_RULE_NL_NL | Oudgermaans | Kerst komt van Christus (Grieks: de gezalfde), Noël van het Latijnse natalis, Yule van een Oudgermaans midwinterfeest en Messias uit het Hebreeuws.
+MORFOLOGIK_RULE_NL_NL | Pabo-rekentoets | Pabo-rekentoets (RWT) oefenen: grafieken, tabellen, formules en statistiek
+MORFOLOGIK_RULE_NL_NL | Pabo-rekentoets | Pabo-rekentoets (RWT) oefenen: grafieken, tabellen, formules en statistiek · Pabo op Niveau
+MORFOLOGIK_RULE_NL_NL | Pabo-rekentoets | Pabo-rekentoets (RWT) oefenen: hele getallen, rekenvolgorde en schatten
+MORFOLOGIK_RULE_NL_NL | Pabo-rekentoets | Pabo-rekentoets (RWT) oefenen: hele getallen, rekenvolgorde en schatten · Pabo op Niveau
+MORFOLOGIK_RULE_NL_NL | Pabo-rekentoets | Pabo-rekentoets (RWT) oefenen: meten, meetkunde, oppervlakte en inhoud
+MORFOLOGIK_RULE_NL_NL | Pabo-rekentoets | Pabo-rekentoets (RWT) oefenen: meten, meetkunde, oppervlakte en inhoud · Pabo op Niveau
+MORFOLOGIK_RULE_NL_NL | Pabo-rekentoets | Pabo-rekentoets (RWT) oefenen: procenten, breuken, kommagetallen en verhoudingen
+MORFOLOGIK_RULE_NL_NL | Pabo-rekentoets | Pabo-rekentoets (RWT) oefenen: procenten, breuken, kommagetallen en verhoudingen · Pabo op Niveau
 MORFOLOGIK_RULE_NL_NL | Panettone | De vlag van Italië is groen, wit en rood. Panettone komt uit Milaan, in Italië.
 MORFOLOGIK_RULE_NL_NL | Panettone | Panettone komt uit Milaan in Italië. Het is een hoog, luchtig brood met rozijnen en sukade.
 MORFOLOGIK_RULE_NL_NL | Penicillium | Die naam komt van de naam van de schimmel: Penicillium.
@@ -495,6 +507,14 @@ MORFOLOGIK_RULE_NL_NL | né | Uit Oostenrijk komt "Stille Nacht". Uit de Verenig
 MORFOLOGIK_RULE_NL_NL | on-knop-rand | on-knop-rand donker
 MORFOLOGIK_RULE_NL_NL | orgaan-op-een-chip | "Zulke methoden" zijn de orgaantjes uit menselijke cellen en de orgaan-op-een-chip.
 MORFOLOGIK_RULE_NL_NL | orgaan-op-een-chip | Onderzoekers kweken tegenwoordig minuscule orgaantjes uit menselijke cellen, en met een zogenoemde orgaan-op-een-chip kunnen ze nabootsen hoe een menselijk orga
+MORFOLOGIK_RULE_NL_NL | pabo-rekentoets | Gratis oefentoets pabo-rekentoets (RWT) met uitwerking
+MORFOLOGIK_RULE_NL_NL | pabo-rekentoets | Gratis oefentoets pabo-rekentoets (RWT) met uitwerking · Pabo op Niveau
+MORFOLOGIK_RULE_NL_NL | pabo-rekentoets | Maak gratis 12 oefenopgaven voor de pabo-rekentoets (RWT), verspreid over alle vier de domeinen, met antwoord en uitwerking in stappen. Zonder account.
+MORFOLOGIK_RULE_NL_NL | pabo-rekentoets | Oefen domein A van de pabo-rekentoets (RWT): negatieve en grote getallen, rekentaal, afronden, rekenvolgorde en gemiddelde. Per eindterm een voorbeeld met uitwe
+MORFOLOGIK_RULE_NL_NL | pabo-rekentoets | Oefen domein B van de pabo-rekentoets (RWT): procenten, breuken, kommagetallen, verhoudingen en kans. Per eindterm een voorbeeld met uitwerking.
+MORFOLOGIK_RULE_NL_NL | pabo-rekentoets | Oefen domein C van de pabo-rekentoets (RWT): eenheden omrekenen, schaal, tijd, oppervlakte, omtrek en inhoud. Per eindterm een voorbeeld met uitwerking.
+MORFOLOGIK_RULE_NL_NL | pabo-rekentoets | Oefen domein D van de pabo-rekentoets (RWT): grafieken en tabellen lezen, mediaan en modus, woordformules en verbanden. Per eindterm een voorbeeld met uitwerkin
+MORFOLOGIK_RULE_NL_NL | pabo-rekentoets | Pabo op Niveau › Rekentoets (RWT) › Gratis oefentoets pabo-rekentoets (RWT) met uitwerking
 MORFOLOGIK_RULE_NL_NL | pabotoetsen | Haal je pabotoetsen in één keer.
 MORFOLOGIK_RULE_NL_NL | pabotoetsen | Slaag in één keer voor je pabotoetsen.
 MORFOLOGIK_RULE_NL_NL | panettone | Encyclopaedia Britannica, panettone
@@ -568,6 +588,7 @@ MORFOLOGIK_RULE_NL_NL | tuinkersonderzoek | Het tuinkersonderzoek van klas 2C
 MORFOLOGIK_RULE_NL_NL | tussengesprek | Na zes weken een tussengesprek en aan het eind een evaluatie, met de cijfers uit het dashboard.
 MORFOLOGIK_RULE_NL_NL | two | One, two, three, four: één, twee, drie, vier.
 MORFOLOGIK_RULE_NL_NL | uitgiftedag | Op de uitgiftedag zorgen ze ervoor dat iedereen zijn pakket krijgt.
+MORFOLOGIK_RULE_NL_NL | verbandvraagstukken | D.5 Rekenen in verbandvraagstukken
 MORFOLOGIK_RULE_NL_NL | verbandvraagstukken | Rekenen in verbandvraagstukken
 MORFOLOGIK_RULE_NL_NL | vinum | Een paar Latijnse woorden met hun betekenis: murus (muur), fenestra (venster), tegula (tegel), vinum (wijn).
 MORFOLOGIK_RULE_NL_NL | vraagraster | De proeftoets heeft zestig meerkeuzevragen in 120 minuten, verdeeld over de onderdelen zoals in de echte toets. Je kunt terugbladeren, vragen markeren en via he
@@ -593,8 +614,11 @@ MORFOLOGIK_RULE_NL_NL | Þingvellir | Uit een reisgids: “Bij Þingvellir loop 
 MORFOLOGIK_RULE_NL_NL | église | In het zuiden van België liggen steden als Luik, Charleroi en Namen. Daar heet een kerk “église” en een station “gare”.
 MORFOLOGIK_RULE_NL_NL | önskar | Klopt. Sinds 1960 zendt de Zweedse tv op kerstavond om 15.00 uur "Kalle Anka och hans vänner önskar God Jul" uit. Miljoenen Zweden kijken.
 MORFOLOGIK_RULE_NL_NL | π-knop | Een bal heeft een straal van 3 cm. Bereken de inhoud met de formule inhoud = 4/3 × π × r³. Gebruik de π-knop of 3,14 en rond af op een heel getal.
+MORFOLOGIK_RULE_NL_NL | π-knop | Een bal heeft een straal van 6 cm. Bereken de inhoud met de formule inhoud = 4/3 × π × r³. Gebruik de π-knop of 3,14 en rond af op een heel getal.
 MORFOLOGIK_RULE_NL_NL | π-knop | Een cilindervormige pot heeft een straal van 3 cm en is 3 cm hoog. Hoeveel liter past erin? Gebruik de π-knop of 3,14 en rond af op één decimaal.
 MORFOLOGIK_RULE_NL_NL | π-knop | Een rond kleed heeft een straal van 3 dm. Bereken de oppervlakte. Gebruik de π-knop of 3,14 en rond af op een heel getal.
+MORFOLOGIK_RULE_NL_NL | π-knop | Een rond kleed heeft een straal van 4 dm. Bereken de oppervlakte. Gebruik de π-knop of 3,14 en rond af op een heel getal.
+MORFOLOGIK_RULE_NL_NL | π-knop | Een ronde tafel heeft een middellijn van 120 cm. Hoe lang is de rand van de tafel? Gebruik de π-knop of 3,14 en rond af op een heel getal.
 MORFOLOGIK_RULE_NL_NL | π-knop | Een ronde tafel heeft een middellijn van 3 cm. Hoe lang is de rand van de tafel? Gebruik de π-knop of 3,14 en rond af op een heel getal.
 MORFOLOGIK_RULE_NL_NL | π-toets | Vul de straal in de formule in. Gebruik de π-toets van de rekenmachine.
 NAAM_FOUT_GESPELD | Michail Gorbatsjov | Vanaf 1985 voerde Michail Gorbatsjov hervormingen door in de Sovjet-Unie. In Oost-Europa gingen mensen de straat op voor meer vrijheid.
@@ -618,7 +642,13 @@ NL_CHECKCASE_OPA | Opa | In alinea 2 staat: "Opa keek me aan alsof ik had voorge
 NL_CHECKCASE_OPA | Opa | Wij vieren Kerst bij Opa en Oma.
 NL_CHECKCASE_PABO | Pabo | Contact · Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Demo groepsoverzicht · Pabo op Niveau voor opleidingen
+NL_CHECKCASE_PABO | Pabo | Doe de gratis instaptoetsZo werkt Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Geen garantie op slagen: Pabo op Niveau helpt u oefenen, maar we garanderen niet dat u de toets haalt.
+NL_CHECKCASE_PABO | Pabo | Gratis oefentoets pabo-rekentoets (RWT) met uitwerking · Pabo op Niveau
+NL_CHECKCASE_PABO | Pabo | Hieronder staan alle 11 eindtermen van domein B uit de handreiking van Cito, elk met een aanpak en een voorbeeldopgave met uitwerking. Dit zijn eigen opgaven va
+NL_CHECKCASE_PABO | Pabo | Hieronder staan alle 14 eindtermen van domein C uit de handreiking van Cito, elk met een aanpak en een voorbeeldopgave met uitwerking. Dit zijn eigen opgaven va
+NL_CHECKCASE_PABO | Pabo | Hieronder staan alle 5 eindtermen van domein D uit de handreiking van Cito, elk met een aanpak en een voorbeeldopgave met uitwerking. Dit zijn eigen opgaven van
+NL_CHECKCASE_PABO | Pabo | Hieronder staan alle 7 eindtermen van domein A uit de handreiking van Cito, elk met een aanpak en een voorbeeldopgave met uitwerking. Dit zijn eigen opgaven van
 NL_CHECKCASE_PABO | Pabo | Hoe Pabo op Niveau met gegevens omgaat: geen account, geen naam, voortgang alleen op je eigen apparaat.
 NL_CHECKCASE_PABO | Pabo | Hoe vaak mag ik de echte toets maken? Je kunt de toets één keer maken voordat je opleiding begint en daarna nog twee keer in het eerste jaar. Haal je hem niet, 
 NL_CHECKCASE_PABO | Pabo | Hoe vaak mag ik de echte toets maken? Je mag de toets één keer maken voordat je opleiding begint. Hoeveel kansen je daarna in het eerste jaar krijgt, staat in d
@@ -639,6 +669,10 @@ NL_CHECKCASE_PABO | Pabo | Niet van Cito of de pabo: Pabo op Niveau is niet verb
 NL_CHECKCASE_PABO | Pabo | Over Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Over Pabo op Niveau en contact: oefenen voor de reken- en wiskundetoets en de toelatingstoetsen van de pabo. Mail info@op-niveau.nl.
 NL_CHECKCASE_PABO | Pabo | Pabo op Niveau (op-niveau.nl/pabo) is een oefensite voor de rekentoets van de pabo (RWT) en de toelatingstoetsen aardrijkskunde, geschiedenis en natuur en techn
+NL_CHECKCASE_PABO | Pabo | Pabo-rekentoets (RWT) oefenen: grafieken, tabellen, formules en statistiek · Pabo op Niveau
+NL_CHECKCASE_PABO | Pabo | Pabo-rekentoets (RWT) oefenen: hele getallen, rekenvolgorde en schatten · Pabo op Niveau
+NL_CHECKCASE_PABO | Pabo | Pabo-rekentoets (RWT) oefenen: meten, meetkunde, oppervlakte en inhoud · Pabo op Niveau
+NL_CHECKCASE_PABO | Pabo | Pabo-rekentoets (RWT) oefenen: procenten, breuken, kommagetallen en verhoudingen · Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Privacy bij Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Privacy · Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Rekentoets pabo oefenen · gratis instaptoets en proeftoets · Pabo op Niveau
