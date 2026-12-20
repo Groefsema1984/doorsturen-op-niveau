@@ -1,0 +1,28 @@
+/* Medisch Rekenen op Niveau (testversie, niet live). Bouwt voort op pabo.css. */
+body.medisch{--p-vak:#0E7C66;--k:#0E7C66}
+.m-woordmerk{font-family:var(--on-kop);font-weight:800;font-size:1.2rem;color:#fff;text-decoration:none;letter-spacing:.01em}
+.m-woordmerk span{color:#7FE0C8}
+.m-test{background:#FFF3C4;color:#5A4500;text-align:center;padding:.5rem 1rem;font-size:.9rem}
+.m-routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem;margin-top:2rem}
+.m-route{border-top-color:#0E7C66}
+.m-domeinen{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:.8rem;margin-top:1.4rem}
+.m-domein{display:flex;flex-direction:column;gap:.3rem;background:#fff;border:2px solid #E3E6EE;border-radius:14px;padding:1rem;font:inherit;text-align:left;cursor:pointer;color:#1B2433}
+.m-domein:hover,.m-domein:focus-visible{border-color:#0E7C66}
+.m-domein small{color:var(--p-zacht)}
+.m-kaart{background:#fff;border-radius:16px;padding:1.6rem;margin-top:1.4rem;box-shadow:0 10px 30px -18px rgba(12,29,72,.35);max-width:44rem}
+.m-vraag{font-size:1.15rem;line-height:1.6;margin:.4rem 0 1.2rem}
+.m-opties{display:grid;gap:.7rem}
+.m-optie{font:inherit;font-size:1.05rem;text-align:left;padding:.9rem 1.1rem;border-radius:12px;border:2px solid #D5DAE5;background:#fff;cursor:pointer;color:#1B2433}
+.m-optie:hover:not(:disabled),.m-optie:focus-visible{border-color:#0E7C66}
+.m-optie.goed{border-color:#1E8E3E;background:#E8F5EC}
+.m-optie.fout{border-color:#C5221F;background:#FCE8E6}
+.m-uitleg{margin-top:1.2rem;padding:1rem 1.2rem;border-radius:12px;background:#F2F7F6}
+.m-uitleg h3{margin:0 0 .4rem;font-size:1rem}
+.m-uitleg ol{margin:.3rem 0 0 1.2rem;padding:0}
+.m-denkfout{margin-top:.8rem;padding:.8rem 1rem;border-left:4px solid #C5221F;background:#FFF7F6}
+.m-basis{margin-top:.8rem;padding:.8rem 1rem;border-left:4px solid #0E7C66;background:#EEF8F5}
+.m-balk{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.2rem}
+.m-meta{font-size:.85rem;color:var(--p-zacht)}
+.m-zorg{font-size:.88rem;color:var(--p-zacht);border-top:1px solid #E3E6EE;margin-top:2rem;padding-top:1rem}
+@media (max-width:760px){.m-routes{grid-template-columns:1fr}}
+.on-banner .m-woordmerk,.on-banner .m-woordmerk:visited{color:#fff}

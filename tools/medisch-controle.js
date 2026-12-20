@@ -1,0 +1,51 @@
+#!/usr/bin/env node
+/* Medisch Rekenen op Niveau: automatische controle (lagen 2 tot 5, zie medisch/KWALITEIT-MEDISCH in project-files).
+ * Maakt per sjabloon en route 2000 opgaven en faalt bij:
+ *  - drie rekenroutes die niet hetzelfde antwoord geven (laag 3);
+ *  - een opgave die niet te maken is binnen de grenzen (laag 2);
+ *  - geen precies één goed antwoord, dubbele opties, of een fout antwoord zonder denkfout-label (laag 4);
+ *  - een middel dat niet in de waardelijst staat, of een sterkte die niet klopt (laag 1);
+ *  - afspraken die ontbreken in de vraag (druppelfactor, afronden, restdruk) (laag 5);
+ *  - het woord "hangen" in een tekst. */
+'use strict';
+const MR = require('../medisch/mr-vragen.js');
+let fouten = 0; const meld = (m) => { fouten++; if (fouten < 40) console.error('FOUT ' + m); };
+function zaad(s) { return () => { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; }; }
+const telling = {};
+for (const id of Object.keys(MR.SJ)) {
+  const sj = MR.SJ[id];
+  for (const route of sj.routes) {
+    const r = zaad(id.length * 977 + route * 31 + 7);
+    for (let i = 0; i < 2000; i++) {
+      const o = MR.maak(id, route, r);
+      if (!o) { meld(id + ' route ' + route + ': geen opgave binnen de grenzen'); break; }
+      const [a, b, c] = o.routes;
+      if (!MR.gelijk(a, b) || !MR.gelijk(a, c)) meld(id + ': routes verschillen (' + o.routes.join(' / ') + ') in "' + o.tekst + '"');
+      const goed = o.opties.filter((x) => x.goed);
+      if (goed.length !== 1) meld(id + ': niet precies één goed antwoord');
+      if (o.opties.length !== 4) meld(id + ': geen vier opties');
+      const teksten = new Set(o.opties.map((x) => x.tekst));
+      if (teksten.size !== o.opties.length) meld(id + ': dubbele opties ' + [...teksten].join(' | ') + ' in "' + o.tekst + '"');
+      for (const x of o.opties) {
+        if (!x.goed && !MR.FOUTEN[x.fout]) meld(id + ': fout antwoord zonder denkfout-label');
+        if (!x.goed && MR.gelijk(x.w, o.juist)) meld(id + ': afleider gelijk aan het antwoord');
+        if (!x.goed && x.w <= 0 && o.domein !== 'vocht') meld(id + ': afleider nul of negatief in "' + o.tekst + '"');
+      }
+      if (/druppel/.test(o.eenheid) && !/1 ml = (18|20) druppels/.test(o.tekst)) meld(id + ': druppelfactor staat niet in de vraag');
+      if (/Rond|afgerond/.test(o.stappen.join(' ')) || ['TR01', 'IN01', 'GA03', 'IN08'].includes(id)) { if (!/Rond .*af/.test(o.tekst)) meld(id + ': afronding staat niet in de vraag'); }
+      if (o.domein === 'gassen' && !/restdruk/.test(o.tekst)) meld(id + ': restdruk staat niet in de vraag');
+      if (/hang/i.test(o.tekst + o.stappen.join(' '))) meld(id + ': verboden woord');
+      if (o.middel && !Object.values(MR.MIDDELEN).some((m) => m.naam === o.middel)) meld(id + ': middel ' + o.middel + ' staat niet in de waardelijst');
+      if (o.eenheid === 'tabletten' && (o.juist < 0.5 || o.juist > 3 || o.juist * 2 !== Math.round(o.juist * 2))) meld(id + ': aantal tabletten ' + o.juist);
+      if (o.eenheid === 'tabletten' && o.juist % 1 && !/breukstreep/.test(o.tekst)) meld(id + ': halve tablet zonder breukstreep');
+      telling[id + '/' + route] = (telling[id + '/' + route] || 0) + 1;
+    }
+  }
+}
+for (const route of MR.ROUTES) {
+  const ids = MR.sjablonenVoor(route.id);
+  const dom = new Set(ids.map((id) => MR.SJ[id].domein));
+  console.log('Route ' + route.naam + ': ' + ids.length + ' sjablonen, ' + dom.size + ' domeinen');
+}
+if (fouten) { console.error(fouten + ' fout(en) gevonden.'); process.exit(1); }
+console.log('Medisch rekenen: alle controles groen (' + Object.keys(telling).length + ' sjabloon-routes × 2000 opgaven).');

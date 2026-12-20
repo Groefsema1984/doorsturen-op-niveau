@@ -418,6 +418,7 @@ MORFOLOGIK_RULE_NL_NL | doesn’t | He doesn’t like football.
 MORFOLOGIK_RULE_NL_NL | doesn’t | He doesn’t like football. Bij he, she en it is het does not, kort doesn’t. Het werkwoord like krijgt dan geen -s.
 MORFOLOGIK_RULE_NL_NL | don’t | He don’t like football.
 MORFOLOGIK_RULE_NL_NL | draisine | Mensen noemden hem ook wel een draisine.
+MORFOLOGIK_RULE_NL_NL | druppelfactor | Verkeerde druppelfactor
 MORFOLOGIK_RULE_NL_NL | dyscalculiemodus | Dyslexie- en dyscalculiemodus
 MORFOLOGIK_RULE_NL_NL | dyscalculiemodus | Dyslexiemodus en dyscalculiemodus inbegrepen. Bij elk abonnement, zonder meerprijs. Wat houdt het in?
 MORFOLOGIK_RULE_NL_NL | dyscalculiemodus | Is er hulp voor kinderen met dyslexie of dyscalculie? Ja. In uw account zet u per kind de dyslexiemodus of de dyscalculiemodus aan.
@@ -452,6 +453,7 @@ MORFOLOGIK_RULE_NL_NL | gokkersfout | De gokkersfout is niet alleen een grappig 
 MORFOLOGIK_RULE_NL_NL | gokkersfout | Deze denkfout heet de gokkersfout.
 MORFOLOGIK_RULE_NL_NL | gradennet | Je zoekt in de atlas een stad aan de Middellandse Zee met behulp van het gradennet.
 MORFOLOGIK_RULE_NL_NL | gradennet | Je zoekt in de atlas een stad in Zuid-Europa met behulp van het gradennet.
+MORFOLOGIK_RULE_NL_NL | haloperidol | mg haloperidol per keer. Het flesje bevat
 MORFOLOGIK_RULE_NL_NL | has | I has a brother.
 MORFOLOGIK_RULE_NL_NL | hefboomwet | Dit is de hefboomwet: kracht × arm aan de ene kant = kracht × arm aan de andere kant. Een langere arm betekent een kleinere kracht.
 MORFOLOGIK_RULE_NL_NL | hefboomwet | Dit is de hefboomwet: kracht × arm aan de ene kant is gelijk aan kracht × arm aan de andere kant. Een lange arm geeft een kleine kracht.
@@ -472,6 +474,7 @@ MORFOLOGIK_RULE_NL_NL | kabinet-Jetten | Rijksoverheid, kabinet-Jetten
 MORFOLOGIK_RULE_NL_NL | kabinet-Jetten | Rijksoverheid, kabinet-Jetten beëdigd
 MORFOLOGIK_RULE_NL_NL | klassenapp | Als ik mijn leerlingen vraag hoe hun weekend was, krijg ik in de klassenapp een duim, een lachend gezichtje of hooguit "ff chillen".
 MORFOLOGIK_RULE_NL_NL | le | Il est né, le divin Enfant
+MORFOLOGIK_RULE_NL_NL | levothyroxine | mg levothyroxine per dag, in één keer. Je hebt tabletten van
 MORFOLOGIK_RULE_NL_NL | lived | 've lived
 MORFOLOGIK_RULE_NL_NL | lived | ’ve lived
 MORFOLOGIK_RULE_NL_NL | lois | Uit De l’esprit des lois (1748), vrij vertaald: “Er is geen vrijheid als de rechtsprekende macht niet gescheiden is van de wetgevende en de uitvoerende macht.”
@@ -492,6 +495,9 @@ MORFOLOGIK_RULE_NL_NL | nk | Groep 4 4 filmpjes Uw browser kan dit filmpje niet 
 MORFOLOGIK_RULE_NL_NL | nouvel | Van het Franse nouvel: nieuw
 MORFOLOGIK_RULE_NL_NL | né | Il est né, le divin Enfant
 MORFOLOGIK_RULE_NL_NL | né | Uit Oostenrijk komt "Stille Nacht". Uit de Verenigde Staten komt "Jingle Bells". Uit Duitsland komt "O Tannenbaum" en uit Frankrijk "Il est né".
+MORFOLOGIK_RULE_NL_NL | on-knop | on-knop on-knop-actie
+MORFOLOGIK_RULE_NL_NL | on-knop | on-knop vp-knop-navy
+MORFOLOGIK_RULE_NL_NL | on-knop-actie | on-knop on-knop-actie
 MORFOLOGIK_RULE_NL_NL | on-knop-rand | on-knop-rand donker
 MORFOLOGIK_RULE_NL_NL | orgaan-op-een-chip | "Zulke methoden" zijn de orgaantjes uit menselijke cellen en de orgaan-op-een-chip.
 MORFOLOGIK_RULE_NL_NL | orgaan-op-een-chip | Onderzoekers kweken tegenwoordig minuscule orgaantjes uit menselijke cellen, en met een zogenoemde orgaan-op-een-chip kunnen ze nabootsen hoe een menselijk orga
@@ -570,6 +576,7 @@ MORFOLOGIK_RULE_NL_NL | two | One, two, three, four: één, twee, drie, vier.
 MORFOLOGIK_RULE_NL_NL | uitgiftedag | Op de uitgiftedag zorgen ze ervoor dat iedereen zijn pakket krijgt.
 MORFOLOGIK_RULE_NL_NL | verbandvraagstukken | Rekenen in verbandvraagstukken
 MORFOLOGIK_RULE_NL_NL | vinum | Een paar Latijnse woorden met hun betekenis: murus (muur), fenestra (venster), tegula (tegel), vinum (wijn).
+MORFOLOGIK_RULE_NL_NL | vp-knop-navy | on-knop vp-knop-navy
 MORFOLOGIK_RULE_NL_NL | vraagraster | De proeftoets heeft zestig meerkeuzevragen in 120 minuten, verdeeld over de onderdelen zoals in de echte toets. Je kunt terugbladeren, vragen markeren en via he
 MORFOLOGIK_RULE_NL_NL | vraagraster | De proeftoets: klok, markeren en het vraagraster.
 MORFOLOGIK_RULE_NL_NL | vraagraster | Er zijn vier vaste proefexamens. Elk proefexamen heeft zestig meerkeuzevragen in 120 minuten, verdeeld over de onderdelen zoals in de echte toets. Je kunt terug
