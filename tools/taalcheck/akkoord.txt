@@ -404,6 +404,7 @@ MORFOLOGIK_RULE_NL_NL | bûche | Italië: panettone. Frankrijk: bûche de Noël.
 MORFOLOGIK_RULE_NL_NL | bûche | Klopt. Een bûche de Noël is een opgerolde cake die eruitziet als een houtblok.
 MORFOLOGIK_RULE_NL_NL | carole | Het Oudfranse carole was iets wat je met elkaar deed in een kring.
 MORFOLOGIK_RULE_NL_NL | caseresources | Kirschner, Sweller en Clark (2006), Why minimal guidance during instruction does not work: caseresources.hsph.harvard.edu
+MORFOLOGIK_RULE_NL_NL | ceftriaxon | Een flacon bevat 1 g ceftriaxon als poeder. Je lost het op tot een totaal volume van 10 ml. Voorschrift voor een kind:
 MORFOLOGIK_RULE_NL_NL | ceftriaxon | Een flacon bevat 1 g ceftriaxon als poeder. Je lost het op tot een totaal volume van 10 ml. Voorschrift:
 MORFOLOGIK_RULE_NL_NL | christmas | In Engeland eten veel mensen kalkoen en daarna Christmas pudding. Aan tafel trekken ze christmas crackers open.
 MORFOLOGIK_RULE_NL_NL | christmas | In welk land eten veel mensen met kerst een kalkoen met pudding toe, en trekken ze aan christmas crackers?

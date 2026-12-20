@@ -11,7 +11,7 @@
 const MR = require('../medisch/mr-vragen.js');
 let fouten = 0; const meld = (m) => { fouten++; if (fouten < 40) console.error('FOUT ' + m); };
 function zaad(s) { return () => { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; }; }
-const telling = {};
+const telling = {}, vul = {};
 for (const id of Object.keys(MR.SJ)) {
   const sj = MR.SJ[id];
   for (const route of sj.routes) {
@@ -42,9 +42,11 @@ for (const id of Object.keys(MR.SJ)) {
       if (o.eenheid === 'tabletten' && (o.juist < 0.5 || o.juist > (id === 'VM02' ? 8 : 3) || o.juist * 2 !== Math.round(o.juist * 2))) meld(id + ': aantal tabletten ' + o.juist);
       if (o.eenheid === 'tabletten' && o.juist % 1 && !/breukstreep/.test(o.tekst)) meld(id + ': halve tablet zonder breukstreep');
       telling[id + '/' + route] = (telling[id + '/' + route] || 0) + 1;
+      if (o.opties.some((x) => x.vul)) vul[id + '/' + route] = (vul[id + '/' + route] || 0) + 1;
     }
   }
 }
+for (const k of Object.keys(vul)) if (vul[k] > 0.02 * telling[k]) meld(k + ': ' + vul[k] + ' van ' + telling[k] + ' opgaven hebben een opvul-afleider zonder echte denkfout (max 2%)');
 for (const route of MR.ROUTES) {
   const ids = MR.sjablonenVoor(route.id);
   const dom = new Set(ids.map((id) => MR.SJ[id].domein));
