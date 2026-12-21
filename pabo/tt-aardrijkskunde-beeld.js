@@ -20,7 +20,7 @@
     'ak-b10': { alt: 'Luchtfoto van een brede waterweg met aan beide kanten een enorme witte, gebogen deur in een droog dok. Een schip vaart ertussendoor.', bron: 'Eszter Simonfi, DeltaWorks Online. CC BY-SA 3.0' + WC },
     'ak-b11': { alt: 'Foto vanuit de ruimte van een zeer hoge wolk met een plat, breed uitlopende top, boven een laag van kleinere wolken.', bron: 'NASA, 2008. Publiek domein' + WC },
     'ak-b12': { alt: 'Foto van een akker op een helling met een diepe, modderige geul die door stromend water is uitgeslepen. Een man staat ernaast.', bron: 'USDA NRCS. Publiek domein' + WC },
-    'ak-b13': { alt: 'Zwart-witfoto van een heuvel met los zand, heide en kleine dennen.', bron: 'Nationaal Archief. CC0' + WC },
+    'ak-b13': { alt: 'Zwart-witfoto van een heuvel met los zand en kleine dennen.', bron: 'Nationaal Archief. CC0' + WC },
     'ak-b14': { alt: 'Foto vanuit een vliegtuig: onder de vleugel liggen groene en gele weilanden met lange, smalle kavels.', bron: 'WindwalkerNld, 2014. CC BY-SA 3.0' + WC },
     'ak-b15': { alt: 'Foto van mensen tussen palmbomen die weglopen van een grote, opspattende golf.', bron: 'David Rydevik, 26 december 2004. Publiek domein' + WC },
     'ak-b16': { alt: 'Foto van een ingestort huis met een dak van golfplaat boven op een auto.', bron: 'Jeremy Lock, Amerikaanse luchtmacht, januari 2010. Publiek domein' + WC },
@@ -234,8 +234,11 @@
   // Bestaande vragen krijgen een echte afbeelding erbij. Hun tekstbron of context blijft staan.
   // De vraag wordt gezocht op de precieze vraagtekst; staat die er niet (meer), dan meldt de controle dat (T.beeldMis).
   T.beeldMis = T.beeldMis || [];
-  const bij = (v, id, bijschrift) => {
-    const t = T.vragen.find(x => x.v === v && !x.beeld);
+  // bij(vraag, beeld, bijschrift, ctx): ctx = begin van de context, nodig als de vraagtekst vaker voorkomt.
+  const bij = (v, id, bijschrift, ctx) => {
+    const zelfde = T.vragen.filter(x => x.v === v && (!ctx || (x.ctx || '').startsWith(ctx)));
+    if (zelfde.length > 1) { T.beeldMis.push(v + ' (' + id + ', vraagtekst komt vaker voor: geef ctx mee)'); return; }
+    const t = zelfde.find(x => !x.beeld);
     if (!t || !B[id]) { T.beeldMis.push(v + ' (' + id + ')'); return; }
     t.beeld = Object.assign({ id, bijschrift }, B[id]);
   };
@@ -251,8 +254,7 @@
   bij('Hoe ontstaat een delta?', 'ak-b09', 'Satellietfoto van de delta van de Ganges en de Brahmaputra.');
   bij('Wat verklaart vooral dat er in Bangladesh zoveel mensen wonen?', 'ak-b09', 'Satellietfoto van de delta van de Ganges en de Brahmaputra in Bangladesh.');
   bij('Wat waren de Deltawerken?', 'ak-b10', 'De Maeslantkering in de Nieuwe Waterweg bij Hoek van Holland.');
-  bij('Welk landschap vind je vooral in Drenthe, Overijssel, Gelderland en Noord-Brabant?', 'ak-b13', 'Een zandverstuiving op de Veluwe.');
-  bij('Hoe zijn de heuvels van de Veluwe ontstaan?', 'ak-b13', 'Een zandverstuiving op de Veluwe.');
+  bij('Hoe zijn de heuvels van de Veluwe ontstaan?', 'ak-b13', 'Stuifzand op de stuwwal van de Veluwe.');
   bij('Welk grondgebruik is typisch voor het veenweidelandschap, bijvoorbeeld rond Gouda?', 'ak-b14', 'De Krimpenerwaard, ten zuiden van Gouda, vanuit een vliegtuig.');
   bij('Wat is een tsunami?', 'ak-b15', 'De tsunami van 26 december 2004 aan de kust van Thailand.');
   bij('Waarom vallen er bij een even sterke aardbeving in een arm land vaak meer doden dan in een rijk land?', 'ak-b16', 'Port-au-Prince in Haïti, vijf dagen na de aardbeving van januari 2010.');
@@ -288,6 +290,8 @@
   bij('Welke godsdienst heeft de meeste aanhangers in India?', 'ak-b36', 'Varanasi aan de rivier de Ganges, India.');
   bij('Hoe is het klimaat daar?', 'ak-b37', 'Quito, de hoofdstad van Ecuador, tussen de bergen.');
   bij('Welk hooggebergte ligt langs de westkust van Zuid-Amerika, waar een oceanische plaat onder het continent schuift?', 'ak-b37', 'Een stad in Zuid-Amerika, tussen hoge bergen.');
+  bij('Welke maatregel helpt het meest?', 'ak-b07', 'Een druk kruispunt in een grote stad.');
+  bij('Waarom is het in de stad warmer dan op het platteland?', 'ak-b07', 'Een druk kruispunt in een grote stad.');
   // BIJ_HIER
 
   T.vragen.push(...V);

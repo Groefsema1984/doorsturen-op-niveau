@@ -255,7 +255,7 @@
 "Een karper": "Karpers leggen eitjes in het water. Die worden daar bevrucht.",
 "Een stekelbaars": "Het mannetje van de stekelbaars bevrucht de eitjes in het nest, buiten het lichaam."
 },
-"Een kikker legt in het voorjaar een grote klomp kikkerdril in een sloot. Na een paar maanden zijn er maar een paar kleine kikkertjes over.|Waarom leggen kikkers zoveel eitjes?|Bij bevruchting in het water gaan veel eitjes en jongen verloren.": {
+"Een kikker legt in het voorjaar een grote klomp kikkerdril in een sloot. Na een paar maanden zijn er maar een paar kleine kikkertjes over.|Waarom leggen kikkers zoveel eitjes?|Veel eitjes en kikkervisjes worden opgegeten.": {
 "Ze verzorgen al hun jongen heel lang en goed.": "Kikkers verzorgen hun jongen niet.",
 "Ze planten zich maar één keer in hun leven voort.": "Kikkers planten zich elk jaar voort.",
 "Kikkereitjes hebben een harde schaal tegen vijanden.": "Kikkereitjes zitten in zachte gelei, niet in een harde schaal."
@@ -1081,7 +1081,7 @@
 "Geel, cyaan en magenta": "Cyaan, magenta en geel zijn de primaire kleuren bij drukinkt.",
 "Wit, zwart en grijs": "Wit is alle kleuren licht samen en zwart is geen licht. Het zijn geen primaire kleuren."
 },
-"Je ziet een boom op zijn kop weerspiegeld in een stille vijver.|Welk lichtverschijnsel is dat?|Terugkaatsing (spiegeling)": {
+"Je ziet een boom op zijn kop in een stille vijver.|Welk lichtverschijnsel is dat?|Terugkaatsing (spiegeling)": {
 "Breking van het licht": "Breking is het knikken van licht bij de overgang naar een andere stof.",
 "Schaduw": "Een schaduw ontstaat als licht wordt tegengehouden.",
 "Verstrooiing": "Verstrooiing is licht dat door kleine deeltjes alle kanten op gaat, zoals bij een blauwe lucht."

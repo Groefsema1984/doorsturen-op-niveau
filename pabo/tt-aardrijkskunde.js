@@ -78,7 +78,7 @@
   mc('B.1.3', 't', 'Waarom is het in de Sahara zo droog?', 'Er ligt vaak hoge luchtdruk, waarbij dalende lucht weinig wolken vormt.', ['Er waait bijna altijd een vochtige wind vanaf de zee.', 'De Sahara ligt heel hoog, waardoor wolken eronder blijven.', 'De Sahara ligt precies op de evenaar, waar het door de hitte bijna nooit regent.'],
     'Rond de keerkringen dalen luchtstromen. Dalende lucht warmt op en wordt daardoor relatief droger. Er vormen zich weinig wolken, dus er valt weinig regen.');
   mc('B.1.3', 'b', 'Wat gebeurt er met de temperatuur als je een berg op gaat?', 'Die daalt, gemiddeld ongeveer 0,6 °C per 100 meter.', ['Die stijgt, want je komt dichter bij de zon.', 'Die blijft gelijk.', 'Die daalt ongeveer 6 °C per 100 meter.'],
-    'Hogerop is de lucht ijler en houdt die minder warmte vast. Daarom liggen er op hoge bergen sneeuw en gletsjers, ook vlak bij de evenaar.');
+    'De lucht wordt vooral van onderaf door het aardoppervlak verwarmd. Stijgende lucht zet uit en koelt af. Daarom liggen er op hoge bergen sneeuw en gletsjers, ook vlak bij de evenaar.');
   mc('B.1.4', 'b', 'Waar komt het Middellandse Zeeklimaat onder meer voor?', 'In Zuid-Spanje, Italië en Griekenland', ['In Noorwegen, Zweden en Finland', 'In het Amazonegebied in Brazilië', 'In Siberië en het noorden van Canada'],
     'Kenmerkend zijn hete, droge zomers en zachte, natte winters. Je vindt dit klimaat ook in Californië en rond Kaapstad.');
   mc('B.1.4', 'b', 'Waar ligt de toendra?', 'In het noorden van Canada en Rusland', ['In Centraal-Afrika rond de evenaar', 'In Zuid-Europa langs de kust', 'In Indonesië en Maleisië'],

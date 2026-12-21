@@ -139,8 +139,8 @@
     'Windbloeiers, zoals grassen, hebben juist onopvallende bloemen en heel veel licht stuifmeel.');
   mc('B.4.2', 'b', 'Bij welk dier vindt de bevruchting in het lichaam plaats?', 'Een kip', ['Een kikker', 'Een karper', 'Een stekelbaars'],
     'Vogels, reptielen en zoogdieren hebben inwendige bevruchting. Bij kikkers en de meeste vissen gebeurt de bevruchting in het water.');
-  mc('B.4.2', 't', 'Waarom leggen kikkers zoveel eitjes?', 'Bij bevruchting in het water gaan veel eitjes en jongen verloren.', ['Ze verzorgen al hun jongen heel lang en goed.', 'Ze planten zich maar één keer in hun leven voort.', 'Kikkereitjes hebben een harde schaal tegen vijanden.'],
-    'Veel eitjes en kikkervisjes worden opgegeten. Door er veel te leggen, overleven er toch genoeg.', { ctx: 'Een kikker legt in het voorjaar een grote klomp kikkerdril in een sloot. Na een paar maanden zijn er maar een paar kleine kikkertjes over.' });
+  mc('B.4.2', 't', 'Waarom leggen kikkers zoveel eitjes?', 'Veel eitjes en kikkervisjes worden opgegeten.', ['Ze verzorgen al hun jongen heel lang en goed.', 'Ze planten zich maar één keer in hun leven voort.', 'Kikkereitjes hebben een harde schaal tegen vijanden.'],
+    'Veel eitjes en kikkervisjes worden opgegeten door vissen en vogels. Door er veel te leggen, overleven er toch genoeg.', { ctx: 'Een kikker legt in het voorjaar een grote klomp kikkerdril in een sloot. Na een paar maanden zijn er maar een paar kleine kikkertjes over.' });
   mc('B.4.3', 'b', 'Hoeveel chromosomen zitten er in een menselijke geslachtscel?', '23', ['46', '92', '12'],
     'Een gewone lichaamscel heeft 46 chromosomen (23 paren). Een eicel en een zaadcel hebben er de helft: 23.');
   mc('B.4.3', 't', 'Waarom hebben geslachtscellen de helft van het gewone aantal chromosomen?', 'Zo heeft de bevruchte eicel weer het normale aantal.', ['Zo kunnen de zaadcellen sneller zwemmen.', 'Omdat de andere helft in de baarmoeder blijft.', 'Zo wordt het kind een precieze kopie van de eigen moeder.'],
@@ -591,7 +591,7 @@
     'Met rood, groen en blauw licht maak je alle kleuren, zoals op een beeldscherm. Rood, geel en blauw zijn de grondkleuren bij verf.');
   mc('B.8.2', 'b', 'Welk lichtverschijnsel is dat?',
     'Terugkaatsing (spiegeling)', ['Breking van het licht', 'Schaduw', 'Verstrooiing'],
-    'Het wateroppervlak werkt als een vlakke spiegel: het licht kaatst terug. Bij breking gaat het licht het water in en verandert van richting.', { ctx: 'Je ziet een boom op zijn kop weerspiegeld in een stille vijver.' });
+    'Het wateroppervlak werkt als een vlakke spiegel: het licht kaatst terug. Bij breking gaat het licht het water in en verandert van richting.', { ctx: 'Je ziet een boom op zijn kop in een stille vijver.' });
   mc('B.8.4', 't', 'Een zwembad lijkt minder diep dan het echt is. Wat is de oorzaak?',
     'Breking van licht bij het wateroppervlak', ['Weerkaatsing op de bodem', 'De blauwe kleur van het water', 'Schaduwen op de bodem'],
     'Het licht van de bodem breekt bij het wateroppervlak. Je ogen volgen de lichtstraal recht terug, waardoor de bodem hoger lijkt.');
