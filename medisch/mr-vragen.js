@@ -31,6 +31,9 @@
     M04: { naam: 'ibuprofen', vorm: 'tablet', sterkte: [200, 400], eenheid: 'mg', breken: false },
     M11: { naam: 'enoxaparine', vorm: 'voorgevulde spuit', per_ml: 100, eenheid: 'mg' },
     M18: { naam: 'lactulose', vorm: 'drank', per_ml: 667, eenheid: 'mg' },
+    M25: { naam: 'metformine', vorm: 'tablet', sterkte: [500, 850, 1000], eenheid: 'mg', breken: false, maxKeer: 1000, maxDag: 3000 },
+    M26: { naam: 'amlodipine', vorm: 'tablet', sterkte: [5, 10], eenheid: 'mg', breken: true, maxKeer: 10, maxDag: 10 },
+    M27: { naam: 'oxazepam', vorm: 'tablet', sterkte: [10, 50], eenheid: 'mg', breken: true, maxKeer: 50 },
     M21: { naam: 'digoxine', vorm: 'tablet', sterkte: [0.125, 0.25], eenheid: 'mg', breken: false }
   };
 
@@ -192,16 +195,21 @@
   } };
 
   SJ.VM01 = { domein: 'vast', routes: [1, 2, 3], trede: 1, titel: 'Tabletten per keer', maak: function (r) {
-    var mid = MIDDELEN[kies(r, ['M01', 'M04', 'M05', 'M06', 'M20'])];
+    var mid = MIDDELEN[kies(r, ['M01', 'M04', 'M05', 'M06', 'M20', 'M25', 'M26', 'M27'])];
     var st = kies(r, mid.sterkte);
     var aantal = kies(r, mid.breken ? [0.5, 1, 1.5, 2] : mid.naam === 'paracetamol' || mid.naam === 'ibuprofen' ? [1, 2] : [1, 2, 3]);
     var vs = st * aantal;
     if (aantal < 0.5 || aantal > 3) return null;
     if (mid.naam === 'ibuprofen' && vs > 600) return null; /* gangbaar 200-600 mg per keer (panel 15) */
+    if (mid.maxKeer && vs > mid.maxKeer) return null; /* bronnen 21-12: metformine max 1000 mg per keer, amlodipine max 10 mg per dag (1 dd), oxazepam max 50 mg */
+    if (mid.naam === 'oxazepam' && st === 50) return null; /* panel 21: 50 mg per keer alleen met context */
+    if (aantal === 1 || aantal === 3 && mid.naam === 'prednisolon') return null; /* panel 21: dan blijven er te weinig echte denkfouten over als keuze */
     var halfTekst = mid.breken ? ' Volgens de bijsluiter mag je deze tablet halveren.' : '';
-    return { tekst: 'Voorschrift: ' + nl(vs) + ' mg ' + mid.naam + ' per keer' + (mid.naam === 'ibuprofen' ? ', 3 dd' : '') + '. Op de afdeling zijn tabletten van ' + nl(st) + ' mg.' + halfTekst + ' Hoeveel tabletten geef je per keer?', eenheid: 'tabletten', beeld: { soort: 'doos', naam: mid.naam, vorm: 'tabletten', sterkte: nl(st) + ' mg per tablet', extra: mid.breken ? 'met breukstreep' : '' }, middel: mid.naam,
+    var dd = kies(r, { paracetamol: [3, 4], ibuprofen: [3], metoprololtartraat: [2], furosemide: [1], prednisolon: [1], metformine: [2, 3], amlodipine: [1], oxazepam: [3] }[mid.naam] || [1]);
+    if (mid.maxDag && vs * dd > mid.maxDag || mid.naam === 'paracetamol' && vs * dd > 4000 || mid.naam === 'ibuprofen' && vs * dd > 2400) return null;
+    return { tekst: 'Voorschrift: ' + nl(vs) + ' mg ' + mid.naam + ' per keer, ' + dd + ' dd. Op de afdeling zijn tabletten van ' + nl(st) + ' mg.' + halfTekst + ' Hoeveel tabletten geef je per keer?', eenheid: 'tabletten', beeld: { soort: 'doos', naam: mid.naam, vorm: 'tabletten', sterkte: nl(st) + ' mg per tablet', extra: mid.breken ? 'met breukstreep' : '' }, middel: mid.naam,
       routes: [vs / st, aantal, naar(per(q(vs, 'mg'), per(q(st, 'mg'), q(1, 'tablet'))), { tablet: 1 })],
-      fouten: [['OMG', st / vs, "Je deelde de sterkte door het voorschrift. Het moet andersom: voorschrift gedeeld door sterkte."], ['F10', vs / st * 10, "Je antwoord is 10 keer te groot. Zoveel tabletten per keer geef je nooit; schat altijd eerst."], ['EEN', vs, "Je nam het aantal mg als aantal tabletten. Deel het voorschrift door de sterkte van één tablet."], ['DAG', aantal * 2, 'Je rekende voor twee keer. De vraag is hoeveel tabletten per keer.'], ['DAG', aantal * 3, 'Je rekende voor de hele dag (3 keer). De vraag is per keer.']],
+      fouten: [['OMG', st / vs, "Je deelde de sterkte door het voorschrift. Het moet andersom: voorschrift gedeeld door sterkte."], ['F10', vs / st * 10, "Je antwoord is 10 keer te groot. Zoveel tabletten per keer geef je nooit; schat altijd eerst."], ['EEN', vs, "Je nam het aantal mg als aantal tabletten. Deel het voorschrift door de sterkte van één tablet."], ['DAG', dd > 1 ? aantal * dd : -1, 'Je rekende voor de hele dag (' + dd + ' keer). De vraag is hoeveel tabletten per keer.'], ['EEN', aantal > 1 ? 1 : -1, 'Je gaf één tablet, maar die bevat maar ' + nl(st) + ' mg. Het voorschrift is ' + nl(vs) + ' mg.'], ['STAP', mid.breken ? aantal * 2 : -1, 'Je telde halve tabletten. De vraag is hoeveel hele tabletten: ' + nl(vs) + ' : ' + nl(st) + '.'], ['AFR', aantal % 1 ? Math.ceil(aantal) : -1, 'Je rondde af naar een hele tablet. Deze tablet mag je volgens de bijsluiter halveren, dus een halve tablet kan.']].concat(mid.sterkte.filter(function (x) { return x !== st; }).map(function (x) { return ['ETK', vs / x, 'Je rekende met tabletten van ' + nl(x) + ' mg. Lees het etiket: hier zijn tabletten van ' + nl(st) + ' mg.']; })).filter(function (f) { return f[1] > 0; }),
       stappen: ['Voorschrift gedeeld door sterkte.', nl(vs) + ' mg : ' + nl(st) + ' mg = ' + metEenheid(vs / st, 'tabletten') + '.', vs === st ? 'Schatting: het voorschrift is gelijk aan de sterkte, dus precies één tablet.' : 'Schatting: het voorschrift is ' + (vs > st ? 'meer' : 'minder') + ' dan de sterkte van één tablet, dus ' + (vs > st ? 'meer' : 'minder') + ' dan één tablet.'] };
   } };
 
@@ -764,11 +772,11 @@
 
   /* Uitbreiding 21-12 (Sander: meer variatie en meer sommen). */
   SJ.VM13 = { domein: 'vast', routes: [1, 2, 3], trede: 2, titel: 'Milligram per dag uit tabletten', maak: function (r) {
-    var mid = kies(r, [{ nm: 'paracetamol', st: 500, pk: [1, 2], dd: [3, 4], max: 4000 }, { nm: 'ibuprofen', st: 200, pk: [1, 2], dd: [3], max: 2400 }, { nm: 'furosemide', st: 40, pk: [1], dd: [1, 2], max: 0 }]);
+    var mid = kies(r, [{ nm: 'paracetamol', st: 500, pk: [1, 2], dd: [3, 4], max: 4000 }, { nm: 'ibuprofen', st: 200, pk: [1, 2], dd: [3], max: 2400 }, { nm: 'furosemide', st: 40, pk: [1], dd: [1, 2], max: 0 }, { nm: 'metformine', st: 500, pk: [1, 2], dd: [2, 3], max: 3000 }, { nm: 'oxazepam', st: 10, pk: [1], dd: [3, 4], max: 0 }]);
     var pk = kies(r, mid.pk); var dd = kies(r, mid.dd); var a = mid.st * pk * dd; if (mid.max && a > mid.max) return null;
     return { tekst: 'Voorschrift: ' + mid.nm + ' ' + dd + ' dd ' + pk + ' tablet' + (pk > 1 ? 'ten' : '') + ' van ' + mid.st + ' mg. Hoeveel mg ' + mid.nm + ' krijgt de patiënt per dag?', eenheid: 'mg', middel: mid.nm,
       routes: [a, dd * pk * mid.st, naar(maal(per(q(mid.st, 'mg'), q(1, 'tablet')), q(pk * dd, 'tablet')), { mg: 1 })],
-      fouten: [['DAG', mid.st * pk, 'Dit is de hoeveelheid per keer. Per dag doe je nog × ' + dd + '.'], ['STAP', pk * dd, 'Dit is het aantal tabletten per dag. Reken nog om naar mg: × ' + mid.st + ' mg.'], ['DAG', mid.st * dd, 'Je rekende met één tablet per keer. Het voorschrift is ' + pk + ' tablet' + (pk > 1 ? 'ten' : '') + ' per keer.'], ['DAG', mid.st * pk * (dd + 1), 'Je rekende met ' + (dd + 1) + ' keer per dag. ' + dd + ' dd is ' + dd + ' keer per dag.']].filter(function (f) { return f[1] !== a; }),
+      fouten: [['DAG', mid.st * pk, 'Dit is de hoeveelheid per keer. Per dag doe je nog × ' + dd + '.'], ['STAP', pk * dd, 'Dit is het aantal tabletten per dag. Reken nog om naar mg: × ' + mid.st + ' mg.'], ['DAG', mid.st * dd, 'Je rekende met één tablet per keer. Het voorschrift is ' + pk + ' tablet' + (pk > 1 ? 'ten' : '') + ' per keer.']].filter(function (f) { return f[1] !== a; }),
       stappen: ['Per keer: ' + pk + ' × ' + mid.st + ' mg = ' + (pk * mid.st) + ' mg.', 'Per dag: ' + dd + ' × ' + (pk * mid.st) + ' mg = ' + nl(a) + ' mg.'].concat(mid.max ? ['Controle: ' + nl(a) + ' mg is niet meer dan het maximum van ' + nl(mid.max) + ' mg per dag.'] : []) };
   } };
 

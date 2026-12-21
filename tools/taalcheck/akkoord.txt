@@ -770,3 +770,4 @@ MORFOLOGIK_RULE_NL_NL | lactulose | ml. Op de fles staat: 667 mg/ml. Hoeveel gra
 MORFOLOGIK_RULE_NL_NL | Levothyroxine | Levothyroxine in microgram
 MORFOLOGIK_RULE_NL_NL | levothyroxine | Voorschrift: levothyroxine
 DD | dd | microgram 1 dd, nuchter. In de kast liggen doosjes met tabletten van
+DD | dd | dd. Op de afdeling zijn tabletten van
