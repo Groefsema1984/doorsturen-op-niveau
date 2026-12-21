@@ -363,22 +363,25 @@
   } };
 
   SJ.VM02 = { domein: 'vast', routes: [1, 2, 3], trede: 1, titel: 'Tabletten per dag', maak: function (r) {
-    var mid = MIDDELEN.M01; var perKeer = 2; var keer = kies(r, [3, 4]);
-    if (perKeer * 500 * keer > 4000) return null;
+    var mid = MIDDELEN[kies(r, ['M01', 'M04'])]; var st = kies(r, mid.sterkte); var max = mid.naam === 'paracetamol' ? 4000 : 2400;
+    var perKeer = 2; var keer = mid.naam === 'paracetamol' ? 3 : kies(r, [3, 4]);
+    if (perKeer * st * keer > max || perKeer * st > (mid.naam === 'ibuprofen' ? 600 : 1000)) return null;
     var a = perKeer * keer;
-    return { tekst: 'Voorschrift: paracetamol ' + keer + ' keer per dag ' + nl(perKeer * 500) + ' mg. Je hebt tabletten van 500 mg. Hoeveel tabletten krijgt de patiënt per dag?', eenheid: 'tabletten', middel: mid.naam,
-      routes: [a, perKeer * 500 * keer / 500, naar(per(maal(q(perKeer * 500, 'mg'), { w: keer, e: {} }), per(q(500, 'mg'), q(1, 'tablet'))), { tablet: 1 })],
-      fouten: [['DAG', perKeer, "Je gaf het aantal tabletten per keer. De vraag gaat over de hele dag."], ['DAG', keer, "Je gaf het aantal keer per dag, niet het aantal tabletten."], ['REK', perKeer + keer, "Je telde het aantal tabletten per keer en het aantal keer bij elkaar op. Je moet ze vermenigvuldigen."]],
-      stappen: ['Per keer: ' + nl(perKeer * 500) + ' mg : 500 mg = ' + metEenheid(perKeer, 'tabletten') + '.', 'Per dag: ' + perKeer + ' × ' + keer + ' = ' + metEenheid(a, 'tabletten') + '.', 'Controle: ' + nl(a * 500) + ' mg per dag is niet meer dan het maximum van 4000 mg.'] };
+    return { tekst: 'Voorschrift: ' + mid.naam + ' ' + keer + ' keer per dag ' + nl(perKeer * st) + ' mg. Je hebt tabletten van ' + st + ' mg. Hoeveel tabletten krijgt de patiënt per dag?', eenheid: 'tabletten', middel: mid.naam,
+      routes: [a, perKeer * st * keer / st, naar(per(maal(q(perKeer * st, 'mg'), { w: keer, e: {} }), per(q(st, 'mg'), q(1, 'tablet'))), { tablet: 1 })],
+      fouten: [['DAG', perKeer, "Je gaf het aantal tabletten per keer. De vraag gaat over de hele dag."], ['DAG', keer, "Je gaf het aantal keer per dag, niet het aantal tabletten."], ['OMG', 0.5, 'Je deelde de sterkte door de dosis per keer (' + st + ' : ' + (perKeer * st) + '). Het moet andersom: dosis gedeeld door sterkte, en dan keer ' + keer + '.']].filter(function (f) { return f[1] !== a; }),
+      stappen: ['Per keer: ' + nl(perKeer * st) + ' mg : ' + st + ' mg = ' + metEenheid(perKeer, 'tabletten') + '.', 'Per dag: ' + perKeer + ' × ' + keer + ' = ' + metEenheid(a, 'tabletten') + '.', 'Controle: ' + nl(a * st) + ' mg per dag is niet meer dan het maximum van ' + nl(max) + ' mg.'] };
   } };
-
   SJ.VM03 = { domein: 'vast', routes: [1, 2, 3], trede: 2, titel: 'Hoe lang doe je met een voorraad', maak: function (r) {
-    var voorraad = kies(r, [30, 60, 90]); var perDag = kies(r, [2, 3]);
-    var a = Math.floor(voorraad / perDag); if (voorraad % perDag) return null;
-    return { tekst: 'Er zijn nog ' + voorraad + ' tabletten furosemide. De patiënt krijgt er ' + perDag + ' per dag. Voor hoeveel hele dagen is er genoeg?', eenheid: 'dagen', middel: 'furosemide',
-      routes: [a, voorraad / perDag, naar(per(q(voorraad, 'tablet'), per(q(perDag, 'tablet'), q(24, 'uur'))), { uur: 1 }) / 24],
-      fouten: [['OMG', perDag / voorraad, "Je deelde het aantal per dag door de voorraad. Het moet andersom."], ['DAG', voorraad, "Je rekende alsof de patiënt één tablet per dag krijgt."], ['REK', voorraad - perDag, "Je trok het aantal per dag af in plaats van te delen."], ['DAG', voorraad / (perDag * 2), 'Je rekende alsof de patiënt twee keer per dag ' + perDag + ' tabletten krijgt. Het zijn ' + perDag + ' tabletten per dag in totaal.'], ['DAG', voorraad / (perDag + 1), 'Je rekende met ' + (perDag + 1) + ' tabletten per dag. Het zijn er ' + perDag + '.'], ['DAG', voorraad / (perDag - 1), 'Je rekende met ' + (perDag - 1) + ' tablet' + (perDag - 1 > 1 ? 'ten' : '') + ' per dag. Het zijn er ' + perDag + '.']],
-      stappen: [voorraad + ' tabletten : ' + perDag + ' per dag = ' + a + ' dagen.'] };
+    var mid = kies(r, [{ nm: 'furosemide', st: '40 mg', pd: [2] }, { nm: 'metoprololtartraat', st: '50 mg', pd: [2] }, { nm: 'prednisolon', st: '5 mg', pd: [2, 3, 4] }]);
+    var voorraad = kies(r, [20, 25, 28, 30, 42, 50, 56, 60]); var perDag = kies(r, mid.pd);
+    var exact = voorraad / perDag; var a = Math.floor(exact); if (a < 7 || a > 60 || voorraad * perDag > 120) return null;
+    var f = [['DAG', voorraad, "Je rekende alsof de patiënt één tablet per dag krijgt."], ['REK', voorraad - perDag, "Je trok het aantal per dag af in plaats van te delen."], ['DAG', voorraad * perDag, 'Je vermenigvuldigde. Om het aantal dagen te vinden deel je de voorraad door het aantal per dag.']];
+    if (exact % 1) f.unshift(['AFR', Math.ceil(exact), 'Je rondde naar boven af. Op dag ' + Math.ceil(exact) + ' is er niet meer genoeg voor de hele dag: rond naar beneden af.']);
+    return { tekst: 'Er zijn nog ' + voorraad + ' tabletten ' + mid.nm + ' ' + mid.st + '. De patiënt krijgt er ' + perDag + ' per dag. Voor hoeveel hele dagen is er genoeg?', eenheid: 'dagen', middel: mid.nm,
+      routes: [a, Math.floor(voorraad / perDag), Math.floor(naar(per(q(voorraad, 'tablet'), per(q(perDag, 'tablet'), q(24, 'uur'))), { uur: 1 }) / 24 + 1e-9)],
+      fouten: f.filter(function (x) { return x[1] !== a && x[1] > 0; }),
+      stappen: [voorraad + ' tabletten : ' + perDag + ' per dag = ' + nl(rond(exact, 2)) + (exact % 1 ? ', dus ' + a + ' hele dagen (naar beneden afronden).' : ' dagen.')] };
   } };
 
   SJ.VL02 = { domein: 'vloeibaar', routes: [1, 2, 3], trede: 1, titel: 'Milligram in milliliter drank', maak: function (r) {
@@ -922,6 +925,7 @@
       return nl(w) + ' tabletten' + rest;
     }
     if (eenheid === 'tijd') return klok(w) + ' uur';
+    if (eenheid === 'dagen' && w === 1) return '1 dag'; /* panel 17 */
     var getal = dec ? w.toFixed(dec).replace('.', ',') : nl(w); /* 31,0 of 0,20 als de vraag om decimalen vraagt */
     if (!eenheid) return getal;
     if (eenheid === '%') return getal + '%';
