@@ -43,16 +43,16 @@
   // Kopen
   const akk = $('#kAkkoord'), afs = $('#kAfstand'), knop = $('#kBetaal'), meld = $('#kMeld');
   const klaar = () => { knop.disabled = !(akk.checked && afs.checked); };
-  // Ledenprijs via de actiecode van een studievereniging
+  // Korting via de actiecode van een studievereniging, pabo-opleiding of roc (Sander 21-12)
   const bedragEl = $('#kBedrag'), ainfo = $('#aInfo'), ain = $('#aIn'), ameld = $('#aMeld');
   let ledenprijs = null;
   const knopTekst = () => 'Betaal €' + (ledenprijs ? ledenprijs.bedrag.replace('.00', '').replace('.', ',') : '49') + ' met iDEAL';
   function toonActie(a) {
     ledenprijs = a;
     const prijs = a ? '€' + a.bedrag.replace('.00', '').replace('.', ',') : '€49';
-    bedragEl.innerHTML = a ? `<s>€49</s> ${esc(prijs)} <small>ledenprijs · eenmalig · 12 maanden · inclusief btw</small>` : '€49 <small>eenmalig · 12 maanden · inclusief btw</small>';
+    bedragEl.innerHTML = a ? `<s>€49</s> ${esc(prijs)} <small>met actiecode · eenmalig · 12 maanden · inclusief btw</small>` : '€49 <small>eenmalig · 12 maanden · inclusief btw</small>';
     ainfo.hidden = !a;
-    if (a) ainfo.textContent = `Ledenprijs via ${a.vereniging} (actiecode ${a.code}).`;
+    if (a) ainfo.textContent = `Korting via ${a.vereniging} (actiecode ${a.code}).`;
     knop.textContent = knopTekst();
   }
   async function controleerActie(code, stil) {
