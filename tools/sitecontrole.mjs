@@ -17,7 +17,7 @@ const PAGINAS = ['index.html', 'prijzen.html', 'scholen.html', 'over.html', 'wet
   'scholen/uitleg/index.html', 'scholen/demo/index.html', 'uitleg/index.html', 'oefenen/index.html', 'ouders/index.html',
   ...['groep-5', 'groep-6', 'groep-7', 'groep-8', 'brugklas'].map(g => `engels/${g}/index.html`),
   ...['groep-4', 'groep-5', 'groep-6', 'groep-7', 'groep-8', 'brugklas'].map(g => `topografie/${g}/index.html`),
-  ...['kind-thuis-helpen-met-rekenen', 'kind-thuis-helpen-met-lezen-en-taal', 'thuis-oefenen-basisschool', 'oefenen-in-de-vakantie', 'bijles-of-oefenapp', 'kind-heeft-moeite-met-rekenen'].map(o => `ouders/${o}/index.html`),
+  ...['kind-thuis-helpen-met-rekenen', 'kind-thuis-helpen-met-lezen-en-taal', 'thuis-oefenen-basisschool', 'oefenen-in-de-vakantie', 'bijles-of-oefenapp', 'kind-heeft-moeite-met-rekenen', 'oefenapp-kiezen'].map(o => `ouders/${o}/index.html`),
   ...['rekenen', 'taal'].flatMap(v => ['groep-3', 'groep-4', 'groep-5', 'groep-6', 'groep-7', 'groep-8', 'brugklas'].map(g => `${v}/${g}/index.html`)),
   ...['groep-3', 'groep-4', 'groep-5', 'groep-6', 'groep-7', 'groep-8'].map(g => `begrijpend-lezen-oefenen/${g}/index.html`)];
 const MENU = ['De vakken', 'Zo werkt het', 'Prijzen', 'Voor scholen'];

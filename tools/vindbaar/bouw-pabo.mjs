@@ -73,7 +73,7 @@ const VOET = dieper(BRON.slice(BRON.indexOf('<footer'), BRON.indexOf('<script sr
   + `<script src="../../../config.js"></script>\n<script src="../../../js/sociaal.js"></script>\n<script src="../../../pabo/sociaal-pabo.js?v=1"></script>\n</body>\n</html>\n`;
 const HEAD = BRON.slice(0, BRON.indexOf('<title>'));
 const STIJL = dieper(BRON.slice(BRON.indexOf('<link rel="icon"'), BRON.indexOf('<script type="application/ld+json">')))
-  + `<link rel="stylesheet" href="../../../vindbaar.css?v=2">\n`;
+  + `<link rel="stylesheet" href="../../../vindbaar.css?v=3">\n`;
 
 function pagina(slug, titel, omschr, ld, inhoud) {
   const url = `${SITE}pabo/rekentoets/${slug}/`;

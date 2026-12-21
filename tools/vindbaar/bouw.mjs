@@ -52,7 +52,7 @@ function kop(diepte, titel, omschrijving, url, ld) {
 <link rel="stylesheet" href="${p}huisstijl/op-niveau.css">
 <link rel="stylesheet" href="${p}site.css?v=34">
 <link rel="stylesheet" href="${p}voorpagina.css?v=18">
-<link rel="stylesheet" href="${p}vindbaar.css?v=2">
+<link rel="stylesheet" href="${p}vindbaar.css?v=3">
 <script src="${p}js/winkel.js"></script>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
@@ -221,7 +221,7 @@ for (const o of OUDERS) {
   <p class="intro">${esc(o.intro)}</p>
 ${o.secties.map(x => `
   <h2>${esc(x.kop)}</h2>
-${(x.alinea || []).map(a => `  <p>${esc(a)}</p>`).join('\n')}${x.lijst ? `\n  <ul>\n${x.lijst.map(l => `    <li>${esc(l)}</li>`).join('\n')}\n  </ul>` : ''}${x.links ? `\n  <p class="vb-verder">Lees verder: ${x.links.map(lnk).join(' · ')}</p>` : ''}`).join('\n')}
+${(x.alinea || []).map(a => `  <p>${esc(a)}</p>`).join('\n')}${x.kaarten ? `\n  <div class="vb-kaarten">\n${x.kaarten.map(([k, t]) => `    <div class="vb-kaart"><h3>${esc(k)}</h3><p>${esc(t)}</p></div>`).join('\n')}\n  </div>` : ''}${x.lijst ? `\n  <ul>\n${x.lijst.map(l => `    <li>${esc(l)}</li>`).join('\n')}\n  </ul>` : ''}${x.links ? `\n  <p class="vb-verder">Lees verder: ${x.links.map(lnk).join(' · ')}</p>` : ''}`).join('\n')}
 
   <h2>Vragen van ouders</h2>
 ${o.faq.map(q => `  <h3>${esc(q.v)}</h3>\n  <p>${esc(q.a)}</p>`).join('\n')}

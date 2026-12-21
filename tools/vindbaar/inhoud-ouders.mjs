@@ -177,4 +177,42 @@ export const OUDERS = [
       { v: 'Heeft Op Niveau iets voor kinderen met dyscalculie?', a: 'Ja. In uw account zet u per kind de dyscalculiemodus aan: extra tijd, hulpkaarten bij rekenen en uitleg in kleine stapjes. U heeft daarvoor geen verklaring nodig. Het vervangt geen begeleiding van school of een deskundige.' },
     ],
   },
+  {
+    slug: 'oefenapp-kiezen',
+    kort: 'Oefenapp kiezen',
+    titel: 'Een oefenapp kiezen voor uw kind: waarom Op Niveau',
+    omschrijving: 'Zoekt u een oefenapp of een alternatief voor de app die u nu gebruikt? Wat Op Niveau uw kind biedt, en zes vragen om zelf te vergelijken.',
+    intro: 'Zoekt u een alternatief voor Squla, Junior Einstein of een andere oefenapp? Dit is wat Op Niveau uw kind biedt. Op Niveau is gemaakt door een docent en vader, die zag wat kinderen nodig hebben om stof echt te onthouden.',
+    secties: [
+      { kop: 'Wat Op Niveau uw kind biedt', kaarten: [
+        ['Groeit mee na groep 8', 'Bij Rekenen en Begrijpend Lezen oefent uw kind door tot en met 6 vwo, in dezelfde app.'],
+        ['Uitleg bij de fout die uw kind maakt', 'Antwoordt uw kind bij 45 − 8 met 43? Dan deed het 8 − 5 in plaats van 5 − 8. De uitleg laat zien: eerst 5 eraf naar 40, dan nog 3 eraf naar 37. Bij Rekenen en Taal past de uitleg bij de denkfout.'],
+        ['Slim herhalen', 'In de meeste vakken komt wat goed gaat terug na 2 dagen, 1 week, 2 weken, 1 maand en 2 maanden. Zo onthoudt uw kind het, ook voor de toets.'],
+        ['Tien vakken in één app', 'Rekenen, Taal, Begrijpend Lezen, Engels, Topo, Typen, Geschiedenis, Natuur & Techniek, Verkeer en Burgerschap.'],
+        ['Op het eigen niveau', 'Uw kind begint per vak met een korte instaptoets. Daarna past het niveau zich aan, niet aan dat van de klas.'],
+        ['Hulp bij dyslexie en dyscalculie', 'Met één vinkje: voorlezen in de meeste vakken, extra tijd en hulpkaarten, volgens de landelijke richtlijnen. Zonder verklaring en zonder meerprijs.'],
+        ['Veilig', 'Op Niveau vraagt geen echte naam en geen e-mailadres van uw kind. Geen advertenties en geen trackers. U kunt uw account en alle gegevens zelf verwijderen in het ouderportaal.'],
+      ], links: [['Oefenen per groep', 'oefenen/'], ['Waarom het werkt', 'wetenschap.html']] },
+      { kop: 'Zes vragen om zelf te vergelijken', alinea: ['Twijfelt u nog? Met deze vragen vergelijkt u elke oefenapp, op wat voor uw kind belangrijk is.'], lijst: [
+        'Past het niveau zich aan uw kind aan, of kiest u zelf een groep?',
+        'Krijgt uw kind uitleg bij een fout? En past die uitleg bij de fout die het maakte?',
+        'Komt oude stof later terug, zodat uw kind het onthoudt?',
+        'Is er een gratis proefperiode of demo, zodat uw kind het eerst kan proberen?',
+        'Voor welke groepen en vakken is de app, en past dat bij uw kind?',
+        'Welke gegevens van uw kind worden bewaard, en kunt u die zelf verwijderen?',
+      ] },
+      { kop: 'Kies een app die uw kind echt vooruithelpt', alinea: [
+        'Een goede oefenapp is meer dan leuk. Kies een programma dat effectief is. Uw kind oefent dan echt, op het eigen niveau en in een tempo dat het aankan. Zo gaat het in verschillende vakken stap voor stap vooruit.',
+        'Kijk een week mee. Gaat uw kind vooruit? Ziet u wat beter gaat en waar het nog moeite mee heeft? Spelletjes en beloningen kunnen helpen, zolang er echt geoefend wordt.',
+      ] },
+      { kop: 'Probeer het zelf', alinea: [
+        'Bij Op Niveau doet uw kind zonder account een paar vragen, of de gratis instaptoets. Bij een abonnement zijn de eerste 7 dagen gratis.',
+        'Squla en Junior Einstein zijn merken van hun eigenaren. Op Niveau is niet met hen verbonden.',
+      ] },
+    ],
+    faq: [
+      { v: 'Wat is het verschil tussen een adaptieve app en een app per groep?', a: 'Bij een app per groep kiest u zelf de groep van uw kind. Een adaptieve app kijkt wat uw kind al kan en past het niveau daarop aan. Dat helpt als uw kind voorloopt of juist iets achter zit.' },
+      { v: 'Kan ik zomaar overstappen naar een andere oefenapp?', a: 'Ja. Bij Op Niveau begint uw kind met een instaptoets, zodat het meteen op het eigen niveau oefent. Wat het in een andere app deed, hoeft u niet mee te nemen.' },
+    ],
+  },
 ];
