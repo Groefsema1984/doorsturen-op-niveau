@@ -78,7 +78,12 @@
     'gs-b68': { alt: 'Middeleeuwse miniatuur: boeren ploegen en snoeien op akkers voor een groot kasteel.', bron: 'Gebroeders Van Limburg, Très Riches Heures, 1412-1416. Publiek domein' + WC },
     'gs-b69': { alt: 'Middeleeuwse miniatuur: een boer zaait en een ander eggt een akker, met een kasteel aan de overkant van een rivier.', bron: 'Gebroeders Van Limburg, Très Riches Heures, 1412-1416. Publiek domein' + WC },
     'gs-b70': { alt: 'Zwart-witfoto van een grote menigte ’s avonds voor een gebouw met verlichte ramen.', bron: 'Bundesarchiv, Berlijn, januari 1933. CC BY-SA 3.0 de' + WC },
-    'gs-b71': { alt: 'Geschilderd portret van een man met lang donker haar en een witte bef, in zwarte kleding.', bron: 'Naar Jan de Baen, 17e eeuw, Rijksmuseum Amsterdam. Publiek domein' + WC }
+    'gs-b71': { alt: 'Geschilderd portret van een man met lang donker haar en een witte bef, in zwarte kleding.', bron: 'Naar Jan de Baen, 17e eeuw, Rijksmuseum Amsterdam. Publiek domein' + WC },
+    'gs-b72': { alt: 'Prent van een man in pak die kinderen in werkkleding de hand geeft, met een vrouw ernaast.', bron: 'Prent uit 1874, Rijksmuseum Amsterdam. CC0' + WC },
+    'gs-b73': { alt: 'Oude foto van een werkplaats vol weefgetouwen, met een arbeider aan het werk.', bron: 'Onbekende fotograaf, rond 1900. Publiek domein' + WC },
+    'gs-b75': { alt: 'Zwart-witfoto van een groep mensen rond een vlaggenmast waaraan een vlag wordt gehesen.', bron: 'Frans Mendur, 17 augustus 1945. Publiek domein' + WC },
+    'gs-b76': { alt: 'Foto van een houten zeilschip met één mast en een groot, gestreept vierkant zeil.', bron: 'VollwertBIT, 2007. CC BY-SA 2.5' + WC },
+    'gs-b77': { alt: 'Geschilderd portret van een man van opzij, met een gele doek over zijn schouder, in een ronde lijst.', bron: 'Onbekende maker, tweede helft 18e eeuw. Publiek domein' + WC }
   };
   const V = [];
   // q(ld, niv, beeld-id, bijschrift, vraag, goed, [fout, uitleg bij die fout] x3, uitleg, extra)
@@ -395,6 +400,19 @@
   bij('Welk voorbeeld past bij de stedelijke cultuur van de 17e eeuw in de Republiek?', 'gs-b09', 'Een groot groepsportret uit 1642 van Rembrandt, nu bekend als De Nachtwacht.');
   bij('Waarom maakten schilders in de Republiek veel schilderijen van gewone burgers en het dagelijks leven?', 'gs-b09', 'Een groot groepsportret uit 1642 van Rembrandt, nu bekend als De Nachtwacht.');
   bij('Waarom zijn er uit de Gouden Eeuw zoveel schilderijen van huiskamers, schutters en landschappen, en weinig van heiligen?', 'gs-b18', 'Een schilderij van Johannes Vermeer, rond 1660.');
+  bij('Waarom was deze wet maar een eerste stap?', 'gs-b72', 'Een prent uit 1874 over het Kinderwetje van Van Houten.');
+  bij('Welke beschrijving past bij de leefomstandigheden van veel fabrieksarbeiders rond 1885?', 'gs-b73', 'Arbeiders in een weverij, rond 1900.');
+  bij('Wat drukt deze spreuk uit?', 'gs-b75', 'De rood-witte vlag van Indonesië wordt gehesen in Jakarta, 17 augustus 1945.');
+  bij('Welke Nederlandse stad was lid van de Hanze?', 'gs-b76', 'Een nagebouwde kogge, het soort schip waarmee kooplieden van de Hanze voeren.');
+  bij('Welke gedachte hoort bij de Verlichting?', 'gs-b77', 'De Franse denker Montesquieu (1689-1755).');
+  bij('Wat was een belangrijk gevolg van de landbouwrevolutie?', 'gs-b56', 'Bijlen van vuursteen van de eerste boeren, rond 3000 v.C.');
+  bij('In welk tijdvak hoort deze gebeurtenis?', 'gs-b44', 'Prent van Frans Hogenberg over gebeurtenissen in augustus 1566.');
+  bij('Wat was daarvan een gevolg?', 'gs-b05', 'Een begrafenis in Doornik, uit een kroniek van rond 1350.');
+  bij('Waarom hadden zij maar weinig spullen?', 'gs-b10', 'Rotstekening in de grot van Lascaux in Frankrijk.');
+  bij('Waarom woonden jagers-verzamelaars meestal in kleine groepen?', 'gs-b10', 'Rotstekening in de grot van Lascaux in Frankrijk.');
+  bij('Wat hebben we overgenomen van de oude Grieken?', 'gs-b17', 'Het Parthenon in Athene, een tempel uit de 5e eeuw v.C.');
+  bij('Wat namen de Romeinen over van de Grieken?', 'gs-b17', 'Het Parthenon in Athene, een tempel uit de 5e eeuw v.C.');
+  bij('Welk gevolg had deze overgang naar landbouw?', 'gs-b56', 'Werktuigen van steen uit de tijd van de eerste boeren.');
   // BIJ_HIER
 
   T.vragen.push(...V);
