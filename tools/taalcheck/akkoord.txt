@@ -759,3 +759,11 @@ _24_UURS | 24-uursnotatie | In december is het in Sydney (Australië) 10 uur lat
 MORFOLOGIK_RULE_NL_NL | metoprololtartraat | Voorschrift: metoprololtartraat
 MORFOLOGIK_RULE_NL_NL | ceftriaxon | Een flacon bevat 1 g ceftriaxon als poeder. Je lost het op tot een totaal volume van 10 ml. Voorschrift voor een kind van
 MORFOLOGIK_RULE_NL_NL | ceftriaxon | kg: ceftriaxon intraveneus, 50 mg per kg. Hoeveel ml trek je op?
+DD | dd | microgram 1 dd. Op de afdeling zijn tabletten van
+DD | dd | Je rekende voor twee keer. Het voorschrift is 1 dd: één keer per dag.
+MORFOLOGIK_RULE_NL_NL | Enoxaparine | Enoxaparine per kg
+MORFOLOGIK_RULE_NL_NL | enoxaparine | kg krijgt enoxaparine subcutaan: 1 mg per kg, 2 dd. De voorgevulde spuit bevat 100 mg/ml (1 ml). Hoeveel ml dien je per keer toe? Rond af op twee decimalen.
+DD | dd | kg krijgt enoxaparine subcutaan: 1 mg per kg, 2 dd. De voorgevulde spuit bevat 100 mg/ml (1 ml). Hoeveel ml dien je per keer toe? Rond af op twee decimalen.
+MORFOLOGIK_RULE_NL_NL | lactulose | Gram lactulose per dag
+MORFOLOGIK_RULE_NL_NL | lactulose | Voorschrift: lactulose drank
+MORFOLOGIK_RULE_NL_NL | lactulose | ml. Op de fles staat: 667 mg/ml. Hoeveel gram lactulose krijgt de patiënt per dag? Rond af op een heel getal.
