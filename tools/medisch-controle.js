@@ -10,7 +10,7 @@
 'use strict';
 const fs = require('fs');
 const MR = require('../medisch/mr-vragen.js');
-let fouten = 0; const meld = (m) => { fouten++; if (fouten < 40) console.error('FOUT ' + m); };
+let fouten = 0; const meld = (m) => { fouten++; if (fouten < 40 || process.env.ALLES) console.error('FOUT ' + m); };
 function zaad(s) { return () => { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; }; }
 const telling = {}, vul = {};
 for (const id of Object.keys(MR.SJ)) {
@@ -33,6 +33,11 @@ for (const id of Object.keys(MR.SJ)) {
         if (!x.goed && MR.gelijk(x.w, o.juist)) meld(id + ': afleider gelijk aan het antwoord');
         if (!x.goed && x.w <= 0 && o.domein !== 'vocht' && !/balans/.test(o.tekst)) meld(id + ': afleider nul of negatief in "' + o.tekst + '"');
       }
+      /* Kindcasussen (checkronde 16, 21-12): alleen hbo-v, gewicht 10 tot 40 kg, hele druppels. */
+      if (/\bkind\b/i.test(o.tekst) && route !== 3) meld(id + ': kindcasus buiten route hbo-v');
+      const kg = /kind van (\d+) kg/i.exec(o.tekst); if (kg && (+kg[1] < 10 || +kg[1] > 40)) meld(id + ': kind van ' + kg[1] + ' kg buiten 10 tot 40 kg');
+      if (/\bkind\b/i.test(o.tekst) && /mg|ml/.test(o.eenheid) && !/kind van \d+ kg/i.test(o.tekst) && !/per kg/.test(o.tekst)) meld(id + ': kindcasus zonder gewicht');
+      if (/druppel/.test(o.eenheid)) for (const x of o.opties) if (Math.abs(x.w - Math.round(x.w)) > 1e-9) meld(id + ': deeldruppels in keuze ' + x.tekst);
       if (/druppel/.test(o.eenheid) && !/1 ml = (18|20) druppels/.test(o.tekst)) meld(id + ': druppelfactor staat niet in de vraag');
       if (/Rond|afgerond/.test(o.stappen.join(' ')) || ['TR01', 'IN01', 'GA03', 'IN08'].includes(id)) { if (!/Rond .*af/.test(o.tekst)) meld(id + ': afronding staat niet in de vraag'); }
       if (o.domein === 'gassen' && !/restdruk/.test(o.tekst)) meld(id + ': restdruk staat niet in de vraag');

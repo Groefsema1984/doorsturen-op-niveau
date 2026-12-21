@@ -757,3 +757,5 @@ XXXYJE | op -er | Ster en ver rijmen: ze eindigen allebei op -er.
 _24_UURS | 24-uursklok | Hoe schrijf je 3 met de 24-uursklok?
 _24_UURS | 24-uursnotatie | In december is het in Sydney (Australië) 10 uur later dan in Nederland. In Sydney is het precies 00:00 uur op 25 december. Hoe laat is het dan in Nederland? Gee
 MORFOLOGIK_RULE_NL_NL | metoprololtartraat | Voorschrift: metoprololtartraat
+MORFOLOGIK_RULE_NL_NL | ceftriaxon | Een flacon bevat 1 g ceftriaxon als poeder. Je lost het op tot een totaal volume van 10 ml. Voorschrift voor een kind van
+MORFOLOGIK_RULE_NL_NL | ceftriaxon | kg: ceftriaxon intraveneus, 50 mg per kg. Hoeveel ml trek je op?
