@@ -184,14 +184,14 @@ export const OUDERS = [
     omschrijving: 'Zoekt u een oefenapp of een alternatief voor de app die u nu gebruikt? Wat Op Niveau uw kind biedt, en zes vragen om zelf te vergelijken.',
     intro: 'Zoekt u een alternatief voor Squla, Junior Einstein of een andere oefenapp? Dit is wat Op Niveau uw kind biedt. Op Niveau is gemaakt door een docent en vader, die zag wat kinderen nodig hebben om stof echt te onthouden.',
     secties: [
-      { kop: 'Wat Op Niveau uw kind biedt', lijst: [
-        'Groeit mee tot het eindexamen. Op Niveau is er van groep 3 tot en met 6 vwo. Na groep 8 oefent uw kind gewoon verder in dezelfde app.',
-        'Uitleg bij de fout die uw kind maakt. Antwoordt uw kind bij 45 − 8 met 43? Dan ziet het waar het misging: eerst 5 eraf naar 40, dan nog 3 eraf naar 37. Bij Rekenen en Taal past de uitleg bij de denkfout.',
-        'Slim herhalen. In de meeste vakken komt wat goed gaat terug na 2 dagen, 1 week, 2 weken, 1 maand en 2 maanden. Zo onthoudt uw kind het, ook voor de toets.',
-        'Tien vakken in één app: Rekenen, Taal, Begrijpend Lezen, Engels, Topo, Typen, Geschiedenis, Natuur & Techniek, Verkeer en Burgerschap.',
-        'Op het eigen niveau. Uw kind begint per vak met een korte instaptoets. Daarna past het niveau zich aan, niet aan dat van de klas.',
-        'Hulp bij dyslexie en dyscalculie. Met één vinkje: voorlezen in de meeste vakken, extra tijd en hulpkaarten, volgens de landelijke richtlijnen. Zonder verklaring en zonder meerprijs.',
-        'Veilig. Op Niveau vraagt geen echte naam en geen e-mailadres van uw kind. Geen advertenties en geen trackers. U kunt uw account en alle gegevens zelf verwijderen in het ouderportaal.',
+      { kop: 'Wat Op Niveau uw kind biedt', kaarten: [
+        ['Groeit mee tot het eindexamen', 'Op Niveau is er van groep 3 tot en met 6 vwo. Na groep 8 oefent uw kind gewoon verder in dezelfde app.'],
+        ['Uitleg bij de fout die uw kind maakt', 'Antwoordt uw kind bij 45 − 8 met 43? Dan ziet het waar het misging: eerst 5 eraf naar 40, dan nog 3 eraf naar 37. Bij Rekenen en Taal past de uitleg bij de denkfout.'],
+        ['Slim herhalen', 'In de meeste vakken komt wat goed gaat terug na 2 dagen, 1 week, 2 weken, 1 maand en 2 maanden. Zo onthoudt uw kind het, ook voor de toets.'],
+        ['Tien vakken in één app', 'Rekenen, Taal, Begrijpend Lezen, Engels, Topo, Typen, Geschiedenis, Natuur & Techniek, Verkeer en Burgerschap.'],
+        ['Op het eigen niveau', 'Uw kind begint per vak met een korte instaptoets. Daarna past het niveau zich aan, niet aan dat van de klas.'],
+        ['Hulp bij dyslexie en dyscalculie', 'Met één vinkje: voorlezen in de meeste vakken, extra tijd en hulpkaarten, volgens de landelijke richtlijnen. Zonder verklaring en zonder meerprijs.'],
+        ['Veilig', 'Op Niveau vraagt geen echte naam en geen e-mailadres van uw kind. Geen advertenties en geen trackers. U kunt uw account en alle gegevens zelf verwijderen in het ouderportaal.'],
       ], links: [['Oefenen per groep', 'oefenen/'], ['Waarom het werkt', 'wetenschap.html']] },
       { kop: 'Zes vragen om zelf te vergelijken', alinea: ['Twijfelt u nog? Met deze vragen vergelijkt u elke oefenapp, op wat voor uw kind belangrijk is.'], lijst: [
         'Past het niveau zich aan uw kind aan, of kiest u zelf een groep?',
