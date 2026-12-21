@@ -271,7 +271,7 @@
   bij('Waarvoor zette Aletta Jacobs zich in?', 'gs-b21', 'Aletta Jacobs, gefotografeerd rond 1900.');
   bij('Aletta Jacobs was de eerste vrouw in Nederland die …', 'gs-b21', 'Aletta Jacobs, gefotografeerd rond 1900.');
   bij('Wat was het gevolg van deze actie van Aletta Jacobs?', 'gs-b21', 'Aletta Jacobs, gefotografeerd rond 1900.');
-  bij('Wat maakte de stoommachine mogelijk?', 'gs-b22', 'Tekening van een stoommachine van James Watt uit 1782.');
+  bij('Wat maakte de stoommachine mogelijk?', 'gs-b22', 'Tekening uit 1822 van een stoommachine van James Watt, naar zijn ontwerp uit 1782.');
   bij('Wie riep in 1945 de onafhankelijkheid van Indonesië uit?', 'gs-b23', 'Jakarta, 17 augustus 1945: de proclamatie wordt voorgelezen.');
   bij('Hoe reageerde Nederland eerst op deze verklaring?', 'gs-b23', 'Jakarta, 17 augustus 1945: de proclamatie wordt voorgelezen.');
   bij('Over de dekolonisatie van Indonesië worden twee uitspraken gedaan. Uitspraak 1: Indonesië riep in 1945 de onafhankelijkheid uit. Uitspraak 2: Nederland erkende die onafhankelijkheid nog in hetzelfde jaar. Welke uitspraak is juist?', 'gs-b23', 'Jakarta, 17 augustus 1945: de proclamatie wordt voorgelezen.');
@@ -408,7 +408,7 @@
   bij('Waarom bouwden jagers-verzamelaars meestal geen stevige huizen?', 'gs-b10', 'Rotstekening in de grot van Lascaux in Frankrijk.');
   bij('In welk jaar droeg Nederland de soevereiniteit over aan Indonesië?', 'gs-b75', 'De vlag van Indonesië wordt gehesen in Jakarta, 17 augustus 1945.');
   bij('Hoe hielp de crisis van de jaren dertig Hitler aan de macht?', 'gs-b70', 'Een menigte in Berlijn, januari 1933.');
-  bij('Welke organisatie richtten de Verenigde Staten en West-Europese landen daarom in 1949 op als bondgenootschap?', 'gs-b43', 'Een vergadering van de Verenigde Naties tijdens de Cubacrisis, 1962.');
+  bij('Welke organisatie richtten de Verenigde Staten en West-Europese landen daarom in 1949 op als bondgenootschap?', 'gs-b43', 'Een vergadering tijdens de Cubacrisis, 1962.');
   bij('Bij welke traditionele periode, van ongeveer 500 tot 1500, horen deze voorwerpen?', 'gs-b07', 'Een van de eerste gedrukte bijbels.');
   bij('Welke gebeurtenis vond plaats in dezelfde eeuw als de Beeldenstorm?', 'gs-b44', 'De Beeldenstorm op een prent van Frans Hogenberg.');
   // BIJ_HIER
