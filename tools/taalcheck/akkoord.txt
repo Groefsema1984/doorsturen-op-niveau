@@ -13,6 +13,7 @@ DEN | den | Bij bedektzadigen groeit de vrucht uit het vruchtbeginsel van de blo
 DEN | den | De den is een zaadplant: de zaden liggen op de schubben van de kegel.
 DEN | den | Varens en mossen zijn sporenplanten. Aan de onderkant van varenbladeren zie je bruine bolletjes vol sporen. De den, de zonnebloem en het gras zijn zaadplanten.
 DER | der | Bovendien bleek dat bepaalde pigmenten in de loop der eeuwen van kleur zijn veranderd, waardoor het schilderij er nu anders uitziet dan Rembrandt het bedoelde.
+DER | der | De acht kernthema’s: Aarde, klimaat en landschappen, Bevolking en ruimte, Bestaansmiddelen, Arm en rijk, Grenzen en identiteit, Krachten der aarde, Bronnen van 
 DER | der | De boeren hebben de sloten in de loop der eeuwen zelf gegraven.
 DER | der | De koning der koningen
 DER | der | De toets bestaat uit 60 digitale meerkeuzevragen. Acht kernthema’s: aarde, klimaat en landschappen, bevolking en ruimte, bestaansmiddelen, arm en rijk, grenzen 
@@ -247,6 +248,7 @@ MORFOLOGIK_RULE_NL_NL | Il | Uit Oostenrijk komt "Stille Nacht". Uit de Verenigd
 MORFOLOGIK_RULE_NL_NL | Ildar | Ildar Sagdejev, 2008. CC BY-SA 4.0
 MORFOLOGIK_RULE_NL_NL | Instruction | Rosenshine (2012), Principles of Instruction: aft.org
 MORFOLOGIK_RULE_NL_NL | Jathrib | In Mekka werden Mohammed en zijn volgelingen bedreigd. De inwoners van Jathrib, een stad verder naar het noorden, nodigden hen uit.
+MORFOLOGIK_RULE_NL_NL | Jathrib | In Mekka werden Mohammed en zijn volgelingen bedreigd. De inwoners van Jathrib, een stad verder naar het noorden, nodigden hen uit. Wat was de hidjra in 622?
 MORFOLOGIK_RULE_NL_NL | Jiankui | In 2018 maakte de Chinese onderzoeker He Jiankui bekend dat er een tweeling was geboren van wie hij het DNA als embryo had aangepast.
 MORFOLOGIK_RULE_NL_NL | Jiankui | Volgens de schrijver heeft de tweeling van He Jiankui later gezondheidsproblemen gekregen.
 MORFOLOGIK_RULE_NL_NL | Jiankui | Waarom begint de schrijver met het verhaal van He Jiankui?
@@ -796,6 +798,7 @@ MORFOLOGIK_RULE_NL_NL | popsicle | Klik op de zin die uitlegt waar de naam popsi
 MORFOLOGIK_RULE_NL_NL | popsicle | Zijn kinderen noemden de ijsjes "pop's sicle": de ijsjes van papa. Zo ontstond de naam popsicle.
 MORFOLOGIK_RULE_NL_NL | prefers-reduced-motion | (prefers-reduced-motion: reduce)
 MORFOLOGIK_RULE_NL_NL | pushfactor | Een pushfactor duwt je weg uit je eigen land. Een pullfactor trekt je naar een nieuw land.
+MORFOLOGIK_RULE_NL_NL | pushfactor | Een vluchteling vertelt: “In mijn stad werd gevochten en onze school werd gebombardeerd. We zijn met het hele gezin vertrokken.” Welke factor is een pushfactor 
 MORFOLOGIK_RULE_NL_NL | pushfactor | Welke factor is een pushfactor bij migratie?
 MORFOLOGIK_RULE_NL_NL | père | père noël
 MORFOLOGIK_RULE_NL_NL | raining | Rain is regen. It is raining betekent dat het nu regent.
@@ -1002,6 +1005,7 @@ NL_CHECKCASE_PABO | Pabo | Hoe vaak mag ik de echte toets maken? Je kunt de toet
 NL_CHECKCASE_PABO | Pabo | Hoe vaak mag ik de echte toets maken? Je mag de toets één keer maken voordat je opleiding begint. Hoeveel kansen je daarna in het eerste jaar krijgt, staat in d
 NL_CHECKCASE_PABO | Pabo | Je kunt de toets één keer maken voordat je opleiding begint en daarna nog twee keer in het eerste jaar. Haal je hem niet, dan kun je niet verder met de opleidin
 NL_CHECKCASE_PABO | Pabo | Je mag de toets één keer maken voordat je opleiding begint. Hoeveel kansen je daarna in het eerste jaar krijgt, staat in de onderwijs- en examenregeling van je 
+NL_CHECKCASE_PABO | Pabo | Kies eerst zelf een antwoord en klik daarna op de uitleg. Dit zijn eigen vragen van Pabo op Niveau, geen echte toetsvragen.
 NL_CHECKCASE_PABO | Pabo | Met Pabo op Niveau oefen je gericht voor de landelijke reken- en wiskundetoets voor de pabo (RWT). Je begint met een gratis instaptoets. Daarna oefen je alleen 
 NL_CHECKCASE_PABO | Pabo | Met Pabo op Niveau oefen je gericht voor de landelijke reken- en wiskundetoets voor de pabo (RWT). Je begint met een instaptoets. Daarna oefen je alleen wat nog
 NL_CHECKCASE_PABO | Pabo | Met Pabo op Niveau oefen je gericht voor de reken- en wiskundetoets (RWT). Je begint met een gratis instaptoets. Daarna oefen je alleen wat nog niet goed gaat, 
@@ -1025,8 +1029,11 @@ NL_CHECKCASE_PABO | Pabo | Privacy bij Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Privacy · Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Rekentoets pabo oefenen · gratis instaptoets en proeftoets · Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Toelatingstoets aardrijkskunde pabo oefenen · gratis instaptoets en proeftoets · Pabo op Niveau
+NL_CHECKCASE_PABO | Pabo | Toelatingstoets aardrijkskunde pabo oefenen: 12 gratis oefenvragen met uitleg · Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Toelatingstoets geschiedenis pabo oefenen · gratis instaptoets en proeftoets · Pabo op Niveau
+NL_CHECKCASE_PABO | Pabo | Toelatingstoets geschiedenis pabo oefenen: 12 gratis oefenvragen met uitleg · Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Toelatingstoets natuur en techniek pabo oefenen · gratis instaptoets en proeftoets · Pabo op Niveau
+NL_CHECKCASE_PABO | Pabo | Toelatingstoets natuur en techniek pabo oefenen: 12 gratis oefenvragen met uitleg · Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Van instaptoets naar oefenen op jouw niveau: zo ziet Pabo op Niveau eruit op je laptop.
 NL_CHECKCASE_PABO | Pabo | Versie 11 december 2026 (Compleet of één vak). Deze voorwaarden gelden voor het thuisabonnement op de apps van Op Niveau, voor de losse typcursus Typen op Nivea
 NL_CHECKCASE_PABO | Pabo | Vier domeinen: hele getallen (30%), verhoudingen, procenten, breuken en kommagetallen (28%), meten en meetkunde (24%) en verbanden en statistiek (18%). Het nive
@@ -1059,6 +1066,7 @@ NL_CHECKCASE_PABO | Pabo | Zo werkt oefenen voor de toelatingstoets aardrijkskun
 NL_CHECKCASE_PABO | Pabo | Zo werkt oefenen voor de toelatingstoets geschiedenis · Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Zo werkt oefenen voor de toelatingstoets natuur en techniek · Pabo op Niveau
 NL_CHECKCASE_PAPA | Papa | Er staat: "Papa mag het niet weten."
+NL_CHECKCASE_RENAISSANCE | Renaissance | Bekijk het antwoord en de uitleg Antwoord: D. Renaissance, reformatie en ontdekkingsreizen
 NL_MULTITOKEN_SPELLING_TWO | John Robison | John Robison, naar James Watt, 1822. Publiek domein
 NL_MULTITOKEN_SPELLING_TWO | Mirra Andrejeva | Mirra Andrejeva won in juni Roland Garros. Hoe oud was ze?
 NL_MULTITOKEN_SPELLING_TWO | Willem I | Willem I was koning tot 1840.
