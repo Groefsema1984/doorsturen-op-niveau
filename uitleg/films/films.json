@@ -706,5 +706,11 @@
   "vak": "taal",
   "groep": 8,
   "titel": "Voorzetsels"
+ },
+ {
+  "id": "ty6-bovenrij",
+  "vak": "typen",
+  "groep": 6,
+  "titel": "Naar de bovenrij"
  }
 ]
