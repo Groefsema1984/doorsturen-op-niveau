@@ -371,6 +371,8 @@ MORFOLOGIK_RULE_NL_NL | Shibuya-kruispunt | Het Shibuya-kruispunt in Tokio, Japa
 MORFOLOGIK_RULE_NL_NL | Sivanandan | Bodhana Sivanandan uit Engeland kreeg als jongste ooit de schaaktitel vrouwelijke grootmeester. Hoe oud was ze?
 MORFOLOGIK_RULE_NL_NL | Sivanandan | Bodhana Sivanandan uit Engeland werd de jongste vrouwelijke schaakgrootmeester ooit. Hoe oud was ze?
 MORFOLOGIK_RULE_NL_NL | Slave | Slave Voyages database (Trans-Atlantic Slave Trade Database): ongeveer 12,5 miljoen ingescheept, Nederlandse schepen ruim 550.000
+MORFOLOGIK_RULE_NL_NL | Squla | Squla en Junior Einstein zijn merken van hun eigenaren. Op Niveau is niet met hen verbonden.
+MORFOLOGIK_RULE_NL_NL | Squla | Zoekt u een alternatief voor Squla, Junior Einstein of een andere oefenapp? Dit is wat Op Niveau uw kind biedt. Op Niveau is gemaakt door een docent en vader, d
 MORFOLOGIK_RULE_NL_NL | Stole | In "How the Grinch Stole Christmas!" van Dr. Seuss wil de groene Grinch kerst stelen van de inwoners van Whoville.
 MORFOLOGIK_RULE_NL_NL | Striezelmarkt | De Striezelmarkt is genoemd naar een soort stol.
 MORFOLOGIK_RULE_NL_NL | Striezelmarkt | Dresden heeft de Striezelmarkt (sinds 1434), Neurenberg de Christkindlesmarkt, Straatsburg de Christkindelsmärik en Wenen de markt op het Rathausplatz.
@@ -671,6 +673,8 @@ MORFOLOGIK_RULE_NL_NL | oefenapp | Bijles, huiswerkbegeleiding of een oefenapp: 
 MORFOLOGIK_RULE_NL_NL | oefenapp | Dyscalculie is een stoornis waarbij rekenen en het onthouden van rekenfeiten heel moeilijk blijft, ook met goede hulp. Alleen een deskundige, zoals een orthoped
 MORFOLOGIK_RULE_NL_NL | oefenapp | Een goede oefenapp laat uw kind veel oefenen op het eigen niveau, met uitleg bij elke fout. Dat past als uw kind de stof wel begrijpt, maar nog niet snel of zek
 MORFOLOGIK_RULE_NL_NL | oefenapp | Een oefenapp
+MORFOLOGIK_RULE_NL_NL | oefenapp | Een oefenapp kiezen voor uw kind: waarom Op Niveau
+MORFOLOGIK_RULE_NL_NL | oefenapp | Een oefenapp kiezen voor uw kind: waarom Op Niveau · Op Niveau
 MORFOLOGIK_RULE_NL_NL | oefenapp | Een oefenapp kiezen voor uw kind: zo vergelijkt u
 MORFOLOGIK_RULE_NL_NL | oefenapp | Een oefenapp kiezen voor uw kind: zo vergelijkt u · Op Niveau
 MORFOLOGIK_RULE_NL_NL | oefenapp | Een oefenapp of thuismethode kiezen
@@ -681,9 +685,12 @@ MORFOLOGIK_RULE_NL_NL | oefenapp | Loopt uw kind achter of wilt u extra steun? H
 MORFOLOGIK_RULE_NL_NL | oefenapp | Niet altijd. Als uw kind iets echt niet begrijpt, helpt uitleg van een persoon. Een oefenapp is sterk in veel en gericht oefenen, met uitleg bij fouten.
 MORFOLOGIK_RULE_NL_NL | oefenapp | Op Niveau › Voor ouders › Bijles of oefenapp
 MORFOLOGIK_RULE_NL_NL | oefenapp | Praktische hulp voor ouders van basisschoolkinderen: thuis helpen met rekenen, lezen en taal, oefenen in de vakantie, en kiezen tussen bijles en een oefenapp.
+MORFOLOGIK_RULE_NL_NL | oefenapp | Twijfelt u nog? Met deze vragen vergelijkt u elke oefenapp, op wat voor uw kind belangrijk is.
 MORFOLOGIK_RULE_NL_NL | oefenapp | Veel ouders combineren: bijles voor de uitleg en een oefenapp voor het dagelijkse oefenen. Bespreek met de leerkracht wat uw kind nodig heeft. De school ziet va
 MORFOLOGIK_RULE_NL_NL | oefenapp | Vervangt een oefenapp bijles?
 MORFOLOGIK_RULE_NL_NL | oefenapp | Wilt u uw kind thuis laten oefenen naast school? Hoeveel tijd is genoeg, wat werkt volgens onderzoek en hoe kiest u een oefenapp of thuismethode?
+MORFOLOGIK_RULE_NL_NL | oefenapp | Zoekt u een alternatief voor Squla, Junior Einstein of een andere oefenapp? Dit is wat Op Niveau uw kind biedt. Op Niveau is gemaakt door een docent en vader, d
+MORFOLOGIK_RULE_NL_NL | oefenapp | Zoekt u een oefenapp of een alternatief voor de app die u nu gebruikt? Wat Op Niveau uw kind biedt, en zes vragen om zelf te vergelijken.
 MORFOLOGIK_RULE_NL_NL | oefenapp | Zoekt u een oefenapp of een alternatief voor de app die u nu gebruikt? Zes vragen om oefenapps voor de basisschool eerlijk te vergelijken.
 MORFOLOGIK_RULE_NL_NL | oefenapps | Er zijn veel oefenapps voor de basisschool. Ze lijken op elkaar, maar werken vaak heel anders. Met deze zes vragen vergelijkt u ze zelf, op wat voor uw kind bel
 MORFOLOGIK_RULE_NL_NL | oefenapps | Zoekt u een oefenapp of een alternatief voor de app die u nu gebruikt? Zes vragen om oefenapps voor de basisschool eerlijk te vergelijken.

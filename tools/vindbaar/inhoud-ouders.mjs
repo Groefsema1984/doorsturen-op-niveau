@@ -180,11 +180,20 @@ export const OUDERS = [
   {
     slug: 'oefenapp-kiezen',
     kort: 'Oefenapp kiezen',
-    titel: 'Een oefenapp kiezen voor uw kind: zo vergelijkt u',
-    omschrijving: 'Zoekt u een oefenapp of een alternatief voor de app die u nu gebruikt? Zes vragen om oefenapps voor de basisschool eerlijk te vergelijken.',
-    intro: 'Er zijn veel oefenapps voor de basisschool. Ze lijken op elkaar, maar werken vaak heel anders. Met deze zes vragen vergelijkt u ze zelf, op wat voor uw kind belangrijk is.',
+    titel: 'Een oefenapp kiezen voor uw kind: waarom Op Niveau',
+    omschrijving: 'Zoekt u een oefenapp of een alternatief voor de app die u nu gebruikt? Wat Op Niveau uw kind biedt, en zes vragen om zelf te vergelijken.',
+    intro: 'Zoekt u een alternatief voor Squla, Junior Einstein of een andere oefenapp? Dit is wat Op Niveau uw kind biedt. Op Niveau is gemaakt door een docent en vader, die zag wat kinderen nodig hebben om stof echt te onthouden.',
     secties: [
-      { kop: 'Zes vragen om te vergelijken', lijst: [
+      { kop: 'Wat Op Niveau uw kind biedt', lijst: [
+        'Groeit mee tot het eindexamen. Op Niveau is er van groep 3 tot en met 6 vwo. Na groep 8 oefent uw kind gewoon verder in dezelfde app.',
+        'Uitleg bij de fout die uw kind maakt. Antwoordt uw kind bij 45 − 8 met 43? Dan ziet het waar het misging: eerst 5 eraf naar 40, dan nog 3 eraf naar 37. Bij Rekenen en Taal past de uitleg bij de denkfout.',
+        'Slim herhalen. In de meeste vakken komt wat goed gaat terug na 2 dagen, 1 week, 2 weken, 1 maand en 2 maanden. Zo onthoudt uw kind het, ook voor de toets.',
+        'Tien vakken in één app: Rekenen, Taal, Begrijpend Lezen, Engels, Topo, Typen, Geschiedenis, Natuur & Techniek, Verkeer en Burgerschap.',
+        'Op het eigen niveau. Uw kind begint per vak met een korte instaptoets. Daarna past het niveau zich aan, niet aan dat van de klas.',
+        'Hulp bij dyslexie en dyscalculie. Met één vinkje: voorlezen in de meeste vakken, extra tijd en hulpkaarten, volgens de landelijke richtlijnen. Zonder verklaring en zonder meerprijs.',
+        'Veilig. Op Niveau vraagt geen echte naam en geen e-mailadres van uw kind. Geen advertenties en geen trackers. U kunt uw account en alle gegevens zelf verwijderen in het ouderportaal.',
+      ], links: [['Oefenen per groep', 'oefenen/'], ['Waarom het werkt', 'wetenschap.html']] },
+      { kop: 'Zes vragen om zelf te vergelijken', alinea: ['Twijfelt u nog? Met deze vragen vergelijkt u elke oefenapp, op wat voor uw kind belangrijk is.'], lijst: [
         'Past het niveau zich aan uw kind aan, of kiest u zelf een groep?',
         'Krijgt uw kind uitleg bij een fout? En past die uitleg bij de fout die het maakte?',
         'Komt oude stof later terug, zodat uw kind het onthoudt?',
@@ -195,16 +204,9 @@ export const OUDERS = [
       { kop: 'Let ook op uw kind zelf', alinea: [
         'De beste app is de app die uw kind uit zichzelf opent. Kijk een week mee. Wil uw kind verder, of moet u steeds aandringen? Spelletjes en beloningen kunnen helpen, maar let op dat er echt geoefend wordt.',
       ] },
-      { kop: 'Hoe Op Niveau deze vragen beantwoordt', lijst: [
-        'Uw kind begint per vak met een korte instaptoets. Daarna past het niveau zich aan.',
-        'Bij fouten krijgt uw kind uitleg. Bij Rekenen en Taal past die uitleg bij de denkfout.',
-        'In de meeste vakken komt wat goed gaat terug na 2 dagen, 1 week, 2 weken, 1 maand en 2 maanden.',
-        'U kunt zonder account een paar vragen proberen. Bij een abonnement zijn de eerste 7 dagen gratis.',
-        'Op Niveau is er voor groep 3 tot en met 6 vwo. Per vak verschilt dat. Voor groep 1 en 2 is er nog niets.',
-        'Op Niveau vraagt geen echte naam en geen e-mailadres van uw kind. U kunt uw account en alle gegevens zelf verwijderen in het ouderportaal.',
-      ], links: [['Thuis oefenen basisschool', 'ouders/thuis-oefenen-basisschool/'], ['Bijles of oefenapp', 'ouders/bijles-of-oefenapp/'], ['Waarom het werkt', 'wetenschap.html']] },
-      { kop: 'Probeer er twee of drie', alinea: [
-        'Veel apps hebben een gratis proefperiode of demo. Probeer er twee of drie en kijk wat uw kind het fijnst vindt. Overstappen kan altijd.',
+      { kop: 'Probeer het zelf', alinea: [
+        'Bij Op Niveau doet uw kind zonder account een paar vragen, of de gratis instaptoets. Bij een abonnement zijn de eerste 7 dagen gratis.',
+        'Squla en Junior Einstein zijn merken van hun eigenaren. Op Niveau is niet met hen verbonden.',
       ] },
     ],
     faq: [
