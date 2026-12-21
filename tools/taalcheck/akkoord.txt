@@ -80,13 +80,19 @@ MORFOLOGIK_RULE_NL_NL | -te | Een ezelsbruggetje voor de verleden tijd. Eindigt 
 MORFOLOGIK_RULE_NL_NL | -te | Een ezelsbruggetje voor de verleden tijd. Eindigt de ik-vorm op een medeklinker uit 't kofschip (t, k, f, s, ch, p), dan krijgt de verleden tijd -te. Anders -de
 MORFOLOGIK_RULE_NL_NL | -ten | De stam dans eindigt op een s. Die zit in ’t kofschip, dus -te. Meervoud: -ten. Wij dansten.
 MORFOLOGIK_RULE_NL_NL | -uis | Boom en droom eindigen op -oom, huis en muis op -uis, kat en mat op -at.
+MORFOLOGIK_RULE_NL_NL | Aconcagua | De Aconcagua in de Andes, de hoogste berg van Zuid-Amerika.
 MORFOLOGIK_RULE_NL_NL | Afstand-tijdgrafiek | Afstand-tijdgrafiek: na 10 minuten 3 km, na 20 minuten 6 km, na 30 minuten nog steeds 6 km, na 40 minuten 10 km.
+MORFOLOGIK_RULE_NL_NL | Agencia | Agencia de Noticias Andes, 2017. CC BY-SA 2.0
 MORFOLOGIK_RULE_NL_NL | Aletschgletsjer | De Grote Aletschgletsjer in Zwitserland, 2008.
 MORFOLOGIK_RULE_NL_NL | Anchrit | In 2011 introduceerden de bestuurskundigen Mark Bovens en Anchrit Wille de term diplomademocratie om te beschrijven hoe sterk hoogopgeleiden het politieke leven
+MORFOLOGIK_RULE_NL_NL | Anefo | Bert Verhoeff, Anefo, 24 november 1975. CC BY-SA 4.0
+MORFOLOGIK_RULE_NL_NL | Anefo | Rob Bogaerts, Anefo, 1985. CC0
 MORFOLOGIK_RULE_NL_NL | Antonela | Antonela Roccuzzo
 MORFOLOGIK_RULE_NL_NL | Antonela | Antonela Roccuzzo is de vrouw van Messi.
 MORFOLOGIK_RULE_NL_NL | Archaeology | Archaeology Magazine, oudste scheepswrak gevonden (15 oktober 2026)
+MORFOLOGIK_RULE_NL_NL | Argenberg | Vyacheslav Argenberg, 2007. CC BY 4.0
 MORFOLOGIK_RULE_NL_NL | Artemis-astronauten | De eerste Artemis-astronauten landen in 2030 op de maan.
+MORFOLOGIK_RULE_NL_NL | Baen | Naar Jan de Baen, 17e eeuw, Rijksmuseum Amsterdam. Publiek domein
 MORFOLOGIK_RULE_NL_NL | Banaue | Rijstterrassen bij Banaue, op de Filipijnen.
 MORFOLOGIK_RULE_NL_NL | Bandkeramiekers | Bandkeramiekers, de eerste boeren in Limburg
 MORFOLOGIK_RULE_NL_NL | Bandkeramiekers | Lange huizen, tarwe en botten van vee laten zien dat deze mensen boeren waren die op een vaste plek woonden. Archeologen noemen hen Bandkeramiekers, naar de ver
@@ -109,10 +115,14 @@ MORFOLOGIK_RULE_NL_NL | Bodhana | Bodhana Sivanandan uit Engeland werd de jongst
 MORFOLOGIK_RULE_NL_NL | Bodhana | Bodhana was 11 jaar. Ze is de jongste ooit met de titel vrouwelijke grootmeester. Dat is een titel speciaal voor vrouwen.
 MORFOLOGIK_RULE_NL_NL | Bodhana | Bodhana was 11 jaar. Ze is de jongste vrouw ooit met de titel grootmeester.
 MORFOLOGIK_RULE_NL_NL | Britannica | Britannica Kids, Las Posadas
+MORFOLOGIK_RULE_NL_NL | Bundesarchiv | Bundesarchiv, 25 maart 1957. CC BY-SA 3.0 de
+MORFOLOGIK_RULE_NL_NL | Bundesarchiv | Bundesarchiv, Berlijn, januari 1933. CC BY-SA 3.0 de
 MORFOLOGIK_RULE_NL_NL | Buon | Buon Natale
 MORFOLOGIK_RULE_NL_NL | Buon | Feliz Navidad is Spaans, Joyeux Noël Frans, Buon Natale Italiaans en God Jul Zweeds.
 MORFOLOGIK_RULE_NL_NL | Bûche | Bûche betekent blok hout.
 MORFOLOGIK_RULE_NL_NL | Bûche | Bûche de Noël
+MORFOLOGIK_RULE_NL_NL | Calicut | Een prent uit 1748: Vasco da Gama bij de vorst van Calicut in India, in 1498.
+MORFOLOGIK_RULE_NL_NL | Capitolini | Yair Haklai, 2009, Musei Capitolini Rome. CC BY-SA 4.0
 MORFOLOGIK_RULE_NL_NL | Chain | 1928 Fleming, rond 1940 Florey en Chain, 1944 Normandië en 1945 de Nobelprijs.
 MORFOLOGIK_RULE_NL_NL | Chain | Florey en Chain maken de stof zuiver
 MORFOLOGIK_RULE_NL_NL | Chain | Florey en Chain ontdekten hoe je genoeg penicilline kon maken. Dat klopt dus.
@@ -120,6 +130,7 @@ MORFOLOGIK_RULE_NL_NL | Chain | Florey en Chain ontdekten hoe je genoeg penicill
 MORFOLOGIK_RULE_NL_NL | Chain | In 1945 kregen Fleming, Florey en Chain samen de Nobelprijs.
 MORFOLOGIK_RULE_NL_NL | Chain | In 1945 ontvingen Fleming, Florey en Chain samen de Nobelprijs voor de Geneeskunde.
 MORFOLOGIK_RULE_NL_NL | Chauken | De Romeinse schrijver Plinius bezocht rond 47 n.C. de kust van de Chauken, net ten oosten van het huidige Groningen. Vrij vertaald: twee keer per dag stroomt de
+MORFOLOGIK_RULE_NL_NL | Chensiyuan | Chensiyuan. CC BY-SA 4.0
 MORFOLOGIK_RULE_NL_NL | Christkind | In Italië brengt de heks La Befana cadeaus op 6 januari, in Rusland Ded Moroz (Vadertje Vorst) met oud en nieuw, in delen van Duitsland het Christkind en in Spa
 MORFOLOGIK_RULE_NL_NL | Christkindelsmärik | Dresden heeft de Striezelmarkt (sinds 1434), Neurenberg de Christkindlesmarkt, Straatsburg de Christkindelsmärik en Wenen de markt op het Rathausplatz.
 MORFOLOGIK_RULE_NL_NL | Christkindlesmarkt | Dresden heeft de Striezelmarkt (sinds 1434), Neurenberg de Christkindlesmarkt, Straatsburg de Christkindelsmärik en Wenen de markt op het Rathausplatz.
@@ -183,9 +194,12 @@ MORFOLOGIK_RULE_NL_NL | Florey | Florey en Chain ontdekten hoe je genoeg penicil
 MORFOLOGIK_RULE_NL_NL | Florey | Florey en Chain ontdekten hoe je genoeg penicilline kon maken. Fleming deed het dus niet alleen.
 MORFOLOGIK_RULE_NL_NL | Florey | In 1945 kregen Fleming, Florey en Chain samen de Nobelprijs.
 MORFOLOGIK_RULE_NL_NL | Florey | In 1945 ontvingen Fleming, Florey en Chain samen de Nobelprijs voor de Geneeskunde.
+MORFOLOGIK_RULE_NL_NL | Formulatehealth | Formulatehealth, 2020. CC BY 2.0
 MORFOLOGIK_RULE_NL_NL | Frohe | Engels: Merry Christmas. Duits: Frohe Weihnachten. Frans: Joyeux Noël. Spaans: Feliz Navidad.
 MORFOLOGIK_RULE_NL_NL | Frohe | Frohe Weihnachten
 MORFOLOGIK_RULE_NL_NL | Frohe | In het Duits heet kerst Weihnachten. Vrolijk kerstfeest is "Frohe Weihnachten".
+MORFOLOGIK_RULE_NL_NL | Gatunsluizen | Een schip in de Gatunsluizen van het Panamakanaal.
+MORFOLOGIK_RULE_NL_NL | Gelykheid | Gedenkplaat met vlaggen en de woorden Vryheid, Gelykheid en Broederschap.
 MORFOLOGIK_RULE_NL_NL | Genna | Klopt. De Ethiopisch-orthodoxe kerk viert kerst (Genna) op 7 januari.
 MORFOLOGIK_RULE_NL_NL | Gesellschaft | Stille Nacht Gesellschaft (Oostenrijk)
 MORFOLOGIK_RULE_NL_NL | Gingerbread | Gingerbread man
@@ -197,6 +211,7 @@ MORFOLOGIK_RULE_NL_NL | Grinch | De Grinch
 MORFOLOGIK_RULE_NL_NL | Grinch | In "How the Grinch Stole Christmas!" van Dr. Seuss wil de groene Grinch kerst stelen van de inwoners van Whoville.
 MORFOLOGIK_RULE_NL_NL | Groepsoverzichtzonder | Groepsoverzichtzonder namen van studenten
 MORFOLOGIK_RULE_NL_NL | Hafen | Hafen Hamburg Marketing, overslag 2025: grootste haven van Duitsland
+MORFOLOGIK_RULE_NL_NL | Halicki | Jacek Halicki, 2024. CC0
 MORFOLOGIK_RULE_NL_NL | Harper’s | Hij tekende voor het tijdschrift Harper’s Weekly.
 MORFOLOGIK_RULE_NL_NL | Harper’s | Thomas Nast tekende de Kerstman vanaf 1863 in Harper’s Weekly. Zijn tekeningen bepaalden voor een groot deel hoe de Kerstman eruitziet.
 MORFOLOGIK_RULE_NL_NL | Hatta | Soekarno en Hatta riepen op 17 augustus 1945 de onafhankelijkheid uit. Nederland voerde daarna nog jaren oorlog en droeg pas in december 1949 de soevereiniteit 
@@ -204,12 +219,14 @@ MORFOLOGIK_RULE_NL_NL | Hatta | Soekarno en Hatta waren leiders van de nationali
 MORFOLOGIK_RULE_NL_NL | Hatta | Uit de proclamatie van 17 augustus 1945, vrij vertaald: “Wij, het volk van Indonesië, verklaren hierbij de onafhankelijkheid van Indonesië.” Ondertekend door So
 MORFOLOGIK_RULE_NL_NL | Hefboomwet | Hefboomwet: 30 × 2 = 60. Dus 40 × afstand = 60, en de afstand is 60 : 40 = 1,5 m. Het zwaardere kind zit dichter bij het draaipunt.
 MORFOLOGIK_RULE_NL_NL | Helgo | Het eiland begint met "Helgo".
+MORFOLOGIK_RULE_NL_NL | Heures | Gebroeders Van Limburg, Très Riches Heures, 1412-1416. Publiek domein
 MORFOLOGIK_RULE_NL_NL | Heutsz | Van Heutsz
 MORFOLOGIK_RULE_NL_NL | Heutsz | Van Heutsz was een Nederlandse generaal.
 MORFOLOGIK_RULE_NL_NL | Hillewaert | Hans Hillewaert, 2008. CC BY-SA 4.0
 MORFOLOGIK_RULE_NL_NL | Ied | Ied al-Fitr
 MORFOLOGIK_RULE_NL_NL | Il | Il est né, le divin Enfant
 MORFOLOGIK_RULE_NL_NL | Il | Uit Oostenrijk komt "Stille Nacht". Uit de Verenigde Staten komt "Jingle Bells". Uit Duitsland komt "O Tannenbaum" en uit Frankrijk "Il est né".
+MORFOLOGIK_RULE_NL_NL | Ildar | Ildar Sagdejev, 2008. CC BY-SA 4.0
 MORFOLOGIK_RULE_NL_NL | Instruction | Rosenshine (2012), Principles of Instruction: aft.org
 MORFOLOGIK_RULE_NL_NL | Jathrib | In Mekka werden Mohammed en zijn volgelingen bedreigd. De inwoners van Jathrib, een stad verder naar het noorden, nodigden hen uit.
 MORFOLOGIK_RULE_NL_NL | Jiankui | In 2018 maakte de Chinese onderzoeker He Jiankui bekend dat er een tweeling was geboren van wie hij het DNA als embryo had aangepast.
@@ -228,6 +245,7 @@ MORFOLOGIK_RULE_NL_NL | Kiritimati | Kiritimati loopt 13 uur voor op Nederland. 
 MORFOLOGIK_RULE_NL_NL | Kiritimati | Waar. James Cook zag het eiland op kerstavond 1777 en noemde het Christmas Island. In de taal van Kiribati werd dat Kiritimati.
 MORFOLOGIK_RULE_NL_NL | Koeltekaart | Koeltekaart werd Woord van het Jaar, na de hete zomer.
 MORFOLOGIK_RULE_NL_NL | Kongogebied | Het tropisch regenwoud ligt rond de evenaar, bijvoorbeeld in het Amazonegebied, het Kongogebied en Indonesië.
+MORFOLOGIK_RULE_NL_NL | Koronaios | George E. Koronaios, 2020. CC0
 MORFOLOGIK_RULE_NL_NL | Kwolek | De collega wilde eerst niet, maar Kwolek bleef aandringen. Bij zo'n tegenstelling past "Maar".
 MORFOLOGIK_RULE_NL_NL | Kwolek | De collega wilde niet. Wat deed Kwolek daartegenover?
 MORFOLOGIK_RULE_NL_NL | Kwolek | De eerste twee zinnen vertellen wat Kwolek zei en vond. "Dankzij haar doorzettingsvermogen..." is wat de schrijver zelf concludeert.
@@ -253,13 +271,17 @@ MORFOLOGIK_RULE_NL_NL | Luciafeest | Het Luciafeest is vóór kerst, de orthodox
 MORFOLOGIK_RULE_NL_NL | Luciafeest | Op 13 december is in Zweden het Luciafeest, met kaarsjes en liedjes. Welke vlag is van Zweden?
 MORFOLOGIK_RULE_NL_NL | Madau | Mircea Madau, 2005. Publiek domein
 MORFOLOGIK_RULE_NL_NL | Mandeville | In het ziekenhuis van Stoke Mandeville liet hij zijn patiënten sporten: boogschieten, basketbal in een rolstoel en tafeltennis.
+MORFOLOGIK_RULE_NL_NL | Marsupium | Marsupium photography, 2014. CC BY-SA 2.0
 MORFOLOGIK_RULE_NL_NL | Meerkeuze | Afwisselend. Meerkeuze, waar of niet waar, invullen, op volgorde zetten, koppelen en vragen met plaatjes.
+MORFOLOGIK_RULE_NL_NL | Mendur | Frans Mendur, 17 augustus 1945. Publiek domein
 MORFOLOGIK_RULE_NL_NL | Minko | Hunebed D27 in Borger, foto Minko Soomers, 2021. CC0
 MORFOLOGIK_RULE_NL_NL | Mircea | Mircea Madau, 2005. Publiek domein
 MORFOLOGIK_RULE_NL_NL | Moyo | De Zambiaanse econoom Dambisa Moyo betoogde in 2009 dat jarenlange hulp in sommige Afrikaanse landen corruptie in de hand heeft gewerkt en regeringen afhankelij
+MORFOLOGIK_RULE_NL_NL | Musei | Yair Haklai, 2009, Musei Capitolini Rome. CC BY-SA 4.0
 MORFOLOGIK_RULE_NL_NL | Myrabella | Tapijt van Bayeux, rond 1070, foto Myrabella. Publiek domein
 MORFOLOGIK_RULE_NL_NL | Naré | Armenië won met Naré en het lied "BOO!". Spanje werd tweede en Frankrijk derde.
 MORFOLOGIK_RULE_NL_NL | Naré | De zangeres heet Naré.
+MORFOLOGIK_RULE_NL_NL | Naturformidleren | Naturformidleren, 2026. CC BY 4.0
 MORFOLOGIK_RULE_NL_NL | Navidad | Engels: Merry Christmas. Duits: Frohe Weihnachten. Frans: Joyeux Noël. Spaans: Feliz Navidad.
 MORFOLOGIK_RULE_NL_NL | Navidad | Feliz Navidad
 MORFOLOGIK_RULE_NL_NL | Navidad | Feliz Navidad is Spaans, Joyeux Noël Frans, Buon Natale Italiaans en God Jul Zweeds.
@@ -284,7 +306,12 @@ MORFOLOGIK_RULE_NL_NL | Nordmann-den | De Nordmann-den groeit van nature in het 
 MORFOLOGIK_RULE_NL_NL | Nordmann-den | Encyclopaedia Britannica, Nordmann-den
 MORFOLOGIK_RULE_NL_NL | Nordmann-den | Klopt. De Nordmann-den groeit van nature in de Kaukasus en rond de Zwarte Zee. Hij is genoemd naar de bioloog Alexander von Nordmann.
 MORFOLOGIK_RULE_NL_NL | Nordmannspar | De Nordmann-den (Nordmannspar) is de populairste kerstboom. Hij verliest weinig naalden. Eik, berk en wilg zijn loofbomen.
+MORFOLOGIK_RULE_NL_NL | Noticias | Agencia de Noticias Andes, 2017. CC BY-SA 2.0
+MORFOLOGIK_RULE_NL_NL | Noviomagi | Een Romeinse wegenkaart met Noviomagi (Nijmegen) aan de Rijn.
+MORFOLOGIK_RULE_NL_NL | Noviomagi | Een Romeinse wegenkaart. Op deze uitsnede staat Noviomagi: Nijmegen aan de Rijn.
 MORFOLOGIK_RULE_NL_NL | Noviomagus | Nijmegen heette bij de Romeinen Noviomagus. De hoofdstad van het Romeinse Rijk was Rome.
+MORFOLOGIK_RULE_NL_NL | Novoklimov | Novoklimov, 2006. CC0
+MORFOLOGIK_RULE_NL_NL | Observatory | NASA Earth Observatory, 8 mei 2016. Publiek domein
 MORFOLOGIK_RULE_NL_NL | Odido-hack | ShinyHunters zei de FBI te hebben gehackt. Deze groep zat ook achter de Odido-hack.
 MORFOLOGIK_RULE_NL_NL | Olaudah | In 1789 verscheen in Engeland het boek van Olaudah Equiano, een man die als kind tot slaaf was gemaakt. Hij beschreef de wreedheid van de slavernij en vroeg om 
 MORFOLOGIK_RULE_NL_NL | Olaudah | Olaudah Equiano werd als kind in Afrika gevangen en verkocht. In zijn boek uit 1789 schrijft hij over de reis (in eigen woorden): we lagen zo dicht op elkaar da
@@ -303,14 +330,19 @@ MORFOLOGIK_RULE_NL_NL | Pabo-rekentoets | Pabo-rekentoets (RWT) oefenen: procent
 MORFOLOGIK_RULE_NL_NL | Pabo-rekentoets | Pabo-rekentoets (RWT) oefenen: procenten, breuken, kommagetallen en verhoudingen · Pabo op Niveau
 MORFOLOGIK_RULE_NL_NL | Panettone | De vlag van Italië is groen, wit en rood. Panettone komt uit Milaan, in Italië.
 MORFOLOGIK_RULE_NL_NL | Panettone | Panettone komt uit Milaan in Italië. Het is een hoog, luchtig brood met rozijnen en sukade.
+MORFOLOGIK_RULE_NL_NL | Penicillium | De schimmel Penicillium. Uit deze schimmel werd het eerste antibioticum gemaakt.
 MORFOLOGIK_RULE_NL_NL | Penicillium | Die naam komt van de naam van de schimmel: Penicillium.
+MORFOLOGIK_RULE_NL_NL | Peutingeriana | Tabula Peutingeriana, kopie uit de middeleeuwen van een Romeinse wegenkaart, uitgave Konrad Miller 1887. Publiek domein
 MORFOLOGIK_RULE_NL_NL | Pheidippides | De boodschapper uit de legende heette Pheidippides.
+MORFOLOGIK_RULE_NL_NL | Pnyx | De Pnyx in Athene, waar de burgers bijeenkwamen om te besluiten.
+MORFOLOGIK_RULE_NL_NL | Pnyx | De Pnyx, een heuvel in Athene. In de 5e eeuw v.C. kwamen hier duizenden burgers bijeen.
 MORFOLOGIK_RULE_NL_NL | Poore | Poore en Nemecek (2018), wereldwijd gemiddelde
 MORFOLOGIK_RULE_NL_NL | Posadas | Britannica Kids, Las Posadas
 MORFOLOGIK_RULE_NL_NL | Posadas | In welk land gaan mensen in de dagen voor kerst langs de huizen bij Las Posadas, om de zoektocht van Jozef en Maria na te spelen?
 MORFOLOGIK_RULE_NL_NL | Posadas | Klopt. In Mexico hoort de piñata bij de feesten van Las Posadas, in de negen dagen voor kerst.
 MORFOLOGIK_RULE_NL_NL | Posadas | Las Posadas is een traditie uit Mexico, van 16 tot 24 december. Mensen spelen na hoe Jozef en Maria een slaapplek zochten.
 MORFOLOGIK_RULE_NL_NL | Principles | Rosenshine (2012), Principles of Instruction: aft.org
+MORFOLOGIK_RULE_NL_NL | Purityofspirit | Purityofspirit, 2007. Publiek domein
 MORFOLOGIK_RULE_NL_NL | Pushfactor | Pushfactor die steeds belangrijker wordt
 MORFOLOGIK_RULE_NL_NL | Pushfactoren | Pushfactoren duwen mensen weg, pullfactoren trekken ze aan. Over welke oorzaak gaat alinea 5?
 MORFOLOGIK_RULE_NL_NL | Pushfactoren | Pushfactoren zijn omstandigheden die mensen uit hun land wegduwen, zoals oorlog, vervolging, armoede of natuurrampen.
@@ -325,19 +357,25 @@ MORFOLOGIK_RULE_NL_NL | Rathausplatz | Christkindlmarkt op het Rathausplatz
 MORFOLOGIK_RULE_NL_NL | Rathausplatz | Dresden heeft de Striezelmarkt (sinds 1434), Neurenberg de Christkindlesmarkt, Straatsburg de Christkindelsmärik en Wenen de markt op het Rathausplatz.
 MORFOLOGIK_RULE_NL_NL | Regionalverband | Historisch feit: Ruhrgebied, steenkool en staal in de 19e en 20e eeuw (Regionalverband Ruhr)
 MORFOLOGIK_RULE_NL_NL | Reindeer | Encyclopaedia Britannica, Rudolph the Red-Nosed Reindeer
+MORFOLOGIK_RULE_NL_NL | Riches | Gebroeders Van Limburg, Très Riches Heures, 1412-1416. Publiek domein
 MORFOLOGIK_RULE_NL_NL | Riederalp | Jo in Riederalp, 2008. Publiek domein
 MORFOLOGIK_RULE_NL_NL | Rijntak | A is de Waal: de grootste Rijntak, langs Nijmegen.
 MORFOLOGIK_RULE_NL_NL | Rijntak | B is de IJssel: de Rijntak die naar het noorden stroomt, langs Deventer en Zwolle.
 MORFOLOGIK_RULE_NL_NL | Roccuzzo | Antonela Roccuzzo
 MORFOLOGIK_RULE_NL_NL | Roccuzzo | Antonela Roccuzzo is de vrouw van Messi.
+MORFOLOGIK_RULE_NL_NL | Rocinha | De favela Rocinha in Rio de Janeiro, Brazilië.
 MORFOLOGIK_RULE_NL_NL | Rosenshine | Rosenshine (2012), Principles of Instruction: aft.org
 MORFOLOGIK_RULE_NL_NL | Ruhr | Historisch feit: Ruhrgebied, steenkool en staal in de 19e en 20e eeuw (Regionalverband Ruhr)
+MORFOLOGIK_RULE_NL_NL | Rzeznicki | Rado Rzeznicki, 2006. Publiek domein
 MORFOLOGIK_RULE_NL_NL | Sabastian | Sabastian Sawe liep in april in Londen als eerste een marathon onder de twee uur. Hij liep 1 uur, 59 minuten en 30 seconden. Hoeveel seconden was hij onder de t
 MORFOLOGIK_RULE_NL_NL | Sabastian | Sabastian Sawe liep in april in Londen een marathon. Hij was officieel de eerste onder de twee uur. Hij liep 1 uur, 59 minuten en 30 seconden. Hoeveel seconden 
+MORFOLOGIK_RULE_NL_NL | Sagdejev | Ildar Sagdejev, 2008. CC BY-SA 4.0
 MORFOLOGIK_RULE_NL_NL | Salzach | Het ligt vlak bij Salzburg, aan de rivier de Salzach.
+MORFOLOGIK_RULE_NL_NL | Santeri | Santeri Viinamäki, 2016. CC BY-SA 4.0
 MORFOLOGIK_RULE_NL_NL | Saturnalia | De Romeinen vierden in december het feest Saturnalia.
 MORFOLOGIK_RULE_NL_NL | Saturnalia | Encyclopaedia Britannica, Saturnalia
 MORFOLOGIK_RULE_NL_NL | Saturnalia | Klopt. Saturnalia was een Romeins feest in december, met feestmaaltijden en cadeautjes.
+MORFOLOGIK_RULE_NL_NL | Schekinov | Schekinov Alexey Victorovich, 2010. CC BY-SA 3.0
 MORFOLOGIK_RULE_NL_NL | She | Vul in: She … to school every day. (walk)
 MORFOLOGIK_RULE_NL_NL | Shibuya-kruispunt | Het Shibuya-kruispunt in Tokio, Japan.
 MORFOLOGIK_RULE_NL_NL | Sivanandan | Bodhana Sivanandan uit Engeland kreeg als jongste ooit de schaaktitel vrouwelijke grootmeester. Hoe oud was ze?
@@ -366,16 +404,22 @@ MORFOLOGIK_RULE_NL_NL | Topo-overhoring | Topo-overhoring oefenen
 MORFOLOGIK_RULE_NL_NL | Tordesillas | Rond 1500 verdeelden Spanje en Portugal in het Verdrag van Tordesillas de nieuw ontdekte gebieden. Brazilië viel aan de kant van Portugal.
 MORFOLOGIK_RULE_NL_NL | Traiectum | Rond het jaar 50 bouwden de Romeinen een fort, Traiectum, bij een plek waar je de Rijn kon oversteken.
 MORFOLOGIK_RULE_NL_NL | Traiectum | Utrecht begon rond het jaar 50 als het Romeinse fort Traiectum, bij een oversteekplaats over de Rijn.
+MORFOLOGIK_RULE_NL_NL | Très | Gebroeders Van Limburg, Très Riches Heures, 1412-1416. Publiek domein
+MORFOLOGIK_RULE_NL_NL | Tørrissen | Bjørn Christian Tørrissen, 2016. CC BY-SA 4.0
 MORFOLOGIK_RULE_NL_NL | U-dal | Een gletsjer maakt een breed U-dal. Deze rechte wand is een breuk in de aardkorst.
 MORFOLOGIK_RULE_NL_NL | V-dal | Een V-dal wordt uitgeslepen door een rivier, niet door ijs.
 MORFOLOGIK_RULE_NL_NL | Varanasi | De Ganges (D) in India is voor hindoes een heilige rivier. In Varanasi baden pelgrims in het water.
 MORFOLOGIK_RULE_NL_NL | Varanasi | In de stad Varanasi aan de Ganges baden elke dag duizenden gelovigen in de heilige rivier.
+MORFOLOGIK_RULE_NL_NL | Varanasi | Varanasi aan de rivier de Ganges, India.
+MORFOLOGIK_RULE_NL_NL | Victorovich | Schekinov Alexey Victorovich, 2010. CC BY-SA 3.0
+MORFOLOGIK_RULE_NL_NL | Viinamäki | Santeri Viinamäki, 2016. CC BY-SA 4.0
 MORFOLOGIK_RULE_NL_NL | Vondelkerk | Brand in de toren van de Vondelkerk, Amsterdam (1 januari 2026)
 MORFOLOGIK_RULE_NL_NL | Vondelkerk | De Vondelkerk
 MORFOLOGIK_RULE_NL_NL | Vondelkerk | Het ging om de Vondelkerk in Amsterdam, bij het Vondelpark.
 MORFOLOGIK_RULE_NL_NL | Vondelkerk | Het was de Vondelkerk, bij het Vondelpark. De kerk brandde in de nieuwjaarsnacht en de toren stortte in.
 MORFOLOGIK_RULE_NL_NL | Vondelkerk | Het was de Vondelkerk, bij het Vondelpark. De toren brandde in de nieuwjaarsnacht.
 MORFOLOGIK_RULE_NL_NL | Voyages | Slave Voyages database (Trans-Atlantic Slave Trade Database): ongeveer 12,5 miljoen ingescheept, Nederlandse schepen ruim 550.000
+MORFOLOGIK_RULE_NL_NL | Vyacheslav | Vyacheslav Argenberg, 2007. CC BY 4.0
 MORFOLOGIK_RULE_NL_NL | Wavre | De vrouwen verloren de finale van Argentinië, na shoot-outs. Het WK was in Amstelveen en Wavre.
 MORFOLOGIK_RULE_NL_NL | Wavre | FIH, WK hockey 2026 (Amstelveen en Wavre)
 MORFOLOGIK_RULE_NL_NL | Wavre | Klopt. Het wereldkampioenschap hockey was in Amstelveen in Nederland en in Wavre in België.
@@ -468,6 +512,7 @@ MORFOLOGIK_RULE_NL_NL | dyslexiemodus | Is er hulp voor kinderen met dyslexie of
 MORFOLOGIK_RULE_NL_NL | dyslexiemodus | Is er hulp voor kinderen met dyslexie of dyscalculie? Ja. In uw account zet u per kind de dyslexiemodus of de dyscalculiemodus aan. Dan wordt er onder meer voor
 MORFOLOGIK_RULE_NL_NL | dyslexiemodus | Ja. In uw account zet u per kind de dyslexiemodus of de dyscalculiemodus aan. Dyslexiemodus: in de meeste vakken worden de vragen voorgelezen, uw kind krijgt ex
 MORFOLOGIK_RULE_NL_NL | dîner | Klopt. Diner komt uit het Frans (dîner). Daarom spreek je het uit als "die-nee".
+MORFOLOGIK_RULE_NL_NL | eggt | Middeleeuwse miniatuur: een boer zaait en een ander eggt een akker, met een kasteel aan de overkant van een rivier.
 MORFOLOGIK_RULE_NL_NL | emancipatiewet | Uit de emancipatiewet van 1862, in eigen woorden: de slavernij in Suriname en op de Antillen eindigt op 1 juli 1863. In Suriname moeten de vrijgemaakte mensen n
 MORFOLOGIK_RULE_NL_NL | examenbegrip | Bij elk examenbegrip had je drie kwart of meer goed. Knap gelezen!
 MORFOLOGIK_RULE_NL_NL | examenbegrip | Een examenbegrip, uitgelegd met voorbeelden.
@@ -485,6 +530,7 @@ MORFOLOGIK_RULE_NL_NL | factcheckorganisaties | Ze gebruikten het oordeel van on
 MORFOLOGIK_RULE_NL_NL | factcheckorganisaties | Ze gebruikten het oordeel van onafhankelijke factcheckorganisaties.
 MORFOLOGIK_RULE_NL_NL | factcheckorganisaties | Zoek de zin over factcheckorganisaties.
 MORFOLOGIK_RULE_NL_NL | fenestra | Een paar Latijnse woorden met hun betekenis: murus (muur), fenestra (venster), tegula (tegel), vinum (wijn).
+MORFOLOGIK_RULE_NL_NL | fietsremmen | Foto van twee losse metalen fietsremmen met remblokjes.
 MORFOLOGIK_RULE_NL_NL | fish | Dog is hond, cat is kat en fish is vis.
 MORFOLOGIK_RULE_NL_NL | flóð | Het woord flóð betekent vloed: een boekenvloed.
 MORFOLOGIK_RULE_NL_NL | four | One, two, three, four: één, twee, drie, vier.
@@ -522,6 +568,7 @@ MORFOLOGIK_RULE_NL_NL | lived | ’ve lived
 MORFOLOGIK_RULE_NL_NL | lois | Uit De l’esprit des lois (1748), vrij vertaald: “Er is geen vrijheid als de rechtsprekende macht niet gescheiden is van de wetgevende en de uitvoerende macht.”
 MORFOLOGIK_RULE_NL_NL | l’esprit | Uit De l’esprit des lois (1748), vrij vertaald: “Er is geen vrijheid als de rechtsprekende macht niet gescheiden is van de wetgevende en de uitvoerende macht.”
 MORFOLOGIK_RULE_NL_NL | mierenweg | Zo ontstaat er een echte mierenweg.
+MORFOLOGIK_RULE_NL_NL | mosblaadje | Cellen van een mosblaadje onder de microscoop.
 MORFOLOGIK_RULE_NL_NL | murus | Een paar Latijnse woorden met hun betekenis: murus (muur), fenestra (venster), tegula (tegel), vinum (wijn).
 MORFOLOGIK_RULE_NL_NL | murus | Over de grens heen werd gehandeld. Germanen dienden ook in het Romeinse leger. Zo kwamen bijvoorbeeld Latijnse woorden als muur (murus) in onze taal.
 MORFOLOGIK_RULE_NL_NL | murus | Veel Nederlandse woorden komen uit het Latijn, zoals muur (murus).
@@ -580,6 +627,7 @@ MORFOLOGIK_RULE_NL_NL | panettone | Italië: panettone. Frankrijk: bûche de No�
 MORFOLOGIK_RULE_NL_NL | pannakooi | Daarom vragen wij u om op het grasveld aan de Lindelaan een sportveldje met hekken eromheen te maken, een zogenoemde Cruyff Court of pannakooi.
 MORFOLOGIK_RULE_NL_NL | parol | Een parol is een lantaarn in de vorm van een ster. Hij stelt de ster van Bethlehem voor. De Filipijnen hebben een van de langste kersttijden ter wereld.
 MORFOLOGIK_RULE_NL_NL | parols | Waarom zie je in de Filipijnen in december overal grote, verlichte sterren (parols)?
+MORFOLOGIK_RULE_NL_NL | photography | Marsupium photography, 2014. CC BY-SA 2.0
 MORFOLOGIK_RULE_NL_NL | plas-drasgebieden | Op plekken waar het waterpeil in het voorjaar hoog wordt gehouden, de zogenoemde plas-drasgebieden, vinden de vogels veel voedsel.
 MORFOLOGIK_RULE_NL_NL | pop's | Zijn eigen kinderen noemden ze "pop's sicle": de ijsjes van papa.
 MORFOLOGIK_RULE_NL_NL | pop's | Zijn kinderen noemden de ijsjes "pop's sicle": de ijsjes van papa. Zo ontstond de naam popsicle.
@@ -667,6 +715,7 @@ MORFOLOGIK_RULE_NL_NL | Óf | Je doet alsof er maar twee keuzes zijn, terwijl er
 MORFOLOGIK_RULE_NL_NL | Óf | Óf we verbieden alle auto's in de binnenstad, óf de lucht wordt zo vies dat niemand er meer kan wonen.
 MORFOLOGIK_RULE_NL_NL | Þingvellir | Bij Þingvellir schuiven twee platen elk jaar een paar centimeter uit elkaar. Daardoor ontstaan breuken, scheuren en vulkanen.
 MORFOLOGIK_RULE_NL_NL | Þingvellir | Een lange rotswand bij Þingvellir in IJsland, op de grens van twee aardplaten.
+MORFOLOGIK_RULE_NL_NL | Þingvellir | Een lange rotswand bij Þingvellir in IJsland.
 MORFOLOGIK_RULE_NL_NL | Þingvellir | Een lange rotswand bij Þingvellir in IJsland. IJsland ligt op de grens van de Noord-Amerikaanse en de Euraziatische plaat.
 MORFOLOGIK_RULE_NL_NL | Þingvellir | In IJsland kun je in het nationaal park Þingvellir door een kloof lopen die elk jaar ongeveer 2 centimeter breder wordt.
 MORFOLOGIK_RULE_NL_NL | Þingvellir | Uit een reisgids: “Bij Þingvellir loop je door een kloof tussen twee aardplaten. Elk jaar wordt de kloof ongeveer twee centimeter breder.”
@@ -771,6 +820,7 @@ NL_CHECKCASE_PABO | Pabo | Zo werkt oefenen voor de toelatingstoets aardrijkskun
 NL_CHECKCASE_PABO | Pabo | Zo werkt oefenen voor de toelatingstoets geschiedenis · Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Zo werkt oefenen voor de toelatingstoets natuur en techniek · Pabo op Niveau
 NL_CHECKCASE_PAPA | Papa | Er staat: "Papa mag het niet weten."
+NL_MULTITOKEN_SPELLING_TWO | John Robison | John Robison, naar James Watt, 1822. Publiek domein
 NL_MULTITOKEN_SPELLING_TWO | Mirra Andrejeva | Mirra Andrejeva won in juni Roland Garros. Hoe oud was ze?
 NL_MULTITOKEN_SPELLING_TWO | Willem I | Willem I was koning tot 1840.
 NL_SIMPLE_REPLACE_ANNA_MARIA | Anna Maria | Aletta Jacobs werd in 1871 in Groningen als eerste vrouw officieel als student toegelaten. Anna Maria van Schurman volgde in 1636 al colleges in Utrecht, maar n

@@ -64,7 +64,7 @@
     'nt-b57': { alt: 'Foto van een koevoet: een lange ijzeren staaf met een gebogen, platte punt.', bron: '15RCH, 2008. CC BY-SA 3.0' + WC },
     'nt-b58': { alt: 'Foto van de ketting van een fiets over een groot tandwiel voor en een klein tandwiel achter.', bron: 'Rado Rzeznicki, 2006. Publiek domein' + WC },
     'nt-b59': { alt: 'Foto van ondiepe vakken met zeewater en wit zout, met een arbeider met een lange stok.', bron: 'Dey.sandip, 2012. CC BY 3.0' + WC },
-    'nt-b60': { alt: 'Oude tekening van verschillende kasten en een tentje die als camera obscura werken.', bron: 'Encyclopedie, 18e eeuw. Publiek domein' + WC },
+    'nt-b60': { alt: 'Oude tekening van verschillende soorten camera obscura, zoals kasten en een tentje.', bron: 'Encyclopedie, 18e eeuw. Publiek domein' + WC },
     'nt-b61': { alt: 'Samengestelde foto van de zon en de planeten van ons zonnestelsel naast elkaar.', bron: 'CactiStaccingCrane, 2022. CC BY-SA 4.0' + WC },
     'nt-b62': { alt: 'Zestien foto’s van de maan die steeds donkerder en roder wordt.', bron: 'Alpsdake, 2018. CC BY-SA 4.0' + WC },
     'nt-b63': { alt: 'Close-up van een menselijk oog met een blauwgrijze iris.', bron: 'Petr Novák, 2005. CC BY-SA 2.5' + WC },
@@ -72,7 +72,13 @@
     'nt-b65': { alt: 'Foto van een metalen koekenpan met een lange steel.', bron: 'Onbekende fotograaf. Publiek domein' + WC },
     'nt-b66': { alt: 'Foto van lange, droge pasta in verschillende vormen en diktes, met de namen erbij.', bron: 'ChiemseeMan, 2006. Publiek domein' + WC },
     'nt-b67': { alt: 'Foto van brood, noten, zaden, havermout en linzen op een tafel, met de namen in het Engels erbij.', bron: 'Formulatehealth, 2020. CC BY 2.0' + WC },
-    'nt-b68': { alt: 'Foto van een kleine centrifuge op een labtafel, met plekken voor buisjes.', bron: 'Magnus Manske, 2004. CC BY-SA 3.0' + WC }
+    'nt-b68': { alt: 'Foto van een kleine centrifuge op een labtafel, met plekken voor buisjes.', bron: 'Magnus Manske, 2004. CC BY-SA 3.0' + WC },
+    'nt-b70': { alt: 'Foto door een microscoop van een schimmel met lange draden en kleine bolletjes, paars gekleurd.', bron: 'Onbekende fotograaf. CC BY-SA 3.0' + WC },
+    'nt-b71': { alt: 'Zwart-witfoto van een oude man met een bril die tegen een spiegel staat: je ziet hem en zijn spiegelbeeld.', bron: 'Anefo, 1961. CC0' + WC },
+    'nt-b72': { alt: 'Foto van een pauw bij een plas, met zijn spiegelbeeld in het water.', bron: 'Gabriel Fredrick Sindahnai, 2025. CC BY-SA 4.0' + WC },
+    'nt-b74': { alt: 'Foto van de zon als felle, witte schijf tegen een zwarte achtergrond.', bron: 'Matúš Motlo, 2019. CC BY-SA 4.0' + WC },
+    'nt-b75': { alt: 'Foto van een eikel op de grond, waaruit een wortel en een klein plantje groeien.', bron: 'Famartin, 2026. CC BY-SA 4.0' + WC },
+    'nt-b76': { alt: 'Foto van de voorkant van een gele ambulance.', bron: 'Onbekende fotograaf, 2016. CC BY 4.0' + WC }
   };
   const V = [];
   // q(ld, niv, beeld-id, bijschrift, vraag, goed, [fout, uitleg bij die fout] x3, uitleg, extra)
@@ -298,8 +304,8 @@
   bij('Waarom houdt een egel een winterslaap?', 'nt-b17', 'Een egel.');
   bij('Waarom is een spin geen insect?', 'nt-b18', 'Een kruisspin.');
   bij('Waar vindt de fotosynthese plaats in een plantencel?', 'nt-b19', 'Plantencellen van een mos, sterk vergroot door een microscoop.');
-  bij('Hoe ontstaan nieuwe soorten volgens de evolutietheorie?', 'nt-b20', 'Vinken van de Galápagoseilanden, getekend voor Charles Darwin.');
-  bij('Wat bedoelde Darwin met natuurlijke selectie?', 'nt-b20', 'Vinken van de Galápagoseilanden, getekend voor Charles Darwin.');
+  bij('Hoe ontstaan nieuwe soorten volgens de evolutietheorie?', 'nt-b20', 'Vinken van de Galapagoseilanden, getekend voor Charles Darwin.');
+  bij('Wat bedoelde Darwin met natuurlijke selectie?', 'nt-b20', 'Vinken van de Galapagoseilanden, getekend voor Charles Darwin.');
   bij('Wat zegt de warme gloeilamp over de energie?', 'nt-b21', 'Een brandende gloeilamp.');
   bij('Wat doet de thermostaat van een cv-ketel?', 'nt-b22', 'Een thermostaat aan de muur.');
   bij('Wat is het verschil tussen een broodrooster met een tijdknop en een cv-ketel met een thermostaat?', 'nt-b22', 'Een thermostaat aan de muur.');
@@ -375,6 +381,35 @@
   bij('Welke voedingsstof levert de pasta vooral?', 'nt-b66', 'Verschillende soorten pasta.');
   bij('Waarom is het belangrijk om genoeg vezels te eten?', 'nt-b67', 'Voedingsmiddelen met veel vezels.');
   bij('Op welk verschil berust deze scheidingsmethode?', 'nt-b68', 'Een centrifuge in een laboratorium.');
+  bij('Hoe past dat bij evolutie?', 'nt-b70', 'De schimmel Penicillium. Uit deze schimmel werd het eerste antibioticum gemaakt.');
+  bij('Waar ligt het spiegelbeeld van een voorwerp in een vlakke spiegel?', 'nt-b71', 'Een man en zijn spiegelbeeld, 1961.');
+  bij('Welk lichtverschijnsel is dat?', 'nt-b72', 'Een pauw bij een plas water.');
+  bij('Op welke manier verwarmt de zon de aarde?', 'nt-b74', 'De zon, gefotografeerd met een speciaal filter.');
+  bij('Waarom?', 'nt-b75', 'Een kiemende eikel.');
+  bij('Waarom staat op de voorkant van een ambulance het woord AMBULANCE in spiegelschrift?', 'nt-b76', 'Een ambulance in Eindhoven, 2016.');
+  bij('Welke energiebron is niet duurzaam?', 'nt-b04', 'Windturbines in de Noordzee, op de Thorntonbank voor de Belgische kust.');
+  bij('Over licht en geluid worden twee uitspraken gedaan. Uitspraak 1: Licht gaat veel sneller dan geluid. Uitspraak 2: Geluid kan zich ook voortplanten in een ruimte zonder lucht (vacuüm). Welke uitspraak is juist?', 'nt-b03', 'Bliksem boven Oradea, Roemenië, 2005.');
+  bij('Welke stof is een mengsel?', 'nt-b59', 'Zoutpannen in India.');
+  bij('Over faseovergangen worden twee uitspraken gedaan. Uitspraak 1: Bij verdampen gaat een stof van vloeibaar naar gas. Uitspraak 2: Bij smelten komt er warmte vrij. Welke uitspraak is juist?', 'nt-b48', 'Kokend water in een pan.');
+  bij('Hoeveel elektrische energie gebruikt hij?', 'nt-b38', 'Een elektrische waterkoker.');
+  bij('Je sluit twee dezelfde lampjes eerst in serie en daarna parallel aan op dezelfde batterij. Wanneer branden ze het felst?', 'nt-b21', 'Een brandende gloeilamp.');
+  bij('Hoeveel rondjes draait het grote?', 'nt-b58', 'De ketting en tandwielen van een fiets.');
+  bij('Waarom past die bouw bij hun functie?', 'nt-b32', 'Tekening van longblaasjes.');
+  bij('Hoe heet dit?', 'nt-b65', 'Een koekenpan.');
+  bij('Wat verstaan we in de biologie onder een soort?', 'nt-b20', 'Vinken van de Galapagoseilanden, getekend voor Charles Darwin.');
+  bij('Hoe beweegt een spier een bot?', 'nt-b56', 'Het skelet van een mens.');
+  bij('Waarom heeft een pan een metalen bodem en een handvat van kunststof?', 'nt-b48', 'Een pan op een kookplaat.');
+  bij('Waarom is de handgreep van een steelpan vaak van kunststof en niet van metaal?', 'nt-b48', 'Een pan op een kookplaat.');
+  bij('Hoe zorgen zoogdieren voor hun jongen na de geboorte?', 'nt-b51', 'Bultruggen in zee.');
+  bij('Waarom groeien varens en mossen vooral op vochtige plekken?', 'nt-b19', 'Cellen van een mosblaadje onder de microscoop.');
+  bij('Waar op aarde is het dan winter?', 'nt-b74', 'De zon.');
+  bij('Waarom werken spieren altijd in paren, zoals de biceps en de triceps?', 'nt-b56', 'Het skelet van een mens.');
+  bij('Wat doen de biceps en de triceps dan?', 'nt-b56', 'Het skelet van een mens.');
+  bij('Zet de weg van zuurstof in je lichaam in de goede volgorde.', 'nt-b32', 'Een longblaasje met een bloedvaatje.');
+  bij('Hoe ver is je spiegelbeeld van je af?', 'nt-b71', 'Een man voor een spiegel.');
+  bij('Hoe snel wordt de afstand tussen jou en je spiegelbeeld kleiner?', 'nt-b71', 'Een man voor een spiegel.');
+  bij('Welke verbinding past daar het best bij?', 'nt-b41', 'Een scharnier aan een deur.');
+  bij('Welke verbinding kies je?', 'nt-b41', 'Een scharnier aan een deur.');
   // BIJ_HIER
 
   T.vragen.push(...V);

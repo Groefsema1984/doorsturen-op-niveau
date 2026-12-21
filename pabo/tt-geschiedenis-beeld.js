@@ -39,7 +39,7 @@
     'gs-b29': { alt: 'Gravure van een man, van opzij gezien, in een mantel.', bron: 'Onbekende maker, 18e eeuw. Publiek domein' + WC },
     'gs-b30': { alt: 'Bruine foto van een man met een snor en golvend haar, in een jas met een strik.', bron: 'Onbekende fotograaf, 1864. Publiek domein' + WC },
     'gs-b31': { alt: 'Zwart-witfoto van een straat vol mensen tussen hoge gebouwen.', bron: 'Amerikaanse overheid, 29 oktober 1929. Publiek domein' + WC },
-    'gs-b32': { alt: 'Oude foto: een plein met kale bomen en in de verte een grote groep mensen. Eronder staat met de hand: Raamplein Amsterdam 25 Februari 1941.', bron: 'Keimpe Sikkema, 25 februari 1941. Publiek domein' + WC },
+    'gs-b32': { alt: 'Oude foto: een plein met kale bomen en in de verte een grote groep mensen. Eronder staat met de hand de plek en een datum in februari 1941.', bron: 'Keimpe Sikkema, 25 februari 1941. Publiek domein' + WC },
     'gs-b33': { alt: 'Zwart-witfoto van een juichende menigte rond een soldaat.', bron: 'Alexander Mackenzie Stirton, Canadees ministerie van Defensie, 1945. Publiek domein' + WC },
     'gs-b34': { alt: 'Groot marmeren hoofd en andere stukken van een reuzenbeeld, op de binnenplaats van een museum.', bron: 'Yair Haklai, 2009, Musei Capitolini Rome. CC BY-SA 4.0' + WC },
     'gs-b35': { alt: 'Foto van een open plek met resten van stenen muren tussen bomen.', bron: 'George E. Koronaios, 2020. CC0' + WC },
@@ -332,7 +332,7 @@
   bij('Welk gevolg had dit verdrag voor Nederland?', 'gs-b51', 'In Rome worden de verdragen getekend, 25 maart 1957.');
   bij('Waarom zochten kooplieden uit Holland zo’n noordelijke route?', 'gs-b52', 'Een schilderij uit 1863 van Willem Barentsz en Jacob van Heemskerck die hun reis voorbereiden.');
   bij('Welke van deze is een diepere oorzaak van de Tweede Wereldoorlog, en niet de aanleiding?', 'gs-b53', 'De voorkant van het Verdrag van Versailles uit 1919.');
-  bij('Uit welk tijdvak kan deze stad het best komen?', 'gs-b54', 'De resten van Pompeji, een stad die in het jaar 79 onder de as van de Vesuvius verdween.');
+  bij('Uit welk tijdvak kan deze stad het best komen?', 'gs-b54', 'De resten van Pompeï, een stad die in het jaar 79 onder de as van de Vesuvius verdween.');
   bij('Welk doel had dit plan volgens de bron?', 'gs-b55', 'Robert Schuman, Frans minister van Buitenlandse Zaken.');
   bij('Waarvoor gebruikten mensen in de prehistorie vuursteen vooral?', 'gs-b56', 'Bijlen van vuursteen uit de nieuwe steentijd, rond 3000 v.C.');
   bij('Wat kun je uit deze vondsten afleiden over de mensen die hier woonden?', 'gs-b56', 'Bijlen van vuursteen van de eerste boeren, rond 3000 v.C.');
