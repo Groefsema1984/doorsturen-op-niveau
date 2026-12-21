@@ -23,10 +23,10 @@ export const OUDERS = [
         'Prijs de moeite, niet het slim zijn. "Je bleef proberen" helpt meer dan "Wat ben jij knap".',
       ] },
       { kop: 'Wat speelt er per groep?', alinea: [
-        'In groep 3 en 4 draait het om tellen, splitsen en sommen tot 100. In groep 5 komen de tafels en deelsommen. In groep 6 tot en met 8 komen breuken, kommagetallen, procenten en verhoudingen.',
+        'In groep 3 en 4 draait het om tellen, splitsen en sommen tot 100. In groep 4 beginnen de eerste tafels, in groep 5 komen alle tafels en deelsommen. In groep 6 tot en met 8 komen breuken, kommagetallen, procenten en verhoudingen.',
       ], links: [['Rekenen groep 3', 'rekenen/groep-3/'], ['Rekenen groep 4', 'rekenen/groep-4/'], ['Rekenen groep 5', 'rekenen/groep-5/'], ['Rekenen groep 6', 'rekenen/groep-6/'], ['Rekenen groep 7', 'rekenen/groep-7/'], ['Rekenen groep 8', 'rekenen/groep-8/']] },
       { kop: 'Rekent u anders dan de school?', alinea: [
-        'Veel ouders leerden onder elkaar rekenen (cijferen). Scholen beginnen vaak met kolomsgewijs rekenen of met een strook of verhoudingstabel. Vraag de leerkracht welke manier de klas gebruikt. Twee manieren door elkaar maakt het voor een kind moeilijker.',
+        'Veel ouders leerden onder elkaar rekenen (cijferen). Scholen beginnen vaak met kolomsgewijs rekenen, een getallenlijn of een verhoudingstabel. Vraag de leerkracht welke manier de klas gebruikt. Twee manieren door elkaar maakt het voor een kind moeilijker.',
       ] },
     ],
     faq: [
@@ -103,7 +103,7 @@ export const OUDERS = [
     intro: 'Een vakantie is om uit te rusten. Toch helpt een klein beetje oefenen om de stof vast te houden, zodat de start na de vakantie makkelijker gaat.',
     secties: [
       { kop: 'Waarom een beetje oefenen helpt', alinea: [
-        'Wat een kind een paar weken niet gebruikt, zakt weg. Vooral automatiseren, zoals de tafels en sommen tot 20, gaat snel achteruit. Een paar keer per week een paar minuten herhalen is vaak al genoeg om dat tegen te gaan.',
+        'Wat een kind een paar weken niet gebruikt, zakt weg. Vooral automatiseren, zoals de tafels en sommen tot 20, kan wegzakken. Een paar keer per week een paar minuten herhalen is vaak al genoeg om dat tegen te gaan.',
       ] },
       { kop: 'Zo houdt u het licht', lijst: [
         'Spreek een vast kort moment af, bijvoorbeeld 10 minuten na het ontbijt.',
@@ -126,7 +126,7 @@ export const OUDERS = [
     kort: 'Bijles of oefenapp',
     titel: 'Bijles, huiswerkbegeleiding of een oefenapp: wat past bij uw kind?',
     omschrijving: 'Loopt uw kind achter of wilt u extra steun? Het verschil tussen bijles, huiswerkbegeleiding en een oefenapp, en wanneer welke keuze past.',
-    intro: 'Als uw kind moeite heeft op school, zijn er verschillende soorten hulp. Welke past, hangt af van wat uw kind nodig heeft: uitleg van een mens, structuur, of vooral meer oefenen.',
+    intro: 'Als uw kind moeite heeft op school, zijn er verschillende soorten hulp. Welke hulp past, ligt aan wat uw kind nodig heeft: uitleg van een mens, structuur, of vooral meer oefenen.',
     secties: [
       { kop: 'Bijles', alinea: [
         'Bij bijles krijgt uw kind uitleg van een persoon, vaak één op één. Dat past als uw kind iets echt niet begrijpt en het steeds anders uitgelegd moet krijgen. Bijles is meestal één of twee keer per week.',

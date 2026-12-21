@@ -283,7 +283,7 @@ for (const g of VAKKEN.flatMap(V => V.lijst)) {
   if (g.omschrijving.length > 170) fouten.push(`${g.slug}: omschrijving te lang (${g.omschrijving.length})`);
   if (g.vragen.length !== 5) fouten.push(`${g.slug}: ${g.vragen.length} voorbeeldsommen, verwacht 5`);
   const alles = JSON.stringify(g);
-  if (/hangen/i.test(alles)) fouten.push(`${g.slug}: "hangen" gebruikt`);
+  if (/\b(hangen|hangt|hing|hingen|afhangen|afhangt|afhankelijk|blijft hangen)\b|hangt af|hangen af/i.test(alles)) fouten.push(`${g.slug}: "hangen" gebruikt`);
   if (/€\s?\d+,\d\d\s*(per|\/)\s*(maand|jaar)|abonnement kost/i.test(alles)) fouten.push(`${g.slug}: prijs van Op Niveau genoemd`);
 }
 
@@ -291,7 +291,7 @@ for (const o of OUDERS) {
   if (titels.has(o.titel)) fouten.push(`dubbele titel ${o.titel}`); titels.add(o.titel);
   if (o.omschrijving.length > 170) fouten.push(`${o.slug}: omschrijving te lang (${o.omschrijving.length})`);
   const alles = JSON.stringify(o);
-  if (/hangen/i.test(alles)) fouten.push(`${o.slug}: "hangen" gebruikt`);
+  if (/\b(hangen|hangt|hing|hingen|afhangen|afhangt|afhankelijk|blijft hangen)\b|hangt af|hangen af/i.test(alles)) fouten.push(`${o.slug}: "hangen" gebruikt`);
   if (/€|euro/i.test(alles)) fouten.push(`${o.slug}: bedrag genoemd`);
   for (const x of o.secties) for (const l of x.links || []) { const doel = path.join(R, l[1].endsWith('/') ? l[1] + 'index.html' : l[1]); if (!fs.existsSync(doel) && !pagina[l[1] + 'index.html']) fouten.push(`${o.slug}: link naar ${l[1]} bestaat niet`); }
 }
