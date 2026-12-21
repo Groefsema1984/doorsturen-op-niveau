@@ -216,5 +216,13 @@
      ['Grote, zware regendruppels', 'Grote druppels vallen naar beneden als regen. Wolkendruppels zijn piepklein.']],
     'Warme lucht stijgt op en koelt af. De waterdamp condenseert tot heel veel piepkleine druppeltjes. Die zie je als wolk.');
 
+  // Tweelingen met een vraag zonder beeld: komen nooit samen in één toets (zie TWEELING in tt-natuur-en-techniek.js).
+  const TW_BEELD = [['Wat staat er tijdens een zonsverduistering tussen de zon en de aarde?', 'Wanneer is er een zonsverduistering?']];
+  TW_BEELD.forEach(([b, o], k) => {
+    const oud = T.vragen.find(q => q.v === o), tw = (oud && oud.tw) || 'twb' + (k + 1);
+    if (oud) oud.tw = tw;
+    V.filter(q => q.v === b).forEach(q => { q.tw = tw; });
+  });
+
   T.vragen.push(...V);
 })();

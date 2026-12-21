@@ -1034,9 +1034,9 @@
 "De landing van de geallieerden in Normandië in juni 1944": "De landing in Normandië was in 1944, tijdens de oorlog."
 },
 "Door de pest van 1347-1351 stierf een groot deel van de Europese bevolking.|Wat was daarvan een gevolg?|Arbeiders werden schaars, waardoor hun lonen stegen.": {
-"De bevolking van Europa verdubbelde.": "De bevolking werd juist veel kleiner.",
+"De bevolking van Europa verdubbelde in korte tijd.": "De bevolking werd juist veel kleiner.",
 "De boekdrukkunst werd uitgevonden.": "De boekdrukkunst kwam rond 1450 en had niets met de pest te maken.",
-"Er kwamen meer horigen.": "Er kwamen juist minder horigen."
+"Er kwamen juist meer horigen op het land.": "Er kwamen juist minder horigen."
 },
 "|Wat is een voorbeeld van continuïteit van de middeleeuwen tot rond 1850?|Een groot deel van de mensen werkte in de landbouw.": {
 "De trein werd het belangrijkste vervoermiddel.": "De trein kwam pas in de 19e eeuw; dat is een verandering.",

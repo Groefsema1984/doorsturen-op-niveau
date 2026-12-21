@@ -151,8 +151,8 @@
 "Planten maken er water mee dat andere organismen drinken.": "Planten maken bij fotosynthese geen water; ze nemen het op.",
 "Het zorgt voor wolken en regen boven de bossen.": "Wolken en regen ontstaan door verdamping, niet door fotosynthese."
 },
-"|Wat gebeurt er bij de verbranding (dissimilatie) in je cellen?|Glucose reageert met zuurstof tot CO₂ en water; daarbij komt energie vrij.": {
-"Van koolstofdioxide en water wordt zuurstof gemaakt.": "Dit lijkt op de fotosynthese in planten, niet op de verbranding in je cellen.",
+"|Wat gebeurt er bij de verbranding (dissimilatie) in je cellen?|Glucose en zuurstof worden CO₂ en water, en er komt energie vrij.": {
+"Van koolstofdioxide en water worden zuurstof en glucose gemaakt.": "Dit lijkt op de fotosynthese in planten, niet op de verbranding in je cellen.",
 "Eiwitten worden omgezet in vet voor de voorraad.": "Bij de verbranding komt energie vrij. Er wordt geen vet gemaakt.",
 "Van voedingsstoffen wordt nieuw bloed gemaakt.": "Nieuw bloed wordt in het beenmerg gemaakt. Dat is iets anders dan verbranding."
 },
@@ -581,8 +581,8 @@
 "Het licht van de zon": "Licht oefent geen kracht uit die de planeten in hun baan houdt."
 },
 "|Hoe ontstaan dag en nacht?|De aarde draait in ongeveer 24 uur om haar eigen as.": {
-"De aarde draait in 24 uur om de zon.": "Een rondje om de zon duurt een jaar, niet 24 uur.",
-"De zon draait in 24 uur om de aarde.": "De zon draait niet om de aarde. De aarde draait om haar eigen as."
+"De aarde draait in ongeveer 24 uur om de zon.": "Een rondje om de zon duurt een jaar, niet 24 uur.",
+"De zon draait in ongeveer 24 uur om de aarde.": "De zon draait niet om de aarde. De aarde draait om haar eigen as."
 },
 "|Waardoor zien we de maan steeds anders (schijngestalten)?|We zien steeds een ander deel van de verlichte helft van de maan.": {
 "De schaduw van de aarde valt steeds op een ander deel van de maan.": "De schaduw van de aarde zie je alleen bij een maansverduistering.",
@@ -917,9 +917,9 @@
 "De beker mag geen schadelijke stoffen afgeven.": "Geen schadelijke stoffen gaat over het materiaal."
 },
 "Je maakt een eerste prototype van een brug om je idee te testen.|Welk materiaal is het meest geschikt?|Karton en plakband": {
-"Staal": "Staal is duur en moeilijk te bewerken voor een eerste test.",
-"Beton": "Beton is zwaar en kun je niet snel aanpassen.",
-"Glas": "Glas breekt snel en is lastig te bewerken."
+"Staal en bouten": "Staal is duur en moeilijk te bewerken voor een eerste test.",
+"Beton en ijzer": "Beton is zwaar en kun je niet snel aanpassen.",
+"Glas en lijm": "Glas breekt snel en is lastig te bewerken."
 },
 "Je bouwt een klein prototype van een vlot dat moet blijven drijven.|Welk materiaal past het best?|Kurk of piepschuim": {
 "Bakstenen": "Bakstenen zinken.",
@@ -997,7 +997,7 @@
 "Via een buisje dat rechtstreeks vanuit de maag van de moeder komt": "Er is geen buisje uit de maag. De navelstreng loopt naar de placenta."
 },
 "|Waar nestelt een bevruchte eicel zich bij de mens?|In het baarmoederslijmvlies": {
-"In de eierstok": "In de eierstok rijpt de eicel. Hij nestelt zich daar niet.",
+"In de wand van de eierstok": "In de eierstok rijpt de eicel. Hij nestelt zich daar niet.",
 "In de eileider": "In de eileider vindt de bevruchting meestal plaats. Daarna gaat de eicel verder naar de baarmoeder.",
 "In de vagina": "De vagina is het geboortekanaal, niet de plek van innesteling."
 },
@@ -1037,9 +1037,9 @@
 "De moleculen worden lichter en stijgen daardoor op.": "De moleculen worden niet lichter."
 },
 "|Welke energievorm zit opgeslagen in een opgewonden veer?|Veerenergie (elastische energie)": {
-"Chemische energie": "Chemische energie zit in brandstof en voedsel.",
+"Chemische energie (in stoffen)": "Chemische energie zit in brandstof en voedsel.",
 "Kernenergie": "Kernenergie zit in atoomkernen.",
-"Stralingsenergie": "Stralingsenergie is licht of warmtestraling."
+"Stralingsenergie (licht)": "Stralingsenergie is licht of warmtestraling."
 },
 "|Wat gebeurt er met de bewegingsenergie als een fietser remt?|Die wordt in de remmen omgezet in warmte.": {
 "Die verdwijnt.": "Energie verdwijnt nooit.",
@@ -1082,7 +1082,7 @@
 "Wit, zwart en grijs": "Wit is alle kleuren licht samen en zwart is geen licht. Het zijn geen primaire kleuren."
 },
 "Je ziet een boom op zijn kop weerspiegeld in een stille vijver.|Welk lichtverschijnsel is dat?|Terugkaatsing (spiegeling)": {
-"Breking": "Breking is het knikken van licht bij de overgang naar een andere stof.",
+"Breking van het licht": "Breking is het knikken van licht bij de overgang naar een andere stof.",
 "Schaduw": "Een schaduw ontstaat als licht wordt tegengehouden.",
 "Verstrooiing": "Verstrooiing is licht dat door kleine deeltjes alle kanten op gaat, zoals bij een blauwe lucht."
 },
@@ -1142,9 +1142,9 @@
 "Ongeveer 20%": "20% is te weinig: 200 van 480 kWh."
 },
 "|Schakelaar S1 staat open. Welke lampjes branden?|Geen van beide lampjes": {
-"Alleen L1": "In een serieschakeling is er maar één weg. Met S1 open krijgt L1 geen stroom.",
-"Alleen L2": "Met S1 open is de hele kring onderbroken, dus ook L2 brandt niet.",
-"Allebei": "S1 staat open. Er loopt nergens stroom, dus geen lampje brandt."
+"Alleen lampje L1": "In een serieschakeling is er maar één weg. Met S1 open krijgt L1 geen stroom.",
+"Alleen lampje L2": "Met S1 open is de hele kring onderbroken, dus ook L2 brandt niet.",
+"Allebei de lampjes": "S1 staat open. Er loopt nergens stroom, dus geen lampje brandt."
 },
 "|Welke lampjes branden in deze schakeling?|Alleen L1": {
 "Alleen L2": "S2 staat open in de tak van L2; die brandt niet.",
@@ -1296,7 +1296,7 @@
 "Bonen hebben licht nodig, maar geen water.": "Bakje 2 kreeg geen water en kiemde niet; water is wel nodig.",
 "Bonen kiemen alleen bij een lage temperatuur.": "Bakje 1, 2 en 4 hadden allemaal 20 °C."
 },
-"|Waarom kun je met bakje 3 niet zeggen of de temperatuur de oorzaak is?|Bij bakje 3 verschillen zowel de temperatuur als het licht van bakje 1.": {
+"|Iemand vergelijkt bakje 3 met bakje 1 om te zien of de temperatuur invloed heeft. Waarom is dat geen eerlijke vergelijking?|Bakje 3 is kouder én donkerder dan bakje 1.": {
 "Bij bakje 3 zijn te weinig bonen gebruikt.": "Alle bakjes hadden 20 bonen.",
 "In bakje 3 kreeg de boon geen water.": "Bakje 3 kreeg wel water.",
 "De proef heeft maar 7 dagen geduurd.": "Alle bakjes duurden 7 dagen; dat is niet het probleem."
@@ -1311,10 +1311,10 @@
 "Het geluidsniveau zakt telkens 12 dB.": "Het verschil is 6 dB, niet 12.",
 "Het geluidsniveau blijft gelijk.": "Het geluidsniveau zakt wel."
 },
-"|Wat voorspel je met deze metingen voor de avond?|Grote kans op regen, want de luchtdruk daalt snel en het wordt bewolkt.": {
-"Zonnig weer, want de temperatuur was overdag hoog.": "De temperatuur zegt weinig; de dalende luchtdruk wel.",
+"|Wat voorspel je met deze metingen voor de avond?|Kans op regen, want de luchtdruk daalt snel en het wordt bewolkt.": {
+"Zonnig en warm weer, want de temperatuur was overdag hoog.": "De temperatuur zegt weinig; de dalende luchtdruk wel.",
 "Vorst, want de luchtdruk is hoog.": "De luchtdruk is juist aan het dalen.",
-"Er is niets te voorspellen zonder windmeter.": "Ook zonder windmeter zie je de luchtdruk dalen."
+"Er is niets te voorspellen zonder een windmeter en regenmeter.": "Ook zonder windmeter of regenmeter zie je de luchtdruk dalen."
 },
 "|Welke maanfase zag Sem op 15 maart?|Volle maan": {
 "Nieuwe maan": "Bij nieuwe maan zie je bijna niets; dat was op 1 maart.",
@@ -1326,12 +1326,12 @@
 "Na 2 seconden": "2 seconden is te lang: heen en terug is 340 m.",
 "Meteen, zonder vertraging": "Geluid heeft tijd nodig om te reizen."
 },
-"|Een leerling luistert elke dag twee uur muziek via een koptelefoon op hoog volume. Wat is daarvan het gevolg op den duur?|Hij loopt kans op blijvende gehoorschade, want twee uur is langer dan veilig is.": {
-"Geen gevolg, want 94 dB is minder dan een popconcert.": "Bij 94 dB is maar 1 uur per dag veilig.",
+"|Een leerling luistert elke dag twee uur muziek via een koptelefoon op hoog volume. Wat is daarvan het gevolg op den duur?|Kans op blijvende gehoorschade, want twee uur is langer dan veilig.": {
+"Geen enkel gevolg, want 94 dB is minder hard dan een popconcert.": "Bij 94 dB is maar 1 uur per dag veilig.",
 "Hooguit hoofdpijn, want het gehoor herstelt altijd weer.": "Gehoorschade door lawaai herstelt niet."
 },
 "Na een regenbui staat de zon laag achter je. Voor je zie je een regenboog in de lucht.|Hoe ontstaat deze regenboog?|Zonlicht wordt in regendruppels gebroken en in kleuren gesplitst.": {
-"De regendruppels geven zelf gekleurd licht af.": "Regendruppels geven zelf geen licht.",
+"De regendruppels geven zelf licht af in verschillende kleuren.": "Regendruppels geven zelf geen licht.",
 "Stof in de wolken kleurt het zonlicht.": "Stof kleurt het licht niet tot een regenboog.",
 "Het zonlicht weerkaatst op het natte wegdek.": "Een regenboog ontstaat in de druppels, niet op de weg."
 },
@@ -1340,8 +1340,8 @@
 "CO₂ breekt de ozonlaag af, zodat het warmer wordt.": "Het ozongat heeft met andere stoffen te maken.",
 "De samenhang is toeval, want CO₂ houdt geen warmte vast.": "CO₂ houdt wel warmte vast."
 },
-"In een laboratorium draait een centrifuge buisjes met bloed heel snel rond. Daarna liggen de rode bloedcellen onderin en het lichtgele bloedplasma bovenin.|Op welk verschil berust deze scheidingsmethode?|Een verschil in dichtheid: het zwaardere deel wordt naar buiten gedrukt.": {
-"Een verschil in kookpunt tussen de stoffen.": "Een verschil in kookpunt gebruik je bij destilleren.",
+"In een laboratorium draait een centrifuge buisjes met bloed heel snel rond. Daarna liggen de rode bloedcellen onderin en het lichtgele bloedplasma bovenin.|Op welk verschil berust deze scheidingsmethode?|Een verschil in dichtheid: het zwaardere deel zakt naar de bodem.": {
+"Een verschil in kookpunt: het ene deel verdampt eerder.": "Een verschil in kookpunt gebruik je bij destilleren.",
 "Een verschil in deeltjesgrootte, zoals bij een filter.": "Een verschil in deeltjesgrootte gebruik je bij filtreren."
 },
 "Een wasmachine heeft een metalen behuizing en een stekker met randaarde.|Waarom is die aarding nodig?|Een lekstroom loopt via de aarddraad weg en de aardlekschakelaar slaat af.": {

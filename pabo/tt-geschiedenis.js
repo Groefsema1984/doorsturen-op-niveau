@@ -603,7 +603,7 @@
   mc('A.4', 'v', 'Welke van deze is een diepere oorzaak van de Tweede Wereldoorlog, en niet de aanleiding?', 'De harde vredesvoorwaarden van Versailles en de wraakgevoelens in Duitsland', ['De Duitse inval in Polen op 1 september 1939, waarna Engeland de oorlog verklaarde', 'De Japanse aanval op de Amerikaanse vloot in Pearl Harbor in december 1941', 'De landing van de geallieerden in Normandië in juni 1944'],
     'Een diepere oorzaak speelt al langer. De aanleiding is de gebeurtenis die de oorlog laat beginnen: de inval in Polen. Pearl Harbor en Normandië gebeurden pas tijdens de oorlog.');
   mc('A.4', 't', 'Wat was daarvan een gevolg?',
-    'Arbeiders werden schaars, waardoor hun lonen stegen.', ['De bevolking van Europa verdubbelde.', 'De boekdrukkunst werd uitgevonden.', 'Er kwamen meer horigen.'],
+    'Arbeiders werden schaars, waardoor hun lonen stegen.', ['De bevolking van Europa verdubbelde in korte tijd.', 'De boekdrukkunst werd uitgevonden.', 'Er kwamen juist meer horigen op het land.'],
     'Er waren minder mensen om het land te bewerken. Wie overbleef, kon meer loon vragen. De boekdrukkunst kwam pas rond 1450 en had een andere oorzaak.', { ctx: 'Door de pest van 1347-1351 stierf een groot deel van de Europese bevolking.' });
   jo('A.4', JO, [['Een aanleiding is hetzelfde als een oorzaak op lange termijn.', false], ['Een gebeurtenis heeft vaak meerdere oorzaken.', true], ['Een gevolg kan zelf weer de oorzaak van iets nieuws zijn.', true]],
     'De aanleiding is de directe oorzaak, de druppel die de emmer doet overlopen. Oorzaken op lange termijn bouwen zich langzaam op.');
@@ -1045,7 +1045,12 @@
     ["Wat was de Koude Oorlog?","Waarom wordt de Koude Oorlog zo genoemd?"],
     ["Wat is een kenmerk van het nationaalsocialisme?","Welk kenmerk hoort bij het nationaalsocialisme?"],
     ["Bij welke gebeurtenis hoort dit pamflet?","Waartegen protesteerden de stakers in Amsterdam in februari 1941?"],
-    ["Waarom was deze wet maar een eerste stap?","Waarom was deze wet maar een eerste stap tegen kinderarbeid?"]];
+    ["Waarom was deze wet maar een eerste stap?","Waarom was deze wet maar een eerste stap tegen kinderarbeid?"],
+    ["Wat regelde de Grondwet van 1848?","Wat veranderde er door de grondwet van 1848?"],
+    ["Wat regelde dit Kinderwetje?","Wat regelde deze wet uit 1874?"],
+    ["Waarom begint de islamitische jaartelling in het jaar 622?","Wat was de hidjra in 622?"],
+    ["Waarin was de Republiek in de 17e eeuw anders dan de meeste andere Europese landen?","Waarin week de Republiek in de 17e eeuw af van landen als Frankrijk?"],
+    ["In welk jaar droeg Nederland de soevereiniteit over aan Indonesië?","Bij welke letter droeg Nederland de soevereiniteit over aan Indonesië?"]];
   TWEELING.forEach((g, k) => V.filter(q => g.includes(q.v)).forEach(q => { q.tw = 'tw' + (k + 1); }));
 
   window.TT = {
