@@ -266,7 +266,7 @@
   // ---------- route ----------
   function route() {
     const h = location.hash.slice(1), [hs, hk] = h.split('-');
-    if (window.PH && !PH.alles && PH.DICHT.includes(hs)) { if (typeof stopKlok === 'function') stopKlok(); S = null; doos.innerHTML = PH.slot({ oefenen: 'Oefenen', oefen: 'Oefenen', proef: 'De proefexamens', tempo: 'Hoofdrekenen op tempo', herhaal: 'Herhalen', gaverder: 'Verder oefenen' }[hs], '../aanvragen.html'); doos.scrollIntoView({ behavior: 'smooth', block: 'start' }); $('#pVraag').focus({ preventScroll: true }); return; }
+    if (window.PH && !PH.alles && PH.DICHT.includes(hs)) { if (typeof stopKlok === 'function') stopKlok(); S = null; doos.innerHTML = PH.slot({ oefenen: 'Oefenen', oefen: 'Oefenen', proef: 'Een proefexamen', tempo: 'Hoofdrekenen op tempo', herhaal: 'Herhalen', gaverder: 'Verder oefenen' }[hs], '../aanvragen.html'); doos.scrollIntoView({ behavior: 'smooth', block: 'start' }); $('#pVraag').focus({ preventScroll: true }); return; }
     if (S && S.toets && S.modus && hs !== S.modus) stopKlok();
     if (h === 'instap' && window.PH && !PH.instapMag()) { stopKlok(); S = null; doos.innerHTML = PH.instapSlot(); $('#pVraag').focus({ preventScroll: true }); }
     else if (h === 'proef' && window.PH) { stopKlok(); S = null; doos.innerHTML = PH.examenKeuze(lees().examens, 'Elk proefexamen heeft 55 opgaven in 2 uur: eerst 17 opgaven hoofdrekenen, daarna 38 opgaven met hulpmiddelen.'); $('#pVraag').focus({ preventScroll: true }); }
