@@ -755,6 +755,17 @@
       stappen: ['Sondevoeding: ' + stand + ' × ' + uur + ' = ' + nl(sonde) + ' ml.', 'In: ' + nl(sonde) + ' + ' + spoel + ' + ' + drink + ' = ' + nl(inn) + ' ml.', 'Balans: ' + nl(inn) + ' − ' + nl(urine) + ' = ' + nl(a) + ' ml.'] };
   } };
 
+  /* Hbo-v (panel ronde 12): vochtbalans over 24 uur met meerdere stappen. */
+  SJ.VB11 = { domein: 'vocht', routes: [3], trede: 3, titel: 'Vochtbalans over 24 uur', maak: function (r) {
+    var stand = kies(r, [60, 75, 80, 90]); var uur = kies(r, [16, 20]); var inf = kies(r, [20, 40, 50]); var drink = kies(r, [250, 400, 600]);
+    var urine = kies(r, [1600, 1900, 2200, 2500]); var drain = kies(r, [150, 250, 350]);
+    var sonde = stand * uur; var infuus = inf * 24; var inn = sonde + infuus + drink; var uit = urine + drain; var a = inn - uit; if (a === 0) return null;
+    return { tekst: 'Vochtbalans van het afgelopen etmaal (24 uur). Een patiënt krijgt sondevoeding via een pomp op ' + stand + ' ml per uur, ' + uur + ' uur per etmaal. Het infuus loopt het hele etmaal op ' + inf + ' ml per uur. De patiënt drinkt ' + drink + ' ml. Uit: ' + nl(urine) + ' ml urine en ' + drain + ' ml uit de wonddrain. Tel het hele volume sondevoeding als vocht en reken alleen met wat gemeten is. Wat is de vochtbalans in ml? Gebruik een min-teken als de balans negatief is.', eenheid: 'ml', max: 2500, min: -2500,
+      routes: [a, stand * uur + inf * 24 + drink - urine - drain, naar(maal(per(q(stand, 'ml'), q(1, 'uur')), q(uur, 'uur')), { ml: 1 }) + naar(maal(per(q(inf, 'ml'), q(1, 'uur')), q(24, 'uur')), { ml: 1 }) + drink - uit],
+      fouten: [['VOL', a + drain, 'Je vergat de wonddrain. Alles wat eruit komt telt mee: urine én drain.'], ['VOL', a - infuus, 'Je vergat het infuus. ' + inf + ' ml per uur × 24 uur = ' + nl(infuus) + ' ml.'], ['T60', stand * 24 + infuus + drink - uit, 'Je rekende met 24 uur sondevoeding. De pomp loopt ' + uur + ' uur.'], ['STAP', inf + stand + drink - uit, 'Je telde de standen per uur op in plaats van de hoeveelheden. Reken eerst ml per uur × aantal uren.'], ['TEK', -a, 'Je rekende uit min in. Balans = in − uit.']],
+      stappen: ['Sondevoeding: ' + stand + ' × ' + uur + ' = ' + nl(sonde) + ' ml.', 'Infuus: ' + inf + ' × 24 = ' + nl(infuus) + ' ml.', 'In: ' + nl(sonde) + ' + ' + nl(infuus) + ' + ' + drink + ' = ' + nl(inn) + ' ml.', 'Uit: ' + nl(urine) + ' + ' + drain + ' = ' + nl(uit) + ' ml.', 'Balans: ' + nl(inn) + ' − ' + nl(uit) + ' = ' + nl(a) + ' ml.'] };
+  } };
+
   SJ.VB10 = { domein: 'vocht', routes: [1, 2, 3], trede: 2, titel: 'Sondevoeding: hoe lang loopt de fles', maak: function (r) {
     var fles = kies(r, [500, 750, 1000, 1250, 1500]); var stand = kies(r, [50, 60, 75, 80, 90, 100, 120, 125, 150]); var a = fles / stand; if (a * 4 !== Math.round(a * 4) || a > 20) return null;
     return { tekst: 'Een fles sondevoeding van ' + nl(fles) + ' ml loopt via een voedingspomp op ' + stand + ' ml per uur. Na hoeveel uur is de fles leeg?', eenheid: 'uur',
@@ -813,6 +824,7 @@
       var plausibel = function (w, eigen) {
         if (!(sj.domein === 'basis' && eigen) && juist > 0 && w > 0 && Math.max(w / juist, juist / w) > 60) return false;
         if (o.max != null && w > o.max) return false;
+        if (o.min != null && w < o.min) return false;
         if (o.geheel && w % 1) return false;
         var e = o.eenheid || '';
         if ((e === 'tabletten' || e === 'tabletten per dag') && w > 20) return false;
