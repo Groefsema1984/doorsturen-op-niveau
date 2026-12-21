@@ -71,7 +71,11 @@ function laad(vak) {
 const tabel = tb => `<div class="p-tabelwrap"><table class="p-tabel">${tb.titel ? `<caption>${esc(tb.titel)}</caption>` : ''}<thead><tr>${tb.kop.map(k => `<th scope="col">${esc(k)}</th>`).join('')}</tr></thead><tbody>${tb.rijen.map(r => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table>${tb.bron ? `<p class="p-bijschrift">Bron: ${esc(tb.bron)}</p>` : ''}</div>`;
 
 // Geschikt voor een pagina: meerkeuze, toetsniveau, zonder plaatje (figuur of foto) en geen proeftoetsvraag.
-const geschikt = q => q.soort === 'mc' && q.niv === 't' && !q.fig && !q.beeld && !q.vast && !q.combi && Array.isArray(q.opties) && q.opties.length >= 3 && q.opties.length <= 5;
+// Keuring 16 (21-12, PR 180): deze vragen niet op de pagina (verkeerd onderdeel, antwoord staat in de inleiding,
+// of tekst die eerst in de vragenbank verbeterd moet worden). Liever een vraag waarbij het goede antwoord niet het langste is.
+const NIET = /WIC|octrooi|CO₂ vrij|Plinius|NSDAP|cholera|mest|€/i;
+const langsteGoed = q => q.opties[0].length >= Math.max(...q.opties.slice(1).map(o => o.length));
+const geschikt = q => q.soort === 'mc' && Array.isArray(q.opties) && q.opties.length >= 3 && q.opties.length <= 5 && q.niv === 't' && !q.fig && !q.beeld && !q.vast && !q.combi && !NIET.test(q.v + ' ' + (q.ctx || '') + ' ' + (q.bron || '') + ' ' + q.opties.join(' '));
 
 const KOP_VOET = {};
 function kopVoet(vak) {
@@ -102,10 +106,13 @@ for (const [vi, V] of VAKKEN.entries()) {
   }
   while (groepen.length < 12) groepen.push(TT.groepen.filter(g => g.dom !== 'A')[groepen.length % TT.groepen.filter(g => g.dom !== 'A').length]);
   const gebruikt = new Set();
-  const vragen = groepen.map(g => {
+  const vragen = groepen.map((g, gi) => {
     const kandidaten = TT.vragen.filter(q => (q.ld === g.id || q.ld.startsWith(g.id + '.')) && geschikt(q) && !gebruikt.has(q));
     if (!kandidaten.length) { fouten.push(`${V.vak} ${g.id}: geen geschikte vraag`); return null; }
-    const q = kandidaten[Math.floor(r() * kandidaten.length)];
+    const kort = kandidaten.filter(q => !langsteGoed(q));
+    // ongeveer een kwart mag het langste goede antwoord hebben, anders wordt 'nooit het langste' zelf een hint
+    const pool = gi % 4 === 3 || !kort.length ? kandidaten : kort;
+    const q = pool[Math.floor(r() * pool.length)];
     gebruikt.add(q);
     // goede antwoord staat in de bank altijd eerst: vaste schudding
     const opties = q.opties.map((t, i) => ({ t, goed: i === 0 }));
