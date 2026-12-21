@@ -89,7 +89,7 @@
     'Met de energie van licht maakt de plant van koolstofdioxide en water glucose. Daarbij komt zuurstof vrij.');
   mc('B.2.1', 't', 'Waarom is fotosynthese onmisbaar voor bijna al het leven op aarde?', 'Er ontstaan glucose en zuurstof, die bijna al het leven nodig heeft.', ['Er ontstaat koolstofdioxide, dat mensen en dieren inademen.', 'Planten maken er water mee dat andere organismen drinken.', 'Het zorgt voor wolken en regen boven de bossen.'],
     'Planten staan aan het begin van bijna elke voedselketen. De zuurstof die ze maken, ademen mensen en dieren in.');
-  mc('B.2.2', 'b', 'Wat gebeurt er bij de verbranding (dissimilatie) in je cellen?', 'Glucose reageert met zuurstof tot CO₂ en water; daarbij komt energie vrij.', ['Van koolstofdioxide en water wordt zuurstof gemaakt.', 'Eiwitten worden omgezet in vet voor de voorraad.', 'Van voedingsstoffen wordt nieuw bloed gemaakt.'],
+  mc('B.2.2', 'b', 'Wat gebeurt er bij de verbranding (dissimilatie) in je cellen?', 'Glucose en zuurstof worden CO₂ en water, en er komt energie vrij.', ['Van koolstofdioxide en water worden zuurstof en glucose gemaakt.', 'Eiwitten worden omgezet in vet voor de voorraad.', 'Van voedingsstoffen wordt nieuw bloed gemaakt.'],
     'Dit is ongeveer het omgekeerde van fotosynthese. Daarom adem je zuurstof in en koolstofdioxide uit.');
   mc('B.2.2', 'b', 'Welk orgaan haalt afvalstoffen uit het bloed en maakt urine?', 'De nieren', ['De longen', 'De maag', 'Het hart'],
     'De nieren filteren het bloed. De longen voeren koolstofdioxide af, maar maken geen urine.');
@@ -297,7 +297,7 @@
     'De zon is een ster. Planeten zoals Venus en Mars zie je omdat ze zonlicht weerkaatsen.');
   mc('B.10.2', 't', 'Wat zorgt ervoor dat de planeten om de zon blijven draaien?', 'De zwaartekracht van de zon', ['Het magnetisme van de aarde', 'De zonnewind', 'Het licht van de zon'],
     'De zon trekt de planeten aan. Omdat de planeten ook snel bewegen, vallen ze niet in de zon, maar draaien ze eromheen.');
-  mc('B.10.3', 'b', 'Hoe ontstaan dag en nacht?', 'De aarde draait in ongeveer 24 uur om haar eigen as.', ['De aarde draait in 24 uur om de zon.', 'De zon draait in 24 uur om de aarde.'],
+  mc('B.10.3', 'b', 'Hoe ontstaan dag en nacht?', 'De aarde draait in ongeveer 24 uur om haar eigen as.', ['De aarde draait in ongeveer 24 uur om de zon.', 'De zon draait in ongeveer 24 uur om de aarde.'],
     'De kant van de aarde die naar de zon gekeerd is, heeft dag. Door de draaiing om de as wisselen dag en nacht elkaar af.');
   mc('B.10.3', 't', 'Waardoor zien we de maan steeds anders (schijngestalten)?', 'We zien steeds een ander deel van de verlichte helft van de maan.', ['De schaduw van de aarde valt steeds op een ander deel van de maan.', 'De maan geeft zelf steeds meer of minder licht.', 'Wolken in de ruimte bedekken steeds een deel van de maan.'],
     'De zon verlicht altijd de helft van de maan. Terwijl de maan om de aarde draait, zien wij meer of minder van die verlichte helft. De schaduw van de aarde zie je alleen bij een maansverduistering.');
@@ -486,7 +486,7 @@
     'De beker mag niet omvallen als hij op tafel staat.', ['De beker mag niet breken als hij valt.', 'De beker moet in de vaatwasser kunnen.', 'De beker mag geen schadelijke stoffen afgeven.'],
     'Niet omvallen los je op met de vorm: een brede, zware onderkant. Breken, vaatwasser en schadelijke stoffen gaan over de keuze van het materiaal.', { ctx: 'Je ontwerpt een drinkbeker voor peuters.' });
   mc('A.3.2', 'b', 'Welk materiaal is het meest geschikt?',
-    'Karton en plakband', ['Staal', 'Beton', 'Glas'],
+    'Karton en plakband', ['Staal en bouten', 'Beton en ijzer', 'Glas en lijm'],
     'Een eerste prototype moet snel te maken en makkelijk aan te passen zijn. Karton is daar ideaal voor.', { ctx: 'Je maakt een eerste prototype van een brug om je idee te testen.' });
   mc('A.3.2', 'v', 'Welk materiaal past het best?', 'Kurk of piepschuim', ['Bakstenen', 'IJzeren platen', 'Natte klei'],
     'Kurk en piepschuim zijn licht en hebben een kleine dichtheid, zodat ze drijven. Ze zijn ook makkelijk te snijden, handig voor een prototype.', { ctx: 'Je bouwt een klein prototype van een vlot dat moet blijven drijven.' });
@@ -526,7 +526,7 @@
     'Via de placenta en de navelstreng, uit het bloed van de moeder', ['Via de eigen longen, die al in de buik ademen', 'Door vruchtwater te drinken en te verteren', 'Via een buisje dat rechtstreeks vanuit de maag van de moeder komt'],
     'In de placenta gaan voedingsstoffen en zuurstof van het bloed van de moeder naar het bloed van de baby. De longen werken pas na de geboorte.');
   mc('B.5.1', 'b', 'Waar nestelt een bevruchte eicel zich bij de mens?',
-    'In het baarmoederslijmvlies', ['In de eierstok', 'In de eileider', 'In de vagina'],
+    'In het baarmoederslijmvlies', ['In de wand van de eierstok', 'In de eileider', 'In de vagina'],
     'De bevruchting gebeurt meestal in de eileider. Daarna reist het embryo naar de baarmoeder en nestelt zich in het slijmvlies. Daar groeit later ook de placenta.');
   vo('B.5.2', 'Zet de ontwikkeling van een boon in de goede volgorde.', ['Het zaad neemt water op en zwelt', 'Het worteltje komt naar buiten', 'Het stengeltje met de eerste blaadjes groeit omhoog', 'De plant krijgt bloemen', 'Er groeien peulen met nieuwe zaden'],
     'Eerst kiemt het zaad: het zwelt en maakt een wortel. Daarna groeit de plant, bloeit hij en vormt hij nieuwe zaden.');
@@ -564,7 +564,7 @@
     ['Bij het verbranden van biomassa komt geen koolstofdioxide vrij.', false]],
     'Kernenergie komt uit uranium, niet uit fossiele resten. Biomassa geeft bij verbranding wel koolstofdioxide; de planten namen die wel eerst op tijdens hun groei.');
   mc('B.7.1', 't', 'Welke energievorm zit opgeslagen in een opgewonden veer?',
-    'Veerenergie (elastische energie)', ['Chemische energie', 'Kernenergie', 'Stralingsenergie'],
+    'Veerenergie (elastische energie)', ['Chemische energie (in stoffen)', 'Kernenergie', 'Stralingsenergie (licht)'],
     'Als de veer terugspringt, wordt de veerenergie omgezet in bewegingsenergie, bijvoorbeeld in een opwindautootje.');
   mc('B.7.2', 't', 'Wat gebeurt er met de bewegingsenergie als een fietser remt?',
     'Die wordt in de remmen omgezet in warmte.', ['Die verdwijnt.', 'Die wordt omgezet in elektrische energie.', 'Die wordt opgeslagen in de banden.'],
@@ -590,7 +590,7 @@
     'Rood, groen en blauw', ['Rood, geel en blauw', 'Geel, cyaan en magenta', 'Wit, zwart en grijs'],
     'Met rood, groen en blauw licht maak je alle kleuren, zoals op een beeldscherm. Rood, geel en blauw zijn de grondkleuren bij verf.');
   mc('B.8.2', 'b', 'Welk lichtverschijnsel is dat?',
-    'Terugkaatsing (spiegeling)', ['Breking', 'Schaduw', 'Verstrooiing'],
+    'Terugkaatsing (spiegeling)', ['Breking van het licht', 'Schaduw', 'Verstrooiing'],
     'Het wateroppervlak werkt als een vlakke spiegel: het licht kaatst terug. Bij breking gaat het licht het water in en verandert van richting.', { ctx: 'Je ziet een boom op zijn kop weerspiegeld in een stille vijver.' });
   mc('B.8.4', 't', 'Een zwembad lijkt minder diep dan het echt is. Wat is de oorzaak?',
     'Breking van licht bij het wateroppervlak', ['Weerkaatsing op de bodem', 'De blauwe kleur van het water', 'Schaduwen op de bodem'],
@@ -627,7 +627,7 @@
     'Samen is het 200 + 150 + 100 + 30 = 480 kWh. 200 : 480 is ongeveer 0,42, dus ongeveer 42%.');
 
   const kS = { fig: fig({ grafiek: 'kring', soort: 'serie', open: ['S1'] }, 'Schakeling met een batterij, een open schakelaar S1 en twee lampjes L1 en L2 achter elkaar in één kring.') };
-  fmc('B.7.6', 'b', 'Schakelaar S1 staat open. Welke lampjes branden?', 'Geen van beide lampjes', ['Alleen L1', 'Alleen L2', 'Allebei'], kS,
+  fmc('B.7.6', 'b', 'Schakelaar S1 staat open. Welke lampjes branden?', 'Geen van beide lampjes', ['Alleen lampje L1', 'Alleen lampje L2', 'Allebei de lampjes'], kS,
     'In een serieschakeling is er maar één weg voor de stroom. Is die ergens onderbroken, dan branden alle lampjes niet.');
   const kP = { fig: fig({ grafiek: 'kring', soort: 'parallel', lampen: 2, open: ['S2'] }, 'Schakeling met een batterij, een gesloten schakelaar S1 en twee lampjes L1 en L2 naast elkaar. Schakelaar S2 bij lampje L2 staat open.') };
   fmc('B.7.6', 't', 'Welke lampjes branden in deze schakeling?', 'Alleen L1', ['Alleen L2', 'Geen van beide lampjes', 'Allebei'], kP,
@@ -716,13 +716,13 @@
     'In de eerste 2 minuten zakt de hartslag 40 slagen (150 naar 110), in de 3 minuten daarna nog 30 (110 naar 80). Het herstel gaat dus eerst snel en dan langzamer.', { tabel: { titel: 'Hartslag van Noor (slagen per minuut)', kop: ['Moment', 'Hartslag'], rijen: [['In rust', '70'], ['Direct na 5 minuten rennen', '150'], ['2 minuten na het rennen', '110'], ['5 minuten na het rennen', '80']] } });
   mc('B.5.2', 'v', 'Welke conclusie kun je trekken uit de bakjes 1, 2 en 4?', 'Bonen hebben water nodig om te kiemen, maar geen licht.', ['Bonen hebben licht en water nodig om te kiemen.', 'Bonen hebben licht nodig, maar geen water.', 'Bonen kiemen alleen bij een lage temperatuur.'],
     'Bakje 2 (geen water) kiemt niet, dus water is nodig. Bakje 4 (geen licht) kiemt net zo goed als bakje 1, dus licht is niet nodig. Bakje 3 laat zien dat het ook warm genoeg moet zijn.', { tabel: { titel: 'Kiemproef met 20 bonen per bakje (na 7 dagen)', kop: ['Bakje', 'Water', 'Temperatuur', 'Licht', 'Gekiemd'], rijen: [['1', 'ja', '20 °C', 'ja', '18'], ['2', 'nee', '20 °C', 'ja', '0'], ['3', 'ja', '4 °C', 'nee', '1'], ['4', 'ja', '20 °C', 'nee', '19']] } });
-  mc('A.1.2', 'v', 'Waarom kun je met bakje 3 niet zeggen of de temperatuur de oorzaak is?', 'Bij bakje 3 verschillen zowel de temperatuur als het licht van bakje 1.', ['Bij bakje 3 zijn te weinig bonen gebruikt.', 'In bakje 3 kreeg de boon geen water.', 'De proef heeft maar 7 dagen geduurd.'],
-    'Bij een eerlijke proef verander je maar één ding tegelijk. Bakje 3 is kouder én donker. Vergelijk je het met bakje 4 (ook donker), dan zie je wel dat de temperatuur het verschil maakt.', { tabel: { titel: 'Kiemproef met 20 bonen per bakje (na 7 dagen)', kop: ['Bakje', 'Water', 'Temperatuur', 'Licht', 'Gekiemd'], rijen: [['1', 'ja', '20 °C', 'ja', '18'], ['2', 'nee', '20 °C', 'ja', '0'], ['3', 'ja', '4 °C', 'nee', '1'], ['4', 'ja', '20 °C', 'nee', '19']] } });
+  mc('A.1.2', 'v', 'Iemand vergelijkt bakje 3 met bakje 1 om te zien of de temperatuur invloed heeft. Waarom is dat geen eerlijke vergelijking?', 'Bakje 3 is kouder én donkerder dan bakje 1.', ['Bij bakje 3 zijn te weinig bonen gebruikt.', 'In bakje 3 kreeg de boon geen water.', 'De proef heeft maar 7 dagen geduurd.'],
+    'Bij een eerlijke proef verander je maar één ding tegelijk. Bakje 3 is kouder én donker, dus je weet niet wat het verschil maakt. Vergelijk bakje 3 met bakje 4: die verschillen alleen in temperatuur.', { tabel: { titel: 'Kiemproef met 20 bonen per bakje (na 7 dagen)', kop: ['Bakje', 'Water', 'Temperatuur', 'Licht', 'Gekiemd'], rijen: [['1', 'ja', '20 °C', 'ja', '18'], ['2', 'nee', '20 °C', 'ja', '0'], ['3', 'ja', '4 °C', 'nee', '1'], ['4', 'ja', '20 °C', 'nee', '19']] } });
   mc('B.7.4', 'v', 'Hoeveel minder elektrische energie gebruikt de ledlamp per jaar dan de gloeilamp?', '52 kWh', ['8 kWh', '60 kWh', '520 kWh'],
     'Gloeilamp: 60 W × 1000 uur = 60.000 Wh = 60 kWh. Ledlamp: 8 W × 1000 uur = 8 kWh. Het verschil is 60 − 8 = 52 kWh.', { tabel: { titel: 'Twee lampen met dezelfde lichtopbrengst', kop: ['Lamp', 'Vermogen', 'Branduren per jaar', 'Levensduur'], rijen: [['Gloeilamp', '60 W', '1000 uur', '1000 uur'], ['Ledlamp', '8 W', '1000 uur', '25.000 uur']] } });
   mc('B.8.6', 'v', 'Wat zie je in de tabel steeds gebeuren als de afstand twee keer zo groot wordt?', 'Het geluidsniveau zakt telkens 6 dB.', ['Het geluidsniveau wordt telkens de helft.', 'Het geluidsniveau zakt telkens 12 dB.', 'Het geluidsniveau blijft gelijk.'],
     'Van 1 naar 2 m, van 2 naar 4 m en van 4 naar 8 m zakt het geluid steeds 6 dB. Decibel is geen gewone schaal: de helft van 80 dB is niet 40 dB.', { tabel: { titel: 'Geluidsniveau gemeten op verschillende afstanden van een boxje', kop: ['Afstand', 'Geluidsniveau'], rijen: [['1 m', '80 dB'], ['2 m', '74 dB'], ['4 m', '68 dB'], ['8 m', '62 dB']] } });
-  mc('B.10.1', 'v', 'Wat voorspel je met deze metingen voor de avond?', 'Grote kans op regen, want de luchtdruk daalt snel en het wordt bewolkt.', ['Zonnig weer, want de temperatuur was overdag hoog.', 'Vorst, want de luchtdruk is hoog.', 'Er is niets te voorspellen zonder windmeter.'],
+  mc('B.10.1', 'v', 'Wat voorspel je met deze metingen voor de avond?', 'Kans op regen, want de luchtdruk daalt snel en het wordt bewolkt.', ['Zonnig en warm weer, want de temperatuur was overdag hoog.', 'Vorst, want de luchtdruk is hoog.', 'Er is niets te voorspellen zonder een windmeter en regenmeter.'],
     'Een snel dalende luchtdruk wijst meestal op een lagedrukgebied dat nadert. Dat brengt bewolking, wind en vaak regen. Hoge en stijgende luchtdruk past juist bij droog weer.', { tabel: { titel: 'Weermetingen op één dag in De Bilt (verzonnen voorbeeld)', kop: ['Tijd', 'Luchtdruk', 'Temperatuur', 'Bewolking'], rijen: [['8 uur', '1025 hPa', '12 °C', 'onbewolkt'], ['12 uur', '1018 hPa', '15 °C', 'half bewolkt'], ['16 uur', '1009 hPa', '14 °C', 'zwaar bewolkt']] } });
   mc('B.10.3', 'v', 'Welke maanfase zag Sem op 15 maart?', 'Volle maan', ['Nieuwe maan', 'Eerste kwartier', 'Laatste kwartier'],
     'Op 15 maart is de hele maan verlicht: volle maan. Op 1 maart was het ongeveer nieuwe maan, op 8 maart eerste kwartier (rechts verlicht) en op 22 maart laatste kwartier (links verlicht). Een cyclus duurt ongeveer 29,5 dagen.', { tabel: { titel: 'Wat Sem op vier dagen aan de maan zag', kop: ['Datum', 'Verlicht deel van de maan'], rijen: [['1 maart', 'bijna niets'], ['8 maart', 'rechterhelft'], ['15 maart', 'helemaal'], ['22 maart', 'linkerhelft']] } });
@@ -740,13 +740,13 @@
   // ===== Ronde A (14-12): onderwerpen uit Cito versie 2 =====
   mc('B.8.6', 't', 'Na hoeveel tijd hoor je de echo?', 'Na 1 seconde', ['Na een halve seconde', 'Na 2 seconden', 'Meteen, zonder vertraging'],
     'Het geluid gaat heen en terug: 2 × 170 = 340 meter. Bij 340 meter per seconde duurt dat precies 1 seconde.', { ctx: 'Je staat 170 meter van een hoge rotswand en klapt één keer hard in je handen. Geluid gaat met ongeveer 340 meter per seconde door de lucht.' });
-  mc('B.8.6', 'v', 'Een leerling luistert elke dag twee uur muziek via een koptelefoon op hoog volume. Wat is daarvan het gevolg op den duur?', 'Hij loopt kans op blijvende gehoorschade, want twee uur is langer dan veilig is.', ['Geen gevolg, want 94 dB is minder dan een popconcert.', 'Hooguit hoofdpijn, want het gehoor herstelt altijd weer.'],
+  mc('B.8.6', 'v', 'Een leerling luistert elke dag twee uur muziek via een koptelefoon op hoog volume. Wat is daarvan het gevolg op den duur?', 'Kans op blijvende gehoorschade, want twee uur is langer dan veilig.', ['Geen enkel gevolg, want 94 dB is minder hard dan een popconcert.', 'Hooguit hoofdpijn, want het gehoor herstelt altijd weer.'],
     'Bij 94 dB is één uur per dag de grens. Elke 3 dB meer halveert de veilige tijd. Te lang te hard geluid beschadigt de haarcellen in het slakkenhuis, en die groeien niet terug.', { tabel: { titel: 'Geluidsniveau en veilige luistertijd per dag (afgerond)', kop: ['Geluid', 'Niveau', 'Veilig per dag'], rijen: [['Gewoon gesprek', '60 dB', 'onbeperkt'], ['Druk verkeer', '85 dB', '8 uur'], ['Koptelefoon, hoog volume', '94 dB', '1 uur'], ['Popconcert', '100 dB', '15 minuten']] } });
-  mc('B.8.4', 't', 'Hoe ontstaat deze regenboog?', 'Zonlicht wordt in regendruppels gebroken en in kleuren gesplitst.', ['De regendruppels geven zelf gekleurd licht af.', 'Stof in de wolken kleurt het zonlicht.', 'Het zonlicht weerkaatst op het natte wegdek.'],
+  mc('B.8.4', 't', 'Hoe ontstaat deze regenboog?', 'Zonlicht wordt in regendruppels gebroken en in kleuren gesplitst.', ['De regendruppels geven zelf licht af in verschillende kleuren.', 'Stof in de wolken kleurt het zonlicht.', 'Het zonlicht weerkaatst op het natte wegdek.'],
     'Wit zonlicht bestaat uit alle kleuren. In elke druppel breekt het licht, weerkaatst het en breekt het weer. Elke kleur breekt net iets anders, zodat de kleuren uit elkaar gaan.', { ctx: 'Na een regenbui staat de zon laag achter je. Voor je zie je een regenboog in de lucht.' });
   mc('B.10.1', 'v', 'Welke verklaring geven wetenschappers voor deze samenhang?', 'Meer CO₂ houdt meer warmte vast in de dampkring, zodat het warmer wordt.', ['Door de extra CO₂ bereikt meer zonlicht de aarde.', 'CO₂ breekt de ozonlaag af, zodat het warmer wordt.', 'De samenhang is toeval, want CO₂ houdt geen warmte vast.'],
     'CO₂ is een broeikasgas: het laat zonlicht door, maar houdt een deel van de warmte die de aarde uitstraalt vast. Hoe meer CO₂, hoe sterker dit versterkte broeikaseffect. De ozonlaag is een ander probleem.', { tabel: { titel: 'CO₂ in de lucht en gemiddelde temperatuur op aarde', kop: ['Jaar', 'CO₂ (deeltjes per miljoen)', 'Temperatuur t.o.v. 1951-1980'], rijen: [['1960', '317', '0,0 °C'], ['1990', '354', '+0,4 °C'], ['2020', '414', '+1,0 °C']] } });
-  mc('B.6.5', 'v', 'Op welk verschil berust deze scheidingsmethode?', 'Een verschil in dichtheid: het zwaardere deel wordt naar buiten gedrukt.', ['Een verschil in kookpunt tussen de stoffen.', 'Een verschil in deeltjesgrootte, zoals bij een filter.'],
+  mc('B.6.5', 'v', 'Op welk verschil berust deze scheidingsmethode?', 'Een verschil in dichtheid: het zwaardere deel zakt naar de bodem.', ['Een verschil in kookpunt: het ene deel verdampt eerder.', 'Een verschil in deeltjesgrootte, zoals bij een filter.'],
     'Bij centrifugeren draai je een mengsel heel snel rond. Deeltjes met een grotere dichtheid gaan naar de bodem van het buisje. Het werkt als bezinken, maar veel sneller.', { ctx: 'In een laboratorium draait een centrifuge buisjes met bloed heel snel rond. Daarna liggen de rode bloedcellen onderin en het lichtgele bloedplasma bovenin.' });
   mc('B.7.6', 'v', 'Waarom is die aarding nodig?', 'Een lekstroom loopt via de aarddraad weg en de aardlekschakelaar slaat af.', ['Zo gebruikt de wasmachine minder stroom.', 'Zonder aarde kan de stroom niet rondlopen en werkt de machine niet.'],
     'Raakt een kapotte draad de metalen behuizing, dan loopt de stroom via de aarddraad weg in plaats van door jou. De aardlekschakelaar merkt dat lek op en schakelt binnen een fractie van een seconde uit.', { ctx: 'Een wasmachine heeft een metalen behuizing en een stekker met randaarde.' });
@@ -818,7 +818,7 @@
     ['Waar vindt de fotosynthese plaats in een plantencel?', 'In de bladgroenkorrels', { bron: 'Onder de microscoop zie je in de cellen van een blad kleine groene korreltjes. In de cellen uit de wortel van dezelfde plant zie je ze niet.' }],
     ['Wat heeft een plant nodig voor fotosynthese?', 'Koolstofdioxide, water en licht', { bron: 'Een plant in het donker maakt geen zetmeel. Een plant in het licht maakt wel zetmeel, maar niet als je alle koolstofdioxide uit de lucht om de plant weghaalt.' }],
     ['Waarom is fotosynthese onmisbaar voor bijna al het leven op aarde?', 'Er ontstaan glucose en zuurstof, die bijna al het leven nodig heeft.', { bron: 'Bijna alle zuurstof in de lucht is gemaakt door planten, algen en blauwwieren. Dieren eten planten, of dieren die planten eten.' }],
-    ['Wat gebeurt er bij de verbranding (dissimilatie) in je cellen?', 'Glucose reageert met zuurstof tot CO₂ en water; daarbij komt energie vrij.', { bron: 'Een leerling blaast door een rietje in kalkwater. Het kalkwater wordt troebel. Dat laat zien dat uitgeademde lucht veel koolstofdioxide bevat.' }],
+    ['Wat gebeurt er bij de verbranding (dissimilatie) in je cellen?', 'Glucose en zuurstof worden CO₂ en water, en er komt energie vrij.', { bron: 'Een leerling blaast door een rietje in kalkwater. Het kalkwater wordt troebel. Dat laat zien dat uitgeademde lucht veel koolstofdioxide bevat.' }],
     ['Welk orgaan haalt afvalstoffen uit het bloed en maakt urine?', 'De nieren', { bron: 'Sommige mensen gaan een paar keer per week naar het ziekenhuis voor dialyse. Een machine maakt dan hun bloed schoon, omdat hun eigen organen dat niet meer kunnen.' }],
     ['Wat is de belangrijkste functie van koolhydraten in je voeding?', 'Ze leveren energie.', {"tabel": {"titel": "Voedingswaarde per 100 gram (afgerond)", "kop": ["Product", "Koolhydraten", "Eiwit", "Vet"], "rijen": [["volkorenbrood", "41 g", "10 g", "3 g"], ["pasta (droog)", "72 g", "12 g", "2 g"], ["rijst (droog)", "78 g", "7 g", "1 g"]]}}],
     ['Welke voedingsstof is vooral bouwstof, bijvoorbeeld voor spieren?', 'Eiwitten', {"tabel": {"titel": "Voedingswaarde per 100 gram (afgerond)", "kop": ["Product", "Koolhydraten", "Eiwit", "Vet"], "rijen": [["kipfilet", "0 g", "23 g", "2 g"], ["kwark (mager)", "4 g", "9 g", "0 g"], ["appel", "12 g", "0 g", "0 g"]]}}],
@@ -922,7 +922,12 @@
     ["Hoe lang is de veer met 250 g eraan?","Hoe lang wordt de veer waarschijnlijk met 250 g eraan?"],
     ["Zet de levenscyclus van de kikker in de goede volgorde.","Zet de ontwikkeling van een kikker in de goede volgorde."],
     ["Welke energiebron is duurzaam?","Welke energiebron is niet duurzaam?"],
-    ["Hoe groot is de druk op de vloer?","Een kist met een gewicht van 600 N staat op een vlak van 0,2 m². Hoe groot is de druk op de grond?"]];
+    ["Hoe groot is de druk op de vloer?","Een kist met een gewicht van 600 N staat op een vlak van 0,2 m². Hoe groot is de druk op de grond?"],
+    ["Waarom kiezen ontwerpers voor driehoeken?","Waarom zie je in kranen en bruggen veel driehoeken?"],
+    ["Wat is bestuiving bij een bloem?","Wat is bestuiving bij planten?"],
+    ["Hoe maak je een elektromagneet sterker?","Hoe kun je een elektromagneet sterker maken?"],
+    ["Waarom zijn pannen zo gemaakt?","Waarom heeft een pan een metalen bodem en een handvat van kunststof?"],
+    ["Schakelaar S1 staat open. Welke lampjes branden?","Schakelaar S1 in de hoofdleiding staat open. Welke lampjes branden?"]];
   TWEELING.forEach((g, k) => V.filter(q => g.includes(q.v)).forEach(q => { q.tw = 'tw' + (k + 1); }));
 
   window.TT = {

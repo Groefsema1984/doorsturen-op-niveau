@@ -843,7 +843,9 @@
   ];
   FEITEN.forEach(([v, g, b]) => { const q = V.find(x => x.v === v && String(x.goed) === g); if (q) Object.assign(q, b); else (window.TT_BRONFOUT = window.TT_BRONFOUT || []).push(v); });
   const TWEELING = [["Waarom zijn er in IJsland veel vulkanen?","Waarom zijn er in IJsland wel vulkanen en in Europees Nederland niet?"],
-    ["Zet de stappen van de waterkringloop in de goede volgorde, te beginnen bij de zee.","Zet de stappen van de waterkringloop in de goede volgorde, te beginnen bij de zee."]];
+    ["Zet de stappen van de waterkringloop in de goede volgorde, te beginnen bij de zee.","Zet de stappen van de waterkringloop in de goede volgorde, te beginnen bij de zee."],
+    ["Welke grens is een natuurlijke grens?","Welk gebergte vormt een natuurlijke grens tussen Frankrijk en Spanje?"],
+    ["Welk gebergte is het hoogste van West-Europa en ontstond doordat de Afrikaanse plaat tegen de Euraziatische plaat drukt?","Welk gebergte ontstond doordat de Indische plaat tegen de Euraziatische plaat botst?"]];
   TWEELING.forEach((g, k) => V.filter(q => g.includes(q.v)).forEach(q => { q.tw = 'tw' + (k + 1); }));
 
   window.TT = {
