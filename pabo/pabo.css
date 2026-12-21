@@ -481,3 +481,9 @@ body.pabo .on-balk nav .on-tab{padding-left:.55rem;padding-right:.55rem}
 /* Echte afbeeldingen bij vragen (foto, kunstwerk, affiche) met bron en licentie */
 .p-beeld img{max-height:360px;width:auto;max-width:100%;border-radius:10px;background:#fff}
 .p-beeldbron{display:block;margin-top:.25rem;font-size:.78rem;color:var(--on-zacht)}
+/* ledenprijs via de actiecode van een studievereniging (21-12) */
+.p-bedrag s{font-weight:600;color:var(--p-zacht);font-size:.6em;margin-right:.2em}
+.p-actie{margin:.3rem 0 .6rem;padding:.45rem .7rem;border-radius:8px;background:#E8F5EC;color:#14532D;font-weight:600}
+.p-actiecode{margin:.6rem 0 .9rem}
+.p-actiecode summary{cursor:pointer;font-weight:600;color:var(--on-navy)}
+.p-actiecode[open] summary{margin-bottom:.4rem}

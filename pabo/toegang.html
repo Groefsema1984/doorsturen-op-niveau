@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="../huisstijl/op-niveau.css">
 <link rel="stylesheet" href="../site.css?v=30">
 <link rel="stylesheet" href="../voorpagina.css?v=7">
-<link rel="stylesheet" href="../pabo/pabo.css?v=23">
+<link rel="stylesheet" href="../pabo/pabo.css?v=24">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Pabo op Niveau, volledige toegang", "description": "Adaptief oefenen voor de reken- en wiskundetoets en de toelatingstoetsen aardrijkskunde, geschiedenis en natuur en techniek van de pabo, 12 maanden.", "brand": {"@type": "Brand", "name": "Op Niveau"}, "offers": {"@type": "Offer", "price": "49.00", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://op-niveau.nl/pabo/toegang.html"}}</script>
 </head>
 <body class="on-body vp pabo">
@@ -53,7 +53,8 @@
   <div class="p-toegang">
     <section class="p-kaart p-koop" id="kopen" aria-labelledby="kKop">
       <h2 id="kKop">Koop volledige toegang</h2>
-      <div class="p-bedrag">€49 <small>eenmalig · 12 maanden · inclusief btw</small></div>
+      <div class="p-bedrag" id="kBedrag">€49 <small>eenmalig · 12 maanden · inclusief btw</small></div>
+      <p class="p-actie" id="aInfo" hidden></p>
       <ul class="p-lijst">
         <li>Reken- en wiskundetoets en de toelatingstoetsen aardrijkskunde, geschiedenis en natuur en techniek</li>
         <li>Adaptief oefenen op drie niveaus per onderdeel, met hint en uitleg</li>
@@ -62,6 +63,12 @@
       </ul>
       <label class="p-vinkje"><input type="checkbox" id="kAkkoord"> <span>Ik ga akkoord met de <a href="../voorwaarden.html#pabo" target="_blank" rel="noopener">voorwaarden</a>.</span></label>
       <label class="p-vinkje"><input type="checkbox" id="kAfstand"> <span>Ik wil direct beginnen. Ik weet dat ik daarmee afzie van de bedenktijd van 14 dagen.</span></label>
+      <details class="p-actiecode">
+        <summary>Heb je een actiecode van je studievereniging?</summary>
+        <label for="aIn" class="p-klein">Actiecode</label>
+        <div class="p-coderij"><input id="aIn" class="p-code-in" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Bijvoorbeeld PABLO" maxlength="16"><button type="button" class="on-knop on-knop-vak" id="aGa">Gebruik actiecode</button></div>
+        <p class="p-meld" id="aMeld" role="alert"></p>
+      </details>
       <button type="button" class="on-knop on-knop-actie p-breed" id="kBetaal" disabled>Betaal €49 met iDEAL</button>
       <p class="p-meld" id="kMeld" role="alert"></p>
       <p class="zacht p-klein">Je betaalt veilig via Mollie. Je naam en rekeningnummer komen niet in de oefensite terecht.</p>
@@ -88,8 +95,8 @@
   </div>
 </footer>
 <script src="../config.js"></script>
-<script src="toegang.js?v=1"></script>
-<script src="toegangpagina.js?v=3"></script>
+<script src="toegang.js?v=2"></script>
+<script src="toegangpagina.js?v=4"></script>
 <script src="../js/sociaal.js"></script>
 <script src="../pabo/sociaal-pabo.js?v=1"></script>
 </body>
