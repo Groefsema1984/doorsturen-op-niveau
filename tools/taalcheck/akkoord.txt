@@ -308,6 +308,8 @@ MORFOLOGIK_RULE_NL_NL | Nordmann-den | Klopt. De Nordmann-den groeit van nature 
 MORFOLOGIK_RULE_NL_NL | Nordmannspar | De Nordmann-den (Nordmannspar) is de populairste kerstboom. Hij verliest weinig naalden. Eik, berk en wilg zijn loofbomen.
 MORFOLOGIK_RULE_NL_NL | Noviomagus | Nijmegen heette bij de Romeinen Noviomagus. De hoofdstad van het Romeinse Rijk was Rome.
 MORFOLOGIK_RULE_NL_NL | Odido-hack | ShinyHunters zei de FBI te hebben gehackt. Deze groep zat ook achter de Odido-hack.
+MORFOLOGIK_RULE_NL_NL | Oefenapp | Oefenapp kiezen
+MORFOLOGIK_RULE_NL_NL | Oefenapp | Op Niveau › Voor ouders › Oefenapp kiezen
 MORFOLOGIK_RULE_NL_NL | Olaudah | In 1789 verscheen in Engeland het boek van Olaudah Equiano, een man die als kind tot slaaf was gemaakt. Hij beschreef de wreedheid van de slavernij en vroeg om 
 MORFOLOGIK_RULE_NL_NL | Olaudah | Olaudah Equiano werd als kind in Afrika gevangen en verkocht. In zijn boek uit 1789 schrijft hij over de reis (in eigen woorden): we lagen zo dicht op elkaar da
 MORFOLOGIK_RULE_NL_NL | Olaudah | Olaudah Equiano werd als kind in Afrika gevangen en verkocht. In zijn boek uit 1789 schrijft hij over de reis. In eigen woorden: we lagen zo dicht op elkaar dat
@@ -669,7 +671,11 @@ MORFOLOGIK_RULE_NL_NL | oefenapp | Bijles, huiswerkbegeleiding of een oefenapp: 
 MORFOLOGIK_RULE_NL_NL | oefenapp | Dyscalculie is een stoornis waarbij rekenen en het onthouden van rekenfeiten heel moeilijk blijft, ook met goede hulp. Alleen een deskundige, zoals een orthoped
 MORFOLOGIK_RULE_NL_NL | oefenapp | Een goede oefenapp laat uw kind veel oefenen op het eigen niveau, met uitleg bij elke fout. Dat past als uw kind de stof wel begrijpt, maar nog niet snel of zek
 MORFOLOGIK_RULE_NL_NL | oefenapp | Een oefenapp
+MORFOLOGIK_RULE_NL_NL | oefenapp | Een oefenapp kiezen voor uw kind: zo vergelijkt u
+MORFOLOGIK_RULE_NL_NL | oefenapp | Een oefenapp kiezen voor uw kind: zo vergelijkt u · Op Niveau
 MORFOLOGIK_RULE_NL_NL | oefenapp | Een oefenapp of thuismethode kiezen
+MORFOLOGIK_RULE_NL_NL | oefenapp | Kan ik zomaar overstappen naar een andere oefenapp?
+MORFOLOGIK_RULE_NL_NL | oefenapp | Lees verder: Thuis oefenen basisschool · Bijles of oefenapp · Waarom het werkt
 MORFOLOGIK_RULE_NL_NL | oefenapp | Let bij een oefenapp of thuismethode op deze punten:
 MORFOLOGIK_RULE_NL_NL | oefenapp | Loopt uw kind achter of wilt u extra steun? Het verschil tussen bijles, huiswerkbegeleiding en een oefenapp, en wanneer welke keuze past.
 MORFOLOGIK_RULE_NL_NL | oefenapp | Niet altijd. Als uw kind iets echt niet begrijpt, helpt uitleg van een persoon. Een oefenapp is sterk in veel en gericht oefenen, met uitleg bij fouten.
@@ -678,6 +684,9 @@ MORFOLOGIK_RULE_NL_NL | oefenapp | Praktische hulp voor ouders van basisschoolki
 MORFOLOGIK_RULE_NL_NL | oefenapp | Veel ouders combineren: bijles voor de uitleg en een oefenapp voor het dagelijkse oefenen. Bespreek met de leerkracht wat uw kind nodig heeft. De school ziet va
 MORFOLOGIK_RULE_NL_NL | oefenapp | Vervangt een oefenapp bijles?
 MORFOLOGIK_RULE_NL_NL | oefenapp | Wilt u uw kind thuis laten oefenen naast school? Hoeveel tijd is genoeg, wat werkt volgens onderzoek en hoe kiest u een oefenapp of thuismethode?
+MORFOLOGIK_RULE_NL_NL | oefenapp | Zoekt u een oefenapp of een alternatief voor de app die u nu gebruikt? Zes vragen om oefenapps voor de basisschool eerlijk te vergelijken.
+MORFOLOGIK_RULE_NL_NL | oefenapps | Er zijn veel oefenapps voor de basisschool. Ze lijken op elkaar, maar werken vaak heel anders. Met deze zes vragen vergelijkt u ze zelf, op wat voor uw kind bel
+MORFOLOGIK_RULE_NL_NL | oefenapps | Zoekt u een oefenapp of een alternatief voor de app die u nu gebruikt? Zes vragen om oefenapps voor de basisschool eerlijk te vergelijken.
 MORFOLOGIK_RULE_NL_NL | often | Always, often en never: waar in de zin?
 MORFOLOGIK_RULE_NL_NL | on-knop-rand | on-knop-rand donker
 MORFOLOGIK_RULE_NL_NL | oo | Hak het woord: r, oo, s. Dat zijn 3 klanken.

@@ -177,4 +177,39 @@ export const OUDERS = [
       { v: 'Heeft Op Niveau iets voor kinderen met dyscalculie?', a: 'Ja. In uw account zet u per kind de dyscalculiemodus aan: extra tijd, hulpkaarten bij rekenen en uitleg in kleine stapjes. U heeft daarvoor geen verklaring nodig. Het vervangt geen begeleiding van school of een deskundige.' },
     ],
   },
+  {
+    slug: 'oefenapp-kiezen',
+    kort: 'Oefenapp kiezen',
+    titel: 'Een oefenapp kiezen voor uw kind: zo vergelijkt u',
+    omschrijving: 'Zoekt u een oefenapp of een alternatief voor de app die u nu gebruikt? Zes vragen om oefenapps voor de basisschool eerlijk te vergelijken.',
+    intro: 'Er zijn veel oefenapps voor de basisschool. Ze lijken op elkaar, maar werken vaak heel anders. Met deze zes vragen vergelijkt u ze zelf, op wat voor uw kind belangrijk is.',
+    secties: [
+      { kop: 'Zes vragen om te vergelijken', lijst: [
+        'Past het niveau zich aan uw kind aan, of kiest u zelf een groep?',
+        'Krijgt uw kind uitleg bij een fout? En past die uitleg bij de fout die het maakte?',
+        'Komt oude stof later terug, zodat uw kind het onthoudt?',
+        'Is er een gratis proefperiode of demo, zodat uw kind het eerst kan proberen?',
+        'Voor welke groepen en vakken is de app, en past dat bij uw kind?',
+        'Welke gegevens van uw kind worden bewaard, en kunt u die zelf verwijderen?',
+      ] },
+      { kop: 'Let ook op uw kind zelf', alinea: [
+        'De beste app is de app die uw kind uit zichzelf opent. Kijk een week mee. Wil uw kind verder, of moet u steeds aandringen? Spelletjes en beloningen kunnen helpen, maar let op dat er echt geoefend wordt.',
+      ] },
+      { kop: 'Hoe Op Niveau deze vragen beantwoordt', lijst: [
+        'Uw kind begint per vak met een korte instaptoets. Daarna past het niveau zich aan.',
+        'Bij fouten krijgt uw kind uitleg. Bij Rekenen en Taal past die uitleg bij de denkfout.',
+        'In de meeste vakken komt wat goed gaat terug na 2 dagen, 1 week, 2 weken, 1 maand en 2 maanden.',
+        'U kunt zonder account een paar vragen proberen, en daarna 7 dagen gratis.',
+        'Op Niveau is er voor groep 3 tot en met 6 vwo. Per vak verschilt dat. Voor groep 1 en 2 is er nog niets.',
+        'Op Niveau vraagt geen echte naam en geen e-mailadres van uw kind. U kunt uw account met één klik verwijderen.',
+      ], links: [['Thuis oefenen basisschool', 'ouders/thuis-oefenen-basisschool/'], ['Bijles of oefenapp', 'ouders/bijles-of-oefenapp/'], ['Waarom het werkt', 'wetenschap.html']] },
+      { kop: 'Probeer er twee of drie', alinea: [
+        'Veel apps hebben een gratis proefperiode of demo. Probeer er twee of drie en kijk wat uw kind het fijnst vindt. Overstappen kan altijd.',
+      ] },
+    ],
+    faq: [
+      { v: 'Wat is het verschil tussen een adaptieve app en een app per groep?', a: 'Bij een app per groep kiest u zelf de groep van uw kind. Een adaptieve app kijkt wat uw kind al kan en past het niveau daarop aan. Dat helpt als uw kind voorloopt of juist iets achter zit.' },
+      { v: 'Kan ik zomaar overstappen naar een andere oefenapp?', a: 'Ja. Bij Op Niveau begint uw kind met een instaptoets, zodat het meteen op het eigen niveau oefent. Wat het in een andere app deed, hoeft u niet mee te nemen.' },
+    ],
+  },
 ];
