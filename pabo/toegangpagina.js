@@ -52,7 +52,7 @@
     const prijs = a ? '€' + a.bedrag.replace('.00', '').replace('.', ',') : '€49';
     bedragEl.innerHTML = a ? `<s>€49</s> ${esc(prijs)} <small>met actiecode · eenmalig · 12 maanden · inclusief btw</small>` : '€49 <small>eenmalig · 12 maanden · inclusief btw</small>';
     ainfo.hidden = !a;
-    if (a) ainfo.textContent = `Korting via ${a.vereniging} (actiecode ${a.code}).`;
+    if (a) ainfo.textContent = `Korting met actiecode ${a.code}.`;
     knop.textContent = knopTekst();
   }
   async function controleerActie(code, stil) {
