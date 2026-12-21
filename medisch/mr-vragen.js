@@ -75,7 +75,8 @@
     var s = (Math.round(x * 1000) / 1000).toFixed(3).replace(/\.?0+$/, '');
     var delen = s.split('.');
     if (delen[0].replace('-', '').length > 4) delen[0] = delen[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-    return delen.length > 1 ? delen[0] + ',' + delen[1] : delen[0];
+    var uit = delen.length > 1 ? delen[0] + ',' + delen[1] : delen[0];
+    return uit.replace(/^-/, '\u2212'); /* echt min-teken (checkronde 16) */
   }
   function klok(min) { var u = Math.floor(min / 60) % 24, m = Math.round(min % 60); return (u < 10 ? '0' : '') + u + ':' + (m < 10 ? '0' : '') + m; }
   /* Een afleider exact tonen als dat met hoogstens 3 decimalen kan (0,025), anders afronden op 2 (0,67). */
@@ -897,6 +898,7 @@
   /* Open invoer: lees een getal zoals een student het typt (komma of punt, spaties, eenheid erachter, of een tijd als 14:30). */
   function leesGetal(s, eenheid) {
     s = String(s || '').trim().toLowerCase();
+    s = s.replace(/^[\u2212\u2013]/, '-');
     if (eenheid === 'tijd') { var m = /^(\d{1,2})[:.](\d{2})/.exec(s); return m && +m[1] < 24 && +m[2] < 60 ? +m[1] * 60 + +m[2] : null; }
     s = s.replace(/\s/g, '').replace(/^½/, '0,5').replace(/½/, ',5').replace(/^een ?halve/, '0,5').replace(/[a-zµ%/].*$/, '');
     if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s = s.replace(/\./g, '');
