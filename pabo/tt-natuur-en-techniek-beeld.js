@@ -20,7 +20,25 @@
     'nt-b10': { alt: 'Close-up van een spinnenweb vol kleine waterdruppels in het ochtendlicht.', bron: 'Luc Viatour, 2007. CC BY-SA 3.0' + WC },
     'nt-b11': { alt: 'Foto van de bijna volle maan met lichte en donkere vlekken en kraters.', bron: 'Luc Viatour, 2006. CC BY-SA 3.0' + WC },
     'nt-b12': { alt: 'Foto van groene lichtbanen aan een nachtelijke hemel boven een besneeuwd landschap met bomen.', bron: 'Joshua Strang, Amerikaanse luchtmacht, 2005. Publiek domein' + WC },
-    'nt-b13': { alt: 'Foto van witte stapelwolken met platte onderkanten tegen een blauwe lucht.', bron: 'Michael Jastremski, 2004. CC BY-SA 2.0' + WC }
+    'nt-b13': { alt: 'Foto van witte stapelwolken met platte onderkanten tegen een blauwe lucht.', bron: 'Michael Jastremski, 2004. CC BY-SA 2.0' + WC },
+    'nt-b14': { alt: 'Foto van een witte ijsbeer met een dikke vacht die over de sneeuw loopt.', bron: 'Alan Wilson, 2007. CC BY-SA 3.0' + WC },
+    'nt-b15': { alt: 'Foto van hoge, zuilvormige cactussen in een droog landschap.', bron: 'Tyrv, 2007. CC BY-SA 4.0' + WC },
+    'nt-b16': { alt: 'Foto van een zwaluw met een rode keel en een blauwzwarte rug, op de grond.', bron: 'Andreas Trepte, 2015. CC BY-SA 2.5' + WC },
+    'nt-b17': { alt: 'Foto van een egel met stekels in het gras.', bron: 'Michael Gäbler, 2013. CC BY-SA 3.0' + WC },
+    'nt-b18': { alt: 'Close-up van een oranjebruine spin met een wit kruis op zijn rug, tussen groene takjes.', bron: 'Holger Krisp, 2018. CC BY 3.0' + WC },
+    'nt-b19': { alt: 'Foto door een microscoop: cellen naast elkaar, met in elke cel veel kleine groene bolletjes.', bron: 'Kristian Peters, 2006. CC BY-SA 3.0' + WC },
+    'nt-b20': { alt: 'Tekening van vier vinken met snavels van verschillende vorm en grootte.', bron: 'John Gould, 19e eeuw. Publiek domein' + WC },
+    'nt-b21': { alt: 'Foto van een gloeilamp die brandt, met een gloeiend draadje in het glas.', bron: 'KMJ, 2004. CC BY-SA 3.0' + WC },
+    'nt-b22': { alt: 'Foto van een thermostaat aan de muur, met een schermpje met getallen.', bron: 'Flarn2006, 2008. CC BY-SA 3.0' + WC },
+    'nt-b23': { alt: 'Foto van de lange schaduwen van een paar mensen op het zand.', bron: 'Purityofspirit, 2007. Publiek domein' + WC },
+    'nt-b24': { alt: 'Foto van een potlood in een glas water: onder het wateroppervlak lijkt het potlood geknikt.', bron: 'ShineÆXLVII, 2021. CC BY-SA 4.0' + WC },
+    'nt-b25': { alt: 'Foto van een rond vergrootglas met een zwart handvat.', bron: 'Tomomarusan, 2005. CC BY-SA 3.0' + WC },
+    'nt-b26': { alt: 'Foto van een metalen stemvork met twee tanden.', bron: 'Zephyris, 2007. CC BY-SA 3.0' + WC },
+    'nt-b27': { alt: 'Foto van twee sneeuwschoenen van hout en touw, tegen een houten wand.', bron: 'Onbekende fotograaf, 2015. CC BY-SA 4.0' + WC },
+    'nt-b28': { alt: 'Foto van een spoorbrug over een rivier, van stalen balken die samen veel driehoeken vormen.', bron: 'Jacek Halicki, 2024. CC0' + WC },
+    'nt-b29': { alt: 'Foto van een kompas met een rood-witte naald en de windrichtingen.', bron: 'Evan-Amos, 2010. Publiek domein' + WC },
+    'nt-b31': { alt: 'Afbeelding van alle chromosomen van één cel, genummerd en in paren naast elkaar gelegd.', bron: 'National Human Genome Research Institute. Publiek domein' + WC },
+    'nt-b32': { alt: 'Tekening van een longblaasje met een bloedvaatje vol rode bloedcellen ernaast.', bron: 'NIAID, 2024. Publiek domein' + WC }
   };
   const V = [];
   // q(ld, niv, beeld-id, bijschrift, vraag, goed, [fout, uitleg bij die fout] x3, uitleg, extra)
@@ -240,6 +258,47 @@
   bij('Hoe ontstaat deze regenboog?', 'nt-b02', 'Een dubbele regenboog in Alaska.');
   bij('Wanneer is er een zonsverduistering?', 'nt-b01', 'Een totale zonsverduistering in Frankrijk, 11 augustus 1999.');
   bij('Wat gebeurt er als je stroom laat lopen door een draad die om een ijzeren spijker is gewikkeld?', 'nt-b08', 'IJzervijlsel rond een staafmagneet, uit een natuurkundeboek van 1913.');
+  bij('Hoe is een ijsbeer aangepast aan de kou?', 'nt-b14', 'Een ijsbeer in Alaska.');
+  bij('Waarom heeft een cactus stekels in plaats van gewone bladeren?', 'nt-b15', 'Cactussen in de woestijn van Mexico.');
+  bij('Waarom trekken zwaluwen in het najaar naar Afrika?', 'nt-b16', 'Een boerenzwaluw.');
+  bij('Waarom houdt een egel een winterslaap?', 'nt-b17', 'Een egel.');
+  bij('Waarom is een spin geen insect?', 'nt-b18', 'Een kruisspin.');
+  bij('Waar vindt de fotosynthese plaats in een plantencel?', 'nt-b19', 'Plantencellen van een mos, sterk vergroot door een microscoop.');
+  bij('Hoe ontstaan nieuwe soorten volgens de evolutietheorie?', 'nt-b20', 'Vinken van de Galápagoseilanden, getekend voor Charles Darwin.');
+  bij('Wat bedoelde Darwin met natuurlijke selectie?', 'nt-b20', 'Vinken van de Galápagoseilanden, getekend voor Charles Darwin.');
+  bij('Wat zegt de warme gloeilamp over de energie?', 'nt-b21', 'Een brandende gloeilamp.');
+  bij('Wat doet de thermostaat van een cv-ketel?', 'nt-b22', 'Een thermostaat aan de muur.');
+  bij('Wat is het verschil tussen een broodrooster met een tijdknop en een cv-ketel met een thermostaat?', 'nt-b22', 'Een thermostaat aan de muur.');
+  bij('Hoe ontstaat een schaduw?', 'nt-b23', 'Schaduwen van mensen op een zonnige dag.');
+  bij('Waardoor komt dat?', 'nt-b24', 'Een potlood in een glas water.');
+  bij('Waar moet het voorwerp staan om een vergroot beeld te zien?', 'nt-b25', 'Een loep boven een tekst.');
+  bij('Wat is geluid?', 'nt-b26', 'Een stemvork.');
+  bij('Waarom zakken ze minder diep weg dan met gewone schoenen?', 'nt-b27', 'Sneeuwschoenen.');
+  bij('Waarom kiezen ontwerpers voor driehoeken?', 'nt-b28', 'Een stalen spoorbrug in Polen.');
+  bij('Waarom zie je in kranen en bruggen veel driehoeken?', 'nt-b28', 'Een stalen spoorbrug in Polen.');
+  bij('Waarom wijst een kompasnaald naar het noorden?', 'nt-b29', 'Een kompas.');
+  bij('Hoeveel chromosomen zitten er in een menselijke geslachtscel?', 'nt-b31', 'Alle chromosomen uit één lichaamscel van een man, in paren gelegd.');
+  bij('Waarom hebben geslachtscellen de helft van het gewone aantal chromosomen?', 'nt-b31', 'Alle chromosomen uit één lichaamscel van een man, in paren gelegd.');
+  bij('Waarom hebben de longen heel veel kleine longblaasjes?', 'nt-b32', 'Tekening van longblaasjes.');
+  bij('Waarom zien we vanaf de aarde altijd dezelfde kant van de maan?', 'nt-b11', 'De maan, gezien vanaf de aarde.');
+  bij('Waardoor zien we de maan steeds anders (schijngestalten)?', 'nt-b11', 'De maan, gezien vanaf de aarde.');
+  bij('Bij welke faseovergang komt er warmte vrij?', 'nt-b10', 'Dauwdruppels op een spinnenweb.');
+  bij('Hoe ontstaan dag en nacht?', 'nt-b05', 'De aarde, gezien vanuit de ruimte.');
+  bij('Hoe ontstaat regen?', 'nt-b13', 'Stapelwolken.');
+  bij('Waarom is dat een aanpassing aan de kou?', 'nt-b14', 'Een ijsbeer in Alaska.');
+  bij('Een zwembad lijkt minder diep dan het echt is. Wat is de oorzaak?', 'nt-b24', 'Een potlood in een glas water.');
+  bij('Wat gebeurt er?', 'nt-b24', 'Een potlood in een glas water.');
+  bij('Wat zie je?', 'nt-b25', 'Een loep boven een tekst.');
+  bij('Wat gebeurt er met de schaduw op de muur erachter?', 'nt-b23', 'Schaduwen van mensen op een zonnige dag.');
+  bij('Wanneer brandt een lampje dat op een batterij is aangesloten?', 'nt-b21', 'Een brandende gloeilamp.');
+  bij('Een lamp van 10 W brandt 200 uur. Eén kWh kost €0,30. Wat kost dat?', 'nt-b21', 'Een brandende gloeilamp.');
+  bij('Wat voor systeem is dit?', 'nt-b22', 'Een thermostaat aan de muur.');
+  bij('Wat is voor hen het belangrijkste signaal om te vertrekken?', 'nt-b16', 'Een boerenzwaluw.');
+  bij('Wat heeft een plant nodig voor fotosynthese?', 'nt-b19', 'Plantencellen van een mos, sterk vergroot door een microscoop.');
+  bij('Waarom is fotosynthese onmisbaar voor bijna al het leven op aarde?', 'nt-b19', 'Plantencellen van een mos, sterk vergroot door een microscoop.');
+  bij('Waarom zijn de wanden van de haarvaten (capillairen) heel dun?', 'nt-b32', 'Tekening van longblaasjes met haarvaten eromheen.');
+  bij('Hoeveel chromosomen zitten er na deze celdeling in een zaadcel, en waarom?', 'nt-b31', 'Alle chromosomen uit één lichaamscel van een man, in paren gelegd.');
+  bij('Waarom hebben geslachtscellen maar de helft van het aantal chromosomen?', 'nt-b31', 'Alle chromosomen uit één lichaamscel van een man, in paren gelegd.');
   // BIJ_HIER
 
   T.vragen.push(...V);
