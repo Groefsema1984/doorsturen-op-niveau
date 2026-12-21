@@ -19,7 +19,7 @@ export const TOPO = [
       { v: 'Wat is de hoofdstad van Nederland?', a: 'Amsterdam', u: 'Amsterdam is de hoofdstad. De regering en de koning werken in Den Haag.' },
       { v: 'Hoeveel provincies heeft Nederland?', a: '12', u: 'Nederland heeft 12 provincies, van Groningen in het noorden tot Limburg in het zuiden.' },
     ],
-    tips: ['Hang een kaart van Nederland op een plek waar uw kind vaak langsloopt.', 'Zoek samen op de kaart waar opa en oma wonen, of waar u op vakantie gaat.', 'Vraag onderweg: rijden we nu naar het noorden of naar het zuiden?'],
+    tips: ['Leg of plak een kaart van Nederland op een plek waar uw kind vaak langsloopt.', 'Zoek samen op de kaart waar opa en oma wonen, of waar u op vakantie gaat.', 'Vraag onderweg: rijden we nu naar het noorden of naar het zuiden?'],
     faq: [{ v: 'Wanneer krijgt mijn kind topografie op school?', a: 'Dat verschilt per school en methode. Vaak begint het met de kaart van Nederland in groep 4 of 5. Europa komt meestal in groep 7 en de wereld in groep 8.' }],
   },
   {
@@ -51,7 +51,7 @@ export const TOPO = [
       { v: 'Welke oceaan ligt tussen Europa en Noord-Amerika?', a: 'De Atlantische Oceaan', u: 'De Atlantische Oceaan ligt ten westen van Europa en Afrika.' },
       { v: 'Welk eiland hoort bij het Koninkrijk der Nederlanden: Aruba of Cuba?', a: 'Aruba', u: 'Aruba, Curaçao en Sint Maarten zijn landen binnen het Koninkrijk. Cuba is een eigen land.' },
     ],
-    tips: ['Leer de Waddeneilanden met een ezelsbruggetje: TV Tafel Op Schoot (Texel, Vlieland, Terschelling, Ameland, Schiermonnikoog).', 'Volg samen op de kaart een rivier van begin tot eind.', 'Draai een wereldbol en laat uw kind het werelddeel noemen waar de vinger stopt.'],
+    tips: ['Laat uw kind de Waddeneilanden van west naar oost opzeggen en zelf een ezelsbruggetje bedenken met de beginletters T, V, T, A en S.', 'Volg samen op de kaart een rivier van begin tot eind.', 'Draai een wereldbol en laat uw kind het werelddeel noemen waar de vinger stopt.'],
     faq: [FAQ_METHODE],
   },
   {
@@ -90,7 +90,7 @@ export const TOPO = [
     slug: 'brugklas', groep: 'de brugklas', kort: 'Brugklas',
     titel: 'Topografie in de brugklas: werelddelen en landen verdiepen',
     omschrijving: 'Topo in de brugklas: landen en hoofdsteden per werelddeel, de staten van de VS en dieper per land in Europa. Met voorbeeldvragen en tips voor de toets.',
-    intro: 'In de brugklas hoort topografie bij aardrijkskunde. Uw kind leert alle landen en hoofdsteden per werelddeel en gaat dieper in op landen zoals Duitsland, België en de Verenigde Staten.',
+    intro: 'In de brugklas hoort topografie bij aardrijkskunde. Uw kind leert veel landen en hoofdsteden per werelddeel en gaat dieper in op landen zoals Duitsland, België en de Verenigde Staten.',
     leerstof: ['Landen en hoofdsteden per werelddeel', 'De staten en steden van de Verenigde Staten', 'Duitsland: deelstaten en steden', 'België: provincies en steden', 'Steden in Frankrijk, Spanje, Italië en het Verenigd Koninkrijk'],
     vragen: [
       { v: 'Wat is de hoofdstad van Australië?', a: 'Canberra', u: 'Veel mensen denken Sydney. Sydney is de grootste stad, maar Canberra is de hoofdstad.' },

@@ -1,8 +1,9 @@
 // Zoekpagina's "Engels per groep" op op-niveau.nl (thread 25 Vindbaarheid, deel 3).
 // Leerstof volgt de app Engels op Niveau: niveau 3 = groep 5, 4 = groep 6, 5 = groep 7, 6 = groep 8, 7 = brugklas (DEKKING.md).
+// Niveau eind groep 8: Peil.Engels 2018 (Inspectie van het Onderwijs): lezen en luisteren vaak A2, spreken en schrijven lager.
 // Ouders: "u". Kind (in vragen): "je". Geen prijzen. Bouwen: node tools/vindbaar/bouw.mjs
 
-const FAQ_START = { v: 'Vanaf welke groep krijgt mijn kind Engels?', a: 'Engels is op de basisschool verplicht in groep 7 en 8. Veel scholen beginnen eerder, soms al in groep 1. Vraag de school vanaf welke groep uw kind Engels krijgt.' };
+const FAQ_START = { v: 'Vanaf welke groep krijgt mijn kind Engels?', a: 'Engels is op de basisschool een verplicht vak. De wet zegt niet in welke groep. Bijna alle scholen geven het in ieder geval in groep 7 en 8, en veel scholen beginnen eerder, soms al in groep 1. Vraag de school vanaf welke groep uw kind Engels krijgt.' };
 
 export const ENGELS = [
   {
@@ -41,7 +42,7 @@ export const ENGELS = [
     slug: 'groep-7', groep: 'groep 7', kort: 'Groep 7',
     titel: 'Engels oefenen groep 7: present simple, there is en there are',
     omschrijving: 'Engels in groep 7: de present simple (he plays), don\'t en doesn\'t, wat gebeurt er nu, there is en there are. Met voorbeeldvragen, uitleg en tips.',
-    intro: 'In groep 7 is Engels op elke basisschool verplicht. Uw kind leert de eerste werkwoordstijden en gebruikt Engels in alledaagse situaties: op school, in de winkel en als je vertelt hoe je je voelt.',
+    intro: 'In groep 7 krijgen bijna alle kinderen Engels op school. Uw kind leert de eerste werkwoordstijden en gebruikt Engels in alledaagse situaties: op school, in de winkel en als je vertelt hoe je je voelt.',
     leerstof: ['De present simple: he plays, she watches', 'Don\'t en doesn\'t', 'De present continuous: wat gebeurt er nu?', 'There is, there are, some en any', 'Woorden over school, gevoelens, gezondheid en winkelen', 'Een kort berichtje schrijven'],
     vragen: [
       { v: 'Kies het goede woord: My brother ... football every Saturday. (play / plays)', a: 'plays', u: 'Bij he, she en it komt er in de present simple een -s achter het werkwoord: he plays.' },
@@ -57,7 +58,7 @@ export const ENGELS = [
     slug: 'groep-8', groep: 'groep 8', kort: 'Groep 8',
     titel: 'Engels oefenen groep 8: verleden tijd en vergelijken',
     omschrijving: 'Engels in groep 8: de past simple (went, was, were), vergelijken (bigger, the biggest) en me, him en her. Klaar voor de brugklas, met voorbeeldvragen en uitleg.',
-    intro: 'In groep 8 bereidt uw kind zich voor op Engels in de brugklas. Het leert vertellen wat er gebeurd is, dingen vergelijken en een korte e-mail schrijven. Veel kinderen halen aan het eind van de basisschool ongeveer niveau A1, sommigen al A2.',
+    intro: 'In groep 8 bereidt uw kind zich voor op Engels in de brugklas. Het leert vertellen wat er gebeurd is, dingen vergelijken en een korte e-mail schrijven. Bij lezen en luisteren halen veel kinderen aan het eind van de basisschool al niveau A2. Bij spreken en schrijven is het niveau vaak lager.',
     leerstof: ['De past simple: regelmatig (played) en onregelmatig (went)', 'Was en were, did en didn\'t', 'Vergelijken: bigger, the biggest, more beautiful', 'Always, often en never: waar in de zin?', 'Me, him, her, us en them', 'Een e-mail of kort verslag schrijven'],
     vragen: [
       { v: 'Kies het goede woord: Yesterday I ... to school by bike. (go / went)', a: 'went', u: 'Yesterday betekent gisteren. Dan gebruik je de verleden tijd. Go is onregelmatig: go wordt went.' },
@@ -67,7 +68,7 @@ export const ENGELS = [
       { v: 'Kies het goede woord: Can you help ...? (I / me)', a: 'me', u: 'Na een werkwoord zoals help gebruik je me, him, her, us of them.' },
     ],
     tips: ['Laat uw kind na het weekend in het Engels vertellen wat het gedaan heeft: I went to ...', 'Kijk samen een serie of film in het Engels, eerst met Nederlandse en later met Engelse ondertiteling.', 'Vergelijk dingen in het Engels: Which is bigger, a cat or a mouse?'],
-    faq: [{ v: 'Welk niveau Engels heeft mijn kind aan het eind van groep 8?', a: 'Veel kinderen halen ongeveer niveau A1 van het Europees Referentiekader (ERK). Sommigen zitten al op A2. Dat ligt ook aan hoeveel Engels uw kind thuis hoort en ziet.' }],
+    faq: [{ v: 'Welk niveau Engels heeft mijn kind aan het eind van groep 8?', a: 'Volgens een peiling van de Inspectie van het Onderwijs halen veel kinderen bij lezen en luisteren al niveau A2 van het Europees Referentiekader (ERK). Bij spreken en schrijven is het niveau vaak lager. Hoeveel Engels uw kind thuis hoort en ziet, speelt ook mee.' }],
   },
   {
     slug: 'brugklas', groep: 'de brugklas', kort: 'Brugklas',
