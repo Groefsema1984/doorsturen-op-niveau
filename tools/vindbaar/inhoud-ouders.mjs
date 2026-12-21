@@ -199,9 +199,9 @@ export const OUDERS = [
         'Uw kind begint per vak met een korte instaptoets. Daarna past het niveau zich aan.',
         'Bij fouten krijgt uw kind uitleg. Bij Rekenen en Taal past die uitleg bij de denkfout.',
         'In de meeste vakken komt wat goed gaat terug na 2 dagen, 1 week, 2 weken, 1 maand en 2 maanden.',
-        'U kunt zonder account een paar vragen proberen, en daarna 7 dagen gratis.',
+        'U kunt zonder account een paar vragen proberen. Bij een abonnement zijn de eerste 7 dagen gratis.',
         'Op Niveau is er voor groep 3 tot en met 6 vwo. Per vak verschilt dat. Voor groep 1 en 2 is er nog niets.',
-        'Op Niveau vraagt geen echte naam en geen e-mailadres van uw kind. U kunt uw account met één klik verwijderen.',
+        'Op Niveau vraagt geen echte naam en geen e-mailadres van uw kind. U kunt uw account en alle gegevens zelf verwijderen in het ouderportaal.',
       ], links: [['Thuis oefenen basisschool', 'ouders/thuis-oefenen-basisschool/'], ['Bijles of oefenapp', 'ouders/bijles-of-oefenapp/'], ['Waarom het werkt', 'wetenschap.html']] },
       { kop: 'Probeer er twee of drie', alinea: [
         'Veel apps hebben een gratis proefperiode of demo. Probeer er twee of drie en kijk wat uw kind het fijnst vindt. Overstappen kan altijd.',
