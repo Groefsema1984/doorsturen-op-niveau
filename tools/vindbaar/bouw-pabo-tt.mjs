@@ -73,7 +73,7 @@ const tabel = tb => `<div class="p-tabelwrap"><table class="p-tabel">${tb.titel 
 // Geschikt voor een pagina: meerkeuze, toetsniveau, zonder plaatje (figuur of foto) en geen proeftoetsvraag.
 // Keuring 16 (21-12, PR 180): deze vragen niet op de pagina (verkeerd onderdeel, antwoord staat in de inleiding,
 // of tekst die eerst in de vragenbank verbeterd moet worden). Liever een vraag waarbij het goede antwoord niet het langste is.
-const NIET = /WIC|octrooi|CO₂ vrij|Plinius|NSDAP|cholera|mest|€/i;
+const NIET = /WIC|octrooi|CO₂ vrij|Plinius|NSDAP|cholera|mest|€|landinwaarts|Ruimte voor de Rivier|Toledo|Schuman|Pericles|KNMI/i;
 const langsteGoed = q => q.opties[0].length >= Math.max(...q.opties.slice(1).map(o => o.length));
 const geschikt = q => q.soort === 'mc' && Array.isArray(q.opties) && q.opties.length >= 3 && q.opties.length <= 5 && q.niv === 't' && !q.fig && !q.beeld && !q.vast && !q.combi && !NIET.test(q.v + ' ' + (q.ctx || '') + ' ' + (q.bron || '') + ' ' + q.opties.join(' '));
 
