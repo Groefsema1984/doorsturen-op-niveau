@@ -26,7 +26,59 @@
     'gs-b16': { alt: 'Marmeren beeld van een man in een harnas die zijn arm opheft.', bron: 'Augustus van Prima Porta, Vaticaanse Musea, foto Till Niermann. Publiek domein' + WC },
     'gs-b17': { alt: 'Foto van een grote tempel met zuilen op een rotsachtige heuvel.', bron: 'Foto Steve Swayne, 1978. CC BY 2.0' + WC },
     'gs-b18': { alt: 'Schilderij van een stad aan het water, met kerktorens, poorten en grote wolken.', bron: 'Johannes Vermeer, 1660-1661, Mauritshuis Den Haag. Publiek domein' + WC },
-    'gs-b19': { alt: 'Foto van een lange betonnen muur vol kleurige schilderingen. Aan de andere kant ligt een kale strook grond met soldaten en een tweede muur.', bron: 'Thierry Noir, 1986. CC BY-SA 3.0' + WC }
+    'gs-b19': { alt: 'Foto van een lange betonnen muur vol kleurige schilderingen. Aan de andere kant ligt een kale strook grond met soldaten en een tweede muur.', bron: 'Thierry Noir, 1986. CC BY-SA 3.0' + WC },
+    'gs-b20': { alt: 'Geschilderd portret van een man met baard, een zwarte muts en een brede witte plooikraag.', bron: 'Adriaen Thomasz. Key, rond 1579, Rijksmuseum Amsterdam. Publiek domein' + WC },
+    'gs-b21': { alt: 'Bruine foto in een rond kader van een vrouw met krullend haar in een donkere jurk met een hoge kraag.', bron: 'Max Büttinghausen, tussen 1895 en 1905. Publiek domein' + WC },
+    'gs-b22': { alt: 'Technische tekening van een grote machine met een ketel, een zuiger, stangen en een zwaar vliegwiel.', bron: 'John Robison, naar James Watt, 1822. Publiek domein' + WC },
+    'gs-b23': { alt: 'Zwart-witfoto: een man in een wit pak en met een zwarte muts leest voor van een papier. Om hem heen staan veel mensen.', bron: 'Frans Mendur, 17 augustus 1945. Publiek domein' + WC },
+    'gs-b24': { alt: 'Zwart-witte luchtfoto van een overstroomd gebied: huizen en boerderijen staan tot aan het dak in het water.', bron: 'Foto Agency for International Development, 1953. Publiek domein' + WC },
+    'gs-b25': { alt: 'Geschilderd portret van een man in een zwart pak, zittend in een rode stoel.', bron: 'Johan Heinrich Neuman, 19e eeuw. Publiek domein' + WC },
+    'gs-b26': { alt: 'Deel van een oude, lange kaart met wegen als rode lijnen, rivieren, plaatsnamen in het Latijn en kleine gebouwtjes.', bron: 'Tabula Peutingeriana, kopie uit de middeleeuwen van een Romeinse wegenkaart, uitgave Konrad Miller 1887. Publiek domein' + WC },
+    'gs-b27': { alt: 'Geschilderd portret van een man met een grote zwarte hoed en een gouden ketting.', bron: 'Naar Rogier van der Weyden, rond 1450. Publiek domein' + WC },
+    'gs-b28': { alt: 'Ovale penning: een geknielde zwarte man in ketenen heft zijn handen op. Eromheen staat een tekst in het Engels.', bron: 'Josiah Wedgwood, rond 1786, Museum of Fine Arts Boston. CC0' + WC },
+    'gs-b29': { alt: 'Gravure van een man, van opzij gezien, in een mantel.', bron: 'Onbekende maker, 18e eeuw. Publiek domein' + WC },
+    'gs-b30': { alt: 'Bruine foto van een man met een snor en golvend haar, in een jas met een strik.', bron: 'Onbekende fotograaf, 1864. Publiek domein' + WC },
+    'gs-b31': { alt: 'Zwart-witfoto van een straat vol mensen tussen hoge gebouwen.', bron: 'Amerikaanse overheid, 29 oktober 1929. Publiek domein' + WC },
+    'gs-b32': { alt: 'Oude foto: een plein met kale bomen en in de verte een grote groep mensen. Eronder staat met de hand: Raamplein Amsterdam 25 Februari 1941.', bron: 'Keimpe Sikkema, 25 februari 1941. Publiek domein' + WC },
+    'gs-b33': { alt: 'Zwart-witfoto van een juichende menigte rond een soldaat.', bron: 'Alexander Mackenzie Stirton, Canadees ministerie van Defensie, 1945. Publiek domein' + WC },
+    'gs-b34': { alt: 'Groot marmeren hoofd en andere stukken van een reuzenbeeld, op de binnenplaats van een museum.', bron: 'Yair Haklai, 2009, Musei Capitolini Rome. CC BY-SA 4.0' + WC },
+    'gs-b35': { alt: 'Foto van een open plek met resten van stenen muren tussen bomen.', bron: 'George E. Koronaios, 2020. CC0' + WC },
+    'gs-b36': { alt: 'Foto van een klein houten zeilschip met driehoekige zeilen met een rood kruis.', bron: 'Lopo Pizarro, 2006. CC BY-SA 3.0' + WC },
+    'gs-b37': { alt: 'Gekleurde prent: in een kerk zet een paus een kroon op het hoofd van een geknielde man in een rode mantel.', bron: 'Charles Rochussen, schoolplaat uit 1878-1880, Rijksmuseum Amsterdam. CC0' + WC },
+    'gs-b38': { alt: 'Tekening: een man in een net pak, met om hem heen blije kinderen en een vrouw.', bron: 'Prent uit 1874, Rijksmuseum Amsterdam. CC0' + WC },
+    'gs-b39': { alt: 'Bruine foto van een groep soldaten met geweren en kanonnen, op een open plek bij een bos.', bron: 'Onbekende fotograaf, rond 1880. Publiek domein' + WC },
+    'gs-b40': { alt: 'Foto van de weg over een lange stormvloedkering in zee, met lantaarns en windmolens.', bron: 'W. Bulach, 2017. CC BY-SA 4.0' + WC },
+    'gs-b41': { alt: 'Kaart van Noord-Europa met steden als stippen en handelsroutes als lijnen over de Noordzee en de Oostzee.', bron: 'Doc Brown, 2008. CC BY-SA 3.0' + WC },
+    'gs-b42': { alt: 'Zwart-witfoto van een man in uniform, met een zwarte muts met een adelaar erop.', bron: 'Onbekende fotograaf, tussen 1937 en 1940. Publiek domein' + WC },
+    'gs-b43': { alt: 'Zwart-witfoto van een vergadering: een man wijst op grote luchtfoto’s op een standaard.', bron: 'Amerikaanse overheid, 25 oktober 1962. Publiek domein' + WC },
+    'gs-b44': { alt: 'Prent: in een grote kerk slaan en trekken mannen beelden en altaren kapot, op de grond liggen brokstukken.', bron: 'Frans Hogenberg, 1566. Publiek domein' + WC },
+    'gs-b45': { alt: 'Foto van een oud handgeschreven document in sierlijk schrift.', bron: 'Nationaal Archief, Den Haag, 1648. Publiek domein' + WC },
+    'gs-b46': { alt: 'Schilderij van een groot zeilschip met drie masten en een vlag, met op de achtergrond een stad aan het water.', bron: 'Lorenzo a Castro, vóór 1686. Publiek domein' + WC },
+    'gs-b47': { alt: 'Foto van een oud handgeschreven document in sierlijk schrift, met handtekeningen onderaan.', bron: 'VOC, 1606. Publiek domein' + WC },
+    'gs-b48': { alt: 'Geschilderd portret van een man in een harnas, staand naast een tafel met een helm.', bron: 'Onbekende maker, rond 1613-1620, Rijksmuseum Amsterdam. CC0' + WC },
+    'gs-b49': { alt: 'Kaart van de Atlantische Oceaan met pijlen tussen Europa, Afrika en Amerika.', bron: 'Khobbyyyy, 2025. CC0' + WC },
+    'gs-b50': { alt: 'Zwart-witfoto van een man met een lange baard.', bron: 'Onbekende fotograaf, rond 1875. Publiek domein' + WC },
+    'gs-b51': { alt: 'Zwart-witfoto van een lange tafel met mannen in pakken die papieren tekenen, met veel mensen eromheen.', bron: 'Bundesarchiv, 25 maart 1957. CC BY-SA 3.0 de' + WC },
+    'gs-b52': { alt: 'Schilderij van twee mannen in een kamer met een globe en een kaart op tafel.', bron: 'Christoffel Bisschop, 1863. Publiek domein' + WC },
+    'gs-b53': { alt: 'Foto van de voorkant van een gedrukt document in het Engels.', bron: 'Verdrag van Versailles, Engelse tekst, 1919. Publiek domein' + WC },
+    'gs-b54': { alt: 'Luchtfoto van de resten van een oude stad met rechte straten, met een grote berg op de achtergrond.', bron: 'Carsten Steger. CC BY-SA 4.0' + WC },
+    'gs-b55': { alt: 'Foto van een oudere man met een bril, zittend aan een bureau.', bron: 'Europese Commissie, 1958. CC BY 4.0' + WC },
+    'gs-b56': { alt: 'Foto van een rij gladde, spitse stenen werktuigen in een museumvitrine.', bron: 'Silar, 2019. CC BY-SA 4.0' + WC },
+    'gs-b57': { alt: 'Gravure van een geestelijke met een mijter en een staf, die een kerkgebouw in zijn hand houdt.', bron: 'Prent uit 1630-1677, Rijksmuseum Amsterdam. CC0' + WC },
+    'gs-b58': { alt: 'Prent van bezoekers aan het hof van een vorst, met veel mensen om hen heen.', bron: 'Prent uit een reisverhaal, Leipzig, 1748. Publiek domein' + WC },
+    'gs-b59': { alt: 'Zwart-witfoto van twee mannen in pak die samen een grote vlag met een ster vasthouden.', bron: 'Bert Verhoeff, Anefo, 24 november 1975. CC BY-SA 4.0' + WC },
+    'gs-b60': { alt: 'Foto van een arbeider die een schuine snee maakt in de bast van een boom, waaruit wit sap loopt.', bron: 'Tropenmuseum. CC BY-SA 3.0' + WC },
+    'gs-b61': { alt: 'Schilderij van vijf mannen in zwarte kleding met witte kragen rond een tafel, en een knecht.', bron: 'Frans Hals, 1664. Publiek domein' + WC },
+    'gs-b62': { alt: 'Gekleurde prent van een grote zaal vol mannen in zwarte kleding en hoeden, met vaandels aan het plafond.', bron: 'Schoolplaat uit 1878-1880, Rijksmuseum Amsterdam. CC0' + WC },
+    'gs-b63': { alt: 'Gekleurde prent: een groep edelen in een paleiszaal biedt een vrouw op een troon een document aan.', bron: 'Schoolplaat uit 1878-1880, Rijksmuseum Amsterdam. CC0' + WC },
+    'gs-b64': { alt: 'Gekleurde prent van een graaf met edelen en burgers buiten onder bomen.', bron: 'Schoolplaat uit 1878-1880, Rijksmuseum Amsterdam. CC0' + WC },
+    'gs-b65': { alt: 'Gedenkplaat met vlaggen en de woorden Vryheid, Gelykheid en Broederschap.', bron: 'Prent uit 1795, Rijksmuseum Amsterdam. CC0' + WC },
+    'gs-b66': { alt: 'Zwart-witfoto van een groep vrouwen met hoeden op een stoep, met borden in hun handen.', bron: 'Onbekende fotograaf, februari 1914. Publiek domein' + WC },
+    'gs-b67': { alt: 'Bronzen plaquette met het hoofd van een oudere man met een bril en de tekst: Vader der Ouden van Dagen.', bron: 'Plaquette, Rijksmuseum Amsterdam. CC0' + WC },
+    'gs-b68': { alt: 'Middeleeuwse miniatuur: boeren ploegen en snoeien op akkers voor een groot kasteel.', bron: 'Gebroeders Van Limburg, Très Riches Heures, 1412-1416. Publiek domein' + WC },
+    'gs-b69': { alt: 'Middeleeuwse miniatuur: een boer zaait en een ander eggt een akker, met een kasteel aan de overkant van een rivier.', bron: 'Gebroeders Van Limburg, Très Riches Heures, 1412-1416. Publiek domein' + WC },
+    'gs-b70': { alt: 'Zwart-witfoto van een grote menigte ’s avonds voor een gebouw met verlichte ramen.', bron: 'Bundesarchiv, Berlijn, januari 1933. CC BY-SA 3.0 de' + WC },
+    'gs-b71': { alt: 'Geschilderd portret van een man met lang donker haar en een witte bef, in zwarte kleding.', bron: 'Naar Jan de Baen, 17e eeuw, Rijksmuseum Amsterdam. Publiek domein' + WC }
   };
   const V = [];
   // q(ld, niv, beeld-id, bijschrift, vraag, goed, [fout, uitleg bij die fout] x3, uitleg, extra)
@@ -201,6 +253,149 @@
      ['Om de grens tussen Duitsland en Polen te markeren', 'De muur liep dwars door Berlijn, tussen Oost- en West-Berlijn.'],
      ['Om de stad te beschermen tegen overstromingen van de rivier', 'De muur stond midden in de stad en was een grens tussen twee landen, geen dijk.']],
     'Na 1945 vluchtten veel Oost-Duitsers via Berlijn naar het Westen. In 1961 bouwde de DDR de muur om dat te stoppen. In 1989 ging de muur open.');
+
+  // Bestaande vragen krijgen een echte afbeelding erbij. Hun tekstbron of context blijft staan.
+  // De vraag wordt gezocht op de precieze vraagtekst; staat die er niet (meer), dan meldt de controle dat (T.beeldMis).
+  T.beeldMis = T.beeldMis || [];
+  const bij = (v, id, bijschrift) => {
+    const t = T.vragen.find(x => x.v === v && !x.beeld);
+    if (!t || !B[id]) { T.beeldMis.push(v + ' (' + id + ')'); return; }
+    t.beeld = Object.assign({ id, bijschrift }, B[id]);
+  };
+  bij('Waarom wordt hij de Vader des Vaderlands genoemd?', 'gs-b20', 'Willem van Oranje, geschilderd rond 1579.');
+  bij('Over de Opstand worden twee uitspraken gedaan. Uitspraak 1: Willem van Oranje werd in 1584 in Delft vermoord. Uitspraak 2: Het Plakkaat van Verlatinghe werd in 1581 afgekondigd. Welke uitspraak is juist?', 'gs-b20', 'Willem van Oranje, geschilderd rond 1579.');
+  bij('Waarvoor zette Aletta Jacobs zich in?', 'gs-b21', 'Aletta Jacobs, gefotografeerd rond 1900.');
+  bij('Aletta Jacobs was de eerste vrouw in Nederland die …', 'gs-b21', 'Aletta Jacobs, gefotografeerd rond 1900.');
+  bij('Wat was het gevolg van deze actie van Aletta Jacobs?', 'gs-b21', 'Aletta Jacobs, gefotografeerd rond 1900.');
+  bij('Wat maakte de stoommachine mogelijk?', 'gs-b22', 'Tekening van een stoommachine van James Watt uit 1782.');
+  bij('Wie riep in 1945 de onafhankelijkheid van Indonesië uit?', 'gs-b23', 'Jakarta, 17 augustus 1945: de proclamatie wordt voorgelezen.');
+  bij('Hoe reageerde Nederland eerst op deze verklaring?', 'gs-b23', 'Jakarta, 17 augustus 1945: de proclamatie wordt voorgelezen.');
+  bij('Over de dekolonisatie van Indonesië worden twee uitspraken gedaan. Uitspraak 1: Indonesië riep in 1945 de onafhankelijkheid uit. Uitspraak 2: Nederland erkende die onafhankelijkheid nog in hetzelfde jaar. Welke uitspraak is juist?', 'gs-b23', 'Jakarta, 17 augustus 1945: de proclamatie wordt voorgelezen.');
+  bij('In welke eeuw en in welk decennium viel de watersnoodramp van 1953?', 'gs-b24', 'Een overstroomd dorp in Zeeland, februari 1953.');
+  bij('Wat regelde de Grondwet van 1848?', 'gs-b25', 'Thorbecke, die de nieuwe grondwet van 1848 opstelde.');
+  bij('Wat veranderde er door de grondwet van 1848?', 'gs-b25', 'Thorbecke, die de nieuwe grondwet van 1848 opstelde.');
+  bij('Wat betekent deze regel uit de grondwet van 1848?', 'gs-b25', 'Thorbecke, de staatsman die de grondwet van 1848 opstelde.');
+  bij('Wat was de limes?', 'gs-b26', 'Een Romeinse wegenkaart. Op deze uitsnede staat Noviomagi: Nijmegen aan de Rijn.');
+  bij('Hoe beïnvloedden de Romeinen de Germanen langs de limes?', 'gs-b26', 'Een Romeinse wegenkaart met Noviomagi (Nijmegen) aan de Rijn.');
+  bij('Hoe maakten de Bourgondische hertogen van hun gebieden in de Nederlanden meer één geheel?', 'gs-b27', 'Hertog Filips de Goede van Bourgondië, rond 1450.');
+  bij('Wat deden de Bourgondische hertogen om hun gebieden meer tot één staat te maken?', 'gs-b27', 'Hertog Filips de Goede, de vader van Karel de Stoute, rond 1450.');
+  bij('Wat is abolitionisme?', 'gs-b28', 'Een penning uit Engeland, rond 1786. De tekst betekent: “Ben ik geen mens en een broeder?”');
+  bij('Welk motief speelde mee bij de afschaffing van de slavernij?', 'gs-b28', 'Een penning uit Engeland, rond 1786. De tekst betekent: “Ben ik geen mens en een broeder?”');
+  bij('Welke drie zijn dat?', 'gs-b29', 'De Franse schrijver Montesquieu (1689-1755).');
+  bij('Welk gevaar ziet de schrijver?', 'gs-b29', 'De Franse schrijver Montesquieu (1689-1755).');
+  bij('Wat liet Multatuli zien in zijn boek Max Havelaar uit 1860?', 'gs-b30', 'Eduard Douwes Dekker, die schreef onder de naam Multatuli, in 1864.');
+  bij('Waartegen protesteerde Multatuli met dit boek?', 'gs-b30', 'Eduard Douwes Dekker (Multatuli) in 1864.');
+  bij('Wat was een gevolg van de wereldcrisis in de jaren dertig?', 'gs-b31', 'Een menigte voor de beurs in New York, oktober 1929.');
+  bij('Hoe hielp de crisis van de jaren dertig Hitler aan de macht?', 'gs-b31', 'Een menigte voor de beurs in New York, oktober 1929.');
+  bij('Waartegen protesteerden de stakers in Amsterdam in februari 1941?', 'gs-b32', 'Het Raamplein in Amsterdam op 25 februari 1941.');
+  bij('Wat was een gevolg van de Februaristaking?', 'gs-b32', 'Het Raamplein in Amsterdam op 25 februari 1941.');
+  bij('Wanneer werd Nederland bevrijd?', 'gs-b33', 'Inwoners van Utrecht vieren de komst van Canadese soldaten.');
+  bij('Welke keizer gaf de christenen deze vrijheid?', 'gs-b34', 'Hoofd van een reuzenbeeld van een Romeinse keizer, gemaakt in het begin van de 4e eeuw.');
+  bij('Wat veranderde er daardoor voor de christenen in het Romeinse Rijk?', 'gs-b34', 'Hoofd van een reuzenbeeld van keizer Constantijn, begin 4e eeuw.');
+  bij('Welk idee uit het oude Griekenland gebruiken we nog steeds?', 'gs-b35', 'De Pnyx, een heuvel in Athene. In de 5e eeuw v.C. kwamen hier duizenden burgers bijeen.');
+  bij('Welk idee uit de Griekse oudheid herken je in deze bron?', 'gs-b35', 'De Pnyx in Athene, waar de burgers bijeenkwamen om te besluiten.');
+  bij('Wat maakte de ontdekkingsreizen technisch mogelijk?', 'gs-b36', 'Een nagebouwde karveel op de Taag bij Lissabon.');
+  bij('Waarom konden Europese schepen rond 1500 verder de oceaan op dan eerder?', 'gs-b36', 'Een nagebouwde karveel op de Taag bij Lissabon.');
+  bij('Karel de Grote werd in 800 tot keizer gekroond. Bij welk tijdvak en welke periode hoort dat?', 'gs-b37', 'Een schoolplaat uit de 19e eeuw over de kroning van Karel de Grote.');
+  bij('Wat regelde dit Kinderwetje?', 'gs-b38', 'Een prent uit 1874 met de tekst “Leve mijnheer Van Houten”.');
+  bij('Wat was een gevolg van de grens die deze wet trok?', 'gs-b38', 'Een prent uit 1874 met de tekst “Leve mijnheer Van Houten”.');
+  bij('Waarom bracht Nederland rond 1900 met oorlogen, zoals in Atjeh, heel Indonesië onder zijn gezag?', 'gs-b39', 'Soldaten van het Nederlandse leger in Atjeh, rond 1880.');
+  bij('Wat was het doel van de Deltawerken die daarna gebouwd werden?', 'gs-b40', 'De Oosterscheldekering, onderdeel van de Deltawerken, klaar in 1986.');
+  bij('Wat was de Hanze?', 'gs-b41', 'Kaart van de belangrijkste Hanzesteden en hun handelsroutes.');
+  bij('Waarom sloten steden als Kampen, Deventer en Zwolle zich aan bij de Hanze?', 'gs-b41', 'Kaart van de belangrijkste Hanzesteden en hun handelsroutes.');
+  bij('Hoe noemen we de beweging van Mussolini?', 'gs-b42', 'Benito Mussolini, rond 1938.');
+  bij('Welk kenmerk hadden deze twee regimes gemeen?', 'gs-b42', 'Benito Mussolini, de leider van Italië, rond 1938.');
+  bij('Waarom was deze crisis zo gevaarlijk?', 'gs-b43', 'De VS laten in de Verenigde Naties luchtfoto’s van raketbases op Cuba zien, oktober 1962.');
+  bij('Welk gevolg van de landbouwrevolutie zie je terug in de hunebedden?', 'gs-b08', 'Een hunebed bij Borger in Drenthe.');
+  bij('Wat is een kenmerk van de Grieks-Romeinse cultuur?', 'gs-b17', 'Het Parthenon in Athene, gebouwd in de 5e eeuw v.C.');
+  bij('Welke uitspraak past bij het absolutisme?', 'gs-b11', 'Lodewijk XIV, geschilderd in 1701.');
+  bij('Wat beschrijft deze bron?', 'gs-b15', 'Een tekening van tegenstanders van de slavenhandel, rond 1789: zo werden mensen in een schip gelegd.');
+  bij('Wat is een gevolg, en geen oorzaak, van de Franse Revolutie?', 'gs-b14', 'De bestorming van de Bastille in Parijs, 14 juli 1789.');
+  bij('Waar stond de Berlijnse Muur voor?', 'gs-b19', 'De Berlijnse Muur, gezien vanuit West-Berlijn, 1986.');
+  bij('In welk jaar viel de Berlijnse Muur?', 'gs-b19', 'De Berlijnse Muur, gezien vanuit West-Berlijn, 1986.');
+  bij('Wat gebeurde er tijdens de Beeldenstorm van 1566?', 'gs-b44', 'Prent van Frans Hogenberg uit 1566 over de kerk van Antwerpen.');
+  bij('In welk jaar erkende Spanje de Republiek der Zeven Verenigde Nederlanden als onafhankelijke staat?', 'gs-b45', 'Een bladzijde van het verdrag van Münster uit het Nationaal Archief.');
+  bij('Waarom werd in 1602 de VOC opgericht?', 'gs-b46', 'Een Oost-Indiëvaarder voor de kust bij Hoorn, 17e eeuw.');
+  bij('Hoe kon zo iemand meedelen in de winst van de VOC?', 'gs-b47', 'Een bewijs van inleg in de VOC uit 1606.');
+  bij('Hoe kon de VOC in 1602 genoeg geld verzamelen voor zulke tochten?', 'gs-b47', 'Een bewijs van inleg in de VOC uit 1606.');
+  bij('Wat was de rol van de stadhouder in de Republiek?', 'gs-b48', 'Maurits van Oranje, stadhouder van 1585 tot 1625.');
+  bij('Welke rol had de stadhouder in de Republiek?', 'gs-b48', 'Maurits van Oranje, stadhouder van 1585 tot 1625.');
+  bij('Wat was de driehoekshandel?', 'gs-b49', 'Kaart met handelsroutes over de Atlantische Oceaan.');
+  bij('Waarom werden tot slaaf gemaakte Afrikanen naar Amerika gebracht?', 'gs-b49', 'Kaart met handelsroutes over de Atlantische Oceaan.');
+  bij('Wat is het verband tussen de industriële revolutie en de opkomst van het socialisme?', 'gs-b50', 'Ferdinand Domela Nieuwenhuis, een van de eerste socialisten in Nederland.');
+  bij('Waarom streden socialisten en de vrouwenbeweging rond 1900 allebei voor algemeen kiesrecht?', 'gs-b50', 'Ferdinand Domela Nieuwenhuis, socialist, rond 1875.');
+  bij('Welk gevolg had dit verdrag voor Nederland?', 'gs-b51', 'In Rome worden de verdragen getekend, 25 maart 1957.');
+  bij('Waarom zochten kooplieden uit Holland zo’n noordelijke route?', 'gs-b52', 'Een schilderij uit 1863 van Willem Barentsz en Jacob van Heemskerck die hun reis voorbereiden.');
+  bij('Welke van deze is een diepere oorzaak van de Tweede Wereldoorlog, en niet de aanleiding?', 'gs-b53', 'De voorkant van het Verdrag van Versailles uit 1919.');
+  bij('Uit welk tijdvak kan deze stad het best komen?', 'gs-b54', 'De resten van Pompeji, een stad die in het jaar 79 onder de as van de Vesuvius verdween.');
+  bij('Welk doel had dit plan volgens de bron?', 'gs-b55', 'Robert Schuman, Frans minister van Buitenlandse Zaken.');
+  bij('Waarvoor gebruikten mensen in de prehistorie vuursteen vooral?', 'gs-b56', 'Bijlen van vuursteen uit de nieuwe steentijd, rond 3000 v.C.');
+  bij('Wat kun je uit deze vondsten afleiden over de mensen die hier woonden?', 'gs-b56', 'Bijlen van vuursteen van de eerste boeren, rond 3000 v.C.');
+  bij('Wie was Willibrord?', 'gs-b57', 'Willibrord op een prent uit de 17e eeuw.');
+  bij('In welke stad vestigde Willibrord rond 695 zijn bisschopszetel?', 'gs-b57', 'Willibrord op een prent uit de 17e eeuw.');
+  bij('Hoe probeerden missionarissen als Willibrord en Bonifatius de Friezen te bekeren?', 'gs-b57', 'Willibrord op een prent uit de 17e eeuw.');
+  bij('Wat was daarom een belangrijke reden voor Portugal en Spanje om ontdekkingsreizen te maken?', 'gs-b58', 'Een prent uit 1748: Vasco da Gama bij de vorst van Calicut in India, in 1498.');
+  bij('Waarom zochten de Portugezen in de 15e eeuw een zeeroute naar Azië?', 'gs-b58', 'Een prent uit 1748: Vasco da Gama bij de vorst van Calicut in India, in 1498.');
+  bij('Wanneer werd Suriname onafhankelijk?', 'gs-b59', 'Surinaamse politici met de nieuwe vlag van hun land.');
+  bij('Waarom waren koloniën belangrijk voor industriële landen?', 'gs-b60', 'Een rubberboom wordt afgetapt op een plantage in Indonesië.');
+  bij('Wie bestuurden de steden in de Republiek?', 'gs-b61', 'Frans Hals schilderde deze bestuurders van een armenhuis in Haarlem in 1664.');
+  bij('Wie hadden in de steden van de Republiek de macht?', 'gs-b61', 'Frans Hals schilderde deze bestuurders van een armenhuis in Haarlem in 1664.');
+  bij('Waarin was de Republiek in de 17e eeuw anders dan de meeste andere Europese landen?', 'gs-b62', 'De Grote Zaal op het Binnenhof in Den Haag tijdens de grote vergadering van 1651.');
+  bij('Welk kenmerk van de Republiek zie je in deze bron?', 'gs-b62', 'Een vergadering van afgevaardigden van de gewesten in Den Haag, 1651.');
+  bij('Waarom kwamen de Nederlanden in opstand tegen Filips II?', 'gs-b63', 'Edelen bieden in 1566 een smeekschrift aan landvoogdes Margaretha van Parma aan.');
+  bij('Welke zin beschrijft een oorzaak van de Opstand tegen Filips II?', 'gs-b63', 'Edelen bieden in 1566 een smeekschrift aan landvoogdes Margaretha van Parma aan.');
+  bij('Waarom gaf een heer zoals een graaf stadsrechten aan een stad?', 'gs-b64', 'Graaf Floris V van Holland met zijn gevolg, op een schoolplaat uit de 19e eeuw.');
+  bij('Wat gebeurde er in 1795 in Nederland?', 'gs-b65', 'Een gedenkplaat uit januari 1795.');
+  bij('Wat wilden deze patriotten?', 'gs-b65', 'Een gedenkplaat uit januari 1795.');
+  bij('Wat wilden de patriotten volgens deze bron?', 'gs-b65', 'Een gedenkplaat uit januari 1795.');
+  bij('In welk jaar kregen vrouwen ook actief kiesrecht?', 'gs-b66', 'Een actie voor vrouwenkiesrecht in februari 1914.');
+  bij('Wat bedoelden ouderen met “van Drees trekken”?', 'gs-b67', 'Een plaquette van Willem Drees, minister-president van 1948 tot 1958.');
+  bij('Wat is een voorbeeld van continuïteit van de middeleeuwen tot rond 1850?', 'gs-b68', 'Boeren aan het werk bij een kasteel, uit een getijdenboek van rond 1415.');
+  bij('Wat betekende het dat zo’n boer horig was?', 'gs-b69', 'Boeren aan het werk op het land van een heer, uit een getijdenboek van rond 1415.');
+  bij('Wat is een kenmerk van het nationaalsocialisme?', 'gs-b70', 'Aanhangers van Hitler in Berlijn op 30 januari 1933, de dag dat hij rijkskanselier werd.');
+  bij('Welk kenmerk hoort bij het nationaalsocialisme?', 'gs-b70', 'Aanhangers van Hitler in Berlijn op 30 januari 1933, de dag dat hij rijkskanselier werd.');
+  bij('Welke gebeurtenis hoort bij de tijd van regenten en vorsten (1600-1700)?', 'gs-b71', 'Johan de Witt (1625-1672), raadpensionaris van Holland.');
+  bij('Waarin week de Republiek in de 17e eeuw af van landen als Frankrijk?', 'gs-b71', 'Johan de Witt, raadpensionaris van Holland van 1653 tot 1672.');
+  bij('Over de emancipatie van vrouwen worden twee uitspraken gedaan. Uitspraak 1: Aletta Jacobs was de eerste vrouw die officieel als student aan een Nederlandse universiteit werd toegelaten. Uitspraak 2: Vrouwen kregen in Nederland in 1848 kiesrecht. Welke uitspraak is juist?', 'gs-b21', 'Aletta Jacobs, gefotografeerd rond 1900.');
+  bij('Welke rol speelde de nationalistische beweging in Indonesië?', 'gs-b23', 'Jakarta, 17 augustus 1945: de proclamatie wordt voorgelezen.');
+  bij('Wat betekent ministeriële verantwoordelijkheid, sinds 1848 in de Grondwet?', 'gs-b25', 'Thorbecke, de staatsman die de grondwet van 1848 opstelde.');
+  bij('Wat was deze Februaristaking?', 'gs-b32', 'Het Raamplein in Amsterdam op 25 februari 1941.');
+  bij('Over Nederland in de Tweede Wereldoorlog worden twee uitspraken gedaan. Uitspraak 1: Nederland werd in mei 1940 binnengevallen door Duitsland. Uitspraak 2: Het zuiden van Nederland werd in mei 1945 als laatste bevrijd. Welke uitspraak is juist?', 'gs-b33', 'Inwoners van Utrecht vieren de komst van Canadese soldaten.');
+  bij('Waarom wordt de Koude Oorlog zo genoemd?', 'gs-b43', 'De VS laten in de Verenigde Naties luchtfoto’s van raketbases op Cuba zien, oktober 1962.');
+  bij('Wat was de Koude Oorlog?', 'gs-b19', 'De Berlijnse Muur, gezien vanuit West-Berlijn, 1986.');
+  bij('Hoe noemen we zo’n staat?', 'gs-b42', 'Benito Mussolini, leider van het fascistische Italië, rond 1938.');
+  bij('Welke Nederlandse compagnie had in de zeventiende eeuw het alleenrecht op de handel op West-Afrika en Amerika, ook in tot slaaf gemaakte mensen?', 'gs-b49', 'Kaart met handelsroutes over de Atlantische Oceaan.');
+  bij('Wat laat deze bron zien over hoe men toen naar tot slaaf gemaakte mensen keek?', 'gs-b49', 'Kaart met handelsroutes over de Atlantische Oceaan.');
+  bij('Wat laat deze bron zien over de afschaffing van de slavernij door Nederland?', 'gs-b28', 'Een penning uit Engeland, rond 1786. De tekst betekent: “Ben ik geen mens en een broeder?”');
+  bij('Wat gaf deze afspraak de VOC?', 'gs-b46', 'Een Oost-Indiëvaarder voor de kust bij Hoorn, 17e eeuw.');
+  bij('Wat was een gevolg van de VOC-handel voor de bewoners van de Molukken?', 'gs-b46', 'Een schip van de VOC voor de kust bij Hoorn, 17e eeuw.');
+  bij('Hoe heette deze vergadering?', 'gs-b27', 'Hertog Filips de Goede van Bourgondië, rond 1450.');
+  bij('Wat laat deze bron zien over de kerstening van de Friezen?', 'gs-b57', 'Willibrord op een prent uit de 17e eeuw. Bonifatius zette zijn werk bij de Friezen voort.');
+  bij('Welke motieven voor de ontdekkingsreizen herken je in deze bron?', 'gs-b58', 'Een prent uit 1748: Europese ontdekkingsreizigers bij een vorst in India.');
+  bij('Waarom ontstonden veel middeleeuwse handelssteden langs rivieren?', 'gs-b41', 'Kaart van de belangrijkste Hanzesteden en hun handelsroutes.');
+  bij('Welk systeem bekritiseert Multatuli in deze bron?', 'gs-b30', 'Eduard Douwes Dekker (Multatuli) in 1864.');
+  bij('Multatuli was zelf ambtenaar op Java geweest. Wat zegt dat over deze bron?', 'gs-b30', 'Eduard Douwes Dekker (Multatuli) in 1864.');
+  bij('Wat vonden denkers van de Verlichting?', 'gs-b29', 'Montesquieu (1689-1755), een van de denkers van de Verlichting.');
+  bij('Waarom werkten zoveel kinderen in fabrieken?', 'gs-b38', 'Een prent uit 1874 over fabriekskinderen.');
+  bij('Waarom was deze wet maar een eerste stap tegen kinderarbeid?', 'gs-b38', 'Een prent uit 1874 met de tekst “Leve mijnheer Van Houten”.');
+  bij('Waarom wilden Europese landen toen koloniën in Afrika en Azië?', 'gs-b60', 'Een rubberboom wordt afgetapt op een plantage in Indonesië.');
+  bij('Welke vorst is een bekend voorbeeld van absolutisme?', 'gs-b11', 'Een Franse koning, geschilderd in 1701.');
+  bij('Hoe liet Lodewijk XIV zijn macht zien?', 'gs-b11', 'Lodewijk XIV, geschilderd in 1701.');
+  bij('Welke kritiek had Maarten Luther op de katholieke kerk?', 'gs-b12', 'Maarten Luther, geschilderd door Lucas Cranach in 1529.');
+  bij('Tegen welke gewoonte van de katholieke kerk was deze kritiek gericht?', 'gs-b12', 'Maarten Luther, geschilderd door Lucas Cranach in 1529.');
+  bij('Welk gevolg had dat voor de Reformatie?', 'gs-b07', 'Een van de eerste boeken die met losse letters is gedrukt, rond 1455.');
+  bij('Wie bouwden de hunebedden in Drenthe?', 'gs-b08', 'Een hunebed bij Borger in Drenthe.');
+  bij('Wat was een gevolg van de Franse Revolutie van 1789?', 'gs-b14', 'De bestorming van de Bastille in Parijs, 14 juli 1789.');
+  bij('Wat is het hofstelsel?', 'gs-b69', 'Boeren aan het werk op het land van een heer, uit een getijdenboek van rond 1415.');
+  bij('Waarom was het hofstelsel nodig in de vroege middeleeuwen?', 'gs-b69', 'Boeren aan het werk op het land van een heer, uit een getijdenboek van rond 1415.');
+  bij('Wat is modern imperialisme?', 'gs-b39', 'Soldaten van het Nederlandse leger in Atjeh, rond 1880.');
+  bij('Welke rol speelde nationalisme bij dit moderne imperialisme?', 'gs-b39', 'Soldaten van het Nederlandse leger in Atjeh, rond 1880.');
+  bij('Waarom gebruikte Karel de Grote het leenstelsel?', 'gs-b37', 'Een schoolplaat uit de 19e eeuw over de kroning van Karel de Grote.');
+  bij('Wat waren stadsrechten?', 'gs-b64', 'Graaf Floris V van Holland met zijn gevolg, op een schoolplaat uit de 19e eeuw.');
+  bij('Welk voorbeeld past bij de stedelijke cultuur van de 17e eeuw in de Republiek?', 'gs-b09', 'Een groot groepsportret uit 1642 van Rembrandt, nu bekend als De Nachtwacht.');
+  bij('Waarom maakten schilders in de Republiek veel schilderijen van gewone burgers en het dagelijks leven?', 'gs-b09', 'Een groot groepsportret uit 1642 van Rembrandt, nu bekend als De Nachtwacht.');
+  bij('Waarom zijn er uit de Gouden Eeuw zoveel schilderijen van huiskamers, schutters en landschappen, en weinig van heiligen?', 'gs-b18', 'Een schilderij van Johannes Vermeer, rond 1660.');
+  // BIJ_HIER
 
   T.vragen.push(...V);
 })();

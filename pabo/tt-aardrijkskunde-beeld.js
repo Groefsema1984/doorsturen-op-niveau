@@ -206,5 +206,27 @@
      ['De akker zo steil mogelijk maken, zodat het water snel weg is', 'Snel stromend water neemt juist meer grond mee.']],
     'Planten breken de val van de regen en hun wortels houden de grond bij elkaar. Ook terrassen of akkers dwars op de helling helpen.');
 
+  // Bestaande vragen krijgen een echte afbeelding erbij. Hun tekstbron of context blijft staan.
+  // De vraag wordt gezocht op de precieze vraagtekst; staat die er niet (meer), dan meldt de controle dat (T.beeldMis).
+  T.beeldMis = T.beeldMis || [];
+  const bij = (v, id, bijschrift) => {
+    const t = T.vragen.find(x => x.v === v && !x.beeld);
+    if (!t || !B[id]) { T.beeldMis.push(v + ' (' + id + ')'); return; }
+    t.beeld = Object.assign({ id, bijschrift }, B[id]);
+  };
+  bij('Hoe verklaar je dat?', 'ak-b01', 'Satellietfoto van Egypte en de rivier de Nijl.');
+  bij('Hoe kunnen boeren daar toch gewassen verbouwen?', 'ak-b01', 'Satellietfoto van Egypte en de rivier de Nijl.');
+  bij('Waarom komen orkanen vooral in de late zomer en de herfst voor?', 'ak-b03', 'Satellietfoto van orkaan Katrina boven de Golf van Mexico, augustus 2005.');
+  bij('Waarom is het rond de evenaar het hele jaar warm?', 'ak-b04', 'Bos in het Amazonegebied ten noorden van Manaus, Brazilië.');
+  bij('Waarom zijn er in IJsland veel vulkanen?', 'ak-b05', 'Een lange rotswand bij Þingvellir in IJsland.');
+  bij('Welke algemene kennis verklaart dat?', 'ak-b05', 'Een lange rotswand bij Þingvellir in IJsland.');
+  bij('Wat zijn exogene krachten?', 'ak-b08', 'De Grote Aletschgletsjer in Zwitserland, 2008.');
+  bij('Wat is erosie?', 'ak-b12', 'Een geul in een akker na een zware regenbui.');
+  bij('Hoe is een rivierdelta, zoals die van de Rijn en de Maas, ontstaan?', 'ak-b09', 'Satellietfoto van de delta van de Ganges en de Brahmaputra.');
+  bij('Hoe ontstaat een delta?', 'ak-b09', 'Satellietfoto van de delta van de Ganges en de Brahmaputra.');
+  bij('Wat verklaart vooral dat er in Bangladesh zoveel mensen wonen?', 'ak-b09', 'Satellietfoto van de delta van de Ganges en de Brahmaputra in Bangladesh.');
+  bij('Wat waren de Deltawerken?', 'ak-b10', 'De Maeslantkering in de Nieuwe Waterweg bij Hoek van Holland.');
+  // BIJ_HIER
+
   T.vragen.push(...V);
 })();

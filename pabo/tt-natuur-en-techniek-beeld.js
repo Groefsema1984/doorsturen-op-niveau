@@ -224,5 +224,23 @@
     V.filter(q => q.v === b).forEach(q => { q.tw = tw; });
   });
 
+  // Bestaande vragen krijgen een echte afbeelding erbij. Hun tekstbron of context blijft staan.
+  // De vraag wordt gezocht op de precieze vraagtekst; staat die er niet (meer), dan meldt de controle dat (T.beeldMis).
+  T.beeldMis = T.beeldMis || [];
+  const bij = (v, id, bijschrift) => {
+    const t = T.vragen.find(x => x.v === v && !x.beeld);
+    if (!t || !B[id]) { T.beeldMis.push(v + ' (' + id + ')'); return; }
+    t.beeld = Object.assign({ id, bijschrift }, B[id]);
+  };
+  bij('Waarom hebben bloemen die door insecten worden bestoven vaak felle kleuren en nectar?', 'nt-b07', 'Een honingbij op een bloem.');
+  bij('Wat is bestuiving bij planten?', 'nt-b07', 'Een honingbij op een bloem.');
+  bij('Wat is het verschil tussen een ster en een planeet?', 'nt-b06', 'De planeet Saturnus, gefotografeerd door de ruimtesonde Cassini, 2008.');
+  bij('Wat zorgt ervoor dat de planeten om de zon blijven draaien?', 'nt-b06', 'De planeet Saturnus, gefotografeerd door de ruimtesonde Cassini, 2008.');
+  bij('Waarom kiezen fabrikanten voor aluminium?', 'nt-b09', 'Een verroeste ijzeren ketting.');
+  bij('Hoe ontstaat deze regenboog?', 'nt-b02', 'Een dubbele regenboog in Alaska.');
+  bij('Wanneer is er een zonsverduistering?', 'nt-b01', 'Een totale zonsverduistering in Frankrijk, 11 augustus 1999.');
+  bij('Wat gebeurt er als je stroom laat lopen door een draad die om een ijzeren spijker is gewikkeld?', 'nt-b08', 'IJzervijlsel rond een staafmagneet, uit een natuurkundeboek van 1913.');
+  // BIJ_HIER
+
   T.vragen.push(...V);
 })();
