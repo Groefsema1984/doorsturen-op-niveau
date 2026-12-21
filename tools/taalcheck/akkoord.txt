@@ -671,6 +671,7 @@ MORFOLOGIK_RULE_NL_NL | oefenapp | Bijles of oefenapp?
 MORFOLOGIK_RULE_NL_NL | oefenapp | Bijles, huiswerkbegeleiding of een oefenapp: wat past bij uw kind?
 MORFOLOGIK_RULE_NL_NL | oefenapp | Bijles, huiswerkbegeleiding of een oefenapp: wat past bij uw kind? · Op Niveau
 MORFOLOGIK_RULE_NL_NL | oefenapp | Dyscalculie is een stoornis waarbij rekenen en het onthouden van rekenfeiten heel moeilijk blijft, ook met goede hulp. Alleen een deskundige, zoals een orthoped
+MORFOLOGIK_RULE_NL_NL | oefenapp | Een goede oefenapp is meer dan leuk. Kies een programma dat effectief is. Uw kind oefent dan echt, op het eigen niveau en in een tempo dat het aankan. Zo gaat h
 MORFOLOGIK_RULE_NL_NL | oefenapp | Een goede oefenapp laat uw kind veel oefenen op het eigen niveau, met uitleg bij elke fout. Dat past als uw kind de stof wel begrijpt, maar nog niet snel of zek
 MORFOLOGIK_RULE_NL_NL | oefenapp | Een oefenapp
 MORFOLOGIK_RULE_NL_NL | oefenapp | Een oefenapp kiezen voor uw kind: waarom Op Niveau
