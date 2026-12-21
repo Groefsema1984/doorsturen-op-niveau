@@ -38,7 +38,22 @@
     'nt-b28': { alt: 'Foto van een spoorbrug over een rivier, van stalen balken die samen veel driehoeken vormen.', bron: 'Jacek Halicki, 2024. CC0' + WC },
     'nt-b29': { alt: 'Foto van een kompas met een rood-witte naald en de windrichtingen.', bron: 'Evan-Amos, 2010. Publiek domein' + WC },
     'nt-b31': { alt: 'Afbeelding van alle chromosomen van één cel, genummerd en in paren naast elkaar gelegd.', bron: 'National Human Genome Research Institute. Publiek domein' + WC },
-    'nt-b32': { alt: 'Tekening van een longblaasje met een bloedvaatje vol rode bloedcellen ernaast.', bron: 'NIAID, 2024. Publiek domein' + WC }
+    'nt-b32': { alt: 'Tekening van een longblaasje met een bloedvaatje vol rode bloedcellen ernaast.', bron: 'NIAID, 2024. Publiek domein' + WC },
+    'nt-b33': { alt: 'Foto van kleine, zandkleurige vossen met heel grote oren, liggend op een rots.', bron: 'Anass Errihani, 2012. CC BY-SA 4.0' + WC },
+    'nt-b34': { alt: 'Foto van een witte vos met een dikke vacht en kleine oren in de sneeuw.', bron: 'Jonatan Pie, 2017. CC0' + WC },
+    'nt-b35': { alt: 'Foto van een meisje dat een prik in haar bovenarm krijgt.', bron: 'SELF Magazine, 2019. CC BY 2.0' + WC },
+    'nt-b37': { alt: 'Foto van een oude meterkast met een rij zekeringen.', bron: 'Marsupium photography, 2014. CC BY-SA 2.0' + WC },
+    'nt-b38': { alt: 'Foto van een elektrische waterkoker.', bron: 'Schekinov Alexey Victorovich, 2010. CC BY-SA 3.0' + WC },
+    'nt-b39': { alt: 'Foto van twee wippen in een speeltuin.', bron: 'Onbekende fotograaf. Publiek domein' + WC },
+    'nt-b40': { alt: 'Foto van een hoge hoogspanningsmast van stalen balken die veel driehoeken vormen.', bron: 'Novoklimov, 2006. CC0' + WC },
+    'nt-b41': { alt: 'Foto van een metalen scharnier aan een deur.', bron: 'Nino Barbieri, 2008. CC BY-SA 2.5' + WC },
+    'nt-b42': { alt: 'Drie foto’s van een parachutist onder een open parachute die steeds lager komt en landt.', bron: 'Michael Hoefner, 2005. CC BY-SA 2.5' + WC },
+    'nt-b43': { alt: 'Close-up van een wit worteltje in de aarde, helemaal bedekt met heel fijne haartjes.', bron: 'Josef Schlaghecken, 2025. CC BY-SA 4.0' + WC },
+    'nt-b44': { alt: 'Foto van een opgerolde metalen veer uit een wekker.', bron: 'Chetvorno, 2008. CC0' + WC },
+    'nt-b45': { alt: 'Foto van twee losse metalen fietsremmen met remblokjes.', bron: 'NxNW, 2014. CC BY-SA 3.0' + WC },
+    'nt-b46': { alt: 'Close-up van de snaren van een gitaar.', bron: 'Baka9k. CC BY-SA 3.0' + WC },
+    'nt-b47': { alt: 'Close-up van een brug van ijzer met klinknagels en een smalle opening tussen twee delen.', bron: 'Lewis Collard, 2021. CC0' + WC },
+    'nt-b48': { alt: 'Foto van een pan met een glazen deksel op een kookplaat. Onder het deksel kookt het water met veel bellen.', bron: 'Ildar Sagdejev, 2008. CC BY-SA 4.0' + WC }
   };
   const V = [];
   // q(ld, niv, beeld-id, bijschrift, vraag, goed, [fout, uitleg bij die fout] x3, uitleg, extra)
@@ -299,6 +314,24 @@
   bij('Waarom zijn de wanden van de haarvaten (capillairen) heel dun?', 'nt-b32', 'Tekening van longblaasjes met haarvaten eromheen.');
   bij('Hoeveel chromosomen zitten er na deze celdeling in een zaadcel, en waarom?', 'nt-b31', 'Alle chromosomen uit één lichaamscel van een man, in paren gelegd.');
   bij('Waarom hebben geslachtscellen maar de helft van het aantal chromosomen?', 'nt-b31', 'Alle chromosomen uit één lichaamscel van een man, in paren gelegd.');
+  bij('Hoe helpen deze oren de dieren om te overleven in hun omgeving?', 'nt-b33', 'Een woestijnvos (fennek) in Marokko.');
+  bij('Welke factor is een biotische factor waaraan een dier zich moet aanpassen?', 'nt-b34', 'Een poolvos in IJsland.');
+  bij('Hoe werkt een vaccinatie?', 'nt-b35', 'Een meisje krijgt een vaccinatie.');
+  bij('Hoe helpt een vaccinatie je lichaam?', 'nt-b35', 'Een meisje krijgt een vaccinatie.');
+  bij('Wat doen antistoffen in je lichaam?', 'nt-b35', 'Een meisje krijgt een vaccinatie.');
+  bij('Wat doet een zekering in de groepenkast?', 'nt-b37', 'Een oude groepenkast met zekeringen.');
+  bij('Wat gebeurt er waarschijnlijk?', 'nt-b37', 'Een oude groepenkast met zekeringen.');
+  bij('Een waterkoker van 2000 W staat elke dag 15 minuten aan. Hoeveel kWh gebruikt hij per week?', 'nt-b38', 'Een elektrische waterkoker.');
+  bij('Hoe ver van het draaipunt zit het kind van 40 kg aan de andere kant?', 'nt-b39', 'Wippen in een speeltuin.');
+  bij('Waarom zie je in hijskranen en hoogspanningsmasten veel driehoeken?', 'nt-b40', 'Een hoogspanningsmast van stalen balken.');
+  bij('Welke verbinding gebruik je bij een deur die open en dicht moet kunnen?', 'nt-b41', 'Een scharnier aan een deur.');
+  bij('Wat weet je over de krachten op hem?', 'nt-b42', 'Een parachutist.');
+  bij('Waarom hebben plantenwortels veel wortelharen?', 'nt-b43', 'Wortelharen aan het worteltje van een jonge pompoenplant.');
+  bij('Welke energievorm zit opgeslagen in een opgewonden veer?', 'nt-b44', 'De opgerolde veer uit een oude wekker.');
+  bij('Wat gebeurt er met de bewegingsenergie als een fietser remt?', 'nt-b45', 'De velgrem van een fiets.');
+  bij('Wat hoor je?', 'nt-b46', 'De snaren van een gitaar.');
+  bij('Waarom zet een stof meestal uit als hij warmer wordt?', 'nt-b47', 'Een smalle naad tussen twee delen van een brug in Oxford.');
+  bij('Wat gebeurt er met de moleculen als water verdampt?', 'nt-b48', 'Kokend water in een pan.');
   // BIJ_HIER
 
   T.vragen.push(...V);
