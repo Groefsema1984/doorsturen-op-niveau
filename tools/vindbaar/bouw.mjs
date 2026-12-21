@@ -6,6 +6,7 @@ import path from 'node:path';
 import { REKENEN, ALGEMEEN_FAQ } from './inhoud-rekenen.mjs';
 import { TAAL } from './inhoud-taal.mjs';
 import { LEZEN } from './inhoud-lezen.mjs';
+import { OUDERS } from './inhoud-ouders.mjs';
 
 // Vakken met een pagina per groep. map = adres op op-niveau.nl.
 const VAKKEN = [
@@ -18,6 +19,7 @@ const R = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..')
 const CHECK = process.argv.includes('--check');
 const SITE = 'https://op-niveau.nl/';
 const VANDAAG = '2026-12-20';
+const VANDAAG_OUDERS = '2026-12-21';
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const fouten = [];
 
@@ -190,6 +192,70 @@ ${V.lijst.map(g => `    <li><a href="../${V.map}/${g.slug}/">${esc(V.naam)} ${es
 ` + voet(1);
 }
 
+
+// 2b. Ouderpagina's: een vraag van ouders per pagina, plus overzicht /ouders/
+for (const o of OUDERS) {
+  const url = `${SITE}ouders/${o.slug}/`;
+  const ld = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'Article', '@id': url, url, headline: o.titel, description: o.omschrijving, inLanguage: 'nl-NL', isPartOf: { '@id': SITE + '#website' }, publisher: { '@id': SITE + '#organisatie' }, author: { '@id': SITE + '#organisatie' }, dateModified: VANDAAG_OUDERS, audience: { '@type': 'Audience', audienceType: 'ouders' } },
+    kruimel([['Op Niveau', SITE], ['Voor ouders', SITE + 'ouders/'], [o.kort, url]]),
+    faqLd(url, o.faq),
+  ] };
+  const lnk = l => `<a href="../../${l[1]}">${esc(l[0])}</a>`;
+  const andere = OUDERS.filter(x => x !== o);
+  pagina[`ouders/${o.slug}/index.html`] = kop(2, o.titel, o.omschrijving, url, ld) + `<section class="licht-held" aria-label="Inleiding">
+  <div class="held">
+    <div class="on-label geel">Voor ouders</div>
+    <h1>${esc(o.titel)}</h1>
+  </div>
+  <div class="vp-golf"></div>
+</section>
+
+<main class="wrap">
+<article class="verhaal vb-pagina">
+  <p class="vb-kruimel"><a href="../../">Op Niveau</a> › <a href="../">Voor ouders</a> › ${esc(o.kort)}</p>
+  <p class="intro">${esc(o.intro)}</p>
+${o.secties.map(x => `
+  <h2>${esc(x.kop)}</h2>
+${(x.alinea || []).map(a => `  <p>${esc(a)}</p>`).join('\n')}${x.lijst ? `\n  <ul>\n${x.lijst.map(l => `    <li>${esc(l)}</li>`).join('\n')}\n  </ul>` : ''}${x.links ? `\n  <p class="vb-verder">Lees verder: ${x.links.map(lnk).join(' · ')}</p>` : ''}`).join('\n')}
+
+  <h2>Vragen van ouders</h2>
+${o.faq.map(q => `  <h3>${esc(q.v)}</h3>\n  <p>${esc(q.a)}</p>`).join('\n')}
+
+  <p class="knoppen"><a class="on-knop on-knop-actie" href="../../demo/">Probeer gratis een paar vragen</a><a class="on-knop on-knop-rand" href="../../oefenen/">Oefenen per groep</a></p>
+  <nav class="vb-buren" aria-label="Meer voor ouders"><ul class="vb-lijst">
+${andere.map(x => `    <li><a href="../${x.slug}/">${esc(x.titel)}</a></li>`).join('\n')}
+  </ul></nav>
+</article>
+` + voet(2);
+}
+{
+  const url = SITE + 'ouders/';
+  const titel = 'Voor ouders: uw kind thuis helpen met leren';
+  const omschr = 'Praktische hulp voor ouders van basisschoolkinderen: thuis helpen met rekenen, lezen en taal, oefenen in de vakantie, en kiezen tussen bijles en een oefenapp.';
+  const ld = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'CollectionPage', '@id': url, url, name: titel, description: omschr, inLanguage: 'nl-NL', isPartOf: { '@id': SITE + '#website' }, publisher: { '@id': SITE + '#organisatie' }, hasPart: OUDERS.map(o => ({ '@id': `${SITE}ouders/${o.slug}/` })) },
+    kruimel([['Op Niveau', SITE], ['Voor ouders', url]]),
+  ] };
+  pagina['ouders/index.html'] = kop(1, titel, omschr, url, ld) + `<section class="licht-held" aria-label="Inleiding">
+  <div class="held">
+    <div class="on-label geel">Voor ouders</div>
+    <h1>${esc(titel)}</h1>
+  </div>
+  <div class="vp-golf"></div>
+</section>
+
+<main class="wrap">
+<article class="verhaal vb-pagina">
+  <p class="intro">U wilt uw kind helpen, maar hoe pakt u dat aan? Hier vindt u korte, praktische antwoorden op vragen die veel ouders hebben.</p>
+  <ul class="vb-lijst">
+${OUDERS.map(o => `    <li><a href="${o.slug}/">${esc(o.titel)}</a></li>`).join('\n')}
+  </ul>
+  <p>Wilt u weten wat uw kind per groep leert? Kijk bij <a href="../oefenen/">Oefenen per groep</a>.</p>
+</article>
+` + voet(1);
+}
+
 // 3. Schrijven of controleren
 for (const [f, html] of Object.entries(pagina)) {
   const vol = path.join(R, f);
@@ -219,6 +285,15 @@ for (const g of VAKKEN.flatMap(V => V.lijst)) {
   const alles = JSON.stringify(g);
   if (/hangen/i.test(alles)) fouten.push(`${g.slug}: "hangen" gebruikt`);
   if (/€\s?\d+,\d\d\s*(per|\/)\s*(maand|jaar)|abonnement kost/i.test(alles)) fouten.push(`${g.slug}: prijs van Op Niveau genoemd`);
+}
+
+for (const o of OUDERS) {
+  if (titels.has(o.titel)) fouten.push(`dubbele titel ${o.titel}`); titels.add(o.titel);
+  if (o.omschrijving.length > 170) fouten.push(`${o.slug}: omschrijving te lang (${o.omschrijving.length})`);
+  const alles = JSON.stringify(o);
+  if (/hangen/i.test(alles)) fouten.push(`${o.slug}: "hangen" gebruikt`);
+  if (/€|euro/i.test(alles)) fouten.push(`${o.slug}: bedrag genoemd`);
+  for (const x of o.secties) for (const l of x.links || []) { const doel = path.join(R, l[1].endsWith('/') ? l[1] + 'index.html' : l[1]); if (!fs.existsSync(doel) && !pagina[l[1] + 'index.html']) fouten.push(`${o.slug}: link naar ${l[1]} bestaat niet`); }
 }
 
 if (fouten.length) { console.error('Zoekpagina\'s: ' + fouten.length + ' fout(en)\n- ' + fouten.join('\n- ')); process.exit(1); }

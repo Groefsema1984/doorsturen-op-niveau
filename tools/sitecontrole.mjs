@@ -14,7 +14,8 @@ const ont = s => s.replace(/&amp;/g, '&');
 // Openbare pagina's van de site (geen pabo, app, beheer of oude opties).
 const PAGINAS = ['index.html', 'prijzen.html', 'scholen.html', 'over.html', 'wetenschap.html', 'contact.html',
   'privacy.html', 'voorwaarden.html', 'demo/index.html', 'begrijpend-lezen/uitleg/index.html',
-  'scholen/uitleg/index.html', 'scholen/demo/index.html', 'uitleg/index.html', 'oefenen/index.html',
+  'scholen/uitleg/index.html', 'scholen/demo/index.html', 'uitleg/index.html', 'oefenen/index.html', 'ouders/index.html',
+  ...['kind-thuis-helpen-met-rekenen', 'kind-thuis-helpen-met-lezen-en-taal', 'thuis-oefenen-basisschool', 'oefenen-in-de-vakantie', 'bijles-of-oefenapp', 'kind-heeft-moeite-met-rekenen'].map(o => `ouders/${o}/index.html`),
   ...['rekenen', 'taal'].flatMap(v => ['groep-3', 'groep-4', 'groep-5', 'groep-6', 'groep-7', 'groep-8', 'brugklas'].map(g => `${v}/${g}/index.html`)),
   ...['groep-3', 'groep-4', 'groep-5', 'groep-6', 'groep-7', 'groep-8'].map(g => `begrijpend-lezen-oefenen/${g}/index.html`)];
 const MENU = ['De vakken', 'Zo werkt het', 'Prijzen', 'Voor scholen'];

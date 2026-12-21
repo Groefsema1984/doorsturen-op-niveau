@@ -462,6 +462,7 @@ MORFOLOGIK_RULE_NL_NL | dyscalculiemodus | Dyslexie- en dyscalculiemodus
 MORFOLOGIK_RULE_NL_NL | dyscalculiemodus | Dyslexiemodus en dyscalculiemodus inbegrepen. Bij elk abonnement, zonder meerprijs. Wat houdt het in?
 MORFOLOGIK_RULE_NL_NL | dyscalculiemodus | Is er hulp voor kinderen met dyslexie of dyscalculie? Ja. In uw account zet u per kind de dyslexiemodus of de dyscalculiemodus aan.
 MORFOLOGIK_RULE_NL_NL | dyscalculiemodus | Is er hulp voor kinderen met dyslexie of dyscalculie? Ja. In uw account zet u per kind de dyslexiemodus of de dyscalculiemodus aan. Dan wordt er onder meer voor
+MORFOLOGIK_RULE_NL_NL | dyscalculiemodus | Ja. In uw account zet u per kind de dyscalculiemodus aan: extra tijd, hulpkaarten bij rekenen en uitleg in kleine stapjes. U heeft daarvoor geen verklaring nodi
 MORFOLOGIK_RULE_NL_NL | dyscalculiemodus | Ja. In uw account zet u per kind de dyslexiemodus of de dyscalculiemodus aan. Dyslexiemodus: in de meeste vakken worden de vragen voorgelezen, uw kind krijgt ex
 MORFOLOGIK_RULE_NL_NL | dyscalculiemodus | 🧩 Dyslexie- en dyscalculiemodus
 MORFOLOGIK_RULE_NL_NL | dyslexiemodus | Is er hulp voor kinderen met dyslexie of dyscalculie? Ja. In uw account zet u per kind de dyslexiemodus of de dyscalculiemodus aan.
@@ -500,6 +501,7 @@ MORFOLOGIK_RULE_NL_NL | hefboomwet | Dit is de hefboomwet: kracht × arm aan de 
 MORFOLOGIK_RULE_NL_NL | hon | Ik heb een hon… Is het hond of hont? Typ het woord.
 MORFOLOGIK_RULE_NL_NL | hon | Maak het woord langer: één hond, twee hon…en. Hoor je dan een d of een t?
 MORFOLOGIK_RULE_NL_NL | hont | Ik heb een hon… Is het hond of hont? Typ het woord.
+MORFOLOGIK_RULE_NL_NL | hont | Leer uw kind een regel te gebruiken in plaats van te gokken. Bij hond of hont helpt het meervoud: honden, dus hond.
 MORFOLOGIK_RULE_NL_NL | hont | Schrijf je hond of hont?
 MORFOLOGIK_RULE_NL_NL | hont | Schrijf je hond of hont? Antwoord: hond
 MORFOLOGIK_RULE_NL_NL | it | Bij he, she en it gebruik je in een ontkenning does, niet do.
@@ -552,6 +554,22 @@ MORFOLOGIK_RULE_NL_NL | nk | Woorden met ng en nk
 MORFOLOGIK_RULE_NL_NL | nouvel | Van het Franse nouvel: nieuw
 MORFOLOGIK_RULE_NL_NL | né | Il est né, le divin Enfant
 MORFOLOGIK_RULE_NL_NL | né | Uit Oostenrijk komt "Stille Nacht". Uit de Verenigde Staten komt "Jingle Bells". Uit Duitsland komt "O Tannenbaum" en uit Frankrijk "Il est né".
+MORFOLOGIK_RULE_NL_NL | oefenapp | Bijles of oefenapp
+MORFOLOGIK_RULE_NL_NL | oefenapp | Bijles of oefenapp?
+MORFOLOGIK_RULE_NL_NL | oefenapp | Bijles, huiswerkbegeleiding of een oefenapp: wat past bij uw kind?
+MORFOLOGIK_RULE_NL_NL | oefenapp | Bijles, huiswerkbegeleiding of een oefenapp: wat past bij uw kind? · Op Niveau
+MORFOLOGIK_RULE_NL_NL | oefenapp | Dyscalculie is een stoornis waarbij rekenen en het onthouden van rekenfeiten heel moeilijk blijft, ook met goede hulp. Alleen een deskundige, zoals een orthoped
+MORFOLOGIK_RULE_NL_NL | oefenapp | Een goede oefenapp laat uw kind veel oefenen op het eigen niveau, met uitleg bij elke fout. Dat past als uw kind de stof wel begrijpt, maar nog niet snel of zek
+MORFOLOGIK_RULE_NL_NL | oefenapp | Een oefenapp
+MORFOLOGIK_RULE_NL_NL | oefenapp | Een oefenapp of thuismethode kiezen
+MORFOLOGIK_RULE_NL_NL | oefenapp | Let bij een oefenapp of thuismethode op deze punten:
+MORFOLOGIK_RULE_NL_NL | oefenapp | Loopt uw kind achter of wilt u extra steun? Het verschil tussen bijles, huiswerkbegeleiding en een oefenapp, en wanneer welke keuze past.
+MORFOLOGIK_RULE_NL_NL | oefenapp | Niet altijd. Als uw kind iets echt niet begrijpt, helpt uitleg van een persoon. Een oefenapp is sterk in veel en gericht oefenen, met uitleg bij fouten.
+MORFOLOGIK_RULE_NL_NL | oefenapp | Op Niveau › Voor ouders › Bijles of oefenapp
+MORFOLOGIK_RULE_NL_NL | oefenapp | Praktische hulp voor ouders van basisschoolkinderen: thuis helpen met rekenen, lezen en taal, oefenen in de vakantie, en kiezen tussen bijles en een oefenapp.
+MORFOLOGIK_RULE_NL_NL | oefenapp | Veel ouders combineren: bijles voor de uitleg en een oefenapp voor het dagelijkse oefenen. Bespreek met de leerkracht wat uw kind nodig heeft. De school ziet va
+MORFOLOGIK_RULE_NL_NL | oefenapp | Vervangt een oefenapp bijles?
+MORFOLOGIK_RULE_NL_NL | oefenapp | Wilt u uw kind thuis laten oefenen naast school? Hoeveel tijd is genoeg, wat werkt volgens onderzoek en hoe kiest u een oefenapp of thuismethode?
 MORFOLOGIK_RULE_NL_NL | on-knop-rand | on-knop-rand donker
 MORFOLOGIK_RULE_NL_NL | oo | Hak het woord: r, oo, s. Dat zijn 3 klanken.
 MORFOLOGIK_RULE_NL_NL | orgaan-op-een-chip | "Zulke methoden" zijn de orgaantjes uit menselijke cellen en de orgaan-op-een-chip.
@@ -792,6 +810,7 @@ NL_SIMPLE_REPLACE_VOOR__EN | voor -en | Kijk naar het hele werkwoord: verven. We
 NL_SIMPLE_REPLACE_WORDT_JIJ | wordt jij | Taal groep 7: voltooid deelwoord met d of t (gefietst, gehoord), word jij of wordt jij, onderwerp en persoonsvorm
 NL_SIMPLE_REPLACE_WORDT_JIJ | wordt jij | Taal in groep 7: het voltooid deelwoord (gefietst, gehoord), word jij of wordt jij, het onderwerp en komma's in een opsomming. Met voorbeelden, uitleg en tips.
 NL_SIMPLE_REPLACE_WORDT_JIJ | wordt jij | Word jij of wordt jij
+NL_SIMPLE_REPLACE_ÉÉN_OP_ÉÉN | één op één | Bij bijles krijgt uw kind uitleg van een persoon, vaak één op één. Dat past als uw kind iets echt niet begrijpt en het steeds anders uitgelegd moet krijgen. Bij
 RECHTERLIJK | Rechterlijk | Wetgevend: wetten maken. Uitvoerend: wetten uitvoeren. Rechterlijk: oordelen of de wet is overtreden.
 SAMENSTELLING_EIGENNAAM | Deliveroo werknemers | De Hoge Raad besliste in 2023 dat maaltijdbezorgers van Deliveroo werknemers zijn en geen zelfstandigen, wat gevolgen kan hebben voor andere platformbedrijven.
 SINT_X | st achter | Het woord is kerststal: kerst + stal. Je schrijft twee keer st achter elkaar.
@@ -826,6 +845,8 @@ T | t | Taal groep 7: voltooid deelwoord met d of t (gefietst, gehoord), word ji
 T | t | Taal in groep 4: woorden met ei en ij, au en ou, ng en nk, d of t aan het eind, meervoud en hoofdletters. Met voorbeelden, uitleg en tips voor thuis.
 T | t | Taal oefenen groep 4: ei en ij, au en ou, d of t en hoofdletters
 T | t | Taal oefenen groep 4: ei en ij, au en ou, d of t en hoofdletters · Op Niveau
+T | t | Tips om uw kind thuis te helpen met leren lezen, spelling (d of t, ei of ij) en begrijpend lezen. Per groep wat er aan bod komt, met voorbeelden.
+T | t | Vanaf groep 4 gaat het om spellingregels: ei of ij, een d of een t aan het eind, verkleinwoorden en meervouden. Later komen werkwoorden: word of wordt, en de ve
 T | t | Voltooid deelwoord met d of t (gefietst, gehoord)
 T | t | Zet loopt op de plek van het werkwoord: hij loopt. Hoort er een t achter?
 T2 | 't | De ik-vorm is beantwoord. De d zit niet in 't kofschip, dus -den erachter: beantwoordden.
@@ -842,6 +863,7 @@ T2 | 't | Taal groep 6: tegenwoordige tijd: word of wordt, verleden tijd met 't 
 T2 | 't | Taal in groep 6: werkwoordspelling met word en wordt, de verleden tijd met 't kofschip, de persoonsvorm en leenwoorden. Met voorbeelden, uitleg en tips.
 T2 | 't | Taal oefenen groep 6: werkwoordspelling, 't kofschip en zinsdelen
 T2 | 't | Taal oefenen groep 6: werkwoordspelling, 't kofschip en zinsdelen · Op Niveau
+T2 | 't | Vanaf groep 4 gaat het om spellingregels: ei of ij, een d of een t aan het eind, verkleinwoorden en meervouden. Later komen werkwoorden: word of wordt, en de ve
 T2 | 't | Verleden tijd met 't kofschip (werkte, speelde)
 T2 | 't | Wat is 't kofschip?
 VE | ve | 've lived
