@@ -273,7 +273,7 @@
   bij('Waar ligt het heuvellandschap van Nederland, met de Vaalserberg?', 'ak-b24', 'Uitzicht vanaf de uitkijktoren op de Vaalserberg, 2017.');
   bij('Waarom is het in de Sahara zo droog?', 'ak-b25', 'Noord-Afrika en de Sahara, gezien vanuit de ruimte in 1972.');
   bij('Hoe zijn de Alpen ontstaan?', 'ak-b26', 'De Matterhorn in de Alpen, op de grens van Zwitserland en Italië.');
-  bij('Wat gebeurt er met de temperatuur als je een berg op gaat?', 'ak-b26', 'De Matterhorn in de Alpen, 4478 meter hoog.');
+  bij('Wat gebeurt er met de temperatuur als je een berg op gaat?', 'ak-b26', 'De Matterhorn in de Alpen.');
   bij('Hoe is de Himalaya ontstaan?', 'ak-b27', 'De Mount Everest in de Himalaya, gezien vanuit een vliegtuig.');
   bij('Wat gebeurt er op een plek waar een oceanische plaat onder een continentale plaat schuift?', 'ak-b28', 'De Aconcagua in de Andes, de hoogste berg van Zuid-Amerika.');
   bij('Wat zijn endogene krachten?', 'ak-b29', 'Het vulkaaneiland Stromboli in Italië.');
@@ -290,8 +290,7 @@
   bij('Welke godsdienst heeft de meeste aanhangers in India?', 'ak-b36', 'Varanasi aan de rivier de Ganges, India.');
   bij('Hoe is het klimaat daar?', 'ak-b37', 'Quito, de hoofdstad van Ecuador, tussen de bergen.');
   bij('Welk hooggebergte ligt langs de westkust van Zuid-Amerika, waar een oceanische plaat onder het continent schuift?', 'ak-b37', 'Een stad in Zuid-Amerika, tussen hoge bergen.');
-  bij('Welke maatregel helpt het meest?', 'ak-b07', 'Een druk kruispunt in een grote stad.');
-  bij('Waarom is het in de stad warmer dan op het platteland?', 'ak-b07', 'Een druk kruispunt in een grote stad.');
+  bij('Waardoor werd het Ruhrgebied in Duitsland vroeger een groot industriegebied?', 'ak-b21', 'Een staalfabriek aan het water.');
   // BIJ_HIER
 
   T.vragen.push(...V);

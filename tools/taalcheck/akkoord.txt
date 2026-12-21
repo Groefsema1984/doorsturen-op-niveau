@@ -426,8 +426,10 @@ MORFOLOGIK_RULE_NL_NL | They | Kies het goede woord: They ... at home last night
 MORFOLOGIK_RULE_NL_NL | They | Kies het goede woord: They ... at home last night. (was / were) Antwoord: were
 MORFOLOGIK_RULE_NL_NL | Thorntonbank | Windturbines in de Noordzee, op de Thorntonbank voor de Belgische kust.
 MORFOLOGIK_RULE_NL_NL | Thrift | Hij is bekend van het nummer "Thrift Shop".
+MORFOLOGIK_RULE_NL_NL | Thucydides | De Atheense leider Pericles hield in 431 v.C. een toespraak. De geschiedschrijver Thucydides schreef op (vrij vertaald): “Bij ons is het bestuur in handen van v
 MORFOLOGIK_RULE_NL_NL | Thucydides | De Atheense leider Pericles hield in 431 v.C. een toespraak. De geschiedschrijver Thucydides schreef op (vrij vertaald): “Onze staatsvorm heet democratie, omdat
 MORFOLOGIK_RULE_NL_NL | Thucydides | De Atheense leider Pericles in een toespraak uit 431 v.C., zoals de geschiedschrijver Thucydides die opschreef (vrij vertaald): “Onze staatsvorm heet democratie
+MORFOLOGIK_RULE_NL_NL | Thucydides | De Atheense leider Pericles zei in 431 v.C. volgens Thucydides (vrij vertaald): “Bij ons is het bestuur in handen van velen, niet van weinigen.”
 MORFOLOGIK_RULE_NL_NL | Thucydides | De Atheense leider Pericles zei in 431 v.C. volgens Thucydides (vrij vertaald): “Onze staatsvorm heet democratie, omdat het bestuur in handen is van velen.”
 MORFOLOGIK_RULE_NL_NL | Timeanddate | Timeanddate, zonnewende in december
 MORFOLOGIK_RULE_NL_NL | Tired | Tired betekent moe. Hungry is hongerig en happy is blij.

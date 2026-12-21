@@ -22,20 +22,20 @@
     'gs-b12': { alt: 'Portret van een man met een zwarte baret en een zwart gewaad.', bron: 'Lucas Cranach de Oude, 1529. Publiek domein' + WC },
     'gs-b13': { alt: 'Foto van een stenen brug met drie rijen bogen boven een rivier.', bron: 'Pont du Gard, Frankrijk, foto Benh Lieu Song, 2014. CC BY-SA 3.0' + WC },
     'gs-b14': { alt: 'Tekening van een grote burcht met torens, rook en een menigte met geweren en kanonnen ervoor.', bron: 'Jean-Pierre Houël, 1789. Publiek domein' + WC },
-    'gs-b15': { alt: 'Bouwtekening van een schip van boven en van opzij, vol liggende mensen die dicht naast elkaar zijn getekend.', bron: 'Prent van tegenstanders van de slavenhandel, Londen, rond 1789. Publiek domein' + WC },
+    'gs-b15': { alt: 'Bouwtekening van een schip van boven en van opzij, vol kleine getekende figuren.', bron: 'Prent van tegenstanders van de slavenhandel, Londen, rond 1789. Publiek domein' + WC },
     'gs-b16': { alt: 'Marmeren beeld van een man in een harnas die zijn arm opheft.', bron: 'Augustus van Prima Porta, Vaticaanse Musea, foto Till Niermann. Publiek domein' + WC },
     'gs-b17': { alt: 'Foto van een grote tempel met zuilen op een rotsachtige heuvel.', bron: 'Foto Steve Swayne, 1978. CC BY 2.0' + WC },
     'gs-b18': { alt: 'Schilderij van een stad aan het water, met kerktorens, poorten en grote wolken.', bron: 'Johannes Vermeer, 1660-1661, Mauritshuis Den Haag. Publiek domein' + WC },
     'gs-b19': { alt: 'Foto van een lange betonnen muur vol kleurige schilderingen. Aan de andere kant ligt een kale strook grond met soldaten en een tweede muur.', bron: 'Thierry Noir, 1986. CC BY-SA 3.0' + WC },
     'gs-b20': { alt: 'Geschilderd portret van een man met baard, een zwarte muts en een brede witte plooikraag.', bron: 'Adriaen Thomasz. Key, rond 1579, Rijksmuseum Amsterdam. Publiek domein' + WC },
     'gs-b21': { alt: 'Bruine foto in een rond kader van een vrouw met krullend haar in een donkere jurk met geborduurde bloemen en een hoge kraag.', bron: 'Max Büttinghausen, tussen 1895 en 1905. Publiek domein' + WC },
-    'gs-b22': { alt: 'Technische tekening van een grote machine met een ketel, een zuiger, stangen en een zwaar vliegwiel.', bron: 'John Robison, naar James Watt, 1822. Publiek domein' + WC },
+    'gs-b22': { alt: 'Technische tekening van een grote machine met een zuiger, stangen, een zware balk die op en neer wipt, en een groot vliegwiel.', bron: 'John Robison, naar James Watt, 1822. Publiek domein' + WC },
     'gs-b23': { alt: 'Zwart-witfoto: een man in een wit pak en met een zwarte muts leest voor van een papier. Om hem heen staan veel mensen.', bron: 'Frans Mendur, 17 augustus 1945. Publiek domein' + WC },
     'gs-b24': { alt: 'Zwart-witte luchtfoto van een overstroomd gebied: huizen en boerderijen staan tot aan het dak in het water.', bron: 'Foto Agency for International Development, 1953. Publiek domein' + WC },
     'gs-b25': { alt: 'Geschilderd portret van een man in een zwart pak, zittend in een rode stoel.', bron: 'Johan Heinrich Neuman, 19e eeuw. Publiek domein' + WC },
     'gs-b26': { alt: 'Deel van een oude, lange kaart met wegen als rode lijnen, rivieren, plaatsnamen in het Latijn en kleine gebouwtjes.', bron: 'Tabula Peutingeriana, kopie uit de middeleeuwen van een Romeinse wegenkaart, uitgave Konrad Miller 1887. Publiek domein' + WC },
     'gs-b27': { alt: 'Geschilderd portret van een man met een grote zwarte hoed en een gouden ketting.', bron: 'Naar Rogier van der Weyden, rond 1450. Publiek domein' + WC },
-    'gs-b28': { alt: 'Ovale penning: een geknielde zwarte man in ketenen heft zijn handen op. Eromheen staat een tekst in het Engels.', bron: 'Josiah Wedgwood, rond 1786, Museum of Fine Arts Boston. CC0' + WC },
+    'gs-b28': { alt: 'Ovaal medaillon: een geknielde zwarte man in ketenen heft zijn handen op. Eromheen staat een tekst in het Engels.', bron: 'Josiah Wedgwood, 1787, Museum of Fine Arts Boston. CC0' + WC },
     'gs-b29': { alt: 'Gravure van een man, van opzij gezien, in een mantel.', bron: 'Onbekende maker, 18e eeuw. Publiek domein' + WC },
     'gs-b30': { alt: 'Bruine foto van een man met een snor en golvend haar, in een jas met een strik.', bron: 'Onbekende fotograaf, 1864. Publiek domein' + WC },
     'gs-b31': { alt: 'Zwart-witfoto van een straat vol mensen tussen hoge gebouwen.', bron: 'Amerikaanse overheid, 29 oktober 1929. Publiek domein' + WC },
@@ -52,11 +52,10 @@
     'gs-b42': { alt: 'Zwart-witfoto van een man in uniform, met een zwarte muts met een adelaar erop.', bron: 'Onbekende fotograaf, tussen 1937 en 1940. Publiek domein' + WC },
     'gs-b43': { alt: 'Zwart-witfoto van een vergadering: een man wijst op grote luchtfoto’s op een standaard.', bron: 'Amerikaanse overheid, 25 oktober 1962. Publiek domein' + WC },
     'gs-b44': { alt: 'Prent: in een grote kerk slaan en trekken mannen beelden en altaren kapot, op de grond liggen brokstukken.', bron: 'Frans Hogenberg, 1566. Publiek domein' + WC },
-    'gs-b45': { alt: 'Foto van een oud handgeschreven document in sierlijk schrift.', bron: 'Nationaal Archief, Den Haag, 1648. Publiek domein' + WC },
+    'gs-b45': { alt: 'Foto van een oud handgeschreven document in sierlijk schrift.', bron: 'Nationaal Archief, Den Haag. Publiek domein' + WC },
     'gs-b46': { alt: 'Schilderij van een groot zeilschip met drie masten en een vlag, met op de achtergrond een stad aan het water.', bron: 'Lorenzo a Castro, vóór 1686. Publiek domein' + WC },
     'gs-b47': { alt: 'Foto van een oud handgeschreven document in sierlijk schrift, met handtekeningen onderaan.', bron: 'VOC, 1606. Publiek domein' + WC },
     'gs-b48': { alt: 'Geschilderd portret van een man in een harnas, staand naast een tafel met een helm.', bron: 'Onbekende maker, rond 1613-1620, Rijksmuseum Amsterdam. CC0' + WC },
-    'gs-b49': { alt: 'Kaart van de Atlantische Oceaan met pijlen tussen Europa, Afrika en Amerika.', bron: 'Khobbyyyy, 2025. CC0' + WC },
     'gs-b50': { alt: 'Zwart-witfoto van een man met een lange baard.', bron: 'Onbekende fotograaf, rond 1875. Publiek domein' + WC },
     'gs-b51': { alt: 'Zwart-witfoto van een lange tafel met mannen in pakken die papieren tekenen, met veel mensen eromheen.', bron: 'Bundesarchiv, 25 maart 1957. CC BY-SA 3.0 de' + WC },
     'gs-b52': { alt: 'Schilderij van twee mannen in een kamer met een globe en een kaart op tafel.', bron: 'Christoffel Bisschop, 1863. Publiek domein' + WC },
@@ -284,8 +283,8 @@
   bij('Hoe beïnvloedden de Romeinen de Germanen langs de limes?', 'gs-b26', 'Een Romeinse wegenkaart met Noviomagi (Nijmegen).');
   bij('Hoe maakten de Bourgondische hertogen van hun gebieden in de Nederlanden meer één geheel?', 'gs-b27', 'Hertog Filips de Goede van Bourgondië, rond 1450.');
   bij('Wat deden de Bourgondische hertogen om hun gebieden meer tot één staat te maken?', 'gs-b27', 'Hertog Filips de Goede, de vader van Karel de Stoute, rond 1450.');
-  bij('Wat is abolitionisme?', 'gs-b28', 'Een penning uit Engeland, rond 1786. De tekst betekent: “Ben ik geen mens en een broeder?”');
-  bij('Welk motief speelde mee bij de afschaffing van de slavernij?', 'gs-b28', 'Een penning uit Engeland, rond 1786. De tekst betekent: “Ben ik geen mens en een broeder?”');
+  bij('Wat is abolitionisme?', 'gs-b28', 'Een medaillon uit Engeland, 1787. De tekst betekent: “Ben ik geen mens en een broeder?”');
+  bij('Welk motief speelde mee bij de afschaffing van de slavernij?', 'gs-b28', 'Een medaillon uit Engeland, 1787. De tekst betekent: “Ben ik geen mens en een broeder?”');
   bij('Welke drie zijn dat?', 'gs-b29', 'De Franse schrijver Montesquieu (1689-1755).');
   bij('Welk gevaar ziet de schrijver?', 'gs-b29', 'De Franse schrijver Montesquieu (1689-1755).');
   bij('Wat liet Multatuli zien in zijn boek Max Havelaar uit 1860?', 'gs-b30', 'Eduard Douwes Dekker, die schreef onder de naam Multatuli, in 1864.');
@@ -302,7 +301,6 @@
   bij('Waarom konden Europese schepen rond 1500 verder de oceaan op dan eerder?', 'gs-b36', 'Een nagebouwde karveel op de Taag bij Lissabon.');
   bij('Karel de Grote werd in 800 tot keizer gekroond. Bij welk tijdvak en welke periode hoort dat?', 'gs-b37', 'Een schoolplaat uit de 19e eeuw over de kroning van Karel de Grote.');
   bij('Wat regelde dit Kinderwetje?', 'gs-b38', 'Een prent uit 1874 met de tekst “Leve mijnheer Van Houten”.');
-  bij('Wat was een gevolg van de grens die deze wet trok?', 'gs-b38', 'Een prent uit 1874 met de tekst “Leve mijnheer Van Houten”.');
   bij('Waarom bracht Nederland rond 1900 met oorlogen, zoals in Atjeh, heel Indonesië onder zijn gezag?', 'gs-b39', 'Soldaten van het Nederlandse leger in Atjeh, rond 1880.');
   bij('Wat was het doel van de Deltawerken die daarna gebouwd werden?', 'gs-b40', 'De Oosterscheldekering, onderdeel van de Deltawerken, klaar in 1986.');
   bij('Waarom sloten steden als Kampen, Deventer en Zwolle zich aan bij de Hanze?', 'gs-b41', 'Kaart van de belangrijkste Hanzesteden en hun handelsroutes.');
@@ -315,7 +313,7 @@
   bij('Wat is een gevolg, en geen oorzaak, van de Franse Revolutie?', 'gs-b14', 'De bestorming van de Bastille in Parijs, 14 juli 1789.');
   bij('Waar stond de Berlijnse Muur voor?', 'gs-b19', 'De Berlijnse Muur, gezien vanuit West-Berlijn, 1986.');
   bij('In welk jaar viel de Berlijnse Muur?', 'gs-b19', 'De Berlijnse Muur, gezien vanuit West-Berlijn, 1986.');
-  bij('In welk jaar erkende Spanje de Republiek der Zeven Verenigde Nederlanden als onafhankelijke staat?', 'gs-b45', 'Een bladzijde van een vredesverdrag uit het Nationaal Archief.');
+  bij('In welk jaar erkende Spanje de Republiek der Zeven Verenigde Nederlanden als onafhankelijke staat?', 'gs-b45', 'Een bladzijde van een verdrag uit het Nationaal Archief.');
   bij('Waarom werd in 1602 de VOC opgericht?', 'gs-b46', 'Een Oost-Indiëvaarder voor de kust bij Hoorn, 17e eeuw.');
   bij('Hoe kon zo iemand meedelen in de winst van de VOC?', 'gs-b47', 'Een bewijs van inleg in de VOC uit 1606.');
   bij('Hoe kon de VOC in 1602 genoeg geld verzamelen voor zulke tochten?', 'gs-b47', 'Een bewijs van inleg in de VOC uit 1606.');
@@ -327,9 +325,8 @@
   bij('Waarom zochten kooplieden uit Holland zo’n noordelijke route?', 'gs-b52', 'Een schilderij uit 1863 van Willem Barentsz en Jacob van Heemskerck die hun reis voorbereiden.');
   bij('Uit welk tijdvak kan deze stad het best komen?', 'gs-b54', 'Luchtfoto van de resten van een oude stad bij een vulkaan.');
   bij('Welk doel had dit plan volgens de bron?', 'gs-b55', 'Robert Schuman, Frans minister van Buitenlandse Zaken.');
-  bij('Waarvoor gebruikten mensen in de prehistorie vuursteen vooral?', 'gs-b56', 'Bijlen van gepolijste steen uit de nieuwe steentijd.');
   bij('Wat kun je uit deze vondsten afleiden over de mensen die hier woonden?', 'gs-b56', 'Bijlen van gepolijste steen uit de nieuwe steentijd.');
-  bij('Hoe probeerden missionarissen als Willibrord en Bonifatius de Friezen te bekeren?', 'gs-b57', 'Willibrord op een prent uit de 17e eeuw.');
+  bij('Hoe probeerden missionarissen als Willibrord en Bonifatius de Friezen te bekeren?', 'gs-b57', 'Willibrord op een prent uit de 17e eeuw. Het opschrift noemt 719 en paus Gregorius II; dat moet 690 en paus Sergius I zijn.');
   bij('Wat was daarom een belangrijke reden voor Portugal en Spanje om ontdekkingsreizen te maken?', 'gs-b58', 'Een prent uit 1748: Vasco da Gama bij de vorst van Calicut in India, in 1498.');
   bij('Waarom zochten de Portugezen in de 15e eeuw een zeeroute naar Azië?', 'gs-b58', 'Een prent uit 1748: Vasco da Gama bij de vorst van Calicut in India, in 1498.');
   bij('Wanneer werd Suriname onafhankelijk?', 'gs-b59', 'Surinaamse politici met de nieuwe vlag van hun land.');
@@ -359,7 +356,6 @@
   bij('Waarom wordt de Koude Oorlog zo genoemd?', 'gs-b43', 'De VS laten in de Verenigde Naties luchtfoto’s van raketbases op Cuba zien, oktober 1962.');
   bij('Wat was de Koude Oorlog?', 'gs-b19', 'De Berlijnse Muur, gezien vanuit West-Berlijn, 1986.');
   bij('Hoe noemen we zo’n staat?', 'gs-b42', 'Benito Mussolini, leider van het fascistische Italië, rond 1938.');
-  bij('Welke Nederlandse compagnie had in de zeventiende eeuw het alleenrecht op de handel op West-Afrika en Amerika, ook in tot slaaf gemaakte mensen?', 'gs-b49', 'Kaart met handelsroutes over de Atlantische Oceaan.');
   bij('Wat gaf deze afspraak de VOC?', 'gs-b46', 'Een Oost-Indiëvaarder voor de kust bij Hoorn, 17e eeuw.');
   bij('Wat was een gevolg van de VOC-handel voor de bewoners van de Molukken?', 'gs-b46', 'Een schip van de VOC voor de kust bij Hoorn, 17e eeuw.');
   bij('Hoe heette deze vergadering?', 'gs-b27', 'Hertog Filips de Goede van Bourgondië, rond 1450.');
@@ -397,15 +393,12 @@
   bij('Wat hebben we overgenomen van de oude Grieken?', 'gs-b17', 'Het Parthenon in Athene, een tempel uit de 5e eeuw v.C.');
   bij('Wat namen de Romeinen over van de Grieken?', 'gs-b17', 'Het Parthenon in Athene, een tempel uit de 5e eeuw v.C.');
   bij('Welk gevolg had deze overgang naar landbouw?', 'gs-b56', 'Bijlen van gepolijste steen uit de nieuwe steentijd.');
-  bij('Waarom werkten missionarissen als Willibrord en Bonifatius graag samen met de Frankische vorsten?', 'gs-b57', 'Willibrord op een prent uit de 17e eeuw.');
+  bij('Waarom werkten missionarissen als Willibrord en Bonifatius graag samen met de Frankische vorsten?', 'gs-b57', 'Willibrord op een prent uit de 17e eeuw. Het opschrift noemt 719 en paus Gregorius II; dat moet 690 en paus Sergius I zijn.');
   bij('Wat is absolutisme, de staatsvorm waar dit bij past?', 'gs-b11', 'Lodewijk XIV, geschilderd in 1701.');
-  bij('Hoeveel Afrikanen werden tussen 1500 en 1870 ongeveer gedwongen over de Atlantische Oceaan vervoerd?', 'gs-b49', 'Kaart met handelsroutes over de Atlantische Oceaan.');
-  bij('Waarom schafte Nederland de slavernij pas in 1863 af, later dan Groot-Brittannië (1834)?', 'gs-b28', 'Een penning van Engelse tegenstanders van de slavernij, rond 1786.');
+  bij('Waarom schafte Nederland de slavernij pas in 1863 af, later dan Groot-Brittannië (1834)?', 'gs-b28', 'Een medaillon van Engelse tegenstanders van de slavernij, 1787.');
   bij('Hoe probeerde de Nederlandse overheid in de jaren dertig werklozen te helpen?', 'gs-b31', 'Een menigte bij de beurs in New York, oktober 1929.');
-  bij('Wat was daarvan een gevolg?', 'gs-b22', 'Tekening van een stoommachine van James Watt.', 'In de 19e eeuw kwamen er in Nederland fa');
   bij('Waarom kwam de industrialisatie in Nederland later op gang dan in Engeland?', 'gs-b22', 'Tekening van een stoommachine van James Watt.');
   bij('Wat was daarvan een gevolg?', 'gs-b73', 'Een weverij met machines.', 'In de 19e eeuw kwamen er steeds meer fabrieken');
-  bij('Waarom was er in de vroege middeleeuwen in West-Europa weinig handel?', 'gs-b69', 'Boeren aan het werk bij een kasteel, rond 1415.');
   bij('Wat is het leenstelsel?', 'gs-b68', 'Boeren aan het werk bij een kasteel, rond 1415.');
   bij('Waarom woonden in de 17e eeuw veel schrijvers en denkers uit andere landen in de Republiek?', 'gs-b09', 'De Nachtwacht van Rembrandt, 1642.');
   bij('Welke uitspraak noemt een oorzaak van de Gouden Eeuw van de Republiek?', 'gs-b18', 'Gezicht op Delft van Johannes Vermeer, rond 1660.');
@@ -413,6 +406,11 @@
   bij('Zet deze gebeurtenissen uit de Opstand in de goede volgorde.', 'gs-b20', 'Willem van Oranje, rond 1579.');
   bij('Hoe lang regeerde hij?', 'gs-b16', 'Een beeld van keizer Augustus.');
   bij('Waarom bouwden jagers-verzamelaars meestal geen stevige huizen?', 'gs-b10', 'Rotstekening in de grot van Lascaux in Frankrijk.');
+  bij('In welk jaar droeg Nederland de soevereiniteit over aan Indonesië?', 'gs-b75', 'De vlag van Indonesië wordt gehesen in Jakarta, 17 augustus 1945.');
+  bij('Hoe hielp de crisis van de jaren dertig Hitler aan de macht?', 'gs-b70', 'Een menigte in Berlijn, januari 1933.');
+  bij('Welke organisatie richtten de Verenigde Staten en West-Europese landen daarom in 1949 op als bondgenootschap?', 'gs-b43', 'Een vergadering van de Verenigde Naties tijdens de Cubacrisis, 1962.');
+  bij('Bij welke traditionele periode, van ongeveer 500 tot 1500, horen deze voorwerpen?', 'gs-b07', 'Een van de eerste gedrukte bijbels.');
+  bij('Welke gebeurtenis vond plaats in dezelfde eeuw als de Beeldenstorm?', 'gs-b44', 'De Beeldenstorm op een prent van Frans Hogenberg.');
   // BIJ_HIER
 
   T.vragen.push(...V);

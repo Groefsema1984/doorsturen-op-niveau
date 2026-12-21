@@ -978,7 +978,7 @@
 "Een wet verplichtte kinderen vanaf acht jaar om te werken.": "Er was geen wet die kinderen verplichtte te werken.",
 "Naar school gaan was toen alleen voor rijke kinderen toegestaan.": "Ook arme kinderen mochten naar school, maar dat kostte geld."
 },
-"|Aletta Jacobs was de eerste vrouw in Nederland die …|aan een universiteit studeerde en arts werd": {
+"|Aletta Jacobs was de eerste vrouw in Nederland die …|officieel aan een universiteit studeerde en arts werd": {
 "minister werd": "De eerste vrouwelijke minister kwam pas in 1956.",
 "een zetel in de Tweede Kamer kreeg na verkiezingen": "De eerste vrouw in de Tweede Kamer was Suze Groeneweg, in 1918.",
 "een eigen krant oprichtte": "Aletta Jacobs richtte geen eigen krant op; zij was wel de eerste vrouwelijke student en arts."
