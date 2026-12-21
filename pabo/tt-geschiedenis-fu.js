@@ -789,7 +789,7 @@
 "Ze wilden af van hun eigen industrie en weer gaan leven van landbouw.": "Ze wilden hun industrie juist laten groeien."
 },
 "|Welk kenmerk hoort bij het nationaalsocialisme?|Een leider met alle macht en het idee dat het eigen volk beter is": {
-"Vrije verkiezingen waarbij meerdere partijen meedoen aan de macht": "Het nationaalsocialisme schafte vrije verkiezingen juist af.",
+"Vrije verkiezingen waaraan meerdere partijen meedoen": "Het nationaalsocialisme schafte vrije verkiezingen juist af.",
 "Gelijke rechten voor alle mensen, welk volk of geloof ze ook hebben": "Het nationaalsocialisme was juist tegen gelijke rechten.",
 "Vreedzame samenwerking met andere landen in de Volkenbond": "Hitler stapte uit de Volkenbond en zocht oorlog."
 },

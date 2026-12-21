@@ -825,7 +825,7 @@
 "In de lucht, als waterdamp en wolken": "In de lucht zit maar een heel klein deel van al het water.",
 "In de levende planten en dieren": "In planten en dieren zit maar een fractie van het zoete water."
 },
-"|Waarom is schoon drinkwater de belangrijkste maatregel tegen een ziekte als cholera?|Cholera verspreidt zich via water dat vervuild is met poep.": {
+"|Waarom is schoon drinkwater de belangrijkste maatregel tegen een ziekte als cholera?|Cholera verspreidt zich via water dat vervuild is met ontlasting.": {
 "Cholera verspreidt zich alleen via muggenbeten.": "Malaria verspreidt zich via muggen; cholera gaat via vervuild water.",
 "Met schoon water hoeven mensen niet meer te eten.": "Schoon water vervangt geen eten; het voorkomt besmetting.",
 "Cholera komt alleen voor in heel koude gebieden, waar het water bevriest.": "Cholera komt juist vooral voor in warme gebieden zonder goede riolering."
