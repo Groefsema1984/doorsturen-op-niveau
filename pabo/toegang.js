@@ -45,8 +45,16 @@
       else { ls.weg(LIC); if (W.PH && W.PH.alles) W.location.reload(); }
     } catch (e) { /* geen verbinding: morgen opnieuw */ }
   }
-  W.PT = { apparaat, server, gebruik, licentie, normaal, nakijken, GEHEIM, ls };
+  // Actiecode van een studievereniging (Sander 21-12): ?code=PABLO in de link of QR. We onthouden alleen de code op dit apparaat;
+  // bij kopen rekent de server de ledenprijs. Er gaat niets over de student naar de vereniging.
+  const ACTIE = 'pabo-actie';
+  const actieNormaal = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 16);
+  const actie = () => { const c = actieNormaal(ls.get(ACTIE)); return c.length >= 3 ? c : null; };
+  const zetActie = c => { c = actieNormaal(c); if (c.length >= 3) ls.set(ACTIE, c); else ls.weg(ACTIE); };
+  W.PT = { apparaat, server, gebruik, licentie, normaal, nakijken, GEHEIM, ls, actie, zetActie };
   if (W.document && W.location) {
+    const m = /[?&]code=([A-Za-z0-9]{3,16})(&|$)/.exec(W.location.search);
+    if (m) zetActie(m[1]);
     // Mollie stuurt terug naar /pabo/?betaling=terug: daar laten we de code zien.
     if (/betaling=terug/.test(W.location.search) && !/toegang\.html$/.test(W.location.pathname)) W.location.replace(W.location.pathname.replace(/[^/]*$/, '') + 'toegang.html?betaling=terug');
     else if (/(^|\.)op-niveau\.nl$/.test(W.location.hostname)) W.addEventListener('load', nakijken);

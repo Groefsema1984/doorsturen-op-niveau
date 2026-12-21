@@ -43,15 +43,45 @@
   // Kopen
   const akk = $('#kAkkoord'), afs = $('#kAfstand'), knop = $('#kBetaal'), meld = $('#kMeld');
   const klaar = () => { knop.disabled = !(akk.checked && afs.checked); };
+  // Ledenprijs via de actiecode van een studievereniging
+  const bedragEl = $('#kBedrag'), ainfo = $('#aInfo'), ain = $('#aIn'), ameld = $('#aMeld');
+  let ledenprijs = null;
+  const knopTekst = () => 'Betaal €' + (ledenprijs ? ledenprijs.bedrag.replace('.00', '').replace('.', ',') : '49') + ' met iDEAL';
+  function toonActie(a) {
+    ledenprijs = a;
+    const prijs = a ? '€' + a.bedrag.replace('.00', '').replace('.', ',') : '€49';
+    bedragEl.innerHTML = a ? `<s>€49</s> ${esc(prijs)} <small>ledenprijs · eenmalig · 12 maanden · inclusief btw</small>` : '€49 <small>eenmalig · 12 maanden · inclusief btw</small>';
+    ainfo.hidden = !a;
+    if (a) ainfo.textContent = `Ledenprijs via ${a.vereniging} (actiecode ${a.code}).`;
+    knop.textContent = knopTekst();
+  }
+  async function controleerActie(code, stil) {
+    ameld.textContent = '';
+    if (!code) { toonActie(null); return; }
+    try {
+      const j = await PT.server({ actie: 'pabo_info', actie_code: code });
+      if (j.voorwaarden) voorwaarden = j.voorwaarden;
+      if (j.actie) { PT.zetActie(j.actie.code); toonActie(j.actie); if (!stil) ameld.textContent = ''; }
+      else { PT.zetActie(''); toonActie(null); if (!stil) ameld.textContent = 'Deze actiecode kennen we niet of hij is verlopen.'; }
+    } catch (e) { if (!stil) ameld.textContent = e.message; }
+  }
+  $('#aGa').onclick = () => controleerActie(ain.value.trim(), false);
+  ain.onkeydown = e => { if (e.key === 'Enter') $('#aGa').click(); };
   akk.onchange = klaar; afs.onchange = klaar;
   knop.onclick = async () => {
     meld.textContent = ''; knop.disabled = true; knop.textContent = 'Even geduld…';
     try {
       if (!voorwaarden) voorwaarden = (await PT.server({ actie: 'pabo_info' })).voorwaarden;
-      const j = await PT.server({ actie: 'pabo_kopen', akkoord: voorwaarden, afstand: true });
+      const verzoek = { actie: 'pabo_kopen', akkoord: voorwaarden, afstand: true };
+      if (ledenprijs) verzoek.actie_code = ledenprijs.code;
+      const j = await PT.server(verzoek);
       PT.ls.set(PT.GEHEIM, j.geheim);
       location.href = j.betaalUrl;
-    } catch (e) { meld.textContent = e.message; knop.textContent = 'Betaal €49 met iDEAL'; klaar(); }
+    } catch (e) {
+      // verlopen actiecode: terug naar de gewone prijs, zodat de student ziet wat hij betaalt
+      if (ledenprijs && /actiecode/.test(e.message)) { PT.zetActie(''); toonActie(null); }
+      meld.textContent = e.message; knop.textContent = knopTekst(); klaar();
+    }
   };
   // Code gebruiken
   const cin = $('#cIn'), cmeld = $('#cMeld');
@@ -69,5 +99,6 @@
     PT.server({ actie: 'pabo_ophalen', geheim: PT.ls.get(PT.GEHEIM) }).then(j => { if (j.status === 'betaald' && j.code) toonCode(j.code, j.tot); }).catch(() => {});
   }
   // Prijs en voorwaarden van de server (de prijs staat ook vast in de pagina).
-  PT.server({ actie: 'pabo_info' }).then(j => { voorwaarden = j.voorwaarden; }).catch(() => {});
+  if (PT.actie()) { ain.value = PT.actie(); controleerActie(PT.actie(), true); }
+  else PT.server({ actie: 'pabo_info' }).then(j => { voorwaarden = j.voorwaarden; }).catch(() => {});
 })();
