@@ -41,7 +41,10 @@
     'ak-b31': { alt: 'Foto van een sluis met hoge betonnen muren, waarin een schip vaart.', bron: 'Stan Shebs, 2000. CC BY-SA 3.0' + WC },
     'ak-b32': { alt: 'Luchtfoto van een groot gebied vol glazen kassen aan de kust.', bron: 'Paul Arps, 2018. CC BY 2.0' + WC },
     'ak-b33': { alt: 'Foto vanuit de ruimte van een groot wit ijsgebied aan de rand van de zee.', bron: 'U.S. Geological Survey. Publiek domein' + WC },
-    'ak-b34': { alt: 'Foto van twee grote containerschepen vol gekleurde containers op het water.', bron: 'NOAA. Publiek domein' + WC }
+    'ak-b34': { alt: 'Foto van twee grote containerschepen vol gekleurde containers op het water.', bron: 'NOAA. Publiek domein' + WC },
+    'ak-b35': { alt: 'Foto van een helling vol dicht op elkaar gebouwde huisjes van baksteen en beton.', bron: 'Chensiyuan. CC BY-SA 4.0' + WC },
+    'ak-b36': { alt: 'Foto van een stad aan een brede rivier, met gebouwen dicht aan de oever.', bron: 'Vyacheslav Argenberg, 2007. CC BY 4.0' + WC },
+    'ak-b37': { alt: 'Foto van een grote stad in een dal, met bergen erachter.', bron: 'Agencia de Noticias Andes, 2017. CC BY-SA 2.0' + WC }
   };
   const V = [];
   // q(ld, niv, beeld-id, bijschrift, vraag, goed, [fout, uitleg bij die fout] x3, uitleg, extra)
@@ -281,6 +284,10 @@
   bij('Waarom is het Suezkanaal zo belangrijk voor de handel tussen Azië en Europa?', 'ak-b34', 'Twee containerschepen.');
   bij('Welke vergelijking gaat over ruimte en niet over tijd?', 'ak-b24', 'Uitzicht vanaf de uitkijktoren op de Vaalserberg in Zuid-Limburg, 2017.');
   bij('Welke algemene regel verklaart dat?', 'ak-b14', 'De Krimpenerwaard, een veenweidegebied ten zuiden van Gouda.');
+  bij('Wat is een sloppenwijk?', 'ak-b35', 'De favela Rocinha in Rio de Janeiro, Brazilië.');
+  bij('Welke godsdienst heeft de meeste aanhangers in India?', 'ak-b36', 'Varanasi aan de rivier de Ganges, India.');
+  bij('Hoe is het klimaat daar?', 'ak-b37', 'Quito, de hoofdstad van Ecuador, tussen de bergen.');
+  bij('Welk hooggebergte ligt langs de westkust van Zuid-Amerika, waar een oceanische plaat onder het continent schuift?', 'ak-b37', 'Een stad in Zuid-Amerika, tussen hoge bergen.');
   // BIJ_HIER
 
   T.vragen.push(...V);

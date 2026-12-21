@@ -53,7 +53,26 @@
     'nt-b45': { alt: 'Foto van twee losse metalen fietsremmen met remblokjes.', bron: 'NxNW, 2014. CC BY-SA 3.0' + WC },
     'nt-b46': { alt: 'Close-up van de snaren van een gitaar.', bron: 'Baka9k. CC BY-SA 3.0' + WC },
     'nt-b47': { alt: 'Close-up van een brug van ijzer met klinknagels en een smalle opening tussen twee delen.', bron: 'Lewis Collard, 2021. CC0' + WC },
-    'nt-b48': { alt: 'Foto van een pan met een glazen deksel op een kookplaat. Onder het deksel kookt het water met veel bellen.', bron: 'Ildar Sagdejev, 2008. CC BY-SA 4.0' + WC }
+    'nt-b48': { alt: 'Foto van een pan met een glazen deksel op een kookplaat. Onder het deksel kookt het water met veel bellen.', bron: 'Ildar Sagdejev, 2008. CC BY-SA 4.0' + WC },
+    'nt-b50': { alt: 'Foto van een klomp doorzichtige eitjes met zwarte stipjes in het water.', bron: 'Naturformidleren, 2026. CC BY 4.0' + WC },
+    'nt-b51': { alt: 'Onderwaterfoto van twee grote walvissen met lange vinnen.', bron: 'Louis M. Herman, NOAA. Publiek domein' + WC },
+    'nt-b52': { alt: 'Foto van een kleine vis met stekels op zijn rug.', bron: 'Gilles San Martin, 2019. CC BY-SA 2.0' + WC },
+    'nt-b53': { alt: 'Foto van een rode vos in de sneeuw.', bron: 'ClaudiaTen, 2022. CC BY-SA 4.0' + WC },
+    'nt-b54': { alt: 'Foto van lange rijen zonnepanelen op een grasveld.', bron: 'Lars van der Heide, 2021. CC BY-SA 4.0' + WC },
+    'nt-b55': { alt: 'Foto van een fietsdynamo tegen de band van een fiets, met een draadje naar de lamp.', bron: 'Santeri Viinamäki, 2016. CC BY-SA 4.0' + WC },
+    'nt-b56': { alt: 'Tekening van een menselijk skelet van voren.', bron: 'DataBase Center for Life Science, 2018. CC BY 4.0' + WC },
+    'nt-b57': { alt: 'Foto van een koevoet: een lange ijzeren staaf met een gebogen, platte punt.', bron: '15RCH, 2008. CC BY-SA 3.0' + WC },
+    'nt-b58': { alt: 'Foto van de ketting van een fiets over een groot tandwiel voor en een klein tandwiel achter.', bron: 'Rado Rzeznicki, 2006. Publiek domein' + WC },
+    'nt-b59': { alt: 'Foto van ondiepe vakken met zeewater en wit zout, met een arbeider met een lange stok.', bron: 'Dey.sandip, 2012. CC BY 3.0' + WC },
+    'nt-b60': { alt: 'Oude tekening van verschillende kasten en een tentje die als camera obscura werken.', bron: 'Encyclopedie, 18e eeuw. Publiek domein' + WC },
+    'nt-b61': { alt: 'Samengestelde foto van de zon en de planeten van ons zonnestelsel naast elkaar.', bron: 'CactiStaccingCrane, 2022. CC BY-SA 4.0' + WC },
+    'nt-b62': { alt: 'Zestien foto’s van de maan die steeds donkerder en roder wordt.', bron: 'Alpsdake, 2018. CC BY-SA 4.0' + WC },
+    'nt-b63': { alt: 'Close-up van een menselijk oog met een blauwgrijze iris.', bron: 'Petr Novák, 2005. CC BY-SA 2.5' + WC },
+    'nt-b64': { alt: 'Foto van een kat met witte stukjes piepschuim die aan haar vacht blijven plakken.', bron: 'Sean McGrath, 2006. CC BY 2.0' + WC },
+    'nt-b65': { alt: 'Foto van een metalen koekenpan met een lange steel.', bron: 'Onbekende fotograaf. Publiek domein' + WC },
+    'nt-b66': { alt: 'Foto van lange, droge pasta in verschillende vormen en diktes, met de namen erbij.', bron: 'ChiemseeMan, 2006. Publiek domein' + WC },
+    'nt-b67': { alt: 'Foto van brood, noten, zaden, havermout en linzen op een tafel, met de namen in het Engels erbij.', bron: 'Formulatehealth, 2020. CC BY 2.0' + WC },
+    'nt-b68': { alt: 'Foto van een kleine centrifuge op een labtafel, met plekken voor buisjes.', bron: 'Magnus Manske, 2004. CC BY-SA 3.0' + WC }
   };
   const V = [];
   // q(ld, niv, beeld-id, bijschrift, vraag, goed, [fout, uitleg bij die fout] x3, uitleg, extra)
@@ -332,6 +351,30 @@
   bij('Wat hoor je?', 'nt-b46', 'De snaren van een gitaar.');
   bij('Waarom zet een stof meestal uit als hij warmer wordt?', 'nt-b47', 'Een smalle naad tussen twee delen van een brug in Oxford.');
   bij('Wat gebeurt er met de moleculen als water verdampt?', 'nt-b48', 'Kokend water in een pan.');
+  bij('Waarom leggen kikkers zoveel eitjes?', 'nt-b50', 'Kikkerdril van de bruine kikker.');
+  bij('Hoe heet dat?', 'nt-b50', 'Kikkerdril van de bruine kikker.');
+  bij('Een walvis is een zoogdier en geen vis. Welk kenmerk laat dat zien?', 'nt-b51', 'Bultruggen onder water.');
+  bij('Waarvoor dient dit?', 'nt-b52', 'Een driedoornige stekelbaars.');
+  bij('Wat is een ecosysteem?', 'nt-b53', 'Een vos in de sneeuw.');
+  bij('Welke energieomzetting vindt plaats in een zonnepaneel?', 'nt-b54', 'Een zonnepark bij Den Helder, 2021.');
+  bij('Hoe komt dat?', 'nt-b55', 'Een fietsdynamo tegen de band.');
+  bij('Welk gewricht is een kogelgewricht, zodat je naar alle kanten kunt bewegen?', 'nt-b56', 'Het skelet van een mens.');
+  bij('Waarom?', 'nt-b57', 'Een koevoet.');
+  bij('Wat is het gevolg?', 'nt-b58', 'De ketting en tandwielen van een fiets.');
+  bij('Hoe haal je zout uit zeewater?', 'nt-b59', 'Zoutpannen in India.');
+  bij('Hoe scheid je zand uit zout water, zodat je daarna ook het zout overhoudt?', 'nt-b59', 'Zoutpannen in India.');
+  bij('Hoe is het beeld?', 'nt-b60', 'Een camera obscura op een oude tekening.');
+  bij('Hoe ziet dat beeld eruit?', 'nt-b60', 'Een camera obscura op een oude tekening.');
+  bij('Over het zonnestelsel worden twee uitspraken gedaan. Uitspraak 1: De maan is een planeet. Uitspraak 2: Mars staat verder van de zon dan de aarde. Welke uitspraak is juist?', 'nt-b61', 'De zon en de planeten, niet op schaal.');
+  bij('Hoe lang doet de aarde over één rondje om de zon?', 'nt-b61', 'De zon en de planeten, niet op schaal.');
+  bij('Waarom kan een maansverduistering alleen bij volle maan plaatsvinden?', 'nt-b62', 'Een maansverduistering op 31 januari 2018.');
+  bij('Wat is de functie van een zintuig?', 'nt-b63', 'Een menselijk oog.');
+  bij('Waardoor?', 'nt-b64', 'Piepschuim blijft aan de vacht van een kat plakken.');
+  bij('Hoe komt dat?', 'nt-b64', 'Piepschuim blijft aan de vacht van een kat plakken.');
+  bij('Waarom zijn pannen zo gemaakt?', 'nt-b65', 'Een koekenpan.');
+  bij('Welke voedingsstof levert de pasta vooral?', 'nt-b66', 'Verschillende soorten pasta.');
+  bij('Waarom is het belangrijk om genoeg vezels te eten?', 'nt-b67', 'Voedingsmiddelen met veel vezels.');
+  bij('Op welk verschil berust deze scheidingsmethode?', 'nt-b68', 'Een centrifuge in een laboratorium.');
   // BIJ_HIER
 
   T.vragen.push(...V);
