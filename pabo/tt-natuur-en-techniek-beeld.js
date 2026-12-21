@@ -15,12 +15,69 @@
     'nt-b05': { alt: 'Foto van de hele aarde vanuit de ruimte: blauwe zee, witte wolken, bruin land van Afrika en wit ijs onderaan.', bron: 'NASA, bemanning Apollo 17, 7 december 1972. Publiek domein' + WC },
     'nt-b06': { alt: 'Foto van een lichtgele planeet met brede, platte ringen eromheen, tegen een zwarte achtergrond.', bron: 'NASA, JPL en Space Science Institute (Cassini), 2008. Publiek domein' + WC },
     'nt-b07': { alt: 'Close-up van een honingbij op een gele bloem. Aan haar achterpoot zit een oranje bolletje stuifmeel.', bron: 'Andreas Trepte, 2009. CC BY-SA 2.5' + WC },
-    'nt-b08': { alt: 'Zwart-witfoto van ijzervijlsel op papier. In het midden ligt een staafmagneet. Het vijlsel vormt lijnen van het ene uiteinde naar het andere, en dicht opeen bij de uiteinden.', bron: 'Newton Henry Black, 1913. Publiek domein' + WC },
+    'nt-b08': { alt: 'Oude tekening van ijzervijlsel dat lijnen vormt tussen de polen N en S.', bron: 'Newton Henry Black, 1913. Publiek domein' + WC },
     'nt-b09': { alt: 'Foto van een dikke ijzeren ketting die bruin en ruw is van de roest.', bron: 'fujikumo, 2008. CC BY 3.0' + WC },
     'nt-b10': { alt: 'Close-up van een spinnenweb vol kleine waterdruppels in het ochtendlicht.', bron: 'Luc Viatour, 2007. CC BY-SA 3.0' + WC },
     'nt-b11': { alt: 'Foto van de bijna volle maan met lichte en donkere vlekken en kraters.', bron: 'Luc Viatour, 2006. CC BY-SA 3.0' + WC },
     'nt-b12': { alt: 'Foto van groene lichtbanen aan een nachtelijke hemel boven een besneeuwd landschap met bomen.', bron: 'Joshua Strang, Amerikaanse luchtmacht, 2005. Publiek domein' + WC },
-    'nt-b13': { alt: 'Foto van witte stapelwolken met platte onderkanten tegen een blauwe lucht.', bron: 'Michael Jastremski, 2004. CC BY-SA 2.0' + WC }
+    'nt-b13': { alt: 'Foto van witte stapelwolken met platte onderkanten tegen een blauwe lucht.', bron: 'Michael Jastremski, 2004. CC BY-SA 2.0' + WC },
+    'nt-b14': { alt: 'Foto van een witte ijsbeer met een dikke vacht die over de sneeuw loopt.', bron: 'Alan Wilson, 2007. CC BY-SA 3.0' + WC },
+    'nt-b15': { alt: 'Foto van hoge, zuilvormige cactussen in een droog landschap.', bron: 'Tyrv, 2007. CC BY-SA 4.0' + WC },
+    'nt-b16': { alt: 'Foto van een zwaluw met een rode keel en een blauwzwarte rug, op de grond.', bron: 'Andreas Trepte, 2015. CC BY-SA 2.5' + WC },
+    'nt-b17': { alt: 'Foto van een egel met stekels in het gras.', bron: 'Michael Gäbler, 2013. CC BY-SA 3.0' + WC },
+    'nt-b18': { alt: 'Close-up van een oranjebruine spin met een wit kruis op zijn rug, tussen groene takjes.', bron: 'Holger Krisp, 2018. CC BY 3.0' + WC },
+    'nt-b19': { alt: 'Foto door een microscoop: cellen naast elkaar, met in elke cel veel kleine groene bolletjes.', bron: 'Kristian Peters, 2006. CC BY-SA 3.0' + WC },
+    'nt-b20': { alt: 'Tekening van vier vinken met snavels van verschillende vorm en grootte.', bron: 'John Gould, 19e eeuw. Publiek domein' + WC },
+    'nt-b21': { alt: 'Foto van een heldere gloeilamp met een dun draadje in het glas.', bron: 'KMJ, 2004. CC BY-SA 3.0' + WC },
+    'nt-b22': { alt: 'Foto van een thermostaat aan de muur, met een schermpje met getallen.', bron: 'Flarn2006, 2008. CC BY-SA 3.0' + WC },
+    'nt-b23': { alt: 'Foto van de lange schaduwen van een paar mensen op het zand.', bron: 'Purityofspirit, 2007. Publiek domein' + WC },
+    'nt-b24': { alt: 'Foto van een potlood in een glas water: onder het wateroppervlak lijkt het potlood geknikt.', bron: 'ShineÆXLVII, 2021. CC BY-SA 4.0' + WC },
+    'nt-b25': { alt: 'Foto van een rond vergrootglas met een zwart handvat.', bron: 'Tomomarusan, 2005. CC BY-SA 3.0' + WC },
+    'nt-b26': { alt: 'Foto van een metalen stemvork met twee tanden.', bron: 'Zephyris, 2007. CC BY-SA 3.0' + WC },
+    'nt-b27': { alt: 'Foto van twee sneeuwschoenen van hout en touw, tegen een houten wand.', bron: 'Onbekende fotograaf, 2015. CC BY-SA 4.0' + WC },
+    'nt-b28': { alt: 'Foto van een spoorbrug over een rivier, van stalen balken die samen veel driehoeken vormen.', bron: 'Jacek Halicki, 2024. CC0' + WC },
+    'nt-b29': { alt: 'Foto van een kompas met een rood-witte naald en de windrichtingen.', bron: 'Evan-Amos, 2010. Publiek domein' + WC },
+    'nt-b31': { alt: 'Afbeelding van alle chromosomen van één cel, genummerd en in paren naast elkaar gelegd.', bron: 'National Human Genome Research Institute. Publiek domein' + WC },
+    'nt-b32': { alt: 'Tekening van een longblaasje met een bloedvaatje vol rode bloedcellen ernaast.', bron: 'NIAID, 2024. Publiek domein' + WC },
+    'nt-b33': { alt: 'Foto van kleine, zandkleurige vossen met heel grote oren, liggend op een rots.', bron: 'Anass Errihani, 2012. CC BY-SA 4.0' + WC },
+    'nt-b34': { alt: 'Foto van een witte vos met een dikke vacht en kleine oren in de sneeuw.', bron: 'Jonatan Pie, 2017. CC0' + WC },
+    'nt-b35': { alt: 'Foto van een meisje dat een prik in haar bovenarm krijgt.', bron: 'SELF Magazine, 2019. CC BY 2.0' + WC },
+    'nt-b37': { alt: 'Foto van een oude meterkast met een rij zekeringen.', bron: 'Marsupium photography, 2014. CC BY-SA 2.0' + WC },
+    'nt-b38': { alt: 'Foto van een elektrische waterkoker.', bron: 'Schekinov Alexey Victorovich, 2010. CC BY-SA 3.0' + WC },
+    'nt-b39': { alt: 'Foto van drie wippen in een speeltuin.', bron: 'Onbekende fotograaf. Publiek domein' + WC },
+    'nt-b40': { alt: 'Foto van een hoge hoogspanningsmast van stalen balken die veel driehoeken vormen.', bron: 'Novoklimov, 2006. CC0' + WC },
+    'nt-b41': { alt: 'Foto van een metalen scharnier aan een deur.', bron: 'Nino Barbieri, 2008. CC BY-SA 2.5' + WC },
+    'nt-b42': { alt: 'Drie foto’s van een parachutist onder een open parachute die steeds lager komt en landt.', bron: 'Michael Hoefner, 2005. CC BY-SA 2.5' + WC },
+    'nt-b43': { alt: 'Close-up van een wit worteltje in de aarde, helemaal bedekt met heel fijne haartjes.', bron: 'Josef Schlaghecken, 2025. CC BY-SA 4.0' + WC },
+    'nt-b44': { alt: 'Foto van een opgerolde metalen veer uit een wekker.', bron: 'Chetvorno, 2008. CC0' + WC },
+    'nt-b45': { alt: 'Foto van twee losse metalen fietsremmen met remblokjes.', bron: 'NxNW, 2014. CC BY-SA 3.0' + WC },
+    'nt-b46': { alt: 'Close-up van de snaren van een gitaar.', bron: 'Baka9k. CC BY-SA 3.0' + WC },
+    'nt-b47': { alt: 'Close-up van een brug van ijzer met klinknagels en een smalle opening tussen twee delen.', bron: 'Lewis Collard, 2021. CC0' + WC },
+    'nt-b48': { alt: 'Foto van een pan met een glazen deksel op een kookplaat. Onder het deksel kookt het water met veel bellen.', bron: 'Ildar Sagdejev, 2008. CC BY-SA 4.0' + WC },
+    'nt-b50': { alt: 'Foto van een klomp doorzichtige eitjes met zwarte stipjes in het water.', bron: 'Naturformidleren, 2026. CC BY 4.0' + WC },
+    'nt-b51': { alt: 'Onderwaterfoto van twee grote walvissen met lange vinnen.', bron: 'Louis M. Herman, NOAA. Publiek domein' + WC },
+    'nt-b52': { alt: 'Foto van een kleine vis met stekels op zijn rug.', bron: 'Gilles San Martin, 2019. CC BY-SA 2.0' + WC },
+    'nt-b53': { alt: 'Foto van een rode vos in de sneeuw.', bron: 'ClaudiaTen, 2022. CC BY-SA 4.0' + WC },
+    'nt-b54': { alt: 'Foto van lange rijen zonnepanelen op een grasveld.', bron: 'Lars van der Heide, 2021. CC BY-SA 4.0' + WC },
+    'nt-b55': { alt: 'Foto van een fietsdynamo bij de band van een fiets, met een draadje naar de lamp.', bron: 'Santeri Viinamäki, 2016. CC BY-SA 4.0' + WC },
+    'nt-b56': { alt: 'Tekening van een menselijk skelet van voren.', bron: 'DataBase Center for Life Science, 2018. CC BY 4.0' + WC },
+    'nt-b57': { alt: 'Foto van een koevoet: een lange ijzeren staaf met een gebogen, platte punt.', bron: '15RCH, 2008. CC BY-SA 3.0' + WC },
+    'nt-b58': { alt: 'Foto van de ketting van een fiets over een groot tandwiel voor en een klein tandwiel achter.', bron: 'Rado Rzeznicki, 2006. Publiek domein' + WC },
+    'nt-b59': { alt: 'Foto van ondiepe vakken met zeewater en wit zout, met een arbeider met een lange stok.', bron: 'Dey.sandip, 2012. CC BY 3.0' + WC },
+    'nt-b60': { alt: 'Oude tekening van verschillende soorten camera obscura, zoals kasten en een tentje.', bron: 'Encyclopedie, 18e eeuw. Publiek domein' + WC },
+    'nt-b61': { alt: 'Samengestelde foto van de zon en de planeten van ons zonnestelsel naast elkaar.', bron: 'CactiStaccingCrane, 2022. CC BY-SA 4.0' + WC },
+    'nt-b62': { alt: 'Zestien foto’s van de maan die steeds donkerder en roder wordt.', bron: 'Alpsdake, 2018. CC BY-SA 4.0' + WC },
+    'nt-b63': { alt: 'Close-up van een menselijk oog met een blauwgrijze iris.', bron: 'Petr Novák, 2005. CC BY-SA 2.5' + WC },
+    'nt-b64': { alt: 'Foto van een kat met witte stukjes piepschuim die aan haar vacht blijven plakken.', bron: 'Sean McGrath, 2006. CC BY 2.0' + WC },
+    'nt-b65': { alt: 'Foto van een metalen koekenpan met een lange steel.', bron: 'Onbekende fotograaf. Publiek domein' + WC },
+    'nt-b66': { alt: 'Foto van lange, droge pasta in verschillende vormen en diktes, met de namen erbij.', bron: 'ChiemseeMan, 2006. Publiek domein' + WC },
+    'nt-b67': { alt: 'Foto van brood, noten, zaden, havermout en linzen op een tafel, met de namen in het Engels erbij.', bron: 'Formulatehealth, 2020. CC BY 2.0' + WC },
+    'nt-b68': { alt: 'Foto van een kleine centrifuge op een labtafel, met plekken voor buisjes.', bron: 'Magnus Manske, 2004. CC BY-SA 3.0' + WC },
+    'nt-b70': { alt: 'Foto door een microscoop van een schimmel met lange draden en kleine bolletjes, paars gekleurd.', bron: 'Onbekende fotograaf. CC BY-SA 3.0' + WC },
+    'nt-b71': { alt: 'Zwart-witfoto van een oude man met een bril die tegen een spiegel staat: je ziet hem en zijn spiegelbeeld.', bron: 'Anefo, 1961. CC0' + WC },
+    'nt-b72': { alt: 'Foto van een pauw bij een plas; in het water zie je de pauw op zijn kop.', bron: 'Gabriel Fredrick Sindahnai, 2025. CC BY-SA 4.0' + WC },
+    'nt-b74': { alt: 'Foto van de zon als felle, witte schijf tegen een zwarte achtergrond.', bron: 'Matúš Motlo, 2019. CC BY-SA 4.0' + WC },
+    'nt-b75': { alt: 'Foto van een eikel op de grond, waaruit een wortel en een klein plantje groeien.', bron: 'Famartin, 2026. CC BY-SA 4.0' + WC }
   };
   const V = [];
   // q(ld, niv, beeld-id, bijschrift, vraag, goed, [fout, uitleg bij die fout] x3, uitleg, extra)
@@ -223,6 +280,133 @@
     if (oud) oud.tw = tw;
     V.filter(q => q.v === b).forEach(q => { q.tw = tw; });
   });
+
+  // Bestaande vragen krijgen een echte afbeelding erbij. Hun tekstbron of context blijft staan.
+  // De vraag wordt gezocht op de precieze vraagtekst; staat die er niet (meer), dan meldt de controle dat (T.beeldMis).
+  T.beeldMis = T.beeldMis || [];
+  // bij(vraag, beeld, bijschrift, ctx): ctx = begin van de context, nodig als de vraagtekst vaker voorkomt.
+  const bij = (v, id, bijschrift, ctx) => {
+    const zelfde = T.vragen.filter(x => x.v === v && (!ctx || (x.ctx || '').startsWith(ctx)));
+    if (zelfde.length > 1) { T.beeldMis.push(v + ' (' + id + ', vraagtekst komt vaker voor: geef ctx mee)'); return; }
+    const t = zelfde.find(x => !x.beeld);
+    if (!t || !B[id]) { T.beeldMis.push(v + ' (' + id + ')'); return; }
+    t.beeld = Object.assign({ id, bijschrift }, B[id]);
+  };
+  bij('Waarom hebben bloemen die door insecten worden bestoven vaak felle kleuren en nectar?', 'nt-b07', 'Een honingbij op een bloem.');
+  bij('Wat is bestuiving bij planten?', 'nt-b07', 'Een honingbij op een bloem.');
+  bij('Wat is het verschil tussen een ster en een planeet?', 'nt-b06', 'De planeet Saturnus, gefotografeerd door de ruimtesonde Cassini, 2008.');
+  bij('Wat zorgt ervoor dat de planeten om de zon blijven draaien?', 'nt-b06', 'De planeet Saturnus, gefotografeerd door de ruimtesonde Cassini, 2008.');
+  bij('Waarom kiezen fabrikanten voor aluminium?', 'nt-b09', 'Een verroeste ijzeren ketting.');
+  bij('Hoe ontstaat deze regenboog?', 'nt-b02', 'Een dubbele regenboog in Alaska.');
+  bij('Wanneer is er een zonsverduistering?', 'nt-b01', 'Een totale zonsverduistering in Frankrijk, 11 augustus 1999.');
+  bij('Hoe is een ijsbeer aangepast aan de kou?', 'nt-b14', 'Een ijsbeer in Alaska.');
+  bij('Waarom heeft een cactus stekels in plaats van gewone bladeren?', 'nt-b15', 'Cactussen in de woestijn van Mexico.');
+  bij('Waarom trekken zwaluwen in het najaar naar Afrika?', 'nt-b16', 'Een boerenzwaluw.');
+  bij('Waarom houdt een egel een winterslaap?', 'nt-b17', 'Een egel.');
+  bij('Waarom is een spin geen insect?', 'nt-b18', 'Een kruisspin.');
+  bij('Waar vindt de fotosynthese plaats in een plantencel?', 'nt-b19', 'Plantencellen van een mos, sterk vergroot door een microscoop.');
+  bij('Hoe ontstaan nieuwe soorten volgens de evolutietheorie?', 'nt-b20', 'Vinken van de Galapagoseilanden, getekend voor Charles Darwin.');
+  bij('Wat bedoelde Darwin met natuurlijke selectie?', 'nt-b20', 'Vinken van de Galapagoseilanden, getekend voor Charles Darwin.');
+  bij('Wat zegt de warme gloeilamp over de energie?', 'nt-b21', 'Een gloeilamp.');
+  bij('Wat doet de thermostaat van een cv-ketel?', 'nt-b22', 'Een thermostaat aan de muur.');
+  bij('Wat is het verschil tussen een broodrooster met een tijdknop en een cv-ketel met een thermostaat?', 'nt-b22', 'Een thermostaat aan de muur.');
+  bij('Hoe ontstaat een schaduw?', 'nt-b23', 'Schaduwen van mensen op een zonnige dag.');
+  bij('Waardoor komt dat?', 'nt-b24', 'Een potlood in een glas water.');
+  bij('Waar moet het voorwerp staan om een vergroot beeld te zien?', 'nt-b25', 'Een loep.');
+  bij('Wat is geluid?', 'nt-b26', 'Een stemvork.');
+  bij('Waarom zakken ze minder diep weg dan met gewone schoenen?', 'nt-b27', 'Sneeuwschoenen.');
+  bij('Waarom kiezen ontwerpers voor driehoeken?', 'nt-b28', 'Een stalen spoorbrug in Polen.');
+  bij('Waarom zie je in kranen en bruggen veel driehoeken?', 'nt-b28', 'Een stalen spoorbrug in Polen.');
+  bij('Waarom wijst een kompasnaald naar het noorden?', 'nt-b29', 'Een kompas.');
+  bij('Hoeveel chromosomen zitten er in een menselijke geslachtscel?', 'nt-b31', 'Alle chromosomen uit één lichaamscel van een man, in paren gelegd.');
+  bij('Waarom hebben geslachtscellen de helft van het gewone aantal chromosomen?', 'nt-b31', 'Alle chromosomen uit één lichaamscel van een man, in paren gelegd.');
+  bij('Waarom hebben de longen heel veel kleine longblaasjes?', 'nt-b32', 'Tekening van longblaasjes.');
+  bij('Waarom zien we vanaf de aarde altijd dezelfde kant van de maan?', 'nt-b11', 'De maan, gezien vanaf de aarde.');
+  bij('Waardoor zien we de maan steeds anders (schijngestalten)?', 'nt-b11', 'De maan, gezien vanaf de aarde.');
+  bij('Bij welke faseovergang komt er warmte vrij?', 'nt-b10', 'Dauwdruppels op een spinnenweb.');
+  bij('Hoe ontstaan dag en nacht?', 'nt-b05', 'De aarde, gezien vanuit de ruimte.');
+  bij('Hoe ontstaat regen?', 'nt-b13', 'Stapelwolken.');
+  bij('Waarom is dat een aanpassing aan de kou?', 'nt-b14', 'Een ijsbeer in Alaska.');
+  bij('Een zwembad lijkt minder diep dan het echt is. Wat is de oorzaak?', 'nt-b24', 'Een potlood in een glas water.');
+  bij('Wat gebeurt er?', 'nt-b24', 'Een potlood in een glas water.');
+  bij('Wat zie je?', 'nt-b25', 'Een loep.');
+  bij('Wat gebeurt er met de schaduw op de muur erachter?', 'nt-b23', 'Schaduwen van mensen op een zonnige dag.');
+  bij('Wanneer brandt een lampje dat op een batterij is aangesloten?', 'nt-b21', 'Een gloeilamp.');
+  bij('Een lamp van 10 W brandt 200 uur. Eén kWh kost €0,30. Wat kost dat?', 'nt-b21', 'Een gloeilamp.');
+  bij('Wat voor systeem is dit?', 'nt-b22', 'Een thermostaat aan de muur.');
+  bij('Wat is voor hen het belangrijkste signaal om te vertrekken?', 'nt-b16', 'Een boerenzwaluw.');
+  bij('Wat heeft een plant nodig voor fotosynthese?', 'nt-b19', 'Plantencellen van een mos, sterk vergroot door een microscoop.');
+  bij('Waarom is fotosynthese onmisbaar voor bijna al het leven op aarde?', 'nt-b19', 'Plantencellen van een mos, sterk vergroot door een microscoop.');
+  bij('Waarom zijn de wanden van de haarvaten (capillairen) heel dun?', 'nt-b32', 'Tekening van longblaasjes met haarvaten eromheen.');
+  bij('Hoeveel chromosomen zitten er na deze celdeling in een zaadcel, en waarom?', 'nt-b31', 'Alle chromosomen uit één lichaamscel van een man, in paren gelegd.');
+  bij('Waarom hebben geslachtscellen maar de helft van het aantal chromosomen?', 'nt-b31', 'Alle chromosomen uit één lichaamscel van een man, in paren gelegd.');
+  bij('Hoe helpen deze oren de dieren om te overleven in hun omgeving?', 'nt-b33', 'Een woestijnvos (fennek) in Marokko.');
+  bij('Welke factor is een biotische factor waaraan een dier zich moet aanpassen?', 'nt-b34', 'Een poolvos in IJsland.');
+  bij('Hoe werkt een vaccinatie?', 'nt-b35', 'Een meisje krijgt een vaccinatie.');
+  bij('Hoe helpt een vaccinatie je lichaam?', 'nt-b35', 'Een meisje krijgt een vaccinatie.');
+  bij('Wat doen antistoffen in je lichaam?', 'nt-b35', 'Een meisje krijgt een vaccinatie.');
+  bij('Wat doet een zekering in de groepenkast?', 'nt-b37', 'Een oude groepenkast met zekeringen.');
+  bij('Wat gebeurt er waarschijnlijk?', 'nt-b37', 'Een oude groepenkast met zekeringen.');
+  bij('Een waterkoker van 2000 W staat elke dag 15 minuten aan. Hoeveel kWh gebruikt hij per week?', 'nt-b38', 'Een elektrische waterkoker.');
+  bij('Hoe ver van het draaipunt zit het kind van 40 kg aan de andere kant?', 'nt-b39', 'Wippen in een speeltuin.');
+  bij('Waarom zie je in hijskranen en hoogspanningsmasten veel driehoeken?', 'nt-b40', 'Een hoogspanningsmast van stalen balken.');
+  bij('Wat weet je over de krachten op hem?', 'nt-b42', 'Een parachutist.');
+  bij('Waarom hebben plantenwortels veel wortelharen?', 'nt-b43', 'Wortelharen aan het worteltje van een jonge pompoenplant.');
+  bij('Welke energievorm zit opgeslagen in een opgewonden veer?', 'nt-b44', 'De opgerolde veer uit een oude wekker.');
+  bij('Wat gebeurt er met de bewegingsenergie als een fietser remt?', 'nt-b45', 'De velgrem van een fiets.');
+  bij('Wat hoor je?', 'nt-b46', 'De snaren van een gitaar.');
+  bij('Waarom zet een stof meestal uit als hij warmer wordt?', 'nt-b47', 'Een smalle naad tussen twee delen van een brug in Oxford.');
+  bij('Wat gebeurt er met de moleculen als water verdampt?', 'nt-b48', 'Kokend water in een pan.');
+  bij('Waarom leggen kikkers zoveel eitjes?', 'nt-b50', 'Kikkerdril van de bruine kikker.');
+  bij('Hoe heet dat?', 'nt-b50', 'Kikkerdril van de bruine kikker.');
+  bij('Een walvis is een zoogdier en geen vis. Welk kenmerk laat dat zien?', 'nt-b51', 'Bultruggen onder water.');
+  bij('Waarvoor dient dit?', 'nt-b52', 'Een driedoornige stekelbaars.');
+  bij('Wat is een ecosysteem?', 'nt-b53', 'Een vos in de sneeuw.');
+  bij('Welke energieomzetting vindt plaats in een zonnepaneel?', 'nt-b54', 'Een zonnepark bij Den Helder, 2021.');
+  bij('Hoe komt dat?', 'nt-b55', 'Een fietsdynamo bij de band.', 'Een fietser zet zijn dynamo');
+  bij('Welk gewricht is een kogelgewricht, zodat je naar alle kanten kunt bewegen?', 'nt-b56', 'Het skelet van een mens.');
+  bij('Waarom?', 'nt-b57', 'Een koevoet.', 'Met een lange koevoet');
+  bij('Wat is het gevolg?', 'nt-b58', 'De ketting en tandwielen van een fiets.');
+  bij('Hoe scheid je zand uit zout water, zodat je daarna ook het zout overhoudt?', 'nt-b59', 'Zoutpannen in India.');
+  bij('Hoe is het beeld?', 'nt-b60', 'Een camera obscura op een oude tekening.');
+  bij('Hoe ziet dat beeld eruit?', 'nt-b60', 'Een camera obscura op een oude tekening.');
+  bij('Over het zonnestelsel worden twee uitspraken gedaan. Uitspraak 1: De maan is een planeet. Uitspraak 2: Mars staat verder van de zon dan de aarde. Welke uitspraak is juist?', 'nt-b61', 'De zon en de planeten, niet op schaal.');
+  bij('Hoe lang doet de aarde over één rondje om de zon?', 'nt-b61', 'De zon en de planeten, niet op schaal.');
+  bij('Waarom kan een maansverduistering alleen bij volle maan plaatsvinden?', 'nt-b62', 'Een maansverduistering op 31 januari 2018.');
+  bij('Wat is de functie van een zintuig?', 'nt-b63', 'Een menselijk oog.');
+  bij('Waardoor?', 'nt-b64', 'Piepschuim blijft aan de vacht van een kat plakken.', 'Je wrijft een ballon over je haar. Daarna trekt');
+  bij('Hoe komt dat?', 'nt-b64', 'Piepschuim blijft aan de vacht van een kat plakken.', 'Je wrijft een ballon over je haar. Daarna blijft');
+  bij('Welke voedingsstof levert de pasta vooral?', 'nt-b66', 'Verschillende soorten pasta.');
+  bij('Waarom is het belangrijk om genoeg vezels te eten?', 'nt-b67', 'Voedingsmiddelen met veel vezels.');
+  bij('Op welk verschil berust deze scheidingsmethode?', 'nt-b68', 'Een centrifuge in een laboratorium.');
+  bij('Hoe past dat bij evolutie?', 'nt-b70', 'De schimmel Penicillium. Uit deze schimmel werd het eerste antibioticum gemaakt.');
+  bij('Waar ligt het spiegelbeeld van een voorwerp in een vlakke spiegel?', 'nt-b71', 'Een man en zijn spiegelbeeld, 1961.');
+  bij('Welk lichtverschijnsel is dat?', 'nt-b72', 'Een pauw bij een plas water.');
+  bij('Op welke manier verwarmt de zon de aarde?', 'nt-b74', 'De zon, gefotografeerd met een speciaal filter.');
+  bij('Waarom?', 'nt-b75', 'Een kiemende eikel.', 'Een boon kiemt');
+  bij('Welke energiebron is niet duurzaam?', 'nt-b04', 'Windturbines in de Noordzee, op de Thorntonbank voor de Belgische kust.');
+  bij('Over licht en geluid worden twee uitspraken gedaan. Uitspraak 1: Licht gaat veel sneller dan geluid. Uitspraak 2: Geluid kan zich ook voortplanten in een ruimte zonder lucht (vacuüm). Welke uitspraak is juist?', 'nt-b03', 'Bliksem boven Oradea, Roemenië, 2005.');
+  bij('Welke stof is een mengsel?', 'nt-b59', 'Zoutpannen in India.');
+  bij('Over faseovergangen worden twee uitspraken gedaan. Uitspraak 1: Bij verdampen gaat een stof van vloeibaar naar gas. Uitspraak 2: Bij smelten komt er warmte vrij. Welke uitspraak is juist?', 'nt-b48', 'Kokend water in een pan.');
+  bij('Hoeveel elektrische energie gebruikt hij?', 'nt-b38', 'Een elektrische waterkoker.');
+  bij('Je sluit twee dezelfde lampjes eerst in serie en daarna parallel aan op dezelfde batterij. Wanneer branden ze het felst?', 'nt-b21', 'Een gloeilamp.');
+  bij('Hoeveel rondjes draait het grote?', 'nt-b58', 'De ketting en tandwielen van een fiets.');
+  bij('Waarom past die bouw bij hun functie?', 'nt-b32', 'Tekening van longblaasjes.');
+  bij('Hoe heet dit?', 'nt-b65', 'Een koekenpan.');
+  bij('Wat verstaan we in de biologie onder een soort?', 'nt-b20', 'Vinken van de Galapagoseilanden, getekend voor Charles Darwin.');
+  bij('Hoe beweegt een spier een bot?', 'nt-b56', 'Het skelet van een mens.');
+  bij('Hoe zorgen zoogdieren voor hun jongen na de geboorte?', 'nt-b51', 'Bultruggen in zee.');
+  bij('Waarom groeien varens en mossen vooral op vochtige plekken?', 'nt-b19', 'Cellen van een mosblaadje onder de microscoop.');
+  bij('Waar op aarde is het dan winter?', 'nt-b74', 'De zon.');
+  bij('Zet de weg van zuurstof in je lichaam in de goede volgorde.', 'nt-b32', 'Een longblaasje met een bloedvaatje.');
+  bij('Hoe ver is je spiegelbeeld van je af?', 'nt-b71', 'Een man voor een spiegel.');
+  bij('Hoe snel wordt de afstand tussen jou en je spiegelbeeld kleiner?', 'nt-b71', 'Een man voor een spiegel.');
+  bij('Welke verbinding past daar het best bij?', 'nt-b41', 'Een scharnier aan een deur.');
+  bij('Welke verbinding kies je?', 'nt-b41', 'Een scharnier aan een deur.');
+  bij('Wat verandert er?', 'nt-b26', 'Een stemvork trilt als je erop tikt.');
+  bij('Over voedingsstoffen worden twee uitspraken gedaan. Uitspraak 1: Vitamines leveren veel energie. Uitspraak 2: Vezels helpen bij een goede spijsvertering. Welke uitspraak is juist?', 'nt-b67', 'Brood, noten, zaden, havermout en linzen.');
+  bij('Waardoor?', 'nt-b58', 'Een fiets van dichtbij.', 'Een fietser stopt met trappen op een vla');
+  // BIJ_HIER
 
   T.vragen.push(...V);
 })();

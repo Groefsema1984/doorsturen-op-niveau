@@ -17,6 +17,7 @@ for (const vak of ['aardrijkskunde', 'geschiedenis', 'natuur-en-techniek']) {
   if (!fs.existsSync(fuBestand)) fout(`${vak}: pabo/tt-${vak}-fu.js (uitleg per foute keuze) ontbreekt`);
   else { delete require.cache[require.resolve(fuBestand)]; require(fuBestand); }
   const T = window.TT, groep = ld => ld.split('.').slice(0, 2).join('.');
+  (T.beeldMis || []).forEach(m => fout(`${vak}: afbeelding bij een vraag die niet (meer) bestaat: ${m}`));
   const ids = new Set(T.groepen.map(g => g.id)), gezien = new Set(), tel = {};
   T.vragen.forEach((q, i) => {
     const w = `${vak} vraag ${i + 1} (${q.ld})`;
