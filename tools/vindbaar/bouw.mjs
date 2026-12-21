@@ -7,11 +7,15 @@ import { REKENEN, ALGEMEEN_FAQ } from './inhoud-rekenen.mjs';
 import { TAAL } from './inhoud-taal.mjs';
 import { LEZEN } from './inhoud-lezen.mjs';
 import { OUDERS } from './inhoud-ouders.mjs';
+import { ENGELS } from './inhoud-engels.mjs';
+import { TOPO } from './inhoud-topo.mjs';
 
 // Vakken met een pagina per groep. map = adres op op-niveau.nl.
 const VAKKEN = [
   { map: 'rekenen', naam: 'Rekenen', lijst: REKENEN, meer: 'https://rekenenopniveau.nl/uitleg/', vragen: 'voorbeeldsommen', klein: 'rekenen', tik: 'op de som' },
   { map: 'taal', naam: 'Taal', lijst: TAAL, meer: 'https://taal-op-niveau.nl/uitleg/', vragen: 'voorbeeldvragen', klein: 'taal', tik: 'op de vraag' },
+  { map: 'engels', naam: 'Engels', lijst: ENGELS, meer: 'https://engelsopniveau.nl/uitleg/', vragen: 'voorbeeldvragen', klein: 'Engels', tik: 'op de vraag' },
+  { map: 'topografie', naam: 'Topografie', lijst: TOPO, meer: 'https://topoopniveau.nl/uitleg/', vragen: 'topovragen', klein: 'topografie', tik: 'op de vraag' },
   { map: 'begrijpend-lezen-oefenen', naam: 'Begrijpend lezen', lijst: LEZEN, meer: '../../begrijpend-lezen/uitleg/', vragen: 'vragen bij een korte tekst', klein: 'begrijpend lezen', tik: 'op de vraag' },
 ];
 
@@ -165,8 +169,8 @@ ${faq.map(q => `  <h3>${esc(q.v)}</h3>\n  <p>${esc(q.a)}</p>`).join('\n')}
 // 2. Overzichtspagina "Oefenen per groep"
 {
   const url = SITE + 'oefenen/';
-  const titel = 'Oefenen per groep: rekenen, taal en begrijpend lezen';
-  const omschr = 'Wat leert uw kind in welke groep? Per groep wat er bij rekenen, taal en begrijpend lezen aan bod komt, met voorbeelden, uitleg en tips om thuis te oefenen.';
+  const titel = 'Oefenen per groep: rekenen, taal, lezen, Engels en topo';
+  const omschr = 'Wat leert uw kind in welke groep? Per groep wat er bij rekenen, taal, begrijpend lezen, Engels en topografie aan bod komt, met voorbeelden en tips.';
   const ld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'CollectionPage', '@id': url, url, name: titel, description: omschr, inLanguage: 'nl-NL', isPartOf: { '@id': SITE + '#website' }, publisher: { '@id': SITE + '#organisatie' },
       hasPart: VAKKEN.flatMap(V => V.lijst.map(g => ({ '@id': `${SITE}${V.map}/${g.slug}/` }))) },
@@ -185,7 +189,7 @@ ${faq.map(q => `  <h3>${esc(q.v)}</h3>\n  <p>${esc(q.a)}</p>`).join('\n')}
   <p class="intro">Kies het vak en de groep van uw kind. U ziet wat er aan bod komt, vijf voorbeelden met uitleg en tips om thuis te oefenen.</p>
 ${VAKKEN.map(V => `  <h2>${esc(V.naam)}</h2>
   <ul class="vb-lijst">
-${V.lijst.map(g => `    <li><a href="../${V.map}/${g.slug}/">${esc(V.naam)} ${esc(g.kort.toLowerCase())}</a>: ${esc(g.leerstof.slice(0, 3).map(l => l[0].toLowerCase() + l.slice(1)).join(', '))}</li>`).join('\n')}
+${V.lijst.map(g => `    <li><a href="../${V.map}/${g.slug}/">${esc(V.naam)} ${esc(g.kort.toLowerCase())}</a>: ${esc(g.leerstof.slice(0, 3).map(l => /^(Duitsland|België|Nederland|Europa|Engelse)\b/.test(l) ? l : l[0].toLowerCase() + l.slice(1)).join(', '))}</li>`).join('\n')}
   </ul>`).join('\n')}
   <p>Weet u niet precies op welk niveau uw kind zit? De gratis instaptoets laat het zien. Uw kind begint daarna op het eigen niveau, niet op dat van de klas.</p>
 </article>
@@ -283,7 +287,7 @@ for (const g of VAKKEN.flatMap(V => V.lijst)) {
   if (g.omschrijving.length > 170) fouten.push(`${g.slug}: omschrijving te lang (${g.omschrijving.length})`);
   if (g.vragen.length !== 5) fouten.push(`${g.slug}: ${g.vragen.length} voorbeeldsommen, verwacht 5`);
   const alles = JSON.stringify(g);
-  if (/\b(hangen|hangt|hing|hingen|afhangen|afhangt|afhankelijk|blijft hangen)\b|hangt af|hangen af/i.test(alles)) fouten.push(`${g.slug}: "hangen" gebruikt`);
+  if (/\bhang\w*|\bhing(en)?\b|afhang\w*|afhankelijk|ophang\w*|opgehangen/i.test(alles)) fouten.push(`${g.slug}: "hangen" gebruikt`);
   if (/€\s?\d+,\d\d\s*(per|\/)\s*(maand|jaar)|abonnement kost/i.test(alles)) fouten.push(`${g.slug}: prijs van Op Niveau genoemd`);
 }
 
@@ -291,7 +295,7 @@ for (const o of OUDERS) {
   if (titels.has(o.titel)) fouten.push(`dubbele titel ${o.titel}`); titels.add(o.titel);
   if (o.omschrijving.length > 170) fouten.push(`${o.slug}: omschrijving te lang (${o.omschrijving.length})`);
   const alles = JSON.stringify(o);
-  if (/\b(hangen|hangt|hing|hingen|afhangen|afhangt|afhankelijk|blijft hangen)\b|hangt af|hangen af/i.test(alles)) fouten.push(`${o.slug}: "hangen" gebruikt`);
+  if (/\bhang\w*|\bhing(en)?\b|afhang\w*|afhankelijk|ophang\w*|opgehangen/i.test(alles)) fouten.push(`${o.slug}: "hangen" gebruikt`);
   if (/€|euro/i.test(alles)) fouten.push(`${o.slug}: bedrag genoemd`);
   for (const x of o.secties) for (const l of x.links || []) { const doel = path.join(R, l[1].endsWith('/') ? l[1] + 'index.html' : l[1]); if (!fs.existsSync(doel) && !pagina[l[1] + 'index.html']) fouten.push(`${o.slug}: link naar ${l[1]} bestaat niet`); }
 }

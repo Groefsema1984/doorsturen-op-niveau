@@ -2,6 +2,12 @@
 # Elke regel: regel | gemarkeerd woord | tekst
 AFKO_PUNT | ing | Ko...ing: ng of nk?
 AFKO_PUNT | ing | Ko...ing: ng of nk? Antwoord: koning
+AN | an | A of an? ... apple
+AN | an | A of an? ... apple Antwoord: an apple
+AN | an | Begint het woord met een klinkerklank, zoals de a van apple? Dan schrijf je an.
+AN | an | Engels groep 5: woorden over het weer, de dagen, de maanden, sport en spel, am, is en are (to be), a of an
+AN | an | Engels in groep 5: woorden over weer, dagen en sport, am, is en are, a of an en het meervoud. Met voorbeeldvragen, uitleg en tips om thuis te oefenen.
+BETEKENT_HEEFT | wordt went | Yesterday betekent gisteren. Dan gebruik je de verleden tijd. Go is onregelmatig: go wordt went.
 DD | dd | Het woord is kerstavonddiner, met dd in het midden: kerstavond + diner.
 DEN | den | Bij bedektzadigen groeit de vrucht uit het vruchtbeginsel van de bloem, en de zaden zitten daarin verstopt. Bij naaktzadigen, zoals de den, liggen de zaden open
 DEN | den | De den is een zaadplant: de zaden liggen op de schubben van de kegel.
@@ -19,6 +25,8 @@ DER | der | Welke denker bedacht de scheiding der machten (trias politica)?
 DEZE_WASMIDDEL | die | Lees alinea 4. Is de schrijver het met de waarschuwing eens, of spreekt hij die tegen?
 DEZE_WASMIDDEL | die | Om insecten te lokken die stuifmeel overbrengen
 DE_ONVERWACHT | de vape | Iemand blaast het uit en geeft de vape door aan een vriend.
+DE_WKW3EP | de past | Engels groep 8: de past simple: regelmatig (played) en onregelmatig (went), was en were, did en didn't, vergelijken: bigger, the biggest, more beautiful
+DE_WKW3EP | de past | Engels in groep 8: de past simple (went, was, were), vergelijken (bigger, the biggest) en me, him en her. Klaar voor de brugklas, met voorbeeldvragen en uitleg.
 DIKKEN_MAN | overlevenden hogere | Omdat er veel minder arbeiders waren, konden de overlevenden hogere lonen vragen.
 DUTCH_WRONG_WORD_IN_CONTEXT_BREIN_BRIJN | brein | Een eerste oorzaak ligt in de manier waarop ons brein werkt.
 DUTCH_WRONG_WORD_IN_CONTEXT_EIS_IJS | eis | Een eis voor een vogelhuisje is: “Het moet jarenlang buiten tegen weer en wind kunnen.”
@@ -55,12 +63,15 @@ MORFOLOGIK_RULE_NL_NL | -de | Een ezelsbruggetje voor de verleden tijd. Eindigt 
 MORFOLOGIK_RULE_NL_NL | -de | Een ezelsbruggetje voor de verleden tijd. Eindigt de ik-vorm op een medeklinker uit 't kofschip (t, k, f, s, ch, p), dan krijgt de verleden tijd -te. Anders -de
 MORFOLOGIK_RULE_NL_NL | -den | De ik-vorm is beantwoord. De d zit niet in 't kofschip, dus -den erachter: beantwoordden.
 MORFOLOGIK_RULE_NL_NL | -eau | Het meervoud van cadeau is cadeaus. Woorden op -eau krijgen gewoon een s.
+MORFOLOGIK_RULE_NL_NL | -es | Het meervoud: -s, -es en uitzonderingen
+MORFOLOGIK_RULE_NL_NL | -es | Na een x, s, sh of ch komt er -es achter: box, boxes.
 MORFOLOGIK_RULE_NL_NL | -ig | Aan het eind hoor je "ug". Dat schrijf je meestal als -ig.
 MORFOLOGIK_RULE_NL_NL | -ig | Schrijf goed: een gezell... feest (-ig of -lijk)
 MORFOLOGIK_RULE_NL_NL | -ig | Schrijf goed: een gezell... feest (-ig of -lijk) Antwoord: gezellig
 MORFOLOGIK_RULE_NL_NL | -ig | Taal groep 5: meervoud met dubbele medeklinker (kat, katten), verkleinwoorden (boompje, huisje), woorden met -ig en -lijk
 MORFOLOGIK_RULE_NL_NL | -ig | Taal in groep 5: meervoud en verkleinwoorden, woorden met -lijk en -ig, werkwoorden in de tegenwoordige tijd en nieuwe woorden leren. Met voorbeelden en tips.
 MORFOLOGIK_RULE_NL_NL | -ig | Woorden met -ig en -lijk
+MORFOLOGIK_RULE_NL_NL | -ing | Look! betekent dat het nu gebeurt. Dan gebruik je am, is of are met -ing.
 MORFOLOGIK_RULE_NL_NL | -letje | Bij bal komt er -letje achter.
 MORFOLOGIK_RULE_NL_NL | -lijk | Schrijf goed: een gezell... feest (-ig of -lijk)
 MORFOLOGIK_RULE_NL_NL | -lijk | Schrijf goed: een gezell... feest (-ig of -lijk) Antwoord: gezellig
@@ -71,8 +82,11 @@ MORFOLOGIK_RULE_NL_NL | -oom | Boom en droom eindigen op -oom, huis en muis op -
 MORFOLOGIK_RULE_NL_NL | -pje | Het verkleinwoord is kerstboompje. Na een m schrijf je -pje: boom, boompje.
 MORFOLOGIK_RULE_NL_NL | -pje | Na een m komt -pje: boompje.
 MORFOLOGIK_RULE_NL_NL | -pje | Na een m komt er -pje achter.
+MORFOLOGIK_RULE_NL_NL | -s | Bij he, she en it komt er in de present simple een -s achter het werkwoord: he plays.
 MORFOLOGIK_RULE_NL_NL | -s | Bij he, she en it zet je een -s achter het werkwoord: she walks.
 MORFOLOGIK_RULE_NL_NL | -s | He doesn’t like football. Bij he, she en it is het does not, kort doesn’t. Het werkwoord like krijgt dan geen -s.
+MORFOLOGIK_RULE_NL_NL | -s | Het meervoud: -s, -es en uitzonderingen
+MORFOLOGIK_RULE_NL_NL | -s | Na can komt het werkwoord zonder -s: he can swim, niet he can swims.
 MORFOLOGIK_RULE_NL_NL | -te | De ik-vorm is werk. De k zit in 't kofschip, dus -te: werkte.
 MORFOLOGIK_RULE_NL_NL | -te | De stam dans eindigt op een s. Die zit in ’t kofschip, dus -te. Meervoud: -ten. Wij dansten.
 MORFOLOGIK_RULE_NL_NL | -te | De stam werk eindigt op een k. Die zit in ’t kofschip, dus schrijf je -te: werkte.
@@ -80,6 +94,7 @@ MORFOLOGIK_RULE_NL_NL | -te | Een ezelsbruggetje voor de verleden tijd. Eindigt 
 MORFOLOGIK_RULE_NL_NL | -te | Een ezelsbruggetje voor de verleden tijd. Eindigt de ik-vorm op een medeklinker uit 't kofschip (t, k, f, s, ch, p), dan krijgt de verleden tijd -te. Anders -de
 MORFOLOGIK_RULE_NL_NL | -ten | De stam dans eindigt op een s. Die zit in ’t kofschip, dus -te. Meervoud: -ten. Wij dansten.
 MORFOLOGIK_RULE_NL_NL | -uis | Boom en droom eindigen op -oom, huis en muis op -uis, kat en mat op -at.
+MORFOLOGIK_RULE_NL_NL | Actually | Actually lijkt op actueel, maar betekent eigenlijk of echt. Zo'n woord heet een valse vriend.
 MORFOLOGIK_RULE_NL_NL | Afstand-tijdgrafiek | Afstand-tijdgrafiek: na 10 minuten 3 km, na 20 minuten 6 km, na 30 minuten nog steeds 6 km, na 40 minuten 10 km.
 MORFOLOGIK_RULE_NL_NL | Aletschgletsjer | De Grote Aletschgletsjer in Zwitserland, 2008.
 MORFOLOGIK_RULE_NL_NL | Anchrit | In 2011 introduceerden de bestuurskundigen Mark Bovens en Anchrit Wille de term diplomademocratie om te beschrijven hoe sterk hoogopgeleiden het politieke leven
@@ -142,6 +157,7 @@ MORFOLOGIK_RULE_NL_NL | Ded | La Befana komt in Italië pas in de nacht voor Dri
 MORFOLOGIK_RULE_NL_NL | Deltawet | Bij de watersnood van 1 februari 1953 kwamen in Zeeland, Zuid-Holland en West-Brabant 1836 mensen om. De regering stelde een Deltacommissie in. In 1958 kwam de 
 MORFOLOGIK_RULE_NL_NL | Djabal | De rots Gibraltar heet in het Arabisch Djabal Tariq, “berg van Tariq”, naar de legeraanvoerder die er aan land ging.
 MORFOLOGIK_RULE_NL_NL | Djibriel | Volgens de islamitische traditie kreeg een koopman uit Mekka rond 610 zijn eerste openbaring van de engel Djibriel (Gabriël).
+MORFOLOGIK_RULE_NL_NL | Don't | Don't en doesn't
 MORFOLOGIK_RULE_NL_NL | Dunlosky | Dunlosky e.a. (2013), Improving students' learning with effective learning techniques: psychologicalscience.org
 MORFOLOGIK_RULE_NL_NL | Dyscalculiemodus | Dyscalculiemodus: extra tijd, hulpkaarten bij rekenen en uitleg in kleine stapjes.
 MORFOLOGIK_RULE_NL_NL | Dyscalculiemodus | Ja. In uw account zet u per kind de dyslexiemodus of de dyscalculiemodus aan. Dyslexiemodus: in de meeste vakken worden de vragen voorgelezen, uw kind krijgt ex
@@ -183,6 +199,7 @@ MORFOLOGIK_RULE_NL_NL | Florey | Florey en Chain ontdekten hoe je genoeg penicil
 MORFOLOGIK_RULE_NL_NL | Florey | Florey en Chain ontdekten hoe je genoeg penicilline kon maken. Fleming deed het dus niet alleen.
 MORFOLOGIK_RULE_NL_NL | Florey | In 1945 kregen Fleming, Florey en Chain samen de Nobelprijs.
 MORFOLOGIK_RULE_NL_NL | Florey | In 1945 ontvingen Fleming, Florey en Chain samen de Nobelprijs voor de Geneeskunde.
+MORFOLOGIK_RULE_NL_NL | Forty | Forty is 40 en five is 5. Samen is dat 45.
 MORFOLOGIK_RULE_NL_NL | Frohe | Engels: Merry Christmas. Duits: Frohe Weihnachten. Frans: Joyeux Noël. Spaans: Feliz Navidad.
 MORFOLOGIK_RULE_NL_NL | Frohe | Frohe Weihnachten
 MORFOLOGIK_RULE_NL_NL | Frohe | In het Duits heet kerst Weihnachten. Vrolijk kerstfeest is "Frohe Weihnachten".
@@ -207,6 +224,7 @@ MORFOLOGIK_RULE_NL_NL | Helgo | Het eiland begint met "Helgo".
 MORFOLOGIK_RULE_NL_NL | Heutsz | Van Heutsz
 MORFOLOGIK_RULE_NL_NL | Heutsz | Van Heutsz was een Nederlandse generaal.
 MORFOLOGIK_RULE_NL_NL | Hillewaert | Hans Hillewaert, 2008. CC BY-SA 4.0
+MORFOLOGIK_RULE_NL_NL | Hungry | Tired betekent moe. Hungry is hongerig en happy is blij.
 MORFOLOGIK_RULE_NL_NL | Ied | Ied al-Fitr
 MORFOLOGIK_RULE_NL_NL | Il | Il est né, le divin Enfant
 MORFOLOGIK_RULE_NL_NL | Il | Uit Oostenrijk komt "Stille Nacht". Uit de Verenigde Staten komt "Jingle Bells". Uit Duitsland komt "O Tannenbaum" en uit Frankrijk "Il est né".
@@ -245,6 +263,7 @@ MORFOLOGIK_RULE_NL_NL | Libet | Om uit te leggen hoe het onderzoek van Libet pre
 MORFOLOGIK_RULE_NL_NL | Libet | Volgens de tekst bewijst het onderzoek van Libet dat mensen geen vrije wil hebben.
 MORFOLOGIK_RULE_NL_NL | Licinius | In 313 sloten keizer Constantijn en zijn medekeizer Licinius in Milaan een afspraak over godsdienst.
 MORFOLOGIK_RULE_NL_NL | Line-eilanden | Een deel van Kiribati (de Line-eilanden) heeft tijdzone UTC+14, de vroegste ter wereld. Daar begint 25 december het eerst.
+MORFOLOGIK_RULE_NL_NL | Ljouwert | Leeuwarden ligt in het noorden. In het Fries heet de stad Ljouwert.
 MORFOLOGIK_RULE_NL_NL | Lloyd’s | Lloyd’s List One Hundred Container Ports 2026 en Shanghai International Port: Shanghai sinds 2010 de grootste
 MORFOLOGIK_RULE_NL_NL | Luciafeest | De vlag van Zweden is blauw met een geel kruis. Op het Luciafeest draagt een meisje een krans met kaarsjes op haar hoofd.
 MORFOLOGIK_RULE_NL_NL | Luciafeest | Engeland: Boxing Day. Australië: kerst in de zomer. Zweden: het Luciafeest. Spanje: cadeautjes op Driekoningen.
@@ -256,6 +275,9 @@ MORFOLOGIK_RULE_NL_NL | Mandeville | In het ziekenhuis van Stoke Mandeville liet
 MORFOLOGIK_RULE_NL_NL | Meerkeuze | Afwisselend. Meerkeuze, waar of niet waar, invullen, op volgorde zetten, koppelen en vragen met plaatjes.
 MORFOLOGIK_RULE_NL_NL | Minko | Hunebed D27 in Borger, foto Minko Soomers, 2021. CC0
 MORFOLOGIK_RULE_NL_NL | Mircea | Mircea Madau, 2005. Publiek domein
+MORFOLOGIK_RULE_NL_NL | Monday | De dagen van de week schrijf je in het Engels met een hoofdletter: Monday, Tuesday, Wednesday.
+MORFOLOGIK_RULE_NL_NL | Monday | Wat betekent "Monday"?
+MORFOLOGIK_RULE_NL_NL | Monday | Wat betekent "Monday"? Antwoord: Maandag
 MORFOLOGIK_RULE_NL_NL | Moyo | De Zambiaanse econoom Dambisa Moyo betoogde in 2009 dat jarenlange hulp in sommige Afrikaanse landen corruptie in de hand heeft gewerkt en regeringen afhankelij
 MORFOLOGIK_RULE_NL_NL | Myrabella | Tapijt van Bayeux, rond 1070, foto Myrabella. Publiek domein
 MORFOLOGIK_RULE_NL_NL | Naré | Armenië won met Naré en het lied "BOO!". Spanje werd tweede en Frankrijk derde.
@@ -338,6 +360,10 @@ MORFOLOGIK_RULE_NL_NL | Salzach | Het ligt vlak bij Salzburg, aan de rivier de S
 MORFOLOGIK_RULE_NL_NL | Saturnalia | De Romeinen vierden in december het feest Saturnalia.
 MORFOLOGIK_RULE_NL_NL | Saturnalia | Encyclopaedia Britannica, Saturnalia
 MORFOLOGIK_RULE_NL_NL | Saturnalia | Klopt. Saturnalia was een Romeins feest in december, met feestmaaltijden en cadeautjes.
+MORFOLOGIK_RULE_NL_NL | She | Kies het goede woord: She ... got a dog. (have / has)
+MORFOLOGIK_RULE_NL_NL | She | Kies het goede woord: She ... got a dog. (have / has) Antwoord: has
+MORFOLOGIK_RULE_NL_NL | She | Kies het goede woord: She ... like fish. (don't / doesn't)
+MORFOLOGIK_RULE_NL_NL | She | Kies het goede woord: She ... like fish. (don't / doesn't) Antwoord: doesn't
 MORFOLOGIK_RULE_NL_NL | She | Vul in: She … to school every day. (walk)
 MORFOLOGIK_RULE_NL_NL | Shibuya-kruispunt | Het Shibuya-kruispunt in Tokio, Japan.
 MORFOLOGIK_RULE_NL_NL | Sivanandan | Bodhana Sivanandan uit Engeland kreeg als jongste ooit de schaaktitel vrouwelijke grootmeester. Hoe oud was ze?
@@ -353,12 +379,17 @@ MORFOLOGIK_RULE_NL_NL | Thank | Thank you
 MORFOLOGIK_RULE_NL_NL | Theodosius | In 313 kregen christenen onder Constantijn vrijheid van godsdienst. Rond 380 maakte keizer Theodosius het christendom tot staatsgodsdienst. Nero vervolgde juist
 MORFOLOGIK_RULE_NL_NL | Theodosius | Keizer Theodosius maakte het rond 380 tot staatsgodsdienst.
 MORFOLOGIK_RULE_NL_NL | Theodosius | Twee gebeurtenissen: rond 112 liet de bestuurder Plinius christenen straffen die weigerden te offeren. In 380 bepaalde keizer Theodosius welk geloof alle onderd
+MORFOLOGIK_RULE_NL_NL | There | Kies het goede woord: There ... two cats on the sofa. (is / are)
+MORFOLOGIK_RULE_NL_NL | There | Kies het goede woord: There ... two cats on the sofa. (is / are) Antwoord: are
+MORFOLOGIK_RULE_NL_NL | They | Kies het goede woord: They ... at home last night. (was / were)
+MORFOLOGIK_RULE_NL_NL | They | Kies het goede woord: They ... at home last night. (was / were) Antwoord: were
 MORFOLOGIK_RULE_NL_NL | Thorntonbank | Windturbines in de Noordzee, op de Thorntonbank voor de Belgische kust.
 MORFOLOGIK_RULE_NL_NL | Thrift | Hij is bekend van het nummer "Thrift Shop".
 MORFOLOGIK_RULE_NL_NL | Thucydides | De Atheense leider Pericles hield in 431 v.C. een toespraak. De geschiedschrijver Thucydides schreef op (vrij vertaald): “Onze staatsvorm heet democratie, omdat
 MORFOLOGIK_RULE_NL_NL | Thucydides | De Atheense leider Pericles in een toespraak uit 431 v.C., zoals de geschiedschrijver Thucydides die opschreef (vrij vertaald): “Onze staatsvorm heet democratie
 MORFOLOGIK_RULE_NL_NL | Thucydides | De Atheense leider Pericles zei in 431 v.C. volgens Thucydides (vrij vertaald): “Onze staatsvorm heet democratie, omdat het bestuur in handen is van velen.”
 MORFOLOGIK_RULE_NL_NL | Timeanddate | Timeanddate, zonnewende in december
+MORFOLOGIK_RULE_NL_NL | Tired | Tired betekent moe. Hungry is hongerig en happy is blij.
 MORFOLOGIK_RULE_NL_NL | Tió | De Tió de Nadal is een houtblok met een gezicht en een dekentje. Kinderen "voeren" het in december. Met kerst slaan ze erop en zingen ze, en dan "geeft" het sno
 MORFOLOGIK_RULE_NL_NL | Tió | Wat is de Tió de Nadal, een gewoonte in Catalonië (Spanje)?
 MORFOLOGIK_RULE_NL_NL | Toetsklaar | Toetsklaar: één poging en geen hint, net als in de echte toets.
@@ -392,6 +423,7 @@ MORFOLOGIK_RULE_NL_NL | Weihnachtsoratorium | Bach schrijft het Weihnachtsorator
 MORFOLOGIK_RULE_NL_NL | Weihnachtsoratorium | Bach-Archiv Leipzig, Weihnachtsoratorium
 MORFOLOGIK_RULE_NL_NL | Weihnachtsoratorium | Johann Sebastian Bach schreef het Weihnachtsoratorium voor de kerstdagen van 1734 in Leipzig.
 MORFOLOGIK_RULE_NL_NL | Weihnachtsoratorium | Welke Duitse componist schreef het Weihnachtsoratorium (Kerstoratorium) in 1734?
+MORFOLOGIK_RULE_NL_NL | Where | Welk vraagwoord past? ... do you live? In Leeds. Antwoord: Where
 MORFOLOGIK_RULE_NL_NL | Whoville | In "How the Grinch Stole Christmas!" van Dr. Seuss wil de groene Grinch kerst stelen van de inwoners van Whoville.
 MORFOLOGIK_RULE_NL_NL | Wigilia | In Polen is de Wigilia, het diner op kerstavond, het belangrijkste. Vaak begint het als de eerste ster te zien is.
 MORFOLOGIK_RULE_NL_NL | Xmas | Advent: Latijn adventus. Kerstmis: Christus + mis. Santa Claus: Sinterklaas. Xmas: de X is de Griekse chi.
@@ -409,6 +441,8 @@ MORFOLOGIK_RULE_NL_NL | Yule | Yule komt van een oud Germaans feest rond midwint
 MORFOLOGIK_RULE_NL_NL | Zonnedal | In Dierenpark Zonnedal is een olifantje geboren, en kinderen mogen een naam bedenken.
 MORFOLOGIK_RULE_NL_NL | Zonnedal | In Dierenpark Zonnedal is vorige week een olifantje geboren.
 MORFOLOGIK_RULE_NL_NL | Zootropolis | Zootropolis 2 won deze Oscar niet.
+MORFOLOGIK_RULE_NL_NL | actually | Wat betekent "actually"?
+MORFOLOGIK_RULE_NL_NL | actually | Wat betekent "actually"? Antwoord: Eigenlijk of echt
 MORFOLOGIK_RULE_NL_NL | adventus | Advent komt van het Latijnse adventus, dat komst of aankomst betekent.
 MORFOLOGIK_RULE_NL_NL | adventus | Advent komt van het Latijnse adventus: komst. In de advent wachten christenen op de komst van Jezus.
 MORFOLOGIK_RULE_NL_NL | adventus | Advent: Latijn adventus. Kerstmis: Christus + mis. Santa Claus: Sinterklaas. Xmas: de X is de Griekse chi.
@@ -417,10 +451,18 @@ MORFOLOGIK_RULE_NL_NL | al-Fitr | Ied al-Fitr
 MORFOLOGIK_RULE_NL_NL | alkmaar | ik woon in alkmaar. Welke woorden krijgen een hoofdletter?
 MORFOLOGIK_RULE_NL_NL | alkmaar | ik woon in alkmaar. Welke woorden krijgen een hoofdletter? Antwoord: Ik en Alkmaar
 MORFOLOGIK_RULE_NL_NL | always | I have never been to Scotland. Woordjes als never en always staan tussen have en het voltooid deelwoord.
+MORFOLOGIK_RULE_NL_NL | an | A of an? ... apple Antwoord: an apple
+MORFOLOGIK_RULE_NL_NL | any | There is, there are, some en any
+MORFOLOGIK_RULE_NL_NL | apple | A of an? ... apple
+MORFOLOGIK_RULE_NL_NL | apple | A of an? ... apple Antwoord: an apple
+MORFOLOGIK_RULE_NL_NL | apple | Begint het woord met een klinkerklank, zoals de a van apple? Dan schrijf je an.
 MORFOLOGIK_RULE_NL_NL | april-meistakingen | De april-meistakingen van 1943
 MORFOLOGIK_RULE_NL_NL | banana | Apple is appel, banana is banaan en milk is melk.
 MORFOLOGIK_RULE_NL_NL | belplek | "Daarvoor kan de school een vaste belplek of een computer in de mediatheek regelen." Zo weerlegt de schrijver het tegenargument.
 MORFOLOGIK_RULE_NL_NL | belplek | Daarvoor kan de school een vaste belplek of een computer in de mediatheek regelen.
+MORFOLOGIK_RULE_NL_NL | biggest | Engels groep 8: de past simple: regelmatig (played) en onregelmatig (went), was en were, did en didn't, vergelijken: bigger, the biggest, more beautiful
+MORFOLOGIK_RULE_NL_NL | biggest | Engels in groep 8: de past simple (went, was, were), vergelijken (bigger, the biggest) en me, him en her. Klaar voor de brugklas, met voorbeeldvragen en uitleg.
+MORFOLOGIK_RULE_NL_NL | biggest | Vergelijken: bigger, the biggest, more beautiful
 MORFOLOGIK_RULE_NL_NL | boat | Gift is een cadeau (geen gif), room is een kamer en boot is een laars (een boot is a boat).
 MORFOLOGIK_RULE_NL_NL | book | House is huis, book is boek en summer is zomer. Engels en Nederlands zijn familie, daarom lijken veel woorden op elkaar.
 MORFOLOGIK_RULE_NL_NL | boskikker | Als het gaat vriezen, kruipt de boskikker onder een laag dode bladeren.
@@ -434,19 +476,44 @@ MORFOLOGIK_RULE_NL_NL | boskikker | In het voorjaar, als het warmer wordt, ontdo
 MORFOLOGIK_RULE_NL_NL | boskikker | Lees alinea 1. Waar leeft de boskikker?
 MORFOLOGIK_RULE_NL_NL | boskikker | Waarom willen wetenschappers weten hoe de boskikker dit doet?
 MORFOLOGIK_RULE_NL_NL | boskikker | Wetenschappers bestuderen de boskikker om te leren hoe je organen langer goed kunt bewaren.
+MORFOLOGIK_RULE_NL_NL | bought | Kies het goede antwoord: Next week we ... a new bike. (are going to buy / bought)
+MORFOLOGIK_RULE_NL_NL | bought | Kies het goede antwoord: Next week we ... a new bike. (are going to buy / bought) Antwoord: are going to buy
+MORFOLOGIK_RULE_NL_NL | boxes | Na een x, s, sh of ch komt er -es achter: box, boxes.
+MORFOLOGIK_RULE_NL_NL | boxes | Wat is het meervoud van box? Antwoord: boxes
 MORFOLOGIK_RULE_NL_NL | brother | I has a brother.
+MORFOLOGIK_RULE_NL_NL | brother | Kies het goede woord: My brother ... football every Saturday. (play / plays)
+MORFOLOGIK_RULE_NL_NL | brother | Kies het goede woord: My brother ... football every Saturday. (play / plays) Antwoord: plays
 MORFOLOGIK_RULE_NL_NL | bûche | In Frankrijk eten veel mensen met kerst een "bûche de Noël", een taart in de vorm van een boomstam.
 MORFOLOGIK_RULE_NL_NL | bûche | Italië: panettone. Frankrijk: bûche de Noël. Duitsland: Stollen. Engeland: Christmas pudding.
 MORFOLOGIK_RULE_NL_NL | bûche | Klopt. Een bûche de Noël is een opgerolde cake die eruitziet als een houtblok.
+MORFOLOGIK_RULE_NL_NL | can | Engels groep 6: have got en has got, can en can't, my, your, his, her, our en their
+MORFOLOGIK_RULE_NL_NL | can | Engels in groep 6: can en can't, have got en has got, my, your, his en her, getallen tot 100 en de weg vragen. Met voorbeeldvragen en uitleg.
+MORFOLOGIK_RULE_NL_NL | can | Engels oefenen groep 6: can, have got en de weg vragen
+MORFOLOGIK_RULE_NL_NL | can | Engels oefenen groep 6: can, have got en de weg vragen · Op Niveau
+MORFOLOGIK_RULE_NL_NL | can | He can swim.
+MORFOLOGIK_RULE_NL_NL | can | Hoe zeg je in het Engels: Hij kan zwemmen? Antwoord: He can swim.
+MORFOLOGIK_RULE_NL_NL | can | Na can komt het werkwoord zonder -s: he can swim, niet he can swims.
+MORFOLOGIK_RULE_NL_NL | can | Vragen met is, are, can en do
+MORFOLOGIK_RULE_NL_NL | can't | Can en can't
+MORFOLOGIK_RULE_NL_NL | can't | Engels groep 6: have got en has got, can en can't, my, your, his, her, our en their
+MORFOLOGIK_RULE_NL_NL | can't | Engels in groep 6: can en can't, have got en has got, my, your, his en her, getallen tot 100 en de weg vragen. Met voorbeeldvragen en uitleg.
 MORFOLOGIK_RULE_NL_NL | carole | Het Oudfranse carole was iets wat je met elkaar deed in een kring.
 MORFOLOGIK_RULE_NL_NL | caseresources | Kirschner, Sweller en Clark (2006), Why minimal guidance during instruction does not work: caseresources.hsph.harvard.edu
 MORFOLOGIK_RULE_NL_NL | ch | Een ezelsbruggetje voor de verleden tijd. Eindigt de ik-vorm op een medeklinker uit 't kofschip (t, k, f, s, ch, p) of op een x, dan krijgt de verleden tijd -te
 MORFOLOGIK_RULE_NL_NL | ch | Een ezelsbruggetje voor de verleden tijd. Eindigt de ik-vorm op een medeklinker uit 't kofschip (t, k, f, s, ch, p), dan krijgt de verleden tijd -te. Anders -de
+MORFOLOGIK_RULE_NL_NL | ch | Na een x, s, sh of ch komt er -es achter: box, boxes.
+MORFOLOGIK_RULE_NL_NL | chair | Benoem dingen in huis in het Engels: table, chair, window.
+MORFOLOGIK_RULE_NL_NL | children | Kies het goede antwoord: Look! The children ... in the garden. (play / are playing)
+MORFOLOGIK_RULE_NL_NL | children | Kies het goede antwoord: Look! The children ... in the garden. (play / are playing) Antwoord: are playing
 MORFOLOGIK_RULE_NL_NL | christmas | In Engeland eten veel mensen kalkoen en daarna Christmas pudding. Aan tafel trekken ze christmas crackers open.
 MORFOLOGIK_RULE_NL_NL | christmas | In welk land eten veel mensen met kerst een kalkoen met pudding toe, en trekken ze aan christmas crackers?
 MORFOLOGIK_RULE_NL_NL | compatibilisme | Alinea 2: determinisme. Alinea 3: de vrije wil. Alinea 5: compatibilisme, de middenweg.
 MORFOLOGIK_RULE_NL_NL | compatibilisme | Deze opvatting heet compatibilisme, omdat ze vrijheid en determinisme met elkaar verenigt.
 MORFOLOGIK_RULE_NL_NL | compatibilisme | Het compatibilisme verenigt vrijheid en determinisme: het brengt ze samen.
+MORFOLOGIK_RULE_NL_NL | did | Engels groep 8: de past simple: regelmatig (played) en onregelmatig (went), was en were, did en didn't, vergelijken: bigger, the biggest, more beautiful
+MORFOLOGIK_RULE_NL_NL | did | Was en were, did en didn't
+MORFOLOGIK_RULE_NL_NL | didn't | Engels groep 8: de past simple: regelmatig (played) en onregelmatig (went), was en were, did en didn't, vergelijken: bigger, the biggest, more beautiful
+MORFOLOGIK_RULE_NL_NL | didn't | Was en were, did en didn't
 MORFOLOGIK_RULE_NL_NL | die-nee | Klopt. Diner komt uit het Frans (dîner). Daarom spreek je het uit als "die-nee".
 MORFOLOGIK_RULE_NL_NL | diertgens | Hij noemde ze "diertgens".
 MORFOLOGIK_RULE_NL_NL | diertgens | In alinea 3 staat "Hij noemde ze diertgens". Klik in de zin ervoor op het woord waarnaar "ze" verwijst.
@@ -454,8 +521,19 @@ MORFOLOGIK_RULE_NL_NL | digibordversie | Gratis quiz over 2026, zonder account: 
 MORFOLOGIK_RULE_NL_NL | divin | Il est né, le divin Enfant
 MORFOLOGIK_RULE_NL_NL | dodenstrook | De Muur werd in de jaren daarna steeds verder versterkt met wachttorens, prikkeldraad en een zwaarbewaakte strook die de dodenstrook werd genoemd.
 MORFOLOGIK_RULE_NL_NL | does not | He doesn’t like football. Bij he, she en it is het does not, kort doesn’t. Het werkwoord like krijgt dan geen -s.
+MORFOLOGIK_RULE_NL_NL | doesn't | Bij he, she en it gebruik je doesn't. Bij I, you, we en they gebruik je don't.
+MORFOLOGIK_RULE_NL_NL | doesn't | Don't en doesn't
+MORFOLOGIK_RULE_NL_NL | doesn't | Engels groep 7: de present simple: he plays, she watches, don't en doesn't, de present continuous: wat gebeurt er nu?
+MORFOLOGIK_RULE_NL_NL | doesn't | Engels in groep 7: de present simple (he plays), don't en doesn't, wat gebeurt er nu, there is en there are. Met voorbeeldvragen, uitleg en tips.
+MORFOLOGIK_RULE_NL_NL | doesn't | Kies het goede woord: She ... like fish. (don't / doesn't)
+MORFOLOGIK_RULE_NL_NL | doesn't | Kies het goede woord: She ... like fish. (don't / doesn't) Antwoord: doesn't
 MORFOLOGIK_RULE_NL_NL | doesn’t | He doesn’t like football.
 MORFOLOGIK_RULE_NL_NL | doesn’t | He doesn’t like football. Bij he, she en it is het does not, kort doesn’t. Het werkwoord like krijgt dan geen -s.
+MORFOLOGIK_RULE_NL_NL | don't | Bij he, she en it gebruik je doesn't. Bij I, you, we en they gebruik je don't.
+MORFOLOGIK_RULE_NL_NL | don't | Engels groep 7: de present simple: he plays, she watches, don't en doesn't, de present continuous: wat gebeurt er nu?
+MORFOLOGIK_RULE_NL_NL | don't | Engels in groep 7: de present simple (he plays), don't en doesn't, wat gebeurt er nu, there is en there are. Met voorbeeldvragen, uitleg en tips.
+MORFOLOGIK_RULE_NL_NL | don't | Kies het goede woord: She ... like fish. (don't / doesn't)
+MORFOLOGIK_RULE_NL_NL | don't | Kies het goede woord: She ... like fish. (don't / doesn't) Antwoord: doesn't
 MORFOLOGIK_RULE_NL_NL | don’t | He don’t like football.
 MORFOLOGIK_RULE_NL_NL | draisine | Mensen noemden hem ook wel een draisine.
 MORFOLOGIK_RULE_NL_NL | dyscalculiemodus | Dyslexie- en dyscalculiemodus
@@ -469,6 +547,8 @@ MORFOLOGIK_RULE_NL_NL | dyslexiemodus | Is er hulp voor kinderen met dyslexie of
 MORFOLOGIK_RULE_NL_NL | dyslexiemodus | Is er hulp voor kinderen met dyslexie of dyscalculie? Ja. In uw account zet u per kind de dyslexiemodus of de dyscalculiemodus aan. Dan wordt er onder meer voor
 MORFOLOGIK_RULE_NL_NL | dyslexiemodus | Ja. In uw account zet u per kind de dyslexiemodus of de dyscalculiemodus aan. Dyslexiemodus: in de meeste vakken worden de vragen voorgelezen, uw kind krijgt ex
 MORFOLOGIK_RULE_NL_NL | dîner | Klopt. Diner komt uit het Frans (dîner). Daarom spreek je het uit als "die-nee".
+MORFOLOGIK_RULE_NL_NL | elephant | Kies het goede woord: An elephant is ... than a dog. (bigger / more big)
+MORFOLOGIK_RULE_NL_NL | elephant | Kies het goede woord: An elephant is ... than a dog. (bigger / more big) Antwoord: bigger
 MORFOLOGIK_RULE_NL_NL | emancipatiewet | Uit de emancipatiewet van 1862, in eigen woorden: de slavernij in Suriname en op de Antillen eindigt op 1 juli 1863. In Suriname moeten de vrijgemaakte mensen n
 MORFOLOGIK_RULE_NL_NL | examenbegrip | Bij elk examenbegrip had je drie kwart of meer goed. Knap gelezen!
 MORFOLOGIK_RULE_NL_NL | examenbegrip | Een examenbegrip, uitgelegd met voorbeelden.
@@ -487,26 +567,50 @@ MORFOLOGIK_RULE_NL_NL | factcheckorganisaties | Ze gebruikten het oordeel van on
 MORFOLOGIK_RULE_NL_NL | factcheckorganisaties | Zoek de zin over factcheckorganisaties.
 MORFOLOGIK_RULE_NL_NL | fenestra | Een paar Latijnse woorden met hun betekenis: murus (muur), fenestra (venster), tegula (tegel), vinum (wijn).
 MORFOLOGIK_RULE_NL_NL | fish | Dog is hond, cat is kat en fish is vis.
+MORFOLOGIK_RULE_NL_NL | fish | Kies het goede woord: She ... like fish. (don't / doesn't)
+MORFOLOGIK_RULE_NL_NL | fish | Kies het goede woord: She ... like fish. (don't / doesn't) Antwoord: doesn't
 MORFOLOGIK_RULE_NL_NL | flóð | Het woord flóð betekent vloed: een boekenvloed.
+MORFOLOGIK_RULE_NL_NL | forty-five | Welk getal is forty-five?
+MORFOLOGIK_RULE_NL_NL | forty-five | Welk getal is forty-five? Antwoord: 45
 MORFOLOGIK_RULE_NL_NL | four | One, two, three, four: één, twee, drie, vier.
 MORFOLOGIK_RULE_NL_NL | gezell | Schrijf goed: een gezell... feest (-ig of -lijk)
 MORFOLOGIK_RULE_NL_NL | gezell | Schrijf goed: een gezell... feest (-ig of -lijk) Antwoord: gezellig
+MORFOLOGIK_RULE_NL_NL | going | De toekomst met going to
+MORFOLOGIK_RULE_NL_NL | going | Engels brugklas: present simple of present continuous?, de toekomst met going to, vraagwoorden: who, what, where, when, why en how
+MORFOLOGIK_RULE_NL_NL | going | Engels in de brugklas: present simple of present continuous, going to, vraagwoorden, valse vrienden en een informele e-mail. Met voorbeeldvragen en uitleg.
+MORFOLOGIK_RULE_NL_NL | going | Engels oefenen in de brugklas: tijden, going to en valse vrienden
+MORFOLOGIK_RULE_NL_NL | going | Engels oefenen in de brugklas: tijden, going to en valse vrienden · Op Niveau
+MORFOLOGIK_RULE_NL_NL | going | Next week is in de toekomst. Met going to zeg je wat je van plan bent.
 MORFOLOGIK_RULE_NL_NL | gokkersfout | De gokkersfout is niet alleen een grappig rekenraadsel.
 MORFOLOGIK_RULE_NL_NL | gokkersfout | Deze denkfout heet de gokkersfout.
+MORFOLOGIK_RULE_NL_NL | got | Kies het goede woord: She ... got a dog. (have / has)
+MORFOLOGIK_RULE_NL_NL | got | Kies het goede woord: She ... got a dog. (have / has) Antwoord: has
 MORFOLOGIK_RULE_NL_NL | gradennet | Je zoekt in de atlas een stad aan de Middellandse Zee met behulp van het gradennet.
 MORFOLOGIK_RULE_NL_NL | gradennet | Je zoekt in de atlas een stad in Zuid-Europa met behulp van het gradennet.
 MORFOLOGIK_RULE_NL_NL | has | I has a brother.
+MORFOLOGIK_RULE_NL_NL | has | Kies het goede woord: She ... got a dog. (have / has)
+MORFOLOGIK_RULE_NL_NL | has | Kies het goede woord: She ... got a dog. (have / has) Antwoord: has
 MORFOLOGIK_RULE_NL_NL | hefboomwet | Dit is de hefboomwet: kracht × arm aan de ene kant = kracht × arm aan de andere kant. Een langere arm betekent een kleinere kracht.
 MORFOLOGIK_RULE_NL_NL | hefboomwet | Dit is de hefboomwet: kracht × arm aan de ene kant is gelijk aan kracht × arm aan de andere kant. Een lange arm geeft een kleine kracht.
+MORFOLOGIK_RULE_NL_NL | him | Engels in groep 8: de past simple (went, was, were), vergelijken (bigger, the biggest) en me, him en her. Klaar voor de brugklas, met voorbeeldvragen en uitleg.
+MORFOLOGIK_RULE_NL_NL | him | Me, him, her, us en them
+MORFOLOGIK_RULE_NL_NL | him | Na een werkwoord zoals help gebruik je me, him, her, us of them.
 MORFOLOGIK_RULE_NL_NL | hon | Ik heb een hon… Is het hond of hont? Typ het woord.
 MORFOLOGIK_RULE_NL_NL | hon | Maak het woord langer: één hond, twee hon…en. Hoor je dan een d of een t?
 MORFOLOGIK_RULE_NL_NL | hont | Ik heb een hon… Is het hond of hont? Typ het woord.
 MORFOLOGIK_RULE_NL_NL | hont | Leer uw kind een regel te gebruiken in plaats van te gokken. Bij hond of hont helpt het meervoud: honden, dus hond.
 MORFOLOGIK_RULE_NL_NL | hont | Schrijf je hond of hont?
 MORFOLOGIK_RULE_NL_NL | hont | Schrijf je hond of hont? Antwoord: hond
+MORFOLOGIK_RULE_NL_NL | how | Engels brugklas: present simple of present continuous?, de toekomst met going to, vraagwoorden: who, what, where, when, why en how
+MORFOLOGIK_RULE_NL_NL | how | Vraagwoorden: who, what, where, when, why en how
+MORFOLOGIK_RULE_NL_NL | it | Bij I hoort am. Bij he, she en it hoort is. Bij you, we en they hoort are.
+MORFOLOGIK_RULE_NL_NL | it | Bij he, she en it gebruik je doesn't. Bij I, you, we en they gebruik je don't.
 MORFOLOGIK_RULE_NL_NL | it | Bij he, she en it gebruik je in een ontkenning does, niet do.
+MORFOLOGIK_RULE_NL_NL | it | Bij he, she en it hoort has got. Bij I, you, we en they hoort have got.
+MORFOLOGIK_RULE_NL_NL | it | Bij he, she en it komt er in de present simple een -s achter het werkwoord: he plays.
 MORFOLOGIK_RULE_NL_NL | it | Bij he, she en it komt er in de tegenwoordige tijd iets achter het werkwoord.
 MORFOLOGIK_RULE_NL_NL | it | Bij he, she en it zet je een -s achter het werkwoord: she walks.
+MORFOLOGIK_RULE_NL_NL | it | Bij you, we en they hoort were. Bij I, he, she en it hoort was.
 MORFOLOGIK_RULE_NL_NL | it | He doesn’t like football. Bij he, she en it is het does not, kort doesn’t. Het werkwoord like krijgt dan geen -s.
 MORFOLOGIK_RULE_NL_NL | it | I have a brother. I am betekent ik ben. Has gebruik je bij he, she en it.
 MORFOLOGIK_RULE_NL_NL | iulius | Van het Latijnse iulius (juli)
@@ -524,15 +628,19 @@ MORFOLOGIK_RULE_NL_NL | lived | ’ve lived
 MORFOLOGIK_RULE_NL_NL | lois | Uit De l’esprit des lois (1748), vrij vertaald: “Er is geen vrijheid als de rechtsprekende macht niet gescheiden is van de wetgevende en de uitvoerende macht.”
 MORFOLOGIK_RULE_NL_NL | l’esprit | Uit De l’esprit des lois (1748), vrij vertaald: “Er is geen vrijheid als de rechtsprekende macht niet gescheiden is van de wetgevende en de uitvoerende macht.”
 MORFOLOGIK_RULE_NL_NL | mierenweg | Zo ontstaat er een echte mierenweg.
+MORFOLOGIK_RULE_NL_NL | mouse | Vergelijk dingen in het Engels: Which is bigger, a cat or a mouse?
 MORFOLOGIK_RULE_NL_NL | murus | Een paar Latijnse woorden met hun betekenis: murus (muur), fenestra (venster), tegula (tegel), vinum (wijn).
 MORFOLOGIK_RULE_NL_NL | murus | Over de grens heen werd gehandeld. Germanen dienden ook in het Romeinse leger. Zo kwamen bijvoorbeeld Latijnse woorden als muur (murus) in onze taal.
 MORFOLOGIK_RULE_NL_NL | murus | Veel Nederlandse woorden komen uit het Latijn, zoals muur (murus).
+MORFOLOGIK_RULE_NL_NL | my | Engels groep 6: have got en has got, can en can't, my, your, his, her, our en their
+MORFOLOGIK_RULE_NL_NL | my | Engels in groep 6: can en can't, have got en has got, my, your, his en her, getallen tot 100 en de weg vragen. Met voorbeeldvragen en uitleg.
 MORFOLOGIK_RULE_NL_NL | natalis | Kerst komt van Christus (Grieks: de gezalfde), Noël van het Latijnse natalis, Yule van een Oudgermaans midwinterfeest en Messias uit het Hebreeuws.
 MORFOLOGIK_RULE_NL_NL | natalis | Latijn (natalis)
 MORFOLOGIK_RULE_NL_NL | natalis | Noël komt van het Latijnse natalis (dies natalis = geboortedag). Ook Navidad en Natale komen daarvan.
 MORFOLOGIK_RULE_NL_NL | natalis | Van het Latijnse natalis: geboorte
 MORFOLOGIK_RULE_NL_NL | nekbotjes | Een giraf heeft evenveel nekbotjes als jij.
 MORFOLOGIK_RULE_NL_NL | nekbotjes | Een giraf heeft net zo veel nekbotjes als jij.
+MORFOLOGIK_RULE_NL_NL | never | Always, often en never: waar in de zin?
 MORFOLOGIK_RULE_NL_NL | never | I have never been to Scotland. Woordjes als never en always staan tussen have en het voltooid deelwoord.
 MORFOLOGIK_RULE_NL_NL | ng | Groep 4 4 filmpjes Uw browser kan dit filmpje niet afspelen. d of t aan het eind Uw browser kan dit filmpje niet afspelen. ei of ij Uw browser kan dit filmpje n
 MORFOLOGIK_RULE_NL_NL | ng | Ko...ing: ng of nk?
@@ -570,6 +678,7 @@ MORFOLOGIK_RULE_NL_NL | oefenapp | Praktische hulp voor ouders van basisschoolki
 MORFOLOGIK_RULE_NL_NL | oefenapp | Veel ouders combineren: bijles voor de uitleg en een oefenapp voor het dagelijkse oefenen. Bespreek met de leerkracht wat uw kind nodig heeft. De school ziet va
 MORFOLOGIK_RULE_NL_NL | oefenapp | Vervangt een oefenapp bijles?
 MORFOLOGIK_RULE_NL_NL | oefenapp | Wilt u uw kind thuis laten oefenen naast school? Hoeveel tijd is genoeg, wat werkt volgens onderzoek en hoe kiest u een oefenapp of thuismethode?
+MORFOLOGIK_RULE_NL_NL | often | Always, often en never: waar in de zin?
 MORFOLOGIK_RULE_NL_NL | on-knop-rand | on-knop-rand donker
 MORFOLOGIK_RULE_NL_NL | oo | Hak het woord: r, oo, s. Dat zijn 3 klanken.
 MORFOLOGIK_RULE_NL_NL | orgaan-op-een-chip | "Zulke methoden" zijn de orgaantjes uit menselijke cellen en de orgaan-op-een-chip.
@@ -580,6 +689,8 @@ MORFOLOGIK_RULE_NL_NL | ou | Taal in groep 4: woorden met ei en ij, au en ou, ng
 MORFOLOGIK_RULE_NL_NL | ou | Taal oefenen groep 4: ei en ij, au en ou, d of t en hoofdletters
 MORFOLOGIK_RULE_NL_NL | ou | Taal oefenen groep 4: ei en ij, au en ou, d of t en hoofdletters · Op Niveau
 MORFOLOGIK_RULE_NL_NL | ou | Woorden met ei en ij, au en ou
+MORFOLOGIK_RULE_NL_NL | our | Engels groep 6: have got en has got, can en can't, my, your, his, her, our en their
+MORFOLOGIK_RULE_NL_NL | our | My, your, his, her, our en their
 MORFOLOGIK_RULE_NL_NL | pabo-rekentoets | Gratis oefentoets pabo-rekentoets (RWT) met uitwerking
 MORFOLOGIK_RULE_NL_NL | pabo-rekentoets | Gratis oefentoets pabo-rekentoets (RWT) met uitwerking · Pabo op Niveau
 MORFOLOGIK_RULE_NL_NL | pabo-rekentoets | Maak gratis 12 oefenopgaven voor de pabo-rekentoets (RWT), verspreid over alle vier de domeinen, met antwoord en uitwerking in stappen. Zonder account.
@@ -599,6 +710,14 @@ MORFOLOGIK_RULE_NL_NL | pannakooi | Daarom vragen wij u om op het grasveld aan d
 MORFOLOGIK_RULE_NL_NL | parol | Een parol is een lantaarn in de vorm van een ster. Hij stelt de ster van Bethlehem voor. De Filipijnen hebben een van de langste kersttijden ter wereld.
 MORFOLOGIK_RULE_NL_NL | parols | Waarom zie je in de Filipijnen in december overal grote, verlichte sterren (parols)?
 MORFOLOGIK_RULE_NL_NL | plas-drasgebieden | Op plekken waar het waterpeil in het voorjaar hoog wordt gehouden, de zogenoemde plas-drasgebieden, vinden de vogels veel voedsel.
+MORFOLOGIK_RULE_NL_NL | played | De past simple: regelmatig (played) en onregelmatig (went)
+MORFOLOGIK_RULE_NL_NL | played | Engels groep 8: de past simple: regelmatig (played) en onregelmatig (went), was en were, did en didn't, vergelijken: bigger, the biggest, more beautiful
+MORFOLOGIK_RULE_NL_NL | plays | Bij he, she en it komt er in de present simple een -s achter het werkwoord: he plays.
+MORFOLOGIK_RULE_NL_NL | plays | De present simple: he plays, she watches
+MORFOLOGIK_RULE_NL_NL | plays | Engels groep 7: de present simple: he plays, she watches, don't en doesn't, de present continuous: wat gebeurt er nu?
+MORFOLOGIK_RULE_NL_NL | plays | Engels in groep 7: de present simple (he plays), don't en doesn't, wat gebeurt er nu, there is en there are. Met voorbeeldvragen, uitleg en tips.
+MORFOLOGIK_RULE_NL_NL | plays | Kies het goede woord: My brother ... football every Saturday. (play / plays)
+MORFOLOGIK_RULE_NL_NL | plays | Kies het goede woord: My brother ... football every Saturday. (play / plays) Antwoord: plays
 MORFOLOGIK_RULE_NL_NL | pop's | Zijn eigen kinderen noemden ze "pop's sicle": de ijsjes van papa.
 MORFOLOGIK_RULE_NL_NL | pop's | Zijn kinderen noemden de ijsjes "pop's sicle": de ijsjes van papa. Zo ontstond de naam popsicle.
 MORFOLOGIK_RULE_NL_NL | popsicle | Daarom heet een ijslolly in Amerika nog steeds een popsicle.
@@ -608,6 +727,9 @@ MORFOLOGIK_RULE_NL_NL | prefers-reduced-motion | (prefers-reduced-motion: reduce
 MORFOLOGIK_RULE_NL_NL | pushfactor | Een pushfactor duwt je weg uit je eigen land. Een pullfactor trekt je naar een nieuw land.
 MORFOLOGIK_RULE_NL_NL | pushfactor | Welke factor is een pushfactor bij migratie?
 MORFOLOGIK_RULE_NL_NL | père | père noël
+MORFOLOGIK_RULE_NL_NL | raining | Rain is regen. It is raining betekent dat het nu regent.
+MORFOLOGIK_RULE_NL_NL | raining | Wat betekent "It is raining"?
+MORFOLOGIK_RULE_NL_NL | raining | Wat betekent "It is raining"? Antwoord: Het regent
 MORFOLOGIK_RULE_NL_NL | reduce | (prefers-reduced-motion: reduce)
 MORFOLOGIK_RULE_NL_NL | rekenapp | Op Niveau is gemaakt door Sander, docent en vader. Hoe een rekenapp voor zijn dochter uitgroeide tot Op Niveau.
 MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Noord-Brabant: ’s-Hertogenbosch (Den Bosch). Overijssel: Zwolle. Gelderland: Arnhem.
@@ -621,28 +743,61 @@ MORFOLOGIK_RULE_NL_NL | sans-serif | 800 76px Montserrat, sans-serif
 MORFOLOGIK_RULE_NL_NL | sans-serif | 800 92px Montserrat, sans-serif
 MORFOLOGIK_RULE_NL_NL | schoolapp | Dat kan via een berichtje in de schoolapp of door even langs te lopen bij lokaal 1.12.
 MORFOLOGIK_RULE_NL_NL | schoonmaakplatforms | Toch is de uitspraak belangrijk voor andere bedrijven die via een app werk verdelen, zoals taxi- en schoonmaakplatforms.
+MORFOLOGIK_RULE_NL_NL | sh | Na een x, s, sh of ch komt er -es achter: box, boxes.
+MORFOLOGIK_RULE_NL_NL | she | Bij I hoort am. Bij he, she en it hoort is. Bij you, we en they hoort are.
+MORFOLOGIK_RULE_NL_NL | she | Bij he, she en it gebruik je doesn't. Bij I, you, we en they gebruik je don't.
 MORFOLOGIK_RULE_NL_NL | she | Bij he, she en it gebruik je in een ontkenning does, niet do.
+MORFOLOGIK_RULE_NL_NL | she | Bij he, she en it hoort has got. Bij I, you, we en they hoort have got.
+MORFOLOGIK_RULE_NL_NL | she | Bij he, she en it komt er in de present simple een -s achter het werkwoord: he plays.
 MORFOLOGIK_RULE_NL_NL | she | Bij he, she en it komt er in de tegenwoordige tijd iets achter het werkwoord.
 MORFOLOGIK_RULE_NL_NL | she | Bij he, she en it zet je een -s achter het werkwoord: she walks.
+MORFOLOGIK_RULE_NL_NL | she | Bij you, we en they hoort were. Bij I, he, she en it hoort was.
+MORFOLOGIK_RULE_NL_NL | she | Een beetje. De nadruk ligt op woorden, luisteren en spreken. Regels zoals de -s bij he en she komen aan bod, maar vooral door ze vaak te gebruiken.
 MORFOLOGIK_RULE_NL_NL | she | He doesn’t like football. Bij he, she en it is het does not, kort doesn’t. Het werkwoord like krijgt dan geen -s.
 MORFOLOGIK_RULE_NL_NL | she | I am ten years old. Bij I hoort am, bij you hoort are en bij he en she hoort is.
 MORFOLOGIK_RULE_NL_NL | she | I have a brother. I am betekent ik ben. Has gebruik je bij he, she en it.
 MORFOLOGIK_RULE_NL_NL | sicle | Zijn eigen kinderen noemden ze "pop's sicle": de ijsjes van papa.
 MORFOLOGIK_RULE_NL_NL | sicle | Zijn kinderen noemden de ijsjes "pop's sicle": de ijsjes van papa. Zo ontstond de naam popsicle.
 MORFOLOGIK_RULE_NL_NL | since | Met since en iets dat nog doorloopt gebruik je de present perfect: I have lived here since 2020. In het Nederlands zeg je "ik woon", maar I live here since 2020
+MORFOLOGIK_RULE_NL_NL | some | There is, there are, some en any
 MORFOLOGIK_RULE_NL_NL | stocking | Het woord stocking is Engels.
 MORFOLOGIK_RULE_NL_NL | stocking | In Engeland en Amerika hangen kinderen een grote sok op, de stocking. Father Christmas of Santa stopt er in de verhalen cadeautjes in.
 MORFOLOGIK_RULE_NL_NL | stocking | In Engeland en Amerika maken kinderen een grote sok vast aan de schoorsteenmantel of het bed: de stocking. Father Christmas of Santa stopt er in de verhalen cad
 MORFOLOGIK_RULE_NL_NL | stockings | In welk land zetten kinderen met kerst vaak hun sokken klaar voor cadeautjes, de "stockings"?
 MORFOLOGIK_RULE_NL_NL | strata | Met de Romeinen kwamen nieuwe dingen en woorden: muur, straat (strata), kelder en venster komen uit het Latijn.
 MORFOLOGIK_RULE_NL_NL | summer | House is huis, book is boek en summer is zomer. Engels en Nederlands zijn familie, daarom lijken veel woorden op elkaar.
+MORFOLOGIK_RULE_NL_NL | swim | He can swim.
+MORFOLOGIK_RULE_NL_NL | swim | Hoe zeg je in het Engels: Hij kan zwemmen? Antwoord: He can swim.
+MORFOLOGIK_RULE_NL_NL | swim | Na can komt het werkwoord zonder -s: he can swim, niet he can swims.
+MORFOLOGIK_RULE_NL_NL | swims | Na can komt het werkwoord zonder -s: he can swim, niet he can swims.
 MORFOLOGIK_RULE_NL_NL | t-fouten | Mijn kind maakt in de brugklas nog veel d/t-fouten. Wat helpt?
+MORFOLOGIK_RULE_NL_NL | table | Benoem dingen in huis in het Engels: table, chair, window.
 MORFOLOGIK_RULE_NL_NL | tegula | Een paar Latijnse woorden met hun betekenis: murus (muur), fenestra (venster), tegula (tegel), vinum (wijn).
+MORFOLOGIK_RULE_NL_NL | th | Engelse klanken: th, w en r
+MORFOLOGIK_RULE_NL_NL | than | Kies het goede woord: An elephant is ... than a dog. (bigger / more big)
+MORFOLOGIK_RULE_NL_NL | than | Kies het goede woord: An elephant is ... than a dog. (bigger / more big) Antwoord: bigger
 MORFOLOGIK_RULE_NL_NL | the | Encyclopaedia Britannica, Rudolph the Red-Nosed Reindeer
+MORFOLOGIK_RULE_NL_NL | the | Engels groep 8: de past simple: regelmatig (played) en onregelmatig (went), was en were, did en didn't, vergelijken: bigger, the biggest, more beautiful
+MORFOLOGIK_RULE_NL_NL | the | Engels in groep 8: de past simple (went, was, were), vergelijken (bigger, the biggest) en me, him en her. Klaar voor de brugklas, met voorbeeldvragen en uitleg.
 MORFOLOGIK_RULE_NL_NL | the | Excuse me, where is the station? Met excuse me vraag je beleefd om aandacht.
 MORFOLOGIK_RULE_NL_NL | the | In "How the Grinch Stole Christmas!" van Dr. Seuss wil de groene Grinch kerst stelen van de inwoners van Whoville.
+MORFOLOGIK_RULE_NL_NL | the | Kies het goede antwoord: Every day she takes the bus, but today she ... . (walks / is walking)
+MORFOLOGIK_RULE_NL_NL | the | Kies het goede antwoord: Every day she takes the bus, but today she ... . (walks / is walking) Antwoord: is walking
+MORFOLOGIK_RULE_NL_NL | the | Kies het goede antwoord: Look! The children ... in the garden. (play / are playing)
+MORFOLOGIK_RULE_NL_NL | the | Kies het goede antwoord: Look! The children ... in the garden. (play / are playing) Antwoord: are playing
+MORFOLOGIK_RULE_NL_NL | the | Kies het goede woord: There ... two cats on the sofa. (is / are)
+MORFOLOGIK_RULE_NL_NL | the | Kies het goede woord: There ... two cats on the sofa. (is / are) Antwoord: are
+MORFOLOGIK_RULE_NL_NL | the | Vergelijken: bigger, the biggest, more beautiful
 MORFOLOGIK_RULE_NL_NL | the | the White House
 MORFOLOGIK_RULE_NL_NL | the | the station?
+MORFOLOGIK_RULE_NL_NL | their | Engels groep 6: have got en has got, can en can't, my, your, his, her, our en their
+MORFOLOGIK_RULE_NL_NL | their | My, your, his, her, our en their
+MORFOLOGIK_RULE_NL_NL | them | Me, him, her, us en them
+MORFOLOGIK_RULE_NL_NL | them | Na een werkwoord zoals help gebruik je me, him, her, us of them.
+MORFOLOGIK_RULE_NL_NL | they | Bij I hoort am. Bij he, she en it hoort is. Bij you, we en they hoort are.
+MORFOLOGIK_RULE_NL_NL | they | Bij he, she en it gebruik je doesn't. Bij I, you, we en they gebruik je don't.
+MORFOLOGIK_RULE_NL_NL | they | Bij he, she en it hoort has got. Bij I, you, we en they hoort have got.
+MORFOLOGIK_RULE_NL_NL | they | Bij you, we en they hoort were. Bij I, he, she en it hoort was.
 MORFOLOGIK_RULE_NL_NL | three | One, two, three, four: één, twee, drie, vier.
 MORFOLOGIK_RULE_NL_NL | toetsklaar | 0 tot 50% beheersing: niveau 1, basis50 tot 80% beheersing: niveau 2, toetsniveau80 tot 100% beheersing: niveau 3, toetsklaar
 MORFOLOGIK_RULE_NL_NL | toetsklaar | 0 tot 50% beheersing: niveau 150 tot 80% beheersing: niveau 280 tot 100% beheersing: niveau 3, toetsklaar
@@ -658,12 +813,22 @@ MORFOLOGIK_RULE_NL_NL | toetsklaar | Kies een onderdeel. Je krijgt 10 vragen, me
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Kies een vaardigheid of een tijdvak. Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. Maak je 4 van de 5 vragen goed, dan worden ze moeilijke
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Op Mijn dashboard staan alle vier de onderdelen op één plek. Per onderdeel zie je vier cirkels, één per deel van de toets. Elke cirkel loopt vol als je oefent: 
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Op de pagina van de toets zie je vier cirkels, één per deel van de toets. Elke cirkel loopt vol als je oefent: rood tot 50% (niveau 1), oranje tot 80% (niveau 2
+MORFOLOGIK_RULE_NL_NL | topo-overhoring | Mijn kind krijgt een topo-overhoring van school. Kan het precies die plekken oefenen?
 MORFOLOGIK_RULE_NL_NL | topo-overhoring | Mijn oudste dochter is gek op rekenen en gaat met veel plezier naar school, maar vond bij rekenen te weinig uitdaging. Daarom creëerde ik voor haar een oplossin
+MORFOLOGIK_RULE_NL_NL | topo-overhoring | Veel mensen zeggen Den Bosch. In de topo-overhoring schrijf je meestal 's-Hertogenbosch.
+MORFOLOGIK_RULE_NL_NL | topovragen | Vijf topovragen voor de brugklas
+MORFOLOGIK_RULE_NL_NL | topovragen | Vijf topovragen voor groep 4
+MORFOLOGIK_RULE_NL_NL | topovragen | Vijf topovragen voor groep 5
+MORFOLOGIK_RULE_NL_NL | topovragen | Vijf topovragen voor groep 6
+MORFOLOGIK_RULE_NL_NL | topovragen | Vijf topovragen voor groep 7
+MORFOLOGIK_RULE_NL_NL | topovragen | Vijf topovragen voor groep 8
 MORFOLOGIK_RULE_NL_NL | tuinkersonderzoek | Het tuinkersonderzoek van klas 2C
 MORFOLOGIK_RULE_NL_NL | tussengesprek | Na zes weken een tussengesprek en aan het eind een evaluatie, met de cijfers uit het dashboard.
 MORFOLOGIK_RULE_NL_NL | two | One, two, three, four: één, twee, drie, vier.
 MORFOLOGIK_RULE_NL_NL | ug | Aan het eind hoor je "ug". Dat schrijf je meestal als -ig.
 MORFOLOGIK_RULE_NL_NL | uitgiftedag | Op de uitgiftedag zorgen ze ervoor dat iedereen zijn pakket krijgt.
+MORFOLOGIK_RULE_NL_NL | us | Me, him, her, us en them
+MORFOLOGIK_RULE_NL_NL | us | Na een werkwoord zoals help gebruik je me, him, her, us of them.
 MORFOLOGIK_RULE_NL_NL | verbandvraagstukken | D.5 Rekenen in verbandvraagstukken
 MORFOLOGIK_RULE_NL_NL | verbandvraagstukken | Rekenen in verbandvraagstukken
 MORFOLOGIK_RULE_NL_NL | vinum | Een paar Latijnse woorden met hun betekenis: murus (muur), fenestra (venster), tegula (tegel), vinum (wijn).
@@ -672,12 +837,45 @@ MORFOLOGIK_RULE_NL_NL | vraagraster | De proeftoets: klok, markeren en het vraag
 MORFOLOGIK_RULE_NL_NL | vraagraster | Er zijn vier vaste proefexamens. Elk proefexamen heeft zestig meerkeuzevragen in 120 minuten, verdeeld over de onderdelen zoals in de echte toets. Je kunt terug
 MORFOLOGIK_RULE_NL_NL | vvv-i-s | Zeg het woord langzaam: vvv-i-s. Het begint met de v.
 MORFOLOGIK_RULE_NL_NL | vänner | Klopt. Sinds 1960 zendt de Zweedse tv op kerstavond om 15.00 uur "Kalle Anka och hans vänner önskar God Jul" uit. Miljoenen Zweden kijken.
+MORFOLOGIK_RULE_NL_NL | walking | Kies het goede antwoord: Every day she takes the bus, but today she ... . (walks / is walking)
+MORFOLOGIK_RULE_NL_NL | walking | Kies het goede antwoord: Every day she takes the bus, but today she ... . (walks / is walking) Antwoord: is walking
+MORFOLOGIK_RULE_NL_NL | walking | Today gaat over nu, niet over elke dag. Dan gebruik je de present continuous: is walking.
+MORFOLOGIK_RULE_NL_NL | walks | Kies het goede antwoord: Every day she takes the bus, but today she ... . (walks / is walking)
+MORFOLOGIK_RULE_NL_NL | walks | Kies het goede antwoord: Every day she takes the bus, but today she ... . (walks / is walking) Antwoord: is walking
+MORFOLOGIK_RULE_NL_NL | were | Bij you, we en they hoort were. Bij I, he, she en it hoort was.
+MORFOLOGIK_RULE_NL_NL | were | Engels groep 8: de past simple: regelmatig (played) en onregelmatig (went), was en were, did en didn't, vergelijken: bigger, the biggest, more beautiful
+MORFOLOGIK_RULE_NL_NL | were | Engels in groep 8: de past simple (went, was, were), vergelijken (bigger, the biggest) en me, him en her. Klaar voor de brugklas, met voorbeeldvragen en uitleg.
+MORFOLOGIK_RULE_NL_NL | were | Kies het goede woord: They ... at home last night. (was / were)
+MORFOLOGIK_RULE_NL_NL | were | Kies het goede woord: They ... at home last night. (was / were) Antwoord: were
+MORFOLOGIK_RULE_NL_NL | were | Was en were, did en didn't
+MORFOLOGIK_RULE_NL_NL | what | Engels brugklas: present simple of present continuous?, de toekomst met going to, vraagwoorden: who, what, where, when, why en how
+MORFOLOGIK_RULE_NL_NL | what | Vraagwoorden: who, what, where, when, why en how
+MORFOLOGIK_RULE_NL_NL | when | Engels brugklas: present simple of present continuous?, de toekomst met going to, vraagwoorden: who, what, where, when, why en how
+MORFOLOGIK_RULE_NL_NL | when | Vraagwoorden: who, what, where, when, why en how
+MORFOLOGIK_RULE_NL_NL | where | Engels brugklas: present simple of present continuous?, de toekomst met going to, vraagwoorden: who, what, where, when, why en how
+MORFOLOGIK_RULE_NL_NL | where | Het antwoord is een plaats. Dan vraag je met where.
+MORFOLOGIK_RULE_NL_NL | where | Vraagwoorden: who, what, where, when, why en how
+MORFOLOGIK_RULE_NL_NL | who | Engels brugklas: present simple of present continuous?, de toekomst met going to, vraagwoorden: who, what, where, when, why en how
+MORFOLOGIK_RULE_NL_NL | who | Vraagwoorden: who, what, where, when, why en how
+MORFOLOGIK_RULE_NL_NL | why | Engels brugklas: present simple of present continuous?, de toekomst met going to, vraagwoorden: who, what, where, when, why en how
+MORFOLOGIK_RULE_NL_NL | why | Vraagwoorden: who, what, where, when, why en how
 MORFOLOGIK_RULE_NL_NL | wolfabrikant | Eise Eisinga, een wolfabrikant uit Franeker, bouwde tussen 1774 en 1781 in zijn huiskamer een bewegend model van het zonnestelsel. Hij wilde mensen laten zien d
 MORFOLOGIK_RULE_NL_NL | x-coördinaat | Bij spiegelen in de y-as verandert alleen het teken van de x-coördinaat.
 MORFOLOGIK_RULE_NL_NL | x-coördinaat | Naar rechts verandert de x-coördinaat, omhoog of omlaag verandert de y-coördinaat.
+MORFOLOGIK_RULE_NL_NL | you | Bij I hoort am. Bij he, she en it hoort is. Bij you, we en they hoort are.
+MORFOLOGIK_RULE_NL_NL | you | Bij he, she en it gebruik je doesn't. Bij I, you, we en they gebruik je don't.
+MORFOLOGIK_RULE_NL_NL | you | Bij he, she en it hoort has got. Bij I, you, we en they hoort have got.
+MORFOLOGIK_RULE_NL_NL | you | Bij you, we en they hoort were. Bij I, he, she en it hoort was.
 MORFOLOGIK_RULE_NL_NL | you | Do you like pizza? In het Nederlands zeg je "Vind jij…", maar in het Engels begin je de vraag met Do.
 MORFOLOGIK_RULE_NL_NL | you | I am ten years old. Bij I hoort am, bij you hoort are en bij he en she hoort is.
+MORFOLOGIK_RULE_NL_NL | you | Kies het goede woord: Can you help ...? (I / me)
+MORFOLOGIK_RULE_NL_NL | you | Kies het goede woord: Can you help ...? (I / me) Antwoord: me
 MORFOLOGIK_RULE_NL_NL | you | Thank you
+MORFOLOGIK_RULE_NL_NL | you | Welk vraagwoord past? ... do you live? In Leeds.
+MORFOLOGIK_RULE_NL_NL | you | Welk vraagwoord past? ... do you live? In Leeds. Antwoord: Where
+MORFOLOGIK_RULE_NL_NL | your | Engels groep 6: have got en has got, can en can't, my, your, his, her, our en their
+MORFOLOGIK_RULE_NL_NL | your | Engels in groep 6: can en can't, have got en has got, my, your, his en her, getallen tot 100 en de weg vragen. Met voorbeeldvragen en uitleg.
+MORFOLOGIK_RULE_NL_NL | your | My, your, his, her, our en their
 MORFOLOGIK_RULE_NL_NL | °F | Je rekent graden Celsius om naar graden Fahrenheit met: F = 1,8 × C + 32. In Chicago is het 3 °F. Hoeveel graden Celsius is dat?
 MORFOLOGIK_RULE_NL_NL | °F | Je rekent graden Celsius om naar graden Fahrenheit met: F = 1,8 × C + 32. In New York is het 3 °F, in Rome is het 3 °C. Hoeveel graden Celsius is het verschil t
 MORFOLOGIK_RULE_NL_NL | °F | Je rekent graden Celsius om naar graden Fahrenheit met: F = 1,8 × C + 32. In New York is het 3 °F. Hoeveel graden Celsius is dat?
@@ -813,8 +1011,12 @@ NL_SIMPLE_REPLACE_WORDT_JIJ | wordt jij | Word jij of wordt jij
 NL_SIMPLE_REPLACE_ÉÉN_OP_ÉÉN | één op één | Bij bijles krijgt uw kind uitleg van een persoon, vaak één op één. Dat past als uw kind iets echt niet begrijpt en het steeds anders uitgelegd moet krijgen. Bij
 RECHTERLIJK | Rechterlijk | Wetgevend: wetten maken. Uitvoerend: wetten uitvoeren. Rechterlijk: oordelen of de wet is overtreden.
 SAMENSTELLING_EIGENNAAM | Deliveroo werknemers | De Hoge Raad besliste in 2023 dat maaltijdbezorgers van Deliveroo werknemers zijn en geen zelfstandigen, wat gevolgen kan hebben voor andere platformbedrijven.
+SINT_X | Sint Maarten | Aruba, Curaçao en Sint Maarten zijn landen binnen het Koninkrijk. Cuba is een eigen land.
+SINT_X | Sint Maarten | Het Koninkrijk der Nederlanden: ook Aruba, Curaçao en Sint Maarten
 SINT_X | st achter | Het woord is kerststal: kerst + stal. Je schrijft twee keer st achter elkaar.
 STAM_DING | kan dingen | Een mier kan dingen dragen die vele keren zwaarder zijn dan zijzelf.
+STAM_ZONDER_IK | is red | Kies het goede woord: Tom is a boy. ... bike is red. (His / Her)
+STAM_ZONDER_IK | is red | Kies het goede woord: Tom is a boy. ... bike is red. (His / Her) Antwoord: His
 STAM_ZONDER_IK | is red | Welke kleur is red?
 STAM_ZONDER_IK | stam vind | Bij hij schrijf je de stam + t: hij loopt, hij vindt. De stam vind eindigt al op een d, maar de t komt er toch achter.
 STRAAT_HL | marktplein | In dezelfde periode organiseerde de gemeente voor het eerst een grote vuurwerkshow op het marktplein.
@@ -875,11 +1077,13 @@ VLAKBIJ | dichtbij | De maan staat dichtbij, geeft zelf geen licht en heeft geen
 VLAKBIJ | dichterbij | De sirene komt dichterbij en de lichten zijn in haar straat. Je kunt concluderen dat de brandweer daar moest zijn.
 VLAKBIJ | dichterbij | Met de trein konden mensen en goederen veel sneller reizen. Markten in andere steden kwamen dichterbij, en dat liet handel en industrie groeien.
 WEEKDAGEN_MAANDEN | Augustus | De volkstelling van Augustus
+WEEKDAGEN_MAANDEN | Maandag | Wat betekent "Monday"? Antwoord: Maandag
 WERD_VERWAARLOOST | zijn minst sterk verkleint | "Of op zijn minst sterk verkleint": de schrijver zou ook tevreden zijn als het verschil kleiner wordt.
 WERD_VERWAARLOOST | zijn minst sterk verkleint | Het wordt tijd dat de politiek het jeugdloon afschaft, of op zijn minst sterk verkleint.
 WORDT_OMHULT | verandert | De vrucht wordt rijp en verandert van kleur.
 WORD_ZONDER_IK | word | In groep 6 begint de echte werkwoordspelling. Uw kind leert de keuze tussen word en wordt, en hoe de verleden tijd werkt met 't kofschip. Ook leert het de perso
 XXXYJE | : -er | Het klinkt aan het eind hetzelfde: -er.
+XXXYJE | komt -er | Bij een kort woord zoals big komt -er achter het woord. De g wordt dubbel: bigger.
 XXXYJE | op -er | Ster en ver rijmen: ze eindigen allebei op -er.
 _24_UURS | 24-uursklok | Hoe schrijf je 3 met de 24-uursklok?
 _24_UURS | 24-uursnotatie | In december is het in Sydney (Australië) 10 uur later dan in Nederland. In Sydney is het precies 00:00 uur op 25 december. Hoe laat is het dan in Nederland? Gee
