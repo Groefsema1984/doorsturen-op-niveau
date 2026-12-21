@@ -3,4 +3,40 @@ Allow: /
 Disallow: /beheer.html
 Disallow: /account.html
 
+# Zoekmachines en AI-zoektools zijn welkom (thread 25 Vindbaarheid)
+User-agent: Googlebot
+Allow: /
+Disallow: /beheer.html
+Disallow: /account.html
+
+User-agent: Bingbot
+Allow: /
+Disallow: /beheer.html
+Disallow: /account.html
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /beheer.html
+Disallow: /account.html
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /beheer.html
+Disallow: /account.html
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /beheer.html
+Disallow: /account.html
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /beheer.html
+Disallow: /account.html
+
+User-agent: Claude-User
+Allow: /
+Disallow: /beheer.html
+Disallow: /account.html
+
 Sitemap: https://op-niveau.nl/sitemap.xml

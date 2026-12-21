@@ -1,5 +1,7 @@
 # Goedgekeurde taalcheck-meldingen: nagekeken, geen fout (bijv. eigennaam, vakterm of bewust foute zin in een oefening).
 # Elke regel: regel | gemarkeerd woord | tekst
+AFKO_PUNT | ing | Ko...ing: ng of nk?
+AFKO_PUNT | ing | Ko...ing: ng of nk? Antwoord: koning
 DD | dd | Het woord is kerstavonddiner, met dd in het midden: kerstavond + diner.
 DEN | den | Bij bedektzadigen groeit de vrucht uit het vruchtbeginsel van de bloem, en de zaden zitten daarin verstopt. Bij naaktzadigen, zoals de den, liggen de zaden open
 DEN | den | De den is een zaadplant: de zaden liggen op de schubben van de kegel.
@@ -36,6 +38,7 @@ HET_FIETS | het Gelredome | Rapper Ye gaf in juni twee concerten in het Gelredom
 HET_JE_DIE | die | "Ze" verwijst naar de vapes, ook de vapes met een smaakje die verboden zijn.
 JIJ_LOOP | ze ziek | Opa noemt zijn twee zusjes alleen. Of ze ziek werden, schrijft hij niet.
 KOMMA_AANHALING | , " | "De eerste" zijn de bijen, "de laatste" zijn de wespen.
+KOMMA_AANHALING | , " | Woorden die laten zien hoe zinnen met elkaar te maken hebben. "Want" geeft een reden, "daarom" een gevolg, "maar" een tegenstelling. Wie ze herkent, snapt een t
 KOMMA_AANHALING | ," | "Leuk dat je er bent," zei Ilse, zonder op te kijken van haar telefoon.
 KOMMA_AANHALING | ," | "Mooi rapport," zei haar vader, terwijl hij het zonder te lezen op de stapel post legde.
 KOMMA_MAAR | toen maar | Mirthe bleef een paar minuten staan en ging toen maar weer naar huis.
@@ -47,15 +50,34 @@ LICHT_AMANDELGEUR | fout krijg | Leren van fouten. Bij een fout krijg je eerst e
 LICHT_AMANDELGEUR | fout krijg | Vond je het leuk om op je eigen niveau te oefenen? Zo werkt Op Niveau ook voor rekenen, taal, topo, Engels, begrijpend lezen en typen: bij een fout krijg je uit
 LOOPT_IK | betekent ik | I have a brother. I am betekent ik ben. Has gebruik je bij he, she en it.
 MORFOLOGIK_RULE_NL_NL | -at | Boom en droom eindigen op -oom, huis en muis op -uis, kat en mat op -at.
+MORFOLOGIK_RULE_NL_NL | -de | De ik-vorm is speel. De l zit niet in 't kofschip, dus -de: speelde.
+MORFOLOGIK_RULE_NL_NL | -de | Een ezelsbruggetje voor de verleden tijd. Eindigt de ik-vorm op een medeklinker uit 't kofschip (t, k, f, s, ch, p) of op een x, dan krijgt de verleden tijd -te
+MORFOLOGIK_RULE_NL_NL | -de | Een ezelsbruggetje voor de verleden tijd. Eindigt de ik-vorm op een medeklinker uit 't kofschip (t, k, f, s, ch, p), dan krijgt de verleden tijd -te. Anders -de
+MORFOLOGIK_RULE_NL_NL | -den | De ik-vorm is beantwoord. De d zit niet in 't kofschip, dus -den erachter: beantwoordden.
 MORFOLOGIK_RULE_NL_NL | -eau | Het meervoud van cadeau is cadeaus. Woorden op -eau krijgen gewoon een s.
+MORFOLOGIK_RULE_NL_NL | -ig | Aan het eind hoor je "ug". Dat schrijf je meestal als -ig.
+MORFOLOGIK_RULE_NL_NL | -ig | Schrijf goed: een gezell... feest (-ig of -lijk)
+MORFOLOGIK_RULE_NL_NL | -ig | Schrijf goed: een gezell... feest (-ig of -lijk) Antwoord: gezellig
+MORFOLOGIK_RULE_NL_NL | -ig | Taal groep 5: meervoud met dubbele medeklinker (kat, katten), verkleinwoorden (boompje, huisje), woorden met -ig en -lijk
+MORFOLOGIK_RULE_NL_NL | -ig | Taal in groep 5: meervoud en verkleinwoorden, woorden met -lijk en -ig, werkwoorden in de tegenwoordige tijd en nieuwe woorden leren. Met voorbeelden en tips.
+MORFOLOGIK_RULE_NL_NL | -ig | Woorden met -ig en -lijk
 MORFOLOGIK_RULE_NL_NL | -letje | Bij bal komt er -letje achter.
+MORFOLOGIK_RULE_NL_NL | -lijk | Schrijf goed: een gezell... feest (-ig of -lijk)
+MORFOLOGIK_RULE_NL_NL | -lijk | Schrijf goed: een gezell... feest (-ig of -lijk) Antwoord: gezellig
+MORFOLOGIK_RULE_NL_NL | -lijk | Taal groep 5: meervoud met dubbele medeklinker (kat, katten), verkleinwoorden (boompje, huisje), woorden met -ig en -lijk
+MORFOLOGIK_RULE_NL_NL | -lijk | Taal in groep 5: meervoud en verkleinwoorden, woorden met -lijk en -ig, werkwoorden in de tegenwoordige tijd en nieuwe woorden leren. Met voorbeelden en tips.
+MORFOLOGIK_RULE_NL_NL | -lijk | Woorden met -ig en -lijk
 MORFOLOGIK_RULE_NL_NL | -oom | Boom en droom eindigen op -oom, huis en muis op -uis, kat en mat op -at.
 MORFOLOGIK_RULE_NL_NL | -pje | Het verkleinwoord is kerstboompje. Na een m schrijf je -pje: boom, boompje.
+MORFOLOGIK_RULE_NL_NL | -pje | Na een m komt -pje: boompje.
 MORFOLOGIK_RULE_NL_NL | -pje | Na een m komt er -pje achter.
 MORFOLOGIK_RULE_NL_NL | -s | Bij he, she en it zet je een -s achter het werkwoord: she walks.
 MORFOLOGIK_RULE_NL_NL | -s | He doesn’t like football. Bij he, she en it is het does not, kort doesn’t. Het werkwoord like krijgt dan geen -s.
+MORFOLOGIK_RULE_NL_NL | -te | De ik-vorm is werk. De k zit in 't kofschip, dus -te: werkte.
 MORFOLOGIK_RULE_NL_NL | -te | De stam dans eindigt op een s. Die zit in ’t kofschip, dus -te. Meervoud: -ten. Wij dansten.
 MORFOLOGIK_RULE_NL_NL | -te | De stam werk eindigt op een k. Die zit in ’t kofschip, dus schrijf je -te: werkte.
+MORFOLOGIK_RULE_NL_NL | -te | Een ezelsbruggetje voor de verleden tijd. Eindigt de ik-vorm op een medeklinker uit 't kofschip (t, k, f, s, ch, p) of op een x, dan krijgt de verleden tijd -te
+MORFOLOGIK_RULE_NL_NL | -te | Een ezelsbruggetje voor de verleden tijd. Eindigt de ik-vorm op een medeklinker uit 't kofschip (t, k, f, s, ch, p), dan krijgt de verleden tijd -te. Anders -de
 MORFOLOGIK_RULE_NL_NL | -ten | De stam dans eindigt op een s. Die zit in ’t kofschip, dus -te. Meervoud: -ten. Wij dansten.
 MORFOLOGIK_RULE_NL_NL | -uis | Boom en droom eindigen op -oom, huis en muis op -uis, kat en mat op -at.
 MORFOLOGIK_RULE_NL_NL | Afstand-tijdgrafiek | Afstand-tijdgrafiek: na 10 minuten 3 km, na 20 minuten 6 km, na 30 minuten nog steeds 6 km, na 40 minuten 10 km.
@@ -81,6 +103,7 @@ MORFOLOGIK_RULE_NL_NL | Befana | La Befana is een heks op een bezem.
 MORFOLOGIK_RULE_NL_NL | Befana | La Befana komt in Italië pas in de nacht voor Driekoningen. Ded Moroz betekent Grootvader Vorst.
 MORFOLOGIK_RULE_NL_NL | Benh | Pont du Gard, Frankrijk, foto Benh Lieu Song, 2014. CC BY-SA 3.0
 MORFOLOGIK_RULE_NL_NL | Birthday | Happy Birthday
+MORFOLOGIK_RULE_NL_NL | Bo-men | Bo-men: de o staat aan het eind. Dan schrijf je één o.
 MORFOLOGIK_RULE_NL_NL | Bodhana | Bodhana Sivanandan uit Engeland kreeg als jongste ooit de schaaktitel vrouwelijke grootmeester. Hoe oud was ze?
 MORFOLOGIK_RULE_NL_NL | Bodhana | Bodhana Sivanandan uit Engeland werd de jongste vrouwelijke schaakgrootmeester ooit. Hoe oud was ze?
 MORFOLOGIK_RULE_NL_NL | Bodhana | Bodhana was 11 jaar. Ze is de jongste ooit met de titel vrouwelijke grootmeester. Dat is een titel speciaal voor vrouwen.
@@ -102,6 +125,11 @@ MORFOLOGIK_RULE_NL_NL | Christkindelsmärik | Dresden heeft de Striezelmarkt (si
 MORFOLOGIK_RULE_NL_NL | Christkindlesmarkt | Dresden heeft de Striezelmarkt (sinds 1434), Neurenberg de Christkindlesmarkt, Straatsburg de Christkindelsmärik en Wenen de markt op het Rathausplatz.
 MORFOLOGIK_RULE_NL_NL | Christkindlmarkt | Christkindlmarkt op het Rathausplatz
 MORFOLOGIK_RULE_NL_NL | Chwalińska | Andrejeva was 19 jaar. Ze won de finale van Chwalińska, die via de kwalificatie in het toernooi kwam.
+MORFOLOGIK_RULE_NL_NL | Cito-opgaven | Hieronder staan alle 11 eindtermen van domein B uit de handreiking van Cito, elk met een aanpak en een voorbeeldopgave met uitwerking. Dit zijn eigen opgaven va
+MORFOLOGIK_RULE_NL_NL | Cito-opgaven | Hieronder staan alle 14 eindtermen van domein C uit de handreiking van Cito, elk met een aanpak en een voorbeeldopgave met uitwerking. Dit zijn eigen opgaven va
+MORFOLOGIK_RULE_NL_NL | Cito-opgaven | Hieronder staan alle 5 eindtermen van domein D uit de handreiking van Cito, elk met een aanpak en een voorbeeldopgave met uitwerking. Dit zijn eigen opgaven van
+MORFOLOGIK_RULE_NL_NL | Cito-opgaven | Hieronder staan alle 7 eindtermen van domein A uit de handreiking van Cito, elk met een aanpak en een voorbeeldopgave met uitwerking. Dit zijn eigen opgaven van
+MORFOLOGIK_RULE_NL_NL | Cito-opgaven | Hieronder staan de 5 eindtermen van domein A en de 2 algemene eindtermen (0.1 en 0.2) uit de handreiking van Cito, elk met een aanpak en een voorbeeldopgave met
 MORFOLOGIK_RULE_NL_NL | Coțofenești | Het is de gouden helm van Coțofenești uit Roemenië. Op 2 april werd hij in Assen teruggegeven aan Roemenië.
 MORFOLOGIK_RULE_NL_NL | Coțofenești | In april kwam de gestolen gouden helm van Coțofenești terug in het Drents Museum. Uit welk land komt die helm?
 MORFOLOGIK_RULE_NL_NL | Dambisa | De Zambiaanse econoom Dambisa Moyo betoogde in 2009 dat jarenlange hulp in sommige Afrikaanse landen corruptie in de hand heeft gewerkt en regeringen afhankelij
@@ -265,6 +293,14 @@ MORFOLOGIK_RULE_NL_NL | One | One, two, three, four: één, twee, drie, vier.
 MORFOLOGIK_RULE_NL_NL | Oradea | Bliksem boven Oradea, Roemenië, 2005.
 MORFOLOGIK_RULE_NL_NL | Oudfranse | Het Oudfranse carole was iets wat je met elkaar deed in een kring.
 MORFOLOGIK_RULE_NL_NL | Oudgermaans | Kerst komt van Christus (Grieks: de gezalfde), Noël van het Latijnse natalis, Yule van een Oudgermaans midwinterfeest en Messias uit het Hebreeuws.
+MORFOLOGIK_RULE_NL_NL | Pabo-rekentoets | Pabo-rekentoets (RWT) oefenen: grafieken, tabellen, formules en statistiek
+MORFOLOGIK_RULE_NL_NL | Pabo-rekentoets | Pabo-rekentoets (RWT) oefenen: grafieken, tabellen, formules en statistiek · Pabo op Niveau
+MORFOLOGIK_RULE_NL_NL | Pabo-rekentoets | Pabo-rekentoets (RWT) oefenen: hele getallen, rekenvolgorde en schatten
+MORFOLOGIK_RULE_NL_NL | Pabo-rekentoets | Pabo-rekentoets (RWT) oefenen: hele getallen, rekenvolgorde en schatten · Pabo op Niveau
+MORFOLOGIK_RULE_NL_NL | Pabo-rekentoets | Pabo-rekentoets (RWT) oefenen: meten, meetkunde, oppervlakte en inhoud
+MORFOLOGIK_RULE_NL_NL | Pabo-rekentoets | Pabo-rekentoets (RWT) oefenen: meten, meetkunde, oppervlakte en inhoud · Pabo op Niveau
+MORFOLOGIK_RULE_NL_NL | Pabo-rekentoets | Pabo-rekentoets (RWT) oefenen: procenten, breuken, kommagetallen en verhoudingen
+MORFOLOGIK_RULE_NL_NL | Pabo-rekentoets | Pabo-rekentoets (RWT) oefenen: procenten, breuken, kommagetallen en verhoudingen · Pabo op Niveau
 MORFOLOGIK_RULE_NL_NL | Panettone | De vlag van Italië is groen, wit en rood. Panettone komt uit Milaan, in Italië.
 MORFOLOGIK_RULE_NL_NL | Panettone | Panettone komt uit Milaan in Italië. Het is een hoog, luchtig brood met rozijnen en sukade.
 MORFOLOGIK_RULE_NL_NL | Penicillium | Die naam komt van de naam van de schimmel: Penicillium.
@@ -378,6 +414,8 @@ MORFOLOGIK_RULE_NL_NL | adventus | Advent komt van het Latijnse adventus: komst.
 MORFOLOGIK_RULE_NL_NL | adventus | Advent: Latijn adventus. Kerstmis: Christus + mis. Santa Claus: Sinterklaas. Xmas: de X is de Griekse chi.
 MORFOLOGIK_RULE_NL_NL | al-Fitr | Id al-Fitr
 MORFOLOGIK_RULE_NL_NL | al-Fitr | Ied al-Fitr
+MORFOLOGIK_RULE_NL_NL | alkmaar | ik woon in alkmaar. Welke woorden krijgen een hoofdletter?
+MORFOLOGIK_RULE_NL_NL | alkmaar | ik woon in alkmaar. Welke woorden krijgen een hoofdletter? Antwoord: Ik en Alkmaar
 MORFOLOGIK_RULE_NL_NL | always | I have never been to Scotland. Woordjes als never en always staan tussen have en het voltooid deelwoord.
 MORFOLOGIK_RULE_NL_NL | april-meistakingen | De april-meistakingen van 1943
 MORFOLOGIK_RULE_NL_NL | banana | Apple is appel, banana is banaan en milk is melk.
@@ -402,6 +440,8 @@ MORFOLOGIK_RULE_NL_NL | bûche | Italië: panettone. Frankrijk: bûche de Noël.
 MORFOLOGIK_RULE_NL_NL | bûche | Klopt. Een bûche de Noël is een opgerolde cake die eruitziet als een houtblok.
 MORFOLOGIK_RULE_NL_NL | carole | Het Oudfranse carole was iets wat je met elkaar deed in een kring.
 MORFOLOGIK_RULE_NL_NL | caseresources | Kirschner, Sweller en Clark (2006), Why minimal guidance during instruction does not work: caseresources.hsph.harvard.edu
+MORFOLOGIK_RULE_NL_NL | ch | Een ezelsbruggetje voor de verleden tijd. Eindigt de ik-vorm op een medeklinker uit 't kofschip (t, k, f, s, ch, p) of op een x, dan krijgt de verleden tijd -te
+MORFOLOGIK_RULE_NL_NL | ch | Een ezelsbruggetje voor de verleden tijd. Eindigt de ik-vorm op een medeklinker uit 't kofschip (t, k, f, s, ch, p), dan krijgt de verleden tijd -te. Anders -de
 MORFOLOGIK_RULE_NL_NL | christmas | In Engeland eten veel mensen kalkoen en daarna Christmas pudding. Aan tafel trekken ze christmas crackers open.
 MORFOLOGIK_RULE_NL_NL | christmas | In welk land eten veel mensen met kerst een kalkoen met pudding toe, en trekken ze aan christmas crackers?
 MORFOLOGIK_RULE_NL_NL | compatibilisme | Alinea 2: determinisme. Alinea 3: de vrije wil. Alinea 5: compatibilisme, de middenweg.
@@ -448,6 +488,8 @@ MORFOLOGIK_RULE_NL_NL | fenestra | Een paar Latijnse woorden met hun betekenis: 
 MORFOLOGIK_RULE_NL_NL | fish | Dog is hond, cat is kat en fish is vis.
 MORFOLOGIK_RULE_NL_NL | flóð | Het woord flóð betekent vloed: een boekenvloed.
 MORFOLOGIK_RULE_NL_NL | four | One, two, three, four: één, twee, drie, vier.
+MORFOLOGIK_RULE_NL_NL | gezell | Schrijf goed: een gezell... feest (-ig of -lijk)
+MORFOLOGIK_RULE_NL_NL | gezell | Schrijf goed: een gezell... feest (-ig of -lijk) Antwoord: gezellig
 MORFOLOGIK_RULE_NL_NL | gokkersfout | De gokkersfout is niet alleen een grappig rekenraadsel.
 MORFOLOGIK_RULE_NL_NL | gokkersfout | Deze denkfout heet de gokkersfout.
 MORFOLOGIK_RULE_NL_NL | gradennet | Je zoekt in de atlas een stad aan de Middellandse Zee met behulp van het gradennet.
@@ -458,6 +500,8 @@ MORFOLOGIK_RULE_NL_NL | hefboomwet | Dit is de hefboomwet: kracht × arm aan de 
 MORFOLOGIK_RULE_NL_NL | hon | Ik heb een hon… Is het hond of hont? Typ het woord.
 MORFOLOGIK_RULE_NL_NL | hon | Maak het woord langer: één hond, twee hon…en. Hoor je dan een d of een t?
 MORFOLOGIK_RULE_NL_NL | hont | Ik heb een hon… Is het hond of hont? Typ het woord.
+MORFOLOGIK_RULE_NL_NL | hont | Schrijf je hond of hont?
+MORFOLOGIK_RULE_NL_NL | hont | Schrijf je hond of hont? Antwoord: hond
 MORFOLOGIK_RULE_NL_NL | it | Bij he, she en it gebruik je in een ontkenning does, niet do.
 MORFOLOGIK_RULE_NL_NL | it | Bij he, she en it komt er in de tegenwoordige tijd iets achter het werkwoord.
 MORFOLOGIK_RULE_NL_NL | it | Bij he, she en it zet je een -s achter het werkwoord: she walks.
@@ -471,6 +515,7 @@ MORFOLOGIK_RULE_NL_NL | kabinet-Jetten | Niet waar. Het kabinet-Jetten is een mi
 MORFOLOGIK_RULE_NL_NL | kabinet-Jetten | Rijksoverheid, kabinet-Jetten
 MORFOLOGIK_RULE_NL_NL | kabinet-Jetten | Rijksoverheid, kabinet-Jetten beëdigd
 MORFOLOGIK_RULE_NL_NL | klassenapp | Als ik mijn leerlingen vraag hoe hun weekend was, krijg ik in de klassenapp een duim, een lachend gezichtje of hooguit "ff chillen".
+MORFOLOGIK_RULE_NL_NL | ko-ning | Zeg het woord langzaam: ko-ning. Je hoort ng.
 MORFOLOGIK_RULE_NL_NL | le | Il est né, le divin Enfant
 MORFOLOGIK_RULE_NL_NL | lived | 've lived
 MORFOLOGIK_RULE_NL_NL | lived | ’ve lived
@@ -488,13 +533,44 @@ MORFOLOGIK_RULE_NL_NL | nekbotjes | Een giraf heeft evenveel nekbotjes als jij.
 MORFOLOGIK_RULE_NL_NL | nekbotjes | Een giraf heeft net zo veel nekbotjes als jij.
 MORFOLOGIK_RULE_NL_NL | never | I have never been to Scotland. Woordjes als never en always staan tussen have en het voltooid deelwoord.
 MORFOLOGIK_RULE_NL_NL | ng | Groep 4 4 filmpjes Uw browser kan dit filmpje niet afspelen. d of t aan het eind Uw browser kan dit filmpje niet afspelen. ei of ij Uw browser kan dit filmpje n
+MORFOLOGIK_RULE_NL_NL | ng | Ko...ing: ng of nk?
+MORFOLOGIK_RULE_NL_NL | ng | Ko...ing: ng of nk? Antwoord: koning
+MORFOLOGIK_RULE_NL_NL | ng | Koni...: ng of nk?
+MORFOLOGIK_RULE_NL_NL | ng | Koni...: ng of nk? Antwoord: koning
+MORFOLOGIK_RULE_NL_NL | ng | Taal groep 4: woorden met ei en ij, au en ou, woorden met ng en nk, een d of een t aan het eind (hond, kat)
+MORFOLOGIK_RULE_NL_NL | ng | Taal in groep 4: woorden met ei en ij, au en ou, ng en nk, d of t aan het eind, meervoud en hoofdletters. Met voorbeelden, uitleg en tips voor thuis.
+MORFOLOGIK_RULE_NL_NL | ng | Woorden met ng en nk
+MORFOLOGIK_RULE_NL_NL | ng | Zeg het woord langzaam: ko-ning. Je hoort ng.
 MORFOLOGIK_RULE_NL_NL | nk | Groep 4 4 filmpjes Uw browser kan dit filmpje niet afspelen. d of t aan het eind Uw browser kan dit filmpje niet afspelen. ei of ij Uw browser kan dit filmpje n
+MORFOLOGIK_RULE_NL_NL | nk | Ko...ing: ng of nk?
+MORFOLOGIK_RULE_NL_NL | nk | Ko...ing: ng of nk? Antwoord: koning
+MORFOLOGIK_RULE_NL_NL | nk | Koni...: ng of nk?
+MORFOLOGIK_RULE_NL_NL | nk | Koni...: ng of nk? Antwoord: koning
+MORFOLOGIK_RULE_NL_NL | nk | Taal groep 4: woorden met ei en ij, au en ou, woorden met ng en nk, een d of een t aan het eind (hond, kat)
+MORFOLOGIK_RULE_NL_NL | nk | Taal in groep 4: woorden met ei en ij, au en ou, ng en nk, d of t aan het eind, meervoud en hoofdletters. Met voorbeelden, uitleg en tips voor thuis.
+MORFOLOGIK_RULE_NL_NL | nk | Woorden met ng en nk
 MORFOLOGIK_RULE_NL_NL | nouvel | Van het Franse nouvel: nieuw
 MORFOLOGIK_RULE_NL_NL | né | Il est né, le divin Enfant
 MORFOLOGIK_RULE_NL_NL | né | Uit Oostenrijk komt "Stille Nacht". Uit de Verenigde Staten komt "Jingle Bells". Uit Duitsland komt "O Tannenbaum" en uit Frankrijk "Il est né".
 MORFOLOGIK_RULE_NL_NL | on-knop-rand | on-knop-rand donker
+MORFOLOGIK_RULE_NL_NL | oo | Hak het woord: r, oo, s. Dat zijn 3 klanken.
 MORFOLOGIK_RULE_NL_NL | orgaan-op-een-chip | "Zulke methoden" zijn de orgaantjes uit menselijke cellen en de orgaan-op-een-chip.
 MORFOLOGIK_RULE_NL_NL | orgaan-op-een-chip | Onderzoekers kweken tegenwoordig minuscule orgaantjes uit menselijke cellen, en met een zogenoemde orgaan-op-een-chip kunnen ze nabootsen hoe een menselijk orga
+MORFOLOGIK_RULE_NL_NL | ou | In groep 4 schrijft uw kind steeds meer zelf. Nu komen de lastige woorden: ei of ij, au of ou, d of t aan het eind. Ook leert het dat een zin begint met een hoo
+MORFOLOGIK_RULE_NL_NL | ou | Taal groep 4: woorden met ei en ij, au en ou, woorden met ng en nk, een d of een t aan het eind (hond, kat)
+MORFOLOGIK_RULE_NL_NL | ou | Taal in groep 4: woorden met ei en ij, au en ou, ng en nk, d of t aan het eind, meervoud en hoofdletters. Met voorbeelden, uitleg en tips voor thuis.
+MORFOLOGIK_RULE_NL_NL | ou | Taal oefenen groep 4: ei en ij, au en ou, d of t en hoofdletters
+MORFOLOGIK_RULE_NL_NL | ou | Taal oefenen groep 4: ei en ij, au en ou, d of t en hoofdletters · Op Niveau
+MORFOLOGIK_RULE_NL_NL | ou | Woorden met ei en ij, au en ou
+MORFOLOGIK_RULE_NL_NL | pabo-rekentoets | Gratis oefentoets pabo-rekentoets (RWT) met uitwerking
+MORFOLOGIK_RULE_NL_NL | pabo-rekentoets | Gratis oefentoets pabo-rekentoets (RWT) met uitwerking · Pabo op Niveau
+MORFOLOGIK_RULE_NL_NL | pabo-rekentoets | Maak gratis 12 oefenopgaven voor de pabo-rekentoets (RWT), verspreid over alle vier de domeinen, met antwoord en uitwerking in stappen. Zonder account.
+MORFOLOGIK_RULE_NL_NL | pabo-rekentoets | Oefen domein A van de pabo-rekentoets (RWT): negatieve en grote getallen, rekentaal, afronden, rekenvolgorde en gemiddelde. Per eindterm een voorbeeld met uitwe
+MORFOLOGIK_RULE_NL_NL | pabo-rekentoets | Oefen domein B van de pabo-rekentoets (RWT): procenten, breuken, kommagetallen, verhoudingen en kans. Per eindterm een voorbeeld met uitwerking.
+MORFOLOGIK_RULE_NL_NL | pabo-rekentoets | Oefen domein C van de pabo-rekentoets (RWT): eenheden omrekenen, schaal, tijd, oppervlakte, omtrek en inhoud. Per eindterm een voorbeeld met uitwerking.
+MORFOLOGIK_RULE_NL_NL | pabo-rekentoets | Oefen domein D van de pabo-rekentoets (RWT): grafieken en tabellen lezen, mediaan en modus, woordformules en verbanden. Per eindterm een voorbeeld met uitwerkin
+MORFOLOGIK_RULE_NL_NL | pabo-rekentoets | Pabo op Niveau › Rekentoets (RWT) › Gratis oefentoets pabo-rekentoets (RWT) met uitwerking
+MORFOLOGIK_RULE_NL_NL | pabo-rekentoets | pabo-rekentoets, RWT, reken- en wiskundetoets pabo
 MORFOLOGIK_RULE_NL_NL | pabotoetsen | Haal je pabotoetsen in één keer.
 MORFOLOGIK_RULE_NL_NL | pabotoetsen | Slaag in één keer voor je pabotoetsen.
 MORFOLOGIK_RULE_NL_NL | panettone | Encyclopaedia Britannica, panettone
@@ -542,6 +618,7 @@ MORFOLOGIK_RULE_NL_NL | stocking | In Engeland en Amerika maken kinderen een gro
 MORFOLOGIK_RULE_NL_NL | stockings | In welk land zetten kinderen met kerst vaak hun sokken klaar voor cadeautjes, de "stockings"?
 MORFOLOGIK_RULE_NL_NL | strata | Met de Romeinen kwamen nieuwe dingen en woorden: muur, straat (strata), kelder en venster komen uit het Latijn.
 MORFOLOGIK_RULE_NL_NL | summer | House is huis, book is boek en summer is zomer. Engels en Nederlands zijn familie, daarom lijken veel woorden op elkaar.
+MORFOLOGIK_RULE_NL_NL | t-fouten | Mijn kind maakt in de brugklas nog veel d/t-fouten. Wat helpt?
 MORFOLOGIK_RULE_NL_NL | tegula | Een paar Latijnse woorden met hun betekenis: murus (muur), fenestra (venster), tegula (tegel), vinum (wijn).
 MORFOLOGIK_RULE_NL_NL | the | Encyclopaedia Britannica, Rudolph the Red-Nosed Reindeer
 MORFOLOGIK_RULE_NL_NL | the | Excuse me, where is the station? Met excuse me vraag je beleefd om aandacht.
@@ -567,12 +644,15 @@ MORFOLOGIK_RULE_NL_NL | topo-overhoring | Mijn oudste dochter is gek op rekenen 
 MORFOLOGIK_RULE_NL_NL | tuinkersonderzoek | Het tuinkersonderzoek van klas 2C
 MORFOLOGIK_RULE_NL_NL | tussengesprek | Na zes weken een tussengesprek en aan het eind een evaluatie, met de cijfers uit het dashboard.
 MORFOLOGIK_RULE_NL_NL | two | One, two, three, four: één, twee, drie, vier.
+MORFOLOGIK_RULE_NL_NL | ug | Aan het eind hoor je "ug". Dat schrijf je meestal als -ig.
 MORFOLOGIK_RULE_NL_NL | uitgiftedag | Op de uitgiftedag zorgen ze ervoor dat iedereen zijn pakket krijgt.
+MORFOLOGIK_RULE_NL_NL | verbandvraagstukken | D.5 Rekenen in verbandvraagstukken
 MORFOLOGIK_RULE_NL_NL | verbandvraagstukken | Rekenen in verbandvraagstukken
 MORFOLOGIK_RULE_NL_NL | vinum | Een paar Latijnse woorden met hun betekenis: murus (muur), fenestra (venster), tegula (tegel), vinum (wijn).
 MORFOLOGIK_RULE_NL_NL | vraagraster | De proeftoets heeft zestig meerkeuzevragen in 120 minuten, verdeeld over de onderdelen zoals in de echte toets. Je kunt terugbladeren, vragen markeren en via he
 MORFOLOGIK_RULE_NL_NL | vraagraster | De proeftoets: klok, markeren en het vraagraster.
 MORFOLOGIK_RULE_NL_NL | vraagraster | Er zijn vier vaste proefexamens. Elk proefexamen heeft zestig meerkeuzevragen in 120 minuten, verdeeld over de onderdelen zoals in de echte toets. Je kunt terug
+MORFOLOGIK_RULE_NL_NL | vvv-i-s | Zeg het woord langzaam: vvv-i-s. Het begint met de v.
 MORFOLOGIK_RULE_NL_NL | vänner | Klopt. Sinds 1960 zendt de Zweedse tv op kerstavond om 15.00 uur "Kalle Anka och hans vänner önskar God Jul" uit. Miljoenen Zweden kijken.
 MORFOLOGIK_RULE_NL_NL | wolfabrikant | Eise Eisinga, een wolfabrikant uit Franeker, bouwde tussen 1774 en 1781 in zijn huiskamer een bewegend model van het zonnestelsel. Hij wilde mensen laten zien d
 MORFOLOGIK_RULE_NL_NL | x-coördinaat | Bij spiegelen in de y-as verandert alleen het teken van de x-coördinaat.
@@ -593,8 +673,11 @@ MORFOLOGIK_RULE_NL_NL | Þingvellir | Uit een reisgids: “Bij Þingvellir loop 
 MORFOLOGIK_RULE_NL_NL | église | In het zuiden van België liggen steden als Luik, Charleroi en Namen. Daar heet een kerk “église” en een station “gare”.
 MORFOLOGIK_RULE_NL_NL | önskar | Klopt. Sinds 1960 zendt de Zweedse tv op kerstavond om 15.00 uur "Kalle Anka och hans vänner önskar God Jul" uit. Miljoenen Zweden kijken.
 MORFOLOGIK_RULE_NL_NL | π-knop | Een bal heeft een straal van 3 cm. Bereken de inhoud met de formule inhoud = 4/3 × π × r³. Gebruik de π-knop of 3,14 en rond af op een heel getal.
+MORFOLOGIK_RULE_NL_NL | π-knop | Een bal heeft een straal van 6 cm. Bereken de inhoud met de formule inhoud = 4/3 × π × r³. Gebruik de π-knop of 3,14 en rond af op een heel getal.
 MORFOLOGIK_RULE_NL_NL | π-knop | Een cilindervormige pot heeft een straal van 3 cm en is 3 cm hoog. Hoeveel liter past erin? Gebruik de π-knop of 3,14 en rond af op één decimaal.
 MORFOLOGIK_RULE_NL_NL | π-knop | Een rond kleed heeft een straal van 3 dm. Bereken de oppervlakte. Gebruik de π-knop of 3,14 en rond af op een heel getal.
+MORFOLOGIK_RULE_NL_NL | π-knop | Een rond kleed heeft een straal van 4 dm. Bereken de oppervlakte. Gebruik de π-knop of 3,14 en rond af op een heel getal.
+MORFOLOGIK_RULE_NL_NL | π-knop | Een ronde tafel heeft een middellijn van 120 cm. Hoe lang is de rand van de tafel? Gebruik de π-knop of 3,14 en rond af op een heel getal.
 MORFOLOGIK_RULE_NL_NL | π-knop | Een ronde tafel heeft een middellijn van 3 cm. Hoe lang is de rand van de tafel? Gebruik de π-knop of 3,14 en rond af op een heel getal.
 MORFOLOGIK_RULE_NL_NL | π-toets | Vul de straal in de formule in. Gebruik de π-toets van de rekenmachine.
 NAAM_FOUT_GESPELD | Michail Gorbatsjov | Vanaf 1985 voerde Michail Gorbatsjov hervormingen door in de Sovjet-Unie. In Oost-Europa gingen mensen de straat op voor meer vrijheid.
@@ -618,7 +701,14 @@ NL_CHECKCASE_OPA | Opa | In alinea 2 staat: "Opa keek me aan alsof ik had voorge
 NL_CHECKCASE_OPA | Opa | Wij vieren Kerst bij Opa en Oma.
 NL_CHECKCASE_PABO | Pabo | Contact · Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Demo groepsoverzicht · Pabo op Niveau voor opleidingen
+NL_CHECKCASE_PABO | Pabo | Doe de gratis instaptoetsZo werkt Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Geen garantie op slagen: Pabo op Niveau helpt u oefenen, maar we garanderen niet dat u de toets haalt.
+NL_CHECKCASE_PABO | Pabo | Gratis oefentoets pabo-rekentoets (RWT) met uitwerking · Pabo op Niveau
+NL_CHECKCASE_PABO | Pabo | Hieronder staan alle 11 eindtermen van domein B uit de handreiking van Cito, elk met een aanpak en een voorbeeldopgave met uitwerking. Dit zijn eigen opgaven va
+NL_CHECKCASE_PABO | Pabo | Hieronder staan alle 14 eindtermen van domein C uit de handreiking van Cito, elk met een aanpak en een voorbeeldopgave met uitwerking. Dit zijn eigen opgaven va
+NL_CHECKCASE_PABO | Pabo | Hieronder staan alle 5 eindtermen van domein D uit de handreiking van Cito, elk met een aanpak en een voorbeeldopgave met uitwerking. Dit zijn eigen opgaven van
+NL_CHECKCASE_PABO | Pabo | Hieronder staan alle 7 eindtermen van domein A uit de handreiking van Cito, elk met een aanpak en een voorbeeldopgave met uitwerking. Dit zijn eigen opgaven van
+NL_CHECKCASE_PABO | Pabo | Hieronder staan de 5 eindtermen van domein A en de 2 algemene eindtermen (0.1 en 0.2) uit de handreiking van Cito, elk met een aanpak en een voorbeeldopgave met
 NL_CHECKCASE_PABO | Pabo | Hoe Pabo op Niveau met gegevens omgaat: geen account, geen naam, voortgang alleen op je eigen apparaat.
 NL_CHECKCASE_PABO | Pabo | Hoe vaak mag ik de echte toets maken? Je kunt de toets één keer maken voordat je opleiding begint en daarna nog twee keer in het eerste jaar. Haal je hem niet, 
 NL_CHECKCASE_PABO | Pabo | Hoe vaak mag ik de echte toets maken? Je mag de toets één keer maken voordat je opleiding begint. Hoeveel kansen je daarna in het eerste jaar krijgt, staat in d
@@ -639,6 +729,10 @@ NL_CHECKCASE_PABO | Pabo | Niet van Cito of de pabo: Pabo op Niveau is niet verb
 NL_CHECKCASE_PABO | Pabo | Over Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Over Pabo op Niveau en contact: oefenen voor de reken- en wiskundetoets en de toelatingstoetsen van de pabo. Mail info@op-niveau.nl.
 NL_CHECKCASE_PABO | Pabo | Pabo op Niveau (op-niveau.nl/pabo) is een oefensite voor de rekentoets van de pabo (RWT) en de toelatingstoetsen aardrijkskunde, geschiedenis en natuur en techn
+NL_CHECKCASE_PABO | Pabo | Pabo-rekentoets (RWT) oefenen: grafieken, tabellen, formules en statistiek · Pabo op Niveau
+NL_CHECKCASE_PABO | Pabo | Pabo-rekentoets (RWT) oefenen: hele getallen, rekenvolgorde en schatten · Pabo op Niveau
+NL_CHECKCASE_PABO | Pabo | Pabo-rekentoets (RWT) oefenen: meten, meetkunde, oppervlakte en inhoud · Pabo op Niveau
+NL_CHECKCASE_PABO | Pabo | Pabo-rekentoets (RWT) oefenen: procenten, breuken, kommagetallen en verhoudingen · Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Privacy bij Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Privacy · Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Rekentoets pabo oefenen · gratis instaptoets en proeftoets · Pabo op Niveau
@@ -680,14 +774,24 @@ NL_CHECKCASE_PAPA | Papa | Er staat: "Papa mag het niet weten."
 NL_MULTITOKEN_SPELLING_TWO | Mirra Andrejeva | Mirra Andrejeva won in juni Roland Garros. Hoe oud was ze?
 NL_MULTITOKEN_SPELLING_TWO | Willem I | Willem I was koning tot 1840.
 NL_SIMPLE_REPLACE_ANNA_MARIA | Anna Maria | Aletta Jacobs werd in 1871 in Groningen als eerste vrouw officieel als student toegelaten. Anna Maria van Schurman volgde in 1636 al colleges in Utrecht, maar n
+NL_SIMPLE_REPLACE_DT | dt | Laat uw kind uitleggen waarom het d, t of dt schrijft. Dan ziet u of de regel klopt.
+NL_SIMPLE_REPLACE_EN_T | en t | Taal groep 8: werkwoordsvormen met d en t (vindt, vind jij), verleden tijd meervoud (beantwoordden), bijvoeglijk gebruikt voltooid deelwoord (het verbrande broo
+NL_SIMPLE_REPLACE_EN_T | en t | Twijfelt uw kind tussen d en t? Laat het woord langer maken: hond, honden.
+NL_SIMPLE_REPLACE_EN_T | en t | Werkwoordsvormen met d en t (vindt, vind jij)
 NL_SIMPLE_REPLACE_EUROPA | europa | Europese Unie, lijst van lidstaten (european-union.europa.eu)
 NL_SIMPLE_REPLACE_EUROPA | europa | Europese Unie, lijst van lidstaten (european-union.europa.eu): Noorwegen en Zwitserland geen lid
+NL_SIMPLE_REPLACE_FF | ff | Aan iemand die je niet goed kent, schrijf je netjes en zonder afkortingen zoals "hoi" of "ff".
+NL_SIMPLE_REPLACE_FF | ff | Aan iemand die je niet goed kent, schrijf je netjes en zonder woorden als "hoi" en afkortingen als "ff".
 NL_SIMPLE_REPLACE_FF | ff | Als ik mijn leerlingen vraag hoe hun weekend was, krijg ik in de klassenapp een duim, een lachend gezichtje of hooguit "ff chillen".
 NL_SIMPLE_REPLACE_FRYSLÂN | Fryslân | Dokkum ligt in Friesland (Fryslân). Het is een van de elf steden van de Elfstedentocht.
+NL_SIMPLE_REPLACE_MET_WORD | met word | Taal in groep 6: werkwoordspelling met word en wordt, de verleden tijd met 't kofschip, de persoonsvorm en leenwoorden. Met voorbeelden, uitleg en tips.
 NL_SIMPLE_REPLACE_PAARD_EN_WAGEN_ | paard en wagen. | De trein was veel sneller dan paard en wagen.
 NL_SIMPLE_REPLACE_PAARD_EN_WAGEN_ | paard en wagen. | Er volgt een tegenstelling met paard en wagen.
 NL_SIMPLE_REPLACE_ST_ | st. | Het is een schuur voor dieren. Het woord begint met st.
 NL_SIMPLE_REPLACE_VOOR__EN | voor -en | Kijk naar het hele werkwoord: verven. Welke letter staat er voor -en? Zit die in ’t kofschip?
+NL_SIMPLE_REPLACE_WORDT_JIJ | wordt jij | Taal groep 7: voltooid deelwoord met d of t (gefietst, gehoord), word jij of wordt jij, onderwerp en persoonsvorm
+NL_SIMPLE_REPLACE_WORDT_JIJ | wordt jij | Taal in groep 7: het voltooid deelwoord (gefietst, gehoord), word jij of wordt jij, het onderwerp en komma's in een opsomming. Met voorbeelden, uitleg en tips.
+NL_SIMPLE_REPLACE_WORDT_JIJ | wordt jij | Word jij of wordt jij
 RECHTERLIJK | Rechterlijk | Wetgevend: wetten maken. Uitvoerend: wetten uitvoeren. Rechterlijk: oordelen of de wet is overtreden.
 SAMENSTELLING_EIGENNAAM | Deliveroo werknemers | De Hoge Raad besliste in 2023 dat maaltijdbezorgers van Deliveroo werknemers zijn en geen zelfstandigen, wat gevolgen kan hebben voor andere platformbedrijven.
 SINT_X | st achter | Het woord is kerststal: kerst + stal. Je schrijft twee keer st achter elkaar.
@@ -697,19 +801,54 @@ STAM_ZONDER_IK | stam vind | Bij hij schrijf je de stam + t: hij loopt, hij vind
 STRAAT_HL | marktplein | In dezelfde periode organiseerde de gemeente voor het eerst een grote vuurwerkshow op het marktplein.
 STRAAT_HL | middenweg | Alinea 2: de canon als gedeeld erfgoed. Alinea 3: vrije keuze voor leesplezier. Alinea 5: de middenweg.
 STRAAT_HL | middenweg | Alinea 2: determinisme. Alinea 3: de vrije wil. Alinea 5: compatibilisme, de middenweg.
+T | t | Bij hij schrijf je de ik-vorm plus t: antwoord + t = antwoordt.
+T | t | Bij hij schrijf je de ik-vorm plus t: fiets + t = fietst.
+T | t | Bij hij schrijf je de ik-vorm plus t: vind + t = vindt.
 T | t | Bij hij schrijf je de stam + t: hij loopt, hij vindt. De stam vind eindigt al op een d, maar de t komt er toch achter.
+T | t | De ik-vorm is fiets. De s zit in 't kofschip. Dus eindigt het op een t: gefietst.
+T | t | Een d of een t aan het eind (hond, kat)
 T | t | Groep 4 4 filmpjes Uw browser kan dit filmpje niet afspelen. d of t aan het eind Uw browser kan dit filmpje niet afspelen. ei of ij Uw browser kan dit filmpje n
 T | t | Groep 6 2 filmpjes Uw browser kan dit filmpje niet afspelen. De persoonsvorm vinden Uw browser kan dit filmpje niet afspelen. Stam en stam plus t
+T | t | In groep 4 schrijft uw kind steeds meer zelf. Nu komen de lastige woorden: ei of ij, au of ou, d of t aan het eind. Ook leert het dat een zin begint met een hoo
+T | t | In groep 5 gaat spelling over regels. Uw kind leert hoe het meervoud en verkleinwoorden schrijft, en wanneer er een t achter een werkwoord komt. Ook de woordens
+T | t | In groep 7 wordt werkwoordspelling lastiger. Uw kind leert het voltooid deelwoord schrijven en wanneer de t verdwijnt bij "word jij". Ook ontleedt het zinnen in
 T | t | Je schrijft kerstkaart aan elkaar: kerst + kaart. Kaart eindigt op een t (de kaarten).
+T | t | Jij staat achter de persoonsvorm. Dan komt er geen t: vind jij.
+T | t | Jij staat voor het werkwoord. Dan schrijf je de ik-vorm plus t: word + t.
 T | t | Kerstversiering is kerst + versiering, aan elkaar. De t van kerst blijft staan.
+T | t | Laat uw kind uitleggen waarom het d, t of dt schrijft. Dan ziet u of de regel klopt.
 T | t | Maak het woord langer: één hond, twee hon…en. Hoor je dan een d of een t?
+T | t | Staat jij achter de persoonsvorm, dan valt de t weg: word jij.
 T | t | Ster heeft 4 klanken: s, t, e, r.
 T | t | Ster schrijf je s, t, e, r.
+T | t | Taal groep 4: woorden met ei en ij, au en ou, woorden met ng en nk, een d of een t aan het eind (hond, kat)
+T | t | Taal groep 7: voltooid deelwoord met d of t (gefietst, gehoord), word jij of wordt jij, onderwerp en persoonsvorm
+T | t | Taal in groep 4: woorden met ei en ij, au en ou, ng en nk, d of t aan het eind, meervoud en hoofdletters. Met voorbeelden, uitleg en tips voor thuis.
+T | t | Taal oefenen groep 4: ei en ij, au en ou, d of t en hoofdletters
+T | t | Taal oefenen groep 4: ei en ij, au en ou, d of t en hoofdletters · Op Niveau
+T | t | Voltooid deelwoord met d of t (gefietst, gehoord)
 T | t | Zet loopt op de plek van het werkwoord: hij loopt. Hoort er een t achter?
+T2 | 't | De ik-vorm is beantwoord. De d zit niet in 't kofschip, dus -den erachter: beantwoordden.
+T2 | 't | De ik-vorm is fiets. De s zit in 't kofschip. Dus eindigt het op een t: gefietst.
+T2 | 't | De ik-vorm is speel. De l zit niet in 't kofschip, dus -de: speelde.
+T2 | 't | De ik-vorm is werk. De k zit in 't kofschip, dus -te: werkte.
+T2 | 't | Een ezelsbruggetje voor de verleden tijd. Eindigt de ik-vorm op een medeklinker uit 't kofschip (t, k, f, s, ch, p) of op een x, dan krijgt de verleden tijd -te
+T2 | 't | Een ezelsbruggetje voor de verleden tijd. Eindigt de ik-vorm op een medeklinker uit 't kofschip (t, k, f, s, ch, p), dan krijgt de verleden tijd -te. Anders -de
+T2 | 't | Hoor is de ik-vorm. De r zit niet in 't kofschip. Dus eindigt het op een d: gehoord.
+T2 | 't | In groep 6 begint de echte werkwoordspelling. Uw kind leert de keuze tussen word en wordt, en hoe de verleden tijd werkt met 't kofschip. Ook leert het de perso
+T2 | 't | Kijk naar het hele werkwoord: verhuizen, met een z. De z zit niet in 't kofschip, dus eindigt het op een d: verhuisd.
+T2 | 't | Oefen 't kofschip met werkwoorden uit het dagelijks leven: fietsen, koken, spelen.
+T2 | 't | Taal groep 6: tegenwoordige tijd: word of wordt, verleden tijd met 't kofschip (werkte, speelde), de persoonsvorm vinden
+T2 | 't | Taal in groep 6: werkwoordspelling met word en wordt, de verleden tijd met 't kofschip, de persoonsvorm en leenwoorden. Met voorbeelden, uitleg en tips.
+T2 | 't | Taal oefenen groep 6: werkwoordspelling, 't kofschip en zinsdelen
+T2 | 't | Taal oefenen groep 6: werkwoordspelling, 't kofschip en zinsdelen · Op Niveau
+T2 | 't | Verleden tijd met 't kofschip (werkte, speelde)
+T2 | 't | Wat is 't kofschip?
 VE | ve | 've lived
 VE | ve | ’ve lived
 VEEL_DAGEN | 1440 minuten | Een etmaal is 24 uur = 1440 minuten.
 VEEL_DAGEN | 3600 seconden | Een uur heeft 3600 seconden. Van km/u naar m/s deel je door 3,6.
+VINDT_IK | Staat | Staat jij achter de persoonsvorm, dan valt de t weg: word jij.
 VLAKBIJ | dichtbij | De maan staat dichtbij, geeft zelf geen licht en heeft geen lucht, en in 1969 liep er de eerste mens op.
 VLAKBIJ | dichterbij | De sirene komt dichterbij en de lichten zijn in haar straat. Je kunt concluderen dat de brandweer daar moest zijn.
 VLAKBIJ | dichterbij | Met de trein konden mensen en goederen veel sneller reizen. Markten in andere steden kwamen dichterbij, en dat liet handel en industrie groeien.
@@ -717,6 +856,7 @@ WEEKDAGEN_MAANDEN | Augustus | De volkstelling van Augustus
 WERD_VERWAARLOOST | zijn minst sterk verkleint | "Of op zijn minst sterk verkleint": de schrijver zou ook tevreden zijn als het verschil kleiner wordt.
 WERD_VERWAARLOOST | zijn minst sterk verkleint | Het wordt tijd dat de politiek het jeugdloon afschaft, of op zijn minst sterk verkleint.
 WORDT_OMHULT | verandert | De vrucht wordt rijp en verandert van kleur.
+WORD_ZONDER_IK | word | In groep 6 begint de echte werkwoordspelling. Uw kind leert de keuze tussen word en wordt, en hoe de verleden tijd werkt met 't kofschip. Ook leert het de perso
 XXXYJE | : -er | Het klinkt aan het eind hetzelfde: -er.
 XXXYJE | op -er | Ster en ver rijmen: ze eindigen allebei op -er.
 _24_UURS | 24-uursklok | Hoe schrijf je 3 met de 24-uursklok?
