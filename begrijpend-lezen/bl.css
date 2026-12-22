@@ -263,3 +263,6 @@ body.bl-filmopen{overflow:hidden}
 .bl-filmtegel small{display:block;color:var(--on-goed);font-size:.82rem}
 .bl-filmgroep summary{cursor:pointer;font-family:var(--on-kop);font-weight:700}
 .bl-filmgroep .bl-filmrij{margin-top:10px}
+
+/* Klok bij het volledige oefenexamen (alleen als het kind hem aanzet) */
+.bl-klok{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}

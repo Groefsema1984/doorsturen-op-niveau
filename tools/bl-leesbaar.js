@@ -22,8 +22,10 @@ const NORM = {
 };
 const klinkers = /[aeiouyàáâäèéêëìíîïòóôöùúûü]+/g;
 const lettergrepen = w => { const m = w.toLowerCase().replace(/[^a-zà-ÿ]/g, '').match(klinkers); return Math.max(1, m ? m.length : 1) };
+// Bij een gedicht is een dichtregel geen zin: tel daar echte zinnen (per couplet tot de punt, het vraagteken of het uitroepteken).
+const echteZinnen = tekst => tekst.al.flatMap(c => c.join(' ').split(/(?<=[.!?]["”’']?)\s+/).filter(z => /[a-zA-Zà-ÿ]/.test(z)));
 function maat(tekst){
-  const zinnen = tekst.al.flat();
+  const zinnen = tekst.soort === 'gedicht' ? echteZinnen(tekst) : tekst.al.flat();
   const woorden = zinnen.join(' ').split(/\s+/).filter(s => /[a-zA-Zà-ÿ0-9]/.test(s));
   const n = woorden.length, zl = n / zinnen.length;
   const lang = 100 * woorden.filter(s => s.replace(/[^a-zA-Zà-ÿ]/g, '').length > 6).length / n;

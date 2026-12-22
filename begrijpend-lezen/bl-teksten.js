@@ -6970,7 +6970,7 @@ BL_TEKSTEN.push(
       ['In de nacht rent ze rond.', 'Ze springt op de kast.', 'En dan weer op de grond!']],
     vragen: [
       { vh: 'structuur', vorm: 'mc', v: 'Welke woorden rijmen?',
-        o: [{ t: 'grijs en wijs', ok: 1 }, { t: 'zacht en dag', f: 'tegen' }, { t: 'kast en grond', f: 'tegen' }],
+        o: [{ t: 'grijs en wijs', ok: 1 }, { t: 'zacht en dag', f: 'rijm' }, { t: 'kast en grond', f: 'rijm' }],
         hint: 'Zeg de woorden hardop. Welke klinken hetzelfde aan het eind?', uitleg: 'Grijs en wijs klinken aan het eind hetzelfde. Ze rijmen.' },
       { vh: 'bewaken', vorm: 'wn', v: 'De kat is zwart.', ok: 'niet', bw: [0, 1],
         hint: 'Welke kleur heeft de kat?', uitleg: 'Er staat: "Mijn kat is grijs." Ze is dus niet zwart.' },
@@ -7260,13 +7260,13 @@ BL_TEKSTEN.push(
     vragen: [
       { vh: 'structuur', vorm: 'mc', v: 'Welke regel komt steeds terug in het gedicht?',
         o: [{ t: 'Als ik later groot ben', ok: 1 }, { t: 'Ik vlieg over de wolken', f: 'deel' }, { t: 'Ik help de zieke kinderen', f: 'deel' }],
-        hint: 'Kijk naar het begin van elk stukje.', uitleg: 'Elk stukje begint met "Als ik later groot ben". Die zin komt steeds terug.' },
+        hint: 'Kijk naar het begin van elk stukje.', uitleg: 'Elk stukje begint met "Als ik later groot ben". Die regel komt steeds terug.' },
       { vh: 'woord', vorm: 'klik', doel: 'woord', v: 'Welk woord rijmt op "stad"? Klik erop.',
         ok: [[1, 3, 'wat']], al: 1, hint: 'Lees stukje 2. Welk woord klinkt aan het eind hetzelfde?', uitleg: 'Stad en wat klinken aan het eind hetzelfde. Ze rijmen.' },
       { vh: 'bewaken', vorm: 'wn', v: 'Het kind wil bakker worden in een dorp.', ok: 'niet', bw: [1, 1],
         hint: 'Lees stukje 2. Waar wil het kind bakker worden?', uitleg: 'Het kind wil bakker worden in de stad, niet in een dorp.' },
       { vh: 'infereren', vorm: 'klik', doel: 'zin', v: 'Welke regel laat zien dat het kind vrolijk wil blijven? Klik erop.',
-        ok: [[5, 2]], al: 5, hint: 'Lees het laatste stukje.', uitleg: 'Er staat: "dan wil ik nog steeds lachen". Het kind wil vrolijk blijven.' },
+        ok: [[5, 2], [5, 3]], al: 5, hint: 'Lees het laatste stukje.', uitleg: 'Er staat: "dan wil ik nog steeds lachen". Het kind wil vrolijk blijven.' },
       { vh: 'infereren', vorm: 'mc', v: 'Waarom noemt het kind zoveel beroepen?',
         o: [{ t: 'Het weet nog niet wat het wil', ok: 1 }, { t: 'Het moet van de juf kiezen', f: 'eigen' }, { t: 'Het vindt al die beroepen saai', f: 'omgekeerd' }],
         hint: 'Staat er één beroep, of steeds een ander?', uitleg: 'Elk stukje noemt een ander beroep. Het kind weet het dus nog niet.' }
@@ -7297,7 +7297,7 @@ BL_TEKSTEN.push(
       { vh: 'bewaken', vorm: 'wn', v: 'Yara zit al heel lang bij Jamal in de klas.', ok: 'niet', bw: [3, 2],
         hint: 'Lees alinea 4. Hoe lang is Yara al in de klas?', uitleg: 'Yara is pas drie weken in de klas. Dat is niet lang.' },
       { vh: 'infereren', vorm: 'mc', v: 'Waar gaat dit verhaal vooral over?',
-        o: [{ t: 'Over vriendschap sluiten als je verlegen bent', ok: 1 }, { t: 'Over hoe je een draak tekent', f: 'deel' }, { t: 'Over regels voor het kastje', f: 'tegen' }],
+        o: [{ t: 'Over vriendschap sluiten als je verlegen bent', ok: 1 }, { t: 'Over hoe je een draak tekent', f: 'deel' }, { t: 'Over regels voor het kastje', f: 'eigen' }],
         hint: 'Wat wil Yara eigenlijk met haar briefjes?', uitleg: 'Yara durft niet goed te praten, maar wil wel vriendschap. Daar gaat het verhaal over.' }
     ] },
   { id: 'lit-4-2', thema: 'verhalen', niv: 4, nr: 2, titel: 'De fiets van opa', soort: 'verhaal', struct: 'tijd',
@@ -7344,7 +7344,7 @@ BL_TEKSTEN.push(
         o: [{ t: 'Nina is opeens heel blij op school', ok: 1 }, { t: 'Nina komt te laat binnen', f: 'eigen' }, { t: 'Nina heeft een schelp bij zich', f: 'eigen' }],
         bw: [4, 3], hint: 'Lees de laatste zin.', uitleg: 'Zo blij had de meester Nina op maandag nog nooit gezien.' },
       { vh: 'infereren', vorm: 'mc', v: 'Wat is de les van dit verhaal?',
-        o: [{ t: 'Je merkt pas wat je hebt als het weg is', ok: 1 }, { t: 'Schelpen kunnen praten als je goed luistert', f: 'letterlijk' }, { t: 'Je moet nooit naar het strand gaan', f: 'tegen' }],
+        o: [{ t: 'Je merkt pas wat je hebt als het weg is', ok: 1 }, { t: 'Schelpen kunnen praten als je goed luistert', f: 'letterlijk' }, { t: 'Je moet nooit naar het strand gaan', f: 'eigen' }],
         hint: 'Wat leert Nina toen school weg was?', uitleg: 'Nina wilde geen school. Toen het weg was, miste ze het juist.' }
     ] },
   { id: 'lit-4-4', thema: 'verhalen', niv: 4, nr: 4, titel: 'Twee kanten', soort: 'verhaal', struct: 'vergelijking',
@@ -7365,7 +7365,7 @@ BL_TEKSTEN.push(
       { vh: 'infereren', vorm: 'klik', doel: 'zin', v: 'Noah zegt: "Wie niets heeft gedaan, loopt niet weg." Welke zin van Isa laat zien dat dat niet klopt?',
         ok: [[3, 1], [3, 2]], al: 3, hint: 'Lees alinea 4. Waarom liep Isa weg?', uitleg: 'Isa schrok zo dat ze niets kon zeggen. Daarom liep ze weg, niet omdat ze schuldig was.' },
       { vh: 'infereren', vorm: 'mc', v: 'Wat laat dit verhaal vooral zien?',
-        o: [{ t: 'Iets kan er anders uitzien dan het is', ok: 1 }, { t: 'Je mag nooit met een schaar knippen', f: 'tegen' }, { t: 'Je moet ramen altijd dichtdoen', f: 'letterlijk' }],
+        o: [{ t: 'Iets kan er anders uitzien dan het is', ok: 1 }, { t: 'Je mag nooit met een schaar knippen', f: 'eigen' }, { t: 'Je moet ramen altijd dichtdoen', f: 'letterlijk' }],
         hint: 'Klopt wat Noah dacht met wat er echt gebeurde?', uitleg: 'Noah dacht dat Isa gemeen was. Maar zij wilde helpen. Het leek anders dan het was.' }
     ] },
   { id: 'lit-4-5', thema: 'verhalen', niv: 4, nr: 5, titel: 'Storm op het meer', soort: 'verhaal', struct: 'tijd',
@@ -7396,9 +7396,9 @@ BL_TEKSTEN.push(
     al: [['De zon zakt langzaam achter de daken.', 'De stad doet geeuwend haar ogen dicht.', 'De winkels trekken hun rolluiken neer,', 'de straten dimmen hun licht.'],
       ['De stadsbus zucht nog één keer bij de halte,', 'de fietsen leunen vermoeid tegen een paal.', 'Een kat sluipt over het warme muurtje', 'en vertelt aan de maan haar verhaal.'],
       ['De huizen trekken hun gordijnen toe,', 'de ramen worden donker, één voor één.', 'Alleen de lantaarn houdt de wacht', 'en staat de hele nacht alleen.'],
-      ['Straks kleurt de lucht weer roze en goud.', 'De vogels zingen een vrolijk lied.', 'De stad rekt zich uit en zet koffie,', 'want een stad slaapt nooit heel lang.'],
+      ['Straks kleurt de lucht weer roze en goud.', 'Dan zingen de vogels een vrolijk lied.', 'De stad rekt zich uit en zet koffie,', 'want lang slapen doet een stad niet.'],
       ['Zo gaat het elke avond en elke dag,', 'de stad leeft net als jij en ik.', 'Ze lacht, ze werkt, ze rust en droomt,', 'tot de wekker gaat met één klein tik.'],
-      ['En jij, jij stapt nu ook in bed,', 'het dekbed opgetrokken tot je kin.', '"Slaap lekker", fluistert dan de stad,', '"morgen gaat het verhaal weer verder in."']],
+      ['En jij, jij stapt nu ook in bed,', 'je knuffel naast je, warm en zacht.', '"Slaap lekker", fluistert dan de stad,', '"tot morgen, ik waak de hele nacht."']],
     vragen: [
       { vh: 'woord', vorm: 'mc', v: 'De dichter schrijft dat de stad geeuwt en slaapt. Waarom doet hij dat?',
         o: [{ t: 'Hij doet alsof de stad een mens is', ok: 1 }, { t: 'De mensen in de stad zijn moe', f: 'letterlijk' }, { t: 'De stad heeft echte ogen', f: 'letterlijk' }],
@@ -7553,7 +7553,7 @@ BL_TEKSTEN.push(
       { vh: 'infereren', vorm: 'klik', doel: 'zin', v: 'Welke regel geeft het kind moed? Klik erop.',
         ok: [[4, 0], [4, 1], [4, 2], [4, 3]], al: 4, hint: 'Lees couplet 5. Hoe vliegen de ganzen?', uitleg: 'Ganzen vliegen nooit alleen. Het kind ook niet. Dat geeft moed.' },
       { vh: 'infereren', vorm: 'mc', v: 'Hoe verandert het gevoel van het kind in het gedicht?',
-        o: [{ t: 'Van onzeker naar opgelucht', ok: 1 }, { t: 'Van blij naar boos', f: 'tegen' }, { t: 'Het gevoel blijft steeds hetzelfde', f: 'tegen' }],
+        o: [{ t: 'Van onzeker naar opgelucht', ok: 1 }, { t: 'Van blij naar boos', f: 'eigen' }, { t: 'Het gevoel blijft steeds hetzelfde', f: 'eigen' }],
         hint: 'Vergelijk couplet 4 met het laatste couplet.', uitleg: 'Eerst weet het kind niet hoe het zal zijn. Aan het eind voelt het zich licht.' }
     ] }
 );
@@ -7617,7 +7617,7 @@ BL_TEKSTEN.push(
         o: [{ t: 'Hij vindt zijn echte foto\'s niet bijzonder genoeg', ok: 1 }, { t: 'De wedstrijd vraagt om bewerkte foto\'s', f: 'tegen' }, { t: 'Zijn camera is kapotgegaan', f: 'eigen' }],
         bw: [0, 3], hint: 'Lees de laatste zin van alinea 1.', uitleg: 'Geen van zijn foto\'s is bijzonder genoeg. Daarom maakt hij er een mooiere van.' },
       { vh: 'infereren', vorm: 'klik', doel: 'zin', v: 'Welke zin laat zien dat je een foto niet altijd kunt vertrouwen? Klik erop.',
-        ok: [[1, 3]], al: 1, hint: 'Lees alinea 2. Wat zegt de tekst over of het opvalt?', uitleg: 'Niemand zou zien dat het nep is. Een foto kan dus echt lijken terwijl hij bewerkt is.' },
+        ok: [[1, 1], [1, 3]], al: 1, hint: 'Lees alinea 2. Wat zegt de tekst over of het opvalt?', uitleg: 'Niemand zou zien dat het nep is. Een foto kan dus echt lijken terwijl hij bewerkt is.' },
       { vh: 'infereren', vorm: 'klik', doel: 'zin', v: 'Aan welke zin zie je dat Liam zich schuldig voelt? Klik erop.',
         ok: [[2, 3], [2, 4]], al: 2, hint: 'Lees alinea 3. Hoe reageert Liam op het telefoontje?', uitleg: 'Liam wordt misselijk. Hij weet dat hij iets oneerlijks heeft gedaan.' },
       { vh: 'bewaken', vorm: 'wn', v: 'Liam wint de eerste prijs van de wedstrijd.', ok: 'niet', bw: [3, 2],
@@ -7643,12 +7643,12 @@ BL_TEKSTEN.push(
       { vh: 'woord', vorm: 'mc', v: 'Er staat: "Het regende pijpenstelen." Wat betekent dat?',
         o: [{ t: 'Het regende heel hard', ok: 1 }, { t: 'Er vielen stukjes pijp uit de lucht', f: 'letterlijk' }, { t: 'Het was droog en zonnig', f: 'omgekeerd' }],
         bw: [3, 3], hint: 'Zou Roos willen fietsen met dit weer?', uitleg: 'Pijpenstelen regenen is een uitdrukking. Het betekent dat het heel hard regent.' },
-      { vh: 'bewaken', vorm: 'wn', v: 'Papa weet het antwoord op zijn vraag al.', ok: 'waar', bw: [3, 2],
+      { vh: 'infereren', vorm: 'wn', v: 'Papa weet het antwoord op zijn vraag al.', ok: 'waar', bw: [3, 2],
         hint: 'Wat stond er op de lijst over de ouders?', uitleg: 'Papa weet dat ouders op de bank moeten blijven. Hij vraagt het onschuldig, maar hij weet het antwoord.' },
       { vh: 'infereren', vorm: 'klik', doel: 'zin', v: 'Welke zin laat zien dat de ouders dit al hadden zien aankomen? Klik erop.',
         ok: [[4, 4]], al: 4, hint: 'Lees de laatste zin van het verhaal.', uitleg: 'Mama knipoogt naar papa. Ze wisten al dat de dag zo zou eindigen.' },
       { vh: 'infereren', vorm: 'mc', v: 'Wat leren Roos en Tim van Omgekeerde Dag?',
-        o: [{ t: 'Sommige regels zijn er met een goede reden', ok: 1 }, { t: 'Je moet nooit pannenkoeken eten', f: 'tegen' }, { t: 'Ouders mogen nooit op de bank zitten', f: 'tegen' }],
+        o: [{ t: 'Sommige regels zijn er met een goede reden', ok: 1 }, { t: 'Je moet nooit pannenkoeken eten', f: 'eigen' }, { t: 'Ouders mogen nooit op de bank zitten', f: 'eigen' }],
         bw: [4, 3], hint: 'Wat zegt Tim aan het eind?', uitleg: 'Tim zegt dat er regels zijn die ze moeten houden. Ze snappen nu waarom die regels er zijn.' }
     ] },
   { id: 'lit-6-5', thema: 'verhalen', niv: 6, nr: 5, titel: 'Het eiland', soort: 'verhaal', struct: 'tijd',
@@ -7670,14 +7670,14 @@ BL_TEKSTEN.push(
       { vh: 'structuur', vorm: 'klik', doel: 'zin', v: 'Welk herkenningspunt helpt hen de weg te vinden? Klik op die zin.',
         ok: [[3, 2], [3, 3]], al: 3, hint: 'Lees alinea 4. Wat ziet Mats in de verte?', uitleg: 'Mats ziet een hoge elektriciteitsmast. Die staat vlak bij het kamp.' },
       { vh: 'infereren', vorm: 'mc', v: 'Mats zegt aan het eind: "Teambuilding." Waarom is dat grappig?',
-        o: [{ t: 'Ze hebben door het verdwalen echt leren samenwerken', ok: 1 }, { t: 'De meester had dit spel zo bedacht', f: 'eigen' }, { t: 'Mats weet niet wat het woord betekent', f: 'tegen' }],
+        o: [{ t: 'Ze hebben door het verdwalen echt leren samenwerken', ok: 1 }, { t: 'De meester had dit spel zo bedacht', f: 'eigen' }, { t: 'Mats weet niet wat het woord betekent', f: 'eigen' }],
         bw: [4, 0], hint: 'Vergelijk hoe ze peddelen in alinea 1 en alinea 5.', uitleg: 'Eerst peddelden ze nooit tegelijk. Na het verdwalen werkten ze echt samen. Dat is teambuilding.' }
     ] },
   { id: 'lit-6-6', thema: 'verhalen', niv: 6, nr: 6, titel: 'Wat ik meeneem', soort: 'gedicht', struct: 'opsomming',
     sam: 'In het gedicht neemt een leerling van groep 8 afscheid van de basisschool en somt op welke herinneringen de leerling meeneemt.',
     praat: 'Welke herinnering aan school zou jij altijd willen bewaren?',
     al: [['Mijn kluisje is leeg, mijn la is geleegd,', 'de juf heeft mijn naam van de deur gehaald.', 'Acht jaar lang liep ik door deze gang,', 'nu sta ik bij de uitgang, en ik heb niet gefaald.'],
-      ['Ik neem de geur mee van verf en van klei.', 'De letters uit groep drie op het raam.', 'Het zingen in de aula met de kerst.', 'De eerste keer dat ik zelf schreef mijn naam.'],
+      ['Ik neem de geur mee van verf en van klei.', 'De letters uit groep drie staan nog op het raam.', 'Ik hoor het zingen in de aula met de kerst,', 'en zie de eerste keer dat ik schreef mijn naam.'],
       ['Ik neem de ruzie mee met Sem en Jill,', 'en hoe we na een dag weer samen speelden.', 'Het kamp, de regen, de modder in mijn schoen,', 'de stille avonden waarop we verhalen deelden.'],
       ['Ik neem meester Bram mee in mijn hoofd,', 'die zei: "Een fout is een stap, geen val."', 'Ik heb het nog vaak nodig, denk ik,', 'als ik op de nieuwe school verdwaal.'],
       ['Mijn tas is zwaar, al is hij leeg.', 'Het is vreemd hoe dat kan, ik weet het wel.', 'Wat ik meeneem, past niet in een tas.', 'Ik draag het mee, gewoon, onder mijn vel.']],

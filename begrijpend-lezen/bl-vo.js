@@ -4,7 +4,7 @@
 //    een klas, of is het de demo, dan komt bl-teksten-vo.js meteen mee, nog vóór bl.js start.
 // 2. Daarna: kiest het kind een klas in de groepkeuze, of komt er via het account een VO-niveau binnen, dan laden we het
 //    bestand eerst en gaan dan pas verder. Er gaat niets naar ons toe: het is alleen een extra bestand van deze site.
-const BL_VO_BESTAND = 'bl-teksten-vo.js?v=10';
+const BL_VO_BESTAND = 'bl-teksten-vo.js?v=11';
 const blVoGeladen = () => !!globalThis.BL_VO;
 const blVoVoor = b => !!b && ((+b.groep || 0) >= 9 || (+b.niv || 0) >= 7 || (+b.hoogst || 0) >= 7);
 (function () {

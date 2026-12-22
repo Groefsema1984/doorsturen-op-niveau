@@ -6,7 +6,7 @@ const { NORM, maat } = require(path.join(__dirname, 'bl-leesbaar.js'));
 const LANCERING = process.argv.includes('--lancering');   // strengere eisen: alles wat nodig is om live te gaan
 const KRITISCH_VANAF = 5, PER_NIVEAU = 24, TOETS_MIN = 15;
 const VH = ['woord', 'verwijzen', 'signaal', 'structuur', 'infereren', 'bewaken', 'kritisch'];
-const FOUT = ['eigen', 'deel', 'letterlijk', 'verwijs', 'signaal', 'omgekeerd', 'structuur', 'verkeerdeplek', 'kritisch', 'tegen', 'verteller', 'begrip'];   // tegen/verteller/begrip: literaire reeks (keuring 16, 22-12)
+const FOUT = ['eigen', 'deel', 'letterlijk', 'verwijs', 'signaal', 'omgekeerd', 'structuur', 'verkeerdeplek', 'kritisch', 'tegen', 'verteller', 'begrip', 'rijm'];   // tegen/verteller/begrip: literaire reeks (keuring 16, 22-12)
 const normWoord = s => String(s || '').toLowerCase().replace(/[’']/g, '’').replace(/[^a-zà-ÿ’0-9-]/g, '');
 const isKeuze = v => v === 'mc' || v === 'wn' || v === 'gat';
 let fouten = 0, waarsch = 0;
@@ -95,10 +95,13 @@ for (const t of BL_TEKSTEN) {
   if (t.tabel) { const tb = t.tabel; if (!tb.kop || !tb.rijen || tb.rijen.some(r => r.length !== tb.kop.length)) fout(`${t.id}: tabel heeft rijen die niet passen bij de kop`) }
   if (t.toets && t.niv !== t.toets + 1) fout(`${t.id}: een toets om niveau ${t.toets} te verlaten, hoort op niveau ${t.toets + 1} geschreven te zijn`);
   if (NORM[t.niv]) {
-    // Gedicht: elke dichtregel telt als zin, dus de LIX valt vanzelf laag uit. Daarom geen ondergrens voor LIX, en een gedicht mag korter zijn (60% van de woordnorm).
-    // Verhalen in de literaire reeks (thema verhalen/literatuur): korte zinnen en gewone woorden horen bij het genre; de moeilijkheid zit in het interpreteren. Daarom ligt de LIX-ondergrens 12 lager.
-    const lit = (t.thema === 'verhalen' || t.thema === 'literatuur') && t.soort === 'verhaal' && NORM[t.niv] ? Object.assign({}, NORM[t.niv], { lix: [Math.max(0, NORM[t.niv].lix[0] - 12), NORM[t.niv].lix[1]] }) : null;
-    const gd = t.soort === 'gedicht' ? Object.assign({}, NORM[t.niv], { w: [Math.round(NORM[t.niv].w[0] * 0.6), NORM[t.niv].w[1]], lix: [0, NORM[t.niv].lix[1]] }) : null;
+    // Gedicht (keuring 16, ronde 3): maat() telt echte zinnen. Een gedichtzin mag 1,5x zo lang zijn als de norm (zie bl-leesnorm), dus ook de
+    // gemiddelde zinslengte en de LIX-bovengrens schuiven mee. Geen LIX-ondergrens, en een gedicht mag korter zijn (60% van de woordnorm).
+    // Verhalen in de literaire reeks (thema verhalen/literatuur): dialoog, korte zinnen en gewone woorden horen bij het genre; de moeilijkheid zit
+    // in het interpreteren. Daarom is de LIX-ondergrens 75% van de gewone, en moet zo'n tekst vanaf niveau 3 minstens 2 interpretatievragen hebben.
+    const lit = (t.thema === 'verhalen' || t.thema === 'literatuur') && t.soort === 'verhaal' && NORM[t.niv] ? Object.assign({}, NORM[t.niv], { lix: [Math.round(NORM[t.niv].lix[0] * 0.75), NORM[t.niv].lix[1]] }) : null;
+    const gd = t.soort === 'gedicht' ? Object.assign({}, NORM[t.niv], { w: [Math.round(NORM[t.niv].w[0] * 0.6), NORM[t.niv].w[1]], zl: NORM[t.niv].zl * 1.5, lix: [0, Math.round(NORM[t.niv].lix[1] + NORM[t.niv].zl * 0.5)] }) : null;
+    if ((t.thema === 'verhalen' || t.thema === 'literatuur') && t.niv >= 3 && t.vragen.filter(q => q.vh === 'infereren' || q.vh === 'structuur').length < 2) fout(`${t.id}: minstens 2 interpretatievragen (infereren of structuur) in de literaire reeks`);
     const m = maat(t), N = t.begin ? { w: [10, 40], zl: 6, lix: [0, 15], vraagzin: 8 } : t.lang ? Object.assign({}, NORM[t.niv], { w: [330, 520] }) : gd || lit || NORM[t.niv], wie = `${t.id} (niveau ${t.niv})`;
     const ernstig = m.zl > N.zl * 1.15 || m.lix > N.lix[1] * 1.15 || m.n < N.w[0] * 0.75 || m.n > N.w[1] * 1.25;
     const meld = ernstig ? fout : let_op;
@@ -205,8 +208,10 @@ const BEGRIP_IDS = BL_BEGRIPPEN.map(b => b.id);
 for (const t of BL_EXAMEN) {
   if (ids.has(t.id)) fout(`dubbel id ${t.id}`); ids.add(t.id);
   if (!t.examen || !t.nr || !t.titel || !t.label) fout(`${t.id}: examen, nr, titel of label ontbreekt`);
-  const N = NORM[t.niv], m = maat(t), wie = `${t.id} (examen, niveau ${t.niv})`;
-  if (!N) { fout(`${wie}: onbekend niveau`); continue }
+  const N0 = NORM[t.niv], m = maat(t), wie = `${t.id} (examen, niveau ${t.niv})`;
+  if (!N0) { fout(`${wie}: onbekend niveau`); continue }
+  // Volledig oefenexamen (lang: 1): teksten op examenlengte, 700-1.200 woorden; verder dezelfde norm als het niveau.
+  const N = t.lang ? Object.assign({}, N0, { w: [700, 1200] }) : N0;
   const ernstig = m.zl > N.zl * 1.15 || m.lix > N.lix[1] * 1.15 || m.n < N.w[0] * 0.75 || m.n > N.w[1] * 1.25, meld = ernstig ? fout : let_op;
   if (m.n < N.w[0] || m.n > N.w[1]) meld(`${wie}: ${m.n} woorden (richtlijn ${N.w[0]}-${N.w[1]})`);
   if (m.zl > N.zl) meld(`${wie}: gemiddelde zinslengte ${m.zl} (max ${N.zl})`);
@@ -223,6 +228,13 @@ for (const nr of [...new Set(BL_EXAMEN.map(t => t.examen))]) {
   const wn = qs.filter(q => q.vorm === 'wn').map(q => q.ok);
   if (wn.length >= 3 && ['waar', 'niet', 'staat'].some(k => !wn.includes(k))) let_op(`oefenexamen ${nr}: gebruik waar, niet waar en staat er niet allemaal`);
   if (qs.length < 15) fout(`oefenexamen ${nr}: ${qs.length} vragen (minstens 15)`);
+  const lt = BL_EXAMEN.filter(t => t.examen === nr && t.lang);
+  if (lt.length) {
+    if (lt.length !== BL_EXAMEN.filter(t => t.examen === nr).length) fout(`oefenexamen ${nr}: lange en korte teksten door elkaar`);
+    const cit = qs.filter(q => q.vorm === 'klik' && /^Citeer /.test(q.v)).length;
+    if (cit < 3) fout(`volledig oefenexamen ${nr}: ${cit} citeervragen (minstens 3, vraag begint met "Citeer")`);
+    if (qs.length < 24) fout(`volledig oefenexamen ${nr}: ${qs.length} vragen (minstens 24)`);
+  }
 }
 // Vaste regel Op Niveau (thread 16, 11-12): bij meerkeuze is het goede antwoord niet vaker opvallend het langst dan 40% per niveau en deelvaardigheid.
 // Maat: alleen vragen waarvan alle opties minstens 12 tekens hebben; "opvallend" = als enige het langst en minstens 25% langer dan de rest.
