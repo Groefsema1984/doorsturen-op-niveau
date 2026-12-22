@@ -17,17 +17,16 @@ const BL_DELEN = [
   { kort: 'Afleiden', naam: 'Tussen de regels en precies lezen', vh: ['infereren', 'bewaken'] },
   { kort: 'Kritisch', naam: 'Feit en mening', vh: ['kritisch'] }
 ];
-// vandaag als datum (lokale tijd): een Slimme Start hoort bij één dag
-function blVandaag(){ const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate() }
 const blSes = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k) || ''; if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v) } catch (e) { return '' } };
 (() => { try {
   const q = new URLSearchParams(location.search), m = /^\d+$/.exec(q.get('slim') || '');
   if (m) {
-    blSes('opn-slim-tot', String(Date.now() + Math.min(30, Math.max(5, +m[0])) * 60000)); blSes('opn-slim-start', '1'); blSes('opn-slim-dag', blVandaag());
+    blSes('opn-slim-tot', String(Date.now() + Math.min(30, Math.max(5, +m[0])) * 60000)); blSes('opn-slim-start', '1');
     const deel = q.get('deel'), volgend = q.get('volgend') || '';
     blSes('opn-slim-deel', deel === 'herhaal' || deel === 'nieuw' ? deel : null);
     blSes('opn-slim-volgend', deel === 'herhaal' && /^[A-Za-z &]{2,30}$/.test(volgend) ? volgend : null);
   }
+  if (/[?&]schil=0/.test(location.search)) ['opn-slim-tot', 'opn-slim-start', 'opn-slim-deel', 'opn-slim-volgend', 'opn-slim-dag'].forEach(k => blSes(k, null));   // ?schil=0: gewone site, geen klokje
   if (/[?&]test=1/.test(location.search)) blSes('opn-test', '1');
   // ?koppel= blijft staan: bl-gezin.js leest die code daarna (koppelen in één keer vanaf het startscherm)
   if (/[?&](slim|test|schil|deel|volgend)=/.test(location.search)) { const kp = new URLSearchParams(location.search).get('koppel'); history.replaceState(null, '', location.pathname + (kp ? '?koppel=' + encodeURIComponent(kp) : '') + location.hash); }
@@ -58,7 +57,9 @@ function blAppKop(){
 
 // ---------- Slimme Start ----------
 // Een Slimme Start van gisteren (tabblad bleef 's nachts open) telt niet meer: geen klokje en geen "deel 1 klaar".
-const blSlimTot = () => { const dag = blSes('opn-slim-dag'); if (dag && dag !== blVandaag()) { ['opn-slim-tot', 'opn-slim-start', 'opn-slim-deel', 'opn-slim-volgend', 'opn-slim-dag'].forEach(k => blSes(k, null)); return 0 } return +blSes('opn-slim-tot') || 0 };
+// een oude Slimme Start (tijd al meer dan een uur om, bv. tabblad 's nachts open) telt niet meer; over middernacht loopt hij door
+const BL_SLIM_OUD = 3600000;
+const blSlimTot = () => { const tot = +blSes('opn-slim-tot') || 0; if (tot && Date.now() - tot > BL_SLIM_OUD) { ['opn-slim-tot', 'opn-slim-start', 'opn-slim-deel', 'opn-slim-volgend', 'opn-slim-dag'].forEach(k => blSes(k, null)); return 0 } return +blSes('opn-slim-tot') || 0 };
 if (typeof document !== 'undefined') { const blWeerInBeeld = () => { if (!document.hidden && document.body && typeof blSlimBalk === 'function') blSlimBalk() };
   document.addEventListener('visibilitychange', blWeerInBeeld); window.addEventListener('pageshow', blWeerInBeeld) }
 // Op het overzicht: meteen beginnen. Deel 1 (herhalen): eerst wat klaarstaat om te herhalen; anders (of in deel 2) de volgende nieuwe tekst.
