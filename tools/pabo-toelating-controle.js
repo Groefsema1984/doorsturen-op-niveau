@@ -13,6 +13,9 @@ for (const vak of ['aardrijkskunde', 'geschiedenis', 'natuur-en-techniek']) {
   // Vragen bij een echte afbeelding (pabo/tt-<vak>-beeld.js) komen achteraan in de vragenbank.
   const beeldBestand = path.resolve('pabo/tt-' + vak + '-beeld.js');
   if (fs.existsSync(beeldBestand)) { delete require.cache[require.resolve(beeldBestand)]; require(beeldBestand); }
+  // Extra vragen op niveau 3 (pabo/tt-<vak>-n3.js), na de beeldvragen.
+  const n3Bestand = path.resolve('pabo/tt-' + vak + '-n3.js');
+  if (fs.existsSync(n3Bestand)) { delete require.cache[require.resolve(n3Bestand)]; require(n3Bestand); }
   const fuBestand = path.resolve('pabo/tt-' + vak + '-fu.js');
   if (!fs.existsSync(fuBestand)) fout(`${vak}: pabo/tt-${vak}-fu.js (uitleg per foute keuze) ontbreekt`);
   else { delete require.cache[require.resolve(fuBestand)]; require(fuBestand); }
