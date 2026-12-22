@@ -394,7 +394,7 @@
       // Bij kg of liter kan 1.650 zowel 1,65 als 1650 betekenen: dan vragen we om het met een komma te schrijven.
       if (/^(kg|liter|l)$/.test(q.eenheid || '') && /^[1-9]\d{0,2}\.\d{3}$/.test(t.replace(/[\s]/g, ''))) return null;
       if (!q.exact && /^-?\d{1,3}(\.\d{3})+$/.test(t.replace(/[€\s]/g, '')) && /^-?\d+\.\d+$/.test(t.replace(/[€\s]/g, '')) && Math.abs(parseFloat(t.replace(/[€\s]/g, '')) - q.a) <= (q.tol || 1e-6)) return true;
-      const x = leesGetal(in1); if (isNaN(x)) return null; if (q.exact) return rond(x, 6) === rond(q.a, 6) && (String(in1).split(/[,.]/)[1] || '').length === q.dec; return Math.abs(x - q.a) <= (q.tol || 1e-6); }
+      const x = leesGetal(in1); if (isNaN(x)) return null; if (q.exact) return rond(x, 6) === rond(q.a, 6) && (String(in1).split(/[,.]/)[1] || '').length === q.dec; return Math.abs(x - q.a) <= (q.tol || 1e-6) || (q.ook || []).some(w => Math.abs(x - w) <= 1e-6); }
     if (q.soort === 'tijd') { const m = String(in1).trim().match(/^(\d{1,2})[:.](\d{2})$/); if (!m) return null; return +m[1] === q.a[0] && +m[2] === q.a[1]; }
     if (q.soort === 'punt') { const m = String(in1).replace(/[−–]/g, '-').replace(/\s/g, '').match(/^\(?(-?\d+)[;,](-?\d+)\)?$/); if (!m) return null; return +m[1] === q.a[0] && +m[2] === q.a[1]; }
     if (q.soort === 'breuk') { const m = String(in1).replace(/\s/g, '').match(/^(\d+)\/(\d+)$/); if (!m) return null; const t = +m[1], n = +m[2]; if (!n) return false; if (t * q.a[1] !== n * q.a[0]) return false; return q.eenvoudig ? ggd(t, n) === 1 : true; }
@@ -766,7 +766,7 @@
     const pctB = kies([30, 35, 40, 45, 55, 60]), n2 = 20 * kies([2, 3, 4, 5]), a1 = rond(k * 100, 2), f1 = n1 * p / q, f2 = n2 * pctB / 100;
     if (Math.abs(a1 - pctB) < 1) return F3['B.8']();
     return { v: `In groep A met ${n1} leerlingen komt ${p}/${q} deel met de fiets. In groep B met ${n2} leerlingen komt ${pctB}% met de fiets. Vul in: welk percentage van groep A komt met de fiets, en hoeveel fietsers zijn er in de twee groepen samen?`, soort: 'vakken',
-      a: [{ label: 'Procent groep A', a: a1, eenheid: '%', tol: q === 12 ? 0.05 : q === 16 ? 0.051 : 0 }, { label: 'Fietsers samen', a: f1 + f2, eenheid: 'leerlingen' }],
+      a: [{ label: 'Procent groep A', a: a1, eenheid: '%', tol: q === 12 ? 0.05 : 0, ook: q === 16 ? [18.8] : undefined }, { label: 'Fietsers samen', a: f1 + f2, eenheid: 'leerlingen' }],
       hint: 'Schrijf de breuk eerst als kommagetal. Reken daarna per groep het aantal fietsers uit.',
       uitleg: [`${p}/${q} = ${p} : ${q} ${q === 12 ? '≈' : '='} ${nl(rond(k, 4))}, dus ${q === 12 ? 'ongeveer ' + nl(rond(k * 100, 1)) : nl(a1)}%${q === 16 ? ' (afgerond 18,8%)' : ''}.`, `Groep A: ${p}/${q} van ${n1} = ${n1} : ${q} × ${p} = ${f1}. Groep B: ${pctB}% van ${n2} = ${f2}.`, `Samen ${f1} + ${f2} = ${f1 + f2} fietsers. Groep ${a1 > pctB ? 'A' : 'B'} heeft het grootste deel fietsers.`] };
   };
@@ -786,7 +786,7 @@
   };
   F3['C.5'] = () => {
     // Geen 1 : 100 (die staat al in de gewone C.5). Het antwoord is exact; afronden op twee decimalen mag ook.
-    const [s, wat] = kies([[50, 'een kantoortje'], [200, 'een gymzaal'], [250, 'een schoolplein']]), l = r(6, 18) / 2, b = r(5, 14) / 2;
+    const [s, wat] = kies([[50, 'een kantoortje'], [200, 'een gymzaal'], [250, 'een schoolplein']]), l = r(s === 50 ? 8 : 6, 18) / 2, b = r(s === 50 ? 8 : 5, 14) / 2;
     const L = l * s / 100, B = b * s / 100, a = rond(L * B, 4), heel = Math.abs(rond(L * B, 2) - L * B) < 1e-9;
     return { v: `Op een plattegrond met schaal 1 : ${s} is ${wat} ${nl(l)} cm lang en ${nl(b)} cm breed. Hoeveel m² is ${wat === 'een kantoortje' ? 'het kantoortje' : wat === 'een gymzaal' ? 'de gymzaal' : 'het schoolplein'} in het echt?`, soort: 'getal', a, eenheid: 'm²', tol: 0.0051,
       hint: 'Reken eerst de echte lengte en breedte uit in meter. Pas daarna de oppervlakte.',
@@ -829,7 +829,7 @@
   F3['C.14'] = () => {
     // Andere reeksen dan in de gewone C.14 (die heeft vierkantjes, driehoekjes en tafels in een rij).
     const c = kies([[6, 5, 'een rij zeshoekjes van rietjes', 'rietjes', 'twee buren in de rij delen een rietje'], [5, 4, 'een rij vijfhoekjes van stokjes', 'stokjes', 'twee buren in de rij delen een stokje'],
-      [7, 5, 'een strook van twee rijen vierkantjes van lucifers (figuur 1 is 2 vierkantjes boven elkaar)', 'lucifers', 'naast elkaar liggende vierkantjes delen lucifers'], [8, 2, 'een rand van tegels om een smalle vijver (figuur 1: vijver van 1 tegel, figuur 2: vijver van 2 tegels lang)', 'tegels', 'de rand groeit alleen aan de lange kanten']]);
+      [7, 5, 'een strook van twee rijen vierkantjes van lucifers (figuur 1 is 2 vierkantjes boven elkaar)', 'lucifers', 'naast elkaar liggende vierkantjes delen lucifers'], [6, 5, 'een rij huisjes van lucifers (elk huisje is een vierkant met een dak van twee lucifers)', 'lucifers', 'twee huisjes naast elkaar delen een muur']]);
     const [s, d, wat, ding, want] = c, f = n => s + d * (n - 1);
     if (r(0, 1) === 0) {
       const n = kies([15, 20, 25, 30, 40]);

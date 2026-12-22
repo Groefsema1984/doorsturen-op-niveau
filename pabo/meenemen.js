@@ -34,8 +34,18 @@
     if (code[0] === 'z') { if (!W.DecompressionStream) throw new Error('oud'); bytes = await stroom(bytes, 'deflate-raw', DecompressionStream); }
     else if (code[0] !== 'j') throw new Error('onbekend');
     const o = JSON.parse(new TextDecoder().decode(bytes));
-    if (!o || o.v !== 1 || typeof o.d !== 'object') throw new Error('onbekend');
-    return o.d;
+    if (!o || o.v !== 1 || !o.d || typeof o.d !== 'object' || Array.isArray(o.d)) throw new Error('onbekend');
+    // Alleen bekende sleutels, en alleen tekst die zelf geldige JSON is (een object; bij de gratis instaptoets de naam van de toets).
+    // Wat via een link binnenkomt, vertrouwen we niet blind (keuring MEE2).
+    const d = {};
+    for (const k of SLEUTELS) {
+      const v = o.d[k]; if (typeof v !== 'string' || v.length > 400000) continue;
+      if (k === 'pabo-gratis-instap') { if (/^[a-z-]{1,30}$/.test(v)) d[k] = v; continue; }
+      let x; try { x = JSON.parse(v); } catch (e) { continue; }
+      if (!x || typeof x !== 'object' || Array.isArray(x)) continue;
+      d[k] = v;
+    }
+    return d;
   }
   const link = code => `${location.origin}/pabo/voortgang/#mee=${code}`;
 
