@@ -110,7 +110,9 @@
   }
   // Uitleg bij een foute keuze (q.fu: { 'foute optie': 'waarom die niet klopt' }).
   const foutUitleg = (q, inv) => q.soort === 'mc' && inv != null && q.fu && q.fu[q.opties[inv]] || '';
-  const uitlegHtml = (q, inv) => `<div class="p-fb uitleg">${foutUitleg(q, inv) ? `<p class="p-waarom"><b>Waarom “${esc(q.opties[inv])}” niet klopt:</b> ${esc(foutUitleg(q, inv))}</p>` : ''}<b>Het goede antwoord: ${esc(antwoordTekst(q))}</b><p>${esc(q.uitleg)}</p><p class="zacht p-klein">Leerdoel ${esc(q.ld)}: ${esc(T.doelen[q.ld] || '')}</p></div>`;
+  // Leerstof per onderdeel (grote ronde 22-12): na een fout kun je de samenvatting van het onderdeel lezen op /pabo/<vak>/leerstof/.
+  const lsLink = q => { const g = GROEP[q.groep]; return g ? `<p class="p-lslink"><a href="leerstof/#${g.id.replace(/\./g, '-')}" target="_blank" rel="noopener">Lees de leerstof over ${esc(g.naam)}</a></p>` : ''; };
+  const uitlegHtml = (q, inv) => `<div class="p-fb uitleg">${foutUitleg(q, inv) ? `<p class="p-waarom"><b>Waarom “${esc(q.opties[inv])}” niet klopt:</b> ${esc(foutUitleg(q, inv))}</p>` : ''}<b>Het goede antwoord: ${esc(antwoordTekst(q))}</b><p>${esc(q.uitleg)}</p><p class="zacht p-klein">Leerdoel ${esc(q.ld)}: ${esc(T.doelen[q.ld] || '')}</p>${lsLink(q)}</div>`;
 
   // ---------- menu ----------
   function herhaalKnop(lijst) {
@@ -127,7 +129,7 @@
   // ---------- oefenen ----------
   function oefenOverzicht() {
     S = null;
-    let h = `<div class="p-kaart"><h2>Oefenen per ${esc(T.groepWoord)}</h2><p class="zacht">Kies een onderdeel. Je krijgt 10 vragen, met uitleg na elk antwoord. Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. Maak je 4 van de 5 vragen goed, dan ga je een niveau omhoog. Gaat het vaak mis, dan zakt het niveau even. Een groene stip betekent: de laatste vragen gingen bijna allemaal goed.</p>`;
+    let h = `<div class="p-kaart"><h2>Oefenen per ${esc(T.groepWoord)}</h2><p class="zacht">Kies een onderdeel. Je krijgt 10 vragen, met uitleg na elk antwoord. Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. Maak je 4 van de 5 vragen goed, dan ga je een niveau omhoog. Gaat het vaak mis, dan zakt het niveau even. Een groene stip betekent: de laatste vragen gingen bijna allemaal goed.</p><p class="p-klein"><a href="leerstof/" target="_blank" rel="noopener">Lees eerst de leerstof per onderdeel</a></p>`;
     const zwak = T.groepen.filter(g => status(g.id) === 'rood' || status(g.id) === 'oranje');
     if (zwak.length) h += `<p><button type="button" class="on-knop on-knop-actie" id="pZwak">Oefen mijn ${zwak.length} zwakke ${zwak.length === 1 ? 'onderdeel' : 'onderdelen'}</button></p>`;
     for (const [dm, naam] of Object.entries(T.domeinen)) {

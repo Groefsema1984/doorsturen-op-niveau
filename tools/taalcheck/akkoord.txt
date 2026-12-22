@@ -22,8 +22,11 @@ DER | der | Hoe ziet de echte toets eruit? De toets bestaat uit 60 digitale meer
 DER | der | Hoe ziet de toets eruit? De toets bestaat uit 60 digitale meerkeuzevragen. Acht kernthema’s: aarde, klimaat en landschappen, bevolking en ruimte, bestaansmiddel
 DER | der | Krachten der aarde
 DER | der | Montesquieu vond dat de macht verdeeld moest worden: wetten maken, wetten uitvoeren en rechtspreken in verschillende handen. Zo kan niemand de macht misbruiken.
+DER | der | Verlichting Stroming in de 18e eeuw die de rede centraal zette. scheiding der machten Verdeling van de wetgevende, uitvoerende en rechterlijke macht. grondrecht
+DER | der | Verlichtingsdenkers zoals Locke, Montesquieu en Rousseau vonden dat de rede belangrijker was dan traditie. Ze kwamen met ideeën als scheiding der machten, grond
 DER | der | Wat bedoelde Montesquieu met de scheiding der machten?
 DER | der | Welke denker bedacht de scheiding der machten (trias politica)?
+DER | der | scheiding der machten
 DEZE_WASMIDDEL | die | Lees alinea 4. Is de schrijver het met de waarschuwing eens, of spreekt hij die tegen?
 DEZE_WASMIDDEL | die | Om insecten te lokken die stuifmeel overbrengen
 DE_ONVERWACHT | de vape | Iemand blaast het uit en geeft de vape door aan een vriend.
@@ -244,6 +247,7 @@ MORFOLOGIK_RULE_NL_NL | Halicki | Jacek Halicki, 2024. CC0
 MORFOLOGIK_RULE_NL_NL | Hanzerechten | Den Haag was geen handelsstad met Hanzerechten.
 MORFOLOGIK_RULE_NL_NL | Harper’s | Hij tekende voor het tijdschrift Harper’s Weekly.
 MORFOLOGIK_RULE_NL_NL | Harper’s | Thomas Nast tekende de Kerstman vanaf 1863 in Harper’s Weekly. Zijn tekeningen bepaalden voor een groot deel hoe de Kerstman eruitziet.
+MORFOLOGIK_RULE_NL_NL | Hatta | Na 1945 werden veel koloniën onafhankelijk. In Nederlands-Indië riepen Soekarno en Hatta in 1945 de Republiek Indonesië uit. Nederland erkende de onafhankelijkh
 MORFOLOGIK_RULE_NL_NL | Hatta | Soekarno en Hatta riepen op 17 augustus 1945 de onafhankelijkheid uit. Nederland voerde daarna nog jaren oorlog en droeg pas in december 1949 de soevereiniteit 
 MORFOLOGIK_RULE_NL_NL | Hatta | Soekarno en Hatta waren leiders van de nationalistische beweging. Soekarno werd de eerste president.
 MORFOLOGIK_RULE_NL_NL | Hatta | Uit de proclamatie van 17 augustus 1945, vrij vertaald: “Wij, het volk van Indonesië, verklaren hierbij de onafhankelijkheid van Indonesië.” Ondertekend door So
@@ -840,7 +844,9 @@ MORFOLOGIK_RULE_NL_NL | raining | Rain is regen. It is raining betekent dat het 
 MORFOLOGIK_RULE_NL_NL | raining | Wat betekent "It is raining"?
 MORFOLOGIK_RULE_NL_NL | raining | Wat betekent "It is raining"? Antwoord: Het regent
 MORFOLOGIK_RULE_NL_NL | reduce | (prefers-reduced-motion: reduce)
+MORFOLOGIK_RULE_NL_NL | reducent | cel De kleinste levende bouwsteen van een organisme. celkern Deel van de cel met het erfelijk materiaal. orgaan Deel van een organisme met een eigen functie, ge
 MORFOLOGIK_RULE_NL_NL | reducenten | Afvaleters zoals regenwormen maken dode bladeren klein. Bacteriën en schimmels (de reducenten) breken ze verder af tot mineralen. Zo sluit de kringloop.
+MORFOLOGIK_RULE_NL_NL | reducenten | Een ecosysteem bestaat uit levende factoren (planten, dieren, schimmels, bacteriën) en niet-levende factoren (licht, water, temperatuur, bodem). Producenten mak
 MORFOLOGIK_RULE_NL_NL | reducenten | Ze zijn reducenten: ze breken dode resten af tot mineralen.
 MORFOLOGIK_RULE_NL_NL | rekenapp | Op Niveau is gemaakt door Sander, docent en vader. Hoe een rekenapp voor zijn dochter uitgroeide tot Op Niveau.
 MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Noord-Brabant: ’s-Hertogenbosch (Den Bosch). Overijssel: Zwolle. Gelderland: Arnhem.
@@ -1057,6 +1063,9 @@ NL_CHECKCASE_PABO | Pabo | Hoe vaak mag ik de echte toets maken? Je mag de toets
 NL_CHECKCASE_PABO | Pabo | Je kunt de toets één keer maken voordat je opleiding begint en daarna nog twee keer in het eerste jaar. Haal je hem niet, dan kun je niet verder met de opleidin
 NL_CHECKCASE_PABO | Pabo | Je mag de toets één keer maken voordat je opleiding begint. Hoeveel kansen je daarna in het eerste jaar krijgt, staat in de onderwijs- en examenregeling van je 
 NL_CHECKCASE_PABO | Pabo | Kies eerst zelf een antwoord en klik daarna op de uitleg. Dit zijn eigen vragen van Pabo op Niveau, geen echte toetsvragen.
+NL_CHECKCASE_PABO | Pabo | Leerstof toelatingstoets aardrijkskunde pabo: samenvatting en begrippen per onderdeel · Pabo op Niveau
+NL_CHECKCASE_PABO | Pabo | Leerstof toelatingstoets geschiedenis pabo: samenvatting en begrippen per onderdeel · Pabo op Niveau
+NL_CHECKCASE_PABO | Pabo | Leerstof toelatingstoets natuur en techniek pabo: samenvatting en begrippen per onderdeel · Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Met Pabo op Niveau oefen je gericht voor de landelijke reken- en wiskundetoets voor de pabo (RWT). Je begint met een gratis instaptoets. Daarna oefen je alleen 
 NL_CHECKCASE_PABO | Pabo | Met Pabo op Niveau oefen je gericht voor de landelijke reken- en wiskundetoets voor de pabo (RWT). Je begint met een instaptoets. Daarna oefen je alleen wat nog
 NL_CHECKCASE_PABO | Pabo | Met Pabo op Niveau oefen je gericht voor de reken- en wiskundetoets (RWT). Je begint met een gratis instaptoets. Daarna oefen je alleen wat nog niet goed gaat, 

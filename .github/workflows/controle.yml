@@ -46,6 +46,7 @@ jobs:
           node tools/vindbaar/bouw.mjs --check
           node tools/vindbaar/bouw-pabo.mjs --check
           node tools/vindbaar/bouw-pabo-tt.mjs --check
+          node tools/vindbaar/bouw-pabo-leerstof.mjs --check
       - name: Site (knoppen Instaptoets en Meer over, menu's, links, prijzen, toegankelijkheid met axe)
         run: |
           npm install --no-save playwright@1.49.1 axe-core@4.10.2

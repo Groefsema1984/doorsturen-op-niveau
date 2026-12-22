@@ -493,3 +493,4 @@ body.pabo .on-balk nav .on-tab{padding-left:.55rem;padding-right:.55rem}
   body.pabo .on-balk nav{display:flex;flex-wrap:wrap;justify-content:center;row-gap:.15rem;overflow:visible;max-width:100%}
   body.pabo .on-balk nav .on-tab{padding:.35rem .45rem;font-size:.84rem}
 }
+.p-lslink{margin:.5rem 0 0;font-weight:600}
