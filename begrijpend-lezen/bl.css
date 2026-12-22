@@ -266,3 +266,7 @@ body.bl-filmopen{overflow:hidden}
 
 /* Klok bij het volledige oefenexamen (alleen als het kind hem aanzet) */
 .bl-klok{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bl-kies{margin:16px auto 4px;max-width:520px;text-align:left}
+.bl-kieslijst{display:grid;gap:8px;margin-top:8px}
+.bl-kiesknop.nu{border-color:var(--on-vak)}
+.bl-boektip{margin-top:12px}

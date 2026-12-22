@@ -763,14 +763,25 @@ function klaar(){
   if (s.modus === 'tekst') { B.klaar[s.tekst.id] = s.goed; blBewaar() }
   const n = s.rij.length, r = s.modus === 'tekst' ? BL_TEKSTEN.filter(x => x.thema === s.tekst.thema && x.niv === s.tekst.niv && !x.toets).sort((a, b) => a.nr - b.nr) : [];
   const verder = s.modus === 'tekst' ? r.find(x => x.nr > s.tekst.nr && B.klaar[x.id] == null) : null;
+  const keuze = s.modus === 'tekst' ? themaKeuze(s.tekst, verder) : [];
   app(`<div class="k-kaart k-midden bl-klaar"><span class="k-groot" aria-hidden="true">${s.goed === n ? '🌟' : '📖'}</span>
     <h1>${s.modus === 'herhaal' ? 'Herhaling klaar' : s.modus === 'strategie' || s.modus === 'begrip' ? 'Goed geoefend!' : 'Tekst uitgelezen'}</h1>
     <p>Je had er <b>${s.goed} van de ${n}</b> in één keer goed.</p>
     <p class="zacht">${s.goed === n ? 'Knap gelezen! Je hebt overal het bewijs gevonden.' : 'Wat nog lastig was, komt later terug in een korte nieuwe tekst. Zo onthoud je het beter.'}</p>
     ${s.modus === 'tekst' && s.tekst.praat ? `<div class="bl-praat"><b>💬 Praat erover met iemand thuis</b><p>${esc(s.tekst.praat)}</p><p class="zacht klein">Je hoeft hier niets in te vullen. Er wordt niets bewaard.</p></div>` : ''}
-    <div class="k-knoppen midden">${verder ? `<button class="on-knop on-knop-actie" id="blDoor">Lees tekst ${verder.nr}: ${esc(verder.titel)}</button>` : ''}<button class="on-knop ${verder ? 'on-knop-rand donker' : 'on-knop-actie'}" id="blThuis">Naar het overzicht</button></div></div>${voet()}`);
-  if (verder) $('#blDoor').onclick = () => startTekst(verder);
+    ${keuze.length ? `<div class="bl-kies"><b>Wat lees je hierna? Kies zelf.</b><div class="bl-kieslijst">${keuze.map((x, i) => { const th = BL_THEMAS.find(t => t.id === x.thema) || {};
+      return `<button class="bl-pleziertje bl-kiesknop${i === 0 && x === verder ? ' nu' : ''}" data-kies="${x.id}"><b>${th.ic || '📖'} ${x === verder ? 'Verder: ' : ''}${esc(th.naam || '')}</b><small>Tekst ${x.nr}: ${esc(x.titel)}</small></button>` }).join('')}</div></div>` : ''}
+    <div class="k-knoppen midden"><button class="on-knop ${keuze.length ? 'on-knop-rand donker' : 'on-knop-actie'}" id="blThuis">Naar het overzicht</button></div></div>${voet()}`);
+  $$('[data-kies]').forEach(k => k.onclick = () => startTekst(BL_TEKSTEN.find(x => x.id === k.dataset.kies)));
   $('#blThuis').onclick = thuis;
+}
+// Leesmotivatie met keuze (adviesrapport 22-12, De Naeghel e.a. 2012): na een tekst kiest het kind zelf wat het hierna leest,
+// uit hooguit drie onderwerpen. Is het onderwerp nog niet af, dan is de volgende tekst daarvan de eerste keuze.
+// De keuze zelf wordt niet bewaard; alleen de uitslag van de gelezen tekst (B.klaar), zoals altijd.
+function themaKeuze(tekst, verder){
+  const eerste = th => BL_TEKSTEN.filter(x => !x.toets && !x.instap && x.thema === th.id && x.niv === tekst.niv).sort((a, b) => a.nr - b.nr).find(x => B.klaar[x.id] == null);
+  const anders = schud(BL_THEMAS.filter(th => th.id !== tekst.thema)).map(eerste).filter(Boolean);
+  return (verder ? [verder] : []).concat(anders).slice(0, 3);
 }
 
 // Zo doe je dat: eerst voordoen (een goede lezer denkt hardop, stap voor stap), dan samen (een korte tekst met de tip
@@ -811,14 +822,22 @@ function vrijeTekst(){
     <div class="bl-leesvak"><p class="bl-leestip"><span aria-hidden="true">📚</span> Geen vragen dit keer. Lees rustig, en kijk of je de tekst leuk vindt.</p>
       <section class="bl-tekst" aria-label="Leestekst"><div class="bl-tekstbalk">${kanVoorlezen() && !t.begin ? `<button class="bl-link" id="blVoorTekst">🔊 Lees de tekst voor</button>` : ''}</div><div id="blTekst">${tekstHtml(t, {})}</div></section>
       <div class="k-kaart k-midden"><p><b>Vond je dit een leuke tekst?</b></p><div class="k-knoppen midden"><button class="on-knop on-knop-rand donker" data-leuk="1">👍 Leuk</button><button class="on-knop on-knop-rand donker" data-leuk="-1">👎 Niet zo</button></div>
-      <div class="k-knoppen midden"><button class="on-knop on-knop-actie" id="blNogEen">Nog een tekst</button><button class="on-knop on-knop-rand donker" id="blThuis">Naar het overzicht</button></div></div></div>${voet()}`, true);
+      <div class="k-knoppen midden"><button class="on-knop on-knop-actie" id="blNogEen">Nog een tekst</button><button class="on-knop on-knop-rand donker" id="blThuis">Naar het overzicht</button></div></div>
+      ${boekTip()}</div>${voet()}`, true);
   $('#blStop').onclick = () => { stopVoorlezen(); thuis() };
   if ($('#blVoorTekst')) $('#blVoorTekst').onclick = () => leesVoor(voorleesTekst(t, {}));
   $$('[data-leuk]').forEach(b => b.onclick = () => { B.leuk = Object.assign({}, B.leuk, { [t.id]: +b.dataset.leuk }); blBewaar(); $$('[data-leuk]').forEach(x => { x.disabled = true; x.classList.toggle('gekozen', x === b) }) });
   $('#blNogEen').onclick = vrijeTekst; $('#blThuis').onclick = thuis;
+  $('#blMeerBoeken').onclick = boekentips;
+}
+// Boekentip op niveau bij de vrije leestekst: één boek uit de lijst van de eigen groep, steeds een ander. Er wordt niets bewaard.
+const boekBand = () => B.groep <= 4 ? 'jong' : B.groep <= 6 ? 'midden' : B.groep <= 8 ? 'oud' : 'vo';
+function boekTip(){
+  const [t, a, z] = schud(BL_BOEKEN[boekBand()])[0];
+  return `<div class="k-kaart bl-boektip"><span class="on-label">💡 Boekentip voor jou</span><p><b>${esc(t)}</b> <span class="zacht">van ${esc(a)}</span></p><p class="zacht">${esc(z)}</p><p class="zacht klein">Je kunt dit boek lenen in de bibliotheek. <button class="bl-link" id="blMeerBoeken">Meer boekentips</button></p></div>`;
 }
 function boekentips(){
-  const band = B.groep <= 4 ? 'jong' : B.groep <= 6 ? 'midden' : B.groep <= 8 ? 'oud' : 'vo';
+  const band = boekBand();
   app(`<div class="k-kaart"><span class="on-label">${hoofd(naamGroep(B.groep))}</span><h1>Boekentips</h1>
     <p>Lezen wordt makkelijker en leuker als je veel leest. Deze boeken kun je lenen in de bibliotheek.</p>
     <ul class="bl-boeken">${BL_BOEKEN[band].map(([t, a, z]) => `<li><b>${esc(t)}</b> <span class="zacht">van ${esc(a)}</span><small>${esc(z)}</small></li>`).join('')}</ul>
