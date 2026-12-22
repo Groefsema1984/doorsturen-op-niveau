@@ -1,5 +1,5 @@
 /* Pabo op Niveau: extra vragen op niveau 3 (verdieping) voor de toelatingstoets geschiedenis.
-   Adviesrapport grote ronde 22-12: per toets minstens 200 vragen die echt op niveau 3 zitten, met meer vraagvormen.
+   Adviesrapport grote ronde 22-12: per toets minstens 200 vragen die echt op niveau 3 zitten, met meer vraagvormen. Onderaan ook juist/onjuist- en volgordevragen op niveau 1 en 2, zodat er bij oefenen nooit drie meerkeuzevragen achter elkaar komen.
    Laden NA tt-geschiedenis-beeld.js en VÓÓR tt-geschiedenis-fu.js. De vragen komen achteraan (nummers van oude vragen blijven gelijk).
    n3: meerkeuze, het eerste antwoord is goed; bij elke foute keuze staat waarom die niet klopt (fu).
    twee: combinatievraag met twee uitspraken. jo3/vo3: juist-onjuist en volgorde op niveau 3. */
@@ -728,6 +728,82 @@
      ['De Romeinse keizer moet het laatste woord hebben.', 'De bron gaat over Athene, niet over Rome.']],
     'Dit is het idee van democratie. In Athene vergaderden de burgers zelf in de volksvergadering.',
     { bron: 'Vrij weergegeven naar een toespraak van Pericles (431 v.C.), zoals Thucydides die opschreef: Ons bestuur ligt in handen van de velen, niet van enkelen. Daarom heet het een democratie.' });
+
+  // ===== Andere vraagvormen op niveau 1 en 2 (bij oefenen nooit drie meerkeuzevragen achter elkaar) =====
+  const joN = (ld, niv, stellingen, uitleg, extra) => V.push(Object.assign({ soort: 'jo', ld, niv, v: JO, stellingen, uitleg }, extra || {}));
+  const voN = (ld, niv, v, items, uitleg, extra) => V.push(Object.assign({ soort: 'volgorde', ld, niv, v, items, uitleg }, extra || {}));
+  joN('A.1', 'b', [['Een dagboek uit de oorlog is een bron uit de tijd zelf.', true], ['Een film uit 2020 over de oorlog is een primaire bron over 1943.', false], ['Een foto kan ook een historische bron zijn.', true]],
+    'Een primaire bron komt uit de tijd waar het over gaat. Een film van nu is een secundaire bron.',
+    { bron: 'Een leerling verzamelt materiaal over Amsterdam in 1943: het dagboek van een onderduiker, een speelfilm uit 2020 en een foto van een razzia.' });
+  joN('A.1', 't', [['Deze bron laat zien wat de schrijver vond.', true], ['Deze bron is volledig betrouwbaar, want hij komt uit de tijd zelf.', false], ['Een bron van de andere partij kan helpen om dit te vergelijken.', true]],
+    'Een bron uit de tijd zelf kan gekleurd zijn. Vergelijk met bronnen van andere partijen.',
+    { bron: 'Een verzonnen voorbeeld (1568). Een Spaanse ambtenaar schrijft: “De opstandelingen zijn rovers die alleen maar uit zijn op buit.”' });
+  joN('A.1', 't', [['Een propagandaposter is bruikbaar om te onderzoeken wat een regering wilde dat mensen dachten.', true], ['Een bron is onbruikbaar als hij gekleurd is.', false], ['Bij een bron vraag je je af: wie maakte hem, wanneer en waarom?', true]],
+    'Ook een gekleurde bron is bruikbaar, als je weet wat je ermee wilt onderzoeken.');
+  voN('A.2', 'b', 'Zet deze jaartallen in de goede volgorde, van vroeg naar laat.', ['500 v.C.', '50 v.C.', '50 n.C.', '500 n.C.'],
+    'Vóór Christus tel je terug: 500 v.C. is eerder dan 50 v.C.',
+    { bron: 'Op een tijdbalk staat het jaar 0 in het midden. Links staan de jaren vóór Christus, rechts de jaren na Christus.' });
+  joN('A.2', 'b', [['Het jaar 1648 valt in de 17e eeuw.', true], ['Het jaar 1900 valt in de 20e eeuw.', false], ['De jaren zestig zijn een decennium.', true]],
+    'De 19e eeuw loopt van 1801 tot en met 1900. 1900 hoort dus nog bij de 19e eeuw.');
+  joN('A.3', 'b', [['De Gouden Eeuw valt in de tijd van regenten en vorsten.', true], ['De Tweede Wereldoorlog valt in de tijd van burgers en stoommachines.', false], ['Karel de Grote leefde in de tijd van monniken en ridders.', true]],
+    'De Tweede Wereldoorlog valt in de tijd van wereldoorlogen (1900-1950).',
+    { bron: 'Tijdvakken: 7 Regenten en vorsten (1600-1700), 8 Pruiken en revoluties (1700-1800), 9 Burgers en stoommachines (1800-1900), 10 Wereldoorlogen (1900-1950).' });
+  voN('A.3', 't', 'Zet deze traditionele perioden in de goede volgorde.', ['prehistorie', 'oudheid', 'middeleeuwen', 'nieuwe tijd', 'nieuwste tijd'],
+    'De prehistorie loopt tot ongeveer 3000 v.C., de oudheid tot 500 en de middeleeuwen tot 1500. Dan volgen de nieuwe tijd tot 1800 en de nieuwste tijd.');
+  joN('A.4', 't', [['De uitvinding van de stoommachine was een oorzaak van de industriële revolutie.', true], ['Kinderarbeid was een oorzaak van de uitvinding van de stoommachine.', false], ['Een gebeurtenis heeft vaak meerdere oorzaken.', true]],
+    'Kinderarbeid in fabrieken was een gevolg van de industrialisatie, geen oorzaak van de stoommachine.');
+  voN('A.4', 't', 'Zet deze gebeurtenissen in een logische keten van oorzaak naar gevolg.', ['De beurs in New York stort in (1929).', 'Bedrijven gaan failliet.', 'Veel mensen worden werkloos.', 'Er ontstaat armoede en onvrede.'],
+    'De beurskrach leidde tot faillissementen, werkloosheid en armoede: de crisis van de jaren dertig.',
+    { bron: 'In oktober 1929 daalden de koersen op de beurs van New York heel snel. Daarna volgde een crisis die jarenlang duurde.' });
+  joN('A.5', 't', [['Dat mensen in de middeleeuwen en nu brood eten, is een voorbeeld van continuïteit.', true], ['De komst van de auto is een voorbeeld van continuïteit.', false], ['Vergelijken met nu helpt om verandering te zien.', true]],
+    'Continuïteit: iets blijft hetzelfde. De auto veranderde het vervoer: dat is verandering.');
+  joN('A.5', 't', [['Het algemeen kiesrecht is sinds 1919 een blijvende verandering.', true], ['In 1850 mochten alle volwassenen in Nederland stemmen.', false], ['Sommige dingen veranderen snel, andere heel langzaam.', true]],
+    'In 1850 mochten alleen rijke mannen stemmen (censuskiesrecht).',
+    { tabel: { kop: ['Jaar', 'Wie mocht stemmen?'], rijen: [['1850', 'alleen mannen die genoeg belasting betaalden'], ['1917', 'alle mannen'], ['1919', 'alle mannen en vrouwen']] } });
+  joN('B.1.1', 't', [['Jagers-verzamelaars trokken rond omdat ze voedsel volgden.', true], ['Jagers-verzamelaars woonden in steden met stenen huizen.', false], ['Ze gebruikten werktuigen van steen, bot en hout.', true]],
+    'Jagers-verzamelaars woonden in tijdelijke kampen. Steden ontstonden pas na de landbouw.');
+  joN('B.1.2', 't', [['Door de landbouw gingen mensen op één plek wonen.', true], ['De hunebedden zijn gebouwd door de eerste boeren in Drenthe.', true], ['Door de landbouw trokken mensen juist vaker rond.', false]],
+    'Wie akkers heeft, moet in de buurt blijven. Zo ontstonden vaste woonplaatsen.',
+    { bron: 'In Drenthe liggen ruim vijftig hunebedden. Ze zijn ongeveer 5000 jaar oud. Er zijn potten, bijlen en botten in gevonden.' });
+  joN('B.2.1', 'b', [['De Grieken bedachten de Olympische Spelen.', true], ['De Romeinen bouwden wegen en aquaducten.', true], ['De Grieken bouwden de limes langs de Rijn.', false]],
+    'De limes was de grens van het Romeinse Rijk.');
+  joN('B.2.2', 't', [['Langs de limes stonden Romeinse forten.', true], ['De Germanen ten noorden van de Rijn namen soms Romeinse spullen over.', true], ['De limes liep door Friesland.', false]],
+    'De limes liep in Nederland langs de Rijn. Friesland lag erbuiten.',
+    { bron: 'Bij opgravingen bij Romeinse forten langs de Rijn zijn munten, aardewerk en sieraden gevonden. Ook in Germaanse dorpen in het noorden vond men Romeinse munten.' });
+  joN('B.2.3', 't', [['Christenen werden in het begin soms vervolgd in het Romeinse Rijk.', true], ['Keizer Constantijn stond het christendom toe.', true], ['Het christendom ontstond in Rome.', false]],
+    'Het christendom ontstond in Palestina en verspreidde zich daarna over het Romeinse Rijk.');
+  voN('B.2.3', 'v', 'Zet deze gebeurtenissen over het christendom in de goede volgorde.', ['Jezus wordt geboren in Palestina.', 'Christenen worden vervolgd door Romeinse keizers.', 'Constantijn staat het christendom toe (313).', 'Het christendom wordt de staatsgodsdienst van het Romeinse Rijk.'],
+    'Van vervolgde groep naar toegestaan geloof (313) en daarna de enige officiële godsdienst.');
+  joN('B.3.4', 't', [['In het hofstelsel was een domein bijna helemaal zelfvoorzienend.', true], ['Een horige mocht zonder toestemming van de heer verhuizen.', false], ['In het leenstelsel kreeg een vazal land in ruil voor trouw.', true]],
+    'Horigen waren aan het land van de heer gebonden.');
+  joN('B.3.1', 't', [['Willibrord was een missionaris die het christendom bracht in de Nederlanden.', true], ['Willibrord werd bisschop van Utrecht.', true], ['Willibrord kwam uit Rome naar de Nederlanden om de islam te verspreiden.', false]],
+    'Willibrord kwam uit Engeland (Northumbrië) en bracht het christendom.');
+  joN('B.4.1', 't', [['De Hanze was een samenwerking van handelssteden.', true], ['Door handel groeiden steden in de late middeleeuwen.', true], ['De Hanze was een leger van ridders.', false]],
+    'Hanzesteden zoals Deventer en Kampen werkten samen om veilig te kunnen handelen.');
+  joN('B.4.2', 't', [['Steden kregen stadsrechten van een vorst of heer.', true], ['Met stadsrechten mocht een stad bijvoorbeeld markt houden en muren bouwen.', true], ['Floris V gaf geen enkele stad stadsrechten.', false]],
+    'Graaf Floris V gaf stadsrechten aan verschillende steden in Holland, zoals Medemblik (1289).');
+  joN('B.5.1', 't', [['Europeanen zochten een zeeroute naar Azië voor specerijen.', true], ['Columbus wilde naar Azië en kwam in Amerika aan.', true], ['De ontdekkingsreizen begonnen omdat er in Europa geen schepen waren.', false]],
+    'Betere schepen en kompassen maakten de reizen juist mogelijk.');
+  joN('B.6.1', 't', [['De VOC handelde in specerijen uit Azië.', true], ['De VOC had het alleenrecht op de handel met Azië voor de Republiek.', true], ['De VOC was een bedrijf van de Spaanse koning.', false]],
+    'De VOC was een Nederlandse handelscompagnie, opgericht in 1602.',
+    { bron: 'In 1602 kreeg de VOC van de Staten-Generaal het octrooi: alleen de VOC mocht vanuit de Republiek handelen ten oosten van Kaap de Goede Hoop.' });
+  joN('B.6.3', 't', [['De Republiek had geen koning.', true], ['De Staten-Generaal bestond uit afgevaardigden van de gewesten.', true], ['Frankrijk werd in de 17e eeuw net zo bestuurd als de Republiek.', false]],
+    'Frankrijk had een absolute koning. De Republiek werd bestuurd door regenten en de gewesten.');
+  joN('B.7.1', 't', [['Nederlanders deden mee aan de trans-Atlantische slavenhandel.', true], ['Tot slaaf gemaakte mensen werkten op plantages in Suriname.', true], ['De slavernij in Suriname werd afgeschaft in 1963.', false]],
+    'De slavernij in Suriname en op de Antillen werd in 1863 afgeschaft, met nog tien jaar verplicht werk tot 1873.');
+  joN('B.7.3', 't', [['Verlichtingsdenkers vonden dat je moest nadenken met je verstand.', true], ['Montesquieu wilde de macht verdelen over drie machten.', true], ['De Verlichting vond dat de kerk altijd gelijk had.', false]],
+    'De Verlichting stelde de rede centraal, ook als die tegen de kerk inging.');
+  joN('B.8.3', 't', [['De eerste spoorlijn in Nederland liep tussen Amsterdam en Haarlem.', true], ['Door fabrieken trokken mensen van het platteland naar de stad.', true], ['De industriële revolutie begon in Nederland.', false]],
+    'De industriële revolutie begon in Engeland. Nederland volgde later.',
+    { bron: 'In 1839 reed de eerste trein van Nederland, De Arend, van Amsterdam naar Haarlem.' });
+  joN('B.8.4', 't', [['In de 19e eeuw werkten veel kinderen in fabrieken.', true], ['Het Kinderwetje van Van Houten verbood fabriekswerk voor kinderen onder de 12.', true], ['Arbeiders hadden in 1850 een werkweek van 20 uur.', false]],
+    'Arbeiders werkten vaak meer dan 12 uur per dag, zes dagen per week.');
+  joN('B.9.4', 't', [['Sommige Nederlanders werkten samen met de Duitse bezetter.', true], ['Het verzet hielp onderduikers met voedsel en papieren.', true], ['Nederland werd in de Tweede Wereldoorlog niet bezet.', false]],
+    'Nederland werd van mei 1940 tot mei 1945 bezet door nazi-Duitsland.');
+  joN('B.10.2', 't', [['In de Koude Oorlog stonden de VS en de Sovjet-Unie tegenover elkaar.', true], ['De Berlijnse Muur werd in 1989 geopend.', true], ['In de Koude Oorlog vochten de VS en de Sovjet-Unie rechtstreeks met hun legers tegen elkaar in Europa.', false]],
+    'De Koude Oorlog was een strijd zonder directe oorlog tussen de twee grootmachten.');
+  joN('B.10.3', 't', [['Vanaf de jaren zestig werden de zuilen minder belangrijk.', true], ['In de jaren zestig kwamen er veel meer televisies in huis.', true], ['In de jaren zestig mochten vrouwen voor het eerst stemmen.', false]],
+    'Vrouwen hebben sinds 1919 kiesrecht. In de jaren zestig veranderden vooral de gewoonten en de rol van de kerk.');
 
   // Tweelingen: deze vragen komen nooit samen in één toets. Een vraag die al een tweelingcode had, houdt die; de nieuwe vraag krijgt dezelfde.
   [['Zet deze tijdvakken in de goede volgorde.'], ['Wat regelde de Grondwet van 1848?', 'Wat veranderde er door de grondwet van 1848 aan de macht van de koning?'], ['Wat was de verzuiling?', 'Wat bedoelen we met de verzuiling?'],

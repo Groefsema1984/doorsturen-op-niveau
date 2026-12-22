@@ -397,6 +397,7 @@ MORFOLOGIK_RULE_NL_NL | Rapido | De bekende voetballer Kevin draagt altijd sport
 MORFOLOGIK_RULE_NL_NL | Rapido | De schrijver vergelijkt Rapido niet met de schoenen van andere merken
 MORFOLOGIK_RULE_NL_NL | Rathausplatz | Christkindlmarkt op het Rathausplatz
 MORFOLOGIK_RULE_NL_NL | Rathausplatz | Dresden heeft de Striezelmarkt (sinds 1434), Neurenberg de Christkindlesmarkt, Straatsburg de Christkindelsmärik en Wenen de markt op het Rathausplatz.
+MORFOLOGIK_RULE_NL_NL | Reducenten | Reducenten breken dode resten af.
 MORFOLOGIK_RULE_NL_NL | Reducenten | Reducenten sluiten de kringloop: zonder hen blijven dode bladeren liggen en raken de mineralen op.
 MORFOLOGIK_RULE_NL_NL | Reducenten | Reducenten: ze breken dode resten af.
 MORFOLOGIK_RULE_NL_NL | Regionalverband | Historisch feit: Ruhrgebied, steenkool en staal in de 19e en 20e eeuw (Regionalverband Ruhr)
@@ -1197,6 +1198,7 @@ T2 | 't | Vanaf groep 4 gaat het om spellingregels: ei of ij, een d of een t aan
 T2 | 't | Verleden tijd met 't kofschip (werkte, speelde)
 T2 | 't | Wat is 't kofschip?
 U | U | Een verzonnen voorbeeld (1898). Een gedicht bij de inhuldiging van koningin Wilhelmina: “Ons aller hart klopt voor U, Koningin. Nooit was een vorstin zo geliefd
+U | U | een vel karton gevouwen als een U
 VE | ve | 've lived
 VE | ve | ’ve lived
 VEEL_DAGEN | 1440 minuten | Een etmaal is 24 uur = 1440 minuten.

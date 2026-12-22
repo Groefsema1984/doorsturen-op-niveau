@@ -1,5 +1,5 @@
 /* Pabo op Niveau: extra vragen op niveau 3 (verdieping) voor de toelatingstoets aardrijkskunde.
-   Adviesrapport grote ronde 22-12: per toets minstens 200 vragen die echt op niveau 3 zitten, met meer vraagvormen.
+   Adviesrapport grote ronde 22-12: per toets minstens 200 vragen die echt op niveau 3 zitten, met meer vraagvormen. Onderaan ook juist/onjuist- en volgordevragen op niveau 1 en 2, zodat er bij oefenen nooit drie meerkeuzevragen achter elkaar komen.
    Laden NA tt-aardrijkskunde-beeld.js en VÓÓR tt-aardrijkskunde-fu.js. De vragen komen achteraan (nummers van oude vragen blijven gelijk).
    n3: meerkeuze, het eerste antwoord is goed; bij elke foute keuze staat waarom die niet klopt (fu).
    twee: combinatievraag met twee uitspraken. jo3/vo3: juist-onjuist en volgorde op niveau 3. */
@@ -753,6 +753,65 @@
     'Bij heldere, windstille nachten koelt de grond sterk af. De lucht erboven koelt mee en het vocht vormt kleine druppels: mist.');
   jo3('B.1.2', [['Het tropisch regenwoudklimaat is het hele jaar warm en nat.', true], ['In het woestijnklimaat valt meer dan 1000 mm regen per jaar.', false], ['Het landklimaat heeft koude winters en warme zomers.', true]],
     'In een woestijn valt juist heel weinig regen, minder dan 250 mm per jaar.');
+
+  // ===== Andere vraagvormen op niveau 1 en 2 (bij oefenen nooit drie meerkeuzevragen achter elkaar) =====
+  const joN = (ld, niv, stellingen, uitleg, extra) => V.push(Object.assign({ soort: 'jo', ld, niv, v: JO, stellingen, uitleg }, extra || {}));
+  const voN = (ld, niv, v, items, uitleg, extra) => V.push(Object.assign({ soort: 'volgorde', ld, niv, v, items, uitleg }, extra || {}));
+  joN('A.1.1', 'b', [['"Waar ligt Rotterdam?" is een beschrijvende vraag.', true], ['"Waarom ligt Rotterdam aan zee?" is een beschrijvende vraag.', false], ['"Hoe groot wordt Rotterdam in 2050?" is een voorspellende vraag.', true]],
+    'Beschrijvend: wat en waar. Verklarend: waarom. Voorspellend: hoe wordt het later. Oplossend: wat kun je eraan doen.',
+    { bron: 'Een leerling schrijft drie onderzoeksvragen op voor een werkstuk over de haven van Rotterdam.' });
+  joN('A.1.1', 'b', [['Een oplossende vraag gaat over wat je aan een probleem kunt doen.', true], ['"Hoe kun je wateroverlast in de stad verminderen?" is een verklarende vraag.', false], ['"Waarom regent het in Nederland vaak?" is een verklarende vraag.', true]],
+    'Een vraag naar maatregelen is oplossend. Een waarom-vraag is verklarend.');
+  joN('A.1.1', 't', [['"Waarom trekken jongeren uit dorpen naar de stad?" is een verklarende vraag.', true], ['"Wat moet een dorp doen om jongeren te houden?" is een voorspellende vraag.', false], ['"Hoeveel inwoners heeft het dorp?" is een beschrijvende vraag.', true]],
+    'Wat een dorp moet doen, is een oplossende vraag: het gaat om een maatregel.',
+    { bron: 'In veel dorpen in Oost-Groningen en Zeeuws-Vlaanderen wonen steeds minder jongeren. De gemeente laat onderzoek doen.' });
+  voN('A.1.1', 't', 'Zet deze vragen over de Waddenzee in de volgorde beschrijvend, verklarend, voorspellend, oplossend.', ['Waar ligt de Waddenzee?', 'Waarom valt de Waddenzee twee keer per dag droog?', 'Hoe ziet de Waddenzee eruit als de zeespiegel verder stijgt?', 'Wat kunnen we doen om de Waddenzee te beschermen?'],
+    'Waar = beschrijvend, waarom = verklarend, hoe later = voorspellend, wat doen = oplossend.');
+  joN('A.2.1', 't', [['Je kunt twee gebieden vergelijken op klimaat, bevolking en economie.', true], ['Vergelijken in de tijd betekent: twee plekken naast elkaar zetten.', false], ['Een kaart van 1900 naast een kaart van nu laat verandering in de tijd zien.', true]],
+    'Vergelijken in de ruimte: twee plekken. Vergelijken in de tijd: één plek op twee momenten.',
+    { bron: 'Een docent legt een kaart van de Haarlemmermeer uit 1840 naast een kaart van nu. Op de oude kaart is het gebied een groot meer.' });
+  joN('A.3.1', 'b', [['Op een kaart met schaal 1 : 100 000 is 1 cm in het echt 1 km.', true], ['Een legenda legt uit wat de kleuren en tekens op een kaart betekenen.', true], ['Het noorden staat op een kaart altijd onderaan.', false]],
+    'Meestal staat het noorden bovenaan. Op een kaart geeft een windroos of pijl het noorden aan.',
+    { bron: 'Op een wandelkaart staat linksonder: schaal 1 : 100 000. Rechtsboven staat een pijl met de letter N.' });
+  joN('A.3.1', 't', [['Een kaart met schaal 1 : 25 000 laat meer details zien dan een kaart met schaal 1 : 1 000 000.', true], ['Een thematische kaart laat vooral één onderwerp zien, zoals bevolkingsdichtheid.', true], ['Op een kaart met een kleine schaal zie je een klein gebied heel gedetailleerd.', false]],
+    'Een kleine schaal (bijvoorbeeld 1 : 1 000 000) toont een groot gebied met weinig details.',
+    { bron: 'In een atlas staan een stadsplattegrond (1 : 25 000) en een kaart van Europa (1 : 1 000 000). Er is ook een kaart met de bevolkingsdichtheid per provincie.' });
+  voN('A.3.1', 't', 'Zet deze kaarten van groot naar klein gebied dat je ziet.', ['Wereldkaart, schaal 1 : 100 000 000', 'Kaart van Europa, schaal 1 : 20 000 000', 'Kaart van Nederland, schaal 1 : 2 000 000', 'Plattegrond van Utrecht, schaal 1 : 20 000'],
+    'Hoe groter het getal achter de dubbele punt, hoe groter het gebied op de kaart.');
+  joN('B.1.1', 't', [['Op 21 juni is in Nederland de langste dag.', true], ['Het is zomer als de aarde het dichtst bij de zon staat.', false], ['Dag en nacht ontstaan doordat de aarde om haar as draait.', true]],
+    'De seizoenen komen door de scheve aardas, niet door de afstand tot de zon.');
+  joN('B.1.3', 't', [['Hoe hoger je in de bergen komt, hoe kouder het meestal wordt.', true], ['Gebieden dicht bij zee hebben vaak zachtere winters.', true], ['Hoe verder van de evenaar, hoe warmer het gemiddeld is.', false]],
+    'Bij de evenaar valt het zonlicht het steilst. Daar is het gemiddeld het warmst.');
+  joN('B.2.2', 'b', [['Bij vergrijzing stijgt het aandeel ouderen in de bevolking.', true], ['Natuurlijke groei is het verschil tussen geboorte en sterfte.', true], ['Migratie betekent dat er meer kinderen worden geboren.', false]],
+    'Migratie is verhuizen naar een ander gebied of land.',
+    { tabel: { kop: ['Jaar', 'Deel van de bevolking van 65 jaar of ouder'], rijen: [['1950', 'ongeveer 8%'], ['2000', 'ongeveer 14%'], ['2020', 'ongeveer 20%']] } });
+  joN('B.3.1', 't', [['Een boer werkt in de primaire sector.', true], ['Een fabriek die auto’s maakt, hoort bij de secundaire sector.', true], ['Een kapper werkt in de secundaire sector.', false]],
+    'Een kapper levert een dienst: tertiaire sector.',
+    { bron: 'In een dorp werken een melkveehouder, een monteur in een autofabriek en een kapper.' });
+  voN('B.3.1', 't', 'Zet de weg van melk in de volgorde primaire, secundaire en tertiaire sector.', ['Een boer melkt de koeien.', 'Een fabriek maakt er kaas van.', 'Een supermarkt verkoopt de kaas.'],
+    'Grondstof winnen, verwerken, verkopen of een dienst leveren.');
+  joN('B.4.1', 't', [['In arme gebieden werkt vaak een groot deel van de mensen in de landbouw.', true], ['Een hoge levensverwachting is een kenmerk van een arm gebied.', false], ['Goed onderwijs helpt een gebied om welvarender te worden.', true]],
+    'Rijke gebieden hebben meestal een hoge levensverwachting door goede zorg en voeding.',
+    { tabel: { kop: ['Kenmerk', 'Land A', 'Land B'], rijen: [['Werkenden in de landbouw', '60%', '2%'], ['Levensverwachting', '62 jaar', '82 jaar'], ['Kinderen die naar de middelbare school gaan', '35%', '98%']] } });
+  joN('B.4.1', 't', [['Schoon drinkwater en sanitair zijn in rijke landen voor bijna iedereen beschikbaar.', true], ['In arme landen krijgen vrouwen gemiddeld weinig kinderen.', false], ['Een land kan rijk zijn aan grondstoffen en toch arm blijven.', true]],
+    'In arme landen krijgen vrouwen gemiddeld juist meer kinderen. Rijkdom aan grondstoffen zegt niet alles: ook bestuur en handel tellen mee.');
+  joN('B.5.3', 't', [['Nederland was een van de zes landen die met de Europese samenwerking begonnen.', true], ['Alle landen van Europa zijn lid van de Europese Unie.', false], ['Binnen de Europese Unie kun je vrij reizen, werken en handelen.', true]],
+    'Landen als Noorwegen en Zwitserland horen bij Europa, maar niet bij de Europese Unie.',
+    { bron: 'In 1957 tekenden België, Duitsland, Frankrijk, Italië, Luxemburg en Nederland het Verdrag van Rome. Later kwamen er veel landen bij.' });
+  joN('B.5.1', 't', [['Een rivier kan een natuurlijke grens zijn.', true], ['Een taalgrens valt altijd samen met een landsgrens.', false], ['Een staatsgrens scheidt twee landen.', true]],
+    'In België loopt een taalgrens dwars door het land.',
+    { bron: 'Tussen Nederland en Duitsland vormt de Dinkel op een paar plaatsen de grens. In België woont in het noorden een Nederlandstalige en in het zuiden een Franstalige meerderheid.' });
+  joN('B.6.2', 'b', [['Erosie is het afslijten van gesteente door water, wind of ijs.', true], ['Een vulkaanuitbarsting is een exogene kracht.', false], ['Een rivier kan zand meenemen en verderop weer afzetten.', true]],
+    'Exogene krachten werken van buitenaf (water, wind, ijs). Vulkanen en aardbevingen zijn endogeen.');
+  joN('B.6.1', 't', [['Aardbevingen komen vaak voor waar aardplaten langs elkaar schuiven.', true], ['Gebergten kunnen ontstaan als twee platen tegen elkaar botsen.', true], ['Endogene krachten komen van de wind en de regen.', false]],
+    'Endogene krachten komen uit het binnenste van de aarde.');
+  voN('B.6.4', 't', 'Zet de lagen van de aarde in de goede volgorde, van buiten naar binnen.', ['aardkorst', 'mantel', 'buitenkern', 'binnenkern'],
+    'De korst is dun en vast, de mantel is heet en traag stromend, de kern bestaat vooral uit ijzer en nikkel.');
+  joN('B.7.1', 't', [['Aardgas is een fossiele energiebron.', true], ['Windenergie raakt op als we er te veel van gebruiken.', false], ['Bij het verbranden van steenkool komt CO₂ vrij.', true]],
+    'Wind, zon en water raken niet op: dat zijn duurzame bronnen.');
+  joN('B.7.2', 't', [['Rijke landen gebruiken per inwoner meestal meer energie dan arme landen.', true], ['Meer energie gebruiken betekent altijd dat mensen gelukkiger zijn.', false], ['Welzijn gaat ook over gezondheid, veiligheid en vrijheid.', true]],
+    'Welvaart gaat over geld en spullen. Welzijn is breder: ook hoe mensen zich voelen.',
+    { tabel: { kop: ['Land', 'Energieverbruik per inwoner', 'Inkomen'], rijen: [['Land P', 'hoog', 'hoog'], ['Land Q', 'laag', 'laag'], ['Land R', 'gemiddeld', 'gemiddeld']] } });
 
   // Tweelingen: deze vragen komen nooit samen in één toets.
   [['Wat is de natuurlijke groei van deze gemeente in dat jaar?', 'Hoeveel groeide de bevolking van die gemeente in totaal?']]

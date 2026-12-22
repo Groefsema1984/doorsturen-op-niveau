@@ -1,5 +1,5 @@
 /* Pabo op Niveau: extra vragen op niveau 3 (verdieping) voor de toelatingstoets natuur en techniek.
-   Adviesrapport grote ronde 22-12: per toets minstens 200 vragen die echt op niveau 3 zitten, met meer vraagvormen.
+   Adviesrapport grote ronde 22-12: per toets minstens 200 vragen die echt op niveau 3 zitten, met meer vraagvormen. Onderaan ook juist/onjuist- en volgordevragen op niveau 1 en 2, zodat er bij oefenen nooit drie meerkeuzevragen achter elkaar komen.
    Laden NA tt-natuur-en-techniek-beeld.js en VÓÓR tt-natuur-en-techniek-fu.js. De vragen komen achteraan (nummers van oude vragen blijven gelijk).
    n3: meerkeuze, het eerste antwoord is goed; bij elke foute keuze staat waarom die niet klopt (fu).
    twee: combinatievraag met twee uitspraken. jo3/vo3: juist-onjuist en volgorde op niveau 3. */
@@ -772,6 +772,86 @@
     'Luchtdruk meet je met een barometer.');
   vo3('B.10.2', 'Zet deze planeten op volgorde van afstand tot de zon, dichtbij eerst.', ['Mercurius', 'Venus', 'Aarde', 'Mars', 'Jupiter'],
     'De vier binnenste planeten zijn rotsplaneten. Jupiter is de eerste gasreus.');
+
+  // ===== Andere vraagvormen op niveau 1 en 2 (bij oefenen nooit drie meerkeuzevragen achter elkaar) =====
+  const joN = (ld, niv, stellingen, uitleg, extra) => V.push(Object.assign({ soort: 'jo', ld, niv, v: JO, stellingen, uitleg }, extra || {}));
+  const voN = (ld, niv, v, items, uitleg, extra) => V.push(Object.assign({ soort: 'volgorde', ld, niv, v, items, uitleg }, extra || {}));
+  joN('A.1.1', 'b', [['Een experiment doe je om een oorzaak te testen.', true], ['Bij een waarnemingsonderzoek verander je zelf iets.', false], ['Een onderzoek begint met een onderzoeksvraag.', true]],
+    'Bij waarnemen kijk je alleen; bij een experiment verander je iets.');
+  joN('A.2.1', 'b', [['Een prototype is een eerste proefmodel.', true], ['Na het testen ben je altijd klaar.', false], ['Een ontwerp begint met een probleem of wens.', true]],
+    'Na het testen verbeter je het ontwerp vaak nog.');
+  joN('A.2.2', 't', [['Een kinderstoel moet stabiel zijn, dus een brede voet is handig.', true], ['Voor een regenjas kies je een materiaal dat water doorlaat.', false], ['De eisen bepalen mee welk materiaal je kiest.', true]],
+    'Een regenjas moet waterdicht zijn.',
+    { bron: 'Programma van eisen voor een kinderstoel: mag niet omvallen, makkelijk schoon te maken, geen scherpe randen.' });
+  joN('A.3.1', 'b', [['Een thermometer meet temperatuur.', true], ['Met een maatbeker meet je de massa.', false], ['Een liniaal meet lengte.', true]],
+    'Met een maatbeker meet je het volume. Massa meet je met een weegschaal.');
+  voN('A.3.1', 'b', 'Zet deze massa’s van licht naar zwaar.', ['500 mg', '5 g', '500 g', '5 kg'],
+    '1 g = 1000 mg en 1 kg = 1000 g.');
+  joN('A.3.3', 't', [['Op dag 3 was de plant 6 cm.', true], ['De plant groeide elke dag precies evenveel.', false], ['Tussen dag 1 en dag 5 groeide de plant 8 cm.', true]],
+    'Lees de waarden af en reken het verschil uit: 10 − 2 = 8 cm.',
+    { tabel: { kop: ['Dag', 'Lengte plant'], rijen: [['1', '2 cm'], ['3', '6 cm'], ['5', '10 cm'], ['7', '11 cm']] } });
+  joN('A.3.2', 't', [['Met een figuurzaag kun je bochten in hout zagen.', true], ['Een schroef draai je vast met een hamer.', false], ['Voor een eerste prototype is karton vaak handig.', true]],
+    'Een schroef draai je vast met een schroevendraaier.',
+    { bron: 'In de techniekhoek liggen een figuurzaag, een hamer, een schroevendraaier, karton en plakband.' });
+  joN('B.1.1', 'b', [['Alle levende wezens zijn opgebouwd uit cellen.', true], ['Een dierlijke cel heeft een celwand.', false], ['Een cel heeft een celmembraan.', true]],
+    'Alleen plantencellen (en schimmels en bacteriën) hebben een celwand.');
+  joN('B.1.3', 't', [['Een vleermuis is een zoogdier.', true], ['Een spin is een insect.', false], ['Een kikker is een amfibie.', true]],
+    'Een spin heeft acht poten en is een spinachtige.',
+    { bron: 'Kenmerken: zoogdieren hebben haren en zogen hun jongen. Insecten hebben zes poten. Amfibieën leven als larve in het water.' });
+  joN('B.1.4', 't', [['In een voedselketen begint de pijl bij een plant.', true], ['Reducenten breken dode resten af.', true], ['Een uil is een producent.', false]],
+    'Producenten zijn groene planten en algen. Een uil is een consument (roofdier).');
+  joN('B.2.2', 't', [['Het hart pompt het bloed rond.', true], ['In de longen gaat zuurstof het bloed in.', true], ['Aders vervoeren het bloed van het hart af naar het lichaam.', false]],
+    'Slagaders voeren bloed van het hart af. Aders brengen het terug naar het hart.');
+  joN('B.3.1', 'b', [['Je ogen en oren zijn zintuigen.', true], ['Een reflex is een snelle reactie zonder nadenken.', true], ['Hormonen werken sneller dan zenuwen.', false]],
+    'Zenuwen werken in een fractie van een seconde; hormonen werken trager.');
+  joN('B.3.2', 't', [['Een egel houdt een winterslaap.', true], ['Zwaluwen trekken in de herfst naar het zuiden.', true], ['Een spin moet leren een web te maken.', false]],
+    'Een web maken is aangeboren gedrag.',
+    { bron: 'In de herfst verdwijnen zwaluwen uit Nederland. Egels zoeken een hoop bladeren op en worden pas in het voorjaar weer actief.' });
+  joN('B.3.3', 't', [['Een cactus heeft stekels om water te sparen.', true], ['Een ijsbeer heeft een dikke vetlaag tegen de kou.', true], ['Een fennek heeft kleine oren om warm te blijven.', false]],
+    'Een fennek leeft in de woestijn en heeft juist grote oren om warmte af te geven.');
+  joN('B.4.1', 'b', [['Een bloem heeft stuifmeel nodig om zaad te maken.', true], ['Bij mensen groeit een baby in de baarmoeder.', true], ['Alle planten maken zaden.', false]],
+    'Varens en mossen planten zich voort met sporen.');
+  joN('B.4.2', 't', [['Kikkers hebben uitwendige bevruchting.', true], ['Insectenbloemen hebben vaak kleurige bloembladeren.', true], ['Grassen worden vooral door bijen bestoven.', false]],
+    'Grassen worden door de wind bestoven.');
+  joN('B.4.3', 't', [['Een lichaamscel van een mens heeft 46 chromosomen.', true], ['Een eicel heeft 46 chromosomen.', false], ['Erfelijke eigenschappen liggen vast in het DNA.', true]],
+    'Een eicel en een zaadcel hebben er elk 23. Samen 46.',
+    { bron: 'Bij de bevruchting versmelt een zaadcel met een eicel. Daaruit groeit een nieuw mens met 46 chromosomen in elke lichaamscel.' });
+  joN('B.6.1', 't', [['Koper geleidt elektriciteit goed.', true], ['Rubber is een goede geleider.', false], ['IJzer wordt aangetrokken door een magneet.', true]],
+    'Rubber is een isolator.',
+    { tabel: { kop: ['Materiaal', 'Geleidt stroom', 'Magnetisch'], rijen: [['koper', 'ja', 'nee'], ['rubber', 'nee', 'nee'], ['ijzer', 'ja', 'ja']] } });
+  voN('B.6.5', 't', 'Zet de stappen in de goede volgorde om uit een mengsel van zand, zout en water weer droog zout te krijgen.', ['roeren tot het zout is opgelost', 'filtreren: het zand blijft in het filter', 'het zoute water opvangen in een schaaltje', 'indampen: het water verdampt en het zout blijft over'],
+    'Eerst scheid je het zand af door te filtreren. Daarna haal je het zout uit het water door in te dampen.',
+    { bron: 'Op tafel staan een beker met zand, zout en water, een trechter met filtreerpapier, een schaaltje en een brander.' });
+  joN('B.7.1', 't', [['Zonne-energie is een duurzame energiebron.', true], ['Aardgas raakt nooit op.', false], ['Biomassa is energie uit planten of plantenresten.', true]],
+    'Aardgas is een fossiele brandstof en raakt op.');
+  joN('B.7.6', 't', [['In een serieschakeling gaan alle lampjes uit als er één kapotgaat.', true], ['Een stroomkring moet gesloten zijn om te werken.', true], ['Een schakelaar die open staat, laat stroom door.', false]],
+    'Een open schakelaar onderbreekt de kring.',
+    { bron: 'Een leerling bouwt een kring met een batterij, een schakelaar en drie lampjes achter elkaar. Ze draait één lampje los.' });
+  joN('B.8.1', 't', [['Licht gaat in een rechte lijn.', true], ['Hoe dichter een voorwerp bij de lamp, hoe kleiner de schaduw.', false], ['De zon is een lichtbron.', true]],
+    'Dichter bij de lamp wordt de schaduw juist groter.',
+    { bron: 'Een kind houdt een pop tussen een zaklamp en de muur. Ze schuift de pop steeds dichter naar de lamp toe.' });
+  joN('B.8.6', 't', [['Geluid ontstaat door trillingen.', true], ['Bij een hogere toon trilt iets sneller.', true], ['Geluid gaat sneller dan licht.', false]],
+    'Licht gaat veel sneller dan geluid. Daarom zie je de bliksem eerder dan je de donder hoort.');
+  voN('B.8.6', 'v', 'Zet deze stoffen in volgorde van langzaam naar snel voor geluid.', ['lucht', 'water', 'staal'],
+    'Geluid gaat door gassen het langzaamst en door vaste stoffen het snelst.',
+    { tabel: { kop: ['Stof', 'Snelheid van geluid'], rijen: [['staal', 'ongeveer 5900 m/s'], ['lucht', 'ongeveer 340 m/s'], ['water', 'ongeveer 1500 m/s']] } });
+  joN('B.9.1', 'b', [['Kracht meet je in newton.', true], ['Zwaartekracht trekt dingen naar de aarde toe.', true], ['Wrijving helpt een voorwerp altijd sneller te gaan.', false]],
+    'Wrijving werkt juist tegen de beweging in.');
+  joN('B.9.4', 't', [['Hout drijft op water.', true], ['Een ijzeren spijker drijft op water.', false], ['In zout water drijf je makkelijker dan in zoet water.', true]],
+    'IJzer heeft een grotere dichtheid dan water en zinkt.',
+    { tabel: { kop: ['Stof', 'Dichtheid'], rijen: [['hout', 'ongeveer 0,6 g/cm³'], ['water', '1,0 g/cm³'], ['ijzer', 'ongeveer 7,9 g/cm³']] } });
+  joN('B.9.5', 't', [['Met een langere hefboomarm heb je minder kracht nodig.', true], ['Een flesopener werkt als een hefboom.', true], ['Een katrol maakt een emmer lichter van gewicht.', false]],
+    'Een katrol verandert het gewicht niet, wel de kracht die jij moet leveren of de richting.');
+  vo3('B.9.6', 'Zet deze vormen van zwak naar sterk als je er van bovenaf op drukt.', ['een plat vel karton', 'een vel karton gevouwen als een U', 'een opgerold vel karton (buis)'],
+    'Door de vorm wordt hetzelfde materiaal veel steviger: een buis is het sterkst.',
+    { bron: 'Een klas legt boeken op drie bruggetjes van hetzelfde soort karton: plat, gevouwen en opgerold.' });
+  joN('B.10.1', 'b', [['Een regenmeter meet de neerslag.', true], ['Op 21 december is in Nederland de kortste dag.', true], ['In de winter staat de zon om 12 uur hoger dan in de zomer.', false]],
+    'In de zomer staat de zon hoger aan de hemel.');
+  joN('B.10.2', 't', [['De aarde draait in ongeveer een jaar om de zon.', true], ['Mars is de planeet die het dichtst bij de zon staat.', false], ['De zon is een ster.', true]],
+    'Mercurius staat het dichtst bij de zon.');
+  joN('B.10.3', 't', [['De maan draait in ongeveer een maand om de aarde.', true], ['Bij volle maan staat de aarde tussen de zon en de maan.', true], ['De maan maakt zelf licht.', false]],
+    'De maan weerkaatst het licht van de zon.',
+    { bron: 'Sem tekent elke avond de maan. Na ongeveer twee weken is het volle maan, na vier weken bijna weer nieuwe maan.' });
 
   // Tweelingen: deze vragen komen nooit samen in één toets. Een vraag die al een tweelingcode had, houdt die.
   const isV = (t, g) => q => q.v.startsWith(t) && (!g || q.goed === g);

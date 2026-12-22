@@ -156,7 +156,9 @@
     if (!passend.length) passend = pool;
     passend = schud(passend).sort((x, y) => (fout.has(y.nr) ? 1 : 0) - (fout.has(x.nr) ? 1 : 0) || (y.beeld ? 1 : 0) - (x.beeld ? 1 : 0));
     const tweeMc = S.vorige.length >= 2 && S.vorige.slice(-2).every(x => x === 'mc');
-    let q = tweeMc ? passend.find(x => x.soort !== 'mc') || pool.find(x => x.soort !== 'mc' && Math.abs('btv'.indexOf(x.niv) - (n - 1)) <= 1) : null;
+    // Na twee meerkeuzevragen komt een andere vorm: eerst op dit niveau, anders het dichtstbijzijnde niveau in dit onderdeel.
+    const afstand = x => Math.abs('btv'.indexOf(x.niv) - (n - 1));
+    let q = tweeMc ? passend.find(x => x.soort !== 'mc') || pool.filter(x => x.soort !== 'mc').sort((x, y) => afstand(x) - afstand(y))[0] : null;
     q = q || passend[0];
     S.gehad.add(q.nr); if (q.tw) S.tw.add(q.tw); S.vorige.push(q.soort); S.niv = n;
     return maak(q);
