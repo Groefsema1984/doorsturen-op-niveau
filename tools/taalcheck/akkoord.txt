@@ -145,6 +145,7 @@ MORFOLOGIK_RULE_NL_NL | Chain | Florey en Chain ontdekten hoe je genoeg penicill
 MORFOLOGIK_RULE_NL_NL | Chain | In 1945 kregen Fleming, Florey en Chain samen de Nobelprijs.
 MORFOLOGIK_RULE_NL_NL | Chain | In 1945 ontvingen Fleming, Florey en Chain samen de Nobelprijs voor de Geneeskunde.
 MORFOLOGIK_RULE_NL_NL | Chauken | De Romeinse schrijver Plinius bezocht rond 47 n.C. de kust van de Chauken, net ten oosten van het huidige Groningen. Vrij vertaald: twee keer per dag stroomt de
+MORFOLOGIK_RULE_NL_NL | Chauken | De Romeinse schrijver Plinius de Oudere bezocht rond 47 n.C. de kust van de Chauken, net ten oosten van het huidige Groningen. Vrij vertaald: twee keer per dag 
 MORFOLOGIK_RULE_NL_NL | Chensiyuan | Chensiyuan. CC BY-SA 4.0
 MORFOLOGIK_RULE_NL_NL | Christkind | In Italië brengt de heks La Befana cadeaus op 6 januari, in Rusland Ded Moroz (Vadertje Vorst) met oud en nieuw, in delen van Duitsland het Christkind en in Spa
 MORFOLOGIK_RULE_NL_NL | Christkindelsmärik | Dresden heeft de Striezelmarkt (sinds 1434), Neurenberg de Christkindlesmarkt, Straatsburg de Christkindelsmärik en Wenen de markt op het Rathausplatz.
@@ -424,6 +425,7 @@ MORFOLOGIK_RULE_NL_NL | Thank | Thank you
 MORFOLOGIK_RULE_NL_NL | Theodosius | In 313 kregen christenen onder Constantijn vrijheid van godsdienst. Rond 380 maakte keizer Theodosius het christendom tot staatsgodsdienst. Nero vervolgde juist
 MORFOLOGIK_RULE_NL_NL | Theodosius | Keizer Theodosius maakte het rond 380 tot staatsgodsdienst.
 MORFOLOGIK_RULE_NL_NL | Theodosius | Twee gebeurtenissen: rond 112 liet de bestuurder Plinius christenen straffen die weigerden te offeren. In 380 bepaalde keizer Theodosius welk geloof alle onderd
+MORFOLOGIK_RULE_NL_NL | Theodosius | Twee gebeurtenissen: rond 112 liet de bestuurder Plinius de Jongere christenen straffen die weigerden te offeren. In 380 bepaalde keizer Theodosius welk geloof 
 MORFOLOGIK_RULE_NL_NL | There | Kies het goede woord: There ... two cats on the sofa. (is / are)
 MORFOLOGIK_RULE_NL_NL | There | Kies het goede woord: There ... two cats on the sofa. (is / are) Antwoord: are
 MORFOLOGIK_RULE_NL_NL | They | Kies het goede woord: They ... at home last night. (was / were)
