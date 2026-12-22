@@ -779,7 +779,7 @@
   /* Ronde 2 (20-12): aanvulling VIG en alle routes: insulinepen, sondevoeding, vochtbalans met sondevoeding. */
   /* Ronde 21-12 middag: meer middelen uit de waardelijst. */
   SJ.VM11 = { domein: 'vast', routes: [2, 3], trede: 2, titel: 'Microgram in het voorschrift, mg op de tablet', maak: function (r) {
-    var mid = MIDDELEN.M21; var combi = kies(r, [[250, 0.125, '1 dd'], [500, 0.25, 'eenmalig als oplaaddosis'], [500, 0.125, 'eenmalig als oplaaddosis']]); var mc = combi[0]; var st = combi[1]; var aantal = mc / 1000 / st;
+    var mid = MIDDELEN.M21; var combi = kies(r, [[250, 0.125, '1 dd'], [500, 0.25, '(oplaaddosis)']]); var mc = combi[0]; var st = combi[1]; var aantal = mc / 1000 / st;
     return { tekst: 'Voorschrift: digoxine ' + nl(mc) + ' microgram ' + combi[2] + '. Op de afdeling zijn tabletten van ' + nl(st) + ' mg. Hoeveel tabletten geef je per keer?', eenheid: 'tabletten', middel: mid.naam,
       beeld: { soort: 'doos', naam: 'digoxine', vorm: 'tabletten', sterkte: nl(st) + ' mg per tablet' },
       routes: [mc / 1000 / st, aantal, naar(per(q(mc, 'microgram'), per(q(st, 'mg'), q(1, 'tablet'))), { tablet: 1 })],

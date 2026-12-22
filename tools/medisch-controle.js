@@ -98,9 +98,19 @@ function sterkteFouten(tekst, etiket) {
 for (const fout of ['Paracetamoldrank 25 mg/ml.', 'Kaliumchloride 3 mmol/ml.', 'Enoxaparine 7 mg/ml.', 'Heparine 4000 IE/ml.', 'Levothyroxine: doosjes met tabletten van 25 en van 60 microgram.', 'In een spuit zit 20.000 IE heparine in 50 ml.', 'In een spuit van 50 ml zit 60 E kortwerkende insuline (1 E per ml).'])
   if (!sterkteFouten(fout).length) meld('laag 1 ziet de foute sterkte in "' + fout + '" niet');
 /* Herkeuring 16 (22-12): ook in alle teksten, ondertitels en filmteksten geen "in één keer" over de toets zonder "als je goed oefent". */
+/* Herkeuring 16 r3: hoofdletters, HTML-entities en zinnen over een regeleinde tellen ook mee. */
+function beloften(ruw) {
+  const ent = { eacute: 'é', Eacute: 'É', euml: 'ë', nbsp: ' ', amp: '&', quot: '"', apos: "'", lt: '<', gt: '>' };
+  const tekst = ruw.replace(/^\d{2}:\d{2}[\d:.]* --> .*$/gm, ' ').replace(/^WEBVTT.*$/m, ' ').replace(/<[^>]+>/g, ' ')
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d))
+    .replace(/&([a-z]+);/gi, (m, n) => ent[n] || m).replace(/\\u00e9/gi, 'é').replace(/\s+/g, ' ');
+  return tekst.split(/(?<=[.!?])\s+/).filter((zin) => /in (één|een|1) keer/i.test(zin) && /toets|haal|halen|slaag/i.test(zin) && !/als je goed oefent/i.test(zin));
+}
+for (const fout of ['<h1>In &eacute;&eacute;n keer je toets halen.</h1>', 'Haal je toets\nmedisch rekenen in één keer.', 'Haal je toets in &#233;&#233;n keer!'])
+  if (!beloften(fout).length) meld('belofte-controle ziet "' + fout + '" niet');
+if (beloften('Haal je toets in één keer, als je goed oefent.').length) meld('belofte-controle keurt een goede zin af');
 for (const f of fs.readdirSync('medisch', { recursive: true }).filter((x) => /\.(html|js|vtt)$/.test(x))) {
-  const tekst = fs.readFileSync('medisch/' + f, 'utf8').replace(/<[^>]+>/g, ' ');
-  for (const zin of tekst.split(/(?<=[.!?])\s+|\n/)) if (/in één keer/.test(zin) && /toets|haal|halen|slaag/i.test(zin) && !/als je goed oefent/.test(zin)) meld('medisch/' + f + ': belofte "in één keer" zonder "als je goed oefent": ' + zin.trim().slice(0, 100));
+  for (const zin of beloften(fs.readFileSync('medisch/' + f, 'utf8'))) meld('medisch/' + f + ': belofte "in één keer" zonder "als je goed oefent": ' + zin.trim().slice(0, 100));
 }
 /* Keuring 16 (22-12): geen belofte zonder voorwaarde, en elk filmpje heeft ondertiteling (WCAG 1.2.2). */
 for (const f of ['medisch/index.html', 'medisch/uitleg/index.html', 'medisch/oefenen/index.html']) {
