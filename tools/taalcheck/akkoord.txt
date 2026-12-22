@@ -22,6 +22,7 @@ DER | der | Hoe ziet de echte toets eruit? De toets bestaat uit 60 digitale meer
 DER | der | Hoe ziet de toets eruit? De toets bestaat uit 60 digitale meerkeuzevragen. Acht kernthema’s: aarde, klimaat en landschappen, bevolking en ruimte, bestaansmiddel
 DER | der | Krachten der aarde
 DER | der | Montesquieu vond dat de macht verdeeld moest worden: wetten maken, wetten uitvoeren en rechtspreken in verschillende handen. Zo kan niemand de macht misbruiken.
+DER | der | Wat bedoelde Montesquieu met de scheiding der machten?
 DER | der | Welke denker bedacht de scheiding der machten (trias politica)?
 DEZE_WASMIDDEL | die | Lees alinea 4. Is de schrijver het met de waarschuwing eens, of spreekt hij die tegen?
 DEZE_WASMIDDEL | die | Om insecten te lokken die stuifmeel overbrengen
@@ -44,13 +45,17 @@ EEN_PAAR_DOET | Een paar roestplekken zijn | Een paar roestplekken zijn minder e
 EEN_VAN_DE_MAN | best | Bing Crosby zong "White Christmas" in 1942. Het is een van de best verkochte liedjes ooit.
 HET_FIETS | Het Gelredome | Het Gelredome staat in Arnhem. Er was veel kritiek op de concerten, maar het eerste concert bleef rustig.
 HET_FIETS | het Gelredome | Rapper Ye gaf in juni twee concerten in het Gelredome. In welke stad staat dat stadion?
+HET_FIETS | het Haarlemmermeer | In 1836 joegen stormen het water van het Haarlemmermeer tot aan Amsterdam en Leiden. Daarna besloot het Rijk het meer droog te malen.
 HET_JE_DIE | die | "Ze" verwijst naar de vapes, ook de vapes met een smaakje die verboden zijn.
 JIJ_LOOP | ze ziek | Opa noemt zijn twee zusjes alleen. Of ze ziek werden, schrijft hij niet.
 KOMMA_AANHALING | , " | "De eerste" zijn de bijen, "de laatste" zijn de wespen.
 KOMMA_AANHALING | , " | Woorden die laten zien hoe zinnen met elkaar te maken hebben. "Want" geeft een reden, "daarom" een gevolg, "maar" een tegenstelling. Wie ze herkent, snapt een t
 KOMMA_AANHALING | ," | "Leuk dat je er bent," zei Ilse, zonder op te kijken van haar telefoon.
 KOMMA_AANHALING | ," | "Mooi rapport," zei haar vader, terwijl hij het zonder te lezen op de stapel post legde.
+KOMMA_MAAR | gaat maar | Het gaat maar over één plaats.
+KOMMA_MAAR | hebt maar | Je hebt maar de helft van de kracht nodig.
 KOMMA_MAAR | toen maar | Mirthe bleef een paar minuten staan en ging toen maar weer naar huis.
+KOMMA_MAAR | werkt maar | Die werkt maar op één plek.
 LICHT_AMANDELGEUR | bericht echt | Hoe weet je of een bericht echt is?
 LICHT_AMANDELGEUR | bericht leest | Wie een bericht leest over een nieuw verband, doet er dus goed aan om kritisch te blijven.
 LICHT_AMANDELGEUR | fout krijg | Bij een fout krijg je eerst een hint en daarna de uitleg in stappen. Precies de uitleg die je straks aan kinderen geeft.
@@ -59,6 +64,7 @@ LICHT_AMANDELGEUR | fout krijg | Leren van fouten. Bij een fout krijg je eerst e
 LICHT_AMANDELGEUR | fout krijg | Vond je het leuk om op je eigen niveau te oefenen? Zo werkt Op Niveau ook voor rekenen, taal, topo, Engels, begrijpend lezen en typen: bij een fout krijg je uit
 LOOPT_IK | betekent ik | I have a brother. I am betekent ik ben. Has gebruik je bij he, she en it.
 MORFOLOGIK_RULE_NL_NL | -at | Boom en droom eindigen op -oom, huis en muis op -uis, kat en mat op -at.
+MORFOLOGIK_RULE_NL_NL | -biljetten | Twaalf landen gaan met euromunten en -biljetten betalen
 MORFOLOGIK_RULE_NL_NL | -de | De ik-vorm is speel. De l zit niet in 't kofschip, dus -de: speelde.
 MORFOLOGIK_RULE_NL_NL | -de | Een ezelsbruggetje voor de verleden tijd. Eindigt de ik-vorm op een medeklinker uit 't kofschip (t, k, f, s, ch, p) of op een x, dan krijgt de verleden tijd -te
 MORFOLOGIK_RULE_NL_NL | -de | Een ezelsbruggetje voor de verleden tijd. Eindigt de ik-vorm op een medeklinker uit 't kofschip (t, k, f, s, ch, p), dan krijgt de verleden tijd -te. Anders -de
@@ -119,6 +125,8 @@ MORFOLOGIK_RULE_NL_NL | Bangaliboy | Bangaliboy, 2005. Publiek domein
 MORFOLOGIK_RULE_NL_NL | Bangaranga | "Bangaranga" van Dara uit Bulgarije won. Euphoria (2012), Arcade (2019) en Tattoo (2023) wonnen eerder.
 MORFOLOGIK_RULE_NL_NL | Bangaranga | Bulgarije won, met zangeres Dara en het lied "Bangaranga". Het was de eerste keer dat Bulgarije won.
 MORFOLOGIK_RULE_NL_NL | Bangaranga | Het lied heette "Bangaranga". Het Songfestival was in Wenen. Nederland deed niet mee.
+MORFOLOGIK_RULE_NL_NL | Bb | B = bruin (dominant), b = blauw (recessief). Beide ouders zijn Bb.
+MORFOLOGIK_RULE_NL_NL | Bb | Bb × Bb geeft BB, Bb, Bb en bb. Alleen bb geeft blauw: 1 op 4.
 MORFOLOGIK_RULE_NL_NL | Befana | Encyclopaedia Britannica, Befana
 MORFOLOGIK_RULE_NL_NL | Befana | La Befana
 MORFOLOGIK_RULE_NL_NL | Befana | La Befana is een heks op een bezem.
@@ -130,6 +138,7 @@ MORFOLOGIK_RULE_NL_NL | Bodhana | Bodhana Sivanandan uit Engeland kreeg als jong
 MORFOLOGIK_RULE_NL_NL | Bodhana | Bodhana Sivanandan uit Engeland werd de jongste vrouwelijke schaakgrootmeester ooit. Hoe oud was ze?
 MORFOLOGIK_RULE_NL_NL | Bodhana | Bodhana was 11 jaar. Ze is de jongste ooit met de titel vrouwelijke grootmeester. Dat is een titel speciaal voor vrouwen.
 MORFOLOGIK_RULE_NL_NL | Bodhana | Bodhana was 11 jaar. Ze is de jongste vrouw ooit met de titel grootmeester.
+MORFOLOGIK_RULE_NL_NL | Bossuet | Vrij weergegeven naar de Franse bisschop Bossuet (rond 1700): De koning ontvangt zijn macht van God. Hij hoeft over zijn daden aan niemand op aarde verantwoordi
 MORFOLOGIK_RULE_NL_NL | Britannica | Britannica Kids, Las Posadas
 MORFOLOGIK_RULE_NL_NL | Bundesarchiv | Bundesarchiv, 25 maart 1957. CC BY-SA 3.0 de
 MORFOLOGIK_RULE_NL_NL | Bundesarchiv | Bundesarchiv, Berlijn, januari 1933. CC BY-SA 3.0 de
@@ -192,6 +201,7 @@ MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Omdat Ebbinghaus ook Engels leerde
 MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Waarom noemt de schrijver het onderzoek van Ebbinghaus?
 MORFOLOGIK_RULE_NL_NL | Eikepage | Aan: Op Niveau, Eikepage 14, 1906 DT Limmen, info@op-niveau.nl
 MORFOLOGIK_RULE_NL_NL | Eikepage | Eikepage 14, 1906 DT Limmen
+MORFOLOGIK_RULE_NL_NL | Ein | Een leus in nazi-Duitsland luidde: “Ein Volk, ein Reich, ein Führer.” Dat betekent: één volk, één rijk, één leider.
 MORFOLOGIK_RULE_NL_NL | Enfant | Il est né, le divin Enfant
 MORFOLOGIK_RULE_NL_NL | Epperson | Frank Epperson liet per ongeluk limonade met een stokje buiten bevriezen, en zo ontstond de ijslolly.
 MORFOLOGIK_RULE_NL_NL | Equiano | Equiano beschrijft de tocht over de Atlantische Oceaan: honderden mensen dicht op elkaar, in hitte en stank. Veel mensen overleefden deze overtocht niet.
@@ -231,6 +241,7 @@ MORFOLOGIK_RULE_NL_NL | Grinch | In "How the Grinch Stole Christmas!" van Dr. Se
 MORFOLOGIK_RULE_NL_NL | Groepsoverzichtzonder | Groepsoverzichtzonder namen van studenten
 MORFOLOGIK_RULE_NL_NL | Hafen | Hafen Hamburg Marketing, overslag 2025: grootste haven van Duitsland
 MORFOLOGIK_RULE_NL_NL | Halicki | Jacek Halicki, 2024. CC0
+MORFOLOGIK_RULE_NL_NL | Hanzerechten | Den Haag was geen handelsstad met Hanzerechten.
 MORFOLOGIK_RULE_NL_NL | Harper’s | Hij tekende voor het tijdschrift Harper’s Weekly.
 MORFOLOGIK_RULE_NL_NL | Harper’s | Thomas Nast tekende de Kerstman vanaf 1863 in Harper’s Weekly. Zijn tekeningen bepaalden voor een groot deel hoe de Kerstman eruitziet.
 MORFOLOGIK_RULE_NL_NL | Hatta | Soekarno en Hatta riepen op 17 augustus 1945 de onafhankelijkheid uit. Nederland voerde daarna nog jaren oorlog en droeg pas in december 1949 de soevereiniteit 
@@ -282,6 +293,7 @@ MORFOLOGIK_RULE_NL_NL | Lads | Klopt. In IJsland komen in de verhalen in de dert
 MORFOLOGIK_RULE_NL_NL | Lexend | 500 54px Lexend, sans-serif
 MORFOLOGIK_RULE_NL_NL | Libet | Om uit te leggen hoe het onderzoek van Libet precies werkte
 MORFOLOGIK_RULE_NL_NL | Libet | Volgens de tekst bewijst het onderzoek van Libet dat mensen geen vrije wil hebben.
+MORFOLOGIK_RULE_NL_NL | Licinius | In 313 maakten de keizers Constantijn en Licinius in Milaan een afspraak. Iedereen in het rijk mocht vrij zijn eigen godsdienst volgen, ook de christenen.
 MORFOLOGIK_RULE_NL_NL | Licinius | In 313 sloten keizer Constantijn en zijn medekeizer Licinius in Milaan een afspraak over godsdienst.
 MORFOLOGIK_RULE_NL_NL | Line-eilanden | Een deel van Kiribati (de Line-eilanden) heeft tijdzone UTC+14, de vroegste ter wereld. Daar begint 25 december het eerst.
 MORFOLOGIK_RULE_NL_NL | Ljouwert | Leeuwarden ligt in het noorden. In het Fries heet de stad Ljouwert.
@@ -385,6 +397,8 @@ MORFOLOGIK_RULE_NL_NL | Rapido | De bekende voetballer Kevin draagt altijd sport
 MORFOLOGIK_RULE_NL_NL | Rapido | De schrijver vergelijkt Rapido niet met de schoenen van andere merken
 MORFOLOGIK_RULE_NL_NL | Rathausplatz | Christkindlmarkt op het Rathausplatz
 MORFOLOGIK_RULE_NL_NL | Rathausplatz | Dresden heeft de Striezelmarkt (sinds 1434), Neurenberg de Christkindlesmarkt, Straatsburg de Christkindelsmärik en Wenen de markt op het Rathausplatz.
+MORFOLOGIK_RULE_NL_NL | Reducenten | Reducenten sluiten de kringloop: zonder hen blijven dode bladeren liggen en raken de mineralen op.
+MORFOLOGIK_RULE_NL_NL | Reducenten | Reducenten: ze breken dode resten af.
 MORFOLOGIK_RULE_NL_NL | Regionalverband | Historisch feit: Ruhrgebied, steenkool en staal in de 19e en 20e eeuw (Regionalverband Ruhr)
 MORFOLOGIK_RULE_NL_NL | Reindeer | Encyclopaedia Britannica, Rudolph the Red-Nosed Reindeer
 MORFOLOGIK_RULE_NL_NL | Riches | Gebroeders Van Limburg, Très Riches Heures, 1412-1416. Publiek domein
@@ -424,6 +438,7 @@ MORFOLOGIK_RULE_NL_NL | Sveriges | Sveriges Television (SVT)
 MORFOLOGIK_RULE_NL_NL | Sweller | Kirschner, Sweller en Clark (2006), Why minimal guidance during instruction does not work: caseresources.hsph.harvard.edu
 MORFOLOGIK_RULE_NL_NL | Television | Sveriges Television (SVT)
 MORFOLOGIK_RULE_NL_NL | Thank | Thank you
+MORFOLOGIK_RULE_NL_NL | Theodosius | Dat werd pas later, onder Theodosius, de staatsgodsdienst.
 MORFOLOGIK_RULE_NL_NL | Theodosius | In 313 kregen christenen onder Constantijn vrijheid van godsdienst. Rond 380 maakte keizer Theodosius het christendom tot staatsgodsdienst. Nero vervolgde juist
 MORFOLOGIK_RULE_NL_NL | Theodosius | Keizer Theodosius maakte het rond 380 tot staatsgodsdienst.
 MORFOLOGIK_RULE_NL_NL | Theodosius | Twee gebeurtenissen: rond 112 liet de bestuurder Plinius christenen straffen die weigerden te offeren. In 380 bepaalde keizer Theodosius welk geloof alle onderd
@@ -439,6 +454,7 @@ MORFOLOGIK_RULE_NL_NL | Thucydides | De Atheense leider Pericles hield in 431 v.
 MORFOLOGIK_RULE_NL_NL | Thucydides | De Atheense leider Pericles in een toespraak uit 431 v.C., zoals de geschiedschrijver Thucydides die opschreef (vrij vertaald): “Onze staatsvorm heet democratie
 MORFOLOGIK_RULE_NL_NL | Thucydides | De Atheense leider Pericles zei in 431 v.C. volgens Thucydides (vrij vertaald): “Bij ons is het bestuur in handen van velen, niet van weinigen.”
 MORFOLOGIK_RULE_NL_NL | Thucydides | De Atheense leider Pericles zei in 431 v.C. volgens Thucydides (vrij vertaald): “Onze staatsvorm heet democratie, omdat het bestuur in handen is van velen.”
+MORFOLOGIK_RULE_NL_NL | Thucydides | Vrij weergegeven naar een toespraak van Pericles (431 v.C.), zoals Thucydides die opschreef: Ons bestuur ligt in handen van de velen, niet van enkelen. Daarom h
 MORFOLOGIK_RULE_NL_NL | Timeanddate | Timeanddate, zonnewende in december
 MORFOLOGIK_RULE_NL_NL | Tired | Tired betekent moe. Hungry is hongerig en happy is blij.
 MORFOLOGIK_RULE_NL_NL | Tió | De Tió de Nadal is een houtblok met een gezicht en een dekentje. Kinderen "voeren" het in december. Met kerst slaan ze erop en zingen ze, en dan "geeft" het sno
@@ -446,17 +462,20 @@ MORFOLOGIK_RULE_NL_NL | Tió | Wat is de Tió de Nadal, een gewoonte in Cataloni
 MORFOLOGIK_RULE_NL_NL | Toetsklaar | Toetsklaar: één poging en geen hint, net als in de echte toets.
 MORFOLOGIK_RULE_NL_NL | Topo-overhoring | Topo-overhoring oefenen
 MORFOLOGIK_RULE_NL_NL | Tordesillas | Rond 1500 verdeelden Spanje en Portugal in het Verdrag van Tordesillas de nieuw ontdekte gebieden. Brazilië viel aan de kant van Portugal.
+MORFOLOGIK_RULE_NL_NL | Traiectum | De limes was de grens van het Romeinse Rijk. Langs de Rijn stonden castella zoals in Utrecht (Traiectum) en Valkenburg.
 MORFOLOGIK_RULE_NL_NL | Traiectum | Rond het jaar 50 bouwden de Romeinen een fort, Traiectum, bij een plek waar je de Rijn kon oversteken.
 MORFOLOGIK_RULE_NL_NL | Traiectum | Utrecht begon rond het jaar 50 als het Romeinse fort Traiectum, bij een oversteekplaats over de Rijn.
 MORFOLOGIK_RULE_NL_NL | Très | Gebroeders Van Limburg, Très Riches Heures, 1412-1416. Publiek domein
 MORFOLOGIK_RULE_NL_NL | Tørrissen | Bjørn Christian Tørrissen, 2016. CC BY-SA 4.0
 MORFOLOGIK_RULE_NL_NL | U-dal | Een gletsjer maakt een breed U-dal. Deze rechte wand is een breuk in de aardkorst.
+MORFOLOGIK_RULE_NL_NL | V-dal | De rivier stroomt snel door een smal V-dal in de bergen
 MORFOLOGIK_RULE_NL_NL | V-dal | Een V-dal wordt uitgeslepen door een rivier, niet door ijs.
 MORFOLOGIK_RULE_NL_NL | Varanasi | De Ganges (D) in India is voor hindoes een heilige rivier. In Varanasi baden pelgrims in het water.
 MORFOLOGIK_RULE_NL_NL | Varanasi | In de stad Varanasi aan de Ganges baden elke dag duizenden gelovigen in de heilige rivier.
 MORFOLOGIK_RULE_NL_NL | Varanasi | Varanasi aan de rivier de Ganges, India.
 MORFOLOGIK_RULE_NL_NL | Victorovich | Schekinov Alexey Victorovich, 2010. CC BY-SA 3.0
 MORFOLOGIK_RULE_NL_NL | Viinamäki | Santeri Viinamäki, 2016. CC BY-SA 4.0
+MORFOLOGIK_RULE_NL_NL | Vindolanda | In Vindolanda, een Romeins fort in Noord-Engeland, zijn houten schrijfplankjes gevonden. Ze laten zien dat daar rond 100 n.C. een eenheid Bataafse soldaten lag.
 MORFOLOGIK_RULE_NL_NL | Vondelkerk | Brand in de toren van de Vondelkerk, Amsterdam (1 januari 2026)
 MORFOLOGIK_RULE_NL_NL | Vondelkerk | De Vondelkerk
 MORFOLOGIK_RULE_NL_NL | Vondelkerk | Het ging om de Vondelkerk in Amsterdam, bij het Vondelpark.
@@ -515,6 +534,7 @@ MORFOLOGIK_RULE_NL_NL | apple | A of an? ... apple Antwoord: an apple
 MORFOLOGIK_RULE_NL_NL | apple | Begint het woord met een klinkerklank, zoals de a van apple? Dan schrijf je an.
 MORFOLOGIK_RULE_NL_NL | april-meistakingen | De april-meistakingen van 1943
 MORFOLOGIK_RULE_NL_NL | banana | Apple is appel, banana is banaan en milk is melk.
+MORFOLOGIK_RULE_NL_NL | bb | Bb × Bb geeft BB, Bb, Bb en bb. Alleen bb geeft blauw: 1 op 4.
 MORFOLOGIK_RULE_NL_NL | belplek | "Daarvoor kan de school een vaste belplek of een computer in de mediatheek regelen." Zo weerlegt de schrijver het tegenargument.
 MORFOLOGIK_RULE_NL_NL | belplek | Daarvoor kan de school een vaste belplek of een computer in de mediatheek regelen.
 MORFOLOGIK_RULE_NL_NL | biggest | Engels groep 8: de past simple: regelmatig (played) en onregelmatig (went), was en were, did en didn't, vergelijken: bigger, the biggest, more beautiful
@@ -606,6 +626,7 @@ MORFOLOGIK_RULE_NL_NL | dyslexiemodus | Is er hulp voor kinderen met dyslexie of
 MORFOLOGIK_RULE_NL_NL | dyslexiemodus | Ja. In uw account zet u per kind de dyslexiemodus of de dyscalculiemodus aan. Dyslexiemodus: in de meeste vakken worden de vragen voorgelezen, uw kind krijgt ex
 MORFOLOGIK_RULE_NL_NL | dîner | Klopt. Diner komt uit het Frans (dîner). Daarom spreek je het uit als "die-nee".
 MORFOLOGIK_RULE_NL_NL | eggt | Middeleeuwse miniatuur: een boer zaait en een ander eggt een akker, met een kasteel aan de overkant van een rivier.
+MORFOLOGIK_RULE_NL_NL | ein | Een leus in nazi-Duitsland luidde: “Ein Volk, ein Reich, ein Führer.” Dat betekent: één volk, één rijk, één leider.
 MORFOLOGIK_RULE_NL_NL | elephant | Kies het goede woord: An elephant is ... than a dog. (bigger / more big)
 MORFOLOGIK_RULE_NL_NL | elephant | Kies het goede woord: An elephant is ... than a dog. (bigger / more big) Antwoord: bigger
 MORFOLOGIK_RULE_NL_NL | emancipatiewet | Uit de emancipatiewet van 1862, in eigen woorden: de slavernij in Suriname en op de Antillen eindigt op 1 juli 1863. In Suriname moeten de vrijgemaakte mensen n
@@ -682,11 +703,14 @@ MORFOLOGIK_RULE_NL_NL | kabinet-Jetten | Rijksoverheid, kabinet-Jetten
 MORFOLOGIK_RULE_NL_NL | kabinet-Jetten | Rijksoverheid, kabinet-Jetten beëdigd
 MORFOLOGIK_RULE_NL_NL | klassenapp | Als ik mijn leerlingen vraag hoe hun weekend was, krijg ik in de klassenapp een duim, een lachend gezichtje of hooguit "ff chillen".
 MORFOLOGIK_RULE_NL_NL | ko-ning | Zeg het woord langzaam: ko-ning. Je hoort ng.
+MORFOLOGIK_RULE_NL_NL | krachtarm | Dan zou de krachtarm acht keer zo lang zijn.
+MORFOLOGIK_RULE_NL_NL | krachtarm | Dan zou de krachtarm maar twee keer zo lang zijn.
 MORFOLOGIK_RULE_NL_NL | le | Il est né, le divin Enfant
 MORFOLOGIK_RULE_NL_NL | lived | 've lived
 MORFOLOGIK_RULE_NL_NL | lived | ’ve lived
 MORFOLOGIK_RULE_NL_NL | lois | Uit De l’esprit des lois (1748), vrij vertaald: “Er is geen vrijheid als de rechtsprekende macht niet gescheiden is van de wetgevende en de uitvoerende macht.”
 MORFOLOGIK_RULE_NL_NL | l’esprit | Uit De l’esprit des lois (1748), vrij vertaald: “Er is geen vrijheid als de rechtsprekende macht niet gescheiden is van de wetgevende en de uitvoerende macht.”
+MORFOLOGIK_RULE_NL_NL | mercatorkaart | Wat is het nadeel van de mercatorkaart?
 MORFOLOGIK_RULE_NL_NL | mierenweg | Zo ontstaat er een echte mierenweg.
 MORFOLOGIK_RULE_NL_NL | mosblaadje | Cellen van een mosblaadje onder de microscoop.
 MORFOLOGIK_RULE_NL_NL | mouse | Vergelijk dingen in het Engels: Which is bigger, a cat or a mouse?
@@ -799,9 +823,14 @@ MORFOLOGIK_RULE_NL_NL | popsicle | Daarom heet een ijslolly in Amerika nog steed
 MORFOLOGIK_RULE_NL_NL | popsicle | Klik op de zin die uitlegt waar de naam popsicle vandaan komt.
 MORFOLOGIK_RULE_NL_NL | popsicle | Zijn kinderen noemden de ijsjes "pop's sicle": de ijsjes van papa. Zo ontstond de naam popsicle.
 MORFOLOGIK_RULE_NL_NL | prefers-reduced-motion | (prefers-reduced-motion: reduce)
+MORFOLOGIK_RULE_NL_NL | pushfactor | Droogte is een reden om weg te gaan: een pushfactor.
+MORFOLOGIK_RULE_NL_NL | pushfactor | Een pullfactor trekt mensen naar een nieuwe plek. Een pushfactor duwt ze weg van de oude plek.
 MORFOLOGIK_RULE_NL_NL | pushfactor | Een pushfactor duwt je weg uit je eigen land. Een pullfactor trekt je naar een nieuw land.
 MORFOLOGIK_RULE_NL_NL | pushfactor | Een vluchteling vertelt: “In mijn stad werd gevochten en onze school werd gebombardeerd. We zijn met het hele gezin vertrokken.” Welke factor is een pushfactor 
+MORFOLOGIK_RULE_NL_NL | pushfactor | Geweld duwt mensen weg en is ook een pushfactor.
+MORFOLOGIK_RULE_NL_NL | pushfactor | Te weinig land is een reden om te vertrekken, dus een pushfactor.
 MORFOLOGIK_RULE_NL_NL | pushfactor | Welke factor is een pushfactor bij migratie?
+MORFOLOGIK_RULE_NL_NL | pushfactoren | Oorlog en vervolging zijn voorbeelden van pushfactoren.
 MORFOLOGIK_RULE_NL_NL | père | père noël
 MORFOLOGIK_RULE_NL_NL | raining | Rain is regen. It is raining betekent dat het nu regent.
 MORFOLOGIK_RULE_NL_NL | raining | Wat betekent "It is raining"?
@@ -836,6 +865,7 @@ MORFOLOGIK_RULE_NL_NL | sicle | Zijn eigen kinderen noemden ze "pop's sicle": de
 MORFOLOGIK_RULE_NL_NL | sicle | Zijn kinderen noemden de ijsjes "pop's sicle": de ijsjes van papa. Zo ontstond de naam popsicle.
 MORFOLOGIK_RULE_NL_NL | since | Met since en iets dat nog doorloopt gebruik je de present perfect: I have lived here since 2020. In het Nederlands zeg je "ik woon", maar I live here since 2020
 MORFOLOGIK_RULE_NL_NL | some | There is, there are, some en any
+MORFOLOGIK_RULE_NL_NL | spreidingsrug | Bij een spreidingsrug, zoals midden in de Atlantische Oceaan, stroomt magma omhoog. Dat stolt tot nieuwe aardkorst.
 MORFOLOGIK_RULE_NL_NL | stocking | Het woord stocking is Engels.
 MORFOLOGIK_RULE_NL_NL | stocking | In Engeland en Amerika hangen kinderen een grote sok op, de stocking. Father Christmas of Santa stopt er in de verhalen cadeautjes in.
 MORFOLOGIK_RULE_NL_NL | stocking | In Engeland en Amerika maken kinderen een grote sok vast aan de schoorsteenmantel of het bed: de stocking. Father Christmas of Santa stopt er in de verhalen cad
@@ -898,10 +928,12 @@ MORFOLOGIK_RULE_NL_NL | topovragen | Vijf topovragen voor groep 5
 MORFOLOGIK_RULE_NL_NL | topovragen | Vijf topovragen voor groep 6
 MORFOLOGIK_RULE_NL_NL | topovragen | Vijf topovragen voor groep 7
 MORFOLOGIK_RULE_NL_NL | topovragen | Vijf topovragen voor groep 8
+MORFOLOGIK_RULE_NL_NL | touwdelen | Bij een losse katrol rust de last op twee touwdelen. De kracht halveert, de afstand verdubbelt.
 MORFOLOGIK_RULE_NL_NL | tuinkersonderzoek | Het tuinkersonderzoek van klas 2C
 MORFOLOGIK_RULE_NL_NL | tussengesprek | Na zes weken een tussengesprek en aan het eind een evaluatie, met de cijfers uit het dashboard.
 MORFOLOGIK_RULE_NL_NL | two | One, two, three, four: één, twee, drie, vier.
 MORFOLOGIK_RULE_NL_NL | ug | Aan het eind hoor je "ug". Dat schrijf je meestal als -ig.
+MORFOLOGIK_RULE_NL_NL | uienrok | Waarom heeft een cel van een uienrok geen bladgroenkorrels?
 MORFOLOGIK_RULE_NL_NL | uitgiftedag | Op de uitgiftedag zorgen ze ervoor dat iedereen zijn pakket krijgt.
 MORFOLOGIK_RULE_NL_NL | us | Me, him, her, us en them
 MORFOLOGIK_RULE_NL_NL | us | Na een werkwoord zoals help gebruik je me, him, her, us of them.
@@ -935,6 +967,7 @@ MORFOLOGIK_RULE_NL_NL | who | Engels brugklas: present simple of present continu
 MORFOLOGIK_RULE_NL_NL | who | Vraagwoorden: who, what, where, when, why en how
 MORFOLOGIK_RULE_NL_NL | why | Engels brugklas: present simple of present continuous?, de toekomst met going to, vraagwoorden: who, what, where, when, why en how
 MORFOLOGIK_RULE_NL_NL | why | Vraagwoorden: who, what, where, when, why en how
+MORFOLOGIK_RULE_NL_NL | windbestoven | Waarom hebben windbestoven planten zoals grassen kleine, onopvallende bloemen?
 MORFOLOGIK_RULE_NL_NL | wolfabrikant | Eise Eisinga, een wolfabrikant uit Franeker, bouwde tussen 1774 en 1781 in zijn huiskamer een bewegend model van het zonnestelsel. Hij wilde mensen laten zien d
 MORFOLOGIK_RULE_NL_NL | x-coördinaat | Bij spiegelen in de y-as verandert alleen het teken van de x-coördinaat.
 MORFOLOGIK_RULE_NL_NL | x-coördinaat | Naar rechts verandert de x-coördinaat, omhoog of omlaag verandert de y-coördinaat.
@@ -977,9 +1010,15 @@ NAAM_FOUT_GESPELD | Michail Gorbatsjov | Vanaf 1985 voerde Michail Gorbatsjov he
 NB_2 | NB | Een stad ligt op ongeveer 41° NB en 2° OL. Welke stad is dat?
 NB_2 | NB | Lissabon ligt op ongeveer 39° NB en 9° WL: ten westen van de nulmeridiaan, aan de Atlantische Oceaan.
 NB_2 | NB | Marseille ligt op ongeveer 43° NB en 5° OL: iets noordelijker en oostelijker.
+NB_2 | NB | Moskou ligt op ongeveer 56° NB en 38° OL, veel oostelijker.
 NB_2 | NB | Mumbai ligt op ongeveer 19° NB en 73° OL: noordelijk en oostelijk.
 NB_2 | NB | NB is noorderbreedte (ten noorden van de evenaar), OL is oosterlengte (ten oosten van de nulmeridiaan door Greenwich). Barcelona ligt op ongeveer 41° NB en 2° O
+NB_2 | NB | Nederland ligt tussen ongeveer 51° en 53° NB en tussen 3° en 7° OL. Utrecht ligt in het midden van het land.
+NB_2 | NB | Nederland ligt ver van de evenaar, rond 52° NB.
+NB_2 | NB | New York ligt op ongeveer 41° NB en ten westen van de nulmeridiaan (74° WL).
 NB_2 | NB | New York ligt wel op westerlengte, maar op ongeveer 41° NB, dus op het noordelijk halfrond.
+NB_2 | NB | Op 21 juni is het noordelijk halfrond het meest naar de zon gekanteld. De zon staat dan loodrecht boven de Kreeftskeerkring (ongeveer 23,5° NB).
+NB_2 | NB | Welke plaats ligt op ongeveer 52° NB en 5° OL?
 NL_CHECKCASE_ANNO_DOMINI | Anno Domini | Encyclopaedia Britannica, Anno Domini
 NL_CHECKCASE_DE_TELEGRAAF | De telegraaf | De telegraaf
 NL_CHECKCASE_DE_TELEGRAAF | De telegraaf | De telegraaf, waarmee schepen berichten stuurden
@@ -988,6 +1027,7 @@ NL_CHECKCASE_DR_ | Dr. | Encyclopaedia Britannica, Dr. Seuss
 NL_CHECKCASE_DR_ | Dr. | In "How the Grinch Stole Christmas!" van Dr. Seuss wil de groene Grinch kerst stelen van de inwoners van Whoville.
 NL_CHECKCASE_DR_ | Dr. | Over welke figuur gaat het boek van Dr. Seuss uit 1957 dat kerst wil stelen?
 NL_CHECKCASE_JR | Jr | Ernest McGray, Jr., CC BY-SA 2.0
+NL_CHECKCASE_KONINGIN | Koningin | Een verzonnen voorbeeld (1898). Een gedicht bij de inhuldiging van koningin Wilhelmina: “Ons aller hart klopt voor U, Koningin. Nooit was een vorstin zo geliefd
 NL_CHECKCASE_OMA | Oma | De zin ervoor is "Oma is jarig." De taart is dus voor oma.
 NL_CHECKCASE_OMA | Oma | Wij vieren Kerst bij Opa en Oma.
 NL_CHECKCASE_OPA | Opa | In alinea 2 staat: "Opa keek me aan alsof ik had voorgesteld om zelf de koeien te gaan melken." Wat bedoelt de schrijver?
@@ -1079,14 +1119,19 @@ NL_SIMPLE_REPLACE_EN_T | en t | Twijfelt uw kind tussen d en t? Laat het woord l
 NL_SIMPLE_REPLACE_EN_T | en t | Werkwoordsvormen met d en t (vindt, vind jij)
 NL_SIMPLE_REPLACE_EUROPA | europa | Europese Unie, lijst van lidstaten (european-union.europa.eu)
 NL_SIMPLE_REPLACE_EUROPA | europa | Europese Unie, lijst van lidstaten (european-union.europa.eu): Noorwegen en Zwitserland geen lid
+NL_SIMPLE_REPLACE_FAIRTRADE | fairtrade | Eerlijke handel (fairtrade) wil boeren een betere prijs geven.
 NL_SIMPLE_REPLACE_FF | ff | Aan iemand die je niet goed kent, schrijf je netjes en zonder afkortingen zoals "hoi" of "ff".
 NL_SIMPLE_REPLACE_FF | ff | Aan iemand die je niet goed kent, schrijf je netjes en zonder woorden als "hoi" en afkortingen als "ff".
 NL_SIMPLE_REPLACE_FF | ff | Als ik mijn leerlingen vraag hoe hun weekend was, krijg ik in de klassenapp een duim, een lachend gezichtje of hooguit "ff chillen".
 NL_SIMPLE_REPLACE_FRYSLÂN | Fryslân | Dokkum ligt in Friesland (Fryslân). Het is een van de elf steden van de Elfstedentocht.
+NL_SIMPLE_REPLACE_FRYSLÂN | Fryslân | in Fryslân is het Fries naast het Nederlands erkend.
+NL_SIMPLE_REPLACE_HONGER_LEIDEN | honger leiden | Boeren waren afhankelijk van hun oogst en vee. Een droog jaar of ziekte kon tot honger leiden. Ook verspreidden ziekten zich makkelijker in dorpen.
+NL_SIMPLE_REPLACE_HONGER_LEIDEN | honger leiden | Waarom kan een slechte oogst in een arm land tot honger leiden en in Nederland niet?
 NL_SIMPLE_REPLACE_MET_WORD | met word | Taal in groep 6: werkwoordspelling met word en wordt, de verleden tijd met 't kofschip, de persoonsvorm en leenwoorden. Met voorbeelden, uitleg en tips.
 NL_SIMPLE_REPLACE_PAARD_EN_WAGEN_ | paard en wagen. | De trein was veel sneller dan paard en wagen.
 NL_SIMPLE_REPLACE_PAARD_EN_WAGEN_ | paard en wagen. | Er volgt een tegenstelling met paard en wagen.
 NL_SIMPLE_REPLACE_ST_ | st. | Het is een schuur voor dieren. Het woord begint met st.
+NL_SIMPLE_REPLACE_VER_TREKKEN | ver trekken | Je moet het touw juist twee keer zo ver trekken.
 NL_SIMPLE_REPLACE_VOOR__EN | voor -en | Kijk naar het hele werkwoord: verven. Welke letter staat er voor -en? Zit die in ’t kofschip?
 NL_SIMPLE_REPLACE_WORDT_JIJ | wordt jij | Taal groep 7: voltooid deelwoord met d of t (gefietst, gehoord), word jij of wordt jij, onderwerp en persoonsvorm
 NL_SIMPLE_REPLACE_WORDT_JIJ | wordt jij | Taal in groep 7: het voltooid deelwoord (gefietst, gehoord), word jij of wordt jij, het onderwerp en komma's in een opsomming. Met voorbeelden, uitleg en tips.
@@ -1151,14 +1196,17 @@ T2 | 't | Taal oefenen groep 6: werkwoordspelling, 't kofschip en zinsdelen · O
 T2 | 't | Vanaf groep 4 gaat het om spellingregels: ei of ij, een d of een t aan het eind, verkleinwoorden en meervouden. Later komen werkwoorden: word of wordt, en de ve
 T2 | 't | Verleden tijd met 't kofschip (werkte, speelde)
 T2 | 't | Wat is 't kofschip?
+U | U | Een verzonnen voorbeeld (1898). Een gedicht bij de inhuldiging van koningin Wilhelmina: “Ons aller hart klopt voor U, Koningin. Nooit was een vorstin zo geliefd
 VE | ve | 've lived
 VE | ve | ’ve lived
 VEEL_DAGEN | 1440 minuten | Een etmaal is 24 uur = 1440 minuten.
 VEEL_DAGEN | 3600 seconden | Een uur heeft 3600 seconden. Van km/u naar m/s deel je door 3,6.
 VINDT_IK | Staat | Staat jij achter de persoonsvorm, dan valt de t weg: word jij.
 VLAKBIJ | dichtbij | De maan staat dichtbij, geeft zelf geen licht en heeft geen lucht, en in 1969 liep er de eerste mens op.
+VLAKBIJ | dichtbij | Het binnenland van Australië is woestijn: weinig water en weinig werk. Aan de kust zijn het klimaat milder, de havens dichtbij en de banen in de steden.
 VLAKBIJ | dichterbij | De sirene komt dichterbij en de lichten zijn in haar straat. Je kunt concluderen dat de brandweer daar moest zijn.
 VLAKBIJ | dichterbij | Met de trein konden mensen en goederen veel sneller reizen. Markten in andere steden kwamen dichterbij, en dat liet handel en industrie groeien.
+VLAKBIJ | vlakbij | Waarom is het grondwater in de duinen zoet, terwijl de zee vlakbij zout is?
 WEEKDAGEN_MAANDEN | Augustus | De volkstelling van Augustus
 WEEKDAGEN_MAANDEN | Maandag | Wat betekent "Monday"? Antwoord: Maandag
 WERD_VERWAARLOOST | zijn minst sterk verkleint | "Of op zijn minst sterk verkleint": de schrijver zou ook tevreden zijn als het verschil kleiner wordt.

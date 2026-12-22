@@ -87,7 +87,7 @@
      ['Geclusterd langs de kust', 'De boerderijen liggen niet bij elkaar aan de kust, maar los over het hele gebied.']],
     'Verspreid betekent dat de dingen los van elkaar over een gebied liggen, zoals boerderijen op het platteland met elk een eigen stuk land.',
     { bron: 'Op een kaart van de Achterhoek zie je losse boerderijen. Ze liggen elk midden tussen hun eigen weilanden en akkers, ver van elkaar.' });
-  n3('A.3.3', 'Wat is de beste verklaring voor dit patroon?', 'Dichtbij de kust zijn havens, handel en werk.',
+  n3('A.3.3', 'Wat is de beste verklaring voor dit patroon?', 'Dicht bij de kust zijn havens, handel en werk.',
     [['In het binnenland is het altijd te koud om te wonen.', 'Het binnenland van Australië is juist heet en droog, niet koud.'],
      ['De overheid verbiedt wonen in het binnenland.', 'Er is geen verbod; mensen kiezen zelf waar werk en water is.'],
      ['Langs de kust is de grond het vruchtbaarst van de wereld.', 'Dat verklaart het patroon niet; het gaat om klimaat, water en werk.']],
@@ -519,7 +519,7 @@
     'In Zwitserland spreekt iedereen dezelfde taal.', false, 'in Zwitserland zijn er vier landstalen: Duits, Frans, Italiaans en Reto-Romaans.');
   jo3('B.5.1', [['Een rivier kan een natuurlijke grens tussen twee landen vormen.', true], ['Grenzen tussen landen veranderen nooit.', false], ['Veel grenzen in Afrika zijn getrokken door Europese landen.', true]],
     'Grenzen veranderen wel, bijvoorbeeld na oorlogen of als een land uit elkaar valt, zoals Joegoslavië.');
-  vo3('B.5.3', 'Zet deze stappen in de Europese samenwerking in de goede volgorde.', ['Zes landen gaan samenwerken bij kolen en staal', 'De Europese Economische Gemeenschap ontstaat', 'Het verdrag van Maastricht maakt er de Europese Unie van', 'Twaalf landen gaan met euromunten en -biljetten betalen'],
+  vo3('B.5.3', 'Zet deze stappen in de Europese samenwerking in de goede volgorde.', ['Zes landen gaan samenwerken bij kolen en staal', 'De Europese Economische Gemeenschap ontstaat', 'Het Verdrag van Maastricht maakt er de Europese Unie van', 'Twaalf landen gaan met euromunten en -biljetten betalen'],
     'Kolen en staal (1951), EEG (1957), Maastricht (1992), euromunten en -biljetten (2002).');
 
   // ===== B.6 Endogene en exogene krachten =====

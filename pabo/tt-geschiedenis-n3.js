@@ -627,7 +627,7 @@
      ['Den Haag', 'Den Haag was geen handelsstad met Hanzerechten.'],
      ['Eindhoven', 'Eindhoven was toen een klein stadje zonder Hanzehandel.']],
     'Hanzesteden in Nederland lagen vooral aan de IJssel en de Zuiderzee, zoals Deventer, Zutphen, Kampen en Zwolle.');
-  n3('B.6.2', 'Wat laat dit schilderij-onderwerp zien over de Republiek?', 'Rijke burgers lieten zich vastleggen als belangrijke mensen.',
+  n3('B.6.2', 'Wat laat het onderwerp van dit schilderij zien over de Republiek?', 'Rijke burgers lieten zich vastleggen als belangrijke mensen.',
     [['Alleen koningen lieten zich schilderen.', 'In de Republiek lieten juist burgers zich schilderen.'],
      ['Schilders mochten alleen kerken schilderen.', 'Na de Reformatie maakten schilders juist veel ander werk.'],
      ['Iedereen in de Republiek was rijk.', 'Er was ook veel armoede; rijke burgers kochten de kunst.']],
@@ -693,11 +693,11 @@
     'Na razzia’s in Amsterdam legden duizenden mensen het werk neer. Het was een van de weinige massale protesten tegen de Jodenvervolging in bezet Europa.',
     { bron: 'Op 25 en 26 februari 1941 legden tienduizenden mensen in en rond Amsterdam het werk neer. Kort daarvoor waren honderden Joodse mannen opgepakt en weggevoerd.' });
   n3('B.10.2', 'Waarom was de Cubacrisis van 1962 zo gevaarlijk?', 'De VS en de Sovjet-Unie stonden op het randje van een kernoorlog.',
-    [['Cuba wilde de VS binnenvallen.', 'Het ging om Sovjet-raketten op Cuba, niet om een Cubaanse inval.'],
+    [['Cuba wilde de VS binnenvallen.', 'Het ging om raketten van de Sovjet-Unie op Cuba, niet om een Cubaanse inval.'],
      ['Er dreigde een burgeroorlog in Europa.', 'De crisis speelde zich af rond Cuba.'],
      ['De VN wilden Cuba opheffen.', 'Dat speelde niet.']],
     'De Sovjet-Unie plaatste kernraketten op Cuba, vlak bij de VS. Na dertien spannende dagen werden ze weggehaald.',
-    { bron: 'In oktober 1962 ontdekten Amerikaanse spionagevliegtuigen lanceerplaatsen voor Sovjet-raketten op Cuba. President Kennedy liet de zee rond Cuba blokkeren.' });
+    { bron: 'In oktober 1962 ontdekten Amerikaanse spionagevliegtuigen lanceerplaatsen voor raketten van de Sovjet-Unie op Cuba. President Kennedy liet de zee rond Cuba blokkeren.' });
   n3('B.10.3', 'Welke verandering laat deze bron zien?', 'Vrouwen gingen vaker werken en studeren.',
     [['Vrouwen mochten minder vaak werken.', 'De bron laat juist meer werkende vrouwen zien.'],
      ['Vrouwen kregen pas in deze tijd kiesrecht.', 'Kiesrecht hadden vrouwen al sinds 1919.'],

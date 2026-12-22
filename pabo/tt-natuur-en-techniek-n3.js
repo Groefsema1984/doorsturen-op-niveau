@@ -198,9 +198,9 @@
     'Plantencellen hebben ook een celwand, een grote vacuole en bladgroenkorrels. Dierlijke cellen niet.',
     { bron: 'Onder de microscoop bekijkt een leerling een cel uit een blad van waterpest en een cel van het wangslijmvlies.' });
   n3('B.1.1', 'Bij welke taak van de cel speelt de celkern de hoofdrol?', 'Bij het doorgeven van erfelijke eigenschappen',
-    [['Hij maakt suiker met behulp van zonlicht.', 'Dat doen bladgroenkorrels.'],
-     ['Hij geeft de plantencel stevigheid en een vaste vorm.', 'Dat doet de celwand.'],
-     ['Hij laat stoffen de cel in en uit.', 'Dat doet het celmembraan.']],
+    [['Bij het maken van suiker met zonlicht', 'Dat doen bladgroenkorrels.'],
+     ['Bij het stevig maken van de plantencel', 'Dat doet de celwand.'],
+     ['Bij het doorlaten van stoffen de cel in en uit', 'Dat doet het celmembraan.']],
     'In de kern liggen de chromosomen met het DNA. Die bepalen wat de cel doet.');
   n3('B.1.1', 'Waarom heeft een cel van een uienrok geen bladgroenkorrels?', 'Een ui groeit onder de grond, zonder licht.',
     [['Uien zijn geen planten.', 'Een ui is wel een plant.'],
@@ -272,7 +272,7 @@
      ['Waterplanten ademen niet.', 'Ze ademen wel, maar dat zie je hier niet.'],
      ['Planten nemen in het licht zuurstof op.', 'De belletjes komen juist uit de plant.']],
     'De belletjes zijn zuurstof uit fotosynthese. Zonder licht stopt de fotosynthese.',
-    { bron: 'Een waterpest-takje staat in een bak water. In fel licht stijgen er veel belletjes op. In het donker stoppen de belletjes.' });
+    { bron: 'Een takje waterpest staat in een bak water. In fel licht stijgen er veel belletjes op. In het donker stoppen de belletjes.' });
   n3('B.2.2', 'Waar in het lichaam gaat zuurstof van de lucht naar het bloed?', 'In de longblaasjes',
     [['In de luchtpijp', 'De luchtpijp voert lucht aan, daar gebeurt geen gaswisseling.'],
      ['In het hart', 'Het hart pompt bloed, maar wisselt geen gassen uit.'],
@@ -467,7 +467,7 @@
     { bron: 'Eeneiige tweelingen die apart opgroeiden, zijn vaak bijna even lang. Wie als kind veel minder te eten kreeg, werd soms een paar centimeter kleiner.' });
   n3('B.5.6', 'Wat laat dit voorbeeld zien over evolutie?', 'Door selectie werd de donkere vorm vaker in een vervuilde omgeving.',
     [['De vlinders veranderden zelf van kleur om zich te verstoppen.', 'Een dier kan zijn kleur niet kiezen; selectie werkt op bestaande variatie.'],
-     ['De roet maakte de vlinders zwart.', 'De kleur is erfelijk, niet door roet.'],
+     ['Het roet maakte de vlinders zwart.', 'De kleur is erfelijk, niet door roet.'],
      ['Vogels aten liever donkere vlinders.', 'Vogels zagen juist de lichte vlinders beter.']],
     'Er was al variatie in kleur. De vlinders die minder opvielen, overleefden vaker en kregen meer jongen.',
     { bron: 'In Engeland waren berkenspanners vroeger vooral licht. Na de komst van fabrieken werden boomstammen zwart van roet. Daarna werden donkere berkenspanners steeds vaker gevonden.' });
@@ -709,8 +709,8 @@
     { tabel: { kop: ['Stof', 'Dichtheid'], rijen: [['ei', 'ongeveer 1,03 g/cm³'], ['kraanwater', '1,00 g/cm³'], ['heel zout water', 'ongeveer 1,10 g/cm³']] } });
   n3('B.9.5', 'Hoeveel kracht heb je nodig om de last op te tillen met deze hefboom?', '100 N',
     [['400 N', 'Dat is de last zelf; de hefboom maakt het lichter.'],
-     ['200 N', 'Dan zou de kracht-arm maar twee keer zo lang zijn.'],
-     ['50 N', 'Dan zou de kracht-arm acht keer zo lang zijn.']],
+     ['200 N', 'Dan zou de krachtarm maar twee keer zo lang zijn.'],
+     ['50 N', 'Dan zou de krachtarm acht keer zo lang zijn.']],
     'Kracht × arm = last × arm. Kracht × 2 m = 400 N × 0,5 m. Kracht = 200 : 2 = 100 N.',
     { bron: 'Met een koevoet til je een steen van 400 N op. De steen zit 0,5 m van het draaipunt. Jij duwt 2 m van het draaipunt.' });
   n3('B.9.5', 'Wat is het voordeel van een losse katrol bij het optillen van een emmer?', 'Je hebt maar de helft van de kracht nodig.',
@@ -754,7 +754,7 @@
   n3('B.10.2', 'Welk hemellichaam is een ster?', 'De zon',
     [['De maan', 'De maan geeft zelf geen licht.'],
      ['Mars', 'Mars is een planeet.'],
-     ['De Poolster is een planeet.', 'De Poolster is wel een ster, maar deze keuze noemt haar een planeet.']],
+     ['Venus', 'Venus is een planeet; hij weerkaatst zonlicht.']],
     'Een ster maakt zelf licht en warmte. Planeten en manen weerkaatsen alleen licht.');
   n3('B.10.3', 'Wat veroorzaakt eb en vloed?', 'De aantrekkingskracht van de maan op het water',
     [['De wind die het water naar de kust blaast', 'Wind kan het water opstuwen, maar veroorzaakt geen getijden.'],
