@@ -48,8 +48,14 @@ HET_JE_DIE | die | "Ze" verwijst naar de vapes, ook de vapes met een smaakje die
 JIJ_LOOP | ze ziek | Opa noemt zijn twee zusjes alleen. Of ze ziek werden, schrijft hij niet.
 KOMMA_AANHALING | , " | "De eerste" zijn de bijen, "de laatste" zijn de wespen.
 KOMMA_AANHALING | , " | Woorden die laten zien hoe zinnen met elkaar te maken hebben. "Want" geeft een reden, "daarom" een gevolg, "maar" een tegenstelling. Wie ze herkent, snapt een t
+KOMMA_AANHALING | ," | "Alleen niet meer van elkaar," zei ze, "niet in dezelfde keuken."
+KOMMA_AANHALING | ," | "Als ik dat wil," herhaalt Lina langzaam.
+KOMMA_AANHALING | ," | "Dit moet jij doen," zegt ze.
+KOMMA_AANHALING | ," | "Ga jij maar alleen," zegt ze met een schorre stem.
 KOMMA_AANHALING | ," | "Leuk dat je er bent," zei Ilse, zonder op te kijken van haar telefoon.
 KOMMA_AANHALING | ," | "Mooi rapport," zei haar vader, terwijl hij het zonder te lezen op de stapel post legde.
+KOMMA_AANHALING | ," | "Sommige verhalen hoeven niet waar te zijn om te kloppen," zei hij.
+KOMMA_AANHALING | ," | "Ze wilde het brood zelf opeten," zei hij, en heel even keek hij haar aan met ogen die precies wisten wie ze was.
 KOMMA_MAAR | toen maar | Mirthe bleef een paar minuten staan en ging toen maar weer naar huis.
 KOMMA_MAAR | ze maar | De dokter kijkt de wachtkamer rond, en Iris probeert in een fractie van een seconde zijn gezicht te lezen, als een bladzijde in een taal die ze maar half begrij
 KOMMA_MAAR | ze maar | Iris probeert het gezicht van de dokter te lezen "als een bladzijde in een taal die ze maar half begrijpt".
@@ -787,6 +793,7 @@ MORFOLOGIK_RULE_NL_NL | parol | Een parol is een lantaarn in de vorm van een ste
 MORFOLOGIK_RULE_NL_NL | parols | Waarom zie je in de Filipijnen in december overal grote, verlichte sterren (parols)?
 MORFOLOGIK_RULE_NL_NL | personale | Een personale verteller die alleen opa volgt
 MORFOLOGIK_RULE_NL_NL | personale | Een personale verteller die over Tygo vertelt
+MORFOLOGIK_RULE_NL_NL | personale | Een personale verteller die over mama vertelt
 MORFOLOGIK_RULE_NL_NL | personale | Er staat steeds "hij" en "Sem". De verteller weet wat Sem voelt en denkt. Dat noem je een personale verteller.
 MORFOLOGIK_RULE_NL_NL | photography | Marsupium photography, 2014. CC BY-SA 2.0
 MORFOLOGIK_RULE_NL_NL | plas-drasgebieden | Op plekken waar het waterpeil in het voorjaar hoog wordt gehouden, de zogenoemde plas-drasgebieden, vinden de vogels veel voedsel.
@@ -808,6 +815,7 @@ MORFOLOGIK_RULE_NL_NL | pushfactor | Een pushfactor duwt je weg uit je eigen lan
 MORFOLOGIK_RULE_NL_NL | pushfactor | Een vluchteling vertelt: “In mijn stad werd gevochten en onze school werd gebombardeerd. We zijn met het hele gezin vertrokken.” Welke factor is een pushfactor 
 MORFOLOGIK_RULE_NL_NL | pushfactor | Welke factor is een pushfactor bij migratie?
 MORFOLOGIK_RULE_NL_NL | père | père noël
+MORFOLOGIK_RULE_NL_NL | radslaan | Ze fietst langs de bakker, langs het park waar ze als kind leerde radslaan, langs de school waar ze na de zomer in de vijfde klas zal zitten als ze niet wordt a
 MORFOLOGIK_RULE_NL_NL | raining | Rain is regen. It is raining betekent dat het nu regent.
 MORFOLOGIK_RULE_NL_NL | raining | Wat betekent "It is raining"?
 MORFOLOGIK_RULE_NL_NL | raining | Wat betekent "It is raining"? Antwoord: Het regent
@@ -1079,6 +1087,7 @@ NL_MULTITOKEN_SPELLING_TWO | Mirra Andrejeva | Mirra Andrejeva won in juni Rolan
 NL_MULTITOKEN_SPELLING_TWO | Willem I | Willem I was koning tot 1840.
 NL_SIMPLE_REPLACE_ANNA_MARIA | Anna Maria | Aletta Jacobs werd in 1871 in Groningen als eerste vrouw officieel als student toegelaten. Anna Maria van Schurman volgde in 1636 al colleges in Utrecht, maar n
 NL_SIMPLE_REPLACE_DT | dt | Laat uw kind uitleggen waarom het d, t of dt schrijft. Dan ziet u of de regel klopt.
+NL_SIMPLE_REPLACE_EN_SNIJDT_ZE | en snijdt ze | Als ik het fout doe, legt ze haar hand op de mijne en snijdt ze samen met mij, langzaam, tot ik het voel.
 NL_SIMPLE_REPLACE_EN_T | en t | Taal groep 8: werkwoordsvormen met d en t (vindt, vind jij), verleden tijd meervoud (beantwoordden), bijvoeglijk gebruikt voltooid deelwoord (het verbrande broo
 NL_SIMPLE_REPLACE_EN_T | en t | Twijfelt uw kind tussen d en t? Laat het woord langer maken: hond, honden.
 NL_SIMPLE_REPLACE_EN_T | en t | Werkwoordsvormen met d en t (vindt, vind jij)
@@ -1089,6 +1098,8 @@ NL_SIMPLE_REPLACE_FF | ff | Aan iemand die je niet goed kent, schrijf je netjes 
 NL_SIMPLE_REPLACE_FF | ff | Als ik mijn leerlingen vraag hoe hun weekend was, krijg ik in de klassenapp een duim, een lachend gezichtje of hooguit "ff chillen".
 NL_SIMPLE_REPLACE_FRYSLÂN | Fryslân | Dokkum ligt in Friesland (Fryslân). Het is een van de elf steden van de Elfstedentocht.
 NL_SIMPLE_REPLACE_MET_WORD | met word | Taal in groep 6: werkwoordspelling met word en wordt, de verleden tijd met 't kofschip, de persoonsvorm en leenwoorden. Met voorbeelden, uitleg en tips.
+NL_SIMPLE_REPLACE_MIJNE | mijne | Als ik het fout doe, legt ze haar hand op de mijne en snijdt ze samen met mij, langzaam, tot ik het voel.
+NL_SIMPLE_REPLACE_MIJNE | mijne | Hij zei het heel langzaam, terwijl hij op zijn hurken zat, zodat zijn gezicht net zo hoog was als het mijne.
 NL_SIMPLE_REPLACE_PAARD_EN_WAGEN_ | paard en wagen. | De trein was veel sneller dan paard en wagen.
 NL_SIMPLE_REPLACE_PAARD_EN_WAGEN_ | paard en wagen. | Er volgt een tegenstelling met paard en wagen.
 NL_SIMPLE_REPLACE_ST_ | st. | Het is een schuur voor dieren. Het woord begint met st.
