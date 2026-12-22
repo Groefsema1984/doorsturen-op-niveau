@@ -62,12 +62,12 @@ KOMMA_AANHALING | ," | "Dit moet jij doen," zegt ze.
 KOMMA_AANHALING | ," | "Ga jij maar alleen," zegt ze met een schorre stem.
 KOMMA_AANHALING | ," | "Leuk dat je er bent," zei Ilse, zonder op te kijken van haar telefoon.
 KOMMA_AANHALING | ," | "Mooi rapport," zei haar vader, terwijl hij het zonder te lezen op de stapel post legde.
+KOMMA_AANHALING | ," | "Sommige verhalen hoeven niet waar te zijn om te kloppen," zei hij.
+KOMMA_AANHALING | ," | "Ze wilde het brood zelf opeten," zei hij, en heel even keek hij haar aan met ogen die precies wisten wie ze was.
 KOMMA_MAAR | gaat maar | Het gaat maar over één plaats.
 KOMMA_MAAR | hebt maar | Je hebt maar de helft van de kracht nodig.
 KOMMA_MAAR | toen maar | Mirthe bleef een paar minuten staan en ging toen maar weer naar huis.
 KOMMA_MAAR | werkt maar | Die werkt maar op één plek.
-KOMMA_AANHALING | ," | "Sommige verhalen hoeven niet waar te zijn om te kloppen," zei hij.
-KOMMA_AANHALING | ," | "Ze wilde het brood zelf opeten," zei hij, en heel even keek hij haar aan met ogen die precies wisten wie ze was.
 KOMMA_MAAR | ze maar | De dokter kijkt de wachtkamer rond, en Iris probeert in een fractie van een seconde zijn gezicht te lezen, als een bladzijde in een taal die ze maar half begrij
 KOMMA_MAAR | ze maar | Iris probeert het gezicht van de dokter te lezen "als een bladzijde in een taal die ze maar half begrijpt".
 LICHT_AMANDELGEUR | bericht echt | Hoe weet je of een bericht echt is?
@@ -497,8 +497,8 @@ MORFOLOGIK_RULE_NL_NL | Traiectum | Utrecht begon rond het jaar 50 als het Romei
 MORFOLOGIK_RULE_NL_NL | Très | Gebroeders Van Limburg, Très Riches Heures, 1412-1416. Publiek domein
 MORFOLOGIK_RULE_NL_NL | Tørrissen | Bjørn Christian Tørrissen, 2016. CC BY-SA 4.0
 MORFOLOGIK_RULE_NL_NL | U-dal | Een gletsjer maakt een breed U-dal. Deze rechte wand is een breuk in de aardkorst.
-MORFOLOGIK_RULE_NL_NL | V-dal | De rivier stroomt snel door een smal V-dal in de bergen
 MORFOLOGIK_RULE_NL_NL | Usefulness | In 1939 verscheen in het Amerikaanse tijdschrift Harper's Magazine een essay met een opvallende titel: "The Usefulness of Useless Knowledge".
+MORFOLOGIK_RULE_NL_NL | V-dal | De rivier stroomt snel door een smal V-dal in de bergen
 MORFOLOGIK_RULE_NL_NL | V-dal | Een V-dal wordt uitgeslepen door een rivier, niet door ijs.
 MORFOLOGIK_RULE_NL_NL | Varanasi | De Ganges (D) in India is voor hindoes een heilige rivier. In Varanasi baden pelgrims in het water.
 MORFOLOGIK_RULE_NL_NL | Varanasi | In de stad Varanasi aan de Ganges baden elke dag duizenden gelovigen in de heilige rivier.
@@ -560,6 +560,7 @@ MORFOLOGIK_RULE_NL_NL | alkmaar | ik woon in alkmaar. Welke woorden krijgen een 
 MORFOLOGIK_RULE_NL_NL | always | I have never been to Scotland. Woordjes als never en always staan tussen have en het voltooid deelwoord.
 MORFOLOGIK_RULE_NL_NL | an | A of an? ... apple Antwoord: an apple
 MORFOLOGIK_RULE_NL_NL | any | There is, there are, some en any
+MORFOLOGIK_RULE_NL_NL | apparaatnummer | Als je oefent op op-niveau.nl, sturen we per antwoord alleen een vraagcode en of het antwoord goed of fout was. De vraagcode zegt alleen welk onderdeel en welke
 MORFOLOGIK_RULE_NL_NL | apple | A of an? ... apple
 MORFOLOGIK_RULE_NL_NL | apple | A of an? ... apple Antwoord: an apple
 MORFOLOGIK_RULE_NL_NL | apple | Begint het woord met een klinkerklank, zoals de a van apple? Dan schrijf je an.
@@ -1188,11 +1189,11 @@ NL_SIMPLE_REPLACE_FRYSLÂN | Fryslân | Dokkum ligt in Friesland (Fryslân). Het
 NL_SIMPLE_REPLACE_FRYSLÂN | Fryslân | in Fryslân is het Fries naast het Nederlands erkend.
 NL_SIMPLE_REPLACE_HONGER_LEIDEN | honger leiden | Boeren waren afhankelijk van hun oogst en vee. Een droog jaar of ziekte kon tot honger leiden. Ook verspreidden ziekten zich makkelijker in dorpen.
 NL_SIMPLE_REPLACE_HONGER_LEIDEN | honger leiden | Waarom kan een slechte oogst in een arm land tot honger leiden en in Nederland niet?
-NL_SIMPLE_REPLACE_MET_WORD | met word | Taal in groep 6: werkwoordspelling met word en wordt, de verleden tijd met 't kofschip, de persoonsvorm en leenwoorden. Met voorbeelden, uitleg en tips.
-NL_SIMPLE_REPLACE_OOK_NIET_MAAR | ook niet maar | welke welk wat hoe heet waarom waar wanneer zijn het een de van in op met door voor naar als bij dat die dit deze is wordt worden je ze zij hij er ook niet maar
 NL_SIMPLE_REPLACE_IK_VINDT | ik vindt | De ik vindt aubergines lekkerder dan uien
+NL_SIMPLE_REPLACE_MET_WORD | met word | Taal in groep 6: werkwoordspelling met word en wordt, de verleden tijd met 't kofschip, de persoonsvorm en leenwoorden. Met voorbeelden, uitleg en tips.
 NL_SIMPLE_REPLACE_MIJNE | mijne | Als ik het fout doe, legt ze haar hand op de mijne en snijdt ze samen met mij, langzaam, tot ik het voel.
 NL_SIMPLE_REPLACE_MIJNE | mijne | Hij zei het heel langzaam, terwijl hij op zijn hurken zat, zodat zijn gezicht net zo hoog was als het mijne.
+NL_SIMPLE_REPLACE_OOK_NIET_MAAR | ook niet maar | welke welk wat hoe heet waarom waar wanneer zijn het een de van in op met door voor naar als bij dat die dit deze is wordt worden je ze zij hij er ook niet maar
 NL_SIMPLE_REPLACE_PAARD_EN_WAGEN_ | paard en wagen. | De trein was veel sneller dan paard en wagen.
 NL_SIMPLE_REPLACE_PAARD_EN_WAGEN_ | paard en wagen. | Er volgt een tegenstelling met paard en wagen.
 NL_SIMPLE_REPLACE_ST_ | st. | Het is een schuur voor dieren. Het woord begint met st.

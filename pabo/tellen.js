@@ -38,7 +38,10 @@
       }
     });
   }
+  // bezwaar (keuring B10): wie niet wil meetellen, zet dat op de privacypagina uit; dan sturen we op dit apparaat niets
+  const uit = () => { try { return W.localStorage.getItem('pabo-niet-tellen') === '1'; } catch (e) { return false; } };
   function tel(t, q, goed) {
+    if (uit()) return;
     try { const c = code(q); if (!CODE.test(c)) return; (rij[t] = rij[t] || []).push([c, goed ? 1 : 0]); if (rij[t].length >= 20) leeg(); } catch (e) { /* tellen mag nooit het oefenen storen */ }
   }
   if (W.addEventListener) W.addEventListener('pagehide', leeg);
@@ -79,5 +82,13 @@
       });
     });
   }
+  // knop op de privacypagina: meetellen aan of uit (alleen op dit apparaat)
+  function knop() {
+    const k = W.document && W.document.querySelector('[data-niet-tellen]'); if (!k) return;
+    const zet = () => { k.textContent = uit() ? 'Weer meetellen op dit apparaat' : 'Niet meetellen op dit apparaat'; k.setAttribute('aria-pressed', String(uit())); };
+    k.hidden = false; zet();
+    k.onclick = () => { try { if (uit()) W.localStorage.removeItem('pabo-niet-tellen'); else { W.localStorage.setItem('pabo-niet-tellen', '1'); Object.keys(rij).forEach(t => { rij[t] = []; }); } } catch (e) { /* privémodus */ } zet(); };
+  }
+  if (W.document) { if (W.document.readyState === 'loading') W.document.addEventListener('DOMContentLoaded', knop); else knop(); }
   W.PTEL = { tel, leeg, code, hash, band, html, koppel, TOETS };
 })(window);

@@ -45,15 +45,16 @@
     return studenten;
   }
 
-  // Zelfde rekenregels als de server (paboOverzichtVan): alleen afgeronde totalen, per toets pas vanaf 10 studenten.
-  const tien = x => Math.round(x / 10) * 10, T = { rekentoets: 'rwt', aardrijkskunde: 'ak', geschiedenis: 'gs', 'natuur-en-techniek': 'nt' };
+  // Zelfde rekenregels als de server (paboOverzichtVan), zonder de ruis: afgeronde totalen, per toets pas vanaf 10
+  // studenten, de verdeling over niveaus pas vanaf 20.
+  const tien = x => Math.round(x / 10) * 10, twintig = x => Math.round(x / 20) * 20, T = { rekentoets: 'rwt', aardrijkskunde: 'ak', geschiedenis: 'gs', 'natuur-en-techniek': 'nt' };
   function overzicht(g, st) {
     const genoeg = n => n >= 10;
     const toetsen = TOETSEN.map(t => {
       const r = st.filter(s => s.toets[t.id]).map(s => s.toets[t.id]), n = r.length;
       if (!genoeg(n)) return { toets: T[t.id], genoeg: false };
-      const cirkels = [0, 1, 2, 3].map(k => { const niv = [0, 0, 0]; r.forEach(x => niv[x.sc[k] >= 80 ? 2 : x.sc[k] >= 50 ? 1 : 0]++); return { gem: tien(gem(r.map(x => x.sc[k]))), pct: niv.map(x => tien(100 * x / n)) }; });
-      return { toets: T[t.id], genoeg: true, n: Math.floor(n / 5) * 5, cirkels, groen: tien(100 * r.filter(x => gem(x.sc) >= 80).length / n), proef: Math.round(2 * r.reduce((a, x) => a + x.proef, 0) / n) / 2 };
+      const cirkels = [0, 1, 2, 3].map(k => { const niv = [0, 0, 0]; r.forEach(x => niv[x.sc[k] >= 80 ? 2 : x.sc[k] >= 50 ? 1 : 0]++); const c = { gem: tien(gem(r.map(x => x.sc[k]))) }; if (n >= 20) c.pct = niv.map(x => twintig(100 * x / n)); return c; });
+      return { toets: T[t.id], genoeg: true, n: Math.floor(n / 5) * 5, cirkels, groen: twintig(100 * r.filter(x => gem(x.sc) >= 80).length / n), proef: Math.round(2 * r.reduce((a, x) => a + x.proef, 0) / n) / 2 };
     });
     const recent = st.filter(s => s.week).length;
     return { opleiding: 'Pabo Voorbeeld (demo)', groep: g.naam, min: 10, studenten: genoeg(st.length) ? Math.floor(st.length / 5) * 5 : null,
