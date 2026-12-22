@@ -29,8 +29,10 @@
       try {
         var a = e.target.closest && e.target.closest('a[href],button'); if (!a) return;
         if (a.id === 'koopKnop') return klik('cadeau-kopen');
+        if (a.id === 'kBetaal') return klik('pabo-betalen');
         if (!a.href) return;
         var u = new URL(a.href, location.href);
+        if (u.hostname === location.hostname && /^\/pabo\/voortgang\/?$/.test(u.pathname) && !/^\/pabo\/voortgang/.test(location.pathname)) return klik('pabo-instaptoets');
         if (/(^|&)test=1(&|$)/.test(u.search.slice(1)) && VAK[u.hostname]) klik('instaptoets/' + VAK[u.hostname]);
       } catch (x) { /* nooit storen */ }
     }, true);

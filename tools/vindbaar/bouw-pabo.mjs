@@ -70,7 +70,7 @@ const dieper = s => s.replace(/(href|src)="\.\.\/\.\.\//g, '$1="../../../').repl
 const KOP = dieper(BRON.slice(BRON.indexOf('<body'), BRON.indexOf('<section class="licht-held">')))
   .replace(' class="on-tab aan" aria-current="page"', ' class="on-tab aan"');
 const VOET = dieper(BRON.slice(BRON.indexOf('<footer'), BRON.indexOf('<script src="../rwt-vragen.js')))
-  + `<script src="../../../config.js"></script>\n<script src="../../../js/sociaal.js"></script>\n<script src="../../../pabo/sociaal-pabo.js?v=1"></script>\n</body>\n</html>\n`;
+  + `<script src="../../../config.js"></script>\n<script src="../../../js/sociaal.js"></script>\n<script src="../../../pabo/sociaal-pabo.js?v=1"></script>\n<script src="../../../js/teller.js?v=3" defer></script>\n</body>\n</html>\n`;
 const HEAD = BRON.slice(0, BRON.indexOf('<title>'));
 const STIJL = dieper(BRON.slice(BRON.indexOf('<link rel="icon"'), BRON.indexOf('<script type="application/ld+json">')))
   + `<link rel="stylesheet" href="../../../vindbaar.css?v=3">\n`;
