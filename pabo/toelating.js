@@ -355,7 +355,7 @@
       <h3 class="p-domein">Per ${esc(T.groepWoord)}</h3>
       <div class="p-uitslag">${T.groepen.map(g => rij(g.id, `${g.id} ${g.naam}`)).join('')}</div>
       <p>${esc(advies)}</p>
-      <p class="zacht p-klein">Dit is een indicatie op basis van onze eigen oefenvragen, geen officiële score. Groen betekent 80% of meer goed, oranje 60 tot 80%.</p>
+      <p class="zacht p-klein">Dit is een indicatie op basis van onze eigen oefenvragen, geen officiële score. Groen betekent 80% of meer goed, oranje 60 tot 80%. 80% is ons oefendoel, zodat je met marge slaagt. De echte toets heeft een eigen grens, en die kunnen we nog niet omrekenen.</p>
       <div class="p-knoppen">${window.PH && PH.alles ? '<a class="on-knop on-knop-actie" href="#gaverder">Ga verder met oefenen</a>' : '<a class="on-knop on-knop-actie" href="../toegang.html">Oefen verder met volledige toegang</a>'}<a class="on-knop on-knop-rand" href="#">Terug naar het overzicht</a></div>
     </div>
     ${fouten.length ? `<div class="p-kaart p-fouten"><h2>Bekijk je fouten (${fouten.length})</h2>${fouten.map(a => `<details><summary>${a.q.groep} ${esc(GROEP[a.q.groep].naam)}</summary>${bron(a.q)}<p class="p-vraag">${esc(a.q.v)}</p><p>Jouw antwoord: ${a.inv != null ? esc(invoerTekst(a.q, a.inv)) : '<i>niets gekozen</i>'}</p>${uitlegHtml(a.q, a.inv)}</details>`).join('')}</div>` : ''}`;

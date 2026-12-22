@@ -247,6 +247,8 @@ MORFOLOGIK_RULE_NL_NL | Harper’s | Thomas Nast tekende de Kerstman vanaf 1863 
 MORFOLOGIK_RULE_NL_NL | Hatta | Soekarno en Hatta riepen op 17 augustus 1945 de onafhankelijkheid uit. Nederland voerde daarna nog jaren oorlog en droeg pas in december 1949 de soevereiniteit 
 MORFOLOGIK_RULE_NL_NL | Hatta | Soekarno en Hatta waren leiders van de nationalistische beweging. Soekarno werd de eerste president.
 MORFOLOGIK_RULE_NL_NL | Hatta | Uit de proclamatie van 17 augustus 1945, vrij vertaald: “Wij, het volk van Indonesië, verklaren hierbij de onafhankelijkheid van Indonesië.” Ondertekend door So
+MORFOLOGIK_RULE_NL_NL | Hatta | Uitspraak 1 is wel juist: Soekarno en Hatta riepen op 17 augustus 1945 de onafhankelijkheid uit.
+MORFOLOGIK_RULE_NL_NL | Hatta | Uitspraak 1 is wel juist: Soekarno en Hatta riepen op 17 augustus 1945 de onafhankelijkheid uit. Uitspraak 2 is niet juist: Nederland voerde eerst nog jaren oor
 MORFOLOGIK_RULE_NL_NL | Hefboomwet | Hefboomwet: 30 × 2 = 60. Dus 40 × afstand = 60, en de afstand is 60 : 40 = 1,5 m. Het zwaardere kind zit dichter bij het draaipunt.
 MORFOLOGIK_RULE_NL_NL | Helgo | Het eiland begint met "Helgo".
 MORFOLOGIK_RULE_NL_NL | Heures | Gebroeders Van Limburg, Très Riches Heures, 1412-1416. Publiek domein
@@ -800,6 +802,7 @@ MORFOLOGIK_RULE_NL_NL | pabo-rekentoets | Oefen domein D van de pabo-rekentoets 
 MORFOLOGIK_RULE_NL_NL | pabo-rekentoets | Pabo op Niveau › Rekentoets (RWT) › Gratis oefentoets pabo-rekentoets (RWT) met uitwerking
 MORFOLOGIK_RULE_NL_NL | pabo-rekentoets | pabo-rekentoets, RWT, reken- en wiskundetoets pabo
 MORFOLOGIK_RULE_NL_NL | pabotoetsen | Haal je pabotoetsen in één keer.
+MORFOLOGIK_RULE_NL_NL | pabotoetsen | Oefen goed en slaag in één keer voor je pabotoetsen.
 MORFOLOGIK_RULE_NL_NL | pabotoetsen | Slaag in één keer voor je pabotoetsen.
 MORFOLOGIK_RULE_NL_NL | panettone | Encyclopaedia Britannica, panettone
 MORFOLOGIK_RULE_NL_NL | panettone | In Italië eten veel mensen met kerst panettone, een zoet brood. Welke vlag is van Italië?

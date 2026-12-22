@@ -256,7 +256,7 @@
       <h2 tabindex="-1" id="pVraag">${S.modus === 'instap' ? 'Uitslag instaptoets' : S.modus === 'tempo' ? 'Uitslag hoofdrekenen op tempo' : S.examen ? 'Uitslag proefexamen ' + S.examen : 'Uitslag proeftoets'}: ${goed} van ${tot} goed (${Math.round(p * 100)}%)</h2>
       <div class="p-uitslag">${rij('HR', 'Hoofdrekenen')}${Object.entries(R.DOMEINEN).map(([k, n]) => rij(k, `${k}. ${n}`)).join('')}</div>
       <p>${esc(advies)}</p>
-      <p class="zacht p-klein">Dit is een indicatie op basis van onze eigen oefenopgaven, geen officiële score. Groen betekent 80% of meer goed, oranje 60 tot 80%.</p>
+      <p class="zacht p-klein">Dit is een indicatie op basis van onze eigen oefenopgaven, geen officiële score. Groen betekent 80% of meer goed, oranje 60 tot 80%. 80% is ons oefendoel, zodat je met marge slaagt. De echte toets heeft een eigen grens, en die kunnen we nog niet omrekenen.</p>
       <div class="p-knoppen">${window.PH && PH.alles ? '<a class="on-knop on-knop-actie" href="#gaverder">Ga verder met oefenen</a>' : '<a class="on-knop on-knop-actie" href="../toegang.html">Oefen verder met volledige toegang</a>'}<a class="on-knop on-knop-rand" href="#">Terug naar het overzicht</a></div>
     </div>
     ${fouten.length ? `<div class="p-kaart p-fouten"><h2>Bekijk je fouten (${fouten.length})</h2>${fouten.map(a => `<details><summary>${a.q.id} ${esc(R.G[a.q.id].naam)}${a.tijdOm ? ' · tijd om' : ''}</summary><p class="p-vraag">${a.q.v}</p><p>Jouw antwoord: ${a.inv ? esc(a.inv) : '<i>niets ingevuld</i>'}</p>${uitlegHtml(a.q)}</details>`).join('')}</div>` : ''}`;

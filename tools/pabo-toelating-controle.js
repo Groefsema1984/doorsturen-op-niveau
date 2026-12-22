@@ -75,7 +75,7 @@ for (const vak of ['aardrijkskunde', 'geschiedenis', 'natuur-en-techniek']) {
     if (!fs.existsSync(f)) fout(`${vak}: figuur ${id}.svg ontbreekt`);
     else if (!/<desc>[^<]*rechten voorbehouden[^<]*<\/desc>/.test(fs.readFileSync(f, 'utf8'))) fout(`${vak}: figuur ${id}.svg heeft geen regel met bron en licentie (<desc>)`);
   }
-  const fuNodig = T.vragen.filter(q => q.soort === 'mc' && !q.vast);
+  const fuNodig = T.vragen.filter(q => q.soort === 'mc' && (!q.vast || q.combi));
   T.vragen.forEach((q, i) => { if (q.fu) for (const k of Object.keys(q.fu)) if (k === q.goed || !q.opties.includes(k) || !q.fu[k]) fout(`${vak} vraag ${i + 1}: uitleg bij foute keuze "${k}" hoort niet bij een foute keuze`); });
   const fuKlaar = fuNodig.filter(q => q.fu && q.opties.every(o => o === q.goed || q.fu[o])).length;
   if (fuKlaar < fuNodig.length) fout(`${vak}: ${fuNodig.length - fuKlaar} meerkeuzevragen missen uitleg bij een foute keuze`);
