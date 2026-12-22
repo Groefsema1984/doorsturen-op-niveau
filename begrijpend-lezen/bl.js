@@ -316,6 +316,7 @@ function thuis(){
     <div class="bl-strats">${begrippenZicht().sort((a, b) => zwakBegrip(b.id) - zwakBegrip(a.id)).map(b => `<button class="bl-strat${zwakBegrip(b.id) ? ' zwak' : ''}" data-b="${b.id}"><b>${b.ic} ${esc(b.naam)}</b><small>${zwakBegrip(b.id) ? 'Oefen dit begrip: dit ging nog niet goed in je oefenexamen' : (B.begrip || {})[b.id] != null ? `Geoefend: ${B.begrip[b.id]} van ${b.oefen.vragen.length} in één keer goed` : esc(b.kort)}</small></button>`).join('')}</div>` : ''}
     <h2 class="bl-tussen">Lezen voor je plezier</h2>
     <div class="bl-plezier"><button class="bl-pleziertje" id="blVrij"><b>📚 Vrije leestekst</b><small>Een tekst zonder vragen. Gewoon lekker lezen.</small></button><button class="bl-pleziertje" id="blBoeken"><b>💡 Boekentips</b><small>Leuke boeken om te lenen in de bibliotheek.</small></button></div>
+    <p class="zacht klein bl-tip bl-clib">Voor ouders: de teksten van ${naamNiv(B.niv)} passen ongeveer bij ${clibNiveau(B.niv)}. Dat kunt u gebruiken bij het kiezen van een boek. Dit is een indicatie, geen officiële CLIB-meting.</p>
     ${inschatHtml()}
     <h2 class="bl-tussen">Jouw leesvaardigheden</h2>
     <div class="bl-vhs">${vhOpen().map(k => `<div class="bl-vh">${ring(vhPct(k))}<div><b>${BL_VH[k].naam}</b><small>${BL_VH[k].uitleg}</small></div></div>`).join('')}</div>
@@ -764,13 +765,15 @@ function klaar(){
   const n = s.rij.length, r = s.modus === 'tekst' ? BL_TEKSTEN.filter(x => x.thema === s.tekst.thema && x.niv === s.tekst.niv && !x.toets).sort((a, b) => a.nr - b.nr) : [];
   const verder = s.modus === 'tekst' ? r.find(x => x.nr > s.tekst.nr && B.klaar[x.id] == null) : null;
   const keuze = s.modus === 'tekst' ? themaKeuze(s.tekst, verder) : [];
+  const kennis = s.modus === 'tekst' ? kennisVakken(s.tekst) : [];
   app(`<div class="k-kaart k-midden bl-klaar"><span class="k-groot" aria-hidden="true">${s.goed === n ? '🌟' : '📖'}</span>
     <h1>${s.modus === 'herhaal' ? 'Herhaling klaar' : s.modus === 'strategie' || s.modus === 'begrip' ? 'Goed geoefend!' : 'Tekst uitgelezen'}</h1>
     <p>Je had er <b>${s.goed} van de ${n}</b> in één keer goed.</p>
     <p class="zacht">${s.goed === n ? 'Knap gelezen! Je hebt overal het bewijs gevonden.' : 'Wat nog lastig was, komt later terug in een korte nieuwe tekst. Zo onthoud je het beter.'}</p>
     ${s.modus === 'tekst' && s.tekst.praat ? `<div class="bl-praat"><b>💬 Praat erover met iemand thuis</b><p>${esc(s.tekst.praat)}</p><p class="zacht klein">Je hoeft hier niets in te vullen. Er wordt niets bewaard.</p></div>` : ''}
-    ${keuze.length ? `<div class="bl-kies"><b>Wat lees je hierna? Kies zelf.</b><div class="bl-kieslijst">${keuze.map((x, i) => { const th = BL_THEMAS.find(t => t.id === x.thema) || {};
+    ${keuze.length ? `<div class="bl-hierna"><b>Wat lees je hierna? Kies zelf.</b><div class="bl-kieslijst">${keuze.map((x, i) => { const th = BL_THEMAS.find(t => t.id === x.thema) || {};
       return `<button class="bl-pleziertje bl-kiesknop${i === 0 && x === verder ? ' nu' : ''}" data-kies="${x.id}"><b>${th.ic || '📖'} ${x === verder ? 'Verder: ' : ''}${esc(th.naam || '')}</b><small>Tekst ${x.nr}: ${esc(x.titel)}</small></button>` }).join('')}</div></div>` : ''}
+    ${kennis.length ? `<div class="bl-kennis"><b>Meer weten?</b>${kennis.map(k => `<a class="bl-kennislink" href="${esc(k.url)}"><span aria-hidden="true">${k.ic}</span> <b>${esc(k.naam)}</b> <small>${esc(k.zin)}</small></a>`).join('')}</div>` : ''}
     <div class="k-knoppen midden"><button class="on-knop ${keuze.length ? 'on-knop-rand donker' : 'on-knop-actie'}" id="blThuis">Naar het overzicht</button></div></div>${voet()}`);
   $$('[data-kies]').forEach(k => k.onclick = () => startTekst(BL_TEKSTEN.find(x => x.id === k.dataset.kies)));
   $('#blThuis').onclick = thuis;
@@ -782,6 +785,55 @@ function themaKeuze(tekst, verder){
   const eerste = th => BL_TEKSTEN.filter(x => !x.toets && !x.instap && x.thema === th.id && x.niv === tekst.niv).sort((a, b) => a.nr - b.nr).find(x => B.klaar[x.id] == null);
   const anders = schud(BL_THEMAS.filter(th => th.id !== tekst.thema)).map(eerste).filter(Boolean);
   return (verder ? [verder] : []).concat(anders).slice(0, 3);
+}
+
+// CLIB (Cito LeesIndex Basisonderwijs) staat op kinderboeken: Start, 3 t/m 8 en Plus; het getal is de groep waarin een kind
+// dat begripsniveau meestal haalt. Indicatie (geen officiële meting): niveau n = groep n+2 = CLIB n+2, groep 3 = Start en 3,
+// middelbare school = Plus. AVI (technisch lezen, hardop) meten we niet.
+const clibNiveau = niv => niv <= 1 ? 'CLIB Start en 3' : niv >= 7 ? 'CLIB Plus' : 'CLIB ' + (niv + 2);
+
+// Kennisreeksen (adviesrapport 22-12, punt 5): kennis van de wereld helpt begrijpen. Na een tekst over een onderwerp
+// dat ook in een ander vak zit, wijst een link naar dat vak. Alleen vakken die er zijn voor de groep van het kind.
+// Er wordt niets bewaard en er gaat niets mee, alleen de groep (een getal) zodat het vak op de goede plek begint.
+const BL_VAK = {
+  natuur: { naam: 'Natuur & Techniek', ic: '🌱', url: 'https://natuurentechniekopniveau.nl/', van: 3, tot: 11 },
+  topo: { naam: 'Topo', ic: '🗺️', url: 'https://topoopniveau.nl/', van: 4, tot: 9 },
+  geschiedenis: { naam: 'Geschiedenis', ic: '📜', url: 'https://geschiedenisopniveau.nl/', van: 5, tot: 11 },
+  verkeer: { naam: 'Verkeer', ic: '🚦', url: 'https://verkeeropniveau.nl/', van: 3, tot: 12 },
+  burgerschap: { naam: 'Burgerschap', ic: '🗳️', url: 'https://burgerschapopniveau.nl/', van: 3, tot: 14 }
+};
+const BL_KENNIS = {
+  bijen: [['natuur', 'Meer over insecten en bloemen.']],
+  water: [['topo', 'Zoek de rivieren en de zee op de kaart.'], ['geschiedenis', 'Lees hoe Nederland tegen het water vocht.']],
+  verkeer: [['verkeer', 'Oefen de regels zelf.']],
+  ruimte: [['natuur', 'Meer over de aarde, de zon en de maan.']],
+  winter: [['natuur', 'Meer over dieren en de seizoenen.']],
+  zee: [['natuur', 'Meer over dieren en waar ze wonen.']],
+  bos: [['natuur', 'Meer over dieren en waar ze wonen.']],
+  dierentuin: [['natuur', 'Meer over dieren en waar ze wonen.']],
+  boerderij: [['natuur', 'Meer over dieren en planten.']],
+  lichaam: [['natuur', 'Meer over je lichaam.']],
+  uitvinding: [['natuur', 'Meer over techniek en hoe dingen werken.']],
+  media: [['burgerschap', 'Oefen met nieuws, reclame en nep.']],
+  online: [['burgerschap', 'Oefen met media en nieuws.']],
+  mediawijs: [['burgerschap', 'Oefen met media en nieuws.']],
+  natuur: [['natuur', 'Meer over planten, dieren en natuur.']],
+  klimaat: [['natuur', 'Meer over energie en het klimaat.']],
+  wetenschap: [['natuur', 'Meer over techniek en onderzoek.']],
+  gezond: [['natuur', 'Meer over je lichaam en gezondheid.']],
+  brein: [['natuur', 'Meer over je lichaam en gezondheid.']],
+  verleden: [['geschiedenis', 'Meer over vroeger en de tijdvakken.']],
+  recht: [['burgerschap', 'Meer over regels, rechten en de rechtsstaat.']],
+  rechtsstaat: [['burgerschap', 'Meer over regels, rechten en de rechtsstaat.']],
+  samen: [['burgerschap', 'Meer over samenleven.']],
+  geld: [['burgerschap', 'Meer over geld en werk.']],
+  consument: [['burgerschap', 'Meer over geld en werk.']],
+  economie: [['burgerschap', 'Meer over geld en werk.']]
+};
+function kennisVakken(tekst){
+  const g = B.groep || tekst.niv + 2;
+  return (BL_KENNIS[tekst.thema] || []).map(([id, zin]) => Object.assign({ id, zin }, BL_VAK[id])).filter(v => v.naam && g >= v.van && g <= v.tot)
+    .map(v => Object.assign(v, { url: v.url + '?groep=' + g }));
 }
 
 // Zo doe je dat: eerst voordoen (een goede lezer denkt hardop, stap voor stap), dan samen (een korte tekst met de tip

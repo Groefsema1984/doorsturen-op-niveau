@@ -706,6 +706,7 @@ MORFOLOGIK_RULE_NL_NL | kabinet-Jetten | Rijksoverheid, kabinet-Jetten beëdigd
 MORFOLOGIK_RULE_NL_NL | klassenapp | Als ik mijn leerlingen vraag hoe hun weekend was, krijg ik in de klassenapp een duim, een lachend gezichtje of hooguit "ff chillen".
 MORFOLOGIK_RULE_NL_NL | ko-ning | Zeg het woord langzaam: ko-ning. Je hoort ng.
 MORFOLOGIK_RULE_NL_NL | le | Il est né, le divin Enfant
+MORFOLOGIK_RULE_NL_NL | lesverplichtingen | Het instituut dat hij als eerste directeur leidde, werd een plek waar wetenschappers als Albert Einstein jarenlang konden werken zonder lesverplichtingen.
 MORFOLOGIK_RULE_NL_NL | lesverplichtingen | Het instituut dat hij oprichtte, werd een plek waar wetenschappers als Albert Einstein jarenlang konden werken zonder lesverplichtingen.
 MORFOLOGIK_RULE_NL_NL | lived | 've lived
 MORFOLOGIK_RULE_NL_NL | lived | ’ve lived

@@ -266,7 +266,11 @@ body.bl-filmopen{overflow:hidden}
 
 /* Klok bij het volledige oefenexamen (alleen als het kind hem aanzet) */
 .bl-klok{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.bl-kies{margin:16px auto 4px;max-width:520px;text-align:left}
+.bl-hierna{margin:16px auto 4px;max-width:520px;text-align:left}
 .bl-kieslijst{display:grid;gap:8px;margin-top:8px}
 .bl-kiesknop.nu{border-color:var(--on-vak)}
 .bl-boektip{margin-top:12px}
+.bl-kennis{margin:14px auto 4px;max-width:520px;text-align:left;display:flex;flex-direction:column;gap:8px}
+.bl-kennislink{display:block;padding:10px 14px;border:2px solid var(--on-lijn);border-radius:12px;background:var(--on-kaart);color:var(--on-ink);text-decoration:none}
+.bl-kennislink small{display:block;color:var(--on-zacht,#5b6478)}
+.bl-kennislink:focus-visible{outline:3px solid var(--on-geel);outline-offset:1px}

@@ -25,6 +25,15 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
     // laatste tekst van een onderwerp: drie andere onderwerpen
     reeks(th).slice(0,-1).forEach(t=>rond(t)); rond(reeks(th).slice(-1)[0]); const k2=knoppen();
     uit.laatste=k2.length===3&&k2.every(k=>k.th!==th)&&!k2.some(k=>/Verder/.test(k.tekst));
+    // kennisreeks: na een tekst over water wijzen links naar Topo en Geschiedenis (groep 5), met alleen de groep erbij
+    const kv=()=>[...document.querySelectorAll('.bl-kennislink')].map(a=>a.getAttribute('href'));
+    const voorK=localStorage.getItem('opn-bl'); rond(reeks('water')[0]); const kw=kv();
+    uit.kennis=kw.length===2&&kw.some(h=>h==='https://topoopniveau.nl/?groep=5')&&kw.some(h=>h==='https://geschiedenisopniveau.nl/?groep=5');
+    rond(reeks('verhalen')[0]); uit.kennisNiet=kv().length===0;
+    uit.kennisBereik=BL_TEKSTEN.filter(t=>!t.toets&&!t.instap).every(t=>kennisVakken(t).every(v=>/^https:\/\/[a-z]+opniveau\.nl\/\?groep=\d+$/.test(v.url)));
+    uit.kennisNietBewaard=!/topoopniveau|kennis/.test(localStorage.getItem('opn-bl'));
+    thuis(); const cl=document.querySelector('.bl-clib'); uit.clib=!!cl&&/groep 5 passen ongeveer bij CLIB 5\./.test(cl.textContent)&&/indicatie/.test(cl.textContent);
+    uit.clibReeks=[1,2,6,7,12].map(clibNiveau).join('|')==='CLIB Start en 3|CLIB 4|CLIB 8|CLIB Plus|CLIB Plus';
     // vrije leestekst met boekentip uit de eigen groep (groep 5 = midden)
     vrijeTekst(); const tip=document.querySelector('.bl-boektip'); uit.tip=!!tip;
     uit.tipBand=!!tip&&BL_BOEKEN.midden.some(([t])=>tip.textContent.includes(t));
@@ -39,11 +48,16 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(r.start,'een keuze start die tekst');
   ok(r.nietsBewaard,'de keuze zelf wordt niet bewaard');
   ok(r.laatste,'na de laatste tekst van een onderwerp: drie andere onderwerpen');
+  ok(r.kennis,'na een tekst over water: links naar Topo en Geschiedenis met de groep');
+  ok(r.kennisNiet,'bij een verhaal geen link naar een ander vak');
+  ok(r.kennisBereik,'alle links gaan naar een vaksite van Op Niveau, met alleen de groep erbij');
+  ok(r.kennisNietBewaard,'de links worden niet bewaard');
+  ok(r.clib&&r.clibReeks,'het overzicht noemt voor ouders het CLIB-niveau als indicatie');
   ok(r.tip&&r.tipBand,'bij de vrije leestekst staat een boekentip voor de eigen groep');
   ok(r.lijst,'"Meer boekentips" opent de lijst');
   ok(r.tipNietBewaard,'de boekentip wordt niet bewaard');
   ok(!errs.length,'geen fouten in de pagina '+errs.join(' | '));
   if(process.argv[2]) await p.screenshot({path:process.argv[2]});
   await b.close(); srv.kill();
-  console.log(fouten?`\n${fouten} fout(en)`:'\nZelf kiezen en boekentip Begrijpend Lezen werken'); process.exit(fouten?1:0);
+  console.log(fouten?`\n${fouten} fout(en)`:'\nZelf kiezen, kennislinks, CLIB en boekentip Begrijpend Lezen werken'); process.exit(fouten?1:0);
 })();
