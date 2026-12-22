@@ -7,6 +7,7 @@ AN | an | A of an? ... apple Antwoord: an apple
 AN | an | Begint het woord met een klinkerklank, zoals de a van apple? Dan schrijf je an.
 AN | an | Engels groep 5: woorden over het weer, de dagen, de maanden, sport en spel, am, is en are (to be), a of an
 AN | an | Engels in groep 5: woorden over weer, dagen en sport, am, is en are, a of an en het meervoud. Met voorbeeldvragen, uitleg en tips om thuis te oefenen.
+BETEKENT_HEEFT | is wordt | welke welk wat hoe heet waarom waar wanneer zijn het een de van in op met door voor naar als bij dat die dit deze is wordt worden je ze zij hij er ook niet maar
 BETEKENT_HEEFT | wordt went | Yesterday betekent gisteren. Dan gebruik je de verleden tijd. Go is onregelmatig: go wordt went.
 DD | dd | Het woord is kerstavonddiner, met dd in het midden: kerstavond + diner.
 DEN | den | Bij bedektzadigen groeit de vrucht uit het vruchtbeginsel van de bloem, en de zaden zitten daarin verstopt. Bij naaktzadigen, zoals de den, liggen de zaden open
@@ -23,6 +24,7 @@ DER | der | Hoe ziet de toets eruit? De toets bestaat uit 60 digitale meerkeuzev
 DER | der | Krachten der aarde
 DER | der | Montesquieu vond dat de macht verdeeld moest worden: wetten maken, wetten uitvoeren en rechtspreken in verschillende handen. Zo kan niemand de macht misbruiken.
 DER | der | Verlichting Stroming in de 18e eeuw die de rede centraal zette. scheiding der machten Verdeling van de wetgevende, uitvoerende en rechterlijke macht. grondrecht
+DER | der | Verlichting Stroming, vooral in de 18e eeuw, die de rede (het verstand) centraal zette. volkssoevereiniteit De macht in een land komt van het volk. scheiding de
 DER | der | Verlichtingsdenkers zoals Locke, Montesquieu en Rousseau vonden dat de rede belangrijker was dan traditie. Ze kwamen met ideeën als scheiding der machten, grond
 DER | der | Wat bedoelde Montesquieu met de scheiding der machten?
 DER | der | Welke denker bedacht de scheiding der machten (trias politica)?
@@ -403,6 +405,7 @@ MORFOLOGIK_RULE_NL_NL | Rapido | De bekende voetballer Kevin draagt altijd sport
 MORFOLOGIK_RULE_NL_NL | Rapido | De schrijver vergelijkt Rapido niet met de schoenen van andere merken
 MORFOLOGIK_RULE_NL_NL | Rathausplatz | Christkindlmarkt op het Rathausplatz
 MORFOLOGIK_RULE_NL_NL | Rathausplatz | Dresden heeft de Striezelmarkt (sinds 1434), Neurenberg de Christkindlesmarkt, Straatsburg de Christkindelsmärik en Wenen de markt op het Rathausplatz.
+MORFOLOGIK_RULE_NL_NL | Reducenten | Een ecosysteem bestaat uit levende factoren (planten, dieren, schimmels, bacteriën) en niet-levende factoren (licht, water, temperatuur, bodem). Producenten mak
 MORFOLOGIK_RULE_NL_NL | Reducenten | Reducenten breken dode resten af.
 MORFOLOGIK_RULE_NL_NL | Reducenten | Reducenten sluiten de kringloop: zonder hen blijven dode bladeren liggen en raken de mineralen op.
 MORFOLOGIK_RULE_NL_NL | Reducenten | Reducenten: ze breken dode resten af.
@@ -848,6 +851,7 @@ MORFOLOGIK_RULE_NL_NL | reduce | (prefers-reduced-motion: reduce)
 MORFOLOGIK_RULE_NL_NL | reducent | cel De kleinste levende bouwsteen van een organisme. celkern Deel van de cel met het erfelijk materiaal. orgaan Deel van een organisme met een eigen functie, ge
 MORFOLOGIK_RULE_NL_NL | reducenten | Afvaleters zoals regenwormen maken dode bladeren klein. Bacteriën en schimmels (de reducenten) breken ze verder af tot mineralen. Zo sluit de kringloop.
 MORFOLOGIK_RULE_NL_NL | reducenten | Een ecosysteem bestaat uit levende factoren (planten, dieren, schimmels, bacteriën) en niet-levende factoren (licht, water, temperatuur, bodem). Producenten mak
+MORFOLOGIK_RULE_NL_NL | reducenten | Welke rol hebben de regenwormen, als je afvaleters en reducenten onderscheidt?
 MORFOLOGIK_RULE_NL_NL | reducenten | Ze zijn reducenten: ze breken dode resten af tot mineralen.
 MORFOLOGIK_RULE_NL_NL | rekenapp | Op Niveau is gemaakt door Sander, docent en vader. Hoe een rekenapp voor zijn dochter uitgroeide tot Op Niveau.
 MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Noord-Brabant: ’s-Hertogenbosch (Den Bosch). Overijssel: Zwolle. Gelderland: Arnhem.
@@ -1134,12 +1138,14 @@ NL_MULTITOKEN_SPELLING_TWO | Mirra Andrejeva | Mirra Andrejeva won in juni Rolan
 NL_MULTITOKEN_SPELLING_TWO | Willem I | Willem I was koning tot 1840.
 NL_SIMPLE_REPLACE_ANNA_MARIA | Anna Maria | Aletta Jacobs werd in 1871 in Groningen als eerste vrouw officieel als student toegelaten. Anna Maria van Schurman volgde in 1636 al colleges in Utrecht, maar n
 NL_SIMPLE_REPLACE_DT | dt | Laat uw kind uitleggen waarom het d, t of dt schrijft. Dan ziet u of de regel klopt.
+NL_SIMPLE_REPLACE_EEN_DE | een de | welke welk wat hoe heet waarom waar wanneer zijn het een de van in op met door voor naar als bij dat die dit deze is wordt worden je ze zij hij er ook niet maar
 NL_SIMPLE_REPLACE_EN_T | en t | Taal groep 8: werkwoordsvormen met d en t (vindt, vind jij), verleden tijd meervoud (beantwoordden), bijvoeglijk gebruikt voltooid deelwoord (het verbrande broo
 NL_SIMPLE_REPLACE_EN_T | en t | Twijfelt uw kind tussen d en t? Laat het woord langer maken: hond, honden.
 NL_SIMPLE_REPLACE_EN_T | en t | Werkwoordsvormen met d en t (vindt, vind jij)
 NL_SIMPLE_REPLACE_EUROPA | europa | Europese Unie, lijst van lidstaten (european-union.europa.eu)
 NL_SIMPLE_REPLACE_EUROPA | europa | Europese Unie, lijst van lidstaten (european-union.europa.eu): Noorwegen en Zwitserland geen lid
 NL_SIMPLE_REPLACE_FAIRTRADE | fairtrade | Eerlijke handel (fairtrade) wil boeren een betere prijs geven.
+NL_SIMPLE_REPLACE_FAIRTRADE | fairtrade | HDI Human Development Index: maat voor ontwikkeling op basis van levensverwachting, onderwijs en inkomen. bnp per inwoner De waarde van alles wat een land per j
 NL_SIMPLE_REPLACE_FF | ff | Aan iemand die je niet goed kent, schrijf je netjes en zonder afkortingen zoals "hoi" of "ff".
 NL_SIMPLE_REPLACE_FF | ff | Aan iemand die je niet goed kent, schrijf je netjes en zonder woorden als "hoi" en afkortingen als "ff".
 NL_SIMPLE_REPLACE_FF | ff | Als ik mijn leerlingen vraag hoe hun weekend was, krijg ik in de klassenapp een duim, een lachend gezichtje of hooguit "ff chillen".
@@ -1148,6 +1154,7 @@ NL_SIMPLE_REPLACE_FRYSLÂN | Fryslân | in Fryslân is het Fries naast het Neder
 NL_SIMPLE_REPLACE_HONGER_LEIDEN | honger leiden | Boeren waren afhankelijk van hun oogst en vee. Een droog jaar of ziekte kon tot honger leiden. Ook verspreidden ziekten zich makkelijker in dorpen.
 NL_SIMPLE_REPLACE_HONGER_LEIDEN | honger leiden | Waarom kan een slechte oogst in een arm land tot honger leiden en in Nederland niet?
 NL_SIMPLE_REPLACE_MET_WORD | met word | Taal in groep 6: werkwoordspelling met word en wordt, de verleden tijd met 't kofschip, de persoonsvorm en leenwoorden. Met voorbeelden, uitleg en tips.
+NL_SIMPLE_REPLACE_OOK_NIET_MAAR | ook niet maar | welke welk wat hoe heet waarom waar wanneer zijn het een de van in op met door voor naar als bij dat die dit deze is wordt worden je ze zij hij er ook niet maar
 NL_SIMPLE_REPLACE_PAARD_EN_WAGEN_ | paard en wagen. | De trein was veel sneller dan paard en wagen.
 NL_SIMPLE_REPLACE_PAARD_EN_WAGEN_ | paard en wagen. | Er volgt een tegenstelling met paard en wagen.
 NL_SIMPLE_REPLACE_ST_ | st. | Het is een schuur voor dieren. Het woord begint met st.
@@ -1218,6 +1225,7 @@ T2 | 't | Verleden tijd met 't kofschip (werkte, speelde)
 T2 | 't | Wat is 't kofschip?
 U | U | Een verzonnen voorbeeld (1898). Een gedicht bij de inhuldiging van koningin Wilhelmina: “Ons aller hart klopt voor U, Koningin. Nooit was een vorstin zo geliefd
 U | U | een vel karton gevouwen als een U
+U | U | gevouwen als een U
 VE | ve | 've lived
 VE | ve | ’ve lived
 VEEL_DAGEN | 1440 minuten | Een etmaal is 24 uur = 1440 minuten.

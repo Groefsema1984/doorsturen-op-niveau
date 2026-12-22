@@ -132,8 +132,8 @@
     { bron: 'In de jaren twintig kochten veel Amerikanen aandelen met geleend geld. Ze verwachtten dat de koersen bleven stijgen. In oktober 1929 zakten de koersen ineens hard. Veel mensen konden hun leningen niet meer terugbetalen en banken gingen failliet.' });
   twee('A.4', 'oorzaak en gevolg', 'De moord op Frans Ferdinand was de diepere oorzaak van de Eerste Wereldoorlog.', false, 'de moord was de aanleiding; de diepere oorzaken waren bondgenootschappen, nationalisme en de wapenwedloop.',
     'De Februaristaking van 1941 was een oorzaak van de Duitse inval in Nederland.', false, 'de inval was al in mei 1940; de staking was een reactie op de Jodenvervolging.');
-  jo3('A.4', [['Een gebeurtenis kan meerdere oorzaken hebben.', true], ['Een gevolg komt altijd vóór de oorzaak.', false], ['Een oorzaak is altijd een persoon.', false]],
-    'Een gevolg komt altijd ná de oorzaak. Een oorzaak kan ook een ontwikkeling zijn, zoals een economische crisis.');
+  jo3('A.4', [['Een aanleiding is iets anders dan een oorzaak.', true], ['De moord in Sarajevo was de belangrijkste oorzaak van de Eerste Wereldoorlog.', false], ['Een aanleiding is altijd een lange ontwikkeling, zoals een wapenwedloop.', false]],
+    'Een aanleiding is de directe gebeurtenis die de bal aan het rollen brengt. Een oorzaak zit dieper, zoals een wapenwedloop of bondgenootschappen. De moord in Sarajevo (1914) was de aanleiding van de Eerste Wereldoorlog, niet de belangrijkste oorzaak.');
   vo3('A.4', 'Zet deze stappen in de goede volgorde: van oorzaak naar gevolg.', ['Boeren gaan betere landbouwmethoden gebruiken', 'Er is meer voedsel dan nodig', 'De bevolking groeit en er ontstaat handel', 'Steden groeien en krijgen stadsrechten'],
     'Meer voedsel maakte groei mogelijk. Overschotten werden verhandeld, en zo groeiden de steden vanaf de 11e eeuw.');
 
@@ -279,8 +279,8 @@
     { bron: 'In 1433 moest gravin Jacoba van Beieren afstand doen van Holland, Zeeland en Henegouwen. Haar neef, de Bourgondische hertog Filips de Goede, had haar in een lange strijd verslagen.' });
   twee('B.4.1', 'steden in de middeleeuwen', 'Gilden regelden het werk en de prijzen van een ambacht in de stad.', true, 'een gilde bepaalde wie een vak mocht uitoefenen en hoe.',
     'Middeleeuwse steden lagen meestal ver van rivieren en wegen.', false, 'ze lagen juist vaak aan rivieren en wegen, waar handel langskwam.');
-  jo3('B.4.2', [['Stadsbewoners werden ook wel burgers genoemd.', true], ['Burgers van een stad waren meestal horigen van een heer.', false], ['Steden kregen hun stadsrechten van de horigen.', false]],
-    'Steden kregen hun rechten van een landsheer, zoals een graaf of hertog. Stadslucht maakt vrij: burgers waren juist geen horigen.');
+  jo3('B.4.2', [['Stadsbewoners werden ook wel burgers genoemd.', true], ['Burgers van een stad waren meestal horigen van een heer.', false], ['Met stadsrechten werd een stad helemaal onafhankelijk van de graaf.', false]],
+    'Steden kregen hun rechten van een landsheer, zoals een graaf of hertog. De stad bleef onder die heer vallen, maar mocht zelf meer regelen. Stadslucht maakt vrij: burgers waren juist geen horigen.');
   vo3('B.4.1', 'Zet deze ontwikkelingen in de goede volgorde.', ['Boeren produceren meer dan ze zelf nodig hebben', 'Er ontstaan markten en handel', 'Kooplieden en ambachtslieden gaan in steden wonen', 'Steden krijgen stadsrechten en bouwen muren'],
     'Overschotten leidden tot handel, handel tot steden, en steden vroegen om eigen rechten.');
 
@@ -296,12 +296,10 @@
   n3('B.5.2', 'Waartegen richtte Luther zich met deze stelling?', 'De verkoop van aflaten voor de vergeving van zonden',
     [['De macht van de keizer over de kerk', 'Luther kreeg juist steun van Duitse vorsten; het ging hem om geld voor vergeving.'], ['Het gebruik van het Latijn in de mis', 'Luther vertaalde wel de Bijbel, maar deze stelling gaat over geld en vergeving.'], ['De rijkdom van de kloosters', 'Het gaat hier om betalen voor vergeving van zonden, niet om kloosters.']],
     'Luther vond dat je alleen door geloof gered werd, niet door te betalen. Daarom keerde hij zich tegen de handel in aflaten.', { bron: 'In 1517 schreef Maarten Luther 95 stellingen. In een ervan staat (vrij vertaald): “Mensenwerk preken zij die zeggen dat de ziel uit het vagevuur vliegt, zodra het geld in de kist klinkt.”' });
-  n3('B.5.2', 'Waarom kon de Reformatie zich zo snel verspreiden?', 'Door de boekdrukkunst.',
-    [['De paus steunde Luther.', 'De paus verbande Luther juist.'],
-     ['Alle vorsten in Europa werden meteen protestant.', 'Veel vorsten bleven katholiek, zoals Filips II.'],
-     ['Doordat er toen al kranten en internet bestonden.', 'Internet bestaat pas sinds de 20e eeuw.']],
+  n3('B.5.2', 'Waarom kon de Reformatie zich zo snel verspreiden?', 'Doordat de boekdrukkunst zijn geschriften snel en goedkoop verspreidde.',
+    [['Doordat de paus de ideeën van Luther steunde.', 'De paus was juist tegen Luther en zette hem uit de kerk.'], ['Doordat Luther in het Latijn schreef, de taal van alle geleerden.', 'Luther schreef juist veel in het Duits, zodat gewone mensen hem konden lezen.'], ['Doordat alle vorsten in Europa meteen protestant werden.', 'Veel vorsten bleven katholiek; in Duitsland koos elke vorst zelf.']],
     'Met de drukpers konden pamfletten en Bijbels in grote aantallen worden gemaakt.',
-    { bron: 'Luthers geschriften werden in korte tijd in grote aantallen gedrukt en in heel Duitsland gelezen.' });
+    { bron: 'Luthers geschriften werden in korte tijd in heel Duitsland gelezen.' });
   n3('B.5.3', 'Waarom wordt Willem van Oranje de Vader des Vaderlands genoemd?', 'Hij leidde de Opstand.',
     [['Hij was de eerste koning van Nederland.', 'De eerste koning was Willem I, in 1815.'],
      ['Hij ontdekte Nederland.', 'Nederland werd niet ontdekt; er woonden al lang mensen.'],
@@ -469,10 +467,10 @@
     'Het kiesrecht werd steeds verder uitgebreid, tot iedereen vanaf 1919 mocht stemmen.');
 
   // ===== B.9 Wereldoorlogen =====
-  n3('B.9.1', 'Wat was een gevolg van de crisis van de jaren dertig in Nederland?', 'Veel mensen werden werkloos en leefden van steun.',
-    [['De lonen stegen doordat er weinig arbeiders waren.', 'Er waren juist veel werklozen; de lonen daalden.'], ['De overheid schafte alle steun voor werklozen af.', 'De overheid gaf juist steun, maar werklozen moesten wel stempelen.'], ['Er kwamen veel nieuwe fabrieken bij door de lage prijzen.', 'Bedrijven gingen juist failliet of ontsloegen mensen.']],
-    'In 1936 waren er in Nederland honderdduizenden werklozen. De overheid gaf steun en organiseerde werkverschaffing.',
-    { bron: 'Werklozen moesten in de jaren dertig elke dag stempelen. Zo liet de overheid controleren dat ze geen werk hadden en recht op steun hielden.' });
+  n3('B.9.1', 'Welke maatregel nam de Nederlandse overheid in de jaren dertig om werklozen aan het werk te houden?', 'Werkverschaffing: werklozen deden werk zoals graven en dijken aanleggen in ruil voor steun.',
+    [['Ze verhoogde de lonen, zodat mensen meer gingen kopen.', 'De overheid bezuinigde juist; lonen gingen in de crisis omlaag.'], ['Ze schafte de steun af, zodat werklozen zelf werk zochten.', 'Werklozen kregen wel steun, maar moesten daarvoor stempelen en soms werken.'], ['Ze stuurde alle werklozen naar fabrieken in Duitsland.', 'Dat gebeurde pas in de oorlog, onder de Duitse bezetter (de Arbeitseinsatz).']],
+    'Bij werkverschaffing deden werklozen zwaar werk, zoals het graven van kanalen en het aanleggen van het Amsterdamse Bos. Zo bleven ze bezig en kregen ze steun.',
+    { bron: 'Werklozen moesten in de jaren dertig elke dag stempelen. Zo controleerde de overheid dat ze geen werk hadden.' });
   n3('B.9.2', 'Welk kenmerk van het nationaalsocialisme blijkt uit deze bron?', 'De leider heeft alle macht en iedereen moet hem gehoorzamen.',
     [['De macht ligt bij het volk via vrije verkiezingen.', 'Het nationaalsocialisme schafte vrije verkiezingen juist af.'],
      ['Alle partijen werken samen in een regering.', 'Andere partijen werden juist verboden.'],
@@ -572,8 +570,8 @@
      ['Om er geld in te sparen', 'Er was toen nog geen geld.'],
      ['Om ze te verkopen aan de Romeinen', 'De Romeinen kwamen pas duizenden jaren later.']],
     'Boeren hadden voorraden die ze moesten bewaren. Aardewerk was daar handig voor, maar te zwaar en breekbaar om steeds mee te nemen.');
-  jo3('B.1.2', [['Boeren konden een voorraad voedsel aanleggen.', true], ['De eerste boeren in Nederland bouwden piramides.', false], ['Door de landbouw kon de bevolking groeien.', true]],
-    'Piramides werden in Egypte gebouwd, niet in Nederland. Met landbouw kon je een voorraad aanleggen, en daardoor kon de bevolking groeien.');
+  jo3('B.1.2', [['Boeren konden een voorraad voedsel aanleggen.', true], ['De eerste boeren in Nederland woonden in steden.', false], ['Door de landbouw kon de bevolking groeien.', true]],
+    'De eerste boeren woonden in kleine dorpjes met boerderijen, steden kwamen veel later. Met landbouw kon je een voorraad aanleggen, en daardoor kon de bevolking groeien.');
   twee('B.1.1', 'jagers-verzamelaars', 'Jagers-verzamelaars woonden in grote, stenen huizen op een vaste plek.', false, 'ze trokken rond achter het wild en de seizoenen aan en woonden in hutten of tenten.',
     'Jagers-verzamelaars kenden al het schrift.', false, 'het schrift ontstond pas veel later, rond 3000 v.C. in Mesopotamië.');
   n3('B.2.3', 'Wat was een gevolg van deze afspraak op langere termijn?', 'Het christendom groeide en werd rond 380 de staatsgodsdienst.',
@@ -654,12 +652,12 @@
      ['De VN wilden Cuba opheffen.', 'Dat speelde niet.']],
     'De Sovjet-Unie plaatste kernraketten op Cuba, vlak bij de VS. Na dertien spannende dagen werden ze weggehaald.',
     { bron: 'In oktober 1962 ontdekten Amerikaanse spionagevliegtuigen lanceerplaatsen voor raketten van de Sovjet-Unie op Cuba. President Kennedy liet de zee rond Cuba blokkeren.' });
-  n3('B.10.3', 'Welke verandering laat deze bron zien?', 'Vrouwen gingen vaker buitenshuis werken.',
-    [['Mannen gingen minder werken, zodat er banen vrijkwamen.', 'De bron zegt niets over mannen; hij gaat over vrouwen die gingen werken.'], ['Vrouwen kregen pas in deze tijd kiesrecht.', 'Vrouwen hadden al sinds 1919 kiesrecht.'], ['Getrouwde vrouwen moesten volgens de wet gaan werken.', 'Er was geen wet die werken verplichtte; vrouwen kozen er vaker voor.']],
-    'Na de jaren zestig veranderde de positie van vrouwen snel. In 1957 werd de handelingsonbekwaamheid van getrouwde vrouwen afgeschaft, en later stroomden vrouwen massaal door naar werk en studie.',
+  n3('B.10.3', 'Welke ontwikkeling hielp mee aan de verandering in deze bron, al staat die er niet in?', 'De pil en meer onderwijs voor meisjes.',
+    [['Mannen gingen minder werken, zodat er banen vrijkwamen.', 'Mannen bleven werken; er kwamen vooral banen bij in de dienstensector.'], ['Vrouwen kregen in deze tijd voor het eerst kiesrecht.', 'Vrouwen hadden al sinds 1919 kiesrecht.'], ['Getrouwde vrouwen moesten volgens de wet gaan werken.', 'Er kwam geen werkplicht; de wet die vrouwen ontsloeg bij hun huwelijk verdween juist (1957).']],
+    'Met de pil konden vrouwen zelf bepalen wanneer ze kinderen kregen. Meisjes gingen langer naar school. In 1957 verdween het ontslag van ambtenaressen bij hun huwelijk. Zo gingen meer vrouwen buitenshuis werken.',
     { bron: 'In 1960 had maar een klein deel van de getrouwde vrouwen in Nederland betaald werk. Rond 2000 werkte het grootste deel van de vrouwen buitenshuis.' });
   n3('A.4', 'Welke oorzaak van de Franse Revolutie past het best bij deze bron?', 'De lasten en rechten waren ongelijk verdeeld over de standen.',
-    [['De derde stand wilde meer voorrechten voor de adel.', 'De derde stand wilde juist minder voorrechten voor adel en geestelijkheid.'], ['Frankrijk had een volle schatkist en lage belastingen.', 'De schatkist was leeg en de lasten waren hoog; dat maakte de onvrede groter.'], ['De adel betaalde de meeste belasting.', 'De adel was juist voor een groot deel vrijgesteld.']],
+    [['De koning wilde de voorrechten van de adel afschaffen.', 'De koning steunde de adel; de derde stand wilde de voorrechten afschaffen.'], ['Frankrijk had een volle schatkist en lage belastingen.', 'De schatkist was juist leeg, en daarom wilde de koning meer belasting.'], ['De adel betaalde de meeste belasting.', 'De adel betaalde juist bijna geen belasting; de derde stand droeg de lasten.']],
     'De derde stand was veruit de grootste groep, maar adel en geestelijkheid hadden voorrechten en betaalden weinig belasting. Die ongelijkheid, een lege schatkist en duur brood zorgden voor woede.', { bron: 'Rond 1789 hoorde ongeveer 98 procent van de Fransen bij de derde stand. De adel en de geestelijkheid hadden veel voorrechten.' });
   n3('A.1', 'Waarom moet je voorzichtig zijn met deze bron?', 'De maker had er belang bij de VOC gunstig af te schilderen.',
     [['De bron is van na de tijd van de VOC.', 'De bron komt juist uit de tijd zelf.'],
@@ -701,8 +699,8 @@
     'De prehistorie loopt tot ongeveer 3000 v.C., de oudheid tot 500 en de middeleeuwen tot 1500. Dan volgen de nieuwe tijd tot 1800 en de nieuwste tijd.');
   joN('A.4', 't', [['De industriële revolutie begon pas na de Tweede Wereldoorlog.', false], ['Kinderarbeid in fabrieken was een gevolg van de industrialisatie.', true], ['Een gebeurtenis heeft altijd maar één oorzaak.', false]],
     'De industriële revolutie begon in de 18e eeuw in Engeland, met onder meer de stoommachine. Kinderarbeid in fabrieken was een gevolg ervan. Een gebeurtenis heeft vaak meerdere oorzaken.');
-  voN('A.4', 't', 'Zet deze gebeurtenissen in een logische keten van oorzaak naar gevolg.', ['De beurs in New York stort in (1929).', 'Bedrijven gaan failliet.', 'Veel mensen worden werkloos.', 'Er ontstaat armoede en onvrede.'],
-    'De beurskrach leidde tot faillissementen, werkloosheid en armoede: de crisis van de jaren dertig.',
+  voN('A.4', 't', 'Zet deze gebeurtenissen in een logische keten van oorzaak naar gevolg.', ['De beurs in New York stort in (1929).', 'Beleggers en banken verliezen veel geld.', 'Bedrijven krijgen geen krediet meer en ontslaan mensen.', 'Er ontstaat armoede en onvrede.'],
+    'Door de beurskrach verloren beleggers en banken hun geld. Banken leenden daarna nauwelijks nog aan bedrijven, die mensen ontsloegen. Zo ontstonden armoede en onvrede: de crisis van de jaren dertig.',
     { bron: 'In oktober 1929 daalden de koersen op de beurs van New York heel snel. Daarna volgde een crisis die jarenlang duurde.' });
   joN('A.5', 't', [['Dat mensen in de middeleeuwen en nu brood eten, is een voorbeeld van continuïteit.', true], ['De komst van de auto is een voorbeeld van continuïteit.', false], ['Vergelijken met nu helpt om verandering te zien.', true]],
     'Continuïteit: iets blijft hetzelfde. De auto veranderde het vervoer: dat is verandering.');

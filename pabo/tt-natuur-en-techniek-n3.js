@@ -208,10 +208,8 @@
      ['Uiencellen hebben ook geen celwand.', 'Uiencellen hebben wel een celwand.']],
     'Bladgroenkorrels zitten in groene delen die licht vangen. De rokken van een ui zitten in de bodem.',
     { bron: 'Bij een cel uit een rok van een ui zie je onder de microscoop een celwand, een kern en een grote vacuole. Groene korrels zie je niet.' });
-  n3('B.1.2', 'Welke bouw van de dunne darm past het best bij deze functie?', 'Een lange buis met darmvlokken voor een groot oppervlak',
-    [['Een korte, gladde buis zodat het eten snel doorgaat', 'Dan wordt er juist weinig opgenomen.'],
-     ['Een dikke, harde wand die geen stoffen doorlaat', 'Voedingsstoffen moeten juist door de wand.'],
-     ['Een holle zak die het eten lang bewaart', 'Dat past meer bij de maag.']],
+  n3('B.1.2', 'Welke bouw van de dunne darm past het best bij deze functie?', 'Een lange buis met darmvlokken',
+    [['Een korte buis met een dikke spierlaag die het eten fijnknijpt', 'Fijnknijpen helpt de vertering, maar voor opname is een groot oppervlak nodig: een lange buis met vlokken.'], ['Een dikke, harde wand die geen stoffen doorlaat', 'Dan kunnen voedingsstoffen het bloed juist niet in.'], ['Een holle zak die het eten lang bewaart', 'Zo werkt de maag ongeveer; de dunne darm moet stoffen opnemen.']],
     'De dunne darm neemt voedingsstoffen op. Hoe groter het oppervlak, hoe meer er tegelijk opgenomen kan worden.', { bron: 'In de dunne darm worden voedingsstoffen in het bloed opgenomen. Hoe groter het oppervlak van de darmwand, hoe meer er per minuut opgenomen kan worden.' });
   n3('B.1.2', 'Waarom heeft een blad van een waterlelie de huidmondjes aan de bovenkant?', 'De onderkant ligt op het water, dus gaswisseling kan alleen boven.',
     [['Aan de bovenkant valt meer regen.', 'Regen is niet nodig voor huidmondjes.'],
@@ -239,7 +237,7 @@
      ['De bacteriën die dode planten afbreken', 'Bacteriën leven: biotisch.']],
     'Abiotisch zijn licht, temperatuur, water, bodem en lucht. Biotisch is alles wat leeft.',
     { bron: 'Een vijver met algen, waterplanten, snoeken, kleine visjes en bacteriën.' });
-  n3('B.1.4', 'Welke rol hebben de regenwormen in dit ecosysteem?', 'Ze zijn afvaleters: ze maken dode resten klein, die bacteriën en schimmels verder afbreken.',
+  n3('B.1.4', 'Welke rol hebben de regenwormen, als je afvaleters en reducenten onderscheidt?', 'Ze zijn afvaleters: ze maken dode resten klein, die bacteriën en schimmels verder afbreken.',
     [['Ze zijn reducenten: ze breken dode resten af tot mineralen.', 'Reducenten zijn bacteriën en schimmels; regenwormen zijn afvaleters die de resten eerst klein maken.'], ['Ze zijn producenten: ze maken zelf voedsel met zonlicht.', 'Dat doen alleen groene planten en algen.'], ['Ze zijn planteneters: ze eten levende groene bladeren.', 'Ze eten juist dode bladeren en resten.']],
     'Afvaleters zoals regenwormen maken dode bladeren klein. Bacteriën en schimmels (de reducenten) breken ze verder af tot mineralen. Zo sluit de kringloop.',
     { bron: 'In een bos vallen in de herfst veel bladeren. Regenwormen trekken de bladeren de grond in en eten ze.' });
@@ -765,8 +763,8 @@
     'Bij waarnemen kijk je alleen; bij een experiment verander je iets.');
   joN('A.2.1', 'b', [['Een prototype is een eerste proefmodel.', true], ['Na het testen ben je altijd klaar.', false], ['Een ontwerp begint met een probleem of wens.', true]],
     'Na het testen verbeter je het ontwerp vaak nog.');
-  joN('A.2.2', 't', [['Een kinderstoel moet stabiel zijn, dus een brede voet is handig.', true], ['Voor een regenjas kies je een materiaal dat water doorlaat.', false], ['De eisen bepalen mee welk materiaal je kiest.', true]],
-    'Een regenjas moet waterdicht zijn.',
+  joN('A.2.2', 't', [['Een kinderstoel moet stabiel zijn, dus een brede voet is handig.', true], ['Een kinderstoel met scherpe randen voldoet aan dit programma van eisen.', false], ['De eisen bepalen mee welk materiaal je kiest.', true]],
+    'Een stoel met scherpe randen voldoet niet: in het programma van eisen staat geen scherpe randen. Een brede voet maakt de stoel stabiel. De eisen bepalen mee welk materiaal je kiest.',
     { bron: 'Programma van eisen voor een kinderstoel: mag niet omvallen, makkelijk schoon te maken, geen scherpe randen.' });
   joN('A.3.1', 'b', [['Een thermometer meet temperatuur.', true], ['Met een maatbeker meet je de massa.', false], ['Een liniaal meet lengte.', true]],
     'Met een maatbeker meet je het volume. Massa meet je met een weegschaal.');
@@ -779,11 +777,11 @@
     'Een schroef draai je vast met een schroevendraaier.',
     { bron: 'In de techniekhoek liggen een figuurzaag, een hamer, een schroevendraaier, karton en plakband.' });
   joN('B.1.1', 'b', [['Alle levende wezens zijn opgebouwd uit cellen.', true], ['Een dierlijke cel heeft een stevige celwand.', false], ['Een cel heeft geen celmembraan als er een celwand omheen zit.', false]],
-    'Alle levende wezens zijn opgebouwd uit cellen. Elke cel heeft een celmembraan. Alleen een plantencel heeft daaromheen ook een stevige celwand.');
+    'Alle levende wezens zijn opgebouwd uit cellen. Elke cel heeft een celmembraan. Plantencellen, schimmels en bacteriën hebben daaromheen ook een celwand; dierlijke cellen niet.');
   joN('B.1.3', 't', [['Een vleermuis is een zoogdier.', true], ['Een spin is een insect.', false], ['Een kikker is een amfibie.', true]],
     'Een spin heeft acht poten en is een spinachtige.',
     { bron: 'Kenmerken: zoogdieren hebben haren en zogen hun jongen. Insecten hebben zes poten. Amfibieën leven als larve in het water.' });
-  joN('B.1.4', 't', [['In een voedselketen begint de pijl bij een plant.', true], ['Reducenten breken dode resten af.', true], ['Een uil is een producent.', false]],
+  joN('B.1.4', 't', [['In een voedselketen begint de pijl meestal bij een plant of een andere producent.', true], ['Reducenten breken dode resten af.', true], ['Een uil is een producent.', false]],
     'Producenten zijn groene planten en algen. Een uil is een consument (roofdier).');
   joN('B.2.2', 't', [['Het hart pompt het bloed rond.', true], ['In de longen gaat koolstofdioxide het bloed in.', false], ['Slagaders vervoeren het bloed van het lichaam terug naar het hart.', false]],
     'Het hart pompt het bloed rond. In de longen gaat zuurstof het bloed in en koolstofdioxide eruit. Slagaders vervoeren het bloed van het hart af; aders brengen het terug.');
@@ -804,7 +802,7 @@
   joN('B.6.1', 't', [['Koper is een isolator.', false], ['Rubber is een goede geleider.', false], ['IJzer wordt aangetrokken door een magneet.', true]],
     'Rubber is een isolator. Koper geleidt juist goed; daarom zit het in snoeren.',
     { tabel: { kop: ['Materiaal', 'Geleidt stroom', 'Magnetisch'], rijen: [['koper', 'ja', 'nee'], ['rubber', 'nee', 'nee'], ['ijzer', 'ja', 'ja']] } });
-  voN('B.6.5', 't', 'Zet de stappen in de goede volgorde om uit een mengsel van zand, zout en water weer droog zout te krijgen.', ['roeren tot het zout is opgelost', 'filtreren: het zand blijft in het filter', 'het zoute water opvangen in een schaaltje', 'indampen: het water verdampt en het zout blijft over'],
+  voN('B.6.5', 't', 'Zet de stappen in de goede volgorde om uit een mengsel van zand, zout en water weer droog zout te krijgen.', ['roeren tot het zout is opgelost', 'filtreren: het zand blijft in het filter, het zoute water loopt in het schaaltje', 'indampen: het water verdampt en het zout blijft over'],
     'Eerst scheid je het zand af door te filtreren. Daarna haal je het zout uit het water door in te dampen.',
     { bron: 'Op tafel staan een beker met zand, zout en water, een trechter met filtreerpapier, een schaaltje en een brander.' });
   joN('B.7.1', 't', [['Zonne-energie is een duurzame energiebron.', true], ['Aardgas raakt nooit op.', false], ['Biomassa is energie uit planten of plantenresten.', true]],
@@ -827,10 +825,11 @@
     { tabel: { kop: ['Stof', 'Dichtheid'], rijen: [['hout', 'ongeveer 0,6 g/cm³'], ['water', '1,0 g/cm³'], ['ijzer', 'ongeveer 7,9 g/cm³']] } });
   joN('B.9.5', 't', [['Met een langere hefboomarm heb je minder kracht nodig.', true], ['Een flesopener werkt als een hefboom.', true], ['Een katrol maakt een emmer lichter van gewicht.', false]],
     'Een katrol verandert het gewicht niet, wel de kracht die jij moet leveren of de richting.');
-  vo3('B.9.6', 'Zet deze vormen van zwak naar sterk als je er van bovenaf op drukt.', ['een plat vel karton', 'een vel karton gevouwen als een U', 'een opgerold vel karton (buis)'],
+  vo3('B.9.6', 'Zet de vormen van zwak naar sterk volgens de metingen in de tabel.', ['een plat vel karton', 'een vel karton gevouwen als een U', 'een opgerold vel karton (buis)'],
     'Door de vorm wordt hetzelfde materiaal veel steviger: een buis is het sterkst.',
-    { bron: 'Een klas legt boeken op drie bruggetjes van hetzelfde soort karton: plat, gevouwen en opgerold.' });
-  joN('B.10.1', 'b', [['Een regenmeter meet de neerslag.', true], ['Op 21 december is in Nederland de kortste dag.', true], ['In de winter staat de zon om 12 uur hoger dan in de zomer.', false]],
+    { bron: 'Een klas legt boeken op drie bruggetjes van hetzelfde soort karton: plat, gevouwen en opgerold. Ze tellen hoeveel boeken erop passen voordat het bruggetje inzakt.',
+      tabel: { kop: ['Vorm van het karton', 'Boeken tot het inzakt'], rijen: [['opgerold (buis)', '14'], ['plat', '1'], ['gevouwen als een U', '6']] } });
+  joN('B.10.1', 'b', [['Een regenmeter meet de neerslag.', true], ['Rond 21 december is in Nederland de kortste dag.', true], ['In de winter staat de zon om 12 uur hoger dan in de zomer.', false]],
     'In de zomer staat de zon hoger aan de hemel.');
   joN('B.10.2', 't', [['De aarde draait in ongeveer een jaar om de zon.', true], ['Mars is de planeet die het dichtst bij de zon staat.', false], ['De zon is een planeet.', false]],
     'De aarde draait in ongeveer een jaar om de zon. Mercurius staat het dichtst bij de zon. De zon is een ster: hij maakt zelf licht en warmte.');
