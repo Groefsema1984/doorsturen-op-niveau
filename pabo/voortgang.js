@@ -2,7 +2,7 @@
    via oranje (niveau 2) naar groen (niveau 3, toetsklaar). Zie herhaal.js voor de berekening.
    Leest alleen wat op dit apparaat staat (localStorage). Alleen als de student zelf zijn echte uitslag deelt, gaat die
    anoniem naar de server (tellen.js). Doet de student mee met het groepsoverzicht van zijn opleiding (groep.js), dan
-   gaan per toets alleen de vier cirkelscores mee, zonder naam. */
+   stuurt groep.js per toets alleen een kleur (rood, oranje of groen), zonder naam en zonder scores. */
 (function () {
   'use strict';
   const doos = document.getElementById('app');
@@ -29,7 +29,7 @@
     const d = lees(t.sleutel) || {}, per = d[t.veld] || {}, open = PH.alles;
     const doms = PH.cirkels(t.id, nm), alle = doms.flatMap(x => x.ids.map(i => i.id));
     const tot = PH.gemiddeld(alle, per), nu = PH.teHerhalen(per).length;
-    // voor het groepsoverzicht van de opleiding (groep.js): alleen de vier cirkelscores, instaptoets en aantal proefexamens
+    // voor het groepsoverzicht van de opleiding: groep.js maakt hier per toets alleen een kleur van (geen scores)
     STAND[t.id] = { cirkels: doms.map(x => PH.gemiddeld(x.ids.map(i => i.id), per)), instap: !!d.instap, proef: d.examens ? PH.EXAMENS.filter(k => d.examens[k]).length : 0 };
     // Studieplanner: de drie zwakste onderdelen (nog niet groen) staan in het plan.
     const zwak = d.instap ? doms.flatMap(x => x.ids).filter(i => PH.score(per[i.id]) < 80).sort((a, b) => PH.score(per[a.id]) - PH.score(per[b.id])).slice(0, 3).map(i => i.naam).filter(Boolean) : [];

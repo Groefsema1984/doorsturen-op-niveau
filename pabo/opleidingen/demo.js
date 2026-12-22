@@ -1,7 +1,8 @@
 /* Pabo op Niveau: demo van het groepsoverzicht voor opleidingen.
    ALLE GEGEVENS ZIJN VERZONNEN en worden hier in de browser gemaakt (vaste startwaarde, dus elke keer hetzelfde).
    Er wordt niets opgehaald of opgeslagen. De demo rekent precies zoals de server en tekent met dezelfde code als het
-   echte overzicht (window.POVZ uit overzicht/overzicht.js): alleen afgeronde totalen, per toets pas vanaf 10 studenten. */
+   echte overzicht (window.POVZ uit overzicht/overzicht.js): per toets alleen het aantal studenten per kleur, op tientallen,
+   pas vanaf 20 studenten. */
 (function () {
   const PH = window.PH, el = document.getElementById('demo');
   if (!PH || !el) return;
@@ -23,13 +24,13 @@
     geschiedenis: [60, 52, 41, 57], 'natuur-en-techniek': [64, 59, 38, 47]
   };
   const GROEPEN = [
-    { id: 'v1', naam: 'Voltijd jaar 1, groep A', n: 28, zaad: 11, plus: 0 },
-    { id: 'v2', naam: 'Voltijd jaar 1, groep B', n: 26, zaad: 23, plus: -6 },
+    { id: 'v1', naam: 'Voltijd jaar 1, groep A', n: 34, zaad: 11, plus: 12 },
+    { id: 'v2', naam: 'Voltijd jaar 1, groep B', n: 29, zaad: 23, plus: 2 },
     { id: 'dt', naam: 'Deeltijd', n: 16, zaad: 37, plus: 5 },
     { id: 'zi', naam: 'Zij-instroom', n: 9, zaad: 53, plus: 9 }
   ];
 
-  // Maak per student per toets vier scores (een per cirkel), plus of de instaptoets en proefexamens gedaan zijn.
+  // Maak per student per toets vier scores (een per cirkel); daaruit volgt de kleur, net als bij een echte student.
   function maakGroep(g) {
     const r = rng(g.zaad), studenten = [];
     for (let i = 0; i < g.n; i++) {
@@ -38,27 +39,24 @@
         const begonnen = r() < (t.id === 'rekentoets' ? .96 : .82);
         if (!begonnen) { s.toets[t.id] = null; return; }
         const sc = BASIS[t.id].map(b => Math.round(Math.max(3, Math.min(100, b + g.plus + aanleg + (r() - .5) * 30))));
-        s.toets[t.id] = { sc, proef: Math.floor(r() * (gem(sc) > 60 ? 5 : 3)) };
+        s.toets[t.id] = { sc };
       });
       studenten.push(s);
     }
     return studenten;
   }
 
-  // Zelfde rekenregels als de server (paboOverzichtVan), zonder de ruis: afgeronde totalen, per toets pas vanaf 10
-  // studenten, de verdeling over niveaus pas vanaf 20.
-  const tien = x => Math.round(x / 10) * 10, twintig = x => Math.round(x / 20) * 20, T = { rekentoets: 'rwt', aardrijkskunde: 'ak', geschiedenis: 'gs', 'natuur-en-techniek': 'nt' };
+  // Zelfde rekenregels als de server (paboOverzichtVan): per toets alleen het aantal studenten per kleur (uit het
+  // gemiddelde van de vier cirkels), op tientallen, pas vanaf 20 studenten.
+  const tien = x => Math.round(x / 10) * 10, T = { rekentoets: 'rwt', aardrijkskunde: 'ak', geschiedenis: 'gs', 'natuur-en-techniek': 'nt' };
   function overzicht(g, st) {
-    const genoeg = n => n >= 10;
     const toetsen = TOETSEN.map(t => {
       const r = st.filter(s => s.toets[t.id]).map(s => s.toets[t.id]), n = r.length;
-      if (!genoeg(n)) return { toets: T[t.id], genoeg: false };
-      const cirkels = [0, 1, 2, 3].map(k => { const niv = [0, 0, 0]; r.forEach(x => niv[x.sc[k] >= 80 ? 2 : x.sc[k] >= 50 ? 1 : 0]++); const c = { gem: tien(gem(r.map(x => x.sc[k]))) }; if (n >= 20) c.pct = niv.map(x => twintig(100 * x / n)); return c; });
-      return { toets: T[t.id], genoeg: true, n: Math.floor(n / 5) * 5, cirkels, groen: twintig(100 * r.filter(x => gem(x.sc) >= 80).length / n), proef: Math.round(2 * r.reduce((a, x) => a + x.proef, 0) / n) / 2 };
+      if (n < 20) return { toets: T[t.id], genoeg: false };
+      const kl = [0, 0, 0]; r.forEach(x => { const m = gem(x.sc); kl[m >= 80 ? 2 : m >= 50 ? 1 : 0]++; });
+      return { toets: T[t.id], genoeg: true, n: tien(n), rood: tien(kl[0]), oranje: tien(kl[1]), groen: tien(kl[2]) };
     });
-    const recent = st.filter(s => s.week).length;
-    return { opleiding: 'Pabo Voorbeeld (demo)', groep: g.naam, min: 10, studenten: genoeg(st.length) ? Math.floor(st.length / 5) * 5 : null,
-      actief: !genoeg(st.length) ? null : recent < 5 ? 'minder dan 5' : Math.floor(recent / 5) * 5, toetsen };
+    return { opleiding: 'Pabo Voorbeeld (demo)', groep: g.naam, min: 20, wacht: 7, berekend: '2027-01-11', toetsen };
   }
 
   function toon(gid) {

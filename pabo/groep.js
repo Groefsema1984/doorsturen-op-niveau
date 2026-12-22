@@ -1,10 +1,10 @@
-/* Pabo op Niveau: meedoen met het groepsoverzicht van je opleiding (grote ronde 22-12-2026).
+/* Pabo op Niveau: meedoen met het groepsoverzicht van je opleiding (grote ronde 22-12-2026, klein gebouwd na keuring 3).
    De student vult op Mijn dashboard de groepscode van zijn docent in. Daarna stuurt deze browser af en toe per toets
-   alleen vier cirkelscores, of de instaptoets gedaan is en hoeveel proefexamens. Met een willekeurig token dat deze
-   browser zelf maakt (de server bewaart alleen een HMAC met een geheime sleutel). Geen naam, geen e-mail, geen account.
-   De docent ziet met een aparte docentcode alleen afgeronde totalen van de groep (met vaste ruis), pas vanaf 10 studenten die
-   minstens 7 dagen meedoen, de verdeling over niveaus vanaf 20, en hooguit
-   één keer per dag ververst. Stoppen wist de scores op de server; pas als dat gelukt is, vergeet deze browser het token.
+   alleen een kleur (rood, oranje of groen, uit het gemiddelde van de vier cirkels) en of de instaptoets gedaan is.
+   Geen scores. Met een willekeurig token dat deze browser zelf maakt (de server bewaart alleen een HMAC met een geheime
+   sleutel). Geen naam, geen e-mail, geen account. De docent ziet met een aparte docentcode per toets alleen hoeveel
+   studenten rood, oranje en groen zijn, afgerond op tientallen, pas vanaf 20 studenten, en hooguit één keer per week
+   opnieuw berekend. Stoppen wist de gegevens op de server; pas als dat gelukt is, vergeet deze browser het token.
    Alleen op op-niveau.nl; elders (testen) gaat alles naar window.PGROEP_TEST. */
 (function () {
   'use strict';
@@ -29,26 +29,25 @@
   function html(esc) {
     const g = lees();
     if (g) return `<div class="p-kaart p-groep" id="groep"><h2>Groepsoverzicht van je opleiding</h2>
-      <p>Je doet mee met <b>${esc(g.groep)}</b> van <b>${esc(g.opleiding)}</b>. Je docent ziet alleen afgeronde totalen van de hele groep, pas vanaf 10 studenten. Jij telt na 7 dagen mee. Je naam ziet je docent nooit.</p>
-      <p class="zacht">We sturen per toets alleen je scores van de vier cirkels, of je de instaptoets deed en hoeveel proefexamens je maakte. In een kleine groep kan je docent soms toch afleiden hoe jij ervoor staat. Meedoen is vrijwillig.</p>
-      <p><button type="button" class="on-knop on-knop-rand" data-groep-uit>Stoppen met delen</button> <span class="zacht">Je scores worden dan meteen gewist. Het overzicht van je docent wordt hooguit één keer per dag bijgewerkt.</span></p>
+      <p>Je doet mee met <b>${esc(g.groep)}</b> van <b>${esc(g.opleiding)}</b>. Je docent ziet per toets alleen hoeveel studenten rood, oranje en groen zijn, afgerond op tientallen en pas vanaf 20 studenten. Jij telt na 7 dagen mee. Je naam ziet je docent nooit.</p>
+      <p class="zacht">We sturen per toets alleen je kleur (rood, oranje of groen) en of je de instaptoets deed. Geen scores. Let op: we kunnen niet helemaal uitsluiten dat iemand die de groep bewust misbruikt, toch iets over jouw kleur te weten komt. Deel dus alleen als je dat goed vindt. Meedoen is vrijwillig en je kunt altijd stoppen. <a href="../privacy.html">Meer over privacy</a></p>
+      <p><button type="button" class="on-knop on-knop-rand" data-groep-uit>Stoppen met delen</button> <span class="zacht">Je gegevens worden dan meteen gewist. Het overzicht van je docent wordt hooguit één keer per week opnieuw berekend.</span></p>
       <p class="p-groep-melding" role="status" aria-live="polite"></p></div>`;
     return `<div class="p-kaart p-groep" id="groep"><h2>Doet je opleiding mee?</h2>
-      <p>Heeft je docent je een groepscode gegeven? Vul die hier in als je wilt. Je docent ziet dan hoe de groep ervoor staat: alleen afgeronde totalen vanaf 10 studenten, nooit jouw naam. Je scores staan wel zonder naam onder een willekeurige code op onze server. Meedoen is vrijwillig en je kunt altijd stoppen. <a href="../privacy.html">Meer over privacy</a></p>
+      <p>Heeft je docent je een groepscode gegeven? Vul die hier in als je wilt. Je docent ziet dan per toets hoeveel studenten rood, oranje en groen zijn, afgerond op tientallen en pas vanaf 20 studenten. Nooit jouw naam en nooit je scores. Je kleur staat wel zonder naam onder een willekeurige code op onze server. Meedoen is vrijwillig en je kunt altijd stoppen. <a href="../privacy.html">Meer over privacy</a></p>
       <form class="p-groep-form" data-groep-form novalidate><label for="groepCode">Groepscode</label>
         <input id="groepCode" name="code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="ABCD-EFGH">
         <button type="submit" class="on-knop on-knop-actie">Meedoen</button></form>
       <p class="p-groep-melding" role="status" aria-live="polite"></p></div>`;
   }
 
-  // Per toets: vier cirkelscores (zoals op het dashboard), instaptoets gedaan en aantal proefexamens.
+  // Per toets alleen een kleur uit het gemiddelde van de vier cirkels (zoals op het dashboard): 0 rood, 1 oranje, 2 groen.
   function stand(geg) {
     const s = {};
     for (const [id, d] of Object.entries(geg)) {
-      if (!d || !d.instap || !TOETS[id]) continue;
-      const sc = d.cirkels.map(c => Math.max(0, Math.min(100, Math.round(c))));
-      if (sc.length !== 4) continue;
-      s[TOETS[id]] = { sc, i: true, p: Math.min(4, d.proef || 0) };
+      if (!d || !d.instap || !TOETS[id] || !Array.isArray(d.cirkels) || d.cirkels.length !== 4) continue;
+      const gem = d.cirkels.reduce((a, c) => a + Math.max(0, Math.min(100, Number(c) || 0)), 0) / 4;
+      s[TOETS[id]] = { k: gem >= 80 ? 2 : gem >= 50 ? 1 : 0, i: true };
     }
     return s;
   }
@@ -59,7 +58,7 @@
     const tijd = Date.now();
     if (!nu && g.laatst && tijd - g.laatst < ELK_UUR) return;
     g.laatst = tijd; schrijf(g);
-    try { await roep({ actie: 'pabo-groepstand', code: g.code, st: g.st, s }); } catch (e) { /* offline: volgende keer */ }
+    try { return await roep({ actie: 'pabo-groepstand', code: g.code, st: g.st, s }); } catch (e) { return null; /* offline: volgende keer */ }
   }
 
   function koppel(doos, geg, opnieuw) {
@@ -74,7 +73,9 @@
         const r = await roep({ actie: 'pabo-groep', code });
         if (!r.ok) { mld.textContent = r.fout || 'Deze groepscode klopt niet.'; return; }
         schrijf({ code, st: token(), opleiding: r.opleiding, groep: r.groep, laatst: 0 });
-        await stuur(geg(), true);
+        const z = await stuur(geg(), true);
+        // keuring N7: weigert de server (bijvoorbeeld te veel aanmeldingen vandaag), dan zeggen we dat eerlijk
+        if (z && !z.ok) { schrijf(null); mld.textContent = z.fout || 'Meedoen lukte nu niet. Probeer het later nog eens.'; return; }
         opnieuw();
       } catch (x) { mld.textContent = 'Er ging iets mis. Probeer het later nog eens.'; }
     });
@@ -83,9 +84,9 @@
       const g = lees(), mld = el.querySelector('.p-groep-melding');
       if (!g) { opnieuw(); return; }
       mld.textContent = 'Even wissen…';
-      // Pas als de server de scores echt heeft gewist, vergeten we het token. Anders kun je het later opnieuw proberen.
+      // Pas als de server de gegevens echt heeft gewist, vergeten we het token. Anders kun je het later opnieuw proberen.
       let r = null; try { r = await roep({ actie: 'pabo-groepweg', code: g.code, st: g.st }); } catch (e) { r = null; }
-      if (!r || !r.ok) { mld.textContent = 'Stoppen lukte nu niet. Je scores staan nog in het overzicht. Probeer het later opnieuw.'; return; }
+      if (!r || !r.ok) { mld.textContent = 'Stoppen lukte nu niet. Je gegevens staan nog op de server. Probeer het later opnieuw.'; return; }
       schrijf(null); opnieuw();
     });
   }

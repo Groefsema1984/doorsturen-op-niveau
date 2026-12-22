@@ -526,3 +526,5 @@ body.pabo .on-balk nav .on-tab{padding-left:.55rem;padding-right:.55rem}
 .p-groep-form label{font-weight:700;color:var(--on-navy)}
 .p-groep-form input{font:inherit;font-size:1.05rem;padding:.6rem .8rem;border:1px solid #C9CED8;border-radius:10px;width:11rem;text-transform:uppercase;letter-spacing:.06em}
 .p-groep-melding{min-height:1.4em;color:#3A4458;margin:.2rem 0}
+.p-od-kleuren{list-style:none;padding:0;margin:.6rem 0 0;display:grid;gap:.25rem;font-size:.92rem}
+.p-od-kleuren li{display:flex;align-items:center;gap:.45rem}

@@ -958,6 +958,7 @@ MORFOLOGIK_RULE_NL_NL | three | One, two, three, four: één, twee, drie, vier.
 MORFOLOGIK_RULE_NL_NL | toetsklaar | 0 tot 50% beheersing: niveau 1, basis50 tot 80% beheersing: niveau 2, toetsniveau80 tot 100% beheersing: niveau 3, toetsklaar
 MORFOLOGIK_RULE_NL_NL | toetsklaar | 0 tot 50% beheersing: niveau 150 tot 80% beheersing: niveau 280 tot 100% beheersing: niveau 3, toetsklaar
 MORFOLOGIK_RULE_NL_NL | toetsklaar | 0 tot 50%: niveau 1, basis50 tot 80%: niveau 2, toetsniveau80 tot 100%: niveau 3, toetsklaar
+MORFOLOGIK_RULE_NL_NL | toetsklaar | 3studenten toetsklaar (groen) op de RWT
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. Maak je 4 van de 5 vragen goed, dan ga je een niveau omhoog en worden de vragen moeilijker. 
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. Maak je 4 van de 5 vragen goed, dan worden ze moeilijker. Vragen die fout gingen, komen late
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. Op basis krijg je eerst een tip. Maak je 4 van de 5 opgaven goed, dan ga je een niveau omhoo
@@ -969,6 +970,7 @@ MORFOLOGIK_RULE_NL_NL | toetsklaar | Kies een onderdeel. Je krijgt 10 vragen, me
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Kies een vaardigheid of een tijdvak. Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. Maak je 4 van de 5 vragen goed, dan worden ze moeilijke
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Op Mijn dashboard staan alle vier de onderdelen op één plek. Per onderdeel zie je vier cirkels, één per deel van de toets. Elke cirkel loopt vol als je oefent: 
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Op de pagina van de toets zie je vier cirkels, één per deel van de toets. Elke cirkel loopt vol als je oefent: rood tot 50% (niveau 1), oranje tot 80% (niveau 2
+MORFOLOGIK_RULE_NL_NL | toetsklaar | toetsklaar (groen)
 MORFOLOGIK_RULE_NL_NL | topo-overhoring | Mijn kind krijgt een topo-overhoring van school. Kan het precies die plekken oefenen?
 MORFOLOGIK_RULE_NL_NL | topo-overhoring | Mijn oudste dochter is gek op rekenen en gaat met veel plezier naar school, maar vond bij rekenen te weinig uitdaging. Daarom creëerde ik voor haar een oplossin
 MORFOLOGIK_RULE_NL_NL | topo-overhoring | Veel mensen zeggen Den Bosch. In de topo-overhoring schrijf je meestal 's-Hertogenbosch.
@@ -1087,6 +1089,7 @@ NL_CHECKCASE_OPA | Opa | In alinea 2 staat: "Opa keek me aan alsof ik had voorge
 NL_CHECKCASE_OPA | Opa | Wij vieren Kerst bij Opa en Oma.
 NL_CHECKCASE_PABO | Pabo | Contact · Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Demo groepsoverzicht · Pabo op Niveau voor opleidingen
+NL_CHECKCASE_PABO | Pabo | Dit artikel geldt voor een opleiding die van ons een groepscode en een docentcode krijgt voor het groepsoverzicht van Pabo op Niveau. Studenten doen vrijwillig 
 NL_CHECKCASE_PABO | Pabo | Doe de gratis instaptoetsZo werkt Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Geen garantie op slagen: Pabo op Niveau helpt u oefenen, maar we garanderen niet dat u de toets haalt.
 NL_CHECKCASE_PABO | Pabo | Gratis oefentoets pabo-rekentoets (RWT) met uitwerking · Pabo op Niveau
