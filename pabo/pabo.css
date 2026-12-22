@@ -431,7 +431,7 @@ body.pabo .on-balk nav .on-tab{padding-left:.55rem;padding-right:.55rem}
 .p-trap{gap:1rem}
 .p-film .p-int{max-width:none}
 .p-vgd{grid-auto-rows:auto;row-gap:0}
-.p-vgd .p-kaart{display:grid;grid-template-rows:subgrid;grid-row:span 5;row-gap:.9rem;margin-bottom:1rem;align-content:start}
+.p-vgd .p-kaart{display:grid;grid-template-rows:subgrid;grid-row:span 6;row-gap:.9rem;margin-bottom:1rem;align-content:start}
 .p-vgd-kop{min-height:56px}
 .p-vgd-tot{margin:0}
 .p-vgd-tot.leeg{min-height:0}
@@ -515,3 +515,7 @@ body.pabo .on-balk nav .on-tab{padding-left:.55rem;padding-right:.55rem}
 .p-vakken .p-invul{margin:.3rem 0}
 .p-vakken .p-invul input{font:inherit;font-size:1.15rem;width:7rem;min-width:0;max-width:100%;padding:.5rem .7rem;border:2px solid var(--on-lijn);border-radius:var(--on-radius-klein);background:var(--on-kaart);color:var(--on-ink)}
 .p-vakken .p-invul input:focus{outline:none;border-color:var(--on-ink);box-shadow:0 0 0 3px var(--p-bg2)}
+
+/* Uitslag delen voor de ijking (dashboard) */
+.p-ijk{border-top:1px solid var(--on-lijn);margin-top:.8rem;padding-top:.7rem}
+.p-ijk p{margin:.2rem 0 .5rem}

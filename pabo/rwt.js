@@ -1,7 +1,8 @@
 /* ===== Pabo op Niveau: oefenen voor de reken- en wiskundetoets (RWT) =====
    Schermen (via #): #instap (gratis instaptoets, 20 opgaven), #oefenen (per eindterm), #tempo (hoofdrekenen op tijd),
    #proef (proeftoets: deel 1 hoofdrekenen 17 opgaven in 17 minuten, deel 2 38 opgaven in 103 minuten).
-   Er gaat niets naar een server. Alleen de voortgang per eindterm blijft op dit apparaat (localStorage), zonder naam. */
+   De voortgang per eindterm blijft op dit apparaat (localStorage), zonder naam. Naar de server gaat alleen anoniem per
+   eindterm of een antwoord goed of fout was (tellen.js). */
 (function () {
   'use strict';
   const R = window.RWT;
@@ -16,7 +17,8 @@
   // ---------- voortgang op dit apparaat ----------
   function lees() { try { return JSON.parse(localStorage.getItem(SLEUTEL)) || { et: {} }; } catch (e) { return { et: {} }; } }
   function bewaar(d) { try { localStorage.setItem(SLEUTEL, JSON.stringify(d)); } catch (e) { /* privémodus: dan zonder bewaren */ } }
-  function noteer(id, goed, oefenen) {
+  function noteer(q, goed, oefenen) {
+    const id = q.id; if (window.PTEL) PTEL.tel('rwt', q, goed);   // anoniem: alleen eindterm en goed/fout (tellen.js)
     const d = lees(), e = d.et[id] || { g: 0, f: 0, reeks: 0, laatste: [] };
     goed ? e.g++ : e.f++; e.reeks = goed ? e.reeks + 1 : 0; e.laatste = (e.laatste || []).concat(goed ? 1 : 0).slice(-6);
     if (window.PH) PH.plan(e, goed, 4);
@@ -152,14 +154,14 @@
     const ok = R.nakijken(q, inv);
     if (ok === null) { meld.textContent = SOORT_TIP[q.soort] || 'Schrijf je antwoord als getal, bijvoorbeeld 12,5.'; return; }
     meld.textContent = '';
-    if (ok) { if (S.poging === 0) S.goed++; const r = noteer(q.id, S.poging === 0, true); sluit(`<div class="p-fb goed"><b>Goed!</b></div>${S.poging ? '' : `<details class="p-mt"><summary class="zacht">Bekijk de uitleg</summary>${uitlegHtml(q)}</details>`}${window.PH ? PH.niveauMelding(r) : ''}`); return; }
+    if (ok) { if (S.poging === 0) S.goed++; const r = noteer(q, S.poging === 0, true); sluit(`<div class="p-fb goed"><b>Goed!</b></div>${S.poging ? '' : `<details class="p-mt"><summary class="zacht">Bekijk de uitleg</summary>${uitlegHtml(q)}</details>`}${window.PH ? PH.niveauMelding(r) : ''}`); return; }
     S.poging++;
     if (S.poging === 1 && S.niv < 3) {
       $('#pFb').innerHTML = `<div class="p-fb hint"><span class="d-hintlabel"><b>Hint.</b></span> ${esc(q.hint)}</div>`;
       if (q.soort === 'mc') $$('.p-optie.gekozen').forEach(b => { b.classList.remove('gekozen'); b.classList.add('fout'); b.disabled = true; });
       return;
     }
-    const r = noteer(q.id, false, true); sluit(uitlegHtml(q) + (window.PH ? PH.niveauMelding(r) : ''));
+    const r = noteer(q, false, true); sluit(uitlegHtml(q) + (window.PH ? PH.niveauMelding(r) : ''));
   }
   function sluit(fb) {
     S.dicht = true; S.n++;
@@ -239,7 +241,7 @@
   function uitslag() {
     stopKlok();
     const per = {}, tel = (k, ok) => { per[k] = per[k] || [0, 0]; per[k][1]++; if (ok) per[k][0]++; };
-    S.antw.forEach(a => { tel(a.q.id.startsWith('0') ? 'A' : a.q.domein, a.ok); if (S.delen[a.deel].hr) tel('HR', a.ok); noteer(a.q.id, a.ok); });
+    S.antw.forEach(a => { tel(a.q.id.startsWith('0') ? 'A' : a.q.domein, a.ok); if (S.delen[a.deel].hr) tel('HR', a.ok); noteer(a.q, a.ok); });
     const goed = S.antw.filter(a => a.ok).length, tot = S.antw.length, p = goed / tot;
     const rij = (k, naam) => per[k] ? `<div class="p-ds ${kleur(per[k][0] / per[k][1])}"><div><b>${esc(naam)}</b><br><span>${oordeel(per[k][0] / per[k][1])}</span></div><span>${per[k][0]} van ${per[k][1]} goed</span></div>` : '';
     if (S.modus === 'instap') {

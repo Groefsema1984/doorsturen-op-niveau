@@ -818,6 +818,7 @@
       if (f3 && q.alleen2 && niv >= 3) { if (p > 10) { f3 = false; } continue; }
       if (vast || !RECENT.includes(q.v + '|' + antwoordTekst(q))) break;
     }
+    q.f3 = !!f3;
     if (!vast) {
       RECENT.push(q.v + '|' + antwoordTekst(q)); if (RECENT.length > 200) RECENT.shift();
       try { W.localStorage.setItem(RKEY, JSON.stringify(RECENT)); } catch (e) { /* geen opslag: alleen in deze sessie */ }

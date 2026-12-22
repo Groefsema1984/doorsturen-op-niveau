@@ -22,6 +22,7 @@
   function lees() { try { return JSON.parse(localStorage.getItem(T.sleutel)) || { g: {} }; } catch (e) { return { g: {} }; } }
   function bewaar(d) { try { localStorage.setItem(T.sleutel, JSON.stringify(d)); } catch (e) { /* privémodus: dan zonder bewaren */ } }
   function noteer(q, goed, oefenen) {
+    if (window.PTEL) PTEL.tel(T.sleutel.split('-')[1], q, goed);   // anoniem: alleen een vraagcode en goed/fout (tellen.js)
     const d = lees(), e = d.g[q.groep] || { g: 0, f: 0, laatste: [], fout: [] };
     goed ? e.g++ : e.f++; e.laatste = (e.laatste || []).concat(goed ? 1 : 0).slice(-8);
     const fout = new Set(e.fout || []); goed ? fout.delete(q.nr) : fout.add(q.nr); e.fout = [...fout].slice(-30);

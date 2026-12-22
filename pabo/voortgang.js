@@ -1,6 +1,7 @@
 /* Pabo op Niveau: Mijn dashboard. Vier kaders, één per onderdeel (rekentoets en de drie toelatingstoetsen), met vier cirkels die vollopen van rood (niveau 1)
    via oranje (niveau 2) naar groen (niveau 3, toetsklaar). Zie herhaal.js voor de berekening.
-   Leest alleen wat op dit apparaat staat (localStorage). Er gaat niets naar een server. */
+   Leest alleen wat op dit apparaat staat (localStorage). Alleen als de student zelf zijn echte uitslag deelt, gaat die
+   anoniem naar de server (tellen.js). */
 (function () {
   'use strict';
   const doos = document.getElementById('app');
@@ -44,6 +45,7 @@
       ${d.instap ? `<div class="p-vgd-tot">${PH.ring(tot, t.naam + ' totaal', true)}<div><b>Instaptoets: ${Math.round(d.instap.totaal * 100)}% goed</b><br><span class="zacht">${datum(d.instap.datum)}${ex.length ? ' · Proef' + ex.join(', ') : ''}</span><div class="p-knoppen">${knop}</div></div></div>` : '<div class="p-vgd-tot leeg"></div>'}
       ${PH.ringenOfSlot(doms, per, esc, !!d.instap, `../${t.id}/#instap`, '../toegang.html', `../${t.id}/`).replace(/<p class="p-ringuitleg">[\s\S]*?<\/p>/, '')}
       ${window.PL ? PL.html(t, d, zwak, esc) : ''}
+      ${window.PTEL ? PTEL.html(t.id, d, esc) : ''}
       ${tegels}
     </div>`;
   }
@@ -64,6 +66,7 @@
   const naKaart = id => { const el = document.getElementById(id); if (el) { el.scrollIntoView({ block: 'start' }); el.focus({ preventScroll: true }); } };
   const metPlanner = () => {
     if (window.PL) PL.koppel(doos, id => GEG[id], id => toon().then(metPlanner).then(() => naKaart(id)));
+    if (window.PTEL) PTEL.koppel(doos);
     if (window.PM) {
       PM.koppel(doos);
       // Eén keer vragen om blijvende opslag, zodra er voortgang is (Firefox toont daarbij een vraag).
