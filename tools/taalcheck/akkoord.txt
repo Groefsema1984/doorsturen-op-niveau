@@ -840,6 +840,8 @@ MORFOLOGIK_RULE_NL_NL | raining | Rain is regen. It is raining betekent dat het 
 MORFOLOGIK_RULE_NL_NL | raining | Wat betekent "It is raining"?
 MORFOLOGIK_RULE_NL_NL | raining | Wat betekent "It is raining"? Antwoord: Het regent
 MORFOLOGIK_RULE_NL_NL | reduce | (prefers-reduced-motion: reduce)
+MORFOLOGIK_RULE_NL_NL | reducenten | Afvaleters zoals regenwormen maken dode bladeren klein. Bacteriën en schimmels (de reducenten) breken ze verder af tot mineralen. Zo sluit de kringloop.
+MORFOLOGIK_RULE_NL_NL | reducenten | Ze zijn reducenten: ze breken dode resten af tot mineralen.
 MORFOLOGIK_RULE_NL_NL | rekenapp | Op Niveau is gemaakt door Sander, docent en vader. Hoe een rekenapp voor zijn dochter uitgroeide tot Op Niveau.
 MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Noord-Brabant: ’s-Hertogenbosch (Den Bosch). Overijssel: Zwolle. Gelderland: Arnhem.
 MORFOLOGIK_RULE_NL_NL | s-t-e-r | Zeg het langzaam: s-t-e-r.
@@ -1012,7 +1014,9 @@ MORFOLOGIK_RULE_NL_NL | π-knop | Een ronde tafel heeft een middellijn van 3 cm.
 MORFOLOGIK_RULE_NL_NL | π-toets | Vul de straal in de formule in. Gebruik de π-toets van de rekenmachine.
 NAAM_FOUT_GESPELD | Michail Gorbatsjov | Vanaf 1985 voerde Michail Gorbatsjov hervormingen door in de Sovjet-Unie. In Oost-Europa gingen mensen de straat op voor meer vrijheid.
 NB_2 | NB | Een stad ligt op ongeveer 41° NB en 2° OL. Welke stad is dat?
+NB_2 | NB | Groningen ligt op ongeveer 53° NB en 6,5° OL, verder naar het noordoosten.
 NB_2 | NB | Lissabon ligt op ongeveer 39° NB en 9° WL: ten westen van de nulmeridiaan, aan de Atlantische Oceaan.
+NB_2 | NB | Maastricht ligt op ongeveer 51° NB, zuidelijker dan 52°.
 NB_2 | NB | Marseille ligt op ongeveer 43° NB en 5° OL: iets noordelijker en oostelijker.
 NB_2 | NB | Moskou ligt op ongeveer 56° NB en 38° OL, veel oostelijker.
 NB_2 | NB | Mumbai ligt op ongeveer 19° NB en 73° OL: noordelijk en oostelijk.
@@ -1022,6 +1026,7 @@ NB_2 | NB | Nederland ligt ver van de evenaar, rond 52° NB.
 NB_2 | NB | New York ligt op ongeveer 41° NB en ten westen van de nulmeridiaan (74° WL).
 NB_2 | NB | New York ligt wel op westerlengte, maar op ongeveer 41° NB, dus op het noordelijk halfrond.
 NB_2 | NB | Op 21 juni is het noordelijk halfrond het meest naar de zon gekanteld. De zon staat dan loodrecht boven de Kreeftskeerkring (ongeveer 23,5° NB).
+NB_2 | NB | Vlissingen ligt op ongeveer 51,5° NB en 3,5° OL, verder naar het zuidwesten.
 NB_2 | NB | Welke plaats ligt op ongeveer 52° NB en 5° OL?
 NL_CHECKCASE_ANNO_DOMINI | Anno Domini | Encyclopaedia Britannica, Anno Domini
 NL_CHECKCASE_DE_TELEGRAAF | De telegraaf | De telegraaf

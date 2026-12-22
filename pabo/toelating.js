@@ -44,6 +44,8 @@
     const v = Object.assign({}, q);
     if (q.soort === 'mc') v.opties = q.vast ? q.opties.slice() : schud(q.opties);
     if (q.soort === 'volgorde') v.pool = schud(q.items.map((_, i) => i));
+    // Juist/onjuist: de stellingen komen elke keer in een andere volgorde, zodat er geen vast patroon is (keuring 22-12).
+    if (q.soort === 'jo') v.stellingen = schud(q.stellingen);
     return v;
   }
   function antwoordVak(q) {

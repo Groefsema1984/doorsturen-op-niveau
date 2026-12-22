@@ -21,9 +21,7 @@
 
   // ===== A.1 Bronnen =====
   n3('A.1', 'Wat is het grootste probleem als je deze bron gebruikt om te weten hoe Willem van Oranje echt was?', 'Hij is geschreven door Willem zelf, om zich te verdedigen.',
-    [['Hij is te oud om nog te kunnen lezen.', 'De ouderdom maakt een bron niet onbetrouwbaar; het standpunt van de maker wel.'],
-     ['Hij gaat niet over de Opstand.', 'De Apologie gaat juist over Willem en de Opstand.'],
-     ['Hij is in het Nederlands geschreven en Willem sprak alleen Frans.', 'Het probleem is niet de taal, maar dat Willem zichzelf verdedigt.']],
+    [['Hij is meer dan vierhonderd jaar oud.', 'Een oude bron kan heel bruikbaar zijn; de leeftijd is niet het probleem.'], ['Hij is gedrukt en niet met de hand geschreven.', 'Of een bron gedrukt is, zegt niets over hoe eerlijk hij is.'], ['Hij is geschreven na de dood van Willem van Oranje.', 'De Apologie verscheen in 1581, toen Willem nog leefde; hij stierf in 1584.']],
     'Wie over zichzelf schrijft om zich te verdedigen, laat vooral zijn goede kant zien. Voor een eerlijk beeld vergelijk je met andere bronnen.',
     { bron: 'In 1581 verscheen de Apologie van Willem van Oranje. Het was zijn antwoord op het bevel van Filips II, die hem vogelvrij had verklaard. Willem verdedigde daarin zijn daden.' });
   n3('A.1', 'Welke bron is het meest betrouwbaar om te weten hoeveel mensen er in 1850 in Amsterdam woonden?', 'De bevolkingsregisters van de gemeente uit 1850',
@@ -49,17 +47,15 @@
     { ctx: 'Je vindt een brief uit 1672 over de moord op de gebroeders De Witt.' });
   twee('A.1', 'bronnen', 'Twee bronnen die elkaar tegenspreken, kunnen allebei bruikbaar zijn.', true, 'ze laten verschillende standpunten zien, en dat is juist interessant.',
     'Een bron uit de tijd zelf is altijd betrouwbaarder dan een later geschiedenisboek.', false, 'een bron uit de tijd kan gekleurd zijn; een historicus heeft vaak meer bronnen vergeleken.');
-  jo3('A.1', [['Een foto uit de Tweede Wereldoorlog is een primaire bron.', true], ['Een bron is onbruikbaar zodra de maker een mening heeft.', false], ['Je kunt een bron beter beoordelen als je weet wie hem maakte en waarom.', true]],
+  jo3('A.1', [['Een foto uit de Tweede Wereldoorlog is een primaire bron.', true], ['Een bron kan bruikbaar zijn, ook als de maker een mening heeft.', true], ['Je kunt een bron beter beoordelen als je weet wie hem maakte en waarom.', true]],
     'Ook een gekleurde bron kan bruikbaar zijn, bijvoorbeeld om te weten wat de maker vond.');
   vo3('A.1', 'Zet de stappen van bronnenonderzoek in een logische volgorde.', ['Een onderzoeksvraag stellen', 'Bronnen zoeken die bij die vraag passen', 'Nagaan wie de bronnen maakte en met welk doel', 'De bronnen vergelijken en een conclusie trekken'],
     'Eerst de vraag, dan bronnen zoeken, ze kritisch bekijken en pas daarna een conclusie trekken.');
 
   // ===== A.2 Tijdbalk en jaartallen =====
-  n3('A.2', 'In welke eeuw viel de val van het West-Romeinse Rijk in 476?', 'De 5e eeuw',
-    [['De 4e eeuw', 'De 4e eeuw loopt van 301 tot en met 400.'],
-     ['De 6e eeuw', 'De 6e eeuw begint pas in 501.'],
-     ['De 47e eeuw', 'Je telt eeuwen niet met de eerste twee cijfers; 476 ligt tussen 401 en 500.']],
-    'De 5e eeuw loopt van 401 tot en met 500. 476 valt daarbinnen.');
+  n3('A.2', 'In welke eeuw en in welk tijdvak viel de val van het West-Romeinse Rijk in 476?', 'De 5e eeuw, aan het eind van de tijd van Grieken en Romeinen',
+    [['De 4e eeuw, aan het eind van de tijd van Grieken en Romeinen', 'De 4e eeuw loopt van 301 tot en met 400; 476 hoort bij de 5e eeuw.'], ['De 5e eeuw, aan het begin van de tijd van monniken en ridders', 'Dat tijdvak begint pas in 500; 476 valt nog in de tijd van Grieken en Romeinen.'], ['De 6e eeuw, aan het begin van de tijd van monniken en ridders', 'De 6e eeuw loopt van 501 tot en met 600.']],
+    'De 5e eeuw loopt van 401 tot en met 500. De tijd van Grieken en Romeinen loopt tot 500, dus 476 valt aan het eind daarvan.');
   n3('A.2', 'Hoeveel jaar zit er tussen het begin van de Opstand (1568) en de Vrede van Münster (1648)?', '80 jaar',
     [['70 jaar', 'Je hebt tien jaar te weinig gerekend: 1648 − 1568 = 80.'],
      ['90 jaar', 'Je hebt tien jaar te veel gerekend.'],
@@ -70,25 +66,21 @@
      ['40 jaar', 'Je hebt 30 van 70 afgetrokken, maar de jaren liggen aan weerszijden van het begin van de jaartelling.'],
      ['101 jaar', 'Je hebt er twee jaar te veel bij geteld.']],
     'Er is geen jaar 0. Van 30 v.C. tot 1 n.C. zijn 30 jaar; van 1 n.C. tot 70 n.C. nog 69. Samen 99 jaar.');
-  n3('A.2', 'Welke gebeurtenis was het eerst?', 'De kroning van Karel de Grote',
-    [['De ontdekkingsreis van Columbus naar Amerika', 'Dat was in 1492, ruim zes eeuwen later.'],
-     ['De Beeldenstorm', 'De Beeldenstorm was in 1566.'],
-     ['De oprichting van de VOC', 'De VOC werd in 1602 opgericht.']],
-    'Karel de Grote werd in 800 tot keizer gekroond. Columbus (1492), de Beeldenstorm (1566) en de VOC (1602) kwamen veel later.');
-  n3('A.2', 'In welk decennium viel de val van de Berlijnse Muur?', 'De jaren tachtig',
-    [['De jaren negentig', 'De Muur viel in 1989, nog net in de jaren tachtig.'],
-     ['De jaren zeventig', 'In de jaren zeventig stond de Muur er nog.'],
-     ['De jaren zestig', 'In 1961 werd de Muur juist gebouwd.']],
-    'De Muur viel op 9 november 1989. Dat hoort bij het decennium 1980-1989.');
-  twee('A.2', 'tijdrekening', 'Het jaar 1600 hoort bij de 16e eeuw.', true, 'de 16e eeuw loopt van 1501 tot en met 1600.',
-    'Het jaar 300 v.C. ligt later dan het jaar 200 v.C.', false, 'vóór Christus tel je terug: 300 v.C. ligt juist eerder dan 200 v.C.');
-  jo3('A.2', [['De 20e eeuw loopt van 1901 tot en met 2000.', true], ['Het jaar 50 v.C. ligt dichter bij nu dan het jaar 50 n.C.', false], ['Een decennium is een periode van tien jaar.', true]],
+  n3('A.2', 'Welke gebeurtenis was het eerst?', 'De kroning van Karel de Grote tot keizer',
+    [['De eerste aanval van de Vikingen op Dorestad', 'De Vikingen vielen Dorestad vanaf 834 aan, na de kroning van Karel in 800.'], ['Het Verdrag van Verdun', 'Bij het Verdrag van Verdun (843) werd het rijk van Karel de Grote verdeeld onder zijn kleinzonen.'], ['De eerste kruistocht', 'De eerste kruistocht begon in 1096, bijna driehonderd jaar later.']],
+    'Karel de Grote werd in 800 tot keizer gekroond. Daarna volgden de Vikingaanvallen op Dorestad (vanaf 834), het Verdrag van Verdun (843) en de eerste kruistocht (1096).');
+  n3('A.2', 'De Berlijnse Muur werd gebouwd in 1961 en viel in 1989. In welke decennia stond de Muur er?', 'In de jaren zestig, zeventig en tachtig',
+    [['In de jaren zestig en zeventig', 'De Muur viel pas in 1989, dus ook in de jaren tachtig stond hij er nog.'], ['In de jaren zestig, zeventig, tachtig en negentig', '1989 hoort nog bij de jaren tachtig; de jaren negentig beginnen pas in 1990.'], ['In de jaren vijftig, zestig en zeventig', 'De Muur werd in 1961 gebouwd, dus de jaren vijftig tellen niet mee.']],
+    'De Muur stond er van 1961 tot 1989. Een decennium loopt van een jaar op 0 tot een jaar op 9, dus het gaat om de jaren zestig, zeventig en tachtig.');
+  twee('A.2', 'tijdrekening', 'Het jaar 300 v.C. ligt later dan het jaar 200 v.C.', false, 'vóór Christus tel je terug: 300 v.C. ligt juist eerder dan 200 v.C.',
+    'Het jaar 1550 hoort bij de 16e eeuw.', true, 'de 16e eeuw loopt van 1501 tot en met 1600.');
+  jo3('A.2', [['De 20e eeuw loopt van 1901 tot en met 2000.', true], ['Het jaar 50 n.C. ligt dichter bij nu dan het jaar 50 v.C.', true], ['Een decennium is een periode van tien jaar.', true]],
     '50 v.C. ligt juist verder weg dan 50 n.C.');
   vo3('A.2', 'Zet deze gebeurtenissen in de goede volgorde, van vroeg naar laat.', ['De Romeinen bouwen de limes langs de Rijn', 'Willibrord komt naar Utrecht', 'Floris V geeft stadsrechten aan steden in Holland', 'Willem van Oranje wordt vermoord in Delft'],
     'Limes (1e eeuw), Willibrord (rond 700), Floris V (13e eeuw), moord op Willem van Oranje (1584).');
 
   // ===== A.3 Tijdvakken en perioden =====
-  n3('A.3', 'In welk tijdvak hoort de uitvinding van de boekdrukkunst rond 1450?', 'Tijd van steden en staten',
+  n3('A.3', 'In welk tijdvak hoort de uitvinding van de boekdrukkunst rond 1450, dus vóór 1500?', 'Tijd van steden en staten',
     [['Tijd van ontdekkers en hervormers', 'Dat tijdvak begint pas in 1500.'],
      ['Tijd van monniken en ridders', 'Dat tijdvak eindigt in 1000.'],
      ['Tijd van regenten en vorsten', 'Dat tijdvak loopt van 1600 tot 1700.']],
@@ -110,8 +102,8 @@
      ['De opkomst van de Hanze', 'Dat hoort bij de tijd van steden en staten.']],
     'Grieken en Romeinen ontwikkelden een vormentaal met zuilen, frontons en verhoudingen die later steeds terugkwam.');
   twee('A.3', 'tijdvakken', 'De Tachtigjarige Oorlog valt in de tijd van ontdekkers en hervormers en in de tijd van regenten en vorsten.', true, 'de oorlog liep van 1568 tot 1648, over de grens van 1600 heen.',
-    'De industriële revolutie in Nederland hoort bij de tijd van regenten en vorsten.', false, 'die hoort bij de tijd van burgers en stoommachines (1800-1900).');
-  jo3('A.3', [['De middeleeuwen lopen van ongeveer 500 tot 1500.', true], ['De tijd van jagers en boeren eindigt in 1000 n.C.', false], ['De tijd van televisie en computer begint in 1950.', true]],
+    'De industriële revolutie in Nederland hoort bij de tijd van burgers en stoommachines.', true, 'die kwam in Nederland vooral na 1850 op gang, in het tijdvak 1800-1900.');
+  jo3('A.3', [['De middeleeuwen lopen van ongeveer 500 tot 1500.', true], ['De tijd van jagers en boeren eindigt rond 3000 v.C.', true], ['De tijd van televisie en computer begint in 1950.', true]],
     'De tijd van jagers en boeren eindigt rond 3000 v.C., als het schrift ontstaat.');
   vo3('A.3', 'Zet deze tijdvakken in de goede volgorde.', ['Tijd van monniken en ridders', 'Tijd van steden en staten', 'Tijd van ontdekkers en hervormers', 'Tijd van regenten en vorsten', 'Tijd van pruiken en revoluties'],
     'Tijdvak 3 (500-1000), 4 (1000-1500), 5 (1500-1600), 6 (1600-1700), 7 (1700-1800).');
@@ -138,10 +130,10 @@
      ['De boeren in Amerika oogsten te weinig.', 'De bron noemt de beurs en leningen, niet de oogst.']],
     'Door speculatie met geleend geld stegen de koersen te hoog. Toen ze instortten, gingen banken en bedrijven failliet.',
     { bron: 'In de jaren twintig kochten veel Amerikanen aandelen met geleend geld. Ze verwachtten dat de koersen bleven stijgen. In oktober 1929 zakten de koersen ineens hard. Veel mensen konden hun leningen niet meer terugbetalen en banken gingen failliet.' });
-  twee('A.4', 'oorzaak en gevolg', 'De moord op Frans Ferdinand was de aanleiding van de Eerste Wereldoorlog.', true, 'het was de directe gebeurtenis; de diepere oorzaken waren bondgenootschappen, nationalisme en wapenwedloop.',
+  twee('A.4', 'oorzaak en gevolg', 'De moord op Frans Ferdinand was de diepere oorzaak van de Eerste Wereldoorlog.', false, 'de moord was de aanleiding; de diepere oorzaken waren bondgenootschappen, nationalisme en de wapenwedloop.',
     'De Februaristaking van 1941 was een oorzaak van de Duitse inval in Nederland.', false, 'de inval was al in mei 1940; de staking was een reactie op de Jodenvervolging.');
-  jo3('A.4', [['Een gebeurtenis kan meerdere oorzaken hebben.', true], ['Een gevolg komt altijd vóór de oorzaak.', false], ['De boekdrukkunst hielp de ideeën van de Reformatie te verspreiden.', true]],
-    'Een gevolg komt altijd ná de oorzaak.');
+  jo3('A.4', [['Een gebeurtenis kan meerdere oorzaken hebben.', true], ['Een gevolg komt altijd vóór de oorzaak.', false], ['Een oorzaak is altijd een persoon.', false]],
+    'Een gevolg komt altijd ná de oorzaak. Een oorzaak kan ook een ontwikkeling zijn, zoals een economische crisis.');
   vo3('A.4', 'Zet deze stappen in de goede volgorde: van oorzaak naar gevolg.', ['Boeren gaan betere landbouwmethoden gebruiken', 'Er is meer voedsel dan nodig', 'De bevolking groeit en er ontstaat handel', 'Steden groeien en krijgen stadsrechten'],
     'Meer voedsel maakte groei mogelijk. Overschotten werden verhandeld, en zo groeiden de steden vanaf de 11e eeuw.');
 
@@ -158,14 +150,12 @@
     'In 1900 mochten vrouwen niet stemmen en stopten ze vaak met werken als ze trouwden. Nu mogen ze stemmen, studeren en werken.',
     { tabel: { kop: ['', '1900', 'Nu'], rijen: [['Mogen vrouwen stemmen?', 'Nee', 'Ja'], ['Mag een getrouwde vrouw bij de overheid werken?', 'Vaak niet', 'Ja'], ['Vrouwen aan de universiteit', 'Heel weinig', 'Meer dan de helft van de studenten']] } });
   n3('A.5', 'Waarom is dit een anachronisme?', 'Horloges bestonden toen nog niet.',
-    [['Romeinen droegen nooit sieraden.', 'Romeinen droegen wel sieraden; het gaat om het horloge.'],
-     ['Romeinse soldaten droegen geen helm.', 'Ze droegen wel helmen; het probleem is het horloge.'],
-     ['De film speelt zich in de verkeerde stad af.', 'De plaats is het probleem niet, maar een voorwerp uit een latere tijd.']],
+    [['De Romeinen konden de tijd nog niet meten.', 'De Romeinen gebruikten wel zonnewijzers en waterklokken; alleen het polshorloge past niet.'], ['Een horloge hoort bij de middeleeuwen, niet bij de Romeinen.', 'Ook in de middeleeuwen waren er geen polshorloges; die kwamen pas na 1900.'], ['Romeinen telden de uren anders dan wij.', 'Dat klopt deels, maar het anachronisme is het voorwerp zelf.']],
     'Een anachronisme is iets dat niet in de tijd past. Het polshorloge is van na 1900.',
     { ctx: 'In een film over de Romeinen draagt een soldaat een polshorloge.' });
-  twee('A.5', 'continuïteit en verandering', 'De invoering van de leerplicht in 1901 was een verandering voor veel kinderen.', true, 'kinderen moesten naar school in plaats van werken.',
-    'Dat Nederland sinds de Gouden Eeuw een handelsland is, is een voorbeeld van verandering.', false, 'het is juist een voorbeeld van continuïteit: het is zo gebleven.');
-  jo3('A.5', [['Continuïteit betekent dat iets lange tijd hetzelfde blijft.', true], ['Een revolutie is een voorbeeld van een langzame verandering.', false], ['Je kunt het verleden vergelijken met nu om verandering te zien.', true]],
+  twee('A.5', 'continuïteit en verandering', 'Dat Nederland sinds de Gouden Eeuw een handelsland is, is een voorbeeld van verandering.', false, 'het is juist een voorbeeld van continuïteit: het is zo gebleven.',
+    'De invoering van de leerplicht in 1901 was een verandering voor veel kinderen.', true, 'kinderen moesten naar school in plaats van werken.');
+  jo3('A.5', [['Continuïteit betekent dat iets lange tijd hetzelfde blijft.', true], ['Een revolutie is een voorbeeld van een snelle, ingrijpende verandering.', true], ['Je kunt het verleden vergelijken met nu om verandering te zien.', true]],
     'Een revolutie is juist een snelle, ingrijpende verandering.');
   vo3('A.5', 'Zet deze manieren van reizen in Nederland in de volgorde waarin ze belangrijk werden.', ['De trekschuit door de vaarten', 'De trein', 'De auto', 'Het vliegtuig voor vakanties'],
     'Trekschuit (17e eeuw), trein (vanaf 1839), auto (20e eeuw), vliegvakanties (vooral na 1960).');
@@ -182,7 +172,7 @@
      ['Er kwam minder voedsel dan bij jagen.', 'Landbouw leverde per stuk grond juist meer voedsel op.']],
     'Boeren waren afhankelijk van hun oogst en vee. Een droog jaar of ziekte kon tot honger leiden. Ook verspreidden ziekten zich makkelijker in dorpen.');
   twee('B.1.2', 'de eerste boeren', 'De hunebedden in Drenthe werden gebouwd door boeren.', true, 'ze werden rond 3400-3000 v.C. gebouwd door mensen die op een vaste plek woonden.',
-    'De landbouw ontstond in Nederland en verspreidde zich daarna naar het Midden-Oosten.', false, 'het is andersom: landbouw ontstond in het Midden-Oosten en kwam later naar Nederland.');
+    'Met de landbouw konden mensen voedsel opslaan en ontstond er meer bezit.', true, 'boeren hadden soms een overschot, en daardoor werden sommige mensen rijker dan anderen.');
   jo3('B.1.1', [['Jagers-verzamelaars trokken met de seizoenen mee.', true], ['Jagers-verzamelaars woonden in grote steden.', false], ['Jagers-verzamelaars maakten werktuigen van vuursteen en bot.', true]],
     'Jagers-verzamelaars woonden in kleine groepen en trokken rond.');
 
@@ -193,25 +183,21 @@
      ['In Athene kozen de burgers volksvertegenwoordigers voor vier jaar.', 'In Athene stemden de burgers vaak zelf over besluiten.']],
     'In Athene vergaderden de vrije mannelijke burgers zelf. Vrouwen, slaven en vreemdelingen hoorden er niet bij.');
   n3('B.2.2', 'Waarom bouwden de Romeinen langs de Rijn een rij forten?', 'Om de grens te bewaken.',
-    [['Om de Rijn droog te leggen.', 'De forten hadden niets te maken met het droogleggen van de rivier.'],
-     ['Om de Germanen te leren schrijven.', 'De forten waren voor de verdediging, niet voor onderwijs.'],
-     ['Om er hun hoofdstad te bouwen.', 'De hoofdstad was Rome, ver weg in Italië.']],
+    [['Om alle handel met de Germanen te verbieden.', 'Er werd juist veel gehandeld met de Germanen over de grens.'], ['Om vanaf daar het hele gebied ten noorden van de Rijn te besturen.', 'De Romeinen stopten juist bij de Rijn; die werd de grens.'], ['Om de Rijn te gebruiken als belangrijkste route naar Rome.', 'De Rijn stroomt naar de Noordzee, niet naar Rome.']],
     'De limes was de grens van het Romeinse Rijk. Langs de Rijn stonden castella zoals in Utrecht (Traiectum) en Valkenburg.');
   n3('B.2.3', 'Waarom kon het christendom zich in het Romeinse Rijk snel verspreiden?', 'Er waren goede wegen en één gemeenschappelijke taal.',
     [['Alle Romeinen waren al christen.', 'Eerst waren de meeste Romeinen juist geen christen.'],
      ['De keizers stimuleerden het vanaf het begin.', 'In de eerste eeuwen werden christenen soms juist vervolgd.'],
      ['Het christendom werd met legers opgelegd vanuit Germanië.', 'Het christendom kwam uit het Midden-Oosten.']],
     'Via Romeinse wegen en zeeroutes reisden mensen en ideeën snel. Met Grieks en Latijn kon je overal in het rijk terecht.');
-  twee('B.2.1', 'de Grieks-Romeinse cultuur', 'De Romeinen namen veel over van de Griekse kunst en wetenschap.', true, 'ze bewonderden de Griekse cultuur en namen goden, bouwstijl en kennis over.',
+  twee('B.2.1', 'de Grieks-Romeinse cultuur', 'De Romeinen namen niets over van de Grieken en bedachten hun cultuur helemaal zelf.', false, 'de Romeinen bewonderden de Grieken en namen goden, bouwstijl en kennis van hen over.',
     'Het Latijn verdween na de val van het Romeinse Rijk meteen uit Europa.', false, 'het Latijn bleef nog eeuwenlang de taal van de kerk en de geleerden.');
-  jo3('B.2.2', [['Nijmegen ontstond uit een Romeinse legerplaats.', true], ['De Romeinen veroverden heel het huidige Nederland.', false], ['Germanen ruilden producten met de Romeinen.', true]],
+  jo3('B.2.2', [['Nijmegen ontstond uit een Romeinse legerplaats.', true], ['Alleen het gebied ten zuiden van de Rijn hoorde bij het Romeinse Rijk.', true], ['Germanen ruilden producten met de Romeinen.', true]],
     'Alleen het gebied ten zuiden van de Rijn hoorde bij het Romeinse Rijk.');
 
   // ===== B.2 aanvulling =====
   n3('B.2.1', 'Welk Romeins erfgoed gebruiken we nog elke dag?', 'Het Latijnse alfabet',
-    [['Het hofstelsel', 'Het hofstelsel is middeleeuws en bestaat niet meer.'],
-     ['De Germaanse runen', 'Runen zijn Germaans en worden niet meer gebruikt.'],
-     ['Het leenstelsel van Karel de Grote', 'Het leenstelsel komt uit de middeleeuwen en bestaat niet meer.']],
+    [['De cijfers waarmee we rekenen (1, 2, 3)', 'Die cijfers komen via de Arabieren uit India; de Romeinen schreven I, V en X.'], ['De democratie', 'De democratie komt van de Grieken in Athene, niet van de Romeinen.'], ['Het hofstelsel', 'Het hofstelsel hoort bij de middeleeuwen, na de Romeinen.']],
     'Wij schrijven met het Latijnse alfabet. Ook veel woorden, het recht en de kalender hebben Romeinse wortels.');
   n3('B.2.2', 'Wat laat deze vondst zien over de Bataven?', 'Ze dienden in het Romeinse leger.',
     [['Ze vochten altijd tegen de Romeinen.', 'De Bataven waren juist lange tijd bondgenoten, al kwamen ze in 69 n.C. in opstand.'],
@@ -233,11 +219,9 @@
      ['De Friezen kwamen samen met Bonifatius uit Rome.', 'Bonifatius kwam uit Engeland; de Friezen woonden hier al.']],
     'De kerstening ging langzaam en stuitte soms op verzet. Bonifatius werd in 754 bij Dokkum gedood.',
     { bron: 'In 754 werd de missionaris Bonifatius met zijn volgelingen bij Dokkum gedood door een groep Friezen. Later werd hij als heilige vereerd.' });
-  n3('B.3.2', 'Waar ontstond de islam?', 'Op het Arabisch Schiereiland',
-    [['In Perzië, het huidige Iran', 'De islam verspreidde zich later naar Perzië, maar ontstond daar niet.'],
-     ['In Spanje', 'De islam kwam pas in 711 naar Spanje.'],
-     ['In Constantinopel', 'Constantinopel werd pas in 1453 veroverd door de Ottomanen.']],
-    'Mohammed leefde in Mekka en Medina, op het Arabisch Schiereiland. Vandaar verspreidde de islam zich.');
+  n3('B.3.2', 'Waar en in welke eeuw ontstond de islam?', 'Op het Arabisch Schiereiland, in de 7e eeuw',
+    [['Op het Arabisch Schiereiland, in de 9e eeuw', 'Mohammed leefde van ongeveer 570 tot 632; de islam ontstond dus in de 7e eeuw.'], ['In Perzië, in de 7e eeuw', 'Perzië werd pas later door islamitische legers veroverd.'], ['In Spanje, in de 8e eeuw', 'Islamitische legers kwamen pas in 711 naar Spanje; de islam ontstond in Arabië.']],
+    'Mohammed leefde in Mekka en Medina, op het Arabisch Schiereiland. Hij stierf in 632; daarna verspreidde de islam zich snel.');
   n3('B.3.2', 'Welke overeenkomst is er tussen islam, jodendom en christendom?', 'Ze geloven alle drie in één God.',
     [['Ze hebben alle drie dezelfde heilige dag in de week.', 'Vrijdag, zaterdag en zondag zijn verschillende rustdagen.'],
      ['Ze ontstonden alle drie in Europa.', 'Ze ontstonden alle drie in het Midden-Oosten.'],
@@ -253,14 +237,12 @@
      ['Een vrije boer moest drie dagen per week voor de heer werken.', 'Dat moesten juist horigen.'],
      ['Een horige was een ridder die voor de koning vocht.', 'Een ridder was een leenman, geen horige.']],
     'Horigen waren gebonden aan het land van hun heer. Ze moesten diensten verrichten en een deel van de oogst afstaan.');
-  n3('B.3.4', 'Wat kreeg een leenman van zijn leenheer, en wat moest hij daarvoor doen?', 'Hij kreeg land en moest trouw zijn en meevechten.',
-    [['Hij kreeg geld en moest belasting betalen.', 'In het leenstelsel ging het om land, niet om geld.'],
-     ['Hij kreeg een stad en moest daar burgemeester worden.', 'Een leen was meestal land met boerderijen.'],
-     ['Hij kreeg niets en moest alleen bidden.', 'Hij kreeg wel iets: een leen, meestal land.']],
-    'Een leenheer gaf land in leen. De leenman beloofde trouw en hielp met soldaten en raad.',
+  n3('B.3.4', 'Bij welk stelsel hoort deze afspraak, en waarom was het nodig?', 'Het leenstelsel: er was weinig geld om soldaten en bestuurders te betalen.',
+    [['Het hofstelsel: een domein moest zelf zijn voedsel verbouwen.', 'Het hofstelsel gaat over de boerderij van een heer met horigen; hier gaat het om trouw en strijd.'], ['Het leenstelsel: de koning wilde de macht van de edelen kleiner maken.', 'Door land uit te geven kregen edelen juist meer macht.'], ['Het gildestelsel: steden wilden hun ambachten beschermen.', 'Gilden waren verenigingen van ambachtslieden in steden, niet van heren en leenmannen.']],
+    'Een koning gaf land in leen aan edelen. Die beloofden trouw en hulp in de strijd. Zo kon een vorst zonder veel geld toch een groot rijk besturen en verdedigen.',
     { bron: 'Een verzonnen voorbeeld (rond 900). “Ik zweer trouw aan mijn heer en trek met hem ten strijde. Hij geeft mij het land bij de rivier in leen.”' });
-  twee('B.3.4', 'het hofstelsel', 'Op een domein werd bijna alles zelf gemaakt wat de mensen nodig hadden.', true, 'er was weinig handel, dus een domein voorzag in zijn eigen behoeften.',
-    'Horigen kregen een maandloon van hun heer.', false, 'horigen kregen geen loon; ze werkten in ruil voor een stuk grond en bescherming.');
+  twee('B.3.4', 'het hofstelsel', 'Horigen kregen een maandloon van hun heer.', false, 'horigen kregen geen loon; ze werkten in ruil voor een stuk grond en bescherming.',
+    'Op een domein werd bijna alles zelf gemaakt wat de mensen nodig hadden.', true, 'er was weinig handel, dus een domein voorzag in zijn eigen behoeften.');
   jo3('B.3.3', [['De islam verspreidde zich in de eeuw na Mohammed tot in Spanje.', true], ['Karel Martel versloeg in 732 bij Poitiers een islamitisch leger.', true], ['De islam kwam via de Friezen naar Nederland.', false]],
     'De Friezen hadden niets met de verspreiding van de islam te maken; de grote veroveringen gingen via Noord-Afrika naar Spanje.');
   vo3('B.3.1', 'Zet deze gebeurtenissen in de goede volgorde, van vroeg naar laat.', ['Keizer Constantijn bekeert zich tot het christendom', 'Willibrord sticht een kerk in Utrecht', 'Bonifatius wordt bij Dokkum gedood', 'Karel de Grote wordt tot keizer gekroond'],
@@ -268,9 +250,7 @@
 
   // ===== B.4 Steden en staten =====
   n3('B.4.1', 'Waarom werd de Hanze opgericht?', 'Steden wilden samen hun handel beschermen.',
-    [['Om de paus te steunen in zijn strijd tegen de keizer', 'De Hanze ging over handel, niet over de paus.'],
-     ['Om samen een nieuwe godsdienst te stichten', 'De Hanze was een handelsverbond, geen godsdienst.'],
-     ['Om de horigheid in heel Europa af te schaffen', 'Dat was niet het doel van de Hanze.']],
+    [['Steden wilden samen een eigen leger tegen de keizer vormen.', 'De Hanze was geen leger tegen een vorst; het ging om handel.'], ['Kooplieden wilden samen de handel met Azië beheersen.', 'De Hanze handelde rond de Noordzee en de Oostzee, niet met Azië.'], ['Graven wilden meer belasting van de steden innen.', 'De Hanze was een samenwerking van kooplieden en steden zelf, niet van graven.']],
     'Hanzesteden sloten samen afspraken over handel en bescherming tegen rovers. Zo stonden ze sterker in Noord-Europa.',
     { bron: 'Kooplieden uit steden als Lübeck, Hamburg, Deventer en Kampen werkten samen. Zo kregen ze handelsvoorrechten in onder meer Londen, Brugge en Bergen.' });
   n3('B.4.1', 'Wat laat deze bron zien over de groei van steden in de middeleeuwen?', 'Boeren verkochten hun overschot op de markt.',
@@ -299,8 +279,8 @@
     { bron: 'In 1433 moest gravin Jacoba van Beieren afstand doen van Holland, Zeeland en Henegouwen. Haar neef, de Bourgondische hertog Filips de Goede, had haar in een lange strijd verslagen.' });
   twee('B.4.1', 'steden in de middeleeuwen', 'Gilden regelden het werk en de prijzen van een ambacht in de stad.', true, 'een gilde bepaalde wie een vak mocht uitoefenen en hoe.',
     'Middeleeuwse steden lagen meestal ver van rivieren en wegen.', false, 'ze lagen juist vaak aan rivieren en wegen, waar handel langskwam.');
-  jo3('B.4.2', [['Stadsbewoners werden ook wel burgers genoemd.', true], ['Floris V werd vermoord door edelen.', true], ['Steden kregen hun stadsrechten van de horigen.', false]],
-    'Steden kregen hun rechten van een landsheer, zoals een graaf of hertog.');
+  jo3('B.4.2', [['Stadsbewoners werden ook wel burgers genoemd.', true], ['Burgers van een stad waren meestal horigen van een heer.', false], ['Steden kregen hun stadsrechten van de horigen.', false]],
+    'Steden kregen hun rechten van een landsheer, zoals een graaf of hertog. Stadslucht maakt vrij: burgers waren juist geen horigen.');
   vo3('B.4.1', 'Zet deze ontwikkelingen in de goede volgorde.', ['Boeren produceren meer dan ze zelf nodig hebben', 'Er ontstaan markten en handel', 'Kooplieden en ambachtslieden gaan in steden wonen', 'Steden krijgen stadsrechten en bouwen muren'],
     'Overschotten leidden tot handel, handel tot steden, en steden vroegen om eigen rechten.');
 
@@ -310,18 +290,12 @@
      ['Ze dachten dat de aarde plat was en wilden het einde zien.', 'Geleerden wisten al lang dat de aarde rond is.'],
      ['Ze moesten vluchten voor de pest.', 'De pest was niet de reden voor de ontdekkingsreizen.']],
     'Specerijen en zijde waren duur door de vele tussenhandelaren. Een eigen zeeroute beloofde grote winst.');
-  n3('B.5.1', 'Welk gevolg had de reis van Columbus voor de oorspronkelijke bewoners van Amerika?', 'Veel van hen stierven aan ziekten uit Europa.',
-    [['Ze kregen meteen meer rechten.', 'Ze verloren juist hun land en vrijheid.'],
-     ['Ze verhuisden naar Europa.', 'Het waren juist Europeanen die naar Amerika gingen.'],
-     ['Er veranderde niets voor hen.', 'Er veranderde juist heel veel, met verovering en ziekte.']],
-    'Europeanen brachten ziekten als pokken mee. De bewoners waren daar niet tegen bestand. Ook veroverden Spanjaarden hun rijken.',
-    { bron: 'In de eeuw na de komst van de Spanjaarden daalde de oorspronkelijke bevolking van Midden-Amerika sterk, vooral door pokken en andere ziekten uit Europa.' });
-  n3('B.5.2', 'Wat was de kritiek van Luther op de katholieke kerk?', 'De kerk verkocht aflaten voor vergeving van zonden.',
-    [['De kerk gebruikte te weinig Latijn.', 'Luther wilde juist de Bijbel in de eigen taal.'],
-     ['De paus was te arm.', 'Luther vond de kerk juist te rijk en machtig.'],
-     ['De kerk gaf de Bijbel aan iedereen in de eigen taal.', 'Dat deed de kerk toen juist niet; Luther wilde dat wel.']],
-    'Luther vond dat je alleen door geloof gered werd, niet door te betalen. In 1517 publiceerde hij zijn 95 stellingen.',
-    { bron: 'In 1517 schreef Maarten Luther 95 stellingen tegen de handel in aflaten. Daarmee begon de Reformatie.' });
+  n3('B.5.1', 'Wat is de beste verklaring voor deze daling?', 'Ziekten uit Europa, zoals pokken, waartegen ze geen weerstand hadden',
+    [['Vooral de oorlogen tegen de Spanjaarden', 'Er waren gevechten, maar ook waar geen Spanjaard kwam stierven mensen: dat wijst op ziekten.'], ['Hongersnood door een plotselinge klimaatverandering', 'De bron noemt geen klimaatverandering; de daling begon na de komst van de Europeanen.'], ['Een grote verhuizing van de bewoners naar Europa', 'Er verhuisden geen grote groepen naar Europa.']],
+    'Europeanen brachten ziekten als pokken en mazelen mee. Daar hadden de bewoners geen weerstand tegen. Ziekten verspreidden zich sneller dan de Spanjaarden zelf.', { bron: 'In de eeuw na de komst van de Spanjaarden daalde de oorspronkelijke bevolking van Midden-Amerika met misschien wel 90 procent. Ook in gebieden waar nog geen Spanjaard was geweest, stierven veel mensen.' });
+  n3('B.5.2', 'Waartegen richtte Luther zich met deze stelling?', 'De verkoop van aflaten voor de vergeving van zonden',
+    [['De macht van de keizer over de kerk', 'Luther kreeg juist steun van Duitse vorsten; het ging hem om geld voor vergeving.'], ['Het gebruik van het Latijn in de mis', 'Luther vertaalde wel de Bijbel, maar deze stelling gaat over geld en vergeving.'], ['De rijkdom van de kloosters', 'Het gaat hier om betalen voor vergeving van zonden, niet om kloosters.']],
+    'Luther vond dat je alleen door geloof gered werd, niet door te betalen. Daarom keerde hij zich tegen de handel in aflaten.', { bron: 'In 1517 schreef Maarten Luther 95 stellingen. In een ervan staat (vrij vertaald): “Mensenwerk preken zij die zeggen dat de ziel uit het vagevuur vliegt, zodra het geld in de kist klinkt.”' });
   n3('B.5.2', 'Waarom kon de Reformatie zich zo snel verspreiden?', 'Door de boekdrukkunst.',
     [['De paus steunde Luther.', 'De paus verbande Luther juist.'],
      ['Alle vorsten in Europa werden meteen protestant.', 'Veel vorsten bleven katholiek, zoals Filips II.'],
@@ -340,9 +314,9 @@
     'Met het Plakkaat van Verlatinghe (1581) zwoeren de opstandige gewesten Filips II af.',
     { bron: 'Vrij vertaald uit het Plakkaat van Verlatinghe (1581): Een vorst is aangesteld om zijn onderdanen te beschermen. Als hij hen onderdrukt als slaven, is hij geen vorst meer, maar een tiran.' });
   twee('B.5.2', 'de Reformatie', 'Luther wilde dat gelovigen de Bijbel in hun eigen taal konden lezen.', true, 'hij vertaalde zelf de Bijbel in het Duits.',
-    'Calvijn was een paus die de Reformatie wilde tegenhouden.', false, 'Calvijn was een hervormer uit Genève; zijn ideeën werden belangrijk in de Nederlanden.');
-  jo3('B.5.3', [['Den Briel werd in 1572 ingenomen door de watergeuzen.', true], ['Willem van Oranje werd vermoord in Delft.', true], ['De Opstand begon nadat Filips II de protestanten meer vrijheid gaf.', false]],
-    'Filips II vervolgde de protestanten juist streng; dat was een oorzaak van de Opstand.');
+    'Calvijn was een hervormer uit Genève, wiens ideeën belangrijk werden in de Nederlanden.', true, 'zijn volgelingen, de calvinisten, speelden een grote rol in de Opstand.');
+  jo3('B.5.3', [['Den Briel werd in 1572 ingenomen door de watergeuzen.', true], ['Het Plakkaat van Verlatinghe werd in 1648 getekend.', false], ['De Opstand begon nadat Filips II de protestanten meer vrijheid gaf.', false]],
+    'Filips II vervolgde de protestanten juist streng; dat was een oorzaak van de Opstand. Het Plakkaat van Verlatinghe was in 1581; in 1648 kwam de Vrede van Münster.');
   vo3('B.5.3', 'Zet deze gebeurtenissen in de goede volgorde.', ['De Beeldenstorm', 'Alva komt met een leger naar de Nederlanden', 'De watergeuzen nemen Den Briel in', 'Het Plakkaat van Verlatinghe', 'De moord op Willem van Oranje'],
     '1566, 1567, 1572, 1581, 1584.');
 
@@ -365,9 +339,7 @@
      ['De bisschop', 'De bisschop had in de protestantse Republiek geen bestuursmacht.']],
     'De regenten kwamen uit een klein aantal rijke families. Zij vormden de vroedschap en kozen de burgemeesters.');
   n3('B.6.3', 'Wat was bijzonder aan de Republiek in vergelijking met Frankrijk?', 'Er was geen koning.',
-    [['Er was één vorst met alle macht.', 'Dat past juist bij Frankrijk onder Lodewijk XIV.'],
-     ['Alle inwoners mochten stemmen.', 'Ook in de Republiek mocht de meerderheid niet stemmen.'],
-     ['Er was geen handel.', 'De Republiek was juist een groot handelsland.']],
+    [['Alle volwassen inwoners mochten stemmen.', 'Alleen een kleine groep rijke regenten had invloed; er was geen algemeen kiesrecht.'], ['Er was minder ruimte voor andere geloven dan in Frankrijk.', 'In de Republiek was er juist meer ruimte voor andere geloven.'], ['De stadhouder had net zoveel macht als de Franse koning.', 'De stadhouder had veel minder macht; de gewesten en regenten bestuurden.']],
     'De Republiek was een statenbond. De gewesten stuurden afgevaardigden naar de Staten-Generaal. Frankrijk was een absolute monarchie.');
   n3('B.6.4', 'Welk kenmerk van het absolutisme zie je in deze bron?', 'De vorst hoeft zich bij niemand te verantwoorden.',
     [['Het volk kiest de regering.', 'Bij absolutisme heeft het volk geen inspraak.'],
@@ -380,7 +352,7 @@
      ['In dat jaar werd Willem van Oranje vermoord.', 'Willem van Oranje werd al in 1584 vermoord.'],
      ['In dat jaar ging de VOC failliet.', 'De VOC bestond tot 1799.']],
     '“Het volk was redeloos, de regering radeloos en het land reddeloos.” Ook werden de gebroeders De Witt dat jaar vermoord.');
-  twee('B.6.1', 'de Gouden Eeuw', 'Amsterdam was in de 17e eeuw een belangrijk handelscentrum van Europa.', true, 'graan, hout, specerijen en geld kwamen er samen.',
+  twee('B.6.1', 'de Gouden Eeuw', 'Antwerpen bleef de hele 17e eeuw het belangrijkste handelscentrum van de Nederlanden.', false, 'nadat de Spanjaarden Antwerpen in 1585 innamen, nam Amsterdam die rol over.',
     'De VOC handelde vooral in suiker uit Suriname.', false, 'de VOC handelde in Azië; Suriname hoorde bij het gebied van de WIC.');
   jo3('B.6.2', [['Rembrandt woonde en werkte in Amsterdam.', true], ['In de Republiek was er meer vrijheid om boeken te drukken dan in veel andere landen.', true], ['De regenten waren arme boeren.', false]],
     'De regenten waren rijke kooplieden uit de steden.');
@@ -429,24 +401,20 @@
      ['Meer macht voor de prins van Oranje', 'De patriotten waren juist tegen de stadhouder.']],
     'De patriotten waren geïnspireerd door de Verlichting en de Amerikaanse Revolutie. De orangisten steunden juist de stadhouder.',
     { bron: 'In 1781 verscheen het pamflet Aan het Volk van Nederland. De schrijver riep burgers op zich te bewapenen en zelf invloed te eisen op het bestuur.' });
-  n3('B.7.4', 'Wat veranderde er in Nederland door de Bataafse Revolutie van 1795?', 'Er kwam één eenheidsstaat.',
-    [['Nederland kreeg een koning uit Spanje.', 'Er kwam geen Spaanse koning.'],
-     ['De stadhouder kreeg meer macht.', 'De stadhouder vluchtte juist naar Engeland.'],
-     ['De gewesten werden helemaal zelfstandige landen.', 'Het werd juist één land met één bestuur.']],
+  n3('B.7.4', 'Wat veranderde er in de jaren na de Bataafse Revolutie van 1795?', 'Er kwam één eenheidsstaat.',
+    [['De Republiek bleef een statenbond van zeven gewesten.', 'Die statenbond werd juist vervangen door één eenheidsstaat.'], ['De stadhouder kreeg meer macht.', 'De stadhouder vluchtte juist naar Engeland.'], ['De gewesten werden helemaal zelfstandige landen.', 'De gewesten verloren juist hun zelfstandigheid.']],
     'Met Franse steun namen de patriotten de macht over. In 1798 kwam er een grondwet, met gelijke rechten voor alle burgers en scheiding van kerk en staat.');
-  twee('B.7.1', 'de slavernij', 'Ook Nederlanders verdienden geld aan de slavenhandel.', true, 'de WIC en particuliere handelaren vervoerden honderdduizenden Afrikanen.',
-    'De slavernij werd in Suriname al in de 17e eeuw afgeschaft.', false, 'de afschaffing was pas in 1863, met nog tien jaar verplicht werk.');
+  twee('B.7.1', 'de slavernij', 'De slavernij werd in Suriname al in de 17e eeuw afgeschaft.', false, 'de afschaffing was pas in 1863, met nog tien jaar verplicht werk.',
+    'Ook Nederlanders verdienden geld aan de slavenhandel.', true, 'de WIC en particuliere handelaren vervoerden honderdduizenden Afrikanen.');
   jo3('B.7.3', [['De Verlichting vond dat de rede belangrijk was.', true], ['Montesquieu wilde alle macht bij de koning leggen.', false], ['Verlichtingsdenkers vonden dat alle mensen gelijke rechten hebben.', true]],
     'Montesquieu wilde de macht juist verdelen.');
   vo3('B.7.4', 'Zet deze gebeurtenissen in de goede volgorde.', ['De Amerikaanse onafhankelijkheidsverklaring', 'De bestorming van de Bastille', 'De Bataafse Revolutie', 'Napoleon wordt keizer van Frankrijk'],
     '1776, 1789, 1795, 1804.');
 
   // ===== B.8 Burgers en stoommachines =====
-  n3('B.8.1', 'Wat veranderde er door de grondwet van 1848 aan de macht van de koning?', 'De ministers werden verantwoordelijk.',
-    [['De koning kreeg meer macht.', 'De macht van de koning werd juist kleiner.'],
-     ['De koning werd afgeschaft.', 'Nederland bleef een monarchie.'],
-     ['De koning mocht voortaan de rechters kiezen.', 'Daar ging de grondwet van 1848 niet over.']],
-    'Door de ministeriële verantwoordelijkheid moest een minister zich verantwoorden tegenover het parlement. De koning was onschendbaar.',
+  n3('B.8.1', 'Wie kreeg door dit artikel uiteindelijk de meeste politieke macht?', 'Het parlement, dat de ministers kon controleren',
+    [['De koning, omdat hij onschendbaar werd', 'Onschendbaar betekent dat de koning zich niet hoeft te verantwoorden; de macht ging naar ministers en parlement.'], ['De rechters, die voortaan de ministers kozen', 'Rechters kiezen geen ministers.'], ['De kerk, die weer invloed kreeg op de regering', 'De grondwet van 1848 ging over koning, ministers en parlement, niet over de kerk.']],
+    'Omdat ministers verantwoordelijk werden, moesten zij zich verantwoorden tegenover het parlement. Zo kreeg het parlement de meeste macht; de koning bleef onschendbaar.',
     { bron: 'Artikel uit de grondwet van 1848: “De Koning is onschendbaar; de Ministers zijn verantwoordelijk.”' });
   n3('B.8.1', 'Wie mocht er na 1848 stemmen voor de Tweede Kamer?', 'Alleen mannen die genoeg belasting betaalden',
     [['Alle mannen en vrouwen vanaf 21 jaar', 'Algemeen kiesrecht kwam pas in 1917 voor mannen en 1919 voor vrouwen.'],
@@ -477,7 +445,7 @@
      ['Kinderen kregen een minimumloon.', 'Daar ging de wet niet over.']],
     'Het Kinderwetje gold alleen voor fabrieken en werkplaatsen. Op boerderijen en thuis werkten kinderen gewoon door.',
     { bron: 'In 1874 nam het parlement het wetsvoorstel aan van het liberale Kamerlid Samuel van Houten.' });
-  n3('B.8.5', 'Waarom stopten veel arbeiders rond 1900 met werken bij een staking?', 'Om samen betere lonen en werktijden af te dwingen',
+  n3('B.8.4', 'Waarom stopten veel arbeiders rond 1900 met werken bij een staking?', 'Om samen betere lonen en werktijden af te dwingen',
     [['Omdat de fabrieken dicht moesten van de overheid', 'Een staking is een keuze van de werknemers zelf.'],
      ['Omdat ze genoeg geld hadden verdiend', 'Ze verdienden juist te weinig.'],
      ['Omdat het verboden was om te werken op zaterdag', 'Dat was niet de reden voor stakingen.']],
@@ -490,23 +458,19 @@
     'In de Max Havelaar (1860) beschreef Multatuli hoe Javaanse boeren werden uitgebuit onder het cultuurstelsel.',
     { bron: 'In 1860 verscheen de roman Max Havelaar. De schrijver was Eduard Douwes Dekker, onder de schuilnaam Multatuli.' });
   n3('B.8.7', 'Wat was het cultuurstelsel?', 'Javaanse boeren moesten gewassen voor de export telen voor de Nederlandse staat.',
-    [['Een systeem om kunst te verzamelen voor Nederlandse musea', 'Cultuur betekent hier landbouw, niet kunst.'],
-     ['Een schoolsysteem in Nederlands-Indië', 'Het ging om landbouw, niet om onderwijs.'],
-     ['Een handelsverbond tussen Nederland en Engeland', 'Het was een systeem op Java zelf.']],
+    [['Nederlandse kunstenaars moesten op Java schilderijen maken voor musea.', 'Het cultuurstelsel ging over landbouw, niet over kunst.'], ['Javaanse kinderen moesten naar Nederlandse scholen.', 'Het ging om gedwongen teelt van exportgewassen, niet om onderwijs.'], ['Javaanse boeren mochten zelf kiezen wat ze verbouwden en verkochten.', 'Ze moesten juist verplicht exportgewassen telen voor de staat.']],
     'Vanaf 1830 moesten Javaanse boeren een deel van hun grond gebruiken voor koffie, suiker of indigo. De winst ging naar Nederland.',
     { bron: 'Gouverneur-generaal Johannes van den Bosch voerde in 1830 het cultuurstelsel in op Java.' });
-  twee('B.8.3', 'de industriële revolutie', 'De industriële revolutie begon in Engeland.', true, 'daar waren steenkool, ijzer en kapitaal, en werd de stoommachine verbeterd.',
+  twee('B.8.3', 'de industriële revolutie', 'De industriële revolutie begon in Frankrijk.', false, 'ze begon in Engeland, waar steenkool, ijzer en kapitaal waren en de stoommachine werd verbeterd.',
     'In Nederland begon de industrialisatie eerder dan in Engeland.', false, 'Nederland was later, vooral na 1850-1870.');
-  jo3('B.8.2', [['In een parlementair stelsel kan de Tweede Kamer een minister wegsturen.', true], ['Na 1848 mochten alle vrouwen stemmen.', false], ['Thorbecke schreef een belangrijk deel van de grondwet van 1848.', true]],
+  jo3('B.8.2', [['In een parlementair stelsel kan de Tweede Kamer een minister wegsturen.', true], ['Vrouwen kregen in Nederland pas in 1919 kiesrecht.', true], ['Thorbecke schreef een belangrijk deel van de grondwet van 1848.', true]],
     'Vrouwen kregen pas in 1919 kiesrecht.');
   vo3('B.8.5', 'Zet deze stappen naar algemeen kiesrecht in de goede volgorde.', ['Alleen rijke mannen mogen stemmen (1848)', 'Meer mannen krijgen kiesrecht door lagere eisen', 'Alle mannen krijgen kiesrecht (1917)', 'Ook vrouwen krijgen kiesrecht (1919)'],
     'Het kiesrecht werd steeds verder uitgebreid, tot iedereen vanaf 1919 mocht stemmen.');
 
   // ===== B.9 Wereldoorlogen =====
   n3('B.9.1', 'Wat was een gevolg van de crisis van de jaren dertig in Nederland?', 'Veel mensen werden werkloos en leefden van steun.',
-    [['Iedereen kreeg meer loon.', 'De lonen daalden juist.'],
-     ['Nederland werd het rijkste land van Europa.', 'Nederland had het juist moeilijk.'],
-     ['Er kwamen veel nieuwe fabrieken bij.', 'Er gingen juist veel bedrijven failliet.']],
+    [['De lonen stegen doordat er weinig arbeiders waren.', 'Er waren juist veel werklozen; de lonen daalden.'], ['De overheid schafte alle steun voor werklozen af.', 'De overheid gaf juist steun, maar werklozen moesten wel stempelen.'], ['Er kwamen veel nieuwe fabrieken bij door de lage prijzen.', 'Bedrijven gingen juist failliet of ontsloegen mensen.']],
     'In 1936 waren er in Nederland honderdduizenden werklozen. De overheid gaf steun en organiseerde werkverschaffing.',
     { bron: 'Werklozen moesten in de jaren dertig elke dag stempelen. Zo liet de overheid controleren dat ze geen werk hadden en recht op steun hielden.' });
   n3('B.9.2', 'Welk kenmerk van het nationaalsocialisme blijkt uit deze bron?', 'De leider heeft alle macht en iedereen moet hem gehoorzamen.',
@@ -545,8 +509,8 @@
     'Na de spoorwegstaking van september 1944 blokkeerde de bezetter de voedselaanvoer. Samen met de kou leidde dat tot de Hongerwinter, met ongeveer 20.000 doden.',
     { bron: 'In september 1944 legden de spoorwegarbeiders op verzoek van de regering in Londen het werk neer. De bezetter stopte daarna het vervoer van voedsel naar het westen.' });
   twee('B.9.4', 'de bezetting', 'Na mei 1940 werd Nederland bestuurd door een Duitse rijkscommissaris.', true, 'Arthur Seyss-Inquart werd rijkscommissaris.',
-    'Koningin Wilhelmina bleef tijdens de hele oorlog in Den Haag.', false, 'ze vluchtte in mei 1940 naar Londen en sprak vandaar het volk toe via Radio Oranje.');
-  jo3('B.9.1', [['De crisis begon met de beurskrach in New York in 1929.', true], ['In de jaren dertig daalde de werkloosheid in Nederland sterk.', false], ['Werkverschaffing betekende werken in ruil voor een uitkering.', true]],
+    'Koningin Wilhelmina vluchtte in mei 1940 naar Londen.', true, 'van daaruit sprak ze het volk toe via Radio Oranje.');
+  jo3('B.9.1', [['De crisis begon met de beurskrach in New York in 1929.', true], ['In de jaren dertig steeg de werkloosheid in Nederland sterk.', true], ['Werkverschaffing betekende werken in ruil voor een uitkering.', true]],
     'De werkloosheid steeg juist sterk.');
   vo3('B.9.2', 'Zet deze gebeurtenissen in de goede volgorde.', ['Mussolini komt aan de macht in Italië', 'Hitler wordt rijkskanselier', 'Duitsland valt Polen binnen', 'Duitsland valt Nederland binnen'],
     '1922, 1933, september 1939, mei 1940.');
@@ -558,11 +522,9 @@
      ['De Verenigde Naties waren tegen onafhankelijkheid.', 'De VS en de VN zetten Nederland juist onder druk.']],
     'Sukarno riep op 17 augustus 1945 de onafhankelijkheid uit. Nederland voerde twee grote militaire acties. Onder internationale druk volgde de overdracht in december 1949.',
     { bron: 'Op 17 augustus 1945 las Sukarno in Jakarta de onafhankelijkheidsverklaring van Indonesië voor. Twee dagen eerder had Japan zich overgegeven.' });
-  n3('B.10.1', 'Wanneer werd Suriname onafhankelijk?', 'In 1975',
-    [['In 1863', 'In 1863 werd de slavernij afgeschaft; Suriname bleef nog lang Nederlands.'],
-     ['In 1945', 'In 1945 riep Indonesië de onafhankelijkheid uit, niet Suriname.'],
-     ['In 2010', 'In 2010 veranderde de staatkundige positie van de Antillen.']],
-    'Suriname werd op 25 november 1975 onafhankelijk. Veel Surinamers verhuisden toen naar Nederland.',
+  n3('B.10.1', 'Waarom verhuisden rond 1975 veel Surinamers naar Nederland?', 'Ze twijfelden aan de toekomst en wilden de Nederlandse nationaliteit houden.',
+    [['De Nederlandse regering verplichtte hen om te verhuizen.', 'Niemand werd verplicht; mensen kozen zelf.'], ['In Suriname was in 1975 een oorlog met Nederland uitgebroken.', 'Er was geen oorlog; de onafhankelijkheid ging in overleg.'], ['Suriname was rijker geworden en had te weinig werk voor iedereen.', 'Mensen vertrokken juist uit onzekerheid over werk en toekomst.']],
+    'Voor de onafhankelijkheid hadden Surinamers de Nederlandse nationaliteit. Veel mensen twijfelden aan de toekomst van het nieuwe land en kozen voor Nederland. Rond 1975 kwamen er tienduizenden.',
     { bron: 'Op 25 november 1975 werd in Paramaribo de Surinaamse vlag gehesen. Johan Ferrier werd de eerste president.' });
   n3('B.10.2', 'Wat laat de bouw van de Berlijnse Muur in 1961 zien over de Koude Oorlog?', 'De tegenstelling tussen Oost en West werd letterlijk zichtbaar.',
     [['Oost en West werkten steeds beter samen.', 'De Muur scheidde juist Oost en West.'],
@@ -576,9 +538,7 @@
      ['Er waren nergens oorlogen in die tijd.', 'Er waren wel oorlogen, zoals in Korea en Vietnam, maar niet rechtstreeks tussen de twee.']],
     'De grootmachten dreigden met kernwapens en streden via wapenwedloop, propaganda en oorlogen in andere landen.');
   n3('B.10.3', 'Wat bedoelen we met de verzuiling?', 'De samenleving was verdeeld in groepen met eigen scholen, kranten en partijen.',
-    [['De bouw van veel kerken met zuilen', 'Zuil is hier een beeld voor een groep, niet een bouwwerk.'],
-     ['Het verbod op godsdienst na 1960', 'Er kwam geen verbod; de invloed van kerken nam af.'],
-     ['Het samenwerken van alle partijen in één regering', 'Verzuiling gaat over gescheiden groepen in de samenleving.']],
+    [['Er werden veel nieuwe kerken met zuilen gebouwd.', 'De naam is beeldspraak: elke groep vormde een zuil van de samenleving.'], ['Na 1960 werd godsdienst in Nederland verboden.', 'Godsdienst werd nooit verboden; de zuilen werden wel minder belangrijk.'], ['Alle partijen werkten samen in één grote partij.', 'Elke zuil had juist een eigen partij.']],
     'Katholieken, protestanten, socialisten en liberalen hadden elk hun eigen zuil: van school tot omroep en voetbalclub. Na 1960 nam dat af: ontzuiling.',
     { bron: 'Een katholiek gezin in 1955 las De Volkskrant, luisterde naar de KRO, stemde op de KVP en stuurde de kinderen naar een katholieke school.' });
   n3('B.10.3', 'Wat was een gevolg van de komst van gastarbeiders in de jaren zestig en zeventig?', 'Nederland werd een samenleving met meer culturen.',
@@ -593,39 +553,35 @@
      ['Samen de Koude Oorlog winnen met wapens', 'Het ging om economische samenwerking.']],
     'De EEG wilde een gemeenschappelijke markt zonder invoerrechten tussen de zes lidstaten, onder wie Nederland.',
     { bron: 'In 1957 tekenden Nederland, België, Luxemburg, Frankrijk, West-Duitsland en Italië het Verdrag van Rome.' });
-  twee('B.10.2', 'de Koude Oorlog', 'De NAVO werd in 1949 opgericht door de VS en West-Europese landen.', true, 'Nederland was een van de oprichters.',
-    'Het Warschaupact was een bondgenootschap van West-Europese landen.', false, 'het Warschaupact was het bondgenootschap van de Sovjet-Unie en Oost-Europese landen.');
+  twee('B.10.2', 'de Koude Oorlog', 'Het Warschaupact was een bondgenootschap van West-Europese landen.', false, 'het Warschaupact was het bondgenootschap van de Sovjet-Unie en Oost-Europese landen.',
+    'De NAVO werd in 1949 opgericht door de VS en West-Europese landen.', true, 'Nederland was een van de oprichters.');
   jo3('B.10.3', [['Vanaf de jaren zestig nam de verzuiling in Nederland af.', true], ['In de jaren zestig kwamen er in Nederland minder televisies.', false], ['De pil gaf vrouwen meer zeggenschap over het krijgen van kinderen.', true]],
     'In de jaren zestig kwam er juist in bijna elk huis een televisie.');
   vo3('B.10.2', 'Zet deze gebeurtenissen uit de Koude Oorlog in de goede volgorde.', ['De oprichting van de NAVO', 'De bouw van de Berlijnse Muur', 'De Cubacrisis', 'De val van de Berlijnse Muur'],
     '1949, 1961, 1962, 1989.');
 
   // ===== Aanvulling tijdvak 1, 2, 4, 6 en vaardigheden =====
-  n3('B.1.2', 'Wat kun je uit deze vondst afleiden?', 'De mensen hielden vee en bewaarden voorraden.',
+  n3('B.1.2', 'Wat kun je uit deze vondst afleiden?', 'De mensen hielden vee en woonden op een vaste plek.',
     [['De mensen trokken elke week verder.', 'Een vaste stal en potten om voorraad te bewaren passen bij een vaste woonplaats.'],
      ['De mensen leefden alleen van de jacht.', 'Er zijn juist resten van vee en graan gevonden.'],
      ['De mensen woonden in een stad met stenen huizen.', 'Het gaat om een boerderij, geen stad.']],
-    'Huizen met een stal voor vee en potten voor graan laten zien dat mensen boer waren en op een vaste plek woonden.',
+    'Een huis met een stal voor vee laat zien dat de mensen boer waren en op een vaste plek woonden.',
     { bron: 'Archeologen vonden bij Elp in Drenthe resten van lange boerderijen uit de bronstijd. In een deel woonden de mensen, in het andere deel stond het vee.' });
   n3('B.1.2', 'Waarom werden er in de tijd van de eerste boeren meer potten gemaakt?', 'Om voedsel zoals graan te bewaren',
     [['Om er water mee te halen voor de jacht', 'Jagers trokken rond en namen weinig mee.'],
      ['Om er geld in te sparen', 'Er was toen nog geen geld.'],
      ['Om ze te verkopen aan de Romeinen', 'De Romeinen kwamen pas duizenden jaren later.']],
     'Boeren hadden voorraden die ze moesten bewaren. Aardewerk was daar handig voor, maar te zwaar en breekbaar om steeds mee te nemen.');
-  jo3('B.1.2', [['De landbouw kwam vanuit het Midden-Oosten naar Europa.', true], ['De eerste boeren in Nederland bouwden piramides.', false], ['Door de landbouw kon de bevolking groeien.', true]],
-    'Piramides werden in Egypte gebouwd, niet in Nederland.');
-  twee('B.1.1', 'jagers-verzamelaars', 'Jagers-verzamelaars leefden van wat de natuur bood.', true, 'ze jaagden, visten en verzamelden noten, bessen en planten.',
+  jo3('B.1.2', [['Boeren konden een voorraad voedsel aanleggen.', true], ['De eerste boeren in Nederland bouwden piramides.', false], ['Door de landbouw kon de bevolking groeien.', true]],
+    'Piramides werden in Egypte gebouwd, niet in Nederland. Met landbouw kon je een voorraad aanleggen, en daardoor kon de bevolking groeien.');
+  twee('B.1.1', 'jagers-verzamelaars', 'Jagers-verzamelaars woonden in grote, stenen huizen op een vaste plek.', false, 'ze trokken rond achter het wild en de seizoenen aan en woonden in hutten of tenten.',
     'Jagers-verzamelaars kenden al het schrift.', false, 'het schrift ontstond pas veel later, rond 3000 v.C. in Mesopotamië.');
-  n3('B.2.3', 'Wat veranderde er voor christenen na het Edict van Milaan (313)?', 'Ze mochten hun geloof openlijk uitoefenen.',
-    [['Ze werden harder vervolgd.', 'De vervolging stopte juist.'],
-     ['Het christendom werd verboden.', 'Het werd juist toegestaan.'],
-     ['Alle Romeinen moesten christen worden.', 'Dat werd pas later, onder Theodosius, de staatsgodsdienst.']],
-    'Keizer Constantijn stond in 313 alle godsdiensten toe, ook het christendom. Rond 380 werd het christendom de staatsgodsdienst.',
+  n3('B.2.3', 'Wat was een gevolg van deze afspraak op langere termijn?', 'Het christendom groeide en werd rond 380 de staatsgodsdienst.',
+    [['De christenen werden daarna harder vervolgd.', 'De vervolgingen hielden juist op.'], ['Alle andere godsdiensten werden meteen verboden.', 'In 313 mocht juist iedereen zijn eigen godsdienst volgen.'], ['Constantijn maakte Milaan de nieuwe hoofdstad.', 'Constantijn stichtte later Constantinopel als nieuwe hoofdstad, niet Milaan.']],
+    'Na 313 hoefden christenen zich niet meer te verbergen. Het christendom groeide snel en werd rond 380 de staatsgodsdienst van het Romeinse Rijk.',
     { bron: 'In 313 maakten de keizers Constantijn en Licinius in Milaan een afspraak. Iedereen in het rijk mocht vrij zijn eigen godsdienst volgen, ook de christenen.' });
-  n3('B.4.1', 'Welke stad was een Hanzestad?', 'Deventer',
-    [['Rotterdam', 'Rotterdam was in de middeleeuwen nog klein en geen Hanzestad.'],
-     ['Den Haag', 'Den Haag was geen handelsstad met Hanzerechten.'],
-     ['Eindhoven', 'Eindhoven was toen een klein stadje zonder Hanzehandel.']],
+  n3('B.4.1', 'Welke stad was een Hanzestad?', 'Zutphen',
+    [['Amsterdam', 'Amsterdam was een grote handelsstad, maar geen lid van de Hanze; het werd juist een concurrent.'], ['Leiden', 'Leiden was een lakenstad in Holland, geen Hanzestad.'], ['Middelburg', 'Middelburg was een Zeeuwse handelsstad, maar geen lid van de Hanze.']],
     'Hanzesteden in Nederland lagen vooral aan de IJssel en de Zuiderzee, zoals Deventer, Zutphen, Kampen en Zwolle.');
   n3('B.6.2', 'Wat laat het onderwerp van dit schilderij zien over de Republiek?', 'Rijke burgers lieten zich vastleggen als belangrijke mensen.',
     [['Alleen koningen lieten zich schilderen.', 'In de Republiek lieten juist burgers zich schilderen.'],
@@ -698,28 +654,21 @@
      ['De VN wilden Cuba opheffen.', 'Dat speelde niet.']],
     'De Sovjet-Unie plaatste kernraketten op Cuba, vlak bij de VS. Na dertien spannende dagen werden ze weggehaald.',
     { bron: 'In oktober 1962 ontdekten Amerikaanse spionagevliegtuigen lanceerplaatsen voor raketten van de Sovjet-Unie op Cuba. President Kennedy liet de zee rond Cuba blokkeren.' });
-  n3('B.10.3', 'Welke verandering laat deze bron zien?', 'Vrouwen gingen vaker werken en studeren.',
-    [['Vrouwen mochten minder vaak werken.', 'De bron laat juist meer werkende vrouwen zien.'],
-     ['Vrouwen kregen pas in deze tijd kiesrecht.', 'Kiesrecht hadden vrouwen al sinds 1919.'],
-     ['Mannen gingen vaker thuisblijven dan werken.', 'Daar zegt de bron niets over.']],
+  n3('B.10.3', 'Welke verandering laat deze bron zien?', 'Vrouwen gingen vaker buitenshuis werken.',
+    [['Mannen gingen minder werken, zodat er banen vrijkwamen.', 'De bron zegt niets over mannen; hij gaat over vrouwen die gingen werken.'], ['Vrouwen kregen pas in deze tijd kiesrecht.', 'Vrouwen hadden al sinds 1919 kiesrecht.'], ['Getrouwde vrouwen moesten volgens de wet gaan werken.', 'Er was geen wet die werken verplichtte; vrouwen kozen er vaker voor.']],
     'Na de jaren zestig veranderde de positie van vrouwen snel. In 1957 werd de handelingsonbekwaamheid van getrouwde vrouwen afgeschaft, en later stroomden vrouwen massaal door naar werk en studie.',
     { bron: 'In 1960 had maar een klein deel van de getrouwde vrouwen in Nederland betaald werk. Rond 2000 werkte het grootste deel van de vrouwen buitenshuis.' });
-  n3('A.4', 'Welke oorzaak van de Franse Revolutie noemt deze bron?', 'De derde stand betaalde de belasting, terwijl adel en geestelijken bijna niets betaalden.',
-    [['De Fransen wilden een koning uit Engeland.', 'Daar gaat de bron niet over.'],
-     ['Frankrijk had te veel geld.', 'Frankrijk was juist bijna failliet.'],
-     ['De adel betaalde te veel belasting.', 'De adel betaalde juist bijna niets.']],
-    'De ongelijke verdeling van lasten, een lege schatkist en dure brood zorgden voor woede bij de derde stand.',
-    { bron: 'Rond 1789 hoorde ongeveer 98 procent van de Fransen bij de derde stand. Zij betaalden bijna alle belastingen. Adel en geestelijkheid waren voor een groot deel vrijgesteld.' });
+  n3('A.4', 'Welke oorzaak van de Franse Revolutie past het best bij deze bron?', 'De lasten en rechten waren ongelijk verdeeld over de standen.',
+    [['De derde stand wilde meer voorrechten voor de adel.', 'De derde stand wilde juist minder voorrechten voor adel en geestelijkheid.'], ['Frankrijk had een volle schatkist en lage belastingen.', 'De schatkist was leeg en de lasten waren hoog; dat maakte de onvrede groter.'], ['De adel betaalde de meeste belasting.', 'De adel was juist voor een groot deel vrijgesteld.']],
+    'De derde stand was veruit de grootste groep, maar adel en geestelijkheid hadden voorrechten en betaalden weinig belasting. Die ongelijkheid, een lege schatkist en duur brood zorgden voor woede.', { bron: 'Rond 1789 hoorde ongeveer 98 procent van de Fransen bij de derde stand. De adel en de geestelijkheid hadden veel voorrechten.' });
   n3('A.1', 'Waarom moet je voorzichtig zijn met deze bron?', 'De maker had er belang bij de VOC gunstig af te schilderen.',
     [['De bron is van na de tijd van de VOC.', 'De bron komt juist uit de tijd zelf.'],
      ['De bron is te kort.', 'De lengte is het probleem niet; het standpunt van de maker wel.'],
      ['De bron is in het Latijn geschreven.', 'Daar gaat het hier niet om.']],
     'Een verslag aan de eigen bazen is vaak gekleurd. De schrijver wil laten zien dat hij goed werk doet.',
     { bron: 'Een verzonnen voorbeeld (1625). Een VOC-gouverneur schrijft aan de Heren XVII: “Alles gaat hier uitstekend. De bewoners zijn tevreden en de handel loopt beter dan ooit.”' });
-  n3('A.5', 'Wat laat deze tabel zien over het werk in Nederland?', 'Steeds minder mensen werkten in de landbouw.',
-    [['Steeds meer mensen werkten in de landbouw.', 'Het percentage daalt juist sterk.'],
-     ['De landbouw is verdwenen.', 'Er werkt nog steeds een klein deel in de landbouw.'],
-     ['Er is niets veranderd.', 'Het percentage daalde van ruim 40 naar enkele procenten.']],
+  n3('A.5', 'Wat is de beste verklaring voor de verandering in deze tabel?', 'Door machines en kunstmest waren er minder boeren nodig.',
+    [['Er was steeds minder voedsel nodig in Nederland.', 'De bevolking groeide juist, dus er was meer voedsel nodig.'], ['De meeste boeren gingen in de visserij werken.', 'Ze gingen vooral in fabrieken en diensten werken.'], ['Bijna alle landbouwgrond werd na 1950 bebouwd.', 'Er is nog steeds veel landbouwgrond; er zijn alleen minder boeren nodig.']],
     'Door machines, kunstmest en schaalvergroting zijn er steeds minder boeren nodig. De meeste mensen werken nu in diensten.',
     { tabel: { kop: ['Jaar', 'Deel van de werkenden in de landbouw'], rijen: [['1850', 'ongeveer 45%'], ['1900', 'ongeveer 30%'], ['1950', 'ongeveer 20%'], ['2000', 'ongeveer 3%']] } });
   n3('B.2.1', 'Welk Grieks idee zie je in deze bron?', 'Het bestuur hoort in handen van veel burgers te liggen.',
@@ -743,14 +692,14 @@
   voN('A.2', 'b', 'Zet deze jaartallen in de goede volgorde, van vroeg naar laat.', ['500 v.C.', '50 v.C.', '50 n.C.', '500 n.C.'],
     'Vóór Christus tel je terug: 500 v.C. is eerder dan 50 v.C.',
     { bron: 'Op een tijdbalk staat het jaar 0 in het midden. Links staan de jaren vóór Christus, rechts de jaren na Christus.' });
-  joN('A.2', 'b', [['Het jaar 1648 valt in de 17e eeuw.', true], ['Het jaar 1900 valt in de 20e eeuw.', false], ['De jaren zestig zijn een decennium.', true]],
+  joN('A.2', 'b', [['Het jaar 1648 valt in de 17e eeuw.', true], ['Het jaar 1900 valt nog in de 19e eeuw.', true], ['De jaren zestig zijn een decennium.', true]],
     'De 19e eeuw loopt van 1801 tot en met 1900. 1900 hoort dus nog bij de 19e eeuw.');
   joN('A.3', 'b', [['De Gouden Eeuw valt in de tijd van regenten en vorsten.', true], ['De Tweede Wereldoorlog valt in de tijd van burgers en stoommachines.', false], ['Karel de Grote leefde in de tijd van monniken en ridders.', true]],
     'De Tweede Wereldoorlog valt in de tijd van wereldoorlogen (1900-1950).',
     { bron: 'Tijdvakken: 7 Regenten en vorsten (1600-1700), 8 Pruiken en revoluties (1700-1800), 9 Burgers en stoommachines (1800-1900), 10 Wereldoorlogen (1900-1950).' });
   voN('A.3', 't', 'Zet deze traditionele perioden in de goede volgorde.', ['prehistorie', 'oudheid', 'middeleeuwen', 'nieuwe tijd', 'nieuwste tijd'],
     'De prehistorie loopt tot ongeveer 3000 v.C., de oudheid tot 500 en de middeleeuwen tot 1500. Dan volgen de nieuwe tijd tot 1800 en de nieuwste tijd.');
-  joN('A.4', 't', [['De uitvinding van de stoommachine was een oorzaak van de industriële revolutie.', true], ['Kinderarbeid was een oorzaak van de uitvinding van de stoommachine.', false], ['Een gebeurtenis heeft vaak meerdere oorzaken.', true]],
+  joN('A.4', 't', [['De uitvinding van de stoommachine was een oorzaak van de industriële revolutie.', true], ['Kinderarbeid in fabrieken was een gevolg van de industrialisatie.', true], ['Een gebeurtenis heeft vaak meerdere oorzaken.', true]],
     'Kinderarbeid in fabrieken was een gevolg van de industrialisatie, geen oorzaak van de stoommachine.');
   voN('A.4', 't', 'Zet deze gebeurtenissen in een logische keten van oorzaak naar gevolg.', ['De beurs in New York stort in (1929).', 'Bedrijven gaan failliet.', 'Veel mensen worden werkloos.', 'Er ontstaat armoede en onvrede.'],
     'De beurskrach leidde tot faillissementen, werkloosheid en armoede: de crisis van de jaren dertig.',
@@ -765,12 +714,12 @@
   joN('B.1.2', 't', [['Door de landbouw gingen mensen op één plek wonen.', true], ['De hunebedden zijn gebouwd door de eerste boeren in Drenthe.', true], ['Door de landbouw trokken mensen juist vaker rond.', false]],
     'Wie akkers heeft, moet in de buurt blijven. Zo ontstonden vaste woonplaatsen.',
     { bron: 'In Drenthe liggen ruim vijftig hunebedden. Ze zijn ongeveer 5000 jaar oud. Er zijn potten, bijlen en botten in gevonden.' });
-  joN('B.2.1', 'b', [['De Grieken bedachten de Olympische Spelen.', true], ['De Romeinen bouwden wegen en aquaducten.', true], ['De Grieken bouwden de limes langs de Rijn.', false]],
-    'De limes was de grens van het Romeinse Rijk.');
+  joN('B.2.1', 'b', [['De Romeinen bedachten de Olympische Spelen.', false], ['De Romeinen bouwden wegen en aquaducten.', true], ['De Grieken bouwden de limes langs de Rijn.', false]],
+    'De limes was de grens van het Romeinse Rijk. De Olympische Spelen komen van de Grieken.');
   joN('B.2.2', 't', [['Langs de limes stonden Romeinse forten.', true], ['De Germanen ten noorden van de Rijn namen soms Romeinse spullen over.', true], ['De limes liep door Friesland.', false]],
     'De limes liep in Nederland langs de Rijn. Friesland lag erbuiten.',
     { bron: 'Bij opgravingen bij Romeinse forten langs de Rijn zijn munten, aardewerk en sieraden gevonden. Ook in Germaanse dorpen in het noorden vond men Romeinse munten.' });
-  joN('B.2.3', 't', [['Christenen werden in het begin soms vervolgd in het Romeinse Rijk.', true], ['Keizer Constantijn stond het christendom toe.', true], ['Het christendom ontstond in Rome.', false]],
+  joN('B.2.3', 't', [['Christenen werden in het begin soms vervolgd in het Romeinse Rijk.', true], ['Keizer Constantijn stond het christendom toe.', true], ['Het christendom ontstond in Palestina.', true]],
     'Het christendom ontstond in Palestina en verspreidde zich daarna over het Romeinse Rijk.');
   voN('B.2.3', 'v', 'Zet deze gebeurtenissen over het christendom in de goede volgorde.', ['Jezus wordt geboren in Palestina.', 'Christenen worden vervolgd door Romeinse keizers.', 'Constantijn staat het christendom toe (313).', 'Het christendom wordt de staatsgodsdienst van het Romeinse Rijk.'],
     'Van vervolgde groep naar toegestaan geloof (313) en daarna de enige officiële godsdienst.');
@@ -784,12 +733,12 @@
     'Graaf Floris V gaf stadsrechten aan verschillende steden in Holland, zoals Medemblik (1289).');
   joN('B.5.1', 't', [['Europeanen zochten een zeeroute naar Azië voor specerijen.', true], ['Columbus wilde naar Azië en kwam in Amerika aan.', true], ['De ontdekkingsreizen begonnen omdat er in Europa geen schepen waren.', false]],
     'Betere schepen en kompassen maakten de reizen juist mogelijk.');
-  joN('B.6.1', 't', [['De VOC handelde in specerijen uit Azië.', true], ['De VOC had het alleenrecht op de handel met Azië voor de Republiek.', true], ['De VOC was een bedrijf van de Spaanse koning.', false]],
+  joN('B.6.1', 't', [['De VOC handelde in specerijen uit Azië.', true], ['De VOC had het alleenrecht op de handel met Azië voor de Republiek.', true], ['De VOC was een Nederlandse handelscompagnie, opgericht in 1602.', true]],
     'De VOC was een Nederlandse handelscompagnie, opgericht in 1602.',
     { bron: 'In 1602 kreeg de VOC van de Staten-Generaal het octrooi: alleen de VOC mocht vanuit de Republiek handelen ten oosten van Kaap de Goede Hoop.' });
   joN('B.6.3', 't', [['De Republiek had geen koning.', true], ['De Staten-Generaal bestond uit afgevaardigden van de gewesten.', true], ['Frankrijk werd in de 17e eeuw net zo bestuurd als de Republiek.', false]],
     'Frankrijk had een absolute koning. De Republiek werd bestuurd door regenten en de gewesten.');
-  joN('B.7.1', 't', [['Nederlanders deden mee aan de trans-Atlantische slavenhandel.', true], ['Tot slaaf gemaakte mensen werkten op plantages in Suriname.', true], ['De slavernij in Suriname werd afgeschaft in 1963.', false]],
+  joN('B.7.1', 't', [['Nederlanders deden mee aan de trans-Atlantische slavenhandel.', true], ['Tot slaaf gemaakte mensen werkten op plantages in Suriname.', true], ['De slavernij in Suriname werd afgeschaft in 1863.', true]],
     'De slavernij in Suriname en op de Antillen werd in 1863 afgeschaft, met nog tien jaar verplicht werk tot 1873.');
   joN('B.7.3', 't', [['Verlichtingsdenkers vonden dat je moest nadenken met je verstand.', true], ['Montesquieu wilde de macht verdelen over drie machten.', true], ['De Verlichting vond dat de kerk altijd gelijk had.', false]],
     'De Verlichting stelde de rede centraal, ook als die tegen de kerk inging.');
@@ -798,15 +747,15 @@
     { bron: 'In 1839 reed de eerste trein van Nederland, De Arend, van Amsterdam naar Haarlem.' });
   joN('B.8.4', 't', [['In de 19e eeuw werkten veel kinderen in fabrieken.', true], ['Het Kinderwetje van Van Houten verbood fabriekswerk voor kinderen onder de 12.', true], ['Arbeiders hadden in 1850 een werkweek van 20 uur.', false]],
     'Arbeiders werkten vaak meer dan 12 uur per dag, zes dagen per week.');
-  joN('B.9.4', 't', [['Sommige Nederlanders werkten samen met de Duitse bezetter.', true], ['Het verzet hielp onderduikers met voedsel en papieren.', true], ['Nederland werd in de Tweede Wereldoorlog niet bezet.', false]],
+  joN('B.9.4', 't', [['Sommige Nederlanders werkten samen met de Duitse bezetter.', true], ['Het verzet hielp onderduikers met voedsel en papieren.', true], ['Nederland was van mei 1940 tot mei 1945 bezet.', true]],
     'Nederland werd van mei 1940 tot mei 1945 bezet door nazi-Duitsland.');
-  joN('B.10.2', 't', [['In de Koude Oorlog stonden de VS en de Sovjet-Unie tegenover elkaar.', true], ['De Berlijnse Muur werd in 1989 geopend.', true], ['In de Koude Oorlog vochten de VS en de Sovjet-Unie rechtstreeks met hun legers tegen elkaar in Europa.', false]],
-    'De Koude Oorlog was een strijd zonder directe oorlog tussen de twee grootmachten.');
+  joN('B.10.2', 't', [['In de Koude Oorlog stonden de VS en de Sovjet-Unie tegenover elkaar.', true], ['De Berlijnse Muur viel in 1975.', false], ['In de Koude Oorlog vochten de VS en de Sovjet-Unie rechtstreeks met hun legers tegen elkaar in Europa.', false]],
+    'De Koude Oorlog was een strijd zonder directe oorlog tussen de twee grootmachten. De Berlijnse Muur ging in 1989 open.');
   joN('B.10.3', 't', [['Vanaf de jaren zestig werden de zuilen minder belangrijk.', true], ['In de jaren zestig kwamen er veel meer televisies in huis.', true], ['In de jaren zestig mochten vrouwen voor het eerst stemmen.', false]],
     'Vrouwen hebben sinds 1919 kiesrecht. In de jaren zestig veranderden vooral de gewoonten en de rol van de kerk.');
 
   // Tweelingen: deze vragen komen nooit samen in één toets. Een vraag die al een tweelingcode had, houdt die; de nieuwe vraag krijgt dezelfde.
-  [['Zet deze tijdvakken in de goede volgorde.'], ['Wat regelde de Grondwet van 1848?', 'Wat veranderde er door de grondwet van 1848 aan de macht van de koning?'], ['Wat was de verzuiling?', 'Wat bedoelen we met de verzuiling?'],
+  [['Zet deze tijdvakken in de goede volgorde.'], ['Wat regelde de Grondwet van 1848?', 'Wie kreeg door dit artikel uiteindelijk de meeste politieke macht?'], ['Wat was de verzuiling?', 'Wat bedoelen we met de verzuiling?'],
    ['Welk gevolg had dit verdrag voor Nederland?', 'Welk doel had de Europese Economische Gemeenschap (EEG) van 1957?'],
    ['Over tijdvakken worden twee uitspraken', 'Over de industriële revolutie worden twee uitspraken'], ['Over de Gouden Eeuw worden twee uitspraken', 'Over de slavernij worden twee uitspraken'],
    ['Bij welke ideeën sluit deze bron aan?', 'Welk idee uit de Franse Revolutie zie je in deze bron?']]

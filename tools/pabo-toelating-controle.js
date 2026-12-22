@@ -101,6 +101,16 @@ for (const vak of ['aardrijkskunde', 'geschiedenis', 'natuur-en-techniek']) {
     const s = jac(W[i], W[j]), zelfde = a.soort === 'mc' && b.soort === 'mc' && String(a.goed).toLowerCase() === String(b.goed).toLowerCase();
     if (s >= 0.6 || (zelfde && s >= 0.35)) fout(`${vak}: vraag ${i + 1} en ${j + 1} lijken een tweeling (${a.v} | ${b.v}); geef ze dezelfde tweelingcode in TWEELING of maak ze echt anders`);
   }
+  // Antwoordpatronen (keuring 22-12): bij combinatievragen mag geen enkele uitkomst ("Alleen uitspraak 1", "Beide" ...) meer dan 40%
+  // van de keren goed zijn. Bij juist/onjuist mag niet meer dan 75% van de vragen hetzelfde aantal juiste stellingen hebben.
+  // (De volgorde van de stellingen schudt de app zelf.)
+  const combi = T.vragen.filter(q => q.combi), perUitkomst = {};
+  combi.forEach(q => { perUitkomst[q.goed] = (perUitkomst[q.goed] || 0) + 1; });
+  for (const [u, n] of Object.entries(perUitkomst)) if (combi.length >= 8 && n > 0.4 * combi.length) fout(`${vak}: bij ${n} van de ${combi.length} combinatievragen is "${u}" goed; verdeel de uitkomsten beter (max. 40%)`);
+  const jo = T.vragen.filter(q => q.soort === 'jo'), perAantal = {};
+  jo.forEach(q => { const k = q.stellingen.filter(x => x[1]).length + '/' + q.stellingen.length; perAantal[k] = (perAantal[k] || 0) + 1; });
+  for (const [k, n] of Object.entries(perAantal)) if (jo.length >= 8 && n > 0.75 * jo.length) fout(`${vak}: ${n} van de ${jo.length} juist/onjuist-vragen hebben ${k} juiste stellingen; wissel dat meer af (max. 75%)`);
+  for (const q of jo) if (/\b[Ss]telling(en)? \d/.test(q.uitleg)) fout(`${vak}: de uitleg bij "${q.stellingen[0][0]}" noemt een stellingnummer, maar de app schudt de stellingen`);
   // Lengte-cue: het goede antwoord mag niet vaak opvallend langer zijn dan de foute (meer dan 1,25 keer de langste foute keuze).
   const mcs = T.vragen.filter(q => q.soort === 'mc' && !q.vast);
   const cue = mcs.filter(q => { const m = Math.max(...q.opties.filter(o => o !== q.goed).map(o => o.length)); return q.goed.length > 1.25 * m && q.goed.length > 15; }).length;

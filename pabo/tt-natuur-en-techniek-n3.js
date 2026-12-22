@@ -69,8 +69,8 @@
     'Losse categorieën (zand, klei, veen) laat je zien met staven. Een lijngrafiek past bij iets dat geleidelijk verandert, zoals tijd.',
     { bron: 'Een leerling meet hoeveel water zand, klei en veen kunnen vasthouden.' });
   twee('A.1.2', 'het onderzoek', 'Als je een proef vaker herhaalt, wordt de uitkomst betrouwbaarder.', true, 'toevallige afwijkingen middelen dan uit.',
-    'Als de uitkomst niet past bij je voorspelling, is het onderzoek mislukt.', false, 'ook een verworpen voorspelling is een uitkomst; je leert er iets van.');
-  jo3('A.1.1', [['Bij een experiment verander je bewust één factor.', true], ['Een hypothese is hetzelfde als een conclusie.', false], ['Na de conclusie kan een nieuwe onderzoeksvraag ontstaan.', true]],
+    'Ook als de uitkomst niet past bij je voorspelling, heb je iets geleerd.', true, 'een verworpen voorspelling is ook een uitkomst.');
+  jo3('A.1.1', [['Bij een experiment verander je bewust één factor.', true], ['Een hypothese is een verwachting die je vooraf opschrijft.', true], ['Na de conclusie kan een nieuwe onderzoeksvraag ontstaan.', true]],
     'Een hypothese is een verwachting vooraf. De conclusie trek je na het meten. Vaak leidt die tot een nieuwe vraag.');
   vo3('A.1.2', 'Zet de stappen van dit onderzoek in een logische volgorde.', ['Onderzoeksvraag: lost zout sneller op in warm water?', 'Voorspelling: in warm water gaat het sneller.', 'Proef met gelijke hoeveelheden water en zout bij verschillende temperaturen', 'Tijden noteren in een tabel', 'Conclusie trekken en vergelijken met de voorspelling'],
     'Vraag, voorspelling, proef, resultaten, conclusie: dat is de onderzoekscyclus.');
@@ -112,8 +112,8 @@
      ['Zo kan de helm na een val zonder schade worden gebruikt.', 'Na een harde val moet je een helm juist vervangen.']],
     'Materiaalkeuze volgt de functie: zacht om energie op te vangen, hard om de kracht te spreiden.',
     { bron: 'Een fietshelm bestaat uit een dikke laag piepschuim met daaromheen een dunne, harde laag kunststof.' });
-  twee('A.2.1', 'de ontwerpcyclus', 'Een prototype is een eerste proefversie van een ontwerp.', true, 'je bouwt het om te testen.',
-    'Het programma van eisen schrijf je pas op als het product af is.', false, 'de eisen stel je juist aan het begin op.');
+  twee('A.2.1', 'de ontwerpcyclus', 'Het programma van eisen schrijf je pas op als het product af is.', false, 'de eisen stel je juist aan het begin op.',
+    'Een prototype is een eerste proefversie van een ontwerp.', true, 'je bouwt het om te testen.');
   jo3('A.2.2', [['Een eis als "minstens 1 kg kunnen dragen" is goed te testen.', true], ['De vorm van een product heeft niets met de functie te maken.', false], ['Bij de materiaalkeuze kijk je ook naar de kosten.', true]],
     'Vorm en materiaal kies je bij de functie. Ook prijs, gewicht en duurzaamheid tellen mee.');
   vo3('A.2.1', 'Zet de fasen van het ontwerpen van een pennenbak in een logische volgorde.', ['Het probleem beschrijven: pennen rollen van tafel', 'Eisen opstellen: stevig, 10 pennen, past op tafel', 'Ideeën schetsen en er één kiezen', 'Een prototype bouwen van karton', 'Testen en verbeteren'],
@@ -137,7 +137,7 @@
      ['Een maatbeker met water, waarin je kijkt hoeveel de appel verplaatst', 'Daarmee meet je volume, geen massa.'],
      ['Een personenweegschaal die per 100 gram een nieuwe waarde aangeeft', 'Die is veel te grof om 3 gram verschil te zien.']],
     'Massa meet je in gram met een weegschaal. Kies een weegschaal die bij de grootte past.');
-  n3('A.3.1', 'Hoe bepaal je het volume van een steen met een vreemde vorm?', 'Onderdompelen in een maatbeker en de stijging aflezen',
+  n3('A.3.1', 'Hoe bepaal je het volume van een steen met een vreemde vorm?', 'Je dompelt hem onder in de maatbeker en leest af hoeveel het water stijgt.',
     [['Je meet de lengte, breedte en hoogte en vermenigvuldigt ze.', 'Dat werkt alleen bij een blok.'],
      ['Je weegt hem op een weegschaal.', 'Dan weet je de massa, niet het volume.'],
      ['Je meet de omtrek met een meetlint en deelt door twee.', 'Zo krijg je geen volume.']],
@@ -166,7 +166,7 @@
      ['80 minuten', 'Je hebt 12 door 15 gedeeld en dat als uren keer 100 genomen.']],
     'Tijd = afstand : snelheid = 12 : 15 = 0,8 uur. 0,8 × 60 = 48 minuten.',
     { bron: 'Een fietser rijdt met een constante snelheid van 15 km/h.' });
-  n3('A.3.3', 'Wat kun je uit deze grafiekgegevens afleiden?', 'De plant groeide het hardst tussen week 2 en week 4.',
+  n3('A.3.3', 'Wat kun je uit deze meetgegevens afleiden?', 'De plant groeide het hardst tussen week 2 en week 4.',
     [['De plant groeide elke week evenveel.', 'De groei per week verschilt duidelijk.'],
      ['De plant groeide het hardst in de laatste twee weken.', 'Toen groeide hij maar 2 cm.'],
      ['De plant werd na week 4 kleiner.', 'De lengte neemt nog steeds toe.']],
@@ -183,12 +183,12 @@
      ['Een eindproduct mag nooit van hout zijn.', 'Veel eindproducten zijn van hout.'],
      ['Met karton hoef je het ontwerp niet meer te testen.', 'Ook een kartonnen prototype test je.']],
     'Een eerste prototype is om te proberen. Dan wil je snel kunnen knippen, plakken en veranderen.');
-  twee('A.3.1', 'meten', 'Temperatuur meet je in graden Celsius met een thermometer.', true, 'dat is de gangbare eenheid en het instrument.',
+  twee('A.3.1', 'meten', 'Temperatuur meet je in newton met een thermometer.', false, 'temperatuur meet je in graden Celsius; newton is de eenheid van kracht.',
     'Kracht meet je in kilogram met een weegschaal.', false, 'kracht meet je in newton met een krachtmeter (veerunster).');
-  jo3('A.3.3', [['Bij een evenredig verband geeft een grafiek een rechte lijn door de oorsprong.', true], ['Een gemiddelde ligt altijd precies op een van de meetwaarden.', false], ['Snelheid = afstand : tijd.', true]],
+  jo3('A.3.3', [['Bij een evenredig verband geeft een grafiek een rechte lijn door de oorsprong.', true], ['Een gemiddelde kan tussen de meetwaarden in liggen.', true], ['Snelheid = afstand : tijd.', true]],
     'Een gemiddelde kan tussen de meetwaarden liggen. Bij evenredigheid verdubbelt de ene grootheid als de andere verdubbelt.');
-  vo3('A.3.1', 'Zet deze eenheden van lengte van klein naar groot.', ['millimeter', 'centimeter', 'decimeter', 'meter', 'kilometer'],
-    'Elke stap is 10 keer groter, behalve van meter naar kilometer: dat is 1000 keer.');
+  vo3('A.3.1', 'Zet deze lengtes van klein naar groot.', ['0,5 m', '75 cm', '800 mm', '12 dm', '0,009 km'],
+    'Reken alles om naar millimeter: 0,5 m = 500 mm, 75 cm = 750 mm, 800 mm, 12 dm = 1200 mm en 0,009 km = 9000 mm.');
 
   // ===== B.1 Cellen, organen, soorten en ecosystemen =====
   n3('B.1.1', 'Welk celonderdeel heeft een plantencel wel en een dierlijke cel niet?', 'Bladgroenkorrels',
@@ -208,12 +208,11 @@
      ['Uiencellen hebben ook geen celwand.', 'Uiencellen hebben wel een celwand.']],
     'Bladgroenkorrels zitten in groene delen die licht vangen. De rokken van een ui zitten in de bodem.',
     { bron: 'Bij een cel uit een rok van een ui zie je onder de microscoop een celwand, een kern en een grote vacuole. Groene korrels zie je niet.' });
-  n3('B.1.2', 'Welke bouw past bij de functie van de dunne darm?', 'Een lange buis met darmvlokken voor een groot oppervlak',
+  n3('B.1.2', 'Welke bouw van de dunne darm past het best bij deze functie?', 'Een lange buis met darmvlokken voor een groot oppervlak',
     [['Een korte, gladde buis zodat het eten snel doorgaat', 'Dan wordt er juist weinig opgenomen.'],
      ['Een dikke, harde wand die geen stoffen doorlaat', 'Voedingsstoffen moeten juist door de wand.'],
      ['Een holle zak die het eten lang bewaart', 'Dat past meer bij de maag.']],
-    'De dunne darm neemt voedingsstoffen op. Hoe groter het oppervlak, hoe meer er tegelijk opgenomen kan worden.',
-    { bron: 'De dunne darm van een volwassene is ongeveer 6 meter lang. Aan de binnenkant zitten miljoenen kleine uitstulpingen.' });
+    'De dunne darm neemt voedingsstoffen op. Hoe groter het oppervlak, hoe meer er tegelijk opgenomen kan worden.', { bron: 'In de dunne darm worden voedingsstoffen in het bloed opgenomen. Hoe groter het oppervlak van de darmwand, hoe meer er per minuut opgenomen kan worden.' });
   n3('B.1.2', 'Waarom heeft een blad van een waterlelie de huidmondjes aan de bovenkant?', 'De onderkant ligt op het water, dus gaswisseling kan alleen boven.',
     [['Aan de bovenkant valt meer regen.', 'Regen is niet nodig voor huidmondjes.'],
      ['Zo kan de plant water van onderen opzuigen.', 'Huidmondjes zijn voor gassen en verdamping.'],
@@ -231,32 +230,28 @@
      ['Als ze in hetzelfde gebied leven', 'In één gebied leven veel soorten.'],
      ['Als ze ongeveer even groot zijn', 'Grootte zegt weinig; denk aan hondenrassen.']],
     'Een paard en een ezel krijgen een muilezel, maar die kan geen jongen krijgen. Paard en ezel zijn dus twee soorten.');
-  n3('B.1.3', 'Welke eigenschap hebben alle insecten?', 'Zes poten en een lichaam in drie delen',
-    [['Vleugels om mee te vliegen', 'Niet alle insecten hebben vleugels, zoals de zilvervis.'],
-     ['Acht poten en twee lichaamsdelen', 'Dat past bij spinnen.'],
-     ['Een skelet van botten binnen in het lichaam', 'Insecten hebben een uitwendig skelet.']],
-    'Insecten: kop, borststuk en achterlijf, zes poten aan het borststuk.');
+  n3('B.1.3', 'Een pissebed heeft veertien poten en leeft onder stenen. Waarom is een pissebed geen insect?', 'Een insect heeft zes poten.',
+    [['Een insect heeft altijd vleugels.', 'Er zijn ook insecten zonder vleugels, zoals mieren en vlooien.'], ['Een insect leeft nooit onder stenen.', 'Waar een dier leeft, bepaalt niet of het een insect is.'], ['Een insect heeft een skelet van botten.', 'Insecten hebben een uitwendig skelet, geen botten.']],
+    'Insecten hebben zes poten en een lichaam in drie delen: kop, borststuk en achterlijf. Een pissebed is een kreeftachtige.');
   n3('B.1.4', 'Welke factor in dit ecosysteem is een niet-levende (abiotische) factor?', 'De temperatuur van het water',
     [['De algen in het water', 'Algen leven: biotisch.'],
      ['De snoek die op kleine vissen jaagt', 'Een snoek leeft: biotisch.'],
      ['De bacteriën die dode planten afbreken', 'Bacteriën leven: biotisch.']],
     'Abiotisch zijn licht, temperatuur, water, bodem en lucht. Biotisch is alles wat leeft.',
     { bron: 'Een vijver met algen, waterplanten, snoeken, kleine visjes en bacteriën.' });
-  n3('B.1.4', 'Welke rol hebben de regenwormen in dit ecosysteem?', 'Reducenten: ze breken dode resten af.',
-    [['Ze zijn producenten: ze maken zelf voedsel met zonlicht.', 'Dat doen alleen groene planten en algen.'],
-     ['Ze zijn roofdieren: ze jagen op andere dieren.', 'Regenwormen eten dode plantenresten.'],
-     ['Ze hebben geen rol, omdat ze onder de grond leven.', 'Juist onder de grond doen ze belangrijk werk.']],
-    'Reducenten sluiten de kringloop: zonder hen blijven dode bladeren liggen en raken de mineralen op.',
+  n3('B.1.4', 'Welke rol hebben de regenwormen in dit ecosysteem?', 'Ze zijn afvaleters: ze maken dode resten klein, die bacteriën en schimmels verder afbreken.',
+    [['Ze zijn reducenten: ze breken dode resten af tot mineralen.', 'Reducenten zijn bacteriën en schimmels; regenwormen zijn afvaleters die de resten eerst klein maken.'], ['Ze zijn producenten: ze maken zelf voedsel met zonlicht.', 'Dat doen alleen groene planten en algen.'], ['Ze zijn planteneters: ze eten levende groene bladeren.', 'Ze eten juist dode bladeren en resten.']],
+    'Afvaleters zoals regenwormen maken dode bladeren klein. Bacteriën en schimmels (de reducenten) breken ze verder af tot mineralen. Zo sluit de kringloop.',
     { bron: 'In een bos vallen in de herfst veel bladeren. Regenwormen trekken de bladeren de grond in en eten ze.' });
-  n3('B.1.4', 'Welke voedselketen kan in dit gebied voorkomen?', 'gras → konijn → vos',
+  n3('B.1.4', 'In een duingebied leven gras, konijnen en vossen. Welke voedselketen kan in dit gebied voorkomen?', 'gras → konijn → vos',
     [['vos → konijn → gras', 'De pijl wijst van wat gegeten wordt naar wie eet.'],
      ['konijn → gras → vos', 'Een konijn wordt niet door gras gegeten.'],
      ['gras → vos → konijn', 'Een vos eet geen gras en een konijn eet geen vos.']],
     'Een voedselketen begint bij een producent (plant). De pijl betekent "wordt gegeten door".');
   twee('B.1.4', 'een ecosysteem', 'Zonder producenten kan een ecosysteem niet bestaan.', true, 'alle energie komt binnen via planten en algen.',
-    'Een roofdier staat altijd onderaan de voedselpiramide.', false, 'roofdieren staan juist bovenaan.');
-  jo3('B.1.2', [['Het hart pompt bloed door het lichaam.', true], ['De longen maken voedingsstoffen klein.', false], ['De nieren halen afvalstoffen uit het bloed.', true]],
-    'Voedsel wordt in het spijsverteringskanaal verteerd. De longen zorgen voor gaswisseling.');
+    'Roofdieren staan meestal bovenaan de voedselpiramide.', true, 'ze eten andere dieren en worden zelf weinig gegeten.');
+  jo3('B.1.2', [['Het hart pompt bloed door de longen en door de rest van het lichaam.', true], ['In de longen worden voedingsstoffen in het bloed opgenomen.', false], ['De nieren halen afvalstoffen zoals ureum uit het bloed.', true]],
+    'Voedingsstoffen worden in de dunne darm in het bloed opgenomen. In de longen gaat zuurstof het bloed in en koolstofdioxide eruit.');
   vo3('B.1.1', 'Zet deze bouwstenen van klein naar groot.', ['cel', 'weefsel', 'orgaan', 'orgaanstelsel', 'organisme'],
     'Cellen vormen weefsels, weefsels vormen organen, organen werken samen in een stelsel, samen het organisme.');
 
@@ -297,9 +292,7 @@
     'Eiwitten zijn bouwstoffen voor spieren, huid en organen. Je vindt ze in vlees, vis, peulvruchten, eieren en zuivel.',
     { bron: 'Een sporter die zijn spieren wil laten herstellen, eet na de training kwark en een gekookt ei.' });
   n3('B.2.3', 'Welke maaltijd past het best bij de Schijf van Vijf?', 'Volkorenbrood met kaas, een appel en een glas water',
-    [['Witbrood met chocoladepasta en een glas cola', 'Weinig vezels en veel suiker.'],
-     ['Een zak chips met een blikje energiedrank', 'Veel zout, vet en suiker.'],
-     ['Een croissant met boter en een glas limonade', 'Veel verzadigd vet en suiker, weinig vezels.']],
+    [['Bruin brood met hagelslag, een appel en een glas appelsap', 'Hagelslag en vruchtensap staan niet in de Schijf van Vijf; ze bevatten veel suiker.'], ['Witte rijst met groente en een glas karnemelk', 'Witte rijst staat niet in de Schijf van Vijf; zilvervliesrijst wel.'], ['Een croissant met roomboter en een smoothie', 'Een croissant en roomboter bevatten veel verzadigd vet, en een smoothie veel suiker.']],
     'De Schijf van Vijf raadt volkoren, zuivel, groente en fruit aan, en water in plaats van suikerrijke drankjes.');
   n3('B.2.4', 'Welk type gewricht zit in je knie?', 'Een scharniergewricht',
     [['Een kogelgewricht', 'Dat zit in je schouder en heup.'],
@@ -368,7 +361,7 @@
      ['Alle vossen hebben even grote oren.', 'De oren verschillen sterk.']],
     'Kleine oren verliezen minder warmte. Grote oren helpen in de woestijn juist om af te koelen.',
     { tabel: { kop: ['Vos', 'Leefgebied', 'Lengte oren'], rijen: [['poolvos', 'poolgebied', 'ongeveer 4 cm'], ['rode vos', 'gematigd klimaat', 'ongeveer 9 cm'], ['woestijnvos (fennek)', 'woestijn', 'ongeveer 15 cm']] } });
-  twee('B.3.2', 'gedrag', 'Trekvogels vertrekken vooral door het korter worden van de dagen.', true, 'de daglengte is een betrouwbaar signaal voor het seizoen.',
+  twee('B.3.2', 'gedrag', 'Trekvogels vertrekken pas als het in de herfst gaat sneeuwen.', false, 'ze vertrekken al eerder, vooral doordat de dagen korter worden.',
     'Een winterslaap houden dieren omdat ze het koud vinden.', false, 'ze besparen energie in een tijd met weinig voedsel.');
   jo3('B.3.1', [['Zenuwen werken sneller dan hormonen.', true], ['Het ruggenmerg hoort bij het zenuwstelsel.', true], ['Een reflex wordt eerst door de hersenen goedgekeurd.', false]],
     'Een reflex gaat via het ruggenmerg en is daardoor zo snel.');
@@ -424,9 +417,9 @@
      ['100% kans op een kind met blauwe ogen', 'Dan zouden beide ouders blauwe ogen hebben.']],
     'Bb × Bb geeft BB, Bb, Bb en bb. Alleen bb geeft blauw: 1 op 4.',
     { bron: 'B = bruin (dominant), b = blauw (recessief). Beide ouders zijn Bb.' });
-  twee('B.4.1', 'voortplanting', 'Bij een aardappel die uitloopt tot een nieuwe plant is sprake van ongeslachtelijke voortplanting.', true, 'er zijn geen geslachtscellen bij betrokken.',
-    'Een zaadje ontstaat zonder bevruchting.', false, 'een zaad ontstaat juist na bevruchting.');
-  jo3('B.4.2', [['Vissen hebben meestal uitwendige bevruchting.', true], ['Zoogdieren leggen meestal eieren.', false], ['Insectenbloemen hebben vaak nectar.', true]],
+  twee('B.4.1', 'voortplanting', 'Als je een stek van een plant in de grond zet, is dat ongeslachtelijke voortplanting.', true, 'er zijn geen geslachtscellen bij betrokken; de nieuwe plant is een kopie.',
+    'Een zaadje ontstaat na bevruchting.', true, 'eerst komt stuifmeel op de stamper; daarna groeit het vruchtbeginsel uit tot vrucht met zaden.');
+  jo3('B.4.2', [['Vissen hebben meestal uitwendige bevruchting.', true], ['De meeste zoogdieren krijgen levende jongen.', true], ['Insectenbloemen hebben vaak nectar.', true]],
     'De meeste zoogdieren krijgen levende jongen. Het vogelbekdier is een uitzondering.');
   vo3('B.4.1', 'Zet de stappen van bloem tot nieuwe plant in de goede volgorde.', ['bestuiving', 'bevruchting', 'zaad en vrucht ontstaan', 'zaadverspreiding', 'kieming'],
     'Na bestuiving en bevruchting groeien zaad en vrucht. Het zaad wordt verspreid en kiemt.');
@@ -481,20 +474,18 @@
      ['Dieren op een eiland worden altijd groter.', 'Dat is geen verklaring voor soortvorming.'],
      ['Door isolatie stoppen dieren met voortplanten.', 'Ze planten zich gewoon voort, maar apart.']],
     'Als groepen gescheiden leven, ontstaan er andere eigenschappen. Na lange tijd zijn ze twee soorten.');
-  twee('B.5.6', 'evolutie', 'Fossielen geven informatie over organismen die vroeger leefden.', true, 'ze laten zien hoe soorten in de loop van de tijd veranderden.',
-    'Een giraf kreeg een lange nek doordat hij zich steeds uitrekte.', false, 'aangeleerde of verworven eigenschappen worden niet erfelijk doorgegeven.');
-  jo3('B.5.3', [['Een kikker begint als kikkervisje met kieuwen.', true], ['Een rups is een larve.', true], ['Een pop eet heel veel om te groeien.', false]],
-    'In het popstadium eet het dier niet. Het lichaam wordt omgebouwd.');
+  twee('B.5.6', 'evolutie', 'Een giraf kreeg een lange nek doordat hij zich steeds uitrekte.', false, 'aangeleerde of verworven eigenschappen worden niet erfelijk doorgegeven.',
+    'Fossielen geven informatie over organismen die vroeger leefden.', true, 'ze laten zien hoe soorten in de loop van de tijd veranderden.');
+  jo3('B.5.3', [['Een kikker begint als kikkervisje met kieuwen.', true], ['Een rups is een volwassen insect.', false], ['Een pop eet heel veel om te groeien.', false]],
+    'In het popstadium eet het dier niet. Het lichaam wordt omgebouwd. Een rups is de larve van een vlinder.');
   vo3('B.5.3', 'Zet de levenscyclus van een mug in de goede volgorde.', ['ei', 'larve in het water', 'pop', 'volwassen mug'],
     'Een mug heeft een volledige gedaanteverwisseling.');
 
   // ===== B.6 Materialen en stoffen =====
-  n3('B.6.1', 'Welke stof uit de tabel is het best geschikt voor een elektriciteitsdraad?', 'Koper',
-    [['Glas', 'Glas geleidt geen stroom.'],
-     ['Rubber', 'Rubber is een isolator; het zit juist om de draad heen.'],
-     ['Hout', 'Hout geleidt geen stroom.']],
-    'Metalen zoals koper geleiden stroom goed. Koper is ook buigzaam, dus geschikt voor draden.',
-    { tabel: { kop: ['Stof', 'Geleidt stroom', 'Buigzaam'], rijen: [['koper', 'ja', 'ja'], ['glas', 'nee', 'nee'], ['rubber', 'nee', 'ja'], ['hout', 'nee', 'een beetje']] } });
+  n3('B.6.1', 'Welke stof uit de tabel is het best geschikt voor een elektriciteitsdraad in huis?', 'Koper',
+    [['IJzer', 'IJzer geleidt minder goed, roest en is minder buigzaam.'], ['Rubber', 'Rubber geleidt geen stroom; het zit wel als isolatie om de draad.'], ['Glas', 'Glas geleidt geen stroom en breekt als je het buigt.']],
+    'Een draad moet stroom goed geleiden, buigzaam zijn en niet roesten. Koper voldoet aan alle drie.',
+    { tabel: { kop: ['Stof', 'Geleidt stroom', 'Buigzaam', 'Roest'], rijen: [['koper', 'goed', 'ja', 'nee'], ['ijzer', 'redelijk', 'een beetje', 'ja'], ['rubber', 'nee', 'ja', 'nee'], ['glas', 'nee', 'nee', 'nee']] } });
   n3('B.6.2', 'Waarom is deze keuze voor het materiaal logisch?', 'Glas is doorzichtig en reageert niet met het eten.',
     [['Glas is lichter dan plastic en breekt daardoor minder snel.', 'Glas is juist zwaarder en breekt sneller.'],
      ['Glas geleidt warmte goed, zodat de jam snel afkoelt.', 'Glas geleidt warmte juist slecht.'],
@@ -537,11 +528,11 @@
      ['Een mengsel van water en zuurstof in gelijke delen', 'Lucht is vooral stikstof en zuurstof; er zit maar weinig waterdamp in.']],
     'Lucht is ongeveer 78% stikstof en 21% zuurstof, plus kleine hoeveelheden andere gassen.');
   twee('B.6.3', 'faseovergangen', 'Bij stollen komt warmte vrij.', true, 'de moleculen gaan minder bewegen en geven energie af.',
-    'Water kookt op een hoge berg bij een hogere temperatuur dan aan zee.', false, 'door de lagere luchtdruk kookt water op een berg juist eerder.');
-  jo3('B.6.1', [['IJzer wordt aangetrokken door een magneet.', true], ['Alle metalen zijn magnetisch.', false], ['Kunststof is meestal een isolator.', true]],
+    'Water kookt op een hoge berg bij een lagere temperatuur dan aan zee.', true, 'de luchtdruk is daar lager, dus water kookt eerder.');
+  jo3('B.6.1', [['IJzer wordt aangetrokken door een magneet.', true], ['Aluminium wordt niet aangetrokken door een magneet.', true], ['Kunststof is meestal een isolator.', true]],
     'Alleen ijzer, nikkel en kobalt zijn magnetisch. Aluminium en koper niet.');
-  vo3('B.6.4', 'Zet deze toestanden van water van weinig naar veel beweging van de moleculen.', ['ijs', 'water', 'waterdamp'],
-    'In ijs trillen de moleculen op hun plek, in water schuiven ze langs elkaar, in damp vliegen ze vrij rond.');
+  vo3('B.6.4', 'Zet deze stoffen in volgorde van weinig naar veel energie van de moleculen.', ['ijs van −10 °C', 'ijs van 0 °C', 'water van 0 °C', 'water van 100 °C', 'waterdamp van 100 °C'],
+    'Hoe warmer, hoe meer de moleculen bewegen. Bij smelten en verdampen krijgen de moleculen energie, terwijl de temperatuur gelijk blijft. Water van 0 °C heeft dus meer energie dan ijs van 0 °C.');
 
   // ===== B.7 Energie en elektriciteit =====
   n3('B.7.1', 'Welke energiebron uit de tabel raakt niet op?', 'Wind',
@@ -561,10 +552,8 @@
      ['60%', 'Kijk naar het deel dat licht wordt.']],
     'Rendement = nuttige energie : totale energie × 100%. 6 J licht van 60 J is 10%.',
     { bron: 'Een gloeilamp krijgt elke seconde 60 J elektrische energie. Daarvan wordt 6 J licht en 54 J warmte.' });
-  n3('B.7.3', 'Op welke manier komt de warmte van de zon bij de aarde?', 'Door straling',
-    [['Door geleiding', 'Voor geleiding is een stof nodig; in de ruimte is bijna niets.'],
-     ['Door stroming', 'Stroming gaat via vloeistoffen of gassen.'],
-     ['Door verdamping', 'Verdamping vervoert geen warmte door de ruimte.']],
+  n3('B.7.3', 'Waarom kan de warmte van de zon de aarde alleen door straling bereiken?', 'Tussen zon en aarde is geen stof, en alleen straling heeft geen stof nodig.',
+    [['Geleiding gaat te langzaam over zo’n grote afstand.', 'Het gaat niet om snelheid: geleiding heeft een stof nodig, en in de ruimte is die er niet.'], ['Stroming werkt alleen in water en niet in lucht.', 'Stroming werkt ook in lucht, maar in de ruimte is er geen lucht.'], ['Straling is de enige vorm van warmte die je kunt voelen.', 'Je voelt ook warmte door geleiding, bijvoorbeeld van een hete pan.']],
     'Straling heeft geen stof nodig. Daarom bereikt de warmte van de zon ons door de lege ruimte.');
   n3('B.7.3', 'Welke manier van warmtetransport zorgt dat de hele kamer warm wordt van een radiator?', 'Stroming: warme lucht stijgt op en koude lucht zakt.',
     [['Geleiding: de muren geven de warmte direct door.', 'Lucht geleidt slecht; de muur verwarmt de kamer nauwelijks.'],
@@ -616,9 +605,9 @@
      ['De stroomdraad', 'De draad voert stroom, maar meet niets.']],
     'Een sensor meet iets (beweging). De regelaar beslist, de actuator voert uit (de lamp).',
     { bron: 'Een buitenlamp gaat aan als iemand voor de deur loopt. Na twee minuten zonder beweging gaat hij weer uit.' });
-  twee('B.7.6', 'stroomkringen', 'In een serieschakeling gaan alle lampjes uit als er één kapotgaat.', true, 'de kring is dan onderbroken.',
+  twee('B.7.6', 'stroomkringen', 'In een serieschakeling blijven de andere lampjes branden als er één kapotgaat.', false, 'de kring is dan onderbroken, dus alle lampjes gaan uit.',
     'In huis staan de stopcontacten in serie geschakeld.', false, 'ze staan parallel, zodat elk apparaat los kan werken.');
-  jo3('B.7.2', [['Energie kan niet verloren gaan, alleen omgezet worden.', true], ['Een fietsdynamo zet bewegingsenergie om in elektrische energie.', true], ['Een batterij bevat elektrische energie die niet omgezet hoeft te worden.', false]],
+  jo3('B.7.2', [['Energie kan niet verloren gaan, alleen omgezet worden.', true], ['Een fietsdynamo zet bewegingsenergie om in elektrische energie.', true], ['Een batterij bevat chemische energie.', true]],
     'Een batterij bevat chemische energie, die bij gebruik wordt omgezet in elektrische energie.');
   vo3('B.7.2', 'Zet de energieomzettingen in een kolencentrale in de goede volgorde.', ['chemische energie in steenkool', 'warmte bij verbranding', 'bewegingsenergie van stoom en turbine', 'elektrische energie uit de generator'],
     'De kolen verbranden, water wordt stoom, de stoom laat een turbine draaien en de generator maakt stroom.');
@@ -674,7 +663,7 @@
     'Meer trillingen per seconde (een hogere frequentie) is een hogere toon.',
     { tabel: { kop: ['Lengte snaar', 'Trillingen per seconde'], rijen: [['60 cm', '220'], ['45 cm', '293'], ['30 cm', '440']] } });
   twee('B.8.6', 'geluid', 'Geluid kan zich niet verplaatsen in een vacuüm.', true, 'er zijn geen deeltjes die de trilling doorgeven.',
-    'Geluid gaat door lucht sneller dan door staal.', false, 'geluid gaat door vaste stoffen zoals staal juist veel sneller.');
+    'Geluid gaat door staal sneller dan door lucht.', true, 'in een vaste stof zitten de deeltjes dicht op elkaar en geven ze de trilling snel door.');
   jo3('B.8.1', [['De maan is een lichtbron.', false], ['Licht gaat in een rechte lijn.', true], ['Een schaduw ontstaat achter een ondoorzichtig voorwerp.', true]],
     'De maan geeft zelf geen licht; hij weerkaatst het licht van de zon.');
 
@@ -706,7 +695,7 @@
      ['Het ei zinkt in beide bekers.', 'Zout water heeft een grotere dichtheid.'],
      ['Het ei drijft in kraanwater en zinkt in zout water.', 'Het is precies andersom.']],
     'Een ei heeft een dichtheid van ongeveer 1,03 g/cm³. Kraanwater is 1,00 g/cm³, heel zout water ongeveer 1,10 g/cm³.',
-    { tabel: { kop: ['Stof', 'Dichtheid'], rijen: [['ei', 'ongeveer 1,03 g/cm³'], ['kraanwater', '1,00 g/cm³'], ['heel zout water', 'ongeveer 1,10 g/cm³']] } });
+    { ctx: 'Een ei gaat eerst in een beker kraanwater en daarna in een beker heel zout water.', tabel: { kop: ['Stof', 'Dichtheid'], rijen: [['ei', 'ongeveer 1,03 g/cm³'], ['kraanwater', '1,00 g/cm³'], ['heel zout water', 'ongeveer 1,10 g/cm³']] } });
   n3('B.9.5', 'Hoeveel kracht heb je nodig om de last op te tillen met deze hefboom?', '100 N',
     [['400 N', 'Dat is de last zelf; de hefboom maakt het lichter.'],
      ['200 N', 'Dan zou de krachtarm maar twee keer zo lang zijn.'],
@@ -728,10 +717,10 @@
      ['Een lijmverbinding', 'Lijm kun je niet makkelijk losmaken.'],
      ['Een klinknagelverbinding', 'Ook die is blijvend.']],
     'Kies een losneembare verbinding als iets vaak uit elkaar moet. Lassen, lijmen en klinken zijn blijvend.');
-  twee('B.9.4', 'drijven', 'Een voorwerp drijft als de opwaartse kracht even groot is als het gewicht.', true, 'dan is er evenwicht.',
+  twee('B.9.4', 'drijven', 'Een voorwerp drijft als de opwaartse kracht kleiner is dan het gewicht.', false, 'dan zinkt het; bij drijven zijn de opwaartse kracht en het gewicht even groot.',
     'Een zwaar voorwerp zinkt altijd.', false, 'een groot, hol schip is zwaar en drijft toch.');
-  jo3('B.9.2', [['Een boek dat stil op tafel ligt, heeft geen krachten op zich.', false], ['Als de krachten op een auto in evenwicht zijn, kan hij met constante snelheid rijden.', true], ['Wrijving werkt altijd tegen de beweging in.', true]],
-    'Op een stilliggend boek werken zwaartekracht en de kracht van de tafel. Ze heffen elkaar op.');
+  jo3('B.9.2', [['Een boek dat stil op tafel ligt, heeft geen krachten op zich.', false], ['Als de krachten op een auto in evenwicht zijn, kan hij met constante snelheid rijden.', true], ['Wrijving werkt het langs elkaar glijden van twee oppervlakken tegen.', true]],
+    'Op een stilliggend boek werken zwaartekracht en de kracht van de tafel. Ze heffen elkaar op. Wrijving remt het glijden van twee oppervlakken langs elkaar af.');
 
   // ===== B.10 Weer, aarde en heelal =====
   n3('B.10.1', 'Welke voorspelling past bij deze metingen?', 'Er komt waarschijnlijk regen of onweer.',
@@ -751,15 +740,11 @@
      ['Mercurius heeft geen zwaartekracht.', 'Elke planeet heeft zwaartekracht.']],
     'Hoe dichter bij de zon, hoe korter de baan en hoe sneller de planeet gaat.',
     { tabel: { kop: ['Planeet', 'Afstand tot de zon', 'Omlooptijd'], rijen: [['Mercurius', '58 miljoen km', '88 dagen'], ['Aarde', '150 miljoen km', '365 dagen'], ['Mars', '228 miljoen km', '687 dagen']] } });
-  n3('B.10.2', 'Welk hemellichaam is een ster?', 'De zon',
-    [['De maan', 'De maan geeft zelf geen licht.'],
-     ['Mars', 'Mars is een planeet.'],
-     ['Venus', 'Venus is een planeet; hij weerkaatst zonlicht.']],
-    'Een ster maakt zelf licht en warmte. Planeten en manen weerkaatsen alleen licht.');
+  n3('B.10.2', 'Waarom is de zon een ster en Venus niet, terwijl Venus ’s avonds heel fel aan de hemel staat?', 'De zon maakt zelf licht; Venus weerkaatst alleen zonlicht.',
+    [['Venus is te klein om een ster te zijn, maar geeft wel zelf licht.', 'Venus geeft geen eigen licht; ze weerkaatst het licht van de zon.'], ['De zon staat het dichtst bij de aarde, daarom heet zij een ster.', 'Afstand bepaalt niet of iets een ster is.'], ['Venus draait om de aarde en de zon niet.', 'Venus draait om de zon, net als de aarde.']],
+    'Een ster maakt zelf licht en warmte door kernfusie. Planeten zoals Venus en manen weerkaatsen alleen het licht van de zon.');
   n3('B.10.3', 'Wat veroorzaakt eb en vloed?', 'De aantrekkingskracht van de maan op het water',
-    [['De wind die het water naar de kust blaast', 'Wind kan het water opstuwen, maar veroorzaakt geen getijden.'],
-     ['Het smelten van ijs aan de polen', 'Dat geeft een langzame stijging, geen eb en vloed.'],
-     ['Regen die in de zomer valt', 'Regen veroorzaakt geen getijden.']],
+    [['De draaiing van de aarde, die het water heen en weer zwiept', 'Door de draaiing van de aarde komt de vloed steeds bij een andere kust, maar de oorzaak is de maan.'], ['De wind die het water naar de kust blaast', 'Wind kan het water extra opstuwen, maar eb en vloed zijn er ook als het windstil is.'], ['De zon, die veel harder aan het water trekt dan de maan', 'De zon speelt mee (springtij), maar de maan heeft het grootste effect, omdat ze veel dichterbij staat.']],
     'De maan trekt aan het water van de aarde. Daardoor stijgt en daalt het water ongeveer twee keer per dag.');
   n3('B.10.3', 'Bij welke stand van zon, aarde en maan is er een zonsverduistering?', 'De maan staat tussen de zon en de aarde.',
     [['De aarde staat tussen de zon en de maan.', 'Dat geeft een maansverduistering.'],
@@ -768,8 +753,8 @@
     'Bij een zonsverduistering valt de schaduw van de maan op de aarde. Dat kan alleen bij nieuwe maan.');
   twee('B.10.3', 'de maan', 'De maan draait in ongeveer een maand om de aarde.', true, 'daarom wisselen de schijngestalten in ongeveer 29,5 dagen.',
     'De maan geeft zelf licht.', false, 'de maan weerkaatst het licht van de zon.');
-  jo3('B.10.1', [['Een thermometer meet de luchtdruk.', false], ['Een regenmeter meet de neerslag in millimeters.', true], ['Een windvaan laat zien waar de wind vandaan komt.', true]],
-    'Luchtdruk meet je met een barometer.');
+  jo3('B.10.1', [['Een barometer meet de luchtdruk.', true], ['Een regenmeter meet de neerslag in millimeters.', true], ['Een windvaan wijst met de punt naar de kant waar de wind naartoe waait.', false]],
+    'Een windvaan wijst met de punt naar de kant waar de wind vandaan komt: bij een westenwind wijst hij naar het westen.');
   vo3('B.10.2', 'Zet deze planeten op volgorde van afstand tot de zon, dichtbij eerst.', ['Mercurius', 'Venus', 'Aarde', 'Mars', 'Jupiter'],
     'De vier binnenste planeten zijn rotsplaneten. Jupiter is de eerste gasreus.');
 
@@ -793,19 +778,19 @@
   joN('A.3.2', 't', [['Met een figuurzaag kun je bochten in hout zagen.', true], ['Een schroef draai je vast met een hamer.', false], ['Voor een eerste prototype is karton vaak handig.', true]],
     'Een schroef draai je vast met een schroevendraaier.',
     { bron: 'In de techniekhoek liggen een figuurzaag, een hamer, een schroevendraaier, karton en plakband.' });
-  joN('B.1.1', 'b', [['Alle levende wezens zijn opgebouwd uit cellen.', true], ['Een dierlijke cel heeft een celwand.', false], ['Een cel heeft een celmembraan.', true]],
+  joN('B.1.1', 'b', [['Alle levende wezens zijn opgebouwd uit cellen.', true], ['Een plantencel heeft een celwand.', true], ['Een cel heeft een celmembraan.', true]],
     'Alleen plantencellen (en schimmels en bacteriën) hebben een celwand.');
   joN('B.1.3', 't', [['Een vleermuis is een zoogdier.', true], ['Een spin is een insect.', false], ['Een kikker is een amfibie.', true]],
     'Een spin heeft acht poten en is een spinachtige.',
     { bron: 'Kenmerken: zoogdieren hebben haren en zogen hun jongen. Insecten hebben zes poten. Amfibieën leven als larve in het water.' });
   joN('B.1.4', 't', [['In een voedselketen begint de pijl bij een plant.', true], ['Reducenten breken dode resten af.', true], ['Een uil is een producent.', false]],
     'Producenten zijn groene planten en algen. Een uil is een consument (roofdier).');
-  joN('B.2.2', 't', [['Het hart pompt het bloed rond.', true], ['In de longen gaat zuurstof het bloed in.', true], ['Aders vervoeren het bloed van het hart af naar het lichaam.', false]],
+  joN('B.2.2', 't', [['Het hart pompt het bloed rond.', true], ['In de longen gaat zuurstof het bloed in.', true], ['Slagaders vervoeren het bloed van het hart af naar het lichaam.', true]],
     'Slagaders voeren bloed van het hart af. Aders brengen het terug naar het hart.');
   joN('B.3.1', 'b', [['Je ogen en oren zijn zintuigen.', true], ['Een reflex is een snelle reactie zonder nadenken.', true], ['Hormonen werken sneller dan zenuwen.', false]],
     'Zenuwen werken in een fractie van een seconde; hormonen werken trager.');
-  joN('B.3.2', 't', [['Een egel houdt een winterslaap.', true], ['Zwaluwen trekken in de herfst naar het zuiden.', true], ['Een spin moet leren een web te maken.', false]],
-    'Een web maken is aangeboren gedrag.',
+  joN('B.3.2', 't', [['Een egel houdt een winterslaap.', true], ['Zwaluwen trekken in de herfst naar het noorden.', false], ['Een spin moet leren een web te maken.', false]],
+    'Een web maken is aangeboren gedrag. Zwaluwen trekken in de herfst naar Afrika, dus naar het zuiden.',
     { bron: 'In de herfst verdwijnen zwaluwen uit Nederland. Egels zoeken een hoop bladeren op en worden pas in het voorjaar weer actief.' });
   joN('B.3.3', 't', [['Een cactus heeft stekels om water te sparen.', true], ['Een ijsbeer heeft een dikke vetlaag tegen de kou.', true], ['Een fennek heeft kleine oren om warm te blijven.', false]],
     'Een fennek leeft in de woestijn en heeft juist grote oren om warmte af te geven.');
@@ -813,11 +798,11 @@
     'Varens en mossen planten zich voort met sporen.');
   joN('B.4.2', 't', [['Kikkers hebben uitwendige bevruchting.', true], ['Insectenbloemen hebben vaak kleurige bloembladeren.', true], ['Grassen worden vooral door bijen bestoven.', false]],
     'Grassen worden door de wind bestoven.');
-  joN('B.4.3', 't', [['Een lichaamscel van een mens heeft 46 chromosomen.', true], ['Een eicel heeft 46 chromosomen.', false], ['Erfelijke eigenschappen liggen vast in het DNA.', true]],
+  joN('B.4.3', 't', [['Een lichaamscel van een mens heeft 46 chromosomen.', true], ['Een eicel heeft 23 chromosomen.', true], ['Erfelijke eigenschappen liggen vast in het DNA.', true]],
     'Een eicel en een zaadcel hebben er elk 23. Samen 46.',
     { bron: 'Bij de bevruchting versmelt een zaadcel met een eicel. Daaruit groeit een nieuw mens met 46 chromosomen in elke lichaamscel.' });
-  joN('B.6.1', 't', [['Koper geleidt elektriciteit goed.', true], ['Rubber is een goede geleider.', false], ['IJzer wordt aangetrokken door een magneet.', true]],
-    'Rubber is een isolator.',
+  joN('B.6.1', 't', [['Koper is een isolator.', false], ['Rubber is een goede geleider.', false], ['IJzer wordt aangetrokken door een magneet.', true]],
+    'Rubber is een isolator. Koper geleidt juist goed; daarom zit het in snoeren.',
     { tabel: { kop: ['Materiaal', 'Geleidt stroom', 'Magnetisch'], rijen: [['koper', 'ja', 'nee'], ['rubber', 'nee', 'nee'], ['ijzer', 'ja', 'ja']] } });
   voN('B.6.5', 't', 'Zet de stappen in de goede volgorde om uit een mengsel van zand, zout en water weer droog zout te krijgen.', ['roeren tot het zout is opgelost', 'filtreren: het zand blijft in het filter', 'het zoute water opvangen in een schaaltje', 'indampen: het water verdampt en het zout blijft over'],
     'Eerst scheid je het zand af door te filtreren. Daarna haal je het zout uit het water door in te dampen.',
@@ -827,7 +812,7 @@
   joN('B.7.6', 't', [['In een serieschakeling gaan alle lampjes uit als er één kapotgaat.', true], ['Een stroomkring moet gesloten zijn om te werken.', true], ['Een schakelaar die open staat, laat stroom door.', false]],
     'Een open schakelaar onderbreekt de kring.',
     { bron: 'Een leerling bouwt een kring met een batterij, een schakelaar en drie lampjes achter elkaar. Ze draait één lampje los.' });
-  joN('B.8.1', 't', [['Licht gaat in een rechte lijn.', true], ['Hoe dichter een voorwerp bij de lamp, hoe kleiner de schaduw.', false], ['De zon is een lichtbron.', true]],
+  joN('B.8.1', 't', [['Licht gaat in een rechte lijn.', true], ['Hoe dichter een voorwerp bij de lamp, hoe groter de schaduw.', true], ['De zon is een lichtbron.', true]],
     'Dichter bij de lamp wordt de schaduw juist groter.',
     { bron: 'Een kind houdt een pop tussen een zaklamp en de muur. Ze schuift de pop steeds dichter naar de lamp toe.' });
   joN('B.8.6', 't', [['Geluid ontstaat door trillingen.', true], ['Bij een hogere toon trilt iets sneller.', true], ['Geluid gaat sneller dan licht.', false]],
@@ -836,9 +821,9 @@
     'Geluid gaat door gassen het langzaamst en door vaste stoffen het snelst.',
     { tabel: { kop: ['Stof', 'Snelheid van geluid'], rijen: [['staal', 'ongeveer 5900 m/s'], ['lucht', 'ongeveer 340 m/s'], ['water', 'ongeveer 1500 m/s']] } });
   joN('B.9.1', 'b', [['Kracht meet je in newton.', true], ['Zwaartekracht trekt dingen naar de aarde toe.', true], ['Wrijving helpt een voorwerp altijd sneller te gaan.', false]],
-    'Wrijving werkt juist tegen de beweging in.');
-  joN('B.9.4', 't', [['Hout drijft op water.', true], ['Een ijzeren spijker drijft op water.', false], ['In zout water drijf je makkelijker dan in zoet water.', true]],
-    'IJzer heeft een grotere dichtheid dan water en zinkt.',
+    'Wrijving remt juist het glijden van oppervlakken langs elkaar af.');
+  joN('B.9.4', 't', [['Hout drijft op water.', true], ['Een ijzeren spijker drijft op water.', false], ['In zoet water drijf je makkelijker dan in zout water.', false]],
+    'IJzer heeft een grotere dichtheid dan water en zinkt. Zout water heeft een grotere dichtheid dan zoet water, dus daarin drijf je makkelijker.',
     { tabel: { kop: ['Stof', 'Dichtheid'], rijen: [['hout', 'ongeveer 0,6 g/cm³'], ['water', '1,0 g/cm³'], ['ijzer', 'ongeveer 7,9 g/cm³']] } });
   joN('B.9.5', 't', [['Met een langere hefboomarm heb je minder kracht nodig.', true], ['Een flesopener werkt als een hefboom.', true], ['Een katrol maakt een emmer lichter van gewicht.', false]],
     'Een katrol verandert het gewicht niet, wel de kracht die jij moet leveren of de richting.');
@@ -847,7 +832,7 @@
     { bron: 'Een klas legt boeken op drie bruggetjes van hetzelfde soort karton: plat, gevouwen en opgerold.' });
   joN('B.10.1', 'b', [['Een regenmeter meet de neerslag.', true], ['Op 21 december is in Nederland de kortste dag.', true], ['In de winter staat de zon om 12 uur hoger dan in de zomer.', false]],
     'In de zomer staat de zon hoger aan de hemel.');
-  joN('B.10.2', 't', [['De aarde draait in ongeveer een jaar om de zon.', true], ['Mars is de planeet die het dichtst bij de zon staat.', false], ['De zon is een ster.', true]],
+  joN('B.10.2', 't', [['De aarde draait in ongeveer een jaar om de zon.', true], ['Mercurius is de planeet die het dichtst bij de zon staat.', true], ['De zon is een ster.', true]],
     'Mercurius staat het dichtst bij de zon.');
   joN('B.10.3', 't', [['De maan draait in ongeveer een maand om de aarde.', true], ['Bij volle maan staat de aarde tussen de zon en de maan.', true], ['De maan maakt zelf licht.', false]],
     'De maan weerkaatst het licht van de zon.',

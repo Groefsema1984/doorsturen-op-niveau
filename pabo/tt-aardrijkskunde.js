@@ -104,7 +104,7 @@
   mc('B.1.9', 't', 'Welk grondgebruik is typisch voor het veenweidelandschap, bijvoorbeeld rond Gouda?', 'Grasland voor melkkoeien', ['Bollenteelt op zandgrond', 'Grote bossen met dennen', 'Fruitteelt in boomgaarden'],
     'Natte veengrond is te slap voor akkerbouw, maar geschikt voor gras. Bollen groeien op zand achter de duinen, fruit vooral op rivierklei in de Betuwe.');
   jo('B.1.7', JO, [['Een groot deel van West-Nederland ligt onder zeeniveau.', true], ['Zeeklei vind je vooral in Zeeland, Flevoland en langs de Waddenkust.', true], ['De Waddeneilanden zijn ontstaan door vulkanen.', false]],
-    'Stelling 1 is juist: een groot deel van West-Nederland ligt onder zeeniveau. Stelling 2 is juist: zeeklei ligt vooral in Zeeland, Flevoland en langs de Waddenkust. Stelling 3 is onjuist: de Waddeneilanden zijn opgebouwd uit zand van zee en wind.');
+    'Een groot deel van West-Nederland ligt onder zeeniveau, en zeeklei ligt vooral in Zeeland, Flevoland en langs de Waddenkust. De Waddeneilanden zijn niet door vulkanen ontstaan, maar opgebouwd uit zand van zee en wind.');
 
   // ===== B.2 Bevolking en ruimte =====
   mc('B.2.1', 't', 'Waarom wonen er zoveel mensen in de Randstad?', 'Er is veel werk en er zijn goede verbindingen.', ['Er is veel ruimte en weinig bebouwing.', 'Het is er hoger en droger dan in de rest van het land.'],
