@@ -859,6 +859,8 @@
    [isV('Over faseovergangen worden twee uitspraken')],
    [isV('Over licht en geluid worden twee uitspraken'), isV('Over geluid worden twee uitspraken')],
    [isV('Bij welke stand van de maan kan er een zonsverduistering'), isV('Bij welke stand van zon, aarde en maan')],
-   [isV('Welke energieomzetting vindt plaats in een')]]
+   [isV('Welke energieomzetting vindt plaats in een')],
+   // Ontwerpcyclus: na een mislukte test verbeteren en opnieuw testen (vier vragen over hetzelfde feit).
+   [q => q.goed === 'Het ontwerp verbeteren en opnieuw testen', q => q.goed === 'Je past het ontwerp aan en test het opnieuw.', isV('Wat doe je in de ontwerpcyclus direct nadat')]]
     .forEach((g, k) => { const qs = V.filter(q => g.some(f => f(q))); const code = (qs.find(q => q.tw) || {}).tw || 'tw-n3-' + (k + 1); qs.forEach(q => { q.tw = code; }); });
 })();
