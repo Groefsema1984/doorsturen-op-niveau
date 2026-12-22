@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="nl" data-thema="licht">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Groepsoverzicht · Pabo op Niveau voor opleidingen</title>
+<meta name="description" content="Groepsoverzicht voor pabo-opleidingen: hoe een groep eerstejaars ervoor staat op de RWT en de toelatingstoetsen. Alleen totalen, zonder namen van studenten.">
+<meta name="theme-color" content="#0C1D48">
+<link rel="icon" href="../../../huisstijl/logo/icoon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../huisstijl/logo/png/icoon-vierkant-180.png">
+<link rel="stylesheet" href="../../../huisstijl/op-niveau.css">
+<link rel="stylesheet" href="../../../site.css?v=30">
+<link rel="stylesheet" href="../../../voorpagina.css?v=7">
+<link rel="stylesheet" href="../../../pabo/pabo.css?v=29">
+</head>
+<body class="on-body vp pabo">
+<header class="on-banner on-raster vp-banner vp-banner-smal">
+  <div class="on-balk">
+    <a href="../../../pabo/"><img class="on-woordmerk" src="../../../huisstijl/logo/woordmerk-pabo-licht.svg" alt="Pabo op Niveau" width="160" height="41"></a>
+    <nav aria-label="Hoofdmenu">
+      <a class="on-tab" href="../../../pabo/rekentoets/uitleg/">Rekentoets (RWT)</a><a class="on-tab" href="../../../pabo/#toetsen">Instaptoetsen</a><a class="on-tab" href="../../../pabo/toegang.html">Prijs</a><a class="on-tab aan" aria-current="page" href="../../../pabo/aanvragen.html">Opleidingen</a></nav>
+    <div class="on-rechts menu-rechts"><span data-sociaal-kop role="group" aria-label="Op Niveau op sociale media"></span><a href="../../../pabo/voortgang/">Mijn dashboard</a><a class="on-knop on-knop-actie" href="../../../pabo/toegang.html">Volledige toegang</a></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="p-sec">
+    <div class="p-sk">Voor opleidingen</div>
+    <h1 class="p-od-titel">Groepsoverzicht</h1>
+    <p class="p-od-uitleg">Vul de docentcode van uw groep in. U ziet alleen totalen van de groep, en pas vanaf 5 studenten per toets. Namen van studenten zien wij en u niet.</p>
+    <form class="p-groep-form" id="docentForm" novalidate><label for="docentCode">Docentcode</label>
+      <input id="docentCode" name="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="ABCD-EFGH">
+      <button type="submit" class="on-knop on-knop-actie">Bekijk het overzicht</button></form>
+    <p class="p-groep-melding" id="docentMelding" role="status" aria-live="polite"></p>
+    <div id="overzicht"></div>
+    <div class="p-knoppen"><a class="on-knop on-knop-rand" href="../">Bekijk eerst de demo</a><a class="on-knop on-knop-rand" href="../../aanvragen.html#opleiding">Terug naar Voor opleidingen</a></div>
+  </section>
+</main>
+
+
+<footer class="on-onder p-onder">
+  <div class="on-in">
+    <img class="on-woordmerk wm-klein" src="../../../huisstijl/logo/woordmerk-pabo-licht.svg" alt="Pabo op Niveau" width="125" height="32">
+    <span>Pabo op Niveau is onderdeel van <a href="../../../">Op Niveau</a> · © 2026</span>
+    <nav aria-label="Onderaan"><a href="../../../pabo/rekentoets/uitleg/">Rekentoets</a><a href="../../../pabo/#toetsen">Instaptoetsen</a><a href="../../../pabo/toegang.html">Prijs</a><a href="../../../pabo/aanvragen.html">Voor opleidingen</a><a href="../../../pabo/contact.html">Contact</a><a href="../../../pabo/privacy.html">Privacy</a><a href="../../../voorwaarden.html#pabo">Voorwaarden</a></nav>
+    <span data-sociaal></span>
+  </div>
+</footer>
+<script src="../../../config.js"></script>
+<script src="../../../pabo/herhaal.js?v=7"></script>
+<script src="../../../pabo/opleidingen/overzicht/overzicht.js?v=1"></script>
+<script src="../../../pabo/toegang.js?v=2"></script>
+<script src="../../../js/sociaal.js"></script>
+<script src="../../../pabo/sociaal-pabo.js?v=1"></script>
+<script src="../../../js/teller.js?v=3" defer></script>
+</body>
+</html>

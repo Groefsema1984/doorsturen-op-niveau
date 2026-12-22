@@ -1,6 +1,6 @@
 /* Pabo op Niveau: demo van het groepsoverzicht voor opleidingen.
    ALLE GEGEVENS ZIJN VERZONNEN en worden hier in de browser gemaakt (vaste startwaarde, dus elke keer hetzelfde).
-   Er wordt niets opgehaald of opgeslagen. Studenten staan er alleen als code in, nooit met naam of e-mail.
+   Er wordt niets opgehaald of opgeslagen. Net als het echte overzicht (overzicht/) alleen totalen, geen losse studenten.
    Gebruikt PH.ring en PH.CIRKELS uit herhaal.js, zodat de cirkels gelijk zijn aan Mijn dashboard van de student. */
 (function () {
   const PH = window.PH, el = document.getElementById('demo');
@@ -88,14 +88,6 @@
     }).join('');
   }
 
-  function studentenTabel(studenten) {
-    return `<div class="p-od-tabelwrap"><table class="p-od-tabel"><thead><tr><th scope="col">Code</th>${TOETSEN.map(t => `<th scope="col">${esc(t.kort)}</th>`).join('')}<th scope="col">Deze week actief</th></tr></thead><tbody>${studenten.map(s => {
-      const cel = t => { const x = s.toets[t.id]; if (!x) return '<td class="p-od-leeg">nog niet</td>'; const p = gem(x.sc), n = PH.nivVanScore(p); return `<td><i class="p-stip ${nivKleur[n - 1]}"></i>${p}%</td>`; };
-      const week = s.week;
-      return `<tr><th scope="row">${esc(s.code)}</th>${TOETSEN.map(cel).join('')}<td>${week ? 'ja' : '<span class="p-od-leeg">nee</span>'}</td></tr>`;
-    }).join('')}</tbody></table></div>`;
-  }
-
   function toon(gid) {
     const g = GROEPEN.find(x => x.id === gid) || GROEPEN[0], st = maakGroep(g);
     const instap = st.reduce((x, s) => x + TOETSEN.filter(t => s.toets[t.id]).length, 0);
@@ -103,7 +95,7 @@
     const week = st.filter(s => s.week).length;
     el.innerHTML = `
       <div class="p-od-tegels">
-        <div class="p-kaart"><b>${g.n}</b><span>studenten met een code</span></div>
+        <div class="p-kaart"><b>${g.n}</b><span>studenten doen mee</span></div>
         <div class="p-kaart"><b>${week}</b><span>deze week geoefend</span></div>
         <div class="p-kaart"><b>${instap}</b><span>instaptoetsen gemaakt</span></div>
         <div class="p-kaart"><b>${rwtKlaar}</b><span>gemiddeld groen op de RWT</span></div>
@@ -112,9 +104,7 @@
       <p class="p-od-uitleg">De cirkel is het gemiddelde van de groep, net als op Mijn dashboard van de student. Het balkje eronder telt de studenten per niveau (rood · oranje · groen).</p>
       <div class="p-vgd">${TOETSEN.map(t => toetsKaart(t, st)).join('')}</div>
       <h2 class="p-od-kop">Extra aandacht nodig</h2>
-      <div class="p-kaart"><p class="p-od-uitleg">De vier onderdelen waar de groep het laagst scoort. Handig om in een werkcollege samen te bespreken.</p><ul class="p-vg-lijst">${aandacht(st)}</ul></div>
-      <h2 class="p-od-kop">Studenten (alleen codes)</h2>
-      <div class="p-kaart"><p class="p-od-uitleg">U ziet geen namen. Alleen de opleiding weet, op een eigen lijst, welke code bij welke student hoort.</p>${studentenTabel(st)}</div>`;
+      <div class="p-kaart"><p class="p-od-uitleg">De vier onderdelen waar de groep het laagst scoort. Handig om in een werkcollege samen te bespreken.</p><ul class="p-vg-lijst">${aandacht(st)}</ul></div>`;
     document.querySelectorAll('[data-groep]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.groep === g.id)));
   }
 

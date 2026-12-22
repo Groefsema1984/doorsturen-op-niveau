@@ -519,3 +519,10 @@ body.pabo .on-balk nav .on-tab{padding-left:.55rem;padding-right:.55rem}
 /* Uitslag delen voor de ijking (dashboard) */
 .p-ijk{border-top:1px solid var(--on-lijn);margin-top:.8rem;padding-top:.7rem}
 .p-ijk p{margin:.2rem 0 .5rem}
+
+/* Groepsoverzicht van de opleiding: meedoen (dashboard) en docentcode (overzicht) */
+.p-groep h2{margin-top:0}
+.p-groep-form{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:.6rem 0}
+.p-groep-form label{font-weight:700;color:var(--on-navy)}
+.p-groep-form input{font:inherit;font-size:1.05rem;padding:.6rem .8rem;border:1px solid #C9CED8;border-radius:10px;width:11rem;text-transform:uppercase;letter-spacing:.06em}
+.p-groep-melding{min-height:1.4em;color:#3A4458;margin:.2rem 0}

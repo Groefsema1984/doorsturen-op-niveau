@@ -1,7 +1,8 @@
 /* Pabo op Niveau: Mijn dashboard. Vier kaders, één per onderdeel (rekentoets en de drie toelatingstoetsen), met vier cirkels die vollopen van rood (niveau 1)
    via oranje (niveau 2) naar groen (niveau 3, toetsklaar). Zie herhaal.js voor de berekening.
    Leest alleen wat op dit apparaat staat (localStorage). Alleen als de student zelf zijn echte uitslag deelt, gaat die
-   anoniem naar de server (tellen.js). */
+   anoniem naar de server (tellen.js). Doet de student mee met het groepsoverzicht van zijn opleiding (groep.js), dan
+   gaan per toets alleen de vier cirkelscores mee, zonder naam. */
 (function () {
   'use strict';
   const doos = document.getElementById('app');
@@ -23,10 +24,13 @@
     } catch (e) { return {}; }
   }
   const GEG = {};
+  const STAND = {};
   function kaart(t, nm) {
     const d = lees(t.sleutel) || {}, per = d[t.veld] || {}, open = PH.alles;
     const doms = PH.cirkels(t.id, nm), alle = doms.flatMap(x => x.ids.map(i => i.id));
     const tot = PH.gemiddeld(alle, per), nu = PH.teHerhalen(per).length;
+    // voor het groepsoverzicht van de opleiding (groep.js): alleen de vier cirkelscores, instaptoets en aantal proefexamens
+    STAND[t.id] = { cirkels: doms.map(x => PH.gemiddeld(x.ids.map(i => i.id), per)), instap: !!d.instap, proef: d.examens ? PH.EXAMENS.filter(k => d.examens[k]).length : 0 };
     // Studieplanner: de drie zwakste onderdelen (nog niet groen) staan in het plan.
     const zwak = d.instap ? doms.flatMap(x => x.ids).filter(i => PH.score(per[i.id]) < 80).sort((a, b) => PH.score(per[a.id]) - PH.score(per[b.id])).slice(0, 3).map(i => i.naam).filter(Boolean) : [];
     GEG[t.id] = { t, d, zwak };
@@ -61,12 +65,14 @@
       </div>
       <div class="p-vgd">${TOETSEN.map((t, i) => kaart(t, nm[i])).join('')}</div>
       ${window.PM ? PM.KAART : ''}
-      <p class="p-voet">Dit zijn oefenscores op basis van eigen opgaven van Op Niveau. Ze voorspellen je uitslag op de echte toets niet. Je voortgang en je toetsdatum staan alleen op dit apparaat; we vragen geen naam en geen e-mailadres.</p>`;
+      ${window.PGROEP ? PGROEP.html(esc) : ''}
+      <p class="p-voet">Dit zijn oefenscores op basis van eigen opgaven van Op Niveau. Ze voorspellen je uitslag op de echte toets niet. Je voortgang en je toetsdatum staan op dit apparaat; we vragen geen naam en geen e-mailadres.</p>`;
   }
   const naKaart = id => { const el = document.getElementById(id); if (el) { el.scrollIntoView({ block: 'start' }); el.focus({ preventScroll: true }); } };
   const metPlanner = () => {
     if (window.PL) PL.koppel(doos, id => GEG[id], id => toon().then(metPlanner).then(() => naKaart(id)));
     if (window.PTEL) PTEL.koppel(doos);
+    if (window.PGROEP) { PGROEP.koppel(doos, () => STAND, () => toon().then(metPlanner).then(() => naKaart('groep'))); PGROEP.stuur(STAND); }
     if (window.PM) {
       PM.koppel(doos);
       // Eén keer vragen om blijvende opslag, zodra er voortgang is (Firefox toont daarbij een vraag).

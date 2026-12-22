@@ -1057,6 +1057,7 @@ NL_CHECKCASE_PABO | Pabo | Demo groepsoverzicht · Pabo op Niveau voor opleiding
 NL_CHECKCASE_PABO | Pabo | Doe de gratis instaptoetsZo werkt Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Geen garantie op slagen: Pabo op Niveau helpt u oefenen, maar we garanderen niet dat u de toets haalt.
 NL_CHECKCASE_PABO | Pabo | Gratis oefentoets pabo-rekentoets (RWT) met uitwerking · Pabo op Niveau
+NL_CHECKCASE_PABO | Pabo | Groepsoverzicht · Pabo op Niveau voor opleidingen
 NL_CHECKCASE_PABO | Pabo | Hieronder staan alle 11 eindtermen van domein B uit de handreiking van Cito, elk met een aanpak en een voorbeeldopgave met uitwerking. Dit zijn eigen opgaven va
 NL_CHECKCASE_PABO | Pabo | Hieronder staan alle 14 eindtermen van domein C uit de handreiking van Cito, elk met een aanpak en een voorbeeldopgave met uitwerking. Dit zijn eigen opgaven va
 NL_CHECKCASE_PABO | Pabo | Hieronder staan alle 5 eindtermen van domein D uit de handreiking van Cito, elk met een aanpak en een voorbeeldopgave met uitwerking. Dit zijn eigen opgaven van
