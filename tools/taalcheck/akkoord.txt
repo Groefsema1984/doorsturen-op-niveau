@@ -4,10 +4,15 @@ DD | dd | Dit is de hoeveelheid per dag. De vraag is per keer: dat staat in het 
 DD | dd | Het woord is kerstavonddiner, met dd in het midden: kerstavond + diner.
 DD | dd | Je deelde de hoeveelheid per keer door 2. Per keer is precies wat na "dd" staat.
 DD | dd | Je las 1 dd als twee keer per dag. 1 dd betekent één keer per dag.
+DD | dd | Je rekende voor twee keer. Het voorschrift is 1 dd: één keer per dag.
 DD | dd | Je verdubbelde. Per keer is precies wat na "dd" staat.
 DD | dd | dd" betekent
 DD | dd | dd" staat de hoeveelheid per keer:
+DD | dd | dd. Op de afdeling zijn tabletten van
 DD | dd | dd: doe nog ×
+DD | dd | kg krijgt enoxaparine subcutaan: 1 mg per kg, 2 dd. De voorgevulde spuit bevat 100 mg/ml (1 ml). Hoeveel ml dien je per keer toe? Rond af op twee decimalen.
+DD | dd | microgram 1 dd, nuchter. In de kast liggen doosjes met tabletten van
+DD | dd | microgram 1 dd. Op de afdeling zijn tabletten van
 DEN | den | Bij bedektzadigen groeit de vrucht uit het vruchtbeginsel van de bloem, en de zaden zitten daarin verstopt. Bij naaktzadigen, zoals de den, liggen de zaden open
 DEN | den | De den is een zaadplant: de zaden liggen op de schubben van de kegel.
 DEN | den | Varens en mossen zijn sporenplanten. Aan de onderkant van varenbladeren zie je bruine bolletjes vol sporen. De den, de zonnebloem en het gras zijn zaadplanten.
@@ -144,6 +149,7 @@ MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Waarom noemt de schrijver het onderzoek van
 MORFOLOGIK_RULE_NL_NL | Eikepage | Aan: Op Niveau, Eikepage 14, 1906 DT Limmen, info@op-niveau.nl
 MORFOLOGIK_RULE_NL_NL | Eikepage | Eikepage 14, 1906 DT Limmen
 MORFOLOGIK_RULE_NL_NL | Enfant | Il est né, le divin Enfant
+MORFOLOGIK_RULE_NL_NL | Enoxaparine | Enoxaparine per kg
 MORFOLOGIK_RULE_NL_NL | Epperson | Frank Epperson liet per ongeluk limonade met een stokje buiten bevriezen, en zo ontstond de ijslolly.
 MORFOLOGIK_RULE_NL_NL | Equiano | Equiano beschrijft de tocht over de Atlantische Oceaan: honderden mensen dicht op elkaar, in hitte en stank. Veel mensen overleefden deze overtocht niet.
 MORFOLOGIK_RULE_NL_NL | Equiano | In 1789 verscheen in Engeland het boek van Olaudah Equiano, een man die als kind tot slaaf was gemaakt. Hij beschreef de wreedheid van de slavernij en vroeg om 
@@ -220,6 +226,7 @@ MORFOLOGIK_RULE_NL_NL | Kwolek | Waarvoor zocht Kwolek eigenlijk een nieuwe veze
 MORFOLOGIK_RULE_NL_NL | Kwolek | Wat had er kunnen gebeuren als Kwolek níét had aangedrongen?
 MORFOLOGIK_RULE_NL_NL | Lads | In IJsland brengen in de verhalen dertien "Yule Lads" in de dagen voor kerst iets kleins in de schoen.
 MORFOLOGIK_RULE_NL_NL | Lads | Klopt. In IJsland komen in de verhalen in de dertien nachten voor kerst de Jólasveinar (Yule Lads). Kinderen zetten hun schoen in de vensterbank.
+MORFOLOGIK_RULE_NL_NL | Levothyroxine | Levothyroxine in microgram
 MORFOLOGIK_RULE_NL_NL | Lexend | 500 54px Lexend, sans-serif
 MORFOLOGIK_RULE_NL_NL | Libet | Om uit te leggen hoe het onderzoek van Libet precies werkte
 MORFOLOGIK_RULE_NL_NL | Libet | Volgens de tekst bewijst het onderzoek van Libet dat mensen geen vrije wil hebben.
@@ -413,8 +420,10 @@ MORFOLOGIK_RULE_NL_NL | bûche | Italië: panettone. Frankrijk: bûche de Noël.
 MORFOLOGIK_RULE_NL_NL | bûche | Klopt. Een bûche de Noël is een opgerolde cake die eruitziet als een houtblok.
 MORFOLOGIK_RULE_NL_NL | carole | Het Oudfranse carole was iets wat je met elkaar deed in een kring.
 MORFOLOGIK_RULE_NL_NL | caseresources | Kirschner, Sweller en Clark (2006), Why minimal guidance during instruction does not work: caseresources.hsph.harvard.edu
+MORFOLOGIK_RULE_NL_NL | ceftriaxon | Een flacon bevat 1 g ceftriaxon als poeder. Je lost het op tot een totaal volume van 10 ml. Voorschrift voor een kind van
 MORFOLOGIK_RULE_NL_NL | ceftriaxon | Een flacon bevat 1 g ceftriaxon als poeder. Je lost het op tot een totaal volume van 10 ml. Voorschrift voor een kind:
 MORFOLOGIK_RULE_NL_NL | ceftriaxon | Een flacon bevat 1 g ceftriaxon als poeder. Je lost het op tot een totaal volume van 10 ml. Voorschrift:
+MORFOLOGIK_RULE_NL_NL | ceftriaxon | kg: ceftriaxon intraveneus, 50 mg per kg. Hoeveel ml trek je op?
 MORFOLOGIK_RULE_NL_NL | ceftriaxon | mg ceftriaxon in een infuus. Je lost
 MORFOLOGIK_RULE_NL_NL | ceftriaxon | ml NaCl 0,9% en spuit daarna de opgeloste ceftriaxon in het zakje.
 MORFOLOGIK_RULE_NL_NL | christmas | In Engeland eten veel mensen kalkoen en daarna Christmas pudding. Aan tafel trekken ze christmas crackers open.
@@ -448,6 +457,7 @@ MORFOLOGIK_RULE_NL_NL | dyslexiemodus | Is er hulp voor kinderen met dyslexie of
 MORFOLOGIK_RULE_NL_NL | dyslexiemodus | Ja. In uw account zet u per kind de dyslexiemodus of de dyscalculiemodus aan. Dyslexiemodus: in de meeste vakken worden de vragen voorgelezen, uw kind krijgt ex
 MORFOLOGIK_RULE_NL_NL | dîner | Klopt. Diner komt uit het Frans (dîner). Daarom spreek je het uit als "die-nee".
 MORFOLOGIK_RULE_NL_NL | emancipatiewet | Uit de emancipatiewet van 1862, in eigen woorden: de slavernij in Suriname en op de Antillen eindigt op 1 juli 1863. In Suriname moeten de vrijgemaakte mensen n
+MORFOLOGIK_RULE_NL_NL | enoxaparine | kg krijgt enoxaparine subcutaan: 1 mg per kg, 2 dd. De voorgevulde spuit bevat 100 mg/ml (1 ml). Hoeveel ml dien je per keer toe? Rond af op twee decimalen.
 MORFOLOGIK_RULE_NL_NL | examenbegrip | Bij elk examenbegrip had je drie kwart of meer goed. Knap gelezen!
 MORFOLOGIK_RULE_NL_NL | examenbegrip | Een examenbegrip, uitgelegd met voorbeelden.
 MORFOLOGIK_RULE_NL_NL | examenbegrip | Hieronder zie je per examenbegrip hoe het ging. Oefen eerst de begrippen met een oranje rand.
@@ -475,6 +485,7 @@ MORFOLOGIK_RULE_NL_NL | haloperidol | mg haloperidol per keer. Het flesje bevat
 MORFOLOGIK_RULE_NL_NL | has | I has a brother.
 MORFOLOGIK_RULE_NL_NL | hefboomwet | Dit is de hefboomwet: kracht × arm aan de ene kant = kracht × arm aan de andere kant. Een langere arm betekent een kleinere kracht.
 MORFOLOGIK_RULE_NL_NL | hefboomwet | Dit is de hefboomwet: kracht × arm aan de ene kant is gelijk aan kracht × arm aan de andere kant. Een lange arm geeft een kleine kracht.
+MORFOLOGIK_RULE_NL_NL | herhaalsom | Volgende herhaalsom
 MORFOLOGIK_RULE_NL_NL | hon | Ik heb een hon… Is het hond of hont? Typ het woord.
 MORFOLOGIK_RULE_NL_NL | hon | Maak het woord langer: één hond, twee hon…en. Hoor je dan een d of een t?
 MORFOLOGIK_RULE_NL_NL | hont | Ik heb een hon… Is het hond of hont? Typ het woord.
@@ -491,7 +502,11 @@ MORFOLOGIK_RULE_NL_NL | kabinet-Jetten | Niet waar. Het kabinet-Jetten is een mi
 MORFOLOGIK_RULE_NL_NL | kabinet-Jetten | Rijksoverheid, kabinet-Jetten
 MORFOLOGIK_RULE_NL_NL | kabinet-Jetten | Rijksoverheid, kabinet-Jetten beëdigd
 MORFOLOGIK_RULE_NL_NL | klassenapp | Als ik mijn leerlingen vraag hoe hun weekend was, krijg ik in de klassenapp een duim, een lachend gezichtje of hooguit "ff chillen".
+MORFOLOGIK_RULE_NL_NL | lactulose | Gram lactulose per dag
+MORFOLOGIK_RULE_NL_NL | lactulose | Voorschrift: lactulose drank
+MORFOLOGIK_RULE_NL_NL | lactulose | ml. Op de fles staat: 667 mg/ml. Hoeveel gram lactulose krijgt de patiënt per dag? Rond af op een heel getal.
 MORFOLOGIK_RULE_NL_NL | le | Il est né, le divin Enfant
+MORFOLOGIK_RULE_NL_NL | levothyroxine | Voorschrift: levothyroxine
 MORFOLOGIK_RULE_NL_NL | levothyroxine | mg levothyroxine per dag, in één keer. Je hebt tabletten van
 MORFOLOGIK_RULE_NL_NL | lived | 've lived
 MORFOLOGIK_RULE_NL_NL | lived | ’ve lived
@@ -499,6 +514,8 @@ MORFOLOGIK_RULE_NL_NL | lois | Uit De l’esprit des lois (1748), vrij vertaald:
 MORFOLOGIK_RULE_NL_NL | l’esprit | Uit De l’esprit des lois (1748), vrij vertaald: “Er is geen vrijheid als de rechtsprekende macht niet gescheiden is van de wetgevende en de uitvoerende macht.”
 MORFOLOGIK_RULE_NL_NL | m-rmknop | on-knop vp-knop-navy m-rmknop
 MORFOLOGIK_RULE_NL_NL | metoprololtartraat | De arts schrijft 75 mg metoprololtartraat voor. Een tablet bevat 50 mg en volgens de bijsluiter mag je hem halveren. Hoeveel tabletten geef je?
+MORFOLOGIK_RULE_NL_NL | metoprololtartraat | Lees de tekst van dit filmpje Vaste medicatie: tabletten. Je rekent de dosis gedeeld door de sterkte van één tablet. Lees altijd of het voorschrift per keer of 
+MORFOLOGIK_RULE_NL_NL | metoprololtartraat | Voorschrift: metoprololtartraat
 MORFOLOGIK_RULE_NL_NL | mierenweg | Zo ontstaat er een echte mierenweg.
 MORFOLOGIK_RULE_NL_NL | murus | Een paar Latijnse woorden met hun betekenis: murus (muur), fenestra (venster), tegula (tegel), vinum (wijn).
 MORFOLOGIK_RULE_NL_NL | murus | Over de grens heen werd gehandeld. Germanen dienden ook in het Romeinse leger. Zo kwamen bijvoorbeeld Latijnse woorden als muur (murus) in onze taal.
@@ -515,6 +532,7 @@ MORFOLOGIK_RULE_NL_NL | nk | Groep 4 4 filmpjes Uw browser kan dit filmpje niet 
 MORFOLOGIK_RULE_NL_NL | nouvel | Van het Franse nouvel: nieuw
 MORFOLOGIK_RULE_NL_NL | né | Il est né, le divin Enfant
 MORFOLOGIK_RULE_NL_NL | né | Uit Oostenrijk komt "Stille Nacht". Uit de Verenigde Staten komt "Jingle Bells". Uit Duitsland komt "O Tannenbaum" en uit Frankrijk "Il est né".
+MORFOLOGIK_RULE_NL_NL | oefenetiket | Lees de tekst van dit filmpje Vaste medicatie: tabletten. Je rekent de dosis gedeeld door de sterkte van één tablet. Lees altijd of het voorschrift per keer of 
 MORFOLOGIK_RULE_NL_NL | on-knop | on-knop on-knop-actie
 MORFOLOGIK_RULE_NL_NL | on-knop | on-knop vp-knop-navy
 MORFOLOGIK_RULE_NL_NL | on-knop | on-knop vp-knop-navy m-rmknop
@@ -590,8 +608,10 @@ MORFOLOGIK_RULE_NL_NL | toetsklaar | Kies een eindterm. Elk onderdeel heeft drie
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Kies een onderdeel. Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. Maak je 4 van de 5 vragen goed, dan worden ze moeilijker. Vragen die fou
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Kies een onderdeel. Je krijgt 10 vragen, met uitleg na elk antwoord. Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. Maak je 4 van de 5 vrag
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Kies een vaardigheid of een tijdvak. Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. Maak je 4 van de 5 vragen goed, dan worden ze moeilijke
+MORFOLOGIK_RULE_NL_NL | toetsklaar | Lees de tekst van dit filmpje Medisch Rekenen op Niveau helpt je om je toets medisch rekenen in één keer te halen. Kies eerst je opleiding: Verzorgende-IG, Verp
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Niveau 3: toetsklaar
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Nog niet toetsklaar: daarvoor heb je 90% of meer nodig. Oefen eerst de domeinen met de laagste cirkel.
+MORFOLOGIK_RULE_NL_NL | toetsklaar | Oefen tot je toetsklaar bent, dan ga je goed voorbereid je toets in. Oefen tabletten, drank, infuus, transfusie, zuurstof en vochtbalans op je eigen niveau. Maa
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Op Mijn dashboard staan alle vier de onderdelen op één plek. Per onderdeel zie je vier cirkels, één per deel van de toets. Elke cirkel loopt vol als je oefent: 
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Op de pagina van de toets zie je vier cirkels, één per deel van de toets. Elke cirkel loopt vol als je oefent: rood tot 50% (niveau 1), oranje tot 80% (niveau 2
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Tik op een cirkel om dat domein te oefenen. Een cirkel loopt vol als je oefent: rood is basis, oranje is toetsniveau, groen is toetsklaar.
@@ -745,6 +765,7 @@ VE | ve | 've lived
 VE | ve | ’ve lived
 VEEL_DAGEN | 1440 minuten | Een etmaal is 24 uur = 1440 minuten.
 VEEL_DAGEN | 3600 seconden | Een uur heeft 3600 seconden. Van km/u naar m/s deel je door 3,6.
+VEEL_DAGEN | 480 minuten | Lees de tekst van dit filmpje Infusie: druppels, pompstand en spuitpomp. De pompstand is in milliliter per uur. Druppels tel je per minuut. Bij een gewoon infuu
 VLAKBIJ | dichtbij | De maan staat dichtbij, geeft zelf geen licht en heeft geen lucht, en in 1969 liep er de eerste mens op.
 VLAKBIJ | dichterbij | De sirene komt dichterbij en de lichten zijn in haar straat. Je kunt concluderen dat de brandweer daar moest zijn.
 VLAKBIJ | dichterbij | Met de trein konden mensen en goederen veel sneller reizen. Markten in andere steden kwamen dichterbij, en dat liet handel en industrie groeien.
@@ -756,18 +777,3 @@ XXXYJE | : -er | Het klinkt aan het eind hetzelfde: -er.
 XXXYJE | op -er | Ster en ver rijmen: ze eindigen allebei op -er.
 _24_UURS | 24-uursklok | Hoe schrijf je 3 met de 24-uursklok?
 _24_UURS | 24-uursnotatie | In december is het in Sydney (Australië) 10 uur later dan in Nederland. In Sydney is het precies 00:00 uur op 25 december. Hoe laat is het dan in Nederland? Gee
-MORFOLOGIK_RULE_NL_NL | metoprololtartraat | Voorschrift: metoprololtartraat
-MORFOLOGIK_RULE_NL_NL | ceftriaxon | Een flacon bevat 1 g ceftriaxon als poeder. Je lost het op tot een totaal volume van 10 ml. Voorschrift voor een kind van
-MORFOLOGIK_RULE_NL_NL | ceftriaxon | kg: ceftriaxon intraveneus, 50 mg per kg. Hoeveel ml trek je op?
-DD | dd | microgram 1 dd. Op de afdeling zijn tabletten van
-DD | dd | Je rekende voor twee keer. Het voorschrift is 1 dd: één keer per dag.
-MORFOLOGIK_RULE_NL_NL | Enoxaparine | Enoxaparine per kg
-MORFOLOGIK_RULE_NL_NL | enoxaparine | kg krijgt enoxaparine subcutaan: 1 mg per kg, 2 dd. De voorgevulde spuit bevat 100 mg/ml (1 ml). Hoeveel ml dien je per keer toe? Rond af op twee decimalen.
-DD | dd | kg krijgt enoxaparine subcutaan: 1 mg per kg, 2 dd. De voorgevulde spuit bevat 100 mg/ml (1 ml). Hoeveel ml dien je per keer toe? Rond af op twee decimalen.
-MORFOLOGIK_RULE_NL_NL | lactulose | Gram lactulose per dag
-MORFOLOGIK_RULE_NL_NL | lactulose | Voorschrift: lactulose drank
-MORFOLOGIK_RULE_NL_NL | lactulose | ml. Op de fles staat: 667 mg/ml. Hoeveel gram lactulose krijgt de patiënt per dag? Rond af op een heel getal.
-MORFOLOGIK_RULE_NL_NL | Levothyroxine | Levothyroxine in microgram
-MORFOLOGIK_RULE_NL_NL | levothyroxine | Voorschrift: levothyroxine
-DD | dd | microgram 1 dd, nuchter. In de kast liggen doosjes met tabletten van
-DD | dd | dd. Op de afdeling zijn tabletten van

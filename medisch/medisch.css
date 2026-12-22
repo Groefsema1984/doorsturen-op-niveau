@@ -68,3 +68,9 @@ details.m-regel .m-uitleg{background:#fff;margin-top:.6rem}
 .m-rm div{display:grid;grid-template-columns:repeat(4,1fr);gap:.35rem}
 .m-rm button{min-height:44px;font:inherit;font-size:1.05rem;border:1px solid #D5DAE5;border-radius:6px;background:#fff;color:#1B2433;cursor:pointer}
 .m-rm button.op{background:#EEF0F5}
+.m-tekst{max-width:880px;margin:-.8rem auto 1.5rem;font-size:.95rem}
+.m-tekst summary{cursor:pointer;color:#0C1D48;font-weight:600}
+.m-tekst p{margin:.5rem 0 0;line-height:1.55}
+.m-herhaal{border-left:6px solid #E8A33D}
+.m-profiel{border-top:1px solid #E3E6EE;padding-top:.6rem;margin-top:.6rem}
+.m-profiel h3{margin:.2rem 0;font-size:1.05rem}

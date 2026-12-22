@@ -45,6 +45,21 @@ for (const id of Object.keys(MR.SJ)) {
       if (/\d\.\d{1,2}(?!\d)|\d\.\d{4,}/.test(allesTekst)) meld(id + ': decimale punt in plaats van komma in "' + allesTekst.slice(0, 120) + '"');
       if (/hang/i.test(o.tekst + o.stappen.join(' ') + o.opties.map((x) => x.uitleg || '').join(' '))) meld(id + ': verboden woord');
       if (o.middel && !Object.values(MR.MIDDELEN).some((m) => m.naam === o.middel)) meld(id + ': middel ' + o.middel + ' staat niet in de waardelijst');
+      /* Laag 1, grote ronde 22-12: elke sterkte in de vraag moet in de waardelijst staan (tablet, per ml, mengsel in een spuit). */
+      if (o.domein !== 'basis') {
+        const getal = (s) => parseFloat(s.replace(/\./g, '').replace(',', '.'));
+        const kl = o.tekst.toLowerCase();
+        const kandidaat = Object.values(MR.MIDDELEN).filter((m) => kl.includes(m.naam.split(' ')[0].toLowerCase()));
+        const re = /tablet(?:ten)? van ([\d.,]+) (mg|microgram)|([\d.,]+) (mg|IE|E|mmol|microgram) (?:per|\/) ?ml|([\d.,]+) (mg|IE|E) [a-z ()]*?in (\d+) ml/g;
+        let m;
+        while ((m = re.exec(o.tekst))) {
+          let ok;
+          if (m[1]) ok = kandidaat.some((x) => x.eenheid === m[2] && (x.sterkte || []).includes(getal(m[1])));
+          else if (m[3]) ok = kandidaat.some((x) => x.eenheid === m[4] && [].concat(x.per_ml || []).includes(getal(m[3])));
+          else ok = kandidaat.some((x) => x.eenheid === m[6] && [].concat(x.per_ml || []).some((c) => Math.abs(c - getal(m[5]) / +m[7]) < 1e-9));
+          if (!ok) meld(id + ': sterkte "' + m[0] + '" staat niet in de waardelijst');
+        }
+      }
       if (o.eenheid === 'tabletten' && (o.juist < 0.5 || o.juist > (id === 'VM02' ? 8 : 3) || o.juist * 2 !== Math.round(o.juist * 2))) meld(id + ': aantal tabletten ' + o.juist);
       if (o.eenheid === 'tabletten' && o.juist % 1 && !/mag je deze tablet halveren/.test(o.tekst)) meld(id + ': halve tablet zonder dat de vraag zegt dat halveren mag');
       telling[id + '/' + route] = (telling[id + '/' + route] || 0) + 1;
