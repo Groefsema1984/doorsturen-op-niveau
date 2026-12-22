@@ -28,7 +28,12 @@ const BL_FOUT = {
   omgekeerd: 'Je hebt het precies andersom gelezen. Lees de zin nog eens rustig.',
   structuur: 'Kijk hoe de tekst in elkaar zit: wat gebeurt er in elke alinea?',
   verkeerdeplek: 'Dat staat in een ander deel van de tekst. Kijk in de alinea waar de vraag over gaat.',
-  kritisch: 'Een feit kun je controleren. Een mening is wat iemand ervan vindt.'
+  kritisch: 'Een feit kun je controleren. Een mening is wat iemand ervan vindt.',
+  tegen: 'Dat klopt niet met wat er in de tekst staat. Zoek de zin erover en lees hem nog eens.',
+  verteller: 'Staat er "ik", of "hij" of "zij"? En lees je de gedachten van één persoon of van meer personen?',
+  begrip: 'Dat begrip betekent iets anders. Kijk nog eens goed wat er in de tekst gebeurt.',
+  rijm: 'Zeg de woorden hardop. Klinkt het eind van de woorden hetzelfde?',
+  vertellerJong: 'Wie zegt "ik" in het verhaal? Lees de eerste zinnen nog eens.'   // verteller-tip voor groep 3-8 (keuring 16, ronde 3)
 };
 // Tekststructuren met een vast plaatje (verbeterplan 10-12-2026). Elke tekst van groep 5-8 heeft er één (veld struct).
 const BL_STRUCT = {
@@ -285,16 +290,19 @@ function instapVerder(s){
   $('#blThuis').onclick = thuis;
 }
 function thuis(){
+  blHoudbaar();
   const her = teHerhalen().concat(teHerhalenBegrip());
   const reeks = t => BL_TEKSTEN.filter(x => !x.toets && x.thema === t.id && x.niv === B.niv).sort((a, b) => a.nr - b.nr);
   const niveau = B.niv !== nivVanGroep(B.groep) ? ` · leesniveau ${naamNiv(B.niv)}` : '';
-  const themas = BL_THEMAS.filter(t => reeks(t).length);
+  const themas = BL_THEMAS.filter(t => t.id !== 'nieuws' && reeks(t).length), nws = nieuwsTekst();
   const volgende = t => reeks(t).find(x => B.klaar[x.id] == null) || null;
   app(`<div class="bl-kop"><div><span class="on-label">${hoofd(naamGroep(B.groep))}${niveau}</span><h1>Begrijpend lezen</h1></div>
       <button class="bl-link" id="blGroep">Andere groep</button></div>
     ${her.length ? `<button class="bl-herhaal" id="blHerhaal"><b>Herhalen · ${her.length} ${teHerhalenBegrip().length ? (her.length === 1 ? 'onderdeel' : 'onderdelen') : her.length === 1 ? 'vaardigheid' : 'vaardigheden'}</b><small>Korte nieuwe teksten om vast te houden wat je hebt geleerd.</small><span aria-hidden="true">→</span></button>` : ''}
     ${kanToets() ? `<button class="bl-toetskaart" id="blToets"><b>🏅 Niveautoets</b><small>Klaar voor de teksten van ${naamNiv(B.niv + 1)}? Lees nieuwe teksten, zonder hints.</small><span aria-hidden="true">→</span></button>` : ''}
     ${examenOpen() ? `<button class="bl-toetskaart" id="blExamen"><b>📝 Oefenexamen lezen ${examenNaam()}</b><small>Drie teksten en 18 vragen, zoals op het centraal examen. Daarna zie je per examenbegrip hoe het ging.</small><span aria-hidden="true">→</span></button>` : ''}
+    ${langOpen() ? `<button class="bl-toetskaart" id="blLangExamen"><b>📚 Volledig oefenexamen ${langNaam()}</b><small>${langTeksten().length} lange teksten en ${langTeksten().reduce((a, t) => a + t.vragen.length, 0)} vragen, op echte examenlengte. Een klok kan aan, als je wilt.</small><span aria-hidden="true">→</span></button>` : ''}
+    ${nws ? `<button class="bl-toetskaart bl-nieuws" id="blNieuws"><b>📰 Nieuws van de maand</b><small>${esc(nws.titel)}${B.klaar[nws.id] != null ? ' · gelezen' : ''}</small><span aria-hidden="true">→</span></button>` : ''}
     <h2 class="bl-tussen">Kies een onderwerp</h2>
     <p class="zacht klein bl-tip">Lees de teksten van een onderwerp op volgorde. Wat je in tekst 1 leert, helpt je bij tekst 2 en 3.</p>
     ${themas.length ? '' : `<div class="k-kaart"><p>De teksten voor ${naamNiv(B.niv)} zijn nog in de maak.</p></div>`}
@@ -310,6 +318,7 @@ function thuis(){
     <div class="bl-strats">${begrippenZicht().sort((a, b) => zwakBegrip(b.id) - zwakBegrip(a.id)).map(b => `<button class="bl-strat${zwakBegrip(b.id) ? ' zwak' : ''}" data-b="${b.id}"><b>${b.ic} ${esc(b.naam)}</b><small>${zwakBegrip(b.id) ? 'Oefen dit begrip: dit ging nog niet goed in je oefenexamen' : (B.begrip || {})[b.id] != null ? `Geoefend: ${B.begrip[b.id]} van ${b.oefen.vragen.length} in één keer goed` : esc(b.kort)}</small></button>`).join('')}</div>` : ''}
     <h2 class="bl-tussen">Lezen voor je plezier</h2>
     <div class="bl-plezier"><button class="bl-pleziertje" id="blVrij"><b>📚 Vrije leestekst</b><small>Een tekst zonder vragen. Gewoon lekker lezen.</small></button><button class="bl-pleziertje" id="blBoeken"><b>💡 Boekentips</b><small>Leuke boeken om te lenen in de bibliotheek.</small></button></div>
+    <p class="zacht klein bl-tip bl-clib">Voor ouders: de teksten van ${naamNiv(B.niv)} passen ongeveer bij ${clibNiveau(B.niv)}. Dat kunt u gebruiken bij het kiezen van een boek. Dit is een indicatie, geen officiële CLIB-meting.</p>
     ${inschatHtml()}
     <h2 class="bl-tussen">Jouw leesvaardigheden</h2>
     <div class="bl-vhs">${vhOpen().map(k => `<div class="bl-vh">${ring(vhPct(k))}<div><b>${BL_VH[k].naam}</b><small>${BL_VH[k].uitleg}</small></div></div>`).join('')}</div>
@@ -317,10 +326,12 @@ function thuis(){
   $('#blGroep').onclick = () => { B.groep = 0; blBewaar(); kiesGroep() };
   $$('[data-t]').forEach(b => b.onclick = () => startTekst(BL_TEKSTEN.find(x => x.id === b.dataset.t)));
   if ($('#blHerhaal')) $('#blHerhaal').onclick = startHerhaal;
+  if ($('#blNieuws')) $('#blNieuws').onclick = () => startTekst(nws);
   if ($('#blToets')) $('#blToets').onclick = startToets;
   $$('[data-s]').forEach(b => b.onclick = () => startVoordoen(b.dataset.s));
   $$('[data-b]').forEach(b => b.onclick = () => startBegrip(b.dataset.b));
   if ($('#blExamen')) $('#blExamen').onclick = examenUitleg;
+  if ($('#blLangExamen')) $('#blLangExamen').onclick = langExamenUitleg;
   $('#blVrij').onclick = vrijeTekst;
   $('#blBoeken').onclick = boekentips;
   if (typeof blSlimBegin === 'function') blSlimBegin();
@@ -459,9 +470,9 @@ function toonVraag(item, isExtra){
   SES.item = item; SES.poging = 0; SES.klaar = false; SES.isExtra = isExtra; SES.keuze = null; SES.vormen.push(q.vorm); SES.res = SES.res || [];
   if (isRij(q)) { SES.orden = schud(rijItems(q, tekst).map((_, i) => i)); if (SES.orden.every((x, i) => x === i)) SES.orden.reverse(); SES.rijtje = [] }
   const totaal = SES.rij.length, nr = SES.i + 1;
-  const kop = isExtra ? 'Vergelijkbare opgave' : SES.modus === 'strategie' ? (item.samen ? 'Stap 2 · Samen' : 'Stap 3 · Zelf') : SES.modus === 'herhaal' ? `Herhalen · ${nr} van ${totaal}` : SES.modus === 'toets' ? `${SES.examen ? 'Oefenexamen' : SES.instap ? 'Instaptoets' : 'Niveautoets'} · ${nr} van ${totaal}` : SES.modus === 'begrip' ? `Examenbegrip · ${nr} van ${totaal}` : `Vraag ${nr} van ${totaal}`;
+  const kop = isExtra ? 'Vergelijkbare opgave' : SES.modus === 'strategie' ? (item.samen ? 'Stap 2 · Samen' : 'Stap 3 · Zelf') : SES.modus === 'herhaal' ? `Herhalen · ${nr} van ${totaal}` : SES.modus === 'toets' ? `${SES.lang ? 'Volledig oefenexamen' : SES.examen ? 'Oefenexamen' : SES.instap ? 'Instaptoets' : 'Niveautoets'} · ${nr} van ${totaal}` : SES.modus === 'begrip' ? `Examenbegrip · ${nr} van ${totaal}` : `Vraag ${nr} van ${totaal}`;
   const stelling = q.vorm === 'wn' ? `<p class="bl-stelling">“${esc(jongTekst(q.v))}”</p>` : `<h3 id="blV" class="bl-vraag">${esc(jongTekst(q.v))}</h3>`;
-  app(`<div class="k-vraagkop"><button class="k-stop" id="blStop">✕ Stoppen</button><span>${kop}</span></div>
+  app(`<div class="k-vraagkop"><button class="k-stop" id="blStop">✕ Stoppen</button><span>${kop}</span>${SES.klok ? '<span class="bl-klok" id="blKlok"></span>' : ''}</div>
     <div class="bl-stippen" aria-hidden="true">${SES.rij.map((_, n) => `<i class="${n < SES.res.length ? (SES.res[n] ? 'g' : 'f') : n === SES.i ? 'nu' : ''}"></i>`).join('')}</div>
     <div class="bl-lees">
       <section class="bl-tekst${item.micro || isExtra ? ' micro' : ''}" aria-label="Leestekst">
@@ -534,7 +545,7 @@ function naarStukje(s){
 function jongTekst(s){ return isJong() ? naarStukje(s) : s }
 function zetFb(html){ $('#blFb').innerHTML = isJong() ? naarStukje(html) : html }
 function foutTip(q, k){
-  if (q.vorm === 'mc' || q.vorm === 'gat') return BL_FOUT[q.o[k].f] || '';
+  if (q.vorm === 'mc' || q.vorm === 'gat') { const f = q.o[k].f; return (f === 'verteller' && SES.item && SES.item.tekst && SES.item.tekst.niv <= 6 ? BL_FOUT.vertellerJong : BL_FOUT[f]) || '' }
   if (q.vorm === 'schema') { const n = k.findIndex((x, i) => x !== i); return n === 0 ? `Het eerste vak (${q.vakken[0]}) klopt nog niet.` : `De eerste ${n} ${n === 1 ? 'vak klopt' : 'vakken kloppen'}. Bij "${q.vakken[n]}" gaat het mis.` }
   if (q.vorm === 'orden') { const n = k.findIndex((x, i) => x !== i); return n === 0 ? 'De eerste zin klopt nog niet. Welke zin begint het verhaal?' : `De eerste ${n} ${n === 1 ? 'zin staat' : 'zinnen staan'} goed. Daarna gaat het mis.` }
   if (q.vorm === 'wn') {
@@ -756,13 +767,85 @@ function klaar(){
   if (s.modus === 'tekst') { B.klaar[s.tekst.id] = s.goed; blBewaar() }
   const n = s.rij.length, r = s.modus === 'tekst' ? BL_TEKSTEN.filter(x => x.thema === s.tekst.thema && x.niv === s.tekst.niv && !x.toets).sort((a, b) => a.nr - b.nr) : [];
   const verder = s.modus === 'tekst' ? r.find(x => x.nr > s.tekst.nr && B.klaar[x.id] == null) : null;
+  const keuze = s.modus === 'tekst' ? themaKeuze(s.tekst, verder) : [];
+  const kennis = s.modus === 'tekst' ? kennisVakken(s.tekst) : [];
   app(`<div class="k-kaart k-midden bl-klaar"><span class="k-groot" aria-hidden="true">${s.goed === n ? '🌟' : '📖'}</span>
     <h1>${s.modus === 'herhaal' ? 'Herhaling klaar' : s.modus === 'strategie' || s.modus === 'begrip' ? 'Goed geoefend!' : 'Tekst uitgelezen'}</h1>
     <p>Je had er <b>${s.goed} van de ${n}</b> in één keer goed.</p>
     <p class="zacht">${s.goed === n ? 'Knap gelezen! Je hebt overal het bewijs gevonden.' : 'Wat nog lastig was, komt later terug in een korte nieuwe tekst. Zo onthoud je het beter.'}</p>
-    <div class="k-knoppen midden">${verder ? `<button class="on-knop on-knop-actie" id="blDoor">Lees tekst ${verder.nr}: ${esc(verder.titel)}</button>` : ''}<button class="on-knop ${verder ? 'on-knop-rand donker' : 'on-knop-actie'}" id="blThuis">Naar het overzicht</button></div></div>${voet()}`);
-  if (verder) $('#blDoor').onclick = () => startTekst(verder);
+    ${s.modus === 'tekst' && s.tekst.praat ? `<div class="bl-praat"><b>💬 Praat erover met iemand thuis</b><p>${esc(s.tekst.praat)}</p><p class="zacht klein">Je hoeft hier niets in te vullen. Er wordt niets bewaard.</p></div>` : ''}
+    ${keuze.length ? `<div class="bl-hierna"><b>Wat lees je hierna? Kies zelf.</b><div class="bl-kieslijst">${keuze.map((x, i) => { const th = BL_THEMAS.find(t => t.id === x.thema) || {};
+      return `<button class="bl-pleziertje bl-kiesknop${i === 0 && x === verder ? ' nu' : ''}" data-kies="${x.id}"><b>${th.ic || '📖'} ${x === verder ? 'Verder: ' : ''}${esc(th.naam || '')}</b><small>Tekst ${x.nr}: ${esc(x.titel)}</small></button>` }).join('')}</div></div>` : ''}
+    ${kennis.length ? `<div class="bl-kennis"><b>Meer weten?</b>${kennis.map(k => `<a class="bl-kennislink" href="${esc(k.url)}"><span aria-hidden="true">${k.ic}</span> <b>${esc(k.naam)}</b> <small>${esc(k.zin)}</small></a>`).join('')}</div>` : ''}
+    <div class="k-knoppen midden"><button class="on-knop ${keuze.length ? 'on-knop-rand donker' : 'on-knop-actie'}" id="blThuis">Naar het overzicht</button></div></div>${voet()}`);
+  $$('[data-kies]').forEach(k => k.onclick = () => startTekst(BL_TEKSTEN.find(x => x.id === k.dataset.kies)));
   $('#blThuis').onclick = thuis;
+}
+// Leesmotivatie met keuze (adviesrapport 22-12, De Naeghel e.a. 2012): na een tekst kiest het kind zelf wat het hierna leest,
+// uit hooguit drie onderwerpen. Is het onderwerp nog niet af, dan is de volgende tekst daarvan de eerste keuze.
+// De keuze zelf wordt niet bewaard; alleen de uitslag van de gelezen tekst (B.klaar), zoals altijd.
+function themaKeuze(tekst, verder){
+  const eerste = th => BL_TEKSTEN.filter(x => !x.toets && !x.instap && x.thema === th.id && x.niv === tekst.niv).sort((a, b) => a.nr - b.nr).find(x => B.klaar[x.id] == null);
+  const anders = schud(BL_THEMAS.filter(th => th.id !== tekst.thema && th.id !== 'nieuws')).map(eerste).filter(Boolean);
+  return (verder ? [verder] : []).concat(anders).slice(0, 3);
+}
+
+// CLIB (Cito LeesIndex Basisonderwijs) staat op kinderboeken: Start, 3 t/m 8 en Plus; het getal is de groep waarin een kind
+// dat begripsniveau meestal haalt. Indicatie (geen officiële meting): niveau n = groep n+2 = CLIB n+2, groep 3 = Start en 3,
+// middelbare school = Plus. AVI (technisch lezen, hardop) meten we niet.
+const clibNiveau = niv => niv <= 1 ? 'CLIB Start en 3' : niv >= 7 ? 'CLIB Plus' : 'CLIB ' + (niv + 2);
+
+// Houdbaarheidsdatum (norm A2): een tekst met tot: 'JJJJ-MM-DD' verdwijnt na die dag vanzelf uit de app.
+// Zo staat er nooit oud nieuws in. bl-controle meldt verlopen teksten, zodat ze vervangen worden.
+function blVandaag(){ const d = new Date(), p = n => (n < 10 ? '0' : '') + n; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) }
+function blHoudbaar(){ const v = blVandaag(); for (let i = BL_TEKSTEN.length - 1; i >= 0; i--) if (BL_TEKSTEN[i].tot && BL_TEKSTEN[i].tot < v) BL_TEKSTEN.splice(i, 1) }
+// Nieuws van de maand: één tekst per leesband (band = de niveaus die hem krijgen), bovenaan het overzicht.
+function nieuwsTekst(){ return BL_TEKSTEN.find(t => t.nieuws && (t.band || [t.niv]).includes(B.niv)) || null }
+
+// Kennisreeksen (adviesrapport 22-12, punt 5): kennis van de wereld helpt begrijpen. Na een tekst over een onderwerp
+// dat ook in een ander vak zit, wijst een link naar dat vak. Alleen vakken die er zijn voor de groep van het kind.
+// Er wordt niets bewaard en er gaat niets mee, alleen de groep (een getal) zodat het vak op de goede plek begint.
+const BL_VAK = {
+  natuur: { naam: 'Natuur & Techniek', ic: '🌱', url: 'https://natuurentechniekopniveau.nl/', van: 3, tot: 11 },
+  topo: { naam: 'Topo', ic: '🗺️', url: 'https://topoopniveau.nl/', van: 4, tot: 9 },
+  geschiedenis: { naam: 'Geschiedenis', ic: '📜', url: 'https://geschiedenisopniveau.nl/', van: 5, tot: 11 },
+  verkeer: { naam: 'Verkeer', ic: '🚦', url: 'https://verkeeropniveau.nl/', van: 3, tot: 12 },
+  burgerschap: { naam: 'Burgerschap', ic: '🗳️', url: 'https://burgerschapopniveau.nl/', van: 3, tot: 14 }
+};
+const BL_KENNIS = {
+  bijen: [['natuur', 'Meer over insecten en bloemen.']],
+  water: [['topo', 'Zoek de rivieren en de zee op de kaart.'], ['geschiedenis', 'Lees hoe Nederland tegen het water vocht.']],
+  verkeer: [['verkeer', 'Oefen de regels zelf.']],
+  ruimte: [['natuur', 'Meer over de aarde, de zon en de maan.']],
+  winter: [['natuur', 'Meer over dieren en de seizoenen.']],
+  zee: [['natuur', 'Meer over dieren en waar ze wonen.']],
+  bos: [['natuur', 'Meer over dieren en waar ze wonen.']],
+  dierentuin: [['natuur', 'Meer over dieren en waar ze wonen.']],
+  boerderij: [['natuur', 'Meer over dieren en planten.']],
+  lichaam: [['natuur', 'Meer over je lichaam.']],
+  uitvinding: [['natuur', 'Meer over techniek en hoe dingen werken.']],
+  media: [['burgerschap', 'Oefen met nieuws, reclame en nep.']],
+  online: [['burgerschap', 'Oefen met media en nieuws.']],
+  mediawijs: [['burgerschap', 'Oefen met media en nieuws.']],
+  natuur: [['natuur', 'Meer over planten, dieren en natuur.']],
+  klimaat: [['natuur', 'Meer over energie en het klimaat.']],
+  wetenschap: [['natuur', 'Meer over techniek en onderzoek.']],
+  gezond: [['natuur', 'Meer over je lichaam en gezondheid.']],
+  brein: [['natuur', 'Meer over je lichaam en gezondheid.']],
+  verleden: [['geschiedenis', 'Meer over vroeger en de tijdvakken.']],
+  recht: [['burgerschap', 'Meer over regels, rechten en de rechtsstaat.']],
+  rechtsstaat: [['burgerschap', 'Meer over regels, rechten en de rechtsstaat.']],
+  samen: [['burgerschap', 'Meer over samenleven.']],
+  geld: [['burgerschap', 'Meer over geld en werk.']],
+  consument: [['burgerschap', 'Meer over geld en werk.']],
+  economie: [['burgerschap', 'Meer over geld en werk.']]
+};
+function kennisVakken(tekst){
+  // De vakken tellen 3-8 = groep 3-8 en 9-14 = klas 1-6. Begrijpend Lezen telt de bovenbouw apart: havo 4 = 13, havo 5 = 14,
+  // vwo 4 = 15, vwo 5 = 16, vwo 6 = 17. Omrekenen naar het leerjaar: havo 4 en vwo 4 = klas 4 (12), enzovoort.
+  const g = ({ 13: 12, 14: 13, 15: 12, 16: 13, 17: 14 })[B.groep] || B.groep || tekst.niv + 2;
+  return (BL_KENNIS[tekst.thema] || []).map(([id, zin]) => Object.assign({ id, zin }, BL_VAK[id])).filter(v => v.naam && g >= v.van && g <= v.tot)
+    .map(v => Object.assign(v, { url: v.url + '?groep=' + g }));
 }
 
 // Zo doe je dat: eerst voordoen (een goede lezer denkt hardop, stap voor stap), dan samen (een korte tekst met de tip
@@ -803,14 +886,22 @@ function vrijeTekst(){
     <div class="bl-leesvak"><p class="bl-leestip"><span aria-hidden="true">📚</span> Geen vragen dit keer. Lees rustig, en kijk of je de tekst leuk vindt.</p>
       <section class="bl-tekst" aria-label="Leestekst"><div class="bl-tekstbalk">${kanVoorlezen() && !t.begin ? `<button class="bl-link" id="blVoorTekst">🔊 Lees de tekst voor</button>` : ''}</div><div id="blTekst">${tekstHtml(t, {})}</div></section>
       <div class="k-kaart k-midden"><p><b>Vond je dit een leuke tekst?</b></p><div class="k-knoppen midden"><button class="on-knop on-knop-rand donker" data-leuk="1">👍 Leuk</button><button class="on-knop on-knop-rand donker" data-leuk="-1">👎 Niet zo</button></div>
-      <div class="k-knoppen midden"><button class="on-knop on-knop-actie" id="blNogEen">Nog een tekst</button><button class="on-knop on-knop-rand donker" id="blThuis">Naar het overzicht</button></div></div></div>${voet()}`, true);
+      <div class="k-knoppen midden"><button class="on-knop on-knop-actie" id="blNogEen">Nog een tekst</button><button class="on-knop on-knop-rand donker" id="blThuis">Naar het overzicht</button></div></div>
+      ${boekTip()}</div>${voet()}`, true);
   $('#blStop').onclick = () => { stopVoorlezen(); thuis() };
   if ($('#blVoorTekst')) $('#blVoorTekst').onclick = () => leesVoor(voorleesTekst(t, {}));
   $$('[data-leuk]').forEach(b => b.onclick = () => { B.leuk = Object.assign({}, B.leuk, { [t.id]: +b.dataset.leuk }); blBewaar(); $$('[data-leuk]').forEach(x => { x.disabled = true; x.classList.toggle('gekozen', x === b) }) });
   $('#blNogEen').onclick = vrijeTekst; $('#blThuis').onclick = thuis;
+  $('#blMeerBoeken').onclick = boekentips;
+}
+// Boekentip op niveau bij de vrije leestekst: één boek uit de lijst van de eigen groep, steeds een ander. Er wordt niets bewaard.
+const boekBand = () => B.groep <= 4 ? 'jong' : B.groep <= 6 ? 'midden' : B.groep <= 8 ? 'oud' : 'vo';
+function boekTip(){
+  const [t, a, z] = schud(BL_BOEKEN[boekBand()])[0];
+  return `<div class="k-kaart bl-boektip"><span class="on-label">💡 Boekentip voor jou</span><p><b>${esc(t)}</b> <span class="zacht">van ${esc(a)}</span></p><p class="zacht">${esc(z)}</p><p class="zacht klein">Je kunt dit boek lenen in de bibliotheek. <button class="bl-link" id="blMeerBoeken">Meer boekentips</button></p></div>`;
 }
 function boekentips(){
-  const band = B.groep <= 4 ? 'jong' : B.groep <= 6 ? 'midden' : B.groep <= 8 ? 'oud' : 'vo';
+  const band = boekBand();
   app(`<div class="k-kaart"><span class="on-label">${hoofd(naamGroep(B.groep))}</span><h1>Boekentips</h1>
     <p>Lezen wordt makkelijker en leuker als je veel leest. Deze boeken kun je lenen in de bibliotheek.</p>
     <ul class="bl-boeken">${BL_BOEKEN[band].map(([t, a, z]) => `<li><b>${esc(t)}</b> <span class="zacht">van ${esc(a)}</span><small>${esc(z)}</small></li>`).join('')}</ul>
@@ -824,7 +915,14 @@ const heeftBegrippen = () => typeof BL_BEGRIPPEN !== 'undefined' && BL_BEGRIPPEN
 const begrippenOpen = () => heeftBegrippen() && (B.groep >= 9 || B.niv >= 7);
 // Havo en vwo (groep 13-17) krijgen hun eigen oefenexamens (teksten op niveau 10-12), vmbo de examens op niveau 9.
 const isHavoVwo = () => B.groep >= 13;
-const examenTeksten = () => typeof BL_EXAMEN === 'undefined' ? [] : BL_EXAMEN.filter(t => (t.niv >= 10) === isHavoVwo());
+const examenTeksten = () => typeof BL_EXAMEN === 'undefined' ? [] : BL_EXAMEN.filter(t => !t.lang && (t.niv >= 10) === isHavoVwo());
+// Volledig oefenexamen op examenlengte (Sander 22-12): per schooltype één examen met lange teksten (700-1.200 woorden).
+// De klok is een keuze: standaard uit, en altijd uit in de dyslexiemodus. Bewaard wordt alleen de uitslag, net als bij de andere oefenexamens.
+const BL_LANG_KLOK = { 9: 60, 11: 75, 12: 90 };   // minuten
+const langNiv = () => !isHavoVwo() ? 9 : B.groep <= 14 ? 11 : 12;
+const langNaam = () => ({ 9: 'vmbo', 11: 'havo', 12: 'vwo' })[langNiv()];
+const langTeksten = () => typeof BL_EXAMEN === 'undefined' ? [] : BL_EXAMEN.filter(t => t.lang && t.niv === langNiv()).sort((a, b) => a.nr - b.nr);
+const langOpen = () => examenOpen() && langTeksten().length > 0;
 const examenNaam = () => isHavoVwo() ? 'havo/vwo' : 'vmbo';
 const examenOpen = () => heeftBegrippen() && examenTeksten().length > 0 && (isHavoVwo() || B.groep >= 11 || B.niv >= 9);
 // Sommige begrippen (drogredenen) horen pas bij havo/vwo: veld vanaf = leesniveau.
@@ -855,6 +953,10 @@ function startBegrip(id){
   };
   teken();
 }
+const BL_EXAMEN_STAPPEN = `<ol class="bl-stappen"><li><b>Oriënteer je.</b> Lees de titel, de soort tekst en de eerste en laatste alinea. Waar gaat het over, en wat wil de schrijver?</li>
+      <li><b>Lees de vraag eerst.</b> Staat er een alinea in de vraag? Lees die alinea dan nog een keer precies.</li>
+      <li><b>Zoek het bewijs.</b> Kies pas een antwoord als je de zin in de tekst hebt gevonden die het bewijst.</li>
+      <li><b>Let op signaalwoorden.</b> Woorden als daarom, maar, bovendien en dus laten zien hoe zinnen en alinea's met elkaar te maken hebben.</li></ol>`;
 // Oefenexamen: eerst een korte uitleg over de aanpak, dan drie teksten zonder hints. Wie het opnieuw doet, krijgt het andere examen.
 function examenUitleg(){
   const alle = examenTeksten(), nrs = [...new Set(alle.map(t => t.examen))].sort((a, b) => a - b);
@@ -862,17 +964,46 @@ function examenUitleg(){
   const teksten = alle.filter(t => t.examen === nr).sort((a, b) => a.nr - b.nr), n = teksten.reduce((a, t) => a + t.vragen.length, 0);
   app(`<div class="k-kaart"><span class="on-label">Oefenexamen ${nrs.indexOf(nr) + 1} · lezen ${examenNaam()}</span><h1>Zo pak je een examentekst aan</h1>
     <p>Je leest ${teksten.length} teksten en beantwoordt ${n} vragen, zonder hints. Je kunt nog wisselen van antwoord tot je op Volgende tikt.</p>
-    <ol class="bl-stappen"><li><b>Oriënteer je.</b> Lees de titel, de soort tekst en de eerste en laatste alinea. Waar gaat het over, en wat wil de schrijver?</li>
-      <li><b>Lees de vraag eerst.</b> Staat er een alinea in de vraag? Lees die alinea dan nog een keer precies.</li>
-      <li><b>Zoek het bewijs.</b> Kies pas een antwoord als je de zin in de tekst hebt gevonden die het bewijst.</li>
-      <li><b>Let op signaalwoorden.</b> Woorden als daarom, maar, bovendien en dus laten zien hoe zinnen en alinea's met elkaar te maken hebben.</li></ol>
+    ${BL_EXAMEN_STAPPEN}
     <ul class="bl-boeken">${teksten.map(t => `<li><b>${esc(t.titel)}</b><small>${esc(t.label)} · ${t.vragen.length} vragen</small></li>`).join('')}</ul>
     <div class="k-knoppen"><button class="on-knop on-knop-actie" id="blStart">Start het oefenexamen</button><button class="on-knop on-knop-rand donker" id="blThuis">Terug</button></div></div>${voet()}`);
   $('#blStart').onclick = () => { SES = { modus: 'toets', examen: nr, rij: teksten.flatMap(t => t.vragen.map(q => ({ tekst: t, q }))), i: 0, goed: 0, mis: [], vormen: [], extra: null, res: [] }; volgende() };
   $('#blThuis').onclick = thuis;
 }
 // Uitslag per examenbegrip, met een knop naar de uitleg van elk begrip. Het niveau verandert niet: dit is oefenen voor het examen.
+// Volledig oefenexamen: zelfde aanpak, lange teksten, en een klok als je die zelf aanzet. Met de dyslexiemodus staat hij uit.
+function langExamenUitleg(){
+  const teksten = langTeksten(), n = teksten.reduce((a, t) => a + t.vragen.length, 0), min = BL_LANG_KLOK[langNiv()];
+  const dys = typeof blSteunAan === 'function' && blSteunAan();
+  const woorden = t => t.al.flat().join(' ').split(/\s+/).length;
+  app(`<div class="k-kaart"><span class="on-label">Volledig oefenexamen · lezen ${langNaam()}</span><h1>Een examen op echte lengte</h1>
+    <p>Je leest ${teksten.length} lange teksten en beantwoordt ${n} vragen, zonder hints. Zo oefen je ook je leesconditie. Het examen wordt niet tussendoor bewaard, dus begin als je ongeveer ${min} minuten hebt.</p>
+    ${BL_EXAMEN_STAPPEN}
+    <ul class="bl-boeken">${teksten.map(t => `<li><b>${esc(t.titel)}</b><small>${esc(t.label)} · ongeveer ${Math.round(woorden(t) / 50) * 50} woorden · ${t.vragen.length} vragen</small></li>`).join('')}</ul>
+    <label class="bl-steunvink"><input type="checkbox" id="blKlokAan"${dys ? ' disabled' : ''}> <b>Met klok</b> (${min} minuten)</label>
+    <p class="zacht klein">${dys ? 'In de dyslexiemodus staat de klok altijd uit. Neem de tijd die je nodig hebt.' : 'De klok staat standaard uit. Is de tijd om, dan mag je het examen gewoon afmaken.'}</p>
+    <div class="k-knoppen"><button class="on-knop on-knop-actie" id="blStart">Start het examen</button><button class="on-knop on-knop-rand donker" id="blThuis">Terug</button></div></div>${voet()}`);
+  $('#blStart').onclick = () => {
+    const klok = !dys && $('#blKlokAan').checked ? Date.now() + min * 60000 : 0;
+    SES = { modus: 'toets', examen: teksten[0].examen, lang: 1, klok, rij: teksten.flatMap(t => t.vragen.map(q => ({ tekst: t, q }))), i: 0, goed: 0, mis: [], vormen: [], extra: null, res: [] };
+    blKlokStart(); volgende();
+  };
+  $('#blThuis').onclick = thuis;
+}
+let blKlokTik = null;
+function blKlokZet(){
+  const el = typeof document !== 'undefined' && document.getElementById('blKlok');
+  if (!el || !SES || !SES.klok) return;
+  const r = Math.max(0, Math.round((SES.klok - Date.now()) / 1000));
+  el.textContent = r ? `Nog ${Math.floor(r / 60)}:${String(r % 60).padStart(2, '0')}` : 'De tijd is om. Maak het examen rustig af.';
+}
+function blKlokStart(){
+  clearInterval(blKlokTik);
+  if (!SES || !SES.klok) return;
+  blKlokTik = setInterval(() => { if (!SES || !SES.klok || SES.modus !== 'toets') return clearInterval(blKlokTik); blKlokZet() }, 1000);
+}
 function examenUitslag(s){
+  clearInterval(blKlokTik);
   const n = s.rij.length, per = {};
   s.rij.forEach((r, i) => { const k = r.q.begrip; per[k] = per[k] || { g: 0, n: 0 }; per[k].n++; if (s.res[i]) per[k].g++ });
   B.examen = (B.examen || []).concat({ d: new Date().toISOString().slice(0, 10), nr: s.examen, g: s.goed, n }).slice(-20);
@@ -882,7 +1013,7 @@ function examenUitslag(s){
   const zwak = rijen.filter(r => r.zwak);
   B.zwak = zwak.map(r => r.b.id); B.zwak.forEach(bgZwak); blBewaar();   // zwakke begrippen staan daarna bovenaan en oranje in het overzicht
   app(`<div class="k-kaart k-midden bl-klaar"><span class="k-groot" aria-hidden="true">📝</span>
-    <h1>Oefenexamen ${[...new Set(examenTeksten().map(t => t.examen))].sort((a, b) => a - b).indexOf(s.examen) + 1} klaar</h1>
+    <h1>${s.lang ? 'Volledig oefenexamen' : `Oefenexamen ${[...new Set(examenTeksten().map(t => t.examen))].sort((a, b) => a - b).indexOf(s.examen) + 1}`} klaar</h1>
     <p>Je had er <b>${s.goed} van de ${n}</b> goed.</p>
     <p class="zacht">${zwak.length ? 'Hieronder zie je per examenbegrip hoe het ging. Oefen eerst de begrippen met een oranje rand.' : 'Bij elk examenbegrip had je drie kwart of meer goed. Knap gelezen!'}</p>
     <div class="bl-strats bl-examenbegrippen">${rijen.map(({ b, p, zwak }) => `<button class="bl-strat${zwak ? ' zwak' : ''}" data-b="${b.id}"><b>${b.ic} ${esc(b.naam)}</b><small>${p.g} van de ${p.n} goed${zwak ? ' · oefen dit begrip' : ''}</small></button>`).join('')}</div>
@@ -907,6 +1038,8 @@ function toetsUitslag(s){
   $('#blThuis').onclick = thuis;
 }
 
+// De klok (alleen bij het volledige oefenexamen, als het kind hem zelf aanzet) staat meteen goed bij elke nieuwe vraag.
+{ const toonVraagZonderKlok = toonVraag; toonVraag = function (item, isExtra) { toonVraagZonderKlok(item, isExtra); blKlokZet() } }
 // Pas starten als alle scripts geladen zijn: dan doen de aanvullingen (bl-steun, bl-samenvat, bl-open, bl-vo) ook mee op het
 // eerste scherm. De demo (bl-demo.js) tekent zelf zijn eerste scherm.
 function blStartNaLaden(){ if (typeof BL_DEMO !== 'undefined' && BL_DEMO) return; blStart() }

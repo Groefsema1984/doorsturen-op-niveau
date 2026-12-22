@@ -8,7 +8,7 @@
 // Citaten van 12+ tekens tussen aanhalingstekens tellen niet mee.
 const pad = require('path');
 const X = require(pad.join(__dirname, '..', 'begrijpend-lezen', 'bl-teksten.js'));
-const max = n => (n <= 2 ? 8 : n <= 4 ? 12 : 15);
+const max = n => (n <= 2 ? 8 : n <= 4 ? 12 : n <= 6 ? 15 : 20);   // VO: hooguit 20 woorden per zin (KWALITEIT.md)
 const zinnen = t => String(t).replace(/\p{Extended_Pictographic}/gu, ' ')
   .split(/(?<=[.!?]["”’]?)\s+(?=["“‘']?[A-ZÀ-Ý0-9])/).map(z => z.trim()).filter(z => /[A-Za-z]/.test(z));
 const woorden = z => z.replace(/["“][^"”]{12,}["”]/g, ' CITAAT ')
@@ -28,8 +28,20 @@ const kijk = (niv, soort, txt, id) => zinnen(txt).forEach(z => {
 const alle = X.BL_TEKSTEN.concat(
   X.BL_MICRO.map(m => Object.assign({}, m, { vragen: [m.q] })),
   X.BL_EXAMEN || [], (X.BL_BEGRIPPEN || []).map(b => b.oefen).filter(Boolean));
+// VO-literatuur (keuring 16, ronde 3): gedichtzinnen max 1,5x 20 woorden, vragen, keuzes, hints en uitleg max 20 woorden per zin.
+alle.filter(t => t.niv > 6 && t.thema === 'literatuur').forEach(t => {
+  if (t.soort === 'gedicht') (t.al || []).forEach(c => zinnen(c.join(' ')).forEach(z => { const n = woorden(z); if (n > Math.floor(max(t.niv) * 1.5)) fouten.push(`${t.id} (niv ${t.niv}, gedichtzin): ${n} > ${Math.floor(max(t.niv) * 1.5)} woorden: ${z}`) }));
+  (t.vragen || []).forEach(q => { kijk(t.niv, 'vraag', q.v, t.id); (q.o || []).forEach(o => kijk(t.niv, 'keuze', o.t, t.id)); if (q.hint) kijk(t.niv, 'hint', q.hint, t.id); if (q.uitleg) kijk(t.niv, 'uitleg', q.uitleg, t.id) });
+});
+// Oefenexamens (keuring 16 r5): vragen, keuzes en uitleg max 20 woorden per zin. Examenteksten zelf volgen de NORM van bl-leesbaar.
+alle.filter(t => t.examen).forEach(t => {
+  (t.vragen || []).forEach(q => { kijk(t.niv, 'vraag', q.v, t.id); (q.o || []).forEach(o => kijk(t.niv, 'keuze', o.t, t.id)); if (q.uitleg) kijk(t.niv, 'uitleg', q.uitleg, t.id) });
+});
 alle.filter(t => t.niv <= 6).forEach(t => {
-  (t.al || []).flat().forEach(z => kijk(t.niv, 'tekst', z, t.id));
+  // Gedicht: een dichtregel is geen zin. Meet op echte zinnen (per couplet tot de punt), met maximaal 1,5x de norm (keuring 16, 22-12).
+  if (t.soort === 'gedicht') (t.al || []).forEach(c => zinnen(c.join(' ')).forEach(z => { const n = woorden(z); if (n > Math.floor(max(t.niv) * 1.5)) fouten.push(`${t.id} (niv ${t.niv}, gedichtzin): ${n} > ${Math.floor(max(t.niv) * 1.5)} woorden: ${z}`) }));
+  else (t.al || []).flat().forEach(z => kijk(t.niv, 'tekst', z, t.id));
+  if (t.praat) kijk(t.niv, 'gespreksvraag', t.praat, t.id);   // gesprekskaartje thuis (Verhalen en gedichten)
   (t.vragen || []).forEach(q => {
     kijk(t.niv, 'vraag', q.v, t.id);
     (q.o || []).forEach(o => kijk(t.niv, 'keuze', typeof o === 'string' ? o : o.t, t.id));
