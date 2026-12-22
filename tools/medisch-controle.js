@@ -101,12 +101,12 @@ for (const fout of ['Paracetamoldrank 25 mg/ml.', 'Kaliumchloride 3 mmol/ml.', '
 /* Herkeuring 16 r3: hoofdletters, HTML-entities en zinnen over een regeleinde tellen ook mee. */
 function beloften(ruw) {
   const ent = { eacute: 'é', Eacute: 'É', euml: 'ë', nbsp: ' ', amp: '&', quot: '"', apos: "'", lt: '<', gt: '>' };
-  const tekst = ruw.replace(/^\d{2}:\d{2}[\d:.]* --> .*$/gm, ' ').replace(/^WEBVTT.*$/m, ' ').replace(/<[^>]+>/g, ' ')
+  const tekst = ruw.replace(/^\d{2}:\d{2}[\d:.]* --> .*$/gm, ' ').replace(/^WEBVTT.*$/m, ' ').replace(/^\d+\s*$/gm, ' ').replace(/<[^>]+>/g, ' ')
     .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d))
     .replace(/&([a-z]+);/gi, (m, n) => ent[n] || m).replace(/\\u00e9/gi, 'é').replace(/\s+/g, ' ');
-  return tekst.split(/(?<=[.!?])\s+/).filter((zin) => /in (één|een|1) keer/i.test(zin) && /toets|haal|halen|slaag/i.test(zin) && !/als je goed oefent/i.test(zin));
+  return tekst.split(/(?<=[.!?])\s+/).filter((zin) => /in (één|een|1) ?(keer|x)\b/i.test(zin) && /toets|haal|halen|slaag|slagen|geslaagd/i.test(zin) && !/als je goed oefent/i.test(zin));
 }
-for (const fout of ['<h1>In &eacute;&eacute;n keer je toets halen.</h1>', 'Haal je toets\nmedisch rekenen in één keer.', 'Haal je toets in &#233;&#233;n keer!'])
+for (const fout of ['<h1>In &eacute;&eacute;n keer je toets halen.</h1>', 'Haal je toets\nmedisch rekenen in één keer.', 'Haal je toets in &#233;&#233;n keer!', 'Haal je toets in 1x.', 'Zo ga je in één keer slagen.', 'WEBVTT\n\n1\n00:00:01.000 --> 00:00:03.000\nHaal je toets\n\n2\n00:00:03.000 --> 00:00:05.000\nin één keer.'])
   if (!beloften(fout).length) meld('belofte-controle ziet "' + fout + '" niet');
 if (beloften('Haal je toets in één keer, als je goed oefent.').length) meld('belofte-controle keurt een goede zin af');
 for (const f of fs.readdirSync('medisch', { recursive: true }).filter((x) => /\.(html|js|vtt)$/.test(x))) {
