@@ -6,7 +6,7 @@ const { NORM, maat } = require(path.join(__dirname, 'bl-leesbaar.js'));
 const LANCERING = process.argv.includes('--lancering');   // strengere eisen: alles wat nodig is om live te gaan
 const KRITISCH_VANAF = 5, PER_NIVEAU = 24, TOETS_MIN = 15;
 const VH = ['woord', 'verwijzen', 'signaal', 'structuur', 'infereren', 'bewaken', 'kritisch'];
-const FOUT = ['eigen', 'deel', 'letterlijk', 'verwijs', 'signaal', 'omgekeerd', 'structuur', 'verkeerdeplek', 'kritisch'];
+const FOUT = ['eigen', 'deel', 'letterlijk', 'verwijs', 'signaal', 'omgekeerd', 'structuur', 'verkeerdeplek', 'kritisch', 'tegen', 'verteller', 'begrip'];   // tegen/verteller/begrip: literaire reeks (keuring 16, 22-12)
 const normWoord = s => String(s || '').toLowerCase().replace(/[’']/g, '’').replace(/[^a-zà-ÿ’0-9-]/g, '');
 const isKeuze = v => v === 'mc' || v === 'wn' || v === 'gat';
 let fouten = 0, waarsch = 0;

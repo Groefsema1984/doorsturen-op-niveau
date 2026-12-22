@@ -28,7 +28,10 @@ const BL_FOUT = {
   omgekeerd: 'Je hebt het precies andersom gelezen. Lees de zin nog eens rustig.',
   structuur: 'Kijk hoe de tekst in elkaar zit: wat gebeurt er in elke alinea?',
   verkeerdeplek: 'Dat staat in een ander deel van de tekst. Kijk in de alinea waar de vraag over gaat.',
-  kritisch: 'Een feit kun je controleren. Een mening is wat iemand ervan vindt.'
+  kritisch: 'Een feit kun je controleren. Een mening is wat iemand ervan vindt.',
+  tegen: 'Dat klopt niet met wat er in de tekst staat. Zoek de zin erover en lees hem nog eens.',
+  verteller: 'Staat er "ik", of "hij" of "zij"? En lees je de gedachten van één persoon of van meer personen?',
+  begrip: 'Dat begrip betekent iets anders. Kijk nog eens goed wat er in de tekst gebeurt.'
 };
 // Tekststructuren met een vast plaatje (verbeterplan 10-12-2026). Elke tekst van groep 5-8 heeft er één (veld struct).
 const BL_STRUCT = {

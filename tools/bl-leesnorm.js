@@ -29,7 +29,9 @@ const alle = X.BL_TEKSTEN.concat(
   X.BL_MICRO.map(m => Object.assign({}, m, { vragen: [m.q] })),
   X.BL_EXAMEN || [], (X.BL_BEGRIPPEN || []).map(b => b.oefen).filter(Boolean));
 alle.filter(t => t.niv <= 6).forEach(t => {
-  (t.al || []).flat().forEach(z => kijk(t.niv, 'tekst', z, t.id));
+  // Gedicht: een dichtregel is geen zin. Meet op echte zinnen (per couplet tot de punt), met maximaal 1,5x de norm (keuring 16, 22-12).
+  if (t.soort === 'gedicht') (t.al || []).forEach(c => zinnen(c.join(' ')).forEach(z => { const n = woorden(z); if (n > Math.floor(max(t.niv) * 1.5)) fouten.push(`${t.id} (niv ${t.niv}, gedichtzin): ${n} > ${Math.floor(max(t.niv) * 1.5)} woorden: ${z}`) }));
+  else (t.al || []).flat().forEach(z => kijk(t.niv, 'tekst', z, t.id));
   if (t.praat) kijk(t.niv, 'gespreksvraag', t.praat, t.id);   // gesprekskaartje thuis (Verhalen en gedichten)
   (t.vragen || []).forEach(q => {
     kijk(t.niv, 'vraag', q.v, t.id);

@@ -51,6 +51,8 @@ KOMMA_AANHALING | , " | Woorden die laten zien hoe zinnen met elkaar te maken he
 KOMMA_AANHALING | ," | "Leuk dat je er bent," zei Ilse, zonder op te kijken van haar telefoon.
 KOMMA_AANHALING | ," | "Mooi rapport," zei haar vader, terwijl hij het zonder te lezen op de stapel post legde.
 KOMMA_MAAR | toen maar | Mirthe bleef een paar minuten staan en ging toen maar weer naar huis.
+KOMMA_MAAR | ze maar | De dokter kijkt de wachtkamer rond, en Iris probeert in een fractie van een seconde zijn gezicht te lezen, als een bladzijde in een taal die ze maar half begrij
+KOMMA_MAAR | ze maar | Iris probeert het gezicht van de dokter te lezen "als een bladzijde in een taal die ze maar half begrijpt".
 LICHT_AMANDELGEUR | bericht echt | Hoe weet je of een bericht echt is?
 LICHT_AMANDELGEUR | bericht leest | Wie een bericht leest over een nieuw verband, doet er dus goed aan om kritisch te blijven.
 LICHT_AMANDELGEUR | fout krijg | Bij een fout krijg je eerst een hint en daarna de uitleg in stappen. Precies de uitleg die je straks aan kinderen geeft.
@@ -784,6 +786,7 @@ MORFOLOGIK_RULE_NL_NL | pannakooi | Daarom vragen wij u om op het grasveld aan d
 MORFOLOGIK_RULE_NL_NL | parol | Een parol is een lantaarn in de vorm van een ster. Hij stelt de ster van Bethlehem voor. De Filipijnen hebben een van de langste kersttijden ter wereld.
 MORFOLOGIK_RULE_NL_NL | parols | Waarom zie je in de Filipijnen in december overal grote, verlichte sterren (parols)?
 MORFOLOGIK_RULE_NL_NL | personale | Een personale verteller die alleen opa volgt
+MORFOLOGIK_RULE_NL_NL | personale | Een personale verteller die over Tygo vertelt
 MORFOLOGIK_RULE_NL_NL | personale | Er staat steeds "hij" en "Sem". De verteller weet wat Sem voelt en denkt. Dat noem je een personale verteller.
 MORFOLOGIK_RULE_NL_NL | photography | Marsupium photography, 2014. CC BY-SA 2.0
 MORFOLOGIK_RULE_NL_NL | plas-drasgebieden | Op plekken waar het waterpeil in het voorjaar hoog wordt gehouden, de zogenoemde plas-drasgebieden, vinden de vogels veel voedsel.
