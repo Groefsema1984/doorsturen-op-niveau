@@ -75,6 +75,18 @@ function vraag(t, q, wie, niv, toets){
 }
 // elke titel maar één keer (ronde 5): anders denkt een kind dat het een tekst al gelezen heeft
 { const gezien = {}; for (const t of BL_TEKSTEN) if (t.titel) { if (gezien[t.titel]) fout(`${t.id}: titel "${t.titel}" bestaat al bij ${gezien[t.titel]}`); else gezien[t.titel] = t.id } }
+// Houdbaarheid (norm A2): nieuws heeft een einddatum (tot) en een leesband; regels die kunnen veranderen een nakijkdatum.
+{ const vandaag = new Date().toISOString().slice(0, 10), datum = d => /^\d{4}-\d{2}-\d{2}$/.test(d || '');
+  for (const t of BL_TEKSTEN.concat(BL_EXAMEN)) {
+    if (t.nieuws && !datum(t.tot)) fout(`${t.id}: nieuwstekst zonder houdbaarheidsdatum (tot: 'JJJJ-MM-DD')`);
+    if (t.nieuws && !(Array.isArray(t.band) && t.band.includes(t.niv))) fout(`${t.id}: nieuwstekst zonder leesband (band: [niveaus], met het eigen niveau erin)`);
+    if (t.tot && !datum(t.tot)) fout(`${t.id}: tot moet JJJJ-MM-DD zijn`);
+    if (t.tot && t.tot < vandaag) let_op(`${t.id}: houdbaarheidsdatum ${t.tot} is verstreken; de tekst staat niet meer in de app, vervang hem`);
+    if (t.nakijken && !datum(t.nakijken)) fout(`${t.id}: nakijken moet JJJJ-MM-DD zijn`);
+    if (t.nakijken && t.nakijken <= vandaag) let_op(`${t.id}: nakijkdatum ${t.nakijken}: kloppen de regels en jaartallen nog?`);
+  }
+  for (const b of [[3, 4], [5, 6]]) if (!BL_TEKSTEN.some(t => t.nieuws && t.tot >= vandaag && t.band.some(n => b.includes(n)))) let_op(`nieuws van de maand: geen geldige tekst voor niveau ${b.join('-')}`);
+}
 for (const t of BL_TEKSTEN) {
   if (ids.has(t.id)) fout(`dubbel id ${t.id}`); ids.add(t.id);
   if (!BL_THEMAS.some(x => x.id === t.thema) && !(t.toets && t.thema === 'toets') && !(t.instap && t.thema === 'instap')) fout(`${t.id}: onbekend thema`);
@@ -135,7 +147,7 @@ for (const niv of niveaus) for (const vh of VH) {
   const teksten = BL_TEKSTEN.filter(t => t.niv === niv && !t.toets && !t.instap).flatMap(t => t.vragen).filter(q => q.vh === vh).length;
   if (!teksten) let_op(`niveau ${niv}: geen vragen voor ${vh} in de lange teksten`);
 }
-for (const th of BL_THEMAS) for (const niv of niveaus) { const n = BL_TEKSTEN.filter(t => t.thema === th.id && t.niv === niv).length; if (n && n !== 3 && n < 6) let_op(`thema ${th.id} niveau ${niv}: ${n} teksten (verwacht 3, of een leesreeks van 6 of meer)`) }
+for (const th of BL_THEMAS.filter(t => t.id !== 'nieuws')) for (const niv of niveaus) { const n = BL_TEKSTEN.filter(t => t.thema === th.id && t.niv === niv).length; if (n && n !== 3 && n < 6) let_op(`thema ${th.id} niveau ${niv}: ${n} teksten (verwacht 3, of een leesreeks van 6 of meer)`) }
 // Lanceerklaar? Elk niveau 1-6 genoeg teksten, elke overgang een toets van minstens 15 vragen.
 const klaar = [];
 // Raadbaarheid (verbeterplan 10-12-2026): het goede antwoord mag niet vaak het langste zijn,
@@ -153,7 +165,7 @@ for (const niv of niveaus) {
 }
 
 // Voorkennis per thema (wat weet je al? + themawoorden) en uitgewerkte voorbeelden (voordoen, samen, zelf)
-for (const th of new Set(BL_TEKSTEN.filter(t => !t.toets && !t.instap && !t.begin).map(t => t.thema))) {
+for (const th of new Set(BL_TEKSTEN.filter(t => !t.toets && !t.instap && !t.begin && !t.nieuws).map(t => t.thema))) {
   const vk = BL_VOORKENNIS[th];
   if (!vk) { fout(`thema ${th}: geen voorkennis (BL_VOORKENNIS)`); continue }
   if (!vk.v || vk.v.length < 2) fout(`thema ${th}: minstens 2 voorkennisvragen`);

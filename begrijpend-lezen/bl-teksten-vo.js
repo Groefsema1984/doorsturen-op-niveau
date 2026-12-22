@@ -846,7 +846,7 @@ BL_TEKSTEN.push(
     ] }
 );
 BL_TEKSTEN.push(
-  { id: 'v7-gz-4', thema: 'gezond', niv: 7, nr: 4, soort: 'column', titel: 'Een vape is geen snoepje', struct: 'betoog',
+  { id: 'v7-gz-4', nakijken: '2027-09-01', thema: 'gezond', niv: 7, nr: 4, soort: 'column', titel: 'Een vape is geen snoepje', struct: 'betoog',
     sam: 'De schrijver vindt dat jongeren niet moeten vapen, omdat nicotine snel verslavend is en slecht voor je longen, ook al lijkt een vape onschuldig.',
     al: [
       ['Op het schoolplein zie ik het steeds vaker: een wolkje met een zoete geur.', 'Iemand blaast het uit en geeft de vape door aan een vriend.', 'Het ziet er vrolijk uit, met die felle kleuren.', 'Maar ik vind dat we moeten ophouden te doen alsof vapen onschuldig is.'],
@@ -3007,7 +3007,7 @@ BL_TEKSTEN.push(
         bw: [3, 3], hint: '',
         uitleg: 'Inleven betekent: je verplaatsen in een ander. Daardoor neem je ongemerkt het gedrag van een ander over.' }
     ] },
-  { id: 'toets-67-2', thema: 'toets', niv: 7, toets: 6, nr: 2, titel: 'Ook in de pauze zonder telefoon', struct: 'betoog',
+  { id: 'toets-67-2', nakijken: '2027-09-01', thema: 'toets', niv: 7, toets: 6, nr: 2, titel: 'Ook in de pauze zonder telefoon', struct: 'betoog',
     al: [
       ['Sinds 2024 mogen mobiele telefoons op de meeste middelbare scholen niet meer mee de klas in.', 'Leerlingen bewaren hun telefoon in hun tas of in een kluisje.', 'Veel docenten merken dat leerlingen zich in de les beter concentreren.', 'Ik vind dat scholen nog een stap verder moeten gaan: ook in de pauze hoort de telefoon weg te blijven.'],
       ['Mijn eerste argument is dat leerlingen dan meer met elkaar praten.', 'Nu zitten veel leerlingen in de pauze naast elkaar, maar ieder kijkt naar een eigen scherm.', 'Zonder telefoon ga je vanzelf een gesprek aan, of je doet samen een spelletje.', 'Op scholen die het al hebben geprobeerd, zie je in de pauze weer leerlingen die tafeltennissen, voetballen of gewoon met elkaar kletsen.'],
@@ -5286,7 +5286,7 @@ BL_TEKSTEN.push(
         hint: 'Lees de tweede zin van alinea 3. Waar ligt het afval nu?',
         uitleg: 'Het afval ligt opgeslagen in Zeeland, totdat er een plek diep onder de grond voor is.' }
     ] },
-  { id: 'h11-kl-3', thema: 'klimaat', niv: 11, nr: 3, soort: 'betoog', titel: 'Een vliegticket mag best wat kosten', struct: 'betoog',
+  { id: 'h11-kl-3', nakijken: '2027-09-01', thema: 'klimaat', niv: 11, nr: 3, soort: 'betoog', titel: 'Een vliegticket mag best wat kosten', struct: 'betoog',
     sam: 'De schrijver wil vliegen duurder maken en de trein goedkoper, omdat vliegtickets te weinig betalen voor de schade aan het klimaat en de trein op korte afstanden een goed alternatief is.',
     al: [
       ['Voor nog geen vijftig euro vlieg je in de aanbieding van Amsterdam naar Barcelona.', 'Een treinkaartje voor dezelfde reis kost al snel drie keer zoveel.', 'Dat is de omgekeerde wereld, want vliegen is per kilometer een van de meest vervuilende manieren van reizen.', 'Ik vind dat de overheid vliegen veel duurder moet maken, en de trein goedkoper.'],
@@ -7955,7 +7955,7 @@ BL_EXAMEN.push(
       { begrip: 'tekstdoel', vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Citeer de zin uit de laatste alinea waarin de schrijver lezers oproept om iets te doen.',
         ok: [[9, 2]], al: 9, hint: '', uitleg: '"Daarom roep ik alle schoolbesturen op …" Hier vraagt de schrijver de lezer om in actie te komen.' }
     ] },
-  { id: 'ex5-3', examen: 5, nr: 3, niv: 9, lang: 1, label: 'Beschouwing', titel: 'Afval scheiden: helpt het echt?',
+  { id: 'ex5-3', nakijken: '2027-09-01', examen: 5, nr: 3, niv: 9, lang: 1, label: 'Beschouwing', titel: 'Afval scheiden: helpt het echt?',
     al: [
       ['In veel keukens staan tegenwoordig drie of vier bakken: een voor groente- en fruitafval, een voor papier, een voor plastic en blik, en een voor de rest.', 'Wie zijn afval netjes scheidt, heeft het gevoel iets goeds te doen voor het milieu.', 'Maar klopt dat gevoel ook?', 'Het antwoord is minder eenvoudig dan je misschien denkt.', 'In deze tekst lees je waar scheiden echt helpt, en waar minder.'],
       ['Een paar generaties geleden ging bijna al het huisvuil op één hoop: op een vuilnisbelt buiten de stad.', 'Dat gaf stankoverlast, en schadelijke stoffen konden in de bodem en het grondwater terechtkomen.', 'Daarom ging Nederland afval steeds vaker verbranden, en later ook scheiden.', 'Tegenwoordig wordt er in ons land nog maar weinig afval gestort.', 'Verbranden heeft als voordeel dat er energie vrijkomt, waarmee bijvoorbeeld huizen worden verwarmd.'],

@@ -715,7 +715,7 @@ BL_TEKSTEN.push(
         uitleg: 'Als iedereen dezelfde kant op rijdt, kom je elkaar niet van voren tegen. Daardoor zijn er minder gevaarlijke punten.' }
     ] },
 
-  { id: 'vk-b2', soort: 'betoog', thema: 'verkeer', niv: 5, nr: 2, titel: 'Handen aan het stuur', struct: 'betoog',
+  { id: 'vk-b2', nakijken: '2027-09-01', soort: 'betoog', thema: 'verkeer', niv: 5, nr: 2, titel: 'Handen aan het stuur', struct: 'betoog',
     sam: 'Sinds 2019 mag je op de fiets je telefoon niet vasthouden, en de schrijver vindt dat een goede regel.',
     al: [
       ['Sinds 1 juli 2019 mag je op de fiets je telefoon niet meer vasthouden.', 'Dat geldt ook als je stilstaat voor een stoplicht.', 'Word je betrapt, dan krijg je een boete.', 'Voor automobilisten gold zo’n verbod al sinds 2002.'],
@@ -7694,6 +7694,88 @@ BL_TEKSTEN.push(
         hint: 'Lees het laatste couplet. Wat zit er in de tas?', uitleg: 'De tas is leeg. Hij voelt zwaar door alle herinneringen en gevoelens.' },
       { vh: 'infereren', vorm: 'klik', doel: 'zin', v: 'Welke regel legt uit waar de herinneringen echt zitten? Klik erop.',
         ok: [[4, 3]], al: 4, hint: 'Lees de laatste regel.', uitleg: 'De herinneringen zitten niet in de tas, maar onder het vel. Ze horen bij de leerling zelf.' }
+    ] }
+);
+
+
+// ---------- Nieuws van de maand (adviesrapport 22-12) ----------
+// Elke maand per leesband een korte nieuwstekst. Elke nieuwstekst heeft een houdbaarheidsdatum (tot): daarna verdwijnt hij
+// vanzelf uit de app en meldt bl-controle dat hij vervangen moet worden. band = de niveaus die de tekst te zien krijgen.
+// Feiten januari 2027 (gecontroleerd 22-12-2026): Nationale Tuinvogeltelling van Vogelbescherming Nederland, eind januari,
+// een half uur tellen en doorgeven op een website (flyer 2026: 30 jan t/m 1 feb); 2025: ruim 100.000 tellers, meer dan
+// 1,4 miljoen vogels, top 3 huismus, koolmees, pimpelmees (Vroege Vogels, 27-1-2025).
+BL_THEMAS.push({ id: 'nieuws', naam: 'Nieuws van de maand', ic: '📰', zin: 'Een tekst over iets wat nu speelt.' });
+BL_TEKSTEN.push(
+  { id: 'nws-2701-a', nieuws: 1, band: [3, 4], tot: '2027-02-07', soort: 'nieuws', thema: 'nieuws', niv: 3, nr: 1, titel: 'Tel mee met de vogels in je tuin', struct: 'opsomming',
+    sam: 'Eind januari tellen veel mensen een half uur de vogels in hun tuin, zodat onderzoekers zien hoe het met vogels gaat.',
+    al: [
+      ['Eind januari tellen heel veel mensen in Nederland vogels.', 'Dat heet de Nationale Tuinvogeltelling.', 'Vogelbescherming Nederland houdt die telling elk jaar.', 'Iedereen mag meedoen, ook kinderen.'],
+      ['Meedoen is niet moeilijk.', 'Je kijkt een half uur naar je tuin of je balkon.', 'Je schrijft op welke vogels je ziet.', 'Ook tel je hoeveel vogels van elke soort er zijn.', 'Daarna geef je alles door op een website.'],
+      ['In 2025 deden meer dan honderdduizend mensen mee.', 'Samen telden ze meer dan een miljoen vogels.', 'De huismus zagen ze het vaakst.', 'Daarna kwamen de koolmees en de pimpelmees.'],
+      ['Waarom is al dat tellen nuttig?', 'Onderzoekers vergelijken de uitkomsten met die van andere jaren.', 'Zo zien ze welke vogels meer of minder worden.', 'Gaat het slecht met een soort, dan kunnen ze op tijd helpen.', 'Met een half uur tellen help jij dus echt mee.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'mc', v: 'Waar gaat de tekst vooral over?',
+        o: [{ t: 'Een vogeltelling waar iedereen aan mee kan doen', ok: 1 }, { t: 'Hoe je zelf een vogelhuisje bouwt', f: 'eigen' }, { t: 'Waarom de huismus de mooiste vogel is', f: 'eigen' }, { t: 'Welke vogels in de winter naar het zuiden vliegen', f: 'eigen' }],
+        bw: [0, 1], hint: 'Lees de titel en alinea 1 nog eens.',
+        uitleg: 'De tekst gaat over de Nationale Tuinvogeltelling. Iedereen mag meedoen, ook kinderen.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Hoe lang kijk je als je meedoet? Klik op die zin.',
+        ok: [[1, 1]], al: 1,
+        hint: 'Lees alinea 2. Zoek een tijd.',
+        uitleg: 'Je kijkt een half uur naar je tuin of je balkon.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'In 2025 telden de mensen meer koolmezen dan huismussen.', ok: 'niet', bw: [2, 2],
+        hint: 'Welke vogel zagen ze het vaakst?',
+        uitleg: 'De huismus zagen ze het vaakst. De koolmees kwam daarna.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 1 staat: "Vogelbescherming Nederland houdt die telling elk jaar." Klik op het woord waar "die telling" naar verwijst.',
+        ok: [[0, 1, 'Tuinvogeltelling']], al: 0,
+        hint: 'Welke telling wordt in de zin ervoor genoemd?',
+        uitleg: '"Die telling" is de Nationale Tuinvogeltelling. Die staat in de zin ervoor.' },
+      { vh: 'signaal', vorm: 'gat', v: 'Welk woord past op de lege plek in alinea 4?', plek: [3, 4], woord: 'dus',
+        o: [{ t: 'dus', ok: 1 }, { t: 'maar', f: 'signaal' }, { t: 'want', f: 'signaal' }, { t: 'toen', f: 'signaal' }],
+        hint: 'De zin is een conclusie uit wat ervoor staat.',
+        uitleg: 'Tellen helpt onderzoekers. Daaruit volgt dat jij meehelpt. Voor een conclusie past "dus".' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom vergelijken onderzoekers de uitkomsten met andere jaren?',
+        o: [{ t: 'Zo zien ze of een vogelsoort meer of minder wordt', ok: 1 }, { t: 'Zo weten ze welke tuin het mooiste is', f: 'eigen' }, { t: 'Zo kunnen ze elke vogel een eigen naam geven', f: 'eigen' }, { t: 'Zo weten ze hoeveel vogelhuisjes er in Nederland zijn', f: 'eigen' }],
+        bw: [3, 2], hint: 'Lees alinea 4. Wat zien de onderzoekers?',
+        uitleg: 'Door jaren te vergelijken, zien ze welke vogels meer of minder worden. Dan kunnen ze op tijd helpen.' }
+    ] },
+
+  { id: 'nws-2701-b', nieuws: 1, band: [5, 6], tot: '2027-02-07', soort: 'nieuws', thema: 'nieuws', niv: 5, nr: 1, titel: 'Een half uur vogels tellen voor de wetenschap', struct: 'probleem',
+    sam: 'Bij de Nationale Tuinvogeltelling tellen gewone mensen vogels, en omdat zoveel mensen meedoen, kunnen onderzoekers er toch op vertrouwen.',
+    al: [
+      ['Eind januari is het weer zover: de Nationale Tuinvogeltelling.', 'Een weekend lang tellen mensen in heel Nederland de vogels in hun tuin.', 'Vogelbescherming Nederland organiseert de telling elk jaar.'],
+      ['Wie meedoet, kiest één moment in dat weekend.', 'Je kijkt dan een half uur naar je tuin of je balkon.', 'Je noteert welke soorten je ziet en hoeveel van elke soort.', 'Je resultaten vul je daarna in op een website.'],
+      ['In 2025 deden ruim honderdduizend mensen mee.', 'Samen telden ze meer dan 1,4 miljoen vogels.', 'De huismus stond op de eerste plaats, gevolgd door de koolmees en de pimpelmees.'],
+      ['Je zou kunnen denken dat zo\'n telling door gewone mensen niet betrouwbaar is.', 'Iemand kan zich vergissen in een vogel, of een tuin is net even stil.', 'Maar doordat er zoveel mensen meedoen, maken een paar fouten weinig uit.', 'Onderzoekers noemen dit burgerwetenschap: gewone mensen verzamelen gegevens voor onderzoek.'],
+      ['Door de uitkomsten elk jaar te vergelijken, zien onderzoekers welke soorten vooruit- of achteruitgaan.', 'Dat helpt om op tijd maatregelen te nemen.', 'Wie een half uur stil bij het raam zit, helpt dus mee aan echt onderzoek.']
+    ],
+    vragen: [
+      { vh: 'structuur', vorm: 'mc', v: 'Wat doet de schrijver in alinea 4?',
+        o: [{ t: 'Een bezwaar noemen en dat weerleggen', ok: 1 }, { t: 'Uitleggen hoe je aan de telling meedoet', f: 'verkeerdeplek' }, { t: 'De uitkomsten van 2025 opsommen', f: 'verkeerdeplek' }, { t: 'Vertellen wie de telling elk jaar organiseert', f: 'verkeerdeplek' }],
+        bw: [3, 2], hint: 'De eerste zin van alinea 4 noemt een twijfel. Wat doet de schrijver daarna met die twijfel?',
+        uitleg: 'Eerst staat er dat de telling misschien niet betrouwbaar is. Daarna laat de schrijver zien waarom dat wel meevalt.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 4 op het woord dat een tegenstelling aangeeft.',
+        ok: [[3, 2, 'Maar']], al: 3,
+        hint: 'Zoek een woord dat iets anders zegt dan de zinnen ervoor.',
+        uitleg: '"Maar" geeft een tegenstelling aan: eerst de twijfel, daarna waarom die meevalt.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Wie meedoet, kijkt een heel weekend naar de tuin.', ok: 'niet', bw: [1, 1],
+        hint: 'Lees alinea 2. Hoe lang kijk je zelf?',
+        uitleg: 'De telling duurt een weekend. Zelf kijk je maar een half uur.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "burgerwetenschap" in de tekst?',
+        o: [{ t: 'Onderzoek waarbij gewone mensen gegevens verzamelen', ok: 1 }, { t: 'Wetenschap over burgers en de overheid', f: 'eigen' }, { t: 'Een opleiding voor onderzoekers bij de gemeente', f: 'eigen' }, { t: 'Onderzoek dat alleen in een laboratorium gebeurt', f: 'eigen' }],
+        bw: [3, 3], hint: 'Na de dubbele punt legt de schrijver het woord uit.',
+        uitleg: 'Na de dubbele punt staat het: gewone mensen verzamelen gegevens voor onderzoek.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Wat zien onderzoekers als ze de jaren vergelijken? Klik op die zin.',
+        ok: [[4, 0]], al: 4,
+        hint: 'Lees alinea 5.',
+        uitleg: 'Ze zien welke soorten vooruit- of achteruitgaan.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'In 2024 werd de koolmees het vaakst geteld.', ok: 'staat',
+        hint: 'Over welk jaar gaat alinea 3?',
+        uitleg: 'De tekst noemt alleen de uitkomsten van 2025. Over 2024 staat er niets.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom maken een paar fouten bij het tellen weinig uit?',
+        o: [{ t: 'Omdat er heel veel mensen meedoen', ok: 1 }, { t: 'Omdat onderzoekers alle tuinen nog eens controleren', f: 'eigen' }, { t: 'Omdat vogels in januari bijna niet vliegen', f: 'eigen' }, { t: 'Omdat alleen vogelkenners mogen meedoen', f: 'eigen' }],
+        bw: [3, 2], hint: 'Lees alinea 4. Wat zegt de schrijver na "Maar"?',
+        uitleg: 'Er doen zoveel mensen mee, dat een paar vergissingen weinig uitmaken.' }
     ] }
 );
 

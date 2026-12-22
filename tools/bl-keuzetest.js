@@ -32,6 +32,11 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
     rond(reeks('verhalen')[0]); uit.kennisNiet=kv().length===0;
     uit.kennisBereik=BL_TEKSTEN.filter(t=>!t.toets&&!t.instap).every(t=>kennisVakken(t).every(v=>/^https:\/\/[a-z]+opniveau\.nl\/\?groep=\d+$/.test(v.url)));
     uit.kennisNietBewaard=!/topoopniveau|kennis/.test(localStorage.getItem('opn-bl'));
+    // nieuws van de maand: kaart bovenaan voor de eigen leesband, na de houdbaarheidsdatum weg (datum hier vastgezet, zodat de test niet verloopt)
+    const nws=BL_TEKSTEN.filter(t=>t.nieuws); nws.forEach(t=>t.tot='2999-12-31'); thuis();
+    const nk=document.querySelector('#blNieuws'), eigen=nws.find(t=>t.band.includes(3));
+    uit.nieuws=!!nk&&!!eigen&&nk.textContent.includes(eigen.titel); if(nk) nk.click(); uit.nieuwsStart=(SES&&SES.tekst&&SES.tekst.id===eigen.id)||!!document.querySelector('#blLeesKlaar, #blStartVragen, .bl-tekst');
+    SES=null; nws.forEach(t=>t.tot='2000-01-01'); thuis(); uit.nieuwsWeg=!document.querySelector('#blNieuws')&&!BL_TEKSTEN.some(t=>t.nieuws);
     thuis(); const cl=document.querySelector('.bl-clib'); uit.clib=!!cl&&/groep 5 passen ongeveer bij CLIB 5\./.test(cl.textContent)&&/indicatie/.test(cl.textContent);
     uit.clibReeks=[1,2,6,7,12].map(clibNiveau).join('|')==='CLIB Start en 3|CLIB 4|CLIB 8|CLIB Plus|CLIB Plus';
     // vrije leestekst met boekentip uit de eigen groep (groep 5 = midden)
@@ -52,6 +57,9 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(r.kennisNiet,'bij een verhaal geen link naar een ander vak');
   ok(r.kennisBereik,'alle links gaan naar een vaksite van Op Niveau, met alleen de groep erbij');
   ok(r.kennisNietBewaard,'de links worden niet bewaard');
+  ok(r.nieuws,'nieuws van de maand staat bovenaan voor de eigen leesband');
+  ok(r.nieuwsStart,'de nieuwskaart start de nieuwstekst');
+  ok(r.nieuwsWeg,'na de houdbaarheidsdatum is de nieuwstekst weg');
   ok(r.clib&&r.clibReeks,'het overzicht noemt voor ouders het CLIB-niveau als indicatie');
   ok(r.tip&&r.tipBand,'bij de vrije leestekst staat een boekentip voor de eigen groep');
   ok(r.lijst,'"Meer boekentips" opent de lijst');
@@ -59,5 +67,5 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(!errs.length,'geen fouten in de pagina '+errs.join(' | '));
   if(process.argv[2]) await p.screenshot({path:process.argv[2]});
   await b.close(); srv.kill();
-  console.log(fouten?`\n${fouten} fout(en)`:'\nZelf kiezen, kennislinks, CLIB en boekentip Begrijpend Lezen werken'); process.exit(fouten?1:0);
+  console.log(fouten?`\n${fouten} fout(en)`:'\nZelf kiezen, kennislinks, nieuws, CLIB en boekentip Begrijpend Lezen werken'); process.exit(fouten?1:0);
 })();

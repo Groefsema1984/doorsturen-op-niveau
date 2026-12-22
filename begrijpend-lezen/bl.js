@@ -290,10 +290,11 @@ function instapVerder(s){
   $('#blThuis').onclick = thuis;
 }
 function thuis(){
+  blHoudbaar();
   const her = teHerhalen().concat(teHerhalenBegrip());
   const reeks = t => BL_TEKSTEN.filter(x => !x.toets && x.thema === t.id && x.niv === B.niv).sort((a, b) => a.nr - b.nr);
   const niveau = B.niv !== nivVanGroep(B.groep) ? ` · leesniveau ${naamNiv(B.niv)}` : '';
-  const themas = BL_THEMAS.filter(t => reeks(t).length);
+  const themas = BL_THEMAS.filter(t => t.id !== 'nieuws' && reeks(t).length), nws = nieuwsTekst();
   const volgende = t => reeks(t).find(x => B.klaar[x.id] == null) || null;
   app(`<div class="bl-kop"><div><span class="on-label">${hoofd(naamGroep(B.groep))}${niveau}</span><h1>Begrijpend lezen</h1></div>
       <button class="bl-link" id="blGroep">Andere groep</button></div>
@@ -301,6 +302,7 @@ function thuis(){
     ${kanToets() ? `<button class="bl-toetskaart" id="blToets"><b>🏅 Niveautoets</b><small>Klaar voor de teksten van ${naamNiv(B.niv + 1)}? Lees nieuwe teksten, zonder hints.</small><span aria-hidden="true">→</span></button>` : ''}
     ${examenOpen() ? `<button class="bl-toetskaart" id="blExamen"><b>📝 Oefenexamen lezen ${examenNaam()}</b><small>Drie teksten en 18 vragen, zoals op het centraal examen. Daarna zie je per examenbegrip hoe het ging.</small><span aria-hidden="true">→</span></button>` : ''}
     ${langOpen() ? `<button class="bl-toetskaart" id="blLangExamen"><b>📚 Volledig oefenexamen ${langNaam()}</b><small>${langTeksten().length} lange teksten en ${langTeksten().reduce((a, t) => a + t.vragen.length, 0)} vragen, op echte examenlengte. Een klok kan aan, als je wilt.</small><span aria-hidden="true">→</span></button>` : ''}
+    ${nws ? `<button class="bl-toetskaart bl-nieuws" id="blNieuws"><b>📰 Nieuws van de maand</b><small>${esc(nws.titel)}${B.klaar[nws.id] != null ? ' · gelezen' : ''}</small><span aria-hidden="true">→</span></button>` : ''}
     <h2 class="bl-tussen">Kies een onderwerp</h2>
     <p class="zacht klein bl-tip">Lees de teksten van een onderwerp op volgorde. Wat je in tekst 1 leert, helpt je bij tekst 2 en 3.</p>
     ${themas.length ? '' : `<div class="k-kaart"><p>De teksten voor ${naamNiv(B.niv)} zijn nog in de maak.</p></div>`}
@@ -324,6 +326,7 @@ function thuis(){
   $('#blGroep').onclick = () => { B.groep = 0; blBewaar(); kiesGroep() };
   $$('[data-t]').forEach(b => b.onclick = () => startTekst(BL_TEKSTEN.find(x => x.id === b.dataset.t)));
   if ($('#blHerhaal')) $('#blHerhaal').onclick = startHerhaal;
+  if ($('#blNieuws')) $('#blNieuws').onclick = () => startTekst(nws);
   if ($('#blToets')) $('#blToets').onclick = startToets;
   $$('[data-s]').forEach(b => b.onclick = () => startVoordoen(b.dataset.s));
   $$('[data-b]').forEach(b => b.onclick = () => startBegrip(b.dataset.b));
@@ -783,7 +786,7 @@ function klaar(){
 // De keuze zelf wordt niet bewaard; alleen de uitslag van de gelezen tekst (B.klaar), zoals altijd.
 function themaKeuze(tekst, verder){
   const eerste = th => BL_TEKSTEN.filter(x => !x.toets && !x.instap && x.thema === th.id && x.niv === tekst.niv).sort((a, b) => a.nr - b.nr).find(x => B.klaar[x.id] == null);
-  const anders = schud(BL_THEMAS.filter(th => th.id !== tekst.thema)).map(eerste).filter(Boolean);
+  const anders = schud(BL_THEMAS.filter(th => th.id !== tekst.thema && th.id !== 'nieuws')).map(eerste).filter(Boolean);
   return (verder ? [verder] : []).concat(anders).slice(0, 3);
 }
 
@@ -791,6 +794,13 @@ function themaKeuze(tekst, verder){
 // dat begripsniveau meestal haalt. Indicatie (geen officiële meting): niveau n = groep n+2 = CLIB n+2, groep 3 = Start en 3,
 // middelbare school = Plus. AVI (technisch lezen, hardop) meten we niet.
 const clibNiveau = niv => niv <= 1 ? 'CLIB Start en 3' : niv >= 7 ? 'CLIB Plus' : 'CLIB ' + (niv + 2);
+
+// Houdbaarheidsdatum (norm A2): een tekst met tot: 'JJJJ-MM-DD' verdwijnt na die dag vanzelf uit de app.
+// Zo staat er nooit oud nieuws in. bl-controle meldt verlopen teksten, zodat ze vervangen worden.
+function blVandaag(){ const d = new Date(), p = n => (n < 10 ? '0' : '') + n; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) }
+function blHoudbaar(){ const v = blVandaag(); for (let i = BL_TEKSTEN.length - 1; i >= 0; i--) if (BL_TEKSTEN[i].tot && BL_TEKSTEN[i].tot < v) BL_TEKSTEN.splice(i, 1) }
+// Nieuws van de maand: één tekst per leesband (band = de niveaus die hem krijgen), bovenaan het overzicht.
+function nieuwsTekst(){ return BL_TEKSTEN.find(t => t.nieuws && (t.band || [t.niv]).includes(B.niv)) || null }
 
 // Kennisreeksen (adviesrapport 22-12, punt 5): kennis van de wereld helpt begrijpen. Na een tekst over een onderwerp
 // dat ook in een ander vak zit, wijst een link naar dat vak. Alleen vakken die er zijn voor de groep van het kind.
