@@ -1,8 +1,9 @@
 /* Pabo op Niveau: meedoen met het groepsoverzicht van je opleiding (grote ronde 22-12-2026).
    De student vult op Mijn dashboard de groepscode van zijn docent in. Daarna stuurt deze browser af en toe per toets
    alleen vier cirkelscores, of de instaptoets gedaan is en hoeveel proefexamens. Met een willekeurig token dat deze
-   browser zelf maakt (de server bewaart alleen een hash). Geen naam, geen e-mail, geen account.
-   De docent ziet met een aparte docentcode alleen totalen van de groep, en pas vanaf 5 studenten.
+   browser zelf maakt (de server bewaart alleen een HMAC met een geheime sleutel). Geen naam, geen e-mail, geen account.
+   De docent ziet met een aparte docentcode alleen afgeronde totalen van de groep, pas vanaf 10 studenten en hooguit
+   één keer per dag ververst. Stoppen wist de scores op de server; pas als dat gelukt is, vergeet deze browser het token.
    Alleen op op-niveau.nl; elders (testen) gaat alles naar window.PGROEP_TEST. */
 (function () {
   'use strict';
@@ -27,11 +28,12 @@
   function html(esc) {
     const g = lees();
     if (g) return `<div class="p-kaart p-groep" id="groep"><h2>Groepsoverzicht van je opleiding</h2>
-      <p>Je doet mee met <b>${esc(g.groep)}</b> van <b>${esc(g.opleiding)}</b>. Je docent ziet alleen totalen van de hele groep, nooit jouw naam of jouw scores apart.</p>
-      <p class="zacht">We sturen per toets alleen je scores van de vier cirkels, of je de instaptoets deed en hoeveel proefexamens je maakte.</p>
-      <p><button type="button" class="on-knop on-knop-rand" data-groep-uit>Stoppen met delen</button> <span class="zacht">Je scores gaan dan meteen uit het overzicht.</span></p></div>`;
+      <p>Je doet mee met <b>${esc(g.groep)}</b> van <b>${esc(g.opleiding)}</b>. Je docent ziet alleen afgeronde totalen van de hele groep, en pas vanaf 10 studenten. Je naam ziet je docent nooit.</p>
+      <p class="zacht">We sturen per toets alleen je scores van de vier cirkels, of je de instaptoets deed en hoeveel proefexamens je maakte. In een kleine groep kan je docent soms toch afleiden hoe jij ervoor staat. Meedoen is vrijwillig.</p>
+      <p><button type="button" class="on-knop on-knop-rand" data-groep-uit>Stoppen met delen</button> <span class="zacht">Je scores worden dan meteen gewist. Het overzicht van je docent wordt hooguit één keer per dag bijgewerkt.</span></p>
+      <p class="p-groep-melding" role="status" aria-live="polite"></p></div>`;
     return `<div class="p-kaart p-groep" id="groep"><h2>Doet je opleiding mee?</h2>
-      <p>Heeft je docent je een groepscode gegeven? Vul die hier in. Je docent ziet dan hoe de groep ervoor staat: alleen totalen, nooit jouw naam of jouw scores apart.</p>
+      <p>Heeft je docent je een groepscode gegeven? Vul die hier in als je wilt. Je docent ziet dan hoe de groep ervoor staat: alleen afgeronde totalen vanaf 10 studenten, nooit jouw naam. Meedoen is vrijwillig en je kunt altijd stoppen.</p>
       <form class="p-groep-form" data-groep-form novalidate><label for="groepCode">Groepscode</label>
         <input id="groepCode" name="code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="ABCD-EFGH">
         <button type="submit" class="on-knop on-knop-actie">Meedoen</button></form>
@@ -77,8 +79,12 @@
     });
     const uit = el.querySelector('[data-groep-uit]');
     if (uit) uit.addEventListener('click', async () => {
-      const g = lees();
-      try { if (g) await roep({ actie: 'pabo-groepweg', code: g.code, st: g.st }); } catch (e) { /* offline: na 180 dagen telt het toch niet meer mee */ }
+      const g = lees(), mld = el.querySelector('.p-groep-melding');
+      if (!g) { opnieuw(); return; }
+      mld.textContent = 'Even wissen…';
+      // Pas als de server de scores echt heeft gewist, vergeten we het token. Anders kun je het later opnieuw proberen.
+      let r = null; try { r = await roep({ actie: 'pabo-groepweg', code: g.code, st: g.st }); } catch (e) { r = null; }
+      if (!r || !r.ok) { mld.textContent = 'Stoppen lukte nu niet. Je scores staan nog in het overzicht. Probeer het later opnieuw.'; return; }
       schrijf(null); opnieuw();
     });
   }

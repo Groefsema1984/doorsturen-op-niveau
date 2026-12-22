@@ -1,7 +1,7 @@
 /* Pabo op Niveau: demo van het groepsoverzicht voor opleidingen.
    ALLE GEGEVENS ZIJN VERZONNEN en worden hier in de browser gemaakt (vaste startwaarde, dus elke keer hetzelfde).
-   Er wordt niets opgehaald of opgeslagen. Net als het echte overzicht (overzicht/) alleen totalen, geen losse studenten.
-   Gebruikt PH.ring en PH.CIRKELS uit herhaal.js, zodat de cirkels gelijk zijn aan Mijn dashboard van de student. */
+   Er wordt niets opgehaald of opgeslagen. De demo rekent precies zoals de server en tekent met dezelfde code als het
+   echte overzicht (window.POVZ uit overzicht/overzicht.js): alleen afgeronde totalen, per toets pas vanaf 10 studenten. */
 (function () {
   const PH = window.PH, el = document.getElementById('demo');
   if (!PH || !el) return;
@@ -22,13 +22,6 @@
     rekentoets: [72, 48, 55, 61], aardrijkskunde: [66, 58, 63, 44],
     geschiedenis: [60, 52, 41, 57], 'natuur-en-techniek': [64, 59, 38, 47]
   };
-  // Onderdelen die in de demo bij "Extra aandacht" kunnen staan (naam zoals in de toetsgids).
-  const AANDACHT = {
-    rekentoets: [['B.4', 'Procenten berekenen en vergelijken'], ['B.8', 'Rekenen met breuken'], ['C.6', 'Omtrek, oppervlakte en inhoud'], ['B.2', 'Verhoudingstabellen gebruiken']],
-    aardrijkskunde: [['B.7', 'Ontwikkelingslanden en wereldhandel'], ['B.3', 'Economische activiteiten'], ['A.2', 'Kaartvaardigheden']],
-    geschiedenis: [['B.5', 'Tijd van ontdekkers en hervormers'], ['B.6', 'Tijd van regenten en vorsten'], ['A.3', 'Bronnen beoordelen']],
-    'natuur-en-techniek': [['B.6', 'Stoffen en hun eigenschappen'], ['B.7', 'Energie en elektriciteit'], ['B.9', 'Krachten en bewegen']]
-  };
   const GROEPEN = [
     { id: 'v1', naam: 'Voltijd jaar 1, groep A', n: 28, zaad: 11, plus: 0 },
     { id: 'v2', naam: 'Voltijd jaar 1, groep B', n: 26, zaad: 23, plus: -6 },
@@ -40,7 +33,7 @@
   function maakGroep(g) {
     const r = rng(g.zaad), studenten = [];
     for (let i = 0; i < g.n; i++) {
-      const aanleg = (r() - .5) * 44, s = { code: g.id.toUpperCase() + '-' + String(i + 1).padStart(2, '0'), toets: {}, week: r() < .68 };
+      const aanleg = (r() - .5) * 44, s = { toets: {}, week: r() < .68 };
       TOETSEN.forEach(t => {
         const begonnen = r() < (t.id === 'rekentoets' ? .96 : .82);
         if (!begonnen) { s.toets[t.id] = null; return; }
@@ -52,59 +45,24 @@
     return studenten;
   }
 
-  const nivKleur = ['rood', 'oranje', 'groen'];
-
-  function toetsKaart(t, studenten) {
-    const actief = studenten.filter(s => s.toets[t.id]);
-    const cirkels = PH.CIRKELS[t.id].map((c, k) => {
-      const scores = actief.map(s => s.toets[t.id].sc[k]);
-      const tel = [0, 0, 0]; scores.forEach(p => tel[PH.nivVanScore(p) - 1]++);
-      const breed = tel.map(x => actief.length ? Math.round(100 * x / actief.length) : 0);
-      return `<div class="p-ringvak">${PH.ring(gem(scores), c.naam)}<span class="p-ringnaam">${esc(c.naam)}</span>
-        <span class="p-vg-balk p-od-balk" role="img" aria-label="${tel[0]} op niveau 1, ${tel[1]} op niveau 2, ${tel[2]} op niveau 3">${breed.map((b, j) => b ? `<span class="${nivKleur[j]} p-od-w${Math.round(b / 5) * 5}"></span>` : '').join('')}</span>
-        <small class="p-od-tel">${tel[0]} · ${tel[1]} · ${tel[2]}</small></div>`;
-    }).join('');
-    const klaar = actief.filter(s => gem(s.toets[t.id].sc) >= 80).length;
-    const proef = actief.reduce((x, s) => x + s.toets[t.id].proef, 0);
-    return `<div class="p-kaart p-od-toets"><div class="p-vg-kop"><h3>${esc(t.naam)}</h3><small>${actief.length} van ${studenten.length} studenten begonnen</small></div>
-      <div class="p-ringen">${cirkels}</div>
-      <p class="p-vg-tel"><span><i class="p-stip groen"></i>Gemiddeld toetsklaar (groen): ${klaar}</span><span>Proefexamens gemaakt: ${proef}</span></p></div>`;
-  }
-
-  function aandacht(studenten) {
-    const rijen = [];
-    TOETSEN.forEach(t => {
-      const actief = studenten.filter(s => s.toets[t.id]);
-      PH.CIRKELS[t.id].forEach((c, k) => {
-        const p = gem(actief.map(s => s.toets[t.id].sc[k]));
-        const laag = actief.filter(s => s.toets[t.id].sc[k] < 50).length;
-        rijen.push({ t, c, k, p, laag });
-      });
+  // Zelfde rekenregels als de server (paboOverzichtVan): alleen afgeronde totalen, per toets pas vanaf 10 studenten.
+  const tien = x => Math.round(x / 10) * 10, T = { rekentoets: 'rwt', aardrijkskunde: 'ak', geschiedenis: 'gs', 'natuur-en-techniek': 'nt' };
+  function overzicht(g, st) {
+    const genoeg = n => n >= 10;
+    const toetsen = TOETSEN.map(t => {
+      const r = st.filter(s => s.toets[t.id]).map(s => s.toets[t.id]), n = r.length;
+      if (!genoeg(n)) return { toets: T[t.id], genoeg: false };
+      const cirkels = [0, 1, 2, 3].map(k => { const niv = [0, 0, 0]; r.forEach(x => niv[x.sc[k] >= 80 ? 2 : x.sc[k] >= 50 ? 1 : 0]++); return { gem: tien(gem(r.map(x => x.sc[k]))), pct: niv.map(x => tien(100 * x / n)) }; });
+      return { toets: T[t.id], genoeg: true, n: Math.floor(n / 5) * 5, cirkels, groen: tien(100 * r.filter(x => gem(x.sc) >= 80).length / n), proef: Math.round(2 * r.reduce((a, x) => a + x.proef, 0) / n) / 2 };
     });
-    rijen.sort((a, b) => a.p - b.p);
-    return rijen.slice(0, 4).map((x, i) => {
-      const ond = (AANDACHT[x.t.id] || [])[i % (AANDACHT[x.t.id] || [1]).length] || ['', ''];
-      return `<li><span><b>${esc(x.t.kort)} · ${esc(x.c.naam)}</b><span class="p-od-sub">Zwakste onderdeel: ${esc(ond[0])} ${esc(ond[1])}. ${x.laag} studenten nog op niveau 1.</span></span><small>${x.p}%</small></li>`;
-    }).join('');
+    const recent = st.filter(s => s.week).length;
+    return { opleiding: 'Pabo Voorbeeld (demo)', groep: g.naam, min: 10, studenten: genoeg(st.length) ? Math.floor(st.length / 5) * 5 : null,
+      actief: !genoeg(st.length) ? null : recent < 5 ? 'minder dan 5' : Math.floor(recent / 5) * 5, toetsen };
   }
 
   function toon(gid) {
-    const g = GROEPEN.find(x => x.id === gid) || GROEPEN[0], st = maakGroep(g);
-    const instap = st.reduce((x, s) => x + TOETSEN.filter(t => s.toets[t.id]).length, 0);
-    const rwtKlaar = st.filter(s => s.toets.rekentoets && gem(s.toets.rekentoets.sc) >= 80).length;
-    const week = st.filter(s => s.week).length;
-    el.innerHTML = `
-      <div class="p-od-tegels">
-        <div class="p-kaart"><b>${g.n}</b><span>studenten doen mee</span></div>
-        <div class="p-kaart"><b>${week}</b><span>deze week geoefend</span></div>
-        <div class="p-kaart"><b>${instap}</b><span>instaptoetsen gemaakt</span></div>
-        <div class="p-kaart"><b>${rwtKlaar}</b><span>gemiddeld groen op de RWT</span></div>
-      </div>
-      <h2 class="p-od-kop">Per toets</h2>
-      <p class="p-od-uitleg">De cirkel is het gemiddelde van de groep, net als op Mijn dashboard van de student. Het balkje eronder telt de studenten per niveau (rood · oranje · groen).</p>
-      <div class="p-vgd">${TOETSEN.map(t => toetsKaart(t, st)).join('')}</div>
-      <h2 class="p-od-kop">Extra aandacht nodig</h2>
-      <div class="p-kaart"><p class="p-od-uitleg">De vier onderdelen waar de groep het laagst scoort. Handig om in een werkcollege samen te bespreken.</p><ul class="p-vg-lijst">${aandacht(st)}</ul></div>`;
+    const g = GROEPEN.find(x => x.id === gid) || GROEPEN[0];
+    if (window.POVZ) window.POVZ.toon(overzicht(g, maakGroep(g)), el);
     document.querySelectorAll('[data-groep]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.groep === g.id)));
   }
 

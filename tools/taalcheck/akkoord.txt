@@ -469,6 +469,7 @@ MORFOLOGIK_RULE_NL_NL | Timeanddate | Timeanddate, zonnewende in december
 MORFOLOGIK_RULE_NL_NL | Tired | Tired betekent moe. Hungry is hongerig en happy is blij.
 MORFOLOGIK_RULE_NL_NL | Tió | De Tió de Nadal is een houtblok met een gezicht en een dekentje. Kinderen "voeren" het in december. Met kerst slaan ze erop en zingen ze, en dan "geeft" het sno
 MORFOLOGIK_RULE_NL_NL | Tió | Wat is de Tió de Nadal, een gewoonte in Catalonië (Spanje)?
+MORFOLOGIK_RULE_NL_NL | Toetsklaar | Toetsklaar (groen): ongeveer 3%Proefexamens per student: gemiddeld 3
 MORFOLOGIK_RULE_NL_NL | Toetsklaar | Toetsklaar: één poging en geen hint, net als in de echte toets.
 MORFOLOGIK_RULE_NL_NL | Topo-overhoring | Topo-overhoring oefenen
 MORFOLOGIK_RULE_NL_NL | Tordesillas | Rond 1500 verdeelden Spanje en Portugal in het Verdrag van Tordesillas de nieuw ontdekte gebieden. Brazilië viel aan de kant van Portugal.
@@ -1064,6 +1065,7 @@ NL_CHECKCASE_PABO | Pabo | Hieronder staan alle 5 eindtermen van domein D uit de
 NL_CHECKCASE_PABO | Pabo | Hieronder staan alle 7 eindtermen van domein A uit de handreiking van Cito, elk met een aanpak en een voorbeeldopgave met uitwerking. Dit zijn eigen opgaven van
 NL_CHECKCASE_PABO | Pabo | Hieronder staan de 5 eindtermen van domein A en de 2 algemene eindtermen (0.1 en 0.2) uit de handreiking van Cito, elk met een aanpak en een voorbeeldopgave met
 NL_CHECKCASE_PABO | Pabo | Hoe Pabo op Niveau met gegevens omgaat: geen account, geen naam, voortgang alleen op je eigen apparaat.
+NL_CHECKCASE_PABO | Pabo | Hoe Pabo op Niveau met gegevens omgaat: geen account, geen naam, voortgang op je eigen apparaat (behalve als je zelf meedoet met een groepsoverzicht).
 NL_CHECKCASE_PABO | Pabo | Hoe vaak mag ik de echte toets maken? Je kunt de toets één keer maken voordat je opleiding begint en daarna nog twee keer in het eerste jaar. Haal je hem niet, 
 NL_CHECKCASE_PABO | Pabo | Hoe vaak mag ik de echte toets maken? Je mag de toets één keer maken voordat je opleiding begint. Hoeveel kansen je daarna in het eerste jaar krijgt, staat in d
 NL_CHECKCASE_PABO | Pabo | Je kunt de toets één keer maken voordat je opleiding begint en daarna nog twee keer in het eerste jaar. Haal je hem niet, dan kun je niet verder met de opleidin

@@ -390,7 +390,10 @@
     if (q.soort === 'vakken') { if (!Array.isArray(in1) || in1.length !== q.a.length) return null; const u = q.a.map((v, i) => nakijken(Object.assign({ soort: 'getal' }, v), in1[i])); return u.includes(null) ? null : u.every(Boolean); }
     if (q.soort === 'getal') {
       // Een punt kan een duizendtalpunt (6.750) of een decimaalteken (0.423) zijn: beide lezingen tellen.
-      const t = String(in1).trim(); if (!q.exact && /^-?\d{1,3}(\.\d{3})+$/.test(t.replace(/[€\s]/g, '')) && /^-?\d+\.\d+$/.test(t.replace(/[€\s]/g, '')) && Math.abs(parseFloat(t.replace(/[€\s]/g, '')) - q.a) <= (q.tol || 1e-6)) return true;
+      const t = String(in1).trim();
+      // Bij kg of liter kan 1.650 zowel 1,65 als 1650 betekenen: dan vragen we om het met een komma te schrijven.
+      if (/^(kg|liter|l)$/.test(q.eenheid || '') && /^[1-9]\d{0,2}\.\d{3}$/.test(t.replace(/[\s]/g, ''))) return null;
+      if (!q.exact && /^-?\d{1,3}(\.\d{3})+$/.test(t.replace(/[€\s]/g, '')) && /^-?\d+\.\d+$/.test(t.replace(/[€\s]/g, '')) && Math.abs(parseFloat(t.replace(/[€\s]/g, '')) - q.a) <= (q.tol || 1e-6)) return true;
       const x = leesGetal(in1); if (isNaN(x)) return null; if (q.exact) return rond(x, 6) === rond(q.a, 6) && (String(in1).split(/[,.]/)[1] || '').length === q.dec; return Math.abs(x - q.a) <= (q.tol || 1e-6); }
     if (q.soort === 'tijd') { const m = String(in1).trim().match(/^(\d{1,2})[:.](\d{2})$/); if (!m) return null; return +m[1] === q.a[0] && +m[2] === q.a[1]; }
     if (q.soort === 'punt') { const m = String(in1).replace(/[−–]/g, '-').replace(/\s/g, '').match(/^\(?(-?\d+)[;,](-?\d+)\)?$/); if (!m) return null; return +m[1] === q.a[0] && +m[2] === q.a[1]; }
@@ -660,15 +663,22 @@
   };
   // 2F-opgaven uit deze lijst (alleen2) komen alleen op niveau 2, niet in niveau 3 of de proeftoets.
   // Bij een antwoord van 1 het enkelvoud: "1 schrift", niet "1 schriften".
-  const ENKEL = { schriften: 'schrift', leerlingen: 'leerling', glazen: 'glas', dozen: 'doos', emmers: 'emmer', paaltjes: 'paaltje', bomen: 'boom', tegels: 'tegel', minuten: 'minuut', personen: 'persoon' };
+  const ENKEL = { schriften: 'schrift', leerlingen: 'leerling', glazen: 'glas', dozen: 'doos', emmers: 'emmer', paaltjes: 'paaltje', bomen: 'boom', tegels: 'tegel', minuten: 'minuut', personen: 'persoon', blokjes: 'blokje', getallen: 'getal', bussen: 'bus' };
   // ---------- 3F-opgaven voor de eindtermen die nog geen opgave in meer stappen hadden (grote ronde 22-12) ----------
   // Elke opgave vraagt een tussenstap of het combineren van gegevens, in een context zoals in de Cito-handreiking.
   F3['0.1'] = () => {
-    const max = kies([2, 3, 4]), st = kies([4, 9]), vak = st === 4 ? 200 : 100, heel = r(1, max - 1), k = r(1, st), af = kies([350, 450, 650, 750]);
-    const op = heel * 1000 + k * vak, a = rond((op - af) / 1000, 2);
-    return { v: `Een keukenweegschaal loopt van 0 tot ${max} kg. Tussen twee hele kilo’s staan ${st} streepjes, zodat er ${st + 1} gelijke vakjes zijn. De wijzer staat op het ${['eerste', 'tweede', 'derde', 'vierde', 'vijfde', 'zesde', 'zevende', 'achtste', 'negende'][k - 1]} streepje na ${heel} kg. Je haalt er ${af} gram af. Hoeveel kilogram wijst de weegschaal dan aan?`, soort: 'getal', a, eenheid: 'kg',
-      hint: 'Hoeveel gram is één vakje? Wat wijst de weegschaal eerst aan?',
-      uitleg: [`1 kg = 1000 gram, verdeeld over ${st + 1} vakjes: ${vak} gram per vakje.`, `De wijzer staat op ${heel} kg + ${k} × ${vak} gram = ${nl(op / 1000)} kg.`, `${nl(op / 1000)} kg − ${af} gram = ${nl(op)} − ${af} = ${nl(op - af)} gram = ${nl(a)} kg.`] };
+    // Een getekende schaal met alleen getallen bij de hele kilo's: je moet zelf uitzoeken wat één vakje is.
+    const max = kies([2, 3, 4]), st = kies([3, 4, 9]), vak = 1000 / (st + 1), heel = r(0, max - 1), k = r(1, st), af = kies([150, 350, 450, 650]);
+    const op = heel * 1000 + k * vak, a = rond((op - af) / 1000, 3);
+    if (op - af <= 0) return F3['0.1']();
+    const B = 320, x0 = 20, x1 = 300, px = v => x0 + v / (max * 1000) * (x1 - x0);
+    let svg = `<svg class="p-grafiek" viewBox="0 0 ${B} 80" role="img" aria-label="Schaal van een weegschaal van 0 tot ${max} kg met een wijzer">`;
+    svg += `<line x1="${x0}" x2="${x1}" y1="40" y2="40" stroke="#3A4458" stroke-width="2"/>`;
+    for (let g = 0; g <= max * 1000 + 1e-9; g += vak) { const hel = Math.abs(g / 1000 - Math.round(g / 1000)) < 1e-9; svg += `<line x1="${px(g)}" x2="${px(g)}" y1="${hel ? 28 : 33}" y2="40" stroke="#3A4458"/>`; if (hel) svg += `<text x="${px(g)}" y="58" text-anchor="middle">${Math.round(g / 1000)} kg</text>`; }
+    svg += `<path d="M${px(op)} 26 l-6 -12 h12 z" fill="#C8102E"/></svg>`;
+    return { v: 'Hieronder zie je de schaal van een keukenweegschaal. De rode pijl wijst aan hoe zwaar een pan met soep is.' + svg + `Je schept er ${af} gram soep uit. Hoeveel kilogram wijst de weegschaal dan aan?`, soort: 'getal', a, eenheid: 'kg', tol: 0.0005,
+      hint: 'Tel hoeveel vakjes er tussen twee hele kilo’s zitten. Hoeveel gram is één vakje?',
+      uitleg: [`Tussen twee hele kilo’s zitten ${st + 1} vakjes. 1 kg = 1000 gram, dus één vakje is 1000 : ${st + 1} = ${nl(rond(vak, 1))} gram.`, `De pijl staat ${k} ${k === 1 ? 'vakje' : 'vakjes'} na ${heel} kg: ${heel} kg + ${k} × ${nl(rond(vak, 1))} gram = ${nl(rond(op, 1))} gram.`, `${nl(rond(op, 1))} − ${af} = ${nl(rond(op - af, 1))} gram = ${nl(a)} kg.`] };
   };
   F3['0.2'] = () => {
     if (r(0, 1) === 0) {
@@ -677,6 +687,13 @@
       return { v: `Een school bestelt ${pak} pakken printpapier. In elk pak zitten 500 vellen A4. Ongeveer hoe zwaar is de hele bestelling?`, soort: 'mc', a, opties: schud([a, f(kg / 10), f(kg * 10), f(kg / 100)]),
         hint: 'Gebruik een referentiemaat: hoeveel weegt één vel A4 ongeveer?',
         uitleg: ['Eén vel A4 weegt ongeveer 5 gram (gewoon papier is 80 gram per m², een A4 is ongeveer 1/16 m²).', `${pak} × 500 = ${nl(pak * 500)} vellen.`, `${nl(pak * 500)} × 5 gram = ${nl(pak * 2500)} gram = ${f(kg)}.`] };
+    }
+    if (r(0, 2) === 0) {
+      const n = kies([60, 75, 90, 120]), m = n * 2 / 100, f = x => nl(x) + ' meter';
+      const a = f(m);
+      return { v: `In de schoolbibliotheek leg je ${n} gewone leesboeken plat op elkaar. Ongeveer hoe hoog wordt de stapel?`, soort: 'mc', a, opties: schud([a, f(m / 10), f(m * 10), f(m * 5)]),
+        hint: 'Gebruik een referentiemaat: hoe dik is een gewoon leesboek ongeveer?',
+        uitleg: ['Een gewoon leesboek is ongeveer 2 cm dik.', `${n} × 2 cm = ${n * 2} cm.`, `${n * 2} cm = ${f(m)}. Ter vergelijking: een deur is ongeveer 2 meter hoog.`] };
     }
     const kl = kies([24, 26, 28, 30]), dag = kies([3, 4, 5]), l = rond(kl * 0.25 * dag), f = x => nl(x) + ' liter';
     const a = f(l);
@@ -688,6 +705,7 @@
     if (r(0, 1) === 0) {
       const d = kies([2, 3, 5]), lo = r(4, 20), hi = lo + r(8, 16);
       let a = 0; for (let x = lo + 1; x <= hi; x++) if (x % d === 0) a++;
+      if (a < 2) return F3['A.2']();
       return { v: `Voor een heel getal x geldt: ${lo} < x ≤ ${hi}, en x is een veelvoud van ${d}. Hoeveel getallen voldoen hieraan?`, soort: 'getal', a, eenheid: 'getallen',
         hint: `Let op het verschil tussen < en ≤. Doet ${lo} mee? En ${hi}?`,
         uitleg: [`${lo} < x betekent: x is groter dan ${lo}, dus ${lo} doet niet mee. x ≤ ${hi} betekent: ${hi} doet wel mee.`, `Veelvouden van ${d} van ${lo + 1} tot en met ${hi}: ${(() => { const l = []; for (let x = lo + 1; x <= hi; x++) if (x % d === 0) l.push(x); return l.join(', '); })()}.`, `Dat zijn er ${a}.`] };
@@ -699,74 +717,91 @@
       uitleg: [`Quotiënt: ${p} : ${q} = ${p / q}. Kwadraat van ${k}: ${k} × ${k} = ${k * k}. Samen ${p / q + k * k}.`, `Product: ${m} × ${n} = ${m * n}.`, `${m * n} − ${p / q + k * k} = ${a}.`] };
   };
   F3['B.1'] = () => {
-    const [x, y] = kies([[2, 3], [3, 5], [1, 3], [3, 4], [2, 5]]), k = kies([4, 5, 6]), j = x * k, m = y * k, n = j + m;
+    const [x, y] = kies([[2, 3], [3, 5], [3, 4], [2, 5], [4, 5], [3, 7]]), k = kies([3, 4, 5, 6]), j = x * k, m = y * k, n = j + m;
+    const c = kies([
+      { zin: `In een klas zitten ${j} jongens en ${m} meisjes.`, deel: 'Van de klas is', een: 'jongen', twee: 'meisje', mv1: 'jongens', mv2: 'meisjes', samen: 'leerlingen' },
+      { zin: `In een dierenasiel zitten ${j} katten en ${m} honden.`, deel: 'Van de dieren in het asiel is', een: 'kat', twee: 'hond', mv1: 'katten', mv2: 'honden', samen: 'dieren' },
+      { zin: `In een kist liggen ${j} appels en ${m} peren.`, deel: 'Van het fruit in de kist is', een: 'appel', twee: 'peer', mv1: 'appels', mv2: 'peren', samen: 'stuks fruit' }]);
     const g = ggd(x, x + y), pctM = rond(100 * m / n, 1);
-    const a = `Van de klas is ${x / g}/${(x + y) / g} deel jongen.`;
-    return { v: `In een klas zitten ${j} jongens en ${m} meisjes. Welke uitspraak klopt?`, soort: 'mc', a,
-      opties: schud([a, `De verhouding jongens : meisjes is ${x} : ${x + y}.`, `Van de klas is ${nl(rond(100 * j / n, 1))}% meisje.`, `Op elke ${y} jongens zijn er ${x} meisjes.`]),
+    const a = `${c.deel} ${x / g}/${(x + y) / g} deel ${c.een}.`;
+    return { v: `${c.zin} Welke uitspraak klopt?`, soort: 'mc', a,
+      opties: schud([a, `De verhouding ${c.mv1} : ${c.mv2} is ${x} : ${x + y}.`, `${c.deel} ${nl(rond(100 * j / n, 1))}% ${c.twee}.`, `Op elke ${y} ${c.mv1} zijn er ${x} ${c.mv2}.`]),
       hint: 'Een verhouding vergelijkt twee groepen. Een breuk of percentage vergelijkt een groep met het geheel.',
-      uitleg: [`Samen ${j} + ${m} = ${n} leerlingen.`, `Jongens: ${j}/${n} = ${x / g}/${(x + y) / g} deel. Meisjes: ${m}/${n} = ${nl(pctM)}%.`, `De verhouding jongens : meisjes is ${j} : ${m} = ${x} : ${y}, dus op elke ${x} jongens ${y} meisjes.`] };
+      uitleg: [`Samen ${j} + ${m} = ${n} ${c.samen}.`, `${c.mv1[0].toUpperCase() + c.mv1.slice(1)}: ${j}/${n} = ${x / g}/${(x + y) / g} deel. ${c.mv2[0].toUpperCase() + c.mv2.slice(1)}: ${m}/${n} ≈ ${nl(pctM)}%.`, `De verhouding ${c.mv1} : ${c.mv2} is ${j} : ${m} = ${x} : ${y}, dus op elke ${x} ${c.mv1} ${y} ${c.mv2}.`] };
   };
   F3['B.2'] = () => {
     if (r(0, 1) === 0) {
       let ll, bg, bus; do { ll = r(120, 260); bg = r(8, 18); bus = kies([48, 50, 52, 56]); } while ((ll + bg) % bus === 0);
-      const a = Math.ceil((ll + bg) / bus);
-      return { v: `Een school gaat met ${ll} leerlingen en ${bg} begeleiders op schoolreis. In een bus passen ${bus} personen. Hoeveel bussen moet de school huren?`, soort: 'getal', a, eenheid: 'bussen',
-        hint: 'Mag je hier gewoon afronden, of moet iedereen mee?',
-        uitleg: [`Samen ${ll} + ${bg} = ${ll + bg} personen.`, `${ll + bg} : ${bus} ≈ ${nl(rond((ll + bg) / bus, 2))}.`, `Iedereen moet mee, dus je rondt naar boven af: ${a} bussen.`] };
+      const nb = Math.ceil((ll + bg) / bus), prijs = kies([395, 450, 525, 610]), per = nb * prijs / ll, a = rond(per, 2);
+      return { v: `Een school gaat met ${ll} leerlingen en ${bg} begeleiders op schoolreis. In een bus passen ${bus} personen. Een bus huren kost ${euro(prijs)}. De begeleiders betalen niets; de leerlingen delen de kosten eerlijk. Hoeveel betaalt elke leerling? Rond af op hele centen.`, soort: 'getal', a, eenheid: 'euro', tol: 0.006,
+        hint: 'Hoeveel bussen zijn er nodig als iedereen mee moet? Wie betaalt er mee?',
+        uitleg: [`Samen ${ll} + ${bg} = ${ll + bg} personen. ${ll + bg} : ${bus} ≈ ${nl(rond((ll + bg) / bus, 2))}, en iedereen moet mee: ${nb} bussen.`, `Kosten: ${nb} × ${euro(prijs)} = ${euro(nb * prijs)}.`, `Alleen de ${ll} leerlingen betalen: ${euro(nb * prijs)} : ${ll} ≈ ${euro(a)}.`] };
     }
     let bedr, p, per, a;
     do { bedr = r(2000, 9000) / 100; p = kies([3, 4, 6, 7]); per = bedr / p; a = Math.round(per * 20) / 20; } while (Math.abs(per * 20 - Math.round(per * 20)) < 0.1 || Math.abs(per * 20 % 1 - 0.5) < 0.05);
     return { v: `${p} vrienden delen een rekening van ${euro(bedr)} eerlijk. Ze betalen contant. Contant wordt het bedrag afgerond op 5 cent. Hoeveel betaalt ieder?`, soort: 'getal', a: rond(a, 2), eenheid: 'euro',
       hint: 'Reken eerst het precieze bedrag per persoon uit. Welk veelvoud van 5 cent ligt het dichtst bij?',
-      uitleg: [`${euro(bedr)} : ${p} = € ${nl(rond(per, 4))}.`, `De veelvouden van 5 cent eromheen: ${euro(Math.floor(per * 20) / 20)} en ${euro(Math.ceil(per * 20) / 20)}.`, `Het dichtstbij is ${euro(rond(a, 2))}.`] };
+      uitleg: [`${euro(bedr)} : ${p} ≈ € ${nl(rond(per, 4))}.`, `De veelvouden van 5 cent eromheen: ${euro(Math.floor(per * 20) / 20)} en ${euro(Math.ceil(per * 20) / 20)}.`, `Het dichtstbij is ${euro(rond(a, 2))}.`] };
   };
   F3['B.4'] = () => {
     const sets = [
       [['0,375', .375], ['37%', .37], ['2/5', .4], ['0,36', .36], ['7/20', .35]],
-      [['1/6', 1 / 6], ['0,16', .16], ['17%', .17], ['0,1666', .1666], ['3/20', .15]],
+      [['1/6', 1 / 6], ['0,16', .16], ['17%', .17], ['0,168', .168], ['3/20', .15]],
       [['0,07', .07], ['7‰', .007], ['0,8%', .008], ['1/14', 1 / 14], ['6,5%', .065]],
-      [['2,5%', .025], ['1/50', .02], ['0,03', .03], ['0,0275', .0275], ['2,2%', .022]]];
-    let s; do { s = kies(sets); } while (new Set(s.map(x => rond(x[1], 6))).size !== s.length);
+      [['2,5%', .025], ['1/50', .02], ['0,03', .03], ['0,0275', .0275], ['2,2%', .022]],
+      [['0,449', .449], ['4/9', 4 / 9], ['44%', .44], ['0,455', .455], ['9/20', .45]],
+      [['3/8', .375], ['0,379', .379], ['37,7%', .377], ['0,3708', .3708], ['19/50', .38]],
+      [['1,2', 1.2], ['5/4', 1.25], ['123%', 1.23], ['1,205', 1.205], ['11/9', 11 / 9]],
+      [['0,09', .09], ['1/11', 1 / 11], ['9,5%', .095], ['0,0899', .0899], ['2/25', .08]]];
+    let s; do { s = kies(sets); } while (new Set(s.map(x => rond(x[1], 4))).size !== s.length);
     const goed = s.slice().sort((p, q) => p[1] - q[1]).map(x => x[0]);
+    const is = x => Math.abs(rond(x[1], 4) - x[1]) < 1e-12 ? '=' : '≈';
     return { v: 'Zet op volgorde, van klein naar groot. Let op: de getallen liggen dicht bij elkaar.', soort: 'volgorde', a: goed, items: schud(goed),
-      hint: 'Schrijf alles eerst als kommagetal met vier decimalen.',
-      uitleg: [s.map(x => `${x[0]} = ${nl(rond(x[1], 4), 4)}`).join('; ') + '.', `Van klein naar groot: ${goed.join(' ; ')}.`] };
+      hint: 'Schrijf alles eerst als kommagetal met vier decimalen. Rond niet af, maar reken door tot de vierde decimaal.',
+      uitleg: [s.map(x => `${x[0]} ${is(x)} ${nl(rond(x[1], 4), 4)}`).join('; ') + '.', `Van klein naar groot: ${goed.join(' ; ')}.`] };
   };
   F3['B.8'] = () => {
-    const [p, q] = kies([[3, 8], [5, 8], [7, 20], [3, 25], [9, 40], [7, 25]]), tot = q * kies([8, 10, 12, 16]), k = p / q;
-    const c = kies([['van de leerlingen komt met de fiets', 'leerlingen'], ['van de ouders komt naar de ouderavond', 'ouders'], ['van de boeken in de klas is een stripboek', 'boeken']]);
-    return { v: `${p}/${q} deel ${c[0]}. Er zijn ${tot} ${c[1]}. Vul in: hoeveel procent is dat, en hoeveel ${c[1]} zijn het?`, soort: 'vakken',
-      a: [{ label: 'Procent', a: rond(k * 100, 1), eenheid: '%' }, { label: 'Aantal', a: tot * p / q, eenheid: c[1] }],
-      hint: 'Schrijf de breuk eerst als kommagetal: deel de teller door de noemer.',
-      uitleg: [`${p}/${q} = ${p} : ${q} = ${nl(rond(k, 4))}.`, `${nl(rond(k, 4))} × 100 = ${nl(rond(k * 100, 1))}%.`, `${p}/${q} van ${tot} = ${tot} : ${q} × ${p} = ${tot * p / q} ${c[1]}.`] };
+    // Twee groepen vergelijken: een breuk tegenover een percentage (3/8 staat al in de gewone B.8, dus niet hier).
+    const [p, q] = kies([[5, 8], [7, 20], [3, 16], [9, 40], [7, 25], [5, 12]]), k = p / q, n1 = q * kies([2, 3, 4]);
+    const pctB = kies([30, 35, 40, 45, 55, 60]), n2 = 20 * kies([2, 3, 4, 5]), a1 = rond(k * 100, 1), f1 = n1 * p / q, f2 = n2 * pctB / 100;
+    if (Math.abs(a1 - pctB) < 1) return F3['B.8']();
+    return { v: `In groep A met ${n1} leerlingen komt ${p}/${q} deel met de fiets. In groep B met ${n2} leerlingen komt ${pctB}% met de fiets. Vul in: welk percentage van groep A komt met de fiets, en hoeveel fietsers zijn er in de twee groepen samen?`, soort: 'vakken',
+      a: [{ label: 'Procent groep A', a: a1, eenheid: '%', tol: q === 12 ? 0.05 : 0 }, { label: 'Fietsers samen', a: f1 + f2, eenheid: 'leerlingen' }],
+      hint: 'Schrijf de breuk eerst als kommagetal. Reken daarna per groep het aantal fietsers uit.',
+      uitleg: [`${p}/${q} = ${p} : ${q} ${q === 12 ? '≈' : '='} ${nl(rond(k, 4))}, dus ${q === 12 ? 'ongeveer ' : ''}${nl(a1)}%.`, `Groep A: ${p}/${q} van ${n1} = ${n1} : ${q} × ${p} = ${f1}. Groep B: ${pctB}% van ${n2} = ${f2}.`, `Samen ${f1} + ${f2} = ${f1 + f2} fietsers. Groep ${a1 > pctB ? 'A' : 'B'} heeft het grootste deel fietsers.`] };
   };
   F3['C.1'] = () => {
     const c = kies([
       ['Elk vierkant is een ruit.', ['Elke ruit is een vierkant.', 'Elke rechthoek is een vierkant.', 'Elk parallellogram is een rechthoek.'], 'Een vierkant heeft vier gelijke zijden, dus het is altijd een ruit. Een ruit heeft niet altijd rechte hoeken, dus niet elke ruit is een vierkant.'],
       ['Elke rechthoek is een parallellogram.', ['Elk parallellogram is een rechthoek.', 'Elke ruit is een rechthoek.', 'Elke vlieger is een ruit.'], 'Een rechthoek heeft twee paar evenwijdige zijden, dus het is een parallellogram. Een parallellogram heeft niet altijd rechte hoeken.'],
-      ['Een gelijkzijdige driehoek is ook gelijkbenig.', ['Een gelijkbenige driehoek is ook gelijkzijdig.', 'Een rechthoekige driehoek kan gelijkzijdig zijn.', 'Een stomphoekige driehoek heeft twee stompe hoeken.'], 'Gelijkbenig betekent: minstens twee gelijke zijden. Een gelijkzijdige driehoek heeft er drie, dus is ook gelijkbenig. Een gelijkzijdige driehoek heeft drie hoeken van 60°, dus nooit een rechte hoek.'],
-      ['Elke ruit is een vlieger.', ['Elke vlieger is een ruit.', 'Elke ruit heeft vier rechte hoeken.', 'Elk trapezium is een parallellogram.'], 'Een vlieger heeft twee paar gelijke aanliggende zijden. Een ruit heeft vier gelijke zijden, dus is altijd een vlieger. Bij een vlieger zijn niet alle zijden even lang.']]);
+      ['Een gelijkzijdige driehoek is ook gelijkbenig.', ['Een gelijkbenige driehoek is ook gelijkzijdig.', 'Elke rechthoekige driehoek is gelijkbenig.', 'Een stomphoekige driehoek heeft twee stompe hoeken.'], 'Gelijkbenig betekent: minstens twee gelijke zijden. Een gelijkzijdige driehoek heeft er drie, dus is ook gelijkbenig. Een rechthoekige driehoek is alleen gelijkbenig als de twee andere hoeken allebei 45° zijn.'],
+      ['Elke ruit is een vlieger.', ['Elke vlieger is een ruit.', 'Elke ruit heeft vier rechte hoeken.', 'Elk trapezium is een parallellogram.'], 'Een vlieger heeft twee paar gelijke aanliggende zijden. Een ruit heeft vier gelijke zijden, dus is altijd een vlieger. Een vlieger heeft niet altijd vier gelijke zijden, dus niet elke vlieger is een ruit.'],
+      ['De diagonalen van een ruit staan loodrecht op elkaar.', ['De diagonalen van een rechthoek staan loodrecht op elkaar.', 'De diagonalen van een parallellogram zijn even lang.', 'De diagonalen van een vlieger zijn even lang.'], 'De diagonalen van een ruit snijden elkaar altijd loodrecht. Bij een rechthoek zijn de diagonalen even lang, maar loodrecht staan ze alleen bij een vierkant. Bij een parallellogram en een vlieger zijn de diagonalen meestal niet even lang.'],
+      ['De middellijn van een cirkel is twee keer zo lang als de straal.', ['De straal van een cirkel is twee keer zo lang als de middellijn.', 'Elke koorde van een cirkel gaat door het middelpunt.', 'De omtrek van een cirkel is drie keer de straal.'], 'De straal loopt van het middelpunt naar de rand. De middellijn loopt van rand tot rand door het middelpunt: twee stralen. Een koorde verbindt twee punten op de cirkel, maar hoeft niet door het middelpunt te gaan. De omtrek is π keer de middellijn, ongeveer 6,28 keer de straal.'],
+      ['In een plat vlak zijn twee lijnen die allebei loodrecht staan op dezelfde lijn, evenwijdig.', ['In een plat vlak staan twee lijnen die elkaar snijden altijd loodrecht op elkaar.', 'In een plat vlak snijden twee evenwijdige lijnen elkaar in één punt.', 'In een plat vlak staan twee lijnen die niet evenwijdig zijn altijd loodrecht op elkaar.'], 'Staan twee lijnen allebei loodrecht op dezelfde lijn, dan lopen ze in dezelfde richting en snijden ze elkaar nooit: ze zijn evenwijdig. Lijnen die elkaar snijden, kunnen elke hoek maken, niet alleen 90°. Evenwijdige lijnen snijden elkaar nooit.'],
+      ['De drie hoeken van een driehoek zijn samen 180°.', ['De vier hoeken van een vierhoek zijn samen 180°.', 'Een driehoek kan twee rechte hoeken hebben.', 'In een gelijkbenige driehoek zijn alle hoeken even groot.'], 'De hoeken van een driehoek zijn samen altijd 180°, die van een vierhoek 360°. Met twee rechte hoeken heb je al 180°, dan blijft er niets over voor de derde hoek. In een gelijkbenige driehoek zijn alleen de twee basishoeken gelijk.']]);
     return { v: 'Welke uitspraak is altijd waar?', soort: 'mc', a: c[0], opties: schud([c[0], ...c[1]]),
       hint: 'Ga per figuur na welke eigenschappen die altijd heeft. Zoek bij de andere uitspraken een voorbeeld dat niet klopt.',
-      uitleg: [c[2], 'Staat er altijd in een uitspraak, dan is één tegenvoorbeeld genoeg om hem onwaar te maken.'] };
+      uitleg: [c[2], 'Staat er altijd in een uitspraak, dan is één tegenvoorbeeld genoeg om hem onwaar te maken. Hier geldt de ruime definitie: een vierkant telt ook als ruit en als rechthoek, een ruit ook als vlieger.'] };
   };
   F3['C.5'] = () => {
-    const s = kies([100, 200, 250]), l = r(6, 18) / 2, b = r(5, 14) / 2;
-    const L = l * s / 100, B = b * s / 100, a = rond(L * B, 2);
-    return { v: `Op een plattegrond met schaal 1 : ${s} is een lokaal ${nl(l)} cm lang en ${nl(b)} cm breed. Hoeveel m² is het lokaal in het echt?`, soort: 'getal', a, eenheid: 'm²',
+    // Geen 1 : 100 (die staat al in de gewone C.5). Het antwoord is exact; afronden op twee decimalen mag ook.
+    const [s, wat] = kies([[50, 'een lokaal'], [200, 'een gymzaal'], [250, 'een schoolplein']]), l = r(6, 18) / 2, b = r(5, 14) / 2;
+    const L = l * s / 100, B = b * s / 100, a = rond(L * B, 4), heel = Math.abs(rond(L * B, 2) - L * B) < 1e-9;
+    return { v: `Op een plattegrond met schaal 1 : ${s} is ${wat} ${nl(l)} cm lang en ${nl(b)} cm breed. Hoeveel m² is ${wat === 'een lokaal' ? 'het lokaal' : wat === 'een gymzaal' ? 'de gymzaal' : 'het schoolplein'} in het echt?`, soort: 'getal', a, eenheid: 'm²', tol: 0.0051,
       hint: 'Reken eerst de echte lengte en breedte uit in meter. Pas daarna de oppervlakte.',
-      uitleg: [`1 cm op de kaart is ${s} cm = ${nl(s / 100)} m in het echt.`, `Lengte: ${nl(l)} × ${nl(s / 100)} = ${nl(L)} m. Breedte: ${nl(b)} × ${nl(s / 100)} = ${nl(B)} m.`, `Oppervlakte: ${nl(L)} × ${nl(B)} = ${nl(a)} m². Fout is: eerst ${nl(l)} × ${nl(b)} uitrekenen en dan maar één keer met de schaal vermenigvuldigen.`] };
+      uitleg: [`1 cm op de kaart is ${s} cm = ${nl(s / 100)} m in het echt.`, `Lengte: ${nl(l)} × ${nl(s / 100)} = ${nl(L)} m. Breedte: ${nl(b)} × ${nl(s / 100)} = ${nl(B)} m.`, `Oppervlakte: ${nl(L)} × ${nl(B)} = ${nl(a)} m²${heel ? '' : ` (afgerond ${nl(rond(a, 2))} m² is ook goed)`}. Fout is: eerst ${nl(l)} × ${nl(b)} uitrekenen en dan maar één keer met de schaal vermenigvuldigen.`] };
   };
   F3['C.6'] = () => {
-    const [n, naam] = kies([[3, 'gelijkzijdige driehoek'], [5, 'regelmatige vijfhoek'], [6, 'regelmatige zeshoek'], [8, 'regelmatige achthoek'], [10, 'regelmatige tienhoek'], [12, 'regelmatige twaalfhoek']]);
+    // Geen regelmatige zeshoek (die staat al in de gewone C.6); ook figuren die niet regelmatig zijn.
+    const [n, hoek, naam] = kies([[3, 120, 'gelijkzijdige driehoek'], [5, 72, 'regelmatige vijfhoek'], [8, 45, 'regelmatige achthoek'], [10, 36, 'regelmatige tienhoek'], [12, 30, 'regelmatige twaalfhoek'], [4, 90, 'vierkant'], [2, 180, 'rechthoek die geen vierkant is'], [2, 180, 'ruit die geen vierkant is'], [0, 180, 'parallellogram dat geen rechthoek en geen ruit is'], [1, 360, 'gelijkbenig trapezium'], [1, 360, 'gelijkbenige driehoek die niet gelijkzijdig is'], [2, 180, 'hoofdletter H'], [0, 180, 'hoofdletter N'], [0, 180, 'hoofdletter S']]);
     return { v: `Bekijk een ${naam}. Hoeveel symmetrieassen heeft de figuur? En wat is de kleinste draaihoek (groter dan 0°) waarbij de figuur weer op zichzelf valt?`, soort: 'vakken',
-      a: [{ label: 'Symmetrieassen', a: n }, { label: 'Kleinste draaihoek', a: rond(360 / n, 1), eenheid: '°' }],
-      hint: 'Een regelmatige veelhoek heeft evenveel symmetrieassen als hoeken. Een volle draai is 360°.',
-      uitleg: [`Een regelmatige ${n}-hoek heeft ${n} symmetrieassen.`, `Hij valt ${n} keer op zichzelf bij een volle draai, dus de kleinste draaihoek is 360° : ${n} = ${nl(rond(360 / n, 1))}°.`] };
+      a: [{ label: 'Symmetrieassen', a: n }, { label: 'Kleinste draaihoek', a: hoek, eenheid: '°' }],
+      hint: 'Zoek lijnen waarlangs je de figuur kunt vouwen. Valt de figuur pas na een volle draai weer op zichzelf, dan is de draaihoek 360°.',
+      uitleg: [`Een ${naam}${/ (die|dat) /.test(naam) ? ',' : ''} heeft ${n === 0 ? 'geen symmetrieas' : n === 1 ? '1 symmetrieas' : n + ' symmetrieassen'}.`, hoek === 360 ? 'De figuur valt pas na een volle draai op zichzelf, dus de kleinste draaihoek is 360°.' : `De figuur valt ${360 / hoek} keer op zichzelf bij een volle draai, dus de kleinste draaihoek is 360° : ${360 / hoek} = ${hoek}°.`] };
   };
   F3['C.7'] = () => {
-    const n = kies([3, 4, 5, 6]), t = r(0, 2), wat = ['precies 2', 'precies 1', 'geen'][t];
+    const t = r(0, 2), n = t === 2 ? kies([4, 5, 6, 7, 8]) : kies([3, 4, 5, 6, 7, 8]), wat = ['precies 2', 'precies 1', 'geen'][t];
     const a = [12 * (n - 2), 6 * (n - 2) * (n - 2), (n - 2) ** 3][t];
     return { v: `Een grote kubus is gemaakt van ${n} × ${n} × ${n} kleine blokjes. De buitenkant van de grote kubus wordt helemaal rood geverfd. Hoeveel kleine blokjes hebben ${wat} rode ${t === 1 ? 'kant' : 'kanten'}?`, soort: 'getal', a, eenheid: 'blokjes',
       hint: 'Waar liggen die blokjes: op een hoekpunt, op een ribbe, midden op een zijvlak of helemaal binnenin?',
@@ -774,34 +809,53 @@
         [`Een kubus heeft 12 ribben, met op elke ribbe ${n} − 2 = ${n - 2} zulke blokjes: 12 × ${n - 2} = ${a}.`, `Een kubus heeft 6 zijvlakken, met elk ${n - 2} × ${n - 2} = ${(n - 2) ** 2} zulke blokjes: 6 × ${(n - 2) ** 2} = ${a}.`, `Binnenin zit een kubus van ${n - 2} × ${n - 2} × ${n - 2} = ${a} blokjes.`][t]] };
   };
   F3['C.8'] = () => {
-    const x1 = r(-5, 2), y1 = r(-4, 2), w = r(3, 7), h = r(2, 6);
-    const P = [[x1, y1], [x1 + w, y1], [x1 + w, y1 + h], [x1, y1 + h]], mis = r(0, 3), D = P[mis], namen = ['A', 'B', 'C', 'D'];
-    const gegeven = P.map((p, i) => i === mis ? null : `${namen[i]}(${nl(p[0])}, ${nl(p[1])})`).filter(Boolean).join(', ');
-    return { v: `In een assenstelsel liggen ${gegeven}. Samen met punt ${namen[mis]} vormen ze rechthoek ABCD. Wat zijn de coördinaten van ${namen[mis]}?`, soort: 'punt', a: D,
-      hint: 'De zijden van deze rechthoek lopen langs de roosterlijnen. Welke punten hebben dezelfde x en welke dezelfde y?',
-      uitleg: [`In een rechthoek langs de roosterlijnen heeft elk hoekpunt dezelfde x als één buurpunt en dezelfde y als het andere.`, `${namen[mis]} krijgt x = ${nl(D[0])} en y = ${nl(D[1])}.`, `Dus ${namen[mis]}(${nl(D[0])}, ${nl(D[1])}).`] };
+    const namen = ['A', 'B', 'C', 'D'], pt = p => `(${nl(p[0])}, ${nl(p[1])})`, plus = v => v < 0 ? `− ${nl(-v)}` : `+ ${nl(v)}`;
+    if (r(0, 1) === 0) {
+      // Een scheef (gedraaid) vierkant: de zijden lopen niet langs de roosterlijnen.
+      let dx, dy; do { dx = r(1, 4) * kies([1, -1]); dy = r(1, 4) * kies([1, -1]); } while (Math.abs(dx) === Math.abs(dy));
+      const A = [r(-3, 2), r(-3, 2)], B = [A[0] + dx, A[1] + dy], D = [A[0] - dy, A[1] + dx], C = [B[0] - dy, B[1] + dx];
+      return { v: `ABCD is een vierkant. De hoekpunten liggen tegen de klok in: A, B, C, D. Je weet A${pt(A)} en B${pt(B)}. Wat zijn de coördinaten van D?`, soort: 'punt', a: D,
+        hint: 'Hoeveel stappen ga je van A naar B, in x en in y? De zijde AD staat daar loodrecht op en is even lang.',
+        uitleg: [`Van A naar B: ${nl(dx)} in x en ${nl(dy)} in y.`, `De zijde AD is die stap een kwartslag tegen de klok in gedraaid: ${nl(-dy)} in x en ${nl(dx)} in y.`, `D = (${nl(A[0])} ${plus(-dy)}, ${nl(A[1])} ${plus(dx)}) = ${pt(D)}. Controle: C${pt(C)} ligt dan ook op dezelfde afstand van B.`] };
+    }
+    // Parallellogram: het vierde punt vind je met dezelfde stap als bij de overkant.
+    let P; do { const A = [r(-5, 1), r(-4, 1)], u = [r(3, 6), r(-1, 2)], w = [r(-2, 3), r(2, 5)]; P = [A, [A[0] + u[0], A[1] + u[1]], [A[0] + u[0] + w[0], A[1] + u[1] + w[1]], [A[0] + w[0], A[1] + w[1]]]; } while (P[1][1] === P[0][1] && P[3][0] === P[0][0]);
+    const mis = r(0, 3), X = P[mis], vb = P[(mis + 1) % 4], tg = P[(mis + 2) % 4], va = P[(mis + 3) % 4];
+    const gegeven = P.map((p, i) => i === mis ? null : `${namen[i]}${pt(p)}`).filter(Boolean).join(', ');
+    return { v: `In een assenstelsel liggen ${gegeven}. Samen met punt ${namen[mis]} vormen ze parallellogram ABCD. Wat zijn de coördinaten van ${namen[mis]}?`, soort: 'punt', a: X,
+      hint: 'In een parallellogram zijn de overstaande zijden even lang en evenwijdig. Welke stap maak je langs de zijde tegenover het punt dat je zoekt?',
+      uitleg: [`Van ${namen[(mis + 2) % 4]} naar ${namen[(mis + 3) % 4]} is de stap ${nl(va[0] - tg[0])} in x en ${nl(va[1] - tg[1])} in y.`, `Dezelfde stap van ${namen[(mis + 1) % 4]} naar ${namen[mis]}: ${pt(vb)} + (${nl(va[0] - tg[0])}, ${nl(va[1] - tg[1])}) = ${pt(X)}.`, `Dus ${namen[mis]}${pt(X)}.`] };
   };
   F3['C.14'] = () => {
-    const c = kies([[4, 3, 'een rij vierkantjes van lucifers', 'lucifers'], [3, 2, 'een rij driehoekjes van lucifers', 'lucifers'], [6, 5, 'een rij zeshoekjes van rietjes', 'rietjes']]);
+    const c = kies([[4, 3, 'een rij vierkantjes van lucifers', 'lucifers'], [3, 2, 'een rij driehoekjes van lucifers', 'lucifers'], [6, 5, 'een rij zeshoekjes van rietjes', 'rietjes'], [5, 4, 'een rij vijfhoekjes van stokjes', 'stokjes'], [4, 2, 'een rij vierkante tafels tegen elkaar, met aan elke vrije kant één stoel', 'stoelen']]);
     const [s, d, wat, ding] = c, f = n => s + d * (n - 1);
     if (r(0, 1) === 0) {
       const n = kies([15, 20, 25, 30, 40]);
-      return { v: `Je legt ${wat}. Figuur 1 heeft ${f(1)} ${ding}, figuur 2 heeft ${f(2)} en figuur 3 heeft ${f(3)}. Hoeveel ${ding} heeft figuur ${n}?`, soort: 'getal', a: f(n), eenheid: ding,
+      return { v: `Je maakt ${wat}. Figuur 1 heeft ${f(1)} ${ding}, figuur 2 heeft ${f(2)} en figuur 3 heeft ${f(3)}. Hoeveel ${ding} heeft figuur ${n}?`, soort: 'getal', a: f(n), eenheid: ding,
         hint: 'Hoeveel komt er bij elke nieuwe figuur bij? Hoeveel heb je aan het begin?',
-        uitleg: [`Elke figuur komen er ${d} ${ding} bij.`, `Figuur ${n}: ${s} + ${d} × (${n} − 1) = ${s} + ${d * (n - 1)} = ${f(n)}.`, `Fout is: ${n} × ${s} rekenen, want de figuren delen een zijde.`] };
+        uitleg: [`Elke figuur komen er ${d} ${ding} bij.`, `Figuur ${n}: ${s} + ${d} × (${n} − 1) = ${s} + ${d * (n - 1)} = ${f(n)}.`, `Fout is: ${n} × ${s} rekenen, want twee buren in de rij delen een zijde.`] };
     }
     const tot = kies([100, 120, 150, 200]), n = Math.floor((tot - s) / d) + 1;
-    return { v: `Je legt ${wat}. Figuur 1 heeft ${f(1)} ${ding}, figuur 2 heeft ${f(2)} en figuur 3 heeft ${f(3)}. Je hebt ${tot} ${ding}. Wat is het nummer van de grootste figuur die je helemaal kunt leggen?`, soort: 'getal', a: n,
+    return { v: `Je maakt ${wat}. Figuur 1 heeft ${f(1)} ${ding}, figuur 2 heeft ${f(2)} en figuur 3 heeft ${f(3)}. Je hebt ${tot} ${ding}. Wat is het nummer van de grootste figuur die je helemaal kunt maken?`, soort: 'getal', a: n,
       hint: 'Schrijf een regel: aantal = begin + toename × (nummer − 1). Werk dan terug.',
-      uitleg: [`Aantal = ${s} + ${d} × (nummer − 1).`, `${tot} − ${s} = ${tot - s}; ${tot - s} : ${d} = ${nl(rond((tot - s) / d, 2))}, dus hooguit ${n - 1} keer erbij.`, `Figuur ${n} gebruikt ${f(n)} ${ding}; figuur ${n + 1} zou ${f(n + 1)} nodig hebben.`] };
+      uitleg: [`Aantal = ${s} + ${d} × (nummer − 1).`, `${tot} − ${s} = ${tot - s}; ${tot - s} : ${d} ${(tot - s) % d ? '≈' : '='} ${nl(rond((tot - s) / d, 2))}, dus hooguit ${n - 1} keer erbij.`, `Figuur ${n} gebruikt ${f(n)} ${ding}; figuur ${n + 1} zou ${f(n + 1)} nodig hebben.`] };
   };
   F3['D.1'] = () => {
-    const tot = kies([40, 60, 72, 120]), soorten = ['fiets', 'lopend', 'auto', 'bus'];
-    let n; do { const a = r(2, 9), b = r(2, 9), c = r(1, 6); n = [a, b, c].map(x => x * tot / 20); n.push(tot - n.reduce((p, q) => p + q, 0)); } while (n.some(x => x <= 0 || !Number.isInteger(x)));
-    const i = r(0, 3), a = rond(n[i] / tot * 360, 1);
-    return { v: `Een school vraagt aan ${tot} leerlingen hoe ze naar school komen. De uitkomsten komen in een cirkeldiagram. Hoeveel graden is de sector voor "${soorten[i]}"?` + tabel(['Vervoer', ...soorten], [['Aantal leerlingen', ...n.map(String)]]), soort: 'getal', a, eenheid: '°',
-      hint: 'De hele cirkel is 360° en hoort bij alle leerlingen samen.',
-      uitleg: [`Het deel "${soorten[i]}": ${n[i]} van de ${tot} = ${nl(rond(n[i] / tot, 4))}.`, `${nl(rond(n[i] / tot, 4))} × 360° = ${nl(a)}°.`, `Controle: alle sectoren samen zijn ${tot} leerlingen = 360°.`] };
+    if (r(0, 1) === 0) {
+      // Stijging aflezen uit een staafdiagram: welke maand groeide het meest ten opzichte van de maand ervoor?
+      const mnd = ['sep', 'okt', 'nov', 'dec', 'jan', 'feb'], vol = ['september', 'oktober', 'november', 'december', 'januari', 'februari'];
+      let w, st, i; do { w = mnd.map(() => r(4, 15) * 10); st = w.slice(1).map((x, k) => x - w[k]); i = st.indexOf(Math.max(...st)); } while (st[i] <= 0 || st.filter(x => x === st[i]).length > 1 || w.indexOf(Math.max(...w)) === i + 1);
+      const goed = vol[i + 1], hoog = vol[w.indexOf(Math.max(...w))];
+      const opties = [...new Set([goed, hoog, ...schud(vol.slice(1))])].slice(0, 4);
+      return { v: 'Het staafdiagram laat zien hoeveel boeken er per maand uit de schoolbibliotheek zijn geleend. In welke maand was de stijging ten opzichte van de maand ervoor het grootst?' + staaf('Geleende boeken per maand', mnd, w, 'boeken'), soort: 'mc', a: goed, opties: schud(opties),
+        hint: 'Let op: de vraag gaat niet over de hoogste staaf, maar over het grootste verschil met de staaf ervoor.',
+        uitleg: [`Lees elke staaf af: ${mnd.map((m, k) => `${m} ${w[k]}`).join(', ')}.`, `Verschil met de maand ervoor: ${mnd.slice(1).map((m, k) => `${m} ${st[k] > 0 ? '+' : ''}${st[k]}`).join(', ')}.`, `De grootste stijging is +${st[i]}, in ${goed}. De hoogste staaf (${hoog}) is iets anders.`] };
+    }
+    // Mediaan uit een staafdiagram met aantallen.
+    let f, n, lijst, med, mod; do { f = [0, 1, 2, 3, 4, 5].map(() => r(1, 6) * 2); n = f.reduce((a, b) => a + b, 0); lijst = []; f.forEach((x, k) => { for (let j = 0; j < x; j++) lijst.push(k); }); med = (lijst[n / 2 - 1] + lijst[n / 2]) / 2; mod = f.indexOf(Math.max(...f)); } while (f.filter(x => x === f[mod]).length > 1 || med === mod);
+    return { v: 'In een klas is gevraagd hoeveel boeken iedereen deze maand heeft gelezen. Het staafdiagram laat zien hoeveel leerlingen elk aantal boeken lazen. Wat is de mediaan van het aantal gelezen boeken?' + staaf('Aantal leerlingen per aantal gelezen boeken', ['0', '1', '2', '3', '4', '5'], f, 'leerlingen'), soort: 'getal', a: med, eenheid: 'boeken',
+      hint: 'Tel eerst hoeveel leerlingen er zijn. De mediaan is de middelste waarde als je alle leerlingen op volgorde zet. De hoogste staaf is de modus, niet de mediaan.',
+      uitleg: [`Aantal leerlingen: ${f.join(' + ')} = ${n}.`, `Bij een even aantal liggen leerling ${n / 2} en ${n / 2 + 1} in het midden. Tel de staven op van links: leerling ${n / 2} las ${lijst[n / 2 - 1]} en leerling ${n / 2 + 1} las ${lijst[n / 2]} boeken.`, `Mediaan: ${med === Math.round(med) ? med : `(${lijst[n / 2 - 1]} + ${lijst[n / 2]}) : 2 = ${nl(med)}`} boeken. De modus is ${mod}, want die staaf is het hoogst.`] };
   };
   Object.keys(F3).forEach(k => { const f = F3[k]; F3[k] = () => { const q = f(); if (q.a === 1 && ENKEL[q.eenheid]) { const mv = q.eenheid; q.eenheid = ENKEL[mv]; q.uitleg = q.uitleg.map(x => String(x).replace(new RegExp('(^|[^0-9,])1 ' + mv + '\\b', 'g'), (m, voor) => voor + '1 ' + ENKEL[mv])); } return q; }; });
   // Aanpak per eindterm: getoond bij de uitwerking, naast de stappen en de eindterm zelf.

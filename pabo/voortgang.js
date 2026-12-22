@@ -10,7 +10,7 @@
   const lees = k => { try { return JSON.parse(localStorage.getItem(k)) || null; } catch (e) { return null; } };
   const laad = src => new Promise((ok, nee) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = nee; document.body.appendChild(s); });
   const TOETSEN = [
-    { id: 'rekentoets', naam: 'Rekentoets (RWT)', icoon: 'rekenen', tempo: true, n: 'Alle 37 eindtermen', proef: '55 opgaven in 2 uur', sleutel: 'pabo-rwt-v1', veld: 'et', data: '../rwt-vragen.js?v=7' },
+    { id: 'rekentoets', naam: 'Rekentoets (RWT)', icoon: 'rekenen', tempo: true, n: 'Alle 37 eindtermen', proef: '55 opgaven in 2 uur', sleutel: 'pabo-rwt-v1', veld: 'et', data: '../rwt-vragen.js?v=11' },
     { id: 'aardrijkskunde', proef: '60 vragen in 120 minuten', naam: 'Aardrijkskunde', icoon: 'aardrijkskunde', sleutel: 'pabo-ak-v1', veld: 'g', data: '../tt-aardrijkskunde.js?v=14' },
     { id: 'geschiedenis', proef: '60 vragen in 120 minuten', naam: 'Geschiedenis', icoon: 'geschiedenis', sleutel: 'pabo-gs-v1', veld: 'g', data: '../tt-geschiedenis.js?v=14' },
     { id: 'natuur-en-techniek', proef: '60 vragen in 120 minuten', naam: 'Natuur en techniek', icoon: 'natuur', sleutel: 'pabo-nt-v1', veld: 'g', data: '../tt-natuur-en-techniek.js?v=12' }

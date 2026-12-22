@@ -1,12 +1,12 @@
 /* Pabo op Niveau: echt groepsoverzicht voor opleidingen (grote ronde 22-12-2026).
-   De docent vult de docentcode in; de server geeft alleen totalen per toets en per cirkel terug, en pas vanaf 5 studenten.
-   Er staan geen namen of losse studenten in. De code blijft alleen in deze tab bewaard (sessionStorage).
+   De docent vult de docentcode in; de server geeft alleen afgeronde totalen per toets en per cirkel terug (op tientallen),
+   pas vanaf 10 studenten, en ververst het overzicht hooguit één keer per dag. Er staan geen namen of losse studenten in. De code blijft alleen in deze tab bewaard (sessionStorage).
    Zelfde cirkels als Mijn dashboard (PH.ring en PH.CIRKELS uit herhaal.js). Buiten op-niveau.nl (testen) komt het
    antwoord uit window.POVZ_NEP. */
 (function () {
   'use strict';
   const PH = window.PH, el = document.getElementById('overzicht'), form = document.getElementById('docentForm'), mld = document.getElementById('docentMelding');
-  if (!PH || !el || !form) return;
+  if (!PH) return;
   const ADRES = 'https://pgdnappzbdlukhtjpkhk.supabase.co/functions/v1/teller';
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const TOETSEN = [
@@ -30,14 +30,13 @@
     const namen = PH.CIRKELS[def.id] || [];
     const cirkels = x.cirkels.map((c, k) => {
       const naam = (namen[k] || {}).naam || '';
-      const breed = c.niv.map(n => Math.round(100 * n / x.n));
       return `<div class="p-ringvak">${PH.ring(c.gem, naam)}<span class="p-ringnaam">${esc(naam)}</span>
-        <span class="p-vg-balk p-od-balk" role="img" aria-label="${c.niv[0]} op niveau 1, ${c.niv[1]} op niveau 2, ${c.niv[2]} op niveau 3">${breed.map((b, j) => b ? `<span class="${nivKleur[j]} p-od-w${Math.round(b / 5) * 5}"></span>` : '').join('')}</span>
-        <small class="p-od-tel">${c.niv[0]} · ${c.niv[1]} · ${c.niv[2]}</small></div>`;
+        <span class="p-vg-balk p-od-balk" role="img" aria-label="ongeveer ${c.pct[0]}% op niveau 1, ${c.pct[1]}% op niveau 2, ${c.pct[2]}% op niveau 3">${c.pct.map((b, j) => b ? `<span class="${nivKleur[j]} p-od-w${Math.round(b / 5) * 5}"></span>` : '').join('')}</span>
+        <small class="p-od-tel">${c.pct[0]}% · ${c.pct[1]}% · ${c.pct[2]}%</small></div>`;
     }).join('');
-    return `<div class="p-kaart p-od-toets"><div class="p-vg-kop"><h3>${esc(def.naam)}</h3><small>${x.n} studenten met de instaptoets gedaan</small></div>
+    return `<div class="p-kaart p-od-toets"><div class="p-vg-kop"><h3>${esc(def.naam)}</h3><small>${x.n} of meer studenten met de instaptoets gedaan</small></div>
       <div class="p-ringen">${cirkels}</div>
-      <p class="p-vg-tel"><span><i class="p-stip groen"></i>Gemiddeld toetsklaar (groen): ${x.groen}</span><span>Proefexamens gemaakt: ${x.proef}</span></p></div>`;
+      <p class="p-vg-tel"><span><i class="p-stip groen"></i>Toetsklaar (groen): ongeveer ${x.groen}%</span><span>Proefexamens per student: gemiddeld ${String(x.proef).replace('.', ',')}</span></p></div>`;
   }
 
   function aandacht(r) {
@@ -45,30 +44,35 @@
     TOETSEN.forEach(def => {
       const x = r.toetsen.find(t => t.toets === def.t);
       if (!x || !x.genoeg) return;
-      x.cirkels.forEach((c, k) => rijen.push({ def, naam: ((PH.CIRKELS[def.id] || [])[k] || {}).naam || '', gem: c.gem, laag: c.niv[0] }));
+      x.cirkels.forEach((c, k) => rijen.push({ def, naam: ((PH.CIRKELS[def.id] || [])[k] || {}).naam || '', gem: c.gem, laag: c.pct[0] }));
     });
     rijen.sort((a, b) => a.gem - b.gem);
-    return rijen.slice(0, 4).map(x => `<li><span><b>${esc(x.def.naam)} · ${esc(x.naam)}</b><span class="p-od-sub">${x.laag} ${x.laag === 1 ? 'student' : 'studenten'} nog op niveau 1.</span></span><small>${x.gem}%</small></li>`).join('');
+    return rijen.slice(0, 4).map(x => `<li><span><b>${esc(x.def.naam)} · ${esc(x.naam)}</b><span class="p-od-sub">Ongeveer ${x.laag}% van de groep nog op niveau 1.</span></span><small>${x.gem}%</small></li>`).join('');
   }
 
-  function toon(r) {
+  function toon(r, doel) {
+    const el = doel || document.getElementById('overzicht');
     const n = r.studenten, groen = r.toetsen.find(t => t.toets === 'rwt');
     const lijst = aandacht(r);
     el.innerHTML = `
       <h2 class="p-od-kop">${esc(r.opleiding)} · ${esc(r.groep)}</h2>
       <div class="p-od-tegels">
-        <div class="p-kaart"><b>${n == null ? `< ${r.min}` : n}</b><span>studenten doen mee</span></div>
-        <div class="p-kaart"><b>${r.actief == null ? '–' : r.actief}</b><span>de laatste 14 dagen geoefend</span></div>
+        <div class="p-kaart"><b>${n == null ? `< ${r.min}` : n + '+'}</b><span>studenten doen mee</span></div>
+        <div class="p-kaart"><b>${r.actief == null ? '–' : typeof r.actief === 'number' ? r.actief + '+' : '< 5'}</b><span>de laatste 14 dagen geoefend</span></div>
         <div class="p-kaart"><b>${r.toetsen.filter(t => t.genoeg).length} van 4</b><span>toetsen met genoeg studenten</span></div>
-        <div class="p-kaart"><b>${groen && groen.genoeg ? groen.groen : '–'}</b><span>gemiddeld groen op de RWT</span></div>
+        <div class="p-kaart"><b>${groen && groen.genoeg ? '± ' + groen.groen + '%' : '–'}</b><span>toetsklaar (groen) op de RWT</span></div>
       </div>
       <h2 class="p-od-kop">Per toets</h2>
-      <p class="p-od-uitleg">De cirkel is het gemiddelde van de groep, net als op Mijn dashboard van de student. Het balkje eronder telt de studenten per niveau (rood · oranje · groen).</p>
+      <p class="p-od-uitleg">De cirkel is het gemiddelde van de groep, net als op Mijn dashboard van de student. Het balkje eronder laat zien welk deel van de groep op elk niveau zit (rood · oranje · groen). Alle getallen zijn afgerond op tientallen, zodat niemand apart te herkennen is.</p>
       <div class="p-vgd">${TOETSEN.map(def => toetsKaart(def, r.toetsen.find(t => t.toets === def.t), r.min)).join('')}</div>
       ${lijst ? `<h2 class="p-od-kop">Extra aandacht nodig</h2>
       <div class="p-kaart"><p class="p-od-uitleg">De vier onderdelen waar de groep het laagst scoort. Handig om in een werkcollege samen te bespreken.</p><ul class="p-vg-lijst">${lijst}</ul></div>` : ''}
-      <p class="p-voet">Studenten doen mee door de groepscode in te vullen op Mijn dashboard. Ze kunnen altijd stoppen met delen; hun scores gaan dan meteen uit dit overzicht. Gegevens die langer dan 180 dagen niet zijn bijgewerkt, tellen niet meer mee.</p>`;
+      <p class="p-voet">Studenten doen vrijwillig mee door de groepscode in te vullen op Mijn dashboard. Ze kunnen altijd stoppen met delen; hun scores worden dan meteen gewist. Dit overzicht wordt hooguit één keer per dag bijgewerkt, en alleen als er minstens 3 studenten zijn veranderd. Gegevens die 180 dagen niet zijn bijgewerkt, worden gewist.</p>`;
   }
+
+  // ook gebruikt door de demo (opleidingen/demo.js), zodat de demo precies laat zien wat het echte overzicht toont
+  window.POVZ = { toon };
+  if (!el || !form) return;
 
   async function laad(code) {
     mld.textContent = 'Overzicht ophalen…';
