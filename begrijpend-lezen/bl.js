@@ -841,7 +841,9 @@ const BL_KENNIS = {
   economie: [['burgerschap', 'Meer over geld en werk.']]
 };
 function kennisVakken(tekst){
-  const g = B.groep || tekst.niv + 2;
+  // De vakken tellen 3-8 = groep 3-8 en 9-14 = klas 1-6. Begrijpend Lezen telt de bovenbouw apart: havo 4 = 13, havo 5 = 14,
+  // vwo 4 = 15, vwo 5 = 16, vwo 6 = 17. Omrekenen naar het leerjaar: havo 4 en vwo 4 = klas 4 (12), enzovoort.
+  const g = ({ 13: 12, 14: 13, 15: 12, 16: 13, 17: 14 })[B.groep] || B.groep || tekst.niv + 2;
   return (BL_KENNIS[tekst.thema] || []).map(([id, zin]) => Object.assign({ id, zin }, BL_VAK[id])).filter(v => v.naam && g >= v.van && g <= v.tot)
     .map(v => Object.assign(v, { url: v.url + '?groep=' + g }));
 }

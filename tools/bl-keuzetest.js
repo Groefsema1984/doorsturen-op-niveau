@@ -31,6 +31,8 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
     uit.kennis=kw.length===2&&kw.some(h=>h==='https://topoopniveau.nl/?groep=5')&&kw.some(h=>h==='https://geschiedenisopniveau.nl/?groep=5');
     rond(reeks('verhalen')[0]); uit.kennisNiet=kv().length===0;
     uit.kennisBereik=BL_TEKSTEN.filter(t=>!t.toets&&!t.instap).every(t=>kennisVakken(t).every(v=>/^https:\/\/[a-z]+opniveau\.nl\/\?groep=\d+$/.test(v.url)));
+    { const g0=B.groep; B.groep=15; const kb=kennisVakken({thema:'rechtsstaat',niv:10}); B.groep=17; const k6=kennisVakken({thema:'recht',niv:12}); B.groep=g0;
+      uit.kennisKlas=kb.length===1&&/burgerschapopniveau\.nl\/\?groep=12$/.test(kb[0].url)&&k6.length===1&&/groep=14$/.test(k6[0].url) }
     uit.kennisNietBewaard=!/topoopniveau|kennis/.test(localStorage.getItem('opn-bl'));
     // nieuws van de maand: kaart bovenaan voor de eigen leesband, na de houdbaarheidsdatum weg (datum hier vastgezet, zodat de test niet verloopt)
     const nws=BL_TEKSTEN.filter(t=>t.nieuws); nws.forEach(t=>t.tot='2999-12-31'); thuis();
@@ -56,6 +58,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(r.kennis,'na een tekst over water: links naar Topo en Geschiedenis met de groep');
   ok(r.kennisNiet,'bij een verhaal geen link naar een ander vak');
   ok(r.kennisBereik,'alle links gaan naar een vaksite van Op Niveau, met alleen de groep erbij');
+  ok(r.kennisKlas,'havo/vwo-bovenbouw gaat als leerjaar naar het vak (vwo 4 = klas 4 = 12, vwo 6 = 14)');
   ok(r.kennisNietBewaard,'de links worden niet bewaard');
   ok(r.nieuws,'nieuws van de maand staat bovenaan voor de eigen leesband');
   ok(r.nieuwsStart,'de nieuwskaart start de nieuwstekst');

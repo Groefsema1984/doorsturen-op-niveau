@@ -1,0 +1,17 @@
+# Begrijpend Lezen: elke maandag controleren of het nieuws van de maand nog geldig is (ook over een week).
+# Faalt de run, dan moet er een nieuwe nieuwstekst komen (zie tools/bl-nieuwscheck.js). Draait vóór de maandagmonitor van 05:05.
+name: Nieuws van de maand
+on:
+  schedule:
+    - cron: '0 4 * * 1'
+  workflow_dispatch:
+jobs:
+  nieuws:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Is er een geldige nieuwstekst voor elke leesband?
+        run: node tools/bl-nieuwscheck.js

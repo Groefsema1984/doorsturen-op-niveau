@@ -235,7 +235,7 @@ const BL_TEKSTEN = [
   { id: 'wat-a1', thema: 'water', niv: 3, nr: 1, titel: 'Een land met natte voeten', struct: 'opsomming',
     sam: 'Nederland ligt laag, en daarom houden dijken het water tegen en pompen gemalen het regenwater weg.',
     al: [
-      ['Nederland is een laag land.', 'Ongeveer een kwart van ons land ligt zelfs onder de zeespiegel.', 'Zonder dijken en duinen zou veel van Nederland vaak onder water staan.'],
+      ['Nederland is een laag land.', 'Ongeveer een kwart van ons land ligt zelfs onder de zeespiegel.', 'Zonder dijken zou een groot deel van ons land onder water staan.'],
       ['Een dijk is een lange, hoge wal van zand en klei.', 'Hij houdt het water van de zee of van een rivier tegen.', 'Achter de dijk kunnen mensen wonen, werken en spelen.'],
       ['Toch blijft het water een gevaar.', 'Bij een zware storm kan de zee hoog opkomen.', 'Daarom controleren mensen de dijken steeds.', 'Zien ze een zwakke plek, dan maken ze die meteen sterker.'],
       ['Ook het regenwater moet weg.', 'Vroeger pompten windmolens het water uit de lage stukken land.', 'Nu doen grote pompen dat.', 'Zo’n gebouw met pompen heet een gemaal.']
@@ -245,7 +245,7 @@ const BL_TEKSTEN = [
         ok: [[1, 0]], al: 1,
         hint: 'Lees alinea 2. Welke zin zegt wat het is?',
         uitleg: 'De zin "Een dijk is een lange, hoge wal van zand en klei." legt het woord uit.' },
-      { vh: 'verwijzen', vorm: 'mc', v: 'In alinea 2 staat: "Hij houdt het water tegen." Wie of wat is "Hij"?',
+      { vh: 'verwijzen', vorm: 'mc', v: 'Lees de tweede zin van alinea 2. Wie of wat is "Hij"?',
         o: [{ t: 'De dijk', ok: 1 }, { t: 'De zee', f: 'verwijs' }, { t: 'De rivier', f: 'verwijs' }, { t: 'Nederland', f: 'verwijs' }],
         bw: [1, 0], hint: 'Kijk naar de zin ervoor. Waar gaat die zin over?',
         uitleg: 'De zin ervoor gaat over een dijk. Een dijk houdt het water tegen, dus "Hij" is de dijk.' },
@@ -268,7 +268,7 @@ const BL_TEKSTEN = [
   { id: 'wat-a2', thema: 'water', niv: 3, nr: 2, titel: 'De nacht van de storm', struct: 'tijd',
     sam: 'In 1953 braken bij een zware storm de dijken door, en daarna bouwde Nederland de Deltawerken.',
     al: [
-      ['In de nacht naar 1 februari 1953 stormde het heel hard.', 'De wind blies het zeewater hoog op tegen de kust.', 'Dat was in Zeeland, Zuid-Holland en Noord-Brabant.', 'Veel mensen lagen te slapen.'],
+      ['In de nacht van 31 januari 1953 stormde het heel hard.', 'De wind blies het zeewater hoog op tegen de kust.', 'Dat was in Zeeland, Zuid-Holland en Noord-Brabant.', 'Veel mensen lagen te slapen.'],
       ['Op heel veel plekken braken de dijken door.', 'Het water stroomde de dorpen in.', 'Mensen klommen op zolders en daken om zich te redden.', 'Sommigen moesten daar dagen wachten op hulp.'],
       ['Bij deze watersnoodramp kwamen 1836 mensen om het leven.', 'Ook verdronken er heel veel koeien, paarden en andere dieren.', 'Tienduizenden huizen raakten beschadigd.'],
       ['Na de ramp wilde Nederland zoiets nooit meer meemaken.', 'Daarom werden de Deltawerken gebouwd.', 'Dat zijn grote dammen en stormvloedkeringen.', 'Een stormvloedkering is een soort enorme deur in het water.', 'Bij zware storm gaat die deur dicht.']
@@ -617,7 +617,7 @@ BL_TEKSTEN.push(
       ['Op een kruispunt komen wegen bij elkaar.', 'Soms rijden er van twee kanten tegelijk mensen naartoe.', 'Wie mag er dan als eerste door?', 'Dat staat in de verkeersregels, zodat niemand hoeft te raden.'],
       ['Zijn er geen borden of strepen, dan is het een gelijkwaardig kruispunt.', 'Daar geldt een simpele regel: verkeer van rechts gaat voor.', 'Komt er iemand van rechts, dan wacht jij dus.'],
       ['Vaak staan er wel witte driehoekjes op de weg.', 'Die heten haaientanden.', 'Wijzen de punten naar jou, dan laat jij iedereen voorgaan.', 'Het maakt dan niet uit van welke kant de ander komt.'],
-      ['Kijk op een kruispunt altijd links, rechts en nog een keer links.', 'Doe dat ook met voorrang, want niet iedereen let goed op.']
+      ['Kijk op een kruispunt altijd links, rechts en nog een keer links.', 'Kijk ook als je voorrang hebt, want niet iedereen let goed op.']
     ],
     vragen: [
       { vh: 'woord', vorm: 'mc', v: 'Wat zijn haaientanden?',
@@ -648,7 +648,7 @@ BL_TEKSTEN.push(
     sam: 'Een vrachtwagenchauffeur kan je in de dode hoek niet zien, dus wacht nooit vlak rechts naast een vrachtwagen.',
     al: [
       ['Een vrachtwagenchauffeur zit hoog in zijn cabine.', 'Hij heeft veel spiegels, maar toch kan hij niet alles zien.', 'Vlak naast en voor de vrachtwagen zijn plekken die hij niet ziet.', 'Zo’n plek heet een dode hoek.'],
-      ['Vooral rechts naast de vrachtwagen is het gevaarlijk.', 'Slaat de vrachtwagen rechtsaf, dan kan hij een fietser daar raken.', 'De chauffeur heeft die fietser dan niet gezien.', 'Zulke ongelukken gebeuren helaas nog elk jaar.'],
+      ['Vooral rechts naast de vrachtwagen is het gevaarlijk.', 'Slaat de vrachtwagen rechtsaf, dan kan hij daar een fietser raken.', 'De chauffeur heeft die fietser dan niet gezien.', 'Zulke ongelukken gebeuren helaas nog elk jaar.'],
       ['Wacht je bij een kruispunt naast een vrachtwagen?', 'Blijf dan een eindje achter de vrachtwagen staan.', 'Of sta ver genoeg ervoor, zodat de chauffeur je goed ziet.', 'Zie je de chauffeur in zijn spiegel, dan ziet hij je meestal.', 'Wacht dus nooit vlak rechts naast een vrachtwagen.']
     ],
     vragen: [
@@ -792,8 +792,8 @@ BL_TEKSTEN.push(
   { id: 'toets-a1', thema: 'toets', niv: 4, toets: 3, nr: 1, titel: 'Van loopmachine tot fiets',
     al: [
       ['De eerste fiets had geen trappers.', 'In 1817 bedacht de Duitser Karl Drais een houten loopmachine.', 'Je zette je af met je voeten, zoals op een loopfietsje.', 'Mensen noemden hem ook wel een draisine.'],
-      ['Ongeveer vijftig jaar later kwamen er fietsen met trappers aan het voorwiel.', 'Om sneller te gaan, maakten de bouwers dat voorwiel steeds groter.', 'Zo kwam de hoge bi, met een enorm voorwiel en klein achterwiel.', 'Hard rijden kon wel, maar wie viel, viel van grote hoogte.'],
-      ['Rond 1885 kwam er een veiliger fiets.', 'Hij had twee even grote wielen en een ketting naar achteren.', 'Die fiets was veilig en lijkt al op de fiets van nu.', 'Daardoor werd fietsen iets voor iedereen.', 'Een paar jaar later kwamen er ook banden met lucht erin.'],
+      ['Ongeveer vijftig jaar later kwamen er fietsen met trappers aan het voorwiel.', 'Om sneller te gaan, maakten de bouwers dat voorwiel steeds groter.', 'Zo ontstond de hoge bi: een enorm voorwiel, een klein achterwiel.', 'Hard rijden kon wel, maar wie viel, viel van grote hoogte.'],
+      ['Rond 1885 kwam er een veiliger fiets.', 'Hij had twee even grote wielen en een ketting naar het achterwiel.', 'Die fiets was veilig en lijkt al op de fiets van nu.', 'Daardoor werd fietsen iets voor iedereen.', 'Een paar jaar later kwamen er ook banden met lucht erin.'],
       ['Tegenwoordig zijn er in Nederland meer fietsen dan inwoners.', 'Veel kinderen fietsen elke dag naar school.', 'Nederland is echt een fietsland.', 'Fietsen is gezond, goedkoop en goed voor het milieu.']
     ],
     vragen: [
@@ -805,7 +805,7 @@ BL_TEKSTEN.push(
         hint: '', uitleg: 'De tekst begint in 1817. Hij gaat via de hoge bi naar 1885 en eindigt bij nu.' },
       { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 3 staat "Die fiets was veilig". Klik op het woord waar "Die fiets" naar verwijst.',
         ok: [[2, 0, 'fiets']], al: 2, hint: '',
-        uitleg: '"Die fiets" verwijst naar de veiligere fiets uit de zin ervoor. Die had twee even grote wielen.' },
+        uitleg: '"Die fiets" is de veiligere fiets van het begin van alinea 3. Die had twee even grote wielen.' },
       { vh: 'infereren', vorm: 'mc', v: 'Waarom was de hoge bi gevaarlijk?',
         o: [{ t: 'Je zat hoog, dus een val was zwaar.', ok: 1 }, { t: 'Hij had geen trappers en geen rem.', f: 'verkeerdeplek' }, { t: 'Hij was helemaal van zwaar hout gemaakt.', f: 'verkeerdeplek' }, { t: 'Hij had een ketting.', f: 'verkeerdeplek' }],
         bw: [1, 3], hint: '', uitleg: 'Door het enorme voorwiel zat je hoog. "Wie viel, viel van grote hoogte."' },
@@ -1170,8 +1170,8 @@ BL_TEKSTEN.push(
   { id: 'dw-a3', thema: 'winter', niv: 3, nr: 3, titel: 'Help de vogels in de winter', struct: 'opsomming',
     sam: 'Je kunt vogels in de winter helpen met goed voer, water en een schone voederplek.',
     al: [
-      ['Bij vorst en sneeuw vinden vogels moeilijk eten.', 'Insecten zitten verstopt en de grond is hard.', 'Met een beetje hulp komen ze de winter beter door.'],
-      ['Je kunt vogels zaadjes, pinda’s of een vetbol geven.', 'Haal wel eerst het plastic netje van de vetbol af.', 'Vogels kunnen met hun pootjes in dat netje vast komen te zitten.', 'Brood is geen goed voer, want er zit weinig in voor vogels.'],
+      ['Bij vorst en sneeuw kunnen vogels moeilijk eten vinden.', 'Insecten zitten verstopt en de grond is hard.', 'Met een beetje hulp komen ze de winter beter door.'],
+      ['Je kunt vogels zaadjes, pinda’s of een vetbol geven.', 'Haal wel eerst het plastic netje van de vetbol af.', 'Vogels kunnen met hun pootjes in dat netje vast komen te zitten.', 'Brood is geen goed voer, want er zit weinig voeding in.'],
       ['Ook water is belangrijk.', 'Als alles bevroren is, kunnen vogels nergens drinken.', 'Zet daarom een bakje water neer en ververs het elke dag.'],
       ['Houd de voederplek schoon.', 'Vogels kunnen elkaar via vies voer ziek maken.', 'Maak het voederhuisje dus vaak schoon en gooi oud voer weg.']
     ],
@@ -2600,7 +2600,7 @@ BL_TEKSTEN.push(
       ['Een hommel is ook een bij.', 'Hij is dikker dan een honingbij en heeft een harige vacht.', 'Die vacht is vaak zwart, geel en wit, of bruin.'],
       ['Hommels kunnen beter tegen de kou dan veel andere insecten.', 'Dat komt doordat ze zichzelf kunnen opwarmen.', 'Ze laten spieren in hun borststuk trillen, zonder dat de vleugels bewegen.', 'Zo worden ze warm genoeg om te vliegen.', 'Daarom vliegen hommels al vroeg in het voorjaar en op koude dagen.'],
       ['Een hommelvolk is veel kleiner dan een volk honingbijen.', 'Er wonen meestal maar een paar honderd hommels in één nest.', 'Zo\'n nest zit vaak onder de grond, bijvoorbeeld in een oud muizenhol.'],
-      ['Aan het eind van de zomer gaat bijna het hele volk dood.', 'Alleen de jonge koninginnen blijven over.', 'Zij kruipen in de grond en houden een winterslaap.', 'In het voorjaar begint elke koningin helemaal alleen een nieuw volk.', 'Zo overleeft het hommelvolk de koude winter.']
+      ['Aan het eind van de zomer gaat bijna het hele volk dood.', 'Alleen de jonge koninginnen blijven over.', 'Zij kruipen in de grond en houden een winterslaap.', 'In het voorjaar begint elke koningin helemaal alleen een nieuw volk.', 'Zo begint er elk voorjaar weer een nieuw hommelvolk.']
     ],
     vragen: [
       { vh: 'structuur', vorm: 'schema', v: 'Vul het schema in: waar gaat elke alinea over?',
@@ -2668,7 +2668,7 @@ BL_TEKSTEN.push(
       ['Honing begint in een bloem.', 'Een werkster zuigt nectar op met haar tong.', 'Ze bewaart de nectar in een soort tweede maag: de honingmaag.', 'Als die vol is, vliegt ze terug naar de kast.'],
       ['In de kast geeft ze de nectar door aan andere bijen.', 'Die doen hem in de hokjes van de raat.', 'Nectar is nog heel waterig.', 'Daarom wapperen de bijen met hun vleugels boven de hokjes.', 'Zo verdampt er water en wordt de nectar dikker.'],
       ['Is de honing dik genoeg, dan sluiten de bijen het hokje af.', 'Dat doen ze met een dekseltje van was.', 'Nu kan de honing lang goed blijven.', 'Het is de wintervoorraad van het volk.'],
-      ['De imker haalt de ramen met afgesloten hokjes uit de kast.', 'Hij snijdt de dekseltjes eraf.', 'Dan zet hij de ramen in een slinger.', 'Die draait heel snel rond, waardoor de honing eruit vliegt.', 'Daarna kan de honing in potten.', 'De imker laat altijd genoeg honing of suikerwater achter.', 'Zo komen de bijen de winter door.', 'Zelfgemaakte honing verkopen imkers vaak op markten of aan huis.']
+      ['De imker haalt de ramen met afgesloten hokjes uit de kast.', 'Hij snijdt de dekseltjes eraf.', 'Dan zet hij de ramen in een slinger.', 'Die draait heel snel rond, waardoor de honing eruit vliegt.', 'Daarna kan de honing in potten.', 'De imker laat altijd genoeg honing of suikerwater achter.', 'Zo komen de bijen de winter door.', 'Imkers verkopen hun honing vaak op markten of aan huis.']
     ],
     vragen: [
       { vh: 'structuur', vorm: 'mc', v: 'Hoe is deze tekst opgebouwd?',
@@ -2762,7 +2762,7 @@ BL_TEKSTEN.push(
   { id: 'n4-wat-3', thema: 'water', niv: 4, nr: 3, titel: 'De jongen met zijn vinger in de dijk', struct: 'tijd',
     sam: 'Het verhaal van Hansje Brinker is niet echt gebeurd, maar door de toeristen kwam er toch een beeld van hem.',
     al: [
-      ['Veel mensen in het buitenland kennen het verhaal van Hansje Brinker.', 'Hansje loopt op een avond langs een dijk.', 'Opeens ziet hij een klein gat waar water door sijpelt.', 'Hij weet: doet niemand iets, dan breekt de dijk straks door.'],
+      ['Veel mensen in het buitenland kennen het verhaal van Hansje Brinker.', 'Hansje loopt op een avond langs een dijk.', 'Opeens ziet hij een klein gat waar water door sijpelt.', 'Hij weet: anders wordt het gat groter en breekt de dijk.'],
       ['Hansje stopt zijn vinger in het gat.', 'Zo blijft hij de hele koude nacht zitten.', 'De volgende ochtend vinden de mensen uit het dorp hem.', 'Ze maken de dijk weer dicht.', 'Hansje heeft het dorp gered.'],
       ['Toch is het verhaal niet echt gebeurd.', 'Het staat in een boek uit 1865.', 'De Amerikaanse schrijfster Mary Mapes Dodge schreef het.', 'Toen ze het schreef, was ze zelf nog nooit in Nederland geweest.', 'In het boek heeft de jongen bij de dijk geen naam.', 'Later noemden mensen hem Hansje Brinker, naar de hoofdpersoon van het boek.', 'In Nederland kenden lange tijd maar weinig mensen het verhaal.'],
       ['Steeds meer toeristen vroegen naar Hansje, dus kwam er toch een beeld.', 'Dat staat in Spaarndam, bij Haarlem.', 'Het verhaal laat goed zien hoe belangrijk dijken voor Nederland zijn.']
@@ -2819,7 +2819,7 @@ BL_TEKSTEN.push(
       { vh: 'bewaken', vorm: 'mc', v: 'Waarom hoef je niet alle borden uit je hoofd te kennen?',
         o: [{ t: 'Vorm en kleur vertellen vaak al wat een bord betekent.', ok: 1 }, { t: 'Er staan maar weinig borden langs de weg in een dorp.', f: 'eigen' }, { t: 'Kinderen hoeven niet op borden te letten.', f: 'eigen' }, { t: 'Alle borden zijn blauw.', f: 'eigen' }],
         bw: [0, 2], hint: 'Lees alinea 1.',
-        uitleg: 'In alinea 1 staat: let op de vorm en de kleur. Dan weet je vaak al wat een bord betekent.' },
+        uitleg: 'Door vorm en kleur weet je vaak al wat een bord betekent. Dat staat in alinea 1.' },
       { vh: 'bewaken', vorm: 'wn', v: 'Een vierkant blauw bord geeft informatie.', ok: 'staat',
         hint: 'Welke vormen van borden worden in de tekst genoemd?',
         uitleg: 'De tekst noemt ronde borden en driehoeken. Over vierkante borden staat niets.' }
@@ -2933,7 +2933,7 @@ BL_TEKSTEN.push(
       ['Als jongen las André Kuipers al graag boeken over de ruimte.', 'Hij droomde ervan om zelf ooit naar boven te gaan.', 'Eerst werd hij arts.', 'Daarna onderzocht hij wat de ruimte met je lichaam doet.'],
       ['In 2004 ging zijn droom in vervulling.', 'Met een Russische raket vloog hij naar het internationale ruimtestation ISS.', 'Daar bleef hij ongeveer elf dagen.'],
       ['In december 2011 ging hij opnieuw.', 'Deze keer bleef hij ruim een half jaar in het ruimtestation.', 'Hij deed proeven, maakte foto\'s van de aarde en sprak met schoolkinderen.', 'In het ruimtestation werkte hij samen met astronauten uit andere landen.'],
-      ['Vanuit de ruimte zag André hoe dun onze luchtlaag is.', 'Hij zag ook hoe groot steden zijn en hoe snel bossen verdwijnen.', 'Sindsdien vertelt hij overal dat we zuinig moeten zijn op onze planeet.', 'Een andere planeet om op te wonen hebben we namelijk niet.', 'Daar denkt André nog elke dag aan.']
+      ['Vanuit de ruimte zag André hoe dun onze luchtlaag is.', 'Hij zag ook hoe groot steden zijn en hoe snel bossen verdwijnen.', 'Sindsdien vertelt hij overal dat we zuinig moeten zijn op onze planeet.', 'Een andere planeet om op te wonen hebben we namelijk niet.', 'Zuinig zijn op de aarde is dus heel belangrijk.']
     ],
     vragen: [
       { vh: 'structuur', vorm: 'mc', v: 'Hoe is deze tekst vooral opgebouwd?',
@@ -2964,18 +2964,18 @@ BL_TEKSTEN.push(
     sam: 'Mila kijkt met haar vader naar vallende sterren en leert dat het steentjes uit de ruimte zijn.',
     al: [
       ['Het is half augustus.', 'Mila en haar vader liggen op een kleed in het gras.', 'Ze hebben een deken en warme thee meegenomen.', 'Het is bijna middernacht en de lucht is helder.', 'In de verre omtrek brandt geen enkele lamp.'],
-      ['"Kijk!" roept Mila opeens.', 'Een fel lichtstreepje schiet langs de hemel en is meteen weer weg.', '"Een vallende ster!"', 'Papa glimlacht.', '"Het lijkt een ster, maar het is een steentje uit de ruimte.', 'Het komt met een enorme snelheid in onze lucht en verbrandt dan.', 'Dat zien wij als een streepje licht."'],
+      ['"Kijk!" roept Mila opeens.', 'Een fel lichtstreepje schiet langs de hemel en is meteen weer weg.', '"Een vallende ster!"', 'Papa glimlacht.', '"Het lijkt een ster, maar het is eigenlijk een klein steentje.', 'Het komt met een enorme snelheid in onze lucht en verbrandt dan.', 'Dat zien wij als een streepje licht."'],
       ['"Waarom zien we er vannacht zo veel?" vraagt Mila.', 'Papa zegt: "In augustus gaat de aarde door stof en steentjes."', '"Daarom zie je er nu soms wel tientallen in een uur."'],
       ['Mila telt er die nacht zeventien.', 'Bij elke vallende ster doet ze een wens.', 'Welke wensen dat zijn, vertelt ze aan niemand.', 'Misschien gaat er ooit eentje uitkomen.']
     ],
     vragen: [
       { vh: 'bewaken', vorm: 'wn', v: 'Een vallende ster is een echte ster die naar beneden valt.', ok: 'niet', bw: [1, 4],
         hint: 'Wat legt papa uit in alinea 2?',
-        uitleg: 'Papa zegt: het is eigenlijk een klein steentje uit de ruimte. Dat steentje verbrandt.' },
+        uitleg: 'Het lijkt een ster, maar het is eigenlijk een klein steentje. Dat verbrandt.' },
       { vh: 'signaal', vorm: 'klik', doel: 'zin', v: 'Waarom zie je in augustus veel vallende sterren? Klik op de zin met de reden.',
         ok: [[2, 1]], al: 2,
         hint: 'De zin met "Daarom" geeft het gevolg. Waar staat de reden?',
-        uitleg: 'In augustus draait de aarde door een wolk van stof en steentjes. Daarom zie je er dan veel.' },
+        uitleg: 'In augustus gaat de aarde door stof en steentjes. Daarom zie je er dan veel.' },
       { vh: 'woord', vorm: 'mc', v: 'De lucht is "helder". Wat betekent dat hier?',
         o: [{ t: 'Er zijn geen wolken.', ok: 1 }, { t: 'Het is erg licht buiten.', f: 'eigen' }, { t: 'Het waait hard.', f: 'eigen' }, { t: 'Het is warm.', f: 'eigen' }],
         bw: [0, 3], hint: 'Het is bijna middernacht. Wat heb je nodig om sterren te kunnen zien?',
@@ -3068,7 +3068,7 @@ BL_TEKSTEN.push(
       ['Veel vogels trekken in de herfst naar het warmere zuiden.', 'Maar er zijn ook vogels die juist naar Nederland komen.', 'Voor hen is ons land een warm winteradres.'],
       ['Een bekend voorbeeld zijn ganzen.', 'In de zomer broeden veel ganzen ver in het noorden, zoals Siberië.', 'Daar is het in de winter ijskoud en ligt er overal sneeuw.', 'Ze kunnen er dan geen eten vinden.'],
       ['Daarom vliegen ze in de herfst duizenden kilometers naar het zuidwesten.', 'In Nederland vriest het minder vaak en lang.', 'Ze eten gras op de weilanden en oogstresten op de akkers.'],
-      ['In de winter zie je soms grote groepen ganzen in de wei.', 'Ze vliegen vaak in een V-vorm.', 'Dat kost minder kracht.', 'Elke vogel lift mee op de luchtstroom van de vogel voor hem.', 'In het voorjaar vliegen ze terug naar het noorden om te broeden.', 'Zo maken ganzen elk jaar een lange reis.', 'Soms hoor je ze al van ver gakken.']
+      ['In de winter zie je soms grote groepen ganzen in de wei.', 'Ze vliegen vaak in een V-vorm.', 'Dat kost minder kracht.', 'Elke vogel lift namelijk mee op de luchtstroom van zijn voorganger.', 'In het voorjaar vliegen ze terug naar het noorden om te broeden.', 'Zo maken ganzen elk jaar een lange reis.', 'Soms hoor je ze al van ver gakken.']
     ],
     vragen: [
       { vh: 'structuur', vorm: 'mc', v: 'Welke zin vat de tekst het best samen?',
@@ -3241,15 +3241,15 @@ BL_TEKSTEN.push(
   { id: 'n4-uit-2', thema: 'uitvinding', niv: 4, nr: 2, titel: 'De lijm die niet goed plakte', struct: 'tijd',
     sam: 'Een lijm die niet goed plakte, werd jaren later een groot succes als geel plakbriefje.',
     al: [
-      ['In 1968 wilde de Amerikaanse scheikundige Spencer Silver een sterke lijm maken.', 'Dat lukte niet.', 'Zijn nieuwe lijm plakte maar een beetje.', 'Je trok een papiertje er makkelijk weer af, zonder resten.'],
+      ['In 1968 wilde de Amerikaanse scheikundige Spencer Silver een sterke lijm maken.', 'Dat lukte niet.', 'Zijn nieuwe lijm plakte maar een beetje.', 'Een papiertje trok je er zo weer af, zonder resten.'],
       ['Spencer vond zijn lijm toch bijzonder.', 'Jarenlang vertelde hij er aan collega\'s over.', 'Alleen wist niemand wat je ermee kon doen.', 'Sommigen vonden het gewoon een mislukte lijm.'],
-      ['Een van die collega\'s was Art Fry.', 'Hij zong op zondag in een koor.', 'Zijn bladwijzers van papier vielen steeds uit zijn liedboek.', 'In 1974 bedacht hij iets.', 'Wat als er wat van die zwakke lijm op de papiertjes zat?', 'Dan bleven ze zitten.', 'En je kon ze later weghalen zonder het boek te beschadigen.'],
+      ['Een van die collega\'s was Art Fry.', 'Hij zong op zondag in een koor.', 'Zijn bladwijzers van papier vielen steeds uit zijn liedboek.', 'In 1974 bedacht hij iets.', 'Wat als er een beetje zwakke lijm op de papiertjes zat?', 'Dan bleven ze zitten.', 'En je kon ze later weghalen zonder het boek te beschadigen.'],
       ['Zo ontstonden de gele plakbriefjes.', 'Vanaf 1980 kon je ze in de winkel kopen.', 'Een mislukte lijm werd zo een groot succes.', 'Nu zie je ze op bijna elk kantoor en in elke klas.', 'Er bestaan nu zelfs plakbriefjes in allerlei kleuren.']
     ],
     vragen: [
       { vh: 'structuur', vorm: 'mc', v: 'Welke titel past ook goed bij deze tekst?',
         o: [{ t: 'Van mislukking naar succes', ok: 1 }, { t: 'Zingen in een koor', f: 'deel' }, { t: 'Hoe maak je sterke lijm?', f: 'omgekeerd' }, { t: 'Het leven van Spencer Silver', f: 'eigen' }],
-        hint: 'Lees de laatste zin van de tekst.',
+        hint: 'Lees de derde zin van alinea 4.',
         uitleg: 'Een lijm die mislukt leek, werd later een groot succes. Daar gaat de hele tekst over.' },
       { vh: 'bewaken', vorm: 'wn', v: 'Spencer Silver wilde een lijm maken die maar een beetje plakt.', ok: 'niet', bw: [0, 0],
         hint: 'Wat probeerde Spencer eigenlijk te maken?',
@@ -3328,7 +3328,7 @@ BL_TEKSTEN.push(
         uitleg: '"Maar" laat zien dat er iets anders komt. Eerst gaat het over je lichaam, nu over je hoofd. "Ook" laat zien dat er nog een voordeel bij komt. Allebei is goed.' },
       { vh: 'infereren', vorm: 'mc', v: 'Wat raadt de schrijver aan als je lang moet stilzitten?',
         o: [{ t: 'Sta af en toe op en beweeg even.', ok: 1 }, { t: 'Ga meteen naar huis.', f: 'eigen' }, { t: 'Doe meteen een uur lang sprongen.', f: 'letterlijk' }, { t: 'Zet je scherm harder.', f: 'eigen' }],
-        bw: [3, 2], hint: 'Lees de laatste twee zinnen.',
+        bw: [3, 2], hint: 'Lees alinea 4 vanaf de zin met "Daarom".',
         uitleg: 'De schrijver zegt: sta af en toe op. Loop bijvoorbeeld een rondje, of maak tien sprongen.' },
       { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 1 staat: "Daarmee bedoelen ze niet alleen sport." Klik op het woord waar "ze" naar verwijst.',
         ok: [[0, 0, 'deskundigen']], al: 0,
@@ -4467,7 +4467,7 @@ BL_TEKSTEN.push(
       ['Het kriebelt in je neus, je ogen knijpen dicht en dan... hatsjie!', 'Iedereen moet weleens niezen.', 'Maar waarom eigenlijk?'],
       ['Je neus is een soort poortwachter.', 'Soms komt er stof, peper of een virusje in je neus.', 'Dat wil je lichaam er zo snel mogelijk uit hebben.', 'Daarom blaas je met een harde stoot lucht alles naar buiten.', 'Dat is niezen.'],
       ['Bij een nies vliegen duizenden piepkleine druppeltjes door de lucht.', 'Als je verkouden bent, zitten daar virussen in.', 'Zo kun je anderen besmetten.'],
-      ['Daarom is het belangrijk om goed te niezen.', 'Nies niet in je hand, want daarmee pak je alles vast.', 'Nies in de binnenkant van je elleboog.', 'Of gebruik een papieren zakdoekje en gooi dat daarna weg.']
+      ['Daarom is het belangrijk om goed te niezen.', 'Nies niet in je hand, want daarmee pak je daarna dingen vast.', 'Nies in de binnenkant van je elleboog.', 'Of gebruik een papieren zakdoekje en gooi dat daarna weg.']
     ],
     vragen: [
       { vh: 'woord', vorm: 'mc', v: 'Je neus is "een soort poortwachter". Wat bedoelt de schrijver?',
@@ -4499,7 +4499,7 @@ BL_TEKSTEN.push(
     al: [
       ['Je hebt twee ogen, een paar centimeter uit elkaar.', 'Elk oog ziet de wereld een heel klein beetje anders.', 'Je hersenen maken van die twee beelden één plaatje.', 'Daardoor kun je diepte zien: je ziet hoe ver iets weg is.'],
       ['Je kunt dat zelf uitproberen.', 'Pak twee pennen met een dop.', 'Houd in elke hand een pen, met je armen half gestrekt.', 'Probeer nu de dop op de andere pen te zetten.', 'Lukt dat?'],
-      ['Doe nu één oog dicht en probeer het opnieuw.', 'Dat is een stuk lastiger!', 'Met één oog schat je slecht hoe ver de pennen uiteen staan.', 'Je mist dan vaak net.'],
+      ['Doe nu één oog dicht en probeer het opnieuw.', 'Dat is een stuk lastiger!', 'Met één oog zie je de afstand tussen de pennen slecht.', 'Je mist dan vaak net.'],
       ['Ook bij sport heb je diepte zien nodig.', 'Bijvoorbeeld als je een bal wilt vangen.', 'Je ogen en hersenen werken dan razendsnel samen.']
     ],
     vragen: [
@@ -4531,7 +4531,7 @@ BL_TEKSTEN.push(
   { id: 'n3-uit-1', thema: 'uitvinding', niv: 3, nr: 1, titel: 'Lezen met je vingers', struct: 'tijd',
     sam: 'De blinde Louis Braille bedacht als jongen een schrift met puntjes dat je met je vingers kunt lezen.',
     al: [
-      ['Louis Braille werd in 1809 geboren in een dorpje in Frankrijk.', 'Als driejarige speelde hij in de werkplaats van zijn vader.', 'Hij raakte gewond aan zijn oog.', 'Later raakte ook zijn andere oog ontstoken, en werd hij helemaal blind.'],
+      ['Louis Braille werd in 1809 geboren in een dorpje in Frankrijk.', 'Toen hij drie was, speelde hij in de werkplaats van zijn vader.', 'Hij raakte gewond aan zijn oog.', 'Later raakte ook zijn andere oog ontstoken, en werd hij helemaal blind.'],
       ['Louis wilde graag lezen, maar dat was voor blinde kinderen erg moeilijk.', 'Op zijn school waren boeken met grote letters die omhoog staken.', 'Die waren zwaar en het voelen van die letters ging langzaam.', 'Louis vond het saai.'],
       ['Toen Louis vijftien was, bedacht hij iets slims.', 'Hij maakte een schrift met kleine bolletjes die je kunt voelen.', 'Elke letter bestaat uit een paar puntjes in een vakje van zes.', 'Met je vingertoppen kun je de puntjes snel voelen.', 'Het werkte heel goed.'],
       ['Tegenwoordig lezen blinde mensen over de hele wereld braille.', 'Je ziet het ook op medicijndoosjes en op knoppen in de lift.']
@@ -4976,7 +4976,7 @@ BL_TEKSTEN.push(
     al: [
       ['In de woestijn is het overdag bloedheet en \'s nachts soms ijskoud.', 'Er is bijna geen water en weinig eten.', 'Toch kan een kameel daar goed leven.', 'Hoe doet hij dat?'],
       ['Veel mensen denken dat een kameel water bewaart in zijn bult.', 'Dat klopt niet.', 'In de bult zit vet.', 'Als er weinig eten is, haalt de kameel daar energie uit.', 'Na een lange tocht wordt de bult daardoor kleiner en slapper.'],
-      ['Een kameel kan heel lang zonder drinken, soms meer dan een week.', 'Vindt hij water, dan drinkt hij snel wel honderd liter.', 'Bovendien plast hij weinig en zweet hij pas als het heet is.'],
+      ['Een kameel kan heel lang zonder drinken, soms meer dan een week.', 'Vindt hij water, dan drinkt hij snel wel honderd liter.', 'Bovendien plast hij weinig en zweet hij pas als hij heet wordt.'],
       ['Ook zijn lijf is gemaakt voor de woestijn.', 'Lange wimpers houden het zand uit zijn ogen.', 'Zijn neusgaten kan hij dichtknijpen als het stormt.', 'Met zijn brede voeten zakt hij niet weg in het mulle zand.', 'Geen wonder dat mensen hem het schip van de woestijn noemen.']
     ],
     vragen: [
@@ -5581,7 +5581,7 @@ BL_TEKSTEN.push(
   { id: 'toets2-34-3', thema: 'toets', niv: 4, toets: 3, versie: 2, nr: 3, titel: 'Eerst de flits, dan de knal',
     al: [
       ['Bij onweer zie je eerst bliksem en hoor je daarna pas donder.', 'Toch ontstaan ze op precies hetzelfde moment.', 'Hoe zit dat?', 'Het heeft te maken met de snelheid van licht en geluid.'],
-      ['Bliksem is een enorme vonk van elektriciteit.', 'Die maakt de lucht in een flits ontzettend heet.', 'De lucht zet daardoor plots uit, met een harde knal: de donder.', 'Een bliksemflits is zelfs heter dan de buitenkant van de zon.'],
+      ['Bliksem is een enorme vonk van elektriciteit.', 'Die maakt de lucht in een flits ontzettend heet.', 'De lucht zet daardoor ineens uit, met een harde knal: de donder.', 'Een bliksemflits is zelfs heter dan de buitenkant van de zon.'],
       ['Licht is supersnel.', 'De flits zie je bijna meteen, ook bij onweer ver weg.', 'Geluid is veel langzamer.', 'Het legt ongeveer één kilometer af in drie seconden.', 'Daarom hoor je de knal pas later.'],
       ['Zo kun je uitrekenen hoe ver weg het onweer is.', 'Tel de seconden tussen flits en knal, en deel door drie.', 'Tel je zes seconden, dan is het onweer ongeveer twee kilometer ver.', 'Wordt de tijd steeds korter, dan komt het onweer dichterbij.', 'Ga dan snel naar binnen.']
     ],
@@ -5591,7 +5591,7 @@ BL_TEKSTEN.push(
       { vh: 'signaal', vorm: 'mc', v: 'Waarom hoor je de donder later dan je de bliksem ziet?',
         o: [{ t: 'Geluid is veel langzamer dan licht.', ok: 1 }, { t: 'De donder ontstaat later.', f: 'omgekeerd' }, { t: 'Bliksem is heel heet.', f: 'verkeerdeplek' }, { t: 'Je ogen werken beter dan je oren in het donker.', f: 'eigen' }],
         bw: [2, 2], hint: '', uitleg: 'Ze ontstaan tegelijk. Maar het geluid doet er langer over om bij je te komen.' },
-      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 2 staat: "Die maakt de lucht ontzettend heet." Klik op het woord waar "Die" naar verwijst.',
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 2 staat: "Die maakt de lucht in een flits ontzettend heet." Klik op het woord waar "Die" naar verwijst.',
         ok: [[1, 0, 'vonk'], [1, 0, 'bliksem']], al: 1, hint: '', uitleg: '"Die" verwijst naar de vonk: de bliksem.' },
       { vh: 'infereren', vorm: 'wn', v: 'Tel je negen seconden, dan is het onweer ongeveer drie kilometer ver.', ok: 'waar', bw: [3, 1],
         hint: '', uitleg: 'Negen seconden gedeeld door drie is drie. Het onweer is dus ongeveer drie kilometer ver.' },
@@ -6085,7 +6085,7 @@ BL_TEKSTEN.push(
     sam: 'Met vet, zaden en een bloempot maak je in een paar stappen een vetbol die vogels in de winter helpt.',
     al: [
       ['In de winter vinden vogels weinig eten.', 'Met een vetbol kun je ze helpen.', 'Je maakt hem zelf, samen met een volwassene.'],
-      ['Dit heb je nodig: een klein bloempotje en een touwtje.', 'Ook een blok plantenvet en een kopje vogelzaad.', 'Koop het vet en zaad in een dierenwinkel of de supermarkt.'],
+      ['Dit heb je nodig: een klein bloempotje en een touwtje.', 'Ook heb je een blok plantenvet en een kopje vogelzaad nodig.', 'Koop het vet en zaad in een dierenwinkel of de supermarkt.'],
       ['Steek eerst het touwtje door het gat in de bodem.', 'Maak er aan de binnenkant een dikke knoop in.', 'Laat daarna een volwassene het vet in een pan smelten.', 'Het vet mag niet te heet worden.'],
       ['Roer dan het vogelzaad door het warme vet.', 'Giet het mengsel in het potje.', 'Zet het potje een nacht in de koelkast.', 'De volgende dag is het vet weer hard.'],
       ['Maak je vetbol ten slotte vast aan een stevige tak.', 'Kies een plek waar katten er niet bij kunnen.', 'Na een paar dagen komen de eerste mezen al eten.']
@@ -6120,7 +6120,7 @@ BL_TEKSTEN.push(
       ['Als Fenna wakker wordt, is alles wit.', 'Er ligt een dikke laag sneeuw in de tuin van opa.', 'Snel trekt ze haar laarzen aan.'],
       ['Bij het hek ziet ze iets vreemds.', 'Een rij kleine afdrukken loopt door de sneeuw naar het kippenhok.', 'Ze lijken op de pootjes van een hond.', 'Maar opa heeft helemaal geen hond.', 'Aan het prikkeldraad van het hek zit een plukje roodbruin haar.'],
       ['Fenna rent naar binnen en haalt opa.', 'Opa bekijkt de sporen goed.', '"Zie je dat ze netjes op één lijn liggen?" vraagt hij.', '"Een hond loopt een beetje slordig.', 'Dit dier zet zijn poten precies achter elkaar."'],
-      ['Dan wijst opa naar het kippenhok.', 'Onder de deur is een kuil gegraven, maar het hok is dicht.', '"Gelukkig heb ik gisteren de deur nog gecontroleerd", zegt opa.', '"Hij had vast honger. In de winter is er weinig te vinden."'],
+      ['Dan wijst opa naar het kippenhok.', 'Onder de deur is een kuil, maar het hok zit goed dicht.', '"Gelukkig heb ik gisteren de deur nog gecontroleerd", zegt opa.', '"Hij had vast honger. In de winter is er weinig te vinden."'],
       ['Fenna kijkt naar de sporen tot ze achter de bomen verdwijnen.', 'Ze had het dier graag zelf gezien.', '"Morgen sta ik heel vroeg op", zegt ze.']
     ],
     vragen: [
@@ -6185,7 +6185,7 @@ BL_TEKSTEN.push(
   { id: 'n4-ru-4', thema: 'ruimte', niv: 4, nr: 4, soort: 'tabel', titel: 'Hoe lang duurt een dag?', struct: 'vergelijking',
     sam: 'Een dag duurt op elke planeet anders lang, omdat elke planeet in een ander tempo om zijn as draait.',
     al: [
-      ['Op aarde duurt een dag ongeveer 24 uur.', 'Zo lang doet de aarde erover om één keer rond te draaien.', 'De kant die naar de zon gekeerd is, heeft dag.', 'Aan de andere kant is het nacht.'],
+      ['Op aarde duurt een dag ongeveer 24 uur.', 'Zo lang doet de aarde erover om rond haar as te draaien.', 'De kant die naar de zon gekeerd is, heeft dag.', 'Aan de andere kant is het nacht.'],
       ['Andere planeten draaien ook om hun as, maar niet even snel.', 'Jupiter is de grootste planeet, en toch draait hij het snelst.', 'Een dag op Jupiter duurt nog geen tien uur.', 'Op Mars lijkt een dag juist erg op een dag hier.', 'Hij is maar een klein beetje langer.'],
       ['Venus is een vreemde planeet.', 'Eén draai om haar as duurt langer dan een jaar op Venus.', 'Bovendien draait ze de andere kant op dan de aarde.', 'Op Venus komt de zon dus op in het westen.'],
       ['De tabel laat zien hoe lang een draai duurt op vier planeten.', 'Vergelijk de getallen maar eens met elkaar.', 'Welke planeet valt jou het meest op?', 'Misschien wil jij later wel naar Mars.']
@@ -6200,8 +6200,8 @@ BL_TEKSTEN.push(
         ok: [[1, 1]], al: 1,
         hint: 'Welke zin zegt iets dat je niet zou verwachten?',
         uitleg: 'Je zou denken dat een grote planeet langzaam draait. "En toch" laat zien dat het andersom is: Jupiter draait het snelst.' },
-      { vh: 'bewaken', vorm: 'wn', v: 'Een dag op Mars is ongeveer even lang als op aarde.', ok: 'waar', bw: [1, 4],
-        hint: 'Lees de laatste zin van alinea 2 en kijk in de tabel.',
+      { vh: 'bewaken', vorm: 'wn', v: 'Een dag op Mars is ongeveer even lang als op aarde.', ok: 'waar', bw: [1, 3],
+        hint: 'Lees wat alinea 2 over Mars zegt en kijk in de tabel.',
         uitleg: 'Een dag op Mars duurt ruim 24,5 uur. Op aarde is dat bijna 24 uur. Dat is maar een klein beetje korter.' },
       { vh: 'verwijzen', vorm: 'klik', doel: 'woord', streng: 1, v: 'In alinea 1 staat "Zo lang doet de aarde erover". Klik op het woord waar "Zo lang" naar verwijst.',
         ok: [[0, 0, 'uur'], [0, 0, '24']], al: 0,
@@ -6218,7 +6218,7 @@ BL_TEKSTEN.push(
   { id: 'n4-ru-5', thema: 'ruimte', niv: 4, nr: 5, soort: 'instructie', titel: 'Houd een dagboek van de maan bij', struct: 'tijd',
     sam: 'Als je een maand lang elke avond de maan tekent, zie je hoe zijn vorm verandert van nieuwe maan tot volle maan en terug.',
     al: [
-      ['De maan ziet er niet elke avond hetzelfde uit.', 'Soms een streepje, soms een halve maan en soms een volle maan.', 'Hoe dat komt, ontdek je met een dagboek van de maan.'],
+      ['De maan ziet er niet elke avond hetzelfde uit.', 'Soms zie je een streepje, soms een halve of een ronde maan.', 'Hoe dat komt, ontdek je met een dagboek van de maan.'],
       ['Je hebt een schrift, een potlood en een klok nodig.', 'Spreek met jezelf een vaste tijd af, bijvoorbeeld acht uur ’s avonds.', 'Kijk elke dag op dat tijdstip naar de maan.', 'Na volle maan komt hij later op: kijk dan ’s ochtends vroeg.'],
       ['Teken in je schrift wat je ziet.', 'Kleur het verlichte deel van de maan wit, en de rest donker.', 'Schrijf de datum erbij.', 'Zie je de maan niet door wolken, schrijf dat dan ook op.'],
       ['Houd dit een maand lang vol.', 'Na een dun streepje is de maan ongeveer twee weken later rond.', 'Dat heet volle maan.', 'Daarna wordt het lichte deel elke dag weer een stukje kleiner.'],
@@ -6254,7 +6254,7 @@ BL_TEKSTEN.push(
     al: [
       ['Beste mevrouw Smit,', 'Ik ben Daan uit groep 6.', 'Onze klas werkt over de ruimte.', 'Ik heb een vraag waar niemand in de klas antwoord op weet.', 'Hoe slaap je in een ruimtestation, als alles daar zweeft?', 'Ik hoop dat u tijd hebt om terug te schrijven.', 'Groetjes van Daan'],
       ['Hoi Daan,', 'Wat een goede vraag!', 'In het station heeft iedereen een slaapkamertje, zo groot als een telefooncel.', 'Daarin zit een slaapzak, die met haakjes aan de wand vastzit.', 'Je kruipt erin en ritst hem dicht.', 'Zo drijf je niet weg terwijl je slaapt.', 'Slapen in de ruimte is dus best bijzonder.'],
-      ['Een bed met een kussen heb je niet nodig.', 'Je hoofd zakt niet, want de ruimte kent geen boven of onder.', 'Wel draag ik vaak een masker voor mijn ogen.', 'Het station draait namelijk heel snel om de aarde.', 'Daardoor zie je elke dag zestien keer de zon opkomen.', 'Hartelijke groet, Ellen Smit'],
+      ['Een bed met een kussen heb je niet nodig.', 'Je hoofd zakt niet: in de ruimte is geen boven of onder.', 'Wel draag ik vaak een masker voor mijn ogen.', 'Het station draait namelijk heel snel om de aarde.', 'Daardoor zie je elke dag zestien keer de zon opkomen.', 'Hartelijke groet, Ellen Smit'],
     ],
     vragen: [
       { vh: 'structuur', vorm: 'mc', v: 'Waarom schrijft Daan de mail?',
@@ -6263,7 +6263,7 @@ BL_TEKSTEN.push(
         uitleg: 'Daan heeft een vraag. Niemand in de klas weet het antwoord. Hoe slaap je in de ruimte?' },
       { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik op de zin die zegt waarom de slaapzak vastzit.',
         ok: [[1, 5]], al: 1,
-        hint: 'Lees de tweede mail. Wat zou er gebeuren zonder de riem?',
+        hint: 'Lees de tweede mail. Wat zou er gebeuren als de slaapzak los zat?',
         uitleg: 'De slaapzak zit vast, zodat je niet wegdrijft terwijl je slaapt.' },
       { vh: 'bewaken', vorm: 'wn', v: 'Een astronaut slaapt in een bed met een kussen.', ok: 'niet', bw: [2, 0],
         hint: 'Lees het laatste stuk van de tweede mail.',
@@ -7702,16 +7702,17 @@ BL_TEKSTEN.push(
 // Elke maand per leesband een korte nieuwstekst. Elke nieuwstekst heeft een houdbaarheidsdatum (tot): daarna verdwijnt hij
 // vanzelf uit de app en meldt bl-controle dat hij vervangen moet worden. band = de niveaus die de tekst te zien krijgen.
 // Feiten januari 2027 (gecontroleerd 22-12-2026): Nationale Tuinvogeltelling van Vogelbescherming Nederland, eind januari,
-// een half uur tellen en doorgeven op een website (flyer 2026: 30 jan t/m 1 feb); 2025: ruim 100.000 tellers, meer dan
-// 1,4 miljoen vogels, top 3 huismus, koolmees, pimpelmees (Vroege Vogels, 27-1-2025).
+// een half uur tellen en doorgeven op een website (flyer 2026; telling 2027 op 29-31 januari, dus houdbaar tot 31-1).
+// Uitslag 2026 (Vroege Vogels, 2-2-2026): ruim 130.000 tellers, meer dan 1,8 miljoen vogels, voor het eerst de koolmees
+// op 1; de huismus stond daarvoor jarenlang bovenaan. Nieuwe uitslag (begin februari) = nieuwe tekst.
 BL_THEMAS.push({ id: 'nieuws', naam: 'Nieuws van de maand', ic: '📰', zin: 'Een tekst over iets wat nu speelt.' });
 BL_TEKSTEN.push(
-  { id: 'nws-2701-a', nieuws: 1, band: [3, 4], tot: '2027-02-07', soort: 'nieuws', thema: 'nieuws', niv: 3, nr: 1, titel: 'Tel mee met de vogels in je tuin', struct: 'opsomming',
+  { id: 'nws-2701-a', nieuws: 1, band: [3, 4], tot: '2027-01-31', soort: 'nieuws', thema: 'nieuws', niv: 3, nr: 1, titel: 'Tel mee met de vogels in je tuin', struct: 'opsomming',
     sam: 'Eind januari tellen veel mensen een half uur de vogels in hun tuin, zodat onderzoekers zien hoe het met vogels gaat.',
     al: [
       ['Eind januari tellen heel veel mensen in Nederland vogels.', 'Dat heet de Nationale Tuinvogeltelling.', 'Vogelbescherming Nederland houdt die telling elk jaar.', 'Iedereen mag meedoen, ook kinderen.'],
       ['Meedoen is niet moeilijk.', 'Je kijkt een half uur naar je tuin of je balkon.', 'Je schrijft op welke vogels je ziet.', 'Ook tel je hoeveel vogels van elke soort er zijn.', 'Daarna geef je alles door op een website.'],
-      ['In 2025 deden meer dan honderdduizend mensen mee.', 'Samen telden ze meer dan een miljoen vogels.', 'De huismus zagen ze het vaakst.', 'Daarna kwamen de koolmees en de pimpelmees.'],
+      ['In 2026 deden meer dan honderddertigduizend mensen mee.', 'Samen telden ze meer dan een miljoen vogels.', 'De koolmees zagen ze het vaakst.', 'Daarvoor stond de huismus jarenlang bovenaan.'],
       ['Waarom is al dat tellen nuttig?', 'Onderzoekers vergelijken de uitkomsten met die van andere jaren.', 'Zo zien ze welke vogels meer of minder worden.', 'Gaat het slecht met een soort, dan kunnen ze op tijd helpen.', 'Met een half uur tellen help jij dus echt mee.']
     ],
     vragen: [
@@ -7723,9 +7724,9 @@ BL_TEKSTEN.push(
         ok: [[1, 1]], al: 1,
         hint: 'Lees alinea 2. Zoek een tijd.',
         uitleg: 'Je kijkt een half uur naar je tuin of je balkon.' },
-      { vh: 'bewaken', vorm: 'wn', v: 'In 2025 telden de mensen meer koolmezen dan huismussen.', ok: 'niet', bw: [2, 2],
-        hint: 'Welke vogel zagen ze het vaakst?',
-        uitleg: 'De huismus zagen ze het vaakst. De koolmees kwam daarna.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'In 2026 zagen de mensen de huismus het vaakst.', ok: 'niet', bw: [2, 2],
+        hint: 'Welke vogel zagen ze in 2026 het vaakst?',
+        uitleg: 'In 2026 zagen ze de koolmees het vaakst. De huismus stond daarvoor jarenlang bovenaan.' },
       { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 1 staat: "Vogelbescherming Nederland houdt die telling elk jaar." Klik op het woord waar "die telling" naar verwijst.',
         ok: [[0, 1, 'Tuinvogeltelling']], al: 0,
         hint: 'Welke telling wordt in de zin ervoor genoemd?',
@@ -7740,18 +7741,18 @@ BL_TEKSTEN.push(
         uitleg: 'Door jaren te vergelijken, zien ze welke vogels meer of minder worden. Dan kunnen ze op tijd helpen.' }
     ] },
 
-  { id: 'nws-2701-b', nieuws: 1, band: [5, 6], tot: '2027-02-07', soort: 'nieuws', thema: 'nieuws', niv: 5, nr: 1, titel: 'Een half uur vogels tellen voor de wetenschap', struct: 'probleem',
+  { id: 'nws-2701-b', nieuws: 1, band: [5, 6], tot: '2027-01-31', soort: 'nieuws', thema: 'nieuws', niv: 5, nr: 1, titel: 'Een half uur vogels tellen voor de wetenschap', struct: 'probleem',
     sam: 'Bij de Nationale Tuinvogeltelling tellen gewone mensen vogels, en omdat zoveel mensen meedoen, kunnen onderzoekers er toch op vertrouwen.',
     al: [
       ['Eind januari is het weer zover: de Nationale Tuinvogeltelling.', 'Een weekend lang tellen mensen in heel Nederland de vogels in hun tuin.', 'Vogelbescherming Nederland organiseert de telling elk jaar.'],
       ['Wie meedoet, kiest één moment in dat weekend.', 'Je kijkt dan een half uur naar je tuin of je balkon.', 'Je noteert welke soorten je ziet en hoeveel van elke soort.', 'Je resultaten vul je daarna in op een website.'],
-      ['In 2025 deden ruim honderdduizend mensen mee.', 'Samen telden ze meer dan 1,4 miljoen vogels.', 'De huismus stond op de eerste plaats, gevolgd door de koolmees en de pimpelmees.'],
+      ['In 2026 deden ruim 130.000 mensen mee.', 'Samen telden ze meer dan 1,8 miljoen vogels.', 'Voor het eerst stond de koolmees op de eerste plaats, en niet de huismus.'],
       ['Je zou kunnen denken dat zo\'n telling door gewone mensen niet betrouwbaar is.', 'Iemand kan zich vergissen in een vogel, of een tuin is net even stil.', 'Maar doordat er zoveel mensen meedoen, maken een paar fouten weinig uit.', 'Onderzoekers noemen dit burgerwetenschap: gewone mensen verzamelen gegevens voor onderzoek.'],
       ['Door de uitkomsten elk jaar te vergelijken, zien onderzoekers welke soorten vooruit- of achteruitgaan.', 'Dat helpt om op tijd maatregelen te nemen.', 'Wie een half uur stil bij het raam zit, helpt dus mee aan echt onderzoek.']
     ],
     vragen: [
       { vh: 'structuur', vorm: 'mc', v: 'Wat doet de schrijver in alinea 4?',
-        o: [{ t: 'Een bezwaar noemen en dat weerleggen', ok: 1 }, { t: 'Uitleggen hoe je aan de telling meedoet', f: 'verkeerdeplek' }, { t: 'De uitkomsten van 2025 opsommen', f: 'verkeerdeplek' }, { t: 'Vertellen wie de telling elk jaar organiseert', f: 'verkeerdeplek' }],
+        o: [{ t: 'Een bezwaar noemen en dat weerleggen', ok: 1 }, { t: 'Uitleggen hoe je aan de telling meedoet', f: 'verkeerdeplek' }, { t: 'De uitkomsten van 2026 opsommen', f: 'verkeerdeplek' }, { t: 'Vertellen wie de telling elk jaar organiseert', f: 'verkeerdeplek' }],
         bw: [3, 2], hint: 'De eerste zin van alinea 4 noemt een twijfel. Wat doet de schrijver daarna met die twijfel?',
         uitleg: 'Eerst staat er dat de telling misschien niet betrouwbaar is. Daarna laat de schrijver zien waarom dat wel meevalt.' },
       { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 4 op het woord dat een tegenstelling aangeeft.',
@@ -7769,9 +7770,9 @@ BL_TEKSTEN.push(
         ok: [[4, 0]], al: 4,
         hint: 'Lees alinea 5.',
         uitleg: 'Ze zien welke soorten vooruit- of achteruitgaan.' },
-      { vh: 'bewaken', vorm: 'wn', v: 'In 2024 werd de koolmees het vaakst geteld.', ok: 'staat',
-        hint: 'Over welk jaar gaat alinea 3?',
-        uitleg: 'De tekst noemt alleen de uitkomsten van 2025. Over 2024 staat er niets.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'In 2026 telden de mensen minder pimpelmezen dan in 2025.', ok: 'staat',
+        hint: 'Noemt de tekst aantallen van de pimpelmees?',
+        uitleg: 'De tekst zegt niets over het aantal pimpelmezen. Dat staat er niet.' },
       { vh: 'infereren', vorm: 'mc', v: 'Waarom maken een paar fouten bij het tellen weinig uit?',
         o: [{ t: 'Omdat er heel veel mensen meedoen', ok: 1 }, { t: 'Omdat onderzoekers alle tuinen nog eens controleren', f: 'eigen' }, { t: 'Omdat vogels in januari bijna niet vliegen', f: 'eigen' }, { t: 'Omdat alleen vogelkenners mogen meedoen', f: 'eigen' }],
         bw: [3, 2], hint: 'Lees alinea 4. Wat zegt de schrijver na "Maar"?',
