@@ -609,6 +609,7 @@ MORFOLOGIK_RULE_NL_NL | toetsklaar | Kies een eindterm. Elk onderdeel heeft drie
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Kies een onderdeel. Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. Maak je 4 van de 5 vragen goed, dan worden ze moeilijker. Vragen die fou
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Kies een onderdeel. Je krijgt 10 vragen, met uitleg na elk antwoord. Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. Maak je 4 van de 5 vrag
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Kies een vaardigheid of een tijdvak. Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. Maak je 4 van de 5 vragen goed, dan worden ze moeilijke
+MORFOLOGIK_RULE_NL_NL | toetsklaar | Lees de tekst van dit filmpje Medisch Rekenen op Niveau helpt je om je toets medisch rekenen in één keer te halen, als je goed oefent. Kies eerst je opleiding: 
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Lees de tekst van dit filmpje Medisch Rekenen op Niveau helpt je om je toets medisch rekenen in één keer te halen. Kies eerst je opleiding: Verzorgende-IG, Verp
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Niveau 3: toetsklaar
 MORFOLOGIK_RULE_NL_NL | toetsklaar | Nog niet toetsklaar: daarvoor heb je 90% of meer nodig. Oefen eerst de domeinen met de laagste cirkel.

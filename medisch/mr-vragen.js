@@ -33,7 +33,7 @@
     M18: { naam: 'lactulose', vorm: 'drank', per_ml: 667, eenheid: 'mg' },
     M25: { naam: 'metformine', vorm: 'tablet', sterkte: [500, 850, 1000], eenheid: 'mg', breken: false, maxKeer: 1000, maxDag: 3000 },
     M26: { naam: 'amlodipine', vorm: 'tablet', sterkte: [5, 10], eenheid: 'mg', breken: true, maxKeer: 10, maxDag: 10 },
-    M27: { naam: 'oxazepam', vorm: 'tablet', sterkte: [10, 50], eenheid: 'mg', breken: true, maxKeer: 50 },
+    M27: { naam: 'oxazepam', vorm: 'tablet', sterkte: [10, 50], eenheid: 'mg', breken: false /* herkeuring 16: SmPC noemt een breukstreep, maar niet dat de tablet in gelijke doses te verdelen is */, maxKeer: 50 },
     M28: { naam: 'simvastatine', vorm: 'tablet', sterkte: [10, 20, 40], eenheid: 'mg', breken: true, maxKeer: 40, maxDag: 40 },
     M21: { naam: 'digoxine', vorm: 'tablet', sterkte: [0.125, 0.25], eenheid: 'mg', breken: false },
     /* grote ronde 22-12: ook pen en pompmengsels in de lijst, zodat de controle elke sterkte kan nakijken */
@@ -219,7 +219,7 @@
     if (mid.maxDag && vs * dd > mid.maxDag || mid.naam === 'paracetamol' && vs * dd > 4000 || mid.naam === 'ibuprofen' && vs * dd > 2400) return null;
     return { tekst: 'Voorschrift: ' + nl(vs) + ' mg ' + mid.naam + ' per keer, ' + dd + ' dd. Op de afdeling zijn tabletten van ' + nl(st) + ' mg.' + halfTekst + ' Hoeveel tabletten geef je per keer?', eenheid: 'tabletten', beeld: { soort: 'doos', naam: mid.naam, vorm: 'tabletten', sterkte: nl(st) + ' mg per tablet', extra: mid.breken ? 'met breukstreep' : '' }, middel: mid.naam,
       routes: [vs / st, aantal, naar(per(q(vs, 'mg'), per(q(st, 'mg'), q(1, 'tablet'))), { tablet: 1 })],
-      fouten: [['OMG', st / vs, "Je deelde de sterkte door het voorschrift. Het moet andersom: voorschrift gedeeld door sterkte."], ['F10', vs / st * 10, "Je antwoord is 10 keer te groot. Zoveel tabletten per keer geef je nooit; schat altijd eerst."], ['EEN', vs, "Je nam het aantal mg als aantal tabletten. Deel het voorschrift door de sterkte van één tablet."], ['DAG', dd > 1 ? aantal * dd : -1, 'Je rekende voor de hele dag (' + dd + ' keer). De vraag is hoeveel tabletten per keer.'], ['EEN', aantal > 1 ? 1 : -1, 'Je gaf één tablet, maar die bevat maar ' + nl(st) + ' mg. Het voorschrift is ' + nl(vs) + ' mg.'], ['STAP', mid.breken ? aantal * 2 : -1, 'Je telde halve tabletten. De vraag is hoeveel hele tabletten: ' + nl(vs) + ' : ' + nl(st) + '.'], ['AFR', aantal % 1 ? Math.ceil(aantal) : -1, 'Je rondde af naar een hele tablet. Deze tablet mag je volgens de bijsluiter halveren, dus een halve tablet kan.']].concat(mid.sterkte.filter(function (x) { return x !== st; }).map(function (x) { return ['ETK', vs / x, 'Je rekende met tabletten van ' + nl(x) + ' mg. Lees het etiket: hier zijn tabletten van ' + nl(st) + ' mg.']; })).filter(function (f) { return f[1] > 0; }),
+      fouten: [['OMG', st / vs, "Je deelde de sterkte door het voorschrift. Het moet andersom: voorschrift gedeeld door sterkte."], ['F10', vs / st * 10, "Je antwoord is 10 keer te groot. Zoveel tabletten per keer geef je nooit; schat altijd eerst."], ['EEN', vs, "Je nam het aantal mg als aantal tabletten. Deel het voorschrift door de sterkte van één tablet."], ['DAG', dd > 1 ? aantal * dd : -1, 'Je rekende voor de hele dag (' + dd + ' keer). De vraag is hoeveel tabletten per keer.'], ['STAP', mid.breken ? aantal * 2 : -1, 'Je telde halve tabletten. De vraag is hoeveel hele tabletten: ' + nl(vs) + ' : ' + nl(st) + '.'], ['AFR', aantal % 1 ? Math.ceil(aantal) : -1, 'Je rondde af naar een hele tablet. Deze tablet mag je volgens de bijsluiter halveren, dus een halve tablet kan.']].concat(mid.sterkte.filter(function (x) { return x !== st; }).map(function (x) { return ['ETK', vs / x, 'Je rekende met tabletten van ' + nl(x) + ' mg. Lees het etiket: hier zijn tabletten van ' + nl(st) + ' mg.']; })).filter(function (f) { return f[1] > 0; }),
       stappen: ['Voorschrift gedeeld door sterkte.', nl(vs) + ' mg : ' + nl(st) + ' mg = ' + metEenheid(vs / st, 'tabletten') + '.', vs === st ? 'Schatting: het voorschrift is gelijk aan de sterkte, dus precies één tablet.' : 'Schatting: het voorschrift is ' + (vs > st ? 'meer' : 'minder') + ' dan de sterkte van één tablet, dus ' + (vs > st ? 'meer' : 'minder') + ' dan één tablet.'] };
   } };
 
@@ -353,7 +353,7 @@
 
   /* Basissommen bij de grote ronde 22-12: schatten (F10/F100), restdruk (REST) en wat er gevraagd wordt (STAP/PROT). */
   SJ.B11 = { domein: 'basis', routes: [1, 2, 3], trede: 1, titel: 'Schat eerst: hoe groot is het antwoord?', maak: function (r) {
-    var schat = function (x) { return x < 1 ? 'minder dan 1 ml' : x < 10 ? 'tussen 1 en 10 ml' : 'meer dan 10 ml'; };
+    var schat = function (x) { return x < 1 ? 'minder dan 1 ml' : x === 1 ? 'precies 1 ml' : x < 10 ? 'tussen 1 en 10 ml' : x === 10 ? 'precies 10 ml' : 'meer dan 10 ml'; };
     var c = kies(r, [{ s: 24, k: [5, 10, 15] }, { s: 50, k: [2, 5, 10] }, { s: 10, k: [0.5, 2, 5] }, { s: 100, k: [0.4, 0.6, 1] }]); var k = kies(r, c.k); var mg = rond(c.s * k, 2);
     return { tekst: 'In 1 ml zit ' + c.s + ' mg. Voorschrift: ' + nl(mg) + ' mg. Schat eerst: is dat minder dan 1 ml, een paar ml of tientallen ml? Reken daarna uit hoeveel ml je geeft.', eenheid: 'ml',
       routes: [k, mg / c.s, naar(per(q(mg, 'mg'), per(q(c.s, 'mg'), q(1, 'ml'))), { ml: 1 })],
@@ -370,7 +370,7 @@
   } };
 
   SJ.B13 = { domein: 'basis', routes: [1, 2, 3], trede: 1, titel: 'Wat wordt er gevraagd?', maak: function (r) {
-    var c = kies(r, [{ nm: 'paracetamol', st: 500, dd: [3, 4] }, { nm: 'ibuprofen', st: 200, dd: [3] }, { nm: 'metformine', st: 500, dd: [2, 3] }]); var dd = kies(r, c.dd); var pk = kies(r, [2, 3]); if (pk === 3 && c.nm !== 'paracetamol') pk = 2; if (pk * dd * c.st > (c.nm === 'paracetamol' ? 4000 : c.nm === 'ibuprofen' ? 2400 : 3000)) return null; var mgk = pk * c.st;
+    var c = kies(r, [{ nm: 'paracetamol', st: 500, dd: [3, 4] }, { nm: 'ibuprofen', st: 200, dd: [3] }, { nm: 'metformine', st: 500, dd: [2, 3] }]); var dd = kies(r, c.dd); var pk = kies(r, [2, 3]); if (pk === 3 && c.nm !== 'ibuprofen') pk = 2; /* 3 tabletten per keer alleen bij ibuprofen 200 mg (600 mg per keer) */ if (pk * dd * c.st > (c.nm === 'paracetamol' ? 4000 : c.nm === 'ibuprofen' ? 2400 : 3000)) return null; var mgk = pk * c.st;
     return { tekst: 'Voorschrift: ' + c.nm + ' ' + dd + ' dd ' + pk + ' tabletten van ' + c.st + ' mg. Lees goed wat er gevraagd wordt: hoeveel mg krijgt de patiënt per keer?', eenheid: 'mg', middel: c.nm,
       routes: [mgk, c.st * pk, naar(maal(per(q(c.st, 'mg'), q(1, 'tablet')), q(pk, 'tablet')), { mg: 1 })],
       fouten: [['DAG', mgk * dd, 'Dit is de hoeveelheid per dag. De vraag is per keer.'], ['PROT', c.st, 'Dit is de sterkte van één tablet. Per keer krijgt de patiënt ' + pk + ' tabletten.']],
@@ -779,11 +779,11 @@
   /* Ronde 2 (20-12): aanvulling VIG en alle routes: insulinepen, sondevoeding, vochtbalans met sondevoeding. */
   /* Ronde 21-12 middag: meer middelen uit de waardelijst. */
   SJ.VM11 = { domein: 'vast', routes: [2, 3], trede: 2, titel: 'Microgram in het voorschrift, mg op de tablet', maak: function (r) {
-    var mid = MIDDELEN.M21; var st = kies(r, mid.sterkte); var aantal = kies(r, st === 0.125 ? [1, 2] : [1]); var mc = st * aantal * 1000;
-    return { tekst: 'Voorschrift: digoxine ' + nl(mc) + ' microgram 1 dd. Op de afdeling zijn tabletten van ' + nl(st) + ' mg. Hoeveel tabletten geef je per keer?', eenheid: 'tabletten', middel: mid.naam,
+    var mid = MIDDELEN.M21; var combi = kies(r, [[250, 0.125, '1 dd'], [500, 0.25, 'eenmalig als oplaaddosis'], [500, 0.125, 'eenmalig als oplaaddosis']]); var mc = combi[0]; var st = combi[1]; var aantal = mc / 1000 / st;
+    return { tekst: 'Voorschrift: digoxine ' + nl(mc) + ' microgram ' + combi[2] + '. Op de afdeling zijn tabletten van ' + nl(st) + ' mg. Hoeveel tabletten geef je per keer?', eenheid: 'tabletten', middel: mid.naam,
       beeld: { soort: 'doos', naam: 'digoxine', vorm: 'tabletten', sterkte: nl(st) + ' mg per tablet' },
       routes: [mc / 1000 / st, aantal, naar(per(q(mc, 'microgram'), per(q(st, 'mg'), q(1, 'tablet'))), { tablet: 1 })],
-      fouten: [['F1000', mc / st, 'Je deelde de microgrammen door de milligrammen. Zet eerst alles in mg: ' + nl(mc) + ' microgram = ' + nl(mc / 1000) + ' mg.'], ['OMG', rond(st * 1000 / mc, 2), 'Je deelde de sterkte door het voorschrift. Het moet andersom.'], ['EEN', 0.5, 'Je dacht dat de tablet te sterk is. Reken eerst om: ' + nl(mc) + ' microgram = ' + nl(mc / 1000) + ' mg.'], ['DAG', aantal * 2, 'Je rekende voor twee keer. Het voorschrift is 1 dd: één keer per dag.'], ['EEN', 1, 'Je gaf één tablet, maar die bevat maar ' + nl(st) + ' mg. Het voorschrift is ' + nl(mc / 1000) + ' mg.']].filter(function (f) { return f[1] !== aantal; }),
+      fouten: [['F1000', mc / st, 'Je deelde de microgrammen door de milligrammen. Zet eerst alles in mg: ' + nl(mc) + ' microgram = ' + nl(mc / 1000) + ' mg.'], ['OMG', rond(st * 1000 / mc, 2), 'Je deelde de sterkte door het voorschrift. Het moet andersom.'], ['F10', aantal * 10, 'Je zette microgram om met : 100. Het is : 1000: ' + nl(mc) + ' microgram = ' + nl(mc / 1000) + ' mg.']].concat(mid.sterkte.filter(function (x) { return x !== st; }).map(function (x) { return ['ETK', mc / 1000 / x, 'Je rekende met tabletten van ' + nl(x) + ' mg. Lees het etiket: hier zijn tabletten van ' + nl(st) + ' mg.']; })).filter(function (f) { return f[1] !== aantal; }),
       stappen: [nl(mc) + ' microgram = ' + nl(mc / 1000) + ' mg (: 1000).', nl(mc / 1000) + ' mg : ' + nl(st) + ' mg = ' + metEenheid(aantal, 'tabletten') + '.'] };
   } };
 

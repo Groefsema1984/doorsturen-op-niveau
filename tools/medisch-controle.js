@@ -89,12 +89,19 @@ function sterkteFouten(tekst, etiket) {
   while ((m = rePerMl.exec(tekst))) { gezien++; if (!perMl(getal(m[1]), m[2])) uit.push('sterkte "' + m[0] + '" staat niet in de waardelijst'); }
   const reIn = new RegExp('([\\d.,]+) ' + E + ' [a-zA-Z ()]*?in (\\d+) ml', 'g');
   while ((m = reIn.exec(tekst))) { gezien++; if (!perMl(getal(m[1]) / +m[3], m[2])) uit.push('mengsel "' + m[0] + '" staat niet in de waardelijst'); }
+  const reSpuit = new RegExp('spuit van (\\d+) ml zit ([\\d.,]+) ' + E, 'g');
+  while ((m = reSpuit.exec(tekst))) { gezien++; if (!perMl(getal(m[2]) / +m[1], m[3])) uit.push('mengsel "' + m[0] + '" staat niet in de waardelijst'); }
   if (etiket && !gezien) uit.push('etiket zonder herkenbare sterkte: "' + tekst + '"');
   return uit;
 }
 /* Negatieve test: een bewust foute sterkte moet altijd een melding geven, anders kijkt laag 1 niets na. */
-for (const fout of ['Paracetamoldrank 25 mg/ml.', 'Kaliumchloride 3 mmol/ml.', 'Enoxaparine 7 mg/ml.', 'Heparine 4000 IE/ml.', 'Levothyroxine: doosjes met tabletten van 25 en van 60 microgram.', 'In een spuit zit 20.000 IE heparine in 50 ml.'])
+for (const fout of ['Paracetamoldrank 25 mg/ml.', 'Kaliumchloride 3 mmol/ml.', 'Enoxaparine 7 mg/ml.', 'Heparine 4000 IE/ml.', 'Levothyroxine: doosjes met tabletten van 25 en van 60 microgram.', 'In een spuit zit 20.000 IE heparine in 50 ml.', 'In een spuit van 50 ml zit 60 E kortwerkende insuline (1 E per ml).'])
   if (!sterkteFouten(fout).length) meld('laag 1 ziet de foute sterkte in "' + fout + '" niet');
+/* Herkeuring 16 (22-12): ook in alle teksten, ondertitels en filmteksten geen "in één keer" over de toets zonder "als je goed oefent". */
+for (const f of fs.readdirSync('medisch', { recursive: true }).filter((x) => /\.(html|js|vtt)$/.test(x))) {
+  const tekst = fs.readFileSync('medisch/' + f, 'utf8').replace(/<[^>]+>/g, ' ');
+  for (const zin of tekst.split(/(?<=[.!?])\s+|\n/)) if (/in één keer/.test(zin) && /toets|haal|halen|slaag/i.test(zin) && !/als je goed oefent/.test(zin)) meld('medisch/' + f + ': belofte "in één keer" zonder "als je goed oefent": ' + zin.trim().slice(0, 100));
+}
 /* Keuring 16 (22-12): geen belofte zonder voorwaarde, en elk filmpje heeft ondertiteling (WCAG 1.2.2). */
 for (const f of ['medisch/index.html', 'medisch/uitleg/index.html', 'medisch/oefenen/index.html']) {
   const h = fs.readFileSync(f, 'utf8');

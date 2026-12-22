@@ -516,7 +516,7 @@
       var f = MR.FOUTEN[gekozen.fout];
       uitleg.appendChild(el('h3', 'm-fout', 'Niet goed. Het antwoord is ' + o.opties.filter(function (x) { return x.goed; })[0].tekst + '.'));
       var tel = r().fouten; tel[gekozen.fout] = (tel[gekozen.fout] || 0) + 1;
-      var fd = r().foutDom = r().foutDom || {}; fd[gekozen.fout] = fd[gekozen.fout] || {}; fd[gekozen.fout][dom] = (fd[gekozen.fout][dom] || 0) + 1;
+      if (!basis && dom !== 'basis') { var fd = r().foutDom = r().foutDom || {}; fd[gekozen.fout] = fd[gekozen.fout] || {}; fd[gekozen.fout][dom] = (fd[gekozen.fout][dom] || 0) + 1; }
       staat.reeks = staat.reeks || {}; staat.reeks[gekozen.fout] = (staat.reeks[gekozen.fout] || 0) + 1;
       if (staat.reeks[gekozen.fout] >= 2 && gekozen.fout !== 'REK' && f.basis) {
         var bs = MR.sjablonenVoor(staat.route, 'basis').indexOf(f.basis) >= 0 ? f.basis : 'B05';
