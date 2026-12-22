@@ -13,6 +13,8 @@ jobs:
           node-version: 22
       - name: Werkt op oude iPads (geen lookbehind in regexen, Safari onder 16.4)
         run: node tools/oudsafaricheck.js
+      - name: Uitspraak bij voorlezen (gelijk in alle vakken)
+        run: node tools/uitspraaktest.js
       - name: Begrijpend lezen, inhoud (plekken, één goed antwoord, afwisseling, leesniveau)
         run: node tools/bl-controle.js
       - name: Begrijpend lezen, verboden woorden (nooit hangen en vervoegingen)
