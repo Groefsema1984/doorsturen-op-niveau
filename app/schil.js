@@ -2,17 +2,18 @@
 // Alle vakken zijn zichtbaar, elk met een cirkel per onderdeel. Op dit adres speel je gratis de specials
 // (nu: de kerstquiz). De vakken zelf open je met een account; tik je op een dicht vak, dan zie je hoe dat werkt.
 // Geen account en geen server: alles wat hier gebeurt, staat alleen in de browser op dit apparaat.
+// van/tot: voor welke groep er materiaal is (3-8 = groep 3-8, 9-14 = klas 1-6). De Slimme Start kiest alleen vakken die passen.
 const SCHIL_VAKKEN = [
-  { id: 'rekenen', naam: 'Rekenen', k: '#C8651A', ic: '🔢', url: 'https://rekenenopniveau.nl/', delen: ['Getallen', 'Verhoudingen', 'Meten', 'Verbanden'] },
-  { id: 'taal', naam: 'Taal', k: '#127F76', ic: '📖', url: 'https://taal-op-niveau.nl/', delen: ['Lezen', 'Woorden', 'Spelling', 'Zinnen'] },
-  { id: 'topo', naam: 'Topo', k: '#9A6B00', ic: '🗺️', url: 'https://topoopniveau.nl/', delen: ['Nederland', 'Europa', 'Wereld'] },
-  { id: 'typen', naam: 'Typen', k: '#B23A6E', ic: '⌨️', url: 'https://typenopniveau.nl/', delen: ['Toetsen', 'Vlot typen', 'Voor school'] },
-  { id: 'engels', naam: 'Engels', k: '#6544B8', ic: '💬', url: 'https://engelsopniveau.nl/', delen: ['Luisteren', 'Woorden', 'Lezen', 'Grammatica', 'Spreken'] },
-  { id: 'lezen', naam: 'Begrijpend Lezen', k: '#2F6BC4', ic: '📚', url: 'https://op-niveau.nl/begrijpend-lezen/', delen: ['Woorden', 'Opbouw', 'Afleiden', 'Kritisch'] },
-  { id: 'natuur', naam: 'Natuur & Techniek', k: '#2F7D45', ic: '🌱', url: 'https://natuurentechniekopniveau.nl/', delen: ['Mens', 'Natuur', 'Stoffen', 'Energie', 'Aarde', 'Techniek'] },
-  { id: 'burgerschap', naam: 'Burgerschap', k: '#B03A48', ic: '🗳️', url: 'https://burgerschapopniveau.nl/', delen: ['Democratie', 'Rechtsstaat', 'Waarden', 'Samenleven', 'Meedoen en geld', 'Media'] },
-  { id: 'verkeer', naam: 'Verkeer', k: '#B73A3A', ic: '🚦', url: 'https://verkeeropniveau.nl/', delen: ['Lopen', 'Fietsen', 'Borden', 'Voorrang', 'Veilig', 'Brommer'] },
-  { id: 'geschiedenis', naam: 'Geschiedenis', k: '#8A4B2A', ic: '📜', url: 'https://geschiedenisopniveau.nl/', delen: ['Tijd', 'Tijdvakken', 'Canon', 'Begrippen', 'Bronnen', 'Verbanden'] }
+  { id: 'rekenen', van: 3, tot: 14, naam: 'Rekenen', k: '#C8651A', ic: '🔢', url: 'https://rekenenopniveau.nl/', delen: ['Getallen', 'Verhoudingen', 'Meten', 'Verbanden'] },
+  { id: 'taal', van: 3, tot: 14, naam: 'Taal', k: '#127F76', ic: '📖', url: 'https://taal-op-niveau.nl/', delen: ['Lezen', 'Woorden', 'Spelling', 'Zinnen'] },
+  { id: 'topo', van: 4, tot: 9, naam: 'Topo', k: '#9A6B00', ic: '🗺️', url: 'https://topoopniveau.nl/', delen: ['Nederland', 'Europa', 'Wereld'] },
+  { id: 'typen', van: 5, tot: 14, naam: 'Typen', k: '#B23A6E', ic: '⌨️', url: 'https://typenopniveau.nl/', delen: ['Toetsen', 'Vlot typen', 'Voor school'] },
+  { id: 'engels', van: 3, tot: 14, naam: 'Engels', k: '#6544B8', ic: '💬', url: 'https://engelsopniveau.nl/', delen: ['Luisteren', 'Woorden', 'Lezen', 'Grammatica', 'Spreken'] },
+  { id: 'lezen', van: 3, tot: 14, naam: 'Begrijpend Lezen', k: '#2F6BC4', ic: '📚', url: 'https://op-niveau.nl/begrijpend-lezen/', delen: ['Woorden', 'Opbouw', 'Afleiden', 'Kritisch'] },
+  { id: 'natuur', van: 3, tot: 11, naam: 'Natuur & Techniek', k: '#2F7D45', ic: '🌱', url: 'https://natuurentechniekopniveau.nl/', delen: ['Mens', 'Natuur', 'Stoffen', 'Energie', 'Aarde', 'Techniek'] },
+  { id: 'burgerschap', van: 3, tot: 14, naam: 'Burgerschap', k: '#B03A48', ic: '🗳️', url: 'https://burgerschapopniveau.nl/', delen: ['Democratie', 'Rechtsstaat', 'Waarden', 'Samenleven', 'Meedoen en geld', 'Media'] },
+  { id: 'verkeer', van: 3, tot: 12, naam: 'Verkeer', k: '#B73A3A', ic: '🚦', url: 'https://verkeeropniveau.nl/', delen: ['Lopen', 'Fietsen', 'Borden', 'Voorrang', 'Veilig', 'Brommer'] },
+  { id: 'geschiedenis', van: 5, tot: 11, naam: 'Geschiedenis', k: '#8A4B2A', ic: '📜', url: 'https://geschiedenisopniveau.nl/', delen: ['Tijd', 'Tijdvakken', 'Canon', 'Begrippen', 'Bronnen', 'Verbanden'] }
 ];
 // In de winkel-app (App Store, Google Play) staat nergens een link om te kopen; in de browser wel.
 function winkelApp(){
@@ -182,8 +183,9 @@ function schilMakerHash(u){
 }
 // Slimme Start voor alle vakken: 10 minuten herhalen in het vak waar het meeste klaarstaat om te herhalen,
 // daarna 10 minuten nieuwe stof in een ander vak (het vak waarin het langst niet is geoefend). Eén vak open: beide delen daarin.
+const schilPastBijGroep = (v, g) => !g || (g >= (v.van || 3) && g <= (v.tot || 14));
 function schilSlimPlan(OPEN, VG){
-  const open = SCHIL_VAKKEN.filter(v => OPEN[v.id]);
+  const g = schilGroep(), open = SCHIL_VAKKEN.filter(v => OPEN[v.id] && schilPastBijGroep(v, g));
   if (!open.length) return null;
   const t = v => (VG[v.id] && VG[v.id].t) || 0, h = v => (VG[v.id] && VG[v.id].h) || 0;
   const een = open.slice().sort((a, b) => (h(b) - h(a)) || (t(a) - t(b)))[0];
@@ -200,12 +202,14 @@ function schilSlimBlok(OPEN, VG){
     <span class="s-pijl" aria-hidden="true">→</span></a>
     <button class="s-watis" id="sWatIs">Wat is Slimme Start?</button></div>`;
 }
+// vandaag als datum (lokale tijd), om een Slimme Start van gisteren te herkennen
+const schilVandaag = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate() };
 // Deel 2: het vak stuurt na deel 1 terug met ?verder=1; dan meteen door naar het tweede vak (nieuwe stof).
 function schilSlimVerder(OPEN){
   if (!/[?&]verder=1/.test(location.search)) return false;
   let plan = null;
   try { plan = JSON.parse(localStorage.getItem('opn-slimplan') || 'null'); localStorage.removeItem('opn-slimplan') } catch (e) {}
-  if (!plan || !OPEN[plan.v] || !(plan.tot > Date.now())) {
+  if (!plan || !OPEN[plan.v] || !(plan.tot > Date.now()) || plan.dag !== schilVandaag()) {   // een plan van gisteren telt niet: nieuwe dag = nieuwe Slimme Start
     try { history.replaceState(null, '', location.pathname + location.search.replace(/[?&]verder=1/, '').replace(/^&/, '?')) } catch (e) {}
     return false;
   }
@@ -423,7 +427,7 @@ function schilScherm(){
   $('#sKerst').onclick = () => { location.hash = 'kerst' };
   const nj = $('#sNieuwjaar'); if (nj) nj.onclick = () => { location.hash = 'nieuwjaar' };
   const w = $('#sWatIs'); if (w) w.onclick = schilUitleg;
-  const g = $('#sSlimGroot'); if (g) g.onclick = () => { schilDemoGeopend(g.dataset.een); try { localStorage.setItem('opn-slimplan', JSON.stringify({ v: g.dataset.twee, tot: Date.now() + 3 * 3600000 })) } catch (e) {} };
+  const g = $('#sSlimGroot'); if (g) g.onclick = () => { schilDemoGeopend(g.dataset.een); try { localStorage.setItem('opn-slimplan', JSON.stringify({ v: g.dataset.twee, tot: Date.now() + 3 * 3600000, dag: schilVandaag() })) } catch (e) {} };
   $$('.s-vakknop').forEach(b => b.onclick = () => { const u = OPEN[b.dataset.v]; if (u) { const h = schilVakUrl(u, false); schilDemoGeopend(b.dataset.v); location.href = h } else schilDicht(b.dataset.v) });
   $$('.s-slimvak').forEach(a => a.addEventListener('click', () => { const b = a.parentNode.querySelector('.s-vakknop'); if (b) schilDemoGeopend(b.dataset.v) }));
   const dn = $('#sDemoNieuw'); if (dn) dn.onclick = schilDemoOpnieuw;
@@ -647,3 +651,9 @@ async function schilVakkenBij(){
   } catch (e) {}
 }
 setTimeout(schilVakkenBij, 600);
+// Bleef het startscherm sinds gisteren open (iPad, tabblad op de achtergrond)? Dan opnieuw laden zodra het weer
+// in beeld komt, zodat de Slimme Start van vandaag een vers plan krijgt en weer de volle 20 minuten duurt.
+const SCHIL_DAG = schilVandaag();
+const schilNieuweDag = () => { if (!document.hidden && schilVandaag() !== SCHIL_DAG) location.reload() };
+document.addEventListener('visibilitychange', schilNieuweDag);
+window.addEventListener('pageshow', e => { if (e.persisted) schilNieuweDag() });

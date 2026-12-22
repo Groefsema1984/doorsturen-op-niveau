@@ -19,6 +19,8 @@ jobs:
         run: node tools/bl-kerndoelen.js --check
       - name: Zelf nakijken (gedeelde zelfcheck, telt goed, bewaart en verstuurt niets)
         run: node tools/zelfchecktest.js
+      - name: Slimme Start past bij de groep (en begint elke dag opnieuw)
+        run: node tools/slimgroeptest.js
       - name: App (elk vak op het startscherm opent in de Op Niveau-app)
         run: node tools/app-domeinen.mjs
       - name: Pabo op Niveau, rekentoets (alle eindtermen, één goed antwoord, eigen antwoord wordt goed nagekeken)

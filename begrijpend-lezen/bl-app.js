@@ -17,11 +17,13 @@ const BL_DELEN = [
   { kort: 'Afleiden', naam: 'Tussen de regels en precies lezen', vh: ['infereren', 'bewaken'] },
   { kort: 'Kritisch', naam: 'Feit en mening', vh: ['kritisch'] }
 ];
+// vandaag als datum (lokale tijd): een Slimme Start hoort bij één dag
+function blVandaag(){ const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate() }
 const blSes = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k) || ''; if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v) } catch (e) { return '' } };
 (() => { try {
   const q = new URLSearchParams(location.search), m = /^\d+$/.exec(q.get('slim') || '');
   if (m) {
-    blSes('opn-slim-tot', String(Date.now() + Math.min(30, Math.max(5, +m[0])) * 60000)); blSes('opn-slim-start', '1');
+    blSes('opn-slim-tot', String(Date.now() + Math.min(30, Math.max(5, +m[0])) * 60000)); blSes('opn-slim-start', '1'); blSes('opn-slim-dag', blVandaag());
     const deel = q.get('deel'), volgend = q.get('volgend') || '';
     blSes('opn-slim-deel', deel === 'herhaal' || deel === 'nieuw' ? deel : null);
     blSes('opn-slim-volgend', deel === 'herhaal' && /^[A-Za-z &]{2,30}$/.test(volgend) ? volgend : null);
@@ -55,7 +57,10 @@ function blAppKop(){
 }
 
 // ---------- Slimme Start ----------
-const blSlimTot = () => +blSes('opn-slim-tot') || 0;
+// Een Slimme Start van gisteren (tabblad bleef 's nachts open) telt niet meer: geen klokje en geen "deel 1 klaar".
+const blSlimTot = () => { const dag = blSes('opn-slim-dag'); if (dag && dag !== blVandaag()) { ['opn-slim-tot', 'opn-slim-start', 'opn-slim-deel', 'opn-slim-volgend', 'opn-slim-dag'].forEach(k => blSes(k, null)); return 0 } return +blSes('opn-slim-tot') || 0 };
+if (typeof document !== 'undefined') { const blWeerInBeeld = () => { if (!document.hidden && document.body && typeof blSlimBalk === 'function') blSlimBalk() };
+  document.addEventListener('visibilitychange', blWeerInBeeld); window.addEventListener('pageshow', blWeerInBeeld) }
 // Op het overzicht: meteen beginnen. Deel 1 (herhalen): eerst wat klaarstaat om te herhalen; anders (of in deel 2) de volgende nieuwe tekst.
 function blSlimBegin(){
   if (!blSes('opn-slim-start') || !B.niv || blTest()) return false;
