@@ -213,14 +213,16 @@
   },
   "niv5.structuur": {
    "kd": [
-    "PO-2A"
+    "PO-2A",
+    "PO-9A"
    ],
    "ref": "1F"
   },
   "niv5.infereren": {
    "kd": [
     "PO-2A",
-    "PO-2B"
+    "PO-2B",
+    "PO-9A"
    ],
    "ref": "1F"
   },
@@ -373,14 +375,16 @@
   },
   "niv8.structuur": {
    "kd": [
-    "VO-2A"
+    "VO-2A",
+    "VO-9A"
    ],
    "ref": "2F"
   },
   "niv8.infereren": {
    "kd": [
     "VO-2A",
-    "VO-2B"
+    "VO-2B",
+    "VO-9A"
    ],
    "ref": "2F"
   },
