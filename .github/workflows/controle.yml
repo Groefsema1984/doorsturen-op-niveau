@@ -19,6 +19,8 @@ jobs:
         run: node tools/medisch-controle.js
       - name: Rekenmachine Medisch Rekenen (zelfde kern als Pabo)
         run: node tools/medisch-rekenmachinetest.js
+      - name: Medisch rekenen herhalen
+        run: node tools/medisch-herhaaltest.js
       - name: Begrijpend lezen, kerndoelen (elk leerdoel gekoppeld, bestand bijgewerkt)
         run: node tools/bl-kerndoelen.js --check
       - name: Zelf nakijken (gedeelde zelfcheck, telt goed, bewaart en verstuurt niets)

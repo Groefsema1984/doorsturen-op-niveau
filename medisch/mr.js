@@ -58,15 +58,10 @@
   /* Gespreide herhaling (grote ronde 22-12), zoals bij Pabo op Niveau en alleen op dit apparaat.
    * Fout = morgen opnieuw. Goed en de cirkel op 80% of meer = steeds later terug: na 1, 3, 7 en daarna 14 dagen.
    * Verspreid oefenen en jezelf overhoren werkt beter dan veel tegelijk (Cepeda e.a. 2006; Dunlosky e.a. 2013). */
-  var STAPPEN = [1, 3, 7, 14];
-  function vandaag(n) { var x = new Date(); x.setDate(x.getDate() + (n || 0)); return x.getFullYear() + '-' + ('0' + (x.getMonth() + 1)).slice(-2) + '-' + ('0' + x.getDate()).slice(-2); }
+  function vandaag(n) { return MR.dagNa(new Date(), n || 0); }
   function plan(dom, goed) {
-    var h = r().herhaal = r().herhaal || {}; var e = h[dom] = h[dom] || {}; var v = vandaag();
-    if (!goed) { e.stap = 0; e.op = vandaag(1); }
-    else if ((score(dom) || 0) >= 0.8 && rij(dom).length >= 5) {
-      if (e.dag !== v || !e.op || e.op <= v) { var s = e.stap || 0; e.op = vandaag(STAPPEN[Math.min(s, STAPPEN.length - 1)]); e.stap = s + 1; }
-    } else if (!e.op || e.op <= v) e.op = vandaag(1);
-    e.dag = v;
+    var h = r().herhaal = r().herhaal || {};
+    h[dom] = MR.planHerhaal(h[dom] || {}, goed, (score(dom) || 0) >= 0.8 && rij(dom).length >= 5, new Date());
   }
   function teHerhalen() { var h = r().herhaal || {}, v = vandaag(); return domeinen().filter(function (d) { return h[d.id] && h[d.id].op && h[d.id].op <= v && h[d.id].dag !== v; }); }
   /* Tien minuten herhalen: de app wisselt tussen de domeinen die vandaag aan de beurt zijn. */
@@ -214,6 +209,8 @@
     app.appendChild(rij);
   }
 
+  /* Na de basissom terug naar het domein waar deze denkfout het vaakst voorkwam (keuring 16). */
+  function domeinVanFout(k) { var fd = (r().foutDom || {})[k] || {}; var ds = Object.keys(fd).filter(function (d) { return MR.sjablonenVoor(staat.route, d).length; }).sort(function (a, b) { return fd[b] - fd[a]; }); return ds[0] || laagsteDomein(); }
   function laagsteDomein() { var g = domeinen().filter(function (d) { return score(d.id) != null; }); if (!g.length) return domeinen()[0].id; return g.sort(function (a, b) { return (score(a.id) || 0) - (score(b.id) || 0); })[0].id; }
 
   function dashboard() {
@@ -262,7 +259,7 @@
         var vb = MR.maak(bs, staat.route);
         if (vb) { var les = el('p', 'm-meta'); les.textContent = 'Voorbeeld: ' + vb.tekst + ' Uitwerking: ' + vb.stappen.join(' '); d.appendChild(les); }
         var db = el('div', 'm-balk');
-        db.appendChild(knop('Oefen deze denkfout', 'on-knop vp-knop-navy', function () { staat.basisNodig = bs; staat.basisVoor = k; bewaar(); oefen(laagsteDomein()); }));
+        db.appendChild(knop('Oefen deze denkfout', 'on-knop vp-knop-navy', function () { staat.basisNodig = bs; staat.basisVoor = k; bewaar(); oefen(domeinVanFout(k)); }));
         d.appendChild(db); box.appendChild(d);
       });
       app.appendChild(box);
@@ -519,6 +516,7 @@
       var f = MR.FOUTEN[gekozen.fout];
       uitleg.appendChild(el('h3', 'm-fout', 'Niet goed. Het antwoord is ' + o.opties.filter(function (x) { return x.goed; })[0].tekst + '.'));
       var tel = r().fouten; tel[gekozen.fout] = (tel[gekozen.fout] || 0) + 1;
+      var fd = r().foutDom = r().foutDom || {}; fd[gekozen.fout] = fd[gekozen.fout] || {}; fd[gekozen.fout][dom] = (fd[gekozen.fout][dom] || 0) + 1;
       staat.reeks = staat.reeks || {}; staat.reeks[gekozen.fout] = (staat.reeks[gekozen.fout] || 0) + 1;
       if (staat.reeks[gekozen.fout] >= 2 && gekozen.fout !== 'REK' && f.basis) {
         var bs = MR.sjablonenVoor(staat.route, 'basis').indexOf(f.basis) >= 0 ? f.basis : 'B05';

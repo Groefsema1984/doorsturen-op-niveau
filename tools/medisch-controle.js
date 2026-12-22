@@ -45,21 +45,16 @@ for (const id of Object.keys(MR.SJ)) {
       if (/\d\.\d{1,2}(?!\d)|\d\.\d{4,}/.test(allesTekst)) meld(id + ': decimale punt in plaats van komma in "' + allesTekst.slice(0, 120) + '"');
       if (/hang/i.test(o.tekst + o.stappen.join(' ') + o.opties.map((x) => x.uitleg || '').join(' '))) meld(id + ': verboden woord');
       if (o.middel && !Object.values(MR.MIDDELEN).some((m) => m.naam === o.middel)) meld(id + ': middel ' + o.middel + ' staat niet in de waardelijst');
-      /* Laag 1, grote ronde 22-12: elke sterkte in de vraag moet in de waardelijst staan (tablet, per ml, mengsel in een spuit). */
+      /* Laag 1 (grote ronde 22-12, herstel na keuring 16): elke sterkte in de vraag en op het etiket staat in de waardelijst. */
       if (o.domein !== 'basis') {
-        const getal = (s) => parseFloat(s.replace(/\./g, '').replace(',', '.'));
-        const kl = o.tekst.toLowerCase();
-        const kandidaat = Object.values(MR.MIDDELEN).filter((m) => kl.includes(m.naam.split(' ')[0].toLowerCase()));
-        const re = /tablet(?:ten)? van ([\d.,]+) (mg|microgram)|([\d.,]+) (mg|IE|E|mmol|microgram) (?:per|\/) ?ml|([\d.,]+) (mg|IE|E) [a-z ()]*?in (\d+) ml/g;
-        let m;
-        while ((m = re.exec(o.tekst))) {
-          let ok;
-          if (m[1]) ok = kandidaat.some((x) => x.eenheid === m[2] && (x.sterkte || []).includes(getal(m[1])));
-          else if (m[3]) ok = kandidaat.some((x) => x.eenheid === m[4] && [].concat(x.per_ml || []).includes(getal(m[3])));
-          else ok = kandidaat.some((x) => x.eenheid === m[6] && [].concat(x.per_ml || []).some((c) => Math.abs(c - getal(m[5]) / +m[7]) < 1e-9));
-          if (!ok) meld(id + ': sterkte "' + m[0] + '" staat niet in de waardelijst');
-        }
+        if (!MR.SJ[id].algemeen) for (const x of sterkteFouten(o.tekst)) meld(id + ': ' + x);
+        if (o.beeld && o.beeld.sterkte) for (const x of sterkteFouten(o.beeld.naam + ' ' + o.beeld.sterkte, true)) meld(id + ' (etiket): ' + x);
       }
+      /* Keuring 16: hoogstens één kommakeuze (10 keer te groot of te klein) buiten basis, en het label F10 alleen bij een echte factor 10. */
+      const tien = (w) => o.juist > 0 && w > 0 && (Math.abs(w / o.juist / 10 - 1) < 0.02 || Math.abs(o.juist / w / 10 - 1) < 0.02);
+      if (o.domein !== 'basis' && o.opties.filter((x) => !x.goed && tien(x.w)).length > 1) meld(id + ': meer dan één kommakeuze');
+      for (const x of o.opties) if (x.fout === 'F10' && !tien(x.w) && !/10 keer/.test(x.uitleg || '')) meld(id + ': label F10 bij ' + x.tekst + ', maar dat is geen factor 10');
+      if (o.eenheid === 'bar') for (const x of o.opties) if (x.w > 300) meld(id + ': keuze ' + x.tekst + ' is meer dan 300 bar (panel 24)');
       if (o.eenheid === 'tabletten' && (o.juist < 0.5 || o.juist > (id === 'VM02' ? 8 : 3) || o.juist * 2 !== Math.round(o.juist * 2))) meld(id + ': aantal tabletten ' + o.juist);
       if (o.eenheid === 'tabletten' && o.juist % 1 && !/mag je deze tablet halveren/.test(o.tekst)) meld(id + ': halve tablet zonder dat de vraag zegt dat halveren mag');
       telling[id + '/' + route] = (telling[id + '/' + route] || 0) + 1;
@@ -74,6 +69,42 @@ for (const id of Object.keys(MR.SJ)) for (const route of MR.SJ[id].routes) for (
   const j = o.opties.find((x) => x.goed).w;
   for (const x of o.opties) if (!x.goed && j > 0 && x.w > 0 && Math.max(x.w / j, j / x.w) > 60) { meld(id + '/' + route + ': afleider ' + x.tekst + ' ligt meer dan 60 keer van het antwoord'); break; }
   if (/^tabletten( per dag)?$/.test(o.eenheid) && o.opties.some((x) => x.w * 2 !== Math.round(x.w * 2))) meld(id + '/' + route + ': afleider met een deel van een tablet dat niet kan');
+}
+/* Zoek elke sterkte in een tekst en kijk die na tegen MR.MIDDELEN. Geeft een lijst met meldingen. */
+function sterkteFouten(tekst, etiket) {
+  const uit = [];
+  const getal = (s) => parseFloat(s.replace(/\./g, '').replace(',', '.'));
+  const kl = tekst.toLowerCase();
+  const kandidaat = Object.values(MR.MIDDELEN).filter((m) => kl.includes(m.naam.split(' ')[0].toLowerCase()));
+  const E = '(mg|IE|E|mmol|microgram)';
+  let gezien = 0;
+  const tab = (w, eh) => kandidaat.some((x) => x.eenheid === eh && (x.sterkte || []).includes(w));
+  const perMl = (w, eh) => kandidaat.some((x) => x.eenheid === eh && [].concat(x.per_ml || []).some((c) => Math.abs(c - w) < 1e-9));
+  let m;
+  const reTab = /(?:tablet(?:ten)?|doosjes? met tabletten|doosje) van ([\d.,]+)(?: en van ([\d.,]+))? (mg|microgram)/g;
+  while ((m = reTab.exec(tekst))) { gezien++; for (const w of [m[1], m[2]].filter(Boolean)) if (!tab(getal(w), m[3])) uit.push('sterkte "' + w + ' ' + m[3] + '" (tablet) staat niet in de waardelijst'); }
+  const rePerTab = new RegExp('([\\d.,]+) ' + E + ' per tablet', 'g');
+  while ((m = rePerTab.exec(tekst))) { gezien++; if (!tab(getal(m[1]), m[2])) uit.push('sterkte "' + m[0] + '" staat niet in de waardelijst'); }
+  const rePerMl = new RegExp('([\\d.,]+) ?' + E + ' ?(?:/|per) ?ml', 'g');
+  while ((m = rePerMl.exec(tekst))) { gezien++; if (!perMl(getal(m[1]), m[2])) uit.push('sterkte "' + m[0] + '" staat niet in de waardelijst'); }
+  const reIn = new RegExp('([\\d.,]+) ' + E + ' [a-zA-Z ()]*?in (\\d+) ml', 'g');
+  while ((m = reIn.exec(tekst))) { gezien++; if (!perMl(getal(m[1]) / +m[3], m[2])) uit.push('mengsel "' + m[0] + '" staat niet in de waardelijst'); }
+  if (etiket && !gezien) uit.push('etiket zonder herkenbare sterkte: "' + tekst + '"');
+  return uit;
+}
+/* Negatieve test: een bewust foute sterkte moet altijd een melding geven, anders kijkt laag 1 niets na. */
+for (const fout of ['Paracetamoldrank 25 mg/ml.', 'Kaliumchloride 3 mmol/ml.', 'Enoxaparine 7 mg/ml.', 'Heparine 4000 IE/ml.', 'Levothyroxine: doosjes met tabletten van 25 en van 60 microgram.', 'In een spuit zit 20.000 IE heparine in 50 ml.'])
+  if (!sterkteFouten(fout).length) meld('laag 1 ziet de foute sterkte in "' + fout + '" niet');
+/* Keuring 16 (22-12): geen belofte zonder voorwaarde, en elk filmpje heeft ondertiteling (WCAG 1.2.2). */
+for (const f of ['medisch/index.html', 'medisch/uitleg/index.html', 'medisch/oefenen/index.html']) {
+  const h = fs.readFileSync(f, 'utf8');
+  for (const kop of h.match(/<h1[^>]*>[\s\S]*?<\/h1>/g) || []) if (/in één keer/.test(kop) && !/als je goed oefent/.test(kop)) meld(f + ': kop belooft "in één keer" zonder "als je goed oefent"');
+  for (const v of h.match(/<video[\s\S]*?<\/video>/g) || []) {
+    const tr = /<track kind="captions"[^>]*src="([^"]+)"/.exec(v);
+    if (!tr) { meld(f + ': filmpje zonder ondertitelspoor'); continue; }
+    const pad = require('path').join(require('path').dirname(f), tr[1]);
+    if (!fs.existsSync(pad) || !/^WEBVTT/.test(fs.readFileSync(pad, 'utf8'))) meld(f + ': ondertitelbestand ' + tr[1] + ' ontbreekt of is geen WebVTT');
+  }
 }
 const plek = [0, 0, 0, 0]; let nPlek = 0;
 for (const id of Object.keys(MR.SJ)) for (const route of MR.SJ[id].routes) for (let k = 0; k < 100; k++) {

@@ -394,6 +394,7 @@ MORFOLOGIK_RULE_NL_NL | Zootropolis | Zootropolis 2 won deze Oscar niet.
 MORFOLOGIK_RULE_NL_NL | adventus | Advent komt van het Latijnse adventus, dat komst of aankomst betekent.
 MORFOLOGIK_RULE_NL_NL | adventus | Advent komt van het Latijnse adventus: komst. In de advent wachten christenen op de komst van Jezus.
 MORFOLOGIK_RULE_NL_NL | adventus | Advent: Latijn adventus. Kerstmis: Christus + mis. Santa Claus: Sinterklaas. Xmas: de X is de Griekse chi.
+MORFOLOGIK_RULE_NL_NL | airshot | . Vóór elke injectie draai je 2 E weg om de naald te vullen (de airshot of veiligheidstest). Voor hoeveel hele dagen is de pen genoeg? Rond af naar beneden.
 MORFOLOGIK_RULE_NL_NL | al-Fitr | Id al-Fitr
 MORFOLOGIK_RULE_NL_NL | al-Fitr | Ied al-Fitr
 MORFOLOGIK_RULE_NL_NL | always | I have never been to Scotland. Woordjes als never en always staan tussen have en het voltooid deelwoord.
