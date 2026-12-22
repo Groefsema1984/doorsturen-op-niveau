@@ -1,8 +1,7 @@
 /* Pabo op Niveau: Mijn dashboard. Vier kaders, één per onderdeel (rekentoets en de drie toelatingstoetsen), met vier cirkels die vollopen van rood (niveau 1)
    via oranje (niveau 2) naar groen (niveau 3, toetsklaar). Zie herhaal.js voor de berekening.
-   Leest alleen wat op dit apparaat staat (localStorage). Alleen als de student zelf zijn echte uitslag deelt, gaat die
-   anoniem naar de server (tellen.js). Doet de student mee met het groepsoverzicht van zijn opleiding (groep.js), dan
-   gaan per toets alleen de vier cirkelscores mee, zonder naam. */
+   Leest alleen wat op dit apparaat staat (localStorage). tellen.js (anonieme tellingen) en groep.js (groepsoverzicht)
+   haken hier alleen in als ze op de pagina geladen zijn; zonder die bestanden gaat er niets naar de server. */
 (function () {
   'use strict';
   const doos = document.getElementById('app');
