@@ -84,7 +84,7 @@ window.LS = {
   },
   'B.3': {
     kern: [
-      'De economie bestaat uit sectoren. De primaire sector haalt producten uit de natuur: landbouw, visserij en mijnbouw. De secundaire sector maakt producten in fabrieken. De tertiaire sector levert commerciële diensten, zoals winkels, banken en vervoer. De quartaire sector levert diensten zonder winstdoel, zoals onderwijs en bestuur.',
+      'De economie bestaat uit sectoren. De primaire sector haalt producten uit de natuur: landbouw, visserij en mijnbouw. De secundaire sector maakt producten in fabrieken. De tertiaire sector levert commerciële diensten, zoals winkels, banken en vervoer. De quartaire sector levert diensten zonder winstdoel, zoals onderwijs, zorg en bestuur.',
       'In arme landen werken veel mensen in de landbouw. In rijke landen werken de meeste mensen in de dienstensector. Nederland is een rijk land met veel diensten, maar ook een grote landbouwexport.',
       'Belangrijke economische gebieden in Nederland zijn de Randstad, de haven van Rotterdam, Schiphol en de Brainport rond Eindhoven. Wereldwijd zijn dat onder meer New York, Londen, Tokio en de Chinese kustgebieden.',
       'Door globalisering raken landen steeds meer met elkaar verbonden. Producten worden verspreid over de wereld gemaakt, waar het goedkoopst of het best kan. Dat geeft banen en goedkope spullen, maar ook afhankelijkheid en vervuiling door transport.',
@@ -116,7 +116,7 @@ window.LS = {
     kern: [
       'Er zijn verschillende soorten grenzen. Een staatsgrens scheidt landen. Een natuurlijke grens volgt een rivier of gebergte. Er zijn ook grenzen tussen taalgebieden, godsdiensten en provincies.',
       'Grenzen en identiteit horen bij elkaar. Mensen voelen zich verbonden met hun streek, taal of geloof. Als een staatsgrens daar niet bij past, kan er spanning ontstaan, zoals in Catalonië of Schotland.',
-      'De Europese samenwerking begon in 1951 met de EGKS: zes landen, waaronder Nederland. Het doel was vrede en samenwerking. Sinds 1993 heet het de Europese Unie. Nu hebben de lidstaten één markt met vrij verkeer van goederen, diensten, personen en geld. Veel landen gebruiken de euro.',
+      'De Europese samenwerking begon in 1951 met de Europese Gemeenschap voor Kolen en Staal (EGKS): zes landen, waaronder Nederland. Het doel was vrede en samenwerking. Sinds 1993 heet het de Europese Unie. Nu hebben de lidstaten één markt met vrij verkeer van goederen, diensten, personen en geld. Veel landen gebruiken de euro.',
       'De grote wereldgodsdiensten zijn het christendom, de islam, het hindoeïsme en het boeddhisme. Grote taalgebieden zijn Engels, Spaans, Arabisch, Chinees en Hindi.',
     ],
     begrippen: [

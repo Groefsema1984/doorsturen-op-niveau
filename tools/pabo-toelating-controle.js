@@ -86,8 +86,9 @@ for (const vak of ['aardrijkskunde', 'geschiedenis', 'natuur-en-techniek']) {
   // Tweelingen: vragen die bijna hetzelfde vragen (veel dezelfde woorden, of hetzelfde antwoord met veel overlap) moeten
   // dezelfde tweelingcode (q.tw) hebben, zodat ze nooit samen in één oefenronde of toets komen. Vragen bij dezelfde bron
   // of bij verschillende figuren tellen niet mee.
-  const STOP = new Set('welke welk wat hoe heet waarom waar wanneer zijn het een de van in op met door voor naar als bij dat die dit deze is wordt worden je ze zij hij er ook niet maar wel en of om uit aan tot dan nog meer veel kan kun moet zo was waren had hadden werd werden'.split(' '));
-  const woorden = t => new Set(String(t || '').toLowerCase().replace(/[^a-zà-ÿ0-9 ]/g, ' ').split(/\s+/).filter(x => x.length >= 3 && !STOP.has(x)));
+  const STOP = new Set('welke welk wat hoe heet waarom waar wanneer zijn het een de van in op met door voor naar als bij dat die dit deze is wordt worden je ze zij hij er ook niet maar wel en of om uit aan tot dan nog meer veel kan kun moet zo was waren had hadden werd werden twee uitspraak uitspraken gedaan juist onjuist stellingen deze'.split(' '));
+  // alleen echte woorden: geen getallen (000, 1900) en geen stopwoorden, anders lijken losse stellingen op elkaar
+  const woorden = t => new Set(String(t || '').toLowerCase().replace(/[^a-zà-ÿ0-9 ]/g, ' ').split(/\s+/).filter(x => x.length >= 3 && !/\d/.test(x) && !STOP.has(x)));
   const jac = (a, b) => { let n = 0; for (const x of a) if (b.has(x)) n++; return n / (a.size + b.size - n || 1); };
   const tekstVan = q => q.soort === 'mc' ? [q.ctx, q.v, typeof q.bron === 'string' ? q.bron : ''].join(' ') : (q.stellingen || []).map(x => x[0]).concat(q.items || []).join(' ');
   const W = T.vragen.map(q => woorden(tekstVan(q)));
@@ -96,12 +97,23 @@ for (const vak of ['aardrijkskunde', 'geschiedenis', 'natuur-en-techniek']) {
   const delen = q => q.soort === 'jo' ? q.stellingen.map(x => x[0])
     : q.combi ? (String(q.v).match(/Uitspraak \d: [^.]*\./g) || []).map(x => x.replace(/^Uitspraak \d: /, ''))
     : q.soort === 'mc' ? [q.v + ' ' + q.opties[0]] : [];
-  const D = T.vragen.map(q => delen(q).map(woorden).filter(w => w.size >= 3));
-  for (let i = 0; i < T.vragen.length; i++) if (T.vragen[i].soort === 'jo') for (let j = 0; j < T.vragen.length; j++) {
-    const a = T.vragen[i], b = T.vragen[j];
-    if (i === j || (a.tw && a.tw === b.tw)) continue;
-    for (const x of D[i]) for (const y of D[j]) if (jac(x, y) >= 0.6) fout(`${vak}: een stelling van vraag ${i + 1} is bijna gelijk aan vraag ${j + 1} (${[...x].join(' ')}); vervang de stelling of geef ze dezelfde tweelingcode`);
-  }
+  const stellingTweelingen = vragen => {
+    const D = vragen.map(q => delen(q).map(woorden).filter(w => w.size >= 3)), uit = [];
+    for (let i = 0; i < vragen.length; i++) if (vragen[i].soort === 'jo') for (let j = 0; j < vragen.length; j++) {
+      const a = vragen[i], b = vragen[j];
+      if (i === j || (a.tw && a.tw === b.tw)) continue;
+      for (const x of D[i]) for (const y of D[j]) if (jac(x, y) >= 0.6) uit.push([i, j, [...x].join(' ')]);
+    }
+    return uit;
+  };
+  // zelftest: een bewust gemaakte tweeling moet gevonden worden, anders kan deze controle niets melden
+  const proef = [{ soort: 'jo', stellingen: [['De Rijn stroomt via Duitsland Nederland binnen bij Lobith.', true]] },
+    { soort: 'mc', v: 'Waar stroomt de Rijn Nederland binnen vanuit Duitsland?', opties: ['Bij Lobith'] }];
+  if (!stellingTweelingen(proef).length) fout(`${vak}: de controle op losse stellingen vindt een bewust gemaakte tweeling niet`);
+  for (const [i, j, w] of stellingTweelingen(T.vragen)) fout(`${vak}: een stelling van vraag ${i + 1} is bijna gelijk aan vraag ${j + 1} (${w}); vervang de stelling of geef ze dezelfde tweelingcode`);
+  // tweelinggroepen klein houden: een grote groep haalt in een onderdeel te veel vragen tegelijk weg
+  const grootte = {}; T.vragen.forEach(q => { if (q.tw) grootte[q.tw] = (grootte[q.tw] || 0) + 1; });
+  for (const [c, n] of Object.entries(grootte)) if (n > 4) fout(`${vak}: tweelingcode ${c} heeft ${n} vragen (hooguit 4)`);
   for (const q of T.vragen) if (q.tw && T.vragen.filter(x => x.tw === q.tw).length < 2) fout(`${vak}: tweelingcode ${q.tw} hoort bij maar één vraag`);
   for (let i = 0; i < T.vragen.length; i++) for (let j = i + 1; j < T.vragen.length; j++) {
     const a = T.vragen[i], b = T.vragen[j];

@@ -185,8 +185,8 @@
     'Een eerste prototype is om te proberen. Dan wil je snel kunnen knippen, plakken en veranderen.');
   twee('A.3.1', 'meten', 'Temperatuur meet je in newton met een thermometer.', false, 'temperatuur meet je in graden Celsius; newton is de eenheid van kracht.',
     'Kracht meet je in kilogram met een weegschaal.', false, 'kracht meet je in newton met een krachtmeter (veerunster).');
-  jo3('A.3.3', [['Bij een evenredig verband geeft een grafiek een rechte lijn door de oorsprong.', true], ['Een gemiddelde is altijd gelijk aan de grootste meetwaarde.', false], ['Snelheid = tijd : afstand.', false]],
-    'Bij een evenredig verband is de grafiek een rechte lijn door de oorsprong. Een gemiddelde ligt tussen de kleinste en de grootste meetwaarde. Snelheid = afstand : tijd, bijvoorbeeld kilometer per uur.');
+  jo3('A.3.3', [['Bij een evenredig verband geeft een grafiek een rechte lijn door de oorsprong.', true], ['Een gemiddelde is altijd gelijk aan de grootste meetwaarde.', false], ['Als je twee keer zo lang met dezelfde snelheid fietst, leg je de helft van de afstand af.', false]],
+    'Bij een evenredig verband is de grafiek een rechte lijn door de oorsprong. Een gemiddelde ligt tussen de kleinste en de grootste meetwaarde. Met dezelfde snelheid leg je in twee keer zo veel tijd twee keer zo veel afstand af.');
   vo3('A.3.1', 'Zet deze lengtes van klein naar groot.', ['0,5 m', '75 cm', '800 mm', '12 dm', '0,009 km'],
     'Reken alles om naar millimeter: 0,5 m = 500 mm, 75 cm = 750 mm, 800 mm, 12 dm = 1200 mm en 0,009 km = 9000 mm.');
 
@@ -248,7 +248,7 @@
     'Een voedselketen begint bij een producent (plant). De pijl betekent "wordt gegeten door".');
   twee('B.1.4', 'een ecosysteem', 'Zonder producenten kan een ecosysteem niet bestaan.', true, 'alle energie komt binnen via planten en algen.',
     'Roofdieren staan meestal bovenaan de voedselpiramide.', true, 'ze eten andere dieren en worden zelf weinig gegeten.');
-  jo3('B.1.2', [['Het hart pompt bloed door de longen en door de rest van het lichaam.', true], ['In de longen worden voedingsstoffen in het bloed opgenomen.', false], ['De nieren halen afvalstoffen zoals ureum uit het bloed.', true]],
+  jo3('B.1.2', [['Het hart heeft vier ruimtes: twee boezems en twee kamers.', true], ['In de longen worden voedingsstoffen in het bloed opgenomen.', false], ['Urine wordt tijdelijk bewaard in de blaas.', true]],
     'Voedingsstoffen worden in de dunne darm in het bloed opgenomen. In de longen gaat zuurstof het bloed in en koolstofdioxide eruit.');
   vo3('B.1.1', 'Zet deze bouwstenen van klein naar groot.', ['cel', 'weefsel', 'orgaan', 'orgaanstelsel', 'organisme'],
     'Cellen vormen weefsels, weefsels vormen organen, organen werken samen in een stelsel, samen het organisme.');
@@ -309,8 +309,8 @@
     'De huid en de slijmvliezen houden de meeste ziekteverwekkers buiten. Pas daarna komen witte bloedcellen in actie.');
   twee('B.2.2', 'het bloed', 'Rode bloedcellen vervoeren zuurstof.', true, 'ze bevatten hemoglobine, dat zuurstof bindt.',
     'Bloedplaatjes zorgen voor de afweer tegen bacteriën.', false, 'bloedplaatjes helpen bij de bloedstolling; witte bloedcellen zorgen voor de afweer.');
-  jo3('B.2.3', [['Vitamines leveren veel energie.', false], ['Vezels zijn goed voor de darmen.', true], ['Vetten zijn ook een brandstof voor het lichaam.', true]],
-    'Vitamines zijn nodig voor veel processen, maar leveren geen energie. Vetten en koolhydraten wel.');
+  jo3('B.2.3', [['Eiwitten heb je vooral nodig om warm te blijven.', false], ['Vezels zijn goed voor de darmen.', true], ['Vetten zijn ook een brandstof voor het lichaam.', true]],
+    'Eiwitten zijn vooral bouwstoffen, voor groei en herstel. Vetten en koolhydraten zijn de brandstoffen.');
   vo3('B.2.2', 'Zet de weg van een hap brood door je lichaam in de goede volgorde.', ['mond', 'slokdarm', 'maag', 'dunne darm', 'dikke darm'],
     'In de mond begint de vertering, in de dunne darm worden de voedingsstoffen opgenomen, in de dikke darm vooral water.');
 
@@ -481,9 +481,9 @@
 
   // ===== B.6 Materialen en stoffen =====
   n3('B.6.1', 'Welke stof uit de tabel is het best geschikt voor een elektriciteitsdraad in huis?', 'Koper',
-    [['IJzer', 'IJzer geleidt minder goed, roest en is minder buigzaam.'], ['Rubber', 'Rubber geleidt geen stroom; het zit wel als isolatie om de draad.'], ['Glas', 'Glas geleidt geen stroom en breekt als je het buigt.']],
-    'Een draad moet stroom goed geleiden, buigzaam zijn en niet roesten. Koper voldoet aan alle drie.',
-    { tabel: { kop: ['Stof', 'Geleidt stroom', 'Buigzaam', 'Roest'], rijen: [['koper', 'goed', 'ja', 'nee'], ['ijzer', 'redelijk', 'een beetje', 'ja'], ['rubber', 'nee', 'ja', 'nee'], ['glas', 'nee', 'nee', 'nee']] } });
+    [['Aluminium', 'Aluminium geleidt goed, maar volgens de tabel breekt het als de draad vaak gebogen wordt.'], ['IJzer', 'IJzer geleidt minder goed en roest.'], ['Rubber', 'Rubber geleidt geen stroom; het zit wel als isolatie om de draad.']],
+    'Een draad in huis moet stroom goed geleiden, vaak gebogen kunnen worden zonder te breken en mag niet roesten. Alleen koper voldoet aan alle drie.',
+    { tabel: { kop: ['Stof', 'Geleidt stroom', 'Breekt bij vaak buigen', 'Roest'], rijen: [['koper', 'goed', 'nee', 'nee'], ['aluminium', 'goed', 'ja', 'nee'], ['ijzer', 'redelijk', 'nee', 'ja'], ['rubber', 'nee', 'nee', 'nee']] } });
   n3('B.6.2', 'Waarom is deze keuze voor het materiaal logisch?', 'Glas is doorzichtig en reageert niet met het eten.',
     [['Glas is lichter dan plastic en breekt daardoor minder snel.', 'Glas is juist zwaarder en breekt sneller.'],
      ['Glas geleidt warmte goed, zodat de jam snel afkoelt.', 'Glas geleidt warmte juist slecht.'],
@@ -527,8 +527,8 @@
     'Lucht is ongeveer 78% stikstof en 21% zuurstof, plus kleine hoeveelheden andere gassen.');
   twee('B.6.3', 'faseovergangen', 'Bij stollen komt warmte vrij.', true, 'de moleculen gaan minder bewegen en geven energie af.',
     'Water kookt op een hoge berg bij een lagere temperatuur dan aan zee.', true, 'de luchtdruk is daar lager, dus water kookt eerder.');
-  jo3('B.6.1', [['IJzer wordt aangetrokken door een magneet.', true], ['Ook aluminium wordt aangetrokken door een magneet.', false], ['Kunststof geleidt stroom meestal goed.', false]],
-    'Een magneet trekt ijzer aan, maar geen aluminium. Kunststof is meestal een isolator; daarom zit er plastic om een snoer.');
+  jo3('B.6.1', [['Een stalen paperclip blijft aan een magneet zitten.', true], ['Een koperen munt wordt aangetrokken door een magneet.', false], ['Kunststof geleidt stroom meestal goed.', false]],
+    'Een magneet trekt ijzer en staal aan, maar geen koper. Kunststof is meestal een isolator; daarom zit er plastic om een snoer.');
   vo3('B.6.4', 'Zet deze stoffen in volgorde van weinig naar veel energie van de moleculen.', ['ijs van −10 °C', 'ijs van 0 °C', 'water van 0 °C', 'water van 100 °C', 'waterdamp van 100 °C'],
     'Hoe warmer, hoe meer de moleculen bewegen. Bij smelten en verdampen krijgen de moleculen energie, terwijl de temperatuur gelijk blijft. Water van 0 °C heeft dus meer energie dan ijs van 0 °C.');
 
@@ -605,8 +605,8 @@
     { bron: 'Een buitenlamp gaat aan als iemand voor de deur loopt. Na twee minuten zonder beweging gaat hij weer uit.' });
   twee('B.7.6', 'stroomkringen', 'In een serieschakeling blijven de andere lampjes branden als er één kapotgaat.', false, 'de kring is dan onderbroken, dus alle lampjes gaan uit.',
     'In huis staan de stopcontacten in serie geschakeld.', false, 'ze staan parallel, zodat elk apparaat los kan werken.');
-  jo3('B.7.2', [['Bij een omzetting gaat altijd een deel van de energie helemaal verloren.', false], ['Een fietsdynamo zet bewegingsenergie om in elektrische energie.', true], ['Een batterij bevat bewegingsenergie.', false]],
-    'Energie gaat niet verloren, maar wordt omgezet; vaak deels in warmte. Een fietsdynamo zet bewegingsenergie om in elektrische energie. Een batterij bevat chemische energie.');
+  jo3('B.7.2', [['Bij een omzetting gaat altijd een deel van de energie helemaal verloren.', false], ['Een zonnepaneel zet stralingsenergie om in elektrische energie.', true], ['Een batterij bevat bewegingsenergie.', false]],
+    'Energie gaat niet verloren, maar wordt omgezet; vaak deels in warmte. Een zonnepaneel zet stralingsenergie om in elektrische energie. Een batterij bevat chemische energie.');
   vo3('B.7.2', 'Zet de energieomzettingen in een kolencentrale in de goede volgorde.', ['chemische energie in steenkool', 'warmte bij verbranding', 'bewegingsenergie van stoom en turbine', 'elektrische energie uit de generator'],
     'De kolen verbranden, water wordt stoom, de stoom laat een turbine draaien en de generator maakt stroom.');
 
@@ -717,8 +717,8 @@
     'Kies een losneembare verbinding als iets vaak uit elkaar moet. Lassen, lijmen en klinken zijn blijvend.');
   twee('B.9.4', 'drijven', 'Een voorwerp drijft als de opwaartse kracht kleiner is dan het gewicht.', false, 'dan zinkt het; bij drijven zijn de opwaartse kracht en het gewicht even groot.',
     'Een zwaar voorwerp zinkt altijd.', false, 'een groot, hol schip is zwaar en drijft toch.');
-  jo3('B.9.2', [['Een boek dat stil op tafel ligt, heeft geen krachten op zich.', false], ['Als de krachten op een auto in evenwicht zijn, kan hij met constante snelheid rijden.', true], ['Wrijving werkt het langs elkaar glijden van twee oppervlakken tegen.', true]],
-    'Op een stilliggend boek werken zwaartekracht en de kracht van de tafel. Ze heffen elkaar op. Wrijving remt het glijden van twee oppervlakken langs elkaar af.');
+  jo3('B.9.2', [['Een fiets die stilstaat, valt niet om doordat er geen zwaartekracht op werkt.', false], ['Als de krachten op een auto in evenwicht zijn, kan hij met constante snelheid rijden.', true], ['Wrijving werkt het langs elkaar glijden van twee oppervlakken tegen.', true]],
+    'Ook op een stilstaande fiets werkt zwaartekracht; de grond duwt terug. Wrijving remt het glijden van twee oppervlakken langs elkaar af.');
 
   // ===== B.10 Weer, aarde en heelal =====
   n3('B.10.1', 'Welke voorspelling past bij deze metingen?', 'Er komt waarschijnlijk regen of onweer.',
@@ -751,7 +751,7 @@
     'Bij een zonsverduistering valt de schaduw van de maan op de aarde. Dat kan alleen bij nieuwe maan.');
   twee('B.10.3', 'de maan', 'De maan draait in ongeveer een maand om de aarde.', true, 'daarom wisselen de schijngestalten in ongeveer 29,5 dagen.',
     'De maan geeft zelf licht.', false, 'de maan weerkaatst het licht van de zon.');
-  jo3('B.10.1', [['Een barometer meet de luchtdruk.', true], ['Een regenmeter meet de neerslag in millimeters.', true], ['Een windvaan wijst met de punt naar de kant waar de wind naartoe waait.', false]],
+  jo3('B.10.1', [['Met een windmeter meet je de windsnelheid.', true], ['Een regenmeter meet de neerslag in millimeters.', true], ['Een windvaan wijst met de punt naar de kant waar de wind naartoe waait.', false]],
     'Een windvaan wijst met de punt naar de kant waar de wind vandaan komt: bij een westenwind wijst hij naar het westen.');
   vo3('B.10.2', 'Zet deze planeten op volgorde van afstand tot de zon, dichtbij eerst.', ['Mercurius', 'Venus', 'Aarde', 'Mars', 'Jupiter'],
     'De vier binnenste planeten zijn rotsplaneten. Jupiter is de eerste gasreus.');
@@ -766,7 +766,7 @@
   joN('A.2.2', 't', [['Een kinderstoel moet stabiel zijn, dus een brede voet is handig.', true], ['Een kinderstoel met scherpe randen voldoet aan dit programma van eisen.', false], ['De eisen bepalen mee welk materiaal je kiest.', true]],
     'Een stoel met scherpe randen voldoet niet: in het programma van eisen staat geen scherpe randen. Een brede voet maakt de stoel stabiel. De eisen bepalen mee welk materiaal je kiest.',
     { bron: 'Programma van eisen voor een kinderstoel: mag niet omvallen, makkelijk schoon te maken, geen scherpe randen.' });
-  joN('A.3.1', 'b', [['Een thermometer meet temperatuur.', true], ['Met een maatbeker meet je de massa.', false], ['Een liniaal meet lengte.', true]],
+  joN('A.3.1', 'b', [['Met een stopwatch meet je tijd.', true], ['Met een maatbeker meet je de massa.', false], ['Een liniaal meet lengte.', true]],
     'Met een maatbeker meet je het volume. Massa meet je met een weegschaal.');
   voN('A.3.1', 'b', 'Zet deze massa’s van licht naar zwaar.', ['500 mg', '5 g', '500 g', '5 kg'],
     '1 g = 1000 mg en 1 kg = 1000 g.');
@@ -783,10 +783,10 @@
     { bron: 'Kenmerken: zoogdieren hebben haren en zogen hun jongen. Insecten hebben zes poten. Amfibieën leven als larve in het water.' });
   joN('B.1.4', 't', [['In een voedselketen begint de pijl meestal bij een plant of een andere producent.', true], ['Reducenten breken dode resten af.', true], ['Een uil is een producent.', false]],
     'Producenten zijn groene planten en algen. Een uil is een consument (roofdier).');
-  joN('B.2.2', 't', [['Het hart pompt het bloed rond.', true], ['In de longen gaat koolstofdioxide het bloed in.', false], ['Slagaders vervoeren het bloed van het lichaam terug naar het hart.', false]],
-    'Het hart pompt het bloed rond. In de longen gaat zuurstof het bloed in en koolstofdioxide eruit. Slagaders vervoeren het bloed van het hart af; aders brengen het terug.');
-  joN('B.3.1', 'b', [['Je ogen en oren zijn zintuigen.', true], ['Een reflex is een snelle reactie zonder nadenken.', true], ['Hormonen werken sneller dan zenuwen.', false]],
-    'Zenuwen werken in een fractie van een seconde; hormonen werken trager.');
+  joN('B.2.2', 't', [['Aders vervoeren het bloed terug naar het hart.', true], ['In de longen gaat koolstofdioxide het bloed in.', false], ['Rode bloedcellen bestrijden ziekteverwekkers.', false]],
+    'In de longen gaat zuurstof het bloed in en koolstofdioxide eruit. Witte bloedcellen bestrijden ziekteverwekkers; rode bloedcellen vervoeren zuurstof.');
+  joN('B.3.1', 'b', [['Je ogen en oren zijn zintuigen.', true], ['Een reflex is een snelle reactie zonder nadenken.', true], ['Hormonen worden door zenuwen door het lichaam vervoerd.', false]],
+    'Hormonen worden door het bloed vervoerd, niet door zenuwen.');
   joN('B.3.2', 't', [['Een egel houdt een winterslaap.', true], ['Zwaluwen trekken in de herfst naar het noorden.', false], ['Een spin moet leren een web te maken.', false]],
     'Een web maken is aangeboren gedrag. Zwaluwen trekken in de herfst naar Afrika, dus naar het zuiden.',
     { bron: 'In de herfst verdwijnen zwaluwen uit Nederland. Egels zoeken een hoop bladeren op en worden pas in het voorjaar weer actief.' });
@@ -799,8 +799,8 @@
   joN('B.4.3', 't', [['Een lichaamscel van een mens heeft 46 chromosomen.', true], ['Een eicel heeft 46 chromosomen.', false], ['Erfelijke eigenschappen liggen vast in het bloed.', false]],
     'Een lichaamscel heeft 46 chromosomen, een eicel of zaadcel de helft: 23. Bij de bevruchting komen ze samen. Erfelijke eigenschappen liggen vast in het DNA.',
     { bron: 'Bij de bevruchting versmelt een zaadcel met een eicel. Daaruit groeit een nieuw mens met 46 chromosomen in elke lichaamscel.' });
-  joN('B.6.1', 't', [['Koper is een isolator.', false], ['Rubber is een goede geleider.', false], ['IJzer wordt aangetrokken door een magneet.', true]],
-    'Rubber is een isolator. Koper geleidt juist goed; daarom zit het in snoeren.',
+  joN('B.6.1', 't', [['Koper is een isolator.', false], ['Rubber is een goede geleider.', false], ['Nikkel wordt aangetrokken door een magneet.', true]],
+    'Nikkel wordt net als ijzer aangetrokken door een magneet. Rubber is een isolator. Koper geleidt juist goed; daarom zit het in snoeren.',
     { tabel: { kop: ['Materiaal', 'Geleidt stroom', 'Magnetisch'], rijen: [['koper', 'ja', 'nee'], ['rubber', 'nee', 'nee'], ['ijzer', 'ja', 'ja']] } });
   voN('B.6.5', 't', 'Zet de stappen in de goede volgorde om uit een mengsel van zand, zout en water weer droog zout te krijgen.', ['roeren tot het zout is opgelost', 'filtreren: het zand blijft in het filter, het zoute water loopt in het schaaltje', 'indampen: het water verdampt en het zout blijft over'],
     'Eerst scheid je het zand af door te filtreren. Daarna haal je het zout uit het water door in te dampen.',
@@ -810,15 +810,15 @@
   joN('B.7.6', 't', [['In een serieschakeling gaan alle lampjes uit als er één kapotgaat.', true], ['Een stroomkring moet gesloten zijn om te werken.', true], ['Een schakelaar die open staat, laat stroom door.', false]],
     'Een open schakelaar onderbreekt de kring.',
     { bron: 'Een leerling bouwt een kring met een batterij, een schakelaar en drie lampjes achter elkaar. Ze draait één lampje los.' });
-  joN('B.8.1', 't', [['Licht gaat in een rechte lijn.', true], ['Hoe verder een voorwerp van de lamp af staat, hoe groter de schaduw.', false], ['De maan is een lichtbron.', false]],
-    'Licht gaat in een rechte lijn. Hoe dichter een voorwerp bij de lamp, hoe groter de schaduw. De zon geeft zelf licht; de maan weerkaatst het licht van de zon.',
+  joN('B.8.1', 't', [['Een spiegel weerkaatst licht.', true], ['Hoe verder een voorwerp van de lamp af staat, hoe groter de schaduw.', false], ['Een witte muur geeft zelf licht.', false]],
+    'Hoe dichter een voorwerp bij de lamp, hoe groter de schaduw. Een witte muur maakt geen licht: hij weerkaatst het licht van een lamp of de zon.',
     { bron: 'Een kind houdt een pop tussen een zaklamp en de muur. Ze schuift de pop steeds dichter naar de lamp toe.' });
-  joN('B.8.6', 't', [['Geluid ontstaat door trillingen.', true], ['Bij een hogere toon trilt iets sneller.', true], ['Geluid gaat sneller dan licht.', false]],
-    'Licht gaat veel sneller dan geluid. Daarom zie je de bliksem eerder dan je de donder hoort.');
+  joN('B.8.6', 't', [['Geluid ontstaat door trillingen.', true], ['Bij een hogere toon trilt iets sneller.', true], ['Geluid kan niet door een muur heen.', false]],
+    'Geluid gaat wel door een muur heen, alleen zachter: je hoort de buren soms door de muur.');
   voN('B.8.6', 'v', 'Zet deze stoffen in volgorde van langzaam naar snel voor geluid.', ['lucht', 'water', 'staal'],
     'Geluid gaat door gassen het langzaamst en door vaste stoffen het snelst.',
     { tabel: { kop: ['Stof', 'Snelheid van geluid'], rijen: [['staal', 'ongeveer 5900 m/s'], ['lucht', 'ongeveer 340 m/s'], ['water', 'ongeveer 1500 m/s']] } });
-  joN('B.9.1', 'b', [['Kracht meet je in newton.', true], ['Zwaartekracht trekt dingen naar de aarde toe.', true], ['Wrijving helpt een voorwerp altijd sneller te gaan.', false]],
+  joN('B.9.1', 'b', [['Met een veerunster kun je een kracht meten.', true], ['Zwaartekracht trekt dingen naar de aarde toe.', true], ['Wrijving helpt een voorwerp altijd sneller te gaan.', false]],
     'Wrijving remt juist het glijden van oppervlakken langs elkaar af.');
   joN('B.9.4', 't', [['Hout drijft op water.', true], ['Een ijzeren spijker drijft op water.', false], ['In zoet water drijf je makkelijker dan in zout water.', false]],
     'IJzer heeft een grotere dichtheid dan water en zinkt. Zout water heeft een grotere dichtheid dan zoet water, dus daarin drijf je makkelijker.',
@@ -829,12 +829,12 @@
     'Door de vorm wordt hetzelfde materiaal veel steviger: een buis is het sterkst.',
     { bron: 'Een klas legt boeken op drie bruggetjes van hetzelfde soort karton: plat, gevouwen en opgerold. Ze tellen hoeveel boeken erop passen voordat het bruggetje inzakt.',
       tabel: { kop: ['Vorm van het karton', 'Boeken tot het inzakt'], rijen: [['opgerold (buis)', '14'], ['plat', '1'], ['gevouwen als een U', '6']] } });
-  joN('B.10.1', 'b', [['Een regenmeter meet de neerslag.', true], ['Rond 21 december is in Nederland de kortste dag.', true], ['In de winter staat de zon om 12 uur hoger dan in de zomer.', false]],
+  joN('B.10.1', 'b', [['Een hygrometer meet de luchtvochtigheid.', true], ['Rond 21 december is in Nederland de kortste dag.', true], ['In de winter staat de zon om 12 uur hoger dan in de zomer.', false]],
     'In de zomer staat de zon hoger aan de hemel.');
-  joN('B.10.2', 't', [['De aarde draait in ongeveer een jaar om de zon.', true], ['Mars is de planeet die het dichtst bij de zon staat.', false], ['De zon is een planeet.', false]],
-    'De aarde draait in ongeveer een jaar om de zon. Mercurius staat het dichtst bij de zon. De zon is een ster: hij maakt zelf licht en warmte.');
-  joN('B.10.3', 't', [['De maan draait in ongeveer een maand om de aarde.', true], ['Bij volle maan staat de aarde tussen de zon en de maan.', true], ['De maan maakt zelf licht.', false]],
-    'De maan weerkaatst het licht van de zon.',
+  joN('B.10.2', 't', [['De aarde draait in ongeveer een jaar om de zon.', true], ['Saturnus is de kleinste planeet van ons zonnestelsel.', false], ['De zon is een planeet.', false]],
+    'De aarde draait in ongeveer een jaar om de zon. Mercurius is de kleinste planeet; Saturnus is juist een van de grootste. De zon is een ster: hij maakt zelf licht en warmte.');
+  joN('B.10.3', 't', [['Volgens de tekeningen van Sem zit er ongeveer twee weken tussen volle maan en nieuwe maan.', true], ['De maan heeft vrijwel geen lucht.', true], ['De maan is een ster, net als de zon.', false]],
+    'De maan is geen ster: hij maakt geen licht, maar weerkaatst het licht van de zon.',
     { bron: 'Sem tekent elke avond de maan. Na ongeveer twee weken is het volle maan, na vier weken bijna weer nieuwe maan.' });
 
   // Tweelingen: deze vragen komen nooit samen in één toets. Een vraag die al een tweelingcode had, houdt die.
@@ -848,29 +848,14 @@
    [q => q.goed === 'Het ontwerp verbeteren en opnieuw testen', q => q.goed === 'Je past het ontwerp aan en test het opnieuw.', isV('Wat doe je in de ontwerpcyclus direct nadat')]]
     .forEach((g, k) => { const qs = V.filter(q => g.some(f => f(q))); const code = (qs.find(q => q.tw) || {}).tw || 'tw-n3-' + (k + 1); qs.forEach(q => { q.tw = code; }); });
 
-  // Tweelingen per stelling (keuring 22-12): staat een stelling bijna gelijk in een andere vraag, dan komen die vragen nooit samen
-  // in één toets. Zelfde maat als tools/pabo-toelating-controle.js (woordoverlap 0,6 of meer, minstens 3 woorden).
-  (function () {
-    const STOP = new Set('welke welk wat hoe heet waarom waar wanneer zijn het een de van in op met door voor naar als bij dat die dit deze is wordt worden je ze zij hij er ook niet maar wel en of om uit aan tot dan nog meer veel kan kun moet zo was waren had hadden werd werden'.split(' '));
-    const woorden = t => new Set(String(t || '').toLowerCase().replace(/[^a-zà-ÿ0-9 ]/g, ' ').split(/\s+/).filter(x => x.length >= 3 && !STOP.has(x)));
-    const jac = (a, b) => { let n = 0; for (const x of a) if (b.has(x)) n++; return n / (a.size + b.size - n || 1); };
-    const delen = q => q.soort === 'jo' ? q.stellingen.map(x => x[0])
-      : q.combi ? (String(q.v).match(/Uitspraak \d: [^.]*\./g) || []).map(x => x.replace(/^Uitspraak \d: /, ''))
-      : q.soort === 'mc' ? [q.v + ' ' + q.opties[0]] : [];
-    const D = V.map(q => delen(q).map(woorden).filter(w => w.size >= 3));
-    const ouder = V.map((_, i) => i), wortel = i => { while (ouder[i] !== i) i = ouder[i] = ouder[ouder[i]]; return i; };
-    const samen = (i, j) => { ouder[wortel(i)] = wortel(j); };
-    const perCode = {};
-    V.forEach((q, i) => { if (q.tw) { if (perCode[q.tw] !== undefined) samen(i, perCode[q.tw]); else perCode[q.tw] = i; } });
-    const geraakt = new Set();
-    for (let i = 0; i < V.length; i++) if (V[i].soort === 'jo') for (let j = 0; j < V.length; j++) {
-      if (i === j || wortel(i) === wortel(j)) continue;
-      if (D[i].some(x => D[j].some(y => jac(x, y) >= 0.6))) { samen(i, j); geraakt.add(i); geraakt.add(j); }
-    }
-    const code = {};
-    V.forEach((q, i) => { const w = wortel(i); if (q.tw && !code[w]) code[w] = q.tw; });
-    let k = 0;
-    V.forEach((q, i) => { const w = wortel(i); if (!geraakt.has(i) && !q.tw) return; if (!code[w]) code[w] = 'tw-st-' + (++k); });
-    V.forEach((q, i) => { const w = wortel(i); if (code[w] && (geraakt.has(i) || q.tw)) q.tw = code[w]; });
-  })();
+  const PAREN = [["tw-st-1", "Licht gaat sneller dan geluid.", "Over licht en geluid worden twee uitspraken"], ["tw-st-2", "Welke uitspraak past bij deze metingen?", "Welke voorspelling past bij deze metingen?"]];
+  // Tweelingen met een stelling (keuring 22-12): vast per paar, geen keten. Elk stukje tekst moet precies één vraag vinden.
+  const heleTekst = q => [q.v, q.ctx, ...(q.stellingen || []).map(s => s[0])].join(' ');
+  PAREN.forEach(([code, ...stukken]) => {
+    const qs = stukken.map(st => V.filter(q => heleTekst(q).includes(st)));
+    if (qs.some(x => x.length !== 1)) return;   // tools/pabo-toelating-controle.js meldt dan de tweeling
+    const tw = (qs.find(x => x[0].tw) || [{}])[0].tw || code;
+    qs.forEach(x => { x[0].tw = tw; });
+  });
+
 })();

@@ -75,7 +75,7 @@
   twee('A.2', 'tijdrekening', 'Het jaar 300 v.C. ligt later dan het jaar 200 v.C.', false, 'vóór Christus tel je terug: 300 v.C. ligt juist eerder dan 200 v.C.',
     'Het jaar 1550 hoort bij de 16e eeuw.', true, 'de 16e eeuw loopt van 1501 tot en met 1600.');
   jo3('A.2', [['De 20e eeuw loopt van 1901 tot en met 2000.', true], ['Het jaar 50 v.C. ligt dichter bij nu dan het jaar 50 n.C.', false], ['Een decennium is een periode van honderd jaar.', false]],
-    'De 20e eeuw loopt van 1901 tot en met 2000. Het jaar 50 v.C. ligt 100 jaar vóór 50 n.C., dus verder van nu af. Een decennium is tien jaar; honderd jaar is een eeuw.');
+    'De 20e eeuw loopt van 1901 tot en met 2000. Het jaar 50 v.C. ligt 99 jaar vóór 50 n.C. (er is geen jaar 0), dus verder van nu af. Een decennium is tien jaar; honderd jaar is een eeuw.');
   vo3('A.2', 'Zet deze gebeurtenissen in de goede volgorde, van vroeg naar laat.', ['De Romeinen bouwen de limes langs de Rijn', 'Willibrord komt naar Utrecht', 'Floris V geeft stadsrechten aan steden in Holland', 'Willem van Oranje wordt vermoord in Delft'],
     'Limes (1e eeuw), Willibrord (rond 700), Floris V (13e eeuw), moord op Willem van Oranje (1584).');
 
@@ -132,8 +132,8 @@
     { bron: 'In de jaren twintig kochten veel Amerikanen aandelen met geleend geld. Ze verwachtten dat de koersen bleven stijgen. In oktober 1929 zakten de koersen ineens hard. Veel mensen konden hun leningen niet meer terugbetalen en banken gingen failliet.' });
   twee('A.4', 'oorzaak en gevolg', 'De moord op Frans Ferdinand was de diepere oorzaak van de Eerste Wereldoorlog.', false, 'de moord was de aanleiding; de diepere oorzaken waren bondgenootschappen, nationalisme en de wapenwedloop.',
     'De Februaristaking van 1941 was een oorzaak van de Duitse inval in Nederland.', false, 'de inval was al in mei 1940; de staking was een reactie op de Jodenvervolging.');
-  jo3('A.4', [['Een aanleiding is iets anders dan een oorzaak.', true], ['De moord in Sarajevo was de belangrijkste oorzaak van de Eerste Wereldoorlog.', false], ['Een aanleiding is altijd een lange ontwikkeling, zoals een wapenwedloop.', false]],
-    'Een aanleiding is de directe gebeurtenis die de bal aan het rollen brengt. Een oorzaak zit dieper, zoals een wapenwedloop of bondgenootschappen. De moord in Sarajevo (1914) was de aanleiding van de Eerste Wereldoorlog, niet de belangrijkste oorzaak.');
+  jo3('A.4', [['Een aanleiding is iets anders dan een oorzaak.', true], ['De moord in Sarajevo was de belangrijkste oorzaak van de Eerste Wereldoorlog.', false], ['Een oorzaak op lange termijn is meestal één losse gebeurtenis op één dag.', false]],
+    'Een aanleiding is de directe gebeurtenis die de bal aan het rollen brengt. Een oorzaak zit dieper, zoals een wapenwedloop of bondgenootschappen. De moord in Sarajevo (1914) was de aanleiding van de Eerste Wereldoorlog, niet de belangrijkste oorzaak. Een oorzaak op lange termijn is een ontwikkeling over jaren.');
   vo3('A.4', 'Zet deze stappen in de goede volgorde: van oorzaak naar gevolg.', ['Boeren gaan betere landbouwmethoden gebruiken', 'Er is meer voedsel dan nodig', 'De bevolking groeit en er ontstaat handel', 'Steden groeien en krijgen stadsrechten'],
     'Meer voedsel maakte groei mogelijk. Overschotten werden verhandeld, en zo groeiden de steden vanaf de 11e eeuw.');
 
@@ -461,13 +461,13 @@
     { bron: 'Gouverneur-generaal Johannes van den Bosch voerde in 1830 het cultuurstelsel in op Java.' });
   twee('B.8.3', 'de industriële revolutie', 'De industriële revolutie begon in Frankrijk.', false, 'ze begon in Engeland, waar steenkool, ijzer en kapitaal waren en de stoommachine werd verbeterd.',
     'In Nederland begon de industrialisatie eerder dan in Engeland.', false, 'Nederland was later, vooral na 1850-1870.');
-  jo3('B.8.2', [['In een parlementair stelsel kan de Tweede Kamer een minister wegsturen.', true], ['Vrouwen kregen in Nederland al in 1848 kiesrecht.', false], ['Thorbecke was de koning die de grondwet van 1848 schreef.', false]],
-    'In een parlementair stelsel kan de Tweede Kamer een minister wegsturen. Vrouwen kregen pas in 1919 kiesrecht. Thorbecke was een liberale politicus, geen koning; hij schreef een groot deel van de grondwet van 1848.');
+  jo3('B.8.2', [['In een parlementair stelsel kan de Tweede Kamer een minister wegsturen.', true], ['In 1848 kregen alle Nederlandse mannen kiesrecht.', false], ['Thorbecke was de koning die de grondwet van 1848 schreef.', false]],
+    'In een parlementair stelsel kan de Tweede Kamer een minister wegsturen. Na 1848 mochten alleen mannen stemmen die genoeg belasting betaalden; algemeen kiesrecht voor mannen kwam pas in 1917. Thorbecke was een liberale politicus, geen koning; hij schreef een groot deel van de grondwet van 1848.');
   vo3('B.8.5', 'Zet deze stappen naar algemeen kiesrecht in de goede volgorde.', ['Alleen rijke mannen mogen stemmen (1848)', 'Meer mannen krijgen kiesrecht door lagere eisen', 'Alle mannen krijgen kiesrecht (1917)', 'Ook vrouwen krijgen kiesrecht (1919)'],
     'Het kiesrecht werd steeds verder uitgebreid, tot iedereen vanaf 1919 mocht stemmen.');
 
   // ===== B.9 Wereldoorlogen =====
-  n3('B.9.1', 'Welke maatregel nam de Nederlandse overheid in de jaren dertig om werklozen aan het werk te houden?', 'Werkverschaffing: werklozen deden werk zoals graven en dijken aanleggen in ruil voor steun.',
+  n3('B.9.1', 'Welke maatregel nam de Nederlandse overheid in de jaren dertig om werklozen aan het werk te houden?', 'Ze liet werklozen graven en dijken aanleggen in ruil voor steun.',
     [['Ze verhoogde de lonen, zodat mensen meer gingen kopen.', 'De overheid bezuinigde juist; lonen gingen in de crisis omlaag.'], ['Ze schafte de steun af, zodat werklozen zelf werk zochten.', 'Werklozen kregen wel steun, maar moesten daarvoor stempelen en soms werken.'], ['Ze stuurde alle werklozen naar fabrieken in Duitsland.', 'Dat gebeurde pas in de oorlog, onder de Duitse bezetter (de Arbeitseinsatz).']],
     'Bij werkverschaffing deden werklozen zwaar werk, zoals het graven van kanalen en het aanleggen van het Amsterdamse Bos. Zo bleven ze bezig en kregen ze steun.',
     { bron: 'Werklozen moesten in de jaren dertig elke dag stempelen. Zo controleerde de overheid dat ze geen werk hadden.' });
@@ -553,7 +553,7 @@
     { bron: 'In 1957 tekenden Nederland, België, Luxemburg, Frankrijk, West-Duitsland en Italië het Verdrag van Rome.' });
   twee('B.10.2', 'de Koude Oorlog', 'Het Warschaupact was een bondgenootschap van West-Europese landen.', false, 'het Warschaupact was het bondgenootschap van de Sovjet-Unie en Oost-Europese landen.',
     'De NAVO werd in 1949 opgericht door de VS en West-Europese landen.', true, 'Nederland was een van de oprichters.');
-  jo3('B.10.3', [['Vanaf de jaren zestig nam de verzuiling in Nederland af.', true], ['In de jaren zestig kwamen er in Nederland minder televisies.', false], ['De pil gaf vrouwen meer zeggenschap over het krijgen van kinderen.', true]],
+  jo3('B.10.3', [['In de jaren zestig protesteerden in Nederland veel jongeren tegen oude gewoonten.', true], ['In de jaren zestig kwamen er in Nederland minder televisies.', false], ['De pil gaf vrouwen meer zeggenschap over het krijgen van kinderen.', true]],
     'In de jaren zestig kwam er juist in bijna elk huis een televisie.');
   vo3('B.10.2', 'Zet deze gebeurtenissen uit de Koude Oorlog in de goede volgorde.', ['De oprichting van de NAVO', 'De bouw van de Berlijnse Muur', 'De Cubacrisis', 'De val van de Berlijnse Muur'],
     '1949, 1961, 1962, 1989.');
@@ -657,7 +657,7 @@
     'Met de pil konden vrouwen zelf bepalen wanneer ze kinderen kregen. Meisjes gingen langer naar school. In 1957 verdween het ontslag van ambtenaressen bij hun huwelijk. Zo gingen meer vrouwen buitenshuis werken.',
     { bron: 'In 1960 had maar een klein deel van de getrouwde vrouwen in Nederland betaald werk. Rond 2000 werkte het grootste deel van de vrouwen buitenshuis.' });
   n3('A.4', 'Welke oorzaak van de Franse Revolutie past het best bij deze bron?', 'De lasten en rechten waren ongelijk verdeeld over de standen.',
-    [['De koning wilde de voorrechten van de adel afschaffen.', 'De koning steunde de adel; de derde stand wilde de voorrechten afschaffen.'], ['Frankrijk had een volle schatkist en lage belastingen.', 'De schatkist was juist leeg, en daarom wilde de koning meer belasting.'], ['De adel betaalde de meeste belasting.', 'De adel betaalde juist bijna geen belasting; de derde stand droeg de lasten.']],
+    [['De koning wilde de voorrechten van de adel afschaffen.', 'De bron gaat over de ongelijke verdeling. De koning probeerde de adel wel belasting te laten betalen, maar de adel hield dat tegen.'], ['Frankrijk had een volle schatkist en lage belastingen.', 'De schatkist was juist leeg, en daarom wilde de koning meer belasting.'], ['De adel betaalde de meeste belasting.', 'De adel betaalde juist bijna geen belasting; de derde stand droeg de lasten.']],
     'De derde stand was veruit de grootste groep, maar adel en geestelijkheid hadden voorrechten en betaalden weinig belasting. Die ongelijkheid, een lege schatkist en duur brood zorgden voor woede.', { bron: 'Rond 1789 hoorde ongeveer 98 procent van de Fransen bij de derde stand. De adel en de geestelijkheid hadden veel voorrechten.' });
   n3('A.1', 'Waarom moet je voorzichtig zijn met deze bron?', 'De maker had er belang bij de VOC gunstig af te schilderen.',
     [['De bron is van na de tijd van de VOC.', 'De bron komt juist uit de tijd zelf.'],
@@ -685,20 +685,20 @@
   joN('A.1', 't', [['Deze bron laat zien wat de schrijver vond.', true], ['Deze bron is volledig betrouwbaar, want hij komt uit de tijd zelf.', false], ['Een bron van de andere partij kan helpen om dit te vergelijken.', true]],
     'Een bron uit de tijd zelf kan gekleurd zijn. Vergelijk met bronnen van andere partijen.',
     { bron: 'Een verzonnen voorbeeld (1568). Een Spaanse ambtenaar schrijft: “De opstandelingen zijn rovers die alleen maar uit zijn op buit.”' });
-  joN('A.1', 't', [['Een propagandaposter is bruikbaar om te onderzoeken wat een regering wilde dat mensen dachten.', true], ['Een bron is onbruikbaar als hij gekleurd is.', false], ['Bij een bron vraag je je af: wie maakte hem, wanneer en waarom?', true]],
+  joN('A.1', 't', [['Een propagandaposter is bruikbaar om te onderzoeken wat een regering wilde dat mensen dachten.', true], ['Een bron is onbruikbaar als hij gekleurd is.', false], ['Een dagboek laat vooral de kijk van één persoon zien.', true]],
     'Ook een gekleurde bron is bruikbaar, als je weet wat je ermee wilt onderzoeken.');
   voN('A.2', 'b', 'Zet deze jaartallen in de goede volgorde, van vroeg naar laat.', ['500 v.C.', '50 v.C.', '50 n.C.', '500 n.C.'],
     'Vóór Christus tel je terug: 500 v.C. is eerder dan 50 v.C.',
     { bron: 'Op een tijdbalk staat het jaar 0 in het midden. Links staan de jaren vóór Christus, rechts de jaren na Christus.' });
-  joN('A.2', 'b', [['Het jaar 1648 valt in de 17e eeuw.', true], ['Het jaar 1799 valt in de 19e eeuw.', false], ['De jaren zestig van de 20e eeuw vallen in de 19e eeuw.', false]],
-    '1648 valt in de 17e eeuw (1601 tot en met 1700). 1799 valt nog in de 18e eeuw. De jaren zestig (1960-1969) vallen in de 20e eeuw.');
+  joN('A.2', 'b', [['De Vrede van Münster (1648) werd in de zeventiende eeuw gesloten.', true], ['Wie in 1799 leefde, leefde in de negentiende eeuw.', false], ['De jaren zestig van de 20e eeuw zijn de jaren 1860-1869.', false]],
+    '1648 valt in de 17e eeuw (1601 tot en met 1700). 1799 valt nog in de 18e eeuw. De jaren zestig van de 20e eeuw zijn 1960-1969.');
   joN('A.3', 'b', [['De Gouden Eeuw valt in de tijd van regenten en vorsten.', true], ['De Tweede Wereldoorlog valt in de tijd van burgers en stoommachines.', false], ['Karel de Grote leefde in de tijd van monniken en ridders.', true]],
     'De Tweede Wereldoorlog valt in de tijd van wereldoorlogen (1900-1950).',
     { bron: 'Tijdvakken: 7 Regenten en vorsten (1600-1700), 8 Pruiken en revoluties (1700-1800), 9 Burgers en stoommachines (1800-1900), 10 Wereldoorlogen (1900-1950).' });
   voN('A.3', 't', 'Zet deze traditionele perioden in de goede volgorde.', ['prehistorie', 'oudheid', 'middeleeuwen', 'nieuwe tijd', 'nieuwste tijd'],
     'De prehistorie loopt tot ongeveer 3000 v.C., de oudheid tot 500 en de middeleeuwen tot 1500. Dan volgen de nieuwe tijd tot 1800 en de nieuwste tijd.');
-  joN('A.4', 't', [['De industriële revolutie begon pas na de Tweede Wereldoorlog.', false], ['Kinderarbeid in fabrieken was een gevolg van de industrialisatie.', true], ['Een gebeurtenis heeft altijd maar één oorzaak.', false]],
-    'De industriële revolutie begon in de 18e eeuw in Engeland, met onder meer de stoommachine. Kinderarbeid in fabrieken was een gevolg ervan. Een gebeurtenis heeft vaak meerdere oorzaken.');
+  joN('A.4', 't', [['De industriële revolutie begon pas na de Tweede Wereldoorlog.', false], ['Kinderarbeid in fabrieken was een gevolg van de industrialisatie.', true], ['Een aanleiding is altijd de belangrijkste oorzaak van een gebeurtenis.', false]],
+    'De industriële revolutie begon in de 18e eeuw in Engeland, met onder meer de stoommachine. Kinderarbeid in fabrieken was een gevolg ervan. Een aanleiding is vaak een klein voorval; de belangrijkste oorzaken liggen dieper.');
   voN('A.4', 't', 'Zet deze gebeurtenissen in een logische keten van oorzaak naar gevolg.', ['De beurs in New York stort in (1929).', 'Beleggers en banken verliezen veel geld.', 'Bedrijven krijgen geen krediet meer en ontslaan mensen.', 'Er ontstaat armoede en onvrede.'],
     'Door de beurskrach verloren beleggers en banken hun geld. Banken leenden daarna nauwelijks nog aan bedrijven, die mensen ontsloegen. Zo ontstonden armoede en onvrede: de crisis van de jaren dertig.',
     { bron: 'In oktober 1929 daalden de koersen op de beurs van New York heel snel. Daarna volgde een crisis die jarenlang duurde.' });
@@ -709,7 +709,7 @@
     { tabel: { kop: ['Jaar', 'Wie mocht stemmen?'], rijen: [['1850', 'alleen mannen die genoeg belasting betaalden'], ['1917', 'alle mannen'], ['1919', 'alle mannen en vrouwen']] } });
   joN('B.1.1', 't', [['Jagers-verzamelaars trokken rond omdat ze voedsel volgden.', true], ['Jagers-verzamelaars woonden in steden met stenen huizen.', false], ['Ze gebruikten werktuigen van steen, bot en hout.', true]],
     'Jagers-verzamelaars woonden in tijdelijke kampen. Steden ontstonden pas na de landbouw.');
-  joN('B.1.2', 't', [['Door de landbouw gingen mensen op één plek wonen.', true], ['De hunebedden zijn gebouwd door de eerste boeren in Drenthe.', true], ['Door de landbouw trokken mensen juist vaker rond.', false]],
+  joN('B.1.2', 't', [['Door de landbouw gingen mensen op één plek wonen.', true], ['De eerste boeren hielden ook vee, zoals koeien en schapen.', true], ['Door de landbouw trokken mensen juist vaker rond.', false]],
     'Wie akkers heeft, moet in de buurt blijven. Zo ontstonden vaste woonplaatsen.',
     { bron: 'In Drenthe liggen ruim vijftig hunebedden. Ze zijn ongeveer 5000 jaar oud. Er zijn potten, bijlen en botten in gevonden.' });
   joN('B.2.1', 'b', [['De Romeinen bedachten de Olympische Spelen.', false], ['De Romeinen bouwden wegen en aquaducten.', true], ['De Grieken bouwden de limes langs de Rijn.', false]],
@@ -729,26 +729,26 @@
     'Hanzesteden zoals Deventer en Kampen werkten samen om veilig te kunnen handelen.');
   joN('B.4.2', 't', [['Steden kregen stadsrechten van een vorst of heer.', true], ['Met stadsrechten mocht een stad bijvoorbeeld markt houden en muren bouwen.', true], ['Floris V gaf geen enkele stad stadsrechten.', false]],
     'Graaf Floris V gaf stadsrechten aan verschillende steden in Holland, zoals Medemblik (1289).');
-  joN('B.5.1', 't', [['Europeanen zochten een zeeroute naar Azië voor specerijen.', true], ['Columbus wilde naar Azië en kwam in Amerika aan.', true], ['De ontdekkingsreizen begonnen omdat er in Europa geen schepen waren.', false]],
+  joN('B.5.1', 't', [['Europeanen zochten een zeeroute naar Azië voor specerijen.', true], ['Vasco da Gama vond een zeeroute om Afrika heen naar India.', true], ['De ontdekkingsreizen begonnen omdat er in Europa geen schepen waren.', false]],
     'Betere schepen en kompassen maakten de reizen juist mogelijk.');
-  joN('B.6.1', 't', [['De VOC handelde vooral in suiker uit Amerika.', false], ['Iedere Nederlandse koopman mocht vrij handelen met Azië.', false], ['De VOC was een Nederlandse handelscompagnie, opgericht in 1602.', true]],
-    'De VOC (1602) haalde vooral specerijen uit Azië en had het alleenrecht op die handel voor de Republiek. Handel met Amerika en West-Afrika was voor de WIC.',
+  joN('B.6.1', 't', [['De VOC had haar belangrijkste handelspost in Brazilië.', false], ['Iedere Nederlandse koopman mocht vrij handelen met Azië.', false], ['De VOC was een Nederlandse handelscompagnie, opgericht in 1602.', true]],
+    'De VOC (1602) had haar hoofdpost in Batavia, haalde vooral specerijen uit Azië en had het alleenrecht op die handel voor de Republiek. Handel met Amerika en West-Afrika was voor de WIC.',
     { bron: 'In 1602 kreeg de VOC van de Staten-Generaal het octrooi: alleen de VOC mocht vanuit de Republiek handelen ten oosten van Kaap de Goede Hoop.' });
-  joN('B.6.3', 't', [['De Republiek had geen koning.', true], ['De Staten-Generaal bestond uit afgevaardigden van de gewesten.', true], ['Frankrijk werd in de 17e eeuw net zo bestuurd als de Republiek.', false]],
-    'Frankrijk had een absolute koning. De Republiek werd bestuurd door regenten en de gewesten.');
-  joN('B.7.1', 't', [['Nederlanders deden mee aan de trans-Atlantische slavenhandel.', true], ['Tot slaaf gemaakte mensen werkten in Suriname vooral in fabrieken in de stad.', false], ['De slavernij in Suriname werd pas in 1963 afgeschaft.', false]],
+  joN('B.6.3', 't', [['In de Republiek had de stadhouder net zoveel macht als een koning.', false], ['De Staten-Generaal bestond uit afgevaardigden van de gewesten.', true], ['Frankrijk werd in de 17e eeuw net zo bestuurd als de Republiek.', false]],
+    'Frankrijk had een absolute koning. De Republiek werd bestuurd door regenten en de gewesten; de stadhouder had minder macht dan een koning.');
+  joN('B.7.1', 't', [['Nederlanders deden mee aan de trans-Atlantische slavenhandel.', true], ['Tot slaaf gemaakte mensen werkten in Suriname vooral in fabrieken in de stad.', false], ['Na de afschaffing in 1863 waren alle tot slaaf gemaakte mensen in Suriname meteen helemaal vrij.', false]],
     'Nederlanders deden mee aan de trans-Atlantische slavenhandel. Tot slaaf gemaakte mensen werkten vooral op plantages. De slavernij werd in 1863 afgeschaft; daarna moesten veel mensen nog tien jaar onder staatstoezicht werken.');
   joN('B.7.3', 't', [['Verlichtingsdenkers vonden dat je moest nadenken met je verstand.', true], ['Montesquieu wilde de macht verdelen over drie machten.', true], ['De Verlichting vond dat de kerk altijd gelijk had.', false]],
     'De Verlichting stelde de rede centraal, ook als die tegen de kerk inging.');
-  joN('B.8.3', 't', [['De eerste spoorlijn in Nederland liep tussen Amsterdam en Haarlem.', true], ['Door fabrieken trokken mensen van het platteland naar de stad.', true], ['De industriële revolutie begon in Nederland.', false]],
+  joN('B.8.3', 't', [['Door de stoommachine hoefde een fabriek niet meer bij stromend water te staan.', true], ['Fabrieksarbeiders maakten in de negentiende eeuw vaak dagen van twaalf uur of langer.', true], ['Nederland was het eerste land met veel fabrieken op stoomkracht.', false]],
     'De industriële revolutie begon in Engeland. Nederland volgde later.',
     { bron: 'In 1839 reed de eerste trein van Nederland, De Arend, van Amsterdam naar Haarlem.' });
   joN('B.8.4', 't', [['In de 19e eeuw werkten veel kinderen in fabrieken.', true], ['Het Kinderwetje van Van Houten verbood fabriekswerk voor kinderen onder de 12.', true], ['Arbeiders hadden in 1850 een werkweek van 20 uur.', false]],
     'Arbeiders werkten vaak meer dan 12 uur per dag, zes dagen per week.');
   joN('B.9.4', 't', [['Geen enkele Nederlander werkte samen met de Duitse bezetter.', false], ['Het verzet hielp onderduikers met voedsel en papieren.', true], ['Nederland was van mei 1940 tot mei 1942 bezet.', false]],
     'Sommige Nederlanders werkten samen met de bezetter (collaboratie). Het verzet hielp onderduikers. Nederland was bezet van mei 1940 tot mei 1945.');
-  joN('B.10.2', 't', [['In de Koude Oorlog stonden de VS en de Sovjet-Unie tegenover elkaar.', true], ['De Berlijnse Muur viel in 1975.', false], ['In de Koude Oorlog vochten de VS en de Sovjet-Unie rechtstreeks met hun legers tegen elkaar in Europa.', false]],
-    'De Koude Oorlog was een strijd zonder directe oorlog tussen de twee grootmachten. De Berlijnse Muur ging in 1989 open.');
+  joN('B.10.2', 't', [['In de Koude Oorlog stonden de VS en de Sovjet-Unie tegenover elkaar.', true], ['De Berlijnse Muur werd gebouwd door de Verenigde Staten.', false], ['De NAVO werd opgericht door de Sovjet-Unie en haar bondgenoten.', false]],
+    'De Oost-Duitse regering bouwde de Berlijnse Muur in 1961. De NAVO werd in 1949 opgericht door de VS en West-Europese landen; de Sovjet-Unie leidde het Warschaupact.');
   joN('B.10.3', 't', [['Vanaf de jaren zestig werden de zuilen minder belangrijk.', true], ['In de jaren zestig kwamen er veel meer televisies in huis.', true], ['In de jaren zestig mochten vrouwen voor het eerst stemmen.', false]],
     'Vrouwen hebben sinds 1919 kiesrecht. In de jaren zestig veranderden vooral de gewoonten en de rol van de kerk.');
 
@@ -759,29 +759,15 @@
    ['Bij welke ideeën sluit deze bron aan?', 'Welk idee uit de Franse Revolutie zie je in deze bron?']]
     .forEach((g, k) => { const qs = V.filter(q => g.some(t => q.v.startsWith(t))); const code = (qs.find(q => q.tw) || {}).tw || 'tw-n3-' + (k + 1); qs.forEach(q => { q.tw = code; }); });
 
-  // Tweelingen per stelling (keuring 22-12): staat een stelling bijna gelijk in een andere vraag, dan komen die vragen nooit samen
-  // in één toets. Zelfde maat als tools/pabo-toelating-controle.js (woordoverlap 0,6 of meer, minstens 3 woorden).
-  (function () {
-    const STOP = new Set('welke welk wat hoe heet waarom waar wanneer zijn het een de van in op met door voor naar als bij dat die dit deze is wordt worden je ze zij hij er ook niet maar wel en of om uit aan tot dan nog meer veel kan kun moet zo was waren had hadden werd werden'.split(' '));
-    const woorden = t => new Set(String(t || '').toLowerCase().replace(/[^a-zà-ÿ0-9 ]/g, ' ').split(/\s+/).filter(x => x.length >= 3 && !STOP.has(x)));
-    const jac = (a, b) => { let n = 0; for (const x of a) if (b.has(x)) n++; return n / (a.size + b.size - n || 1); };
-    const delen = q => q.soort === 'jo' ? q.stellingen.map(x => x[0])
-      : q.combi ? (String(q.v).match(/Uitspraak \d: [^.]*\./g) || []).map(x => x.replace(/^Uitspraak \d: /, ''))
-      : q.soort === 'mc' ? [q.v + ' ' + q.opties[0]] : [];
-    const D = V.map(q => delen(q).map(woorden).filter(w => w.size >= 3));
-    const ouder = V.map((_, i) => i), wortel = i => { while (ouder[i] !== i) i = ouder[i] = ouder[ouder[i]]; return i; };
-    const samen = (i, j) => { ouder[wortel(i)] = wortel(j); };
-    const perCode = {};
-    V.forEach((q, i) => { if (q.tw) { if (perCode[q.tw] !== undefined) samen(i, perCode[q.tw]); else perCode[q.tw] = i; } });
-    const geraakt = new Set();
-    for (let i = 0; i < V.length; i++) if (V[i].soort === 'jo') for (let j = 0; j < V.length; j++) {
-      if (i === j || wortel(i) === wortel(j)) continue;
-      if (D[i].some(x => D[j].some(y => jac(x, y) >= 0.6))) { samen(i, j); geraakt.add(i); geraakt.add(j); }
-    }
-    const code = {};
-    V.forEach((q, i) => { const w = wortel(i); if (q.tw && !code[w]) code[w] = q.tw; });
-    let k = 0;
-    V.forEach((q, i) => { const w = wortel(i); if (!geraakt.has(i) && !q.tw) return; if (!code[w]) code[w] = 'tw-st-' + (++k); });
-    V.forEach((q, i) => { const w = wortel(i); if (code[w] && (geraakt.has(i) || q.tw)) q.tw = code[w]; });
-  })();
+  const PAREN = [["tw-st-1", "Een gevolg kan zelf weer de oorzaak van iets nieuws zijn.", "Een gevolg kan zelf weer de oorzaak van iets nieuws worden."],
+    ["tw-st-2", "De moord op Frans Ferdinand was de diepere oorzaak", "De moord in Sarajevo was de belangrijkste oorzaak", "Wat was de directe aanleiding van de Eerste Wereldoorlog, en dus geen diepere oorzaak?"]];
+  // Tweelingen met een stelling (keuring 22-12): vast per paar, geen keten. Elk stukje tekst moet precies één vraag vinden.
+  const heleTekst = q => [q.v, q.ctx, ...(q.stellingen || []).map(s => s[0])].join(' ');
+  PAREN.forEach(([code, ...stukken]) => {
+    const qs = stukken.map(st => V.filter(q => heleTekst(q).includes(st)));
+    if (qs.some(x => x.length !== 1)) return;   // tools/pabo-toelating-controle.js meldt dan de tweeling
+    const tw = (qs.find(x => x[0].tw) || [{}])[0].tw || code;
+    qs.forEach(x => { x[0].tw = tw; });
+  });
+
 })();

@@ -161,8 +161,8 @@
     'Veel goederen voor Europa komen binnen via Rotterdam en Schiphol. Daardoor zijn er veel banen in transport en logistiek.');
   mc('B.3.3', 'b', 'Wat is een multinational?', 'Een bedrijf met vestigingen in veel landen', ['Een bedrijf dat alleen in eigen land werkt', 'Een samenwerking tussen regeringen', 'Een winkelketen met één winkel'],
     'Multinationals verdelen hun productie, onderzoek en verkoop over landen waar dat het voordeligst is.');
-  jo('B.3.1', JO, [['Een leraar werkt in de quartaire sector (niet-commerciële diensten).', true], ['Een visser werkt in de secundaire sector.', false], ['In arme landen werkt vaak een groot deel van de bevolking in de landbouw.', true]],
-    'Visserij hoort bij de primaire sector. Onderwijs, zorg en overheid zonder winstoogmerk horen bij de quartaire sector.');
+  jo('B.3.1', JO, [['Een leraar werkt in de quartaire sector (niet-commerciële diensten).', true], ['Een mijnwerker werkt in de tertiaire sector.', false], ['In Nederland werkt maar een klein deel van de mensen in de landbouw.', true]],
+    'Mijnbouw hoort bij de primaire sector, net als landbouw en visserij. Onderwijs, zorg en overheid zonder winstoogmerk horen bij de quartaire sector.');
 
   // ===== B.4 Arm en rijk =====
   mc('B.4.1', 'b', 'Welk kenmerk past bij een minder ontwikkeld land?', 'Een groot deel van de bevolking werkt in de landbouw.', ['De meeste mensen werken in de dienstverlening.', 'De levensverwachting is erg hoog.', 'Bijna alle kinderen gaan naar de universiteit.'],
