@@ -51,6 +51,7 @@
   function antwoordVak(q) {
     if (q.soort === 'mc') return `<div class="p-opties">${q.opties.map((o, i) => `<button type="button" class="p-optie" data-i="${i}">${esc(o)}</button>`).join('')}</div>`;
     if (q.soort === 'volgorde') return `<ol class="p-rij" id="pRij">${q.a.map((_, i) => `<li class="leeg"><span>${i + 1}</span></li>`).join('')}</ol><div class="p-pool" id="pPool">${q.items.map((o, i) => `<button type="button" class="p-blok" data-i="${i}">${esc(o)}</button>`).join('')}</div>`;
+    if (q.soort === 'vakken') return `<div class="p-vakken">${q.a.map((v, i) => `<label class="p-invul"><span class="p-vaklabel">${esc(v.label)}</span><input class="p-vakin" data-i="${i}" type="text" autocomplete="off" spellcheck="false" inputmode="decimal">${v.eenheid ? `<span class="p-eenheid">${esc(v.eenheid)}</span>` : ''}</label>`).join('')}</div>`;
     const breed = q.soort !== 'getal' || q.a < 0;
     return `<div class="p-invul"><input id="pIn" type="text" autocomplete="off" spellcheck="false" ${breed ? '' : 'inputmode="decimal"'} aria-label="Je antwoord">${q.eenheid ? `<span class="p-eenheid">${esc(q.eenheid)}</span>` : ''}</div>${SOORT_TIP[q.soort] ? `<p class="zacht p-tip">${SOORT_TIP[q.soort]}</p>` : ''}`;
   }
@@ -66,11 +67,13 @@
       };
       teken();
     }
+    $$('.p-vakin').forEach((x, i, l) => { if (i === 0) x.focus({ preventScroll: true }); x.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); if (l[i + 1]) l[i + 1].focus(); else S.toets ? volgende() : controleer(); } }; });
     const inp = $('#pIn'); if (inp) { inp.focus({ preventScroll: true }); inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); S.toets ? volgende() : controleer(); } }; }
   }
   function invoer(q) {
     if (q.soort === 'mc') return S.keus;
     if (q.soort === 'volgorde') return S.volg.length === q.a.length ? S.volg.map(i => q.items[i]) : null;
+    if (q.soort === 'vakken') { const w = $$('.p-vakin').map(x => x.value.trim()); return w.some(x => !x) ? null : w; }
     return ($('#pIn') || {}).value || '';
   }
   function vraagHtml(q, kop, knoppen) {
@@ -145,7 +148,7 @@
   }
   function controleer() {
     const q = S.q, inv = invoer(q), meld = $('#pMeld');
-    if (inv == null || inv === '') { meld.textContent = q.soort === 'volgorde' ? 'Zet eerst alle blokjes op een plek.' : 'Vul eerst een antwoord in.'; return; }
+    if (inv == null || inv === '') { meld.textContent = q.soort === 'volgorde' ? 'Zet eerst alle blokjes op een plek.' : q.soort === 'vakken' ? 'Vul eerst alle vakjes in.' : 'Vul eerst een antwoord in.'; return; }
     const ok = R.nakijken(q, inv);
     if (ok === null) { meld.textContent = SOORT_TIP[q.soort] || 'Schrijf je antwoord als getal, bijvoorbeeld 12,5.'; return; }
     meld.textContent = '';
@@ -160,7 +163,7 @@
   }
   function sluit(fb) {
     S.dicht = true; S.n++;
-    $$('.p-optie,.p-blok,#pIn').forEach(x => x.disabled = true);
+    $$('.p-optie,.p-blok,#pIn,.p-vakin').forEach(x => x.disabled = true);
     if (S.q.soort === 'mc') $$('.p-optie').forEach(b => { if (S.q.opties[+b.dataset.i] === S.q.a) b.classList.add('goed'); });
     $('#pFb').innerHTML = fb;
     $('#pKnop').innerHTML = `<button type="button" class="on-knop on-knop-actie" id="pVerder">Volgende opgave</button><a class="on-knop on-knop-rand" href="#">Stoppen</a>`;
