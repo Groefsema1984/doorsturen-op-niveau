@@ -783,6 +783,8 @@ MORFOLOGIK_RULE_NL_NL | panettone | Italië: panettone. Frankrijk: bûche de No�
 MORFOLOGIK_RULE_NL_NL | pannakooi | Daarom vragen wij u om op het grasveld aan de Lindelaan een sportveldje met hekken eromheen te maken, een zogenoemde Cruyff Court of pannakooi.
 MORFOLOGIK_RULE_NL_NL | parol | Een parol is een lantaarn in de vorm van een ster. Hij stelt de ster van Bethlehem voor. De Filipijnen hebben een van de langste kersttijden ter wereld.
 MORFOLOGIK_RULE_NL_NL | parols | Waarom zie je in de Filipijnen in december overal grote, verlichte sterren (parols)?
+MORFOLOGIK_RULE_NL_NL | personale | Een personale verteller die alleen opa volgt
+MORFOLOGIK_RULE_NL_NL | personale | Er staat steeds "hij" en "Sem". De verteller weet wat Sem voelt en denkt. Dat noem je een personale verteller.
 MORFOLOGIK_RULE_NL_NL | photography | Marsupium photography, 2014. CC BY-SA 2.0
 MORFOLOGIK_RULE_NL_NL | plas-drasgebieden | Op plekken waar het waterpeil in het voorjaar hoog wordt gehouden, de zogenoemde plas-drasgebieden, vinden de vogels veel voedsel.
 MORFOLOGIK_RULE_NL_NL | played | De past simple: regelmatig (played) en onregelmatig (went)

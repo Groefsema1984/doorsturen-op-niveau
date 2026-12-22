@@ -375,14 +375,16 @@
   },
   "niv8.structuur": {
    "kd": [
-    "VO-2A"
+    "VO-2A",
+    "VO-9A"
    ],
    "ref": "2F"
   },
   "niv8.infereren": {
    "kd": [
     "VO-2A",
-    "VO-2B"
+    "VO-2B",
+    "VO-9A"
    ],
    "ref": "2F"
   },
