@@ -74,9 +74,8 @@
     [['Groningen', 'Groningen ligt op ongeveer 53° NB en 6,5° OL, verder naar het noordoosten.'], ['Maastricht', 'Maastricht ligt op ongeveer 51° NB, zuidelijker dan 52°.'], ['Vlissingen', 'Vlissingen ligt op ongeveer 51,5° NB en 3,5° OL, verder naar het zuidwesten.']],
     'Nederland ligt tussen ongeveer 51° en 53° NB en tussen 3° en 7° OL. Utrecht ligt in het midden van het land.');
   n3('A.3.2', 'Hoe heet dit spreidingspatroon?', 'Verspreid',
-    [['Geconcentreerd', 'Geconcentreerd betekent dat alles op één plek bij elkaar ligt; hier liggen de boerderijen juist ver uit elkaar.'], ['Lijnvormig', 'Lijnvormig is een rij langs een weg, dijk of rivier; hier ligt elke boerderij midden in haar eigen land.'], ['Geclusterd rond een kerk', 'Dan liggen de huizen dicht bij elkaar in een dorpskern; hier liggen de boerderijen juist los van elkaar.']],
-    'Verspreid betekent dat de dingen los van elkaar over een gebied liggen, zoals boerderijen op het platteland met elk een eigen stuk land.',
-    { bron: 'Op een kaart van de Achterhoek zie je losse boerderijen. Ze liggen elk midden tussen hun eigen weilanden en akkers, ver van elkaar.' });
+    [['Lijnvormig', 'Lijnvormig is het als boerderijen op een rij langs één weg of dijk liggen. Hier ligt elke boerderij midden in haar eigen land.'], ['Geconcentreerd', 'Geconcentreerd betekent dicht bij elkaar op één plek, zoals in een dorp.'], ['Geclusterd rond een kerk', 'Dan zouden de huizen samen rond een kern liggen, zoals in een esdorp.']],
+    'Verspreid betekent dat de dingen los van elkaar over een gebied liggen, zoals boerderijen op het platteland met elk een eigen stuk land.', { bron: 'Op een kaart van de Achterhoek zie je boerderijen. Elke boerderij ligt midden tussen haar eigen weilanden en akkers. Wegen lopen kriskras tussen de boerderijen door.' });
   n3('A.3.3', 'Wat is de beste verklaring voor dit patroon?', 'Het binnenland is grotendeels droog; langs de kust valt genoeg regen.',
     [['In het binnenland liggen geen bodemschatten.', 'Er liggen juist veel bodemschatten in het binnenland, maar er wonen weinig mensen.'], ['Het binnenland is bergachtig en daardoor moeilijk bereikbaar.', 'Het binnenland van Australië is vooral vlak; het is droog, niet bergachtig.'], ['De meeste Australiërs werken in de visserij.', 'Maar een klein deel werkt in de visserij; de meeste mensen werken in de steden.']],
     'Het binnenland van Australië is woestijn en steppe: weinig regen, dus weinig landbouw en werk. Aan de kust valt meer regen en liggen de havens en steden.',
@@ -86,8 +85,8 @@
      ['Welke gebieden veel elektriciteit gebruiken', 'Licht in de nacht laat zien waar veel stroom gebruikt wordt.'],
      ['Waar de grote snelwegen lopen', 'Verlichte wegen tussen steden zijn op zo’n kaart vaak als lijnen te zien.']],
     'Licht laat welvaart en stroomgebruik zien. Een dichtbevolkt maar arm gebied geeft weinig licht. Het aantal inwoners lees je er dus niet goed uit af.');
-  jo3('A.3.1', [['Op een kaart met schaal 1 : 50.000 is 2 cm in het echt 1 km.', true], ['Lijnen die punten van gelijke hoogte verbinden heten hoogtelijnen.', true], ['Hoe dichter hoogtelijnen bij elkaar liggen, hoe steiler de helling is.', true]],
-    '2 × 50.000 = 100.000 cm = 1 km. Hoogtelijnen dicht bij elkaar betekenen juist een steile helling.');
+  jo3('A.3.1', [['Op een kaart met schaal 1 : 50.000 is 2 cm in het echt 10 km.', false], ['Lijnen die punten van gelijke hoogte verbinden heten hoogtelijnen.', true], ['Hoe dichter hoogtelijnen bij elkaar liggen, hoe steiler de helling is.', true]],
+    '2 × 50.000 = 100.000 cm = 1 km, geen 10 km. Hoogtelijnen dicht bij elkaar betekenen een steile helling.');
 
   // ===== B.3 Economie en globalisering =====
   n3('B.3.1', 'Welke verandering past bij de ontwikkeling van Nederland sinds 1900?', 'Minder banen in landbouw en industrie, meer in diensten',
@@ -120,22 +119,22 @@
     'Hightechbedrijven zoeken kenniswerkers en samenwerking met universiteiten. Dat is in de regio Eindhoven sterk aanwezig.',
     { bron: 'Rond Eindhoven zitten veel bedrijven die chipmachines en medische apparaten ontwerpen.' });
   n3('B.3.3', 'Wat is een nadeel van globalisering voor de mensen in deze landen?', 'Het werk is vaak zwaar en de lonen zijn laag.',
-    [['De lonen stijgen meteen naar Europees niveau.', 'De lonen blijven juist laag; daarom komen de fabrieken daar.'], ['De kleding blijft in het land zelf en wordt niet geëxporteerd.', 'De kleding is juist bedoeld voor export naar rijke landen.'], ['Er komen vooral banen voor hoogopgeleiden bij.', 'Het gaat vooral om eenvoudig werk in fabrieken.']],
+    [['Er verdwijnt werk in de landbouw, dus er komen per saldo minder banen.', 'Per saldo komen er juist banen bij: de fabrieken trekken veel arbeiders aan.'], ['De kleding wordt duurder voor de mensen in Europa.', 'Kleding uit deze landen is juist goedkoop, en dat is geen nadeel voor de mensen daar.'], ['Er komen vooral banen voor hoogopgeleiden bij.', 'Het gaat vooral om eenvoudig fabriekswerk voor veel mensen.']],
     'Fabrieken komen naar landen met lage lonen. Dat geeft werk, maar vaak in slechte omstandigheden.',
     { bron: 'Veel kledingmerken laten hun kleding maken in landen als Bangladesh en Cambodja.' });
   n3('B.3.3', 'Waardoor kon de wereldhandel na 1960 zo sterk groeien?', 'Containers maakten vervoer veel goedkoper.',
     [['Alle landen schaften hun invoerheffingen af.', 'Veel heffingen werden lager, maar zeker niet alle landen schaften ze af.'], ['Vliegtuigen namen het meeste vrachtvervoer over.', 'Het meeste vrachtvervoer over lange afstand gaat nog steeds per schip.'], ['De olieprijs daalde na 1960 elk jaar.', 'De olieprijs schommelde sterk en steeg in de jaren zeventig juist hard.']],
     'Containers konden snel worden overgeladen van schip op trein en vrachtwagen. Samen met internet en telefonie werd handel over lange afstand goedkoop.');
-  n3('B.3.3', 'Wat laat dit voorbeeld vooral zien?', 'Productieketens lopen over de hele wereld.',
-    [['Telefoons worden in één land gemaakt en daarna geëxporteerd.', 'De onderdelen komen juist uit veel verschillende landen.'], ['Bedrijven halen hun grondstoffen bij voorkeur uit eigen land.', 'De metalen komen uit Afrika en Zuid-Amerika, ver van het land van ontwerp.'], ['De Verenigde Staten maken de meeste onderdelen zelf.', 'De VS ontwerpen de telefoon; onderdelen en montage komen uit Azië.']],
-    'Bij globalisering wordt elke stap gedaan waar dat het goedkoopst of het best kan. Zo ontstaat een keten over vele landen.',
+  n3('B.3.3', 'De haven van Taiwan ligt door een storm een week stil. Wat is het meest waarschijnlijke gevolg voor deze keten?', 'In China komen chips te laat binnen, dus er worden tijdelijk minder telefoons gemaakt.',
+    [['De telefoons worden die week in de Verenigde Staten in elkaar gezet.', 'Verplaatsen van een fabriek kost maanden; de keten is niet zo snel om te bouwen.'], ['De metalen uit Afrika worden door de storm duurder.', 'De storm is in Taiwan; de mijnen in Afrika merken er niets van.'], ['Er is geen gevolg, want de chips komen ook uit Zuid-Korea.', 'Zuid-Korea kan niet ineens de hele productie van Taiwan overnemen; er komen te weinig chips.']],
+    'Elke stap is afhankelijk van de stap ervoor. Valt één schakel weg, dan staat de rest van de keten te wachten. Dat is het nadeel van een wereldwijde productieketen.',
     { bron: 'Een smartphone wordt in de Verenigde Staten ontworpen. Metalen komen uit Afrika en Zuid-Amerika, chips uit Taiwan en Zuid-Korea, en de telefoon wordt in China in elkaar gezet.' });
   twee('B.3.1', 'economische sectoren', 'Een visser op de Noordzee hoort bij de secundaire sector.', false, 'een visser haalt voedsel uit de natuur en hoort bij de primaire sector.',
     'Een bank en een supermarkt horen allebei bij de tertiaire sector.', true, 'het zijn commerciële diensten die winst willen maken.');
   twee('B.3.2', 'de haven van Rotterdam', 'De haven van Rotterdam is vooral belangrijk voor goederen die in Nederland zelf blijven.', false, 'een groot deel van de goederen gaat via de Rijn en per trein door naar Duitsland en verder.',
     'De haven is ontstaan omdat Rotterdam hoog boven zeeniveau ligt.', false, 'de haven ligt laag, bij de monding van Rijn en Maas; de ligging aan zee en rivier is de reden.');
-  jo3('B.3.1', [['In arme landen werkt vaak een groot deel van de mensen in de landbouw.', true], ['Een fabriek die fietsen maakt hoort bij de secundaire sector.', true], ['Een ziekenhuis dat door de overheid wordt betaald hoort bij de quartaire sector.', true]],
-    'Een fietsfabriek maakt producten en hoort dus bij de secundaire sector.');
+  jo3('B.3.1', [['In rijke landen werkt het grootste deel van de mensen in de landbouw.', false], ['Een fabriek die fietsen maakt hoort bij de secundaire sector.', true], ['Een ziekenhuis dat door de overheid wordt betaald hoort bij de quartaire sector.', true]],
+    'In rijke landen werken de meeste mensen in de dienstensector. Een fietsfabriek maakt producten en hoort dus bij de secundaire sector. Een ziekenhuis van de overheid heeft geen winstdoel: quartair.');
   vo3('B.3.3', 'Zet deze stappen in de reis van een spijkerbroek in de goede volgorde.', ['Katoen wordt geteeld in India', 'De stof wordt geweven en geverfd in een fabriek', 'De broek wordt genaaid in Bangladesh', 'Een containerschip brengt de broek naar Rotterdam', 'De broek ligt in een winkel in Utrecht'],
     'Eerst de grondstof, dan de verwerking, dan het vervoer en als laatste de verkoop.');
   n3('B.3.2', 'Waarom staan veel distributiecentra in Brabant en Limburg, tussen de havens en het Ruhrgebied?', 'Vandaar zijn klanten in drie landen snel te bereiken.',
@@ -224,8 +223,8 @@
     'Aardgas is een fossiele brandstof, ook al verbrandt het schoner dan steenkool.', true, 'aardgas is in miljoenen jaren ontstaan en raakt op, net als steenkool en aardolie.');
   twee('B.7.1', 'energie in Nederland', 'Windparken worden vooral op de Noordzee gebouwd, omdat het daar minder hard waait dan op land.', false, 'het is andersom: boven zee waait het harder en vaker, omdat niets de wind afremt.',
     'Nederland haalt nog steeds het meeste aardgas uit het Groningenveld.', false, 'de gaswinning in Groningen is gestopt vanwege de aardbevingen.');
-  jo3('B.7.1', [['Steenkool, aardolie en aardgas zijn fossiele brandstoffen.', true], ['Windenergie stoot bij het opwekken geen CO₂ uit.', true], ['Een warmtepomp gebruikt stroom om warmte uit de lucht of de bodem te halen.', true]],
-    'Een windmolen stoot bij het opwekken geen CO₂ uit; alleen bij het bouwen komt er wat vrij.');
+  jo3('B.7.1', [['Uranium is een fossiele brandstof.', false], ['Windenergie stoot bij het opwekken geen CO₂ uit.', true], ['Een warmtepomp gebruikt stroom om warmte uit de lucht of de bodem te halen.', true]],
+    'Uranium is een splijtstof voor kernenergie, geen fossiele brandstof. Een windmolen stoot bij het opwekken geen CO₂ uit; alleen bij het bouwen komt er wat vrij.');
   n3('B.7.1', 'Welk energieprobleem wil Nederland met een groot net van windparken op zee oplossen?', 'Minder afhankelijk worden van fossiele brandstoffen',
     [['Meer aardbevingen in Groningen voorkomen door meer gas te winnen', 'Meer gaswinning geeft juist meer kans op bevingen.'],
      ['De zeespiegel laten dalen', 'Windmolens hebben geen invloed op de hoogte van de zee.'],
@@ -390,8 +389,8 @@
     'Een migratiesaldo van −2000 betekent dat er 2000 meer mensen kwamen dan vertrokken.', false, 'een negatief saldo betekent dat er meer mensen vertrokken dan kwamen.');
   twee('B.2.3', 'verstedelijking', 'Minder dan een kwart van de wereldbevolking woont in steden.', false, 'sinds ongeveer 2007 woont wereldwijd juist meer dan de helft in stedelijk gebied.',
     'In arme landen groeien de steden langzamer dan in rijke landen.', false, 'de snelste stadsgroei is er juist in arme landen in Afrika en Azië.');
-  jo3('B.2.2', [['Een bevolkingspiramide met een brede basis past bij een land met veel kinderen.', true], ['Ontgroening betekent dat het aandeel jongeren in de bevolking kleiner wordt.', true], ['In Nederland is de levensverwachting de laatste honderd jaar sterk gestegen.', true]],
-    'Ontgroening betekent dat het aandeel jongeren juist kleiner wordt.');
+  jo3('B.2.2', [['Een bevolkingspiramide met een brede basis past bij een land met veel kinderen.', true], ['Ontgroening betekent dat er minder parken en bomen in een stad komen.', false], ['In Nederland is de levensverwachting de laatste honderd jaar sterk gestegen.', true]],
+    'Ontgroening gaat over de bevolking: het aandeel jongeren wordt kleiner. Een brede basis van de piramide betekent veel kinderen.');
   vo3('B.2.2', 'Zet de fasen van een land in de demografische transitie in volgorde, van eerste naar laatste fase.', ['Hoge geboorte, hoge sterfte, de bevolking groeit nauwelijks', 'De sterfte daalt, de geboorte blijft hoog, de bevolking groeit snel', 'Ook de geboorte daalt, de groei neemt af', 'Lage geboorte, lage sterfte, de bevolking groeit nauwelijks'],
     'Eerst daalt de sterfte door betere zorg en voeding, later ook de geboorte. In de tussentijd groeit de bevolking snel.');
 
@@ -432,9 +431,9 @@
      ['Steden groeien waar het klimaat het warmst is.', 'Het klimaat verschilt binnen Nederland weinig.']],
     'Steden op knooppunten van wegen, rivieren en spoor zijn goed bereikbaar. Daar komen handel en bedrijven samen.',
     { bron: 'Utrecht ligt in het midden van het land. Er komen snelwegen en spoorlijnen uit alle richtingen samen.' });
-  n3('A.2.6', 'Waarom heeft de Rijn in de zomer meestal meer water dan de Maas?', 'De Rijn krijgt smeltwater van sneeuw en gletsjers uit de Alpen.',
-    [['In Duitsland valt in de zomer veel meer regen dan in Frankrijk en België.', 'Ook de Maas krijgt regen; het verschil zit in het smeltwater uit de Alpen.'], ['De Rijn is korter en stroomt daardoor sneller.', 'De Rijn is juist langer dan de Maas.'], ['De Maas wordt in de zomer afgesloten door stuwen.', 'Stuwen houden water vast, maar sluiten de rivier niet af; de Maas is een regenrivier.']],
-    'De Rijn is een gemengde rivier: regen en smeltwater uit de Alpen. De Maas is een regenrivier en heeft in droge zomers weinig water.');
+  n3('A.2.6', 'Waarom daalt de afvoer van de Maas in een droge zomer veel sterker dan die van de Rijn?', 'De Maas is een regenrivier; de Rijn krijgt in de zomer ook smeltwater uit de Alpen.',
+    [['De Maas is veel korter dan de Rijn, en korte rivieren drogen altijd uit.', 'De lengte bepaalt het niet: het gaat om waar het water vandaan komt.'], ['In de zomer wordt er meer water uit de Maas gehaald voor de scheepvaart.', 'Schepen gebruiken geen water uit de rivier; het verschil komt door de bron van het water.'], ['De Rijn wordt in de zomer bijgevuld met water uit de Noordzee.', 'Zeewater is zout en stroomt niet de rivier in om die aan te vullen.']],
+    'De Maas krijgt bijna alleen regenwater. Valt er weinig regen, dan zakt de afvoer snel. De Rijn is een gemengde rivier: in de zomer smelten sneeuw en gletsjers in de Alpen.');
   twee('A.2.3', 'perspectieven', 'Dat landen samen een handelsverdrag sluiten, verklaar je vooral vanuit het sociaal-culturele perspectief.', false, 'een verdrag tussen landen past bij het politieke perspectief, en handel ook bij het economische.',
     'Dat er in Nederland veel tulpen worden gekweekt, kun je verklaren met de zandgrond achter de duinen. Dat is het natuurlijke perspectief.', true, 'bodem en klimaat horen bij het natuurlijke perspectief.');
   jo3('A.2.4', [['Je eigen buurt is een voorbeeld van het lokale schaalniveau.', true], ['Klimaatverandering speelt alleen op het mondiale schaalniveau.', false], ['Een probleem op het ene schaalniveau kan gevolgen hebben op een ander schaalniveau.', true]],
@@ -488,8 +487,8 @@
     'Zwitserland hoort bij de Schengenzone, maar gebruikt geen euro.', true, 'Schengen en de euro zijn aparte afspraken.');
   twee('B.5.2', 'taal en identiteit', 'In Zwitserland spreekt iedereen dezelfde taal.', false, 'in Zwitserland zijn er vier landstalen: Duits, Frans, Italiaans en Reto-Romaans.',
     'Het Fries is in Nederland een officieel erkende taal.', true, 'in Fryslân is het Fries naast het Nederlands erkend.');
-  jo3('B.5.1', [['Een rivier kan een natuurlijke grens tussen twee landen vormen.', true], ['Grenzen tussen landen kunnen veranderen, bijvoorbeeld na een oorlog.', true], ['Veel grenzen in Afrika zijn getrokken door Europese landen.', true]],
-    'Grenzen veranderen wel, bijvoorbeeld na oorlogen of als een land uit elkaar valt, zoals Joegoslavië.');
+  jo3('B.5.1', [['Een natuurlijke grens is meestal een rechte lijn op de kaart.', false], ['Grenzen tussen landen kunnen veranderen, bijvoorbeeld na een oorlog.', true], ['Veel grenzen in Afrika zijn getrokken door Europese landen.', true]],
+    'Een natuurlijke grens volgt een rivier of gebergte en is dus zelden recht. Rechte grenzen zijn vaak op de kaart getrokken, zoals in Afrika door Europese landen. Grenzen veranderen ook, bijvoorbeeld na een oorlog.');
   vo3('B.5.3', 'Zet deze stappen in de Europese samenwerking in de goede volgorde.', ['Zes landen gaan samenwerken bij kolen en staal', 'De Europese Economische Gemeenschap ontstaat', 'Het Verdrag van Maastricht maakt er de Europese Unie van', 'Twaalf landen gaan met euromunten en -biljetten betalen'],
     'Kolen en staal (1951), EEG (1957), Maastricht (1992), euromunten en -biljetten (2002).');
 
@@ -536,8 +535,8 @@
     'Bij IJsland bewegen twee platen uit elkaar.', true, 'daar ligt de Midden-Atlantische Rug, waar nieuwe aardkorst ontstaat.');
   twee('B.6.2', 'het ontstaan van landschappen', 'Duinen aan de kust worden gevormd door de wind.', true, 'de wind blaast het zand van het strand landinwaarts.',
     'Een breed U-vormig dal in de Alpen is uitgesleten door een rivier.', false, 'een U-dal is uitgeschuurd door een gletsjer; een rivier maakt een V-dal.');
-  jo3('B.6.1', [['De aardkorst is opgedeeld in platen die langzaam bewegen.', true], ['Endogene krachten komen van buitenaf, zoals wind en water.', false], ['Vulkanen kunnen ook midden op een plaat liggen, zoals op Hawaï.', true]],
-    'Endogene krachten komen van binnen uit de aarde. Wind en water zijn exogene krachten. Hawaï ligt boven een hete plek (hotspot) midden op een plaat.');
+  jo3('B.6.1', [['De platen van de aardkorst schuiven ongeveer een meter per jaar op.', false], ['Endogene krachten komen van buitenaf, zoals wind en water.', false], ['Vulkanen kunnen ook midden op een plaat liggen, zoals op Hawaï.', true]],
+    'Platen bewegen maar een paar centimeter per jaar. Endogene krachten komen van binnen uit de aarde; wind en water zijn exogene krachten. Hawaï ligt boven een hete plek (hotspot) midden op een plaat.');
   vo3('B.6.2', 'Zet de stappen van het landschap aan een rivier in volgorde, van de bron naar de monding.', ['De rivier stroomt snel door een smal V-dal in de bergen', 'De rivier stroomt rustiger door een breder dal', 'De rivier meandert door een vlakte en zet zand af', 'De rivier splitst zich in een delta bij de zee'],
     'Hoe lager de rivier komt, hoe trager het water stroomt en hoe meer er wordt afgezet.');
 
@@ -553,7 +552,7 @@
      ['Verzilting maakt het land hoger.', 'Verzilting verandert niets aan de hoogte van het land.']],
     'Bij droogte en lage rivierafvoer dringt zeewater verder het land in. Planten kunnen dan minder water opnemen en groeien slecht.');
   n3('B.8.3', 'Waarom werden na de Watersnoodramp van 1953 vooral in Zeeland en Zuid-Holland de Deltawerken aangelegd?', 'Daar waren de dijken doorgebroken.',
-    [['Daar waren de rivieren buiten hun oevers getreden.', 'De ramp kwam door een stormvloed vanuit zee, niet door hoog rivierwater.'], ['Daar woonden de meeste mensen van Nederland.', 'De meeste mensen wonen in de Randstad; het ging om de plek waar de zee binnenkwam.'], ['De Afsluitdijk beschermde dat gebied nog niet.', 'De Afsluitdijk ligt in het noorden en beschermt Zeeland niet.']],
+    [['Daar waren de rivieren buiten hun oevers getreden.', 'In 1953 kwam het water uit zee, bij een zware storm en springtij.'], ['Daar woonden de meeste mensen van Nederland.', 'Zuid-Holland is dichtbevolkt, maar Zeeland niet. Het ging om de plekken waar de zee via de zeearmen binnenkwam.'], ['De Afsluitdijk beschermde dat gebied nog niet.', 'De Afsluitdijk ligt in het noorden en beschermt het IJsselmeergebied, niet Zeeland.']],
     'In 1953 overstroomden grote delen van Zeeland en Zuid-Holland. Met de Deltawerken werden de zeearmen afgesloten of beveiligd en de kust ingekort.');
   n3('B.8.3', 'Waarom koos men bij de Oosterschelde voor een kering die meestal openstaat?', 'Zo blijven eb, vloed en de natuur bestaan.',
     [['Een dichte dam was te duur om te bouwen.', 'De open kering was juist duurder; het ging om natuur en visserij.'],
@@ -584,8 +583,8 @@
     'Het meeste zoete water is vloeibaar en zit in rivieren en meren.', false, 'het meeste zoete water zit vast in ijs en gletsjers; daarna in het grondwater.');
   twee('B.8.3', 'waterveiligheid', 'Zandsuppletie betekent dat er dijken van zand in rivieren worden gebouwd.', false, 'bij zandsuppletie wordt zand op het strand of voor de kust gespoten om de kust op zijn plek te houden.',
     'De Maeslantkering bij Rotterdam sluit bij een zware storm de Nieuwe Waterweg af.', true, 'zo blijft het hoge zeewater buiten de haven en de stad.');
-  jo3('B.8.4', [['Een uiterwaard ligt tussen de rivier en de dijk.', true], ['Een uiterwaard is bedoeld om bij hoog water onder te lopen.', true], ['Een nevengeul helpt om bij hoog water meer water af te voeren.', true]],
-    'Een uiterwaard is juist bedoeld om bij hoog water onder te lopen.');
+  jo3('B.8.4', [['Een uiterwaard ligt binnendijks, in de polder waar mensen wonen.', false], ['Een uiterwaard is bedoeld om bij hoog water onder te lopen.', true], ['Een nevengeul helpt om bij hoog water meer water af te voeren.', true]],
+    'Een uiterwaard ligt buitendijks, tussen de rivier en de dijk. Hij is bedoeld om bij hoog water onder te lopen.');
   vo3('B.8.1', 'Zet de stappen van de waterkringloop in de goede volgorde, te beginnen bij een regenbui boven land.', ['Regen valt op het land', 'Het water stroomt via beken en rivieren naar zee', 'De zon laat zeewater verdampen', 'Waterdamp koelt af en vormt wolken'],
     'Na de regen stroomt het water naar zee. Daar verdampt het, en de waterdamp vormt nieuwe wolken.');
 
@@ -646,7 +645,7 @@
     'Kolen, olie en gas zijn in miljoenen jaren ontstaan en raken op. Zon, wind en water komen steeds terug.');
   twee('B.7.1', 'energiebronnen in huis', 'Zonnepanelen leveren in Nederland in de winter net zoveel stroom als in de zomer.', false, 'in de winter schijnt de zon korter en lager, dus de panelen leveren veel minder.',
     'Kernenergie is een fossiele energiebron, net als aardgas.', false, 'uranium is geen fossiele brandstof; een kerncentrale verbrandt niets.');
-  jo3('B.7.2', [['Energiebesparing helpt om de uitstoot van CO₂ te verlagen.', true], ['Rijke landen gebruiken per inwoner het meeste energie.', true], ['Elektrische auto’s zijn pas echt schoon als de stroom duurzaam is opgewekt.', true]],
+  jo3('B.7.2', [['Energiebesparing helpt om de uitstoot van CO₂ te verlagen.', true], ['Arme landen gebruiken per inwoner meer energie dan rijke landen.', false], ['Elektrische auto’s zijn pas echt schoon als de stroom duurzaam is opgewekt.', true]],
     'Rijke landen gebruiken per inwoner juist het meeste energie.');
   n3('B.4.1', 'Waarom kan een slechte oogst in een arm land tot honger leiden en in Nederland niet?', 'Nederland kan voedsel kopen op de wereldmarkt.',
     [['In Nederland mislukt de oogst nooit.', 'Ook in Nederland kan een oogst mislukken, bijvoorbeeld door droogte.'],
@@ -698,12 +697,12 @@
      ['Rivierwater is te warm om te drinken.', 'De temperatuur is niet het probleem.'],
      ['Zonder zuivering zou het water te snel verdampen in de leidingen.', 'Water verdampt niet in een gesloten waterleiding.']],
     'Rivieren nemen onderweg vuil mee van steden, landbouw en industrie. Waterbedrijven zuiveren het water voordat het uit de kraan komt.');
-  twee('B.8.4', 'hoog water', 'Hoog water in de Maas komt vooral door smeltwater uit de Alpen.', false, 'de Maas komt niet uit de Alpen; hoog water komt door regen in Frankrijk en België.',
+  twee('B.8.4', 'hoog water', 'Een dijkverhoging geeft de rivier meer ruimte.', false, 'een hogere dijk houdt het water tegen, maar geeft de rivier niet meer ruimte.',
     'Een retentiegebied wordt bij hoog water bewust onder water gezet.', true, 'zo krijgt de rivier meer ruimte en blijven steden verderop droog.');
-  jo3('B.8.2', [['Grondwater is een belangrijke bron van drinkwater in Nederland.', true], ['Het IJsselmeer is een zoetwatermeer.', true], ['Door zeespiegelstijging kan zout water verder het land in dringen.', true]],
-    'Het IJsselmeer is na de Afsluitdijk een zoetwatermeer geworden.');
+  jo3('B.8.2', [['Grondwater is een belangrijke bron van drinkwater in Nederland.', true], ['Het IJsselmeer is een zoutwatermeer, net als de Waddenzee.', false], ['Door zeespiegelstijging kan zout water verder het land in dringen.', true]],
+    'Het IJsselmeer is na de Afsluitdijk een zoetwatermeer geworden; de Waddenzee is zout.');
   n3('B.2.4', 'Wat is een voordeel van hoogbouw in een drukke stad?', 'Meer mensen kunnen wonen op weinig grond.',
-    [['Er zijn daarna minder wegen nodig in de regio.', 'Er wonen juist meer mensen, dus er is eerder meer verkeer.'], ['De woningen worden vanzelf goedkoper.', 'Hoog bouwen is duur; de woningen worden niet vanzelf goedkoper.'], ['Elke woning krijgt meer ruimte voor een tuin.', 'Bij hoogbouw hebben de meeste bewoners juist geen eigen tuin.']],
+    [['Er is minder verkeer nodig, want alles staat dicht bij elkaar.', 'Meer mensen op één plek geeft juist vaak meer drukte op de wegen.'], ['Hoog bouwen is per woning goedkoper dan rijtjeshuizen bouwen.', 'Hoogbouw is per woning vaak juist duurder, door liften en een zware fundering.'], ['Er hoeven minder scholen en winkels in de wijk te komen.', 'Meer bewoners op één plek vragen juist om meer voorzieningen.']],
     'Grond in een stad is schaars en duur. Door de hoogte in te gaan, past er meer op dezelfde oppervlakte.');
   jo3('B.2.3', [['Bij urbanisatie trekken mensen van het platteland naar de stad.', true], ['Suburbanisatie betekent dat mensen naar het centrum van de stad verhuizen.', false], ['Forensen wonen en werken in dezelfde wijk.', false]],
     'Bij suburbanisatie verhuizen mensen juist van de stad naar plaatsen eromheen. Forensen reizen elke dag van hun woonplaats naar hun werk elders.');
@@ -712,7 +711,7 @@
      ['De zon verwarmde de grond ’s nachts sterk.', '’s Nachts schijnt de zon niet.'],
      ['Er kwam rook van fabrieken in de buurt, waardoor het overal grijs zag.', 'Mist is waterdamp die condenseert, geen rook.']],
     'Bij heldere, windstille nachten koelt de grond sterk af. De lucht erboven koelt mee en het vocht vormt kleine druppels: mist.');
-  jo3('B.1.2', [['Het tropisch regenwoudklimaat is het hele jaar warm en nat.', true], ['In het woestijnklimaat valt minder dan 250 mm regen per jaar.', true], ['Het landklimaat heeft koude winters en warme zomers.', true]],
+  jo3('B.1.2', [['Het tropisch regenwoudklimaat is het hele jaar warm en nat.', true], ['In het woestijnklimaat valt meer dan 1000 mm regen per jaar.', false], ['Het landklimaat heeft koude winters en warme zomers.', true]],
     'In een woestijn valt juist heel weinig regen, minder dan 250 mm per jaar.');
 
   // ===== Andere vraagvormen op niveau 1 en 2 (bij oefenen nooit drie meerkeuzevragen achter elkaar) =====
@@ -728,53 +727,79 @@
     { bron: 'In veel dorpen in Oost-Groningen en Zeeuws-Vlaanderen wonen steeds minder jongeren. De gemeente laat onderzoek doen.' });
   voN('A.1.1', 't', 'Zet deze vragen over de Waddenzee in de volgorde beschrijvend, verklarend, voorspellend, oplossend.', ['Waar ligt de Waddenzee?', 'Waarom valt de Waddenzee twee keer per dag droog?', 'Hoe ziet de Waddenzee eruit als de zeespiegel verder stijgt?', 'Wat kunnen we doen om de Waddenzee te beschermen?'],
     'Waar = beschrijvend, waarom = verklarend, hoe later = voorspellend, wat doen = oplossend.');
-  joN('A.2.1', 't', [['Je kunt twee gebieden vergelijken op klimaat, bevolking en economie.', true], ['Vergelijken in de tijd betekent: twee plekken naast elkaar zetten.', false], ['Een kaart van 1900 naast een kaart van nu laat verandering in de tijd zien.', true]],
-    'Vergelijken in de ruimte: twee plekken. Vergelijken in de tijd: één plek op twee momenten.',
+  joN('A.2.1', 't', [['Volgens de bron is de Haarlemmermeer altijd land geweest.', false], ['Vergelijken in de tijd betekent: twee plekken naast elkaar zetten.', false], ['De kaart uit 1840 naast die van nu laat verandering in de tijd zien.', true]],
+    'Op de kaart van 1840 is het gebied nog een meer, nu is het een polder. Vergelijken in de tijd: één plek op twee momenten. Vergelijken in de ruimte: twee plekken.',
     { bron: 'Een docent legt een kaart van de Haarlemmermeer uit 1840 naast een kaart van nu. Op de oude kaart is het gebied een groot meer.' });
-  joN('A.3.1', 'b', [['Op een kaart met schaal 1 : 100 000 is 1 cm in het echt 1 km.', true], ['Een legenda legt uit wat de kleuren en tekens op een kaart betekenen.', true], ['Het noorden staat op een kaart altijd onderaan.', false]],
+  joN('A.3.1', 'b', [['Op een kaart met schaal 1 : 100.000 is 1 cm in het echt 1 km.', true], ['Een legenda legt uit wat de kleuren en tekens op een kaart betekenen.', true], ['Het noorden staat op een kaart altijd onderaan.', false]],
     'Meestal staat het noorden bovenaan. Op een kaart geeft een windroos of pijl het noorden aan.',
-    { bron: 'Op een wandelkaart staat linksonder: schaal 1 : 100 000. Rechtsboven staat een pijl met de letter N.' });
-  joN('A.3.1', 't', [['Een kaart met schaal 1 : 25 000 laat meer details zien dan een kaart met schaal 1 : 1 000 000.', true], ['Een thematische kaart laat vooral één onderwerp zien, zoals bevolkingsdichtheid.', true], ['Op een kaart met een kleine schaal zie je een klein gebied heel gedetailleerd.', false]],
-    'Een kleine schaal (bijvoorbeeld 1 : 1 000 000) toont een groot gebied met weinig details.',
-    { bron: 'In een atlas staan een stadsplattegrond (1 : 25 000) en een kaart van Europa (1 : 1 000 000). Er is ook een kaart met de bevolkingsdichtheid per provincie.' });
-  voN('A.3.1', 't', 'Zet deze kaarten van groot naar klein gebied dat je ziet.', ['Wereldkaart, schaal 1 : 100 000 000', 'Kaart van Europa, schaal 1 : 20 000 000', 'Kaart van Nederland, schaal 1 : 2 000 000', 'Plattegrond van Utrecht, schaal 1 : 20 000'],
+    { bron: 'Op een wandelkaart staat linksonder: schaal 1 : 100.000. Rechtsboven staat een pijl met de letter N.' });
+  joN('A.3.1', 't', [['Een kaart met schaal 1 : 25.000 laat meer details zien dan een kaart met schaal 1 : 1.000.000.', true], ['Een thematische kaart laat vooral één onderwerp zien, zoals bevolkingsdichtheid.', true], ['Op een kaart met een kleine schaal zie je een klein gebied heel gedetailleerd.', false]],
+    'Een kleine schaal (bijvoorbeeld 1 : 1.000.000) toont een groot gebied met weinig details.',
+    { bron: 'In een atlas staan een stadsplattegrond (1 : 25.000) en een kaart van Europa (1 : 1.000.000). Er is ook een kaart met de bevolkingsdichtheid per provincie.' });
+  voN('A.3.1', 't', 'Zet deze kaarten van groot naar klein gebied dat je ziet.', ['Wereldkaart, schaal 1 : 100.000 000', 'Kaart van Europa, schaal 1 : 20 000 000', 'Kaart van Nederland, schaal 1 : 2 000 000', 'Plattegrond van Utrecht, schaal 1 : 20 000'],
     'Hoe groter het getal achter de dubbele punt, hoe groter het gebied op de kaart.');
-  joN('B.1.1', 't', [['Op 21 juni is in Nederland de langste dag.', true], ['Het is zomer als de aarde het dichtst bij de zon staat.', false], ['Dag en nacht ontstaan doordat de aarde om haar as draait.', true]],
-    'De seizoenen komen door de scheve aardas, niet door de afstand tot de zon.');
+  joN('B.1.1', 't', [['Rond 21 juni is in Nederland de langste dag.', true], ['Het is zomer als de aarde het dichtst bij de zon staat.', false], ['Dag en nacht ontstaan doordat de aarde in een jaar om de zon draait.', false]],
+    'De seizoenen komen door de scheve aardas, niet door de afstand tot de zon. Dag en nacht komen door de draaiing van de aarde om haar as, in 24 uur.');
   joN('B.1.3', 't', [['Hoe hoger je in de bergen komt, hoe kouder het meestal wordt.', true], ['Gebieden dicht bij zee hebben vaak zachtere winters.', true], ['Hoe verder van de evenaar, hoe warmer het gemiddeld is.', false]],
     'Bij de evenaar valt het zonlicht het steilst. Daar is het gemiddeld het warmst.');
-  joN('B.2.2', 'b', [['Bij vergrijzing stijgt het aandeel ouderen in de bevolking.', true], ['Natuurlijke groei is het verschil tussen geboorte en sterfte.', true], ['Migratie betekent dat mensen verhuizen naar een ander gebied of land.', true]],
-    'Migratie is verhuizen naar een ander gebied of land.',
+  joN('B.2.2', 'b', [['Volgens de tabel is het aandeel 65-plussers tussen 1950 en 2020 meer dan verdubbeld.', true], ['Natuurlijke groei is het verschil tussen geboorte en sterfte.', true], ['Vergrijzing betekent dat er in een land minder mensen wonen.', false]],
+    'Volgens de tabel ging het aandeel 65-plussers van ongeveer 8% naar 20%: meer dan het dubbele. Vergrijzing gaat over het aandeel ouderen, niet over het aantal inwoners. Natuurlijke groei is geboorte min sterfte.',
     { tabel: { kop: ['Jaar', 'Deel van de bevolking van 65 jaar of ouder'], rijen: [['1950', 'ongeveer 8%'], ['2000', 'ongeveer 14%'], ['2020', 'ongeveer 20%']] } });
-  joN('B.3.1', 't', [['Een boer werkt in de primaire sector.', true], ['Een fabriek die auto’s maakt, hoort bij de secundaire sector.', true], ['Een kapper werkt in de secundaire sector.', false]],
-    'Een kapper levert een dienst: tertiaire sector.',
+  joN('B.3.1', 't', [['Een bakkerij die brood maakt voor winkels, hoort bij de secundaire sector.', true], ['Een bank hoort bij de quartaire sector.', false], ['Een kapsalon hoort bij de secundaire sector.', false]],
+    'Een bakkerij maakt een product: secundair. Een bank en een kapsalon leveren commerciële diensten: tertiair.',
     { bron: 'In een dorp werken een melkveehouder, een monteur in een autofabriek en een kapper.' });
   voN('B.3.1', 't', 'Zet de weg van melk in de volgorde primaire, secundaire en tertiaire sector.', ['Een boer melkt de koeien.', 'Een fabriek maakt er kaas van.', 'Een supermarkt verkoopt de kaas.'],
     'Grondstof winnen, verwerken, verkopen of een dienst leveren.');
-  joN('B.4.1', 't', [['In arme gebieden werkt vaak een groot deel van de mensen in de landbouw.', true], ['Een hoge levensverwachting is een kenmerk van een arm gebied.', false], ['Goed onderwijs helpt een gebied om welvarender te worden.', true]],
-    'Rijke gebieden hebben meestal een hoge levensverwachting door goede zorg en voeding.',
+  joN('B.4.1', 't', [['In land A werkt een groter deel van de mensen in de landbouw dan in land B.', true], ['Een hoge levensverwachting is een kenmerk van een arm gebied.', false], ['Volgens de tabel gaan in land A meer kinderen naar de middelbare school dan in land B.', false]],
+    'In land A werkt 60% in de landbouw, in land B 2%. In land B gaan juist meer kinderen naar de middelbare school (98% tegen 35%). Rijke gebieden hebben meestal een hoge levensverwachting door goede zorg en voeding.',
     { tabel: { kop: ['Kenmerk', 'Land A', 'Land B'], rijen: [['Werkenden in de landbouw', '60%', '2%'], ['Levensverwachting', '62 jaar', '82 jaar'], ['Kinderen die naar de middelbare school gaan', '35%', '98%']] } });
   joN('B.4.1', 't', [['Schoon drinkwater en sanitair zijn in rijke landen voor bijna iedereen beschikbaar.', true], ['In arme landen krijgen vrouwen gemiddeld weinig kinderen.', false], ['Een land kan rijk zijn aan grondstoffen en toch arm blijven.', true]],
     'In arme landen krijgen vrouwen gemiddeld juist meer kinderen. Rijkdom aan grondstoffen zegt niet alles: ook bestuur en handel tellen mee.');
-  joN('B.5.3', 't', [['Nederland werd pas in de jaren zeventig lid van de Europese samenwerking.', false], ['Alle landen van Europa zijn lid van de Europese Unie.', false], ['Binnen de Europese Unie kun je vrij reizen, werken en handelen.', true]],
-    'Nederland was in de jaren vijftig een van de zes landen die begonnen. Landen als Noorwegen en Zwitserland horen bij Europa, maar niet bij de Europese Unie.',
+  joN('B.5.3', 't', [['Nederland werd pas in de jaren zeventig lid van de Europese samenwerking.', false], ['Alle landen van Europa zijn lid van de Europese Unie.', false], ['Alle landen van de Europese Unie betalen met de euro.', false]],
+    'Nederland was in de jaren vijftig een van de zes landen die begonnen. Landen als Noorwegen en Zwitserland horen bij Europa, maar niet bij de Europese Unie. Niet alle EU-landen hebben de euro; Denemarken bijvoorbeeld niet.',
     { bron: 'In 1957 tekenden België, Duitsland, Frankrijk, Italië, Luxemburg en Nederland het Verdrag van Rome. Later kwamen er veel landen bij.' });
-  joN('B.5.1', 't', [['Een rivier kan een natuurlijke grens zijn.', true], ['Een taalgrens valt altijd samen met een landsgrens.', false], ['Een staatsgrens scheidt twee landen.', true]],
-    'In België loopt een taalgrens dwars door het land.',
-    { bron: 'Tussen Nederland en Duitsland vormt de Dinkel op een paar plaatsen de grens. In België woont in het noorden een Nederlandstalige en in het zuiden een Franstalige meerderheid.' });
-  joN('B.6.2', 'b', [['Erosie is het afslijten van gesteente door water, wind of ijs.', true], ['Een vulkaanuitbarsting is een exogene kracht.', false], ['Een rivier kan zand meenemen en verderop weer afzetten.', true]],
-    'Exogene krachten werken van buitenaf (water, wind, ijs). Vulkanen en aardbevingen zijn endogeen.');
+  joN('B.5.1', 't', [['Volgens de bron vormt de Maas een natuurlijke grens.', true], ['Een taalgrens valt altijd samen met een landsgrens.', false], ['Een natuurlijke grens wordt op de kaart getrokken, los van het landschap.', false]],
+    'De Maas is een rivier en volgt het landschap: een natuurlijke grens. In België loopt een taalgrens dwars door het land, niet langs de staatsgrens.',
+    { bron: 'Tussen Limburg en België vormt de Maas op een groot stuk de grens. In België woont in het noorden een Nederlandstalige en in het zuiden een Franstalige meerderheid.' });
+  joN('B.6.2', 'b', [['Een rivier die een dal uitslijt, is een voorbeeld van een exogene kracht.', true], ['Een aardbeving ontstaat door wind en regen.', false], ['Zandduinen ontstaan doordat platen tegen elkaar botsen.', false]],
+    'Water, wind en ijs zijn exogene krachten: ze slijten dalen uit en blazen duinen op. Aardbevingen, vulkanen en gebergten komen door endogene krachten.');
   joN('B.6.1', 't', [['Aardbevingen komen vaak voor waar aardplaten langs elkaar schuiven.', true], ['Gebergten kunnen ontstaan als twee platen tegen elkaar botsen.', true], ['Endogene krachten komen van de wind en de regen.', false]],
     'Endogene krachten komen uit het binnenste van de aarde.');
   voN('B.6.4', 't', 'Zet de lagen van de aarde in de goede volgorde, van buiten naar binnen.', ['aardkorst', 'mantel', 'buitenkern', 'binnenkern'],
     'De korst is dun en vast, de mantel is heet en traag stromend, de kern bestaat vooral uit ijzer en nikkel.');
-  joN('B.7.1', 't', [['Aardgas is een fossiele energiebron.', true], ['Windenergie raakt niet op, hoeveel we er ook van gebruiken.', true], ['Bij het verbranden van steenkool komt CO₂ vrij.', true]],
-    'Wind, zon en water raken niet op: dat zijn duurzame bronnen.');
-  joN('B.7.2', 't', [['Rijke landen gebruiken per inwoner meestal meer energie dan arme landen.', true], ['Meer energie gebruiken betekent altijd dat mensen gelukkiger zijn.', false], ['Welzijn gaat ook over gezondheid, veiligheid en vrijheid.', true]],
-    'Welvaart gaat over geld en spullen. Welzijn is breder: ook hoe mensen zich voelen.',
+  joN('B.7.1', 't', [['Aardgas raakt nooit op, net als wind.', false], ['Windenergie raakt niet op, hoeveel we er ook van gebruiken.', true], ['Bij het verbranden van steenkool komt CO₂ vrij.', true]],
+    'Aardgas is fossiel en raakt op. Wind, zon en water raken niet op: dat zijn duurzame bronnen. Bij het verbranden van steenkool komt CO₂ vrij.');
+  joN('B.7.2', 't', [['Welvaart en welzijn betekenen precies hetzelfde.', false], ['Meer energie gebruiken betekent altijd dat mensen gelukkiger zijn.', false], ['Iemand kan veel geld hebben en zich toch niet goed voelen.', true]],
+    'Welvaart gaat over geld en spullen. Welzijn is breder: ook gezondheid, veiligheid en hoe mensen zich voelen.',
     { tabel: { kop: ['Land', 'Energieverbruik per inwoner', 'Inkomen'], rijen: [['Land P', 'hoog', 'hoog'], ['Land Q', 'laag', 'laag'], ['Land R', 'gemiddeld', 'gemiddeld']] } });
 
   // Tweelingen: deze vragen komen nooit samen in één toets.
   []
     .forEach((g, k) => V.filter(q => g.includes(q.v)).forEach(q => { q.tw = 'tw-n3-' + (k + 1); }));
+
+  // Tweelingen per stelling (keuring 22-12): staat een stelling bijna gelijk in een andere vraag, dan komen die vragen nooit samen
+  // in één toets. Zelfde maat als tools/pabo-toelating-controle.js (woordoverlap 0,6 of meer, minstens 3 woorden).
+  (function () {
+    const STOP = new Set('welke welk wat hoe heet waarom waar wanneer zijn het een de van in op met door voor naar als bij dat die dit deze is wordt worden je ze zij hij er ook niet maar wel en of om uit aan tot dan nog meer veel kan kun moet zo was waren had hadden werd werden'.split(' '));
+    const woorden = t => new Set(String(t || '').toLowerCase().replace(/[^a-zà-ÿ0-9 ]/g, ' ').split(/\s+/).filter(x => x.length >= 3 && !STOP.has(x)));
+    const jac = (a, b) => { let n = 0; for (const x of a) if (b.has(x)) n++; return n / (a.size + b.size - n || 1); };
+    const delen = q => q.soort === 'jo' ? q.stellingen.map(x => x[0])
+      : q.combi ? (String(q.v).match(/Uitspraak \d: [^.]*\./g) || []).map(x => x.replace(/^Uitspraak \d: /, ''))
+      : q.soort === 'mc' ? [q.v + ' ' + q.opties[0]] : [];
+    const D = V.map(q => delen(q).map(woorden).filter(w => w.size >= 3));
+    const ouder = V.map((_, i) => i), wortel = i => { while (ouder[i] !== i) i = ouder[i] = ouder[ouder[i]]; return i; };
+    const samen = (i, j) => { ouder[wortel(i)] = wortel(j); };
+    const perCode = {};
+    V.forEach((q, i) => { if (q.tw) { if (perCode[q.tw] !== undefined) samen(i, perCode[q.tw]); else perCode[q.tw] = i; } });
+    const geraakt = new Set();
+    for (let i = 0; i < V.length; i++) if (V[i].soort === 'jo') for (let j = 0; j < V.length; j++) {
+      if (i === j || wortel(i) === wortel(j)) continue;
+      if (D[i].some(x => D[j].some(y => jac(x, y) >= 0.6))) { samen(i, j); geraakt.add(i); geraakt.add(j); }
+    }
+    const code = {};
+    V.forEach((q, i) => { const w = wortel(i); if (q.tw && !code[w]) code[w] = q.tw; });
+    let k = 0;
+    V.forEach((q, i) => { const w = wortel(i); if (!geraakt.has(i) && !q.tw) return; if (!code[w]) code[w] = 'tw-st-' + (++k); });
+    V.forEach((q, i) => { const w = wortel(i); if (code[w] && (geraakt.has(i) || q.tw)) q.tw = code[w]; });
+  })();
 })();

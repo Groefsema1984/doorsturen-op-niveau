@@ -84,7 +84,7 @@ window.LS = {
   },
   'B.3': {
     kern: [
-      'De economie bestaat uit sectoren. De primaire sector haalt producten uit de natuur: landbouw, visserij en mijnbouw. De secundaire sector maakt producten in fabrieken. De tertiaire sector levert diensten, zoals winkels en zorg. De quartaire sector levert diensten zonder winstdoel, zoals onderwijs en bestuur.',
+      'De economie bestaat uit sectoren. De primaire sector haalt producten uit de natuur: landbouw, visserij en mijnbouw. De secundaire sector maakt producten in fabrieken. De tertiaire sector levert commerciële diensten, zoals winkels, banken en vervoer. De quartaire sector levert diensten zonder winstdoel, zoals onderwijs en bestuur.',
       'In arme landen werken veel mensen in de landbouw. In rijke landen werken de meeste mensen in de dienstensector. Nederland is een rijk land met veel diensten, maar ook een grote landbouwexport.',
       'Belangrijke economische gebieden in Nederland zijn de Randstad, de haven van Rotterdam, Schiphol en de Brainport rond Eindhoven. Wereldwijd zijn dat onder meer New York, Londen, Tokio en de Chinese kustgebieden.',
       'Door globalisering raken landen steeds meer met elkaar verbonden. Producten worden verspreid over de wereld gemaakt, waar het goedkoopst of het best kan. Dat geeft banen en goedkope spullen, maar ook afhankelijkheid en vervuiling door transport.',
@@ -109,14 +109,14 @@ window.LS = {
       ['bnp per inwoner', 'De waarde van alles wat een land per jaar verdient, gedeeld door het aantal inwoners.'],
       ['ontwikkelingsland', 'Land met een laag inkomen en weinig voorzieningen.'],
       ['sloppenwijk', 'Wijk met slechte, vaak zelfgebouwde woningen en weinig voorzieningen.'],
-      ['fair trade', 'Handel waarbij de boer een eerlijke prijs krijgt.'],
+      ['fairtrade', 'Handel waarbij de boer een eerlijke prijs krijgt.'],
     ],
   },
   'B.5': {
     kern: [
       'Er zijn verschillende soorten grenzen. Een staatsgrens scheidt landen. Een natuurlijke grens volgt een rivier of gebergte. Er zijn ook grenzen tussen taalgebieden, godsdiensten en provincies.',
       'Grenzen en identiteit horen bij elkaar. Mensen voelen zich verbonden met hun streek, taal of geloof. Als een staatsgrens daar niet bij past, kan er spanning ontstaan, zoals in Catalonië of Schotland.',
-      'De Europese Unie begon in 1951 met zes landen, waaronder Nederland. Het doel was vrede en samenwerking. Nu hebben de lidstaten één markt met vrij verkeer van goederen, diensten, personen en geld. Veel landen gebruiken de euro.',
+      'De Europese samenwerking begon in 1951 met de EGKS: zes landen, waaronder Nederland. Het doel was vrede en samenwerking. Sinds 1993 heet het de Europese Unie. Nu hebben de lidstaten één markt met vrij verkeer van goederen, diensten, personen en geld. Veel landen gebruiken de euro.',
       'De grote wereldgodsdiensten zijn het christendom, de islam, het hindoeïsme en het boeddhisme. Grote taalgebieden zijn Engels, Spaans, Arabisch, Chinees en Hindi.',
     ],
     begrippen: [
@@ -131,7 +131,7 @@ window.LS = {
     kern: [
       'Endogene krachten komen uit de aarde zelf. De aardkorst bestaat uit platen die langzaam bewegen. Waar platen botsen, ontstaan hooggebergten, aardbevingen en vulkanen. Waar ze uit elkaar gaan, ontstaat nieuwe korst, zoals in de Atlantische Oceaan.',
       'Exogene krachten werken van buitenaf: water, wind, ijs en temperatuur. Ze breken gesteente af (verwering), voeren het mee (erosie) en zetten het elders af (sedimentatie). Zo slijten bergen en ontstaan delta’s.',
-      'Natuurrampen zijn onder meer aardbevingen, vulkaanuitbarstingen, tsunami’s, overstromingen en orkanen. Je kunt ze niet voorkomen, wel de gevolgen beperken: aardbevingsbestendig bouwen, waarschuwingssystemen en evacuatieplannen.',
+      'Natuurrampen zijn onder meer aardbevingen, vulkaanuitbarstingen, tsunami’s, overstromingen en orkanen. Aardbevingen en vulkaanuitbarstingen kun je niet voorkomen, overstromingen soms wel. De gevolgen kun je altijd beperken: aardbevingsbestendig bouwen, waarschuwingssystemen en evacuatieplannen.',
       'De meeste vulkanen en aardbevingen liggen op de randen van de platen, zoals in de Ring van Vuur rond de Grote Oceaan.',
     ],
     begrippen: [
@@ -147,7 +147,7 @@ window.LS = {
   'B.7': {
     kern: [
       'Fossiele brandstoffen zijn aardolie, aardgas en steenkool. Ze raken op en bij verbranding komt CO₂ vrij. Duurzame energiebronnen raken niet op: zon, wind, water, aardwarmte en biomassa.',
-      'Kernenergie geeft weinig CO₂, maar levert radioactief afval op. Nederland heeft één kerncentrale, in Borssele.',
+      'Kernenergie geeft weinig CO₂, maar levert radioactief afval op. Nederland heeft één kerncentrale die stroom levert, in Borssele.',
       'Rijke landen gebruiken per inwoner veel meer energie dan arme landen. Meer welvaart betekent vaak meer energieverbruik. Welzijn, zoals gezondheid en tevredenheid, groeit daar niet altijd mee.',
     ],
     begrippen: [

@@ -43,10 +43,10 @@ window.LS = {
   },
   'B.1': {
     kern: [
-      'Alle organismen bestaan uit cellen. Een cel heeft een celkern met het erfelijk materiaal, cytoplasma en een celmembraan. Een plantencel heeft daarnaast een celwand, een vacuole en bladgroenkorrels.',
+      'Alle organismen bestaan uit cellen. Een cel van een plant of dier heeft een celkern met het erfelijk materiaal, cytoplasma en een celmembraan. Een plantencel heeft daarnaast een celwand, een vacuole en bladgroenkorrels.',
       'Cellen met dezelfde functie vormen weefsels, en weefsels vormen organen, zoals het hart of een blad. De vorm van een orgaan past bij de functie.',
       'Organismen deel je in op kenmerken. Dieren met een wervelkolom zijn gewervelden: vissen, amfibieën, reptielen, vogels en zoogdieren. Organismen die samen vruchtbare nakomelingen krijgen, horen tot dezelfde soort.',
-      'Een ecosysteem bestaat uit levende factoren (planten, dieren, schimmels, bacteriën) en niet-levende factoren (licht, water, temperatuur, bodem). Producenten maken voedsel, consumenten eten, en reducenten breken dode resten af.',
+      'Een ecosysteem bestaat uit levende factoren (planten, dieren, schimmels, bacteriën) en niet-levende factoren (licht, water, temperatuur, bodem). Producenten maken voedsel en consumenten eten. Afvaleters, zoals regenwormen, maken dode resten klein. Reducenten (bacteriën en schimmels) breken ze verder af tot mineralen.',
     ],
     begrippen: [
       ['cel', 'De kleinste levende bouwsteen van een organisme.'],
@@ -55,6 +55,7 @@ window.LS = {
       ['soort', 'Groep organismen die samen vruchtbare nakomelingen kunnen krijgen.'],
       ['ecosysteem', 'Levende en niet-levende factoren in een gebied, samen met hun relaties.'],
       ['producent', 'Organisme dat zelf voedsel maakt, zoals een groene plant.'],
+      ['afvaleter', 'Dier dat dode resten eet en klein maakt, zoals een regenworm of pissebed.'],
       ['reducent', 'Bacterie of schimmel die dode resten afbreekt tot mineralen.'],
     ],
   },
@@ -123,8 +124,8 @@ window.LS = {
   },
   'B.6': {
     kern: [
-      'Materialen hebben eigenschappen: hard of zacht, buigzaam of bros, geleidend of isolerend, magnetisch of niet. IJzer is magnetisch, aluminium en koper niet. De materiaalkeuze past bij de vorm en de functie van een product.',
-      'Een stof kan vast, vloeibaar of gas zijn. Bij smelten en verdampen is energie nodig. Bij stollen en condenseren komt energie vrij. Water smelt bij 0 °C en kookt bij 100 °C, aan zee.',
+      'Materialen hebben eigenschappen: hard of zacht, buigzaam of bros, geleidend of isolerend, magnetisch of niet. IJzer, nikkel en kobalt zijn magnetisch, aluminium en koper niet. De materiaalkeuze past bij de vorm en de functie van een product.',
+      'Een stof kan vast, vloeibaar of gas zijn. Bij smelten en verdampen is energie nodig. Bij stollen en condenseren komt energie vrij. Water smelt bij 0 °C en kookt bij 100 °C bij normale luchtdruk, op zeeniveau.',
       'In het molecuulmodel trillen de moleculen in een vaste stof op hun plek. In een vloeistof schuiven ze langs elkaar, en in een gas bewegen ze vrij. Hoe warmer, hoe sneller ze bewegen.',
       'Een zuivere stof bestaat uit één soort moleculen. Een mengsel bestaat uit meer stoffen. Je scheidt een mengsel door filtreren, bezinken, indampen of destilleren.',
     ],
@@ -177,7 +178,7 @@ window.LS = {
       'Een kracht kan iets laten bewegen, afremmen, van richting veranderen of vervormen. Kracht meet je in newton. Druk is kracht gedeeld door oppervlak: hoe kleiner het oppervlak, hoe groter de druk.',
       'Zijn de krachten op een voorwerp in evenwicht, dan is de resulterende kracht nul. Het voorwerp ligt dan stil of beweegt met constante snelheid. Voor versnellen, afremmen of een bocht is een resulterende kracht nodig.',
       'Een voorwerp drijft als het een kleinere dichtheid heeft dan de vloeistof. De opwaartse kracht is dan even groot als het gewicht. In zout water drijf je makkelijker dan in zoet water.',
-      'Met een hefboom, tandwiel of katrol win je kracht, maar dan moet je over een langere afstand duwen of trekken. Een constructie wordt stevig door driehoeken en profielen, en stabiel door een breed en laag zwaartepunt.',
+      'Met een hefboom, tandwiel of katrol win je kracht, maar dan moet je over een langere afstand duwen of trekken. Een constructie wordt stevig door driehoeken en profielen, en stabiel door een breed steunvlak en een laag zwaartepunt.',
     ],
     begrippen: [
       ['resulterende kracht', 'De kracht die overblijft als je alle krachten samen neemt.'],
@@ -197,7 +198,7 @@ window.LS = {
     ],
     begrippen: [
       ['barometer', 'Meetinstrument voor de luchtdruk.'],
-      ['planeet', 'Hemellichaam dat om een ster draait en zelf geen licht geeft.'],
+      ['planeet', 'Groot, rond hemellichaam dat om een ster draait en zelf geen licht geeft.'],
       ['ster', 'Hemellichaam dat zelf licht en warmte maakt, zoals de zon.'],
       ['schijngestalten', 'De verschillende vormen van de verlichte maan, van nieuwe maan tot volle maan.'],
       ['getijden', 'Het regelmatig stijgen en dalen van het zeewater: eb en vloed.'],

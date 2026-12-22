@@ -504,3 +504,6 @@ body.pabo .on-balk nav .on-tab{padding-left:.55rem;padding-right:.55rem}
 .p-plan-stappen li.klaar{color:#3A4458;text-decoration:line-through;text-decoration-color:#22A06B}
 .p-linkknop{background:none;border:0;color:#1F5F8B;text-decoration:underline;font:inherit;cursor:pointer;min-height:44px;padding:0 .3rem}
 .p-vgd .p-plan{margin:0;align-self:start}
+/* Voortgang meenemen (22-12) */
+.p-mee-qr{display:block;margin:.6rem 0;image-rendering:pixelated;max-width:100%;height:auto;border-radius:8px}
+.p-mee-tekst{width:100%;min-height:5rem;font:inherit;font-size:.85rem;margin-top:.5rem}

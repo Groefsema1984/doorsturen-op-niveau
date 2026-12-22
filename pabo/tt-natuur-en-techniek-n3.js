@@ -70,8 +70,8 @@
     { bron: 'Een leerling meet hoeveel water zand, klei en veen kunnen vasthouden.' });
   twee('A.1.2', 'het onderzoek', 'Als je een proef vaker herhaalt, wordt de uitkomst betrouwbaarder.', true, 'toevallige afwijkingen middelen dan uit.',
     'Ook als de uitkomst niet past bij je voorspelling, heb je iets geleerd.', true, 'een verworpen voorspelling is ook een uitkomst.');
-  jo3('A.1.1', [['Bij een experiment verander je bewust één factor.', true], ['Een hypothese is een verwachting die je vooraf opschrijft.', true], ['Na de conclusie kan een nieuwe onderzoeksvraag ontstaan.', true]],
-    'Een hypothese is een verwachting vooraf. De conclusie trek je na het meten. Vaak leidt die tot een nieuwe vraag.');
+  jo3('A.1.1', [['Bij een experiment verander je bewust één factor.', true], ['Een hypothese schrijf je pas op als het experiment klaar is.', false], ['Na de conclusie is een onderzoek altijd helemaal af.', false]],
+    'Bij een experiment verander je bewust één factor. Een hypothese is een verwachting die je vooraf opschrijft. Na de conclusie ontstaat vaak een nieuwe onderzoeksvraag.');
   vo3('A.1.2', 'Zet de stappen van dit onderzoek in een logische volgorde.', ['Onderzoeksvraag: lost zout sneller op in warm water?', 'Voorspelling: in warm water gaat het sneller.', 'Proef met gelijke hoeveelheden water en zout bij verschillende temperaturen', 'Tijden noteren in een tabel', 'Conclusie trekken en vergelijken met de voorspelling'],
     'Vraag, voorspelling, proef, resultaten, conclusie: dat is de onderzoekscyclus.');
   n3('A.1.2', 'Waarom gebruikt de onderzoeker een controlegroep?', 'Om te kunnen zien of het effect echt door de mest komt',
@@ -185,8 +185,8 @@
     'Een eerste prototype is om te proberen. Dan wil je snel kunnen knippen, plakken en veranderen.');
   twee('A.3.1', 'meten', 'Temperatuur meet je in newton met een thermometer.', false, 'temperatuur meet je in graden Celsius; newton is de eenheid van kracht.',
     'Kracht meet je in kilogram met een weegschaal.', false, 'kracht meet je in newton met een krachtmeter (veerunster).');
-  jo3('A.3.3', [['Bij een evenredig verband geeft een grafiek een rechte lijn door de oorsprong.', true], ['Een gemiddelde kan tussen de meetwaarden in liggen.', true], ['Snelheid = afstand : tijd.', true]],
-    'Een gemiddelde kan tussen de meetwaarden liggen. Bij evenredigheid verdubbelt de ene grootheid als de andere verdubbelt.');
+  jo3('A.3.3', [['Bij een evenredig verband geeft een grafiek een rechte lijn door de oorsprong.', true], ['Een gemiddelde is altijd gelijk aan de grootste meetwaarde.', false], ['Snelheid = tijd : afstand.', false]],
+    'Bij een evenredig verband is de grafiek een rechte lijn door de oorsprong. Een gemiddelde ligt tussen de kleinste en de grootste meetwaarde. Snelheid = afstand : tijd, bijvoorbeeld kilometer per uur.');
   vo3('A.3.1', 'Zet deze lengtes van klein naar groot.', ['0,5 m', '75 cm', '800 mm', '12 dm', '0,009 km'],
     'Reken alles om naar millimeter: 0,5 m = 500 mm, 75 cm = 750 mm, 800 mm, 12 dm = 1200 mm en 0,009 km = 9000 mm.');
 
@@ -419,8 +419,8 @@
     { bron: 'B = bruin (dominant), b = blauw (recessief). Beide ouders zijn Bb.' });
   twee('B.4.1', 'voortplanting', 'Als je een stek van een plant in de grond zet, is dat ongeslachtelijke voortplanting.', true, 'er zijn geen geslachtscellen bij betrokken; de nieuwe plant is een kopie.',
     'Een zaadje ontstaat na bevruchting.', true, 'eerst komt stuifmeel op de stamper; daarna groeit het vruchtbeginsel uit tot vrucht met zaden.');
-  jo3('B.4.2', [['Vissen hebben meestal uitwendige bevruchting.', true], ['De meeste zoogdieren krijgen levende jongen.', true], ['Insectenbloemen hebben vaak nectar.', true]],
-    'De meeste zoogdieren krijgen levende jongen. Het vogelbekdier is een uitzondering.');
+  jo3('B.4.2', [['Vissen hebben meestal inwendige bevruchting.', false], ['De meeste zoogdieren krijgen levende jongen.', true], ['Insectenbloemen hebben meestal geen kleur en geen geur.', false]],
+    'Bij de meeste vissen bevrucht het mannetje de eitjes in het water: uitwendige bevruchting. De meeste zoogdieren krijgen levende jongen. Insectenbloemen lokken insecten met kleur, geur en nectar.');
   vo3('B.4.1', 'Zet de stappen van bloem tot nieuwe plant in de goede volgorde.', ['bestuiving', 'bevruchting', 'zaad en vrucht ontstaan', 'zaadverspreiding', 'kieming'],
     'Na bestuiving en bevruchting groeien zaad en vrucht. Het zaad wordt verspreid en kiemt.');
 
@@ -529,8 +529,8 @@
     'Lucht is ongeveer 78% stikstof en 21% zuurstof, plus kleine hoeveelheden andere gassen.');
   twee('B.6.3', 'faseovergangen', 'Bij stollen komt warmte vrij.', true, 'de moleculen gaan minder bewegen en geven energie af.',
     'Water kookt op een hoge berg bij een lagere temperatuur dan aan zee.', true, 'de luchtdruk is daar lager, dus water kookt eerder.');
-  jo3('B.6.1', [['IJzer wordt aangetrokken door een magneet.', true], ['Aluminium wordt niet aangetrokken door een magneet.', true], ['Kunststof is meestal een isolator.', true]],
-    'Alleen ijzer, nikkel en kobalt zijn magnetisch. Aluminium en koper niet.');
+  jo3('B.6.1', [['IJzer wordt aangetrokken door een magneet.', true], ['Ook aluminium wordt aangetrokken door een magneet.', false], ['Kunststof geleidt stroom meestal goed.', false]],
+    'Een magneet trekt ijzer aan, maar geen aluminium. Kunststof is meestal een isolator; daarom zit er plastic om een snoer.');
   vo3('B.6.4', 'Zet deze stoffen in volgorde van weinig naar veel energie van de moleculen.', ['ijs van −10 °C', 'ijs van 0 °C', 'water van 0 °C', 'water van 100 °C', 'waterdamp van 100 °C'],
     'Hoe warmer, hoe meer de moleculen bewegen. Bij smelten en verdampen krijgen de moleculen energie, terwijl de temperatuur gelijk blijft. Water van 0 °C heeft dus meer energie dan ijs van 0 °C.');
 
@@ -607,8 +607,8 @@
     { bron: 'Een buitenlamp gaat aan als iemand voor de deur loopt. Na twee minuten zonder beweging gaat hij weer uit.' });
   twee('B.7.6', 'stroomkringen', 'In een serieschakeling blijven de andere lampjes branden als er één kapotgaat.', false, 'de kring is dan onderbroken, dus alle lampjes gaan uit.',
     'In huis staan de stopcontacten in serie geschakeld.', false, 'ze staan parallel, zodat elk apparaat los kan werken.');
-  jo3('B.7.2', [['Energie kan niet verloren gaan, alleen omgezet worden.', true], ['Een fietsdynamo zet bewegingsenergie om in elektrische energie.', true], ['Een batterij bevat chemische energie.', true]],
-    'Een batterij bevat chemische energie, die bij gebruik wordt omgezet in elektrische energie.');
+  jo3('B.7.2', [['Bij een omzetting gaat altijd een deel van de energie helemaal verloren.', false], ['Een fietsdynamo zet bewegingsenergie om in elektrische energie.', true], ['Een batterij bevat bewegingsenergie.', false]],
+    'Energie gaat niet verloren, maar wordt omgezet; vaak deels in warmte. Een fietsdynamo zet bewegingsenergie om in elektrische energie. Een batterij bevat chemische energie.');
   vo3('B.7.2', 'Zet de energieomzettingen in een kolencentrale in de goede volgorde.', ['chemische energie in steenkool', 'warmte bij verbranding', 'bewegingsenergie van stoom en turbine', 'elektrische energie uit de generator'],
     'De kolen verbranden, water wordt stoom, de stoom laat een turbine draaien en de generator maakt stroom.');
 
@@ -778,15 +778,15 @@
   joN('A.3.2', 't', [['Met een figuurzaag kun je bochten in hout zagen.', true], ['Een schroef draai je vast met een hamer.', false], ['Voor een eerste prototype is karton vaak handig.', true]],
     'Een schroef draai je vast met een schroevendraaier.',
     { bron: 'In de techniekhoek liggen een figuurzaag, een hamer, een schroevendraaier, karton en plakband.' });
-  joN('B.1.1', 'b', [['Alle levende wezens zijn opgebouwd uit cellen.', true], ['Een plantencel heeft een celwand.', true], ['Een cel heeft een celmembraan.', true]],
-    'Alleen plantencellen (en schimmels en bacteriën) hebben een celwand.');
+  joN('B.1.1', 'b', [['Alle levende wezens zijn opgebouwd uit cellen.', true], ['Een dierlijke cel heeft een stevige celwand.', false], ['Een cel heeft geen celmembraan als er een celwand omheen zit.', false]],
+    'Alle levende wezens zijn opgebouwd uit cellen. Elke cel heeft een celmembraan. Alleen een plantencel heeft daaromheen ook een stevige celwand.');
   joN('B.1.3', 't', [['Een vleermuis is een zoogdier.', true], ['Een spin is een insect.', false], ['Een kikker is een amfibie.', true]],
     'Een spin heeft acht poten en is een spinachtige.',
     { bron: 'Kenmerken: zoogdieren hebben haren en zogen hun jongen. Insecten hebben zes poten. Amfibieën leven als larve in het water.' });
   joN('B.1.4', 't', [['In een voedselketen begint de pijl bij een plant.', true], ['Reducenten breken dode resten af.', true], ['Een uil is een producent.', false]],
     'Producenten zijn groene planten en algen. Een uil is een consument (roofdier).');
-  joN('B.2.2', 't', [['Het hart pompt het bloed rond.', true], ['In de longen gaat zuurstof het bloed in.', true], ['Slagaders vervoeren het bloed van het hart af naar het lichaam.', true]],
-    'Slagaders voeren bloed van het hart af. Aders brengen het terug naar het hart.');
+  joN('B.2.2', 't', [['Het hart pompt het bloed rond.', true], ['In de longen gaat koolstofdioxide het bloed in.', false], ['Slagaders vervoeren het bloed van het lichaam terug naar het hart.', false]],
+    'Het hart pompt het bloed rond. In de longen gaat zuurstof het bloed in en koolstofdioxide eruit. Slagaders vervoeren het bloed van het hart af; aders brengen het terug.');
   joN('B.3.1', 'b', [['Je ogen en oren zijn zintuigen.', true], ['Een reflex is een snelle reactie zonder nadenken.', true], ['Hormonen werken sneller dan zenuwen.', false]],
     'Zenuwen werken in een fractie van een seconde; hormonen werken trager.');
   joN('B.3.2', 't', [['Een egel houdt een winterslaap.', true], ['Zwaluwen trekken in de herfst naar het noorden.', false], ['Een spin moet leren een web te maken.', false]],
@@ -798,8 +798,8 @@
     'Varens en mossen planten zich voort met sporen.');
   joN('B.4.2', 't', [['Kikkers hebben uitwendige bevruchting.', true], ['Insectenbloemen hebben vaak kleurige bloembladeren.', true], ['Grassen worden vooral door bijen bestoven.', false]],
     'Grassen worden door de wind bestoven.');
-  joN('B.4.3', 't', [['Een lichaamscel van een mens heeft 46 chromosomen.', true], ['Een eicel heeft 23 chromosomen.', true], ['Erfelijke eigenschappen liggen vast in het DNA.', true]],
-    'Een eicel en een zaadcel hebben er elk 23. Samen 46.',
+  joN('B.4.3', 't', [['Een lichaamscel van een mens heeft 46 chromosomen.', true], ['Een eicel heeft 46 chromosomen.', false], ['Erfelijke eigenschappen liggen vast in het bloed.', false]],
+    'Een lichaamscel heeft 46 chromosomen, een eicel of zaadcel de helft: 23. Bij de bevruchting komen ze samen. Erfelijke eigenschappen liggen vast in het DNA.',
     { bron: 'Bij de bevruchting versmelt een zaadcel met een eicel. Daaruit groeit een nieuw mens met 46 chromosomen in elke lichaamscel.' });
   joN('B.6.1', 't', [['Koper is een isolator.', false], ['Rubber is een goede geleider.', false], ['IJzer wordt aangetrokken door een magneet.', true]],
     'Rubber is een isolator. Koper geleidt juist goed; daarom zit het in snoeren.',
@@ -812,8 +812,8 @@
   joN('B.7.6', 't', [['In een serieschakeling gaan alle lampjes uit als er één kapotgaat.', true], ['Een stroomkring moet gesloten zijn om te werken.', true], ['Een schakelaar die open staat, laat stroom door.', false]],
     'Een open schakelaar onderbreekt de kring.',
     { bron: 'Een leerling bouwt een kring met een batterij, een schakelaar en drie lampjes achter elkaar. Ze draait één lampje los.' });
-  joN('B.8.1', 't', [['Licht gaat in een rechte lijn.', true], ['Hoe dichter een voorwerp bij de lamp, hoe groter de schaduw.', true], ['De zon is een lichtbron.', true]],
-    'Dichter bij de lamp wordt de schaduw juist groter.',
+  joN('B.8.1', 't', [['Licht gaat in een rechte lijn.', true], ['Hoe verder een voorwerp van de lamp af staat, hoe groter de schaduw.', false], ['De maan is een lichtbron.', false]],
+    'Licht gaat in een rechte lijn. Hoe dichter een voorwerp bij de lamp, hoe groter de schaduw. De zon geeft zelf licht; de maan weerkaatst het licht van de zon.',
     { bron: 'Een kind houdt een pop tussen een zaklamp en de muur. Ze schuift de pop steeds dichter naar de lamp toe.' });
   joN('B.8.6', 't', [['Geluid ontstaat door trillingen.', true], ['Bij een hogere toon trilt iets sneller.', true], ['Geluid gaat sneller dan licht.', false]],
     'Licht gaat veel sneller dan geluid. Daarom zie je de bliksem eerder dan je de donder hoort.');
@@ -832,8 +832,8 @@
     { bron: 'Een klas legt boeken op drie bruggetjes van hetzelfde soort karton: plat, gevouwen en opgerold.' });
   joN('B.10.1', 'b', [['Een regenmeter meet de neerslag.', true], ['Op 21 december is in Nederland de kortste dag.', true], ['In de winter staat de zon om 12 uur hoger dan in de zomer.', false]],
     'In de zomer staat de zon hoger aan de hemel.');
-  joN('B.10.2', 't', [['De aarde draait in ongeveer een jaar om de zon.', true], ['Mercurius is de planeet die het dichtst bij de zon staat.', true], ['De zon is een ster.', true]],
-    'Mercurius staat het dichtst bij de zon.');
+  joN('B.10.2', 't', [['De aarde draait in ongeveer een jaar om de zon.', true], ['Mars is de planeet die het dichtst bij de zon staat.', false], ['De zon is een planeet.', false]],
+    'De aarde draait in ongeveer een jaar om de zon. Mercurius staat het dichtst bij de zon. De zon is een ster: hij maakt zelf licht en warmte.');
   joN('B.10.3', 't', [['De maan draait in ongeveer een maand om de aarde.', true], ['Bij volle maan staat de aarde tussen de zon en de maan.', true], ['De maan maakt zelf licht.', false]],
     'De maan weerkaatst het licht van de zon.',
     { bron: 'Sem tekent elke avond de maan. Na ongeveer twee weken is het volle maan, na vier weken bijna weer nieuwe maan.' });
@@ -848,4 +848,30 @@
    // Ontwerpcyclus: na een mislukte test verbeteren en opnieuw testen (vier vragen over hetzelfde feit).
    [q => q.goed === 'Het ontwerp verbeteren en opnieuw testen', q => q.goed === 'Je past het ontwerp aan en test het opnieuw.', isV('Wat doe je in de ontwerpcyclus direct nadat')]]
     .forEach((g, k) => { const qs = V.filter(q => g.some(f => f(q))); const code = (qs.find(q => q.tw) || {}).tw || 'tw-n3-' + (k + 1); qs.forEach(q => { q.tw = code; }); });
+
+  // Tweelingen per stelling (keuring 22-12): staat een stelling bijna gelijk in een andere vraag, dan komen die vragen nooit samen
+  // in één toets. Zelfde maat als tools/pabo-toelating-controle.js (woordoverlap 0,6 of meer, minstens 3 woorden).
+  (function () {
+    const STOP = new Set('welke welk wat hoe heet waarom waar wanneer zijn het een de van in op met door voor naar als bij dat die dit deze is wordt worden je ze zij hij er ook niet maar wel en of om uit aan tot dan nog meer veel kan kun moet zo was waren had hadden werd werden'.split(' '));
+    const woorden = t => new Set(String(t || '').toLowerCase().replace(/[^a-zà-ÿ0-9 ]/g, ' ').split(/\s+/).filter(x => x.length >= 3 && !STOP.has(x)));
+    const jac = (a, b) => { let n = 0; for (const x of a) if (b.has(x)) n++; return n / (a.size + b.size - n || 1); };
+    const delen = q => q.soort === 'jo' ? q.stellingen.map(x => x[0])
+      : q.combi ? (String(q.v).match(/Uitspraak \d: [^.]*\./g) || []).map(x => x.replace(/^Uitspraak \d: /, ''))
+      : q.soort === 'mc' ? [q.v + ' ' + q.opties[0]] : [];
+    const D = V.map(q => delen(q).map(woorden).filter(w => w.size >= 3));
+    const ouder = V.map((_, i) => i), wortel = i => { while (ouder[i] !== i) i = ouder[i] = ouder[ouder[i]]; return i; };
+    const samen = (i, j) => { ouder[wortel(i)] = wortel(j); };
+    const perCode = {};
+    V.forEach((q, i) => { if (q.tw) { if (perCode[q.tw] !== undefined) samen(i, perCode[q.tw]); else perCode[q.tw] = i; } });
+    const geraakt = new Set();
+    for (let i = 0; i < V.length; i++) if (V[i].soort === 'jo') for (let j = 0; j < V.length; j++) {
+      if (i === j || wortel(i) === wortel(j)) continue;
+      if (D[i].some(x => D[j].some(y => jac(x, y) >= 0.6))) { samen(i, j); geraakt.add(i); geraakt.add(j); }
+    }
+    const code = {};
+    V.forEach((q, i) => { const w = wortel(i); if (q.tw && !code[w]) code[w] = q.tw; });
+    let k = 0;
+    V.forEach((q, i) => { const w = wortel(i); if (!geraakt.has(i) && !q.tw) return; if (!code[w]) code[w] = 'tw-st-' + (++k); });
+    V.forEach((q, i) => { const w = wortel(i); if (code[w] && (geraakt.has(i) || q.tw)) q.tw = code[w]; });
+  })();
 })();

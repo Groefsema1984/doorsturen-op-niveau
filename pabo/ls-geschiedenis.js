@@ -20,7 +20,7 @@ window.LS = {
     kern: [
       'Op een tijdbalk zet je gebeurtenissen in de goede volgorde. Het jaar 1 is de start van de jaartelling. Jaren voor Christus (v.C.) tellen terug: 500 v.C. ligt dus vóór 100 v.C.',
       'Een eeuw duurt honderd jaar. De 17e eeuw loopt van 1601 tot 1700, de 20e eeuw van 1901 tot 2000. Een handig trucje: neem de eerste twee cijfers en tel er één bij op. Dat werkt niet bij een rond honderdtal: 1700 hoort nog bij de 17e eeuw.',
-      'Let op de afstand tussen twee jaartallen. Van 300 v.C. tot 200 n.C. is 500 jaar. Er is geen jaar 0.',
+      'Let op de afstand tussen twee jaartallen. Van 300 v.C. tot 200 n.C. is 499 jaar, want er is geen jaar 0: na 1 v.C. komt meteen 1 n.C.',
     ],
     begrippen: [
       ['jaartelling', 'De manier van jaren tellen; bij ons vanaf de geboorte van Jezus.'],
@@ -69,7 +69,7 @@ window.LS = {
   'B.1': {
     kern: [
       'De eerste mensen waren jagers-verzamelaars. Ze trokken rond, omdat ze het voedsel volgden: wild dat verder trok en planten die per seizoen groeiden.',
-      'Rond 9000 v.C. begonnen mensen in het Midden-Oosten met landbouw en veeteelt. In Nederland gebeurde dat rond 5000 v.C. Dit heet de agrarische revolutie.',
+      'Rond 9000 v.C. begonnen mensen in het Midden-Oosten met landbouw en veeteelt. In Nederland begonnen de eerste boeren rond 5300 v.C., in Zuid-Limburg. Dit heet de agrarische revolutie.',
       'Boeren gingen op één plek wonen. Ze maakten aardewerk en hadden een voedselvoorraad. Zo kon de bevolking groeien en ontstonden de eerste dorpen. De hunebedden in Drenthe zijn graven van zulke vroege boeren.',
     ],
     begrippen: [
@@ -124,7 +124,7 @@ window.LS = {
     kern: [
       'Rond 1500 zochten Portugezen en Spanjaarden een zeeroute naar Azië, voor specerijen zonder tussenhandelaars. Columbus kwam in 1492 in Amerika. Nieuwe schepen en kompassen maakten de reizen mogelijk.',
       'Maarten Luther kwam in 1517 met kritiek op de katholieke kerk. Dat was het begin van de Reformatie. In de Nederlanden volgden veel mensen het calvinisme. In 1566 sloegen calvinisten tijdens de Beeldenstorm beelden in kerken kapot.',
-      'Willem van Oranje leidde de Opstand tegen de Spaanse koning Filips II. Het ging om belastingen, geloofsvrijheid en de oude rechten van de gewesten. In 1581 zwoeren de noordelijke gewesten Filips af. Zo ontstond de Republiek der Zeven Verenigde Nederlanden.',
+      'Willem van Oranje leidde de Opstand tegen de Spaanse koning Filips II. Het ging om belastingen, geloofsvrijheid en de oude rechten van de gewesten. In 1581 zwoeren de noordelijke gewesten Filips af. Vanaf 1588 heette dit de Republiek der Zeven Verenigde Nederlanden.',
     ],
     begrippen: [
       ['Reformatie', 'De hervorming van de kerk, begonnen door Luther in 1517.'],
@@ -156,7 +156,8 @@ window.LS = {
       'In de 18e en 19e eeuw groeide de kritiek op slavernij, vanuit christelijke en verlichte ideeën. Nederland schafte de slavernij af in 1863. In Suriname moesten de vrijgemaakte mensen nog tien jaar onder toezicht werken.',
     ],
     begrippen: [
-      ['Verlichting', 'Stroming in de 18e eeuw die de rede centraal zette.'],
+      ['Verlichting', 'Stroming, vooral in de 18e eeuw, die de rede (het verstand) centraal zette.'],
+      ['volkssoevereiniteit', 'De macht in een land komt van het volk.'],
       ['scheiding der machten', 'Verdeling van de wetgevende, uitvoerende en rechterlijke macht.'],
       ['grondrechten', 'Rechten die iedereen heeft, zoals vrijheid van meningsuiting.'],
       ['patriotten', 'Groep in de Republiek die meer invloed voor burgers wilde.'],
@@ -165,11 +166,11 @@ window.LS = {
   },
   'B.8': {
     kern: [
-      'In 1848 schreef Thorbecke een nieuwe Grondwet. Daarna moesten ministers verantwoording afleggen aan het parlement, niet meer aan de koning. Dat heet ministeriële verantwoordelijkheid. Zo werd Nederland een parlementaire democratie.',
+      'In 1848 schreef Thorbecke een nieuwe Grondwet. Daarna moesten ministers verantwoording afleggen aan het parlement, niet meer aan de koning. Dat heet ministeriële verantwoordelijkheid. Zo werd Nederland een parlementaire democratie. Stemmen mochten toen alleen rijke mannen. Algemeen kiesrecht kwam in 1917 voor mannen en in 1919 voor vrouwen.',
       'De industriële revolutie begon in Engeland met de stoommachine. In Nederland reed in 1839 de eerste trein, tussen Amsterdam en Haarlem. Fabrieken maakten grote hoeveelheden producten met machines.',
       'Arbeiders werkten lange dagen voor weinig loon, ook kinderen. In 1874 kwam het Kinderwetje van Van Houten: kinderen onder de 12 mochten niet meer in fabrieken werken.',
       'Er ontstonden emancipatiebewegingen van arbeiders, katholieken en vrouwen. Aletta Jacobs was de eerste vrouw die aan een Nederlandse universiteit studeerde. Ze streed voor vrouwenkiesrecht.',
-      'Europese landen veroverden in de 19e eeuw grote delen van Afrika en Azië. Ze zochten grondstoffen en markten om hun producten te verkopen. Multatuli schreef in 1860 Max Havelaar, over het onrecht op Java.',
+      'Europese landen veroverden in de 19e eeuw grote delen van Afrika en Azië. Ze zochten grondstoffen en markten om hun producten te verkopen. Ook het nationalisme groeide: trots op het eigen volk en land. Multatuli schreef in 1860 Max Havelaar, over het onrecht op Java.',
     ],
     begrippen: [
       ['ministeriële verantwoordelijkheid', 'Ministers zijn verantwoordelijk tegenover het parlement, niet de koning.'],

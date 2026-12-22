@@ -47,8 +47,8 @@
     { ctx: 'Je vindt een brief uit 1672 over de moord op de gebroeders De Witt.' });
   twee('A.1', 'bronnen', 'Twee bronnen die elkaar tegenspreken, kunnen allebei bruikbaar zijn.', true, 'ze laten verschillende standpunten zien, en dat is juist interessant.',
     'Een bron uit de tijd zelf is altijd betrouwbaarder dan een later geschiedenisboek.', false, 'een bron uit de tijd kan gekleurd zijn; een historicus heeft vaak meer bronnen vergeleken.');
-  jo3('A.1', [['Een foto uit de Tweede Wereldoorlog is een primaire bron.', true], ['Een bron kan bruikbaar zijn, ook als de maker een mening heeft.', true], ['Je kunt een bron beter beoordelen als je weet wie hem maakte en waarom.', true]],
-    'Ook een gekleurde bron kan bruikbaar zijn, bijvoorbeeld om te weten wat de maker vond.');
+  jo3('A.1', [['Een foto uit de Tweede Wereldoorlog is een primaire bron.', true], ['Een bron is onbruikbaar zodra de maker een mening heeft.', false], ['Wie een bron maakte, maakt voor het beoordelen niet uit.', false]],
+    'Een foto uit de oorlog komt uit de tijd zelf: een primaire bron. Ook een gekleurde bron is bruikbaar, bijvoorbeeld om te zien wat de maker vond. Daarom is het juist belangrijk wie de bron maakte en waarom.');
   vo3('A.1', 'Zet de stappen van bronnenonderzoek in een logische volgorde.', ['Een onderzoeksvraag stellen', 'Bronnen zoeken die bij die vraag passen', 'Nagaan wie de bronnen maakte en met welk doel', 'De bronnen vergelijken en een conclusie trekken'],
     'Eerst de vraag, dan bronnen zoeken, ze kritisch bekijken en pas daarna een conclusie trekken.');
 
@@ -74,8 +74,8 @@
     'De Muur stond er van 1961 tot 1989. Een decennium loopt van een jaar op 0 tot een jaar op 9, dus het gaat om de jaren zestig, zeventig en tachtig.');
   twee('A.2', 'tijdrekening', 'Het jaar 300 v.C. ligt later dan het jaar 200 v.C.', false, 'vóór Christus tel je terug: 300 v.C. ligt juist eerder dan 200 v.C.',
     'Het jaar 1550 hoort bij de 16e eeuw.', true, 'de 16e eeuw loopt van 1501 tot en met 1600.');
-  jo3('A.2', [['De 20e eeuw loopt van 1901 tot en met 2000.', true], ['Het jaar 50 n.C. ligt dichter bij nu dan het jaar 50 v.C.', true], ['Een decennium is een periode van tien jaar.', true]],
-    '50 v.C. ligt juist verder weg dan 50 n.C.');
+  jo3('A.2', [['De 20e eeuw loopt van 1901 tot en met 2000.', true], ['Het jaar 50 v.C. ligt dichter bij nu dan het jaar 50 n.C.', false], ['Een decennium is een periode van honderd jaar.', false]],
+    'De 20e eeuw loopt van 1901 tot en met 2000. Het jaar 50 v.C. ligt 100 jaar vóór 50 n.C., dus verder van nu af. Een decennium is tien jaar; honderd jaar is een eeuw.');
   vo3('A.2', 'Zet deze gebeurtenissen in de goede volgorde, van vroeg naar laat.', ['De Romeinen bouwen de limes langs de Rijn', 'Willibrord komt naar Utrecht', 'Floris V geeft stadsrechten aan steden in Holland', 'Willem van Oranje wordt vermoord in Delft'],
     'Limes (1e eeuw), Willibrord (rond 700), Floris V (13e eeuw), moord op Willem van Oranje (1584).');
 
@@ -103,8 +103,8 @@
     'Grieken en Romeinen ontwikkelden een vormentaal met zuilen, frontons en verhoudingen die later steeds terugkwam.');
   twee('A.3', 'tijdvakken', 'De Tachtigjarige Oorlog valt in de tijd van ontdekkers en hervormers en in de tijd van regenten en vorsten.', true, 'de oorlog liep van 1568 tot 1648, over de grens van 1600 heen.',
     'De industriële revolutie in Nederland hoort bij de tijd van burgers en stoommachines.', true, 'die kwam in Nederland vooral na 1850 op gang, in het tijdvak 1800-1900.');
-  jo3('A.3', [['De middeleeuwen lopen van ongeveer 500 tot 1500.', true], ['De tijd van jagers en boeren eindigt rond 3000 v.C.', true], ['De tijd van televisie en computer begint in 1950.', true]],
-    'De tijd van jagers en boeren eindigt rond 3000 v.C., als het schrift ontstaat.');
+  jo3('A.3', [['De middeleeuwen lopen van ongeveer 500 tot 1500.', true], ['De tijd van jagers en boeren eindigt rond 500 n.C.', false], ['De tijd van televisie en computer begint in 1900.', false]],
+    'De middeleeuwen lopen van ongeveer 500 tot 1500. De tijd van jagers en boeren eindigt rond 3000 v.C. De tijd van televisie en computer begint in 1950.');
   vo3('A.3', 'Zet deze tijdvakken in de goede volgorde.', ['Tijd van monniken en ridders', 'Tijd van steden en staten', 'Tijd van ontdekkers en hervormers', 'Tijd van regenten en vorsten', 'Tijd van pruiken en revoluties'],
     'Tijdvak 3 (500-1000), 4 (1000-1500), 5 (1500-1600), 6 (1600-1700), 7 (1700-1800).');
 
@@ -155,8 +155,8 @@
     { ctx: 'In een film over de Romeinen draagt een soldaat een polshorloge.' });
   twee('A.5', 'continuïteit en verandering', 'Dat Nederland sinds de Gouden Eeuw een handelsland is, is een voorbeeld van verandering.', false, 'het is juist een voorbeeld van continuïteit: het is zo gebleven.',
     'De invoering van de leerplicht in 1901 was een verandering voor veel kinderen.', true, 'kinderen moesten naar school in plaats van werken.');
-  jo3('A.5', [['Continuïteit betekent dat iets lange tijd hetzelfde blijft.', true], ['Een revolutie is een voorbeeld van een snelle, ingrijpende verandering.', true], ['Je kunt het verleden vergelijken met nu om verandering te zien.', true]],
-    'Een revolutie is juist een snelle, ingrijpende verandering.');
+  jo3('A.5', [['Continuïteit betekent dat iets snel en ingrijpend verandert.', false], ['Een revolutie is een voorbeeld van een snelle, ingrijpende verandering.', true], ['Dat mensen al eeuwen brood eten, is een voorbeeld van een revolutie.', false]],
+    'Continuïteit betekent dat iets lange tijd hetzelfde blijft, zoals brood eten. Een revolutie is juist een snelle, ingrijpende verandering.');
   vo3('A.5', 'Zet deze manieren van reizen in Nederland in de volgorde waarin ze belangrijk werden.', ['De trekschuit door de vaarten', 'De trein', 'De auto', 'Het vliegtuig voor vakanties'],
     'Trekschuit (17e eeuw), trein (vanaf 1839), auto (20e eeuw), vliegvakanties (vooral na 1960).');
 
@@ -192,8 +192,8 @@
     'Via Romeinse wegen en zeeroutes reisden mensen en ideeën snel. Met Grieks en Latijn kon je overal in het rijk terecht.');
   twee('B.2.1', 'de Grieks-Romeinse cultuur', 'De Romeinen namen niets over van de Grieken en bedachten hun cultuur helemaal zelf.', false, 'de Romeinen bewonderden de Grieken en namen goden, bouwstijl en kennis van hen over.',
     'Het Latijn verdween na de val van het Romeinse Rijk meteen uit Europa.', false, 'het Latijn bleef nog eeuwenlang de taal van de kerk en de geleerden.');
-  jo3('B.2.2', [['Nijmegen ontstond uit een Romeinse legerplaats.', true], ['Alleen het gebied ten zuiden van de Rijn hoorde bij het Romeinse Rijk.', true], ['Germanen ruilden producten met de Romeinen.', true]],
-    'Alleen het gebied ten zuiden van de Rijn hoorde bij het Romeinse Rijk.');
+  jo3('B.2.2', [['Nijmegen ontstond uit een Romeinse legerplaats.', true], ['Ook het gebied ten noorden van de Rijn hoorde bij het Romeinse Rijk.', false], ['Germanen en Romeinen hadden nooit contact met elkaar.', false]],
+    'Nijmegen ontstond uit een Romeinse legerplaats. De Rijn was de grens (limes): alleen het gebied ten zuiden ervan hoorde bij het Romeinse Rijk. Germanen ruilden wel producten met de Romeinen.');
 
   // ===== B.2 aanvulling =====
   n3('B.2.1', 'Welk Romeins erfgoed gebruiken we nog elke dag?', 'Het Latijnse alfabet',
@@ -463,8 +463,8 @@
     { bron: 'Gouverneur-generaal Johannes van den Bosch voerde in 1830 het cultuurstelsel in op Java.' });
   twee('B.8.3', 'de industriële revolutie', 'De industriële revolutie begon in Frankrijk.', false, 'ze begon in Engeland, waar steenkool, ijzer en kapitaal waren en de stoommachine werd verbeterd.',
     'In Nederland begon de industrialisatie eerder dan in Engeland.', false, 'Nederland was later, vooral na 1850-1870.');
-  jo3('B.8.2', [['In een parlementair stelsel kan de Tweede Kamer een minister wegsturen.', true], ['Vrouwen kregen in Nederland pas in 1919 kiesrecht.', true], ['Thorbecke schreef een belangrijk deel van de grondwet van 1848.', true]],
-    'Vrouwen kregen pas in 1919 kiesrecht.');
+  jo3('B.8.2', [['In een parlementair stelsel kan de Tweede Kamer een minister wegsturen.', true], ['Vrouwen kregen in Nederland al in 1848 kiesrecht.', false], ['Thorbecke was de koning die de grondwet van 1848 schreef.', false]],
+    'In een parlementair stelsel kan de Tweede Kamer een minister wegsturen. Vrouwen kregen pas in 1919 kiesrecht. Thorbecke was een liberale politicus, geen koning; hij schreef een groot deel van de grondwet van 1848.');
   vo3('B.8.5', 'Zet deze stappen naar algemeen kiesrecht in de goede volgorde.', ['Alleen rijke mannen mogen stemmen (1848)', 'Meer mannen krijgen kiesrecht door lagere eisen', 'Alle mannen krijgen kiesrecht (1917)', 'Ook vrouwen krijgen kiesrecht (1919)'],
     'Het kiesrecht werd steeds verder uitgebreid, tot iedereen vanaf 1919 mocht stemmen.');
 
@@ -510,8 +510,8 @@
     { bron: 'In september 1944 legden de spoorwegarbeiders op verzoek van de regering in Londen het werk neer. De bezetter stopte daarna het vervoer van voedsel naar het westen.' });
   twee('B.9.4', 'de bezetting', 'Na mei 1940 werd Nederland bestuurd door een Duitse rijkscommissaris.', true, 'Arthur Seyss-Inquart werd rijkscommissaris.',
     'Koningin Wilhelmina vluchtte in mei 1940 naar Londen.', true, 'van daaruit sprak ze het volk toe via Radio Oranje.');
-  jo3('B.9.1', [['De crisis begon met de beurskrach in New York in 1929.', true], ['In de jaren dertig steeg de werkloosheid in Nederland sterk.', true], ['Werkverschaffing betekende werken in ruil voor een uitkering.', true]],
-    'De werkloosheid steeg juist sterk.');
+  jo3('B.9.1', [['De crisis begon met de beurskrach in Amsterdam in 1929.', false], ['In de jaren dertig daalde de werkloosheid in Nederland sterk.', false], ['Werkverschaffing betekende werken in ruil voor een uitkering.', true]],
+    'De crisis begon met de beurskrach in New York in 1929. In de jaren dertig steeg de werkloosheid in Nederland juist sterk. Bij werkverschaffing werkten werklozen in ruil voor een uitkering.');
   vo3('B.9.2', 'Zet deze gebeurtenissen in de goede volgorde.', ['Mussolini komt aan de macht in Italië', 'Hitler wordt rijkskanselier', 'Duitsland valt Polen binnen', 'Duitsland valt Nederland binnen'],
     '1922, 1933, september 1939, mei 1940.');
 
@@ -692,15 +692,15 @@
   voN('A.2', 'b', 'Zet deze jaartallen in de goede volgorde, van vroeg naar laat.', ['500 v.C.', '50 v.C.', '50 n.C.', '500 n.C.'],
     'Vóór Christus tel je terug: 500 v.C. is eerder dan 50 v.C.',
     { bron: 'Op een tijdbalk staat het jaar 0 in het midden. Links staan de jaren vóór Christus, rechts de jaren na Christus.' });
-  joN('A.2', 'b', [['Het jaar 1648 valt in de 17e eeuw.', true], ['Het jaar 1900 valt nog in de 19e eeuw.', true], ['De jaren zestig zijn een decennium.', true]],
-    'De 19e eeuw loopt van 1801 tot en met 1900. 1900 hoort dus nog bij de 19e eeuw.');
+  joN('A.2', 'b', [['Het jaar 1648 valt in de 17e eeuw.', true], ['Het jaar 1799 valt in de 19e eeuw.', false], ['De jaren zestig van de 20e eeuw vallen in de 19e eeuw.', false]],
+    '1648 valt in de 17e eeuw (1601 tot en met 1700). 1799 valt nog in de 18e eeuw. De jaren zestig (1960-1969) vallen in de 20e eeuw.');
   joN('A.3', 'b', [['De Gouden Eeuw valt in de tijd van regenten en vorsten.', true], ['De Tweede Wereldoorlog valt in de tijd van burgers en stoommachines.', false], ['Karel de Grote leefde in de tijd van monniken en ridders.', true]],
     'De Tweede Wereldoorlog valt in de tijd van wereldoorlogen (1900-1950).',
     { bron: 'Tijdvakken: 7 Regenten en vorsten (1600-1700), 8 Pruiken en revoluties (1700-1800), 9 Burgers en stoommachines (1800-1900), 10 Wereldoorlogen (1900-1950).' });
   voN('A.3', 't', 'Zet deze traditionele perioden in de goede volgorde.', ['prehistorie', 'oudheid', 'middeleeuwen', 'nieuwe tijd', 'nieuwste tijd'],
     'De prehistorie loopt tot ongeveer 3000 v.C., de oudheid tot 500 en de middeleeuwen tot 1500. Dan volgen de nieuwe tijd tot 1800 en de nieuwste tijd.');
-  joN('A.4', 't', [['De uitvinding van de stoommachine was een oorzaak van de industriële revolutie.', true], ['Kinderarbeid in fabrieken was een gevolg van de industrialisatie.', true], ['Een gebeurtenis heeft vaak meerdere oorzaken.', true]],
-    'Kinderarbeid in fabrieken was een gevolg van de industrialisatie, geen oorzaak van de stoommachine.');
+  joN('A.4', 't', [['De industriële revolutie begon pas na de Tweede Wereldoorlog.', false], ['Kinderarbeid in fabrieken was een gevolg van de industrialisatie.', true], ['Een gebeurtenis heeft altijd maar één oorzaak.', false]],
+    'De industriële revolutie begon in de 18e eeuw in Engeland, met onder meer de stoommachine. Kinderarbeid in fabrieken was een gevolg ervan. Een gebeurtenis heeft vaak meerdere oorzaken.');
   voN('A.4', 't', 'Zet deze gebeurtenissen in een logische keten van oorzaak naar gevolg.', ['De beurs in New York stort in (1929).', 'Bedrijven gaan failliet.', 'Veel mensen worden werkloos.', 'Er ontstaat armoede en onvrede.'],
     'De beurskrach leidde tot faillissementen, werkloosheid en armoede: de crisis van de jaren dertig.',
     { bron: 'In oktober 1929 daalden de koersen op de beurs van New York heel snel. Daarna volgde een crisis die jarenlang duurde.' });
@@ -719,8 +719,8 @@
   joN('B.2.2', 't', [['Langs de limes stonden Romeinse forten.', true], ['De Germanen ten noorden van de Rijn namen soms Romeinse spullen over.', true], ['De limes liep door Friesland.', false]],
     'De limes liep in Nederland langs de Rijn. Friesland lag erbuiten.',
     { bron: 'Bij opgravingen bij Romeinse forten langs de Rijn zijn munten, aardewerk en sieraden gevonden. Ook in Germaanse dorpen in het noorden vond men Romeinse munten.' });
-  joN('B.2.3', 't', [['Christenen werden in het begin soms vervolgd in het Romeinse Rijk.', true], ['Keizer Constantijn stond het christendom toe.', true], ['Het christendom ontstond in Palestina.', true]],
-    'Het christendom ontstond in Palestina en verspreidde zich daarna over het Romeinse Rijk.');
+  joN('B.2.3', 't', [['Christenen werden in het Romeinse Rijk nooit vervolgd.', false], ['Keizer Constantijn stond het christendom toe.', true], ['Het christendom ontstond in Rome.', false]],
+    'In het begin werden christenen soms vervolgd. Keizer Constantijn stond het christendom toe. Het christendom ontstond in Palestina; later werd Rome een belangrijk centrum.');
   voN('B.2.3', 'v', 'Zet deze gebeurtenissen over het christendom in de goede volgorde.', ['Jezus wordt geboren in Palestina.', 'Christenen worden vervolgd door Romeinse keizers.', 'Constantijn staat het christendom toe (313).', 'Het christendom wordt de staatsgodsdienst van het Romeinse Rijk.'],
     'Van vervolgde groep naar toegestaan geloof (313) en daarna de enige officiële godsdienst.');
   joN('B.3.4', 't', [['In het hofstelsel was een domein bijna helemaal zelfvoorzienend.', true], ['Een horige mocht zonder toestemming van de heer verhuizen.', false], ['In het leenstelsel kreeg een vazal land in ruil voor trouw.', true]],
@@ -733,13 +733,13 @@
     'Graaf Floris V gaf stadsrechten aan verschillende steden in Holland, zoals Medemblik (1289).');
   joN('B.5.1', 't', [['Europeanen zochten een zeeroute naar Azië voor specerijen.', true], ['Columbus wilde naar Azië en kwam in Amerika aan.', true], ['De ontdekkingsreizen begonnen omdat er in Europa geen schepen waren.', false]],
     'Betere schepen en kompassen maakten de reizen juist mogelijk.');
-  joN('B.6.1', 't', [['De VOC handelde in specerijen uit Azië.', true], ['De VOC had het alleenrecht op de handel met Azië voor de Republiek.', true], ['De VOC was een Nederlandse handelscompagnie, opgericht in 1602.', true]],
-    'De VOC was een Nederlandse handelscompagnie, opgericht in 1602.',
+  joN('B.6.1', 't', [['De VOC handelde vooral in suiker uit Amerika.', false], ['Iedere Nederlandse koopman mocht vrij handelen met Azië.', false], ['De VOC was een Nederlandse handelscompagnie, opgericht in 1602.', true]],
+    'De VOC (1602) haalde vooral specerijen uit Azië en had het alleenrecht op die handel voor de Republiek. Handel met Amerika en West-Afrika was voor de WIC.',
     { bron: 'In 1602 kreeg de VOC van de Staten-Generaal het octrooi: alleen de VOC mocht vanuit de Republiek handelen ten oosten van Kaap de Goede Hoop.' });
   joN('B.6.3', 't', [['De Republiek had geen koning.', true], ['De Staten-Generaal bestond uit afgevaardigden van de gewesten.', true], ['Frankrijk werd in de 17e eeuw net zo bestuurd als de Republiek.', false]],
     'Frankrijk had een absolute koning. De Republiek werd bestuurd door regenten en de gewesten.');
-  joN('B.7.1', 't', [['Nederlanders deden mee aan de trans-Atlantische slavenhandel.', true], ['Tot slaaf gemaakte mensen werkten op plantages in Suriname.', true], ['De slavernij in Suriname werd afgeschaft in 1863.', true]],
-    'De slavernij in Suriname en op de Antillen werd in 1863 afgeschaft, met nog tien jaar verplicht werk tot 1873.');
+  joN('B.7.1', 't', [['Nederlanders deden mee aan de trans-Atlantische slavenhandel.', true], ['Tot slaaf gemaakte mensen werkten in Suriname vooral in fabrieken in de stad.', false], ['De slavernij in Suriname werd pas in 1963 afgeschaft.', false]],
+    'Nederlanders deden mee aan de trans-Atlantische slavenhandel. Tot slaaf gemaakte mensen werkten vooral op plantages. De slavernij werd in 1863 afgeschaft; daarna moesten veel mensen nog tien jaar onder staatstoezicht werken.');
   joN('B.7.3', 't', [['Verlichtingsdenkers vonden dat je moest nadenken met je verstand.', true], ['Montesquieu wilde de macht verdelen over drie machten.', true], ['De Verlichting vond dat de kerk altijd gelijk had.', false]],
     'De Verlichting stelde de rede centraal, ook als die tegen de kerk inging.');
   joN('B.8.3', 't', [['De eerste spoorlijn in Nederland liep tussen Amsterdam en Haarlem.', true], ['Door fabrieken trokken mensen van het platteland naar de stad.', true], ['De industriële revolutie begon in Nederland.', false]],
@@ -747,8 +747,8 @@
     { bron: 'In 1839 reed de eerste trein van Nederland, De Arend, van Amsterdam naar Haarlem.' });
   joN('B.8.4', 't', [['In de 19e eeuw werkten veel kinderen in fabrieken.', true], ['Het Kinderwetje van Van Houten verbood fabriekswerk voor kinderen onder de 12.', true], ['Arbeiders hadden in 1850 een werkweek van 20 uur.', false]],
     'Arbeiders werkten vaak meer dan 12 uur per dag, zes dagen per week.');
-  joN('B.9.4', 't', [['Sommige Nederlanders werkten samen met de Duitse bezetter.', true], ['Het verzet hielp onderduikers met voedsel en papieren.', true], ['Nederland was van mei 1940 tot mei 1945 bezet.', true]],
-    'Nederland werd van mei 1940 tot mei 1945 bezet door nazi-Duitsland.');
+  joN('B.9.4', 't', [['Geen enkele Nederlander werkte samen met de Duitse bezetter.', false], ['Het verzet hielp onderduikers met voedsel en papieren.', true], ['Nederland was van mei 1940 tot mei 1942 bezet.', false]],
+    'Sommige Nederlanders werkten samen met de bezetter (collaboratie). Het verzet hielp onderduikers. Nederland was bezet van mei 1940 tot mei 1945.');
   joN('B.10.2', 't', [['In de Koude Oorlog stonden de VS en de Sovjet-Unie tegenover elkaar.', true], ['De Berlijnse Muur viel in 1975.', false], ['In de Koude Oorlog vochten de VS en de Sovjet-Unie rechtstreeks met hun legers tegen elkaar in Europa.', false]],
     'De Koude Oorlog was een strijd zonder directe oorlog tussen de twee grootmachten. De Berlijnse Muur ging in 1989 open.');
   joN('B.10.3', 't', [['Vanaf de jaren zestig werden de zuilen minder belangrijk.', true], ['In de jaren zestig kwamen er veel meer televisies in huis.', true], ['In de jaren zestig mochten vrouwen voor het eerst stemmen.', false]],
@@ -760,4 +760,30 @@
    ['Over tijdvakken worden twee uitspraken', 'Over de industriële revolutie worden twee uitspraken'], ['Over de Gouden Eeuw worden twee uitspraken', 'Over de slavernij worden twee uitspraken'],
    ['Bij welke ideeën sluit deze bron aan?', 'Welk idee uit de Franse Revolutie zie je in deze bron?']]
     .forEach((g, k) => { const qs = V.filter(q => g.some(t => q.v.startsWith(t))); const code = (qs.find(q => q.tw) || {}).tw || 'tw-n3-' + (k + 1); qs.forEach(q => { q.tw = code; }); });
+
+  // Tweelingen per stelling (keuring 22-12): staat een stelling bijna gelijk in een andere vraag, dan komen die vragen nooit samen
+  // in één toets. Zelfde maat als tools/pabo-toelating-controle.js (woordoverlap 0,6 of meer, minstens 3 woorden).
+  (function () {
+    const STOP = new Set('welke welk wat hoe heet waarom waar wanneer zijn het een de van in op met door voor naar als bij dat die dit deze is wordt worden je ze zij hij er ook niet maar wel en of om uit aan tot dan nog meer veel kan kun moet zo was waren had hadden werd werden'.split(' '));
+    const woorden = t => new Set(String(t || '').toLowerCase().replace(/[^a-zà-ÿ0-9 ]/g, ' ').split(/\s+/).filter(x => x.length >= 3 && !STOP.has(x)));
+    const jac = (a, b) => { let n = 0; for (const x of a) if (b.has(x)) n++; return n / (a.size + b.size - n || 1); };
+    const delen = q => q.soort === 'jo' ? q.stellingen.map(x => x[0])
+      : q.combi ? (String(q.v).match(/Uitspraak \d: [^.]*\./g) || []).map(x => x.replace(/^Uitspraak \d: /, ''))
+      : q.soort === 'mc' ? [q.v + ' ' + q.opties[0]] : [];
+    const D = V.map(q => delen(q).map(woorden).filter(w => w.size >= 3));
+    const ouder = V.map((_, i) => i), wortel = i => { while (ouder[i] !== i) i = ouder[i] = ouder[ouder[i]]; return i; };
+    const samen = (i, j) => { ouder[wortel(i)] = wortel(j); };
+    const perCode = {};
+    V.forEach((q, i) => { if (q.tw) { if (perCode[q.tw] !== undefined) samen(i, perCode[q.tw]); else perCode[q.tw] = i; } });
+    const geraakt = new Set();
+    for (let i = 0; i < V.length; i++) if (V[i].soort === 'jo') for (let j = 0; j < V.length; j++) {
+      if (i === j || wortel(i) === wortel(j)) continue;
+      if (D[i].some(x => D[j].some(y => jac(x, y) >= 0.6))) { samen(i, j); geraakt.add(i); geraakt.add(j); }
+    }
+    const code = {};
+    V.forEach((q, i) => { const w = wortel(i); if (q.tw && !code[w]) code[w] = q.tw; });
+    let k = 0;
+    V.forEach((q, i) => { const w = wortel(i); if (!geraakt.has(i) && !q.tw) return; if (!code[w]) code[w] = 'tw-st-' + (++k); });
+    V.forEach((q, i) => { const w = wortel(i); if (code[w] && (geraakt.has(i) || q.tw)) q.tw = code[w]; });
+  })();
 })();

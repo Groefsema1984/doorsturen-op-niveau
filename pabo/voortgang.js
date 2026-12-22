@@ -58,9 +58,21 @@
         <p class="p-ringuitleg"><span><i class="p-stip rood"></i>0 tot 50% beheersing: niveau 1, basis</span><span><i class="p-stip oranje"></i>50 tot 80% beheersing: niveau 2, toetsniveau</span><span><i class="p-stip groen"></i>80 tot 100% beheersing: niveau 3, toetsklaar</span></p>
       </div>
       <div class="p-vgd">${TOETSEN.map((t, i) => kaart(t, nm[i])).join('')}</div>
+      ${window.PM ? PM.KAART : ''}
       <p class="p-voet">Dit zijn oefenscores op basis van eigen opgaven van Op Niveau. Ze voorspellen je uitslag op de echte toets niet. Je voortgang en je toetsdatum staan alleen op dit apparaat; we vragen geen naam en geen e-mailadres.</p>`;
   }
   const naKaart = id => { const el = document.getElementById(id); if (el) { el.scrollIntoView({ block: 'start' }); el.focus({ preventScroll: true }); } };
-  const metPlanner = () => { if (window.PL) PL.koppel(doos, id => GEG[id], id => toon().then(metPlanner).then(() => naKaart(id))); };
-  toon().then(metPlanner).then(() => { const h = location.hash.slice(1), el = h && document.getElementById(h); if (el) { el.scrollIntoView({ block: 'start' }); el.focus({ preventScroll: true }); } });
+  const metPlanner = () => {
+    if (window.PL) PL.koppel(doos, id => GEG[id], id => toon().then(metPlanner).then(() => naKaart(id)));
+    if (window.PM) {
+      PM.koppel(doos);
+      // Eén keer vragen om blijvende opslag, zodra er voortgang is (Firefox toont daarbij een vraag).
+      try { if (iets() && !localStorage.getItem('pabo-persist')) { localStorage.setItem('pabo-persist', '1'); PM.bewaarVeilig(); } } catch (e) { /* privémodus */ }
+    }
+  };
+  const iets = () => TOETSEN.some(t => lees(t.sleutel));
+  // Binnengekomen met een meeneemlink (#mee=...)? Eerst vragen of de voortgang over mag.
+  const ontvangen = () => window.PM ? PM.ontvang(doos, melding => toon().then(metPlanner).then(() => doos.insertAdjacentHTML('afterbegin', `<div class="p-kaart p-mee" role="status"><p><b>${esc(melding)}</b></p></div>`))) : Promise.resolve(false);
+  window.addEventListener('hashchange', () => { if (/^#mee=/.test(location.hash)) ontvangen(); });
+  toon().then(metPlanner).then(ontvangen).then(() => { const h = location.hash.slice(1), el = h && document.getElementById(h); if (el) { el.scrollIntoView({ block: 'start' }); el.focus({ preventScroll: true }); } });
 })();

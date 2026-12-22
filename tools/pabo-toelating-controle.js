@@ -91,6 +91,17 @@ for (const vak of ['aardrijkskunde', 'geschiedenis', 'natuur-en-techniek']) {
   const jac = (a, b) => { let n = 0; for (const x of a) if (b.has(x)) n++; return n / (a.size + b.size - n || 1); };
   const tekstVan = q => q.soort === 'mc' ? [q.ctx, q.v, typeof q.bron === 'string' ? q.bron : ''].join(' ') : (q.stellingen || []).map(x => x[0]).concat(q.items || []).join(' ');
   const W = T.vragen.map(q => woorden(tekstVan(q)));
+  // Losse stellingen (keuring 22-12): een stelling uit een juist/onjuist-vraag mag niet bijna gelijk zijn aan een stelling,
+  // een uitspraak of een vraag met antwoord van een andere vraag. Anders verklapt de ene vraag de andere.
+  const delen = q => q.soort === 'jo' ? q.stellingen.map(x => x[0])
+    : q.combi ? (String(q.v).match(/Uitspraak \d: [^.]*\./g) || []).map(x => x.replace(/^Uitspraak \d: /, ''))
+    : q.soort === 'mc' ? [q.v + ' ' + q.opties[0]] : [];
+  const D = T.vragen.map(q => delen(q).map(woorden).filter(w => w.size >= 3));
+  for (let i = 0; i < T.vragen.length; i++) if (T.vragen[i].soort === 'jo') for (let j = 0; j < T.vragen.length; j++) {
+    const a = T.vragen[i], b = T.vragen[j];
+    if (i === j || (a.tw && a.tw === b.tw)) continue;
+    for (const x of D[i]) for (const y of D[j]) if (jac(x, y) >= 0.6) fout(`${vak}: een stelling van vraag ${i + 1} is bijna gelijk aan vraag ${j + 1} (${[...x].join(' ')}); vervang de stelling of geef ze dezelfde tweelingcode`);
+  }
   for (const q of T.vragen) if (q.tw && T.vragen.filter(x => x.tw === q.tw).length < 2) fout(`${vak}: tweelingcode ${q.tw} hoort bij maar één vraag`);
   for (let i = 0; i < T.vragen.length; i++) for (let j = i + 1; j < T.vragen.length; j++) {
     const a = T.vragen[i], b = T.vragen[j];
@@ -110,6 +121,10 @@ for (const vak of ['aardrijkskunde', 'geschiedenis', 'natuur-en-techniek']) {
   const jo = T.vragen.filter(q => q.soort === 'jo'), perAantal = {};
   jo.forEach(q => { const k = q.stellingen.filter(x => x[1]).length + '/' + q.stellingen.length; perAantal[k] = (perAantal[k] || 0) + 1; });
   for (const [k, n] of Object.entries(perAantal)) if (jo.length >= 8 && n > 0.75 * jo.length) fout(`${vak}: ${n} van de ${jo.length} juist/onjuist-vragen hebben ${k} juiste stellingen; wissel dat meer af (max. 75%)`);
+  // Balans juist/onjuist (herkeuring 22-12): niet meer dan 60% van alle stellingen juist, en minstens 10% van de vragen met 0 of 1 juist.
+  const stel = jo.flatMap(q => q.stellingen), juistSt = stel.filter(x => x[1]).length, weinig = jo.filter(q => q.stellingen.filter(x => x[1]).length <= 1).length;
+  if (jo.length >= 8 && juistSt > 0.6 * stel.length) fout(`${vak}: ${Math.round(100 * juistSt / stel.length)}% van de stellingen is juist; maak meer stellingen onjuist (max. 60%)`);
+  if (jo.length >= 8 && weinig < 0.1 * jo.length) fout(`${vak}: maar ${weinig} van de ${jo.length} juist/onjuist-vragen hebben 0 of 1 juiste stelling (min. 10%)`);
   for (const q of jo) if (/\b[Ss]telling(en)? \d/.test(q.uitleg)) fout(`${vak}: de uitleg bij "${q.stellingen[0][0]}" noemt een stellingnummer, maar de app schudt de stellingen`);
   // Lengte-cue: het goede antwoord mag niet vaak opvallend langer zijn dan de foute (meer dan 1,25 keer de langste foute keuze).
   const mcs = T.vragen.filter(q => q.soort === 'mc' && !q.vast);

@@ -111,7 +111,7 @@
   // Uitleg bij een foute keuze (q.fu: { 'foute optie': 'waarom die niet klopt' }).
   const foutUitleg = (q, inv) => q.soort === 'mc' && inv != null && q.fu && q.fu[q.opties[inv]] || '';
   // Leerstof per onderdeel (grote ronde 22-12): na een fout kun je de samenvatting van het onderdeel lezen op /pabo/<vak>/leerstof/.
-  const lsLink = q => { const g = GROEP[q.groep]; return g ? `<p class="p-lslink"><a href="leerstof/#${g.id.replace(/\./g, '-')}" target="_blank" rel="noopener">Lees de leerstof over ${esc(g.naam)}</a></p>` : ''; };
+  const lsLink = q => { const g = GROEP[q.groep]; return g ? `<p class="p-lslink"><a href="leerstof/#${g.id.replace(/\./g, '-')}" target="_blank" rel="noopener">Lees de leerstof: ${esc(g.naam)}</a></p>` : ''; };
   const uitlegHtml = (q, inv) => `<div class="p-fb uitleg">${foutUitleg(q, inv) ? `<p class="p-waarom"><b>Waarom “${esc(q.opties[inv])}” niet klopt:</b> ${esc(foutUitleg(q, inv))}</p>` : ''}<b>Het goede antwoord: ${esc(antwoordTekst(q))}</b><p>${esc(q.uitleg)}</p><p class="zacht p-klein">Leerdoel ${esc(q.ld)}: ${esc(T.doelen[q.ld] || '')}</p>${lsLink(q)}</div>`;
 
   // ---------- menu ----------
