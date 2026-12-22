@@ -18,7 +18,12 @@
 
   const b64 = bytes => { let s = ''; for (let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
   const unb64 = t => { const s = atob(t.replace(/-/g, '+').replace(/_/g, '/')); const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; };
-  async function stroom(bytes, soort, Klasse) { const r = new Response(new Blob([bytes]).stream().pipeThrough(new Klasse(soort))); return new Uint8Array(await r.arrayBuffer()); }
+  const MAX = 1000000; // uitpakken stopt bij 1 MB (keuring MEE2: een kleine link mag niet tot honderden MB uitpakken)
+  async function stroom(bytes, soort, Klasse) {
+    const lezer = new Blob([bytes]).stream().pipeThrough(new Klasse(soort)).getReader(), delen = []; let n = 0;
+    for (;;) { const { done, value } = await lezer.read(); if (done) break; n += value.length; if (n > MAX) { lezer.cancel(); throw new Error('te groot'); } delen.push(value); }
+    const uit = new Uint8Array(n); let i = 0; for (const d of delen) { uit.set(d, i); i += d.length; } return uit;
+  }
 
   // Code: 'z' + gecomprimeerd (deflate-raw) of 'j' + gewone JSON, allebei base64url.
   async function maakCode() {
@@ -31,6 +36,7 @@
   }
   async function leesCode(code) {
     let bytes = unb64(code.slice(1));
+    if (code.length > 2 * MAX) throw new Error('te groot');
     if (code[0] === 'z') { if (!W.DecompressionStream) throw new Error('oud'); bytes = await stroom(bytes, 'deflate-raw', DecompressionStream); }
     else if (code[0] !== 'j') throw new Error('onbekend');
     const o = JSON.parse(new TextDecoder().decode(bytes));
@@ -39,7 +45,7 @@
     // Wat via een link binnenkomt, vertrouwen we niet blind (keuring MEE2).
     const d = {};
     for (const k of SLEUTELS) {
-      const v = o.d[k]; if (typeof v !== 'string' || v.length > 400000) continue;
+      const v = o.d[k]; if (typeof v !== 'string' || v.length > MAX) continue;
       if (k === 'pabo-gratis-instap') { if (/^[a-z-]{1,30}$/.test(v)) d[k] = v; continue; }
       let x; try { x = JSON.parse(v); } catch (e) { continue; }
       if (!x || typeof x !== 'object' || Array.isArray(x)) continue;

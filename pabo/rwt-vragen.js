@@ -829,7 +829,7 @@
   F3['C.14'] = () => {
     // Andere reeksen dan in de gewone C.14 (die heeft vierkantjes, driehoekjes en tafels in een rij).
     const c = kies([[6, 5, 'een rij zeshoekjes van rietjes', 'rietjes', 'twee buren in de rij delen een rietje'], [5, 4, 'een rij vijfhoekjes van stokjes', 'stokjes', 'twee buren in de rij delen een stokje'],
-      [7, 5, 'een strook van twee rijen vierkantjes van lucifers (figuur 1 is 2 vierkantjes boven elkaar)', 'lucifers', 'naast elkaar liggende vierkantjes delen lucifers'], [6, 5, 'een rij huisjes van lucifers (elk huisje is een vierkant met een dak van twee lucifers)', 'lucifers', 'twee huisjes naast elkaar delen een muur']]);
+      [7, 5, 'een strook van twee rijen vierkantjes van lucifers (figuur 1 is 2 vierkantjes boven elkaar)', 'lucifers', 'naast elkaar liggende vierkantjes delen lucifers'], [8, 7, 'een rij huisjes van lucifers met een schoorsteen (elk huisje: een vierkant, een dak van twee lucifers en een schoorsteen van twee lucifers)', 'lucifers', 'twee huisjes naast elkaar delen een muur']]);
     const [s, d, wat, ding, want] = c, f = n => s + d * (n - 1);
     if (r(0, 1) === 0) {
       const n = kies([15, 20, 25, 30, 40]);

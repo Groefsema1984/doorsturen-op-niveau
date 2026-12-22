@@ -14,7 +14,7 @@
     { id: 'geschiedenis', proef: '60 vragen in 120 minuten', naam: 'Geschiedenis', icoon: 'geschiedenis', sleutel: 'pabo-gs-v1', veld: 'g', data: '../tt-geschiedenis.js?v=14' },
     { id: 'natuur-en-techniek', proef: '60 vragen in 120 minuten', naam: 'Natuur en techniek', icoon: 'natuur', sleutel: 'pabo-nt-v1', veld: 'g', data: '../tt-natuur-en-techniek.js?v=12' }
   ];
-  const datum = v => { const [j, m, d] = v.split('-').map(Number); return new Date(j, m - 1, d).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long' }); };
+  const datum = v => { if (typeof v !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return ''; const [j, m, d] = v.split('-').map(Number); return new Date(j, m - 1, d).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long' }); };
   async function namen(t) {
     try {
       await laad(t.data);
