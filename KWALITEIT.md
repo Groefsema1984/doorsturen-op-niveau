@@ -55,6 +55,8 @@ Gebruik in alle apps dezelfde termen als de gangbare schoolmethodes.
 - **Rekenen:** de termen van de referentieniveaus (1F, 1S, 2F, 3F), zoals breuk, kommagetal, procent, verhouding, schaal, omtrek, oppervlakte en inhoud.
 - **Verkeer:** de termen uit het RVV 1990 en het theorie-examen, zoals voorrang verlenen, bijzondere beweging en dode hoek.
 - **Engels:** Brits Engels (en-GB); Amerikaanse varianten rekenen we goed.
+- **Literatuur (Begrijpend Lezen en Taal, afgestemd 22-12):** personage, ik-verteller, personale verteller, alwetende verteller, naïeve en onbetrouwbare ik-verteller, terugblik, vooruitwijzing, vertraagde tijd (een kort moment krijgt veel woorden), in medias res, raamvertelling, rond personage, motief, symbool, thema, open einde, metafoor, vergelijking, personificatie, overdrijving (groep 3 t/m klas 3) en hyperbool (vanaf havo/vwo 4), enjambement en paradox. Op niveau 1-4 heet een couplet in de app een "stukje". Schrijf "de stijlfiguur".
+- **Leesmaat literaire teksten (Begrijpend Lezen, keuring 16 ronde 3):** bij een gedicht tellen echte zinnen (per couplet tot de punt), niet de dichtregels; een gedichtzin mag 1,5x zo lang zijn als de norm. Een literair verhaal heeft een LIX-ondergrens van 75% van de gewone, en vanaf niveau 3 minstens 2 interpretatievragen (infereren of structuur). Zet geen punten in een gedicht alleen om onder de norm te komen.
 
 Voeg een term aan deze lijst toe als je hem in een nieuwe app gaat gebruiken.
 

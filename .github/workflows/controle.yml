@@ -67,6 +67,9 @@ jobs:
           node tools/bl-noodremtest.js
           node tools/bl-vo-laadtest.js
           node tools/bl-filmtest.js
+          node tools/bl-praattest.js
+          node tools/bl-keuzetest.js
+          node tools/bl-langexamtest.js
           node tools/bl-begripherhaaltest.js
           node tools/bl-leesnorm.js
           node tools/bl-nakijktest.js

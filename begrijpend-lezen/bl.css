@@ -73,6 +73,8 @@
   .bl-inklap{display:none}
 }
 .bl-klaar h1{margin:6px 0}
+.bl-praat{margin:14px auto;max-width:460px;text-align:left;background:#FFF6E8;border:2px solid #F28C28;border-radius:14px;padding:12px 16px}
+.bl-praat p{margin:6px 0 0}
 
 /* gatentekst, ordenen, niveautoets */
 .bl-gat{display:inline-block;min-width:5.5em;border-bottom:3px solid var(--on-vak);background:var(--on-vak-bg);border-radius:4px 4px 0 0;padding:0 .3em;text-align:center;color:var(--on-zacht);font-weight:700}
@@ -146,6 +148,7 @@
   :root:not([data-thema="licht"]) .bl-toetskaart{background:#2E2712}
   :root:not([data-thema="licht"]) .bl-schema li{background:var(--on-kaart)}
   :root:not([data-thema="licht"]) .bl-testdelen li{border-bottom-color:var(--on-lijn)}
+  :root:not([data-thema="licht"]) .bl-praat{background:#2E2712}
 }
 :root[data-thema="donker"] [data-vak="lezen"]{--on-vak-bg:#1B2547}
 .on-body .bl-vraag:has(+ .bl-stelling){border-left:0;padding-left:0;font-size:1.15rem;margin-bottom:10px}
@@ -260,3 +263,14 @@ body.bl-filmopen{overflow:hidden}
 .bl-filmtegel small{display:block;color:var(--on-goed);font-size:.82rem}
 .bl-filmgroep summary{cursor:pointer;font-family:var(--on-kop);font-weight:700}
 .bl-filmgroep .bl-filmrij{margin-top:10px}
+
+/* Klok bij het volledige oefenexamen (alleen als het kind hem aanzet) */
+.bl-klok{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bl-hierna{margin:16px auto 4px;max-width:520px;text-align:left}
+.bl-kieslijst{display:grid;gap:8px;margin-top:8px}
+.bl-kiesknop.nu{border-color:var(--on-vak)}
+.bl-boektip{margin-top:12px}
+.bl-kennis{margin:14px auto 4px;max-width:520px;text-align:left;display:flex;flex-direction:column;gap:8px}
+.bl-kennislink{display:block;padding:10px 14px;border:2px solid var(--on-lijn);border-radius:12px;background:var(--on-kaart);color:var(--on-ink);text-decoration:none}
+.bl-kennislink small{display:block;color:var(--on-zacht,#5b6478)}
+.bl-kennislink:focus-visible{outline:3px solid var(--on-geel);outline-offset:1px}
