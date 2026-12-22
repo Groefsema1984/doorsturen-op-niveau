@@ -61,6 +61,7 @@ KOMMA_MAAR | ze maar | De dokter kijkt de wachtkamer rond, en Iris probeert in e
 KOMMA_MAAR | ze maar | Iris probeert het gezicht van de dokter te lezen "als een bladzijde in een taal die ze maar half begrijpt".
 LICHT_AMANDELGEUR | bericht echt | Hoe weet je of een bericht echt is?
 LICHT_AMANDELGEUR | bericht leest | Wie een bericht leest over een nieuw verband, doet er dus goed aan om kritisch te blijven.
+LICHT_AMANDELGEUR | bericht leest | Wie tijdens het fietsen of autorijden een bericht leest, kijkt seconden lang niet naar de weg.
 LICHT_AMANDELGEUR | fout krijg | Bij een fout krijg je eerst een hint en daarna de uitleg in stappen. Precies de uitleg die je straks aan kinderen geeft.
 LICHT_AMANDELGEUR | fout krijg | Bij een fout krijg je eerst een hint en daarna de uitleg in stappen. Wat fout ging, komt terug na 1, 3, 7 en 14 dagen.
 LICHT_AMANDELGEUR | fout krijg | Leren van fouten. Bij een fout krijg je eerst een tip en daarna uitleg. Aan het eind zie je welke vragen je fout had.
@@ -214,6 +215,13 @@ MORFOLOGIK_RULE_NL_NL | Excuse | Excuse me, where is the station? Met excuse me 
 MORFOLOGIK_RULE_NL_NL | Faaah | Het Kinderwoord van het Jaar 2026 is "Faaah".
 MORFOLOGIK_RULE_NL_NL | Faaah | Klopt. "Faaah" werd het Kinderwoord van het Jaar. Het was de derde keer dat die verkiezing er was.
 MORFOLOGIK_RULE_NL_NL | Fitr | Eid al Fitr
+MORFOLOGIK_RULE_NL_NL | Flexner | De echte basis lag volgens Flexner bij twee natuurkundigen die nooit aan radio hadden gedacht.
+MORFOLOGIK_RULE_NL_NL | Flexner | De schrijver bekijkt de vraag van Flexner van twee kanten: voorbeelden van nuttige ontdekkingen, maar ook het bezwaar van critici. Dat is beschouwen.
+MORFOLOGIK_RULE_NL_NL | Flexner | De vraag van Flexner is dus niet eenvoudig te beantwoorden met ja of nee.
+MORFOLOGIK_RULE_NL_NL | Flexner | De zakenman denkt dat de uitvinder van de toepassing de grootste bijdrage leverde. Flexner laat zien dat dat een misverstand is: de basis lag bij Maxwell en Her
+MORFOLOGIK_RULE_NL_NL | Flexner | Flexner begon zijn essay met een anekdote.
+MORFOLOGIK_RULE_NL_NL | Flexner | Flexner pleitte daarom niet voor het ene of het andere, maar voor ruimte.
+MORFOLOGIK_RULE_NL_NL | Flexner | Flexner was het daar niet mee eens.
 MORFOLOGIK_RULE_NL_NL | Florey | 1928 Fleming, rond 1940 Florey en Chain, 1944 Normandië en 1945 de Nobelprijs.
 MORFOLOGIK_RULE_NL_NL | Florey | Florey en Chain maken de stof zuiver
 MORFOLOGIK_RULE_NL_NL | Florey | Florey en Chain ontdekten hoe je genoeg penicilline kon maken. Dat klopt dus.
@@ -239,6 +247,7 @@ MORFOLOGIK_RULE_NL_NL | Grinch | In "How the Grinch Stole Christmas!" van Dr. Se
 MORFOLOGIK_RULE_NL_NL | Groepsoverzichtzonder | Groepsoverzichtzonder namen van studenten
 MORFOLOGIK_RULE_NL_NL | Hafen | Hafen Hamburg Marketing, overslag 2025: grootste haven van Duitsland
 MORFOLOGIK_RULE_NL_NL | Halicki | Jacek Halicki, 2024. CC0
+MORFOLOGIK_RULE_NL_NL | Harper's | In 1939 verscheen in het Amerikaanse tijdschrift Harper's Magazine een essay met een opvallende titel: "The Usefulness of Useless Knowledge".
 MORFOLOGIK_RULE_NL_NL | Harper’s | Hij tekende voor het tijdschrift Harper’s Weekly.
 MORFOLOGIK_RULE_NL_NL | Harper’s | Thomas Nast tekende de Kerstman vanaf 1863 in Harper’s Weekly. Zijn tekeningen bepaalden voor een groot deel hoe de Kerstman eruitziet.
 MORFOLOGIK_RULE_NL_NL | Hatta | Soekarno en Hatta riepen op 17 augustus 1945 de onafhankelijkheid uit. Nederland voerde daarna nog jaren oorlog en droeg pas in december 1949 de soevereiniteit 
@@ -459,6 +468,7 @@ MORFOLOGIK_RULE_NL_NL | Traiectum | Utrecht begon rond het jaar 50 als het Romei
 MORFOLOGIK_RULE_NL_NL | Très | Gebroeders Van Limburg, Très Riches Heures, 1412-1416. Publiek domein
 MORFOLOGIK_RULE_NL_NL | Tørrissen | Bjørn Christian Tørrissen, 2016. CC BY-SA 4.0
 MORFOLOGIK_RULE_NL_NL | U-dal | Een gletsjer maakt een breed U-dal. Deze rechte wand is een breuk in de aardkorst.
+MORFOLOGIK_RULE_NL_NL | Usefulness | In 1939 verscheen in het Amerikaanse tijdschrift Harper's Magazine een essay met een opvallende titel: "The Usefulness of Useless Knowledge".
 MORFOLOGIK_RULE_NL_NL | V-dal | Een V-dal wordt uitgeslepen door een rivier, niet door ijs.
 MORFOLOGIK_RULE_NL_NL | Varanasi | De Ganges (D) in India is voor hindoes een heilige rivier. In Varanasi baden pelgrims in het water.
 MORFOLOGIK_RULE_NL_NL | Varanasi | In de stad Varanasi aan de Ganges baden elke dag duizenden gelovigen in de heilige rivier.
@@ -491,6 +501,7 @@ MORFOLOGIK_RULE_NL_NL | Weihnachtsoratorium | Welke Duitse componist schreef het
 MORFOLOGIK_RULE_NL_NL | Where | Welk vraagwoord past? ... do you live? In Leeds. Antwoord: Where
 MORFOLOGIK_RULE_NL_NL | Whoville | In "How the Grinch Stole Christmas!" van Dr. Seuss wil de groene Grinch kerst stelen van de inwoners van Whoville.
 MORFOLOGIK_RULE_NL_NL | Wigilia | In Polen is de Wigilia, het diner op kerstavond, het belangrijkste. Vaak begint het als de eerste ster te zien is.
+MORFOLOGIK_RULE_NL_NL | Wiliam | Ook het bekende overzichtsonderzoek van Black en Wiliam uit 1998 concludeerde dat goede tussentijdse feedback het leren aanzienlijk verbetert.
 MORFOLOGIK_RULE_NL_NL | Xmas | Advent: Latijn adventus. Kerstmis: Christus + mis. Santa Claus: Sinterklaas. Xmas: de X is de Griekse chi.
 MORFOLOGIK_RULE_NL_NL | Xmas | Christus is in het Grieks Χριστός. De eerste letter, chi, lijkt op onze X. Xmas is dus geen nieuwe afkorting: de X staat al heel lang voor Christus.
 MORFOLOGIK_RULE_NL_NL | Xmas | De X is de Griekse letter chi. In het Grieks begint Christus (Christos) met die letter. Xmas is dus gewoon een afkorting van Christmas.
@@ -575,6 +586,7 @@ MORFOLOGIK_RULE_NL_NL | christmas | In welk land eten veel mensen met kerst een 
 MORFOLOGIK_RULE_NL_NL | compatibilisme | Alinea 2: determinisme. Alinea 3: de vrije wil. Alinea 5: compatibilisme, de middenweg.
 MORFOLOGIK_RULE_NL_NL | compatibilisme | Deze opvatting heet compatibilisme, omdat ze vrijheid en determinisme met elkaar verenigt.
 MORFOLOGIK_RULE_NL_NL | compatibilisme | Het compatibilisme verenigt vrijheid en determinisme: het brengt ze samen.
+MORFOLOGIK_RULE_NL_NL | composé | Een opmerking als "je vervoegt de passé composé nog niet goed, oefen de regel op bladzijde 34" geeft een leerling richting.
 MORFOLOGIK_RULE_NL_NL | ctx | , vraagtekst komt vaker voor: geef ctx mee)
 MORFOLOGIK_RULE_NL_NL | did | Engels groep 8: de past simple: regelmatig (played) en onregelmatig (went), was en were, did en didn't, vergelijken: bigger, the biggest, more beautiful
 MORFOLOGIK_RULE_NL_NL | did | Was en were, did en didn't
@@ -693,6 +705,7 @@ MORFOLOGIK_RULE_NL_NL | kabinet-Jetten | Rijksoverheid, kabinet-Jetten beëdigd
 MORFOLOGIK_RULE_NL_NL | klassenapp | Als ik mijn leerlingen vraag hoe hun weekend was, krijg ik in de klassenapp een duim, een lachend gezichtje of hooguit "ff chillen".
 MORFOLOGIK_RULE_NL_NL | ko-ning | Zeg het woord langzaam: ko-ning. Je hoort ng.
 MORFOLOGIK_RULE_NL_NL | le | Il est né, le divin Enfant
+MORFOLOGIK_RULE_NL_NL | lesverplichtingen | Het instituut dat hij oprichtte, werd een plek waar wetenschappers als Albert Einstein jarenlang konden werken zonder lesverplichtingen.
 MORFOLOGIK_RULE_NL_NL | lived | 've lived
 MORFOLOGIK_RULE_NL_NL | lived | ’ve lived
 MORFOLOGIK_RULE_NL_NL | lois | Uit De l’esprit des lois (1748), vrij vertaald: “Er is geen vrijheid als de rechtsprekende macht niet gescheiden is van de wetgevende en de uitvoerende macht.”
@@ -862,6 +875,7 @@ MORFOLOGIK_RULE_NL_NL | swim | Hoe zeg je in het Engels: Hij kan zwemmen? Antwoo
 MORFOLOGIK_RULE_NL_NL | swim | Na can komt het werkwoord zonder -s: he can swim, niet he can swims.
 MORFOLOGIK_RULE_NL_NL | swims | Na can komt het werkwoord zonder -s: he can swim, niet he can swims.
 MORFOLOGIK_RULE_NL_NL | t-fouten | Mijn kind maakt in de brugklas nog veel d/t-fouten. Wat helpt?
+MORFOLOGIK_RULE_NL_NL | taakwissel | Volgens de tekst kost één enkele taakwissel veel tijd.
 MORFOLOGIK_RULE_NL_NL | table | Benoem dingen in huis in het Engels: table, chair, window.
 MORFOLOGIK_RULE_NL_NL | tegula | Een paar Latijnse woorden met hun betekenis: murus (muur), fenestra (venster), tegula (tegel), vinum (wijn).
 MORFOLOGIK_RULE_NL_NL | th | Engelse klanken: th, w en r

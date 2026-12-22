@@ -46,7 +46,7 @@ const profiel=(groep,niv,extra)=>JSON.stringify(Object.assign({v:1,groep,niv,hoo
   for (const [g,niv,naam] of [[13,10,'havo'],[16,11,'vwo']]) {
     p=await open(profiel(g,niv));
     r=await p.evaluate(()=>{ thuis(); const k=document.querySelector('#blLangExamen'); return {k:k?k.textContent:'', n:langTeksten().length, niv:langNiv()} });
-    ok(r.n===0?!r.k:new RegExp(naam).test(r.k),`${naam}: ${r.n?'eigen volledig examen op niveau '+r.niv:'nog geen volledig examen, dus geen knop'}`);
+    ok(r.n===3&&new RegExp(naam).test(r.k),`${naam}: eigen volledig examen op niveau ${r.niv} (${r.n} teksten)`);
   }
   ok(!errs.length,'geen fouten in de pagina '+errs.join(' | '));
   await b.close(); srv.kill();
