@@ -217,8 +217,8 @@
     [['Ze vochten altijd tegen de Romeinen.', 'De Bataven waren juist lange tijd bondgenoten, al kwamen ze in 69 n.C. in opstand.'],
      ['Ze woonden in Rome zelf.', 'Ze woonden in het rivierengebied, maar dienden in het leger.'],
      ['Ze bouwden de piramides.', 'De piramides staan in Egypte en zijn veel ouder.']],
-    'De Bataven leverden soldaten aan Rome in plaats van belasting. Na hun diensttijd kregen ze een bronzen getuigschrift (diploma).',
-    { bron: 'Bij Nijmegen zijn bronzen plaatjes gevonden die Romeinse soldaten kregen na 25 jaar dienst. Op een paar staat dat de soldaat een Bataaf was.' });
+    'De Bataven leverden soldaten aan Rome in plaats van belasting. Bataafse eenheden dienden tot ver buiten hun eigen gebied, zoals in Brittannië.',
+    { bron: 'In Vindolanda, een Romeins fort in Noord-Engeland, zijn houten schrijfplankjes gevonden. Ze laten zien dat daar rond 100 n.C. een eenheid Bataafse soldaten lag.' });
 
   // ===== B.3 Monniken en ridders =====
   n3('B.3.1', 'Waarom liet Willibrord zich steunen door de Frankische vorsten?', 'Zij beschermden hem tegen vijandige Friezen.',
@@ -703,7 +703,7 @@
      ['Vrouwen kregen pas in deze tijd kiesrecht.', 'Kiesrecht hadden vrouwen al sinds 1919.'],
      ['Mannen gingen vaker thuisblijven dan werken.', 'Daar zegt de bron niets over.']],
     'Na de jaren zestig veranderde de positie van vrouwen snel. In 1957 werd de handelingsonbekwaamheid van getrouwde vrouwen afgeschaft, en later stroomden vrouwen massaal door naar werk en studie.',
-    { bron: 'In 1960 had ongeveer een op de vijf Nederlandse vrouwen tussen de 15 en 65 betaald werk. In 2000 was dat meer dan de helft.' });
+    { bron: 'In 1960 had maar een klein deel van de getrouwde vrouwen in Nederland betaald werk. Rond 2000 werkte het grootste deel van de vrouwen buitenshuis.' });
   n3('A.4', 'Welke oorzaak van de Franse Revolutie noemt deze bron?', 'De derde stand betaalde de belasting, terwijl adel en geestelijken bijna niets betaalden.',
     [['De Fransen wilden een koning uit Engeland.', 'Daar gaat de bron niet over.'],
      ['Frankrijk had te veel geld.', 'Frankrijk was juist bijna failliet.'],
