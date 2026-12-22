@@ -30,6 +30,7 @@ const alle = X.BL_TEKSTEN.concat(
   X.BL_EXAMEN || [], (X.BL_BEGRIPPEN || []).map(b => b.oefen).filter(Boolean));
 alle.filter(t => t.niv <= 6).forEach(t => {
   (t.al || []).flat().forEach(z => kijk(t.niv, 'tekst', z, t.id));
+  if (t.praat) kijk(t.niv, 'gespreksvraag', t.praat, t.id);   // gesprekskaartje thuis (Verhalen en gedichten)
   (t.vragen || []).forEach(q => {
     kijk(t.niv, 'vraag', q.v, t.id);
     (q.o || []).forEach(o => kijk(t.niv, 'keuze', typeof o === 'string' ? o : o.t, t.id));

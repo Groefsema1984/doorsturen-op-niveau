@@ -95,7 +95,9 @@ for (const t of BL_TEKSTEN) {
   if (t.tabel) { const tb = t.tabel; if (!tb.kop || !tb.rijen || tb.rijen.some(r => r.length !== tb.kop.length)) fout(`${t.id}: tabel heeft rijen die niet passen bij de kop`) }
   if (t.toets && t.niv !== t.toets + 1) fout(`${t.id}: een toets om niveau ${t.toets} te verlaten, hoort op niveau ${t.toets + 1} geschreven te zijn`);
   if (NORM[t.niv]) {
-    const m = maat(t), N = t.begin ? { w: [10, 40], zl: 6, lix: [0, 15], vraagzin: 8 } : t.lang ? Object.assign({}, NORM[t.niv], { w: [330, 520] }) : NORM[t.niv], wie = `${t.id} (niveau ${t.niv})`;
+    // Gedicht: elke dichtregel telt als zin, dus de LIX valt vanzelf laag uit. Daarom geen ondergrens voor LIX, en een gedicht mag korter zijn (60% van de woordnorm).
+    const gd = t.soort === 'gedicht' ? Object.assign({}, NORM[t.niv], { w: [Math.round(NORM[t.niv].w[0] * 0.6), NORM[t.niv].w[1]], lix: [0, NORM[t.niv].lix[1]] }) : null;
+    const m = maat(t), N = t.begin ? { w: [10, 40], zl: 6, lix: [0, 15], vraagzin: 8 } : t.lang ? Object.assign({}, NORM[t.niv], { w: [330, 520] }) : gd || NORM[t.niv], wie = `${t.id} (niveau ${t.niv})`;
     const ernstig = m.zl > N.zl * 1.15 || m.lix > N.lix[1] * 1.15 || m.n < N.w[0] * 0.75 || m.n > N.w[1] * 1.25;
     const meld = ernstig ? fout : let_op;
     if (m.n < N.w[0] || m.n > N.w[1]) meld(`${wie}: ${m.n} woorden (richtlijn ${N.w[0]}-${N.w[1]})`);
