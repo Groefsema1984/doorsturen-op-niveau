@@ -431,7 +431,7 @@ body.pabo .on-balk nav .on-tab{padding-left:.55rem;padding-right:.55rem}
 .p-trap{gap:1rem}
 .p-film .p-int{max-width:none}
 .p-vgd{grid-auto-rows:auto;row-gap:0}
-.p-vgd .p-kaart{display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:.9rem;margin-bottom:1rem;align-content:start}
+.p-vgd .p-kaart{display:grid;grid-template-rows:subgrid;grid-row:span 5;row-gap:.9rem;margin-bottom:1rem;align-content:start}
 .p-vgd-kop{min-height:56px}
 .p-vgd-tot{margin:0}
 .p-vgd-tot.leeg{min-height:0}
@@ -494,3 +494,13 @@ body.pabo .on-balk nav .on-tab{padding-left:.55rem;padding-right:.55rem}
   body.pabo .on-balk nav .on-tab{padding:.35rem .45rem;font-size:.84rem}
 }
 .p-lslink{margin:.5rem 0 0;font-weight:600}
+/* Studieplanner op Mijn dashboard (22-12) */
+.p-plan{margin:1rem 0;padding:.8rem 1rem;border-radius:12px;background:#F4F6FB}
+.p-plan summary{cursor:pointer;font-weight:700}
+.p-plan-in{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.6rem 0 0}
+.p-plan-in input{font:inherit;padding:.45rem .6rem;border:1px solid #C9CED8;border-radius:8px;margin-left:.4rem;min-height:44px}
+.p-plan-aftel{margin:0 0 .4rem;font-size:1.05rem}
+.p-plan-stappen{margin:.3rem 0 .6rem;padding-left:1.3rem}.p-plan-stappen li{margin:.3rem 0}
+.p-plan-stappen li.klaar{color:#3A4458;text-decoration:line-through;text-decoration-color:#22A06B}
+.p-linkknop{background:none;border:0;color:#1F5F8B;text-decoration:underline;font:inherit;cursor:pointer;min-height:44px;padding:0 .3rem}
+.p-vgd .p-plan{margin:0;align-self:start}

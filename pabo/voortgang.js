@@ -21,10 +21,14 @@
       return Object.fromEntries(window.TT.groepen.map(g => [g.id, g.naam]));
     } catch (e) { return {}; }
   }
+  const GEG = {};
   function kaart(t, nm) {
     const d = lees(t.sleutel) || {}, per = d[t.veld] || {}, open = PH.alles;
     const doms = PH.cirkels(t.id, nm), alle = doms.flatMap(x => x.ids.map(i => i.id));
     const tot = PH.gemiddeld(alle, per), nu = PH.teHerhalen(per).length;
+    // Studieplanner: de drie zwakste onderdelen (nog niet groen) staan in het plan.
+    const zwak = d.instap ? doms.flatMap(x => x.ids).filter(i => PH.score(per[i.id]) < 80).sort((a, b) => PH.score(per[a.id]) - PH.score(per[b.id])).slice(0, 3).map(i => i.naam).filter(Boolean) : [];
+    GEG[t.id] = { t, d, zwak };
     const ex = d.examens ? PH.EXAMENS.filter(k => d.examens[k]).map(k => `examen ${k}: ${Math.round(d.examens[k].p * 100)}%`) : [];
     let knop;
     if (!d.instap) knop = PH.instapMag() ? `<a class="on-knop on-knop-actie" href="../${t.id}/#instap">Start de instaptoets</a>` : `<a class="on-knop on-knop-rand" href="../toegang.html">Instaptoets met volledige toegang</a>`;
@@ -39,6 +43,7 @@
       <div class="p-vgd-kop"><img src="../../huisstijl/logo/vak/${t.icoon}.svg" alt="" width="44" height="44"><h2>${esc(t.naam)}</h2><a href="../${t.id}/uitleg/">Hoe werkt het?</a></div>
       ${d.instap ? `<div class="p-vgd-tot">${PH.ring(tot, t.naam + ' totaal', true)}<div><b>Instaptoets: ${Math.round(d.instap.totaal * 100)}% goed</b><br><span class="zacht">${datum(d.instap.datum)}${ex.length ? ' · Proef' + ex.join(', ') : ''}</span><div class="p-knoppen">${knop}</div></div></div>` : '<div class="p-vgd-tot leeg"></div>'}
       ${PH.ringenOfSlot(doms, per, esc, !!d.instap, `../${t.id}/#instap`, '../toegang.html', `../${t.id}/`).replace(/<p class="p-ringuitleg">[\s\S]*?<\/p>/, '')}
+      ${window.PL ? PL.html(t, d, zwak, esc) : ''}
       ${tegels}
     </div>`;
   }
@@ -53,7 +58,9 @@
         <p class="p-ringuitleg"><span><i class="p-stip rood"></i>0 tot 50% beheersing: niveau 1, basis</span><span><i class="p-stip oranje"></i>50 tot 80% beheersing: niveau 2, toetsniveau</span><span><i class="p-stip groen"></i>80 tot 100% beheersing: niveau 3, toetsklaar</span></p>
       </div>
       <div class="p-vgd">${TOETSEN.map((t, i) => kaart(t, nm[i])).join('')}</div>
-      <p class="p-voet">Dit zijn oefenscores op basis van eigen opgaven van Op Niveau. Ze voorspellen je uitslag op de echte toets niet. Je voortgang staat alleen op dit apparaat; we vragen geen naam en geen e-mailadres.</p>`;
+      <p class="p-voet">Dit zijn oefenscores op basis van eigen opgaven van Op Niveau. Ze voorspellen je uitslag op de echte toets niet. Je voortgang en je toetsdatum staan alleen op dit apparaat; we vragen geen naam en geen e-mailadres.</p>`;
   }
-  toon().then(() => { const h = location.hash.slice(1), el = h && document.getElementById(h); if (el) { el.scrollIntoView({ block: 'start' }); el.focus({ preventScroll: true }); } });
+  const naKaart = id => { const el = document.getElementById(id); if (el) { el.scrollIntoView({ block: 'start' }); el.focus({ preventScroll: true }); } };
+  const metPlanner = () => { if (window.PL) PL.koppel(doos, id => GEG[id], id => toon().then(metPlanner).then(() => naKaart(id))); };
+  toon().then(metPlanner).then(() => { const h = location.hash.slice(1), el = h && document.getElementById(h); if (el) { el.scrollIntoView({ block: 'start' }); el.focus({ preventScroll: true }); } });
 })();

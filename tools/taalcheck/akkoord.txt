@@ -661,6 +661,7 @@ MORFOLOGIK_RULE_NL_NL | flóð | Het woord flóð betekent vloed: een boekenvloe
 MORFOLOGIK_RULE_NL_NL | forty-five | Welk getal is forty-five?
 MORFOLOGIK_RULE_NL_NL | forty-five | Welk getal is forty-five? Antwoord: 45
 MORFOLOGIK_RULE_NL_NL | four | One, two, three, four: één, twee, drie, vier.
+MORFOLOGIK_RULE_NL_NL | gaverder | Pabo op Niveau: oefen 20 minuten. 3#gaverder
 MORFOLOGIK_RULE_NL_NL | gezell | Schrijf goed: een gezell... feest (-ig of -lijk)
 MORFOLOGIK_RULE_NL_NL | gezell | Schrijf goed: een gezell... feest (-ig of -lijk) Antwoord: gezellig
 MORFOLOGIK_RULE_NL_NL | going | De toekomst met going to
@@ -1080,6 +1081,7 @@ NL_CHECKCASE_PABO | Pabo | Mijn voortgang · Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Niet van Cito of de pabo: Pabo op Niveau is niet verbonden aan Cito, de pabo's of de overheid. De oefenvragen zijn eigen werk. Welke toets u moet maken en wanne
 NL_CHECKCASE_PABO | Pabo | Over Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Over Pabo op Niveau en contact: oefenen voor de reken- en wiskundetoets en de toelatingstoetsen van de pabo. Mail info@op-niveau.nl.
+NL_CHECKCASE_PABO | Pabo | PRODID:-//Op Niveau//Pabo op Niveau//NL
 NL_CHECKCASE_PABO | Pabo | Pabo op Niveau (op-niveau.nl/pabo) is een oefensite voor de rekentoets van de pabo (RWT) en de toelatingstoetsen aardrijkskunde, geschiedenis en natuur en techn
 NL_CHECKCASE_PABO | Pabo | Pabo-rekentoets (RWT) oefenen: grafieken, tabellen, formules en statistiek · Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Pabo-rekentoets (RWT) oefenen: hele getallen, rekenvolgorde en schatten · Pabo op Niveau
