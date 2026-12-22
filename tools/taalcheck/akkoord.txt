@@ -1113,6 +1113,7 @@ NL_SIMPLE_REPLACE_FF | ff | Aan iemand die je niet goed kent, schrijf je netjes 
 NL_SIMPLE_REPLACE_FF | ff | Aan iemand die je niet goed kent, schrijf je netjes en zonder woorden als "hoi" en afkortingen als "ff".
 NL_SIMPLE_REPLACE_FF | ff | Als ik mijn leerlingen vraag hoe hun weekend was, krijg ik in de klassenapp een duim, een lachend gezichtje of hooguit "ff chillen".
 NL_SIMPLE_REPLACE_FRYSLÂN | Fryslân | Dokkum ligt in Friesland (Fryslân). Het is een van de elf steden van de Elfstedentocht.
+NL_SIMPLE_REPLACE_IK_VINDT | ik vindt | De ik vindt aubergines lekkerder dan uien
 NL_SIMPLE_REPLACE_MET_WORD | met word | Taal in groep 6: werkwoordspelling met word en wordt, de verleden tijd met 't kofschip, de persoonsvorm en leenwoorden. Met voorbeelden, uitleg en tips.
 NL_SIMPLE_REPLACE_MIJNE | mijne | Als ik het fout doe, legt ze haar hand op de mijne en snijdt ze samen met mij, langzaam, tot ik het voel.
 NL_SIMPLE_REPLACE_MIJNE | mijne | Hij zei het heel langzaam, terwijl hij op zijn hurken zat, zodat zijn gezicht net zo hoog was als het mijne.

@@ -33,6 +33,10 @@ alle.filter(t => t.niv > 6 && t.thema === 'literatuur').forEach(t => {
   if (t.soort === 'gedicht') (t.al || []).forEach(c => zinnen(c.join(' ')).forEach(z => { const n = woorden(z); if (n > Math.floor(max(t.niv) * 1.5)) fouten.push(`${t.id} (niv ${t.niv}, gedichtzin): ${n} > ${Math.floor(max(t.niv) * 1.5)} woorden: ${z}`) }));
   (t.vragen || []).forEach(q => { kijk(t.niv, 'vraag', q.v, t.id); (q.o || []).forEach(o => kijk(t.niv, 'keuze', o.t, t.id)); if (q.hint) kijk(t.niv, 'hint', q.hint, t.id); if (q.uitleg) kijk(t.niv, 'uitleg', q.uitleg, t.id) });
 });
+// Oefenexamens (keuring 16 r5): vragen, keuzes en uitleg max 20 woorden per zin. Examenteksten zelf volgen de NORM van bl-leesbaar.
+alle.filter(t => t.examen).forEach(t => {
+  (t.vragen || []).forEach(q => { kijk(t.niv, 'vraag', q.v, t.id); (q.o || []).forEach(o => kijk(t.niv, 'keuze', o.t, t.id)); if (q.uitleg) kijk(t.niv, 'uitleg', q.uitleg, t.id) });
+});
 alle.filter(t => t.niv <= 6).forEach(t => {
   // Gedicht: een dichtregel is geen zin. Meet op echte zinnen (per couplet tot de punt), met maximaal 1,5x de norm (keuring 16, 22-12).
   if (t.soort === 'gedicht') (t.al || []).forEach(c => zinnen(c.join(' ')).forEach(z => { const n = woorden(z); if (n > Math.floor(max(t.niv) * 1.5)) fouten.push(`${t.id} (niv ${t.niv}, gedichtzin): ${n} > ${Math.floor(max(t.niv) * 1.5)} woorden: ${z}`) }));
