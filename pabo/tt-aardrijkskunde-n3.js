@@ -777,13 +777,12 @@
   []
     .forEach((g, k) => V.filter(q => g.includes(q.v)).forEach(q => { q.tw = 'tw-n3-' + (k + 1); }));
 
-  const PAREN = [["tw-st-1", "Een groot deel van West-Nederland ligt onder zeeniveau.", "Waarom ligt een groot deel van West-Nederland onder zeeniveau?"], ["tw-st-2", "De levensverwachting is in rijke landen meestal hoger", "De levensverwachting is in rijke landen gemiddeld hoger"], ["tw-st-3", "Welke uitspraak beschrijft het patroon op de kaart het best?", "Hoe verklaar je het patroon op de kaart het best?"], ["tw-st-4", "Wat is de schaal van de kaart?", "Hoeveel cm is die afstand op een kaart met schaal 1 : 500.000?"],
-    ["tw-st-5", "Een natuurlijke grens wordt op de kaart getrokken, los van het landschap.", "Een natuurlijke grens is meestal een rechte lijn", "Een natuurlijke grens wordt altijd met een hek of muur aangegeven."]];
+  const PAREN = [["tw-st-1", "Een groot deel van West-Nederland ligt onder zeeniveau.", "Waarom ligt een groot deel van West-Nederland onder zeeniveau?"], ["tw-st-2", "De levensverwachting is in rijke landen meestal hoger", "De levensverwachting is in rijke landen gemiddeld hoger"], ["tw-st-3", "Welke uitspraak beschrijft het patroon op de kaart het best?", "Hoe verklaar je het patroon op de kaart het best?"], ["tw-st-4", "Wat is de schaal van de kaart?", "Hoeveel cm is die afstand op een kaart met schaal 1 : 500.000?"], ["tw-st-5", "Een natuurlijke grens wordt op de kaart getrokken, los van het landschap.", "Een natuurlijke grens is meestal een rechte lijn", "Een natuurlijke grens wordt altijd met een hek of muur aangegeven."], ["tw-st-10", "Op een kaart met schaal 1 : 25.000 zie je meer details dan op een kaart met schaal 1 : 1.000.000.", "Een kaart met schaal 1 : 25.000 laat meer details zien dan een kaart met schaal 1 : 1.000.000."], ["tw-st-11", "Een leraar werkt in de quartaire sector (niet-commerciële diensten).", "In welke sector werkt een leerkracht op een openbare basisschool?"], ["tw-st-12", "Energiebesparing helpt om de uitstoot van CO₂ te verlagen.", "Wat is het verband tussen welvaart en energieverbruik?"], ["tw-st-13", "Bij urbanisatie trekken mensen van het platteland naar de stad.", "Wat is suburbanisatie?"]];
   // Tweelingen met een stelling (keuring 22-12): vast per paar, geen keten. Elk stukje tekst moet precies één vraag vinden.
   const heleTekst = q => [q.v, q.ctx, ...(q.stellingen || []).map(s => s[0])].join(' ');
   PAREN.forEach(([code, ...stukken]) => {
     const qs = stukken.map(st => V.filter(q => heleTekst(q).includes(st)));
-    if (qs.some(x => x.length !== 1)) return;   // tools/pabo-toelating-controle.js meldt dan de tweeling
+    if (qs.some(x => x.length !== 1)) { (window.TT_TWFOUT = window.TT_TWFOUT || []).push(code + ': ' + stukken.filter((st, i) => qs[i].length !== 1).join(' | ')); return; }
     const tw = (qs.find(x => x[0].tw) || [{}])[0].tw || code;
     qs.forEach(x => { x[0].tw = tw; });
   });

@@ -605,8 +605,8 @@
     { bron: 'Een buitenlamp gaat aan als iemand voor de deur loopt. Na twee minuten zonder beweging gaat hij weer uit.' });
   twee('B.7.6', 'stroomkringen', 'In een serieschakeling blijven de andere lampjes branden als er één kapotgaat.', false, 'de kring is dan onderbroken, dus alle lampjes gaan uit.',
     'In huis staan de stopcontacten in serie geschakeld.', false, 'ze staan parallel, zodat elk apparaat los kan werken.');
-  jo3('B.7.2', [['Bij een omzetting gaat altijd een deel van de energie helemaal verloren.', false], ['Een zonnepaneel zet stralingsenergie om in elektrische energie.', true], ['Een batterij bevat bewegingsenergie.', false]],
-    'Energie gaat niet verloren, maar wordt omgezet; vaak deels in warmte. Een zonnepaneel zet stralingsenergie om in elektrische energie. Een batterij bevat chemische energie.');
+  jo3('B.7.2', [['Bij een omzetting gaat altijd een deel van de energie helemaal verloren.', false], ['Een elektrische kachel zet elektrische energie om in warmte.', true], ['Een batterij bevat bewegingsenergie.', false]],
+    'Energie gaat niet verloren, maar wordt omgezet; vaak deels in warmte. Een elektrische kachel zet elektrische energie om in warmte. Een batterij bevat chemische energie.');
   vo3('B.7.2', 'Zet de energieomzettingen in een kolencentrale in de goede volgorde.', ['chemische energie in steenkool', 'warmte bij verbranding', 'bewegingsenergie van stoom en turbine', 'elektrische energie uit de generator'],
     'De kolen verbranden, water wordt stoom, de stoom laat een turbine draaien en de generator maakt stroom.');
 
@@ -654,7 +654,7 @@
      ['Ongeveer 17 km', 'Je bent een factor tien verkeerd.']],
     'Geluid gaat ongeveer 340 m per seconde. 5 × 340 = 1700 m. Het licht zie je vrijwel meteen.',
     { bron: 'Je ziet een bliksemflits. Vijf seconden later hoor je de donder. Geluid gaat door lucht met ongeveer 340 m per seconde.' });
-  n3('B.8.6', 'Welke uitspraak past bij deze metingen?', 'Hoe korter de snaar, hoe hoger de toon.',
+  n3('B.8.6', 'Welke uitspraak over de snaar past bij deze metingen?', 'Hoe korter de snaar, hoe hoger de toon.',
     [['Hoe korter de snaar, hoe lager de toon.', 'De trillingen per seconde nemen juist toe.'],
      ['De lengte heeft geen invloed op de toon.', 'De frequentie verandert duidelijk.'],
      ['Hoe korter de snaar, hoe harder het geluid.', 'De tabel zegt iets over toonhoogte, niet over volume.']],
@@ -721,7 +721,7 @@
     'Ook op een stilstaande fiets werkt zwaartekracht; de grond duwt terug. Wrijving remt het glijden van twee oppervlakken langs elkaar af.');
 
   // ===== B.10 Weer, aarde en heelal =====
-  n3('B.10.1', 'Welke voorspelling past bij deze metingen?', 'Er komt waarschijnlijk regen of onweer.',
+  n3('B.10.1', 'Welk weer past bij deze luchtdrukmetingen?', 'Er komt waarschijnlijk regen of onweer.',
     [['Het blijft zonnig en droog.', 'Een snel dalende luchtdruk wijst op een lagedrukgebied.'],
      ['Het gaat vriezen.', 'De temperatuur blijft rond de 20 °C.'],
      ['Er komt dichte mist.', 'Mist hoort meer bij een windstil hogedrukgebied.']],
@@ -785,8 +785,8 @@
     'Producenten zijn groene planten en algen. Een uil is een consument (roofdier).');
   joN('B.2.2', 't', [['Aders vervoeren het bloed terug naar het hart.', true], ['In de longen gaat koolstofdioxide het bloed in.', false], ['Rode bloedcellen bestrijden ziekteverwekkers.', false]],
     'In de longen gaat zuurstof het bloed in en koolstofdioxide eruit. Witte bloedcellen bestrijden ziekteverwekkers; rode bloedcellen vervoeren zuurstof.');
-  joN('B.3.1', 'b', [['Je ogen en oren zijn zintuigen.', true], ['Een reflex is een snelle reactie zonder nadenken.', true], ['Hormonen worden door zenuwen door het lichaam vervoerd.', false]],
-    'Hormonen worden door het bloed vervoerd, niet door zenuwen.');
+  joN('B.3.1', 'b', [['Je ogen en oren zijn zintuigen.', true], ['Een reflex is een snelle reactie zonder nadenken.', true], ['Hormonen werken meestal langer door dan een zenuwsignaal.', true]],
+    'Een zenuwsignaal is snel en kort. Hormonen gaan via het bloed en werken langer door.');
   joN('B.3.2', 't', [['Een egel houdt een winterslaap.', true], ['Zwaluwen trekken in de herfst naar het noorden.', false], ['Een spin moet leren een web te maken.', false]],
     'Een web maken is aangeboren gedrag. Zwaluwen trekken in de herfst naar Afrika, dus naar het zuiden.',
     { bron: 'In de herfst verdwijnen zwaluwen uit Nederland. Egels zoeken een hoop bladeren op en worden pas in het voorjaar weer actief.' });
@@ -848,12 +848,12 @@
    [q => q.goed === 'Het ontwerp verbeteren en opnieuw testen', q => q.goed === 'Je past het ontwerp aan en test het opnieuw.', isV('Wat doe je in de ontwerpcyclus direct nadat')]]
     .forEach((g, k) => { const qs = V.filter(q => g.some(f => f(q))); const code = (qs.find(q => q.tw) || {}).tw || 'tw-n3-' + (k + 1); qs.forEach(q => { q.tw = code; }); });
 
-  const PAREN = [["tw-st-1", "Licht gaat sneller dan geluid.", "Over licht en geluid worden twee uitspraken"], ["tw-st-2", "Welke uitspraak past bij deze metingen?", "Welke voorspelling past bij deze metingen?"]];
+  const PAREN = [["tw-st-1", "Licht gaat sneller dan geluid.", "Over licht en geluid worden twee uitspraken"], ["tw-st-10", "Alle organismen zijn opgebouwd uit cellen.", "Alle levende wezens zijn opgebouwd uit cellen."], ["tw-st-11", "Hormonen worden via het bloed door het lichaam vervoerd.", "Zenuwen werken sneller dan hormonen.", "Hormonen werken meestal langer door dan een zenuwsignaal.", "Wat is het verschil tussen het zenuwstelsel en het hormoonstelsel?"], ["tw-st-12", "Een lichaamscel van een mens heeft 46 chromosomen.", "Hoeveel chromosomen zitten er in een gewone lichaamscel van een mens?"], ["tw-st-13", "Licht beweegt in rechte lijnen.", "Licht gaat in een rechte lijn."], ["tw-st-14", "Een voorspelling die niet uitkomt, betekent dat het onderzoek mislukt is.", "Bij een experiment verander je bewust één factor."]];
   // Tweelingen met een stelling (keuring 22-12): vast per paar, geen keten. Elk stukje tekst moet precies één vraag vinden.
   const heleTekst = q => [q.v, q.ctx, ...(q.stellingen || []).map(s => s[0])].join(' ');
   PAREN.forEach(([code, ...stukken]) => {
     const qs = stukken.map(st => V.filter(q => heleTekst(q).includes(st)));
-    if (qs.some(x => x.length !== 1)) return;   // tools/pabo-toelating-controle.js meldt dan de tweeling
+    if (qs.some(x => x.length !== 1)) { (window.TT_TWFOUT = window.TT_TWFOUT || []).push(code + ': ' + stukken.filter((st, i) => qs[i].length !== 1).join(' | ')); return; }
     const tw = (qs.find(x => x[0].tw) || [{}])[0].tw || code;
     qs.forEach(x => { x[0].tw = tw; });
   });

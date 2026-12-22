@@ -759,13 +759,12 @@
    ['Bij welke ideeën sluit deze bron aan?', 'Welk idee uit de Franse Revolutie zie je in deze bron?']]
     .forEach((g, k) => { const qs = V.filter(q => g.some(t => q.v.startsWith(t))); const code = (qs.find(q => q.tw) || {}).tw || 'tw-n3-' + (k + 1); qs.forEach(q => { q.tw = code; }); });
 
-  const PAREN = [["tw-st-1", "Een gevolg kan zelf weer de oorzaak van iets nieuws zijn.", "Een gevolg kan zelf weer de oorzaak van iets nieuws worden."],
-    ["tw-st-2", "De moord op Frans Ferdinand was de diepere oorzaak", "De moord in Sarajevo was de belangrijkste oorzaak", "Wat was de directe aanleiding van de Eerste Wereldoorlog, en dus geen diepere oorzaak?"]];
+  const PAREN = [["tw-st-1", "Een gevolg kan zelf weer de oorzaak van iets nieuws zijn.", "Een gevolg kan zelf weer de oorzaak van iets nieuws worden."], ["tw-st-2", "De moord op Frans Ferdinand was de diepere oorzaak", "De moord in Sarajevo was de belangrijkste oorzaak", "Wat was de directe aanleiding van de Eerste Wereldoorlog, en dus geen diepere oorzaak?"], ["tw-st-10", "Boeren konden een voorraad voedsel aanleggen.", "Waarom kon de bevolking groeien nadat de landbouw was ontstaan?"], ["tw-st-11", "Duitsland viel Nederland binnen op 10 mei 1940.", "Over Nederland in de Tweede Wereldoorlog worden twee uitspraken gedaan. Uitspraak 1: Nederland werd in mei 1940 binnengevallen door Duitsland. Uitspraak 2: Het zuiden van Nederland werd in mei 1945 als laatste bevrijd. Welke uitspraak is juist?"], ["tw-st-12", "In de 19e eeuw werkten veel kinderen in fabrieken.", "Wat regelde het Kinderwetje van Van Houten in 1874?"], ["tw-st-13", "Nederland schafte de slavernij in 1863 af.", "In welk jaar schafte Nederland de slavernij in Suriname en op de Antillen af?"], ["tw-st-14", "Jagers-verzamelaars trokken rond omdat ze voedsel volgden.", "Over jagers-verzamelaars worden twee uitspraken gedaan. Uitspraak 1: Jagers-verzamelaars woonden in grote, stenen huizen op een vaste plek. Uitspraak 2: Jagers-verzamelaars kenden al het schrift. Welke uitspraak is juist?"]];
   // Tweelingen met een stelling (keuring 22-12): vast per paar, geen keten. Elk stukje tekst moet precies één vraag vinden.
   const heleTekst = q => [q.v, q.ctx, ...(q.stellingen || []).map(s => s[0])].join(' ');
   PAREN.forEach(([code, ...stukken]) => {
     const qs = stukken.map(st => V.filter(q => heleTekst(q).includes(st)));
-    if (qs.some(x => x.length !== 1)) return;   // tools/pabo-toelating-controle.js meldt dan de tweeling
+    if (qs.some(x => x.length !== 1)) { (window.TT_TWFOUT = window.TT_TWFOUT || []).push(code + ': ' + stukken.filter((st, i) => qs[i].length !== 1).join(' | ')); return; }
     const tw = (qs.find(x => x[0].tw) || [{}])[0].tw || code;
     qs.forEach(x => { x[0].tw = tw; });
   });

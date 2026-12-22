@@ -51,6 +51,7 @@ for (const vak of ['aardrijkskunde', 'geschiedenis', 'natuur-en-techniek']) {
   }
   // Uitleg per foute keuze: elke sleutel moet een echte foute keuze zijn, en alle niveau 2- en 3-vragen hebben er een.
   // Net als in de echte toets heeft minstens de helft van de vragen een bron (tekst, kaart, grafiek of tabel).
+  if (window.TT_TWFOUT) fout(`${vak}: tweelingpaar vindt niet precies één vraag per stukje tekst: ${window.TT_TWFOUT.join(' || ')}`);
   if (window.TT_BRONFOUT) fout(`${vak}: bron hoort bij een vraag die niet (meer) bestaat: ${window.TT_BRONFOUT.join(' | ')}`);
   const metBron = T.vragen.filter(q => q.bron || q.fig || q.tabel).length;
   if (metBron * 2 < T.vragen.length) fout(`${vak}: maar ${metBron} van ${T.vragen.length} vragen hebben een bron; dat moet minstens de helft zijn`);
