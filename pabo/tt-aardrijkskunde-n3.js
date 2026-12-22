@@ -259,4 +259,170 @@
      ['Alleen landen in Afrika gebruiken veel energie', 'Het land met het laagste verbruik ligt in Afrika.']],
     'Rijke landen hebben meer fabrieken, auto’s, verwarming en apparaten. Daarom gebruiken ze per inwoner meer energie.',
     { tabel: { kop: ['Land', 'Welvaart', 'Energieverbruik per persoon'], rijen: [['Ethiopië', 'laag', 'heel laag'], ['India', 'middel-laag', 'laag'], ['Brazilië', 'middel', 'middel'], ['Nederland', 'hoog', 'hoog']] } });
+
+  // ===== B.1 Klimaat en landschap =====
+  n3('B.1.1', 'Waarom is het op 21 december in Kaapstad zomer?', 'Het zuidelijk halfrond is dan naar de zon toe gekanteld.',
+    [['Kaapstad staat dan het dichtst bij de zon.', 'De afstand tot de zon verklaart de seizoenen niet; de schuine stand van de aardas wel.'],
+     ['Op 21 december staat de zon boven de evenaar.', 'Op 21 december staat de zon loodrecht boven de Steenbokskeerkring, ten zuiden van de evenaar.'],
+     ['In Kaapstad is het altijd zomer.', 'Kaapstad heeft wel seizoenen, met koelere, natte winters.']],
+    'De aardas staat scheef. In december is het zuidelijk halfrond naar de zon gekanteld: de zon staat er hoger en de dagen zijn lang.');
+  n3('B.1.1', 'Waar staat de zon op 21 juni om 12 uur loodrecht boven?', 'Boven de Kreeftskeerkring',
+    [['Boven de evenaar', 'Boven de evenaar staat de zon loodrecht rond 21 maart en 23 september.'],
+     ['Boven de Steenbokskeerkring', 'Daar staat de zon loodrecht rond 21 december.'],
+     ['Boven de noordpool', 'De zon staat nooit loodrecht boven de pool; daar staat ze altijd laag.']],
+    'Op 21 juni is het noordelijk halfrond het meest naar de zon gekanteld. De zon staat dan loodrecht boven de Kreeftskeerkring (ongeveer 23,5° NB).');
+  n3('B.1.1', 'Waarom gaat de zon in Noord-Noorwegen in juni niet onder?', 'Het noordpoolgebied blijft dan de hele dag naar de zon gekanteld.',
+    [['Noorwegen ligt dicht bij de evenaar.', 'Noorwegen ligt juist ver van de evenaar.'],
+     ['De aarde draait in juni langzamer.', 'De aarde draait altijd even snel om haar as.'],
+     ['De zon staat in juni dichter bij Noorwegen.', 'De afstand tot de zon is niet de oorzaak; het gaat om de stand van de aardas.']],
+    'Boven de poolcirkel draait het gebied in de zomer de hele dag in het zonlicht mee. Dat heet de middernachtzon.');
+  n3('B.1.2', 'Bij welk klimaat passen deze gegevens?', 'Middellandse Zeeklimaat',
+    [['Tropisch regenwoudklimaat', 'Daar valt het hele jaar veel regen en is het steeds warm, ook in de winter.'],
+     ['Gematigd zeeklimaat', 'Daar zijn de zomers koel en valt het hele jaar regen.'],
+     ['Woestijnklimaat', 'In een woestijn valt in geen enkel seizoen veel regen.']],
+    'Hete, droge zomers en zachte, natte winters zijn kenmerkend voor het Middellandse Zeeklimaat.',
+    { ctx: 'Een plaats heeft in juli gemiddeld 26 °C en bijna geen regen. In januari is het 11 °C en valt er de meeste regen.' });
+  n3('B.1.3', 'Waarom is het aan de westkust van Noorwegen in de winter veel zachter dan in Oost-Canada op dezelfde breedte?', 'Warm zeewater uit de Golfstroom en westenwinden verwarmen Noorwegen.',
+    [['Noorwegen ligt hoger boven zeeniveau.', 'Hoger liggen maakt het juist kouder.'],
+     ['In Noorwegen schijnt de zon in de winter langer.', 'Op dezelfde breedte zijn de dagen even lang.'],
+     ['Oost-Canada ligt dichter bij de evenaar.', 'De plaatsen liggen op dezelfde breedte.']],
+    'De Golfstroom en de Noord-Atlantische Stroom voeren warm water naar het noorden. De westenwind brengt die warmte naar de kust van Noorwegen.');
+  n3('B.1.3', 'Waarom valt er aan de loefzijde van een gebergte meer regen dan aan de lijzijde?', 'Lucht stijgt aan de loefzijde, koelt af en verliest zijn vocht.',
+    [['Aan de lijzijde waait de wind harder.', 'Het gaat niet om de windkracht, maar om stijgende en dalende lucht.'],
+     ['Aan de loefzijde is het warmer, dus verdampt er meer.', 'Opstijgende lucht koelt juist af; dat geeft wolken en regen.'],
+     ['De bergtoppen houden de regenwolken vast.', 'Bergen houden geen wolken vast; de lucht verliest zijn vocht door afkoeling.']],
+    'Stijgende lucht koelt af en vocht condenseert tot wolken en regen. Aan de andere kant daalt de lucht, warmt op en is droog: een regenschaduw.');
+  n3('B.1.3', 'Welke factor verklaart het verschil in klimaat tussen Quito en Manaus het best?', 'De hoogte boven zeeniveau',
+    [['De afstand tot de evenaar', 'Beide steden liggen vlak bij de evenaar.'],
+     ['De afstand tot de zee', 'Beide liggen ver van de zee; dat verklaart het verschil niet.'],
+     ['De zeestromen langs de kust', 'Beide steden liggen in het binnenland, ver van zeestromen.']],
+    'De temperatuur daalt ongeveer 0,6 °C per 100 meter. Quito ligt op bijna 3000 meter en is daarom veel koeler dan Manaus in het laagland.',
+    { ctx: 'Quito (Ecuador) ligt op 2850 meter hoogte en is het hele jaar ongeveer 14 °C. Manaus (Brazilië) ligt laag in het Amazonegebied en is het hele jaar ongeveer 27 °C. Beide liggen vlak bij de evenaar.' });
+  n3('B.1.4', 'Welke vegetatie past bij een klimaat met lange, strenge winters en korte, koele zomers?', 'Naaldbos (taiga)',
+    [['Tropisch regenwoud', 'Regenwoud hoort bij een klimaat dat het hele jaar warm en nat is.'],
+     ['Savanne', 'Savanne hoort bij een warm klimaat met een natte en een droge tijd.'],
+     ['Maquis met olijfbomen', 'Dat hoort bij het Middellandse Zeeklimaat met hete, droge zomers.']],
+    'Naaldbomen kunnen strenge kou en een kort groeiseizoen aan. Daarom ligt de taiga in Canada, Scandinavië en Rusland.');
+  n3('B.1.4', 'Waarom liggen de grote woestijnen vaak rond de keerkringen?', 'Daar daalt lucht, waardoor er hoge druk is en bijna geen wolken ontstaan.',
+    [['Daar staat de zon het verst weg.', 'Rond de keerkringen staat de zon juist hoog.'],
+     ['Daar waait het nooit.', 'Er waaien wel winden, zoals de passaat.'],
+     ['Daar ligt het land altijd hoog.', 'Woestijnen liggen op allerlei hoogtes; de luchtdruk is de oorzaak.']],
+    'Rond de evenaar stijgt warme lucht op. Die lucht daalt rond de keerkringen weer en warmt op. Dalende, droge lucht geeft weinig regen.');
+  n3('B.1.5', 'Wat is het verschil tussen weer en klimaat?', 'Weer gaat over een korte periode, klimaat over het gemiddelde van minstens dertig jaar.',
+    [['Weer gaat over temperatuur, klimaat over neerslag.', 'Allebei gaan ze over temperatuur, neerslag, wind en meer.'],
+     ['Weer is in Nederland en klimaat is in andere landen.', 'Overal op aarde is er weer en klimaat.'],
+     ['Klimaat verandert elke dag, weer verandert niet.', 'Het is andersom: het weer verandert snel, het klimaat langzaam.']],
+    'Het KNMI rekent met gemiddelden over dertig jaar. Eén koude winter zegt dus niets over het klimaat.');
+  n3('B.1.5', 'Welke redenering over klimaatverandering klopt?', 'Eén koude winter bewijst niet dat de aarde niet opwarmt.',
+    [['Als het één zomer koel is, is de opwarming voorbij.', 'Eén seizoen is weer; klimaat gaat over lange gemiddelden.'],
+     ['Klimaatverandering betekent dat het elke dag warmer is dan vroeger.', 'Ook bij opwarming zijn er nog koude dagen; het gemiddelde stijgt.'],
+     ['Klimaatverandering merk je alleen in de tropen.', 'De gevolgen zijn overal, ook in Nederland.']],
+    'Klimaat is het gemiddelde weer over minstens dertig jaar. De trend telt, niet één dag of seizoen.');
+  n3('B.1.5', 'Waarom warmt het noordpoolgebied sneller op dan de rest van de aarde?', 'Als het witte ijs smelt, neemt het donkere zeewater meer zonnewarmte op.',
+    [['Het noordpoolgebied ligt het dichtst bij de zon.', 'De afstand tot de zon is bijna gelijk; het gaat om het smeltende ijs.'],
+     ['Er wonen veel mensen die veel CO₂ uitstoten.', 'Er wonen juist weinig mensen.'],
+     ['Er zijn daar veel vulkanen.', 'Het noordpoolgebied heeft weinig vulkanen; dat is niet de oorzaak.']],
+    'Wit ijs kaatst zonlicht terug. Donker water neemt warmte op, waardoor nog meer ijs smelt. Zo versterkt de opwarming zichzelf.');
+  n3('B.1.6', 'Welk weer hoort meestal bij een lagedrukgebied boven de Noordzee?', 'Bewolking, wind en regen',
+    [['Strakblauwe lucht en windstil', 'Dat hoort bij een hogedrukgebied.'],
+     ['Droge, koude lucht met vorst', 'Dat past bij een hogedrukgebied in de winter.'],
+     ['Mist die de hele dag blijft liggen', 'Mist ontstaat vaak bij hoge druk en weinig wind.']],
+    'Bij lage druk stijgt lucht op. Die koelt af, er ontstaan wolken, en het gaat waaien en regenen.');
+  n3('B.1.7', 'In welk landschap ligt dit dorp waarschijnlijk?', 'Rivierenlandschap',
+    [['Duinlandschap', 'Duinen liggen langs de kust, niet langs een rivier met uiterwaarden.'],
+     ['Heuvellandschap', 'Heuvels van kalksteen vind je in Zuid-Limburg, niet langs dijken en uiterwaarden.'],
+     ['Veenweidelandschap', 'Veen is natte, zachte grond met smalle sloten; geen oeverwallen en uiterwaarden.']],
+    'Langs de grote rivieren liggen dorpen op hogere oeverwallen. Tussen dijk en rivier liggen uiterwaarden, en verder van de rivier zware klei in de komgronden.',
+    { ctx: 'Een dorp ligt op een iets hogere strook zand en klei vlak achter een dijk. Aan de andere kant van de dijk liggen weilanden die bij hoog water onderlopen.' });
+  n3('B.1.8', 'Waarom ligt een groot deel van West-Nederland onder zeeniveau?', 'Het veen is ingeklonken en weggegraven, en er zijn meren drooggemalen.',
+    [['Het land is door aardbevingen gezakt.', 'Aardbevingen zijn niet de oorzaak van het lage land in het westen.'],
+     ['De zee heeft het land omhoog geduwd.', 'De zee heeft het land juist bedreigd; het land is gezakt.'],
+     ['Het land is in de ijstijd door ijs omlaag gedrukt.', 'Het landijs kwam in de voorlaatste ijstijd tot halverwege Nederland en duwde vooral stuwwallen op; het lage westen komt door veen.']],
+    'Door ontwatering klinkt veen in en oxideert het. Ook werd er veen afgegraven voor turf. Zo daalde het land, en meren werden drooggemalen tot polders.');
+  n3('B.1.8', 'Waarom is de bodem van de Flevopolders vruchtbaarder dan die van de Veluwe?', 'De polders bestaan uit zeeklei, de Veluwe uit zand.',
+    [['De Veluwe ligt lager dan de polders.', 'De Veluwe ligt juist hoger; het verschil zit in de grondsoort.'],
+     ['Op de Veluwe regent het minder.', 'Het regent er ongeveer even veel; zand houdt water en voedsel slecht vast.'],
+     ['In de polders schijnt de zon vaker.', 'De zon verklaart het verschil in vruchtbaarheid niet.']],
+    'Klei houdt water en voedingsstoffen goed vast. Zand laat water snel wegzakken en is arm. Daarom is de Veluwe vooral bos en heide.');
+  twee('B.1.7', 'Nederlandse landschappen', 'De Waddeneilanden hebben aan de Noordzeekant duinen en aan de Waddenzeekant kwelders.', true, 'de duinen liggen aan de zeekant, de kwelders aan de beschutte wadkant.',
+    'Het zandlandschap van Drenthe is ontstaan door afzetting van rivierklei.', false, 'het Drentse zand is in de ijstijden afgezet door ijs en wind, niet door rivieren.');
+  twee('B.1.1', 'de seizoenen', 'Als het in Nederland winter is, is het in Australië zomer.', true, 'dan is het zuidelijk halfrond naar de zon gekanteld.',
+    'Op de evenaar zijn de dagen in juni veel langer dan in december.', false, 'op de evenaar zijn dag en nacht het hele jaar ongeveer twaalf uur.');
+  jo3('B.1.3', [['Hoe verder van zee, hoe groter het verschil tussen zomer en winter.', true], ['In de bergen is het meestal warmer dan in het dal eronder.', false], ['Een koude zeestroom langs de kust maakt het klimaat droger.', true]],
+    'Hoger in de bergen is het juist kouder. Een koude zeestroom koelt de lucht af, zodat er weinig regenwolken ontstaan.');
+  vo3('B.1.8', 'Zet de ontwikkeling van het landschap in West-Nederland in de goede volgorde.', ['Na de laatste ijstijd ontstaan strandwallen en duinen langs de kust', 'Achter de duinen groeit in natte moerassen een dikke laag veen', 'Mensen graven sloten om het veen te ontwateren voor landbouw', 'Het veen klinkt in, het land daalt en er komen dijken en molens'],
+    'Eerst sloot de kust zich met duinen. Daarachter vormde zich veen. Door ontwatering daalde dat veen, zodat dijken en bemaling nodig werden.');
+
+  // ===== B.2 Bevolking en verstedelijking =====
+  n3('B.2.1', 'Wat kun je uit deze tabel afleiden over hoe dicht de landen bevolkt zijn?', 'Land A heeft de hoogste bevolkingsdichtheid.',
+    [['Land B heeft de hoogste bevolkingsdichtheid, want er wonen de meeste mensen.', 'Land B heeft wel de meeste inwoners, maar ook veel meer ruimte: 50 per km².'],
+     ['Land C heeft de hoogste bevolkingsdichtheid.', 'Land C heeft 10 inwoners per km², de laagste.'],
+     ['De drie landen zijn even dichtbevolkt.', 'De dichtheden zijn 500, 50 en 10 per km², dus sterk verschillend.']],
+    'Dichtheid = inwoners gedeeld door oppervlakte. A: 20 miljoen : 40.000 = 500. B: 100 miljoen : 2 miljoen = 50. C: 5 miljoen : 500.000 = 10.',
+    { tabel: { kop: ['Land', 'Inwoners', 'Oppervlakte (km²)'], rijen: [['A', '20 miljoen', '40.000'], ['B', '100 miljoen', '2.000.000'], ['C', '5 miljoen', '500.000']] } });
+  n3('B.2.2', 'Wat is de natuurlijke groei van deze gemeente in dat jaar?', '200',
+    [['500', 'Dat is het aantal geboorten; je moet de sterfte er nog vanaf halen.'],
+     ['600', 'Dan heb je ook de vestiging meegeteld; natuurlijke groei is alleen geboorte min sterfte.'],
+     ['-100', 'Dan heb je vestiging en vertrek gebruikt in plaats van geboorte en sterfte.']],
+    'Natuurlijke groei = geboorten min sterfte: 500 − 300 = 200. Migratie telt bij de natuurlijke groei niet mee.',
+    { ctx: 'In een gemeente werden in een jaar 500 kinderen geboren en stierven 300 mensen. Er kwamen 400 mensen wonen en er vertrokken 500.' });
+  n3('B.2.2', 'Hoeveel groeide de bevolking van die gemeente in totaal?', '100',
+    [['200', 'Dat is alleen de natuurlijke groei; het vertrekoverschot van 100 moet er nog vanaf.'],
+     ['300', 'Je hebt het vertrek bij de groei opgeteld in plaats van afgetrokken.'],
+     ['-100', 'Dat is alleen het migratiesaldo; de natuurlijke groei van 200 komt er nog bij.']],
+    'Totale groei = natuurlijke groei + migratiesaldo = (500 − 300) + (400 − 500) = 200 − 100 = 100.',
+    { ctx: 'In een gemeente werden in een jaar 500 kinderen geboren en stierven 300 mensen. Er kwamen 400 mensen wonen en er vertrokken 500.' });
+  n3('B.2.2', 'Welk gevolg van vergrijzing is het meest waarschijnlijk?', 'Er zijn meer mensen nodig in de zorg, terwijl de beroepsbevolking krimpt.',
+    [['Er zijn meer basisscholen nodig.', 'Bij vergrijzing en ontgroening zijn er juist minder kinderen.'],
+     ['De bevolking groeit sneller.', 'Bij vergrijzing groeit de bevolking langzamer of krimpt zelfs.'],
+     ['De pensioenen worden goedkoper.', 'Meer ouderen betekent juist meer kosten voor pensioenen.']],
+    'Meer ouderen vragen meer zorg en pensioen. Tegelijk zijn er minder jongeren die werken en belasting betalen.');
+  n3('B.2.2', 'Waarom daalt het aantal kinderen per vrouw als een land rijker wordt?', 'Kinderen sterven minder jong, meisjes gaan langer naar school en kinderen kosten meer.',
+    [['De overheid verbiedt grote gezinnen.', 'In de meeste landen is er geen verbod; het gaat om veranderende omstandigheden.'],
+     ['Mensen worden minder oud.', 'In rijkere landen worden mensen juist ouder.'],
+     ['Er is minder voedsel in rijke landen.', 'Er is in rijke landen juist meer voedsel.']],
+    'Als kinderen niet meer meehelpen op het land, en ouders weten dat ze blijven leven, kiezen gezinnen voor minder kinderen.');
+  n3('B.2.2', 'Welk soort migratie is dit?', 'Arbeidsmigratie',
+    [['Gezinshereniging', 'Bij gezinshereniging komt iemand naar een familielid toe; hier gaat het om werk.'],
+     ['Vluchtelingenmigratie', 'Vluchtelingen vluchten voor oorlog of vervolging, niet voor een baan.'],
+     ['Binnenlandse migratie', 'Ze verhuizen van Polen naar Nederland, dus over de grens.']],
+    'Mensen die verhuizen om werk te vinden zijn arbeidsmigranten.',
+    { ctx: 'Duizenden Polen werken in Nederlandse kassen, distributiecentra en vleesfabrieken.' });
+  n3('B.2.3', 'Hoe heet het proces waardoor rond Amsterdam plaatsen als Purmerend en Almere snel groeiden?', 'Suburbanisatie',
+    [['Urbanisatie', 'Urbanisatie is het trekken van het platteland naar de stad zelf.'],
+     ['Re-urbanisatie', 'Bij re-urbanisatie gaan mensen juist weer in de oude stad wonen.'],
+     ['Gentrificatie', 'Gentrificatie is het opknappen en duurder worden van een oude stadswijk.']],
+    'Bij suburbanisatie verhuizen mensen uit de stad naar plaatsen eromheen, maar ze blijven vaak in de stad werken.');
+  n3('B.2.3', 'Waarom gaan veel jongeren na 1990 juist weer in de grote stad wonen?', 'Er zijn veel opleidingen, banen en voorzieningen dichtbij.',
+    [['Huizen in de stad zijn goedkoper dan in een dorp.', 'Huizen in de grote stad zijn meestal juist duurder.'],
+     ['In de stad zijn meer grote tuinen.', 'In de stad zijn tuinen juist kleiner.'],
+     ['De overheid verbiedt wonen op het platteland.', 'Er is geen verbod; jongeren kiezen zelf voor de stad.']],
+    'Steden bieden hogescholen, universiteiten, werk in diensten en veel cultuur. Dat trekt vooral jonge, alleenstaande mensen.');
+  n3('B.2.3', 'Wat is een megastad?', 'Een stedelijk gebied waar meer dan tien miljoen mensen wonen',
+    [['Een stad met een grote haven', 'Een haven maakt een stad nog geen megastad.'],
+     ['De hoofdstad van een land', 'Veel hoofdsteden zijn kleiner, en veel megasteden zijn geen hoofdstad.'],
+     ['Een stad met veel hoge gebouwen', 'Hoge gebouwen zeggen niets over het aantal inwoners.']],
+    'In een megastad wonen meer dan tien miljoen mensen, zoals Tokio, Delhi, Lagos of São Paulo.');
+  n3('B.2.4', 'Welke oplossing past het best bij het probleem van de files op de A2 tussen Utrecht en Amsterdam?', 'Beter openbaar vervoer en thuiswerken, zodat minder mensen in de spits rijden',
+    [['De weg breder maken voor alleen vrachtwagens', 'Het probleem zijn vooral forenzen in de spits, niet alleen vrachtwagens.'],
+     ['Meer woningen bouwen ver van de steden', 'Dan moeten mensen juist verder rijden naar hun werk.'],
+     ['De snelweg ’s nachts sluiten', 'Files zijn er in de spits, niet ’s nachts.']],
+    'Files ontstaan doordat veel forenzen tegelijk rijden. Minder ritten in de spits helpt meer dan alleen extra asfalt.');
+  n3('B.2.4', 'Wat is een nadeel van suburbanisatie voor de oude stad?', 'Rijkere gezinnen vertrekken, waardoor de stad minder belasting binnenkrijgt.',
+    [['De oude stad wordt te druk.', 'Bij suburbanisatie vertrekken juist mensen uit de stad.'],
+     ['De oude stad krijgt te veel nieuwe woonwijken.', 'De nieuwe wijken komen juist buiten de stad.'],
+     ['De oude stad krijgt minder files.', 'Forenzen rijden juist elke dag naar de stad, dus er komen meer files.']],
+    'Als gezinnen met een goed inkomen wegtrekken, blijven vaker arme mensen achter. De stad heeft minder geld, terwijl er meer verkeer naar de stad gaat.');
+  twee('B.2.2', 'migratie', 'Oorlog en vervolging zijn voorbeelden van pushfactoren.', true, 'ze duwen mensen weg uit hun land.',
+    'Een migratiesaldo van −2000 betekent dat er 2000 meer mensen kwamen dan vertrokken.', false, 'een negatief saldo betekent dat er meer mensen vertrokken dan kwamen.');
+  twee('B.2.3', 'verstedelijking', 'Meer dan de helft van de wereldbevolking woont nu in steden.', true, 'sinds ongeveer 2007 woont wereldwijd meer dan de helft in stedelijk gebied.',
+    'In arme landen groeien de steden langzamer dan in rijke landen.', false, 'de snelste stadsgroei is er juist in arme landen in Afrika en Azië.');
+  jo3('B.2.2', [['Een bevolkingspiramide met een brede basis past bij een land met veel kinderen.', true], ['Ontgroening betekent dat het aandeel jongeren in de bevolking groeit.', false], ['In Nederland is de levensverwachting de laatste honderd jaar sterk gestegen.', true]],
+    'Ontgroening betekent dat het aandeel jongeren juist kleiner wordt.');
+  vo3('B.2.2', 'Zet de fasen van een land in de demografische transitie in volgorde, van eerste naar laatste fase.', ['Hoge geboorte, hoge sterfte, de bevolking groeit nauwelijks', 'De sterfte daalt, de geboorte blijft hoog, de bevolking groeit snel', 'Ook de geboorte daalt, de groei neemt af', 'Lage geboorte, lage sterfte, de bevolking groeit nauwelijks'],
+    'Eerst daalt de sterfte door betere zorg en voeding, later ook de geboorte. In de tussentijd groeit de bevolking snel.');
+
+  // Tweelingen: deze vragen komen nooit samen in één toets.
+  [['Wat is de natuurlijke groei van deze gemeente in dat jaar?', 'Hoeveel groeide de bevolking van die gemeente in totaal?']]
+    .forEach((g, k) => V.filter(q => g.includes(q.v)).forEach(q => { q.tw = 'tw-n3-' + (k + 1); }));
 })();
