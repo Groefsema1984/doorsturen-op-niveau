@@ -35,8 +35,8 @@ const blSes = (k, v) => { try { if (v === undefined) return sessionStorage.getIt
 // ---------- voortgang voor het startscherm ----------
 function blVoortgang(){
   if (!B || !B.niv) return null;
-  const gelezen = BL_TEKSTEN.filter(t => !t.toets && !t.instap && t.niv === B.niv && B.klaar[t.id] != null).length;
-  const per = BL_TEKSTEN.filter(t => !t.toets && !t.instap && t.niv === B.niv).length || 24;
+  const gelezen = BL_TEKSTEN.filter(t => !t.toets && !t.instap && !t.nieuws && t.niv === B.niv && B.klaar[t.id] != null).length;
+  const per = BL_TEKSTEN.filter(t => !t.toets && !t.instap && !t.nieuws && t.niv === B.niv).length || 24;
   // Feit en mening (het laatste onderdeel) pas vanaf groep 7: daarvoor gaat er geen getal mee, dan blijft die cirkel leeg.
   const d = BL_DELEN.map(x => x.vh.filter(k => k !== 'kritisch' || B.niv >= BL_KRITISCH_VANAF)).filter(v => v.length).map(v => v.reduce((a, k) => a + vhPct(k), 0) / v.length);
   return { n: B.niv, p: Math.min(100, 100 * gelezen / per), d, h: teHerhalen().length };

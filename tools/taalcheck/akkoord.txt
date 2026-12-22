@@ -33,6 +33,7 @@ DUTCH_WRONG_WORD_IN_CONTEXT_BREIN_BRIJN | brein | Een eerste oorzaak ligt in de 
 DUTCH_WRONG_WORD_IN_CONTEXT_EIS_IJS | eis | Een eis voor een vogelhuisje is: “Het moet jarenlang buiten tegen weer en wind kunnen.”
 DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | De fiets is blauw. Alleen de bel is rood.
 DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | Mijn fiets is blauw.
+DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | Neem een blauw bord met een witte fiets.
 DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | Voor op je fiets zit een wit of geel lampje.
 ECHTER_2 | Echter" | "Echter" zet de computer, die vooraf geprogrammeerd moet worden, tegenover de mens die in een flits reageert.
 ECHTER_2 | Echter" | "Echter" zet de kritiek van andere onderzoekers tegenover de conclusie dat de hersenen beslissen.
@@ -48,11 +49,20 @@ HET_JE_DIE | die | "Ze" verwijst naar de vapes, ook de vapes met een smaakje die
 JIJ_LOOP | ze ziek | Opa noemt zijn twee zusjes alleen. Of ze ziek werden, schrijft hij niet.
 KOMMA_AANHALING | , " | "De eerste" zijn de bijen, "de laatste" zijn de wespen.
 KOMMA_AANHALING | , " | Woorden die laten zien hoe zinnen met elkaar te maken hebben. "Want" geeft een reden, "daarom" een gevolg, "maar" een tegenstelling. Wie ze herkent, snapt een t
+KOMMA_AANHALING | ," | "Alleen niet meer van elkaar," zei ze, "niet in dezelfde keuken."
+KOMMA_AANHALING | ," | "Als ik dat wil," herhaalt Lina langzaam.
+KOMMA_AANHALING | ," | "Dit moet jij doen," zegt ze.
+KOMMA_AANHALING | ," | "Ga jij maar alleen," zegt ze met een schorre stem.
 KOMMA_AANHALING | ," | "Leuk dat je er bent," zei Ilse, zonder op te kijken van haar telefoon.
 KOMMA_AANHALING | ," | "Mooi rapport," zei haar vader, terwijl hij het zonder te lezen op de stapel post legde.
+KOMMA_AANHALING | ," | "Sommige verhalen hoeven niet waar te zijn om te kloppen," zei hij.
+KOMMA_AANHALING | ," | "Ze wilde het brood zelf opeten," zei hij, en heel even keek hij haar aan met ogen die precies wisten wie ze was.
 KOMMA_MAAR | toen maar | Mirthe bleef een paar minuten staan en ging toen maar weer naar huis.
+KOMMA_MAAR | ze maar | De dokter kijkt de wachtkamer rond, en Iris probeert in een fractie van een seconde zijn gezicht te lezen, als een bladzijde in een taal die ze maar half begrij
+KOMMA_MAAR | ze maar | Iris probeert het gezicht van de dokter te lezen "als een bladzijde in een taal die ze maar half begrijpt".
 LICHT_AMANDELGEUR | bericht echt | Hoe weet je of een bericht echt is?
 LICHT_AMANDELGEUR | bericht leest | Wie een bericht leest over een nieuw verband, doet er dus goed aan om kritisch te blijven.
+LICHT_AMANDELGEUR | bericht leest | Wie tijdens het fietsen of autorijden een bericht leest, kijkt seconden lang niet naar de weg.
 LICHT_AMANDELGEUR | fout krijg | Bij een fout krijg je eerst een hint en daarna de uitleg in stappen. Precies de uitleg die je straks aan kinderen geeft.
 LICHT_AMANDELGEUR | fout krijg | Bij een fout krijg je eerst een hint en daarna de uitleg in stappen. Wat fout ging, komt terug na 1, 3, 7 en 14 dagen.
 LICHT_AMANDELGEUR | fout krijg | Leren van fouten. Bij een fout krijg je eerst een tip en daarna uitleg. Aan het eind zie je welke vragen je fout had.
@@ -206,6 +216,13 @@ MORFOLOGIK_RULE_NL_NL | Excuse | Excuse me, where is the station? Met excuse me 
 MORFOLOGIK_RULE_NL_NL | Faaah | Het Kinderwoord van het Jaar 2026 is "Faaah".
 MORFOLOGIK_RULE_NL_NL | Faaah | Klopt. "Faaah" werd het Kinderwoord van het Jaar. Het was de derde keer dat die verkiezing er was.
 MORFOLOGIK_RULE_NL_NL | Fitr | Eid al Fitr
+MORFOLOGIK_RULE_NL_NL | Flexner | De echte basis lag volgens Flexner bij twee natuurkundigen die nooit aan radio hadden gedacht.
+MORFOLOGIK_RULE_NL_NL | Flexner | De schrijver bekijkt de vraag van Flexner van twee kanten: voorbeelden van nuttige ontdekkingen, maar ook het bezwaar van critici. Dat is beschouwen.
+MORFOLOGIK_RULE_NL_NL | Flexner | De vraag van Flexner is dus niet eenvoudig te beantwoorden met ja of nee.
+MORFOLOGIK_RULE_NL_NL | Flexner | De zakenman denkt dat de uitvinder van de toepassing de grootste bijdrage leverde. Flexner laat zien dat dat een misverstand is: de basis lag bij Maxwell en Her
+MORFOLOGIK_RULE_NL_NL | Flexner | Flexner begon zijn essay met een anekdote.
+MORFOLOGIK_RULE_NL_NL | Flexner | Flexner pleitte daarom niet voor het ene of het andere, maar voor ruimte.
+MORFOLOGIK_RULE_NL_NL | Flexner | Flexner was het daar niet mee eens.
 MORFOLOGIK_RULE_NL_NL | Florey | 1928 Fleming, rond 1940 Florey en Chain, 1944 Normandië en 1945 de Nobelprijs.
 MORFOLOGIK_RULE_NL_NL | Florey | Florey en Chain maken de stof zuiver
 MORFOLOGIK_RULE_NL_NL | Florey | Florey en Chain ontdekten hoe je genoeg penicilline kon maken. Dat klopt dus.
@@ -231,6 +248,7 @@ MORFOLOGIK_RULE_NL_NL | Grinch | In "How the Grinch Stole Christmas!" van Dr. Se
 MORFOLOGIK_RULE_NL_NL | Groepsoverzichtzonder | Groepsoverzichtzonder namen van studenten
 MORFOLOGIK_RULE_NL_NL | Hafen | Hafen Hamburg Marketing, overslag 2025: grootste haven van Duitsland
 MORFOLOGIK_RULE_NL_NL | Halicki | Jacek Halicki, 2024. CC0
+MORFOLOGIK_RULE_NL_NL | Harper's | In 1939 verscheen in het Amerikaanse tijdschrift Harper's Magazine een essay met een opvallende titel: "The Usefulness of Useless Knowledge".
 MORFOLOGIK_RULE_NL_NL | Harper’s | Hij tekende voor het tijdschrift Harper’s Weekly.
 MORFOLOGIK_RULE_NL_NL | Harper’s | Thomas Nast tekende de Kerstman vanaf 1863 in Harper’s Weekly. Zijn tekeningen bepaalden voor een groot deel hoe de Kerstman eruitziet.
 MORFOLOGIK_RULE_NL_NL | Hatta | Soekarno en Hatta riepen op 17 augustus 1945 de onafhankelijkheid uit. Nederland voerde daarna nog jaren oorlog en droeg pas in december 1949 de soevereiniteit 
@@ -451,6 +469,7 @@ MORFOLOGIK_RULE_NL_NL | Traiectum | Utrecht begon rond het jaar 50 als het Romei
 MORFOLOGIK_RULE_NL_NL | Très | Gebroeders Van Limburg, Très Riches Heures, 1412-1416. Publiek domein
 MORFOLOGIK_RULE_NL_NL | Tørrissen | Bjørn Christian Tørrissen, 2016. CC BY-SA 4.0
 MORFOLOGIK_RULE_NL_NL | U-dal | Een gletsjer maakt een breed U-dal. Deze rechte wand is een breuk in de aardkorst.
+MORFOLOGIK_RULE_NL_NL | Usefulness | In 1939 verscheen in het Amerikaanse tijdschrift Harper's Magazine een essay met een opvallende titel: "The Usefulness of Useless Knowledge".
 MORFOLOGIK_RULE_NL_NL | V-dal | Een V-dal wordt uitgeslepen door een rivier, niet door ijs.
 MORFOLOGIK_RULE_NL_NL | Varanasi | De Ganges (D) in India is voor hindoes een heilige rivier. In Varanasi baden pelgrims in het water.
 MORFOLOGIK_RULE_NL_NL | Varanasi | In de stad Varanasi aan de Ganges baden elke dag duizenden gelovigen in de heilige rivier.
@@ -483,6 +502,7 @@ MORFOLOGIK_RULE_NL_NL | Weihnachtsoratorium | Welke Duitse componist schreef het
 MORFOLOGIK_RULE_NL_NL | Where | Welk vraagwoord past? ... do you live? In Leeds. Antwoord: Where
 MORFOLOGIK_RULE_NL_NL | Whoville | In "How the Grinch Stole Christmas!" van Dr. Seuss wil de groene Grinch kerst stelen van de inwoners van Whoville.
 MORFOLOGIK_RULE_NL_NL | Wigilia | In Polen is de Wigilia, het diner op kerstavond, het belangrijkste. Vaak begint het als de eerste ster te zien is.
+MORFOLOGIK_RULE_NL_NL | Wiliam | Ook het bekende overzichtsonderzoek van Black en Wiliam uit 1998 concludeerde dat goede tussentijdse feedback het leren aanzienlijk verbetert.
 MORFOLOGIK_RULE_NL_NL | Xmas | Advent: Latijn adventus. Kerstmis: Christus + mis. Santa Claus: Sinterklaas. Xmas: de X is de Griekse chi.
 MORFOLOGIK_RULE_NL_NL | Xmas | Christus is in het Grieks Χριστός. De eerste letter, chi, lijkt op onze X. Xmas is dus geen nieuwe afkorting: de X staat al heel lang voor Christus.
 MORFOLOGIK_RULE_NL_NL | Xmas | De X is de Griekse letter chi. In het Grieks begint Christus (Christos) met die letter. Xmas is dus gewoon een afkorting van Christmas.
@@ -567,6 +587,7 @@ MORFOLOGIK_RULE_NL_NL | christmas | In welk land eten veel mensen met kerst een 
 MORFOLOGIK_RULE_NL_NL | compatibilisme | Alinea 2: determinisme. Alinea 3: de vrije wil. Alinea 5: compatibilisme, de middenweg.
 MORFOLOGIK_RULE_NL_NL | compatibilisme | Deze opvatting heet compatibilisme, omdat ze vrijheid en determinisme met elkaar verenigt.
 MORFOLOGIK_RULE_NL_NL | compatibilisme | Het compatibilisme verenigt vrijheid en determinisme: het brengt ze samen.
+MORFOLOGIK_RULE_NL_NL | composé | Een opmerking als "je vervoegt de passé composé nog niet goed, oefen de regel op bladzijde 34" geeft een leerling richting.
 MORFOLOGIK_RULE_NL_NL | ctx | , vraagtekst komt vaker voor: geef ctx mee)
 MORFOLOGIK_RULE_NL_NL | did | Engels groep 8: de past simple: regelmatig (played) en onregelmatig (went), was en were, did en didn't, vergelijken: bigger, the biggest, more beautiful
 MORFOLOGIK_RULE_NL_NL | did | Was en were, did en didn't
@@ -601,6 +622,7 @@ MORFOLOGIK_RULE_NL_NL | dyscalculiemodus | Is er hulp voor kinderen met dyslexie
 MORFOLOGIK_RULE_NL_NL | dyscalculiemodus | Ja. In uw account zet u per kind de dyscalculiemodus aan: extra tijd, hulpkaarten bij rekenen en uitleg in kleine stapjes. U heeft daarvoor geen verklaring nodi
 MORFOLOGIK_RULE_NL_NL | dyscalculiemodus | Ja. In uw account zet u per kind de dyslexiemodus of de dyscalculiemodus aan. Dyslexiemodus: in de meeste vakken worden de vragen voorgelezen, uw kind krijgt ex
 MORFOLOGIK_RULE_NL_NL | dyscalculiemodus | 🧩 Dyslexie- en dyscalculiemodus
+MORFOLOGIK_RULE_NL_NL | dyslexiemodus | In de dyslexiemodus staat de klok altijd uit. Neem de tijd die je nodig hebt.
 MORFOLOGIK_RULE_NL_NL | dyslexiemodus | Is er hulp voor kinderen met dyslexie of dyscalculie? Ja. In uw account zet u per kind de dyslexiemodus of de dyscalculiemodus aan.
 MORFOLOGIK_RULE_NL_NL | dyslexiemodus | Is er hulp voor kinderen met dyslexie of dyscalculie? Ja. In uw account zet u per kind de dyslexiemodus of de dyscalculiemodus aan. Dan wordt er onder meer voor
 MORFOLOGIK_RULE_NL_NL | dyslexiemodus | Ja. In uw account zet u per kind de dyslexiemodus of de dyscalculiemodus aan. Dyslexiemodus: in de meeste vakken worden de vragen voorgelezen, uw kind krijgt ex
@@ -618,6 +640,7 @@ MORFOLOGIK_RULE_NL_NL | examenbegrip | 📝 Oefenexamen lezen vmboDrie teksten e
 MORFOLOGIK_RULE_NL_NL | examenbegrippen | 7. Middelbare school: examenbegrippen en oefenexamens
 MORFOLOGIK_RULE_NL_NL | examenbegrippen | Voor vmbo, havo en vwo zijn er langere teksten, zoals beschouwingen, betogen en teksten met een tabel of staafdiagram. Uw kind leert de examenbegrippen die op h
 MORFOLOGIK_RULE_NL_NL | examenbegrippen | Zo werkt Begrijpend Lezen op Niveau: korte echte teksten, het bewijs zoeken in de tekst, hints, uitleg in drie stappen en slim herhalen. Met examenbegrippen en 
+MORFOLOGIK_RULE_NL_NL | examenlengte | 📚 Volledig oefenexamen 33 lange teksten en 3 vragen, op echte examenlengte. Een klok kan aan, als je wilt.→
 MORFOLOGIK_RULE_NL_NL | excelsis | Engelen zingen in het kerstverhaal "Gloria in excelsis Deo". Wat betekent "gloria"?
 MORFOLOGIK_RULE_NL_NL | excelsis | Gloria is Latijn voor eer. "Gloria in excelsis Deo" betekent: eer aan God in de hoge.
 MORFOLOGIK_RULE_NL_NL | excuse | Excuse me, where is the station? Met excuse me vraag je beleefd om aandacht.
@@ -683,6 +706,8 @@ MORFOLOGIK_RULE_NL_NL | kabinet-Jetten | Rijksoverheid, kabinet-Jetten beëdigd
 MORFOLOGIK_RULE_NL_NL | klassenapp | Als ik mijn leerlingen vraag hoe hun weekend was, krijg ik in de klassenapp een duim, een lachend gezichtje of hooguit "ff chillen".
 MORFOLOGIK_RULE_NL_NL | ko-ning | Zeg het woord langzaam: ko-ning. Je hoort ng.
 MORFOLOGIK_RULE_NL_NL | le | Il est né, le divin Enfant
+MORFOLOGIK_RULE_NL_NL | lesverplichtingen | Het instituut dat hij als eerste directeur leidde, werd een plek waar wetenschappers als Albert Einstein jarenlang konden werken zonder lesverplichtingen.
+MORFOLOGIK_RULE_NL_NL | lesverplichtingen | Het instituut dat hij oprichtte, werd een plek waar wetenschappers als Albert Einstein jarenlang konden werken zonder lesverplichtingen.
 MORFOLOGIK_RULE_NL_NL | lived | 've lived
 MORFOLOGIK_RULE_NL_NL | lived | ’ve lived
 MORFOLOGIK_RULE_NL_NL | lois | Uit De l’esprit des lois (1748), vrij vertaald: “Er is geen vrijheid als de rechtsprekende macht niet gescheiden is van de wetgevende en de uitvoerende macht.”
@@ -783,6 +808,10 @@ MORFOLOGIK_RULE_NL_NL | panettone | Italië: panettone. Frankrijk: bûche de No�
 MORFOLOGIK_RULE_NL_NL | pannakooi | Daarom vragen wij u om op het grasveld aan de Lindelaan een sportveldje met hekken eromheen te maken, een zogenoemde Cruyff Court of pannakooi.
 MORFOLOGIK_RULE_NL_NL | parol | Een parol is een lantaarn in de vorm van een ster. Hij stelt de ster van Bethlehem voor. De Filipijnen hebben een van de langste kersttijden ter wereld.
 MORFOLOGIK_RULE_NL_NL | parols | Waarom zie je in de Filipijnen in december overal grote, verlichte sterren (parols)?
+MORFOLOGIK_RULE_NL_NL | personale | Een personale verteller die alleen opa volgt
+MORFOLOGIK_RULE_NL_NL | personale | Een personale verteller die over Tygo vertelt
+MORFOLOGIK_RULE_NL_NL | personale | Een personale verteller die over mama vertelt
+MORFOLOGIK_RULE_NL_NL | personale | Er staat steeds "hij" en "Sem". De verteller weet wat Sem voelt en denkt. Dat noem je een personale verteller.
 MORFOLOGIK_RULE_NL_NL | photography | Marsupium photography, 2014. CC BY-SA 2.0
 MORFOLOGIK_RULE_NL_NL | plas-drasgebieden | Op plekken waar het waterpeil in het voorjaar hoog wordt gehouden, de zogenoemde plas-drasgebieden, vinden de vogels veel voedsel.
 MORFOLOGIK_RULE_NL_NL | played | De past simple: regelmatig (played) en onregelmatig (went)
@@ -803,6 +832,7 @@ MORFOLOGIK_RULE_NL_NL | pushfactor | Een pushfactor duwt je weg uit je eigen lan
 MORFOLOGIK_RULE_NL_NL | pushfactor | Een vluchteling vertelt: “In mijn stad werd gevochten en onze school werd gebombardeerd. We zijn met het hele gezin vertrokken.” Welke factor is een pushfactor 
 MORFOLOGIK_RULE_NL_NL | pushfactor | Welke factor is een pushfactor bij migratie?
 MORFOLOGIK_RULE_NL_NL | père | père noël
+MORFOLOGIK_RULE_NL_NL | radslaan | Ze fietst langs de bakker, langs het park waar ze als kind leerde radslaan, langs de school waar ze na de zomer in de vijfde klas zal zitten als ze niet wordt a
 MORFOLOGIK_RULE_NL_NL | raining | Rain is regen. It is raining betekent dat het nu regent.
 MORFOLOGIK_RULE_NL_NL | raining | Wat betekent "It is raining"?
 MORFOLOGIK_RULE_NL_NL | raining | Wat betekent "It is raining"? Antwoord: Het regent
@@ -847,6 +877,7 @@ MORFOLOGIK_RULE_NL_NL | swim | Hoe zeg je in het Engels: Hij kan zwemmen? Antwoo
 MORFOLOGIK_RULE_NL_NL | swim | Na can komt het werkwoord zonder -s: he can swim, niet he can swims.
 MORFOLOGIK_RULE_NL_NL | swims | Na can komt het werkwoord zonder -s: he can swim, niet he can swims.
 MORFOLOGIK_RULE_NL_NL | t-fouten | Mijn kind maakt in de brugklas nog veel d/t-fouten. Wat helpt?
+MORFOLOGIK_RULE_NL_NL | taakwissel | Volgens de tekst kost één enkele taakwissel veel tijd.
 MORFOLOGIK_RULE_NL_NL | table | Benoem dingen in huis in het Engels: table, chair, window.
 MORFOLOGIK_RULE_NL_NL | tegula | Een paar Latijnse woorden met hun betekenis: murus (muur), fenestra (venster), tegula (tegel), vinum (wijn).
 MORFOLOGIK_RULE_NL_NL | th | Engelse klanken: th, w en r
@@ -1074,6 +1105,7 @@ NL_MULTITOKEN_SPELLING_TWO | Mirra Andrejeva | Mirra Andrejeva won in juni Rolan
 NL_MULTITOKEN_SPELLING_TWO | Willem I | Willem I was koning tot 1840.
 NL_SIMPLE_REPLACE_ANNA_MARIA | Anna Maria | Aletta Jacobs werd in 1871 in Groningen als eerste vrouw officieel als student toegelaten. Anna Maria van Schurman volgde in 1636 al colleges in Utrecht, maar n
 NL_SIMPLE_REPLACE_DT | dt | Laat uw kind uitleggen waarom het d, t of dt schrijft. Dan ziet u of de regel klopt.
+NL_SIMPLE_REPLACE_EN_SNIJDT_ZE | en snijdt ze | Als ik het fout doe, legt ze haar hand op de mijne en snijdt ze samen met mij, langzaam, tot ik het voel.
 NL_SIMPLE_REPLACE_EN_T | en t | Taal groep 8: werkwoordsvormen met d en t (vindt, vind jij), verleden tijd meervoud (beantwoordden), bijvoeglijk gebruikt voltooid deelwoord (het verbrande broo
 NL_SIMPLE_REPLACE_EN_T | en t | Twijfelt uw kind tussen d en t? Laat het woord langer maken: hond, honden.
 NL_SIMPLE_REPLACE_EN_T | en t | Werkwoordsvormen met d en t (vindt, vind jij)
@@ -1083,7 +1115,10 @@ NL_SIMPLE_REPLACE_FF | ff | Aan iemand die je niet goed kent, schrijf je netjes 
 NL_SIMPLE_REPLACE_FF | ff | Aan iemand die je niet goed kent, schrijf je netjes en zonder woorden als "hoi" en afkortingen als "ff".
 NL_SIMPLE_REPLACE_FF | ff | Als ik mijn leerlingen vraag hoe hun weekend was, krijg ik in de klassenapp een duim, een lachend gezichtje of hooguit "ff chillen".
 NL_SIMPLE_REPLACE_FRYSLÂN | Fryslân | Dokkum ligt in Friesland (Fryslân). Het is een van de elf steden van de Elfstedentocht.
+NL_SIMPLE_REPLACE_IK_VINDT | ik vindt | De ik vindt aubergines lekkerder dan uien
 NL_SIMPLE_REPLACE_MET_WORD | met word | Taal in groep 6: werkwoordspelling met word en wordt, de verleden tijd met 't kofschip, de persoonsvorm en leenwoorden. Met voorbeelden, uitleg en tips.
+NL_SIMPLE_REPLACE_MIJNE | mijne | Als ik het fout doe, legt ze haar hand op de mijne en snijdt ze samen met mij, langzaam, tot ik het voel.
+NL_SIMPLE_REPLACE_MIJNE | mijne | Hij zei het heel langzaam, terwijl hij op zijn hurken zat, zodat zijn gezicht net zo hoog was als het mijne.
 NL_SIMPLE_REPLACE_PAARD_EN_WAGEN_ | paard en wagen. | De trein was veel sneller dan paard en wagen.
 NL_SIMPLE_REPLACE_PAARD_EN_WAGEN_ | paard en wagen. | Er volgt een tegenstelling met paard en wagen.
 NL_SIMPLE_REPLACE_ST_ | st. | Het is een schuur voor dieren. Het woord begint met st.

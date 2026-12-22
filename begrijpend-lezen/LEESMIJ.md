@@ -166,7 +166,7 @@ Review en literatuur: https://claude.ai/artifact/C6ykmv2TvQBaAQhcvYPtSA. Alle ti
 7. **Tekststructuur met vaste schema's** (`struct`, `BL_STRUCT`): opsomming, tijdsvolgorde, oorzaak-gevolg, probleem-oplossing, vergelijking, betoog (Hebert e.a. 2016). Bij elke tekst van groep 5-8 vraagt de app welk schema past.
 8. **Zeker of gok?** Eén keer per tekst schat het kind in hoe zeker het is, vóór de feedback. Het overzicht laat zien hoe vaak de inschatting klopte.
 9. **Twee teksten vergelijken** (groep 7-8, soort `twee`, veld `delen`): afzender, doel, bron en tegenstrijdigheid (Bråten e.a. 2011; Primor en Katzir 2018).
-10. **Leesplezier:** vrije leestekst zonder vragen (iets onder het eigen niveau, met 👍/👎) en boekentips per leeftijd.
+10. **Leesplezier:** vrije leestekst zonder vragen (iets onder het eigen niveau, met 👍/👎) met een boekentip voor de eigen groep, en boekentips per leeftijd. Na elke tekst kiest het kind zelf wat het hierna leest, uit drie onderwerpen (De Naeghel e.a. 2012). De keuze en de tip worden niet bewaard (test: tools/bl-keuzetest.js).
 
 Extra: **Zo doe je dat** (`BL_VOORDOEN`): per vaardigheid doet een goede lezer het hardop voor in vier denkstappen, dan oefen je samen (met de tip erbij) en dan zelf (directe instructie, Okkinga e.a. 2018).
 
