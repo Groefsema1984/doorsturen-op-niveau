@@ -760,6 +760,7 @@ function klaar(){
     <h1>${s.modus === 'herhaal' ? 'Herhaling klaar' : s.modus === 'strategie' || s.modus === 'begrip' ? 'Goed geoefend!' : 'Tekst uitgelezen'}</h1>
     <p>Je had er <b>${s.goed} van de ${n}</b> in één keer goed.</p>
     <p class="zacht">${s.goed === n ? 'Knap gelezen! Je hebt overal het bewijs gevonden.' : 'Wat nog lastig was, komt later terug in een korte nieuwe tekst. Zo onthoud je het beter.'}</p>
+    ${s.modus === 'tekst' && s.tekst.praat ? `<div class="bl-praat"><b>💬 Praat erover met iemand thuis</b><p>${esc(s.tekst.praat)}</p><p class="zacht klein">Je hoeft hier niets in te vullen. Er wordt niets bewaard.</p></div>` : ''}
     <div class="k-knoppen midden">${verder ? `<button class="on-knop on-knop-actie" id="blDoor">Lees tekst ${verder.nr}: ${esc(verder.titel)}</button>` : ''}<button class="on-knop ${verder ? 'on-knop-rand donker' : 'on-knop-actie'}" id="blThuis">Naar het overzicht</button></div></div>${voet()}`);
   if (verder) $('#blDoor').onclick = () => startTekst(verder);
   $('#blThuis').onclick = thuis;

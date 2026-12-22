@@ -73,6 +73,8 @@
   .bl-inklap{display:none}
 }
 .bl-klaar h1{margin:6px 0}
+.bl-praat{margin:14px auto;max-width:460px;text-align:left;background:#FFF6E8;border:2px solid #F28C28;border-radius:14px;padding:12px 16px}
+.bl-praat p{margin:6px 0 0}
 
 /* gatentekst, ordenen, niveautoets */
 .bl-gat{display:inline-block;min-width:5.5em;border-bottom:3px solid var(--on-vak);background:var(--on-vak-bg);border-radius:4px 4px 0 0;padding:0 .3em;text-align:center;color:var(--on-zacht);font-weight:700}
@@ -146,6 +148,7 @@
   :root:not([data-thema="licht"]) .bl-toetskaart{background:#2E2712}
   :root:not([data-thema="licht"]) .bl-schema li{background:var(--on-kaart)}
   :root:not([data-thema="licht"]) .bl-testdelen li{border-bottom-color:var(--on-lijn)}
+  :root:not([data-thema="licht"]) .bl-praat{background:#2E2712}
 }
 :root[data-thema="donker"] [data-vak="lezen"]{--on-vak-bg:#1B2547}
 .on-body .bl-vraag:has(+ .bl-stelling){border-left:0;padding-left:0;font-size:1.15rem;margin-bottom:10px}
