@@ -363,6 +363,7 @@ MORFOLOGIK_RULE_NL_NL | Nieuwswekker | NOS Jeugdjournaal, Nieuwswekker 16 januar
 MORFOLOGIK_RULE_NL_NL | Nieuwswekker | NOS Jeugdjournaal, Nieuwswekker 2026
 MORFOLOGIK_RULE_NL_NL | Nieuwswekker | NOS Jeugdjournaal, Nieuwswekker 8 mei 2026
 MORFOLOGIK_RULE_NL_NL | Niveau-app | De Op Niveau-app komt binnenkort in de App Store en Google Play. Tot die tijd zet je deze pagina op je beginscherm, dan werkt hij als een app.
+MORFOLOGIK_RULE_NL_NL | Niveau-app | Zet de Op Niveau-app op je telefoon. Daar kun je de 3 blijven spelen, en je kunt er ook alle tien de vakken oefenen.
 MORFOLOGIK_RULE_NL_NL | Nochebuena | In dat land heet de plant flor de Nochebuena: bloem van de kerstnacht.
 MORFOLOGIK_RULE_NL_NL | Nordmann-den | De Nordmann-den (Nordmannspar) is de populairste kerstboom. Hij verliest weinig naalden. Eik, berk en wilg zijn loofbomen.
 MORFOLOGIK_RULE_NL_NL | Nordmann-den | De Nordmann-den groeit van nature in het gebied rond de Kaukasus.
@@ -560,6 +561,7 @@ MORFOLOGIK_RULE_NL_NL | alkmaar | ik woon in alkmaar. Welke woorden krijgen een 
 MORFOLOGIK_RULE_NL_NL | always | I have never been to Scotland. Woordjes als never en always staan tussen have en het voltooid deelwoord.
 MORFOLOGIK_RULE_NL_NL | an | A of an? ... apple Antwoord: an apple
 MORFOLOGIK_RULE_NL_NL | any | There is, there are, some en any
+MORFOLOGIK_RULE_NL_NL | apparaatnummer | Als je oefent op op-niveau.nl, sturen we per antwoord alleen een vraagcode en of het antwoord goed of fout was. De vraagcode zegt alleen welk onderdeel en welke
 MORFOLOGIK_RULE_NL_NL | apple | A of an? ... apple
 MORFOLOGIK_RULE_NL_NL | apple | A of an? ... apple Antwoord: an apple
 MORFOLOGIK_RULE_NL_NL | apple | Begint het woord met een klinkerklank, zoals de a van apple? Dan schrijf je an.
@@ -691,6 +693,7 @@ MORFOLOGIK_RULE_NL_NL | four | One, two, three, four: één, twee, drie, vier.
 MORFOLOGIK_RULE_NL_NL | gaverder | Pabo op Niveau: oefen 20 minuten. 3#gaverder
 MORFOLOGIK_RULE_NL_NL | gepseudonimiseerd | Op Niveau is vanaf het begin zo gebouwd dat er geen namen van leerlingen nodig zijn. Een leerling is een willekeurig nummer in de groep (gepseudonimiseerd).
 MORFOLOGIK_RULE_NL_NL | gepseudonimiseerd | Op Niveau slaat geen namen van kinderen op. Voortgang staat onder een willekeurig nummer (gepseudonimiseerd), en we tonen alleen groepscijfers.
+MORFOLOGIK_RULE_NL_NL | gepseudonimiseerd | Welke gegevens slaat Op Niveau op? Van studenten geen namen, geen e-mailadressen en geen studentnummers. Wel anonieme tellingen per vraag. Bij wie meedoet met h
 MORFOLOGIK_RULE_NL_NL | gezell | Schrijf goed: een gezell... feest (-ig of -lijk)
 MORFOLOGIK_RULE_NL_NL | gezell | Schrijf goed: een gezell... feest (-ig of -lijk) Antwoord: gezellig
 MORFOLOGIK_RULE_NL_NL | going | De toekomst met going to
@@ -1088,6 +1091,7 @@ NL_CHECKCASE_OPA | Opa | In alinea 2 staat: "Opa keek me aan alsof ik had voorge
 NL_CHECKCASE_OPA | Opa | Wij vieren Kerst bij Opa en Oma.
 NL_CHECKCASE_PABO | Pabo | Contact · Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Demo groepsoverzicht · Pabo op Niveau voor opleidingen
+NL_CHECKCASE_PABO | Pabo | Dit artikel geldt voor een opleiding die van ons een groepscode en een docentcode krijgt voor het groepsoverzicht van Pabo op Niveau. Studenten doen vrijwillig 
 NL_CHECKCASE_PABO | Pabo | Doe de gratis instaptoetsZo werkt Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Geen garantie op slagen: Pabo op Niveau helpt u oefenen, maar we garanderen niet dat u de toets haalt.
 NL_CHECKCASE_PABO | Pabo | Gratis oefentoets pabo-rekentoets (RWT) met uitwerking · Pabo op Niveau
@@ -1127,6 +1131,7 @@ NL_CHECKCASE_PABO | Pabo | Pabo-rekentoets (RWT) oefenen: grafieken, tabellen, f
 NL_CHECKCASE_PABO | Pabo | Pabo-rekentoets (RWT) oefenen: hele getallen, rekenvolgorde en schatten · Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Pabo-rekentoets (RWT) oefenen: meten, meetkunde, oppervlakte en inhoud · Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Pabo-rekentoets (RWT) oefenen: procenten, breuken, kommagetallen en verhoudingen · Pabo op Niveau
+NL_CHECKCASE_PABO | Pabo | Per toets ziet u hoeveel studenten van deze groep de laatste 3 dagen actief waren op Pabo op Niveau (ze openden de site en deden eerder de instaptoets van die t
 NL_CHECKCASE_PABO | Pabo | Privacy bij Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Privacy · Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Rekentoets pabo oefenen · gratis instaptoets en proeftoets · Pabo op Niveau
