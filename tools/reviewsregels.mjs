@@ -3,11 +3,12 @@
 // maar niets waaraan een kind, gezin of school te herkennen is.
 export const BRONNEN = ['Google Play', 'App Store', 'e-mail'];
 export const VELDEN = ['tekst', 'sterren', 'bron', 'maand', 'toestemming', 'nagekeken'];
-// Woorden met een hoofdletter midden in een zin die wel mogen (onze eigen namen en bekende apparaten/winkels).
-const TOEGESTAAN = ['Op Niveau', 'Rekenen', 'Taal', 'Topo', 'Typen', 'Engels', 'Begrijpend Lezen', 'Geschiedenis',
-  'Natuur', 'Techniek', 'Verkeer', 'Burgerschap', 'Compleet', 'Slimme Start', 'Instaptoets', 'Google Play', 'App Store',
-  'Google', 'Apple', 'iPad', 'iPhone', 'Android', 'Chromebook', 'Nederland', 'Nederlands', 'Cito', 'Ik', 'Wij', 'We'];
-const GETALWOORD = '(een|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf|dertien|veertien|vijftien|zestien|zeventien|achttien)';
+// De check is een vangnet voor grove dingen (nummers, adressen, links, leeftijd, groep + school).
+// Namen van kinderen, plaatsen en scholen vangt hij NIET betrouwbaar: daarvoor is het vinkje nagekeken: true
+// van een mens verplicht (keuring Onderwijskwaliteit 23-12, r2).
+const GETALWOORD = '(twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf|dertien|veertien|vijftien|zestien|zeventien|achttien)';
+const KINDWOORD = '(kind|kindje|zoon|zoontje|dochter|dochtertje|meisje|jongen|broer|zus)';
+const SCHOOLWOORD = /(school|\b(obs|cbs|rkbs|pcbs|ibs|kbs|sbo|juf|meester|leerkracht|docent|mentor)\b)/i;
 
 export function maandGeldig(m, nu = new Date()) {
   if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(m || '')) return false;
@@ -28,17 +29,16 @@ export function controleerReview(r, nu = new Date()) {
   if (t.trim().length < 10 || t.length > 400) f.push('tekst 10 tot 400 tekens');
   if (/[<>{}]/.test(t)) f.push('tekst bevat code');
   if (/@|https?:|www\.|\b[a-z0-9-]+\.(nl|com|be|org|net|eu|info|io|app|de)\b/i.test(t)) f.push('tekst bevat een adres of link');
-  if (/\+\s?\d|\d[\d\s().-]{5,}\d/.test(t)) f.push('tekst bevat een (telefoon)nummer');
-  if (/\b\d{4}\s?[a-z]{2}\b/i.test(t)) f.push('tekst bevat een postcode');
-  if (/(straat|weg|laan|plein|singel|gracht|kade|dijk|hof|pad)\s+\d/i.test(t)) f.push('tekst bevat een adres');
-  if (/\b(groep|klas)\b/i.test(t) && /(school|juf\b|meester\b|leerkracht|docent)/i.test(t)) f.push('noemt groep en school: kind kan herkenbaar worden');
-  if (new RegExp('\\b(\\d+|' + GETALWOORD + ')[\\s-]*(jaar|jarig|jarige)\\b', 'i').test(t)) f.push('tekst noemt een leeftijd');
-  if (/\b(familie|fam\.|gezin)\s+[A-Za-zÀ-ÿ]/.test(t) && /\b(familie|fam\.|gezin)\s+(van\s+)?[A-ZÀ-Ý]/.test(t)) f.push('tekst noemt een familienaam');
-  // Hoofdletterwoord midden in een zin = mogelijk een naam, plaats of school.
-  let rest = t; TOEGESTAAN.forEach(w => { rest = rest.split(w).join('') });
-  const woorden = rest.match(/(?:^|[^.!?:\s"'“(])\s+([A-ZÀ-Ý][\wÀ-ÿ'-]*)/g) || [];
-  const namen = woorden.map(w => w.trim().split(/\s+/).pop()).filter(w => /^[A-ZÀ-Ý]/.test(w));
-  if (namen.length) f.push('hoofdletterwoord midden in een zin (naam, plaats of school?): ' + namen.join(', '));
+  if (/\+\s?\d|\d(?:[\s().-]?\d){8,}/.test(t)) f.push('tekst bevat een (telefoon)nummer');
+  if (/apenstaartje|\b(insta|instagram|tiktok|facebook|fb|snapchat)\s*[:@]/i.test(t)) f.push('tekst bevat een account of verhuld adres');
+  if (/\b[1-9]\d{3}\s?[A-Z]{2}\b|\b[1-9]\d{3}[a-z]{2}\b/.test(t)) f.push('tekst bevat een postcode');
+  if (/(straat|laan|plein|singel|gracht|kade|steeg|dreef)\s+\d/i.test(t)) f.push('tekst bevat een adres');
+  const groep = /\b(groep|klas)\b|\b(in|zit)\s+[1-8]\s?[a-d]\b/i;
+  if (/\b(in|zit)\s+[1-8]\s?[a-d]\b/i.test(t)) f.push('tekst noemt een klas (zoals 5b)');
+  if (groep.test(t) && SCHOOLWOORD.test(t)) f.push('noemt groep en school: kind kan herkenbaar worden');
+  if (/\b(obs|cbs|rkbs|pcbs|ibs|kbs|sbo)\b/i.test(t)) f.push('tekst noemt een school');
+  if (new RegExp('\\b(\\d{1,2}|' + GETALWOORD + ')[\\s-]*(jaar|jarig|jarige)\\b', 'i').test(t) ||
+      new RegExp('\\b' + KINDWOORD + '\\s+(van\\s+)?(\\(\\s*\\d{1,2}\\s*\\)|\\d{1,2}\\b|' + GETALWOORD + '\\b)', 'i').test(t)) f.push('tekst noemt een leeftijd');
   return f;
 }
 

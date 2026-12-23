@@ -16,7 +16,7 @@
   geldig.forEach(function (r) {
     var fig = document.createElement('figure'); fig.className = 'vp-review';
     if (r.sterren) { var st = document.createElement('div'); st.className = 'vp-sterren'; st.textContent = '★★★★★'.slice(0, r.sterren) + '☆☆☆☆☆'.slice(0, 5 - r.sterren); st.setAttribute('aria-label', r.sterren + ' van de 5 sterren'); fig.appendChild(st) }
-    var q = document.createElement('blockquote'); q.textContent = '"' + r.tekst.trim() + '"'; fig.appendChild(q);
+    var q = document.createElement('blockquote'); q.textContent = '\u201C' + r.tekst.trim() + '\u201D'; fig.appendChild(q);
     var m = r.maand.split('-'), cap = document.createElement('figcaption');
     cap.textContent = 'Een ouder, ' + r.bron + ', ' + MAANDEN[+m[1] - 1] + ' ' + m[0];
     fig.appendChild(cap); lijst.appendChild(fig);
