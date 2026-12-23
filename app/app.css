@@ -124,7 +124,8 @@ button{font:inherit}
 .k-catknop small{color:var(--on-zacht);font-size:.78rem}
 .k-tip{background:#FFF8E1;border-color:#F3E2A8;font-size:.92rem}
 .k-brug{font-size:.92rem}
-.k-brug a{color:var(--on-navy-2);font-weight:700}
+.k-brug a:not(.on-knop){color:var(--on-navy-2);font-weight:700}
+.k-brug .k-ouder{display:block;margin-top:8px}
 .sterretje{font-size:.78rem;color:var(--on-zacht);margin-top:22px}
 .k-wis{text-align:center;margin:0}
 .k-melding{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--on-navy);color:#fff;padding:10px 16px;border-radius:10px;z-index:90;max-width:90vw;font-size:.9rem}
@@ -173,7 +174,7 @@ button{font:inherit}
 @media (prefers-color-scheme:dark){
   :root:not([data-thema="licht"]) .k-optie.kies{background:#1E2D5C;border-color:#7B9BF0}
   :root:not([data-thema="licht"]) .k-tip{background:#2E2712;border-color:#5C4A1A}
-  :root:not([data-thema="licht"]) .app-terug a,:root:not([data-thema="licht"]) .k-opnieuw,:root:not([data-thema="licht"]) .k-brug a,:root:not([data-thema="licht"]) .s-watis{color:#A9BEF5}
+  :root:not([data-thema="licht"]) .app-terug a,:root:not([data-thema="licht"]) .k-opnieuw,:root:not([data-thema="licht"]) .k-brug a:not(.on-knop),:root:not([data-thema="licht"]) .s-watis{color:#A9BEF5}
 }
 /* Jaaroverzicht 2026: eigen kleur op het startscherm, plaatjes bij vragen en de klassikale stand (digibord) */
 .s-nieuwjaar{background:linear-gradient(125deg,#2A1B5E,#4B2FA0 55%,#0C1D48);margin-bottom:12px}
