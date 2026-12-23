@@ -445,7 +445,7 @@ const OT_VRAGEN = {
    [
     "In Nederland leven ruim driehonderdvijftig soorten bijen.",
     "De honingbij is er maar één van.",
-    "Bijna alle andere soorten zijn wilde bijen, en de helft daarvan is bedreigd.",
+    "Alle andere soorten zijn wilde bijen, en de helft daarvan is bedreigd.",
     "De honingbij is daarentegen niet bedreigd, want imkers zorgen goed voor haar.",
     "Bekende wilde bijen zijn bijvoorbeeld hommels, zandbijen en metselbijen.",
     "De meeste wilde bijen leven niet in een volk, maar alleen."
