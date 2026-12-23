@@ -38,7 +38,9 @@ const UITLEG = { 'Rekenen': 'https://rekenenopniveau.nl/uitleg/', 'Taal': 'https
   'Geschiedenis': 'https://geschiedenisopniveau.nl/uitleg/', 'Verkeer': 'https://verkeeropniveau.nl/uitleg/', 'Begrijpend Lezen': 'begrijpend-lezen/uitleg/' };
 {
   const h = lees('index.html');
-  const blok = h.slice(h.indexOf('id="vakken"'), h.indexOf('</section>', h.indexOf('id="vakken"')));
+  const blokAlles = h.slice(h.indexOf('id="vakken"'), h.indexOf('</section>', h.indexOf('id="vakken"')))
+  // Een vakkaart met hidden (nieuw vak dat nog niet live is) telt niet mee.
+  const blok = blokAlles.replace(/<div class="vp-vak"[^>]*\shidden[^>]*>.*?<\/div>/g, '');
   if (/class="vp-vk-doe"|>Instaptoets</.test(blok)) fout('index.html', 'vakkaarten hebben nog een knop Instaptoets');
   const uit = [...blok.matchAll(/<a class="vp-vk-uitleg" href="([^"]*)">([^<]*)<\/a>/g)].map(m => ({ href: ont(m[1]), t: ont(m[2]) }));
   if (uit.length !== 10) fout('index.html', `${uit.length} Meer over-knoppen, verwacht 10`);
