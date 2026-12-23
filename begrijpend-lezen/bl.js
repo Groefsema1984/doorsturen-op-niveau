@@ -649,6 +649,7 @@ function kiesToets(knop, k){
 function antwoordToets(q, goed, k, gegeven){
   if (SES.klaar) return;
   SES.klaar = true; SES.res.push(goed);
+  if (typeof blTel === 'function') blTel(goed);   // weekoverzicht ouder
   const tekst = SES.item.tekst;
   if (goed) SES.goed++;
   else SES.mis.push({ tekst, q, vh: q.vh || tekst.vh, gegeven: gegeven || gegevenTekst(q, k, tekst) });
@@ -695,6 +696,7 @@ function afronden(goed, vh, fb){
   else if (!SES.isExtra) vhNaVraag(vh, telt);
   if (!SES.isExtra && telt) SES.goed++;
   if (!SES.isExtra) SES.res.push(telt);
+  if (typeof blTel === 'function') blTel(telt);   // weekoverzicht ouder
   const vandaag = new Date().toISOString().slice(0, 10); if (!B.dagen.includes(vandaag)) B.dagen = B.dagen.concat(vandaag).slice(-60);
   blBewaar();
   const knoppen = [];

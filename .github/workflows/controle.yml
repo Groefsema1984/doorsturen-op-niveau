@@ -79,6 +79,7 @@ jobs:
           node tools/bl-leesnorm.js
           node tools/bl-nakijktest.js
           node tools/bl-voorleestest.js
+          node tools/bl-weektellingtest.js
       - name: Lanceercheck (donkere telefoon, geen naamvraag, koppellink twee keer)
         run: |
           python3 -m http.server 8799 --bind 127.0.0.1 >/dev/null 2>&1 &
