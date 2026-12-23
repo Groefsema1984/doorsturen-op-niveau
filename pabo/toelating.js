@@ -22,6 +22,7 @@
   function lees() { try { return JSON.parse(localStorage.getItem(T.sleutel)) || { g: {} }; } catch (e) { return { g: {} }; } }
   function bewaar(d) { try { localStorage.setItem(T.sleutel, JSON.stringify(d)); } catch (e) { /* privémodus: dan zonder bewaren */ } }
   function noteer(q, goed, oefenen) {
+    if (window.PTEL) PTEL.tel(T.sleutel.split('-')[1], q, goed);   // anoniem: alleen een vraagcode en goed/fout (tellen.js)
     const d = lees(), e = d.g[q.groep] || { g: 0, f: 0, laatste: [], fout: [] };
     goed ? e.g++ : e.f++; e.laatste = (e.laatste || []).concat(goed ? 1 : 0).slice(-8);
     const fout = new Set(e.fout || []); goed ? fout.delete(q.nr) : fout.add(q.nr); e.fout = [...fout].slice(-30);
@@ -44,6 +45,8 @@
     const v = Object.assign({}, q);
     if (q.soort === 'mc') v.opties = q.vast ? q.opties.slice() : schud(q.opties);
     if (q.soort === 'volgorde') v.pool = schud(q.items.map((_, i) => i));
+    // Juist/onjuist: de stellingen komen elke keer in een andere volgorde, zodat er geen vast patroon is (keuring 22-12).
+    if (q.soort === 'jo') v.stellingen = schud(q.stellingen);
     return v;
   }
   function antwoordVak(q) {
@@ -108,7 +111,9 @@
   }
   // Uitleg bij een foute keuze (q.fu: { 'foute optie': 'waarom die niet klopt' }).
   const foutUitleg = (q, inv) => q.soort === 'mc' && inv != null && q.fu && q.fu[q.opties[inv]] || '';
-  const uitlegHtml = (q, inv) => `<div class="p-fb uitleg">${foutUitleg(q, inv) ? `<p class="p-waarom"><b>Waarom “${esc(q.opties[inv])}” niet klopt:</b> ${esc(foutUitleg(q, inv))}</p>` : ''}<b>Het goede antwoord: ${esc(antwoordTekst(q))}</b><p>${esc(q.uitleg)}</p><p class="zacht p-klein">Leerdoel ${esc(q.ld)}: ${esc(T.doelen[q.ld] || '')}</p></div>`;
+  // Leerstof per onderdeel (grote ronde 22-12): na een fout kun je de samenvatting van het onderdeel lezen op /pabo/<vak>/leerstof/.
+  const lsLink = q => { const g = GROEP[q.groep]; return g ? `<p class="p-lslink"><a href="leerstof/#${g.id.replace(/\./g, '-')}" target="_blank" rel="noopener">Lees de leerstof: ${esc(g.naam)}</a></p>` : ''; };
+  const uitlegHtml = (q, inv) => `<div class="p-fb uitleg">${foutUitleg(q, inv) ? `<p class="p-waarom"><b>Waarom “${esc(q.opties[inv])}” niet klopt:</b> ${esc(foutUitleg(q, inv))}</p>` : ''}<b>Het goede antwoord: ${esc(antwoordTekst(q))}</b><p>${esc(q.uitleg)}</p><p class="zacht p-klein">Leerdoel ${esc(q.ld)}: ${esc(T.doelen[q.ld] || '')}</p>${lsLink(q)}</div>`;
 
   // ---------- menu ----------
   function herhaalKnop(lijst) {
@@ -125,7 +130,7 @@
   // ---------- oefenen ----------
   function oefenOverzicht() {
     S = null;
-    let h = `<div class="p-kaart"><h2>Oefenen per ${esc(T.groepWoord)}</h2><p class="zacht">Kies een onderdeel. Je krijgt 10 vragen, met uitleg na elk antwoord. Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. Maak je 4 van de 5 vragen goed, dan ga je een niveau omhoog. Gaat het vaak mis, dan zakt het niveau even. Een groene stip betekent: de laatste vragen gingen bijna allemaal goed.</p>`;
+    let h = `<div class="p-kaart"><h2>Oefenen per ${esc(T.groepWoord)}</h2><p class="zacht">Kies een onderdeel. Je krijgt 10 vragen, met uitleg na elk antwoord. Elk onderdeel heeft drie niveaus: basis, toetsniveau en toetsklaar. Maak je 4 van de 5 vragen goed, dan ga je een niveau omhoog. Gaat het vaak mis, dan zakt het niveau even. Een groene stip betekent: de laatste vragen gingen bijna allemaal goed.</p><p class="p-klein"><a href="leerstof/" target="_blank" rel="noopener">Lees eerst de leerstof per onderdeel</a></p>`;
     const zwak = T.groepen.filter(g => status(g.id) === 'rood' || status(g.id) === 'oranje');
     if (zwak.length) h += `<p><button type="button" class="on-knop on-knop-actie" id="pZwak">Oefen mijn ${zwak.length} zwakke ${zwak.length === 1 ? 'onderdeel' : 'onderdelen'}</button></p>`;
     for (const [dm, naam] of Object.entries(T.domeinen)) {
@@ -156,7 +161,9 @@
     if (!passend.length) passend = pool;
     passend = schud(passend).sort((x, y) => (fout.has(y.nr) ? 1 : 0) - (fout.has(x.nr) ? 1 : 0) || (y.beeld ? 1 : 0) - (x.beeld ? 1 : 0));
     const tweeMc = S.vorige.length >= 2 && S.vorige.slice(-2).every(x => x === 'mc');
-    let q = tweeMc ? passend.find(x => x.soort !== 'mc') || pool.find(x => x.soort !== 'mc' && Math.abs('btv'.indexOf(x.niv) - (n - 1)) <= 1) : null;
+    // Na twee meerkeuzevragen komt een andere vorm: eerst op dit niveau, anders het dichtstbijzijnde niveau in dit onderdeel.
+    const afstand = x => Math.abs('btv'.indexOf(x.niv) - (n - 1));
+    let q = tweeMc ? passend.find(x => x.soort !== 'mc') || pool.filter(x => x.soort !== 'mc').sort((x, y) => afstand(x) - afstand(y))[0] : null;
     q = q || passend[0];
     S.gehad.add(q.nr); if (q.tw) S.tw.add(q.tw); S.vorige.push(q.soort); S.niv = n;
     return maak(q);
@@ -353,7 +360,7 @@
       <h3 class="p-domein">Per ${esc(T.groepWoord)}</h3>
       <div class="p-uitslag">${T.groepen.map(g => rij(g.id, `${g.id} ${g.naam}`)).join('')}</div>
       <p>${esc(advies)}</p>
-      <p class="zacht p-klein">Dit is een indicatie op basis van onze eigen oefenvragen, geen officiële score. Groen betekent 80% of meer goed, oranje 60 tot 80%.</p>
+      <p class="zacht p-klein">Dit is een indicatie op basis van onze eigen oefenvragen, geen officiële score. Groen betekent 80% of meer goed, oranje 60 tot 80%. 80% is ons oefendoel, zodat je met marge slaagt. De echte toets heeft een eigen grens, en die kunnen we nog niet omrekenen.</p>
       <div class="p-knoppen">${window.PH && PH.alles ? '<a class="on-knop on-knop-actie" href="#gaverder">Ga verder met oefenen</a>' : '<a class="on-knop on-knop-actie" href="../toegang.html">Oefen verder met volledige toegang</a>'}<a class="on-knop on-knop-rand" href="#">Terug naar het overzicht</a></div>
     </div>
     ${fouten.length ? `<div class="p-kaart p-fouten"><h2>Bekijk je fouten (${fouten.length})</h2>${fouten.map(a => `<details><summary>${a.q.groep} ${esc(GROEP[a.q.groep].naam)}</summary>${bron(a.q)}<p class="p-vraag">${esc(a.q.v)}</p><p>Jouw antwoord: ${a.inv != null ? esc(invoerTekst(a.q, a.inv)) : '<i>niets gekozen</i>'}</p>${uitlegHtml(a.q, a.inv)}</details>`).join('')}</div>` : ''}`;
