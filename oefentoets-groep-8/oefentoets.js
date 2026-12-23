@@ -8,7 +8,7 @@
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) };
   var kaal = function (s) { return String(s || '').replace(/<span class="gat"><\/span>/g, '___').replace(/<br\s*\/?>|<\/(p|div|li|tr|td|th)>/gi, ' ').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim() };
   var DEEL = { lezen: 'Lezen', taal: 'Taalverzorging', rekenen: 'Rekenen' };
-  // volgorde zoals de doorstroomtoets: lezen, taalverzorging, rekenen
+  // volgorde: lezen, taalverzorging, rekenen
   var LIJST = [];
   V.lezen.vragen.forEach(function (q, i) { LIJST.push({ deel: 'lezen', q: q, nr: i }) });
   V.taal.forEach(function (q) { LIJST.push({ deel: 'taal', q: q }) });
@@ -47,6 +47,12 @@
       }).join('') + '</p>';
     }).join('') + '</div>';
   }
+  function alleenVraag(html) {
+    var d = document.createElement('div'); d.innerHTML = String(html || '').replace(/<span class="gat"><\/span>/g, '___').replace(/<br\s*\/?>/g, ' ');
+    [].forEach.call(d.querySelectorAll('.bron,.fig,svg'), function (e) { e.remove() });
+    [].forEach.call(d.querySelectorAll('.breuk'), function (e) { var t = e.querySelector('sup'), n = e.querySelector('sub'); if (t && n) e.textContent = ' ' + t.textContent + '/' + n.textContent + ' ' });
+    return d.textContent.replace(/\s+/g, ' ').replace(/\s([.,?!])/g, '$1').trim();
+  }
   function scherm(html) { ot.innerHTML = html; window.scrollTo(0, Math.max(0, ot.getBoundingClientRect().top + window.scrollY - 90)); }
   function vraag() {
     var x = LIJST[S.i], q = x.q, n = LIJST.length, h = '';
@@ -66,6 +72,9 @@
     }
     h += '<p class="ot-terug">' + (S.i > 0 ? '<button type="button" class="k-link" id="otVorige">← Vorige vraag</button>' : '') + '</p>';
     scherm(h);
+    var eerder = S.antw[S.i];
+    [].forEach.call(ot.querySelectorAll('.ot-optie'), function (b) { if (eerder != null && String(eerder) === b.dataset.i) { b.classList.add('ot-gekozen'); b.setAttribute('aria-pressed', 'true') } });
+    [].forEach.call(ot.querySelectorAll('.ot-zin'), function (b) { if (eerder && eerder[0] === +b.dataset.a && eerder[1] === +b.dataset.z) b.classList.add('ot-gekozen') });
     [].forEach.call(ot.querySelectorAll('.ot-optie'), function (b) { b.onclick = function () { var d = b.dataset.i; antwoord(/^\d+$/.test(d) ? +d : d) } });
     [].forEach.call(ot.querySelectorAll('.ot-zin'), function (b) { b.onclick = function () { antwoord([+b.dataset.a, +b.dataset.z]) } });
     var f = $('#otForm'); if (f) { var inp = $('#otIn'); if (S.antw[S.i] != null) inp.value = S.antw[S.i]; inp.focus(); f.onsubmit = function (e) { e.preventDefault(); if (!inp.value.trim()) { inp.focus(); return } antwoord(inp.value.trim()) } }
@@ -74,15 +83,15 @@
   function antwoord(a) { S.antw[S.i] = a; S.i++; if (S.i < LIJST.length) vraag(); else uitslag() }
   var TIPS = {
     rekenen: ['Laat uw kind bij een verhaalsom eerst in eigen woorden zeggen wat er gevraagd wordt.', 'Reken samen met echte dingen: korting in de winkel, een treinreis, een recept voor meer personen.', 'Oefen vaak en kort, bijvoorbeeld tien minuten per dag, en laat uw kind een fout opnieuw proberen.'],
-    taal: ['Laat uw kind bij een werkwoord eerst de persoonsvorm zoeken en de tijd bepalen.', 'Lees een eigen tekst samen hardop terug; zo vallen fouten sneller op.', 'Oefen een paar woorden per keer, en herhaal ze een paar dagen later nog eens.'],
-    lezen: ['Lees samen een krantenbericht en vraag: wat is het belangrijkste dat de schrijver wil zeggen?', 'Laat uw kind bij een vraag het stukje in de tekst aanwijzen waar het antwoord staat.', 'Lees elke dag een kwartier iets wat uw kind leuk vindt. Dat helpt meer dan één lange oefensessie.']
+    taal: ['Laat uw kind bij een werkwoord eerst kijken: is het de persoonsvorm, of een voltooid deelwoord? Kies dan de regel.', 'Lees een eigen tekst samen hardop terug; zo vallen fouten sneller op.', 'Oefen elke keer een paar lastige woorden en herhaal ze een paar dagen later.'],
+    lezen: ['Lees samen een nieuwsbericht voor kinderen en vraag: wat is het belangrijkste dat de schrijver wil zeggen?', 'Laat uw kind bij een vraag het stukje in de tekst aanwijzen waar het antwoord staat.', 'Lees elke dag een kwartier iets wat uw kind leuk vindt. Dat helpt meer dan één lange oefensessie.']
   };
   function goedTekst(x) {
     var q = x.q;
     if (x.deel === 'lezen') {
       if (q.vorm === 'mc') return q.o.find(function (o) { return o.ok }).t;
       if (q.vorm === 'wn') return { waar: 'Waar', niet: 'Niet waar', staat: 'Staat niet in de tekst' }[q.ok];
-      var p = q.ok[0]; return '"' + V.lezen.al[p[0]][p[1]] + '"';
+      var p = q.ok[0]; return (q.ok.length > 1 ? 'bijvoorbeeld ' : '') + '"' + V.lezen.al[p[0]][p[1]] + '"';
     }
     if (q.vorm === 'mc') return q.opties.find(function (o) { return o.goed }).t;
     var w = typeof q.antw === 'number' ? (q.eenheid === '€' ? q.antw.toFixed(2) : String(q.antw)).replace('.', ',') : String(q.antw);
@@ -91,23 +100,29 @@
   function uitslag() {
     tel('oefentoets-groep-8-af');
     var per = { lezen: [0, 0], taal: [0, 0], rekenen: [0, 0] }, fout = [];
-    LIJST.forEach(function (x, i) { var ok = klopt(x, S.antw[i]); per[x.deel][1]++; if (ok) per[x.deel][0]++; else fout.push(x) });
-    // tips voor het onderdeel met de laagste score
-    var zwak = Object.keys(per).sort(function (a, b) { return per[a][0] / per[a][1] - per[b][0] / per[b][1] })[0];
-    var h = '<article class="verhaal ot-uitslag"><h2>Je uitslag</h2><div class="ot-scores">' + Object.keys(per).map(function (d) {
+    LIJST.forEach(function (x, i) { var ok = klopt(x, S.antw[i]); per[x.deel][1]++; if (ok) per[x.deel][0]++; else fout.push({ x: x, a: S.antw[i] }) });
+    // tips voor het onderdeel met de meeste fouten; bij gelijke stand de laagste score
+    var mis = function (d) { return per[d][1] - per[d][0] };
+    var zwak = Object.keys(per).sort(function (a, b) { return mis(b) - mis(a) || per[a][0] / per[a][1] - per[b][0] / per[b][1] })[0];
+    var h = '<article class="verhaal ot-uitslag"><h2>De uitslag</h2><div class="ot-scores">' + Object.keys(per).map(function (d) {
       var p = per[d], pct = Math.round(p[0] / p[1] * 100);
       return '<div class="ot-score"><b>' + DEEL[d] + '</b><span class="ot-getal">' + p[0] + ' van de ' + p[1] + '</span><span class="ot-balk"><span class="ot-b' + Math.round(pct / 5) + '"></span></span></div>';
     }).join('') + '</div>';
-    h += '<p class="ot-let">Dit is een oefentoets, geen officiële toets. De uitslag zegt iets over deze 28 vragen. Hij voorspelt geen schooladvies.</p>';
-    h += '<h2>Drie tips voor thuis: ' + DEEL[zwak].toLowerCase() + '</h2><ol>' + TIPS[zwak].map(function (t) { return '<li>' + esc(t) + '</li>' }).join('') + '</ol>';
-    h += '<div class="ot-verder"><h2>Verder oefenen op het eigen niveau?</h2><p>Met Op Niveau oefent uw kind elke dag kort rekenen, taal, begrijpend lezen en nog zeven andere vakken. Maakt het een fout, dan legt de app het uit en onthoudt hij wat het nog moet herhalen.</p><p class="knoppen"><a class="on-knop on-knop-actie" id="otAanmelden" href="../account.html?aanmelden=1">Start 7 dagen gratis</a></p></div>';
+    h += '<p class="ot-let">Dit is een oefentoets, geen officiële toets. De uitslag zegt iets over deze ' + LIJST.length + ' vragen. Hij voorspelt geen schooladvies.</p>';
+    if (fout.length) h += '<h2>Drie tips voor thuis: ' + DEEL[zwak].toLowerCase() + '</h2><ol>' + TIPS[zwak].map(function (t) { return '<li>' + esc(t) + '</li>' }).join('') + '</ol>';
+    else h += '<p><b>Alle vragen goed. Knap gedaan!</b> Blijf kort en vaak oefenen, dan blijft het ook goed gaan.</p>';
+    h += '<div class="ot-verder"><h2>Verder oefenen op het eigen niveau?</h2><p>Met Op Niveau oefent uw kind elke dag kort rekenen, taal, begrijpend lezen en nog zeven andere vakken. Bij een fout krijgt uw kind uitleg. De app onthoudt wat het nog moet herhalen.</p><p class="knoppen"><a class="on-knop on-knop-actie" id="otAanmelden" href="../account.html?aanmelden=1">Start 7 dagen gratis</a></p></div>';
     if (fout.length) {
-      h += '<h2>Bekijk de vragen die nog niet goed gingen</h2><ol class="ot-fouten">' + fout.map(function (x) {
-        var q = x.q, vr = x.deel === 'lezen' ? esc(q.v) : esc(kaal(q.vraag));
-        var uitleg = x.deel === 'lezen' ? q.uitleg : '';
-        return '<li><span class="zacht klein">' + DEEL[x.deel] + '</span><br>' + vr + '<br><b>Goed antwoord:</b> ' + esc(goedTekst(x)) + (uitleg ? '<br><span class="zacht">' + esc(uitleg) + '</span>' : '') + '</li>';
+      h += '<h2>Bekijk de vragen die nog niet goed gingen</h2><ol class="ot-fouten">' + fout.map(function (f) {
+        var x = f.x, q = x.q, vr, uitleg = '';
+        if (x.deel === 'lezen') { vr = esc(q.v); uitleg = q.uitleg }
+        else {
+          vr = esc(alleenVraag(q.vraag));
+          if (q.vorm === 'mc' && typeof f.a === 'number' && q.opties[f.a]) uitleg = q.opties[f.a].fb || '';
+        }
+        return '<li><span class="zacht klein">' + DEEL[x.deel] + '</span><br>' + vr + '<br><b>Goed antwoord:</b> ' + esc(goedTekst(x)) + (uitleg ? '<br><span class="zacht">' + esc(kaal(uitleg)) + '</span>' : '') + '</li>';
       }).join('') + '</ol>';
-    } else h += '<p>Alle vragen goed. Knap gedaan!</p>';
+    }
     h += '<p class="knoppen"><button type="button" class="on-knop on-knop-rand" id="otOpnieuw">Doe de oefentoets opnieuw</button></p></article>';
     scherm(h);
     $('#otAanmelden').onclick = function () { tel('oefentoets-groep-8-aanmelden') };
