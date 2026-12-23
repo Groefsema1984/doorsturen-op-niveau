@@ -311,7 +311,7 @@ const OT_VRAGEN = {
    "ld": "S6.ww-mix",
    "niv": 6,
    "vorm": "open",
-   "vraag": "Schrijf de goede vorm van het werkwoord.<br><i>Vandaag ___ (beantwoorden) u de vraag.</i>",
+   "vraag": "Schrijf de goede vorm van het werkwoord.<br><i>Morgen ___ (beantwoorden) u de vraag.</i>",
    "fig": "",
    "tekst": "",
    "opties": null,
@@ -589,7 +589,7 @@ const OT_VRAGEN = {
    },
    {
     "vorm": "mc",
-    "v": "In alinea 3 staat: \"honingbijen kunnen ziektes overdragen op wilde soorten.\" Wat betekent \"overdragen\" hier?",
+    "v": "In alinea 3 staat: \"Bovendien kunnen honingbijen ziektes overdragen op wilde soorten.\" Wat betekent \"overdragen\" hier?",
     "o": [
      {
       "t": "genezen bij"

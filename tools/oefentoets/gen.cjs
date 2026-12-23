@@ -56,6 +56,9 @@ const taal = pak(T, [['S6.ww-bn', 'open', /ontdekken\) geheim/, 25759], ['S5.lee
   if (!/een 8 staan.*minstens halen/.test(kaal(q.vraag))) throw new Error('B05: tekst niet aangepast'); q.antw = 7; }
 // G05.cijferkeer: woordvolgorde
 rek[10].vraag = rek[10].vraag.replace('Reken uit onder elkaar:', 'Reken onder elkaar uit:');
+// S6.ww-mix: "Morgen" in plaats van "Vandaag", zodat de verleden tijd niet kan (keuring r3)
+{ const q = taal[2]; if (!/Vandaag ___ \(beantwoorden\) u de vraag/.test(kaal(q.vraag)) || q.antw !== 'beantwoordt') throw new Error('S6.ww-mix: andere vraag');
+  q.vraag = q.vraag.replace('Vandaag', 'Morgen'); }
 // S7.engels: zelfde opdracht en gat als de andere werkwoordvragen
 { const q = taal[7]; if (!/^Hij heeft de foto ___ \(liken\)\.$/.test(kaal(q.vraag))) throw new Error('S7: andere vraag');
   q.vraag = 'Schrijf de goede vorm.<br><i>Hij heeft de foto <span class="gat"></span> (liken).</i>'; }
@@ -85,7 +88,7 @@ const lees = [
     o: [o('meer bloemen', 1), o('de bijenkasten'), o('de onderzoekers'), o('de wilde bijen')],
     uitleg: '"Daar" gaat terug naar de zin ervoor: de onderzoekers raden meer bloemen aan. Aan bloemen hebben alle bijen iets.' },
   { vorm: 'wn', v: V[6].v, ok: V[6].ok, uitleg: V[6].uitleg },
-  { vorm: 'mc', v: 'In alinea 3 staat: "honingbijen kunnen ziektes overdragen op wilde soorten." Wat betekent "overdragen" hier?',
+  { vorm: 'mc', v: 'In alinea 3 staat: "Bovendien kunnen honingbijen ziektes overdragen op wilde soorten." Wat betekent "overdragen" hier?',
     o: [o('genezen bij'), o('meenemen naar'), o('doorgeven aan', 1), o('verstoppen voor')],
     uitleg: 'Overdragen betekent hier doorgeven: een zieke honingbij kan een wilde bij besmetten.' }
 ];

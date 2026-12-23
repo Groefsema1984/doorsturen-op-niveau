@@ -106,7 +106,7 @@
     var zwak = Object.keys(per).sort(function (a, b) { return pct(a) - pct(b) || mis(b) - mis(a) })[0];
     var h = '<article class="verhaal ot-uitslag"><h2>De uitslag</h2><div class="ot-scores">' + Object.keys(per).map(function (d) {
       var p = per[d], pct = Math.round(p[0] / p[1] * 100);
-      return '<div class="ot-score"><b>' + DEEL[d] + '</b><span class="ot-getal">' + p[0] + ' van de ' + p[1] + '</span><span class="ot-balk"><span class="ot-b' + Math.round(pct / 5) + '"></span></span></div>';
+      return '<div class="ot-score"><b>' + DEEL[d] + '</b><span class="ot-getal">' + p[0] + ' van de ' + p[1] + ' (' + pct + '%)</span><span class="ot-balk"><span class="ot-b' + Math.round(pct / 5) + '"></span></span></div>';
     }).join('') + '</div>';
     h += '<p class="ot-let">Dit is een oefentoets, geen officiële toets. De uitslag zegt iets over deze ' + LIJST.length + ' vragen. Hij voorspelt geen schooladvies.</p>';
     if (fout.length) h += '<h2>Drie tips voor thuis: ' + DEEL[zwak].toLowerCase() + '</h2><ol>' + TIPS[zwak].map(function (t) { return '<li>' + esc(t) + '</li>' }).join('') + '</ol>';
