@@ -71,7 +71,7 @@
   const zaadVan = (tekst, k) => { let h = 2166136261; for (const c of tekst + '#' + k) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
   const examenKeuze = (uitslagen, wat) => `<div class="p-kaart"><h2 tabindex="-1" id="pVraag">Kies een proefexamen</h2>
     <p>${wat} Er zijn vier vaste proefexamens. Maak ze verspreid over de weken voor je toets: zo zie je of je vooruitgaat.</p>
-    <div class="p-keuzes p-examens">${EXAMENS.map(k => { const u = uitslagen && uitslagen[k]; return `<a class="p-keuze" href="#proef-${k}"><b>Proefexamen ${k}</b><span>${u ? `Laatste keer: ${Math.round(u.p * 100)}% goed (${u.datum.split('-').reverse().join('-')})` : 'Nog niet gemaakt'}</span></a>`; }).join('')}</div>
+    <div class="p-keuzes p-examens">${EXAMENS.map(k => { const u = uitslagen && uitslagen[k]; return `<a class="p-keuze" href="#proef-${k}"><b>Proefexamen ${k}</b><span>${u ? `Laatste keer: ${Math.round(Number(u.p) * 100) || 0}% goed ${typeof u.datum === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(u.datum) ? `(${u.datum.split('-').reverse().join('-')})` : ''}` : 'Nog niet gemaakt'}</span></a>`; }).join('')}</div>
     <div class="p-knoppen"><a class="on-knop on-knop-rand" href="#">Terug</a></div></div>`;
   // Voortgang als cirkel: 0-50% = niveau 1 (rood), 50-80% = niveau 2 (oranje), 80-100% = niveau 3 (groen).
   // De instaptoets bepaalt waar je begint (startNiveau gebruikt dezelfde grenzen). Binnen een niveau loopt de cirkel vol

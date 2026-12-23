@@ -14,3 +14,11 @@
 .vb-kaart{background:#fff;border-radius:14px;padding:1rem 1.1rem;box-shadow:0 2px 10px rgba(12,29,72,.08);border-top:5px solid #F28C28}
 .vb-kaart:nth-child(6n+2){border-top-color:#2BA84A}.vb-kaart:nth-child(6n+3){border-top-color:#1E88E5}.vb-kaart:nth-child(6n+4){border-top-color:#8E44AD}.vb-kaart:nth-child(6n+5){border-top-color:#F2B705}.vb-kaart:nth-child(6n){border-top-color:#0C1D48}
 .vb-kaart h3{margin:.2rem 0 .4rem;font-size:1.05rem}.vb-kaart p{margin:0}
+/* Leerstofpagina's Pabo (22-12) */
+.ls-inhoud{columns:2;column-gap:2rem}.ls-inhoud li{break-inside:avoid;margin:.25rem 0}
+.ls-blok{border-top:1px solid #E3E7F0;margin-top:2rem;padding-top:.5rem;scroll-margin-top:1rem}
+.ls-begrippen{display:grid;grid-template-columns:minmax(9rem,max-content) 1fr;gap:.35rem 1rem;margin:.5rem 0 1rem}
+.ls-begrippen dt{font-weight:700}.ls-begrippen dd{margin:0}
+.ls-doelen summary{cursor:pointer;font-weight:600}
+.ls-oefen{font-weight:600}
+@media(max-width:560px){.ls-inhoud{columns:1}.ls-begrippen{grid-template-columns:1fr}.ls-begrippen dd{margin-bottom:.4rem}}

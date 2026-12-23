@@ -35,6 +35,8 @@ jobs:
         run: node tools/pabo-rekenmachinetest.js
       - name: Pabo tweelingvragen
         run: node tools/pabo-tweelingtest.js
+      - name: Pabo oefenen nooit drie meerkeuzevragen achter elkaar
+        run: node tools/pabo-afwisselingtest.js
       - name: Kerstquiz en nieuwjaarsquiz (elke vraag compleet, plaatjes aanwezig, geen dubbele vragen)
         run: node tools/quizcheck.mjs
       - name: Uitlegfilmpjes (bestanden compleet, koppeling klopt)
@@ -44,6 +46,7 @@ jobs:
           node tools/vindbaar/bouw.mjs --check
           node tools/vindbaar/bouw-pabo.mjs --check
           node tools/vindbaar/bouw-pabo-tt.mjs --check
+          node tools/vindbaar/bouw-pabo-leerstof.mjs --check
       - name: Site (knoppen Instaptoets en Meer over, menu's, links, prijzen, toegankelijkheid met axe)
         run: |
           npm install --no-save playwright@1.49.1 axe-core@4.10.2
