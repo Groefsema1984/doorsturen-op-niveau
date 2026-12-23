@@ -690,6 +690,9 @@ MORFOLOGIK_RULE_NL_NL | forty-five | Welk getal is forty-five?
 MORFOLOGIK_RULE_NL_NL | forty-five | Welk getal is forty-five? Antwoord: 45
 MORFOLOGIK_RULE_NL_NL | four | One, two, three, four: één, twee, drie, vier.
 MORFOLOGIK_RULE_NL_NL | gaverder | Pabo op Niveau: oefen 20 minuten. 3#gaverder
+MORFOLOGIK_RULE_NL_NL | gepseudonimiseerd | Op Niveau is vanaf het begin zo gebouwd dat er geen namen van leerlingen nodig zijn. Een leerling is een willekeurig nummer in de groep (gepseudonimiseerd).
+MORFOLOGIK_RULE_NL_NL | gepseudonimiseerd | Op Niveau slaat geen namen van kinderen op. Voortgang staat onder een willekeurig nummer (gepseudonimiseerd), en we tonen alleen groepscijfers.
+MORFOLOGIK_RULE_NL_NL | gepseudonimiseerd | Welke gegevens slaat Op Niveau op? Van studenten geen namen, geen e-mailadressen en geen studentnummers. Wel anonieme tellingen per vraag. Bij wie meedoet met h
 MORFOLOGIK_RULE_NL_NL | gezell | Schrijf goed: een gezell... feest (-ig of -lijk)
 MORFOLOGIK_RULE_NL_NL | gezell | Schrijf goed: een gezell... feest (-ig of -lijk) Antwoord: gezellig
 MORFOLOGIK_RULE_NL_NL | going | De toekomst met going to
@@ -1127,6 +1130,7 @@ NL_CHECKCASE_PABO | Pabo | Pabo-rekentoets (RWT) oefenen: grafieken, tabellen, f
 NL_CHECKCASE_PABO | Pabo | Pabo-rekentoets (RWT) oefenen: hele getallen, rekenvolgorde en schatten · Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Pabo-rekentoets (RWT) oefenen: meten, meetkunde, oppervlakte en inhoud · Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Pabo-rekentoets (RWT) oefenen: procenten, breuken, kommagetallen en verhoudingen · Pabo op Niveau
+NL_CHECKCASE_PABO | Pabo | Per toets ziet u hoeveel studenten van deze groep de laatste 3 dagen actief waren op Pabo op Niveau (ze openden de site en deden eerder de instaptoets van die t
 NL_CHECKCASE_PABO | Pabo | Privacy bij Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Privacy · Pabo op Niveau
 NL_CHECKCASE_PABO | Pabo | Rekentoets pabo oefenen · gratis instaptoets en proeftoets · Pabo op Niveau

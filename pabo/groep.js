@@ -2,7 +2,7 @@
    De student vult op Mijn dashboard de groepscode van zijn docent in. Daarna stuurt deze browser af en toe alleen
    voor welke toetsen de student oefent (instaptoets gedaan). Geen kleur, geen scores. Met een willekeurig token dat deze
    browser zelf maakt (de server bewaart alleen een HMAC met een geheime sleutel). Geen naam, geen e-mail, geen account.
-   De docent ziet met een aparte docentcode per toets alleen hoeveel studenten de laatste 14 dagen oefenden, afgerond op
+   De docent ziet met een aparte docentcode per toets alleen hoeveel studenten de laatste 14 dagen actief waren, afgerond op
    tientallen, pas vanaf 20, en hooguit één keer per week opnieuw berekend. Stoppen wist de gegevens op de server; pas
    als dat gelukt is, vergeet deze browser het token. Alleen op op-niveau.nl; elders (testen) gaat alles naar window.PGROEP_TEST. */
 (function () {
@@ -28,12 +28,12 @@
   function html(esc) {
     const g = lees();
     if (g) return `<div class="p-kaart p-groep" id="groep"><h2>Groepsoverzicht van je opleiding</h2>
-      <p>Je doet mee met <b>${esc(g.groep)}</b> van <b>${esc(g.opleiding)}</b>. Je docent ziet per toets alleen hoeveel studenten de laatste 14 dagen oefenden, afgerond op tientallen en pas vanaf 20 studenten. Jij telt na 7 dagen mee. Je naam en je scores ziet je docent nooit.</p>
-      <p class="zacht">We sturen alleen voor welke toetsen je oefent. Geen scores en geen niveau. Meedoen is vrijwillig en je kunt altijd stoppen. <a href="../privacy.html">Meer over privacy</a></p>
+      <p>Je doet mee met <b>${esc(g.groep)}</b> van <b>${esc(g.opleiding)}</b>. Je docent ziet per toets alleen hoeveel studenten de laatste 14 dagen actief waren, afgerond op tientallen en pas vanaf 20 studenten. Jij telt na 7 dagen mee. Je naam en je scores ziet je docent nooit.</p>
+      <p class="zacht">We sturen alleen voor welke toetsen je oefent. Geen scores en geen niveau. Wel eerlijk: je opleiding ziet hoeveel studenten actief zijn. Doen er weinig mensen mee, dan kan een docent soms raden dat jij oefent. Meedoen is vrijwillig en je kunt altijd stoppen. <a href="../privacy.html">Meer over privacy</a></p>
       <p><button type="button" class="on-knop on-knop-rand" data-groep-uit>Stoppen met delen</button> <span class="zacht">Je gegevens worden dan meteen gewist. Het overzicht van je docent wordt hooguit één keer per week opnieuw berekend.</span></p>
       <p class="p-groep-melding" role="status" aria-live="polite"></p></div>`;
     return `<div class="p-kaart p-groep" id="groep"><h2>Doet je opleiding mee?</h2>
-      <p>Heeft je docent je een groepscode gegeven? Vul die hier in als je wilt. Je docent ziet dan per toets hoeveel studenten de laatste 14 dagen oefenden, afgerond op tientallen en pas vanaf 20 studenten. Nooit jouw naam, je scores of je niveau. Wel staat zonder naam onder een willekeurige code op onze server voor welke toetsen je oefent. Meedoen is vrijwillig en je kunt altijd stoppen. <a href="../privacy.html">Meer over privacy</a></p>
+      <p>Heeft je docent je een groepscode gegeven? Vul die hier in als je wilt. Je docent ziet dan per toets hoeveel studenten de laatste 14 dagen actief waren, afgerond op tientallen en pas vanaf 20 studenten. Nooit jouw naam, je scores of je niveau. Wel staat zonder naam onder een willekeurige code op onze server voor welke toetsen je oefent. Doen er weinig mensen mee, dan kan een docent soms raden dat jij oefent. Meedoen is vrijwillig en je kunt altijd stoppen. <a href="../privacy.html">Meer over privacy</a></p>
       <form class="p-groep-form" data-groep-form novalidate><label for="groepCode">Groepscode</label>
         <input id="groepCode" name="code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="ABCD-EFGH">
         <button type="submit" class="on-knop on-knop-actie">Meedoen</button></form>

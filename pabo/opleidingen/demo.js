@@ -47,7 +47,7 @@
   }
 
   // Zelfde rekenregels als de server (paboOverzichtVan): per toets alleen het aantal studenten dat de laatste 14 dagen
-  // oefende, op tientallen, pas vanaf 20 studenten.
+  // actief was, op tientallen, pas vanaf 20 studenten.
   const tien = x => Math.round(x / 10) * 10, T = { rekentoets: 'rwt', aardrijkskunde: 'ak', geschiedenis: 'gs', 'natuur-en-techniek': 'nt' };
   function overzicht(g, st) {
     const toetsen = TOETSEN.map(t => {
