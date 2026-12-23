@@ -46,11 +46,35 @@ function blGzNeemOver(staat){
   const m = Object.assign({}, oud, nieuw);
   for (const k of ['klaar', 'vh', 'micro']) m[k] = Object.assign({}, oud[k] || {}, nieuw[k] || {});
   m.hoogst = Math.max(oud.hoogst || 0, nieuw.hoogst || 0);
+  m.tijd = Object.assign({}, oud.tijd || {}); for (const [d, v] of Object.entries(nieuw.tijd || {})) m.tijd[d] = Math.max(m.tijd[d] || 0, v || 0);   // oefentijd per dag
+  if (Array.isArray(B.ev)) m.ev = B.ev;
   for (const k of ['id', 'naam', 'klas']) delete m[k];
   B = Object.assign(blLeeg(), m, { gezin, upd: Math.max(B.upd || 0, staat.upd || 0) });
   try { localStorage.setItem(BL_SLEUTEL, JSON.stringify(B)) } catch (e) { }
 }
-const blGzVerstuur = () => { const o = Object.assign({}, B); delete o.gezin; return o };
+const blGzVerstuur = () => { const o = Object.assign({}, B); delete o.gezin; delete o.ev; return o };
+
+// ---------- weekoverzicht voor de ouder (23-12-2026) ----------
+// Per beantwoorde vraag één klein telsignaal (goed/fout, geen tekst of vraagcode) en per dag de oefentijd in B.tijd
+// (seconden, alleen terwijl het kind echt bezig is). Zo ziet de ouder in het portaal ook Begrijpend Lezen terug.
+// De wachtrij B.ev gaat met sync2 mee via bl-steun.js (net als de meldingen).
+function blTel(goed){
+  if (!blGzAan() || !blGekoppeld()) return;
+  const l = Array.isArray(B.ev) ? B.ev : [];
+  l.push({ t: 'oefen', goed: !!goed, eid: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), tijd: Date.now() });
+  B.ev = l.slice(-200);
+}
+const blDag = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') };
+let _blActief = 0;
+if (typeof document !== 'undefined') {
+  ['pointerdown', 'keydown', 'scroll'].forEach(t => document.addEventListener(t, () => { _blActief = Date.now() }, { passive: true, capture: true }));
+  setInterval(() => {
+    if (document.visibilityState !== 'visible' || typeof SES === 'undefined' || !SES || Date.now() - _blActief > 90000) return;
+    const d = blDag(); B.tijd = Object.assign({}, B.tijd); B.tijd[d] = (B.tijd[d] || 0) + 15;
+    const ks = Object.keys(B.tijd).sort(); if (ks.length > 120) ks.slice(0, ks.length - 120).forEach(k => delete B.tijd[k]);
+    blBewaar();
+  }, 15000);
+}
 // kleine samenvatting voor het leerlingdossier (zelfde vorm als de andere vakken): niveau, procent, onderdelen, herhalen, oefendagen
 function blDossierVak(){
   const v = typeof blVoortgang === 'function' ? blVoortgang() : null; if (!v) return null;
