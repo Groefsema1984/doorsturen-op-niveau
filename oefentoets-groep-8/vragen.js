@@ -91,15 +91,15 @@ const OT_VRAGEN = {
    "eenheid": "€"
   },
   {
-   "ld": "B2.lijngrafiek",
-   "niv": 6,
+   "ld": "B1.staaf",
+   "niv": 5,
    "vorm": "open",
-   "vraag": "De grafiek laat de temperatuur op een zomerdag zien. Hoeveel graden scheelt het tussen de hoogste en de laagste temperatuur?",
-   "fig": "<svg class=\"fig\" viewBox=\"0 0 560 320\" role=\"img\"  xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"60\" y1=\"270\" x2=\"540\" y2=\"270\" class=\"rast\"/><text x=\"52\" y=\"275\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">0</text><line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" class=\"rast\"/><text x=\"52\" y=\"255\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">2</text><line x1=\"60\" y1=\"230\" x2=\"540\" y2=\"230\" class=\"rast\"/><text x=\"52\" y=\"235\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">4</text><line x1=\"60\" y1=\"210\" x2=\"540\" y2=\"210\" class=\"rast\"/><text x=\"52\" y=\"215\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">6</text><line x1=\"60\" y1=\"190\" x2=\"540\" y2=\"190\" class=\"rast\"/><text x=\"52\" y=\"195\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">8</text><line x1=\"60\" y1=\"170\" x2=\"540\" y2=\"170\" class=\"rast\"/><text x=\"52\" y=\"175\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">10</text><line x1=\"60\" y1=\"150\" x2=\"540\" y2=\"150\" class=\"rast\"/><text x=\"52\" y=\"155\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">12</text><line x1=\"60\" y1=\"130\" x2=\"540\" y2=\"130\" class=\"rast\"/><text x=\"52\" y=\"135\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">14</text><line x1=\"60\" y1=\"110\" x2=\"540\" y2=\"110\" class=\"rast\"/><text x=\"52\" y=\"115\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">16</text><line x1=\"60\" y1=\"90\" x2=\"540\" y2=\"90\" class=\"rast\"/><text x=\"52\" y=\"95\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">18</text><line x1=\"60\" y1=\"70\" x2=\"540\" y2=\"70\" class=\"rast\"/><text x=\"52\" y=\"75\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">20</text><line x1=\"60\" y1=\"50\" x2=\"540\" y2=\"50\" class=\"rast\"/><text x=\"52\" y=\"55\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">22</text><line x1=\"60\" y1=\"30\" x2=\"540\" y2=\"30\" class=\"rast\"/><text x=\"52\" y=\"35\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">24</text><line x1=\"60\" y1=\"20\" x2=\"60\" y2=\"270\" class=\"rast\"/><text x=\"60\" y=\"290\" text-anchor=\"middle\" class=\"zacht\" font-size=\"14\">6:00</text><line x1=\"128.57142857142856\" y1=\"20\" x2=\"128.57142857142856\" y2=\"270\" class=\"rast\"/><text x=\"128.57142857142856\" y=\"290\" text-anchor=\"middle\" class=\"zacht\" font-size=\"14\">8:00</text><line x1=\"197.14285714285714\" y1=\"20\" x2=\"197.14285714285714\" y2=\"270\" class=\"rast\"/><text x=\"197.14285714285714\" y=\"290\" text-anchor=\"middle\" class=\"zacht\" font-size=\"14\">10:00</text><line x1=\"265.71428571428567\" y1=\"20\" x2=\"265.71428571428567\" y2=\"270\" class=\"rast\"/><text x=\"265.71428571428567\" y=\"290\" text-anchor=\"middle\" class=\"zacht\" font-size=\"14\">12:00</text><line x1=\"334.2857142857143\" y1=\"20\" x2=\"334.2857142857143\" y2=\"270\" class=\"rast\"/><text x=\"334.2857142857143\" y=\"290\" text-anchor=\"middle\" class=\"zacht\" font-size=\"14\">14:00</text><line x1=\"402.8571428571429\" y1=\"20\" x2=\"402.8571428571429\" y2=\"270\" class=\"rast\"/><text x=\"402.8571428571429\" y=\"290\" text-anchor=\"middle\" class=\"zacht\" font-size=\"14\">16:00</text><line x1=\"471.4285714285714\" y1=\"20\" x2=\"471.4285714285714\" y2=\"270\" class=\"rast\"/><text x=\"471.4285714285714\" y=\"290\" text-anchor=\"middle\" class=\"zacht\" font-size=\"14\">18:00</text><line x1=\"540\" y1=\"20\" x2=\"540\" y2=\"270\" class=\"rast\"/><text x=\"540\" y=\"290\" text-anchor=\"middle\" class=\"zacht\" font-size=\"14\">20:00</text><line x1=\"60\" y1=\"270\" x2=\"540\" y2=\"270\" class=\"ax\"/><line x1=\"60\" y1=\"20\" x2=\"60\" y2=\"270\" class=\"ax\"/><text x=\"300\" y=\"312\" text-anchor=\"middle\" class=\"\" font-size=\"15\">tijd (uur)</text><text x=\"14\" y=\"145\" transform=\"rotate(-90 14 145)\" text-anchor=\"middle\" font-size=\"15\">temperatuur (°C)</text><polyline points=\"60,220 128.57142857142856,220 197.14285714285714,220 265.71428571428567,200 334.2857142857143,170 402.8571428571429,140 471.4285714285714,120 540,80\" class=\"serie s0\" fill=\"none\"/><circle cx=\"60\" cy=\"220\" r=\"4\" class=\"pt s0\"/><circle cx=\"128.57142857142856\" cy=\"220\" r=\"4\" class=\"pt s0\"/><circle cx=\"197.14285714285714\" cy=\"220\" r=\"4\" class=\"pt s0\"/><circle cx=\"265.71428571428567\" cy=\"200\" r=\"4\" class=\"pt s0\"/><circle cx=\"334.2857142857143\" cy=\"170\" r=\"4\" class=\"pt s0\"/><circle cx=\"402.8571428571429\" cy=\"140\" r=\"4\" class=\"pt s0\"/><circle cx=\"471.4285714285714\" cy=\"120\" r=\"4\" class=\"pt s0\"/><circle cx=\"540\" cy=\"80\" r=\"4\" class=\"pt s0\"/></svg>",
+   "vraag": "In het diagram zie je welke sport de leerlingen van een school het leukst vinden. Hoeveel leerlingen is het verschil tussen tennis en zwemmen?",
+   "fig": "<svg class=\"fig\" viewBox=\"0 0 560 300\" role=\"img\"  xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"56\" y1=\"254\" x2=\"544\" y2=\"254\" class=\"rast\"/><text x=\"48\" y=\"259\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">0</text><line x1=\"56\" y1=\"230.2\" x2=\"544\" y2=\"230.2\" class=\"rast\"/><text x=\"48\" y=\"235.2\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">5</text><line x1=\"56\" y1=\"206.4\" x2=\"544\" y2=\"206.4\" class=\"rast\"/><text x=\"48\" y=\"211.4\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">10</text><line x1=\"56\" y1=\"182.60000000000002\" x2=\"544\" y2=\"182.60000000000002\" class=\"rast\"/><text x=\"48\" y=\"187.60000000000002\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">15</text><line x1=\"56\" y1=\"158.8\" x2=\"544\" y2=\"158.8\" class=\"rast\"/><text x=\"48\" y=\"163.8\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">20</text><line x1=\"56\" y1=\"135\" x2=\"544\" y2=\"135\" class=\"rast\"/><text x=\"48\" y=\"140\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">25</text><line x1=\"56\" y1=\"111.20000000000002\" x2=\"544\" y2=\"111.20000000000002\" class=\"rast\"/><text x=\"48\" y=\"116.20000000000002\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">30</text><line x1=\"56\" y1=\"87.4\" x2=\"544\" y2=\"87.4\" class=\"rast\"/><text x=\"48\" y=\"92.4\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">35</text><line x1=\"56\" y1=\"63.599999999999994\" x2=\"544\" y2=\"63.599999999999994\" class=\"rast\"/><text x=\"48\" y=\"68.6\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">40</text><line x1=\"56\" y1=\"39.79999999999998\" x2=\"544\" y2=\"39.79999999999998\" class=\"rast\"/><text x=\"48\" y=\"44.79999999999998\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">45</text><line x1=\"56\" y1=\"16\" x2=\"544\" y2=\"16\" class=\"rast\"/><text x=\"48\" y=\"21\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">50</text><rect x=\"73.568\" y=\"63.599999999999994\" width=\"62.464\" height=\"190.4\" class=\"vlak a\"/><text x=\"104.8\" y=\"274\" text-anchor=\"middle\" class=\"\" font-size=\"14\">tennis</text><rect x=\"171.168\" y=\"206.4\" width=\"62.464\" height=\"47.599999999999994\" class=\"vlak a\"/><text x=\"202.39999999999998\" y=\"274\" text-anchor=\"middle\" class=\"\" font-size=\"14\">zwemmen</text><rect x=\"268.768\" y=\"111.20000000000002\" width=\"62.464\" height=\"142.79999999999998\" class=\"vlak a\"/><text x=\"300\" y=\"274\" text-anchor=\"middle\" class=\"\" font-size=\"14\">basketbal</text><rect x=\"366.36799999999994\" y=\"135\" width=\"62.464\" height=\"119\" class=\"vlak a\"/><text x=\"397.59999999999997\" y=\"274\" text-anchor=\"middle\" class=\"\" font-size=\"14\">turnen</text><rect x=\"463.96799999999996\" y=\"230.2\" width=\"62.464\" height=\"23.80000000000001\" class=\"vlak a\"/><text x=\"495.2\" y=\"274\" text-anchor=\"middle\" class=\"\" font-size=\"14\">hockey</text><line x1=\"56\" y1=\"254\" x2=\"544\" y2=\"254\" class=\"ax\"/><text x=\"14\" y=\"135\" transform=\"rotate(-90 14 135)\" text-anchor=\"middle\" font-size=\"15\">aantal leerlingen</text></svg>",
    "tekst": "",
    "opties": null,
-   "antw": 14,
-   "eenheid": "°C"
+   "antw": 30,
+   "eenheid": ""
   },
   {
    "ld": "X5.tegels",
@@ -110,6 +110,11 @@ const OT_VRAGEN = {
    "tekst": "",
    "opties": [
     {
+     "t": "60 tegels",
+     "goed": true,
+     "fb": ""
+    },
+    {
      "t": "30 tegels",
      "goed": false,
      "fb": "Je deed alleen de lengte keer 2. De breedte ook."
@@ -118,11 +123,6 @@ const OT_VRAGEN = {
      "t": "15 tegels",
      "goed": false,
      "fb": "Dat zijn tegels van 1 bij 1 meter. Deze tegels zijn kleiner."
-    },
-    {
-     "t": "60 tegels",
-     "goed": true,
-     "fb": ""
     },
     {
      "t": "16 tegels",
@@ -148,29 +148,29 @@ const OT_VRAGEN = {
    "ld": "G3.breukoptellen",
    "niv": 7,
    "vorm": "mc",
-   "vraag": "Je eet <span class=\"breuk\"><sup>1</sup><sub>2</sub></span> van een lasagne en je vriend eet <span class=\"breuk\"><sup>1</sup><sub>3</sub></span>. Welk deel hebben jullie samen gegeten? Geef je antwoord als breuk, bijvoorbeeld 5/6.",
+   "vraag": "Je eet <span class=\"breuk\"><sup>1</sup><sub>2</sub></span> van een lasagne en je vriend eet <span class=\"breuk\"><sup>1</sup><sub>3</sub></span>. Welk deel hebben jullie samen gegeten?",
    "fig": "",
    "tekst": "",
    "opties": [
     {
-     "t": "17/6",
+     "t": "2/5",
      "goed": false,
-     "fb": ""
+     "fb": "Je telde de tellers en de noemers bij elkaar op. Maak eerst de noemers gelijk: 3/6 + 2/6."
     },
     {
-     "t": "11/6",
+     "t": "1/6",
      "goed": false,
-     "fb": ""
+     "fb": "Je deed keer in plaats van plus. Maak eerst de noemers gelijk: 3/6 + 2/6."
+    },
+    {
+     "t": "2/6",
+     "goed": false,
+     "fb": "Je telde alleen de tellers op. Maak eerst de noemers gelijk: 3/6 + 2/6."
     },
     {
      "t": "5/6",
      "goed": true,
      "fb": ""
-    },
-    {
-     "t": "2/5",
-     "goed": false,
-     "fb": "Je telde de noemers ook op. De noemer zegt hoe groot de stukjes zijn; die verander je niet door op te tellen."
     }
    ],
    "antw": 0.833333333,
@@ -180,11 +180,11 @@ const OT_VRAGEN = {
    "ld": "B05.gemiddelde",
    "niv": 5,
    "vorm": "open",
-   "vraag": "Finn heeft voor vier toetsen de cijfers 9; 8,5; 7 en 8,5. Finn wil na de vijfde toets gemiddeld een 7,5 staan. Welk cijfer is daarvoor nodig?",
+   "vraag": "Finn heeft voor vier toetsen de cijfers 9; 8,5; 7 en 8,5. Finn wil na de vijfde toets gemiddeld een 8 staan. Welk cijfer moet Finn minstens halen?",
    "fig": "",
    "tekst": "",
    "opties": null,
-   "antw": 4.5,
+   "antw": 7,
    "eenheid": ""
   },
   {
@@ -223,7 +223,7 @@ const OT_VRAGEN = {
    "ld": "G05.cijferkeer",
    "niv": 5,
    "vorm": "open",
-   "vraag": "Reken uit onder elkaar: <b>63 × 23</b>",
+   "vraag": "Reken onder elkaar uit: <b>63 × 23</b>",
    "fig": "",
    "tekst": "",
    "opties": null,
@@ -289,14 +289,14 @@ const OT_VRAGEN = {
      "fb": "Het uitroepteken hoort bij wat de buurman roept, dus binnen de aanhalingstekens."
     },
     {
-     "t": "\"Wat een herrie!\", riep de buurman.",
-     "goed": false,
-     "fb": "Na een uitroepteken komt geen komma meer."
-    },
-    {
      "t": "\"Wat een herrie!\" riep de buurman.",
      "goed": true,
      "fb": ""
+    },
+    {
+     "t": "\"Wat een herrie!\", riep de buurman.",
+     "goed": false,
+     "fb": "Na een uitroepteken komt geen komma meer."
     },
     {
      "t": "\"wat een herrie!\" riep de buurman.",
@@ -311,11 +311,11 @@ const OT_VRAGEN = {
    "ld": "S6.ww-mix",
    "niv": 6,
    "vorm": "open",
-   "vraag": "Schrijf de goede vorm van het werkwoord.<br><i>Elke dag ___ (antwoorden) wij op de vraag.</i>",
+   "vraag": "Schrijf de goede vorm van het werkwoord.<br><i>Vandaag ___ (beantwoorden) u de vraag.</i>",
    "fig": "",
    "tekst": "",
    "opties": null,
-   "antw": "antwoorden",
+   "antw": "beantwoordt",
    "eenheid": ""
   },
   {
@@ -365,6 +365,11 @@ const OT_VRAGEN = {
    "tekst": "",
    "opties": [
     {
+     "t": "baby's",
+     "goed": true,
+     "fb": ""
+    },
+    {
      "t": "babies",
      "goed": false,
      "fb": "Dat is Engels; in het Nederlands is het baby's."
@@ -372,11 +377,6 @@ const OT_VRAGEN = {
     {
      "t": "baby'en",
      "goed": false,
-     "fb": ""
-    },
-    {
-     "t": "baby's",
-     "goed": true,
      "fb": ""
     },
     {
@@ -424,7 +424,7 @@ const OT_VRAGEN = {
    "ld": "S7.engels",
    "niv": 7,
    "vorm": "open",
-   "vraag": "Hij heeft de foto ___ (liken).",
+   "vraag": "Schrijf de goede vorm.<br><i>Hij heeft de foto <span class=\"gat\"></span> (liken).</i>",
    "fig": "",
    "tekst": "",
    "opties": null,
@@ -438,37 +438,35 @@ const OT_VRAGEN = {
   "al": [
    [
     "Op steeds meer daken in de stad staan bijenkasten.",
-    "Bedrijven, scholen en buurtverenigingen beginnen er één, omdat ze iets willen doen voor de bij.",
-    "Dat klinkt sympathiek.",
+    "Bedrijven, scholen en buurtverenigingen beginnen er een, omdat ze iets willen doen voor de bij.",
+    "Veel mensen vinden dat een mooi plan.",
     "Toch waarschuwen sommige onderzoekers dat het de verkeerde bijen helpt."
    ],
    [
     "In Nederland leven ruim driehonderdvijftig soorten bijen.",
     "De honingbij is er maar één van.",
-    "Alle andere soorten zijn wilde bijen.",
-    "Ongeveer de helft daarvan staat op de Rode Lijst van bedreigde soorten.",
-    "De honingbij is daarentegen niet bedreigd: imkers zorgen voor haar en helpen haar de winter door.",
-    "Bekende wilde bijen zijn bijvoorbeeld hommels, zandbijen en metselbijen."
+    "Bijna alle andere soorten zijn wilde bijen, en de helft daarvan is bedreigd.",
+    "De honingbij is daarentegen niet bedreigd, want imkers zorgen goed voor haar.",
+    "Bekende wilde bijen zijn bijvoorbeeld hommels, zandbijen en metselbijen.",
+    "De meeste wilde bijen leven niet in een volk, maar alleen."
    ],
    [
     "Het probleem is dat alle bijen uit dezelfde bloemen eten.",
     "Eén volk honingbijen telt in de zomer tienduizenden bijen.",
-    "Staan er veel kasten bij elkaar?",
-    "Dan halen die bijen veel nectar en stuifmeel weg.",
+    "Bij veel kasten samen halen die bijen veel nectar en stuifmeel weg.",
     "Voor wilde bijen blijft er dan minder over.",
     "Vooral in de stad, waar weinig bloemen zijn, kan dat een probleem worden.",
     "Bovendien kunnen honingbijen ziektes overdragen op wilde soorten."
    ],
    [
     "Wie bijen echt wil helpen, kan volgens deze onderzoekers beter zorgen voor meer bloemen.",
-    "Denk aan een bloemrijke berm, een tuin zonder tegels of een bijenhotel.",
     "Daar hebben alle soorten iets aan.",
+    "Denk aan een bloemrijke berm, een tuin zonder tegels of een bijenhotel.",
     "Ook een balkon met bloeiende planten in potten helpt al."
    ],
    [
     "Ik vind dat een goed advies.",
-    "Een bijenkast op het dak lijkt een groene keuze.",
-    "Maar meer bloemen helpen de natuur meer."
+    "Een bijenkast op het dak lijkt groen, maar bloemen helpen de natuur meer."
    ]
   ],
   "vragen": [
@@ -520,12 +518,8 @@ const OT_VRAGEN = {
    },
    {
     "vorm": "klik",
-    "v": "Klik op een zin waarin de schrijver zelf een mening geeft.",
+    "v": "Klik op een zin waarin de schrijver zelf een mening geeft. Niet wat anderen vinden.",
     "ok": [
-     [
-      0,
-      2
-     ],
      [
       4,
       0
@@ -533,14 +527,10 @@ const OT_VRAGEN = {
      [
       4,
       1
-     ],
-     [
-      4,
-      2
      ]
     ],
     "al": null,
-    "uitleg": "\"Ik vind dat een goed advies\" en \"Dat klinkt sympathiek\" zeggen wat de schrijver zelf vindt. Dat is een mening, geen feit."
+    "uitleg": "\"Ik vind dat een goed advies\" is wat de schrijver zelf vindt. Dat is een mening, geen feit."
    },
    {
     "vorm": "mc",
@@ -576,11 +566,11 @@ const OT_VRAGEN = {
     "v": "In alinea 4 staat: \"Daar hebben alle soorten iets aan.\" Waar verwijst \"Daar\" naar?",
     "o": [
      {
-      "t": "de berm, de tuin zonder tegels en het bijenhotel",
+      "t": "meer bloemen",
       "ok": 1
      },
      {
-      "t": "de bijenkasten op het dak"
+      "t": "de bijenkasten"
      },
      {
       "t": "de onderzoekers"
@@ -589,33 +579,33 @@ const OT_VRAGEN = {
       "t": "de wilde bijen"
      }
     ],
-    "uitleg": "\"Daar\" gaat terug naar de zin ervoor: een bloemrijke berm, een tuin zonder tegels of een bijenhotel."
+    "uitleg": "\"Daar\" gaat terug naar de zin ervoor: de onderzoekers raden meer bloemen aan. Aan bloemen hebben alle bijen iets."
    },
    {
     "vorm": "wn",
     "v": "Ongeveer de helft van alle bijensoorten in Nederland is een honingbij.",
     "ok": "niet",
-    "uitleg": "De honingbij is maar één soort. \"De helft\" gaat over de wilde bijen die op de Rode Lijst staan."
+    "uitleg": "De honingbij is maar één soort. \"De helft\" gaat over de wilde bijen die bedreigd zijn."
    },
    {
     "vorm": "mc",
-    "v": "In alinea 1 staat: \"Dat klinkt sympathiek.\" Wat betekent \"sympathiek\" hier?",
+    "v": "In alinea 3 staat: \"honingbijen kunnen ziektes overdragen op wilde soorten.\" Wat betekent \"overdragen\" hier?",
     "o": [
      {
-      "t": "duur"
+      "t": "genezen bij"
      },
      {
-      "t": "moeilijk"
+      "t": "meenemen naar"
      },
      {
-      "t": "aardig en goedbedoeld",
+      "t": "doorgeven aan",
       "ok": 1
      },
      {
-      "t": "gevaarlijk"
+      "t": "verstoppen voor"
      }
     ],
-    "uitleg": "Iets sympathieks klinkt aardig: de bedrijven en scholen willen de bij helpen."
+    "uitleg": "Overdragen betekent hier doorgeven: een zieke honingbij kan een wilde bij besmetten."
    }
   ]
  }

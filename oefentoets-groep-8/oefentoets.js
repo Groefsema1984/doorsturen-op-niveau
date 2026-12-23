@@ -101,9 +101,9 @@
     tel('oefentoets-groep-8-af');
     var per = { lezen: [0, 0], taal: [0, 0], rekenen: [0, 0] }, fout = [];
     LIJST.forEach(function (x, i) { var ok = klopt(x, S.antw[i]); per[x.deel][1]++; if (ok) per[x.deel][0]++; else fout.push({ x: x, a: S.antw[i] }) });
-    // tips voor het onderdeel met de meeste fouten; bij gelijke stand de laagste score
-    var mis = function (d) { return per[d][1] - per[d][0] };
-    var zwak = Object.keys(per).sort(function (a, b) { return mis(b) - mis(a) || per[a][0] / per[a][1] - per[b][0] / per[b][1] })[0];
+    // tips voor het onderdeel met de laagste score in procenten; bij gelijke score de meeste fouten
+    var mis = function (d) { return per[d][1] - per[d][0] }, pct = function (d) { return per[d][0] / per[d][1] };
+    var zwak = Object.keys(per).sort(function (a, b) { return pct(a) - pct(b) || mis(b) - mis(a) })[0];
     var h = '<article class="verhaal ot-uitslag"><h2>De uitslag</h2><div class="ot-scores">' + Object.keys(per).map(function (d) {
       var p = per[d], pct = Math.round(p[0] / p[1] * 100);
       return '<div class="ot-score"><b>' + DEEL[d] + '</b><span class="ot-getal">' + p[0] + ' van de ' + p[1] + '</span><span class="ot-balk"><span class="ot-b' + Math.round(pct / 5) + '"></span></span></div>';
