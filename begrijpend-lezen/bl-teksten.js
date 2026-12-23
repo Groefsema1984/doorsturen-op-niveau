@@ -3415,11 +3415,11 @@ BL_TEKSTEN.push(
   { id: 'n6-bij-1', soort: 'betoog', thema: 'bijen', niv: 6, nr: 1, titel: 'Meer bijenkasten, meer bijen?', struct: 'betoog',
     sam: 'Volgens onderzoekers en de schrijver helpen meer bloemen de bijen beter dan meer bijenkasten.',
     al: [
-      ['Op steeds meer daken in de stad staan bijenkasten.', 'Bedrijven, scholen en buurtverenigingen beginnen er een, omdat ze iets willen doen voor de bij.', 'Dat klinkt sympathiek.', 'Toch waarschuwen sommige onderzoekers dat het de verkeerde bijen helpt.'],
-      ['In Nederland leven ruim driehonderdvijftig soorten bijen.', 'De honingbij is er maar één van.', 'Bijna alle andere soorten zijn wilde bijen, en de helft daarvan staat op de Rode Lijst van bedreigde soorten.', 'De honingbij is daarentegen niet bedreigd: imkers zorgen voor haar en helpen haar de winter door.', 'Bekende wilde bijen zijn bijvoorbeeld hommels, zandbijen en metselbijen.'],
-      ['Het probleem is dat alle bijen uit dezelfde bloemen eten.', 'Eén volk honingbijen telt in de zomer tienduizenden bijen.', 'Staan er veel kasten bij elkaar, dan halen die bijen een groot deel van de nectar en het stuifmeel weg.', 'Voor wilde bijen blijft er dan minder over.', 'Vooral in de stad, waar weinig bloemen zijn, kan dat een probleem worden.', 'Bovendien kunnen honingbijen ziektes overdragen op wilde soorten.'],
-      ['Wie bijen echt wil helpen, kan volgens deze onderzoekers beter zorgen voor meer bloemen.', 'Denk aan een bloemrijke berm, een tuin zonder tegels of een bijenhotel.', 'Daar hebben alle soorten iets aan.', 'Ook een balkon met bloeiende planten in potten helpt al.'],
-      ['Ik vind dat een goed advies.', 'Een bijenkast op het dak lijkt een groene keuze, maar meer bloemen helpen de natuur meer.']
+      ['Op steeds meer daken in de stad staan bijenkasten.', 'Bedrijven, scholen en buurtverenigingen beginnen er een, omdat ze iets willen doen voor de bij.', 'Veel mensen vinden dat een mooi plan.', 'Toch waarschuwen sommige onderzoekers dat het de verkeerde bijen helpt.'],
+      ['In Nederland leven ruim driehonderdvijftig soorten bijen.', 'De honingbij is er maar één van.', 'Bijna alle andere soorten zijn wilde bijen, en de helft daarvan is bedreigd.', 'De honingbij is daarentegen niet bedreigd, want imkers zorgen goed voor haar.', 'Bekende wilde bijen zijn bijvoorbeeld hommels, zandbijen en metselbijen.', 'De meeste wilde bijen leven niet in een volk, maar alleen.'],
+      ['Het probleem is dat alle bijen uit dezelfde bloemen eten.', 'Eén volk honingbijen telt in de zomer tienduizenden bijen.', 'Bij veel kasten samen halen die bijen veel nectar en stuifmeel weg.', 'Voor wilde bijen blijft er dan minder over.', 'Vooral in de stad, waar weinig bloemen zijn, kan dat een probleem worden.', 'Bovendien kunnen honingbijen ziektes overdragen op wilde soorten.'],
+      ['Wie bijen echt wil helpen, kan volgens deze onderzoekers beter zorgen voor meer bloemen.', 'Daar hebben alle soorten iets aan.', 'Denk aan een bloemrijke berm, een tuin zonder tegels of een bijenhotel.', 'Ook een balkon met bloeiende planten in potten helpt al.'],
+      ['Ik vind dat een goed advies.', 'Een bijenkast op het dak lijkt groen, maar bloemen helpen de natuur meer.']
     ],
     vragen: [
       { vh: 'structuur', vorm: 'mc', v: 'Wat is de hoofdgedachte van deze tekst?',
@@ -3430,9 +3430,9 @@ BL_TEKSTEN.push(
         o: [{ t: 'De honingbij is, anders dan wilde bijen, niet bedreigd.', ok: 1 }, { t: 'De honingbij is net zo bedreigd als de meeste wilde bijen.', f: 'omgekeerd' }, { t: 'Er volgt een voorbeeld van een wilde bij.', f: 'signaal' }, { t: 'Er volgt de oorzaak van het probleem.', f: 'signaal' }],
         bw: [1, 3], hint: 'Vergelijk de zin vóór en de zin met "daarentegen".',
         uitleg: '"Daarentegen" zet twee dingen tegenover elkaar: veel wilde bijen zijn bedreigd, de honingbij niet.' },
-      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik op de zin waarin de schrijver zelf een mening geeft.',
-        ok: [[4, 0], [4, 1]], al: 4,
-        hint: 'Zoek woorden als "ik vind".',
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik op een zin waarin de schrijver zelf een mening geeft. Niet wat anderen vinden.',
+        ok: [[4, 0], [4, 1]],
+        hint: 'De schrijver geeft pas aan het eind een eigen mening. Zoek woorden als "ik vind".',
         uitleg: '"Ik vind dat een goed advies" is wat de schrijver zelf vindt. Dat is een mening, geen feit.' },
       { vh: 'kritisch', vorm: 'mc', v: 'Welk argument gebruiken de onderzoekers tegen veel bijenkasten bij elkaar?',
         o: [{ t: 'Honingbijen eten nectar en stuifmeel weg voor wilde bijen.', ok: 1 }, { t: 'Honingbijen steken vaker dan wilde bijen.', f: 'eigen' }, { t: 'Bijenkasten op daken zien er lelijk uit en geven overlast voor de buren.', f: 'eigen' }, { t: 'Honing uit de stad is niet lekker.', f: 'eigen' }],
@@ -3441,13 +3441,13 @@ BL_TEKSTEN.push(
       { vh: 'bewaken', vorm: 'wn', v: 'Honing uit de stad is gezonder dan honing van het platteland.', ok: 'staat',
         hint: 'Staat er in de tekst iets over de kwaliteit van stadshoning?',
         uitleg: 'De tekst gaat over wat bijenkasten in de stad betekenen voor wilde bijen. Over hoe gezond de honing is, staat niets.' },
-      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 4 staat: "Daar hebben alle soorten iets aan." Klik op het woord waar "Daar" vooral naar verwijst.',
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 4 staat: "Daar hebben alle soorten iets aan." Klik in de zin ervoor op het woord waar "Daar" naar verwijst.',
         ok: [[3, 0, 'bloemen']], al: 3,
         hint: 'Wat moet je volgens de onderzoekers vooral doen?',
         uitleg: 'Volgens de onderzoekers moet je zorgen voor meer bloemen. Aan die bloemen hebben alle bijen iets.' },
       { vh: 'bewaken', vorm: 'wn', v: 'Ongeveer de helft van alle bijensoorten in Nederland is een honingbij.', ok: 'niet', bw: [1, 2],
         hint: 'Hoeveel soorten honingbijen zijn er? En waar gaat "de helft" over?',
-        uitleg: 'De honingbij is maar één soort. "De helft" gaat over de wilde bijen die op de Rode Lijst staan.' }
+        uitleg: 'De honingbij is maar één soort. "De helft" gaat over de wilde bijen die bedreigd zijn.' }
     ] },
 
   { id: 'n6-bij-2', thema: 'bijen', niv: 6, nr: 2, titel: 'Een nieuwe vijand: de Aziatische hoornaar', struct: 'probleem',
