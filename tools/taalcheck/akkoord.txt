@@ -363,6 +363,7 @@ MORFOLOGIK_RULE_NL_NL | Nieuwswekker | NOS Jeugdjournaal, Nieuwswekker 16 januar
 MORFOLOGIK_RULE_NL_NL | Nieuwswekker | NOS Jeugdjournaal, Nieuwswekker 2026
 MORFOLOGIK_RULE_NL_NL | Nieuwswekker | NOS Jeugdjournaal, Nieuwswekker 8 mei 2026
 MORFOLOGIK_RULE_NL_NL | Niveau-app | De Op Niveau-app komt binnenkort in de App Store en Google Play. Tot die tijd zet je deze pagina op je beginscherm, dan werkt hij als een app.
+MORFOLOGIK_RULE_NL_NL | Niveau-app | Zet de Op Niveau-app op je telefoon. Daar kun je de 3 blijven spelen, en je kunt er ook alle tien de vakken oefenen.
 MORFOLOGIK_RULE_NL_NL | Nochebuena | In dat land heet de plant flor de Nochebuena: bloem van de kerstnacht.
 MORFOLOGIK_RULE_NL_NL | Nordmann-den | De Nordmann-den (Nordmannspar) is de populairste kerstboom. Hij verliest weinig naalden. Eik, berk en wilg zijn loofbomen.
 MORFOLOGIK_RULE_NL_NL | Nordmann-den | De Nordmann-den groeit van nature in het gebied rond de Kaukasus.
