@@ -101,7 +101,7 @@ function voet(diepte) {
   </div>
 </footer>
 <aside class="vp-plak" aria-label="Snel beginnen"><a class="on-knop on-knop-actie" href="${p}demo/">▶ Probeer nu gratis</a></aside>
-<script src="${p}js/sociaal.js?v=5"></script>
+<script src="${p}js/sociaal.js?v=6"></script>
 <script src="${p}js/voorpagina.js"></script>
 <script src="${p}js/teller.js?v=3" defer></script>
 </body>
