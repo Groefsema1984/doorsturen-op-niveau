@@ -288,7 +288,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // geen eigen Google-server: Digitaal op Niveau werkt via de ouderomgeving (gezin.js); leeg = testmodus
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '3a5db2d863';
+const BOUW = 'b9493548be';
 const APP_NAAM = 'Digitaal op Niveau';
 // Groepen en klassen. Digitaal loopt van groep 3 tot en met klas 3: de kerndoelen digitale geletterdheid gelden voor po en onderbouw vo.
 // Niveau 1-6 = groep 3-8 (kerndoelen po 22-24), niveau 7-9 = klas 1-3 (kerndoelen onderbouw vo 21-23).
@@ -4574,13 +4574,14 @@ function devAan(){
   if(!devZetAan()){ melding('Opslaan lukt niet op dit apparaat.'); return }
   location.hash=''; location.reload();
 }
-function devZetAan(){ try{ localStorage.setItem(DEV_VLAG,'1'); if(!localStorage.getItem(DEV_VLAG+'-staat')) localStorage.setItem(DEV_VLAG+'-staat',JSON.stringify(devStaat(12))); return true }catch(e){ return false } }
+function devZetAan(){ try{ localStorage.setItem(DEV_VLAG,'1'); if(!localStorage.getItem(DEV_VLAG+'-staat')) localStorage.setItem(DEV_VLAG+'-staat',JSON.stringify(devStaat(NIVEAUS.length))); return true }catch(e){ return false } }
 // '0' = bewust uit; met de master-inlog gaat de modus dan niet vanzelf weer aan
 function devUit(){ try{ localStorage.setItem(DEV_VLAG,'0') }catch(e){} location.hash=''; location.reload() }
 function devVergrendel(){ if(!confirm('Master-inlog op dit apparaat uitzetten? Dat geldt voor al je apps op dit apparaat.')) return; gsMasterUit(); try{ localStorage.removeItem(DEV_VLAG) }catch(e){} location.hash=''; location.reload() }
 // via de master-inlog aan, maar nog geen ontwikkelaarsprofiel: maak het aan
-if(DEV){ try{ if(!localStorage.getItem(DEV_VLAG+'-staat')) devZetAan() }catch(e){} }
-function devReset(){ if(!confirm('Voortgang van het ontwikkelaarsprofiel wissen?')) return; S=devStaat(S.niv||12); bewaar(false); melding('Voortgang gewist.'); go('dev') }
+if(DEV){ try{ if(!localStorage.getItem(DEV_VLAG+'-staat')) devZetAan();
+  else { const d=JSON.parse(localStorage.getItem(DEV_VLAG+'-staat')); if(d.niv>NIVEAUS.length) localStorage.setItem(DEV_VLAG+'-staat',JSON.stringify(devStaat(NIVEAUS.length))) } }catch(e){} }
+function devReset(){ if(!confirm('Voortgang van het ontwikkelaarsprofiel wissen?')) return; S=devStaat(S.niv||NIVEAUS.length); bewaar(false); melding('Voortgang gewist.'); go('dev') }
 function devNiveau(n){ S.niv=n; S.max=NIVEAUS.length; bewaar(false); go('dev') }
 function devKlas(k){ S.klas=k; bewaar(false); go('dev') }
 const devVormen=ld=>[...new Set(vormen(ld).concat(ld.stappen?['faded1','faded2']:[]))];
