@@ -35,7 +35,7 @@ const VAKKEN = {
 // vakken met een eigen uitlegpagina: daar moeten "Meer over" en de onderbalk naartoe
 const UITLEG = { 'Rekenen': 'https://rekenenopniveau.nl/uitleg/', 'Taal': 'https://taal-op-niveau.nl/uitleg/', 'Topo': 'https://topoopniveau.nl/uitleg/',
   'Engels': 'https://engelsopniveau.nl/uitleg/', 'Typen': 'https://typenopniveau.nl/uitleg/', 'Natuur & Techniek': 'https://natuurentechniekopniveau.nl/uitleg/', 'Burgerschap': 'https://burgerschapopniveau.nl/uitleg/',
-  'Geschiedenis': 'https://geschiedenisopniveau.nl/uitleg/', 'Verkeer': 'https://verkeeropniveau.nl/uitleg/', 'Begrijpend Lezen': 'begrijpend-lezen/uitleg/' };
+  'Geschiedenis': 'https://geschiedenisopniveau.nl/uitleg/', 'Verkeer': 'https://verkeeropniveau.nl/uitleg/', 'Begrijpend Lezen': 'begrijpend-lezen/uitleg/', 'Digitaal': 'digitaal/uitleg/' };
 {
   const h = lees('index.html');
   const blokAlles = h.slice(h.indexOf('id="vakken"'), h.indexOf('</section>', h.indexOf('id="vakken"')))
@@ -80,7 +80,8 @@ for (const p of PAGINAS) {
   if (/data-thema="donker"/.test(h) || !/<html[^>]*data-thema="licht"/.test(h)) fout(p, 'niet altijd licht (data-thema="licht" ontbreekt)');
   if (/style="/.test(h)) fout(p, 'inline style (mag niet door de CSP)');
   if (/blijft hangen|blijven hangen/i.test(h)) fout(p, '"hangen" gebruikt (vaste regel: onthouden)');
-  for (const l of linksIn(h)) {
+  // Links in een verborgen vakkaart (vak nog niet live) hoeven nog niet te bestaan.
+  for (const l of linksIn(h.replace(/<div class="vp-vak"[^>]*\shidden[^>]*>.*?<\/div>/g, ''))) {
     if (/^(https?:|mailto:|tel:|#|javascript:)/.test(l.href) || l.href === '') continue;
     const zonder = l.href.split('#')[0].split('?')[0];
     if (!zonder) continue;
