@@ -1,0 +1,47 @@
+{
+  "id": "./",
+  "name": "Economie op Niveau",
+  "short_name": "Economie",
+  "description": "Economie oefenen op het eigen niveau, voor klas 1 tot en met 3 van het voortgezet onderwijs.",
+  "lang": "nl",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#0C1D48",
+  "theme_color": "#0C1D48",
+  "categories": [
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "huisstijl/logo/png/icoon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "huisstijl/logo/png/icoon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "huisstijl/logo/png/icoon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "huisstijl/logo/png/icoon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
