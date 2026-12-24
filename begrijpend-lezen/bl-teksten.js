@@ -5917,7 +5917,7 @@ BL_MICRO.push(
     q: { vorm: 'mc', v: 'Hoe is deze tekst opgebouwd?', o: [{ t: 'Als een vergelijking tussen vroeger en nu', ok: 1 }, { t: 'Als stappen die je moet volgen', f: 'structuur' }, { t: 'Als een probleem met een oplossing', f: 'structuur' }, { t: 'Als een verhaal met een spannend einde', f: 'structuur' }],
       hint: 'Let op de woorden "Vroeger" en "Tegenwoordig".', uitleg: 'De tekst zet vroeger en nu naast elkaar. Dat is een vergelijking.' } },
   // infereren
-  { id: 'm6-inf-1', niv: 6, vh: 'infereren', al: [['Toen meester Ruud de klas binnenkwam, werd het meteen stil.', 'Zonder iets te zeggen legde hij een voetbal en een scherf glas op zijn bureau.', 'Niemand durfde hem aan te kijken.']],
+  { id: 'm6-inf-1', niv: 6, vh: 'infereren', al: [['Toen Ruud de klas binnenkwam, werd het meteen stil.', 'Zonder iets te zeggen legde hij een voetbal en een scherf glas op zijn bureau.', 'Niemand durfde hem aan te kijken.']],
     q: { vorm: 'mc', v: 'Waarom durft niemand de meester aan te kijken?', o: [{ t: 'Iemand van de klas heeft de ruit gebroken.', ok: 1 }, { t: 'De meester is ziek.', f: 'eigen' }, { t: 'Ze zijn blij dat de meester er is.', f: 'omgekeerd' }, { t: 'De meester heeft de ruit zelf gebroken met een bal.', f: 'eigen' }],
       bw: [0, 1], hint: 'Wat legt de meester neer? En hoe reageert de klas?', uitleg: 'Het staat er niet. Maar de klas wordt stil en kijkt weg bij de bal en het glas. Ze voelen zich schuldig.' } },
   { id: 'm6-inf-2', niv: 6, vh: 'infereren', al: [['Het was drie uur \'s nachts.', 'In de verte klonk een brandweersirene, die steeds harder werd.', 'Toen zag Eva door haar raam blauwe lichten in haar eigen straat.']],
@@ -7786,7 +7786,7 @@ BL_TEKSTEN.push(
 // Termen gelijk met Taal (L*.bronnen): maker, doel, tekstsoort, datum, feit, mening, perspectief, misleidend.
 // Losse bronkaartjes en misleidende koppen of foto's zitten in Taal; hier gaat het om twee teksten naast elkaar.
 BL_THEMAS.push({ id: 'bronnen', naam: 'Twee bronnen', ic: '🔎', zin: 'Wie schreef het, wanneer, en waarom? Welke bron vertrouw je meer?' });
-BL_VOORKENNIS.bronnen = { v: ['Waar zoek jij informatie voor een werkstuk?', 'Geloof je alles wat je op internet leest?'], w: [['de bron', 'waar de informatie vandaan komt'], ['de maker', 'wie de tekst schreef of maakte'], ['betrouwbaar', 'je kunt erop vertrouwen dat het klopt']] };
+BL_VOORKENNIS.bronnen = { v: ['Waar zoek jij informatie voor een werkstuk?', 'Geloof je alles wat je op internet leest?'], w: [['het bericht', 'een korte tekst die iemand stuurt of op internet zet'], ['de maker', 'wie de tekst schreef of maakte'], ['betrouwbaar', 'je kunt erop vertrouwen dat het klopt']] };
 BL_TEKSTEN.push(
   // ===== niveau 3 (groep 5) =====
   { id: 'n3-br-1', thema: 'bronnen', niv: 3, nr: 1, soort: 'twee', titel: 'Is zwembad De Golf open?', struct: 'vergelijking',
@@ -7835,7 +7835,7 @@ BL_TEKSTEN.push(
     ],
     vragen: [
       { vh: 'kritisch', vorm: 'mc', v: 'Wat wil tekst A vooral doen?',
-        o: [{ t: 'Vertellen wat er in de speeltuin is', ok: 1 }, { t: 'Zeggen dat de zandbak saai is', f: 'verkeerdeplek' }, { t: 'Je iets laten kopen', f: 'eigen' }],
+        o: [{ t: 'Vertellen wat er in de speeltuin is', ok: 1 }, { t: 'Zeggen dat de zandbak saai is', f: 'verkeerdeplek' }, { t: 'Je iets laten kopen in een winkel', f: 'eigen' }],
         hint: 'Kijk wie de maker is en wat er in tekst A staat.',
         uitleg: 'De gemeente schrijft een brief aan de buurt. Ze vertelt wat er in de speeltuin staat. En wat de regels zijn.' },
       { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in tekst B op een zin met een mening van Sem.',
@@ -7850,7 +7850,7 @@ BL_TEKSTEN.push(
         hint: 'Kun je het nagaan door te gaan kijken?',
         uitleg: 'Je kunt tellen hoeveel schommels er staan. Dat staat ook in tekst A. Het is dus een feit.' },
       { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'Sem gaat "er" snel weer heen. Klik in tekst B op die plek.',
-        ok: [[2, 0, 'Veld']],
+        ok: [[2, 0, 'Veld'], [2, 0, 'Het']],
         hint: 'Naar welke speeltuin ging Sem?',
         uitleg: 'Sem gaat snel weer naar speeltuin Het Veld. Daar gaat "er" over.' },
       { vh: 'bewaken', vorm: 'wn', v: 'Sem ging met zijn moeder naar de speeltuin.', ok: 'niet', bw: [2, 0],
@@ -7884,7 +7884,7 @@ BL_TEKSTEN.push(
         hint: 'Welke tekst geeft rustige feiten, en welke overdrijft?',
         uitleg: 'De vogelclub weet veel van vogels en telde ze elke dag. Daan zag ze ook, maar hij overdrijft. Tekst A is daarom de betere bron.' },
       { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In tekst A staat: "Daar zitten sinds vorige week twee ooievaars." Klik op het woord waar "Daar" naar verwijst.',
-        ok: [[0, 0, 'nest']],
+        ok: [[0, 0, 'nest'], [0, 0, 'paal'], [0, 0, 'kerk']],
         hint: 'Waar zitten de ooievaars in? Kijk in de zin ervoor.',
         uitleg: '"Daar" gaat over het nest op de hoge paal bij de kerk.' },
       { vh: 'bewaken', vorm: 'wn', v: 'De ooievaars komen elk jaar terug naar hetzelfde nest.', ok: 'staat',
@@ -7905,7 +7905,7 @@ BL_TEKSTEN.push(
     ],
     vragen: [
       { vh: 'kritisch', vorm: 'mc', v: 'Waarom kijken de makers zo verschillend naar de skatebaan?',
-        o: [{ t: 'De kinderen willen skaten, de buurman wil rust.', ok: 1 }, { t: 'De buurman houdt niet van kinderen.', f: 'eigen' }, { t: 'De kinderen wonen naast het park.', f: 'verkeerdeplek' }],
+        o: [{ t: 'De kinderen willen skaten, de buurman wil rust.', ok: 1 }, { t: 'De buurman houdt niet van kinderen.', f: 'eigen' }, { t: 'De kinderen wonen allemaal vlak naast het park.', f: 'verkeerdeplek' }],
         hint: 'Bedenk wie elke tekst schreef. Wat vindt elke maker belangrijk?',
         uitleg: 'Elke maker heeft een eigen perspectief. De kinderen willen een veilige plek om te skaten. De buurman woont naast het park en wil rust.' },
       { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in tekst A op een feit met een getal erin.',
@@ -7943,14 +7943,14 @@ BL_TEKSTEN.push(
         hint: 'Kijk naar de makers. Wie weet het meest van schildpadden?',
         uitleg: 'Tekst B komt van een dierentuin. Die zorgt elke dag voor dieren. Tekst A is een forumbericht over wat een oom zegt. Dat kun je niet nagaan.' },
       { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in tekst B op de zin die tekst A tegenspreekt.',
-        ok: [[2, 5]],
+        ok: [[2, 5], [2, 1]],
         hint: 'Tekst A zegt iets over driehonderd jaar. Wat zegt tekst B daarover?',
         uitleg: '"Een schildpad van driehonderd jaar is nooit gevonden." Die zin spreekt de oom in tekst A tegen.' },
       { vh: 'bewaken', vorm: 'wn', v: 'Een landschildpad die je thuis houdt, wordt vaak vijftig jaar of ouder.', ok: 'waar', bw: [2, 4],
         hint: 'Lees wat tekst B over huisdieren zegt.',
         uitleg: 'Tekst B zegt: zo’n schildpad wordt vaak vijftig jaar of ouder.' },
       { vh: 'kritisch', vorm: 'mc', v: '"Coole dieren!" Wat is dat?',
-        o: [{ t: 'Een mening', ok: 1 }, { t: 'Een feit', f: 'kritisch' }, { t: 'Een vraag', f: 'eigen' }],
+        o: [{ t: 'Een mening', ok: 1 }, { t: 'Een feit', f: 'kritisch' }, { t: 'Een vraag aan de lezer', f: 'eigen' }],
         hint: 'Kun je nagaan of iets cool is?',
         uitleg: 'Of iets cool is, vindt iemand. Dat kun je niet controleren. Het is een mening.' },
       { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In tekst A staat: "Hij weet echt alles van dieren." Klik op het woord waar "Hij" naar verwijst.',
@@ -8011,7 +8011,7 @@ BL_TEKSTEN.push(
     ],
     vragen: [
       { vh: 'kritisch', vorm: 'mc', v: 'Petra en de egelopvang geven een andere tip. Waarom vertrouw je de opvang meer?',
-        o: [{ t: 'De opvang zorgt elke dag voor egels en weet er veel van.', ok: 1 }, { t: 'Petra heeft de egel zelf gezien.', f: 'deel' }, { t: 'De tekst van de opvang is nieuwer.', f: 'omgekeerd' }, { t: 'De opvang wil je een egel verkopen.', f: 'eigen' }],
+        o: [{ t: 'De opvang werkt elke dag met egels.', ok: 1 }, { t: 'Petra heeft de egel zelf gezien.', f: 'deel' }, { t: 'De tekst van de opvang is nieuwer.', f: 'omgekeerd' }, { t: 'De opvang wil je een egel verkopen.', f: 'eigen' }],
         hint: 'Kijk naar de makers. Wie weet het meest van egels?',
         uitleg: 'Petra geeft een tip van haar moeder van vroeger. De egelopvang werkt elke dag met egels. Die is daarom betrouwbaarder.' },
       { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in tekst B op de zin die de tip van Petra tegenspreekt.',
@@ -8071,7 +8071,7 @@ BL_TEKSTEN.push(
   { id: 'n5-br-3', thema: 'bronnen', niv: 5, nr: 3, soort: 'twee', titel: 'Een groener schoolplein', struct: 'vergelijking',
     sam: 'De leerlingenraad wil meer groen op het schoolplein, en de conciërge ziet ook nadelen; ze kijken vanuit een ander perspectief.',
     delen: [{ van: 0, naam: 'Tekst A', titel: 'Bomen in plaats van tegels', bron: 'Maker: de leerlingenraad · Tekstsoort: stukje in de schoolkrant · Datum: 20 januari 2026' },
-      { van: 2, naam: 'Tekst B', titel: 'Groen is mooi, maar …', bron: 'Maker: meester Ruud, de conciërge · Tekstsoort: stukje in de schoolkrant · Datum: 27 januari 2026' }],
+      { van: 2, naam: 'Tekst B', titel: 'Groen is mooi, maar …', bron: 'Maker: Ruud, de conciërge · Tekstsoort: stukje in de schoolkrant · Datum: 27 januari 2026' }],
     al: [
       ['Ons schoolplein bestaat bijna helemaal uit tegels.', 'In de zomer wordt het daardoor erg heet.', 'Tegels houden de warmte vast, en er is bijna geen schaduw.', 'Wij willen bomen, struiken en een moestuin.', 'Op een groen plein kun je ook beter spelen, vinden wij.'],
       ['Groen is ook goed voor de natuur.', 'Vlinders en bijen vinden er eten.', 'Regen zakt in de grond in plaats van in het riool.', 'Andere scholen in de stad hebben al een groen plein.', 'Daar spelen de kinderen in de pauze met takken, zand en water.', 'Wij hebben al tweehonderd handtekeningen opgehaald.'],
@@ -8079,23 +8079,23 @@ BL_TEKSTEN.push(
       ['Ook zijn bomen in het begin nog klein.', 'Het duurt jaren voordat ze echt schaduw geven.', 'Ik denk dat het plan kan slagen als ouders en kinderen helpen.', 'Dan wil ik graag meedenken.', 'Misschien kunnen we eerst klein beginnen, met een paar plantenbakken.', 'Zo kunnen we kijken hoe het gaat.']
     ],
     vragen: [
-      { vh: 'kritisch', vorm: 'mc', v: 'Waarom ziet meester Ruud andere dingen dan de leerlingenraad?',
+      { vh: 'kritisch', vorm: 'mc', v: 'Waarom ziet Ruud andere dingen dan de leerlingenraad?',
         o: [{ t: 'Hij moet als conciërge voor het plein zorgen.', ok: 1 }, { t: 'Hij houdt niet van bomen.', f: 'tegen' }, { t: 'Hij is lid van de leerlingenraad.', f: 'eigen' }, { t: 'Hij wil een moestuin aanleggen.', f: 'verkeerdeplek' }],
         hint: 'Kijk naar de maker van tekst B. Wat is zijn werk op school?',
-        uitleg: 'Meester Ruud is de conciërge. Hij zorgt voor het gebouw en het plein. Daarom denkt hij aan water geven en bladeren vegen. Dat is zijn perspectief.' },
+        uitleg: 'Ruud is de conciërge. Hij zorgt voor het gebouw en het plein. Daarom denkt hij aan water geven en bladeren vegen. Dat is zijn perspectief.' },
       { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in tekst A op een zin met een mening.',
         ok: [[0, 4]],
         hint: 'Zoek een zin met "vinden wij".',
         uitleg: '"Op een groen plein kun je ook beter spelen, vinden wij." Dat vindt de leerlingenraad. Het is een mening.' },
-      { vh: 'bewaken', vorm: 'wn', v: 'Meester Ruud is tegen het plan.', ok: 'niet', bw: [2, 0],
+      { vh: 'bewaken', vorm: 'wn', v: 'Ruud is tegen het plan.', ok: 'niet', bw: [2, 0],
         hint: 'Lees de eerste en de laatste zin van tekst B.',
         uitleg: 'Hij vindt het "een mooi plan" en wil graag meedenken. Hij ziet alleen ook problemen.' },
-      { vh: 'infereren', vorm: 'mc', v: 'Wat bedoelt meester Ruud met de vraag over de vakantie?',
-        o: [{ t: 'In de vakantie is er niemand om de planten water te geven.', ok: 1 }, { t: 'De school moet in de vakantie open blijven.', f: 'eigen' }, { t: 'Hij gaat in de vakantie de moestuin aanleggen.', f: 'eigen' }, { t: 'De moestuin heeft in de vakantie geen water nodig.', f: 'omgekeerd' }],
+      { vh: 'infereren', vorm: 'mc', v: 'Wat bedoelt Ruud met de vraag over de vakantie?',
+        o: [{ t: 'In de vakantie is er niemand om de planten water te geven.', ok: 1 }, { t: 'De school moet in de hele zomervakantie gewoon open blijven.', f: 'eigen' }, { t: 'Hij gaat in de vakantie de moestuin aanleggen.', f: 'eigen' }, { t: 'De moestuin heeft in de vakantie geen water nodig.', f: 'omgekeerd' }],
         bw: [2, 2],
         hint: 'Wie is er in de zomervakantie op school?',
         uitleg: 'In de vakantie is de school dicht. Dan is er niemand die de moestuin water geeft. Daarom stelt hij die vraag.' },
-      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in tekst B op het woord waarmee meester Ruud een tegenstelling maakt.',
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in tekst B op het woord waarmee Ruud een tegenstelling maakt.',
         ok: [[2, 1, 'Maar']],
         hint: 'Hij vindt het een mooi plan. Welk woord komt daarna?',
         uitleg: '"Maar" laat een tegenstelling zien: het is een mooi plan, maar er zijn ook problemen.' },
@@ -8112,8 +8112,8 @@ BL_TEKSTEN.push(
     al: [
       ['Een wespennest bij je huis is gevaarlijk.', 'In één nest kunnen duizenden wespen wonen.', 'Ze kunnen je kinderen steken en je hele zomer verpesten.', 'Wacht dus niet, maar laat het nest meteen door ons weghalen.'],
       ['Onze vakmensen zijn binnen een dag bij u.', 'Wij werken snel, veilig en netjes.', 'Bel nu en krijg deze maand tien procent korting!', 'Onze klanten geven ons gemiddeld een negen.', 'Wij zijn er ook in het weekend, want wespen houden geen vakantie.'],
-      ['Een wespennest bij je huis kan schrikken zijn.', 'Toch is het vaak niet nodig om het weg te laten halen.', 'Wespen steken vooral als je dicht bij het nest komt.', 'Of als je naar ze slaat.', 'Zit het nest op een plek waar niemand komt?', 'Dan kun je het gewoon laten zitten.'],
-      ['Wespen zijn ook nuttig voor de natuur en voor tuinliefhebbers.', 'Ze vangen veel insecten, zoals vliegen en rupsen, als voer voor hun jongen.', 'In de herfst sterven de werksters, en het nest blijft leeg achter.', 'Wespen gebruiken een oud nest niet nog een keer.', 'Zit het nest op een lastige plek, zoals bij de voordeur?', 'Dan kun je hulp vragen.', 'Iemand met allergie voor wespensteken moet altijd extra voorzichtig zijn.', 'Rustig blijven is de allerbeste bescherming tegen wespensteken.', 'Sla niet wild om je heen en houd zoete drankjes afgedekt.', 'Zo blijven de wespen meestal vanzelf op afstand.', 'Een betrouwbare bron noemt voordelen én nadelen, en wil je niets verkopen.']
+      ['Een wespennest bij je huis kan schrikken zijn.', 'Toch is het vaak niet nodig om het weg te laten halen.', 'Wespen steken vooral als je dicht bij het nest komt.', 'Of als je zenuwachtig naar ze slaat.', 'Zit het nest op een plek waar niemand komt?', 'Dan kun je het gewoon laten zitten.'],
+      ['Wespen zijn ook nuttig voor de natuur en voor tuinliefhebbers.', 'Ze vangen veel insecten, zoals vliegen en rupsen, als voer voor hun jongen.', 'In de herfst sterven de werksters, en het nest blijft leeg achter.', 'Wespen gebruiken een oud nest niet nog een keer.', 'Zit het nest op een lastige plek, zoals bij de voordeur?', 'Dan kun je deskundige hulp vragen.', 'Iemand met allergie voor wespensteken moet altijd extra voorzichtig zijn.', 'Rustig blijven is de allerbeste bescherming tegen wespensteken.', 'Sla niet wild om je heen en houd zoete drankjes afgedekt.', 'Zo blijven de wespen meestal vanzelf op afstand.']
     ],
     vragen: [
       { vh: 'kritisch', vorm: 'mc', v: 'Waarom moet je extra kritisch zijn bij tekst A?',
@@ -8128,7 +8128,7 @@ BL_TEKSTEN.push(
         hint: 'Lees wat tekst B over de herfst en een oud nest zegt.',
         uitleg: 'In tekst B staat: "Wespen gebruiken een oud nest niet nog een keer."' },
       { vh: 'kritisch', vorm: 'mc', v: 'Welke zin uit tekst A is een feit en geen mening?',
-        o: [{ t: 'In één nest kunnen duizenden wespen wonen.', ok: 1 }, { t: 'Een wespennest bij je huis is gevaarlijk.', f: 'kritisch' }, { t: 'Wij werken snel, veilig en netjes.', f: 'kritisch' }, { t: 'Ze kunnen je hele zomer verpesten.', f: 'kritisch' }],
+        o: [{ t: 'In één nest kunnen duizenden wespen wonen.', ok: 1 }, { t: 'Een wespennest bij je huis is gevaarlijk.', f: 'kritisch' }, { t: 'Wij werken snel, veilig en netjes.', f: 'kritisch' }, { t: 'Ze kunnen je kinderen steken en je hele zomer verpesten.', f: 'kritisch' }],
         hint: 'Een feit kun je controleren, bijvoorbeeld door te tellen.',
         uitleg: 'Hoeveel wespen er in een nest wonen, kun je nagaan. Of iets gevaarlijk, netjes of verpest is, vindt de maker. Dat zijn meningen.' },
       { vh: 'woord', vorm: 'klik', doel: 'woord', v: 'Klik in tekst B op het woord voor de wespen die het werk doen.',
@@ -8142,9 +8142,9 @@ BL_TEKSTEN.push(
   { id: 'n6-br-2', thema: 'bronnen', niv: 6, nr: 2, soort: 'twee', titel: 'Twee verslagen van één wedstrijd', struct: 'vergelijking',
     sam: 'Twee voetbalclubs schrijven over dezelfde wedstrijd, maar elke club vertelt het verhaal vanuit haar eigen perspectief.',
     delen: [{ van: 0, naam: 'Tekst A', titel: 'Knappe zege voor De Meeuwen!', bron: 'Maker: voetbalclub De Meeuwen · Tekstsoort: verslag op de clubsite · Datum: 15 maart 2026' },
-      { van: 2, naam: 'Tekst B', titel: 'Pech voor onze jongens', bron: 'Maker: voetbalclub VV Duinrand · Tekstsoort: verslag op de clubsite · Datum: 15 maart 2026' }],
+      { van: 2, naam: 'Tekst B', titel: 'Pech voor ons team', bron: 'Maker: voetbalclub VV Duinrand · Tekstsoort: verslag op de clubsite · Datum: 15 maart 2026' }],
     al: [
-      ['Zaterdag won ons team onder 12 met 2-1 van VV Duinrand.', 'Vanaf de eerste minuut speelden onze spelers sterk en snel.', 'Na twintig minuten scoorde Noor met een prachtig schot.', 'In de tweede helft maakte Duinrand gelijk, maar onze jongens bleven vechten.', 'Keeper Sara hield daarna nog twee keer knap een bal tegen.'],
+      ['Zaterdag won ons team onder 12 met 2-1 van VV Duinrand.', 'Vanaf de eerste minuut speelden onze spelers sterk en snel.', 'Na twintig minuten scoorde Noor met een prachtig schot.', 'In de tweede helft maakte Duinrand gelijk, maar onze spelers bleven vechten.', 'Keeper Sara hield daarna nog twee keer knap een bal tegen.'],
       ['Vijf minuten voor het einde schoot Ilias de 2-1 binnen.', 'Volgens onze trainer was het de beste wedstrijd van het seizoen.', 'De Meeuwen staan nu eerste in de competitie.', 'Na de wedstrijd was er in de kantine limonade en patat voor het hele team.', 'Het publiek genoot zichtbaar van deze spannende middag.'],
       ['Zaterdag verloor ons team onder 12 met 2-1 bij De Meeuwen.', 'Het veld was nat en glad, en dat maakte het lastig.', 'In de eerste helft kwamen we na twintig minuten achter.', 'Na de rust speelden we veel beter, en Bram maakte de 1-1.', 'Daarna kregen we nog drie goede kansen.', 'Helaas hield de keeper van De Meeuwen ze allemaal tegen.'],
       ['Vlak voor het einde viel toch nog de 2-1.', 'Volgens onze trainer stond die speler buitenspel, maar de scheidsrechter floot niet.', 'Wij vinden dat we minstens een gelijkspel verdienden.', 'Onze club staat nu derde.', 'Volgende week spelen we thuis tegen De Vlieger.', 'Kom allemaal kijken en moedig onze spelers aan!', 'De wedstrijd begint om tien uur op ons eigen sportpark.']
@@ -8154,7 +8154,7 @@ BL_TEKSTEN.push(
         o: [{ t: 'Elke club schrijft vanuit haar eigen team.', ok: 1 }, { t: 'Het gaat om twee verschillende wedstrijden.', f: 'eigen' }, { t: 'Eén van de clubs liegt over de uitslag.', f: 'tegen' }, { t: 'De teksten zijn op een andere dag geschreven.', f: 'tegen' }],
         hint: 'Kijk naar de makers. Over welk team schrijft elke maker?',
         uitleg: 'Beide clubs schrijven over dezelfde wedstrijd met dezelfde uitslag: 2-1. Maar elke club bekijkt het vanuit haar eigen spelers. Dat noem je perspectief.' },
-      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in tekst B op een zin met een mening.',
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in tekst B op wat de club vindt van de uitslag.',
         ok: [[3, 2]],
         hint: 'Zoek een zin met "wij vinden".',
         uitleg: '"Wij vinden dat we minstens een gelijkspel verdienden." Dat is wat de club vindt. Het is een mening.' },
@@ -8178,7 +8178,7 @@ BL_TEKSTEN.push(
     delen: [{ van: 0, naam: 'Tekst A', titel: 'Grote fietsenstalling bij station open', bron: 'Maker: gemeente Waterland-Noord · Tekstsoort: persbericht · Datum: 1 september 2026' },
       { van: 2, naam: 'Tekst B', titel: 'Mooi gebouw, maar het werkt nog niet', bron: 'Maker: Fatima Yilmaz, reiziger · Tekstsoort: brief in de krant · Datum: 20 september 2026' }],
     al: [
-      ['Vandaag gaat bij het station de nieuwe fietsenstalling open.', 'Er is plek voor drieduizend fietsen.', 'De eerste vierentwintig uur stallen is gratis.', 'Daarna betaal je een euro per dag.', 'De gemeente is er erg trots op.'],
+      ['Vandaag gaat bij het station de nieuwe fietsenstalling open.', 'Er is plek voor drieduizend fietsen.', 'De eerste vierentwintig uur stallen is gratis.', 'Daarna betaal je een euro per dag.', 'De gemeente is er erg trots op.', 'Het gebouw is mooi en licht, met veel glas.'],
       ['Met de stalling willen we de fietsen van de stoep halen.', 'Zo wordt het rond het station veiliger en netter.', 'Er werken ook twee medewerkers die helpen als je je fiets niet kunt vinden.', 'Met camera’s houden we de stalling in de gaten.', 'Zo is de kans op diefstal veel kleiner.', 'De bouw kostte ongeveer acht miljoen euro.'],
       ['Ik fiets elke dag naar het station en gebruik de nieuwe stalling.', 'Het gebouw ziet er mooi uit, dat is waar.', 'Maar de poortjes doen het vaak niet, waardoor er in de ochtend lange rijen staan.', 'Vorige week miste ik daardoor twee keer mijn trein.'],
       ['Ook zijn de rekken bovenin te hoog voor kinderen en oudere mensen.', 'De medewerkers zijn vriendelijk, maar ze zijn er alleen overdag.', 'Ik hoop dat de gemeente deze problemen snel oplost.', 'Anders zet iedereen zijn fiets straks toch weer op de stoep.', 'Mijn advies: repareer de poortjes en zet er ook ’s avonds iemand neer.', 'En maak meer plekken in de onderste rekken.', 'Dan wordt de stalling echt een succes, voor iedere reiziger.', 'Ik ben benieuwd wat de wethouder hierop antwoordt.']
@@ -8191,19 +8191,19 @@ BL_TEKSTEN.push(
       { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in tekst B op de zin waarin Fatima tekst A gelijk geeft.',
         ok: [[2, 1]],
         hint: 'Zoek in tekst B naar "dat is waar".',
-        uitleg: '"Het gebouw ziet er mooi uit, dat is waar." Daarin is Fatima het eens met de gemeente.' },
+        uitleg: '"Het gebouw ziet er mooi uit, dat is waar." Tekst A zegt ook dat het gebouw mooi is. Daarin zijn ze het eens.' },
       { vh: 'bewaken', vorm: 'wn', v: 'De eerste vierentwintig uur stallen kost een euro.', ok: 'niet', bw: [0, 2],
         hint: 'Lees wat tekst A over betalen zegt.',
         uitleg: 'De eerste vierentwintig uur is gratis. Pas daarna betaal je een euro per dag.' },
-      { vh: 'infereren', vorm: 'mc', v: 'Wat bedoelt Fatima met de laatste zin?',
-        o: [{ t: 'Dan werkt het doel van de gemeente niet.', ok: 1 }, { t: 'Ze wil zelf op de stoep stallen.', f: 'eigen' }, { t: 'Er is te veel plek in de stalling.', f: 'omgekeerd' }, { t: 'Ze gaat niet meer met de trein.', f: 'eigen' }],
+      { vh: 'infereren', vorm: 'mc', v: 'Fatima schrijft: "Anders zet iedereen zijn fiets straks toch weer op de stoep." Wat bedoelt ze?',
+        o: [{ t: 'Dan werkt het doel van de gemeente niet.', ok: 1 }, { t: 'Ze wil haar fiets het liefst gewoon op de stoep zetten.', f: 'eigen' }, { t: 'Er is te veel plek in de stalling.', f: 'omgekeerd' }, { t: 'Ze gaat niet meer met de trein.', f: 'eigen' }],
         bw: [3, 3],
         hint: 'Wat wilde de gemeente met de stalling bereiken? Lees tekst A nog eens.',
         uitleg: 'De gemeente wil de fietsen van de stoep halen. Fatima waarschuwt: als de problemen blijven, staan de fietsen toch weer op de stoep.' },
       { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in tekst B op het woord dat een gevolg aankondigt van kapotte poortjes.',
-        ok: [[2, 2, 'waardoor']],
+        ok: [[2, 2, 'waardoor'], [2, 3, 'daardoor']],
         hint: 'Wat gebeurt er doordat de poortjes het niet doen?',
-        uitleg: '"Waardoor" kondigt een gevolg aan. De poortjes doen het niet. Daardoor staan er lange rijen.' },
+        uitleg: '"Waardoor" kondigt een gevolg aan. De poortjes doen het niet. Daardoor staan er lange rijen. Ook "daardoor" in de zin erna is goed.' },
       { vh: 'bewaken', vorm: 'wn', v: 'In de nieuwe stalling is plek voor drieduizend fietsen.', ok: 'waar', bw: [0, 1],
         hint: 'Lees het begin van tekst A.',
         uitleg: 'In tekst A staat: "Er is plek voor drieduizend fietsen."' }
