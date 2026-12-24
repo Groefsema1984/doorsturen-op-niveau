@@ -977,7 +977,7 @@
    "ook": []
   },
   "phishing": {
-   "uitleg": "Oplichting via een nepbericht of nepsite om je bankgegevens te stelen.",
+   "uitleg": "Oplichting via een nepbericht of nepsite om je wachtwoord of bankgegevens te stelen.",
    "niv": 5,
    "dom": "V",
    "ook": []
@@ -1409,7 +1409,7 @@
    "ook": []
   },
   "versleuteling": {
-   "uitleg": "Gegevens onleesbaar maken zonder sleutel.",
+   "uitleg": "Gegevens zo omzetten dat je ze zonder sleutel niet kunt lezen.",
    "niv": 8,
    "dom": "V",
    "ook": []
