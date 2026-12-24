@@ -52,6 +52,7 @@ EEN_VAN_DE_MAN | best | Bing Crosby zong "White Christmas" in 1942. Het is een v
 HET_FIETS | Het Gelredome | Het Gelredome staat in Arnhem. Er was veel kritiek op de concerten, maar het eerste concert bleef rustig.
 HET_FIETS | het Gelredome | Rapper Ye gaf in juni twee concerten in het Gelredome. In welke stad staat dat stadion?
 HET_FIETS | het Haarlemmermeer | In 1836 joegen stormen het water van het Haarlemmermeer tot aan Amsterdam en Leiden. Daarna besloot het Rijk het meer droog te malen.
+HET_FIETS | het deel-icoon | Dan open je de oefensite met één tik, en je voortgang blijft goed bewaard. Tik onderaan in Safari op het deel-icoon (het vierkantje met de pijl omhoog) en kies 
 HET_JE_DIE | die | "Ze" verwijst naar de vapes, ook de vapes met een smaakje die verboden zijn.
 JIJ_LOOP | ze ziek | Opa noemt zijn twee zusjes alleen. Of ze ziek werden, schrijft hij niet.
 KOMMA_AANHALING | , " | "De eerste" zijn de bijen, "de laatste" zijn de wespen.
@@ -1152,6 +1153,7 @@ NL_CHECKCASE_PABO | Pabo | Voor veel pabostudenten is de eigen vaardigheid een s
 NL_CHECKCASE_PABO | Pabo | Wat kost Pabo op Niveau? De instaptoetsen zijn gratis. Volledige toegang kost €39, één keer betalen, voor 12 maanden en alle vier de toetsen. Geen abonnement en
 NL_CHECKCASE_PABO | Pabo | Wat kost Pabo op Niveau? Eén instaptoets is gratis, bij een toets naar keuze. Met volledige toegang betaal je één keer en oefen je 12 maanden voor alle vier de 
 NL_CHECKCASE_PABO | Pabo | Welke onderwerpen komen in de echte toets? Vier domeinen: hele getallen (30%), verhoudingen, procenten, breuken en kommagetallen (28%), meten en meetkunde (24%)
+NL_CHECKCASE_PABO | Pabo | Zet Pabo op Niveau op je beginscherm
 NL_CHECKCASE_PABO | Pabo | Zijn de opgaven van Pabo op Niveau echte toetsopgaven?
 NL_CHECKCASE_PABO | Pabo | Zijn de opgaven van Pabo op Niveau echte toetsopgaven? Nee. Alle opgaven zijn eigen opgaven van Op Niveau, gemaakt bij de officiële eindtermen. Elke keer krijg 
 NL_CHECKCASE_PABO | Pabo | Zijn de vragen van Pabo op Niveau echte toetsvragen?
