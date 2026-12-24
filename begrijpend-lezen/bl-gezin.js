@@ -27,8 +27,8 @@ const BL_GZ_TERUG = (() => { try {
 const BL_SCHOOL = (() => { try { const s = new URLSearchParams(location.search).get('school') || ''; return /^[A-Za-z]{2}$/.test(s) ? s.toUpperCase() : '' } catch (e) { return '' } })();
 const blGzAan = () => !!BL_GZ.url;
 // Makerstoegang: op het startscherm (op-niveau.nl/app, zelfde site) 5x tikken op "Alle vakken" en de makerscode invullen.
-// Het startscherm controleert de code en bewaart opn-maker + opn-maker-code. Dan is Begrijpend Lezen zonder koppeling open.
-const blMaker = () => { try { return localStorage.getItem('opn-maker') === '1' && !!localStorage.getItem('opn-maker-code') } catch (e) { return false } };
+// master.js (zelfde site) bewaart een sleutel die niet uit te lezen is; gsMaster() is dan waar. Dan is Begrijpend Lezen zonder koppeling open.
+const blMaker = () => typeof gsMaster === 'function' && gsMaster();
 const blGekoppeld = () => !!(B && B.gezin && B.gezin.id);
 const blToegang = () => !blGekoppeld() || !B.gezin.toegang || B.gezin.toegang.ok !== false;
 

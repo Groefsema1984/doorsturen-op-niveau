@@ -1,0 +1,58 @@
+/* Oefentoets groep 8 (op-niveau.nl/oefentoets-groep-8/) */
+.ot{--ink:#0C1D48;--zacht:#5A6480;--lijn:#E3E1DC;--kaart:#fff;--ring:#EEF0F5;--acc:#F08A09;--knop:#F08A09;--goed:#3f8f3a;--fout:#c0392b;--bg:#F5F6F9;max-width:760px;margin:0 auto 48px}
+.ot-let{background:#FFF6E5;border-left:4px solid #F08A09;padding:12px 16px;border-radius:8px}
+.ot-voortgang{display:flex;justify-content:space-between;font-weight:700;color:#33405F;margin:8px 0 6px}
+.ot-balk{display:block;height:10px;background:#E6E9F0;border-radius:6px;overflow:hidden;margin-bottom:18px}
+.ot-balk>span{display:block;height:100%;background:#F08A09;border-radius:6px;width:0}
+.ot-tekst{background:#fff;border:1px solid var(--lijn);border-radius:14px;padding:16px 20px;margin-bottom:18px;line-height:1.6;max-height:48vh;overflow:auto}
+.ot-tekst h2{font-size:1.2rem;margin:0 0 8px}
+.ot-tekst p{margin:0 0 10px}
+.ot-alnr{display:inline-grid;place-items:center;min-width:24px;height:24px;margin-right:6px;border-radius:50%;background:#0C1D48;color:#fff;font:800 12px/1 sans-serif;vertical-align:2px}
+.ot-zin{all:unset;cursor:pointer;border-radius:4px;background:#FFF2DC;box-shadow:0 0 0 1px #F3C98B inset;padding:0 2px}
+.ot-zin:hover,.ot-zin:focus-visible{background:#FCD9A0;outline:2px solid #0C1D48}
+.ot-vraag{background:#fff;border:1px solid var(--lijn);border-radius:14px;padding:18px 20px}
+.ot-v{font-size:1.12rem;font-weight:600;margin:0 0 14px;line-height:1.5}
+.ot-v i{font-weight:400}
+.ot-opties{display:grid;gap:10px}
+.ot-optie{font:inherit;text-align:left;padding:12px 16px;border:2px solid #CBD1DE;border-radius:12px;background:#fff;color:#0C1D48;cursor:pointer;min-height:48px}
+.ot-optie:hover,.ot-optie:focus-visible{border-color:#0C1D48;background:#F5F6F9}
+.ot-open{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ot-open input{font:inherit;font-size:1.15rem;padding:10px 12px;border:2px solid #CBD1DE;border-radius:10px;width:12em;max-width:100%}
+.ot-open input:focus{border-color:#0C1D48;outline:none}
+.ot-eenheid{font-weight:700}
+.ot-terug{margin-top:12px}
+.ot-terug .k-link{all:unset;cursor:pointer;color:#33405F;text-decoration:underline}
+.ot-scores{display:grid;gap:12px;margin:10px 0 18px}
+.ot-score{display:grid;grid-template-columns:9em 7em 1fr;gap:10px;align-items:center}
+.ot-score .ot-balk{margin:0}
+.ot-verder{background:#0C1D48;color:#fff;border-radius:16px;padding:18px 22px;margin:22px 0}
+.ot-verder h2{color:#fff;margin-top:0}
+.ot-fouten li{margin-bottom:12px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:560px){.ot-score{grid-template-columns:1fr 1fr}.ot-score .ot-balk{grid-column:1/-1}}
+/* breedte balk in stappen van 5% (geen inline stijl door CSP) */
+.ot-b0{width:0%!important}.ot-b1{width:5%!important}.ot-b2{width:10%!important}.ot-b3{width:15%!important}.ot-b4{width:20%!important}.ot-b5{width:25%!important}.ot-b6{width:30%!important}.ot-b7{width:35%!important}.ot-b8{width:40%!important}.ot-b9{width:45%!important}.ot-b10{width:50%!important}.ot-b11{width:55%!important}.ot-b12{width:60%!important}.ot-b13{width:65%!important}.ot-b14{width:70%!important}.ot-b15{width:75%!important}.ot-b16{width:80%!important}.ot-b17{width:85%!important}.ot-b18{width:90%!important}.ot-b19{width:95%!important}.ot-b20{width:100%!important}
+/* vraagopmaak uit Rekenen en Taal op Niveau */
+.vraag .gat{display:inline-block;min-width:3.5em;border-bottom:2px solid var(--ink);margin:0 4px}
+.zinnr{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 4px;margin:3px 3px 3px 0;border-radius:50%;background:var(--bg);border:1px solid var(--lijn);font:800 13px/1 sans-serif;vertical-align:2px}
+.fig{width:100%;max-width:560px;height:auto;display:block;font-size:16px;margin:0 0 14px}
+.fig text{fill:var(--ink)}.fig text.zacht{fill:var(--zacht)}.fig text.op{fill:#fff;font-weight:700}
+.fig .vlak.a{fill:var(--acc)}.fig .vlak.b{fill:#1b8fb0}.fig .vlak.c{fill:#3f8f3a}.fig .vlak.leeg{fill:var(--ring);stroke:var(--zacht);stroke-width:1}
+.fig .vlak.zacht{fill:#a7afbf}.fig .vlak{stroke:var(--kaart);stroke-width:2}
+.fig .vlak.t0{fill:#f08a09}.fig .vlak.t1{fill:#1b8fb0}.fig .vlak.t2{fill:#3f8f3a}.fig .vlak.t3{fill:#7a5bd6}.fig .vlak.t4{fill:#a7afbf}
+.fig .lijn{stroke:var(--ink);stroke-width:1.5;fill:none}.fig .dik{stroke:var(--ink);stroke-width:4}
+.fig .ax{stroke:var(--ink);stroke-width:2}.fig .rast{stroke:var(--lijn);stroke-width:1}
+.fig .pt{fill:var(--knop)}.fig .serie{stroke-width:3}.fig .serie.s0{stroke:var(--knop)}.fig .serie.s1{stroke:#1b8fb0}.fig .pt.s1,.fig .leg.s1{fill:#1b8fb0}.fig .leg.s0{fill:var(--knop)}
+.bron{border:1px solid var(--lijn);border-radius:12px;background:#fff;margin:0 0 16px;overflow:hidden;font-size:.95em;font-weight:400}
+.bronkop{background:#171C24;color:#fff;font-weight:700;padding:10px 14px;display:flex;gap:10px;align-items:baseline}
+.bronkop span{font-weight:400;opacity:.75;font-size:.9em}
+.bron p{margin:10px 14px}
+.brontab{width:100%;border-collapse:collapse}
+.brontab th,.brontab td{padding:8px 14px;text-align:left;border-bottom:1px solid #eee}
+.brontab th{font-size:.85em;color:#555;font-weight:600;background:#faf9f7}
+.bronvoet{font-size:.88em;color:#555}
+.ot-tekst-vol{max-height:none}
+.ot-optie.ot-gekozen{border-color:#0C1D48;background:#E8ECF5;font-weight:700}
+.ot-zin.ot-gekozen{background:#FCD9A0;outline:2px solid #0C1D48}
+.breuk{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.85em;line-height:1.05;margin:0 2px}
+.breuk sup{border-bottom:1.5px solid currentColor;padding:0 2px;font-size:1em;vertical-align:baseline}.breuk sub{font-size:1em;vertical-align:baseline}
