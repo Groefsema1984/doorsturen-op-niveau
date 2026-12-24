@@ -386,3 +386,11 @@ article .vp-cadeaubalk{margin:1.4rem 0 0}
 .vp-deur-toets .vp-deur-kop{color:#fff}
 .vp-deur.vp-deur-toets>span:not(.vp-label):not(.vp-deur-knop){color:rgba(255,255,255,.88)}
 .vp-label-licht{background:rgba(255,255,255,.16);color:#fff}
+/* Echte reviews (verborgen zolang js/reviews-data.js leeg is) */
+.vp-reviews{max-width:1100px;margin:0 auto;padding:2.4rem 1.2rem}
+.vp-reviews[hidden]{display:none}
+.vp-reviewlijst{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:16px 0}
+.vp-review{margin:0;background:#fff;border:1px solid #E3E1DC;border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.vp-review blockquote{margin:0;font-size:1.05rem;line-height:1.55;color:#0C1D48}
+.vp-review figcaption{font-size:.9rem;color:#4A5570;margin-top:auto}
+.vp-sterren{color:#B5650A;letter-spacing:2px;font-size:1.1rem}

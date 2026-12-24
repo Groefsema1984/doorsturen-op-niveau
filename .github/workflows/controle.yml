@@ -41,6 +41,8 @@ jobs:
         run: node tools/pabo-afwisselingtest.js
       - name: Kerstquiz en nieuwjaarsquiz (elke vraag compleet, plaatjes aanwezig, geen dubbele vragen)
         run: node tools/quizcheck.mjs
+      - name: Reviews op de site
+        run: node tools/reviewscheck.mjs && node tools/reviewscheck-test.mjs
       - name: Uitlegfilmpjes (bestanden compleet, koppeling klopt)
         run: node tools/uitleg-check.mjs
       - name: Zoekpagina's (oefenen per groep gebouwd, in sitemap, eigen titels, geen prijzen)
