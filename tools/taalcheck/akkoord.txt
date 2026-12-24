@@ -891,6 +891,7 @@ MORFOLOGIK_RULE_NL_NL | reducenten | Een ecosysteem bestaat uit levende factoren
 MORFOLOGIK_RULE_NL_NL | reducenten | Welke rol hebben de regenwormen, als je afvaleters en reducenten onderscheidt?
 MORFOLOGIK_RULE_NL_NL | reducenten | Ze zijn reducenten: ze breken dode resten af tot mineralen.
 MORFOLOGIK_RULE_NL_NL | rekenapp | Op Niveau is gemaakt door Sander, docent en vader. Hoe een rekenapp voor zijn dochter uitgroeide tot Op Niveau.
+MORFOLOGIK_RULE_NL_NL | rekenen-wiskunde | De kerndoelen Nederlands en rekenen-wiskunde staan sinds 1 augustus 2026 in de wet.
 MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Noord-Brabant: ’s-Hertogenbosch (Den Bosch). Overijssel: Zwolle. Gelderland: Arnhem.
 MORFOLOGIK_RULE_NL_NL | s-t-e-r | Zeg het langzaam: s-t-e-r.
 MORFOLOGIK_RULE_NL_NL | s-t-e-r | Zeg het woord langzaam: s-t-e-r.
