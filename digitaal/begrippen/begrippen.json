@@ -1,0 +1,1532 @@
+{
+ "versie": "2026",
+ "vak": "digitaal",
+ "schaal": "po-vo",
+ "toelichting": "niv op de gedeelde schaal: 1-6 = groep 3 t/m 8, 7-9 = klas 1 t/m 3. dom = domein in de app (S digitale systemen, D data en AI, P programmeren, M ontwerpen en maken, I zoeken en informatie, V veilig en samen).",
+ "begrippen": {
+  "aanbeveling": {
+   "uitleg": "Tip van een app over wat je misschien leuk vindt.",
+   "niv": 4,
+   "dom": "D",
+   "ook": []
+  },
+  "aandachtseconomie": {
+   "uitleg": "Bedrijven verdienen aan hoe lang jij blijft kijken.",
+   "niv": 7,
+   "dom": "V",
+   "ook": []
+  },
+  "aardig": {
+   "uitleg": "Lief zijn voor een ander.",
+   "niv": 1,
+   "dom": "V",
+   "ook": []
+  },
+  "abstractie": {
+   "uitleg": "Weglaten wat je niet nodig hebt.",
+   "niv": 7,
+   "dom": "P",
+   "ook": []
+  },
+  "account": {
+   "uitleg": "Jouw eigen plek waar je inlogt.",
+   "niv": 3,
+   "dom": "V",
+   "ook": []
+  },
+  "accu": {
+   "uitleg": "Levert stroom als de stekker er niet in zit.",
+   "niv": 3,
+   "dom": "S",
+   "ook": []
+  },
+  "actuator": {
+   "uitleg": "Onderdeel dat iets doet, zoals een motor of een lampje.",
+   "niv": 7,
+   "dom": "S",
+   "ook": []
+  },
+  "actueel": {
+   "uitleg": "Van nu, niet verouderd.",
+   "niv": 5,
+   "dom": "I",
+   "ook": []
+  },
+  "advertentie": {
+   "uitleg": "Vak met reclame waar een bedrijf voor betaalt.",
+   "niv": 4,
+   "dom": "I",
+   "ook": []
+  },
+  "afspraak": {
+   "uitleg": "Wat je samen hebt beslist.",
+   "niv": 1,
+   "dom": "V",
+   "ook": []
+  },
+  "ai": {
+   "uitleg": "Computers laten doen wat slim lijkt, zoals leren en herkennen.",
+   "niv": 3,
+   "dom": "D",
+   "ook": []
+  },
+  "ai-verordening": {
+   "uitleg": "Europese wet met regels voor slimme systemen, strenger bij meer risico.",
+   "niv": 9,
+   "dom": "V",
+   "ook": []
+  },
+  "algoritme": {
+   "uitleg": "Een precies stappenplan om iets op te lossen.",
+   "niv": 4,
+   "dom": "P",
+   "ook": []
+  },
+  "als-dan": {
+   "uitleg": "Laat de computer kiezen.",
+   "niv": 4,
+   "dom": "P",
+   "ook": []
+  },
+  "anonimiseren": {
+   "uitleg": "Alles weghalen waaraan je iemand herkent.",
+   "niv": 9,
+   "dom": "D",
+   "ook": []
+  },
+  "antwoord": {
+   "uitleg": "Wat iemand op je vraag zegt.",
+   "niv": 1,
+   "dom": "I",
+   "ook": []
+  },
+  "app": {
+   "uitleg": "Een spelletje of programma op een telefoon.",
+   "niv": 2,
+   "dom": "S",
+   "ook": []
+  },
+  "auteur": {
+   "uitleg": "Persoon die de tekst schreef.",
+   "niv": 5,
+   "dom": "I",
+   "ook": []
+  },
+  "auteursrecht": {
+   "uitleg": "De maker bepaalt wat anderen met zijn werk mogen doen.",
+   "niv": 5,
+   "dom": "M",
+   "ook": []
+  },
+  "automatisch": {
+   "uitleg": "Het gaat vanzelf, zonder dat iemand iets doet.",
+   "niv": 3,
+   "dom": "V",
+   "ook": []
+  },
+  "avg": {
+   "uitleg": "Europese privacywet die je persoonsgegevens beschermt.",
+   "niv": 7,
+   "dom": "V",
+   "ook": []
+  },
+  "back-up": {
+   "uitleg": "Kopie op een andere plek, voor als er iets misgaat.",
+   "niv": 5,
+   "dom": "S",
+   "ook": []
+  },
+  "bandbreedte": {
+   "uitleg": "Hoeveel gegevens er per seconde door een verbinding kunnen.",
+   "niv": 8,
+   "dom": "S",
+   "ook": []
+  },
+  "belangenverstrengeling": {
+   "uitleg": "De maker heeft er zelf voordeel bij wat jij gelooft.",
+   "niv": 9,
+   "dom": "I",
+   "ook": []
+  },
+  "bericht": {
+   "uitleg": "Iets wat je stuurt.",
+   "niv": 1,
+   "dom": "V",
+   "ook": []
+  },
+  "bestand": {
+   "uitleg": "Iets wat je bewaart, zoals een foto of een tekst.",
+   "niv": 3,
+   "dom": "S",
+   "ook": []
+  },
+  "besturingssysteem": {
+   "uitleg": "Regelt het apparaat en start andere programma's.",
+   "niv": 6,
+   "dom": "S",
+   "ook": []
+  },
+  "betalen met data": {
+   "uitleg": "Een app is gratis, maar verzamelt gegevens over jou.",
+   "niv": 4,
+   "dom": "V",
+   "ook": []
+  },
+  "betrouwbaar": {
+   "uitleg": "Je kunt erop rekenen dat het klopt.",
+   "niv": 4,
+   "dom": "I",
+   "ook": []
+  },
+  "bevestigingsvooroordeel": {
+   "uitleg": "Je gelooft sneller wat past bij wat je al vond.",
+   "niv": 8,
+   "dom": "I",
+   "ook": []
+  },
+  "bewaren": {
+   "uitleg": "Houden voor later.",
+   "niv": 1,
+   "dom": "S",
+   "ook": []
+  },
+  "bias": {
+   "uitleg": "Scheve uitkomsten doordat de voorbeelden niet eerlijk verdeeld zijn.",
+   "niv": 7,
+   "dom": "D",
+   "ook": []
+  },
+  "big tech": {
+   "uitleg": "De grootste internetbedrijven van de wereld.",
+   "niv": 8,
+   "dom": "V",
+   "ook": []
+  },
+  "bijsnijden": {
+   "uitleg": "De randen van een foto weghalen.",
+   "niv": 3,
+   "dom": "M",
+   "ook": []
+  },
+  "binair": {
+   "uitleg": "Met alleen nullen en enen.",
+   "niv": 7,
+   "dom": "S",
+   "ook": []
+  },
+  "binair zoeken": {
+   "uitleg": "Steeds de helft van een gesorteerde lijst weggooien.",
+   "niv": 8,
+   "dom": "P",
+   "ook": []
+  },
+  "blok": {
+   "uitleg": "Stukje code dat je kunt slepen en vastklikken.",
+   "niv": 3,
+   "dom": "P",
+   "ook": []
+  },
+  "blokkeren": {
+   "uitleg": "Zorgen dat iemand je niets meer kan sturen.",
+   "niv": 3,
+   "dom": "V",
+   "ook": []
+  },
+  "bluetooth": {
+   "uitleg": "Verbinding zonder draad over een korte afstand.",
+   "niv": 5,
+   "dom": "S",
+   "ook": []
+  },
+  "boek": {
+   "uitleg": "Blaadjes met tekst om te lezen.",
+   "niv": 1,
+   "dom": "I",
+   "ook": []
+  },
+  "booleaanse waarde": {
+   "uitleg": "Iets wat alleen waar of onwaar kan zijn.",
+   "niv": 7,
+   "dom": "P",
+   "ook": []
+  },
+  "bron": {
+   "uitleg": "Waar informatie vandaan komt.",
+   "niv": 3,
+   "dom": "I",
+   "ook": []
+  },
+  "bronvermelding": {
+   "uitleg": "Erbij zetten van wie je iets hebt gebruikt.",
+   "niv": 4,
+   "dom": "M",
+   "ook": []
+  },
+  "browser": {
+   "uitleg": "Programma waarmee je pagina's op het web bekijkt.",
+   "niv": 3,
+   "dom": "S",
+   "ook": []
+  },
+  "bug": {
+   "uitleg": "Fout in een programma.",
+   "niv": 3,
+   "dom": "P",
+   "ook": []
+  },
+  "camera": {
+   "uitleg": "Maakt foto's en filmpjes.",
+   "niv": 2,
+   "dom": "S",
+   "ook": []
+  },
+  "chatbot": {
+   "uitleg": "Computer waarmee je kunt praten door te typen.",
+   "niv": 3,
+   "dom": "D",
+   "ook": []
+  },
+  "citaatrecht": {
+   "uitleg": "Je mag een kort stukje overnemen om erover te schrijven, met de naam van de maker.",
+   "niv": 9,
+   "dom": "M",
+   "ook": []
+  },
+  "clickbait": {
+   "uitleg": "Pakkende kop om je te laten klikken.",
+   "niv": 6,
+   "dom": "I",
+   "ook": []
+  },
+  "cloud": {
+   "uitleg": "Opslag op computers van een bedrijf, via internet.",
+   "niv": 5,
+   "dom": "S",
+   "ook": []
+  },
+  "commentaar": {
+   "uitleg": "Uitleg in de code die de computer overslaat.",
+   "niv": 8,
+   "dom": "P",
+   "ook": []
+  },
+  "compressie": {
+   "uitleg": "Iets kleiner maken zodat het minder ruimte kost.",
+   "niv": 8,
+   "dom": "S",
+   "ook": []
+  },
+  "contrast": {
+   "uitleg": "Verschil tussen licht en donker, zodat je tekst goed leest.",
+   "niv": 6,
+   "dom": "M",
+   "ook": []
+  },
+  "cookie": {
+   "uitleg": "Bestandje waarmee een site jou herkent.",
+   "niv": 6,
+   "dom": "V",
+   "ook": []
+  },
+  "correlatie": {
+   "uitleg": "Twee dingen veranderen samen, zonder dat de oorzaak vaststaat.",
+   "niv": 8,
+   "dom": "D",
+   "ook": []
+  },
+  "creative commons": {
+   "uitleg": "Makers geven vooraf toestemming voor hergebruik.",
+   "niv": 7,
+   "dom": "M",
+   "ook": []
+  },
+  "cyberpesten": {
+   "uitleg": "Pesten via internet, apps of sociale media.",
+   "niv": 4,
+   "dom": "V",
+   "ook": []
+  },
+  "dark pattern": {
+   "uitleg": "Ontwerp dat je stiekem laat kiezen wat goed is voor het bedrijf.",
+   "niv": 8,
+   "dom": "V",
+   "ook": []
+  },
+  "datacenter": {
+   "uitleg": "Groot gebouw vol servers.",
+   "niv": 7,
+   "dom": "S",
+   "ook": []
+  },
+  "datalek": {
+   "uitleg": "Gegevens komen terecht bij mensen die ze niet mogen hebben.",
+   "niv": 7,
+   "dom": "V",
+   "ook": []
+  },
+  "dataminimalisatie": {
+   "uitleg": "Alleen verzamelen wat echt nodig is.",
+   "niv": 9,
+   "dom": "V",
+   "ook": []
+  },
+  "datapakket": {
+   "uitleg": "Klein stukje van een bericht dat los over internet reist.",
+   "niv": 6,
+   "dom": "S",
+   "ook": []
+  },
+  "dataset": {
+   "uitleg": "Grote verzameling gegevens over één onderwerp.",
+   "niv": 6,
+   "dom": "D",
+   "ook": []
+  },
+  "debuggen": {
+   "uitleg": "Fouten opsporen en verbeteren in code.",
+   "niv": 4,
+   "dom": "P",
+   "ook": []
+  },
+  "decompositie": {
+   "uitleg": "Een groot probleem in kleine stukken verdelen.",
+   "niv": 6,
+   "dom": "P",
+   "ook": []
+  },
+  "deepfake": {
+   "uitleg": "Nepvideo of nepfoto gemaakt met kunstmatige intelligentie.",
+   "niv": 6,
+   "dom": "D",
+   "ook": []
+  },
+  "delen": {
+   "uitleg": "Iets online zetten zodat anderen het zien.",
+   "niv": 2,
+   "dom": "V",
+   "ook": []
+  },
+  "dia": {
+   "uitleg": "Één pagina van een presentatie.",
+   "niv": 3,
+   "dom": "M",
+   "ook": []
+  },
+  "digitale balans": {
+   "uitleg": "Bewust kiezen wanneer je wel en niet op een scherm zit.",
+   "niv": 7,
+   "dom": "V",
+   "ook": []
+  },
+  "digitale kloof": {
+   "uitleg": "Verschil tussen mensen die wel en niet goed kunnen meedoen online.",
+   "niv": 6,
+   "dom": "V",
+   "ook": []
+  },
+  "digitale soevereiniteit": {
+   "uitleg": "Als land of regio niet te afhankelijk zijn van techniek van anderen.",
+   "niv": 9,
+   "dom": "V",
+   "ook": []
+  },
+  "digitale voetafdruk": {
+   "uitleg": "Alle sporen die je online achterlaat.",
+   "niv": 5,
+   "dom": "V",
+   "ook": []
+  },
+  "dns": {
+   "uitleg": "Zoekt bij een naam op internet het goede nummer.",
+   "niv": 8,
+   "dom": "S",
+   "ook": []
+  },
+  "doelgroep": {
+   "uitleg": "De groep mensen voor wie een boodschap bedoeld is.",
+   "niv": 4,
+   "dom": "M",
+   "ook": []
+  },
+  "domeinnaam": {
+   "uitleg": "Naam die je onthoudt in plaats van een nummer, zoals voorbeeld.nl.",
+   "niv": 7,
+   "dom": "S",
+   "ook": []
+  },
+  "downloaden": {
+   "uitleg": "Iets van internet op je eigen apparaat zetten.",
+   "niv": 3,
+   "dom": "S",
+   "ook": []
+  },
+  "dsa": {
+   "uitleg": "Europese wet met regels voor onlineplatforms, zoals tegen illegale inhoud.",
+   "niv": 9,
+   "dom": "V",
+   "ook": []
+  },
+  "e-waste": {
+   "uitleg": "Oude apparaten en kapotte elektronica.",
+   "niv": 4,
+   "dom": "V",
+   "ook": []
+  },
+  "efficiëntie": {
+   "uitleg": "Een probleem oplossen met weinig stappen, tijd of geheugen.",
+   "niv": 9,
+   "dom": "P",
+   "ook": []
+  },
+  "embedded systeem": {
+   "uitleg": "Kleine computer die in een ander product is ingebouwd.",
+   "niv": 8,
+   "dom": "S",
+   "ook": []
+  },
+  "emoji": {
+   "uitleg": "Klein gezichtje in een appje.",
+   "niv": 2,
+   "dom": "V",
+   "ook": []
+  },
+  "enquête": {
+   "uitleg": "Vragenlijst om te weten wat mensen vinden of doen.",
+   "niv": 4,
+   "dom": "D",
+   "ook": []
+  },
+  "evenveel": {
+   "uitleg": "Precies hetzelfde aantal.",
+   "niv": 1,
+   "dom": "D",
+   "ook": []
+  },
+  "expertsysteem": {
+   "uitleg": "Werkt met regels die mensen zelf hebben ingevoerd.",
+   "niv": 8,
+   "dom": "D",
+   "ook": []
+  },
+  "extensie": {
+   "uitleg": "De letters na de punt in de naam, zoals jpg.",
+   "niv": 5,
+   "dom": "S",
+   "ook": []
+  },
+  "feedback": {
+   "uitleg": "Tips en complimenten van een ander over je werk.",
+   "niv": 3,
+   "dom": "M",
+   "ook": []
+  },
+  "feitencheck": {
+   "uitleg": "Onderzoek of een bewering klopt.",
+   "niv": 6,
+   "dom": "I",
+   "ook": []
+  },
+  "filmpje": {
+   "uitleg": "Beeld dat beweegt.",
+   "niv": 2,
+   "dom": "M",
+   "ook": []
+  },
+  "filterbubbel": {
+   "uitleg": "Je ziet online vooral informatie die past bij wat je al denkt.",
+   "niv": 7,
+   "dom": "V",
+   "ook": []
+  },
+  "filteren": {
+   "uitleg": "Alleen laten zien wat aan een voorwaarde voldoet.",
+   "niv": 5,
+   "dom": "D",
+   "ook": []
+  },
+  "fomo": {
+   "uitleg": "Bang zijn iets te missen als je niet kijkt.",
+   "niv": 7,
+   "dom": "V",
+   "ook": []
+  },
+  "foto": {
+   "uitleg": "Beeld van de camera.",
+   "niv": 1,
+   "dom": "S",
+   "ook": []
+  },
+  "fout": {
+   "uitleg": "Iets wat niet klopt.",
+   "niv": 2,
+   "dom": "P",
+   "ook": []
+  },
+  "functie": {
+   "uitleg": "Stukje code met een naam dat je vaker kunt gebruiken.",
+   "niv": 7,
+   "dom": "P",
+   "ook": []
+  },
+  "gebeurtenis": {
+   "uitleg": "Iets wat een programma start, zoals een klik.",
+   "niv": 4,
+   "dom": "P",
+   "ook": []
+  },
+  "gegevens": {
+   "uitleg": "Dingen die je weet of meet, zoals leeftijd of lengte.",
+   "niv": 3,
+   "dom": "D",
+   "ook": []
+  },
+  "geheim": {
+   "uitleg": "Iets wat je niet mag doorvertellen.",
+   "niv": 1,
+   "dom": "V",
+   "ook": []
+  },
+  "gemiddelde": {
+   "uitleg": "Alles optellen en delen door het aantal.",
+   "niv": 5,
+   "dom": "D",
+   "ook": []
+  },
+  "generatieve ai": {
+   "uitleg": "Maakt zelf nieuwe teksten, beelden of muziek.",
+   "niv": 6,
+   "dom": "D",
+   "ook": []
+  },
+  "gezichtsherkenning": {
+   "uitleg": "Computer die ziet wie er op een foto staat.",
+   "niv": 3,
+   "dom": "D",
+   "ook": []
+  },
+  "groep": {
+   "uitleg": "Dingen bij elkaar.",
+   "niv": 1,
+   "dom": "D",
+   "ook": []
+  },
+  "groepsapp": {
+   "uitleg": "Gesprek op je telefoon met meer mensen tegelijk.",
+   "niv": 3,
+   "dom": "V",
+   "ook": []
+  },
+  "gum": {
+   "uitleg": "Haalt een streep weg.",
+   "niv": 1,
+   "dom": "M",
+   "ook": []
+  },
+  "hallucinatie": {
+   "uitleg": "Een AI verzint iets en brengt het als feit.",
+   "niv": 7,
+   "dom": "D",
+   "ook": []
+  },
+  "hardware": {
+   "uitleg": "Alle onderdelen die je kunt aanraken.",
+   "niv": 4,
+   "dom": "S",
+   "ook": []
+  },
+  "herhalen": {
+   "uitleg": "Hetzelfde nog een keer doen.",
+   "niv": 3,
+   "dom": "P",
+   "ook": []
+  },
+  "herhaling": {
+   "uitleg": "Doet dezelfde opdracht een paar keer.",
+   "niv": 3,
+   "dom": "P",
+   "ook": []
+  },
+  "hulp vragen": {
+   "uitleg": "Praten met een volwassene.",
+   "niv": 1,
+   "dom": "V",
+   "ook": []
+  },
+  "inloggen": {
+   "uitleg": "Binnenkomen met je naam en code.",
+   "niv": 2,
+   "dom": "V",
+   "ook": []
+  },
+  "installeren": {
+   "uitleg": "Een app klaarzetten om te gebruiken.",
+   "niv": 3,
+   "dom": "S",
+   "ook": []
+  },
+  "internet": {
+   "uitleg": "Computers en telefoons die met elkaar praten.",
+   "niv": 3,
+   "dom": "S",
+   "ook": []
+  },
+  "invoer": {
+   "uitleg": "Alles wat je in een computer stopt.",
+   "niv": 3,
+   "dom": "S",
+   "ook": []
+  },
+  "ip-adres": {
+   "uitleg": "Nummer waarmee een apparaat op internet te vinden is.",
+   "niv": 7,
+   "dom": "S",
+   "ook": []
+  },
+  "iteratie": {
+   "uitleg": "Één ronde van maken, testen en verbeteren.",
+   "niv": 7,
+   "dom": "M",
+   "ook": []
+  },
+  "kijken": {
+   "uitleg": "Met je ogen iets zien.",
+   "niv": 1,
+   "dom": "I",
+   "ook": []
+  },
+  "kleur": {
+   "uitleg": "Rood, geel of blauw.",
+   "niv": 1,
+   "dom": "M",
+   "ook": []
+  },
+  "kolom": {
+   "uitleg": "Vakjes onder elkaar in een tabel.",
+   "niv": 3,
+   "dom": "D",
+   "ook": []
+  },
+  "kopiëren": {
+   "uitleg": "Iets precies hetzelfde nog een keer maken.",
+   "niv": 3,
+   "dom": "S",
+   "ook": []
+  },
+  "latentie": {
+   "uitleg": "De vertraging tussen versturen en aankomen.",
+   "niv": 9,
+   "dom": "S",
+   "ook": []
+  },
+  "lettertype": {
+   "uitleg": "Hoe de tekens eruitzien, dik, dun of schuin.",
+   "niv": 3,
+   "dom": "M",
+   "ook": []
+  },
+  "licentie": {
+   "uitleg": "Regels waaronder je werk van een ander mag gebruiken.",
+   "niv": 6,
+   "dom": "M",
+   "ook": []
+  },
+  "liedje": {
+   "uitleg": "Muziek om te horen.",
+   "niv": 1,
+   "dom": "S",
+   "ook": []
+  },
+  "lijngrafiek": {
+   "uitleg": "Laat zien hoe iets verandert in de tijd.",
+   "niv": 4,
+   "dom": "D",
+   "ook": []
+  },
+  "lijst": {
+   "uitleg": "Één naam met meerdere waarden op volgorde.",
+   "niv": 7,
+   "dom": "P",
+   "ook": []
+  },
+  "lineair zoeken": {
+   "uitleg": "Van voor naar achter elk item bekijken.",
+   "niv": 8,
+   "dom": "P",
+   "ook": []
+  },
+  "link": {
+   "uitleg": "Klik hierop en je gaat naar een andere pagina.",
+   "niv": 3,
+   "dom": "S",
+   "ook": []
+  },
+  "links": {
+   "uitleg": "De kant van je linkerhand.",
+   "niv": 1,
+   "dom": "P",
+   "ook": []
+  },
+  "logische fout": {
+   "uitleg": "De code draait, maar de uitkomst klopt niet.",
+   "niv": 8,
+   "dom": "P",
+   "ook": []
+  },
+  "luidspreker": {
+   "uitleg": "Laat geluid horen.",
+   "niv": 2,
+   "dom": "S",
+   "ook": []
+  },
+  "lus": {
+   "uitleg": "Stuk code dat steeds opnieuw wordt uitgevoerd.",
+   "niv": 5,
+   "dom": "P",
+   "ook": []
+  },
+  "machinelearning": {
+   "uitleg": "De computer leert zelf patronen uit voorbeelden.",
+   "niv": 8,
+   "dom": "D",
+   "ook": []
+  },
+  "maker": {
+   "uitleg": "Persoon die iets bedacht heeft.",
+   "niv": 2,
+   "dom": "M",
+   "ook": []
+  },
+  "malware": {
+   "uitleg": "Schadelijke software, zoals een virus.",
+   "niv": 7,
+   "dom": "V",
+   "ook": []
+  },
+  "map": {
+   "uitleg": "Plek om bestanden in te bewaren.",
+   "niv": 2,
+   "dom": "S",
+   "ook": []
+  },
+  "mediaan": {
+   "uitleg": "De middelste waarde als je alles op volgorde zet.",
+   "niv": 7,
+   "dom": "D",
+   "ook": []
+  },
+  "meer": {
+   "uitleg": "Een groter aantal.",
+   "niv": 1,
+   "dom": "D",
+   "ook": []
+  },
+  "megabyte": {
+   "uitleg": "Ongeveer een miljoen bytes.",
+   "niv": 6,
+   "dom": "S",
+   "ook": []
+  },
+  "melding": {
+   "uitleg": "Geluid of tekstje dat zegt dat er iets nieuws is.",
+   "niv": 3,
+   "dom": "V",
+   "ook": []
+  },
+  "metadata": {
+   "uitleg": "Gegevens over een bestand, zoals datum en plaats van een foto.",
+   "niv": 9,
+   "dom": "S",
+   "ook": []
+  },
+  "microfoon": {
+   "uitleg": "Vangt geluid op.",
+   "niv": 2,
+   "dom": "S",
+   "ook": []
+  },
+  "minder": {
+   "uitleg": "Een kleiner aantal.",
+   "niv": 1,
+   "dom": "D",
+   "ook": []
+  },
+  "modulo": {
+   "uitleg": "Geeft de rest van een deling.",
+   "niv": 9,
+   "dom": "P",
+   "ook": []
+  },
+  "muis": {
+   "uitleg": "Beweegt de pijl op het scherm.",
+   "niv": 1,
+   "dom": "S",
+   "ook": []
+  },
+  "naam": {
+   "uitleg": "Zo heet je werk.",
+   "niv": 1,
+   "dom": "S",
+   "ook": []
+  },
+  "nep": {
+   "uitleg": "Het lijkt waar, maar het klopt niet.",
+   "niv": 1,
+   "dom": "I",
+   "ook": []
+  },
+  "netwerk": {
+   "uitleg": "Groep apparaten die gegevens met elkaar kunnen delen.",
+   "niv": 5,
+   "dom": "S",
+   "ook": []
+  },
+  "neuraal netwerk": {
+   "uitleg": "Lagen van rekenpunten die samen patronen leren.",
+   "niv": 9,
+   "dom": "D",
+   "ook": []
+  },
+  "omgekeerd zoeken": {
+   "uitleg": "Met een afbeelding opsporen waar die eerder stond.",
+   "niv": 6,
+   "dom": "I",
+   "ook": []
+  },
+  "online": {
+   "uitleg": "Bezig op internet.",
+   "niv": 2,
+   "dom": "V",
+   "ook": []
+  },
+  "online disinhibitie": {
+   "uitleg": "Achter een scherm durf je meer dan in het echt.",
+   "niv": 8,
+   "dom": "V",
+   "ook": []
+  },
+  "online identiteit": {
+   "uitleg": "Zo laat jij op internet zien wie je bent.",
+   "niv": 5,
+   "dom": "V",
+   "ook": []
+  },
+  "ontwerp": {
+   "uitleg": "Plan voor wat je gaat maken.",
+   "niv": 2,
+   "dom": "M",
+   "ook": []
+  },
+  "opdracht": {
+   "uitleg": "Één ding dat de robot moet doen.",
+   "niv": 2,
+   "dom": "P",
+   "ook": []
+  },
+  "open data": {
+   "uitleg": "Gegevens die iedereen vrij mag gebruiken.",
+   "niv": 8,
+   "dom": "D",
+   "ook": []
+  },
+  "open source": {
+   "uitleg": "Iedereen mag de code zien en aanpassen.",
+   "niv": 8,
+   "dom": "S",
+   "ook": []
+  },
+  "opladen": {
+   "uitleg": "Stroom in de accu doen.",
+   "niv": 2,
+   "dom": "S",
+   "ook": []
+  },
+  "opslaan": {
+   "uitleg": "Je werk bewaren.",
+   "niv": 2,
+   "dom": "S",
+   "ook": []
+  },
+  "overfitting": {
+   "uitleg": "Het model kent de voorbeelden uit het hoofd en faalt bij nieuwe.",
+   "niv": 9,
+   "dom": "D",
+   "ook": []
+  },
+  "parameter": {
+   "uitleg": "Waarde die je meegeeft als je een stuk code aanroept.",
+   "niv": 8,
+   "dom": "P",
+   "ook": []
+  },
+  "patroon": {
+   "uitleg": "Iets wat steeds op dezelfde manier terugkomt.",
+   "niv": 4,
+   "dom": "P",
+   "ook": []
+  },
+  "pauze": {
+   "uitleg": "Even stoppen en uitrusten.",
+   "niv": 1,
+   "dom": "V",
+   "ook": []
+  },
+  "persoonsgegevens": {
+   "uitleg": "Gegevens die over jou gaan, zoals naam, adres en foto.",
+   "niv": 3,
+   "dom": "V",
+   "ook": []
+  },
+  "phishing": {
+   "uitleg": "Oplichting via een nepbericht of nepsite om je bankgegevens te stelen.",
+   "niv": 5,
+   "dom": "V",
+   "ook": []
+  },
+  "plaatje": {
+   "uitleg": "Beeld bij een tekst.",
+   "niv": 2,
+   "dom": "I",
+   "ook": []
+  },
+  "plan": {
+   "uitleg": "Wat je eerst bedenkt.",
+   "niv": 1,
+   "dom": "M",
+   "ook": []
+  },
+  "portretrecht": {
+   "uitleg": "Jij mag meebeslissen over foto's van jou.",
+   "niv": 8,
+   "dom": "M",
+   "ook": []
+  },
+  "primaire bron": {
+   "uitleg": "Stuk uit de tijd zelf of van iemand die erbij was.",
+   "niv": 7,
+   "dom": "I",
+   "ook": []
+  },
+  "printer": {
+   "uitleg": "Zet iets op papier.",
+   "niv": 1,
+   "dom": "S",
+   "ook": []
+  },
+  "privacy": {
+   "uitleg": "Jouw persoonlijke dingen blijven van jou.",
+   "niv": 4,
+   "dom": "V",
+   "ook": []
+  },
+  "privé": {
+   "uitleg": "Alleen voor jou, niet voor iedereen.",
+   "niv": 2,
+   "dom": "V",
+   "ook": []
+  },
+  "processor": {
+   "uitleg": "De chip die alle opdrachten uitvoert.",
+   "niv": 5,
+   "dom": "S",
+   "ook": []
+  },
+  "programma": {
+   "uitleg": "Opdrachten voor een computer achter elkaar.",
+   "niv": 3,
+   "dom": "P",
+   "ook": []
+  },
+  "programma van eisen": {
+   "uitleg": "Wat een product moet kunnen.",
+   "niv": 7,
+   "dom": "M",
+   "ook": []
+  },
+  "prompt": {
+   "uitleg": "De vraag of opdracht die je aan een chatbot geeft.",
+   "niv": 5,
+   "dom": "D",
+   "ook": []
+  },
+  "protocol": {
+   "uitleg": "Vaste afspraken over hoe apparaten gegevens uitwisselen.",
+   "niv": 8,
+   "dom": "S",
+   "ook": []
+  },
+  "prototype": {
+   "uitleg": "Eerste proefversie om uit te proberen.",
+   "niv": 5,
+   "dom": "M",
+   "ook": []
+  },
+  "prullenbak": {
+   "uitleg": "Hier komt wat je weggooit.",
+   "niv": 2,
+   "dom": "S",
+   "ook": []
+  },
+  "pseudocode": {
+   "uitleg": "Programma in gewone taal, nog niet voor de computer.",
+   "niv": 7,
+   "dom": "P",
+   "ook": []
+  },
+  "randapparaat": {
+   "uitleg": "Los apparaat dat je aansluit, zoals een koptelefoon.",
+   "niv": 7,
+   "dom": "S",
+   "ook": []
+  },
+  "ransomware": {
+   "uitleg": "Gijzelt je bestanden tot je betaalt.",
+   "niv": 8,
+   "dom": "V",
+   "ook": []
+  },
+  "rapporteren": {
+   "uitleg": "Aan de app laten weten dat iets niet mag.",
+   "niv": 4,
+   "dom": "V",
+   "ook": []
+  },
+  "reactie": {
+   "uitleg": "Wat je onder een filmpje of foto schrijft.",
+   "niv": 3,
+   "dom": "V",
+   "ook": []
+  },
+  "reclame": {
+   "uitleg": "Wil dat je iets koopt.",
+   "niv": 2,
+   "dom": "I",
+   "ook": []
+  },
+  "representatief": {
+   "uitleg": "Lijkt goed op de hele groep waar je iets over wilt zeggen.",
+   "niv": 7,
+   "dom": "D",
+   "ook": []
+  },
+  "reputatie": {
+   "uitleg": "Hoe anderen over je denken.",
+   "niv": 8,
+   "dom": "V",
+   "ook": []
+  },
+  "rij": {
+   "uitleg": "Vakjes naast elkaar in een tabel.",
+   "niv": 3,
+   "dom": "D",
+   "ook": []
+  },
+  "robot": {
+   "uitleg": "Machine die doet wat jij zegt.",
+   "niv": 1,
+   "dom": "P",
+   "ook": []
+  },
+  "rooster": {
+   "uitleg": "Vakjes naast en onder elkaar.",
+   "niv": 2,
+   "dom": "P",
+   "ook": []
+  },
+  "route": {
+   "uitleg": "De weg van start naar eind.",
+   "niv": 2,
+   "dom": "P",
+   "ook": []
+  },
+  "router": {
+   "uitleg": "Kastje dat apparaten thuis met internet verbindt.",
+   "niv": 4,
+   "dom": "S",
+   "ook": []
+  },
+  "samen": {
+   "uitleg": "Niet alleen.",
+   "niv": 1,
+   "dom": "V",
+   "ook": []
+  },
+  "scherm": {
+   "uitleg": "Hierop zie je beeld.",
+   "niv": 1,
+   "dom": "S",
+   "ook": []
+  },
+  "schermtijd": {
+   "uitleg": "Hoe lang je kijkt of gamet.",
+   "niv": 2,
+   "dom": "V",
+   "ook": []
+  },
+  "screenshot": {
+   "uitleg": "Foto van wat er op je scherm staat.",
+   "niv": 6,
+   "dom": "V",
+   "ook": []
+  },
+  "sensor": {
+   "uitleg": "Onderdeel dat warmte of licht meet.",
+   "niv": 4,
+   "dom": "S",
+   "ook": []
+  },
+  "server": {
+   "uitleg": "Computer die gegevens klaarzet voor andere computers.",
+   "niv": 5,
+   "dom": "S",
+   "ook": []
+  },
+  "sexting": {
+   "uitleg": "Het versturen van seksueel getinte berichten of beelden.",
+   "niv": 7,
+   "dom": "V",
+   "ook": []
+  },
+  "slim apparaat": {
+   "uitleg": "Ding in huis dat met internet verbonden is.",
+   "niv": 3,
+   "dom": "V",
+   "ook": []
+  },
+  "slot": {
+   "uitleg": "Zorgt dat iets dicht blijft.",
+   "niv": 1,
+   "dom": "V",
+   "ook": []
+  },
+  "software": {
+   "uitleg": "De programma's die op een apparaat draaien.",
+   "niv": 4,
+   "dom": "S",
+   "ook": []
+  },
+  "sorteren": {
+   "uitleg": "Bij elkaar leggen wat hetzelfde is.",
+   "niv": 2,
+   "dom": "D",
+   "ook": []
+  },
+  "spraakassistent": {
+   "uitleg": "Luistert naar je stem en geeft antwoord.",
+   "niv": 3,
+   "dom": "D",
+   "ook": []
+  },
+  "staafdiagram": {
+   "uitleg": "Grafiek met balken.",
+   "niv": 3,
+   "dom": "D",
+   "ook": []
+  },
+  "stap": {
+   "uitleg": "Een ding dat je doet.",
+   "niv": 1,
+   "dom": "P",
+   "ook": []
+  },
+  "stappenplan": {
+   "uitleg": "Lijst met alles wat je na elkaar moet doen.",
+   "niv": 3,
+   "dom": "P",
+   "ook": []
+  },
+  "steekproef": {
+   "uitleg": "Klein deel van een groep dat je onderzoekt.",
+   "niv": 6,
+   "dom": "D",
+   "ook": []
+  },
+  "storyboard": {
+   "uitleg": "Stripverhaal dat laat zien hoe een film gaat lopen.",
+   "niv": 5,
+   "dom": "M",
+   "ook": []
+  },
+  "stroomschema": {
+   "uitleg": "Tekening van stappen en keuzes met pijlen.",
+   "niv": 5,
+   "dom": "P",
+   "ook": []
+  },
+  "syntaxfout": {
+   "uitleg": "Typefout waardoor de computer de code niet kan lezen.",
+   "niv": 7,
+   "dom": "P",
+   "ook": []
+  },
+  "taalmodel": {
+   "uitleg": "Voorspelt steeds welk woord waarschijnlijk volgt.",
+   "niv": 8,
+   "dom": "D",
+   "ook": []
+  },
+  "tabel": {
+   "uitleg": "Lijst met rijen en kolommen.",
+   "niv": 2,
+   "dom": "D",
+   "ook": []
+  },
+  "tekening": {
+   "uitleg": "Beeld dat jij met je hand maakt.",
+   "niv": 1,
+   "dom": "M",
+   "ook": []
+  },
+  "tellen": {
+   "uitleg": "Kijken hoeveel er zijn.",
+   "niv": 2,
+   "dom": "D",
+   "ook": []
+  },
+  "testen": {
+   "uitleg": "Proberen of je programma doet wat je wilt.",
+   "niv": 3,
+   "dom": "P",
+   "ook": []
+  },
+  "titel": {
+   "uitleg": "Naam boven je werk.",
+   "niv": 2,
+   "dom": "M",
+   "ook": []
+  },
+  "toegankelijkheid": {
+   "uitleg": "Iedereen kan het gebruiken, ook met een beperking.",
+   "niv": 8,
+   "dom": "M",
+   "ook": []
+  },
+  "toestemming": {
+   "uitleg": "Iemand zegt tegen jou dat het mag.",
+   "niv": 2,
+   "dom": "V",
+   "ook": []
+  },
+  "toetsenbord": {
+   "uitleg": "Hiermee typ je letters.",
+   "niv": 1,
+   "dom": "S",
+   "ook": []
+  },
+  "trainen": {
+   "uitleg": "Een AI laten leren van heel veel voorbeelden.",
+   "niv": 5,
+   "dom": "D",
+   "ook": []
+  },
+  "trainingsdata": {
+   "uitleg": "De voorbeelden waar een AI van leert.",
+   "niv": 6,
+   "dom": "D",
+   "ook": []
+  },
+  "trefwoord": {
+   "uitleg": "Kort woord dat precies zegt waar een tekst over gaat.",
+   "niv": 4,
+   "dom": "I",
+   "ook": []
+  },
+  "trol": {
+   "uitleg": "Iemand die online expres ruzie of verwarring zaait.",
+   "niv": 6,
+   "dom": "V",
+   "ook": []
+  },
+  "turven": {
+   "uitleg": "Streepjes zetten bij het tellen.",
+   "niv": 2,
+   "dom": "D",
+   "ook": []
+  },
+  "tweestapsverificatie": {
+   "uitleg": "Extra controle bij inloggen, bijvoorbeeld met een code op je telefoon.",
+   "niv": 6,
+   "dom": "V",
+   "ook": []
+  },
+  "uitloggen": {
+   "uitleg": "Je account weer dichtdoen.",
+   "niv": 2,
+   "dom": "V",
+   "ook": []
+  },
+  "uitschieter": {
+   "uitleg": "Waarde die ver van alle andere ligt.",
+   "niv": 7,
+   "dom": "D",
+   "ook": []
+  },
+  "uitvinding": {
+   "uitleg": "Iets nieuws dat iemand heeft bedacht.",
+   "niv": 3,
+   "dom": "V",
+   "ook": []
+  },
+  "uitvoer": {
+   "uitleg": "Alles wat een computer aan jou teruggeeft.",
+   "niv": 3,
+   "dom": "S",
+   "ook": []
+  },
+  "update": {
+   "uitleg": "Nieuwe versie van een app met verbeteringen.",
+   "niv": 4,
+   "dom": "S",
+   "ook": []
+  },
+  "uploaden": {
+   "uitleg": "Iets van je eigen apparaat op internet zetten.",
+   "niv": 4,
+   "dom": "S",
+   "ook": []
+  },
+  "variabele": {
+   "uitleg": "Plek met een naam waarin je een waarde bewaart.",
+   "niv": 5,
+   "dom": "P",
+   "ook": []
+  },
+  "verdienmodel": {
+   "uitleg": "De manier waarop een bedrijf aan zijn inkomsten komt.",
+   "niv": 6,
+   "dom": "V",
+   "ook": []
+  },
+  "vergrendelen": {
+   "uitleg": "Je apparaat op slot zetten als je even weg bent.",
+   "niv": 4,
+   "dom": "V",
+   "ook": []
+  },
+  "versiegeschiedenis": {
+   "uitleg": "Eerdere vormen van je document.",
+   "niv": 7,
+   "dom": "S",
+   "ook": []
+  },
+  "versleuteling": {
+   "uitleg": "Gegevens onleesbaar maken zonder sleutel.",
+   "niv": 8,
+   "dom": "V",
+   "ook": []
+  },
+  "virus": {
+   "uitleg": "Programma dat je apparaat kwaad doet.",
+   "niv": 3,
+   "dom": "V",
+   "ook": []
+  },
+  "volgorde": {
+   "uitleg": "Wat eerst komt en wat daarna.",
+   "niv": 1,
+   "dom": "P",
+   "ook": []
+  },
+  "voorspelling": {
+   "uitleg": "Wat je denkt dat er gaat gebeuren.",
+   "niv": 3,
+   "dom": "V",
+   "ook": []
+  },
+  "voorwaarde": {
+   "uitleg": "Moet waar zijn voordat iets gebeurt.",
+   "niv": 4,
+   "dom": "P",
+   "ook": []
+  },
+  "vraag": {
+   "uitleg": "Wat je wilt weten.",
+   "niv": 2,
+   "dom": "I",
+   "ook": []
+  },
+  "vreemde": {
+   "uitleg": "Iemand die je niet kent.",
+   "niv": 1,
+   "dom": "V",
+   "ook": []
+  },
+  "wachtwoord": {
+   "uitleg": "Jouw sleutel om in te loggen.",
+   "niv": 1,
+   "dom": "V",
+   "ook": []
+  },
+  "wachtzin": {
+   "uitleg": "Code van een paar losse woorden.",
+   "niv": 5,
+   "dom": "V",
+   "ook": []
+  },
+  "webadres": {
+   "uitleg": "Dit typ je bovenin om naar een site te gaan.",
+   "niv": 4,
+   "dom": "S",
+   "ook": []
+  },
+  "website": {
+   "uitleg": "Pagina's die je op internet bekijkt.",
+   "niv": 3,
+   "dom": "S",
+   "ook": []
+  },
+  "werkgeheugen": {
+   "uitleg": "Bewaart tijdelijk waar je nu mee bezig bent.",
+   "niv": 6,
+   "dom": "S",
+   "ook": []
+  },
+  "wifi": {
+   "uitleg": "Verbinding zonder draad met het kastje in huis.",
+   "niv": 3,
+   "dom": "S",
+   "ook": []
+  },
+  "zijwaarts lezen": {
+   "uitleg": "Op andere sites kijken wat zij over deze site zeggen.",
+   "niv": 7,
+   "dom": "I",
+   "ook": []
+  },
+  "zip-bestand": {
+   "uitleg": "Ingepakte verzameling die minder ruimte inneemt.",
+   "niv": 7,
+   "dom": "S",
+   "ook": []
+  },
+  "zoeken": {
+   "uitleg": "Iets proberen te vinden.",
+   "niv": 2,
+   "dom": "I",
+   "ook": []
+  },
+  "zoekmachine": {
+   "uitleg": "Site die pagina's voor je vindt.",
+   "niv": 3,
+   "dom": "I",
+   "ook": []
+  },
+  "zoekoperator": {
+   "uitleg": "Teken dat het zoeken preciezer maakt, zoals aanhalingstekens.",
+   "niv": 8,
+   "dom": "I",
+   "ook": []
+  },
+  "zoekresultaat": {
+   "uitleg": "Pagina in de lijst die je na het intypen krijgt.",
+   "niv": 3,
+   "dom": "I",
+   "ook": []
+  },
+  "zoekwoord": {
+   "uitleg": "Woord dat je intypt om iets te vinden.",
+   "niv": 3,
+   "dom": "I",
+   "ook": []
+  }
+ }
+}
