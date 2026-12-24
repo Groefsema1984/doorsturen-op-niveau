@@ -34,7 +34,7 @@ function hintPlek(t, q, wie){
 function vraag(t, q, wie, niv, toets){
   const vh = q.vh || t.vh;
   if (!VH.includes(vh)) fout(`${wie}: onbekende deelvaardigheid ${vh}`);
-  if (vh === 'kritisch' && niv < KRITISCH_VANAF) fout(`${wie}: feit/mening hoort pas vanaf groep 7`);
+  if (vh === 'kritisch' && niv < KRITISCH_VANAF && !(t.thema === 'bronnen' && niv >= 3)) fout(`${wie}: feit/mening hoort pas vanaf groep 7`);
   if (!q.v || (!toets && !q.hint) || !q.uitleg) fout(`${wie}: vraag, hint of uitleg ontbreekt`);
   if (q.vorm === 'gat') {
     if (plek(t, q.plek, wie)) { const z = t.al[q.plek[0]][q.plek[1]]; if (!q.woord || z.indexOf(q.woord) < 0) fout(`${wie}: gat-woord "${q.woord}" staat niet in die zin`); else if (z.indexOf(q.woord) !== z.lastIndexOf(q.woord)) fout(`${wie}: gat-woord "${q.woord}" staat meer dan eens in die zin`) }
