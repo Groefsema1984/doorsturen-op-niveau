@@ -13,6 +13,9 @@ for (const vak of ['aardrijkskunde', 'geschiedenis', 'natuur-en-techniek']) {
   // Vragen bij een echte afbeelding (pabo/tt-<vak>-beeld.js) komen achteraan in de vragenbank.
   const beeldBestand = path.resolve('pabo/tt-' + vak + '-beeld.js');
   if (fs.existsSync(beeldBestand)) { delete require.cache[require.resolve(beeldBestand)]; require(beeldBestand); }
+  // Extra vragen op niveau 3 (pabo/tt-<vak>-n3.js), na de beeldvragen.
+  const n3Bestand = path.resolve('pabo/tt-' + vak + '-n3.js');
+  if (fs.existsSync(n3Bestand)) { delete require.cache[require.resolve(n3Bestand)]; require(n3Bestand); }
   const fuBestand = path.resolve('pabo/tt-' + vak + '-fu.js');
   if (!fs.existsSync(fuBestand)) fout(`${vak}: pabo/tt-${vak}-fu.js (uitleg per foute keuze) ontbreekt`);
   else { delete require.cache[require.resolve(fuBestand)]; require(fuBestand); }
@@ -48,6 +51,7 @@ for (const vak of ['aardrijkskunde', 'geschiedenis', 'natuur-en-techniek']) {
   }
   // Uitleg per foute keuze: elke sleutel moet een echte foute keuze zijn, en alle niveau 2- en 3-vragen hebben er een.
   // Net als in de echte toets heeft minstens de helft van de vragen een bron (tekst, kaart, grafiek of tabel).
+  if (window.TT_TWFOUT) fout(`${vak}: tweelingpaar vindt niet precies één vraag per stukje tekst: ${window.TT_TWFOUT.join(' || ')}`);
   if (window.TT_BRONFOUT) fout(`${vak}: bron hoort bij een vraag die niet (meer) bestaat: ${window.TT_BRONFOUT.join(' | ')}`);
   const metBron = T.vragen.filter(q => q.bron || q.fig || q.tabel).length;
   if (metBron * 2 < T.vragen.length) fout(`${vak}: maar ${metBron} van ${T.vragen.length} vragen hebben een bron; dat moet minstens de helft zijn`);
@@ -72,7 +76,7 @@ for (const vak of ['aardrijkskunde', 'geschiedenis', 'natuur-en-techniek']) {
     if (!fs.existsSync(f)) fout(`${vak}: figuur ${id}.svg ontbreekt`);
     else if (!/<desc>[^<]*rechten voorbehouden[^<]*<\/desc>/.test(fs.readFileSync(f, 'utf8'))) fout(`${vak}: figuur ${id}.svg heeft geen regel met bron en licentie (<desc>)`);
   }
-  const fuNodig = T.vragen.filter(q => q.soort === 'mc' && !q.vast);
+  const fuNodig = T.vragen.filter(q => q.soort === 'mc' && (!q.vast || q.combi));
   T.vragen.forEach((q, i) => { if (q.fu) for (const k of Object.keys(q.fu)) if (k === q.goed || !q.opties.includes(k) || !q.fu[k]) fout(`${vak} vraag ${i + 1}: uitleg bij foute keuze "${k}" hoort niet bij een foute keuze`); });
   const fuKlaar = fuNodig.filter(q => q.fu && q.opties.every(o => o === q.goed || q.fu[o])).length;
   if (fuKlaar < fuNodig.length) fout(`${vak}: ${fuNodig.length - fuKlaar} meerkeuzevragen missen uitleg bij een foute keuze`);
@@ -83,11 +87,34 @@ for (const vak of ['aardrijkskunde', 'geschiedenis', 'natuur-en-techniek']) {
   // Tweelingen: vragen die bijna hetzelfde vragen (veel dezelfde woorden, of hetzelfde antwoord met veel overlap) moeten
   // dezelfde tweelingcode (q.tw) hebben, zodat ze nooit samen in één oefenronde of toets komen. Vragen bij dezelfde bron
   // of bij verschillende figuren tellen niet mee.
-  const STOP = new Set('welke welk wat hoe heet waarom waar wanneer zijn het een de van in op met door voor naar als bij dat die dit deze is wordt worden je ze zij hij er ook niet maar wel en of om uit aan tot dan nog meer veel kan kun moet zo was waren had hadden werd werden'.split(' '));
-  const woorden = t => new Set(String(t || '').toLowerCase().replace(/[^a-zà-ÿ0-9 ]/g, ' ').split(/\s+/).filter(x => x.length >= 3 && !STOP.has(x)));
+  const STOP = new Set('welke welk wat hoe heet waarom waar wanneer zijn het een de van in op met door voor naar als bij dat die dit deze is wordt worden je ze zij hij er ook niet maar wel en of om uit aan tot dan nog meer veel kan kun moet zo was waren had hadden werd werden twee uitspraak uitspraken gedaan juist onjuist stellingen deze'.split(' '));
+  // alleen echte woorden: geen getallen (000, 1900) en geen stopwoorden, anders lijken losse stellingen op elkaar
+  const woorden = t => new Set(String(t || '').toLowerCase().replace(/[^a-zà-ÿ0-9 ]/g, ' ').split(/\s+/).filter(x => x.length >= 3 && !/\d/.test(x) && !STOP.has(x)));
   const jac = (a, b) => { let n = 0; for (const x of a) if (b.has(x)) n++; return n / (a.size + b.size - n || 1); };
   const tekstVan = q => q.soort === 'mc' ? [q.ctx, q.v, typeof q.bron === 'string' ? q.bron : ''].join(' ') : (q.stellingen || []).map(x => x[0]).concat(q.items || []).join(' ');
   const W = T.vragen.map(q => woorden(tekstVan(q)));
+  // Losse stellingen (keuring 22-12): een stelling uit een juist/onjuist-vraag mag niet bijna gelijk zijn aan een stelling,
+  // een uitspraak of een vraag met antwoord van een andere vraag. Anders verklapt de ene vraag de andere.
+  const delen = q => q.soort === 'jo' ? q.stellingen.map(x => x[0])
+    : q.combi ? (String(q.v).match(/Uitspraak \d: [^.]*\./g) || []).map(x => x.replace(/^Uitspraak \d: /, ''))
+    : q.soort === 'mc' ? [q.v + ' ' + q.opties[0]] : [];
+  const stellingTweelingen = vragen => {
+    const D = vragen.map(q => delen(q).map(woorden).filter(w => w.size >= 3)), uit = [];
+    for (let i = 0; i < vragen.length; i++) if (vragen[i].soort === 'jo') for (let j = 0; j < vragen.length; j++) {
+      const a = vragen[i], b = vragen[j];
+      if (i === j || (a.tw && a.tw === b.tw)) continue;
+      for (const x of D[i]) for (const y of D[j]) if (jac(x, y) >= 0.6) uit.push([i, j, [...x].join(' ')]);
+    }
+    return uit;
+  };
+  // zelftest: een bewust gemaakte tweeling moet gevonden worden, anders kan deze controle niets melden
+  const proef = [{ soort: 'jo', stellingen: [['De Rijn stroomt via Duitsland Nederland binnen bij Lobith.', true]] },
+    { soort: 'mc', v: 'Waar stroomt de Rijn Nederland binnen vanuit Duitsland?', opties: ['Bij Lobith'] }];
+  if (!stellingTweelingen(proef).length) fout(`${vak}: de controle op losse stellingen vindt een bewust gemaakte tweeling niet`);
+  for (const [i, j, w] of stellingTweelingen(T.vragen)) fout(`${vak}: een stelling van vraag ${i + 1} is bijna gelijk aan vraag ${j + 1} (${w}); vervang de stelling of geef ze dezelfde tweelingcode`);
+  // tweelinggroepen klein houden: een grote groep haalt in een onderdeel te veel vragen tegelijk weg
+  const grootte = {}; T.vragen.forEach(q => { if (q.tw) grootte[q.tw] = (grootte[q.tw] || 0) + 1; });
+  for (const [c, n] of Object.entries(grootte)) if (n > 4) fout(`${vak}: tweelingcode ${c} heeft ${n} vragen (hooguit 4)`);
   for (const q of T.vragen) if (q.tw && T.vragen.filter(x => x.tw === q.tw).length < 2) fout(`${vak}: tweelingcode ${q.tw} hoort bij maar één vraag`);
   for (let i = 0; i < T.vragen.length; i++) for (let j = i + 1; j < T.vragen.length; j++) {
     const a = T.vragen[i], b = T.vragen[j];
@@ -98,6 +125,20 @@ for (const vak of ['aardrijkskunde', 'geschiedenis', 'natuur-en-techniek']) {
     const s = jac(W[i], W[j]), zelfde = a.soort === 'mc' && b.soort === 'mc' && String(a.goed).toLowerCase() === String(b.goed).toLowerCase();
     if (s >= 0.6 || (zelfde && s >= 0.35)) fout(`${vak}: vraag ${i + 1} en ${j + 1} lijken een tweeling (${a.v} | ${b.v}); geef ze dezelfde tweelingcode in TWEELING of maak ze echt anders`);
   }
+  // Antwoordpatronen (keuring 22-12): bij combinatievragen mag geen enkele uitkomst ("Alleen uitspraak 1", "Beide" ...) meer dan 40%
+  // van de keren goed zijn. Bij juist/onjuist mag niet meer dan 75% van de vragen hetzelfde aantal juiste stellingen hebben.
+  // (De volgorde van de stellingen schudt de app zelf.)
+  const combi = T.vragen.filter(q => q.combi), perUitkomst = {};
+  combi.forEach(q => { perUitkomst[q.goed] = (perUitkomst[q.goed] || 0) + 1; });
+  for (const [u, n] of Object.entries(perUitkomst)) if (combi.length >= 8 && n > 0.4 * combi.length) fout(`${vak}: bij ${n} van de ${combi.length} combinatievragen is "${u}" goed; verdeel de uitkomsten beter (max. 40%)`);
+  const jo = T.vragen.filter(q => q.soort === 'jo'), perAantal = {};
+  jo.forEach(q => { const k = q.stellingen.filter(x => x[1]).length + '/' + q.stellingen.length; perAantal[k] = (perAantal[k] || 0) + 1; });
+  for (const [k, n] of Object.entries(perAantal)) if (jo.length >= 8 && n > 0.75 * jo.length) fout(`${vak}: ${n} van de ${jo.length} juist/onjuist-vragen hebben ${k} juiste stellingen; wissel dat meer af (max. 75%)`);
+  // Balans juist/onjuist (herkeuring 22-12): niet meer dan 60% van alle stellingen juist, en minstens 10% van de vragen met 0 of 1 juist.
+  const stel = jo.flatMap(q => q.stellingen), juistSt = stel.filter(x => x[1]).length, weinig = jo.filter(q => q.stellingen.filter(x => x[1]).length <= 1).length;
+  if (jo.length >= 8 && juistSt > 0.6 * stel.length) fout(`${vak}: ${Math.round(100 * juistSt / stel.length)}% van de stellingen is juist; maak meer stellingen onjuist (max. 60%)`);
+  if (jo.length >= 8 && weinig < 0.1 * jo.length) fout(`${vak}: maar ${weinig} van de ${jo.length} juist/onjuist-vragen hebben 0 of 1 juiste stelling (min. 10%)`);
+  for (const q of jo) if (/\b[Ss]telling(en)? \d/.test(q.uitleg)) fout(`${vak}: de uitleg bij "${q.stellingen[0][0]}" noemt een stellingnummer, maar de app schudt de stellingen`);
   // Lengte-cue: het goede antwoord mag niet vaak opvallend langer zijn dan de foute (meer dan 1,25 keer de langste foute keuze).
   const mcs = T.vragen.filter(q => q.soort === 'mc' && !q.vast);
   const cue = mcs.filter(q => { const m = Math.max(...q.opties.filter(o => o !== q.goed).map(o => o.length)); return q.goed.length > 1.25 * m && q.goed.length > 15; }).length;

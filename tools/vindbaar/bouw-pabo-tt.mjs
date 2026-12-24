@@ -186,6 +186,7 @@ ${blokken}
   <h2>Veelgestelde vragen</h2>
 ${faq.slice(2).map(([n, a]) => `  <h3>${esc(n)}</h3>\n  <p>${esc(a)}</p>`).join('\n')}
   <p class="knoppen"><a class="on-knop on-knop-actie" href="../../voortgang/#${V.vak}">Doe de gratis instaptoets</a><a class="on-knop on-knop-rand" href="../uitleg/">Zo werkt Pabo op Niveau</a></p>
+  <p>Eerst de stof nog eens doornemen? Lees de <a href="../leerstof/">leerstof per onderdeel</a>, met een samenvatting en de belangrijkste begrippen.</p>
 </article>
 </main>
 

@@ -75,16 +75,14 @@ function kerstVoet(){ return winkelApp()
   ? `<p class="sterretje">* Je voortgang van de specials staat alleen op dit apparaat, in deze app. Verwijder je de app, dan begin je opnieuw. Er gaat niets naar ons toe.</p>`
   : `<p class="sterretje">* Je ${SP.woord} wordt alleen in deze browser op dit apparaat bewaard. Wis je de geschiedenis van de browser, of speel je op een ander apparaat, dan begin je weer bij het begin. Er gaat niets naar ons toe.</p>` }
 // Links naar de app in de winkels. Leeg = nog niet beschikbaar: dan staat er "binnenkort" en de uitleg voor het beginscherm.
-// 8-12: de app staat nog niet in de Nederlandse App Store (de link gaf 'niet gevonden'). Pas invullen als de pagina in Nederland opent:
-// ios: 'https://apps.apple.com/nl/app/id6844096679'
-const KERST_WINKEL = { ios: '', android: 'https://play.google.com/store/apps/details?id=nl.opniveau.app' };
+const KERST_WINKEL = { ios: 'https://apps.apple.com/nl/app/id6844096679', android: 'https://play.google.com/store/apps/details?id=nl.opniveau.app' };
 // Tip in de browser: blijf spelen in de app of zet de pagina op het beginscherm (niet in de winkel-app zelf)
 function kerstAppTip(){
   if (winkelApp()) return '';
   const knoppen = [KERST_WINKEL.ios && `<a class="on-knop on-knop-actie" href="${KERST_WINKEL.ios}" rel="noopener">Download in de App Store</a>`,
     KERST_WINKEL.android && `<a class="on-knop on-knop-actie" href="${KERST_WINKEL.android}" rel="noopener">Download in Google Play</a>`].filter(Boolean).join('');
   return `<div class="k-kaart k-tip"><b>📱 Blijf spelen op je telefoon</b>
-    <p>${knoppen ? 'Zet de Op Niveau-app op je telefoon. Daar kun je de ${SP.quiz} blijven spelen, en je oefent er ook rekenen, taal, topo en typen.' : 'De Op Niveau-app komt binnenkort in de App Store en Google Play. Tot die tijd zet je deze pagina op je beginscherm, dan werkt hij als een app.'}</p>
+    <p>${knoppen ? `Zet de Op Niveau-app op je telefoon. Daar kun je de ${SP.quiz} blijven spelen, en je kunt er ook alle tien de vakken oefenen.` : 'De Op Niveau-app komt binnenkort in de App Store en Google Play. Tot die tijd zet je deze pagina op je beginscherm, dan werkt hij als een app.'}</p>
     ${knoppen ? `<div class="k-knoppen">${knoppen}</div>${KERST_WINKEL.android ? '' : `<p class="zacht klein">Heb je Android? De app komt binnenkort in Google Play. Tot die tijd tik je op de drie puntjes en kies je "Toevoegen aan startscherm".</p>`}` : `<p>Op een iPhone: tik op het deelknopje en kies "Zet op beginscherm". Op Android: tik op de drie puntjes en kies "Toevoegen aan startscherm".</p>`}
     <p class="zacht klein">Kwam je hier via WhatsApp, Instagram of Facebook? Open de pagina dan eerst in Safari of Chrome. Anders onthoudt je telefoon je ${SP.woord} misschien niet.</p></div>`;
 }
@@ -345,7 +343,7 @@ function kerstUitslag(oud, log){
     <div class="k-cats">${SP.cats.map(c => `<button class="k-catknop" data-c="${c.id}" data-css="--ck:${c.k}">${cirkel(catPct(c.id), c.k)}<span><b>${c.ic} ${esc(c.naam)}</b><small>${catPct(c.id)}% goed</small></span></button>`).join('')}</div>
     <div class="k-knoppen"><button class="on-knop ${mag ? 'on-knop-actie' : 'on-knop-rand donker'}" id="kNieuw" ${mag ? '' : 'disabled'}>Doe een nieuwe quiz</button>${mag ? '' : '<span class="zacht klein">Train eerst één onderdeel, daarna kun je een nieuwe quiz doen.</span>'}</div></div>
     ${kerstAppTip()}
-    <div class="k-kaart k-brug"><b>Vond je het leuk om op je eigen niveau te oefenen?</b> Zo werkt Op Niveau ook voor rekenen, taal, topo, Engels, begrijpend lezen en typen: bij een fout krijg je uitleg en de app onthoudt wat je nog moet herhalen. ${winkelApp() ? '<a href="./">Bekijk alle vakken</a>' : '<a href="../#apps">Bekijk hoe het werkt</a>'}</div>
+    <div class="k-kaart k-brug"><b>Vond je het leuk om op je eigen niveau te oefenen?</b> Met Op Niveau oefen je ook rekenen, taal, begrijpend lezen, topo, Engels, typen, geschiedenis, natuur en techniek, verkeer en burgerschap. Maak je een fout, dan krijg je uitleg en onthoudt de app wat je nog moet herhalen. ${winkelApp() ? '<a href="./">Bekijk alle vakken</a>' : `<span class="k-knoppen"><a class="on-knop on-knop-actie" href="../account.html?aanmelden=1&amp;van=${SP.id}">Start 7 dagen gratis</a><a class="on-knop on-knop-rand" href="../demo/">Probeer de demo</a></span><span class="zacht klein k-ouder">Vraag het aan je ouder: aanmelden doet een volwassene.</span>`}</div>
     ${SP.klas ? '<p class="k-wis"><button class="k-opnieuw" id="kKlas2">Samen in de klas spelen (digibord)</button></p>' : ''}${kerstVoet()}<p class="k-wis"><button class="k-opnieuw" id="kWis">Alles wissen en opnieuw beginnen</button></p>`);
   $$('.k-catknop').forEach(b => b.onclick = () => startTraining(+b.dataset.c));
   const nw = $('#kNieuw'); if (nw && mag) nw.onclick = () => startQuiz(K.niv);

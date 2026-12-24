@@ -126,13 +126,30 @@
         <label class="vink"><input type="checkbox" id="cdAkkoord"> <span>Ik ga akkoord met de <a href="voorwaarden.html#cadeau" target="_blank">algemene voorwaarden</a> en heb de <a href="privacy.html" target="_blank">privacyverklaring</a> gelezen.</span></label>
         <p class="rij"><button class="knop" type="button" id="cdKnop">Cadeau inwisselen</button></p>
       </div>
+      <div id="stapMaand" class="verborgen">
+        <h2>Een maand gratis oefenen</h2>
+        <p>Met deze code oefenen uw kinderen een maand lang met alle vakken van <b>Compleet op Niveau</b>. U betaalt niets en er wordt nooit iets afgeschreven. Na de maand stopt het vanzelf.</p>
+        <ul class="uitleg-inlog">
+          <li><b>Geen e-mailadres, geen wachtwoord en geen bankrekening.</b> U krijgt een accountcode. Daarmee logt u later weer in.</li>
+          <li><b>De maand begint vandaag.</b> Meer kinderen? Die voegt u daarna gratis toe bij "Kinderen".</li>
+          <li><b>Daarna koppelt u het apparaat van uw kind</b> (iPad, tablet, telefoon of laptop) met een QR-code of een koppelcode.</li>
+        </ul>
+        <label class="label" for="mdCode">Code</label>
+        <input type="text" id="mdCode" class="codeveld" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="bijvoorbeeld VRIENDEN" maxlength="20">
+        <div class="kindrij rij">
+          <label class="ruimte"><span class="label">Bijnaam van uw kind</span><input type="text" id="mdBijnaam" maxlength="20" autocomplete="off" placeholder="bijvoorbeeld Vos"></label>
+          <label><span class="label">Groep of klas</span><select id="mdGroep"></select></label></div>
+        <p class="zacht klein">Een bijnaam is genoeg, zoals Vos of Kapitein. Gebruik geen echte naam.</p>
+        <label class="vink"><input type="checkbox" id="mdAkkoord"> <span>Ik ga akkoord met de <a href="voorwaarden.html" target="_blank">algemene voorwaarden</a> en heb de <a href="privacy.html" target="_blank">privacyverklaring</a> gelezen.</span></label>
+        <p class="rij"><button class="knop" type="button" id="mdKnop">Start de gratis maand</button></p>
+      </div>
       <div id="stapBetalen" class="verborgen">
         <h2>Zo werkt uw account</h2>
         <ul class="uitleg-inlog">
           <li><b>Geen e-mailadres en geen wachtwoord.</b> We vragen niet wie u bent. Zo kan er bij ons niets over u uitlekken.</li>
           <li><b>Uw account hoort bij uw bankrekening.</b> U betaalt eenmalig €0,01 met iDEAL. Daarmee bevestigt u uw rekening en geeft u toestemming voor de automatische incasso na de gratis week.</li>
           <li><b>Daarna krijgt u uw accountcode.</b> Die downloadt u en bewaart u goed. Daarmee logt u later weer in.</li>
-          <li><b>Dan koppelt u het apparaat van uw kind</b> (iPad, tablet, telefoon of laptop) met één link die u naar dat apparaat stuurt. Een code typen is niet nodig.</li>
+          <li><b>Dan koppelt u het apparaat van uw kind</b> (iPad, tablet, telefoon of laptop) met een QR-code die u met de camera van dat apparaat scant. Op een laptop typt u een korte koppelcode.</li>
         </ul>
         <div class="totaal overzicht"><h3 class="m0">Uw keuze</h3><p class="m0" id="betaalSamenvatting"></p>
           <p class="m0 mt"><button class="knop zacht klein" type="button" id="terugAanpassen">← Terug om aan te passen</button></p></div>
@@ -200,7 +217,7 @@
 
     <div class="kaart" id="abonnement"></div>
 
-    <div class="kaart" id="weekKaart"><h2>Zo oefenden uw kinderen deze week</h2><div id="weekoverzicht"><p class="zacht klein">Even laden…</p></div></div>
+    <div class="kaart" id="weekKaart"><h2>Zo oefenden uw kinderen de afgelopen 7 dagen</h2><p class="zacht klein">Gebruikte uw kind bij een vraag een hint, dan telt die vraag als fout.</p><div id="weekoverzicht"><p class="zacht klein">Even laden…</p></div></div>
 
     <div class="kaart" id="typcursus" hidden></div>
 
@@ -236,14 +253,14 @@
   </section>
 </main>
 <footer class="on-onder"><div class="on-in"><img class="voetmerk" src="huisstijl/logo/woordmerk-algemeen-licht.svg" alt="Op Niveau" width="139" height="34"><span>© 2026 Op Niveau</span><nav class="voetlinks" aria-label="Onderaan"><a href="prijzen.html">Prijzen</a><a href="scholen.html">Voor scholen</a><a href="over.html">Over</a><a href="wetenschap.html">Waarom het werkt</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="voorwaarden.html">Voorwaarden</a></nav><span data-sociaal></span></div></footer>
-<script src="js/sociaal.js?v=5"></script>
+<script src="js/sociaal.js?v=6"></script>
 <script src="config.js"></script>
 <script src="vendor/supabase-2.49.4.js"></script>
 <script src="js/gedeeld.js?v=9"></script>
 <script src="js/tarieven.js?v=7"></script><script src="js/toon.js?v=2"></script>
 <script src="vendor/qrcode-generator-1.4.4.js"></script>
-<script src="js/portaal.js?v=39"></script>
-<script src="js/aanmelden.js?v=6"></script>
+<script src="js/portaal.js?v=42"></script>
+<script src="js/aanmelden.js?v=7"></script>
 <script src="js/prijzen.js?v=13"></script>
 </body>
 </html>
