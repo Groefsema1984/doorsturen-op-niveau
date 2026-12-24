@@ -529,3 +529,6 @@ body.pabo .on-balk nav .on-tab{padding-left:.55rem;padding-right:.55rem}
 .p-od-kleuren{list-style:none;padding:0;margin:.6rem 0 0;display:grid;gap:.25rem;font-size:.92rem}
 .p-od-kleuren li{display:flex;align-items:center;gap:.45rem}
 .p-od-getal{margin:.4rem 0 0;font-size:1rem}.p-od-getal b{display:block;font-size:1.6rem;font-family:var(--on-kopfont,inherit)}
+
+/* Winkel-app (winkel-pabo.js): geen prijzen of kooplinks */
+html.winkel #kopen, html.winkel .p-bedrag, html.winkel .vp-prijsregel, html.winkel [data-sociaal-kop], html.winkel [hidden] { display: none !important; }

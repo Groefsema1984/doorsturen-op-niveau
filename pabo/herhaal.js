@@ -49,8 +49,8 @@
   } catch (e) { /* geen opslag: dicht */ }
   const DICHT = ['oefenen', 'oefen', 'proef', 'tempo', 'herhaal', 'gaverder'];
   const slot = (wat, aanvragen) => `<div class="p-kaart p-slot"><span class="p-label">Volledige toegang</span><h2 tabindex="-1" id="pVraag">${wat} hoort bij volledige toegang</h2>
-    <p>De instaptoets is gratis. Met volledige toegang oefen je adaptief op drie niveaus per onderdeel, met uitleg bij elke fout, herhaalmomenten en proeftoetsen zoals de echte. Voor alle vier de toetsen, een jaar lang, voor €49.</p>
-    <div class="p-knoppen"><a class="on-knop on-knop-actie" href="${aanvragen.replace('aanvragen.html', 'toegang.html')}">Bekijk volledige toegang</a><a class="on-knop on-knop-rand" href="#instap">Doe eerst de gratis instaptoets</a></div></div>`;
+    <p>De instaptoets is gratis. Met volledige toegang oefen je adaptief op drie niveaus per onderdeel, met uitleg bij elke fout, herhaalmomenten en proeftoetsen zoals de echte. Voor alle vier de toetsen, een jaar lang${W.PABO_WINKEL ? '' : ', voor €49'}.</p>
+    <div class="p-knoppen"><a class="on-knop on-knop-actie" href="${aanvragen.replace('aanvragen.html', 'toegang.html')}${W.PABO_WINKEL ? '#code' : ''}">${W.PABO_WINKEL ? 'Vul je licentiecode in' : 'Bekijk volledige toegang'}</a><a class="on-knop on-knop-rand" href="#instap">Doe eerst de gratis instaptoets</a></div></div>`;
   // Eén gratis instaptoets: zonder volledige toegang kun je bij één van de vier toetsen één keer de instaptoets doen.
   // We onthouden alleen welke toets dat was, op dit apparaat.
   const GRATIS = 'pabo-gratis-instap';
@@ -60,7 +60,7 @@
   const instapGedaan = vak => { if (alles) return; try { if (!gratisGedaan()) W.localStorage.setItem(GRATIS, vak); } catch (e) { /* privémodus */ } };
   const instapSlot = () => { const v = gratisGedaan(); return `<div class="p-kaart p-slot"><span class="p-label">Gratis instaptoets</span><h2 tabindex="-1" id="pVraag">Je gratis instaptoets heb je al gedaan</h2>
     <p>Zonder account kun je één keer gratis een instaptoets doen. Jij deed die bij ${TOETSNAAM[v] || 'een van de toetsen'}. Met volledige toegang maak je de instaptoetsen van alle vier de toetsen, en oefen je adaptief verder met uitleg, herhaalmomenten en vier proefexamens per toets.</p>
-    <div class="p-knoppen"><a class="on-knop on-knop-actie" href="../toegang.html">Bekijk volledige toegang</a><a class="on-knop on-knop-rand" href="../voortgang/">Bekijk je uitslag</a></div></div>`; };
+    <div class="p-knoppen"><a class="on-knop on-knop-actie" href="../toegang.html${W.PABO_WINKEL ? '#code' : ''}">${W.PABO_WINKEL ? 'Vul je licentiecode in' : 'Bekijk volledige toegang'}</a><a class="on-knop on-knop-rand" href="../voortgang/">Bekijk je uitslag</a></div></div>`; };
   // Vier vaste proefexamens per toets: met een vast zaadje krijgt iedereen bij examen 1 dezelfde vragen.
   const EXAMENS = [1, 2, 3, 4];
   function metZaad(zaad, fn) {
@@ -126,7 +126,7 @@
     return `<div class="p-ringwrap"><div class="p-ringen p-ringen-leeg" aria-hidden="true">${domeinen.map(d => `<div class="p-ringvak"><span class="p-ring">${ringSvg(0)}</span><span class="p-ringnaam">${esc(d.naam)}</span></div>`).join('')}</div>
       <div class="p-ringslot${mag ? '' : ' op-slot'}">${mag
         ? `<b>Doe eerst de instaptoets</b><span>Daarna zie je per onderdeel hoe je ervoor staat.${alles ? '' : ' Eén instaptoets is gratis.'}</span><a class="on-knop on-knop-actie" href="${instapUrl}">Doe de instaptoets</a>`
-        : `<b>🔒 Op slot</b><span>Je gratis instaptoets deed je bij ${TOETSNAAM[gratisGedaan()] || 'een andere toets'}. Met volledige toegang doe je alle vier de instaptoetsen en oefen je verder.</span><a class="on-knop on-knop-actie" href="${toegangUrl}">Koop volledige toegang</a>`}</div></div>`;
+        : `<b>🔒 Op slot</b><span>Je gratis instaptoets deed je bij ${TOETSNAAM[gratisGedaan()] || 'een andere toets'}. Met volledige toegang doe je alle vier de instaptoetsen en oefen je verder.</span><a class="on-knop on-knop-actie" href="${toegangUrl}${W.PABO_WINKEL ? '#code' : ''}">${W.PABO_WINKEL ? 'Vul je licentiecode in' : 'Koop volledige toegang'}</a>`}</div></div>`;
   }
   W.PH = { STAPPEN, dag, plus, plan, teHerhalen, opNiveau, alles, DICHT, slot, NIVEAUS, niveauStap, startNiveau, niveauChip, niveauMelding, gratisGedaan, instapMag, instapGedaan, instapSlot, EXAMENS, metZaad, zaadVan, examenKeuze, score, gemiddeld, nivVanScore, ring, ringen, gaVerder, CIRKELS, cirkels, ringenOfSlot };
 })(typeof window !== 'undefined' ? window : globalThis);
