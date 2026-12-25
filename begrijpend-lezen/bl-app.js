@@ -111,7 +111,11 @@ const BL_SLIM_KORT = 3 * 60000;   /* minder dan 3 minuten over: geen nieuwe hele
 function blSlimVerder(vorig){
   if (blSlimTot() - Date.now() < BL_SLIM_KORT) {
     if (!(vorig && vorig.modus === 'herhaal') && teHerhalen().length) return startHerhaal();   /* een korte herhaling past nog */
-    blSes('opn-slim-tot', String(Date.now())); blSlimBalk();   /* anders is dit deel klaar: meteen de knop naar deel 2 of klaar */
+    /* anders de kortste tekst die nog open is, zodat het blok tot de 10 minuten doorloopt (keuring 16 r2) */
+    const lang = t => (t.al || []).flat().join(' ').split(/\s+/).length + 15 * (t.vragen || []).length;
+    const kort = BL_TEKSTEN.filter(t => !t.toets && !t.instap && t.niv === B.niv && B.klaar[t.id] == null).sort((a, b) => lang(a) - lang(b))[0];
+    if (kort) return startTekst(kort);
+    blSes('opn-slim-tot', String(Date.now())); blSlimBalk();   /* niets meer open: dit deel is klaar, meteen de knop naar deel 2 of klaar */
     const k = document.getElementById('opnSlimVerder'); if (k) k.remove(); return blSlimNaRonde(vorig);
   }
   if (!(vorig && vorig.modus === 'herhaal') && teHerhalen().length) return startHerhaal();

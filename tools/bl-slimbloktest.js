@@ -31,8 +31,11 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(await p.evaluate(()=>{ document.querySelector('[data-kies]').click(); return document.querySelectorAll('#opnSlimVerder').length===1&&!document.querySelector('#blNaarVragen, #blVkVerder') }),'nog een keer kiezen: nog steeds één kader, geen tekst');
   // B2: minder dan 3 minuten over en niets te herhalen: geen nieuwe hele tekst, meteen de knop naar deel 2
   ok(await p.evaluate(()=>{ sessionStorage.setItem('opn-slim-tot',String(Date.now()+120000)); document.getElementById('opnSlimVerder').remove(); blSlimNaRonde({modus:'tekst'});
-    const her=teHerhalen().length; document.querySelector('#opnSlimVerder button').click(); const kd=document.getElementById('opnSlimVerder');
-    return her===0&&!document.querySelector('#blNaarVragen, #blVkVerder')&&!!kd&&/deel 2/.test(kd.textContent)&&+sessionStorage.getItem('opn-slim-tot')<=Date.now() }),'nog 2 minuten over: geen nieuwe hele tekst, deel 1 is klaar');
+    const lang=t=>(t.al||[]).flat().join(' ').split(/\s+/).length+15*(t.vragen||[]).length, open=BL_TEKSTEN.filter(t=>!t.toets&&!t.instap&&t.niv===B.niv&&B.klaar[t.id]==null), min=Math.min(...open.map(lang));
+    const her=teHerhalen().length; let gestart=null; const o=startTekst; startTekst=(t,d)=>{ gestart=t; return o(t,d) };
+    document.querySelector('#opnSlimVerder button').click(); startTekst=o;
+    return her===0&&!!gestart&&lang(gestart)===min&&lang(gestart)<lang(blVolgendeTekst()||gestart)+1 }),'nog 2 minuten over: de kortste open tekst, zodat het blok tot de 10 minuten doorloopt');
+  r=await p.evaluate(()=>RONDE('tekst'));
   // B3: Alle vakken in de kop stopt het blok (anders later een vinkje zonder blok)
   ok(await p.evaluate(()=>{ sessionStorage.setItem('opn-slim-tot',String(Date.now()+600000)); sessionStorage.setItem('opn-slim-deel','herhaal'); blAppKop(); const a=document.querySelector('.app-kop a'); if(!a||!a.onclick) return false;
     a.onclick(); const leeg=!sessionStorage.getItem('opn-slim-tot')&&!sessionStorage.getItem('opn-slim-deel'); sessionStorage.setItem('opn-slim-tot',String(Date.now()+600000)); sessionStorage.setItem('opn-slim-deel','herhaal'); sessionStorage.setItem('opn-slim-volgend','Rekenen'); return leeg }),'Alle vakken in de kop wist de Slimme Start');
