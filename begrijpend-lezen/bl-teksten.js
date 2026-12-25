@@ -922,7 +922,7 @@ BL_TEKSTEN.push(
       ['Zonder de zon zou er geen leven op aarde zijn.', 'Planten groeien door zonlicht, en mensen en dieren eten planten.', 'Kijk nooit in de zon, want dat is slecht voor je ogen.', 'Ook niet met een zonnebril op.']
     ],
     vragen: [
-      { vh: 'structuur', vorm: 'schema', v: 'Vul het schema in: waar gaat elke alinea over?',
+      { vh: 'structuur', vorm: 'schema', v: 'Maak het schema af: waar gaat elke alinea over?',
         vakken: ['Alinea 1', 'Alinea 2', 'Alinea 3', 'Alinea 4'],
         items: ['De zon is een ster', 'Waarom de zon groter lijkt dan andere sterren', 'Hoe groot en heet de zon is', 'Waarom de zon belangrijk is'],
         hint: 'Lees steeds één alinea. Welk kopje past bij wat daar vooral staat?',
@@ -988,7 +988,7 @@ BL_TEKSTEN.push(
       ['Niet iedereen is het met die keuze eens.', 'Sommige sterrenkundigen vinden de regel over de baan te vaag.', 'Volgens hen is Pluto gewoon een planeet.', 'Voorlopig blijft het bij acht planeten.']
     ],
     vragen: [
-      { vh: 'structuur', vorm: 'schema', v: 'Vul het schema in: waar gaat elk deel van de tekst over?',
+      { vh: 'structuur', vorm: 'schema', v: 'Maak het schema af: waar gaat elk deel van de tekst over?',
         vakken: ['Alinea 1', 'Alinea 2', 'Alinea 3 en 4', 'Alinea 5'],
         items: ['De vraag wat er met Pluto is gebeurd', 'Er worden steeds meer hemellichamen zoals Pluto gevonden', 'De nieuwe regel en waarom Pluto niet voldoet', 'Niet iedereen is het met de keuze eens'],
         hint: 'Lees per deel de eerste zin. Die vertelt vaak waar het stuk over gaat.',
@@ -1077,7 +1077,7 @@ BL_TEKSTEN.push(
         o: [{ t: 'daarom', ok: 1 }, { t: 'echter', f: 'signaal' }, { t: 'eerst', f: 'signaal' }, { t: 'vroeger', f: 'signaal' }],
         hint: 'Het ISS wijkt uit. Is dat een gevolg van het gevaar, of juist een tegenstelling?',
         uitleg: 'Omdat zelfs een klein stukje schade kan doen, wijkt het ISS uit. Dat is een gevolg, dus "daarom".' },
-      { vh: 'structuur', vorm: 'schema', v: 'Vul het schema van de kettingreactie in alinea 4 in.',
+      { vh: 'structuur', vorm: 'schema', v: 'Maak het schema van de kettingreactie in alinea 4 af.',
         vakken: ['Oorzaak', 'Gevolg 1', 'Gevolg 2', 'Gevolg 3'],
         items: ['Twee stukken afval botsen', 'Er ontstaan honderden nieuwe brokstukken', 'Die raken weer andere satellieten', 'Er kunnen geen satellieten meer veilig vliegen'],
         hint: 'Het begint met één gebeurtenis. Wat is daarvan het gevolg, en wat gebeurt er dan weer?',
@@ -1109,7 +1109,7 @@ BL_TEKSTEN.push(
       ['De derde groep blijft gewoon wakker.', 'Een eekhoorn verstopt in de herfst noten in de grond.', 'In de winter graaft hij ze weer op.', 'Veel dieren krijgen ook een dikkere vacht tegen de kou.', 'Zo komen ze de koude maanden door.']
     ],
     vragen: [
-      { vh: 'structuur', vorm: 'schema', v: 'Vul het schema in: welke oplossing hoort bij welke alinea?',
+      { vh: 'structuur', vorm: 'schema', v: 'Maak het schema af: welke oplossing hoort bij welke alinea?',
         vakken: ['Alinea 2', 'Alinea 3', 'Alinea 4'],
         items: ['Slapen', 'Wegtrekken', 'Wakker blijven'],
         hint: 'Lees de eerste zin van alinea 2, 3 en 4. Die zegt wat de dieren doen.',
@@ -1223,7 +1223,7 @@ BL_TEKSTEN.push(
         o: [{ t: 'Ze weten de weg al zonder dat iemand het ze leert.', ok: 1 }, { t: 'Ze hebben de route van hun ouders geleerd tijdens de eerste reis.', f: 'omgekeerd' }, { t: 'Ze volgen andere vogels naar Afrika.', f: 'eigen' }, { t: 'Ze hebben een soort kaart in hun nest gemaakt.', f: 'letterlijk' }],
         bw: [3, 2], hint: 'Hebben jonge koekoeken iemand die hun de weg wijst?',
         uitleg: 'Jonge koekoeken hebben hun ouders nooit gezien en reizen alleen. Toch vinden ze de weg. Dat kennen ze dus van nature.' },
-      { vh: 'structuur', vorm: 'schema', v: 'Vul het schema in: waar gaat elk deel van de tekst over?',
+      { vh: 'structuur', vorm: 'schema', v: 'Maak het schema af: waar gaat elk deel van de tekst over?',
         vakken: ['Alinea 1 en 2', 'Alinea 3', 'Alinea 4', 'Alinea 5'],
         items: ['Wat de vogeltrek is en hoe ver vogels reizen', 'Hoe vogels de weg vinden', 'Een vogel die zonder ouders de weg vindt', 'De gevaren van de reis'],
         hint: 'Lees per deel de eerste zin. Die zegt vaak waar het stuk over gaat.',
@@ -1262,7 +1262,7 @@ BL_TEKSTEN.push(
       { vh: 'bewaken', vorm: 'wn', v: 'Een das houdt zijn winterrust in een hol onder de grond.', ok: 'staat',
         hint: 'Lees alinea 3. Waar wordt een hol genoemd?',
         uitleg: 'Er staat dat de bruine beer zijn winterrust in een hol houdt. Waar de das rust, staat er niet.' },
-      { vh: 'structuur', vorm: 'schema', v: 'Vul het schema in: hoe overwintert elk dier?',
+      { vh: 'structuur', vorm: 'schema', v: 'Maak het schema af: hoe overwintert elk dier?',
         vakken: ['Egel', 'Das', 'Eekhoorn'],
         items: ['Echte winterslaap', 'Winterrust', 'Geen winterslaap en geen echte winterrust'],
         hint: 'Zoek elk dier op in de tekst. In welke alinea staat het?',
@@ -2603,7 +2603,7 @@ BL_TEKSTEN.push(
       ['Aan het eind van de zomer gaat bijna het hele volk dood.', 'Alleen de jonge koninginnen blijven over.', 'Zij kruipen in de grond en houden een winterslaap.', 'In het voorjaar begint elke koningin helemaal alleen een nieuw volk.', 'Zo begint er elk voorjaar weer een nieuw hommelvolk.']
     ],
     vragen: [
-      { vh: 'structuur', vorm: 'schema', v: 'Vul het schema in: waar gaat elke alinea over?',
+      { vh: 'structuur', vorm: 'schema', v: 'Maak het schema af: waar gaat elke alinea over?',
         vakken: ['Alinea 1', 'Alinea 2', 'Alinea 3', 'Alinea 4'],
         items: ['Hoe een hommel eruitziet', 'Hoe een hommel warm wordt', 'Hoe groot een hommelvolk is en waar het woont', 'Wat er in de winter met het volk gebeurt'],
         hint: 'Lees per alinea de eerste zin. Die zegt vaak waar de alinea over gaat.',
@@ -2800,7 +2800,7 @@ BL_TEKSTEN.push(
       ['Staat de driehoek op zijn kop?', 'Dan moet je voorrang geven.', 'Je laat het verkeer op de andere weg eerst gaan.', 'Dat bord zie je heel vaak, bijvoorbeeld vlak voor een rotonde.']
     ],
     vragen: [
-      { vh: 'structuur', vorm: 'schema', v: 'Vul het schema in: wat betekent elk soort bord?',
+      { vh: 'structuur', vorm: 'schema', v: 'Maak het schema af: wat betekent elk soort bord?',
         vakken: ['Rond met rode rand', 'Rond en blauw', 'Driehoek, punt omhoog', 'Driehoek op zijn kop'],
         items: ['Iets mag niet', 'Iets moet', 'Let op, er komt iets aan', 'Voorrang geven'],
         hint: 'Elke alinea vanaf alinea 2 gaat over één soort bord.',
@@ -3003,7 +3003,7 @@ BL_TEKSTEN.push(
       ['In Nederland heeft de hermelijn soms ook een witte wintervacht.', 'Maar hier ligt vaak geen sneeuw, dus dan valt hij juist op.', 'Een vos of een roofvogel ziet hem dan sneller.']
     ],
     vragen: [
-      { vh: 'structuur', vorm: 'schema', v: 'Vul het schema in: waar gaat elke alinea over?',
+      { vh: 'structuur', vorm: 'schema', v: 'Maak het schema af: waar gaat elke alinea over?',
         vakken: ['Alinea 1', 'Alinea 2', 'Alinea 3', 'Alinea 4'],
         items: ['Waar de sneeuwhaas leeft', 'Hoe zijn vacht verandert', 'Waarom een witte vacht handig is', 'Een dier in Nederland dat ook wit wordt'],
         hint: 'Lees steeds de eerste zin van de alinea.',
@@ -4674,7 +4674,7 @@ BL_TEKSTEN.push(
       ['Gelukkig kun je zelf ook iets doen.', 'Zet meldingen uit die je niet nodig hebt.', 'Spreek met jezelf af hoe lang je kijkt, en zet een wekker.', 'Zo bepaal jij wanneer je stopt, en niet de app.']
     ],
     vragen: [
-      { vh: 'structuur', vorm: 'schema', v: 'Vul het schema in: waar gaat elke alinea over?',
+      { vh: 'structuur', vorm: 'schema', v: 'Maak het schema af: waar gaat elke alinea over?',
         vakken: ['Alinea 2', 'Alinea 3', 'Alinea 4', 'Alinea 5'],
         items: ['De eindeloze lijst', 'Meldingen en likes', 'Waarom makers dit doen', 'Wat je zelf kunt doen'],
         hint: 'Lees steeds de eerste zin van de alinea. Die zegt waar de alinea over gaat.',
@@ -4826,7 +4826,7 @@ BL_TEKSTEN.push(
       ['Toch is de vereniging die de tocht organiseert er elke winter klaar voor.', 'Er liggen draaiboeken klaar, en duizenden vrijwilligers staan paraat.', 'Want als het toch een keer lang en hard gaat vriezen, moet alles binnen een paar dagen geregeld zijn.', 'Iedere schaatser hoopt dat het ooit weer zover is.']
     ],
     vragen: [
-      { vh: 'structuur', vorm: 'schema', v: 'Vul het schema in: waar gaat elke alinea over?',
+      { vh: 'structuur', vorm: 'schema', v: 'Maak het schema af: waar gaat elke alinea over?',
         vakken: ['Alinea 1', 'Alinea 2', 'Alinea 3', 'Alinea 4'],
         items: ['Wat de Elfstedentocht is', 'Hoe dik het ijs moet zijn', 'Waarom de kans kleiner wordt', 'Hoe de vereniging zich voorbereidt'],
         hint: 'Lees steeds één alinea. Welk kopje past bij wat daar vooral staat?',
@@ -5228,7 +5228,7 @@ BL_TEKSTEN.push(
       ['Wat vind jij?', 'Misschien is er een middenweg, zoals een schoolshirt dat je alleen bij uitstapjes draagt.', 'Dan voel je je een team, maar kies je de rest van de week zelf je kleren.']
     ],
     vragen: [
-      { vh: 'structuur', vorm: 'schema', v: 'Vul het schema in: waar gaat elke alinea over?',
+      { vh: 'structuur', vorm: 'schema', v: 'Maak het schema af: waar gaat elke alinea over?',
         vakken: ['Alinea 2', 'Alinea 3', 'Alinea 4'],
         items: ['Argumenten voor', 'Argumenten tegen', 'Wat onderzoek zegt'],
         hint: '', uitleg: 'Alinea 2 geeft de argumenten van voorstanders, alinea 3 die van tegenstanders. Alinea 4 vertelt wat onderzoek zegt.' },
@@ -5704,7 +5704,7 @@ BL_TEKSTEN.push(
     vragen: [
       { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik op een zin waarin de schrijver het standpunt geeft.',
         ok: [[0, 4], [4, 0]], al: 0, hint: '', uitleg: '"Ik vind van niet" en de conclusie aan het eind geven het standpunt: liever geen vierdaagse schoolweek.' },
-      { vh: 'structuur', vorm: 'schema', v: 'Vul het schema in: waar gaat elke alinea over?',
+      { vh: 'structuur', vorm: 'schema', v: 'Maak het schema af: waar gaat elke alinea over?',
         vakken: ['Alinea 2', 'Alinea 3', 'Alinea 4'],
         items: ['Eerste argument', 'Tweede argument', 'Wat voorstanders zeggen'],
         hint: '', uitleg: 'Alinea 2 begint met "Ten eerste" en alinea 3 met "Ten tweede". Alinea 4 geeft de mening van de voorstanders.' },

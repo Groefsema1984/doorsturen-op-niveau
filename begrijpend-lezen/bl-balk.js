@@ -91,7 +91,7 @@ function blOefentoets(){
 function blOuders(){
   const kop = blGekoppeld() ? (B.gezin.via === 'school' ? 'Uw kind oefent met een code van school.' : 'Deze app is gekoppeld aan uw ouderaccount.') : 'Deze app is nog niet gekoppeld aan een ouderaccount.';
   app(`${blBalkHtml('ouders')}<div class="bl-kop"><div><span class="on-label">Voor ouders</span><h1>Ouders</h1></div></div>
-    <div class="k-kaart"><p><b>${kop}</b></p><p class="zacht">In het ouderaccount ziet u wat uw kind oefent. Daar past u ook de groep aan.</p>
+    <div class="k-kaart"><p><b>${kop}</b></p><p class="zacht">In het ouderaccount ziet u wat uw kind oefent. Daar past u ook de groep aan. Na de zomervakantie gaat uw kind vanzelf een groep hoger.</p>
       <p><a class="on-knop on-knop-rand donker" href="../account.html" target="_blank" rel="noopener">Naar het ouderaccount</a></p></div>
     <div class="k-kaart"><p><b>Leesniveau</b></p><p class="zacht">Uw kind leest nu de teksten van ${naamNiv(B.niv)}. Die passen ongeveer bij ${clibNiveau(B.niv)}. Dat kunt u gebruiken bij het kiezen van een boek. Dit is een indicatie, geen officiële CLIB-meting.</p></div>
     <div class="k-kaart"><p><b>Praat erover</b></p><p class="zacht">Na een tekst staat soms een gesprekskaartje met een vraag om thuis over te praten. Er is geen goed of fout antwoord. Het gaat om het gesprek.</p></div>
@@ -101,16 +101,15 @@ function blOuders(){
 
 // ---------- Account ----------
 function blAccount(){
-  const vast = blGekoppeld() ? (B.gezin.via === 'school' ? 'Je groep zet je school.' : 'Je groep past je ouder aan.') : '';
+  const vast = blGekoppeld() && !(B.gezin.toegang && B.gezin.toegang.status === 'ontkoppeld') ? (B.gezin.via === 'school' ? 'Je school kiest je groep.' : 'Je ouder kiest je groep.') : 'Na de zomer ga je vanzelf een groep hoger.';
   const koppel = blGekoppeld() ? `<p class="zacht">${B.gezin.via === 'school' ? 'Je oefent met je code van school.' : 'Je oefent met het account van je ouder. Je voortgang wordt bewaard.'}</p>`
     : blGzAan() ? `<p class="zacht">Heb je een code van je ouder of van school? Dan wordt je voortgang bewaard.</p><div class="k-knoppen"><button class="on-knop on-knop-rand donker" id="blHebCode">Ik heb een koppelcode</button>${typeof blSchoolScherm === 'function' ? '<button class="on-knop on-knop-rand donker" id="blHebSchool">Ik heb een schoolcode</button>' : ''}</div>` : '';
   app(`${blBalkHtml('account')}<div class="bl-kop"><div><span class="on-label">Account</span><h1>Account</h1></div></div>
-    <div class="k-kaart"><p><b>Jij zit in ${naamGroep(B.groep)}.</b> ${vast ? `<small class="bl-groepvast" id="blGroepVast">${vast}</small>` : '<button class="bl-link" id="blGroep">Andere groep</button>'}</p>${koppel}</div>
+    <div class="k-kaart"><p><b>Jij zit in ${naamGroep(B.groep)}.</b> <small class="bl-groepvast" id="blGroepVast">${vast}</small></p>${koppel}</div>
     <div class="bl-steunkaart"><label class="bl-steunvink"><input type="checkbox" id="blSteunAcc"${typeof blSteunAan === 'function' && blSteunAan() ? ' checked' : ''}> <b>Dyslexiemodus</b></label>
       <p class="zacht klein">De vraag en de keuzes worden vanzelf voorgelezen, en er is meer ruimte tussen letters, woorden en regels.</p></div>
     ${voet()}`);
   blBalkKlik();
-  if ($('#blGroep')) $('#blGroep').onclick = () => { B.groep = 0; blBewaar(); kiesGroep() };
   if ($('#blHebCode')) $('#blHebCode').onclick = () => blGzKoppelScherm('');
   if ($('#blHebSchool')) $('#blHebSchool').onclick = () => blSchoolScherm();
   const v = $('#blSteunAcc'); v.onchange = () => { B.leessteun = v.checked; blBewaar(); if (typeof blSteunToepassen === 'function') blSteunToepassen() };

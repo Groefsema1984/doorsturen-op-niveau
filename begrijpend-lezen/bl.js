@@ -222,8 +222,25 @@ function stopVoorlezen(){ try { aoedeStop() } catch (e) {} }
 const kanVoorlezen = () => typeof Audio !== 'undefined' || 'speechSynthesis' in window;
 
 // ---------- schermen ----------
+// Groep één keer kiezen; elk nieuw schooljaar (vanaf 1 augustus) gaat die vanzelf een groep hoger (Sander 25-12).
+// Bij een ouder- of schoolaccount bepaalt de server de groep (die schuift daar zelf door); dan schuift BL niet zelf.
+// Na groep 8 komt klas 1, dan klas 2 en 3. Daarna kiest de ouder (vmbo 4, havo 4 of vwo 4). Havo en vwo schuiven door tot het examenjaar.
+const blSchooljaar = (d = new Date()) => d.getFullYear() - (d.getMonth() < 7 ? 1 : 0);
+const BL_VOLGENDE_GROEP = { 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 10, 10: 11, 13: 14, 15: 16, 16: 17 };
+function blNieuwSchooljaar(nu = new Date()){
+  const jaar = blSchooljaar(nu);
+  if (!B.groep) return false;
+  if (!B.gj || (typeof blGekoppeld === 'function' && blGekoppeld())) { if (B.gj !== jaar) { B.gj = jaar; blBewaar() } return false }
+  let g = B.groep, stap = 0;
+  while (B.gj + stap < jaar && BL_VOLGENDE_GROEP[g] && (BL_VOLGENDE_GROEP[g] <= 8 || voKlaar())) { g = BL_VOLGENDE_GROEP[g]; stap++ }
+  B.gj = jaar;
+  if (g === B.groep) { blBewaar(); return false }
+  B.groep = g; B.niv = Math.min(nivMax(), Math.max(B.niv || 0, nivVanGroep(g)));
+  blBewaar(); return true;
+}
 function blStart(){
   laadOpnames();
+  blNieuwSchooljaar();
   if (typeof blGzStart === 'function' && blGzStart()) return;
   if (typeof blAppStart === 'function' && blAppStart()) return;
   if (!B.groep) return kiesGroep();
@@ -241,7 +258,7 @@ function kiesGroep(){
     ${!voKlaar() ? '<p class="zacht klein">De middelbare school volgt later.</p>' : bovenbouwOpen().length < BL_BOVENBOUW.length ? `<p class="zacht klein">${bovenbouwOpen().length ? (l => hoofd(lijstNamen(l.map(naamGroep))) + (l.length > 1 ? ' volgen' : ' volgt') + ' later.')(BL_BOVENBOUW.filter(g => !bovenbouwOpen().includes(g))) : 'Havo en vwo vanaf klas 4 volgen later.'}</p>` : ''}</div>${voet()}`);
   $('#blGroepOk').onclick = () => {
     const g = +$('#blGroepKies').value; if (!g) { $('#blGroepFout').hidden = false; $('#blGroepKies').focus(); return }
-    B.groep = g; B.niv = Math.max(nivVanGroep(B.groep), B.hoogst || 0); blBewaar(); (B.instap && B.instap.g === B.groep && !blTestAan()) || !instapTekst(B.niv) ? thuis() : instapKeuze() };
+    B.groep = g; B.gj = blSchooljaar(); B.niv = Math.max(nivVanGroep(B.groep), B.hoogst || 0); blBewaar(); (B.instap && B.instap.g === B.groep && !blTestAan()) || !instapTekst(B.niv) ? thuis() : instapKeuze() };
   $('#blGroepKies').onchange = () => { $('#blGroepFout').hidden = true };
 }
 // ---------- instaptoets ----------

@@ -67,7 +67,7 @@ function blGroepUitKlas(klas, viaSchool){
 function blGroepVanServer(klas, viaSchool){
   const gr = blGroepUitKlas(klas, viaSchool);
   if (!gr || gr === B.groep) return false;
-  B.groep = gr; B.niv = Math.min(nivMax(), Math.max(nivVanGroep(gr), B.hoogst || 0));
+  B.groep = gr; B.gj = blSchooljaar(); B.niv = Math.min(nivMax(), Math.max(nivVanGroep(gr), B.hoogst || 0));
   return true;
 }
 const blGzVerstuur = () => { const o = Object.assign({}, B); delete o.gezin; delete o.ev; return o };
@@ -104,8 +104,8 @@ async function blKoppel(code){
   const sl = !code && BL_GZ_SLEUTEL;
   let j; try { j = await blGzPost(sl ? { actie: 'koppel', id: sl.i, token: sl.t } : { actie: 'koppel', code }) } catch (e) { BL_GZ_SLEUTEL = null; throw e }
   B.gezin = { id: j.id, code: j.code, naam: j.naam || '' };
-  blGroepVanServer(j.klas);
   if (j.staat) blGzNeemOver(j.staat);
+  blGroepVanServer(j.klas);
   blGzStand(j.toegang); B.upd = Date.now(); blBewaar();
   try { history.replaceState(null, '', location.pathname + location.hash) } catch (e) { }
   return j;
@@ -114,8 +114,8 @@ async function blKoppel(code){
 async function blSchoolInloggen(code){
   const j = await blGzPost({ actie: 'activeer', code }, true);
   B.gezin = { id: j.id, code: j.code, naam: '', via: 'school', school: String(j.school || ''), nr: String(j.naam || '') };
-  blGroepVanServer(j.klas, true);
   if (j.staat) blGzNeemOver(j.staat);
+  blGroepVanServer(j.klas, true);
   B.upd = Date.now(); blBewaar();
   return j;
 }
