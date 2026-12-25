@@ -113,4 +113,7 @@ ok(/if \(slimKlaar\)/.test(src) && /Goed gedaan!<\/b> Je hebt de Slimme Start af
   ok(/'opn-slimvakbezig', JSON\.stringify\(\{ v: b\.dataset\.v, t: Date\.now\(\) \}\)\); localStorage\.removeItem\('opn-slimbezig'\)/.test(src) && /localStorage\.removeItem\('opn-slimrest'\); localStorage\.removeItem\('opn-slimvakbezig'\)/.test(src),
     'klik op kwartier onthoudt het vak en wist de grote start; klik op de grote start wist het kwartier');
   const css = fs.readFileSync(__dirname + '/../app/app.css', 'utf8'); ok(/\.s-vakster::after\{[^}]*var\(--vk/.test(css) && /\.s-vakster::before\{[^}]*#0C1D48/.test(css), 'vakster in de kleur van het vak'); }
+{ const src = fs.readFileSync(__dirname + '/../app/schil.js', 'utf8');
+  ok(/schilMaker\(\)\) \{ let echt = \{\}; try \{ echt = JSON\.parse\(localStorage\.getItem\('opn-vakken'\)/.test(src) && /const k = open\.filter\(v => echt\[v\.id\]\); if \(k\.length\) open = k;/.test(src),
+    'ontwikkelaarsstand: Slimme Start kiest alleen vakken die op dit apparaat gekoppeld zijn'); }
 console.log(fouten ? fouten + ' fout(en)' : 'Slimme Start: weekvinkjes, teller, wisselend herhaalvak en verder waar je gestopt bent'); process.exit(fouten ? 1 : 0);

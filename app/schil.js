@@ -185,7 +185,12 @@ function schilMakerHash(u){
 // daarna 10 minuten nieuwe stof in een ander vak (het vak waarin het langst niet is geoefend). Eén vak open: beide delen daarin.
 const schilPastBijGroep = (v, g) => !g || (g >= (v.van || 3) && g <= (v.tot || 14));
 function schilSlimPlan(OPEN, VG){
-  const g = schilGroep(), open = SCHIL_VAKKEN.filter(v => OPEN[v.id] && schilPastBijGroep(v, g));
+  const g = schilGroep();
+  let open = SCHIL_VAKKEN.filter(v => OPEN[v.id] && schilPastBijGroep(v, g));
+  /* ontwikkelaarsstand: alle vakken staan open, maar de Slimme Start kiest alleen vakken die op dit apparaat echt gekoppeld zijn
+     (een niet-gekoppeld vak stuurt terug of toont zijn voorpagina, en dan wordt de ronde nooit afgerond; melding Sander 25-12) */
+  if (typeof schilMaker === 'function' && schilMaker()) { let echt = {}; try { echt = JSON.parse(localStorage.getItem('opn-vakken') || '{}') || {} } catch (e) {}
+    const k = open.filter(v => echt[v.id]); if (k.length) open = k; }
   if (!open.length) return null;
   const t = v => (VG[v.id] && VG[v.id].t) || 0, h = v => (VG[v.id] && VG[v.id].h) || 0;
   // de keuze staat vast voor de hele dag, ook als het startscherm opnieuw laadt (keuring 16 SB5)
