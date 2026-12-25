@@ -104,10 +104,10 @@ function blSlimBalk(){
   const klaarUrl = () => { const u = blStartUrl(); return u + (u.indexOf('?') > -1 ? '&' : '?') + (volgend ? 'verder=1' : 'slimklaar=1') /* slimklaar: vinkje van vandaag op het startscherm */ };
   if (!b) {
     b = document.createElement('a'); b.id = 'opnSlim'; b.className = 'bl-slim'; b.setAttribute('role', 'status');
-    /* klok linksonder (bovenin viel hij over de naamknop, iPad 25-12): ruimte onderaan zodat hij niets afdekt */
-    try { if ((parseFloat(getComputedStyle(document.body).paddingBottom) || 0) < 76) document.body.style.paddingBottom = '76px' } catch (e) { }
+    /* strook in de pagina onder de kop: zwevend viel de klok over de naamknop (iPad) en over antwoorden (iPhone, meldingen 25-12) */
     b.onclick = e => { if (Date.now() < blSlimTot()) { e.preventDefault(); return } b.href = klaarUrl(); ['opn-slim-tot', 'opn-slim-deel', 'opn-slim-volgend'].forEach(k => blSes(k, null)); localStorage.removeItem('opn-slimrest-bl') };
-    document.body.appendChild(b);
+    const kop = document.querySelector('body > header, body > .app-kop');
+    if (kop && kop.parentNode === document.body) kop.after(b); else document.body.insertBefore(b, document.body.firstChild);
     setInterval(blSlimBalk, 20000);
   }
   b.hidden = false;
