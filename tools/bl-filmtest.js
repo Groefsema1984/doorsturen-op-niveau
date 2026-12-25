@@ -35,15 +35,15 @@ const KOP={lezen:{'b5-verwijswoorden':['niv3.verwijzen','niv4.verwijzen'],'b6-si
     startTekst(tekst,true); SES.i=i; volgende();
     SES.poging=1; afronden(false,'signaal','<div class="k-fb fout">fout</div>');
     SES.i=i; volgende(); SES.poging=2; afronden(false,'signaal','<div class="k-fb fout">fout</div>');
-    const k2=document.getElementById('blFilmKnop'); if(k2) k2.click();
-    const laag=document.getElementById('blFilmLaag'), src=laag?laag.querySelector('source').getAttribute('src'):'', vtt=laag?laag.querySelector('track').getAttribute('src'):'';
-    const probeer=document.getElementById('blFilmProbeer'); if(probeer) probeer.click();
-    const naProbeer=!document.getElementById('blFilmLaag')&&SES.isExtra;
+    const k2=document.querySelector('.bl-filmkaart:last-child'), vid=k2&&k2.querySelector('video.bl-filmvideo[poster]'), geenKnopVooraf=!!vid&&!k2.querySelector('.bl-filmna:not([hidden])');
+    const src=vid?vid.querySelector('source').getAttribute('src'):'', vtt=vid?vid.querySelector('track').getAttribute('src'):'';
+    if(vid) vid.dispatchEvent(new Event('play'));
+    const probeer=k2&&k2.querySelector('.bl-filmna:not([hidden]) button'); if(probeer) probeer.click();
+    const naProbeer=geenKnopVooraf&&!document.getElementById('blFilmLaag')&&SES.isExtra;
     // bibliotheek
     thuis(); document.getElementById('blFilms').click();
-    const bieb=document.body.textContent, tegels=document.querySelectorAll('[data-film]').length, eersteRij=document.querySelector('.bl-filmrij [data-film]').dataset.film;
-    document.querySelector('[data-film]').click(); const open=!!document.getElementById('blFilmLaag');
-    document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'})); const dicht=!document.getElementById('blFilmLaag');
+    const bieb=document.body.textContent, tegels=document.querySelectorAll('.bl-filmtegel video[data-uitleg]').length, eersteRij=document.querySelector('.bl-filmrij video[data-uitleg]').dataset.uitleg;
+    const open=!!document.querySelector('.bl-filmtegel video[poster]'), dicht=!document.getElementById('blFilmLaag');
     const opslag=Object.keys(localStorage).filter(k=>/film/.test(k));
     return {knop:!!knop,knopTekst,na1,kaartTekst,noodrem,nogEens,src,vtt,naProbeer,bieb:/Kijk hoe het werkt/.test(bieb),tegels,eersteRij,open,dicht,opslag};
   });
@@ -52,10 +52,10 @@ const KOP={lezen:{'b5-verwijswoorden':['niv3.verwijzen','niv4.verwijzen'],'b6-si
   ok(/Uitlegfilmpje/.test(r.kaartTekst)&&/Signaalwoorden/.test(r.kaartTekst)&&/verbanden/.test(r.kaartTekst),'na 2 fouten op hetzelfde leerdoel: kaartje met één zin uitleg en de juiste film');
   ok(r.noodrem,'de noodrem werkt nog naast het kaartje');
   ok(!r.nogEens,'hoogstens 1x per dag per leerdoel');
-  ok(r.src==='../uitleg/films/lezen/b6-signaalwoorden.mp4'&&/\.vtt$/.test(r.vtt),'filmpje met ondertitels van op-niveau.nl/uitleg/films ('+r.src+')');
-  ok(r.naProbeer,'"Probeer er nu zelf een" opent de vergelijkbare opgave');
+  ok(r.src==='../uitleg/films/lezen/b6-signaalwoorden.mp4'&&/\.vtt$/.test(r.vtt),'filmpje meteen als beeld in het kaartje, met ondertitels van op-niveau.nl/uitleg/films ('+r.src+')');
+  ok(r.naProbeer,'na afspelen verschijnt "Probeer er nu zelf een" en opent de vergelijkbare opgave');
   ok(r.bieb&&r.tegels===3&&r.eersteRij==='b6-signaalwoorden','bibliotheek: alleen BL-films, eigen niveau (groep 6) bovenaan');
-  ok(r.open&&r.dicht,'filmpje opent vanuit de bibliotheek en Escape sluit');
+  ok(r.open&&r.dicht,'bibliotheek: filmpjes meteen als beeld, geen venster');
   ok(r.opslag.length===1&&r.opslag[0]==='opn-films-begrijpend-lezen','alleen localStorage opn-films-begrijpend-lezen');
   ok(!extern.length,'niets naar buiten '+extern.join(' '));
   // zonder films (nog niet live of offline): geen knop en geen fouten

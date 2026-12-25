@@ -476,7 +476,7 @@
     'Fossielen geven informatie over organismen die vroeger leefden.', true, 'ze laten zien hoe soorten in de loop van de tijd veranderden.');
   jo3('B.5.3', [['Een kikker begint als kikkervisje met kieuwen.', true], ['Een rups is een volwassen insect.', false], ['Een pop eet heel veel om te groeien.', false]],
     'In het popstadium eet het dier niet. Het lichaam wordt omgebouwd. Een rups is de larve van een vlinder.');
-  vo3('B.5.3', 'Zet de levenscyclus van een mug in de goede volgorde.', ['ei', 'larve in het water', 'pop', 'volwassen mug'],
+  vo3('B.5.3', 'Zet de levenscyclus van een mug in de goede volgorde. Begin bij het ei.', ['ei', 'larve in het water', 'pop', 'volwassen mug'],
     'Een mug heeft een volledige gedaanteverwisseling.');
 
   // ===== B.6 Materialen en stoffen =====
