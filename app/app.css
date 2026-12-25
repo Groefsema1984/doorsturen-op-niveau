@@ -154,12 +154,17 @@ button{font:inherit}
 .s-week{display:flex;margin-left:auto}
 .s-weekdagen{display:flex;gap:6px;align-items:flex-start}
 .s-dag{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.75rem;font-weight:700;min-width:30px}
-.s-dagbol{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px solid rgba(43,20,0,.45);background:rgba(255,255,255,.55);font-weight:800;font-size:1rem;color:#14411B}
+.s-dagbol{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px solid rgba(43,20,0,.7);background:rgba(255,255,255,.55);font-weight:800;font-size:1rem;color:#14411B}
 .s-dag.ok .s-dagbol{background:#1E7B30;border-color:#fff;color:#fff;border-radius:9px;font-size:1.25rem;box-shadow:0 2px 0 rgba(0,0,0,.25)}   /* afgerond: groen vierkant met wit vinkje, zoals ✅ */
 .s-dag.nu .s-dagbol{border-width:3px;border-color:#0C1D48}
-.s-teller{margin-left:6px}.s-teller .s-dagbol{background:#FFD23F;border-color:#0C1D48;color:#0C1D48;font-size:.9rem;width:34px;height:34px}
+.s-teller{margin-left:8px}
+/* Sander 25-12: teller als ster met het getal erin, iets groter */
+.s-teller .s-dagbol{position:relative;width:64px;height:64px;border:0;border-radius:0;background:none;color:#0C1D48;font-size:1.1rem;font-weight:800;margin-top:-18px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.25))}
+.s-teller .s-dagbol::before{content:"";position:absolute;inset:0;z-index:0;background:#0C1D48;clip-path:polygon(50.0% 4.0%,65.9% 32.2%,97.6% 38.5%,75.7% 62.3%,79.4% 94.5%,50.0% 81.0%,20.6% 94.5%,24.3% 62.3%,2.4% 38.5%,34.1% 32.2%)}
+.s-teller .s-dagbol::after{content:"";position:absolute;inset:4px;z-index:0;background:#FFD23F;clip-path:polygon(50.0% 4.0%,65.9% 32.2%,97.6% 38.5%,75.7% 62.3%,79.4% 94.5%,50.0% 81.0%,20.6% 94.5%,24.3% 62.3%,2.4% 38.5%,34.1% 32.2%)}
+.s-teller .s-dagbol>b{position:relative;z-index:1;margin-top:8px}
 
-@media (max-width:620px){.s-week{flex-basis:100%;justify-content:flex-end}.s-slimgroot>.s-pijl{display:none}.s-weekdagen{gap:3px}.s-dag{min-width:28px}.s-dagbol{width:28px;height:28px}}
+@media (max-width:620px){.s-week{flex-basis:100%;justify-content:flex-end}.s-slimgroot>.s-pijl{display:none}.s-weekdagen{gap:3px}.s-dag{min-width:28px}.s-dagbol{width:28px;height:28px}.s-teller .s-dagbol{width:56px;height:56px;margin-top:-14px}}
 .s-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .s-slimic{display:grid;place-items:center;width:56px;height:56px;flex:none;border-radius:14px;background:rgba(255,255,255,.35)}
 .s-slimgroot.klaar .s-slimic{background:#1E7B30;color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.25)}
@@ -247,3 +252,4 @@ body.k-klas .k-film{max-width:520px}
 .s-demo p{margin:6px 0 0}
 .s-demoknoppen{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
 .k-fotobron{margin:0 auto 6px;text-align:center;font-size:.72rem;color:var(--on-zacht,#5b6478)}
+.s-teller .s-dagbol>b.lang{font-size:.82rem}

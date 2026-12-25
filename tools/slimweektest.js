@@ -14,7 +14,7 @@ const zetDag = d => { ctx.Date = class extends Date { constructor(...a) { if (a.
 zetDag(new Date(2026, 11, 23, 10));   // woensdag 23-12
 vm.runInContext(stuk('const SCHIL_VAKKEN', '// In de winkel-app') + stuk('function schilGroep()', '\n') + '\n' + stuk('const schilPastBijGroep', 'function schilSlimBlok') + '\n' + stuk('// ---------- Weekvinkjes', 'function schilVinkSvg') + '\n' + stuk('function schilWeekBalk', '\n}\n') + '\n}\n' + stuk('let schilSlimVan', '\n}\n') + '\n}\n;this.plan=schilSlimPlan;this.balk=schilWeekBalk;this.klaar=schilSlimKlaar;this.week=schilSlimWeek;this.teller=schilSlimTeller;this.datum=schilDatum;', ctx);
 const tel = h => (h.match(/s-dag ok/g) || []).length;
-ok(tel(ctx.balk()) === 0 && /s-dagbol">0</.test(ctx.balk()) && (ctx.balk().match(/class="s-dag[ "]/g) || []).length === 8, 'lege week: 7 dagen zonder vinkje + teller 0 (8 rondjes)');
+ok(tel(ctx.balk()) === 0 && /s-dagbol"><b>0<\/b></.test(ctx.balk()) && (ctx.balk().match(/class="s-dag[ "]/g) || []).length === 8, 'lege week: 7 dagen zonder vinkje + teller 0 (8 rondjes)');
 ok(/s-dag nu"><span class="s-dagbol"><\/span>wo/.test(ctx.balk()), 'vandaag (woensdag) is aangegeven');
 opslag['opn-slimbezig'] = String(ctx.Date.now()); zoek = '?slimklaar=1'; ok(ctx.klaar() === true && zoek === '', 'terug met ?slimklaar=1: geteld en de link is weer schoon');
 ok(tel(ctx.balk()) === 1 && /s-dag ok nu/.test(ctx.balk()) && ctx.teller() === 1, 'woensdag groen met vinkje, teller 1');
