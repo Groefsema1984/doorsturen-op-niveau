@@ -25,6 +25,17 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   r=await p.evaluate(()=>RONDE('tekst'));
   ok(r.knop&&/Goed bezig/.test(r.tekst)&&!r.thuis,'na een tekst gaat het gewoon door tot de tijd om is');
   ok(await p.evaluate(()=>!!document.querySelector('[data-kies]')),'zelf de volgende tekst kiezen mag wel');
+  // B1: zelf kiezen na de tijd start geen nieuwe tekst (keuring 16)
+  ok(await p.evaluate(()=>{ sessionStorage.setItem('opn-slim-tot',String(Date.now()-1)); document.querySelector('[data-kies]').click();
+    const kd=document.querySelectorAll('#opnSlimVerder'); return !document.querySelector('#blNaarVragen, #blVkVerder')&&kd.length===1&&/deel 2/.test(kd[0].textContent) }),'zelf kiezen na de tijd: geen nieuwe tekst, maar de knop naar deel 2');
+  ok(await p.evaluate(()=>{ document.querySelector('[data-kies]').click(); return document.querySelectorAll('#opnSlimVerder').length===1&&!document.querySelector('#blNaarVragen, #blVkVerder') }),'nog een keer kiezen: nog steeds één kader, geen tekst');
+  // B2: minder dan 3 minuten over en niets te herhalen: geen nieuwe hele tekst, meteen de knop naar deel 2
+  ok(await p.evaluate(()=>{ sessionStorage.setItem('opn-slim-tot',String(Date.now()+120000)); document.getElementById('opnSlimVerder').remove(); blSlimNaRonde({modus:'tekst'});
+    const her=teHerhalen().length; document.querySelector('#opnSlimVerder button').click(); const kd=document.getElementById('opnSlimVerder');
+    return her===0&&!document.querySelector('#blNaarVragen, #blVkVerder')&&!!kd&&/deel 2/.test(kd.textContent)&&+sessionStorage.getItem('opn-slim-tot')<=Date.now() }),'nog 2 minuten over: geen nieuwe hele tekst, deel 1 is klaar');
+  // B3: Alle vakken in de kop stopt het blok (anders later een vinkje zonder blok)
+  ok(await p.evaluate(()=>{ sessionStorage.setItem('opn-slim-tot',String(Date.now()+600000)); sessionStorage.setItem('opn-slim-deel','herhaal'); blAppKop(); const a=document.querySelector('.app-kop a'); if(!a||!a.onclick) return false;
+    a.onclick(); const leeg=!sessionStorage.getItem('opn-slim-tot')&&!sessionStorage.getItem('opn-slim-deel'); sessionStorage.setItem('opn-slim-tot',String(Date.now()+600000)); sessionStorage.setItem('opn-slim-deel','herhaal'); sessionStorage.setItem('opn-slim-volgend','Rekenen'); return leeg }),'Alle vakken in de kop wist de Slimme Start');
   ok(await p.evaluate(()=>{ sessionStorage.setItem('opn-slim-tot',String(Date.now()+30000)); document.getElementById('opnSlimVerder').remove(); blSlimNaRonde({modus:'tekst'}); return /Nog even/.test(document.getElementById('opnSlimVerder').textContent) }),'onder een minuut: "Nog even" in plaats van "Nog 1 min"');
   ok(await p.evaluate(()=>{ sessionStorage.setItem('opn-slim-tot',String(Date.now()-1)); document.querySelector('#opnSlimVerder button').click(); const k=document.getElementById('opnSlimVerder'); return !!document.querySelector('.bl-klaar')&&!!k&&!!k.querySelector('a') }),'Verder lezen na de tijd: geen nieuwe tekst, maar de knop naar deel 2');
   await p.evaluate(()=>sessionStorage.setItem('opn-slim-tot',String(Date.now()-1000)));
