@@ -6,7 +6,8 @@
 .bl-kop{display:flex;align-items:flex-end;gap:10px;margin:4px 0 12px}
 .bl-kop h1{font-size:1.7rem}
 .bl-link{background:none;border:0;color:var(--on-vak);font-family:var(--on-kop);font-weight:700;font-size:.88rem;cursor:pointer;padding:8px 0;min-height:40px}
-.bl-kop .bl-link{margin-left:auto}
+.bl-kop .bl-link,.bl-kop .bl-groepvast{margin-left:auto}
+.bl-groepvast{color:var(--on-zacht,#5b6473);font-size:.82rem;padding:8px 0;text-align:right}
 .on-body .bl-tussen{font-size:1.15rem;margin:22px 0 6px}
 .bl-tip{margin:0 0 10px}
 .bl-herhaal{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;position:relative;cursor:pointer;border:0;border-radius:14px;padding:14px 44px 14px 16px;background:var(--on-vak);color:#fff}
@@ -281,3 +282,20 @@ body.bl-filmopen{overflow:hidden}
 .bl-filmna{margin:10px 0 0}
 .bl-filmrij{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 .bl-filmtegel{cursor:default}
+/* balk bovenin, zoals in de andere vakken (Sander 25-12) */
+.bl-balk{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 14px;padding:4px 0 10px;border-bottom:1px solid var(--on-lijn)}
+.bl-balk::-webkit-scrollbar{display:none}
+.bl-balk button{border:0;background:none;border-radius:999px;padding:8px 13px;font:600 .95rem var(--on-kop);color:var(--on-ink);white-space:nowrap;cursor:pointer;min-height:40px}
+.bl-balk button:hover{background:var(--on-ring)}
+.bl-balk button.aan{background:var(--on-oranje);color:var(--on-navy)}
+.bl-instapkaart{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;position:relative;cursor:pointer;border:0;border-radius:14px;padding:14px 44px 14px 16px;background:var(--on-paars);color:#fff;margin-top:10px}
+.bl-instapkaart b{font-family:var(--on-kop);font-size:1.05rem}
+.bl-instapkaart span{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:1.3rem}
+.bl-nivlijst,.bl-laterlijst{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
+.bl-nivrij,.bl-laterlijst li{background:var(--on-kaart);border:1px solid var(--on-lijn);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column}
+.bl-nivrij.nu{border:2px solid var(--on-oranje)}
+.bl-nivrij small,.bl-laterlijst small{color:var(--on-zacht)}
+.k-kaart .bl-groepvast{display:block;text-align:left;padding:2px 0 0}
+.bl-groepknoppen{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.bl-groepknop{border:1px solid var(--on-lijn);background:var(--on-kaart);border-radius:999px;padding:8px 14px;font:600 .9rem var(--on-kop);color:var(--on-ink);cursor:pointer;min-height:40px}
+.bl-groepknop.gekozen{background:var(--on-oranje);border-color:var(--on-oranje);color:var(--on-navy)}

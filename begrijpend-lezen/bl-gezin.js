@@ -48,9 +48,28 @@ function blGzNeemOver(staat){
   m.hoogst = Math.max(oud.hoogst || 0, nieuw.hoogst || 0);
   m.tijd = Object.assign({}, oud.tijd || {}); for (const [d, v] of Object.entries(nieuw.tijd || {})) m.tijd[d] = Math.max(m.tijd[d] || 0, v || 0);   // oefentijd per dag
   if (Array.isArray(B.ev)) m.ev = B.ev;
+  const klas = staat.klas;
   for (const k of ['id', 'naam', 'klas']) delete m[k];
   B = Object.assign(blLeeg(), m, { gezin, upd: Math.max(B.upd || 0, staat.upd || 0) });
+  if (gezin && klas) blGroepVanServer(klas, gezin.via === 'school');
   try { localStorage.setItem(BL_SLEUTEL, JSON.stringify(B)) } catch (e) { }
+}
+// Groep van de ouder (portaal) of de school. Die geldt altijd, net als bij Rekenen: het kind kan de groep dan niet zelf wijzigen.
+// Verandert de groep, dan gaat het niveau mee, maar nooit lager dan het niveau dat het kind al haalde.
+function blGroepUitKlas(klas, viaSchool){
+  const k = String(klas || ''), g = /(\d+)/.exec(k), vo = /klas|brug|vmbo|havo|vwo/i.test(k);
+  if (!g) return 0;
+  if (viaSchool) return +g[1] >= 3 && +g[1] <= 8 && !vo ? +g[1] : 0;
+  const bb = +g[1] >= 4 ? (/havo/i.test(k) ? 13 + Math.min(+g[1], 5) - 4 : /vwo/i.test(k) ? 15 + Math.min(+g[1], 6) - 4 : 0) : 0;   // havo 4 = 13, vwo 4 = 15
+  const gr = bb && bovenbouwOpen().includes(bb) ? bb : vo ? Math.min(+g[1] + 8, 12) : +g[1];
+  return gr >= 3 && (gr <= 8 || (voKlaar() && (gr <= 12 || bovenbouwOpen().includes(gr)))) ? gr : 0;
+}
+function blGroepVanServer(klas, viaSchool){
+  const st = /vmbo|havo|vwo/i.exec(String(klas || '')); if (st) B.st = st[0].toLowerCase();
+  const gr = blGroepUitKlas(klas, viaSchool);
+  if (!gr || gr === B.groep) return false;
+  B.groep = gr; B.gj = blSchooljaar(); B.niv = Math.min(nivMax(), Math.max(nivVanGroep(gr), B.hoogst || 0));
+  return true;
 }
 const blGzVerstuur = () => { const o = Object.assign({}, B); delete o.gezin; delete o.ev; return o };
 
@@ -86,11 +105,8 @@ async function blKoppel(code){
   const sl = !code && BL_GZ_SLEUTEL;
   let j; try { j = await blGzPost(sl ? { actie: 'koppel', id: sl.i, token: sl.t } : { actie: 'koppel', code }) } catch (e) { BL_GZ_SLEUTEL = null; throw e }
   B.gezin = { id: j.id, code: j.code, naam: j.naam || '' };
-  const k = String(j.klas || ''), g = /(\d)/.exec(k), vo = /klas|brug|vmbo|havo|vwo/i.test(k);
-  const bb = g && +g[1] >= 4 ? (/havo/i.test(k) ? 13 + Math.min(+g[1], 5) - 4 : /vwo/i.test(k) ? 15 + Math.min(+g[1], 6) - 4 : 0) : 0;   // havo 4 = 13, vwo 4 = 15
-  const gr = bb && bovenbouwOpen().includes(bb) ? bb : g ? (vo ? Math.min(+g[1] + 8, 12) : +g[1]) : 0;
-  if (!B.groep && gr >= 3 && (gr <= 8 || (voKlaar() && (gr <= 12 || bovenbouwOpen().includes(gr))))) { B.groep = gr; B.niv = Math.max(nivVanGroep(B.groep), B.hoogst || 0) }
   if (j.staat) blGzNeemOver(j.staat);
+  blGroepVanServer(j.klas);
   blGzStand(j.toegang); B.upd = Date.now(); blBewaar();
   try { history.replaceState(null, '', location.pathname + location.hash) } catch (e) { }
   return j;
@@ -99,8 +115,8 @@ async function blKoppel(code){
 async function blSchoolInloggen(code){
   const j = await blGzPost({ actie: 'activeer', code }, true);
   B.gezin = { id: j.id, code: j.code, naam: '', via: 'school', school: String(j.school || ''), nr: String(j.naam || '') };
-  const g = /(\d)/.exec(String(j.klas || '')); if (!B.groep && g && +g[1] >= 3 && +g[1] <= 8) { B.groep = +g[1]; B.niv = Math.max(nivVanGroep(B.groep), B.hoogst || 0) }
   if (j.staat) blGzNeemOver(j.staat);
+  blGroepVanServer(j.klas, true);
   B.upd = Date.now(); blBewaar();
   return j;
 }
@@ -119,6 +135,7 @@ async function blGzSync(){
     const j = await blGzPost(Object.assign({ actie: 'sync2', id: B.gezin.id, code: B.gezin.code, staat: blGzVerstuur(), events: [] }, vak ? { vak } : {}));
     blGzStand(j.toegang);
     if (j.staat) blGzNeemOver(j.staat);
+    if (j.klas && blGroepVanServer(j.klas, B.gezin && B.gezin.via === 'school') && typeof thuis === 'function' && document.querySelector('.bl-balk [data-balk="home"].aan')) thuis();
     try { localStorage.setItem(BL_SLEUTEL, JSON.stringify(B)) } catch (e) { }
   } catch (e) {
     if (e.status === 401 && B.gezin) { B.gezin.toegang = { ok: false, status: 'ontkoppeld' }; try { localStorage.setItem(BL_SLEUTEL, JSON.stringify(B)) } catch (x) { } }
