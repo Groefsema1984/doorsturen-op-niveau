@@ -11,14 +11,14 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   await p.goto('http://127.0.0.1:8793/begrijpend-lezen/index.html'); await p.waitForTimeout(1200);
   const r=await p.evaluate(()=>{
     const o={};
-    // zonder account: knop Andere groep
-    B=Object.assign(blLeeg(),{groep:5,niv:3,hoogst:3}); thuis();
+    // zonder account: knop Andere groep (onder Account)
+    B=Object.assign(blLeeg(),{groep:5,niv:3,hoogst:3}); blAccount();
     o.losKnop=!!document.getElementById('blGroep'); o.losVast=!!document.getElementById('blGroepVast');
     // ouderaccount: geen knop, wel uitleg
-    B.gezin={id:'x',code:'y',naam:''}; thuis();
+    B.gezin={id:'x',code:'y',naam:''}; blAccount();
     o.ouderKnop=!!document.getElementById('blGroep'); o.ouderTekst=(document.getElementById('blGroepVast')||{}).textContent||'';
     // schoolaccount
-    B.gezin={id:'x',code:'y',naam:'',via:'school'}; thuis();
+    B.gezin={id:'x',code:'y',naam:'',via:'school'}; blAccount();
     o.schoolTekst=(document.getElementById('blGroepVast')||{}).textContent||'';
     // ouder zet groep hoger: groep en niveau gaan mee
     B=Object.assign(blLeeg(),{groep:5,niv:3,hoogst:3,gezin:{id:'x',code:'y',naam:''}});

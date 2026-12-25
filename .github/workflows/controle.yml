@@ -73,6 +73,7 @@ jobs:
           npx playwright install --with-deps chromium
           node tools/bl-noodremtest.js
           node tools/bl-groeptest.js
+          node tools/bl-balktest.js
           node tools/bl-vo-laadtest.js
           node tools/bl-filmtest.js
           node tools/bl-praattest.js

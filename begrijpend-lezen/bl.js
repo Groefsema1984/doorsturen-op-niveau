@@ -297,7 +297,7 @@ function thuis(){
   const themas = BL_THEMAS.filter(t => t.id !== 'nieuws' && reeks(t).length), nws = nieuwsTekst();
   const volgende = t => reeks(t).find(x => B.klaar[x.id] == null) || null;
   app(`<div class="bl-kop"><div><span class="on-label">${hoofd(naamGroep(B.groep))}${niveau}</span><h1>Begrijpend lezen</h1></div>
-      ${B.gezin ? `<small class="bl-groepvast" id="blGroepVast">${B.gezin.via === 'school' ? 'Je groep zet je school.' : 'Je groep past je ouder aan.'}</small>` : '<button class="bl-link" id="blGroep">Andere groep</button>'}</div>
+      </div>
     ${her.length ? `<button class="bl-herhaal" id="blHerhaal"><b>Herhalen · ${her.length} ${teHerhalenBegrip().length ? (her.length === 1 ? 'onderdeel' : 'onderdelen') : her.length === 1 ? 'vaardigheid' : 'vaardigheden'}</b><small>Korte nieuwe teksten om vast te houden wat je hebt geleerd.</small><span aria-hidden="true">→</span></button>` : ''}
     ${kanToets() ? `<button class="bl-toetskaart" id="blToets"><b>🏅 Niveautoets</b><small>Klaar voor de teksten van ${naamNiv(B.niv + 1)}? Lees nieuwe teksten, zonder hints.</small><span aria-hidden="true">→</span></button>` : ''}
     ${examenOpen() ? `<button class="bl-toetskaart" id="blExamen"><b>📝 Oefenexamen lezen ${examenNaam()}</b><small>Drie teksten en 18 vragen, zoals op het centraal examen. Daarna zie je per examenbegrip hoe het ging.</small><span aria-hidden="true">→</span></button>` : ''}
@@ -323,7 +323,6 @@ function thuis(){
     <h2 class="bl-tussen">Jouw leesvaardigheden</h2>
     <div class="bl-vhs">${vhOpen().map(k => `<div class="bl-vh">${ring(vhPct(k))}<div><b>${BL_VH[k].naam}</b><small>${BL_VH[k].uitleg}</small></div></div>`).join('')}</div>
     ${voet()}`);
-  if ($('#blGroep')) $('#blGroep').onclick = () => { B.groep = 0; blBewaar(); kiesGroep() };
   $$('[data-t]').forEach(b => b.onclick = () => startTekst(BL_TEKSTEN.find(x => x.id === b.dataset.t)));
   if ($('#blHerhaal')) $('#blHerhaal').onclick = startHerhaal;
   if ($('#blNieuws')) $('#blNieuws').onclick = () => startTekst(nws);

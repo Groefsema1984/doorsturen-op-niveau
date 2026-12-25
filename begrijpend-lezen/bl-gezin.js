@@ -134,7 +134,7 @@ async function blGzSync(){
     const j = await blGzPost(Object.assign({ actie: 'sync2', id: B.gezin.id, code: B.gezin.code, staat: blGzVerstuur(), events: [] }, vak ? { vak } : {}));
     blGzStand(j.toegang);
     if (j.staat) blGzNeemOver(j.staat);
-    if (j.klas && blGroepVanServer(j.klas, B.gezin && B.gezin.via === 'school') && typeof thuis === 'function' && $('#blGroepVast')) thuis();
+    if (j.klas && blGroepVanServer(j.klas, B.gezin && B.gezin.via === 'school') && typeof thuis === 'function' && document.querySelector('.bl-balk [data-balk="home"].aan')) thuis();
     try { localStorage.setItem(BL_SLEUTEL, JSON.stringify(B)) } catch (e) { }
   } catch (e) {
     if (e.status === 401 && B.gezin) { B.gezin.toegang = { ok: false, status: 'ontkoppeld' }; try { localStorage.setItem(BL_SLEUTEL, JSON.stringify(B)) } catch (x) { } }
