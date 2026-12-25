@@ -1,0 +1,17 @@
+{
+  "name": "Pabo op Niveau",
+  "short_name": "Pabo",
+  "description": "Oefen voor de reken- en wiskundetoets (RWT) en de toelatingstoetsen aardrijkskunde, geschiedenis en natuur en techniek.",
+  "lang": "nl",
+  "id": "/pabo/",
+  "start_url": "/pabo/voortgang/?van=beginscherm",
+  "scope": "/pabo/",
+  "display": "standalone",
+  "background_color": "#0C1D48",
+  "theme_color": "#0C1D48",
+  "icons": [
+    { "src": "media/icoon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "media/icoon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "media/icoon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

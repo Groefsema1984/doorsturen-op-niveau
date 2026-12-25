@@ -174,11 +174,11 @@ function schilGroepWijzig(){
   schilGroepKlik(d);
   const g = d.querySelector('.s-groepknop.gekozen') || d.querySelector('.s-groepknop'); if (g) g.focus();
 }
-// Makerstoegang: geef de (al gecontroleerde) code door aan vakken met master.js; het vak haalt hem meteen uit het adres
+// Makerstoegang: geef de (al gecontroleerde) code door aan vakken met master.js, zolang hij in het geheugen staat; het vak haalt hem meteen uit het adres
 function schilMakerHash(u){
   if (!schilMaker()) return '';
   const v = SCHIL_VAKKEN.find(x => u.indexOf(x.url) === 0);
-  let c = ''; try { c = localStorage.getItem('opn-maker-code') || '' } catch (e) {}
+  const c = typeof gsMasterCode === 'function' ? gsMasterCode() : '';
   return v && c && SCHIL_MASTER_VAKKEN.includes(v.id) ? '#gsm=' + encodeURIComponent(c) : '';
 }
 // Slimme Start voor alle vakken: 10 minuten herhalen in het vak waar het meeste klaarstaat om te herhalen,
@@ -188,19 +188,82 @@ function schilSlimPlan(OPEN, VG){
   const g = schilGroep(), open = SCHIL_VAKKEN.filter(v => OPEN[v.id] && schilPastBijGroep(v, g));
   if (!open.length) return null;
   const t = v => (VG[v.id] && VG[v.id].t) || 0, h = v => (VG[v.id] && VG[v.id].h) || 0;
-  const een = open.slice().sort((a, b) => (h(b) - h(a)) || (t(a) - t(b)))[0];
-  const twee = open.filter(v => v !== een).sort((a, b) => t(a) - t(b))[0] || een;
+  // de keuze staat vast voor de hele dag, ook als het startscherm opnieuw laadt (keuring 16 SB5)
+  let vast = null; try { vast = JSON.parse(localStorage.getItem('opn-slimdag') || 'null') } catch (e) {}
+  if (vast && vast.d !== schilDatum(0)) vast = null;
+  if (vast && vast.een) { const e = open.find(v => v.id === vast.een), w = open.find(v => v.id === vast.twee); if (e && w) return { een: e, twee: w } }
+  // Nog een Slimme Start op dezelfde dag (Sander 25-12): de vakken die vandaag al aan de beurt waren, komen pas terug
+  // als alle open vakken geweest zijn. Zo herhaal je in een ander vak en krijg je nieuwe stof in weer een ander vak.
+  let gehad = (vast && Array.isArray(vast.gehad)) ? vast.gehad : [];
+  let kies = open.filter(v => !gehad.includes(v.id));
+  const vorigEen = gehad.length >= 2 ? gehad[gehad.length - 2] : null;
+  let opnieuw = false;
+  if (!kies.length) { gehad = []; kies = open; opnieuw = true; }
+  let een = kies.slice().sort((a, b) => (h(b) - h(a)) || (t(a) - t(b)))[0];
+  /* alles is vandaag al geweest: herhaal dan niet weer in hetzelfde vak als de vorige keer (bij 2 vakken wisselen ze om) */
+  if (opnieuw && een.id === vorigEen) { const om = kies.filter(v => v !== een).sort((a, b) => (h(b) - h(a)) || (t(a) - t(b)))[0]; if (om) een = om; }
+  // niet twee dagen achter elkaar hetzelfde herhaalvak, als er in een ander vak ook iets te herhalen is (Sander 25-12)
+  const laatst = schilSlimLaatst();
+  if (laatst && laatst.v === een.id && laatst.d === schilDatum(-1)) {
+    const ander = kies.filter(v => v !== een && h(v) > 0).sort((a, b) => (h(b) - h(a)) || (t(a) - t(b)))[0];
+    if (ander) een = ander;
+  }
+  const twee = kies.filter(v => v !== een).sort((a, b) => t(a) - t(b))[0] || open.filter(v => v !== een).sort((a, b) => t(a) - t(b))[0] || een;
+  try { localStorage.setItem('opn-slimdag', JSON.stringify({ d: schilDatum(0), een: een.id, twee: twee.id, gehad })) } catch (e) {}
   return { een, twee };
 }
 function schilSlimBlok(OPEN, VG){
   const p = schilSlimPlan(OPEN, VG);
   if (!p) return '';
   const href = schilMetParam(schilVakUrl(OPEN[p.een.id], false), 'slim=10&deel=herhaal&volgend=' + encodeURIComponent(p.twee.naam));
-  return `<div class="s-slimblok"><a class="s-slimgroot" id="sSlimGroot" data-een="${p.een.id}" data-twee="${p.twee.id}" href="${esc(href)}">
-    <span class="s-slimic" aria-hidden="true">${schilKlokSvg()}</span>
-    <span class="s-slimtekst"><b>Slimme Start · 20 minuten</b><small>10 minuten herhalen bij ${esc(p.een.naam)}, daarna 10 minuten nieuwe stof bij ${esc(p.twee.naam)}.</small></span>
-    <span class="s-pijl" aria-hidden="true">→</span></a>
+  const klaar = schilSlimWeek().includes(schilDatum(0)), feest = /[?&]slimklaar=1/.test(schilSlimVan);
+  return `<div class="s-slimblok">${feest ? `<div class="s-slimfeest" id="sSlimFeest" role="status" tabindex="-1"><b>🎉 Goed gedaan!</b> Je hebt de Slimme Start afgerond.</div>` : ''}<a class="s-slimgroot${klaar ? ' klaar' : ''}" id="sSlimGroot" data-een="${p.een.id}" data-twee="${p.twee.id}" href="${esc(href)}">
+    <span class="s-slimic" aria-hidden="true">${klaar ? schilVinkSvg() : schilKlokSvg()}</span>
+    <span class="s-slimtekst"><b>${klaar ? 'Vandaag gedaan! Nog een keer?' : 'Slimme Start · 20 minuten'}</b><small>10 minuten herhalen bij ${esc(p.een.naam)}, daarna 10 minuten nieuwe stof bij ${esc(p.twee.naam)}.</small></span>
+    ${schilWeekBalk()}<span class="s-pijl" aria-hidden="true">→</span></a>
     <button class="s-watis" id="sWatIs">Wat is Slimme Start?</button></div>`;
+}
+// ---------- Weekvinkjes Slimme Start (Sander 25-12) ----------
+// Alleen op dit apparaat (localStorage), niets naar de server. Een dag telt als het kind de Slimme Start helemaal afmaakte:
+// het vak stuurt dan terug met ?slimklaar=1 (opnapp.js). Elke maandag begint een nieuwe week met lege vinkjes.
+function schilDatum(dagen){ const d = new Date(); d.setDate(d.getDate() + dagen); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate() }
+function schilSlimWeek(){ try { const l = JSON.parse(localStorage.getItem('opn-slimweek') || '[]'); return Array.isArray(l) ? l : [] } catch (e) { return [] } }
+function schilSlimTeller(){ try { return Math.max(0, parseInt(localStorage.getItem('opn-slimteller') || '0', 10) || 0) } catch (e) { return 0 } }
+// hoeveel keer vandaag afgemaakt: staat als +1, +2, +3 ... boven de ster en begint elke dag opnieuw (Sander 25-12)
+function schilSlimVandaag(){ try { const o = JSON.parse(localStorage.getItem('opn-slimvandaag') || 'null'); return o && o.d === schilDatum(0) ? Math.max(0, +o.n || 0) : 0 } catch (e) { return 0 } }
+function schilSlimLaatst(){ try { return JSON.parse(localStorage.getItem('opn-slimlaatst') || 'null') } catch (e) { return null } }
+function schilVinkSvg(){ return '<svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M12 20.5l5.5 5.5L28.5 14" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>' }
+function schilWeekBalk(){
+  // 8 rondjes rechts in de balk van de Slimme Start: ma t/m zo (groen met vinkje = afgerond) en helemaal rechts de teller
+  const terug = (new Date().getDay() + 6) % 7, week = schilSlimWeek(), namen = ['ma', 'di', 'wo', 'do', 'vr', 'za', 'zo'], tel = schilSlimTeller();
+  let n = 0;
+  const dagen = namen.map((nm, i) => { const ok = week.includes(schilDatum(i - terug)); if (ok) n++;
+    return `<span class="s-dag${ok ? ' ok' : ''}${i === terug ? ' nu' : ''}"><span class="s-dagbol">${ok ? '✓' : ''}</span>${nm}</span>` }).join('');
+  return `<span class="s-week"><span class="s-weekdagen" aria-hidden="true">${dagen}<span class="s-dag s-teller${/[?&]slimklaar=1/.test(schilSlimVan) ? ' plus' : ''}">${schilSlimVandaag() > 0 ? '<span class="s-plus">+' + schilSlimVandaag() + '</span>' : ''}<span class="s-dagbol"><b${tel >= 100 ? ' class=lang' : ''}>${tel}</b></span>keer</span></span><span class="s-vh">Deze week ${n} van de 7 dagen afgerond. In totaal ${tel} keer afgerond${schilSlimVandaag() > 0 ? ', vandaag ' + schilSlimVandaag() + ' keer' : ''}.</span></span>`;
+}
+// terug uit een vak na de hele Slimme Start: vinkje voor vandaag en een compliment
+let schilSlimVan = '';
+function schilSlimKlaar(){
+  if (!/[?&]slimklaar=1/.test(location.search)) return false;
+  schilSlimVan = location.search;
+  try { history.replaceState(null, '', location.pathname + location.search.replace(/[?&]slimklaar=1/, '').replace(/^&/, '?')) } catch (e) {}
+  // alleen tellen als de Slimme Start hier echt begon (minder dan 3 uur geleden): een link met ?slimklaar=1 alleen telt niet (SB6)
+  let begon = 0; try { begon = +localStorage.getItem('opn-slimbezig') || 0; localStorage.removeItem('opn-slimbezig') } catch (e) {}
+  if (!(begon > 0 && Date.now() - begon < 3 * 3600000)) return false;
+  const vandaag = schilDatum(0), maandag = schilDatum(-((new Date().getDay() + 6) % 7));
+  try {
+    const oud = new Date(maandag.split('-')[0], maandag.split('-')[1] - 1, maandag.split('-')[2]).getTime();
+    const l = schilSlimWeek().filter(d => { const x = d.split('-'); return new Date(x[0], x[1] - 1, x[2]).getTime() >= oud - 7 * 864e5 });
+    if (!l.includes(vandaag)) l.push(vandaag);
+    localStorage.setItem('opn-slimweek', JSON.stringify(l));
+    // teller: hoe vaak de Slimme Start in totaal is afgemaakt; telt alleen op, nooit terug (Sander 25-12)
+    localStorage.setItem('opn-slimteller', String(schilSlimTeller() + 1));
+    localStorage.setItem('opn-slimvandaag', JSON.stringify({ d: vandaag, n: schilSlimVandaag() + 1 }));
+    // nog een keer vandaag: de vakken van deze ronde zijn geweest, de volgende ronde kiest andere vakken
+    const dag = JSON.parse(localStorage.getItem('opn-slimdag') || 'null');
+    if (dag && dag.d === vandaag && dag.een) localStorage.setItem('opn-slimdag', JSON.stringify({ d: vandaag, gehad: [...new Set((dag.gehad || []).concat([dag.een, dag.twee]))] }));
+  } catch (e) {}
+  return true;
 }
 // vandaag als datum (lokale tijd), om een Slimme Start van gisteren te herkennen
 const schilVandaag = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate() };
@@ -281,21 +344,21 @@ function schilKerst(){
     <span class="s-pijl" aria-hidden="true">→</span></button>`;
 }
 // ===== Makerstoegang (alleen voor de maker van Op Niveau) =====
-// Tik vijf keer op "Alle vakken" en typ de master-code. In de app staat alleen een PBKDF2-hash (zelfde als master.js in de vakken).
-// Daarna staan op dit apparaat alle tegels open en krijgt elk vak met master.js de code mee (#gsm=), zodat ook daar alles open is.
-const SCHIL_MASTER = { zout:'53f9cf2edac16f4de9305d71fdc2f092', rondes:310000, hash:'41f70387e1bb11cb9e56b02b26b86c39e4dff6f9023a4f742132232142dabbea' };
-async function schilMasterCheck(code){
-  try {
-    const c = String(code || '').trim().toLowerCase(); if (!c || !(window.crypto && crypto.subtle)) return false;
-    const zout = new Uint8Array(SCHIL_MASTER.zout.match(/../g).map(h => parseInt(h, 16)));
-    const sl = await crypto.subtle.importKey('raw', new TextEncoder().encode(c), 'PBKDF2', false, ['deriveBits']);
-    const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: zout, iterations: SCHIL_MASTER.rondes }, sl, 256);
-    return [...new Uint8Array(bits)].map(b => b.toString(16).padStart(2, '0')).join('') === SCHIL_MASTER.hash;
-  } catch (e) { return false }
-}
+// Tik vijf keer op "Alle vakken" en typ de master-code. De controle en de opslag doet master.js (dezelfde als in de vakken):
+// de code zelf wordt NIET bewaard, alleen een sleutel die niet uit te lezen is (IndexedDB 'opn-master', keuring 16 P09, 24-12).
+// Vakken op op-niveau.nl (Begrijpend Lezen, Digitaal) delen die inlog meteen. Vakken op een eigen domein krijgen de code
+// één keer mee in het adres (#gsm=), alleen zolang hij in het geheugen van deze pagina staat (net ingetypt); daarna onthoudt het vak het zelf.
+// Oude versie: opn-maker + opn-maker-code (leesbaar). Die zetten we één keer om en wissen we.
+(function(){ try {
+  const oud = localStorage.getItem('opn-maker-code');
+  if (oud !== null || localStorage.getItem('opn-maker') !== null) {
+    localStorage.removeItem('opn-maker'); localStorage.removeItem('opn-maker-code');
+    if (oud && typeof gsMasterIn === 'function') gsMasterIn(oud).then(ok => { if (ok && typeof schilScherm === 'function') schilScherm() });
+  }
+} catch (e) {} })();
 // Vakken met master.js: die krijgen de code mee in het adres (#gsm=) en zetten dan zelf alles open
 const SCHIL_MASTER_VAKKEN = ['rekenen', 'taal', 'topo', 'engels', 'geschiedenis', 'natuur', 'burgerschap', 'typen', 'verkeer'];
-const schilMaker = () => { try { return localStorage.getItem('opn-maker') === '1' && !!localStorage.getItem('opn-maker-code') } catch (e) { return false } };
+const schilMaker = () => typeof gsMaster === 'function' && gsMaster();
 function schilMakerVraag(){
   schilSluit();
   const d = document.createElement('div'); d.id = 'sDlg'; d.className = 's-dlg';
@@ -310,11 +373,11 @@ function schilMakerVraag(){
   document.body.appendChild(d);
   $('#sDlgDicht').onclick = schilSluit;
   const uit = $('#sMakerUit');
-  if (uit) { uit.onclick = () => { try { localStorage.removeItem('opn-maker'); localStorage.removeItem('opn-maker-code') } catch (e) {} schilSluit(); schilScherm() }; uit.focus(); return }
+  if (uit) { uit.onclick = () => { if (typeof gsMasterUit === 'function') gsMasterUit(); schilSluit(); schilScherm() }; uit.focus(); return }
   const inv = $('#sMakerCode'), ok = $('#sMakerOk');
   const doe = async () => {
     ok.disabled = true; $('#sMakerMelding').textContent = 'Even controleren…';
-    if (await schilMasterCheck(inv.value)) { try { localStorage.setItem('opn-maker', '1'); localStorage.setItem('opn-maker-code', String(inv.value).trim().toLowerCase()) } catch (e) {} schilSluit(); schilScherm(); melding('Alle vakken staan open') }
+    if (typeof gsMasterIn === 'function' && await gsMasterIn(inv.value)) { schilSluit(); schilScherm(); melding('Alle vakken staan open') }
     else { ok.disabled = false; inv.value = ''; $('#sMakerMelding').textContent = 'Die code klopt niet.'; inv.focus() }
   };
   ok.onclick = doe; inv.onkeydown = e => { if (e.key === 'Enter') doe() };
@@ -373,7 +436,7 @@ function schilDemoBalk(){
 function schilDemoLeeg(){
     const dm = schilDemo(), open = schilOpen(), nu = Date.now(), links = {};
     try {
-      ['opn-voortgang', 'opn-slimplan', 'opn-koppel-sleutels'].forEach(k => localStorage.removeItem(k));
+      ['opn-voortgang', 'opn-slimplan', 'opn-koppel-sleutels', 'opn-slimweek', 'opn-slimteller', 'opn-slimlaatst', 'opn-slimdag', 'opn-slimbezig'].forEach(k => localStorage.removeItem(k));
       for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (k && k.indexOf('opn-test-') === 0) localStorage.removeItem(k) }
       // Begrijpend Lezen bewaart op deze site zelf (opn-bl): een proefleerling daar meteen leegmaken
       const bl = JSON.parse(localStorage.getItem('opn-bl') || 'null'); if (bl && bl.gezin && bl.gezin.naam === 'Demo') localStorage.removeItem('opn-bl');
@@ -402,6 +465,7 @@ function schilScherm(){
   schilGekoppeld();
   const van = /[?&]van=kerst/.test(location.search), vanNj = /[?&]van=nieuwjaar/.test(location.search), OPEN = schilOpen(), VG = schilVoortgang();
   if (schilSlimVerder(OPEN)) return;
+  const slimKlaar = schilSlimKlaar();
   // in de demo voor scholen staan de vakken vooraan; kerst- en nieuwjaarsquiz onder de vakken
   const DM = !!schilDemo(), feest = `<div class="${vanNj ? 's-uitgelicht' : ''}">${schilNieuwjaar()}</div>
     <div class="${van ? 's-uitgelicht' : ''}">${schilKerst()}</div>`;
@@ -425,9 +489,10 @@ function schilScherm(){
   const gw = $('#sGroepWijzig'); if (gw) gw.onclick = schilGroepWijzig;
   let tik = 0, tikT = 0; $('#sKop').onclick = () => { const nu = Date.now(); tik = nu - tikT < 800 ? tik + 1 : 1; tikT = nu; if (tik >= 5) { tik = 0; schilMakerVraag() } };
   $('#sKerst').onclick = () => { location.hash = 'kerst' };
+  if (slimKlaar) { const k = $('#sSlimFeest'); if (k) k.focus(); schilSlimVan = '' }
   const nj = $('#sNieuwjaar'); if (nj) nj.onclick = () => { location.hash = 'nieuwjaar' };
   const w = $('#sWatIs'); if (w) w.onclick = schilUitleg;
-  const g = $('#sSlimGroot'); if (g) g.onclick = () => { schilDemoGeopend(g.dataset.een); try { localStorage.setItem('opn-slimplan', JSON.stringify({ v: g.dataset.twee, tot: Date.now() + 3 * 3600000 })) } catch (e) {} };
+  const g = $('#sSlimGroot'); if (g) g.onclick = () => { schilDemoGeopend(g.dataset.een); try { localStorage.setItem('opn-slimplan', JSON.stringify({ v: g.dataset.twee, tot: Date.now() + 3 * 3600000 })); localStorage.setItem('opn-slimlaatst', JSON.stringify({ v: g.dataset.een, d: schilDatum(0) })); localStorage.setItem('opn-slimbezig', String(Date.now())) } catch (e) {} };
   $$('.s-vakknop').forEach(b => b.onclick = () => { const u = OPEN[b.dataset.v]; if (u) { const h = schilVakUrl(u, false); schilDemoGeopend(b.dataset.v); location.href = h } else schilDicht(b.dataset.v) });
   $$('.s-slimvak').forEach(a => a.addEventListener('click', () => { const b = a.parentNode.querySelector('.s-vakknop'); if (b) schilDemoGeopend(b.dataset.v) }));
   const dn = $('#sDemoNieuw'); if (dn) dn.onclick = schilDemoOpnieuw;

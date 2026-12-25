@@ -782,6 +782,7 @@ function klaar(){
     <div class="k-knoppen midden"><button class="on-knop ${keuze.length ? 'on-knop-rand donker' : 'on-knop-actie'}" id="blThuis">Naar het overzicht</button></div></div>${voet()}`);
   $$('[data-kies]').forEach(k => k.onclick = () => startTekst(BL_TEKSTEN.find(x => x.id === k.dataset.kies)));
   $('#blThuis').onclick = thuis;
+  if (typeof blSlimNaRonde === 'function') blSlimNaRonde(s);   // Slimme Start: tijd over, dan verder lezen (bl-app.js)
 }
 // Leesmotivatie met keuze (adviesrapport 22-12, De Naeghel e.a. 2012): na een tekst kiest het kind zelf wat het hierna leest,
 // uit hooguit drie onderwerpen. Is het onderwerp nog niet af, dan is de volgende tekst daarvan de eerste keuze.
