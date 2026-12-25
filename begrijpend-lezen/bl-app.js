@@ -51,7 +51,9 @@ function blStartUrl(){
 // De links "Alle vakken" in de kop wijzen steeds naar het startscherm met de nieuwste voortgang.
 function blAppKop(){
   if (typeof document === 'undefined') return;
-  document.querySelectorAll('.app-kop a').forEach(a => { a.href = blStartUrl() });
+  document.querySelectorAll('.app-kop a').forEach(a => { a.href = blStartUrl();
+    /* wie tijdens de Slimme Start naar alle vakken gaat, stopt het blok: dan geen vinkje later (keuring 16 B3) */
+    a.onclick = () => { if (blSlimTot()) ['opn-slim-tot', 'opn-slim-deel', 'opn-slim-volgend', 'opn-slim-start'].forEach(k => blSes(k, null)) } });
   blSlimBalk();
 }
 
@@ -82,7 +84,7 @@ function blSlimBalk(){
   const tot = blSlimTot(); let b = document.getElementById('opnSlim');
   if (!tot) { if (b) b.hidden = true; return }
   const deel = blSes('opn-slim-deel'), volgend = blSes('opn-slim-volgend');
-  const klaarUrl = () => { const u = blStartUrl(); return volgend ? u + (u.indexOf('?') > -1 ? '&' : '?') + 'verder=1' : u };
+  const klaarUrl = () => { const u = blStartUrl(); return u + (u.indexOf('?') > -1 ? '&' : '?') + (volgend ? 'verder=1' : 'slimklaar=1') /* slimklaar: vinkje van vandaag op het startscherm */ };
   if (!b) {
     b = document.createElement('a'); b.id = 'opnSlim'; b.className = 'bl-slim'; b.setAttribute('role', 'status');
     b.onclick = e => { if (Date.now() < blSlimTot()) { e.preventDefault(); return } b.href = klaarUrl(); ['opn-slim-tot', 'opn-slim-deel', 'opn-slim-volgend'].forEach(k => blSes(k, null)) };
@@ -92,11 +94,81 @@ function blSlimBalk(){
   b.hidden = false;
   const rest = Math.ceil((tot - Date.now()) / 60000);
   const wat = deel === 'herhaal' ? 'Deel 1 · herhalen' : deel === 'nieuw' ? 'Deel 2 · nieuwe stof' : 'Slimme Start';
-  if (rest > 0) { b.textContent = '⏱ ' + wat + ' · nog ' + rest + ' min'; b.removeAttribute('href'); b.classList.remove('klaar') }
+  if (rest > 0) { b.textContent = '⏱ ' + wat + ' · ' + (tot - Date.now() < 60000 ? 'nog even' : 'nog ' + rest + ' min'); b.removeAttribute('href'); b.classList.remove('klaar') }
   else {
     b.textContent = volgend ? '✓ Deel 1 klaar! Door naar deel 2: ' + volgend : deel === 'nieuw' ? '✓ Klaar voor vandaag! Terug naar alle vakken' : '✓ Kwartier geoefend! Terug naar alle vakken';
     b.href = klaarUrl(); b.classList.add('klaar');
   }
+}
+
+// Slimme Start-blok van 10 minuten (Sander 25-12), zoals in de andere vakken: is een tekst of herhaling klaar en loopt de
+// tijd nog, dan leest het kind in Begrijpend Lezen verder. Na herhalen komt een nieuwe tekst (liefst verder in een onderwerp
+// waar het al aan begon), daarna weer wat klaarstaat om te herhalen. Zelf een tekst kiezen mag ook; naar het overzicht of
+// naar een ander vak kan pas als de tijd om is (Stoppen mag altijd, dan begint de Slimme Start de volgende keer opnieuw).
+// Is de tijd om, dan één knop naar deel 2 (verder=1) of terug naar het startscherm met slimklaar=1 (weekvinkje).
+// vorig: de ronde die net klaar is ({ modus }).
+const BL_SLIM_KORT = 3 * 60000;   /* minder dan 3 minuten over: geen nieuwe hele tekst meer (keuring 16 B2) */
+function blSlimVerder(vorig){
+  if (blSlimTot() - Date.now() < BL_SLIM_KORT) {
+    if (!(vorig && vorig.modus === 'herhaal') && teHerhalen().length) return startHerhaal();   /* een korte herhaling past nog */
+    /* anders de kortste tekst die nog open is, zodat het blok tot de 10 minuten doorloopt (keuring 16 r2) */
+    const lang = t => (t.al || []).flat().join(' ').split(/\s+/).length + 15 * (t.vragen || []).length;
+    const kort = BL_TEKSTEN.filter(t => !t.toets && !t.instap && t.niv === B.niv && B.klaar[t.id] == null).sort((a, b) => lang(a) - lang(b))[0];
+    if (kort) return startTekst(kort);
+    blSes('opn-slim-tot', String(Date.now())); blSlimBalk();   /* niets meer open: dit deel is klaar, meteen de knop naar deel 2 of klaar */
+    const k = document.getElementById('opnSlimVerder'); if (k) k.remove(); return blSlimNaRonde(vorig);
+  }
+  if (!(vorig && vorig.modus === 'herhaal') && teHerhalen().length) return startHerhaal();
+  const t = blVolgendeTekst(); if (t) return startTekst(t);
+  if (teHerhalen().length) return startHerhaal();
+  thuis();
+}
+function blSlimNaRonde(vorig){
+  try {
+    const tot = blSlimTot(), el = document.querySelector('.bl-klaar'); if (!tot || !el || blTest()) return false;
+    const volgend = blSes('opn-slim-volgend'), rest = Math.ceil((tot - Date.now()) / 60000);
+    const knop = document.createElement('div'); knop.id = 'opnSlimVerder';
+    knop.style.cssText = 'margin:0 0 16px;padding:14px 16px;border-radius:14px;background:#FFF3E6;border:2px solid #F28C28;color:#0C1D48;text-align:center';
+    const b = document.createElement(rest > 0 ? 'button' : 'a'); b.type = 'button';
+    b.style.cssText = 'display:block;width:100%;font:700 18px/1.2 system-ui,sans-serif;min-height:52px;border-radius:12px;border:0;background:#F28C28;color:#0C1D48;cursor:pointer;text-decoration:none;padding:14px 12px;margin-top:8px';
+    const p = document.createElement('p'); p.style.cssText = 'margin:0;font:600 16px/1.35 system-ui,sans-serif';
+    if (rest > 0) {
+      const nog = tot - Date.now() < 60000 ? 'Nog even' : 'Nog ' + rest + ' min';   /* onder een minuut geen 'Nog 1 min.' */
+      p.textContent = vorig && vorig.modus === 'herhaal' ? 'Goed herhaald! Nu lees je een nieuwe tekst. ' + nog + '.' : 'Goed bezig! ' + nog + ' lezen.';
+      b.textContent = 'Verder lezen →';
+      b.onclick = () => { if (Date.now() >= blSlimTot()) { knop.remove(); blSlimNaRonde(vorig); return } blSlimVerder(vorig) };   /* tijd intussen om: geen nieuwe tekst meer */
+    } else {
+      p.textContent = volgend ? 'Deel 1 is klaar!' : 'Je Slimme Start is klaar!';
+      b.textContent = volgend ? 'Door naar deel 2: ' + volgend + ' →' : 'Terug naar alle vakken →';
+      const u = blStartUrl(); b.href = u + (u.indexOf('?') > -1 ? '&' : '?') + (volgend ? 'verder=1' : 'slimklaar=1');
+      b.onclick = () => { ['opn-slim-tot', 'opn-slim-deel', 'opn-slim-volgend'].forEach(k => blSes(k, null)) };
+    }
+    knop.appendChild(p); knop.appendChild(b);
+    if (rest > 0) {
+      const st = document.createElement('button'); st.type = 'button'; st.textContent = 'Stoppen';
+      st.style.cssText = 'display:block;margin:10px auto 0;background:none;border:0;color:#0C1D48;font:600 15px/1.2 system-ui,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px;min-width:120px;padding:8px 16px;border-radius:10px';
+      st.onfocus = () => { st.style.outline = '3px solid #0C1D48'; st.style.outlineOffset = '2px' }; st.onblur = () => { st.style.outline = '' };
+      st.onclick = () => { ['opn-slim-tot', 'opn-slim-deel', 'opn-slim-volgend', 'opn-slim-start'].forEach(k => blSes(k, null)); location.href = blStartUrl() };
+      knop.appendChild(st);
+    }
+    el.insertBefore(knop, el.firstChild);
+    // tijdens het blok geen weg naar het overzicht of naar andere vakken; zelf een volgende tekst kiezen mag wel
+    if (rest > 0) el.querySelectorAll('#blThuis, .bl-kennis').forEach(x => { x.style.display = 'none' });
+    if (rest > 0) {
+      /* zelf kiezen: na de tijd geen nieuwe tekst, bij minder dan 3 minuten over geen hele tekst (keuring 16 B1/B2) */
+      el.querySelectorAll('[data-kies]').forEach(x => x.addEventListener('click', e => {
+        const t3 = blSlimTot(); if (!t3 || Date.now() < t3 - BL_SLIM_KORT) return;
+        e.preventDefault(); e.stopImmediatePropagation();
+        if (Date.now() >= t3) { const k0 = document.getElementById('opnSlimVerder'); if (k0) k0.remove(); blSlimNaRonde(vorig) } else blSlimVerder(vorig);
+      }, true));
+      /* blijft het kind op dit scherm, dan zegt het kader niet meer 'Nog 10 min' als de tijd om is */
+      const kl = setInterval(() => { if (!knop.isConnected) return clearInterval(kl);
+        if (Date.now() >= blSlimTot()) { clearInterval(kl); knop.remove(); blSlimNaRonde(vorig) }
+        else { const t2 = blSlimTot(), r2 = Math.ceil((t2 - Date.now()) / 60000), n2 = t2 - Date.now() < 60000 ? 'Nog even' : 'Nog ' + r2 + ' min'; p.textContent = p.textContent.replace(/Nog (even|\d+ min)/, n2) } }, 15000);
+    }
+    try { b.focus({ preventScroll: true }) } catch (e) { }
+    return true;
+  } catch (e) { return false }
 }
 
 // ---------- gratis instaptoets ----------

@@ -13,6 +13,8 @@ jobs:
           node-version: 22
       - name: Werkt op oude iPads (geen lookbehind in regexen, Safari onder 16.4)
         run: node tools/oudsafaricheck.js
+      - name: Uitspraak bij voorlezen (gelijk in alle vakken)
+        run: node tools/uitspraaktest.js
       - name: Begrijpend lezen, inhoud (plekken, één goed antwoord, afwisseling, leesniveau)
         run: node tools/bl-controle.js
       - name: Begrijpend lezen, verboden woorden (nooit hangen en vervoegingen)
@@ -23,6 +25,8 @@ jobs:
         run: node tools/zelfchecktest.js
       - name: Slimme Start past bij de groep (en begint elke dag opnieuw)
         run: node tools/slimgroeptest.js
+      - name: Slimme Start, weekvinkjes, teller en wisselend herhaalvak
+        run: node tools/slimweektest.js
       - name: App (elk vak op het startscherm opent in de Op Niveau-app)
         run: node tools/app-domeinen.mjs
       - name: Pabo op Niveau, rekentoets (alle eindtermen, één goed antwoord, eigen antwoord wordt goed nagekeken)
@@ -63,7 +67,7 @@ jobs:
         run: |
           npm install --no-save acorn@8.14.0 acorn-walk@8.3.4
           node tools/taalcheck/taalcheck.mjs
-      - name: Begrijpend lezen in de browser (noodrem, dossier, VO-teksten alleen laden als nodig, uitlegfilmpjes, begrippen herhalen, leesnorm, nakijken, voorlezen)
+      - name: Begrijpend lezen in de browser (noodrem, dossier, VO-teksten alleen laden als nodig, uitlegfilmpjes, begrippen herhalen, leesnorm, nakijken, voorlezen, Slimme Start-blok)
         run: |
           npm install --no-save playwright@1.49.1
           npx playwright install --with-deps chromium
@@ -78,6 +82,7 @@ jobs:
           node tools/bl-nakijktest.js
           node tools/bl-voorleestest.js
           node tools/bl-weektellingtest.js
+          node tools/bl-slimbloktest.js
       - name: Lanceercheck (donkere telefoon, geen naamvraag, koppellink twee keer)
         run: |
           python3 -m http.server 8799 --bind 127.0.0.1 >/dev/null 2>&1 &

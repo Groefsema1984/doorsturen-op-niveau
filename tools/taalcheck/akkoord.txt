@@ -52,6 +52,7 @@ EEN_VAN_DE_MAN | best | Bing Crosby zong "White Christmas" in 1942. Het is een v
 HET_FIETS | Het Gelredome | Het Gelredome staat in Arnhem. Er was veel kritiek op de concerten, maar het eerste concert bleef rustig.
 HET_FIETS | het Gelredome | Rapper Ye gaf in juni twee concerten in het Gelredome. In welke stad staat dat stadion?
 HET_FIETS | het Haarlemmermeer | In 1836 joegen stormen het water van het Haarlemmermeer tot aan Amsterdam en Leiden. Daarna besloot het Rijk het meer droog te malen.
+HET_FIETS | het deel-icoon | Dan open je de oefensite met één tik, en je voortgang blijft goed bewaard. Tik onderaan in Safari op het deel-icoon (het vierkantje met de pijl omhoog) en kies 
 HET_JE_DIE | die | "Ze" verwijst naar de vapes, ook de vapes met een smaakje die verboden zijn.
 JIJ_LOOP | ze ziek | Opa noemt zijn twee zusjes alleen. Of ze ziek werden, schrijft hij niet.
 KOMMA_AANHALING | , " | "De eerste" zijn de bijen, "de laatste" zijn de wespen.
@@ -279,6 +280,9 @@ MORFOLOGIK_RULE_NL_NL | Heures | Gebroeders Van Limburg, Très Riches Heures, 14
 MORFOLOGIK_RULE_NL_NL | Heutsz | Van Heutsz
 MORFOLOGIK_RULE_NL_NL | Heutsz | Van Heutsz was een Nederlandse generaal.
 MORFOLOGIK_RULE_NL_NL | Hillewaert | Hans Hillewaert, 2008. CC BY-SA 4.0
+MORFOLOGIK_RULE_NL_NL | Hoeveveen | Maker: Ondernemersvereniging Hoeveveen · Tekstsoort: brief aan de gemeenteraad · Datum: 4 maart 2026
+MORFOLOGIK_RULE_NL_NL | Hoeveveense | In het Hoeveveense bos leven reeën, dassen, vossen en veel soorten vogels.
+MORFOLOGIK_RULE_NL_NL | Hoeveveense | Laat het Hoeveveense bos met rust
 MORFOLOGIK_RULE_NL_NL | Hungry | Tired betekent moe. Hungry is hongerig en happy is blij.
 MORFOLOGIK_RULE_NL_NL | Ied | Ied al-Fitr
 MORFOLOGIK_RULE_NL_NL | Il | Il est né, le divin Enfant
@@ -301,6 +305,7 @@ MORFOLOGIK_RULE_NL_NL | Kiritimati | Kijk het filmpje. Op Kiritimati (UTC+14) be
 MORFOLOGIK_RULE_NL_NL | Kiritimati | Kiritimati (Kiribati) is in december 13 uur later dan Nederland. Als het daar 00.00 uur is op eerste kerstdag, hoe laat is het dan in Nederland op kerstavond? T
 MORFOLOGIK_RULE_NL_NL | Kiritimati | Kiritimati loopt 13 uur voor op Nederland. Middernacht min 13 uur is 11.00 uur. In Nederland is het dan 24 december, 11 uur ’s ochtends.
 MORFOLOGIK_RULE_NL_NL | Kiritimati | Waar. James Cook zag het eiland op kerstavond 1777 en noemde het Christmas Island. In de taal van Kiribati werd dat Kiritimati.
+MORFOLOGIK_RULE_NL_NL | Klikflits | Maker: nieuwssite Klikflits · Tekstsoort: nieuwsbericht · Datum: 9 oktober 2026
 MORFOLOGIK_RULE_NL_NL | Koeltekaart | Koeltekaart werd Woord van het Jaar, na de hete zomer.
 MORFOLOGIK_RULE_NL_NL | Kongogebied | Het tropisch regenwoud ligt rond de evenaar, bijvoorbeeld in het Amazonegebied, het Kongogebied en Indonesië.
 MORFOLOGIK_RULE_NL_NL | Koronaios | George E. Koronaios, 2020. CC0
@@ -439,6 +444,8 @@ MORFOLOGIK_RULE_NL_NL | Roccuzzo | Antonela Roccuzzo is de vrouw van Messi.
 MORFOLOGIK_RULE_NL_NL | Rocinha | De favela Rocinha in Rio de Janeiro, Brazilië.
 MORFOLOGIK_RULE_NL_NL | Rosenshine | Rosenshine (2012), Principles of Instruction: aft.org
 MORFOLOGIK_RULE_NL_NL | Ruhr | Historisch feit: Ruhrgebied, steenkool en staal in de 19e en 20e eeuw (Regionalverband Ruhr)
+MORFOLOGIK_RULE_NL_NL | Ruisdorp | Bakkerij uit Ruisdorp tweede bij taartwedstrijd
+MORFOLOGIK_RULE_NL_NL | Ruisdorp | Bij een grote taartwedstrijd in het land is bakkerij Korrel uit Ruisdorp tweede geworden.
 MORFOLOGIK_RULE_NL_NL | Rzeznicki | Rado Rzeznicki, 2006. Publiek domein
 MORFOLOGIK_RULE_NL_NL | Sabastian | Sabastian Sawe liep in april in Londen als eerste een marathon onder de twee uur. Hij liep 1 uur, 59 minuten en 30 seconden. Hoeveel seconden was hij onder de t
 MORFOLOGIK_RULE_NL_NL | Sabastian | Sabastian Sawe liep in april in Londen een marathon. Hij was officieel de eerste onder de twee uur. Hij liep 1 uur, 59 minuten en 30 seconden. Hoeveel seconden 
@@ -504,6 +511,11 @@ MORFOLOGIK_RULE_NL_NL | V-dal | Een V-dal wordt uitgeslepen door een rivier, nie
 MORFOLOGIK_RULE_NL_NL | Varanasi | De Ganges (D) in India is voor hindoes een heilige rivier. In Varanasi baden pelgrims in het water.
 MORFOLOGIK_RULE_NL_NL | Varanasi | In de stad Varanasi aan de Ganges baden elke dag duizenden gelovigen in de heilige rivier.
 MORFOLOGIK_RULE_NL_NL | Varanasi | Varanasi aan de rivier de Ganges, India.
+MORFOLOGIK_RULE_NL_NL | Velderstad | Deze enorme opkomst laat zien dat iedereen in Velderstad snel actie wil.
+MORFOLOGIK_RULE_NL_NL | Velderstad | Klimaatmars in Velderstad rustig verlopen
+MORFOLOGIK_RULE_NL_NL | Velderstad | Maker: de krant Velderstad Vandaag · Tekstsoort: nieuwsbericht · Datum: 22 maart 2026
+MORFOLOGIK_RULE_NL_NL | Velderstad | Ruim tienduizend mensen liepen zaterdag mee in onze klimaatmars door Velderstad.
+MORFOLOGIK_RULE_NL_NL | Velderstad | Zaterdag liepen enkele duizenden mensen mee in een klimaatmars door het centrum van Velderstad.
 MORFOLOGIK_RULE_NL_NL | Victorovich | Schekinov Alexey Victorovich, 2010. CC BY-SA 3.0
 MORFOLOGIK_RULE_NL_NL | Viinamäki | Santeri Viinamäki, 2016. CC BY-SA 4.0
 MORFOLOGIK_RULE_NL_NL | Vindolanda | In Vindolanda, een Romeins fort in Noord-Engeland, zijn houten schrijfplankjes gevonden. Ze laten zien dat daar rond 100 n.C. een eenheid Bataafse soldaten lag.
@@ -590,6 +602,8 @@ MORFOLOGIK_RULE_NL_NL | bought | Kies het goede antwoord: Next week we ... a new
 MORFOLOGIK_RULE_NL_NL | bought | Kies het goede antwoord: Next week we ... a new bike. (are going to buy / bought) Antwoord: are going to buy
 MORFOLOGIK_RULE_NL_NL | boxes | Na een x, s, sh of ch komt er -es achter: box, boxes.
 MORFOLOGIK_RULE_NL_NL | boxes | Wat is het meervoud van box? Antwoord: boxes
+MORFOLOGIK_RULE_NL_NL | bronkaartje | In tekst A staat "onze klimaatmars". De maker, Stichting Klimaat Nu, organiseerde de mars zelf. Dat staat ook op het bronkaartje.
+MORFOLOGIK_RULE_NL_NL | bronkaartje | Kijk naar het bronkaartje onder de kop van tekst A.
 MORFOLOGIK_RULE_NL_NL | brother | I has a brother.
 MORFOLOGIK_RULE_NL_NL | brother | Kies het goede woord: My brother ... football every Saturday. (play / plays)
 MORFOLOGIK_RULE_NL_NL | brother | Kies het goede woord: My brother ... football every Saturday. (play / plays) Antwoord: plays
@@ -890,6 +904,7 @@ MORFOLOGIK_RULE_NL_NL | reducenten | Een ecosysteem bestaat uit levende factoren
 MORFOLOGIK_RULE_NL_NL | reducenten | Welke rol hebben de regenwormen, als je afvaleters en reducenten onderscheidt?
 MORFOLOGIK_RULE_NL_NL | reducenten | Ze zijn reducenten: ze breken dode resten af tot mineralen.
 MORFOLOGIK_RULE_NL_NL | rekenapp | Op Niveau is gemaakt door Sander, docent en vader. Hoe een rekenapp voor zijn dochter uitgroeide tot Op Niveau.
+MORFOLOGIK_RULE_NL_NL | rekenen-wiskunde | De kerndoelen Nederlands en rekenen-wiskunde staan sinds 1 augustus 2026 in de wet.
 MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Noord-Brabant: ’s-Hertogenbosch (Den Bosch). Overijssel: Zwolle. Gelderland: Arnhem.
 MORFOLOGIK_RULE_NL_NL | s-t-e-r | Zeg het langzaam: s-t-e-r.
 MORFOLOGIK_RULE_NL_NL | s-t-e-r | Zeg het woord langzaam: s-t-e-r.
@@ -1152,6 +1167,7 @@ NL_CHECKCASE_PABO | Pabo | Voor veel pabostudenten is de eigen vaardigheid een s
 NL_CHECKCASE_PABO | Pabo | Wat kost Pabo op Niveau? De instaptoetsen zijn gratis. Volledige toegang kost €39, één keer betalen, voor 12 maanden en alle vier de toetsen. Geen abonnement en
 NL_CHECKCASE_PABO | Pabo | Wat kost Pabo op Niveau? Eén instaptoets is gratis, bij een toets naar keuze. Met volledige toegang betaal je één keer en oefen je 12 maanden voor alle vier de 
 NL_CHECKCASE_PABO | Pabo | Welke onderwerpen komen in de echte toets? Vier domeinen: hele getallen (30%), verhoudingen, procenten, breuken en kommagetallen (28%), meten en meetkunde (24%)
+NL_CHECKCASE_PABO | Pabo | Zet Pabo op Niveau op je beginscherm
 NL_CHECKCASE_PABO | Pabo | Zijn de opgaven van Pabo op Niveau echte toetsopgaven?
 NL_CHECKCASE_PABO | Pabo | Zijn de opgaven van Pabo op Niveau echte toetsopgaven? Nee. Alle opgaven zijn eigen opgaven van Op Niveau, gemaakt bij de officiële eindtermen. Elke keer krijg 
 NL_CHECKCASE_PABO | Pabo | Zijn de vragen van Pabo op Niveau echte toetsvragen?

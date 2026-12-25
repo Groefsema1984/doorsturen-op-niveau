@@ -69,11 +69,22 @@ function filmNaFout(item, vh){
   filmLocalZet(y => { y.a = Object.assign({}, y.a, { [x.ld]: filmDag() }) });
   const fb = document.getElementById('blFb'); if (!fb) return;
   const zin = filmZin(vh);
-  fb.insertAdjacentHTML('beforeend', `<div class="k-fb bl-filmkaart"><span class="on-label">Uitlegfilmpje</span>${zin ? `<p>${esc(zin)}</p>` : ''}<p class="zacht klein">In het filmpje "${esc(f.titel)}" zie je hoe het werkt.</p><button class="on-knop on-knop-rand donker" type="button" id="blFilmKnop">▶ Bekijk de uitleg</button></div>`);
-  document.getElementById('blFilmKnop').onclick = () => filmOpen(f.id, true);
+  fb.insertAdjacentHTML('beforeend', `<div class="k-fb bl-filmkaart"><span class="on-label">Uitlegfilmpje</span>${zin ? `<p>${esc(zin)}</p>` : ''}<p class="zacht klein">In het filmpje "${esc(f.titel)}" zie je hoe het werkt.</p><div class="bl-filmbeeld">${filmVideo(f)}${document.getElementById('blExtra') ? '<p class="bl-filmna" hidden><button class="on-knop on-knop-actie" type="button">Probeer er nu zelf een →</button></p>' : ''}</div></div>`);
+  const na = fb.querySelector('.bl-filmkaart:last-child .bl-filmna button'); if (na) na.onclick = () => { const e = document.getElementById('blExtra'); if (e) e.click() };
 }
 
 // ---------- het filmpje ----------
+// Het filmpje staat meteen als beeld (poster): één tik en het speelt af (wens Sander 25-12). Geen knop of venster meer.
+function filmVideo(f){
+  return `<video class="bl-filmvideo" controls playsinline preload="none" data-uitleg="${f.id}" aria-label="Uitlegfilmpje: ${esc(f.titel)}" poster="${filmUrl(f, '-poster.jpg')}"><source src="${filmUrl(f, '.mp4')}" type="video/mp4"><track kind="captions" srclang="nl" label="Nederlands" src="${filmUrl(f, '.vtt')}" default></video>`;
+}
+if (typeof document !== 'undefined') document.addEventListener('play', e => {
+  const v = e.target; if (!v || !v.dataset || !v.dataset.uitleg) return;
+  try { stopVoorlezen() } catch (x) {}
+  document.querySelectorAll('video').forEach(w => { if (w !== v) try { w.pause() } catch (x) {} });
+  const id = v.dataset.uitleg; filmLocalZet(x => { x.b = Object.assign({}, x.b, { [id]: 1 }) });
+  const na = v.parentNode && v.parentNode.querySelector('.bl-filmna'); if (na) na.hidden = false;
+}, true);
 function filmOpen(id, vanVraag){
   const f = FILMS && FILMS.perId[id]; if (!f) return;
   try { stopVoorlezen() } catch (e) {}
@@ -114,7 +125,7 @@ if (typeof thuis === 'function') {
 function filmBibliotheek(){
   if (!FILMS) return;
   const b = filmLocal().b || {}, g = filmGroep(B.niv);
-  const tegel = f => `<button class="bl-filmtegel" type="button" data-film="${f.id}"><img src="${filmUrl(f, '-poster.jpg')}" alt="" loading="lazy"><span><b>${esc(f.titel)}</b>${b[f.id] ? '<small>✓ bekeken</small>' : ''}</span></button>`;
+  const tegel = f => `<div class="bl-filmtegel">${filmVideo(f)}<span><b>${esc(f.titel)}</b>${b[f.id] ? '<small>✓ bekeken</small>' : ''}</span></div>`;
   const groepen = [...new Set(FILMS.lijst.map(f => f.groep))].sort((x, y) => Math.abs(x - g) - Math.abs(y - g) || x - y);
   const blok = x => `<div class="bl-filmrij">${FILMS.lijst.filter(f => f.groep === x).map(tegel).join('')}</div>`;
   const eigen = groepen[0];
@@ -123,7 +134,6 @@ function filmBibliotheek(){
     ${groepen.slice(1).map(x => `<details class="k-kaart bl-filmgroep"><summary>${filmGroepNaam(x)}</summary>${blok(x)}</details>`).join('')}
     ${voet()}`);
   $('#blStop').onclick = thuis;
-  $$('[data-film]').forEach(k => k.onclick = () => filmOpen(k.dataset.film, false));
 }
 // films vast laden, zodat het kaartje er na 2 fouten meteen is
 if (typeof document !== 'undefined' && document.getElementById && typeof window !== 'undefined') filmsLaden();

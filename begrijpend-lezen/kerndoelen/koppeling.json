@@ -2,7 +2,7 @@
  "versie": "2026",
  "vak": "begrijpend-lezen",
  "bron": "Besluit vernieuwde kerndoelen Nederlands en rekenen-wiskunde, Stb. 2026, 198 (https://zoek.officielebekendmakingen.nl/stb-2026-198.html)",
- "toelichting": "Leerdoel = niveau x deelvaardigheid (niv5.signaal), examenbegrip (examen.tekstdoel), samenvatten of lezen voor je plezier. Niveau 1-6 basisschool (PO-codes), 7-8 onderbouw vo (VO-codes), 9-12 bovenbouw: examenprogramma, geen kerndoelen. Codes zoals bij Taal op Niveau.",
+ "toelichting": "Leerdoel = niveau x deelvaardigheid (niv5.signaal), examenbegrip (examen.tekstdoel), samenvatten, twee bronnen vergelijken (niv5.bronnen) of lezen voor je plezier. Niveau 1-6 basisschool (PO-codes), 7-8 onderbouw vo (VO-codes), 9-12 bovenbouw: examenprogramma, geen kerndoelen. Codes zoals bij Taal op Niveau.",
  "leerdoelen": {
   "niv1.woord": {
    "kd": [
@@ -138,6 +138,21 @@
    ],
    "ref": "op weg naar 1F"
   },
+  "niv3.kritisch": {
+   "kd": [
+    "PO-2B",
+    "PO-2C"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "niv3.bronnen": {
+   "kd": [
+    "PO-2A",
+    "PO-2B",
+    "PO-2C"
+   ],
+   "ref": "op weg naar 1F"
+  },
   "niv3.plezier": {
    "kd": [
     "PO-8A",
@@ -182,6 +197,21 @@
   "niv4.bewaken": {
    "kd": [
     "PO-2A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "niv4.kritisch": {
+   "kd": [
+    "PO-2B",
+    "PO-2C"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "niv4.bronnen": {
+   "kd": [
+    "PO-2A",
+    "PO-2B",
+    "PO-2C"
    ],
    "ref": "op weg naar 1F"
   },
@@ -234,6 +264,14 @@
   },
   "niv5.kritisch": {
    "kd": [
+    "PO-2B",
+    "PO-2C"
+   ],
+   "ref": "1F"
+  },
+  "niv5.bronnen": {
+   "kd": [
+    "PO-2A",
     "PO-2B",
     "PO-2C"
    ],
@@ -293,6 +331,14 @@
    ],
    "ref": "2F"
   },
+  "niv6.bronnen": {
+   "kd": [
+    "PO-2A",
+    "PO-2B",
+    "PO-2C"
+   ],
+   "ref": "2F"
+  },
   "niv6.plezier": {
    "kd": [
     "PO-8A",
@@ -347,6 +393,14 @@
    ],
    "ref": "2F"
   },
+  "niv7.bronnen": {
+   "kd": [
+    "VO-2A",
+    "VO-2B",
+    "VO-2C"
+   ],
+   "ref": "2F"
+  },
   "niv7.plezier": {
    "kd": [
     "VO-8A",
@@ -396,6 +450,14 @@
   },
   "niv8.kritisch": {
    "kd": [
+    "VO-2B",
+    "VO-2C"
+   ],
+   "ref": "2F"
+  },
+  "niv8.bronnen": {
+   "kd": [
+    "VO-2A",
     "VO-2B",
     "VO-2C"
    ],
