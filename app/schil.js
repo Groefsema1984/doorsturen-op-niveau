@@ -172,7 +172,7 @@ function schilGroepJaarwissel(){
 // Groep 8 uit een vorig schooljaar: het kind gaat naar de middelbare school.
 function schilMoetKlasKiezen(){
   if (schilDemo()) return false;
-  if (schilKindGekoppeld()) return localStorage.getItem('opn-kies-klas') === '1';
+  if (schilKindGekoppeld()) return localStorage.getItem('opn-kies-klas') === '1' && localStorage.getItem('opn-klas-later') !== new Date().toDateString();   /* 'nog in groep 8': vandaag niet meer vragen */
   return schilGroep() === 8 && (+localStorage.getItem('opn-groep-jaar') || schilSchooljaar()) < schilSchooljaar();
 }
 function schilKlasKiesDlg(){
@@ -181,7 +181,8 @@ function schilKlasKiesDlg(){
   d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'sDlgKop');
   d.innerHTML = `<div class="s-dlgin"><h2 id="sDlgKop">Je zit nu in klas 1!</h2><p>Naar welke school ga je?</p>
     <p class="s-groeprij">${['vmbo', 'havo', 'vwo'].map(x => `<button class="s-groepknop s-klasknop" data-k="${x}">${x}</button>`).join('')}</p>
-    <p class="s-dlgfout" id="sKlasFout" role="alert"></p></div>`;
+    <p class="s-dlgfout" id="sKlasFout" role="alert"></p>
+    <div class="s-dlgknoppen"><button class="k-opnieuw" id="sNogG8">Ik zit nog in groep 8</button></div></div>`;
   document.body.appendChild(d);
   d.querySelectorAll('.s-klasknop').forEach(b => b.onclick = async () => {
     const k = b.dataset.k;
@@ -198,6 +199,12 @@ function schilKlasKiesDlg(){
     }
     schilSluit(); schilScherm(); melding('Jij zit in klas 1 ' + k + '.');
   });
+  /* uitweg voor een kind dat in groep 8 blijft (keuring 16): zonder account blijft het een jaar groep 8; met account past de ouder het aan */
+  d.querySelector('#sNogG8').onclick = () => {
+    if (schilKindGekoppeld()) { try { localStorage.setItem('opn-klas-later', new Date().toDateString()) } catch (e) {} schilSluit(); melding('Dan past je ouder je groep aan.'); return }
+    try { localStorage.setItem('opn-groep-jaar', String(schilSchooljaar())) } catch (e) {}
+    schilSluit(); schilScherm(); melding('Jij zit in groep 8.');
+  };
   d.querySelector('.s-klasknop').focus();
 }
 // Gekoppeld met een ouder- of schoolaccount (koppelcode of koppellink): dan bepaalt de ouder of school de groep. De makerscode telt niet als koppeling.
