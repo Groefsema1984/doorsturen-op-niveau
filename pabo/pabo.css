@@ -535,3 +535,8 @@ body.pabo .on-balk nav .on-tab{padding-left:.55rem;padding-right:.55rem}
 .p-beginscherm img{border-radius:12px;flex:none}
 .p-beginscherm b{display:block;margin-bottom:.25rem}
 .p-beginscherm .p-knoppen{margin-top:.7rem}
+
+/* Keuring 25-12: brede tabellen schuiven in hun eigen vak, tikvlak leerstoflink 44 px */
+.p-tabelwrap{max-width:100%}
+.p-tabelwrap .p-tabel{margin:0}
+.p-lslink a{display:inline-flex;align-items:center;min-height:44px}
