@@ -7,7 +7,7 @@ const stuk = (start, eind) => { const a = src.indexOf(start), b = src.indexOf(ei
 let fouten = 0; const ok = (c, t) => { console.log((c ? '✓ ' : '✗ ') + t); if (!c) fouten++ };
 const opslag = {}; let zoek = '';
 const ctx = { console, localStorage: { getItem: k => k in opslag ? opslag[k] : null, setItem: (k, v) => { opslag[k] = String(v) }, removeItem: k => { delete opslag[k] } },
-  location: { get search() { return zoek }, pathname: '/app/' }, history: { replaceState: (a, b, u) => { zoek = u.replace('/app/', '') } }, esc: x => String(x) };
+  location: { get search() { return zoek }, pathname: '/app/', hash: '' }, history: { replaceState: (a, b, u) => { zoek = u.replace('/app/', '') } }, esc: x => String(x) };
 vm.createContext(ctx);
 const NU = Date.now;
 const zetDag = d => { ctx.Date = class extends Date { constructor(...a) { if (a.length) super(...a); else super(d) } static now() { return +d } } };
@@ -66,6 +66,33 @@ ok(ctx.klaar() === false && ctx.teller() === t0, 'alleen ?slimklaar=1 zonder ech
 opslag['opn-slimbezig'] = String(ctx.Date.now() - 4 * 3600000); zoek = '?slimklaar=1';
 ok(ctx.klaar() === false && ctx.teller() === t0, 'start van meer dan 3 uur geleden telt niet');
 ok(/'opn-slimteller'/.test(stuk('function schilDemoLeeg', '\n}\n')), 'demo opnieuw: teller en vinkjes gaan mee leeg');
-ok(/opn-slimlaatst/.test(stuk("const g = $('#sSlimGroot')", '\n')), 'klik op Slimme Start onthoudt het herhaalvak van vandaag');
+ok(/opn-slimlaatst/.test(stuk("const g = $('#sSlimGroot')", "\n  $$('.s-vakknop')")), 'klik op Slimme Start onthoudt het herhaalvak van vandaag');
 ok(/if \(slimKlaar\)/.test(src) && /Goed gedaan!<\/b> Je hebt de Slimme Start afgerond/.test(src), 'melding "Goed gedaan" na afronden');
-console.log(fouten ? fouten + ' fout(en)' : 'Slimme Start: weekvinkjes, teller en wisselend herhaalvak'); process.exit(fouten ? 1 : 0);
+// verder waar je gestopt bent (Sander 25-12): de rest van het blok blijft voor vandaag bewaard
+{ vm.runInContext("var schilVakUrl=u=>'https://vak.nl/'+u+'/',schilMetParam=(u,x)=>u+'?'+x,schilVinkSvg=()=>'V',schilKlokSvg=()=>'K',schilWeekBalk=()=>'';" +
+    stuk('function schilSlimBlok', '// ---------- Weekvinkjes') + ';this.blok=schilSlimBlok;', ctx);
+  zetDag(new Date(2027, 0, 4, 9)); ['opn-slimdag', 'opn-slimlaatst', 'opn-slimrest'].forEach(k => delete opslag[k]);
+  const O = { rekenen: 'rekenen', taal: 'taal' }, V = { rekenen: { t: 1, h: 2 }, taal: { t: 2, h: 1 } };
+  let h = ctx.blok(O, V);
+  ok(/href="https:\/\/vak.nl\/rekenen\/\?slim=10&amp;deel=herhaal|href="https:\/\/vak.nl\/rekenen\/\?slim=10&deel=herhaal/.test(h) && /Slimme Start · 20 minuten/.test(h), 'gewoon: 10 minuten herhalen');
+  zoek = '?slimrest=240&slimdeel=herhaal'; h = ctx.blok(O, V);
+  ok(zoek === '' && /vak.nl\/rekenen\/\?slims=240&deel=herhaal&volgend=/.test(h) && /Ga verder waar je was/.test(h) && /Nog 4 minuten herhalen bij Rekenen, daarna 10 minuten nieuwe stof bij/.test(h),
+    'gestopt na 6 minuten: verder met nog 4 minuten herhalen in hetzelfde vak, daarna deel 2 (' + (h.match(/<small>[^<]*/) || [''])[0] + ')');
+  h = ctx.blok(O, V); ok(/slims=240/.test(h), 'opnieuw laden: de rest blijft staan');
+  zoek = '?slimrest=95&slimdeel=nieuw'; h = ctx.blok(O, V);
+  ok(/vak.nl\/taal\/\?slims=95&deel=nieuw/.test(h) && !/volgend=/.test(h) && /Nog 2 minuten nieuwe stof bij Taal\./.test(h), 'gestopt in deel 2: verder met de rest nieuwe stof in het tweede vak');
+  zoek = '?slimrest=5&slimdeel=nieuw'; h = ctx.blok(O, V); ok(/slims=95/.test(h), 'een rest van een paar seconden telt niet (de oude rest blijft)');
+  opslag['opn-slimbezig'] = String(ctx.Date.now()); zoek = '?slimklaar=1'; ctx.klaar(); h = ctx.blok(O, V);
+  ok(!opslag['opn-slimrest'] && /slim=10&deel=herhaal/.test(h), 'afgerond: de rest is weg, de volgende keer weer 20 minuten');
+  zoek = '?slimrest=300&slimdeel=herhaal'; ctx.blok(O, V); zetDag(new Date(2027, 0, 5, 9)); delete opslag['opn-slimdag']; h = ctx.blok(O, V);
+  ok(/slim=10&deel=herhaal/.test(h) && !/Ga verder/.test(h), 'de volgende dag: weer gewoon 10 + 10 minuten');
+  zoek = '?slimrest=99999&slimdeel=herhaal'; h = ctx.blok(O, V); ok(/slims=600&/.test(h), 'nooit meer dan 10 minuten rest');
+  zoek = '?slimrest=120&slimdeel=raar'; delete opslag['opn-slimrest']; h = ctx.blok(O, V); ok(!/slims=/.test(h), 'alleen deel herhaal of nieuw');
+  const klik = stuk("const g = $('#sSlimGroot')", "\n  $$('.s-vakknop')");
+  ok(/removeItem\('opn-slimrest'\)/.test(klik) && /dataset\.deel === 'nieuw'/.test(klik), 'klik op de knop: de rest wordt gebruikt en daarna gewist');
+  ok(/'opn-slimrest'/.test(stuk('function schilDemoLeeg', '\n}\n')), 'demo opnieuw: ook de rest gaat leeg');
+  // Begrijpend Lezen (zelfde site): geeft de rest net zo mee en begint met ?slims=
+  const bl = fs.readFileSync(__dirname + '/../begrijpend-lezen/bl-app.js', 'utf8');
+  ok(/q\.get\('slims'\)/.test(bl) && /'slimrest=' \+ Math\.round\(\(tot - Date\.now\(\)\) \/ 1000\) \+ '&slimdeel=' \+ deel/.test(bl)
+    && /st\.onclick = \(\) => \{ const u = blStartUrl\(\);/.test(bl) && /a\.onclick = \(\) => \{ a\.href = blStartUrl\(\);/.test(bl), 'Begrijpend Lezen: stoppen of Alle vakken geeft de rest mee, ?slims= gaat verder'); }
+console.log(fouten ? fouten + ' fout(en)' : 'Slimme Start: weekvinkjes, teller, wisselend herhaalvak en verder waar je gestopt bent'); process.exit(fouten ? 1 : 0);

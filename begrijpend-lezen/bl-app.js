@@ -19,9 +19,9 @@ const BL_DELEN = [
 ];
 const blSes = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k) || ''; if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v) } catch (e) { return '' } };
 (() => { try {
-  const q = new URLSearchParams(location.search), m = /^\d+$/.exec(q.get('slim') || '');
-  if (m) {
-    blSes('opn-slim-tot', String(Date.now() + Math.min(30, Math.max(5, +m[0])) * 60000)); blSes('opn-slim-start', '1');
+  const q = new URLSearchParams(location.search), m = /^\d+$/.exec(q.get('slim') || ''), s = /^\d+$/.exec(q.get('slims') || '');
+  if (m || s) {   // slims: de resterende seconden van een blok dat eerder vandaag gestopt is (Sander 25-12)
+    blSes('opn-slim-tot', String(Date.now() + (s ? Math.min(1800, Math.max(30, +s[0])) * 1000 : Math.min(30, Math.max(5, +m[0])) * 60000))); blSes('opn-slim-start', '1');
     const deel = q.get('deel'), volgend = q.get('volgend') || '';
     blSes('opn-slim-deel', deel === 'herhaal' || deel === 'nieuw' ? deel : null);
     blSes('opn-slim-volgend', deel === 'herhaal' && /^[A-Za-z &]{2,30}$/.test(volgend) ? volgend : null);
@@ -29,7 +29,7 @@ const blSes = (k, v) => { try { if (v === undefined) return sessionStorage.getIt
   if (/[?&]schil=0/.test(location.search)) ['opn-slim-tot', 'opn-slim-start', 'opn-slim-deel', 'opn-slim-volgend', 'opn-slim-dag'].forEach(k => blSes(k, null));   // ?schil=0: gewone site, geen klokje
   if (/[?&]test=1/.test(location.search)) blSes('opn-test', '1');
   // ?koppel= blijft staan: bl-gezin.js leest die code daarna (koppelen in één keer vanaf het startscherm)
-  if (/[?&](slim|test|schil|deel|volgend)=/.test(location.search)) { const kp = new URLSearchParams(location.search).get('koppel'); history.replaceState(null, '', location.pathname + (kp ? '?koppel=' + encodeURIComponent(kp) : '') + location.hash); }
+  if (/[?&](slims?|test|schil|deel|volgend)=/.test(location.search)) { const kp = new URLSearchParams(location.search).get('koppel'); history.replaceState(null, '', location.pathname + (kp ? '?koppel=' + encodeURIComponent(kp) : '') + location.hash); }
 } catch (e) { } })();
 
 // ---------- voortgang voor het startscherm ----------
@@ -46,14 +46,18 @@ function blStartUrl(){
   if (BL_APP && location.hostname !== 'raw.githack.com') u = '../app/?winkel=1';
   const v = blVoortgang();
   if (v) u += (u.indexOf('?') > -1 ? '&' : '?') + 'vg=' + ['lezen', v.n, Math.round(v.p), v.d.map(x => Math.max(0, Math.min(100, Math.round(x)))).join('.'), Math.min(999, v.h)].join('~');
+  try {   // nog tijd over in een blok van de Slimme Start? Dan onthoudt het startscherm die rest voor vandaag (Sander 25-12)
+    const tot = blSlimTot(), deel = blSes('opn-slim-deel');
+    if (deel && tot - Date.now() >= 15000) u += (u.indexOf('?') > -1 ? '&' : '?') + 'slimrest=' + Math.round((tot - Date.now()) / 1000) + '&slimdeel=' + deel;
+  } catch (e) { }
   return u;
 }
 // De links "Alle vakken" in de kop wijzen steeds naar het startscherm met de nieuwste voortgang.
 function blAppKop(){
   if (typeof document === 'undefined') return;
   document.querySelectorAll('.app-kop a').forEach(a => { a.href = blStartUrl();
-    /* wie tijdens de Slimme Start naar alle vakken gaat, stopt het blok: dan geen vinkje later (keuring 16 B3) */
-    a.onclick = () => { if (blSlimTot()) ['opn-slim-tot', 'opn-slim-deel', 'opn-slim-volgend', 'opn-slim-start'].forEach(k => blSes(k, null)) } });
+    /* wie tijdens de Slimme Start naar alle vakken gaat, stopt het blok hier (keuring 16 B3); de resterende tijd gaat mee naar het startscherm */
+    a.onclick = () => { a.href = blStartUrl(); if (blSlimTot()) ['opn-slim-tot', 'opn-slim-deel', 'opn-slim-volgend', 'opn-slim-start'].forEach(k => blSes(k, null)) } });
   blSlimBalk();
 }
 
@@ -148,7 +152,7 @@ function blSlimNaRonde(vorig){
       const st = document.createElement('button'); st.type = 'button'; st.textContent = 'Stoppen';
       st.style.cssText = 'display:block;margin:10px auto 0;background:none;border:0;color:#0C1D48;font:600 15px/1.2 system-ui,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px;min-width:120px;padding:8px 16px;border-radius:10px';
       st.onfocus = () => { st.style.outline = '3px solid #0C1D48'; st.style.outlineOffset = '2px' }; st.onblur = () => { st.style.outline = '' };
-      st.onclick = () => { ['opn-slim-tot', 'opn-slim-deel', 'opn-slim-volgend', 'opn-slim-start'].forEach(k => blSes(k, null)); location.href = blStartUrl() };
+      st.onclick = () => { const u = blStartUrl(); ['opn-slim-tot', 'opn-slim-deel', 'opn-slim-volgend', 'opn-slim-start'].forEach(k => blSes(k, null)); location.href = u };
       knop.appendChild(st);
     }
     el.insertBefore(knop, el.firstChild);
