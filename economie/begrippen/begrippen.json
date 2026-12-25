@@ -1,0 +1,1304 @@
+{
+ "versie": "2026",
+ "vak": "economie",
+ "schaal": "vo",
+ "toelichting": "niv op de gedeelde schaal: 7-9 = klas 1 t/m 3. dom = domein in de app (K kiezen en kopen, G geld en bank, M markt en prijs, W werk en bedrijf, O de overheid, I Nederland en de wereld).",
+ "begrippen": {
+  "aanbieder": {
+   "uitleg": "Iemand die iets verkoopt.",
+   "niv": 7,
+   "dom": "M",
+   "ook": []
+  },
+  "aanbod": {
+   "uitleg": "Hoeveel verkopers willen verkopen bij een prijs.",
+   "niv": 7,
+   "dom": "M",
+   "ook": []
+  },
+  "aanbodlijn": {
+   "uitleg": "Lijn die laat zien hoeveel verkopers willen bij elke prijs.",
+   "niv": 8,
+   "dom": "M",
+   "ook": []
+  },
+  "aanbodoverschot": {
+   "uitleg": "Er is meer te koop dan kopers willen.",
+   "niv": 8,
+   "dom": "M",
+   "ook": []
+  },
+  "aandeel": {
+   "uitleg": "Bewijs dat je mede-eigenaar bent van een bedrijf.",
+   "niv": 9,
+   "dom": "G",
+   "ook": []
+  },
+  "aanmaning": {
+   "uitleg": "Brief dat je nog steeds moet betalen.",
+   "niv": 9,
+   "dom": "G",
+   "ook": []
+  },
+  "aansprakelijkheid": {
+   "uitleg": "Je moet betalen voor schade aan een ander.",
+   "niv": 8,
+   "dom": "G",
+   "ook": []
+  },
+  "accijns": {
+   "uitleg": "Extra heffing op benzine, alcohol en tabak.",
+   "niv": 8,
+   "dom": "O",
+   "ook": []
+  },
+  "achteraf betalen": {
+   "uitleg": "Nu kopen en later het geld overmaken.",
+   "niv": 8,
+   "dom": "G",
+   "ook": []
+  },
+  "aflossen": {
+   "uitleg": "Een lening terugbetalen.",
+   "niv": 7,
+   "dom": "G",
+   "ook": []
+  },
+  "afschrijving": {
+   "uitleg": "Jaarlijkse waardedaling van een machine of auto.",
+   "niv": 9,
+   "dom": "W",
+   "ook": []
+  },
+  "aftrekpost": {
+   "uitleg": "Bedrag waardoor je belastbaar inkomen lager wordt.",
+   "niv": 9,
+   "dom": "O",
+   "ook": []
+  },
+  "afzet": {
+   "uitleg": "Aantal verkochte producten.",
+   "niv": 7,
+   "dom": "W",
+   "ook": []
+  },
+  "algemene voorwaarden": {
+   "uitleg": "Vaste regels van een bedrijf die bij elk contract horen.",
+   "niv": 9,
+   "dom": "K",
+   "ook": []
+  },
+  "alternatieve kosten": {
+   "uitleg": "Opbrengst van de beste keuze die je niet maakt.",
+   "niv": 8,
+   "dom": "K",
+   "ook": []
+  },
+  "ambtenaar": {
+   "uitleg": "Iemand die voor de overheid werkt.",
+   "niv": 7,
+   "dom": "O",
+   "ook": []
+  },
+  "anker": {
+   "uitleg": "Eerste getal waarmee je al het volgende vergelijkt.",
+   "niv": 9,
+   "dom": "K",
+   "ook": []
+  },
+  "aow": {
+   "uitleg": "Basisinkomen van de overheid voor ouderen.",
+   "niv": 7,
+   "dom": "O",
+   "ook": []
+  },
+  "appreciatie": {
+   "uitleg": "Een munt wordt meer waard door vraag en aanbod.",
+   "niv": 9,
+   "dom": "I",
+   "ook": []
+  },
+  "arbeidsproductiviteit": {
+   "uitleg": "Hoeveel iemand in een bepaalde tijd maakt.",
+   "niv": 9,
+   "dom": "W",
+   "ook": []
+  },
+  "armoedeval": {
+   "uitleg": "Meer werken levert nauwelijks extra geld op.",
+   "niv": 9,
+   "dom": "O",
+   "ook": []
+  },
+  "assortiment": {
+   "uitleg": "Alle producten die een winkel verkoopt.",
+   "niv": 7,
+   "dom": "M",
+   "ook": []
+  },
+  "automatische incasso": {
+   "uitleg": "Een bedrijf schrijft een bedrag zelf van je rekening af.",
+   "niv": 8,
+   "dom": "G",
+   "ook": []
+  },
+  "automatisering": {
+   "uitleg": "Machines en software nemen taken over.",
+   "niv": 9,
+   "dom": "W",
+   "ook": []
+  },
+  "averechtse selectie": {
+   "uitleg": "Vooral mensen met een grote kans op schade doen mee.",
+   "niv": 9,
+   "dom": "G",
+   "ook": []
+  },
+  "balans": {
+   "uitleg": "Overzicht van bezittingen en schulden op één moment.",
+   "niv": 9,
+   "dom": "W",
+   "ook": []
+  },
+  "bankrun": {
+   "uitleg": "Veel klanten halen tegelijk hun geld weg.",
+   "niv": 9,
+   "dom": "G",
+   "ook": []
+  },
+  "basisbehoefte": {
+   "uitleg": "Iets wat je nodig hebt om te leven.",
+   "niv": 7,
+   "dom": "K",
+   "ook": []
+  },
+  "bbp": {
+   "uitleg": "Waarde van alles wat een land in een jaar produceert.",
+   "niv": 8,
+   "dom": "I",
+   "ook": []
+  },
+  "bbp per hoofd": {
+   "uitleg": "Waarde van de productie gedeeld door het aantal inwoners.",
+   "niv": 9,
+   "dom": "I",
+   "ook": []
+  },
+  "bedenktijd": {
+   "uitleg": "Dagen waarin je een aankoop op afstand mag terugdraaien.",
+   "niv": 8,
+   "dom": "K",
+   "ook": []
+  },
+  "begroting": {
+   "uitleg": "Plan van je inkomsten en uitgaven.",
+   "niv": 7,
+   "dom": "G",
+   "ook": []
+  },
+  "begrotingstekort": {
+   "uitleg": "De overheid geeft in een jaar meer uit dan ze ontvangt.",
+   "niv": 9,
+   "dom": "O",
+   "ook": []
+  },
+  "belasting": {
+   "uitleg": "Verplichte betaling aan de overheid.",
+   "niv": 7,
+   "dom": "O",
+   "ook": []
+  },
+  "belastingdienst": {
+   "uitleg": "Organisatie die geld int voor het Rijk.",
+   "niv": 7,
+   "dom": "O",
+   "ook": []
+  },
+  "beroepsbevolking": {
+   "uitleg": "Iedereen die werkt of werk zoekt en kan beginnen.",
+   "niv": 9,
+   "dom": "W",
+   "ook": []
+  },
+  "betalingsbereidheid": {
+   "uitleg": "Het hoogste bedrag dat een koper wil geven.",
+   "niv": 8,
+   "dom": "M",
+   "ook": []
+  },
+  "bewijslast": {
+   "uitleg": "De plicht om aan te tonen wat er is gebeurd.",
+   "niv": 9,
+   "dom": "K",
+   "ook": []
+  },
+  "bijstand": {
+   "uitleg": "Laatste vangnet als je geen ander inkomen hebt.",
+   "niv": 8,
+   "dom": "O",
+   "ook": []
+  },
+  "break-evenpunt": {
+   "uitleg": "Aantal waarbij je geen winst en geen verlies hebt.",
+   "niv": 9,
+   "dom": "W",
+   "ook": []
+  },
+  "brede welvaart": {
+   "uitleg": "Inkomen, gezondheid, natuur en veiligheid samen.",
+   "niv": 9,
+   "dom": "I",
+   "ook": []
+  },
+  "brutoloon": {
+   "uitleg": "Verdiende bedrag vóór aftrek van belasting en premies.",
+   "niv": 8,
+   "dom": "W",
+   "ook": []
+  },
+  "brutowinst": {
+   "uitleg": "Omzet min de inkoopwaarde.",
+   "niv": 8,
+   "dom": "W",
+   "ook": []
+  },
+  "btw": {
+   "uitleg": "Heffing die bij bijna elke aankoop in de prijs zit.",
+   "niv": 7,
+   "dom": "O",
+   "ook": []
+  },
+  "budgetlijn": {
+   "uitleg": "Lijn met alles wat je van twee producten kunt betalen.",
+   "niv": 8,
+   "dom": "K",
+   "ook": []
+  },
+  "buffer": {
+   "uitleg": "Spaargeld voor onverwachte kosten.",
+   "niv": 7,
+   "dom": "G",
+   "ook": []
+  },
+  "bv": {
+   "uitleg": "Rechtsvorm waarbij het bedrijf zelf aansprakelijk is.",
+   "niv": 8,
+   "dom": "W",
+   "ook": []
+  },
+  "cao": {
+   "uitleg": "Afspraken over werk voor een hele bedrijfstak of een groot bedrijf.",
+   "niv": 8,
+   "dom": "W",
+   "ook": []
+  },
+  "chartaal geld": {
+   "uitleg": "Munten en biljetten.",
+   "niv": 7,
+   "dom": "G",
+   "ook": []
+  },
+  "circulaire economie": {
+   "uitleg": "Systeem waarin materialen steeds opnieuw worden gebruikt.",
+   "niv": 8,
+   "dom": "I",
+   "ook": []
+  },
+  "collectief belang": {
+   "uitleg": "Voordeel voor de hele groep.",
+   "niv": 8,
+   "dom": "K",
+   "ook": []
+  },
+  "collectief goed": {
+   "uitleg": "Niemand is uit te sluiten en gebruik kost een ander niets.",
+   "niv": 9,
+   "dom": "O",
+   "ook": []
+  },
+  "collectieve voorziening": {
+   "uitleg": "Iets voor iedereen dat de overheid regelt.",
+   "niv": 7,
+   "dom": "O",
+   "ook": []
+  },
+  "commerciële reclame": {
+   "uitleg": "Boodschap om een product te verkopen.",
+   "niv": 7,
+   "dom": "K",
+   "ook": []
+  },
+  "comparatief voordeel": {
+   "uitleg": "Een land geeft minder op om iets te maken dan een ander land.",
+   "niv": 9,
+   "dom": "I",
+   "ook": []
+  },
+  "complementair goed": {
+   "uitleg": "Product dat je samen met een ander product gebruikt.",
+   "niv": 9,
+   "dom": "M",
+   "ook": []
+  },
+  "concrete markt": {
+   "uitleg": "Plek waar kopers en verkopers elkaar echt ontmoeten.",
+   "niv": 7,
+   "dom": "M",
+   "ook": []
+  },
+  "concurrent": {
+   "uitleg": "Ander bedrijf dat dezelfde klanten wil.",
+   "niv": 7,
+   "dom": "M",
+   "ook": []
+  },
+  "conjunctuur": {
+   "uitleg": "Golfbeweging in de groei van de economie.",
+   "niv": 9,
+   "dom": "I",
+   "ook": []
+  },
+  "consument": {
+   "uitleg": "Iemand die koopt voor eigen gebruik.",
+   "niv": 7,
+   "dom": "K",
+   "ook": []
+  },
+  "consumentensurplus": {
+   "uitleg": "Verschil tussen wat een koper wil betalen en echt betaalt.",
+   "niv": 9,
+   "dom": "M",
+   "ook": []
+  },
+  "consumptie": {
+   "uitleg": "Goederen en diensten gebruiken.",
+   "niv": 7,
+   "dom": "I",
+   "ook": []
+  },
+  "dark pattern": {
+   "uitleg": "Websiteontwerp dat je misleidt.",
+   "niv": 9,
+   "dom": "K",
+   "ook": []
+  },
+  "denivelleren": {
+   "uitleg": "Inkomensverschillen groter maken.",
+   "niv": 9,
+   "dom": "O",
+   "ook": []
+  },
+  "dienst": {
+   "uitleg": "Werk dat iemand voor een ander doet.",
+   "niv": 7,
+   "dom": "K",
+   "ook": []
+  },
+  "directe belasting": {
+   "uitleg": "Heffing die je zelf aan de fiscus betaalt.",
+   "niv": 8,
+   "dom": "O",
+   "ook": []
+  },
+  "dividend": {
+   "uitleg": "Deel van de winst voor de mede-eigenaren.",
+   "niv": 9,
+   "dom": "G",
+   "ook": []
+  },
+  "doelgroep": {
+   "uitleg": "De klanten op wie een bedrijf zich richt.",
+   "niv": 8,
+   "dom": "K",
+   "ook": []
+  },
+  "doorvoer": {
+   "uitleg": "Goederen gaan via ons land naar een ander land.",
+   "niv": 7,
+   "dom": "I",
+   "ook": []
+  },
+  "duurzaam": {
+   "uitleg": "Goed voor nu en voor mensen die na ons komen.",
+   "niv": 7,
+   "dom": "I",
+   "ook": []
+  },
+  "economische groei": {
+   "uitleg": "De productie van een land neemt toe.",
+   "niv": 8,
+   "dom": "I",
+   "ook": []
+  },
+  "eenmanszaak": {
+   "uitleg": "Bedrijf met één eigenaar die zelf aansprakelijk is.",
+   "niv": 8,
+   "dom": "W",
+   "ook": []
+  },
+  "eigen risico": {
+   "uitleg": "Deel van de schade dat je zelf betaalt.",
+   "niv": 8,
+   "dom": "G",
+   "ook": []
+  },
+  "eigen vermogen": {
+   "uitleg": "Bezittingen min schulden van een bedrijf.",
+   "niv": 9,
+   "dom": "W",
+   "ook": []
+  },
+  "eigenbelang": {
+   "uitleg": "Voordeel voor alleen jezelf.",
+   "niv": 8,
+   "dom": "K",
+   "ook": []
+  },
+  "emissiehandel": {
+   "uitleg": "Bedrijven kopen en verkopen rechten om uit te stoten.",
+   "niv": 9,
+   "dom": "I",
+   "ook": []
+  },
+  "europese unie": {
+   "uitleg": "Groep van 27 landen die nauw samenwerken.",
+   "niv": 7,
+   "dom": "I",
+   "ook": []
+  },
+  "eurozone": {
+   "uitleg": "Landen met dezelfde Europese munt.",
+   "niv": 7,
+   "dom": "I",
+   "ook": []
+  },
+  "evenwichtsprijs": {
+   "uitleg": "Bedrag waarbij gevraagde en aangeboden hoeveelheid gelijk zijn.",
+   "niv": 8,
+   "dom": "M",
+   "ook": []
+  },
+  "export": {
+   "uitleg": "Goederen en diensten verkopen aan andere landen.",
+   "niv": 7,
+   "dom": "I",
+   "ook": []
+  },
+  "extern effect": {
+   "uitleg": "Gevolg voor anderen dat niet in de prijs zit.",
+   "niv": 8,
+   "dom": "I",
+   "ook": []
+  },
+  "fair trade": {
+   "uitleg": "Boeren krijgen betere voorwaarden, vaak met een minimumprijs.",
+   "niv": 7,
+   "dom": "I",
+   "ook": []
+  },
+  "franchise": {
+   "uitleg": "Een eigen zaak onder de naam van een bekende keten.",
+   "niv": 7,
+   "dom": "M",
+   "ook": []
+  },
+  "frictiewerkloosheid": {
+   "uitleg": "Korte tijd zonder baan tussen twee banen in.",
+   "niv": 9,
+   "dom": "W",
+   "ook": []
+  },
+  "fusie": {
+   "uitleg": "Twee bedrijven gaan samen verder als één.",
+   "niv": 9,
+   "dom": "M",
+   "ook": []
+  },
+  "garantie": {
+   "uitleg": "Belofte dat een kapot product wordt hersteld of vervangen.",
+   "niv": 8,
+   "dom": "K",
+   "ook": []
+  },
+  "gemeente": {
+   "uitleg": "Laag van de overheid die het dichtst bij je staat.",
+   "niv": 7,
+   "dom": "O",
+   "ook": []
+  },
+  "giraal geld": {
+   "uitleg": "Tegoed op een bankrekening.",
+   "niv": 7,
+   "dom": "G",
+   "ook": []
+  },
+  "globalisering": {
+   "uitleg": "Landen raken wereldwijd steeds meer met elkaar verbonden.",
+   "niv": 8,
+   "dom": "I",
+   "ook": []
+  },
+  "goed": {
+   "uitleg": "Product dat je kunt vastpakken.",
+   "niv": 7,
+   "dom": "K",
+   "ook": []
+  },
+  "greenwashing": {
+   "uitleg": "Een bedrijf doet zich groener voor dan het is.",
+   "niv": 9,
+   "dom": "I",
+   "ook": []
+  },
+  "grondstof": {
+   "uitleg": "Materiaal waar je een product van maakt.",
+   "niv": 7,
+   "dom": "I",
+   "ook": []
+  },
+  "handelsoorlog": {
+   "uitleg": "Landen verhogen steeds elkaars heffingen.",
+   "niv": 9,
+   "dom": "I",
+   "ook": []
+  },
+  "handelsoverschot": {
+   "uitleg": "Een land verkoopt meer aan het buitenland dan het er koopt.",
+   "niv": 8,
+   "dom": "I",
+   "ook": []
+  },
+  "heffingskorting": {
+   "uitleg": "Bedrag dat van je te betalen belasting af gaat.",
+   "niv": 9,
+   "dom": "O",
+   "ook": []
+  },
+  "herverdeling": {
+   "uitleg": "Geld gaat via de overheid van hoge naar lage inkomens.",
+   "niv": 9,
+   "dom": "O",
+   "ook": []
+  },
+  "heterogeen product": {
+   "uitleg": "In de ogen van de koper verschillend per aanbieder.",
+   "niv": 8,
+   "dom": "M",
+   "ook": []
+  },
+  "homogeen product": {
+   "uitleg": "Voor de koper precies hetzelfde bij elke aanbieder.",
+   "niv": 8,
+   "dom": "M",
+   "ook": []
+  },
+  "huishouden": {
+   "uitleg": "Mensen die samen wonen en kosten delen.",
+   "niv": 7,
+   "dom": "O",
+   "ook": []
+  },
+  "hypotheek": {
+   "uitleg": "Lening met een huis als zekerheid.",
+   "niv": 8,
+   "dom": "G",
+   "ook": []
+  },
+  "ideële reclame": {
+   "uitleg": "Boodschap voor een goed doel of beter gedrag.",
+   "niv": 7,
+   "dom": "K",
+   "ook": []
+  },
+  "import": {
+   "uitleg": "Goederen en diensten kopen uit andere landen.",
+   "niv": 7,
+   "dom": "I",
+   "ook": []
+  },
+  "impulsaankoop": {
+   "uitleg": "Iets kopen zonder plan, op gevoel.",
+   "niv": 8,
+   "dom": "K",
+   "ook": []
+  },
+  "incidentele uitgave": {
+   "uitleg": "Grote aankoop die je af en toe doet.",
+   "niv": 7,
+   "dom": "G",
+   "ook": []
+  },
+  "indirecte belasting": {
+   "uitleg": "Heffing die via de winkelprijs bij de overheid komt.",
+   "niv": 8,
+   "dom": "O",
+   "ook": []
+  },
+  "inflatie": {
+   "uitleg": "Gemiddelde stijging van de prijzen.",
+   "niv": 8,
+   "dom": "G",
+   "ook": []
+  },
+  "informele sector": {
+   "uitleg": "Werk dat niet bij de overheid bekend is.",
+   "niv": 9,
+   "dom": "I",
+   "ook": []
+  },
+  "inkomstenbelasting": {
+   "uitleg": "Heffing over wat je verdient.",
+   "niv": 8,
+   "dom": "O",
+   "ook": []
+  },
+  "inkoopprijs": {
+   "uitleg": "Bedrag dat een winkel zelf voor een product betaalt.",
+   "niv": 7,
+   "dom": "W",
+   "ook": []
+  },
+  "interne markt": {
+   "uitleg": "Vrij verkeer van goederen, diensten, geld en mensen in de EU.",
+   "niv": 8,
+   "dom": "I",
+   "ook": []
+  },
+  "invoerrechten": {
+   "uitleg": "Heffing op producten uit het buitenland.",
+   "niv": 8,
+   "dom": "I",
+   "ook": []
+  },
+  "kartel": {
+   "uitleg": "Verboden afspraak tussen bedrijven die elkaars rivaal zijn.",
+   "niv": 9,
+   "dom": "M",
+   "ook": []
+  },
+  "kassabon": {
+   "uitleg": "Papier of bericht dat bewijst wat je kocht.",
+   "niv": 7,
+   "dom": "K",
+   "ook": []
+  },
+  "kinderbijslag": {
+   "uitleg": "Bijdrage voor ouders in de kosten van opvoeden.",
+   "niv": 7,
+   "dom": "O",
+   "ook": []
+  },
+  "koopkracht": {
+   "uitleg": "Hoeveel goederen en diensten je van je inkomen kunt betalen.",
+   "niv": 8,
+   "dom": "G",
+   "ook": []
+  },
+  "koopovereenkomst": {
+   "uitleg": "Afspraak waarbij de een levert en de ander betaalt.",
+   "niv": 8,
+   "dom": "K",
+   "ook": []
+  },
+  "krappe arbeidsmarkt": {
+   "uitleg": "Meer banen dan mensen die een baan zoeken.",
+   "niv": 9,
+   "dom": "W",
+   "ook": []
+  },
+  "loon": {
+   "uitleg": "Beloning voor arbeid.",
+   "niv": 7,
+   "dom": "W",
+   "ook": []
+  },
+  "lorenzcurve": {
+   "uitleg": "Lijn die de verdeling van inkomens laat zien.",
+   "niv": 9,
+   "dom": "O",
+   "ook": []
+  },
+  "marginaal": {
+   "uitleg": "Over één extra stuk of stap.",
+   "niv": 9,
+   "dom": "K",
+   "ook": []
+  },
+  "marketingmix": {
+   "uitleg": "Product, prijs, plaats en promotie samen.",
+   "niv": 8,
+   "dom": "K",
+   "ook": []
+  },
+  "markt": {
+   "uitleg": "Vragers en aanbieders van een product samen.",
+   "niv": 7,
+   "dom": "M",
+   "ook": []
+  },
+  "marktaandeel": {
+   "uitleg": "Jouw deel van de totale verkoop.",
+   "niv": 7,
+   "dom": "M",
+   "ook": []
+  },
+  "marktmacht": {
+   "uitleg": "Invloed van een bedrijf op de prijs.",
+   "niv": 9,
+   "dom": "M",
+   "ook": []
+  },
+  "maximumprijs": {
+   "uitleg": "Bedrag waar een verkoper van de overheid niet boven mag.",
+   "niv": 9,
+   "dom": "M",
+   "ook": []
+  },
+  "meeliftersgedrag": {
+   "uitleg": "Profiteren zonder zelf mee te betalen.",
+   "niv": 9,
+   "dom": "K",
+   "ook": []
+  },
+  "merk": {
+   "uitleg": "Naam of logo waaraan je een product herkent.",
+   "niv": 7,
+   "dom": "K",
+   "ook": []
+  },
+  "misleidende reclame": {
+   "uitleg": "Boodschap met onjuiste informatie om te verkopen.",
+   "niv": 9,
+   "dom": "K",
+   "ook": []
+  },
+  "monopolie": {
+   "uitleg": "Marktvorm met maar één aanbieder.",
+   "niv": 8,
+   "dom": "M",
+   "ook": []
+  },
+  "monopolistische concurrentie": {
+   "uitleg": "Veel aanbieders met producten die net iets verschillen.",
+   "niv": 8,
+   "dom": "M",
+   "ook": []
+  },
+  "moreel wangedrag": {
+   "uitleg": "Slordiger worden omdat je verzekerd bent.",
+   "niv": 9,
+   "dom": "G",
+   "ook": []
+  },
+  "multinational": {
+   "uitleg": "Bedrijf met vestigingen in meerdere landen.",
+   "niv": 8,
+   "dom": "I",
+   "ook": []
+  },
+  "nettoloon": {
+   "uitleg": "Bedrag dat je echt op je rekening krijgt.",
+   "niv": 8,
+   "dom": "W",
+   "ook": []
+  },
+  "netwerkeffect": {
+   "uitleg": "Een dienst wordt nuttiger als meer mensen hem gebruiken.",
+   "niv": 9,
+   "dom": "M",
+   "ook": []
+  },
+  "nivelleren": {
+   "uitleg": "Inkomensverschillen kleiner maken.",
+   "niv": 9,
+   "dom": "O",
+   "ook": []
+  },
+  "nudge": {
+   "uitleg": "Duwtje dat je keuze stuurt en je vrij laat.",
+   "niv": 9,
+   "dom": "K",
+   "ook": []
+  },
+  "obligatie": {
+   "uitleg": "Lening aan een bedrijf of overheid.",
+   "niv": 9,
+   "dom": "G",
+   "ook": []
+  },
+  "oligopolie": {
+   "uitleg": "Marktvorm met een paar grote aanbieders.",
+   "niv": 8,
+   "dom": "M",
+   "ook": []
+  },
+  "omzet": {
+   "uitleg": "Alles wat een bedrijf met verkopen ontvangt.",
+   "niv": 7,
+   "dom": "W",
+   "ook": []
+  },
+  "ondernemer": {
+   "uitleg": "Iemand met een eigen bedrijf.",
+   "niv": 7,
+   "dom": "W",
+   "ook": []
+  },
+  "ondernemingsplan": {
+   "uitleg": "Uitgewerkt idee voor een nieuw bedrijf.",
+   "niv": 8,
+   "dom": "W",
+   "ook": []
+  },
+  "onderpand": {
+   "uitleg": "Bezit dat de bank mag verkopen als jij niet betaalt.",
+   "niv": 8,
+   "dom": "G",
+   "ook": []
+  },
+  "ontwikkelingsland": {
+   "uitleg": "Land waar veel mensen een laag inkomen hebben.",
+   "niv": 8,
+   "dom": "I",
+   "ook": []
+  },
+  "opzegtermijn": {
+   "uitleg": "Periode tussen stoppen aanvragen en echt stoppen.",
+   "niv": 9,
+   "dom": "K",
+   "ook": []
+  },
+  "overschot": {
+   "uitleg": "Er blijft geld over.",
+   "niv": 7,
+   "dom": "G",
+   "ook": []
+  },
+  "patent": {
+   "uitleg": "Recht om als enige een uitvinding te gebruiken.",
+   "niv": 9,
+   "dom": "M",
+   "ook": []
+  },
+  "pensioen": {
+   "uitleg": "Inkomen voor later, opgebouwd tijdens het werken.",
+   "niv": 7,
+   "dom": "O",
+   "ook": []
+  },
+  "polis": {
+   "uitleg": "Bewijs van je verzekering.",
+   "niv": 8,
+   "dom": "G",
+   "ook": []
+  },
+  "premie": {
+   "uitleg": "Bedrag dat je betaalt om verzekerd te zijn.",
+   "niv": 8,
+   "dom": "G",
+   "ook": []
+  },
+  "prijsdiscriminatie": {
+   "uitleg": "Klanten betalen verschillende bedragen voor hetzelfde.",
+   "niv": 9,
+   "dom": "K",
+   "ook": []
+  },
+  "prijselastisch": {
+   "uitleg": "De gevraagde hoeveelheid reageert sterk op de prijs.",
+   "niv": 9,
+   "dom": "M",
+   "ook": []
+  },
+  "prijsinelastisch": {
+   "uitleg": "De gevraagde hoeveelheid reageert weinig op de prijs.",
+   "niv": 9,
+   "dom": "M",
+   "ook": []
+  },
+  "prijsvergelijking": {
+   "uitleg": "Kijken waar je het minst betaalt.",
+   "niv": 7,
+   "dom": "M",
+   "ook": []
+  },
+  "primaire sector": {
+   "uitleg": "Landbouw, visserij en bosbouw.",
+   "niv": 7,
+   "dom": "W",
+   "ook": []
+  },
+  "prinsjesdag": {
+   "uitleg": "Dag waarop het kabinet de plannen voor volgend jaar toont.",
+   "niv": 8,
+   "dom": "O",
+   "ook": []
+  },
+  "prioriteit": {
+   "uitleg": "Wat voor jou het eerst komt.",
+   "niv": 7,
+   "dom": "K",
+   "ook": []
+  },
+  "producent": {
+   "uitleg": "Iemand die goederen of diensten maakt.",
+   "niv": 7,
+   "dom": "K",
+   "ook": []
+  },
+  "proeftijd": {
+   "uitleg": "Eerste weken waarin beide kanten meteen mogen stoppen.",
+   "niv": 8,
+   "dom": "W",
+   "ook": []
+  },
+  "progressief tarief": {
+   "uitleg": "Wie meer verdient, betaalt een hoger percentage.",
+   "niv": 9,
+   "dom": "O",
+   "ook": []
+  },
+  "promotie": {
+   "uitleg": "Reclame en acties om meer te verkopen.",
+   "niv": 8,
+   "dom": "K",
+   "ook": []
+  },
+  "protectionisme": {
+   "uitleg": "Eigen bedrijven beschermen tegen buitenlandse concurrentie.",
+   "niv": 9,
+   "dom": "I",
+   "ook": []
+  },
+  "quotum": {
+   "uitleg": "Grens aan de hoeveelheid die een land binnen mag.",
+   "niv": 9,
+   "dom": "I",
+   "ook": []
+  },
+  "rationeel kiezen": {
+   "uitleg": "Voordelen en nadelen tegen elkaar afwegen.",
+   "niv": 8,
+   "dom": "K",
+   "ook": []
+  },
+  "recessie": {
+   "uitleg": "De economie krimpt twee kwartalen op rij.",
+   "niv": 8,
+   "dom": "I",
+   "ook": []
+  },
+  "recyclen": {
+   "uitleg": "Van afval nieuwe grondstof maken.",
+   "niv": 7,
+   "dom": "I",
+   "ook": []
+  },
+  "reële rente": {
+   "uitleg": "Spaaropbrengst na aftrek van de inflatie.",
+   "niv": 9,
+   "dom": "G",
+   "ook": []
+  },
+  "rente": {
+   "uitleg": "Vergoeding voor het lenen of sparen van geld.",
+   "niv": 7,
+   "dom": "G",
+   "ook": []
+  },
+  "rente op rente": {
+   "uitleg": "Ook over eerdere spaaropbrengst krijg je een vergoeding.",
+   "niv": 8,
+   "dom": "G",
+   "ook": []
+  },
+  "reserveren": {
+   "uitleg": "Elke maand geld opzijzetten voor later.",
+   "niv": 8,
+   "dom": "G",
+   "ook": []
+  },
+  "resultatenrekening": {
+   "uitleg": "Overzicht van opbrengsten en kosten over een periode.",
+   "niv": 9,
+   "dom": "W",
+   "ook": []
+  },
+  "ruilmiddel": {
+   "uitleg": "Functie van geld bij het betalen.",
+   "niv": 7,
+   "dom": "G",
+   "ook": []
+  },
+  "saldo": {
+   "uitleg": "Bedrag dat op je rekening staat.",
+   "niv": 7,
+   "dom": "G",
+   "ook": []
+  },
+  "schaarste": {
+   "uitleg": "Je hebt minder middelen dan je nodig hebt voor al je wensen.",
+   "niv": 7,
+   "dom": "K",
+   "ook": []
+  },
+  "schuldhulpverlening": {
+   "uitleg": "Steun van de gemeente bij grote betalingsproblemen.",
+   "niv": 9,
+   "dom": "G",
+   "ook": []
+  },
+  "secundaire sector": {
+   "uitleg": "Fabrieken en bouw.",
+   "niv": 7,
+   "dom": "W",
+   "ook": []
+  },
+  "sociaal dilemma": {
+   "uitleg": "Ieder kiest voor zichzelf en samen is iedereen slechter af.",
+   "niv": 9,
+   "dom": "K",
+   "ook": []
+  },
+  "sociale premie": {
+   "uitleg": "Verplichte bijdrage voor regelingen zoals de AOW.",
+   "niv": 8,
+   "dom": "O",
+   "ook": []
+  },
+  "solidariteit": {
+   "uitleg": "Gezonde en zieke mensen betalen samen.",
+   "niv": 9,
+   "dom": "G",
+   "ook": []
+  },
+  "spreiding": {
+   "uitleg": "Je geld verdelen over verschillende beleggingen.",
+   "niv": 9,
+   "dom": "G",
+   "ook": []
+  },
+  "staatsschuld": {
+   "uitleg": "Alles wat het Rijk nog moet terugbetalen.",
+   "niv": 9,
+   "dom": "O",
+   "ook": []
+  },
+  "subsidie": {
+   "uitleg": "Geld van de overheid om iets te stimuleren.",
+   "niv": 8,
+   "dom": "O",
+   "ook": []
+  },
+  "substitutiegoed": {
+   "uitleg": "Product dat een ander product kan vervangen.",
+   "niv": 9,
+   "dom": "M",
+   "ook": []
+  },
+  "tekort": {
+   "uitleg": "Je geeft meer uit dan er binnenkomt.",
+   "niv": 7,
+   "dom": "G",
+   "ook": []
+  },
+  "tertiaire sector": {
+   "uitleg": "Winkels, vervoer en andere commerciële diensten.",
+   "niv": 7,
+   "dom": "W",
+   "ook": []
+  },
+  "toegevoegde waarde": {
+   "uitleg": "Verkoopopbrengst min ingekochte goederen en diensten.",
+   "niv": 9,
+   "dom": "W",
+   "ook": []
+  },
+  "toeslag": {
+   "uitleg": "Bijdrage van het Rijk aan bijvoorbeeld huur of zorg.",
+   "niv": 7,
+   "dom": "O",
+   "ook": []
+  },
+  "toetredingsdrempel": {
+   "uitleg": "Iets wat het voor nieuwe bedrijven moeilijk maakt om te beginnen.",
+   "niv": 9,
+   "dom": "M",
+   "ook": []
+  },
+  "uitkering": {
+   "uitleg": "Geld van de overheid voor wie geen of te weinig loon heeft.",
+   "niv": 7,
+   "dom": "O",
+   "ook": []
+  },
+  "vacature": {
+   "uitleg": "Baan waarvoor een bedrijf iemand zoekt.",
+   "niv": 8,
+   "dom": "W",
+   "ook": []
+  },
+  "vakbond": {
+   "uitleg": "Vereniging die opkomt voor mensen in loondienst.",
+   "niv": 8,
+   "dom": "W",
+   "ook": []
+  },
+  "vangnet": {
+   "uitleg": "Regeling die voorkomt dat je zonder inkomen zit.",
+   "niv": 8,
+   "dom": "O",
+   "ook": []
+  },
+  "variabele kosten": {
+   "uitleg": "Uitgaven die stijgen als je meer maakt.",
+   "niv": 8,
+   "dom": "W",
+   "ook": []
+  },
+  "vaste kosten": {
+   "uitleg": "Uitgaven die niet veranderen als je meer maakt.",
+   "niv": 8,
+   "dom": "W",
+   "ook": []
+  },
+  "vaste lasten": {
+   "uitleg": "Uitgaven die elke periode terugkomen.",
+   "niv": 7,
+   "dom": "G",
+   "ook": []
+  },
+  "vergrijzing": {
+   "uitleg": "Het aandeel ouderen in de bevolking groeit.",
+   "niv": 9,
+   "dom": "O",
+   "ook": []
+  },
+  "verlies": {
+   "uitleg": "De kosten zijn hoger dan de verkoopopbrengst.",
+   "niv": 7,
+   "dom": "W",
+   "ook": []
+  },
+  "vermogen": {
+   "uitleg": "Wat iemand echt bezit als alle leningen eraf zijn.",
+   "niv": 9,
+   "dom": "G",
+   "ook": []
+  },
+  "verzonken kosten": {
+   "uitleg": "Uitgaven die je niet meer kunt terugkrijgen.",
+   "niv": 9,
+   "dom": "K",
+   "ook": []
+  },
+  "volksverzekering": {
+   "uitleg": "Sociale regeling voor iedereen die hier woont.",
+   "niv": 8,
+   "dom": "O",
+   "ook": []
+  },
+  "volledige mededinging": {
+   "uitleg": "Heel veel aanbieders van precies hetzelfde product.",
+   "niv": 8,
+   "dom": "M",
+   "ook": []
+  },
+  "vraag": {
+   "uitleg": "Hoeveel kopers willen kopen bij een prijs.",
+   "niv": 7,
+   "dom": "M",
+   "ook": []
+  },
+  "vraaglijn": {
+   "uitleg": "Lijn die laat zien hoeveel kopers willen bij elke prijs.",
+   "niv": 8,
+   "dom": "M",
+   "ook": []
+  },
+  "vraagoverschot": {
+   "uitleg": "Kopers willen meer dan er te koop is.",
+   "niv": 8,
+   "dom": "M",
+   "ook": []
+  },
+  "vrager": {
+   "uitleg": "Iemand die iets wil kopen.",
+   "niv": 7,
+   "dom": "M",
+   "ook": []
+  },
+  "vreemde valuta": {
+   "uitleg": "Geld uit een ander land.",
+   "niv": 7,
+   "dom": "I",
+   "ook": []
+  },
+  "vrijhandel": {
+   "uitleg": "Kopen en verkopen tussen landen zonder belemmeringen.",
+   "niv": 9,
+   "dom": "I",
+   "ook": []
+  },
+  "webwinkel": {
+   "uitleg": "Bedrijf dat online verkoopt.",
+   "niv": 7,
+   "dom": "M",
+   "ook": []
+  },
+  "welzijn": {
+   "uitleg": "Hoe gelukkig en gezond je je voelt.",
+   "niv": 7,
+   "dom": "I",
+   "ook": []
+  },
+  "werkgever": {
+   "uitleg": "Iemand die personeel in dienst heeft.",
+   "niv": 7,
+   "dom": "W",
+   "ook": []
+  },
+  "werknemer": {
+   "uitleg": "Iemand die in dienst is bij een baas.",
+   "niv": 7,
+   "dom": "W",
+   "ook": []
+  },
+  "werknemersverzekering": {
+   "uitleg": "Sociale regeling voor mensen in loondienst.",
+   "niv": 8,
+   "dom": "O",
+   "ook": []
+  },
+  "winst": {
+   "uitleg": "Wat overblijft als alle kosten betaald zijn.",
+   "niv": 7,
+   "dom": "W",
+   "ook": []
+  },
+  "wisselkoers": {
+   "uitleg": "Prijs van een munt in een andere munt.",
+   "niv": 8,
+   "dom": "I",
+   "ook": []
+  },
+  "ww": {
+   "uitleg": "Tijdelijk inkomen als je je baan verliest.",
+   "niv": 8,
+   "dom": "O",
+   "ook": []
+  },
+  "zelfvoorziening": {
+   "uitleg": "Iets zelf maken in plaats van het te kopen.",
+   "niv": 7,
+   "dom": "K",
+   "ook": []
+  },
+  "zzp": {
+   "uitleg": "Zelfstandige zonder personeel.",
+   "niv": 9,
+   "dom": "W",
+   "ook": []
+  }
+ }
+}

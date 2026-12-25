@@ -166,3 +166,9 @@
 section.sc-blauw.sc-blok{padding:2.6rem;margin:2.4rem 0}
 .sc-maat.sc-blauw{margin-bottom:2.4rem}
 @media (max-width:640px){section.sc-blauw.sc-blok{padding:1.6rem 1.2rem}}
+/* Kerndoelenkaart (24-12, thread 18) */
+.sc-kd{margin:2.4rem 0}
+.sc-kd-beeld{margin:0}
+.sc-kd-beeld img{width:100%;height:auto;border-radius:14px;border:1px solid #DCE3F5;box-shadow:0 18px 40px -20px rgba(10,18,48,.45)}
+.sc-kd-beeld figcaption{font-size:.85rem;color:#5A6480;margin-top:.5rem}
+@media (max-width:900px){.sc-kd{grid-template-columns:1fr}}

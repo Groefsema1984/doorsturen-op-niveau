@@ -9,7 +9,7 @@ const MAP = path.join(__dirname, '..', 'begrijpend-lezen');
 const ctx = { window: {}, localStorage: { getItem: () => null, setItem: () => {} }, console, module: undefined };
 vm.createContext(ctx);
 for (const f of ['aoede.js', 'bl-teksten.js', 'bl-teksten-vo.js', 'bl.js']) vm.runInContext(fs.readFileSync(path.join(MAP, f), 'utf8'), ctx, { filename: f });
-const D = vm.runInContext('({ vh: Object.keys(BL_VH), teksten: BL_TEKSTEN.map(t => ({ niv: t.niv, soort: t.soort, vh: t.vragen.map(q => q.vh || t.vh) })), micro: BL_MICRO.map(m => ({ niv: m.niv, vh: m.vh })), begrippen: BL_BEGRIPPEN.map(b => ({ id: b.id, naam: b.naam, vanaf: b.vanaf || 0 })), samenvat: (typeof BL_SAMENVAT !== "undefined" ? BL_SAMENVAT : []).map(t => t.niv) })', ctx);
+const D = vm.runInContext('({ vh: Object.keys(BL_VH), teksten: BL_TEKSTEN.map(t => ({ niv: t.niv, soort: t.soort, thema: t.thema, vh: t.vragen.map(q => q.vh || t.vh) })), micro: BL_MICRO.map(m => ({ niv: m.niv, vh: m.vh })), begrippen: BL_BEGRIPPEN.map(b => ({ id: b.id, naam: b.naam, vanaf: b.vanaf || 0 })), samenvat: (typeof BL_SAMENVAT !== "undefined" ? BL_SAMENVAT : []).map(t => t.niv) })', ctx);
 
 const DOEL = { '2A': 'Begrip van zakelijke en literaire teksten', '2B': 'Evalueren van en reflecteren op zakelijke en literaire teksten',
   '2C': 'De betrouwbaarheid van verschillende bronnen verkennen', '3C': 'Schrijven om kennis op te bouwen', '6A': 'De relatie tussen vorm en betekenis van taal',
@@ -30,6 +30,8 @@ for (const n of nivs) {
     const ks = VH[vh].concat(fictie && ['structuur', 'infereren'].includes(vh) ? ['9A'] : []);   // verhalen en gedichten: inzicht in verhalende teksten
     lds[`niv${n}.${vh}`] = n <= 8 ? { kd: kd(n, ks), ref: REF(n) } : { kd: [], ref: REF(n), ex: 'examenprogramma Nederlands, domein leesvaardigheid' };
   }
+  // Twee bronnen vergelijken (kerndoelenadvies 24-12, punt 3): maker, doel, datum, feit en mening, perspectief, betrouwbaarheid
+  if (D.teksten.some(t => t.niv === n && t.thema === 'bronnen')) lds[`niv${n}.bronnen`] = n <= 8 ? { kd: kd(n, ['2A', '2B', '2C']), ref: REF(n) } : { kd: [], ref: REF(n), ex: 'examenprogramma Nederlands, domein leesvaardigheid' };
   lds[`niv${n}.plezier`] = n <= 8 ? { kd: kd(n, ['8A', '8B']), ref: REF(n) } : { kd: [], ref: REF(n), ex: 'examenprogramma Nederlands, domein literatuur (leesplezier)' };
 }
 for (const n of [...new Set(D.samenvat)].sort((a, b) => a - b)) lds[`niv${n}.samenvatten`] = n <= 8 ? { kd: kd(n, ['2A', '3C']), ref: REF(n) } : { kd: [], ref: REF(n), ex: 'examenprogramma Nederlands, domein leesvaardigheid' };
@@ -40,7 +42,7 @@ for (const b of D.begrippen) lds[`examen.${b.id}`] = { kd: kd(7, BEGRIP[b.id] ||
 
 const KD = {}; for (const [k, v] of Object.entries(DOEL)) { KD['PO-' + k] = v; KD['VO-' + k] = v } for (const [k, v] of Object.entries(DOEL_VO)) KD['VO-' + k] = v;
 const out = { versie: '2026', vak: 'begrijpend-lezen', bron: 'Besluit vernieuwde kerndoelen Nederlands en rekenen-wiskunde, Stb. 2026, 198 (https://zoek.officielebekendmakingen.nl/stb-2026-198.html)',
-  toelichting: 'Leerdoel = niveau x deelvaardigheid (niv5.signaal), examenbegrip (examen.tekstdoel), samenvatten of lezen voor je plezier. Niveau 1-6 basisschool (PO-codes), 7-8 onderbouw vo (VO-codes), 9-12 bovenbouw: examenprogramma, geen kerndoelen. Codes zoals bij Taal op Niveau.',
+  toelichting: 'Leerdoel = niveau x deelvaardigheid (niv5.signaal), examenbegrip (examen.tekstdoel), samenvatten, twee bronnen vergelijken (niv5.bronnen) of lezen voor je plezier. Niveau 1-6 basisschool (PO-codes), 7-8 onderbouw vo (VO-codes), 9-12 bovenbouw: examenprogramma, geen kerndoelen. Codes zoals bij Taal op Niveau.',
   leerdoelen: lds, kerndoelen: KD };
 const doel = path.join(MAP, 'kerndoelen', 'koppeling.json'), tekst = JSON.stringify(out, null, 1) + '\n';
 const fouten = Object.entries(lds).filter(([id, l]) => /^niv[1-8]\./.test(id) && !l.kd.length).map(([id]) => id)
