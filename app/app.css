@@ -147,21 +147,27 @@ button{font:inherit}
 .s-slimblok{margin:0 0 14px}
 .s-slimgroot{display:flex;align-items:center;gap:14px;border-radius:16px;padding:14px 16px;background:linear-gradient(125deg,#F28C28,#E0701A);color:#2B1400;text-decoration:none;box-shadow:var(--on-schaduw);transition:transform .15s}
 .s-slimgroot:hover{transform:translateY(-2px)}
-.s-slimgroot.klaar{background:linear-gradient(125deg,#1F6B2A,#17561F);color:#fff}
+.s-slimgroot.klaar{background:linear-gradient(125deg,#F28C28,#E0701A)}   /* Sander 25-12: balk blijft oranje, ook als hij klaar is */
 .s-slimfeest{margin:0 0 10px;padding:14px 16px;border-radius:14px;background:#E6F4E8;border:2px solid #2E8A3B;color:#14411B;font-size:1.05rem}
 .s-slimfeest b{font-family:var(--on-kop);font-size:1.25rem;margin-right:4px}
 .s-slimgroot{flex-wrap:wrap}
 .s-week{display:flex;margin-left:auto}
 .s-weekdagen{display:flex;gap:6px;align-items:flex-start}
 .s-dag{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.75rem;font-weight:700;min-width:30px}
-.s-dagbol{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px solid rgba(43,20,0,.45);background:rgba(255,255,255,.55);font-weight:800;font-size:1rem;color:#14411B}
-.s-dag.ok .s-dagbol{background:#2E8A3B;border-color:#fff;color:#fff}
+.s-dagbol{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px solid rgba(43,20,0,.7);background:rgba(255,255,255,.55);font-weight:800;font-size:1rem;color:#14411B}
+.s-dag.ok .s-dagbol{background:#1E7B30;border-color:#fff;color:#fff;border-radius:9px;font-size:1.25rem;box-shadow:0 2px 0 rgba(0,0,0,.25)}   /* afgerond: groen vierkant met wit vinkje, zoals ✅ */
 .s-dag.nu .s-dagbol{border-width:3px;border-color:#0C1D48}
-.s-teller{margin-left:6px}.s-teller .s-dagbol{background:#FFD23F;border-color:#0C1D48;color:#0C1D48;font-size:.9rem;width:34px;height:34px}
-.s-slimgroot.klaar .s-dagbol{border-color:rgba(255,255,255,.8)}.s-slimgroot.klaar .s-dag.ok .s-dagbol{background:#fff;color:#17561F;border-color:#fff}.s-slimgroot.klaar .s-dag.nu .s-dagbol{border-color:#FFD23F}
-@media (max-width:620px){.s-week{flex-basis:100%;justify-content:flex-end}.s-slimgroot>.s-pijl{display:none}.s-weekdagen{gap:3px}.s-dag{min-width:28px}.s-dagbol{width:28px;height:28px}}
+.s-teller{position:relative;margin-left:12px;padding-left:12px;border-left:2px dashed rgba(43,20,0,.45);font-size:.85rem}
+/* Sander 25-12: teller als ster met het getal erin, iets groter */
+.s-teller .s-dagbol{position:relative;width:80px;height:80px;border:0;border-radius:0;background:none;color:#0C1D48;font-size:1.4rem;font-weight:800;margin-top:-26px;margin-bottom:-4px;filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 2px #fff) drop-shadow(0 2px 1px rgba(0,0,0,.3))}
+.s-teller .s-dagbol::before{content:"";position:absolute;inset:0;z-index:0;background:#0C1D48;clip-path:polygon(50.0% 4.0%,65.9% 32.2%,97.6% 38.5%,75.7% 62.3%,79.4% 94.5%,50.0% 81.0%,20.6% 94.5%,24.3% 62.3%,2.4% 38.5%,34.1% 32.2%)}
+.s-teller .s-dagbol::after{content:"";position:absolute;inset:4px;z-index:0;background:#FFD23F;clip-path:polygon(50.0% 4.0%,65.9% 32.2%,97.6% 38.5%,75.7% 62.3%,79.4% 94.5%,50.0% 81.0%,20.6% 94.5%,24.3% 62.3%,2.4% 38.5%,34.1% 32.2%)}
+.s-teller .s-dagbol>b{position:relative;z-index:1;margin-top:8px}
+
+@media (max-width:620px){.s-week{flex-basis:100%;justify-content:flex-end}.s-slimgroot>.s-pijl{display:none}.s-weekdagen{gap:3px}.s-dag{min-width:28px}.s-dagbol{width:28px;height:28px}.s-teller .s-dagbol{width:66px;height:66px;margin-top:-20px;font-size:1.2rem}.s-teller{margin-left:8px;padding-left:8px}}
 .s-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .s-slimic{display:grid;place-items:center;width:56px;height:56px;flex:none;border-radius:14px;background:rgba(255,255,255,.35)}
+.s-slimgroot.klaar .s-slimic{background:#1E7B30;color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.25)}
 .s-slimic.groot{margin:0 auto 10px;width:72px;height:72px;background:#FDEBD8;color:#C8651A}
 .s-slimic.groot svg{width:48px;height:48px}
 .s-slimtekst{display:flex;flex-direction:column;gap:4px;flex:1}
@@ -246,3 +252,10 @@ body.k-klas .k-film{max-width:520px}
 .s-demo p{margin:6px 0 0}
 .s-demoknoppen{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
 .k-fotobron{margin:0 auto 6px;text-align:center;font-size:.72rem;color:var(--on-zacht,#5b6478)}
+.s-teller .s-dagbol>b.lang{font-size:1rem}
+/* +1 bij afronden: ster springt even op (niet bij minder beweging) */
+.s-plus{position:absolute;top:-22px;right:-6px;z-index:2;background:#1E7B30;color:#fff;font-weight:800;font-size:.8rem;border-radius:999px;padding:1px 7px;border:2px solid #fff}
+@media (prefers-reduced-motion:no-preference){.s-teller.plus .s-dagbol{animation:sSterOp .9s ease-out 2}.s-plus{animation:sPlusOp 1.8s ease-out}}
+@keyframes sSterOp{0%{transform:scale(1)}35%{transform:scale(1.25) rotate(-8deg)}70%{transform:scale(.95)}100%{transform:scale(1)}}
+@keyframes sPlusOp{0%{opacity:0;transform:translateY(8px)}25%{opacity:1;transform:translateY(0)}100%{opacity:1}}
+@media (max-width:380px){.s-slimgroot{padding:12px}.s-weekdagen{gap:1px}.s-dag{min-width:23px;font-size:.7rem}.s-dagbol{width:23px;height:23px;font-size:.8rem}.s-dag.ok .s-dagbol{border-radius:7px}.s-teller{margin-left:3px;padding-left:5px}.s-teller .s-dagbol{width:54px;height:54px;margin-top:-15px;font-size:1rem}.s-teller .s-dagbol>b.lang{font-size:.78rem}.s-plus{right:0;top:-20px;font-size:.7rem;padding:0 5px}}

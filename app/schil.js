@@ -227,7 +227,7 @@ function schilWeekBalk(){
   let n = 0;
   const dagen = namen.map((nm, i) => { const ok = week.includes(schilDatum(i - terug)); if (ok) n++;
     return `<span class="s-dag${ok ? ' ok' : ''}${i === terug ? ' nu' : ''}"><span class="s-dagbol">${ok ? '✓' : ''}</span>${nm}</span>` }).join('');
-  return `<span class="s-week"><span class="s-weekdagen" aria-hidden="true">${dagen}<span class="s-dag s-teller"><span class="s-dagbol">${tel}</span>keer</span></span><span class="s-vh">Deze week ${n} van de 7 dagen afgerond. In totaal ${tel} keer afgerond.</span></span>`;
+  return `<span class="s-week"><span class="s-weekdagen" aria-hidden="true">${dagen}<span class="s-dag s-teller${/[?&]slimklaar=1/.test(schilSlimVan) ? ' plus' : ''}">${/[?&]slimklaar=1/.test(schilSlimVan) ? '<span class="s-plus">+1</span>' : ''}<span class="s-dagbol"><b${tel >= 100 ? ' class=lang' : ''}>${tel}</b></span>keer</span></span><span class="s-vh">Deze week ${n} van de 7 dagen afgerond. In totaal ${tel} keer afgerond.</span></span>`;
 }
 // terug uit een vak na de hele Slimme Start: vinkje voor vandaag en een compliment
 let schilSlimVan = '';
