@@ -106,7 +106,7 @@ function blSlimBalk(){
     b = document.createElement('a'); b.id = 'opnSlim'; b.className = 'bl-slim'; b.setAttribute('role', 'status');
     /* strook in de pagina onder de kop: zwevend viel de klok over de naamknop (iPad) en over antwoorden (iPhone, meldingen 25-12) */
     b.onclick = e => { if (Date.now() < blSlimTot()) { e.preventDefault(); return } b.href = klaarUrl(); ['opn-slim-tot', 'opn-slim-deel', 'opn-slim-volgend'].forEach(k => blSes(k, null)); localStorage.removeItem('opn-slimrest-bl') };
-    const kop = document.querySelector('body > header, body > .app-kop');
+    const kop = document.querySelector('body>header,body>.app-kop');
     if (kop && kop.parentNode === document.body) kop.after(b); else document.body.insertBefore(b, document.body.firstChild);
     setInterval(blSlimBalk, 20000);
   }
