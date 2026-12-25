@@ -24,7 +24,7 @@
   const br = (t, n) => `<span class="br"><i>${t}</i><i>${n}</i></span>`;
   const mc = (goed, fout) => schud([goed, ...fout.filter((f, i, a) => f !== goed && a.indexOf(f) === i)].slice(0, 4));
   function tabel(kop, rijen) {
-    return `<table class="p-tabel"><thead><tr>${kop.map(k => `<th>${k}</th>`).join('')}</tr></thead><tbody>${rijen.map(rij => `<tr>${rij.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    return `<div class="p-tabelwrap" tabindex="0" role="region" aria-label="Tabel"><table class="p-tabel"><thead><tr>${kop.map(k => `<th>${k}</th>`).join('')}</tr></thead><tbody>${rijen.map(rij => `<tr>${rij.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   }
   function staaf(titel, labels, waarden, eenheid) {
     const max = Math.max(...waarden), stap = max > 50 ? (max > 200 ? 50 : 10) : (max > 20 ? 5 : 2), top = Math.ceil(max / stap) * stap;

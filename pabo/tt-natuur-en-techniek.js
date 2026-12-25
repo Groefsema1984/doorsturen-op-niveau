@@ -157,7 +157,7 @@
     'Via de navelstreng en de placenta krijgt het kind voedsel en zuurstof. Het vruchtwater beschermt het kind tegen stoten.');
   mc('B.5.2', 'b', 'Wat heeft een zaadje nodig om te ontkiemen?', 'Water, zuurstof en een geschikte temperatuur', ['Licht, mest en voedingsstoffen uit de grond eromheen', 'Licht, water en een warme, droge plek', 'Koolstofdioxide, zonlicht en zand'],
     'De meeste zaden ontkiemen ook in het donker: ze teren eerst op hun eigen reservevoedsel. Licht hebben ze pas nodig als er blaadjes zijn.');
-  vo('B.5.3', 'Zet de levenscyclus van een vlinder in de goede volgorde.', ['Eitje', 'Rups', 'Pop', 'Vlinder'],
+  vo('B.5.3', 'Zet de levenscyclus van een vlinder in de goede volgorde. Begin bij het eitje.', ['Eitje', 'Rups', 'Pop', 'Vlinder'],
     'Een vlinder heeft een volledige gedaanteverwisseling: ei, larve (rups), pop en volwassen dier.');
   mc('B.5.3', 't', 'Welk insect heeft een onvolledige gedaanteverwisseling, dus zonder popstadium?', 'Een sprinkhaan', ['Een vlinder', 'Een lieveheersbeestje', 'Een mug'],
     'Een jonge sprinkhaan (nimf) lijkt al op de volwassen sprinkhaan en vervelt een paar keer. Vlinders, kevers en muggen hebben een popstadium.');
@@ -407,7 +407,7 @@
     'In een voedselweb met veel verbindingen kan een rover ander voedsel zoeken als één prooisoort wegvalt.');
   mc('B.5.2', 'v', 'Wat laat deze proef zien?', 'Zaadjes hebben een geschikte temperatuur nodig om te kiemen.', ['Zaadjes hebben licht nodig om te kiemen.', 'Zaadjes hebben geen water nodig om te kiemen.', 'In de koelkast is te weinig zuurstof om te kiemen.'],
     'Beide plekken zijn donker en de zaadjes hebben allebei water. Alleen de temperatuur verschilt. Dus de temperatuur maakt het verschil.', { ctx: 'Sanne legt tuinkerszaadjes op nat watten in een donkere doos in de klas en in de koelkast. Alleen de zaadjes in de klas kiemen.' });
-  vo('B.5.3', 'Zet de levenscyclus van de kikker in de goede volgorde.', ['Eitjes (kikkerdril)', 'Kikkervisje met kieuwen', 'Kikkervisje met poten', 'Jonge kikker'],
+  vo('B.5.3', 'Zet de levenscyclus van de kikker in de goede volgorde. Begin bij de eitjes.', ['Eitjes (kikkerdril)', 'Kikkervisje met kieuwen', 'Kikkervisje met poten', 'Jonge kikker'],
     'Een kikker heeft een gedaanteverwisseling. Het kikkervisje leeft in het water en ademt met kieuwen. De kikker ademt met longen en door zijn huid.');
   mc('B.5.4', 't', 'Waarom leggen vissen zoals de haring duizenden eitjes?', 'Ze zorgen niet voor de eitjes, en de meeste worden opgegeten.', ['De eitjes zijn zo klein dat er heel veel nodig zijn voor één vis.', 'Het mannetje eet de helft van de eitjes op.', 'Uit één eitje komen nooit vissen.'],
     'Dieren die weinig broedzorg geven, krijgen veel nakomelingen. Dieren die goed voor hun jongen zorgen, zoals zoogdieren, krijgen er weinig.');
@@ -920,7 +920,7 @@
   BRONNEN.forEach(([v, g, b]) => { const q = V.find(x => x.v === v && String(x.goed) === g); if (q) Object.assign(q, b); else (window.TT_BRONFOUT = window.TT_BRONFOUT || []).push(v); });
   const TWEELING = [["Waarom hebben geslachtscellen de helft van het gewone aantal chromosomen?","Waarom hebben geslachtscellen maar de helft van het aantal chromosomen?"],
     ["Hoe lang is de veer met 250 g eraan?","Hoe lang wordt de veer waarschijnlijk met 250 g eraan?"],
-    ["Zet de levenscyclus van de kikker in de goede volgorde.","Zet de ontwikkeling van een kikker in de goede volgorde."],
+    ["Zet de levenscyclus van de kikker in de goede volgorde. Begin bij de eitjes.","Zet de ontwikkeling van een kikker in de goede volgorde."],
     ["Welke energiebron is duurzaam?","Welke energiebron is niet duurzaam?"],
     ["Hoe groot is de druk op de vloer?","Een kist met een gewicht van 600 N staat op een vlak van 0,2 m². Hoe groot is de druk op de grond?"],
     ["Waarom kiezen ontwerpers voor driehoeken?","Waarom zie je in kranen en bruggen veel driehoeken?"],

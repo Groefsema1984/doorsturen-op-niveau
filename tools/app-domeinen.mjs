@@ -12,8 +12,14 @@ if (!urls.length) { console.error('✗ geen vak-adressen gevonden in app/schil.j
 let cfg;
 if (process.argv[2]) cfg = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 else {
-  const r = await fetch(BRON);
-  if (!r.ok) { console.error('✗ kan app-instellingen niet ophalen: ' + r.status); process.exit(1); }
+  // raw.githubusercontent.com geeft soms even een 5xx: tot 5 keer proberen, met oplopende wachttijd.
+  let r, fout;
+  for (let poging = 1; poging <= 5; poging++) {
+    try { r = await fetch(BRON); fout = null; } catch (e) { r = null; fout = e.message; }
+    if (r && (r.ok || r.status < 500)) break;
+    if (poging < 5) await new Promise(k => setTimeout(k, poging * 3000));
+  }
+  if (!r || !r.ok) { console.error('✗ kan app-instellingen niet ophalen: ' + (r ? r.status : fout)); process.exit(1); }
   cfg = await r.json();
 }
 const mag = new Set(cfg.server?.allowNavigation || []);
