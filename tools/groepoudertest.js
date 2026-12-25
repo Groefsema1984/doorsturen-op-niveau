@@ -50,6 +50,7 @@ ok(opslag['opn-groep'] === '8' && ctx.schilMoetKlasKiezen(), 'groep 7, twee jaar
 opslag = { 'opn-groep': '8', 'opn-groep-jaar': String(nu) }; ok(!ctx.schilMoetKlasKiezen(), 'groep 8 in dit schooljaar: nog niets kiezen');
 ok(/id="sNogG8">Ik zit nog in groep 8</.test(src), 'de klas-1-vraag heeft een uitweg voor wie in groep 8 blijft');
 opslag = { 'opn-groep': '8', 'opn-vakken': JSON.stringify({ rekenen: 'x' }), 'opn-kies-klas': '1', 'opn-klas-later': new Date().toDateString() }; ok(!ctx.schilMoetKlasKiezen(), 'met account en "nog in groep 8": vandaag niet opnieuw vragen');
+ok(/if \(j\.kiesKlas && schilMoetKlasKiezen\(\)\) schilKlasKiesDlg\(\)/.test(src), 'na het synchroniseren komt de klas-1-vraag niet terug als het kind vandaag "nog in groep 8" koos');
 opslag = { 'opn-groep': '12', 'opn-groep-niveau': 'vmbo', 'opn-groep-jaar': String(nu - 1) }; ctx.schilGroepJaarwissel(); ok(opslag['opn-groep'] === '12', 'vmbo klas 4 blijft staan (laatste leerjaar)');
 opslag = { 'opn-groep': '12', 'opn-groep-niveau': 'havo', 'opn-groep-jaar': String(nu - 1) }; ctx.schilGroepJaarwissel(); ok(opslag['opn-groep'] === '13', 'havo klas 4 wordt klas 5');
 opslag = { 'opn-groep': '5', 'opn-groep-bron': 'ouder', 'opn-groep-jaar': String(nu - 1), 'opn-vakken': JSON.stringify({ rekenen: 'x' }) }; ctx.schilGroepJaarwissel(); ok(opslag['opn-groep'] === '5', 'met een account en een groep van de ouder doet de server het, niet het apparaat');

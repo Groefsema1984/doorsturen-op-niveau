@@ -862,7 +862,7 @@ async function schilVakkenBij(){
     if (!r.ok || !j.sleutels) return;
     if (j.groep) { const was = schilGroep(); schilGroepVanOuder(j.groep); if (schilGroep() !== was) schilScherm() }
     try { if (j.kiesKlas) localStorage.setItem('opn-kies-klas', '1'); else localStorage.removeItem('opn-kies-klas') } catch (e) {}
-    if (j.kiesKlas) schilKlasKiesDlg();
+    if (j.kiesKlas && schilMoetKlasKiezen()) schilKlasKiesDlg();   /* niet als het kind vandaag 'nog in groep 8' koos (keuring 16) */
     let n = 0;
     for (const a in j.sleutels) { const v = SCHIL_VAKKEN.find(x => x.id === a); if (!v || sl[a]) continue; sl[a] = { i: j.sleutels[a].i, t: j.sleutels[a].t }; vk[a] = v.url; n++ }
     if (!n) return;
