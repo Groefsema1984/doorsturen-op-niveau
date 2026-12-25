@@ -37,6 +37,22 @@ opslag['opn-slimlaatst'] = JSON.stringify({ v: 'topo', d: ctx.datum(-2) });
 delete opslag['opn-slimdag']; p = ctx.plan(OPEN, VG); ok(p.een.id === 'topo', 'eergisteren Topo: vandaag mag Topo weer');
 delete opslag['opn-slimdag']; p = ctx.plan(OPEN, VG); const p2 = ctx.plan(OPEN, { rekenen: { t: 1, h: 0 }, taal: { t: 2, h: 0 }, topo: { t: 3, h: 99 } });
 ok(p2.een.id === p.een.id && p2.twee.id === p.twee.id, 'de keuze staat vast voor de hele dag (opnieuw laden geeft hetzelfde herhaalvak)');
+// nog een keer op dezelfde dag (Sander 25-12): andere vakken, ster telt door
+zetDag(new Date(2026, 11, 30, 9)); delete opslag['opn-slimdag']; delete opslag['opn-slimlaatst'];
+const OPEN5 = { rekenen: 'x', taal: 'x', topo: 'x', engels: 'x', lezen: 'x' }, VG5 = { rekenen: { t: 5, h: 3 }, taal: { t: 4, h: 2 }, topo: { t: 3, h: 9 }, engels: { t: 2, h: 0 }, lezen: { t: 1, h: 0 } };
+const r1 = ctx.plan(OPEN5, VG5), tA = ctx.teller();
+opslag['opn-slimbezig'] = String(ctx.Date.now()); zoek = '?slimklaar=1'; ctx.klaar();
+const r2 = ctx.plan(OPEN5, VG5);
+ok(ctx.teller() === tA + 1 && ![r1.een.id, r1.twee.id].includes(r2.een.id) && ![r1.een.id, r1.twee.id].includes(r2.twee.id) && r2.een.id !== r2.twee.id,
+  'tweede Slimme Start vandaag: ander herhaalvak en ander nieuw vak (' + r1.een.id + '+' + r1.twee.id + ' -> ' + r2.een.id + '+' + r2.twee.id + '), ster telt door');
+ok(ctx.plan(OPEN5, VG5).een.id === r2.een.id, 'die tweede keuze staat daarna weer vast (opnieuw laden)');
+opslag['opn-slimbezig'] = String(ctx.Date.now()); zoek = '?slimklaar=1'; ctx.klaar();
+const r3 = ctx.plan(OPEN5, VG5), alle = [r1.een.id, r1.twee.id, r2.een.id, r2.twee.id, r3.een.id, r3.twee.id];
+ok(ctx.teller() === tA + 2 && alle.filter(x => x === r3.een.id).length === 1 && Object.keys(OPEN5).every(k => alle.includes(k)), 'derde keer: het laatste vak, daarna komen alle vakken weer aan de beurt');
+opslag['opn-slimbezig'] = String(ctx.Date.now()); zoek = '?slimklaar=1'; ctx.klaar();
+const r4 = ctx.plan(OPEN5, VG5); ok(!!r4.een && !!r4.twee, 'vierde keer: weer een plan (alle vakken mogen weer)');
+zetDag(new Date(2026, 11, 31, 9)); ctx.plan(OPEN5, VG5);
+const pDag = JSON.parse(opslag['opn-slimdag'] || '{}'); ok(!(pDag.gehad || []).length, 'een nieuwe dag begint zonder vakken die al geweest zijn');
 zetDag(new Date(2026, 11, 29, 8)); const t0 = ctx.teller(); zoek = '?slimklaar=1'; delete opslag['opn-slimbezig'];
 ok(ctx.klaar() === false && ctx.teller() === t0, 'alleen ?slimklaar=1 zonder echte start telt niet');
 opslag['opn-slimbezig'] = String(ctx.Date.now() - 4 * 3600000); zoek = '?slimklaar=1';

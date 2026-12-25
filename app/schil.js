@@ -190,16 +190,22 @@ function schilSlimPlan(OPEN, VG){
   const t = v => (VG[v.id] && VG[v.id].t) || 0, h = v => (VG[v.id] && VG[v.id].h) || 0;
   // de keuze staat vast voor de hele dag, ook als het startscherm opnieuw laadt (keuring 16 SB5)
   let vast = null; try { vast = JSON.parse(localStorage.getItem('opn-slimdag') || 'null') } catch (e) {}
-  if (vast && vast.d === schilDatum(0)) { const e = open.find(v => v.id === vast.een), w = open.find(v => v.id === vast.twee); if (e && w) return { een: e, twee: w } }
-  let een = open.slice().sort((a, b) => (h(b) - h(a)) || (t(a) - t(b)))[0];
+  if (vast && vast.d !== schilDatum(0)) vast = null;
+  if (vast && vast.een) { const e = open.find(v => v.id === vast.een), w = open.find(v => v.id === vast.twee); if (e && w) return { een: e, twee: w } }
+  // Nog een Slimme Start op dezelfde dag (Sander 25-12): de vakken die vandaag al aan de beurt waren, komen pas terug
+  // als alle open vakken geweest zijn. Zo herhaal je in een ander vak en krijg je nieuwe stof in weer een ander vak.
+  let gehad = (vast && Array.isArray(vast.gehad)) ? vast.gehad : [];
+  let kies = open.filter(v => !gehad.includes(v.id));
+  if (!kies.length) { gehad = []; kies = open; }
+  let een = kies.slice().sort((a, b) => (h(b) - h(a)) || (t(a) - t(b)))[0];
   // niet twee dagen achter elkaar hetzelfde herhaalvak, als er in een ander vak ook iets te herhalen is (Sander 25-12)
   const laatst = schilSlimLaatst();
   if (laatst && laatst.v === een.id && laatst.d === schilDatum(-1)) {
-    const ander = open.filter(v => v !== een && h(v) > 0).sort((a, b) => (h(b) - h(a)) || (t(a) - t(b)))[0];
+    const ander = kies.filter(v => v !== een && h(v) > 0).sort((a, b) => (h(b) - h(a)) || (t(a) - t(b)))[0];
     if (ander) een = ander;
   }
-  const twee = open.filter(v => v !== een).sort((a, b) => t(a) - t(b))[0] || een;
-  try { localStorage.setItem('opn-slimdag', JSON.stringify({ d: schilDatum(0), een: een.id, twee: twee.id })) } catch (e) {}
+  const twee = kies.filter(v => v !== een).sort((a, b) => t(a) - t(b))[0] || open.filter(v => v !== een).sort((a, b) => t(a) - t(b))[0] || een;
+  try { localStorage.setItem('opn-slimdag', JSON.stringify({ d: schilDatum(0), een: een.id, twee: twee.id, gehad })) } catch (e) {}
   return { een, twee };
 }
 function schilSlimBlok(OPEN, VG){
@@ -209,7 +215,7 @@ function schilSlimBlok(OPEN, VG){
   const klaar = schilSlimWeek().includes(schilDatum(0)), feest = /[?&]slimklaar=1/.test(schilSlimVan);
   return `<div class="s-slimblok">${feest ? `<div class="s-slimfeest" id="sSlimFeest" role="status" tabindex="-1"><b>🎉 Goed gedaan!</b> Je hebt de Slimme Start afgerond.</div>` : ''}<a class="s-slimgroot${klaar ? ' klaar' : ''}" id="sSlimGroot" data-een="${p.een.id}" data-twee="${p.twee.id}" href="${esc(href)}">
     <span class="s-slimic" aria-hidden="true">${klaar ? schilVinkSvg() : schilKlokSvg()}</span>
-    <span class="s-slimtekst"><b>${klaar ? 'Slimme Start: vandaag gedaan!' : 'Slimme Start · 20 minuten'}</b><small>10 minuten herhalen bij ${esc(p.een.naam)}, daarna 10 minuten nieuwe stof bij ${esc(p.twee.naam)}.</small></span>
+    <span class="s-slimtekst"><b>${klaar ? 'Vandaag gedaan! Nog een keer?' : 'Slimme Start · 20 minuten'}</b><small>10 minuten herhalen bij ${esc(p.een.naam)}, daarna 10 minuten nieuwe stof bij ${esc(p.twee.naam)}.</small></span>
     ${schilWeekBalk()}<span class="s-pijl" aria-hidden="true">→</span></a>
     <button class="s-watis" id="sWatIs">Wat is Slimme Start?</button></div>`;
 }
@@ -246,6 +252,9 @@ function schilSlimKlaar(){
     localStorage.setItem('opn-slimweek', JSON.stringify(l));
     // teller: hoe vaak de Slimme Start in totaal is afgemaakt; telt alleen op, nooit terug (Sander 25-12)
     localStorage.setItem('opn-slimteller', String(schilSlimTeller() + 1));
+    // nog een keer vandaag: de vakken van deze ronde zijn geweest, de volgende ronde kiest andere vakken
+    const dag = JSON.parse(localStorage.getItem('opn-slimdag') || 'null');
+    if (dag && dag.d === vandaag && dag.een) localStorage.setItem('opn-slimdag', JSON.stringify({ d: vandaag, gehad: [...new Set((dag.gehad || []).concat([dag.een, dag.twee]))] }));
   } catch (e) {}
   return true;
 }
