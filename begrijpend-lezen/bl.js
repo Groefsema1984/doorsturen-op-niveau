@@ -298,7 +298,9 @@ function instapVerder(s){
   if (fase === 'begin' && s.goed >= 4) return startInstap(1, 'a', mis, { vorige: s.goed, vorigeN: s.rij.length });
   B.begin = fase === 'begin';
   if (fase === 'a' && s.goed >= 4 && instapTekst(niv + 1)) return startInstap(niv + 1, 'b', mis, { vorige: s.goed, vorigeN: s.rij.length });
-  const uit = fase === 'b' ? (s.goed >= 4 ? niv : niv - 1) : s.goed <= 2 && niv > 1 ? niv - 1 : niv;
+  const gemeten = fase === 'b' ? (s.goed >= 4 ? niv : niv - 1) : s.goed <= 2 && niv > 1 ? niv - 1 : niv;
+  // instaptoets opnieuw (onder Niveaus): alleen omhoog, nooit onder het niveau dat het kind al had (keuring 16, balk-groep)
+  const uit = B.instapWas ? Math.max(gemeten, B.instapWas) : gemeten; delete B.instapWas;
   B.niv = uit; if (uit > start) B.hoogst = Math.max(B.hoogst || 0, uit);
   B.instap = { d: new Date().toISOString().slice(0, 10), g: B.groep, niv: uit };
   mis.forEach(m => { const x = vhVan(m.vh); x.stap = 0; x.due = nu() + BL_RITME[0] * BL_DAG });

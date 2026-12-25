@@ -19,6 +19,8 @@ const blInstapKan = () => !!B.groep && !(typeof blTestAan === 'function' && blTe
 // nog niet gedaan: nooit gedaan, overgeslagen, of gedaan in een andere groep
 const blInstapOpen = () => blInstapKan() && (!B.instap || B.instap.overgeslagen || B.instap.g !== B.groep);
 function blInstapStart(){
+  // opnieuw: de uitslag kan het niveau niet laten zakken (zie instapVerder in bl.js)
+  B.instapWas = blInstapOpen() ? 0 : Math.max(B.niv || 0, B.hoogst || 0);
   if (B.groep === 3 && instapBegin()) return startInstap(1, 'begin', []);
   startInstap(blInstapBeginNiv(), 'a', []);
 }

@@ -35,6 +35,13 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   const r4=await p.evaluate(()=>!!document.querySelector('#blInstapKaart')); ok(!r4,'gedaan: niet meer bovenaan het Dashboard');
   await p.click('.bl-balk [data-balk="niveaus"]'); const r5=await p.evaluate(()=>(document.querySelector('#blInstapKaart')||{}).textContent||'');
   ok(/opnieuw/.test(r5),'gedaan: onder Niveaus "Doe de instaptoets opnieuw"');
+  // opnieuw: alleen omhoog (keuring 16): alles fout op de instaptoets laat niveau 5 staan
+  const r6=await p.evaluate(()=>{ B=Object.assign(blLeeg(),{groep:5,niv:5,hoogst:5,instap:{d:'2026-12-01',g:5,niv:5}}); blNiveaus(); document.getElementById('blInstapKaart').click();
+    SES.goed=0; instapVerder(SES); return B.niv });
+  ok(r6===5,'instaptoets opnieuw met alles fout: niveau blijft 5 ('+r6+')');
+  const r7=await p.evaluate(()=>{ B=Object.assign(blLeeg(),{groep:5,niv:3,hoogst:3}); blBewaar(); blInstapStart(); SES.goed=0; instapVerder(SES); return B.niv });
+  ok(r7===2,'eerste instaptoets met alles fout: wel een niveau lager ('+r7+')');
+  await p.evaluate(()=>{ B.instap={d:'2026-12-25',g:5,niv:3}; thuis() });
   // overgeslagen telt als niet gedaan
   await p.evaluate(()=>{ B.instap={d:'2026-12-25',g:5,niv:3,overgeslagen:true}; thuis() }); ok(await p.evaluate(()=>!!document.querySelector('#blInstapKaart')),'overgeslagen: weer bovenaan het Dashboard');
   // Foutenbank: herhalen staat klaar
