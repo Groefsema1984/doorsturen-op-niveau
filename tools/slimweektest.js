@@ -76,20 +76,29 @@ ok(/if \(slimKlaar\)/.test(src) && /Goed gedaan!<\/b> Je hebt de Slimme Start af
   let h = ctx.blok(O, V);
   ok(/href="https:\/\/vak.nl\/rekenen\/\?slim=10&amp;deel=herhaal|href="https:\/\/vak.nl\/rekenen\/\?slim=10&deel=herhaal/.test(h) && /Slimme Start · 20 minuten/.test(h), 'gewoon: 10 minuten herhalen');
   zoek = '?slimrest=240&slimdeel=herhaal'; h = ctx.blok(O, V);
-  ok(zoek === '' && /vak.nl\/rekenen\/\?slims=240&deel=herhaal&volgend=/.test(h) && /Ga verder waar je was/.test(h) && /Nog 4 minuten herhalen bij Rekenen, daarna 10 minuten nieuwe stof bij/.test(h),
+  ok(zoek === '' && !opslag['opn-slimrest'] && !/Ga verder/.test(h), 'los adres met ?slimrest zonder lopende Slimme Start: geen rest (SR5)');
+  opslag['opn-slimrest'] = JSON.stringify({ d: '2027-1-4', deel: 'herhaal', geschat: true }); h = ctx.blok(O, V);
+  ok(/vak.nl\/rekenen\/\?slim=10&slimverder=1&deel=herhaal&volgend=/.test(h) && /Ga verder waar je was/.test(h) && /Ga verder met herhalen bij Rekenen\. Daarna nieuwe stof bij Taal\./.test(h),
+    'app dicht midden in deel 1: "Ga verder waar je was", het vak weet zelf de rest (SR1)');
+  zoek = '?slimrest=240&slimdeel=herhaal'; h = ctx.blok(O, V);
+  ok(zoek === '' && /vak.nl\/rekenen\/\?slims=240&deel=herhaal&volgend=/.test(h) && /Ga verder waar je was/.test(h) && /Nog 4 minuten herhalen bij Rekenen\. Daarna nieuwe stof bij Taal\./.test(h),
     'gestopt na 6 minuten: verder met nog 4 minuten herhalen in hetzelfde vak, daarna deel 2 (' + (h.match(/<small>[^<]*/) || [''])[0] + ')');
   h = ctx.blok(O, V); ok(/slims=240/.test(h), 'opnieuw laden: de rest blijft staan');
+  opslag['opn-slimrest'] = JSON.stringify({ d: '2027-1-4', deel: 'nieuw', geschat: true }); h = ctx.blok(O, V);
+  ok(/vak.nl\/taal\/\?slim=10&slimverder=1&deel=nieuw/.test(h) && /Ga verder met nieuwe stof bij Taal\./.test(h), 'app dicht midden in deel 2: verder in het tweede vak (SR1)');
   zoek = '?slimrest=95&slimdeel=nieuw'; h = ctx.blok(O, V);
   ok(/vak.nl\/taal\/\?slims=95&deel=nieuw/.test(h) && !/volgend=/.test(h) && /Nog 2 minuten nieuwe stof bij Taal\./.test(h), 'gestopt in deel 2: verder met de rest nieuwe stof in het tweede vak');
   zoek = '?slimrest=5&slimdeel=nieuw'; h = ctx.blok(O, V); ok(/slims=95/.test(h), 'een rest van een paar seconden telt niet (de oude rest blijft)');
   opslag['opn-slimbezig'] = String(ctx.Date.now()); zoek = '?slimklaar=1'; ctx.klaar(); h = ctx.blok(O, V);
   ok(!opslag['opn-slimrest'] && /slim=10&deel=herhaal/.test(h), 'afgerond: de rest is weg, de volgende keer weer 20 minuten');
-  zoek = '?slimrest=300&slimdeel=herhaal'; ctx.blok(O, V); zetDag(new Date(2027, 0, 5, 9)); delete opslag['opn-slimdag']; h = ctx.blok(O, V);
+  opslag['opn-slimrest'] = JSON.stringify({ d: '2027-1-4', deel: 'herhaal', geschat: true }); zoek = '?slimrest=300&slimdeel=herhaal'; ctx.blok(O, V); zetDag(new Date(2027, 0, 5, 9)); delete opslag['opn-slimdag']; h = ctx.blok(O, V);
   ok(/slim=10&deel=herhaal/.test(h) && !/Ga verder/.test(h), 'de volgende dag: weer gewoon 10 + 10 minuten');
+  opslag['opn-slimrest'] = JSON.stringify({ d: '2027-1-5', deel: 'herhaal', geschat: true });
   zoek = '?slimrest=99999&slimdeel=herhaal'; h = ctx.blok(O, V); ok(/slims=600&/.test(h), 'nooit meer dan 10 minuten rest');
   zoek = '?slimrest=120&slimdeel=raar'; delete opslag['opn-slimrest']; h = ctx.blok(O, V); ok(!/slims=/.test(h), 'alleen deel herhaal of nieuw');
   const klik = stuk("const g = $('#sSlimGroot')", "\n  $$('.s-vakknop')");
-  ok(/removeItem\('opn-slimrest'\)/.test(klik) && /dataset\.deel === 'nieuw'/.test(klik), 'klik op de knop: de rest wordt gebruikt en daarna gewist');
+  ok(/if \(!g\.dataset\.deel\) localStorage\.setItem\('opn-slimrest', JSON\.stringify\(\{ d: schilDatum\(0\), deel: 'herhaal', geschat: true \}\)\)/.test(klik) && /dataset\.deel === 'nieuw'/.test(klik)
+    && /localStorage\.setItem\('opn-slimrest', JSON\.stringify\(\{ d: schilDatum\(0\), deel: 'nieuw', geschat: true \}\)\)/.test(src), 'klik: een nieuwe start of deel 2 legt vast dat er een deel loopt (SR1)');
   ok(/'opn-slimrest'/.test(stuk('function schilDemoLeeg', '\n}\n')), 'demo opnieuw: ook de rest gaat leeg');
   // Begrijpend Lezen (zelfde site): geeft de rest net zo mee en begint met ?slims=
   const bl = fs.readFileSync(__dirname + '/../begrijpend-lezen/bl-app.js', 'utf8');
@@ -110,7 +119,7 @@ ok(/if \(slimKlaar\)/.test(src) && /Goed gedaan!<\/b> Je hebt de Slimme Start af
   opslag['opn-slimbezig'] = String(ctx.Date.now() - 600000); opslag['opn-slimvakbezig'] = JSON.stringify({ v: 'rekenen', t: ctx.Date.now() - 300000 }); zoek = '?slimklaar=1'; ctx.klaar();
   ok(ctx.teller() === t0 && JSON.parse(opslag['opn-slimvakster']).rekenen === 1, 'half afgemaakte grote Slimme Start, daarna kwartier Rekenen: alleen ster bij Rekenen (randgeval)');
   const src = fs.readFileSync(__dirname + '/../app/schil.js', 'utf8');
-  ok(/'opn-slimvakbezig', JSON\.stringify\(\{ v: b\.dataset\.v, t: Date\.now\(\) \}\)\); localStorage\.removeItem\('opn-slimbezig'\)/.test(src) && /localStorage\.removeItem\('opn-slimrest'\); localStorage\.removeItem\('opn-slimvakbezig'\)/.test(src),
+  ok(/'opn-slimvakbezig', JSON\.stringify\(\{ v: b\.dataset\.v, t: Date\.now\(\) \}\)\); localStorage\.removeItem\('opn-slimbezig'\)/.test(src) && /g\.onclick = \(\) => \{ try \{ localStorage\.removeItem\('opn-slimvakbezig'\);/.test(src),
     'klik op kwartier onthoudt het vak en wist de grote start; klik op de grote start wist het kwartier');
   const css = fs.readFileSync(__dirname + '/../app/app.css', 'utf8'); ok(/\.s-vakster::after\{[^}]*var\(--vk/.test(css) && /\.s-vakster::before\{[^}]*#0C1D48/.test(css), 'vakster in de kleur van het vak'); }
 { const src = fs.readFileSync(__dirname + '/../app/schil.js', 'utf8');

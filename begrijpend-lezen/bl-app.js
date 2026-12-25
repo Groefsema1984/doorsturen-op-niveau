@@ -21,19 +21,21 @@ const blSes = (k, v) => { try { if (v === undefined) return sessionStorage.getIt
 (() => { try {
   const q = new URLSearchParams(location.search), m = /^\d+$/.exec(q.get('slim') || ''), s = /^\d+$/.exec(q.get('slims') || '');
   if (m || s) {   // slims: de resterende seconden van een blok dat eerder vandaag gestopt is (Sander 25-12)
-    blSes('opn-slim-tot', String(Date.now() + (s ? Math.min(1800, Math.max(30, +s[0])) * 1000 : Math.min(30, Math.max(5, +m[0])) * 60000))); blSes('opn-slim-start', '1');
+    blSes('opn-slim-tot', String(Date.now() + (s ? Math.min(600, Math.max(15, +s[0])) * 1000 : Math.min(30, Math.max(5, +m[0])) * 60000))); blSes('opn-slim-start', '1');
     const deel = q.get('deel'), volgend = q.get('volgend') || '';
     blSes('opn-slim-deel', deel === 'herhaal' || deel === 'nieuw' ? deel : null);
     // werd dit blok vandaag al eens afgebroken (app helemaal afgesloten)? Dan verder met de bewaarde rest (Sander 25-12)
     if (!s && (deel === 'herhaal' || deel === 'nieuw')) { const d = new Date(), vandaag = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
       const o = JSON.parse(localStorage.getItem('opn-slimrest-bl') || 'null');
-      if (o && o.d === vandaag && o.deel === deel && o.rest >= 15) blSes('opn-slim-tot', String(Date.now() + Math.min(1800, o.rest) * 1000)); }
+      /* alleen via "Ga verder waar je was" (?slimverder=1); minder dan 15 s over telt als klaar (keuring 16 SR1/SR2) */
+      if (q.get('slimverder') === '1' && o && o.d === vandaag && o.deel === deel) blSes('opn-slim-tot', String(Date.now() + (o.rest >= 15 ? Math.min(600, o.rest) * 1000 : 1000)));
+      else localStorage.removeItem('opn-slimrest-bl'); }
     blSes('opn-slim-volgend', deel === 'herhaal' && /^[A-Za-z &]{2,30}$/.test(volgend) ? volgend : null);
   }
   if (/[?&]schil=0/.test(location.search)) ['opn-slim-tot', 'opn-slim-start', 'opn-slim-deel', 'opn-slim-volgend', 'opn-slim-dag'].forEach(k => blSes(k, null));   // ?schil=0: gewone site, geen klokje
   if (/[?&]test=1/.test(location.search)) blSes('opn-test', '1');
   // ?koppel= blijft staan: bl-gezin.js leest die code daarna (koppelen in één keer vanaf het startscherm)
-  if (/[?&](slims?|test|schil|deel|volgend)=/.test(location.search)) { const kp = new URLSearchParams(location.search).get('koppel'); history.replaceState(null, '', location.pathname + (kp ? '?koppel=' + encodeURIComponent(kp) : '') + location.hash); }
+  if (/[?&](slims?|slimverder|test|schil|deel|volgend)=/.test(location.search)) { const kp = new URLSearchParams(location.search).get('koppel'); history.replaceState(null, '', location.pathname + (kp ? '?koppel=' + encodeURIComponent(kp) : '') + location.hash); }
 } catch (e) { } })();
 
 // ---------- voortgang voor het startscherm ----------
@@ -74,7 +76,7 @@ const blSlimTot = () => { const tot = +blSes('opn-slim-tot') || 0; if (tot && Da
 function blSlimBewaar(){ try {
   const tot = +blSes('opn-slim-tot') || 0, deel = blSes('opn-slim-deel'); if (!deel) return;
   const d = new Date(), rest = Math.round((tot - Date.now()) / 1000);
-  if (rest >= 15) localStorage.setItem('opn-slimrest-bl', JSON.stringify({ d: d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(), deel, rest }));
+  if (tot) localStorage.setItem('opn-slimrest-bl', JSON.stringify({ d: d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(), deel, rest: rest >= 15 ? rest : 0 }));   /* 0 = klaar (SR2) */
   else localStorage.removeItem('opn-slimrest-bl') } catch (e) { } }
 if (typeof document !== 'undefined') { const blWeerInBeeld = () => { if (document.hidden) { blSlimBewaar(); return } if (document.body && typeof blSlimBalk === 'function') blSlimBalk() };
   document.addEventListener('visibilitychange', blWeerInBeeld); window.addEventListener('pageshow', blWeerInBeeld); window.addEventListener('pagehide', blSlimBewaar) }
@@ -104,7 +106,7 @@ function blSlimBalk(){
     b = document.createElement('a'); b.id = 'opnSlim'; b.className = 'bl-slim'; b.setAttribute('role', 'status');
     /* klok linksonder (bovenin viel hij over de naamknop, iPad 25-12): ruimte onderaan zodat hij niets afdekt */
     try { if ((parseFloat(getComputedStyle(document.body).paddingBottom) || 0) < 76) document.body.style.paddingBottom = '76px' } catch (e) { }
-    b.onclick = e => { if (Date.now() < blSlimTot()) { e.preventDefault(); return } b.href = klaarUrl(); ['opn-slim-tot', 'opn-slim-deel', 'opn-slim-volgend'].forEach(k => blSes(k, null)) };
+    b.onclick = e => { if (Date.now() < blSlimTot()) { e.preventDefault(); return } b.href = klaarUrl(); ['opn-slim-tot', 'opn-slim-deel', 'opn-slim-volgend'].forEach(k => blSes(k, null)); localStorage.removeItem('opn-slimrest-bl') };
     document.body.appendChild(b);
     setInterval(blSlimBalk, 20000);
   }
@@ -159,7 +161,7 @@ function blSlimNaRonde(vorig){
       p.textContent = volgend ? 'Deel 1 is klaar!' : 'Je Slimme Start is klaar!';
       b.textContent = volgend ? 'Door naar deel 2: ' + volgend + ' →' : 'Terug naar alle vakken →';
       const u = blStartUrl(); b.href = u + (u.indexOf('?') > -1 ? '&' : '?') + (volgend ? 'verder=1' : 'slimklaar=1');
-      b.onclick = () => { ['opn-slim-tot', 'opn-slim-deel', 'opn-slim-volgend'].forEach(k => blSes(k, null)) };
+      b.onclick = () => { ['opn-slim-tot', 'opn-slim-deel', 'opn-slim-volgend'].forEach(k => blSes(k, null)); localStorage.removeItem('opn-slimrest-bl') };
       /* tijd om: na 8 seconden vanzelf verder, zodat een verkeerde tik geen ster kost */
       const vanzelf = document.createElement('small'); vanzelf.style.cssText = 'display:block;margin-top:8px;font:500 14px/1.3 system-ui,sans-serif';
       vanzelf.textContent = 'Over 8 seconden ga je vanzelf verder.'; setTimeout(() => knop.appendChild(vanzelf), 0);
@@ -170,7 +172,9 @@ function blSlimNaRonde(vorig){
       const st = document.createElement('button'); st.type = 'button'; st.textContent = 'Stoppen';
       st.style.cssText = 'display:block;margin:10px auto 0;background:none;border:0;color:#0C1D48;font:600 15px/1.2 system-ui,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px;min-width:120px;padding:8px 16px;border-radius:10px';
       st.onfocus = () => { st.style.outline = '3px solid #0C1D48'; st.style.outlineOffset = '2px' }; st.onblur = () => { st.style.outline = '' };
-      st.onclick = () => { const u = blStartUrl(); ['opn-slim-tot', 'opn-slim-deel', 'opn-slim-volgend', 'opn-slim-start'].forEach(k => blSes(k, null)); location.href = u };
+      st.onclick = () => { const u = blStartUrl(), bijna = blSlimTot() - Date.now() < 15000;   /* minder dan 15 s over: telt als klaar (keuring 16 SR2) */
+        ['opn-slim-tot', 'opn-slim-deel', 'opn-slim-volgend', 'opn-slim-start'].forEach(k => blSes(k, null)); localStorage.removeItem('opn-slimrest-bl');
+        location.href = bijna ? u + (u.indexOf('?') > -1 ? '&' : '?') + (volgend ? 'verder=1' : 'slimklaar=1') : u };
       knop.appendChild(st);
     }
     el.insertBefore(knop, el.firstChild);

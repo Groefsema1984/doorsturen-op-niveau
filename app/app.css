@@ -154,7 +154,7 @@ button{font:inherit}
 .s-vakster::before{content:"";position:absolute;inset:0;background:#0C1D48;clip-path:polygon(50.0% 4.0%,65.9% 32.2%,97.6% 38.5%,75.7% 62.3%,79.4% 94.5%,50.0% 81.0%,20.6% 94.5%,24.3% 62.3%,2.4% 38.5%,34.1% 32.2%)}
 .s-vakster::after{content:"";position:absolute;inset:4px;background:var(--vk,#FFD23F);clip-path:polygon(50.0% 4.0%,65.9% 32.2%,97.6% 38.5%,75.7% 62.3%,79.4% 94.5%,50.0% 81.0%,20.6% 94.5%,24.3% 62.3%,2.4% 38.5%,34.1% 32.2%)}
 .s-vakster.leeg::after{background:#fff}
-.s-vakster b{position:relative;z-index:1;font:800 1.1rem var(--on-kop);color:#fff;margin-top:5px}
+.s-vakster b{position:relative;z-index:1;font:800 1.3rem var(--on-kop);color:#fff;margin-top:5px}
 .s-vakster.leeg b{color:#0C1D48}
 .s-vakster .s-plus{position:absolute;z-index:2;top:-12px;right:-16px;background:#1E7B30;color:#fff;border-radius:999px;padding:1px 7px;font:800 .8rem var(--on-kop)}
 .s-vakster.plus{animation:sVakSter .9s ease-out 2}
