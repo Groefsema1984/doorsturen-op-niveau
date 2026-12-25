@@ -72,6 +72,7 @@ jobs:
           npm install --no-save playwright@1.49.1
           npx playwright install --with-deps chromium
           node tools/bl-noodremtest.js
+          node tools/bl-groeptest.js
           node tools/bl-vo-laadtest.js
           node tools/bl-filmtest.js
           node tools/bl-praattest.js

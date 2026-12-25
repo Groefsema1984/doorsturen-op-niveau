@@ -6,7 +6,8 @@
 .bl-kop{display:flex;align-items:flex-end;gap:10px;margin:4px 0 12px}
 .bl-kop h1{font-size:1.7rem}
 .bl-link{background:none;border:0;color:var(--on-vak);font-family:var(--on-kop);font-weight:700;font-size:.88rem;cursor:pointer;padding:8px 0;min-height:40px}
-.bl-kop .bl-link{margin-left:auto}
+.bl-kop .bl-link,.bl-kop .bl-groepvast{margin-left:auto}
+.bl-groepvast{color:var(--on-zacht,#5b6473);font-size:.82rem;padding:8px 0;text-align:right}
 .on-body .bl-tussen{font-size:1.15rem;margin:22px 0 6px}
 .bl-tip{margin:0 0 10px}
 .bl-herhaal{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;position:relative;cursor:pointer;border:0;border-radius:14px;padding:14px 44px 14px 16px;background:var(--on-vak);color:#fff}
