@@ -143,7 +143,7 @@ function schilGroepVanOuder(t){
   const n = m[1].toLowerCase() === 'groep' ? +m[2] : 8 + +m[2];
   if (n < 3 || n > 14) return;
   const t2 = /\b(vmbo|havo|vwo)\b/i.exec(String(t));
-  try { localStorage.setItem('opn-groep', String(n)); localStorage.setItem('opn-groep-jaar', String(schilSchooljaar()));
+  try { localStorage.setItem('opn-groep', String(n)); localStorage.setItem('opn-groep-jaar', String(schilSchooljaar())); localStorage.setItem('opn-groep-bron', 'ouder');
     if (t2) localStorage.setItem('opn-groep-niveau', t2[1].toLowerCase()) } catch (e) {}
 }
 // Schooljaar als jaartal van 1 augustus (Nederlandse tijd): 1-8-2026 t/m 31-7-2027 = 2026.
@@ -156,7 +156,7 @@ function schilSchooljaar(d){
 // Na groep 8 eerst vmbo, havo of vwo kiezen; na het laatste leerjaar (vmbo klas 4, havo 5, vwo 6) blijft de groep staan.
 const SCHIL_LAATSTE = { vmbo: 12, havo: 13, vwo: 14 };
 function schilGroepJaarwissel(){
-  if (schilDemo() || schilKindGekoppeld()) return;
+  if (schilDemo() || (schilKindGekoppeld() && localStorage.getItem('opn-groep-bron') === 'ouder')) return;   /* de groep van de ouder of school schuift de server door; een eigen keuze schuift hier door */
   let n = schilGroep(); if (!n) return;
   const nu = schilSchooljaar();
   let jaar = +localStorage.getItem('opn-groep-jaar') || 0;
@@ -214,7 +214,7 @@ function schilGroepKnoppen(n){
 }
 function schilGroepBlok(){
   const n = schilGroep();
-  if (n && schilKindGekoppeld()) return `<p class="s-groep">Jij zit in ${schilGroepNaam(n)}. Je groep past je ouder of school aan.</p>`;
+  if (n && schilKindGekoppeld() && localStorage.getItem('opn-groep-bron') === 'ouder') return `<p class="s-groep">Jij zit in ${schilGroepNaam(n)}. Je groep past je ouder of school aan.</p>`;   /* eigen keuze van een gekoppeld kind blijft te herstellen (keuring 16, S5-RAND) */
   if (n) return `<p class="s-groep">Jij zit in ${schilGroepNaam(n)}. <button class="s-watis" id="sGroepWijzig">Klopt dit niet? Vraag je ouder</button></p>`;
   return `<div class="s-groepkies" id="sGroepKies"><b>In welke groep of klas zit je?</b><small>Dan begint elk vak meteen bij jouw groep.</small>${schilGroepKnoppen(0)}</div>`;
 }
@@ -235,7 +235,7 @@ function schilGroepBevestig(g){
   const naam = g <= 8 ? 'groep ' + g : 'klas ' + (g - 8);
   const d = document.createElement('div'); d.id = 'sDlg'; d.className = 's-dlg';
   d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'sDlgKop');
-  d.innerHTML = `<div class="s-dlgin"><h2 id="sDlgKop">Zit je in ${naam}?</h2><p>Je kiest dit één keer. Elk jaar ga je vanzelf een groep hoger.</p>
+  d.innerHTML = `<div class="s-dlgin"><h2 id="sDlgKop">Zit je in ${naam}?</h2><p>Je kiest dit één keer. Klopt het later niet? Dan past je ouder het aan.</p>
     <div class="s-dlgknoppen"><button class="on-knop on-knop-actie" id="sGrJa">Ja, ${naam}</button><button class="k-opnieuw" id="sDlgDicht">Nee, terug</button></div></div>`;
   document.body.appendChild(d);
   d.querySelector('#sGrJa').onclick = () => { if (g >= 9 && !localStorage.getItem('opn-groep-niveau')) { schilSluit(); schilKlasNiveauDlg(g); return } schilGroepZet(g) };
@@ -258,7 +258,7 @@ function schilGroepWijzig(){
   schilSluit();
   const d = document.createElement('div'); d.id = 'sDlg'; d.className = 's-dlg';
   d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'sDlgKop');
-  d.innerHTML = `<div class="s-dlgin"><h2 id="sDlgKop">Voor ouders: in welke groep zit je kind?</h2><p>Is je kind blijven zitten of een groep overgeslagen? Pas het hier aan. Elk jaar op 1 augustus gaat de groep vanzelf omhoog.</p>${schilGroepKnoppen(schilGroep())}
+  d.innerHTML = `<div class="s-dlgin"><h2 id="sDlgKop">Voor ouders: in welke groep zit uw kind?</h2><p>Is uw kind blijven zitten of heeft het een groep overgeslagen? Pas het hier aan. Elk jaar op 1 augustus gaat de groep vanzelf omhoog.</p>${schilGroepKnoppen(schilGroep())}
     <div class="s-dlgknoppen"><button class="k-opnieuw" id="sDlgDicht">Terug</button></div></div>`;
   d.addEventListener('click', e => { if (e.target === d) schilSluit() });
   document.body.appendChild(d);
