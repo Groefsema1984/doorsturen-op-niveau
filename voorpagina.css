@@ -87,6 +87,8 @@ a.vp-deur:hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(12,
 .vp-vak[data-vak="burgerschap"]{--on-vak:#B03A48;--on-vak-bg:#FBEAEC}
 .vp-vak[data-vak="verkeer"]{--on-vak:#B73A3A;--on-vak-bg:#FBEAEA}
 .vp-vak[data-vak="geschiedenis"]{--on-vak:#8A5A12;--on-vak-bg:#F8EFDF}
+.vp-vak[data-vak="digitaal"]{--on-vak:#9A2F86;--on-vak-bg:#F7E9F4}
+.vp-vak[hidden]{display:none}
 .vp-vak img{border-radius:14px}
 .vp-vak h3{font-size:1.02rem;margin:.6rem 0 .15rem}
 .vp-vak h3 .nieuw{display:inline-block;margin:.2rem 0 0}

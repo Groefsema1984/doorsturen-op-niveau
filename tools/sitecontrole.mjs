@@ -35,10 +35,12 @@ const VAKKEN = {
 // vakken met een eigen uitlegpagina: daar moeten "Meer over" en de onderbalk naartoe
 const UITLEG = { 'Rekenen': 'https://rekenenopniveau.nl/uitleg/', 'Taal': 'https://taal-op-niveau.nl/uitleg/', 'Topo': 'https://topoopniveau.nl/uitleg/',
   'Engels': 'https://engelsopniveau.nl/uitleg/', 'Typen': 'https://typenopniveau.nl/uitleg/', 'Natuur & Techniek': 'https://natuurentechniekopniveau.nl/uitleg/', 'Burgerschap': 'https://burgerschapopniveau.nl/uitleg/',
-  'Geschiedenis': 'https://geschiedenisopniveau.nl/uitleg/', 'Verkeer': 'https://verkeeropniveau.nl/uitleg/', 'Begrijpend Lezen': 'begrijpend-lezen/uitleg/' };
+  'Geschiedenis': 'https://geschiedenisopniveau.nl/uitleg/', 'Verkeer': 'https://verkeeropniveau.nl/uitleg/', 'Begrijpend Lezen': 'begrijpend-lezen/uitleg/', 'Digitaal': 'digitaal/uitleg/' };
 {
   const h = lees('index.html');
-  const blok = h.slice(h.indexOf('id="vakken"'), h.indexOf('</section>', h.indexOf('id="vakken"')));
+  const blokAlles = h.slice(h.indexOf('id="vakken"'), h.indexOf('</section>', h.indexOf('id="vakken"')))
+  // Een vakkaart met hidden (nieuw vak dat nog niet live is) telt niet mee.
+  const blok = blokAlles.replace(/<div class="vp-vak"[^>]*\shidden[^>]*>.*?<\/div>/g, '');
   if (/class="vp-vk-doe"|>Instaptoets</.test(blok)) fout('index.html', 'vakkaarten hebben nog een knop Instaptoets');
   const uit = [...blok.matchAll(/<a class="vp-vk-uitleg" href="([^"]*)">([^<]*)<\/a>/g)].map(m => ({ href: ont(m[1]), t: ont(m[2]) }));
   if (uit.length !== 10) fout('index.html', `${uit.length} Meer over-knoppen, verwacht 10`);
@@ -78,7 +80,8 @@ for (const p of PAGINAS) {
   if (/data-thema="donker"/.test(h) || !/<html[^>]*data-thema="licht"/.test(h)) fout(p, 'niet altijd licht (data-thema="licht" ontbreekt)');
   if (/style="/.test(h)) fout(p, 'inline style (mag niet door de CSP)');
   if (/blijft hangen|blijven hangen/i.test(h)) fout(p, '"hangen" gebruikt (vaste regel: onthouden)');
-  for (const l of linksIn(h)) {
+  // Links in een verborgen vakkaart (vak nog niet live) hoeven nog niet te bestaan.
+  for (const l of linksIn(h.replace(/<div class="vp-vak"[^>]*\shidden[^>]*>.*?<\/div>/g, ''))) {
     if (/^(https?:|mailto:|tel:|#|javascript:)/.test(l.href) || l.href === '') continue;
     const zonder = l.href.split('#')[0].split('?')[0];
     if (!zonder) continue;
