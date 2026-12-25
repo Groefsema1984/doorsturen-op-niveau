@@ -137,12 +137,17 @@ function schilKoppelCode(u){
 }
 // Groep één keer kiezen: alleen een getal 3-14 op dit apparaat (3-8 = groep 3-8, 9-14 = klas 1-6). Elk vak leest ?groep= en kiest dan zelf de groep voor.
 // De groep die de ouder bij het aanmelden koos ("groep 5", "klas 2 havo") als getal voor het startscherm: groep 3-8 = 3-8, klas 1-6 = 9-14.
-// Alleen als hier nog geen groep staat: koos het kind zelf al een groep, dan blijft die staan.
+// De groep die de ouder (of school) instelde, telt: met een account past het kind zijn groep niet zelf aan (Sander 25-12, zoals Rekenen).
 function schilGroepVanOuder(t){
   const m = /^\s*(groep|klas)\s+(\d+)/i.exec(String(t || '')); if (!m) return;
   const n = m[1].toLowerCase() === 'groep' ? +m[2] : 8 + +m[2];
-  if (n < 3 || n > 14 || schilGroep()) return;
+  if (n < 3 || n > 14) return;
   try { localStorage.setItem('opn-groep', String(n)) } catch (e) {}
+}
+// Gekoppeld met een ouder- of schoolaccount (koppelcode of koppellink): dan bepaalt de ouder of school de groep. De makerscode telt niet als koppeling.
+function schilKindGekoppeld(){
+  try { const sl = JSON.parse(localStorage.getItem('opn-koppel-sleutels') || '{}') || {}, vk = JSON.parse(localStorage.getItem('opn-vakken') || '{}') || {};
+    return Object.keys(sl).length > 0 || Object.keys(vk).length > 0 } catch (e) { return false }
 }
 function schilGroep(){ try { const n = +localStorage.getItem('opn-groep'); return n >= 3 && n <= 14 ? n : 0 } catch (e) { return 0 } }
 const schilGroepNaam = n => n <= 8 ? 'groep ' + n : 'klas ' + (n - 8);
@@ -153,6 +158,7 @@ function schilGroepKnoppen(n){
 }
 function schilGroepBlok(){
   const n = schilGroep();
+  if (n && schilKindGekoppeld()) return `<p class="s-groep">Jij zit in ${schilGroepNaam(n)}. Je groep past je ouder of school aan.</p>`;
   if (n) return `<p class="s-groep">Jij zit in ${schilGroepNaam(n)}. <button class="s-watis" id="sGroepWijzig">Wijzig</button></p>`;
   return `<div class="s-groepkies" id="sGroepKies"><b>In welke groep of klas zit je?</b><small>Dan begint elk vak meteen bij jouw groep.</small>${schilGroepKnoppen(0)}</div>`;
 }
