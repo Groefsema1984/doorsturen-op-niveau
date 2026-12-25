@@ -50,6 +50,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   await p.evaluate(()=>['opn-slim-tot','opn-slim-deel','opn-slim-volgend'].forEach(k=>sessionStorage.removeItem(k)));
   r=await p.evaluate(()=>RONDE('herhaal'));
   ok(!r.knop&&r.thuis,'zonder Slimme Start: einde zoals altijd');
+  ok(await p.evaluate(()=>{ sessionStorage.setItem('opn-slim-tot',String(Date.now()+300000)); blSlimBalk(); const k=document.getElementById('opnSlim'); return !!k&&!k.hidden&&getComputedStyle(k).position!=='fixed'&&k.previousElementSibling===document.querySelector('.app-kop') }),'klokje als strook onder de kop, niet zwevend: dekt geen antwoord af (melding 25-12)');
   ok(!errs.length,'geen scriptfouten'+(errs.length?': '+errs.slice(0,2).join(' | '):''));
   await b.close(); srv.kill(); console.log(fouten?fouten+' fout(en)':'Begrijpend Lezen: Slimme Start-blok gaat door tot de tijd om is'); process.exit(fouten?1:0);
 })();
