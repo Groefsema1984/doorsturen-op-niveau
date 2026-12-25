@@ -274,3 +274,9 @@ body.bl-filmopen{overflow:hidden}
 .bl-kennislink{display:block;padding:10px 14px;border:2px solid var(--on-lijn);border-radius:12px;background:var(--on-kaart);color:var(--on-ink);text-decoration:none}
 .bl-kennislink small{display:block;color:var(--on-zacht,#5b6478)}
 .bl-kennislink:focus-visible{outline:3px solid var(--on-geel);outline-offset:1px}
+/* filmpje als beeld: één tik speelt af (25-12) */
+.bl-filmbeeld{margin:8px 0 2px}
+.bl-filmvideo{width:100%;aspect-ratio:16/9;border-radius:var(--on-radius-klein);background:#0f1c3f;display:block}
+.bl-filmna{margin:10px 0 0}
+.bl-filmrij{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.bl-filmtegel{cursor:default}
