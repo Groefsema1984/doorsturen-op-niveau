@@ -224,16 +224,27 @@ const kanVoorlezen = () => typeof Audio !== 'undefined' || 'speechSynthesis' in 
 // ---------- schermen ----------
 // Groep één keer kiezen; elk nieuw schooljaar (vanaf 1 augustus) gaat die vanzelf een groep hoger (Sander 25-12).
 // Bij een ouder- of schoolaccount bepaalt de server de groep (die schuift daar zelf door); dan schuift BL niet zelf.
-// Na groep 8 komt klas 1, dan klas 2 en 3. Daarna kiest de ouder (vmbo 4, havo 4 of vwo 4). Havo en vwo schuiven door tot het examenjaar.
+// Na groep 8 komt klas 1, dan klas 2 en 3. Het schooltype (vmbo, havo of vwo) vraagt de app één keer bij de stap naar klas 1
+// (B.st, of 'opn-groep-niveau' van het startscherm). Daarmee gaat klas 3 vanzelf naar vmbo 4, havo 4 of vwo 4, en havo en vwo door tot het examenjaar.
+// Zonder schooltype blijft groep 8 staan tot die keuze er is (zelfde regel als het startscherm, thread 20).
 const blSchooljaar = (d = new Date()) => d.getFullYear() - (d.getMonth() < 7 ? 1 : 0);
 const BL_VOLGENDE_GROEP = { 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 10, 10: 11, 13: 14, 15: 16, 16: 17 };
+const BL_NA_KLAS3 = { vmbo: 12, havo: 13, vwo: 15 };
+function blSchooltype(){
+  if (B.st && BL_NA_KLAS3[B.st]) return B.st;
+  try { const t = String(localStorage.getItem('opn-groep-niveau') || '').toLowerCase(); if (BL_NA_KLAS3[t]) return t } catch (e) {}
+  return '';
+}
+const blVolgendeGroep = g => g === 11 ? BL_NA_KLAS3[blSchooltype()] || 0 : g === 8 && !blSchooltype() ? 0 : BL_VOLGENDE_GROEP[g] || 0;
 function blNieuwSchooljaar(nu = new Date()){
   const jaar = blSchooljaar(nu);
   if (!B.groep) return false;
   if (!B.gj || (typeof blGekoppeld === 'function' && blGekoppeld())) { if (B.gj !== jaar) { B.gj = jaar; blBewaar() } return false }
   let g = B.groep, stap = 0;
-  while (B.gj + stap < jaar && BL_VOLGENDE_GROEP[g] && (BL_VOLGENDE_GROEP[g] <= 8 || voKlaar())) { g = BL_VOLGENDE_GROEP[g]; stap++ }
-  B.gj = jaar;
+  while (B.gj + stap < jaar && blVolgendeGroep(g) && (blVolgendeGroep(g) <= 8 || voKlaar()) && (blVolgendeGroep(g) <= 12 || bovenbouwOpen().includes(blVolgendeGroep(g)))) { g = blVolgendeGroep(g); stap++ }
+  // wacht op de keuze vmbo, havo of vwo (groep 8 of klas 3): dat schooljaar telt dan nog niet, zodat de stap volgt zodra de keuze er is
+  const wacht = B.gj + stap < jaar && (g === 8 || g === 11) && !blSchooltype();
+  B.gj = wacht ? B.gj + stap : jaar;
   if (g === B.groep) { blBewaar(); return false }
   B.groep = g; B.niv = Math.min(nivMax(), Math.max(B.niv || 0, nivVanGroep(g)));
   blBewaar(); return true;

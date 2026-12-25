@@ -65,6 +65,7 @@ function blGroepUitKlas(klas, viaSchool){
   return gr >= 3 && (gr <= 8 || (voKlaar() && (gr <= 12 || bovenbouwOpen().includes(gr)))) ? gr : 0;
 }
 function blGroepVanServer(klas, viaSchool){
+  const st = /vmbo|havo|vwo/i.exec(String(klas || '')); if (st) B.st = st[0].toLowerCase();
   const gr = blGroepUitKlas(klas, viaSchool);
   if (!gr || gr === B.groep) return false;
   B.groep = gr; B.gj = blSchooljaar(); B.niv = Math.min(nivMax(), Math.max(nivVanGroep(gr), B.hoogst || 0));
