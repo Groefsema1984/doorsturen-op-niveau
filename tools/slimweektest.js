@@ -18,13 +18,16 @@ ok(tel(ctx.balk()) === 0 && /s-dagbol"><b>0<\/b></.test(ctx.balk()) && (ctx.balk
 ok(/s-dag nu"><span class="s-dagbol"><\/span>wo/.test(ctx.balk()), 'vandaag (woensdag) is aangegeven');
 opslag['opn-slimbezig'] = String(ctx.Date.now()); zoek = '?slimklaar=1'; ok(ctx.klaar() === true && zoek === '', 'terug met ?slimklaar=1: geteld en de link is weer schoon');
 ok(tel(ctx.balk()) === 1 && /s-dag ok nu/.test(ctx.balk()) && ctx.teller() === 1, 'woensdag groen met vinkje, teller 1');
+ok(/class="s-plus">\+1</.test(ctx.balk()), 'boven de ster: +1 (vandaag 1 keer)');
 ok(ctx.klaar() === false && ctx.teller() === 1, 'zonder ?slimklaar=1 telt er niets bij (opnieuw laden)');
 opslag['opn-slimbezig'] = String(ctx.Date.now()); zoek = '?slimklaar=1'; ctx.klaar(); ok(tel(ctx.balk()) === 1 && ctx.teller() === 2, 'twee keer op een dag: één vinkje, teller telt wel door (2)');
+ok(/class="s-plus">\+2</.test(ctx.balk()) && /vandaag 2 keer\./.test(ctx.balk()), 'boven de ster: +2 (vandaag 2 keer), ook voor de schermlezer');
 zetDag(new Date(2026, 11, 26, 9)); opslag['opn-slimbezig'] = String(ctx.Date.now()); zoek = '?slimklaar=1'; ctx.klaar();
 ok(tel(ctx.balk()) === 2 && ctx.teller() === 3, 'zaterdag erbij: 2 vinkjes deze week, teller 3');
-ok(/Deze week 2 van de 7 dagen afgerond\. In totaal 3 keer afgerond\./.test(ctx.balk()), 'schermlezer hoort week en teller');
+ok(/class="s-plus">\+1</.test(ctx.balk()), 'nieuwe dag: de dagtelling begint weer bij +1');
+ok(/Deze week 2 van de 7 dagen afgerond\. In totaal 3 keer afgerond, vandaag 1 keer\./.test(ctx.balk()), 'schermlezer hoort week en teller');
 zetDag(new Date(2026, 11, 28, 8));   // maandag: nieuwe week
-ok(tel(ctx.balk()) === 0 && ctx.teller() === 3, 'maandag: nieuwe week zonder vinkjes, teller blijft 3 (telt nooit terug)');
+ok(tel(ctx.balk()) === 0 && ctx.teller() === 3 && !/s-plus/.test(ctx.balk()), 'maandag: nieuwe week zonder vinkjes en zonder +, teller blijft 3 (telt nooit terug)');
 opslag['opn-slimbezig'] = String(ctx.Date.now()); zoek = '?slimklaar=1'; ctx.klaar(); ok(tel(ctx.balk()) === 1 && ctx.teller() === 4, 'maandag afgerond: 1 vinkje, teller 4');
 ok(ctx.week().length <= 14, 'oude dagen worden opgeruimd');
 // herhaalvak wisselt
@@ -53,6 +56,11 @@ opslag['opn-slimbezig'] = String(ctx.Date.now()); zoek = '?slimklaar=1'; ctx.kla
 const r4 = ctx.plan(OPEN5, VG5); ok(!!r4.een && !!r4.twee, 'vierde keer: weer een plan (alle vakken mogen weer)');
 zetDag(new Date(2026, 11, 31, 9)); ctx.plan(OPEN5, VG5);
 const pDag = JSON.parse(opslag['opn-slimdag'] || '{}'); ok(!(pDag.gehad || []).length, 'een nieuwe dag begint zonder vakken die al geweest zijn');
+{ /* 2 open vakken: elke keer wisselen herhalen en nieuwe stof om (keuring 16) */
+  delete opslag['opn-slimdag']; delete opslag['opn-slimlaatst']; const O2 = { rekenen: 'x', taal: 'x' }, V2 = { rekenen: { t: 1, h: 2 }, taal: { t: 2, h: 1 } };
+  const r = []; for (let i = 0; i < 3; i++) { const q = ctx.plan(O2, V2); r.push(q.een.id + '>' + q.twee.id); opslag['opn-slimbezig'] = String(ctx.Date.now()); zoek = '?slimklaar=1'; ctx.klaar(); }
+  ok(r[0] !== r[1] && r[1] !== r[2] && r.every(x => x.split('>')[0] !== x.split('>')[1]), '2 vakken: herhalen en nieuwe stof wisselen elke keer om, nooit twee keer hetzelfde vak (' + r.join(', ') + ')');
+}
 zetDag(new Date(2026, 11, 29, 8)); const t0 = ctx.teller(); zoek = '?slimklaar=1'; delete opslag['opn-slimbezig'];
 ok(ctx.klaar() === false && ctx.teller() === t0, 'alleen ?slimklaar=1 zonder echte start telt niet');
 opslag['opn-slimbezig'] = String(ctx.Date.now() - 4 * 3600000); zoek = '?slimklaar=1';

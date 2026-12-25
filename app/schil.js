@@ -196,8 +196,12 @@ function schilSlimPlan(OPEN, VG){
   // als alle open vakken geweest zijn. Zo herhaal je in een ander vak en krijg je nieuwe stof in weer een ander vak.
   let gehad = (vast && Array.isArray(vast.gehad)) ? vast.gehad : [];
   let kies = open.filter(v => !gehad.includes(v.id));
-  if (!kies.length) { gehad = []; kies = open; }
+  const vorigEen = gehad.length >= 2 ? gehad[gehad.length - 2] : null;
+  let opnieuw = false;
+  if (!kies.length) { gehad = []; kies = open; opnieuw = true; }
   let een = kies.slice().sort((a, b) => (h(b) - h(a)) || (t(a) - t(b)))[0];
+  /* alles is vandaag al geweest: herhaal dan niet weer in hetzelfde vak als de vorige keer (bij 2 vakken wisselen ze om) */
+  if (opnieuw && een.id === vorigEen) { const om = kies.filter(v => v !== een).sort((a, b) => (h(b) - h(a)) || (t(a) - t(b)))[0]; if (om) een = om; }
   // niet twee dagen achter elkaar hetzelfde herhaalvak, als er in een ander vak ook iets te herhalen is (Sander 25-12)
   const laatst = schilSlimLaatst();
   if (laatst && laatst.v === een.id && laatst.d === schilDatum(-1)) {
@@ -225,6 +229,8 @@ function schilSlimBlok(OPEN, VG){
 function schilDatum(dagen){ const d = new Date(); d.setDate(d.getDate() + dagen); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate() }
 function schilSlimWeek(){ try { const l = JSON.parse(localStorage.getItem('opn-slimweek') || '[]'); return Array.isArray(l) ? l : [] } catch (e) { return [] } }
 function schilSlimTeller(){ try { return Math.max(0, parseInt(localStorage.getItem('opn-slimteller') || '0', 10) || 0) } catch (e) { return 0 } }
+// hoeveel keer vandaag afgemaakt: staat als +1, +2, +3 ... boven de ster en begint elke dag opnieuw (Sander 25-12)
+function schilSlimVandaag(){ try { const o = JSON.parse(localStorage.getItem('opn-slimvandaag') || 'null'); return o && o.d === schilDatum(0) ? Math.max(0, +o.n || 0) : 0 } catch (e) { return 0 } }
 function schilSlimLaatst(){ try { return JSON.parse(localStorage.getItem('opn-slimlaatst') || 'null') } catch (e) { return null } }
 function schilVinkSvg(){ return '<svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M12 20.5l5.5 5.5L28.5 14" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>' }
 function schilWeekBalk(){
@@ -233,7 +239,7 @@ function schilWeekBalk(){
   let n = 0;
   const dagen = namen.map((nm, i) => { const ok = week.includes(schilDatum(i - terug)); if (ok) n++;
     return `<span class="s-dag${ok ? ' ok' : ''}${i === terug ? ' nu' : ''}"><span class="s-dagbol">${ok ? '✓' : ''}</span>${nm}</span>` }).join('');
-  return `<span class="s-week"><span class="s-weekdagen" aria-hidden="true">${dagen}<span class="s-dag s-teller${/[?&]slimklaar=1/.test(schilSlimVan) ? ' plus' : ''}">${/[?&]slimklaar=1/.test(schilSlimVan) ? '<span class="s-plus">+1</span>' : ''}<span class="s-dagbol"><b${tel >= 100 ? ' class=lang' : ''}>${tel}</b></span>keer</span></span><span class="s-vh">Deze week ${n} van de 7 dagen afgerond. In totaal ${tel} keer afgerond.</span></span>`;
+  return `<span class="s-week"><span class="s-weekdagen" aria-hidden="true">${dagen}<span class="s-dag s-teller${/[?&]slimklaar=1/.test(schilSlimVan) ? ' plus' : ''}">${schilSlimVandaag() > 0 ? '<span class="s-plus">+' + schilSlimVandaag() + '</span>' : ''}<span class="s-dagbol"><b${tel >= 100 ? ' class=lang' : ''}>${tel}</b></span>keer</span></span><span class="s-vh">Deze week ${n} van de 7 dagen afgerond. In totaal ${tel} keer afgerond${schilSlimVandaag() > 0 ? ', vandaag ' + schilSlimVandaag() + ' keer' : ''}.</span></span>`;
 }
 // terug uit een vak na de hele Slimme Start: vinkje voor vandaag en een compliment
 let schilSlimVan = '';
@@ -252,6 +258,7 @@ function schilSlimKlaar(){
     localStorage.setItem('opn-slimweek', JSON.stringify(l));
     // teller: hoe vaak de Slimme Start in totaal is afgemaakt; telt alleen op, nooit terug (Sander 25-12)
     localStorage.setItem('opn-slimteller', String(schilSlimTeller() + 1));
+    localStorage.setItem('opn-slimvandaag', JSON.stringify({ d: vandaag, n: schilSlimVandaag() + 1 }));
     // nog een keer vandaag: de vakken van deze ronde zijn geweest, de volgende ronde kiest andere vakken
     const dag = JSON.parse(localStorage.getItem('opn-slimdag') || 'null');
     if (dag && dag.d === vandaag && dag.een) localStorage.setItem('opn-slimdag', JSON.stringify({ d: vandaag, gehad: [...new Set((dag.gehad || []).concat([dag.een, dag.twee]))] }));
