@@ -142,7 +142,63 @@ function schilGroepVanOuder(t){
   const m = /^\s*(groep|klas)\s+(\d+)/i.exec(String(t || '')); if (!m) return;
   const n = m[1].toLowerCase() === 'groep' ? +m[2] : 8 + +m[2];
   if (n < 3 || n > 14) return;
-  try { localStorage.setItem('opn-groep', String(n)) } catch (e) {}
+  const t2 = /\b(vmbo|havo|vwo)\b/i.exec(String(t));
+  try { localStorage.setItem('opn-groep', String(n)); localStorage.setItem('opn-groep-jaar', String(schilSchooljaar()));
+    if (t2) localStorage.setItem('opn-groep-niveau', t2[1].toLowerCase()) } catch (e) {}
+}
+// Schooljaar als jaartal van 1 augustus (Nederlandse tijd): 1-8-2026 t/m 31-7-2027 = 2026.
+function schilSchooljaar(d){
+  const t = new Intl.DateTimeFormat('nl-NL', { timeZone: 'Europe/Amsterdam', year: 'numeric', month: 'numeric' }).formatToParts(d || new Date());
+  const j = +t.find(x => x.type === 'year').value, m = +t.find(x => x.type === 'month').value;
+  return m >= 8 ? j : j - 1;
+}
+// Elk schooljaar vanzelf een groep hoger (Sander 25-12), op dit apparaat (zonder account). Met een account doet de server dit.
+// Na groep 8 eerst vmbo, havo of vwo kiezen; na het laatste leerjaar (vmbo klas 4, havo 5, vwo 6) blijft de groep staan.
+const SCHIL_LAATSTE = { vmbo: 12, havo: 13, vwo: 14 };
+function schilGroepJaarwissel(){
+  if (schilDemo() || schilKindGekoppeld()) return;
+  let n = schilGroep(); if (!n) return;
+  const nu = schilSchooljaar();
+  let jaar = +localStorage.getItem('opn-groep-jaar') || 0;
+  if (!jaar) { try { localStorage.setItem('opn-groep-jaar', String(nu)) } catch (e) {} return }
+  const niv = localStorage.getItem('opn-groep-niveau') || '';
+  while (jaar < nu) {
+    if (n === 8) break;                                   /* wacht op de keuze vmbo, havo of vwo */
+    if (n < 8) n++; else if (n < (SCHIL_LAATSTE[niv] || 14)) n++;
+    jaar++;
+  }
+  try { localStorage.setItem('opn-groep', String(n)); localStorage.setItem('opn-groep-jaar', String(jaar)) } catch (e) {}
+}
+// Groep 8 uit een vorig schooljaar: het kind gaat naar de middelbare school.
+function schilMoetKlasKiezen(){
+  if (schilDemo()) return false;
+  if (schilKindGekoppeld()) return localStorage.getItem('opn-kies-klas') === '1';
+  return schilGroep() === 8 && (+localStorage.getItem('opn-groep-jaar') || schilSchooljaar()) < schilSchooljaar();
+}
+function schilKlasKiesDlg(){
+  if (document.getElementById('sDlg')) return;
+  const d = document.createElement('div'); d.id = 'sDlg'; d.className = 's-dlg';
+  d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'sDlgKop');
+  d.innerHTML = `<div class="s-dlgin"><h2 id="sDlgKop">Je zit nu in klas 1!</h2><p>Naar welke school ga je?</p>
+    <p class="s-groeprij">${['vmbo', 'havo', 'vwo'].map(x => `<button class="s-groepknop s-klasknop" data-k="${x}">${x}</button>`).join('')}</p>
+    <p class="s-dlgfout" id="sKlasFout" role="alert"></p></div>`;
+  document.body.appendChild(d);
+  d.querySelectorAll('.s-klasknop').forEach(b => b.onclick = async () => {
+    const k = b.dataset.k;
+    if (schilKindGekoppeld()) {
+      const sl = JSON.parse(localStorage.getItem('opn-koppel-sleutels') || '{}') || {}, s1 = Object.values(sl).find(x => x && x.i && x.t);
+      try {
+        const r = await fetch(SCHIL_SERVER + '/functions/v1/app?app=alle', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ actie: 'klaskeuze', sleutel: { i: s1.i, t: s1.t }, keuze: k }) });
+        const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.fout || '');
+        schilGroepVanOuder(j.groep || ('klas 1 ' + k));
+      } catch (e) { d.querySelector('#sKlasFout').textContent = 'Dat lukte nu niet. Controleer je internet en probeer het opnieuw.'; return }
+      try { localStorage.removeItem('opn-kies-klas') } catch (e) {}
+    } else {
+      try { localStorage.setItem('opn-groep', '9'); localStorage.setItem('opn-groep-niveau', k); localStorage.setItem('opn-groep-jaar', String(schilSchooljaar())) } catch (e) {}
+    }
+    schilSluit(); schilScherm(); melding('Jij zit in klas 1 ' + k + '.');
+  });
+  d.querySelector('.s-klasknop').focus();
 }
 // Gekoppeld met een ouder- of schoolaccount (koppelcode of koppellink): dan bepaalt de ouder of school de groep. De makerscode telt niet als koppeling.
 function schilKindGekoppeld(){
@@ -150,7 +206,7 @@ function schilKindGekoppeld(){
     return Object.keys(sl).length > 0 || Object.keys(vk).length > 0 } catch (e) { return false }
 }
 function schilGroep(){ try { const n = +localStorage.getItem('opn-groep'); return n >= 3 && n <= 14 ? n : 0 } catch (e) { return 0 } }
-const schilGroepNaam = n => n <= 8 ? 'groep ' + n : 'klas ' + (n - 8);
+const schilGroepNaam = n => { if (n <= 8) return 'groep ' + n; const v = localStorage.getItem('opn-groep-niveau'); return 'klas ' + (n - 8) + (v ? ' ' + v : '') };
 function schilGroepKnoppen(n){
   const k = a => a.map(x => `<button class="s-groepknop${x === n ? ' gekozen' : ''}" data-g="${x}" aria-pressed="${x === n}">${x <= 8 ? x : x - 8}</button>`).join('');
   const klas = schilDemo() ? '' : `<p class="s-groeprij"><span>Klas</span>${k([9, 10, 11, 12, 13, 14])}</p>`;   // demo voor scholen: alleen groep 3-8
@@ -159,20 +215,50 @@ function schilGroepKnoppen(n){
 function schilGroepBlok(){
   const n = schilGroep();
   if (n && schilKindGekoppeld()) return `<p class="s-groep">Jij zit in ${schilGroepNaam(n)}. Je groep past je ouder of school aan.</p>`;
-  if (n) return `<p class="s-groep">Jij zit in ${schilGroepNaam(n)}. <button class="s-watis" id="sGroepWijzig">Wijzig</button></p>`;
+  if (n) return `<p class="s-groep">Jij zit in ${schilGroepNaam(n)}. <button class="s-watis" id="sGroepWijzig">Klopt dit niet? Vraag je ouder</button></p>`;
   return `<div class="s-groepkies" id="sGroepKies"><b>In welke groep of klas zit je?</b><small>Dan begint elk vak meteen bij jouw groep.</small>${schilGroepKnoppen(0)}</div>`;
 }
 function schilGroepKlik(root){
   root.querySelectorAll('.s-groepknop').forEach(b => b.onclick = () => {
     const g = +b.dataset.g, was = schilGroep();
     if (schilDemo() && g !== was) { schilDemoLeeg(); try { localStorage.setItem('opn-groep', String(g)) } catch (e) {} schilSluit(); schilScherm(); melding('Elk vak begint nu opnieuw, in ' + schilGroepNaam(g) + '.'); return }
-    try { localStorage.setItem('opn-groep', String(g)) } catch (e) {} schilSluit(); schilScherm(); melding('Jij zit in ' + schilGroepNaam(g)) });
+    if (root.id === 'sDlg') { schilGroepZet(g); return }   /* ouder past aan in het venster */
+    schilGroepBevestig(g) });
+}
+function schilGroepZet(g){
+  try { localStorage.setItem('opn-groep', String(g)); localStorage.setItem('opn-groep-jaar', String(schilSchooljaar())); if (g < 9) localStorage.removeItem('opn-groep-niveau') } catch (e) {}
+  schilSluit(); schilScherm(); melding('Jij zit in ' + schilGroepNaam(g));
+}
+// Het kind kiest één keer; daarna past alleen de ouder de groep aan. Daarom eerst bevestigen (Sander 25-12).
+function schilGroepBevestig(g){
+  schilSluit();
+  const naam = g <= 8 ? 'groep ' + g : 'klas ' + (g - 8);
+  const d = document.createElement('div'); d.id = 'sDlg'; d.className = 's-dlg';
+  d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'sDlgKop');
+  d.innerHTML = `<div class="s-dlgin"><h2 id="sDlgKop">Zit je in ${naam}?</h2><p>Je kiest dit één keer. Elk jaar ga je vanzelf een groep hoger.</p>
+    <div class="s-dlgknoppen"><button class="on-knop on-knop-actie" id="sGrJa">Ja, ${naam}</button><button class="k-opnieuw" id="sDlgDicht">Nee, terug</button></div></div>`;
+  document.body.appendChild(d);
+  d.querySelector('#sGrJa').onclick = () => { if (g >= 9 && !localStorage.getItem('opn-groep-niveau')) { schilSluit(); schilKlasNiveauDlg(g); return } schilGroepZet(g) };
+  d.querySelector('#sDlgDicht').onclick = schilSluit;
+  d.querySelector('#sGrJa').focus();
+}
+// Klas 1-6 gekozen: welke school? (vmbo, havo of vwo; Sander 25-12: geen onderscheid basis, kader of tl)
+function schilKlasNiveauDlg(g){
+  const d = document.createElement('div'); d.id = 'sDlg'; d.className = 's-dlg';
+  d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'sDlgKop');
+  d.innerHTML = `<div class="s-dlgin"><h2 id="sDlgKop">Naar welke school ga je?</h2>
+    <p class="s-groeprij">${['vmbo', 'havo', 'vwo'].map(x => `<button class="s-groepknop s-klasknop" data-k="${x}">${x}</button>`).join('')}</p>
+    <div class="s-dlgknoppen"><button class="k-opnieuw" id="sDlgDicht">Terug</button></div></div>`;
+  document.body.appendChild(d);
+  d.querySelectorAll('.s-klasknop').forEach(b => b.onclick = () => { try { localStorage.setItem('opn-groep-niveau', b.dataset.k) } catch (e) {} schilGroepZet(Math.min(g, SCHIL_LAATSTE[b.dataset.k])) });
+  d.querySelector('#sDlgDicht').onclick = schilSluit;
+  d.querySelector('.s-klasknop').focus();
 }
 function schilGroepWijzig(){
   schilSluit();
   const d = document.createElement('div'); d.id = 'sDlg'; d.className = 's-dlg';
   d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'sDlgKop');
-  d.innerHTML = `<div class="s-dlgin"><h2 id="sDlgKop">In welke groep of klas zit je?</h2>${schilGroepKnoppen(schilGroep())}
+  d.innerHTML = `<div class="s-dlgin"><h2 id="sDlgKop">Voor ouders: in welke groep zit je kind?</h2><p>Is je kind blijven zitten of een groep overgeslagen? Pas het hier aan. Elk jaar op 1 augustus gaat de groep vanzelf omhoog.</p>${schilGroepKnoppen(schilGroep())}
     <div class="s-dlgknoppen"><button class="k-opnieuw" id="sDlgDicht">Terug</button></div></div>`;
   d.addEventListener('click', e => { if (e.target === d) schilSluit() });
   document.body.appendChild(d);
@@ -513,6 +599,7 @@ function schilDemoOpnieuw(){
   $('#sDemoJa').focus();
 }
 function schilScherm(){
+  schilGroepJaarwissel();
   schilGekoppeld();
   const van = /[?&]van=kerst/.test(location.search), vanNj = /[?&]van=nieuwjaar/.test(location.search), OPEN = schilOpen(), VG = schilVoortgang();
   if (schilSlimVerder(OPEN)) return;
@@ -760,12 +847,15 @@ async function schilVakkenBij(){
   let sl = {}, vk = {};
   try { sl = JSON.parse(localStorage.getItem('opn-koppel-sleutels') || '{}') || {}; vk = JSON.parse(localStorage.getItem('opn-vakken') || '{}') || {} } catch (e) { return }
   const heeft = Object.keys(sl), s = heeft.map(a => sl[a]).find(x => x && x.i && x.t);
-  if (!s || SCHIL_VAKKEN.every(v => sl[v.id])) return;
+  if (!s) return;
   try { if (Date.now() - (+localStorage.getItem('opn-vakkenbij') || 0) < 10 * 60e3) return; localStorage.setItem('opn-vakkenbij', String(Date.now())) } catch (e) { return }
   try {
     const r = await fetch(SCHIL_SERVER + '/functions/v1/app?app=alle', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ actie: 'vakkenbij', sleutel: { i: s.i, t: s.t }, heeft }) });
     const j = await r.json().catch(() => ({}));
     if (!r.ok || !j.sleutels) return;
+    if (j.groep) { const was = schilGroep(); schilGroepVanOuder(j.groep); if (schilGroep() !== was) schilScherm() }
+    try { if (j.kiesKlas) localStorage.setItem('opn-kies-klas', '1'); else localStorage.removeItem('opn-kies-klas') } catch (e) {}
+    if (j.kiesKlas) schilKlasKiesDlg();
     let n = 0;
     for (const a in j.sleutels) { const v = SCHIL_VAKKEN.find(x => x.id === a); if (!v || sl[a]) continue; sl[a] = { i: j.sleutels[a].i, t: j.sleutels[a].t }; vk[a] = v.url; n++ }
     if (!n) return;
@@ -774,6 +864,7 @@ async function schilVakkenBij(){
   } catch (e) {}
 }
 setTimeout(schilVakkenBij, 600);
+if (schilMoetKlasKiezen()) setTimeout(schilKlasKiesDlg, 400);
 // Bleef het startscherm sinds gisteren open (iPad, tabblad op de achtergrond)? Dan opnieuw laden zodra het weer
 // in beeld komt, zodat de Slimme Start van vandaag een vers plan krijgt en weer de volle 20 minuten duurt.
 const SCHIL_DAG = schilVandaag();
