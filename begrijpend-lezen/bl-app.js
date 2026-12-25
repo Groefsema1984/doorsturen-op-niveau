@@ -165,7 +165,7 @@ function blSlimNaRonde(vorig){
       /* tijd om: vanzelf verder pas na 20 s rust (tikken, scrollen of een toets zet de teller terug; een tabblad op de
          achtergrond of een feestvenster houdt hem stil), zodat een kind de uitslag kan lezen (keuring 16 SR21) */
       const vanzelf = document.createElement('small'); vanzelf.style.cssText = 'display:block;margin-top:8px;font:500 14px/1.3 system-ui,sans-serif';
-      let n = 20; const zet = () => { vanzelf.textContent = 'Over ' + n + ' seconden ga je vanzelf verder.' }; zet(); setTimeout(() => knop.appendChild(vanzelf), 0);
+      let n = 20; const zet = () => { vanzelf.textContent = 'Over ' + n + (n === 1 ? ' seconde' : ' seconden') + ' ga je vanzelf verder.' }; zet(); setTimeout(() => knop.appendChild(vanzelf), 0);
       const rust = () => { n = 20; zet() }, ev = ['scroll', 'touchstart', 'pointerdown', 'keydown', 'wheel'];
       ev.forEach(x => addEventListener(x, rust, { passive: true }));
       const tik = setInterval(() => { if (!document.body.contains(b)) { clearInterval(tik); ev.forEach(x => removeEventListener(x, rust)); return }
