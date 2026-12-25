@@ -6,7 +6,7 @@ const stuk = (start, eind) => { const a = src.indexOf(start), b = src.indexOf(ei
 let groep = 0; const ls = { getItem: k => k === 'opn-groep' ? String(groep) : null, setItem() {}, removeItem() {} };
 const ctx = { localStorage: ls, console };
 vm.createContext(ctx);
-vm.runInContext(stuk('const SCHIL_VAKKEN', '// In de winkel-app') + stuk('function schilGroep()', '\n') + '\n' + stuk('const schilPastBijGroep', 'function schilSlimBlok') + '\n' + stuk('const schilVandaag', '\n') + ';this.V=SCHIL_VAKKEN;this.plan=schilSlimPlan;this.past=schilPastBijGroep;this.vandaag=schilVandaag;', ctx);
+vm.runInContext(stuk('const SCHIL_VAKKEN', '// In de winkel-app') + stuk('function schilGroep()', '\n') + '\n' + stuk('const schilPastBijGroep', 'function schilSlimBlok') + '\n' + stuk('// ---------- Weekvinkjes', 'function schilVinkSvg') + '\n' + stuk('const schilVandaag', '\n') + ';this.V=SCHIL_VAKKEN;this.plan=schilSlimPlan;this.past=schilPastBijGroep;this.vandaag=schilVandaag;', ctx);
 let fouten = 0; const ok = (c, t) => { console.log((c ? '✓ ' : '✗ ') + t); if (!c) fouten++ };
 ok(ctx.V.every(v => v.van >= 3 && v.tot <= 14 && v.van <= v.tot), 'elk vak heeft van/tot (groep 3 t/m klas 6)');
 const OPEN = Object.fromEntries(ctx.V.map(v => [v.id, 'x']));
