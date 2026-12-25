@@ -100,6 +100,9 @@ ok(/if \(slimKlaar\)/.test(src) && /Goed gedaan!<\/b> Je hebt de Slimme Start af
   ok(/if \(!g\.dataset\.deel\) localStorage\.setItem\('opn-slimrest', JSON\.stringify\(\{ d: schilDatum\(0\), deel: 'herhaal', geschat: true \}\)\)/.test(klik) && /dataset\.deel === 'nieuw'/.test(klik)
     && /localStorage\.setItem\('opn-slimrest', JSON\.stringify\(\{ d: schilDatum\(0\), deel: 'nieuw', geschat: true \}\)\)/.test(src), 'klik: een nieuwe start of deel 2 legt vast dat er een deel loopt (SR1)');
   ok(/'opn-slimrest'/.test(stuk('function schilDemoLeeg', '\n}\n')), 'demo opnieuw: ook de rest gaat leeg');
+  ok(/if \(!plan && oud\) try \{ localStorage\.setItem\('opn-slimrest', JSON\.stringify\(\{ d: schilDatum\(0\), deel: 'nieuw', geschat: true \}\)\)/.test(src), 'terugknop in deel 2: de grote knop blijft naar deel 2 wijzen (SR18)');
+  ok(/\(m\[2\] === 'herhaal' \? oud\.deel === 'herhaal' : oud\.deel === 'nieuw'\)/.test(src), 'een los adres springt niet van deel 1 naar deel 2 (SR5)');
+  ok(/Linksonder<\/b> zie je hoeveel minuten/.test(src) && !/Rechtsboven/.test(src), 'uitleg: het klokje staat linksonder (SR22)');
   // Begrijpend Lezen (zelfde site): geeft de rest net zo mee en begint met ?slims=
   const bl = fs.readFileSync(__dirname + '/../begrijpend-lezen/bl-app.js', 'utf8');
   ok(/q\.get\('slims'\)/.test(bl) && /'slimrest=' \+ Math\.round\(\(tot - Date\.now\(\)\) \/ 1000\) \+ '&slimdeel=' \+ deel/.test(bl)

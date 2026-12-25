@@ -270,6 +270,7 @@ body.k-klas .k-film{max-width:520px}
 .s-demoknoppen{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
 .k-fotobron{margin:0 auto 6px;text-align:center;font-size:.72rem;color:var(--on-zacht,#5b6478)}
 .s-teller .s-dagbol>b.lang{font-size:1rem}
+.s-vakster b.lang{font-size:.95rem;margin-top:7px}
 /* +1 bij afronden: ster springt even op (niet bij minder beweging) */
 .s-plus{position:absolute;top:-22px;right:-6px;z-index:2;background:#1E7B30;color:#fff;font-weight:800;font-size:.8rem;border-radius:999px;padding:1px 7px;border:2px solid #fff}
 @media (prefers-reduced-motion:no-preference){.s-teller.plus .s-dagbol{animation:sSterOp .9s ease-out 2}.s-teller.plus .s-plus{animation:sPlusOp 1.8s ease-out}}

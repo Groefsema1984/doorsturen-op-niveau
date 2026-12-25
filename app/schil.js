@@ -226,7 +226,8 @@ function schilSlimRestLees(){
   if (!m) return;
   try { const rest = Math.min(600, +m[1]), oud = JSON.parse(localStorage.getItem('opn-slimrest') || 'null');
     /* alleen als de Slimme Start hier vandaag begon (dan staat er al een regel); een los adres met ?slimrest geeft niets (keuring 16 SR5) */
-    if (rest >= 15 && oud && oud.d === schilDatum(0)) localStorage.setItem('opn-slimrest', JSON.stringify({ d: schilDatum(0), deel: m[2], rest }));
+    /* deel 2 (nieuw) alleen als deel 2 al liep; een regel van deel 1 springt niet naar deel 2 (keuring 16 SR5) */
+    if (rest >= 15 && oud && oud.d === schilDatum(0) && (m[2] === 'herhaal' ? oud.deel === 'herhaal' : oud.deel === 'nieuw')) localStorage.setItem('opn-slimrest', JSON.stringify({ d: schilDatum(0), deel: m[2], rest }));
     history.replaceState(null, '', location.pathname + location.search.replace(/[?&]slimrest=\d+&slimdeel=[a-z]+/, '').replace(/^&/, '?') + location.hash) } catch (e) {}
 }
 // een regel 'opn-slimrest' betekent: een deel van de Slimme Start loopt nog. Met rest = de echte resterende seconden (na Stoppen);
@@ -241,7 +242,7 @@ function schilSlimBlok(OPEN, VG){
   const href = r && r.deel === 'nieuw' ? schilMetParam(schilVakUrl(OPEN[p.twee.id], false), tijd + '&deel=nieuw')
     : schilMetParam(schilVakUrl(OPEN[p.een.id], false), tijd + '&deel=herhaal&volgend=' + encodeURIComponent(p.twee.naam));
   /* korte zinnen (groep 3-4, hooguit 8 woorden; keuring 16 SR7); de knop noemt de echte rest (SR3) */
-  const mn = `${min} ${min === 1 ? 'minuut' : 'minuten'}`;
+  const mn = r && !r.geschat && r.rest < 60 ? 'even' : `${min} ${min === 1 ? 'minuut' : 'minuten'}`;   /* onder een minuut: 'Nog even' (SR6) */
   const uitleg = !r ? `10 minuten herhalen bij ${esc(p.een.naam)}. Daarna 10 minuten nieuwe stof bij ${esc(p.twee.naam)}.`
     : r.deel === 'nieuw' ? (r.geschat ? `Ga verder met nieuwe stof bij ${esc(p.twee.naam)}.` : `Nog ${mn} nieuwe stof bij ${esc(p.twee.naam)}.`)
     : (r.geschat ? `Ga verder met herhalen bij ${esc(p.een.naam)}.` : `Nog ${mn} herhalen bij ${esc(p.een.naam)}.`) + ` Daarna nieuwe stof bij ${esc(p.twee.naam)}.`;
@@ -275,7 +276,7 @@ let schilSlimVan = '', schilVakFeest = '';
 // sterren per vak: hoe vaak de Slimme Start van dat vak (15 min) is afgemaakt; telt alleen op, in de kleur van het vak
 function schilVakSterren(){ try { const o = JSON.parse(localStorage.getItem('opn-slimvakster') || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {} } catch (e) { return {} } }
 function schilVakSter(v, naam){ const n = Math.max(0, parseInt(schilVakSterren()[v], 10) || 0), nu = schilVakFeest === v;
-  return `<span class="s-vakster${n ? '' : ' leeg'}${nu ? ' plus' : ''}" role="img" aria-label="${n} ${n === 1 ? 'ster' : 'sterren'}: ${n} keer een kwartier ${esc(naam)} geoefend">${nu ? '<span class="s-plus">+1</span>' : ''}<b>${n}</b></span>` }
+  return `<span class="s-vakster${n ? '' : ' leeg'}${nu ? ' plus' : ''}" role="img" aria-label="${n} ${n === 1 ? 'ster' : 'sterren'}: ${n} keer een kwartier ${esc(naam)} geoefend">${nu ? '<span class="s-plus">+1</span>' : ''}<b${n > 99 ? ' class="lang"' : ''}>${n}</b></span>` }
 function schilSlimKlaar(){
   if (!/[?&]slimklaar=1/.test(location.search)) return false;
   schilSlimVan = location.search;
@@ -311,9 +312,11 @@ const schilVandaag = () => { const d = new Date(); return d.getFullYear() + '-' 
 // Deel 2: het vak stuurt na deel 1 terug met ?verder=1; dan meteen door naar het tweede vak (nieuwe stof).
 function schilSlimVerder(OPEN){
   if (!/[?&]verder=1/.test(location.search)) return false;
-  let plan = null;
-  try { plan = JSON.parse(localStorage.getItem('opn-slimplan') || 'null'); localStorage.removeItem('opn-slimplan'); localStorage.removeItem('opn-slimrest') } catch (e) {}
-  if (!plan || !OPEN[plan.v] || !(plan.tot > Date.now())) {   // een plan telt 3 uur (ook over middernacht); daarna begint de Slimme Start opnieuw
+  let plan = null, oud = null;
+  try { oud = schilSlimRest(); plan = JSON.parse(localStorage.getItem('opn-slimplan') || 'null'); localStorage.removeItem('opn-slimplan'); localStorage.removeItem('opn-slimrest') } catch (e) {}
+  if (!plan || !OPEN[plan.v] || !(plan.tot > Date.now())) {
+    /* plan al gebruikt (terugknop in deel 2, keuring 16 SR18): de grote knop blijft naar deel 2 wijzen */
+    if (!plan && oud) try { localStorage.setItem('opn-slimrest', JSON.stringify({ d: schilDatum(0), deel: 'nieuw', geschat: true })) } catch (e) {}   // een plan telt 3 uur (ook over middernacht); daarna begint de Slimme Start opnieuw
     try { history.replaceState(null, '', location.pathname + location.search.replace(/[?&]verder=1/, '').replace(/^&/, '?')) } catch (e) {}
     return false;
   }
@@ -335,7 +338,7 @@ function schilUitleg(){
     <ul>
       <li><b>Slimme Start bij een vak:</b> 15 minuten oefenen in dat vak. Je krijgt vragen die je bijna kunt, en vragen die je eerder fout had. Die komen terug op het goede moment, zodat je ze echt onthoudt.</li>
       <li><b>De grote knop bovenaan:</b> 20 minuten, in twee delen. Eerst 10 minuten herhalen in het vak waar het meeste klaarstaat om te herhalen. Daarna 10 minuten nieuwe stof in een ander vak: het vak waarin je het langst niet hebt geoefend. Zo blijft alles bij.</li>
-      <li><b>Rechtsboven</b> zie je hoeveel minuten je nog hebt. Is de tijd om, dan ben je klaar voor vandaag. Doorgaan mag ook. Stop je eerder? Later die dag ga je verder.</li>
+      <li><b>Linksonder</b> zie je hoeveel minuten je nog hebt. Is de tijd om? Dan ben je klaar. Stop je eerder? Later die dag ga je verder.</li>
     </ul>
     <h3>Niveau en cirkels</h3>
     <p>Elk vak heeft 12 niveaus, van groep 3 tot de middelbare school. Bij elk vak zie je op welk niveau je zit en hoe ver je op weg bent naar het volgende niveau. De cirkels laten per onderdeel zien hoeveel je al kunt.</p>

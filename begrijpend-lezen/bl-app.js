@@ -1,7 +1,7 @@
 // ===== Begrijpend Lezen op het startscherm van Op Niveau (op-niveau.nl/app en de winkel-app) · © 2026 Op Niveau =====
 // Werkt zoals opnapp.js en opnvak.js in de andere vakken, maar Begrijpend Lezen staat zelf op op-niveau.nl:
 // - "Alle vakken" gaat terug naar het startscherm, met de voortgang erbij (alleen getallen): ?vg=lezen~niveau~procent~d1.d2.d3.d4~herhalen
-// - Slimme Start (?slim=15, of ?slim=10&deel=herhaal&volgend=Taal / &deel=nieuw): meteen beginnen, klokje rechtsboven, daarna terug
+// - Slimme Start (?slim=15, of ?slim=10&deel=herhaal&volgend=Taal / &deel=nieuw): meteen beginnen, klokje linksonder, daarna terug
 // - Gratis instaptoets (?test=1): één keer per apparaat de instaptoets, daarna dicht met "Vraag je ouder om te koppelen".
 // Er gaat niets naar een server; alles staat in de browser op dit apparaat.
 // Groep uit de app: op-niveau.nl/app geeft ?groep= mee, alleen een getal 3-14 (3-8 = groep 3-8, 9-14 = klas 1-6).
@@ -162,10 +162,15 @@ function blSlimNaRonde(vorig){
       b.textContent = volgend ? 'Door naar deel 2: ' + volgend + ' →' : 'Terug naar alle vakken →';
       const u = blStartUrl(); b.href = u + (u.indexOf('?') > -1 ? '&' : '?') + (volgend ? 'verder=1' : 'slimklaar=1');
       b.onclick = () => { ['opn-slim-tot', 'opn-slim-deel', 'opn-slim-volgend'].forEach(k => blSes(k, null)); localStorage.removeItem('opn-slimrest-bl') };
-      /* tijd om: na 8 seconden vanzelf verder, zodat een verkeerde tik geen ster kost */
+      /* tijd om: vanzelf verder pas na 20 s rust (tikken, scrollen of een toets zet de teller terug; een tabblad op de
+         achtergrond of een feestvenster houdt hem stil), zodat een kind de uitslag kan lezen (keuring 16 SR21) */
       const vanzelf = document.createElement('small'); vanzelf.style.cssText = 'display:block;margin-top:8px;font:500 14px/1.3 system-ui,sans-serif';
-      vanzelf.textContent = 'Over 8 seconden ga je vanzelf verder.'; setTimeout(() => knop.appendChild(vanzelf), 0);
-      setTimeout(() => { if (document.body.contains(b) && !document.hidden) { b.onclick(); location.href = b.href } }, 8000);
+      let n = 20; const zet = () => { vanzelf.textContent = 'Over ' + n + ' seconden ga je vanzelf verder.' }; zet(); setTimeout(() => knop.appendChild(vanzelf), 0);
+      const rust = () => { n = 20; zet() }, ev = ['scroll', 'touchstart', 'pointerdown', 'keydown', 'wheel'];
+      ev.forEach(x => addEventListener(x, rust, { passive: true }));
+      const tik = setInterval(() => { if (!document.body.contains(b)) { clearInterval(tik); ev.forEach(x => removeEventListener(x, rust)); return }
+        if (document.hidden || document.querySelector('.feest')) return; n--; zet();
+        if (n <= 0) { clearInterval(tik); ev.forEach(x => removeEventListener(x, rust)); b.onclick(); location.href = b.href } }, 1000);
     }
     knop.appendChild(p); knop.appendChild(b);
     if (rest > 0) {
