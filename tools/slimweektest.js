@@ -94,5 +94,6 @@ ok(/if \(slimKlaar\)/.test(src) && /Goed gedaan!<\/b> Je hebt de Slimme Start af
   // Begrijpend Lezen (zelfde site): geeft de rest net zo mee en begint met ?slims=
   const bl = fs.readFileSync(__dirname + '/../begrijpend-lezen/bl-app.js', 'utf8');
   ok(/q\.get\('slims'\)/.test(bl) && /'slimrest=' \+ Math\.round\(\(tot - Date\.now\(\)\) \/ 1000\) \+ '&slimdeel=' \+ deel/.test(bl)
-    && /st\.onclick = \(\) => \{ const u = blStartUrl\(\);/.test(bl) && /a\.onclick = \(\) => \{ a\.href = blStartUrl\(\);/.test(bl), 'Begrijpend Lezen: stoppen of Alle vakken geeft de rest mee, ?slims= gaat verder'); }
+    && /st\.onclick = \(\) => \{ const u = blStartUrl\(\);/.test(bl) && /a\.onclick = \(\) => \{ a\.href = blStartUrl\(\);/.test(bl), 'Begrijpend Lezen: stoppen of Alle vakken geeft de rest mee, ?slims= gaat verder');
+  ok(/function blSlimBewaar/.test(bl) && /blSlimBewaar\(\);   \/\* elke 20 seconden/.test(bl) && /'pagehide', blSlimBewaar/.test(bl) && /localStorage\.getItem\('opn-slimrest-bl'\)/.test(bl), 'Begrijpend Lezen: rest ook tussendoor bewaard (app afgesloten)'); }
 console.log(fouten ? fouten + ' fout(en)' : 'Slimme Start: weekvinkjes, teller, wisselend herhaalvak en verder waar je gestopt bent'); process.exit(fouten ? 1 : 0);

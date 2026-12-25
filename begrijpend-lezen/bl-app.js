@@ -24,6 +24,10 @@ const blSes = (k, v) => { try { if (v === undefined) return sessionStorage.getIt
     blSes('opn-slim-tot', String(Date.now() + (s ? Math.min(1800, Math.max(30, +s[0])) * 1000 : Math.min(30, Math.max(5, +m[0])) * 60000))); blSes('opn-slim-start', '1');
     const deel = q.get('deel'), volgend = q.get('volgend') || '';
     blSes('opn-slim-deel', deel === 'herhaal' || deel === 'nieuw' ? deel : null);
+    // werd dit blok vandaag al eens afgebroken (app helemaal afgesloten)? Dan verder met de bewaarde rest (Sander 25-12)
+    if (!s && (deel === 'herhaal' || deel === 'nieuw')) { const d = new Date(), vandaag = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+      const o = JSON.parse(localStorage.getItem('opn-slimrest-bl') || 'null');
+      if (o && o.d === vandaag && o.deel === deel && o.rest >= 15) blSes('opn-slim-tot', String(Date.now() + Math.min(1800, o.rest) * 1000)); }
     blSes('opn-slim-volgend', deel === 'herhaal' && /^[A-Za-z &]{2,30}$/.test(volgend) ? volgend : null);
   }
   if (/[?&]schil=0/.test(location.search)) ['opn-slim-tot', 'opn-slim-start', 'opn-slim-deel', 'opn-slim-volgend', 'opn-slim-dag'].forEach(k => blSes(k, null));   // ?schil=0: gewone site, geen klokje
@@ -66,8 +70,14 @@ function blAppKop(){
 // een oude Slimme Start (tijd al meer dan een uur om, bv. tabblad 's nachts open) telt niet meer; over middernacht loopt hij door
 const BL_SLIM_OUD = 3600000;
 const blSlimTot = () => { const tot = +blSes('opn-slim-tot') || 0; if (tot && Date.now() - tot > BL_SLIM_OUD) { ['opn-slim-tot', 'opn-slim-start', 'opn-slim-deel', 'opn-slim-volgend', 'opn-slim-dag'].forEach(k => blSes(k, null)); return 0 } return +blSes('opn-slim-tot') || 0 };
-if (typeof document !== 'undefined') { const blWeerInBeeld = () => { if (!document.hidden && document.body && typeof blSlimBalk === 'function') blSlimBalk() };
-  document.addEventListener('visibilitychange', blWeerInBeeld); window.addEventListener('pageshow', blWeerInBeeld) }
+// de resterende tijd van een blok ook bewaren (Sander 25-12): app helemaal dicht midden in een blok, dan later vandaag verder met de rest
+function blSlimBewaar(){ try {
+  const tot = +blSes('opn-slim-tot') || 0, deel = blSes('opn-slim-deel'); if (!deel) return;
+  const d = new Date(), rest = Math.round((tot - Date.now()) / 1000);
+  if (rest >= 15) localStorage.setItem('opn-slimrest-bl', JSON.stringify({ d: d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(), deel, rest }));
+  else localStorage.removeItem('opn-slimrest-bl') } catch (e) { } }
+if (typeof document !== 'undefined') { const blWeerInBeeld = () => { if (document.hidden) { blSlimBewaar(); return } if (document.body && typeof blSlimBalk === 'function') blSlimBalk() };
+  document.addEventListener('visibilitychange', blWeerInBeeld); window.addEventListener('pageshow', blWeerInBeeld); window.addEventListener('pagehide', blSlimBewaar) }
 // Op het overzicht: meteen beginnen. Deel 1 (herhalen): eerst wat klaarstaat om te herhalen; anders (of in deel 2) de volgende nieuwe tekst.
 function blSlimBegin(){
   if (!blSes('opn-slim-start') || !B.niv || blTest()) return false;
@@ -85,6 +95,7 @@ function blVolgendeTekst(){
   return bezig || open[0] || null;
 }
 function blSlimBalk(){
+  blSlimBewaar();   /* elke 20 seconden (en bij terugkomen) de rest bewaren */
   const tot = blSlimTot(); let b = document.getElementById('opnSlim');
   if (!tot) { if (b) b.hidden = true; return }
   const deel = blSes('opn-slim-deel'), volgend = blSes('opn-slim-volgend');
