@@ -41,7 +41,26 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(r6===5,'instaptoets opnieuw met alles fout: niveau blijft 5 ('+r6+')');
   const r7=await p.evaluate(()=>{ B=Object.assign(blLeeg(),{groep:5,niv:3,hoogst:3}); blBewaar(); blInstapStart(); SES.goed=0; instapVerder(SES); return B.niv });
   ok(r7===2,'eerste instaptoets met alles fout: wel een niveau lager ('+r7+')');
-  await p.evaluate(()=>{ B.instap={d:'2026-12-25',g:5,niv:3}; thuis() });
+  // met account: geen "opnieuw" onder Niveaus, en ook een eerste instaptoets laat het niveau niet zakken
+  const r8=await p.evaluate(()=>{ B=Object.assign(blLeeg(),{groep:5,niv:5,hoogst:5,instap:{d:'2026-12-01',g:5,niv:5},gezin:{id:'k',code:'c',naam:''}}); blNiveaus();
+    const kaart=!!document.getElementById('blInstapKaart'), tekst=document.body.textContent.includes('Je niveau past je ouder aan.');
+    B=Object.assign(blLeeg(),{groep:5,niv:4,hoogst:4,gezin:{id:'k',code:'c',naam:''}}); blInstapStart(); SES.goed=0; instapVerder(SES);
+    return {kaart,tekst,niv:B.niv} });
+  ok(!r8.kaart&&r8.tekst,'account: onder Niveaus geen "opnieuw", wel "Je niveau past je ouder aan."');
+  ok(r8.niv===4,'account: instaptoets met alles fout laat niveau 4 staan ('+r8.niv+')');
+  // oudervenster zonder account
+  const r9=await p.evaluate(()=>{ B=Object.assign(blLeeg(),{groep:5,niv:3,hoogst:3}); blAccount(); const knop=!!document.getElementById('blVraagOuder');
+    document.getElementById('blVraagOuder').click(); const kop=document.querySelector('#app h1').textContent;
+    document.querySelector('[data-g="7"]').click(); const g7=[B.groep,B.niv,document.querySelector('#app h1').textContent];
+    blOuderGroep(); document.querySelector('[data-g="10"]').click(); const stZicht=!document.getElementById('blStKeuze').hidden; document.querySelector('[data-st="havo"]').click();
+    const k2=[B.groep,B.st];
+    B.gezin={id:'k',code:'c',naam:''}; blAccount(); const knopAcc=!!document.getElementById('blVraagOuder');
+    return {knop,kop,g7,stZicht,k2,knopAcc} });
+  ok(r9.knop&&r9.kop==='In welke groep zit uw kind?','zonder account: "Klopt dit niet? Vraag je ouder" opent het oudervenster');
+  ok(r9.g7[0]===7&&r9.g7[1]===5&&r9.g7[2]==='Account','ouder kiest groep 7: groep 7, niveau 5, terug naar Account ('+r9.g7+')');
+  ok(r9.stZicht&&r9.k2[0]===10&&r9.k2[1]==='havo','ouder kiest klas 2: daarna vmbo, havo of vwo ('+r9.k2+')');
+  ok(!r9.knopAcc,'met account: geen oudervenster in de app (de ouder past het aan in het ouderaccount)');
+  await p.evaluate(()=>{ B=Object.assign(blLeeg(),{groep:5,niv:3,hoogst:3,instap:{d:'2026-12-25',g:5,niv:3}}); thuis() });
   // overgeslagen telt als niet gedaan
   await p.evaluate(()=>{ B.instap={d:'2026-12-25',g:5,niv:3,overgeslagen:true}; thuis() }); ok(await p.evaluate(()=>!!document.querySelector('#blInstapKaart')),'overgeslagen: weer bovenaan het Dashboard');
   // Foutenbank: herhalen staat klaar

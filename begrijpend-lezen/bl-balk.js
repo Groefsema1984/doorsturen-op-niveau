@@ -20,7 +20,8 @@ const blInstapKan = () => !!B.groep && !(typeof blTestAan === 'function' && blTe
 const blInstapOpen = () => blInstapKan() && (!B.instap || B.instap.overgeslagen || B.instap.g !== B.groep);
 function blInstapStart(){
   // opnieuw: de uitslag kan het niveau niet laten zakken (zie instapVerder in bl.js)
-  B.instapWas = blInstapOpen() ? 0 : Math.max(B.niv || 0, B.hoogst || 0);
+  // met een account zakt het niveau nooit door een instaptoets (zelfde regel als de andere vakken, thread 20)
+  B.instapWas = blInstapOpen() && !blGekoppeld() ? 0 : Math.max(B.niv || 0, B.hoogst || 0);
   if (B.groep === 3 && instapBegin()) return startInstap(1, 'begin', []);
   startInstap(blInstapBeginNiv(), 'a', []);
 }
@@ -45,7 +46,7 @@ function blNiveaus(){
   const rij = i => { const r = BL_TEKSTEN.filter(t => !t.toets && !t.instap && !t.nieuws && t.niv === i), k = r.filter(t => B.klaar[t.id] != null).length;
     return `<li class="bl-nivrij${i === B.niv ? ' nu' : ''}"><b>${hoofd(naamNiv(i))}</b><small>${i === B.niv ? 'Hier lees je nu. ' : ''}${k} van de ${r.length} teksten gelezen</small></li>` };
   app(`${blBalkHtml('niveaus')}<div class="bl-kop"><div><span class="on-label">${hoofd(naamGroep(B.groep))}</span><h1>Niveaus</h1></div></div>
-    ${blInstapKan() ? blInstapKaart(!blInstapOpen()) : ''}
+    ${!blInstapKan() ? '' : blInstapOpen() ? blInstapKaart(false) : blGekoppeld() ? '<p class="zacht klein bl-tip">Je niveau past je ouder aan.</p>' : blInstapKaart(true)}
     ${kanToets() ? `<button class="bl-toetskaart" id="blToets"><b>🏅 Niveautoets</b><small>Klaar voor de teksten van ${naamNiv(B.niv + 1)}? Lees nieuwe teksten, zonder hints.</small><span aria-hidden="true">→</span></button>` : ''}
     <p class="zacht klein bl-tip">Je leest nu de teksten van ${naamNiv(B.niv)}. Haal je de niveautoets, dan lees je daarna de teksten van het volgende niveau.</p>
     <ol class="bl-nivlijst">${n.map(rij).join('')}</ol>${voet()}`);
@@ -107,12 +108,31 @@ function blAccount(){
   const koppel = blGekoppeld() ? `<p class="zacht">${B.gezin.via === 'school' ? 'Je oefent met je code van school.' : 'Je oefent met het account van je ouder. Je voortgang wordt bewaard.'}</p>`
     : blGzAan() ? `<p class="zacht">Heb je een code van je ouder of van school? Dan wordt je voortgang bewaard.</p><div class="k-knoppen"><button class="on-knop on-knop-rand donker" id="blHebCode">Ik heb een koppelcode</button>${typeof blSchoolScherm === 'function' ? '<button class="on-knop on-knop-rand donker" id="blHebSchool">Ik heb een schoolcode</button>' : ''}</div>` : '';
   app(`${blBalkHtml('account')}<div class="bl-kop"><div><span class="on-label">Account</span><h1>Account</h1></div></div>
-    <div class="k-kaart"><p><b>Jij zit in ${naamGroep(B.groep)}.</b> <small class="bl-groepvast" id="blGroepVast">${vast}</small></p>${koppel}</div>
+    <div class="k-kaart"><p><b>Jij zit in ${naamGroep(B.groep)}.</b> <small class="bl-groepvast" id="blGroepVast">${vast}</small></p>${blGekoppeld() ? '' : '<button class="bl-link" id="blVraagOuder">Klopt dit niet? Vraag je ouder</button>'}${koppel}</div>
     <div class="bl-steunkaart"><label class="bl-steunvink"><input type="checkbox" id="blSteunAcc"${typeof blSteunAan === 'function' && blSteunAan() ? ' checked' : ''}> <b>Dyslexiemodus</b></label>
       <p class="zacht klein">De vraag en de keuzes worden vanzelf voorgelezen, en er is meer ruimte tussen letters, woorden en regels.</p></div>
     ${voet()}`);
   blBalkKlik();
+  if ($('#blVraagOuder')) $('#blVraagOuder').onclick = () => blOuderGroep();
   if ($('#blHebCode')) $('#blHebCode').onclick = () => blGzKoppelScherm('');
   if ($('#blHebSchool')) $('#blHebSchool').onclick = () => blSchoolScherm();
   const v = $('#blSteunAcc'); v.onchange = () => { B.leessteun = v.checked; blBewaar(); if (typeof blSteunToepassen === 'function') blSteunToepassen() };
+}
+
+// ---------- oudervenster: groep aanpassen zonder account (verkeerde tik, blijven zitten, groep overgeslagen) ----------
+function blOuderGroep(st){
+  const po = BL_GROEPEN.filter(g => g <= 8), vo = voKlaar() ? [9, 10, 11, 12].concat(bovenbouwOpen()) : [];
+  const knop = g => `<button class="bl-groepknop${g === B.groep ? ' gekozen' : ''}" data-g="${g}" aria-pressed="${g === B.groep}">${hoofd(naamGroep(g))}</button>`;
+  app(`${blBalkHtml('account')}<div class="bl-kop"><div><span class="on-label">Voor ouders</span><h1>In welke groep zit uw kind?</h1></div></div>
+    <div class="k-kaart"><p class="zacht">Is uw kind blijven zitten of een groep overgeslagen? Of is er een verkeerde groep gekozen? Pas het hier aan. Elk jaar op 1 augustus gaat de groep vanzelf omhoog.</p>
+      <div class="bl-groepknoppen">${po.map(knop).join('')}</div>${vo.length ? `<div class="bl-groepknoppen">${vo.map(knop).join('')}</div>` : ''}
+      <div id="blStKeuze" hidden><p><b>Welk niveau op de middelbare school?</b></p><div class="bl-groepknoppen">${['vmbo', 'havo', 'vwo'].map(x => `<button class="bl-groepknop" data-st="${x}">${x}</button>`).join('')}</div></div>
+      <div class="k-knoppen"><button class="on-knop on-knop-rand donker" id="blOuderTerug">Terug</button></div></div>${voet()}`);
+  blBalkKlik();
+  let gekozen = 0;
+  const zet = (g, type) => { B.groep = g; B.gj = blSchooljaar(); if (type) B.st = type; else if (g <= 8) delete B.st;
+    B.niv = Math.min(nivMax(), Math.max(nivVanGroep(g), B.hoogst || 0)); blBewaar(); blAccount() };
+  $$('[data-g]').forEach(b => b.onclick = () => { gekozen = +b.dataset.g; if (gekozen >= 9 && gekozen <= 11) { $('#blStKeuze').hidden = false; $('#blStKeuze button').focus() } else zet(gekozen) });
+  $$('[data-st]').forEach(b => b.onclick = () => zet(gekozen, b.dataset.st));
+  $('#blOuderTerug').onclick = blAccount;
 }

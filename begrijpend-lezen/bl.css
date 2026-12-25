@@ -296,3 +296,6 @@ body.bl-filmopen{overflow:hidden}
 .bl-nivrij.nu{border:2px solid var(--on-oranje)}
 .bl-nivrij small,.bl-laterlijst small{color:var(--on-zacht)}
 .k-kaart .bl-groepvast{display:block;text-align:left;padding:2px 0 0}
+.bl-groepknoppen{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.bl-groepknop{border:1px solid var(--on-lijn);background:var(--on-kaart);border-radius:999px;padding:8px 14px;font:600 .9rem var(--on-kop);color:var(--on-ink);cursor:pointer;min-height:40px}
+.bl-groepknop.gekozen{background:var(--on-oranje);border-color:var(--on-oranje);color:var(--on-navy)}
