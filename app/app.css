@@ -144,20 +144,21 @@ button{font:inherit}
 .s-slimvak{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-top:10px;padding:.45rem .85rem;border-radius:999px;background:#FDEBD8;color:#7A3D00;font:700 .88rem var(--on-kop);text-decoration:none;min-height:40px}
 .s-slimvak svg{width:20px;height:20px}
 .s-slimvak:hover{background:#FBDDBD}
-/* Sander 25-12: ster per vak naast "Slimme Start · 15 min", in de kleur van het vak, telt de afgemaakte kwartieren */
-.s-slimvakrij{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:10px}
-.s-slimvakrij .s-slimvak{margin-top:0}
-.s-vakster{position:relative;display:grid;place-items:center;width:52px;height:52px;flex:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
-.s-vakster::before{content:"";position:absolute;inset:0;background:var(--vk,#0C1D48);clip-path:polygon(50.0% 4.0%,65.9% 32.2%,97.6% 38.5%,75.7% 62.3%,79.4% 94.5%,50.0% 81.0%,20.6% 94.5%,24.3% 62.3%,2.4% 38.5%,34.1% 32.2%)}
-.s-vakster::after{content:"";position:absolute;inset:3px;background:var(--vk,#0C1D48);clip-path:polygon(50.0% 4.0%,65.9% 32.2%,97.6% 38.5%,75.7% 62.3%,79.4% 94.5%,50.0% 81.0%,20.6% 94.5%,24.3% 62.3%,2.4% 38.5%,34.1% 32.2%);box-shadow:inset 0 0 0 2px #fff}
+/* Sander 25-12: ster per vak naast "Slimme Start Rekenen · 15 min"; zelfde opbouw als de grote ster (donkere rand, witte gloed), binnenkant in de kleur van het vak */
+.s-slimvakrij{display:flex;align-items:center;gap:12px;margin-top:10px}
+.s-slimvakrij .s-slimvak{margin-top:0;flex:0 1 auto;min-width:0}
+.s-nw{white-space:nowrap}
+.s-vakster{position:relative;display:grid;place-items:center;width:60px;height:60px;flex:none;filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 2px #fff) drop-shadow(0 2px 1px rgba(0,0,0,.3))}
+.s-vakster::before{content:"";position:absolute;inset:0;background:#0C1D48;clip-path:polygon(50.0% 4.0%,65.9% 32.2%,97.6% 38.5%,75.7% 62.3%,79.4% 94.5%,50.0% 81.0%,20.6% 94.5%,24.3% 62.3%,2.4% 38.5%,34.1% 32.2%)}
+.s-vakster::after{content:"";position:absolute;inset:4px;background:var(--vk,#FFD23F);clip-path:polygon(50.0% 4.0%,65.9% 32.2%,97.6% 38.5%,75.7% 62.3%,79.4% 94.5%,50.0% 81.0%,20.6% 94.5%,24.3% 62.3%,2.4% 38.5%,34.1% 32.2%)}
 .s-vakster.leeg::after{background:#fff}
-.s-vakster b{position:relative;z-index:1;font:800 1.05rem var(--on-kop);color:#fff;margin-top:5px}
-.s-vakster.leeg b{color:var(--vk,#0C1D48)}
+.s-vakster b{position:relative;z-index:1;font:800 1.1rem var(--on-kop);color:#fff;margin-top:5px}
+.s-vakster.leeg b{color:#0C1D48}
 .s-vakster .s-plus{position:absolute;z-index:2;top:-12px;right:-16px;background:#1E7B30;color:#fff;border-radius:999px;padding:1px 7px;font:800 .8rem var(--on-kop)}
 .s-vakster.plus{animation:sVakSter .9s ease-out 2}
 @keyframes sVakSter{50%{transform:scale(1.25)}}
 @media (prefers-reduced-motion:reduce){.s-vakster.plus{animation:none}}
-.s-vakfeest{flex-basis:100%;background:#E6F4E8;color:#14411B;border-radius:10px;padding:.45rem .7rem;font-weight:700;font-size:.92rem}
+.s-vakfeest{display:block;margin-top:10px;background:#E6F4E8;color:#14411B;border-radius:10px;padding:.45rem .7rem;font-weight:700;font-size:.92rem}
 .s-slimblok{margin:0 0 14px}
 .s-slimgroot{display:flex;align-items:center;gap:14px;border-radius:16px;padding:14px 16px;background:linear-gradient(125deg,#F28C28,#E0701A);color:#2B1400;text-decoration:none;box-shadow:var(--on-schaduw);transition:transform .15s}
 .s-slimgroot:hover{transform:translateY(-2px)}
