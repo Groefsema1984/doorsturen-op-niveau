@@ -27,6 +27,8 @@ jobs:
         run: node tools/slimgroeptest.js
       - name: Slimme Start, weekvinkjes, teller en wisselend herhaalvak
         run: node tools/slimweektest.js
+      - name: Begrijpend lezen, Slimme Start-blok van 10 minuten (doorgaan tot de tijd om is)
+        run: node tools/bl-slimbloktest.js
       - name: App (elk vak op het startscherm opent in de Op Niveau-app)
         run: node tools/app-domeinen.mjs
       - name: Pabo op Niveau, rekentoets (alle eindtermen, één goed antwoord, eigen antwoord wordt goed nagekeken)
