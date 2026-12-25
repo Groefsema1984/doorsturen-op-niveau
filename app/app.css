@@ -144,6 +144,8 @@ button{font:inherit}
 .s-slimvak{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-top:10px;padding:.45rem .85rem;border-radius:999px;background:#FDEBD8;color:#7A3D00;font:700 .88rem var(--on-kop);text-decoration:none;min-height:40px}
 .s-slimvak svg{width:20px;height:20px}
 .s-slimvak:hover{background:#FBDDBD}
+/* iPad: lang indrukken op een Slimme Start-knop opent geen voorvertoning (melding Sander 25-12) */
+.s-slimgroot,.s-slimvak,.s-vakknop{-webkit-touch-callout:none}
 /* Sander 25-12: ster per vak naast "Slimme Start Rekenen · 15 min"; zelfde opbouw als de grote ster (donkere rand, witte gloed), binnenkant in de kleur van het vak */
 .s-slimvakrij{display:flex;align-items:center;gap:12px;margin-top:10px}
 .s-slimvakrij .s-slimvak{margin-top:0;flex:0 1 auto;min-width:0}

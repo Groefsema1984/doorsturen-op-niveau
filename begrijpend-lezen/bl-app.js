@@ -102,6 +102,8 @@ function blSlimBalk(){
   const klaarUrl = () => { const u = blStartUrl(); return u + (u.indexOf('?') > -1 ? '&' : '?') + (volgend ? 'verder=1' : 'slimklaar=1') /* slimklaar: vinkje van vandaag op het startscherm */ };
   if (!b) {
     b = document.createElement('a'); b.id = 'opnSlim'; b.className = 'bl-slim'; b.setAttribute('role', 'status');
+    /* klok linksonder (bovenin viel hij over de naamknop, iPad 25-12): ruimte onderaan zodat hij niets afdekt */
+    try { if ((parseFloat(getComputedStyle(document.body).paddingBottom) || 0) < 76) document.body.style.paddingBottom = '76px' } catch (e) { }
     b.onclick = e => { if (Date.now() < blSlimTot()) { e.preventDefault(); return } b.href = klaarUrl(); ['opn-slim-tot', 'opn-slim-deel', 'opn-slim-volgend'].forEach(k => blSes(k, null)) };
     document.body.appendChild(b);
     setInterval(blSlimBalk, 20000);
@@ -146,6 +148,7 @@ function blSlimNaRonde(vorig){
     knop.style.cssText = 'margin:0 0 16px;padding:14px 16px;border-radius:14px;background:#FFF3E6;border:2px solid #F28C28;color:#0C1D48;text-align:center';
     const b = document.createElement(rest > 0 ? 'button' : 'a'); b.type = 'button';
     b.style.cssText = 'display:block;width:100%;font:700 18px/1.2 system-ui,sans-serif;min-height:52px;border-radius:12px;border:0;background:#F28C28;color:#0C1D48;cursor:pointer;text-decoration:none;padding:14px 12px;margin-top:8px';
+    b.style.webkitTouchCallout = 'none'; b.setAttribute('draggable', 'false');   /* iPad: lang indrukken opent geen voorvertoning (melding Sander 25-12) */
     const p = document.createElement('p'); p.style.cssText = 'margin:0;font:600 16px/1.35 system-ui,sans-serif';
     if (rest > 0) {
       const nog = tot - Date.now() < 60000 ? 'Nog even' : 'Nog ' + rest + ' min';   /* onder een minuut geen 'Nog 1 min.' */
@@ -157,6 +160,10 @@ function blSlimNaRonde(vorig){
       b.textContent = volgend ? 'Door naar deel 2: ' + volgend + ' →' : 'Terug naar alle vakken →';
       const u = blStartUrl(); b.href = u + (u.indexOf('?') > -1 ? '&' : '?') + (volgend ? 'verder=1' : 'slimklaar=1');
       b.onclick = () => { ['opn-slim-tot', 'opn-slim-deel', 'opn-slim-volgend'].forEach(k => blSes(k, null)) };
+      /* tijd om: na 8 seconden vanzelf verder, zodat een verkeerde tik geen ster kost */
+      const vanzelf = document.createElement('small'); vanzelf.style.cssText = 'display:block;margin-top:8px;font:500 14px/1.3 system-ui,sans-serif';
+      vanzelf.textContent = 'Over 8 seconden ga je vanzelf verder.'; setTimeout(() => knop.appendChild(vanzelf), 0);
+      setTimeout(() => { if (document.body.contains(b) && !document.hidden) { b.onclick(); location.href = b.href } }, 8000);
     }
     knop.appendChild(p); knop.appendChild(b);
     if (rest > 0) {
@@ -168,7 +175,7 @@ function blSlimNaRonde(vorig){
     }
     el.insertBefore(knop, el.firstChild);
     // tijdens het blok geen weg naar het overzicht of naar andere vakken; zelf een volgende tekst kiezen mag wel
-    if (rest > 0) el.querySelectorAll('#blThuis, .bl-kennis').forEach(x => { x.style.display = 'none' });
+    el.querySelectorAll('#blThuis, .bl-kennis').forEach(x => { x.style.display = 'none' });   /* ook na de tijd: alleen de knop, anders telt de ster niet */
     if (rest > 0) {
       /* zelf kiezen: na de tijd geen nieuwe tekst, bij minder dan 3 minuten over geen hele tekst (keuring 16 B1/B2) */
       el.querySelectorAll('[data-kies]').forEach(x => x.addEventListener('click', e => {
