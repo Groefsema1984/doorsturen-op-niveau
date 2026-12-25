@@ -188,6 +188,9 @@ function schilSlimPlan(OPEN, VG){
   const g = schilGroep(), open = SCHIL_VAKKEN.filter(v => OPEN[v.id] && schilPastBijGroep(v, g));
   if (!open.length) return null;
   const t = v => (VG[v.id] && VG[v.id].t) || 0, h = v => (VG[v.id] && VG[v.id].h) || 0;
+  // de keuze staat vast voor de hele dag, ook als het startscherm opnieuw laadt (keuring 16 SB5)
+  let vast = null; try { vast = JSON.parse(localStorage.getItem('opn-slimdag') || 'null') } catch (e) {}
+  if (vast && vast.d === schilDatum(0)) { const e = open.find(v => v.id === vast.een), w = open.find(v => v.id === vast.twee); if (e && w) return { een: e, twee: w } }
   let een = open.slice().sort((a, b) => (h(b) - h(a)) || (t(a) - t(b)))[0];
   // niet twee dagen achter elkaar hetzelfde herhaalvak, als er in een ander vak ook iets te herhalen is (Sander 25-12)
   const laatst = schilSlimLaatst();
@@ -196,6 +199,7 @@ function schilSlimPlan(OPEN, VG){
     if (ander) een = ander;
   }
   const twee = open.filter(v => v !== een).sort((a, b) => t(a) - t(b))[0] || een;
+  try { localStorage.setItem('opn-slimdag', JSON.stringify({ d: schilDatum(0), een: een.id, twee: twee.id })) } catch (e) {}
   return { een, twee };
 }
 function schilSlimBlok(OPEN, VG){
@@ -231,6 +235,9 @@ function schilSlimKlaar(){
   if (!/[?&]slimklaar=1/.test(location.search)) return false;
   schilSlimVan = location.search;
   try { history.replaceState(null, '', location.pathname + location.search.replace(/[?&]slimklaar=1/, '').replace(/^&/, '?')) } catch (e) {}
+  // alleen tellen als de Slimme Start hier echt begon (minder dan 3 uur geleden): een link met ?slimklaar=1 alleen telt niet (SB6)
+  let begon = 0; try { begon = +localStorage.getItem('opn-slimbezig') || 0; localStorage.removeItem('opn-slimbezig') } catch (e) {}
+  if (!(begon > 0 && Date.now() - begon < 3 * 3600000)) return false;
   const vandaag = schilDatum(0), maandag = schilDatum(-((new Date().getDay() + 6) % 7));
   try {
     const oud = new Date(maandag.split('-')[0], maandag.split('-')[1] - 1, maandag.split('-')[2]).getTime();
@@ -413,7 +420,7 @@ function schilDemoBalk(){
 function schilDemoLeeg(){
     const dm = schilDemo(), open = schilOpen(), nu = Date.now(), links = {};
     try {
-      ['opn-voortgang', 'opn-slimplan', 'opn-koppel-sleutels'].forEach(k => localStorage.removeItem(k));
+      ['opn-voortgang', 'opn-slimplan', 'opn-koppel-sleutels', 'opn-slimweek', 'opn-slimteller', 'opn-slimlaatst', 'opn-slimdag', 'opn-slimbezig'].forEach(k => localStorage.removeItem(k));
       for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (k && k.indexOf('opn-test-') === 0) localStorage.removeItem(k) }
       // Begrijpend Lezen bewaart op deze site zelf (opn-bl): een proefleerling daar meteen leegmaken
       const bl = JSON.parse(localStorage.getItem('opn-bl') || 'null'); if (bl && bl.gezin && bl.gezin.naam === 'Demo') localStorage.removeItem('opn-bl');
@@ -469,7 +476,7 @@ function schilScherm(){
   if (slimKlaar) { const k = $('#sSlimFeest'); if (k) k.focus(); schilSlimVan = '' }
   const nj = $('#sNieuwjaar'); if (nj) nj.onclick = () => { location.hash = 'nieuwjaar' };
   const w = $('#sWatIs'); if (w) w.onclick = schilUitleg;
-  const g = $('#sSlimGroot'); if (g) g.onclick = () => { schilDemoGeopend(g.dataset.een); try { localStorage.setItem('opn-slimplan', JSON.stringify({ v: g.dataset.twee, tot: Date.now() + 3 * 3600000 })); localStorage.setItem('opn-slimlaatst', JSON.stringify({ v: g.dataset.een, d: schilDatum(0) })) } catch (e) {} };
+  const g = $('#sSlimGroot'); if (g) g.onclick = () => { schilDemoGeopend(g.dataset.een); try { localStorage.setItem('opn-slimplan', JSON.stringify({ v: g.dataset.twee, tot: Date.now() + 3 * 3600000 })); localStorage.setItem('opn-slimlaatst', JSON.stringify({ v: g.dataset.een, d: schilDatum(0) })); localStorage.setItem('opn-slimbezig', String(Date.now())) } catch (e) {} };
   $$('.s-vakknop').forEach(b => b.onclick = () => { const u = OPEN[b.dataset.v]; if (u) { const h = schilVakUrl(u, false); schilDemoGeopend(b.dataset.v); location.href = h } else schilDicht(b.dataset.v) });
   $$('.s-slimvak').forEach(a => a.addEventListener('click', () => { const b = a.parentNode.querySelector('.s-vakknop'); if (b) schilDemoGeopend(b.dataset.v) }));
   const dn = $('#sDemoNieuw'); if (dn) dn.onclick = schilDemoOpnieuw;
