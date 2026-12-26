@@ -726,6 +726,12 @@
   "titel": "Sparen voor iets groots"
  },
  {
+  "id": "ec6-limonadekraam",
+  "vak": "economie",
+  "groep": 6,
+  "titel": "Winst met een limonadekraam"
+ },
+ {
   "id": "ec6-lenen-en-terugbetalen",
   "vak": "economie",
   "groep": 6,
