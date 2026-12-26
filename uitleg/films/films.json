@@ -712,5 +712,59 @@
   "vak": "typen",
   "groep": 6,
   "titel": "Naar de bovenrij"
+ },
+ {
+  "id": "ec5-nodig-of-willen",
+  "vak": "economie",
+  "groep": 5,
+  "titel": "Nodig of willen?"
+ },
+ {
+  "id": "ec5-sparen-voor-iets-groots",
+  "vak": "economie",
+  "groep": 5,
+  "titel": "Sparen voor iets groots"
+ },
+ {
+  "id": "ec6-lenen-en-terugbetalen",
+  "vak": "economie",
+  "groep": 6,
+  "titel": "Lenen en terugbetalen"
+ },
+ {
+  "id": "ec7-waarom-stijgt-een-prijs",
+  "vak": "economie",
+  "groep": 7,
+  "titel": "Waarom stijgt een prijs?"
+ },
+ {
+  "id": "ec7-van-boon-tot-reep",
+  "vak": "economie",
+  "groep": 7,
+  "titel": "Van boon tot reep"
+ },
+ {
+  "id": "ec7-begroting-maken",
+  "vak": "economie",
+  "groep": 7,
+  "titel": "Een begroting maken"
+ },
+ {
+  "id": "ec8-achteraf-betalen",
+  "vak": "economie",
+  "groep": 8,
+  "titel": "Achteraf betalen"
+ },
+ {
+  "id": "ec8-waar-gaat-belasting-heen",
+  "vak": "economie",
+  "groep": 8,
+  "titel": "Waar gaat belasting heen?"
+ },
+ {
+  "id": "ec8-import-en-export",
+  "vak": "economie",
+  "groep": 8,
+  "titel": "Import en export"
  }
 ]

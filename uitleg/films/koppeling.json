@@ -642,5 +642,34 @@
    "G5.ontkennen",
    "G6.nl-vragen"
   ]
+ },
+ "economie": {
+  "ec5-nodig-of-willen": [
+   "keuzes.3"
+  ],
+  "ec5-sparen-voor-iets-groots": [
+   "rondkomen.3"
+  ],
+  "ec6-lenen-en-terugbetalen": [
+   "bank.4"
+  ],
+  "ec7-waarom-stijgt-een-prijs": [
+   "markt.5"
+  ],
+  "ec7-van-boon-tot-reep": [
+   "bedrijf.5"
+  ],
+  "ec7-begroting-maken": [
+   "rondkomen.5"
+  ],
+  "ec8-achteraf-betalen": [
+   "bank.6"
+  ],
+  "ec8-waar-gaat-belasting-heen": [
+   "belasting.6"
+  ],
+  "ec8-import-en-export": [
+   "handel.6"
+  ]
  }
 }
