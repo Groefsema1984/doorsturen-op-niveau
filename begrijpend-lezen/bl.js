@@ -222,8 +222,36 @@ function stopVoorlezen(){ try { aoedeStop() } catch (e) {} }
 const kanVoorlezen = () => typeof Audio !== 'undefined' || 'speechSynthesis' in window;
 
 // ---------- schermen ----------
+// Groep één keer kiezen; elk nieuw schooljaar (vanaf 1 augustus) gaat die vanzelf een groep hoger (Sander 25-12).
+// Bij een ouder- of schoolaccount bepaalt de server de groep (die schuift daar zelf door); dan schuift BL niet zelf.
+// Na groep 8 komt klas 1, dan klas 2 en 3. Het schooltype (vmbo, havo of vwo) vraagt de app één keer bij de stap naar klas 1
+// (B.st, of 'opn-groep-niveau' van het startscherm). Daarmee gaat klas 3 vanzelf naar vmbo 4, havo 4 of vwo 4, en havo en vwo door tot het examenjaar.
+// Zonder schooltype blijft groep 8 staan tot die keuze er is (zelfde regel als het startscherm, thread 20).
+const blSchooljaar = (d = new Date()) => d.getFullYear() - (d.getMonth() < 7 ? 1 : 0);
+const BL_VOLGENDE_GROEP = { 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 10, 10: 11, 13: 14, 15: 16, 16: 17 };
+const BL_NA_KLAS3 = { vmbo: 12, havo: 13, vwo: 15 };
+function blSchooltype(){
+  if (B.st && BL_NA_KLAS3[B.st]) return B.st;
+  try { const t = String(localStorage.getItem('opn-groep-niveau') || '').toLowerCase(); if (BL_NA_KLAS3[t]) return t } catch (e) {}
+  return '';
+}
+const blVolgendeGroep = g => g === 11 ? BL_NA_KLAS3[blSchooltype()] || 0 : g === 8 && !blSchooltype() ? 0 : BL_VOLGENDE_GROEP[g] || 0;
+function blNieuwSchooljaar(nu = new Date()){
+  const jaar = blSchooljaar(nu);
+  if (!B.groep) return false;
+  if (!B.gj || (typeof blGekoppeld === 'function' && blGekoppeld())) { if (B.gj !== jaar) { B.gj = jaar; blBewaar() } return false }
+  let g = B.groep, stap = 0;
+  while (B.gj + stap < jaar && blVolgendeGroep(g) && (blVolgendeGroep(g) <= 8 || voKlaar()) && (blVolgendeGroep(g) <= 12 || bovenbouwOpen().includes(blVolgendeGroep(g)))) { g = blVolgendeGroep(g); stap++ }
+  // wacht op de keuze vmbo, havo of vwo (groep 8 of klas 3): dat schooljaar telt dan nog niet, zodat de stap volgt zodra de keuze er is
+  const wacht = B.gj + stap < jaar && (g === 8 || g === 11) && !blSchooltype();
+  B.gj = wacht ? B.gj + stap : jaar;
+  if (g === B.groep) { blBewaar(); return false }
+  B.groep = g; B.niv = Math.min(nivMax(), Math.max(B.niv || 0, nivVanGroep(g)));
+  blBewaar(); return true;
+}
 function blStart(){
   laadOpnames();
+  blNieuwSchooljaar();
   if (typeof blGzStart === 'function' && blGzStart()) return;
   if (typeof blAppStart === 'function' && blAppStart()) return;
   if (!B.groep) return kiesGroep();
@@ -241,7 +269,7 @@ function kiesGroep(){
     ${!voKlaar() ? '<p class="zacht klein">De middelbare school volgt later.</p>' : bovenbouwOpen().length < BL_BOVENBOUW.length ? `<p class="zacht klein">${bovenbouwOpen().length ? (l => hoofd(lijstNamen(l.map(naamGroep))) + (l.length > 1 ? ' volgen' : ' volgt') + ' later.')(BL_BOVENBOUW.filter(g => !bovenbouwOpen().includes(g))) : 'Havo en vwo vanaf klas 4 volgen later.'}</p>` : ''}</div>${voet()}`);
   $('#blGroepOk').onclick = () => {
     const g = +$('#blGroepKies').value; if (!g) { $('#blGroepFout').hidden = false; $('#blGroepKies').focus(); return }
-    B.groep = g; B.niv = Math.max(nivVanGroep(B.groep), B.hoogst || 0); blBewaar(); (B.instap && B.instap.g === B.groep && !blTestAan()) || !instapTekst(B.niv) ? thuis() : instapKeuze() };
+    B.groep = g; B.gj = blSchooljaar(); B.niv = Math.max(nivVanGroep(B.groep), B.hoogst || 0); blBewaar(); (B.instap && B.instap.g === B.groep && !blTestAan()) || !instapTekst(B.niv) ? thuis() : instapKeuze() };
   $('#blGroepKies').onchange = () => { $('#blGroepFout').hidden = true };
 }
 // ---------- instaptoets ----------
@@ -270,7 +298,9 @@ function instapVerder(s){
   if (fase === 'begin' && s.goed >= 4) return startInstap(1, 'a', mis, { vorige: s.goed, vorigeN: s.rij.length });
   B.begin = fase === 'begin';
   if (fase === 'a' && s.goed >= 4 && instapTekst(niv + 1)) return startInstap(niv + 1, 'b', mis, { vorige: s.goed, vorigeN: s.rij.length });
-  const uit = fase === 'b' ? (s.goed >= 4 ? niv : niv - 1) : s.goed <= 2 && niv > 1 ? niv - 1 : niv;
+  const gemeten = fase === 'b' ? (s.goed >= 4 ? niv : niv - 1) : s.goed <= 2 && niv > 1 ? niv - 1 : niv;
+  // instaptoets opnieuw (onder Niveaus): alleen omhoog, nooit onder het niveau dat het kind al had (keuring 16, balk-groep)
+  const uit = B.instapWas ? Math.max(gemeten, B.instapWas) : gemeten; delete B.instapWas;
   B.niv = uit; if (uit > start) B.hoogst = Math.max(B.hoogst || 0, uit);
   B.instap = { d: new Date().toISOString().slice(0, 10), g: B.groep, niv: uit };
   mis.forEach(m => { const x = vhVan(m.vh); x.stap = 0; x.due = nu() + BL_RITME[0] * BL_DAG });
@@ -297,7 +327,7 @@ function thuis(){
   const themas = BL_THEMAS.filter(t => t.id !== 'nieuws' && reeks(t).length), nws = nieuwsTekst();
   const volgende = t => reeks(t).find(x => B.klaar[x.id] == null) || null;
   app(`<div class="bl-kop"><div><span class="on-label">${hoofd(naamGroep(B.groep))}${niveau}</span><h1>Begrijpend lezen</h1></div>
-      <button class="bl-link" id="blGroep">Andere groep</button></div>
+      </div>
     ${her.length ? `<button class="bl-herhaal" id="blHerhaal"><b>Herhalen · ${her.length} ${teHerhalenBegrip().length ? (her.length === 1 ? 'onderdeel' : 'onderdelen') : her.length === 1 ? 'vaardigheid' : 'vaardigheden'}</b><small>Korte nieuwe teksten om vast te houden wat je hebt geleerd.</small><span aria-hidden="true">→</span></button>` : ''}
     ${kanToets() ? `<button class="bl-toetskaart" id="blToets"><b>🏅 Niveautoets</b><small>Klaar voor de teksten van ${naamNiv(B.niv + 1)}? Lees nieuwe teksten, zonder hints.</small><span aria-hidden="true">→</span></button>` : ''}
     ${examenOpen() ? `<button class="bl-toetskaart" id="blExamen"><b>📝 Oefenexamen lezen ${examenNaam()}</b><small>Drie teksten en 18 vragen, zoals op het centraal examen. Daarna zie je per examenbegrip hoe het ging.</small><span aria-hidden="true">→</span></button>` : ''}
@@ -323,7 +353,6 @@ function thuis(){
     <h2 class="bl-tussen">Jouw leesvaardigheden</h2>
     <div class="bl-vhs">${vhOpen().map(k => `<div class="bl-vh">${ring(vhPct(k))}<div><b>${BL_VH[k].naam}</b><small>${BL_VH[k].uitleg}</small></div></div>`).join('')}</div>
     ${voet()}`);
-  $('#blGroep').onclick = () => { B.groep = 0; blBewaar(); kiesGroep() };
   $$('[data-t]').forEach(b => b.onclick = () => startTekst(BL_TEKSTEN.find(x => x.id === b.dataset.t)));
   if ($('#blHerhaal')) $('#blHerhaal').onclick = startHerhaal;
   if ($('#blNieuws')) $('#blNieuws').onclick = () => startTekst(nws);
