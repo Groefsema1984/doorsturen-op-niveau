@@ -214,7 +214,7 @@
 .bl-kal{margin:8px 0 0;font-weight:600;color:var(--on-vak)}
 .bl-kalthuis{background:var(--on-vak-bg);border-radius:10px;padding:10px 14px;margin:10px 0}
 /* Samenvatten en eigen vraag */
-.bl-schrijf{display:block;width:100%;font:inherit;font-size:1.05rem;line-height:1.5;padding:12px 14px;border:2px solid var(--on-lijn);border-radius:12px;background:var(--on-kaart);color:var(--on-ink);resize:vertical;margin:8px 0}
+.bl-schrijf{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:1.05rem;line-height:1.5;padding:12px 14px;border:2px solid var(--on-lijn);border-radius:12px;background:var(--on-kaart);color:var(--on-ink);resize:vertical;margin:8px 0}
 .bl-schrijf:focus-visible{outline:3px solid var(--on-geel);outline-offset:1px;border-color:var(--on-vak)}
 .bl-checks{text-align:left;margin:10px 0}
 .bl-checks p{margin:0 0 6px}
@@ -300,3 +300,5 @@ body.bl-filmopen{overflow:hidden}
 .bl-groepknoppen{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .bl-groepknop{border:1px solid var(--on-lijn);background:var(--on-kaart);border-radius:999px;padding:8px 14px;font:600 .9rem var(--on-kop);color:var(--on-ink);cursor:pointer;min-height:40px}
 .bl-groepknop.gekozen{background:var(--on-oranje);border-color:var(--on-oranje);color:var(--on-navy)}
+/* tekstvakken nooit breder dan hun kader (iPad, Sander 27-12) */
+#app textarea,#app input:not([type=checkbox]):not([type=radio]){box-sizing:border-box;max-width:100%}
