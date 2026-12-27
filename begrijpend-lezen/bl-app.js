@@ -19,9 +19,9 @@ const BL_DELEN = [
 ];
 const blSes = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k) || ''; if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v) } catch (e) { return '' } };
 (() => { try {
-  const q = new URLSearchParams(location.search), m = /^\d+$/.exec(q.get('slim') || ''), s = /^(1[5-9]|[2-9]\d|\d{3,5})$/.exec(q.get('slims') || '');   /* slims onder 15 is ongeldig, niet ophogen (keuring 16 V2) */
+  const q = new URLSearchParams(location.search), m = /^\d+$/.exec(q.get('slim') || ''), s = (x => x && +x[0] >= 15 ? x : null)(/^[1-9]\d{1,4}$/.exec(q.get('slims') || ''));   /* slims onder 15 is ongeldig, niet ophogen (keuring 16 V2) */
   if (m || s) {   // slims: de resterende seconden van een blok dat eerder vandaag gestopt is (Sander 25-12)
-    blSes('opn-slim-tot', String(Date.now() + (s ? Math.min(q.get('deel') ? 600 : 900, Math.max(15, +s[0])) * 1000 : Math.min(30, Math.max(5, +m[0])) * 60000))); blSes('opn-slim-start', '1');
+    blSes('opn-slim-tot', String(Date.now() + (s ? Math.min(q.get('deel') ? 600 : 900, +s[0]) * 1000 : Math.min(30, Math.max(5, +m[0])) * 60000))); blSes('opn-slim-start', '1');
     const deel = q.get('deel'), volgend = q.get('volgend') || '';
     blSes('opn-slim-deel', deel === 'herhaal' || deel === 'nieuw' ? deel : null);
     // werd dit blok vandaag al eens afgebroken (app helemaal afgesloten)? Dan verder met de bewaarde rest (Sander 25-12)
@@ -122,7 +122,7 @@ function blSlimBalk(){
   b.hidden = false;
   const rest = Math.ceil((tot - Date.now()) / 60000);
   const wat = deel === 'herhaal' ? 'Deel 1 · herhalen' : deel === 'nieuw' ? 'Deel 2 · nieuwe stof' : 'Slimme Start';
-  if (rest > 0) { b.textContent = '⏱ ' + (deel ? wat + ' · ' + (tot - Date.now() < 60000 ? 'nog even' : 'nog ' + rest + ' min') : 'Nog ' + blMinuten(tot) + ' voor een ster'); b.removeAttribute('href'); b.classList.remove('klaar') }
+  if (rest > 0) { b.textContent = '⏱ ' + (deel ? wat + ' · nog ' + blMinuten(tot) : 'Nog ' + blMinuten(tot) + ' voor een ster'); b.removeAttribute('href'); b.classList.remove('klaar') }
   else {
     b.textContent = volgend ? '✓ Deel 1 klaar! Door naar deel 2: ' + volgend : deel === 'nieuw' ? '✓ Klaar voor vandaag! Terug naar alle vakken' : '✓ Kwartier geoefend! Terug naar alle vakken';
     b.href = klaarUrl(); b.classList.add('klaar');
@@ -162,7 +162,7 @@ function blSlimNaRonde(vorig){
     b.style.webkitTouchCallout = 'none'; b.setAttribute('draggable', 'false');   /* iPad: lang indrukken opent geen voorvertoning (melding Sander 25-12) */
     const p = document.createElement('p'); p.style.cssText = 'margin:0;font:600 16px/1.35 system-ui,sans-serif';
     if (rest > 0) {
-      const nog = tot - Date.now() < 60000 ? 'Nog even' : 'Nog ' + rest + ' min';   /* onder een minuut geen 'Nog 1 min.' */
+      const nog = 'Nog ' + blMinuten(tot);   /* minuten voluit, onder een minuut 'Nog even' (keuring 16 T1, T3) */
       p.textContent = vorig && vorig.modus === 'herhaal' ? 'Goed herhaald! Nu lees je een nieuwe tekst. ' + nog + '.' : 'Goed bezig! ' + nog + ' lezen.';
       /* Slimme Start van alleen dit vak: de knop noemt de minuten tot de ster (Sander 27-12) */
       if (!blSes('opn-slim-deel')) { p.textContent = (vorig && vorig.modus === 'herhaal' ? 'Goed herhaald! Nu lees je een nieuwe tekst. ' : 'Goed bezig! ') + 'Nog ' + blMinuten(tot) + ' tot je ster.'; b.textContent = 'Lees nog ' + blMinuten(tot) + ' voor een ster →'; }
@@ -206,7 +206,7 @@ function blSlimNaRonde(vorig){
       /* blijft het kind op dit scherm, dan zegt het kader niet meer 'Nog 10 min' als de tijd om is */
       const kl = setInterval(() => { if (!knop.isConnected) return clearInterval(kl);
         if (Date.now() >= blSlimTot()) { clearInterval(kl); knop.remove(); blSlimNaRonde(vorig) }
-        else { const t2 = blSlimTot(), r2 = Math.ceil((t2 - Date.now()) / 60000), n2 = t2 - Date.now() < 60000 ? 'Nog even' : 'Nog ' + r2 + ' min'; p.textContent = p.textContent.replace(/Nog (even|\d+ min)/, n2); b.textContent = b.textContent.replace(/nog (even|\d+ min)/, n2.toLowerCase()) } }, 15000);
+        else { const t2 = blSlimTot(), r2 = Math.ceil((t2 - Date.now()) / 60000), n2 = 'Nog ' + blMinuten(t2); p.textContent = p.textContent.replace(/Nog (even|1 minuut|\d+ minuten)/, n2); b.textContent = b.textContent.replace(/nog (even|1 minuut|\d+ minuten)/, n2.toLowerCase()) } }, 15000);
     }
     try { b.focus({ preventScroll: true }) } catch (e) { }
     return true;

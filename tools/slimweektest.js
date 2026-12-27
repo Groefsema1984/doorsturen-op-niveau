@@ -122,7 +122,7 @@ ok(/if \(slimKlaar\)/.test(src) && /Goed gedaan!<\/b> Je hebt de Slimme Start af
   opslag['opn-slimbezig'] = String(ctx.Date.now() - 20 * 60000); opslag['opn-slimvakbezig'] = JSON.stringify({ v: 'rekenen', t: ctx.Date.now() - 15 * 60000 }); zoek = '?slimklaar=1&slimvak=rekenen'; ctx.klaar();
   ok(ctx.teller() === t0 && JSON.parse(opslag['opn-slimvakster']).rekenen === 1, 'half afgemaakte grote Slimme Start, daarna kwartier Rekenen: alleen ster bij Rekenen (randgeval)');
   const src = fs.readFileSync(__dirname + '/../app/schil.js', 'utf8');
-  ok(/'opn-slimvakbezig', JSON\.stringify\(\{ v, t: Date\.now\(\) \}\)\); localStorage\.removeItem\('opn-slimbezig'\)/.test(src) && /schilVakKlik\(v\) \} \}\)\);/.test(src) && /g\.onclick = \(\) => \{ try \{ localStorage\.removeItem\('opn-slimvakbezig'\);/.test(src),
+  ok(/'opn-slimvakbezig', JSON\.stringify\(\{ v, t: Date\.now\(\) \}\)\); localStorage\.removeItem\('opn-slimbezig'\)/.test(src) && /schilVakKlik\(v\) \} \}\)\);/.test(src) && /g\.onclick = \(\) => \{ try \{ schilVakBezigWeg\(\);/.test(src),
     'klik op kwartier onthoudt het vak en wist de grote start; klik op de grote start wist het kwartier');
   const css = fs.readFileSync(__dirname + '/../app/app.css', 'utf8'); ok(/\.s-vakster::after\{[^}]*var\(--vk/.test(css) && /\.s-vakster::before\{[^}]*#0C1D48/.test(css), 'vakster in de kleur van het vak'); }
 { const src = fs.readFileSync(__dirname + '/../app/schil.js', 'utf8');
