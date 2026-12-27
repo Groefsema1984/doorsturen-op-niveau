@@ -4860,7 +4860,7 @@ BL_TEKSTEN.push(
     sam: 'Je onthoudt beter als je herhaalt met steeds meer tijd ertussen, jezelf overhoort en goed slaapt.',
     al: [
       ['Je leert op maandag tien woordjes Engels voor een toets.', 'Op vrijdag weet je er nog maar drie.', 'Dat is jammer, want je had er best hard voor gewerkt.', 'Hoe kan dat?'],
-      ['Ongeveer 140 jaar geleden zocht de Duitse onderzoeker Hermann Ebbinghaus dat uit.', 'Hij leerde zichzelf lijsten met verzonnen woorden en testte hoeveel hij er na een tijdje nog wist.', 'Het bleek dat hij het meeste al binnen een dag vergat.', 'Daarna ging het vergeten langzamer.', 'Dat noemen we de vergeetcurve.'],
+      ['Ongeveer 140 jaar geleden zocht de Duitse onderzoeker Hermann Ebbinghaus dat uit.', 'Hij leerde lijsten met verzonnen woorden uit zijn hoofd en testte hoeveel hij er na een tijdje nog wist.', 'Het bleek dat hij het meeste al binnen een dag vergat.', 'Daarna ging het vergeten langzamer.', 'Dat noemen we de vergeetcurve.'],
       ['Ebbinghaus ontdekte ook hoe je het vergeten tegengaat: door te herhalen.', 'Elke keer dat je iets herhaalt, onthoud je het langer.', 'Het werkt het best als je de tijd tussen het herhalen steeds groter maakt.', 'Herhaal bijvoorbeeld na een dag, dan na een week en daarna na een maand.'],
       ['Nog een tip: overhoor jezelf.', 'Alleen een tekst teruglezen werkt minder goed dan jezelf vragen stellen.', 'Probeer het antwoord eerst zelf te bedenken, voordat je kijkt.', 'Dat kost meer moeite, maar juist daardoor onthoud je het beter.'],
       ['En vergeet niet te slapen.', 'Tijdens je slaap slaan je hersenen op wat je overdag hebt geleerd.', 'Leren voor het slapengaan en de volgende ochtend even herhalen, is dus een slim plan.']
@@ -4873,8 +4873,8 @@ BL_TEKSTEN.push(
       { vh: 'bewaken', vorm: 'wn', v: 'Ebbinghaus leerde ook zelf Engelse woordjes.', ok: 'staat',
         hint: 'Lees alinea 2. Wat leerde Ebbinghaus?',
         uitleg: 'Er staat dat hij lijsten met verzonnen woorden leerde. Dat hij Engelse woordjes leerde, staat er niet.' },
-      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 2 staat: "Hij leerde zichzelf lijsten". Klik op het woord waar "Hij" naar verwijst.',
-        ok: [[1, 0, 'ebbinghaus'], [1, 0, 'onderzoeker']], al: 1,
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 2 staat: "Hij leerde lijsten met verzonnen woorden uit zijn hoofd." Klik op het woord waar "Hij" naar verwijst.',
+        ok: [[1, 0, 'ebbinghaus'], [1, 0, 'hermann'], [1, 0, 'onderzoeker']], al: 1,
         hint: 'Over wie gaat de zin ervoor?',
         uitleg: '"Hij" verwijst naar de onderzoeker Hermann Ebbinghaus.' },
       { vh: 'infereren', vorm: 'wn', v: 'Tom leest zijn woordjes vijf keer achter elkaar terug. Volgens de tekst is dat de beste manier.', ok: 'niet', bw: [3, 1],
