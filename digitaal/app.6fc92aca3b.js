@@ -21,12 +21,22 @@ let OPN_KOPPELEN = OPN_APP && (() => { try { return /[?&]koppelen=1/.test(locati
 // Slimme Start voor alle vakken bestaat uit twee delen van 10 minuten: ?slim=10&deel=herhaal&volgend=Taal (eerst herhalen in dit vak),
 // daarna via het startscherm ?slim=10&deel=nieuw in een ander vak (nieuwe stof).
 (() => { try {
-  const q = new URLSearchParams(location.search), m = /^\d+$/.exec(q.get('slim') || '');
-  if (m) {
-    sessionStorage.setItem('opn-slim-tot', String(Date.now() + Math.min(30, Math.max(5, +m[0])) * 60000)); sessionStorage.setItem('opn-slim-start', '1');
+  const q = new URLSearchParams(location.search), m = /^\d+$/.exec(q.get('slim') || ''), s = /^\d+$/.exec(q.get('slims') || '');
+  if (m || s) {   // slims: de resterende seconden van een blok dat eerder vandaag gestopt is (Sander 25-12)
+    sessionStorage.setItem('opn-slim-tot', String(Date.now() + (s ? Math.min(600, Math.max(15, +s[0])) * 1000 : Math.min(30, Math.max(5, +m[0])) * 60000))); sessionStorage.setItem('opn-slim-start', '1');
     const deel = q.get('deel'), volgend = q.get('volgend') || '';
     if (deel === 'herhaal' || deel === 'nieuw') sessionStorage.setItem('opn-slim-deel', deel); else sessionStorage.removeItem('opn-slim-deel');
+    // werd dit blok vandaag al eens afgebroken (app helemaal afgesloten)? Dan verder met de bewaarde rest (Sander 25-12)
+    // alleen via "Ga verder waar je was" (?slimverder=1); een nieuwe Slimme Start begint met de volle tijd (keuring 16 SR1)
+    if (!s && (deel === 'herhaal' || deel === 'nieuw')) { const d = new Date(), vandaag = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+      const o = JSON.parse(localStorage.getItem('opn-slimrest-vak') || 'null');
+      if (q.get('slimverder') === '1' && o && o.d === vandaag && o.deel === deel) { sessionStorage.setItem('opn-slim-tot', String(Date.now() + (o.rest >= 15 ? Math.min(600, o.rest) * 1000 : 0)));
+        if (o.rest < 15) sessionStorage.removeItem('opn-slim-start'); }   /* niets meer over: meteen de klaar-knop, geen nieuwe ronde (SR2b) */   /* minder dan 15 s over telt als klaar (SR2) */
+      else localStorage.removeItem('opn-slimrest-vak'); }
     if (deel === 'herhaal' && /^[A-Za-z &]{2,30}$/.test(volgend)) sessionStorage.setItem('opn-slim-volgend', volgend); else sessionStorage.removeItem('opn-slim-volgend');
+    /* gelezen: weg uit het adres. De terugknop (Android, iOS vegen) in deel 2 start zo geen nieuw deel 1 (keuring 16 SR18) */
+    ['slim', 'slims', 'slimverder', 'deel', 'volgend'].forEach(k => q.delete(k)); const z = q.toString();
+    history.replaceState(history.state, '', location.pathname + (z ? '?' + z : '') + location.hash);
   }
 } catch (e) { } })();
 const opnSlimDeel = () => { try { return sessionStorage.getItem('opn-slim-deel') || ''; } catch (e) { return ''; } };
@@ -39,8 +49,15 @@ const opnSlimTot = () => { try {
   const tot = +sessionStorage.getItem('opn-slim-tot') || 0;
   if (tot && Date.now() - tot > OPN_SLIM_OUD) { ['opn-slim-tot', 'opn-slim-start', 'opn-slim-deel', 'opn-slim-volgend', 'opn-slim-dag'].forEach(k => sessionStorage.removeItem(k)); return 0; }
   return +sessionStorage.getItem('opn-slim-tot') || 0; } catch (e) { return 0; } };
-if (typeof document !== 'undefined') { const opnWeerInBeeld = () => { if (!document.hidden && typeof opnSlimBalk === 'function' && document.body) opnSlimBalk(); };
-  document.addEventListener('visibilitychange', opnWeerInBeeld); window.addEventListener('pageshow', opnWeerInBeeld); }
+// De resterende tijd van een blok ook op dit apparaat bewaren (Sander 25-12): wordt de app midden in een blok helemaal
+// afgesloten, dan gaat dit vak bij de volgende Slimme Start van vandaag verder met die rest ('opn-slimrest-vak', alleen hier).
+function opnSlimBewaar() { try {
+  const tot = +sessionStorage.getItem('opn-slim-tot') || 0, deel = opnSlimDeel(); if (!deel) return;
+  const d = new Date(), rest = Math.round((tot - Date.now()) / 1000);
+  if (tot) localStorage.setItem('opn-slimrest-vak', JSON.stringify({ d: d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(), deel, rest: rest >= 15 ? rest : 0 }));   /* 0 = klaar (SR2) */
+  else localStorage.removeItem('opn-slimrest-vak'); } catch (e) { } }
+if (typeof document !== 'undefined') { const opnWeerInBeeld = () => { if (document.hidden) { opnSlimBewaar(); return; } if (typeof opnSlimBalk === 'function' && document.body) opnSlimBalk(); };
+  document.addEventListener('visibilitychange', opnWeerInBeeld); window.addEventListener('pageshow', opnWeerInBeeld); window.addEventListener('pagehide', opnSlimBewaar); }
 // Gratis instaptoets (?test=1, vanaf het startscherm bij een vak dat nog niet open is): zonder account één keer per vak
 // per apparaat de instaptoets (Typen: de proefles). Daarna gaat het vak dicht: uitslag en "vraag je ouder om te koppelen".
 // Er gaat niets naar de server; de uitslag (alleen getallen) staat in localStorage 'opn-test-<vak>'. Zie OPN_VAK.test.
@@ -124,6 +141,10 @@ function opnStartUrl() {
     const v = typeof OPN_VAK !== 'undefined' && OPN_VAK.voortgang && OPN_VAK.voortgang();
     if (v && v.d) u += (u.indexOf('?') > -1 ? '&' : '?') + 'vg=' + [OPN_VAK.id, v.n || 0, Math.round(v.p || 0), v.d.map(x => Math.max(0, Math.min(100, Math.round(x || 0)))).join('.'), Math.max(0, Math.min(999, Math.round(v.h || 0)))].join('~');
   } catch (e) { }
+  try {   // nog tijd over in een blok van de Slimme Start? Dan onthoudt het startscherm die rest voor vandaag (Sander 25-12)
+    const tot = opnSlimTot(), deel = opnSlimDeel();
+    if (deel && tot - Date.now() >= 15000) u += (u.indexOf('?') > -1 ? '&' : '?') + 'slimrest=' + Math.round((tot - Date.now()) / 1000) + '&slimdeel=' + deel;
+  } catch (e) { }
   return u;
 }
 // na het koppelen (of als dit apparaat al gekoppeld was): terug naar de koppelpagina op op-niveau.nl voor het volgende vak
@@ -162,29 +183,106 @@ function opnKnop(scherm, reclame) {
   }
   a.href = opnStartUrl();
   a.hidden = !['home', 'welkom', 'voorpagina', 'instapIntro'].includes(scherm);
+  opnSchermNu = scherm;
   opnSlimBalk();
+  // Slimme Start: ronde klaar, maar het blok van 10 minuten loopt nog: verder in dit vak (zie opnSlimNaRonde)
+  if (scherm === 'uitslag' && typeof SES !== 'undefined' && SES && SES.soort === 'oefen') opnSlimNaRonde(document.querySelector('#app .kaart'), SES);
 }
-// Knopje rechtsboven tijdens Slimme Start: hoeveel minuten nog, daarna terug naar alle vakken (of door naar deel 2).
+// Klokje linksonder tijdens Slimme Start: hoeveel minuten nog, daarna terug naar alle vakken (of door naar deel 2).
+// Na de tijd is het klokje alleen klikbaar buiten een vraag (keuring 16 SR20); in een vraag maakt het kind die eerst af.
+let opnSchermNu = '';
+const OPN_SLIM_BEZIG = ['quiz', 'oefentoets', 'examen', 'exTaalQ', 'lokaalQuiz', 'begrippenspel', 'spel', 'les', 'instap', 'typen', 'oefen',
+  'herhaal', 'foutloos', 'haas', 'luister', 'paren', 'regen', 'schrijf', 'snel', 'niveautoets', 'opfris', 'echt', 'eigen', 'accent'];   /* alleen op een scherm met een vraag of een opdracht moet het kind eerst afmaken (keuring 16 SR28) */
 function opnSlimBalk() {
+  opnSlimBewaar();   /* elke 20 seconden (en bij terugkomen) de rest bewaren */
   const tot = opnSlimTot(); let b = document.getElementById('opnSlim');
-  if (!tot) { if (b) b.hidden = true; return; }
+  if (!tot) { if (b) b.hidden = true; const a = document.getElementById('opnAlle'); if (a) a.style.bottom = 'calc(12px + env(safe-area-inset-bottom))'; return; }
   const deel = opnSlimDeel(), volgend = opnSlimVolgend();
-  const klaarUrl = () => { const u = opnStartUrl(); return volgend ? u + (u.indexOf('?') > -1 ? '&' : '?') + 'verder=1' : u; };
+  const klaarUrl = () => { const u = opnStartUrl(); return u + (u.indexOf('?') > -1 ? '&' : '?') + (volgend ? 'verder=1' : 'slimklaar=1'); /* slimklaar: vinkje van vandaag op het startscherm */ };
   if (!b) {
-    b = document.createElement('a'); b.id = 'opnSlim'; b.setAttribute('role', 'status');
-    b.style.cssText = 'position:fixed;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:61;background:#F28C28;color:#0C1D48;font:700 15px/1.2 system-ui,sans-serif;padding:12px 16px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);max-width:70vw';
-    b.onclick = e => { if (Date.now() < opnSlimTot()) { e.preventDefault(); return; } b.href = klaarUrl(); try { ['opn-slim-tot', 'opn-slim-deel', 'opn-slim-volgend'].forEach(k => sessionStorage.removeItem(k)); } catch (x) { } };
+    b = document.createElement('a'); b.id = 'opnSlim'; b.setAttribute('role', 'status');   /* -webkit-touch-callout:none in de stijl hieronder: iPad opent dan geen voorvertoning bij lang indrukken (melding Sander 25-12) */
+    b.style.cssText = 'position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:61;background:#F28C28;color:#0C1D48;font:700 15px/1.2 system-ui,sans-serif;padding:12px 16px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);max-width:calc(100vw - 96px);-webkit-touch-callout:none';
+    /* linksonder: bovenin viel de klok over de naamknop van het vak (iPad, melding 25-12); rechtsonder staat de meldknop. Ruimte onderaan zodat de klok niets afdekt */
+    b.onclick = e => { if (Date.now() < opnSlimTot()) { e.preventDefault(); return; } b.href = klaarUrl(); try { ['opn-slim-tot', 'opn-slim-deel', 'opn-slim-volgend'].forEach(k => sessionStorage.removeItem(k)); localStorage.removeItem('opn-slimrest-vak'); } catch (x) { } };
     document.body.appendChild(b);
     setInterval(opnSlimBalk, 20000);
   }
   b.hidden = false;
   const rest = Math.ceil((tot - Date.now()) / 60000);
   const wat = deel === 'herhaal' ? 'Deel 1 · herhalen' : deel === 'nieuw' ? 'Deel 2 · nieuwe stof' : 'Slimme Start';
-  if (rest > 0) { b.textContent = '⏱ ' + wat + ' · nog ' + rest + ' min'; b.removeAttribute('href'); b.style.pointerEvents = 'none'; b.style.opacity = '.92'; }
+  if (rest > 0) { b.textContent = '⏱ ' + wat + ' · ' + (tot - Date.now() < 60000 ? 'nog even' : 'nog ' + rest + ' min'); b.removeAttribute('href'); b.style.pointerEvents = 'none'; b.style.opacity = '.92'; }
   else {
-    b.textContent = volgend ? '✓ Deel 1 klaar! Door naar deel 2: ' + volgend : deel === 'nieuw' ? '✓ Klaar voor vandaag! Terug naar alle vakken' : '✓ Kwartier geoefend! Terug naar alle vakken';
-    b.href = klaarUrl(); b.style.pointerEvents = 'auto'; b.style.opacity = '1';
+    const vrij = !OPN_SLIM_BEZIG.includes(opnSchermNu);
+    b.textContent = !vrij ? '⏱ Tijd is om · maak dit af' : volgend ? '✓ Klaar! Naar deel 2 →' : '✓ Klaar! Terug naar alle vakken →';   /* kort: 1-2 regels (SR20) */
+    if (vrij) { b.href = klaarUrl(); b.style.pointerEvents = 'auto'; b.style.opacity = '1'; } else { b.removeAttribute('href'); b.style.pointerEvents = 'none'; b.style.opacity = '.92'; }
+    b.style.textAlign = 'center'; b.style.fontSize = '17px'; b.style.padding = '14px 16px';
   }
+  /* 'Alle vakken' staat ook linksonder: zolang er een klokje is, staat die knop erboven (SR19); onderaan net zoveel ruimte als nodig (SR20) */
+  try { const a = document.getElementById('opnAlle'), h = b.offsetHeight || 48;
+    if (a) a.style.bottom = 'calc(' + (h + 22) + 'px + env(safe-area-inset-bottom))';
+    const nodig = h + 16 + (a && !a.hidden ? (a.offsetHeight || 44) + 10 : 0);
+    if ((parseFloat(document.body.style.paddingBottom) || 0) < nodig) document.body.style.paddingBottom = nodig + 'px'; } catch (e) { }
+}
+
+// Slimme Start-blok van 10 minuten (Sander 25-12): is een ronde klaar en loopt de tijd nog, dan gaat het kind in hetzelfde
+// vak verder (OPN_VAK.verder: na het herhalen nieuwe stof, bij voorkeur in hetzelfde onderdeel). Er komt dus geen herhaling
+// van steeds dezelfde twee of drie vragen. Is de tijd om, dan wijst één grote knop naar deel 2 of terug naar alle vakken.
+// el: de kaart met de uitslag van de ronde; vorig: de ronde die net klaar is (alleen om het onderdeel te kiezen).
+// Tijd om tijdens een ronde die binnen de Slimme Start begon: de ronde stopt na de vraag van nu (keuring 16 SB2).
+// Een ronde die pas na de tijd begint (bijvoorbeeld Nog een ronde) loopt gewoon door.
+function opnSlimVoorbij(ses) {
+  const t = opnSlimTot(); if (!t || !ses) return false;
+  if (ses.slimTot == null) ses.slimTot = Date.now() < t ? t : 0;
+  return !!ses.slimTot && Date.now() >= ses.slimTot;
+}
+function opnSlimNaRonde(el, vorig) {
+  try {
+    const tot = opnSlimTot(); if (!tot || !el || typeof OPN_VAK === 'undefined' || typeof document === 'undefined') return false;
+    const volgend = opnSlimVolgend(), deel = opnSlimDeel(), rest = Math.ceil((tot - Date.now()) / 60000);
+    const knop = document.createElement('div'); knop.id = 'opnSlimVerder';
+    knop.style.cssText = 'margin:0 0 16px;padding:14px 16px;border-radius:14px;background:#FFF3E6;border:2px solid #F28C28;color:#0C1D48;text-align:center';
+    const b = document.createElement(rest > 0 ? 'button' : 'a'); b.type = 'button';
+    b.style.cssText = 'display:block;width:100%;font:700 18px/1.2 system-ui,sans-serif;min-height:52px;border-radius:12px;border:0;background:#F28C28;color:#0C1D48;cursor:pointer;text-decoration:none;padding:14px 12px;margin-top:8px';
+    b.style.webkitTouchCallout = 'none'; b.setAttribute('draggable', 'false');
+    const p = document.createElement('p'); p.style.cssText = 'margin:0;font:600 16px/1.35 system-ui,sans-serif';
+    if (rest > 0 && typeof OPN_VAK.verder === 'function') {
+      const herh = vorig && vorig.ctx && (vorig.ctx.modus === 'herhaal' || vorig.ctx.modus === 'fouten');
+      const nog = tot - Date.now() < 60000 ? 'Nog even' : 'Nog ' + rest + ' min';   /* onder een minuut geen 'Nog 1 min.' (keuring 16 SB2b) */
+      p.textContent = herh ? 'Goed herhaald! Nu krijg je nieuwe vragen. ' + nog + '.' : 'Goed bezig! ' + nog + ' oefenen.';
+      b.textContent = 'Verder oefenen →';
+      b.onclick = () => { if (Date.now() >= opnSlimTot()) { knop.remove(); opnSlimNaRonde(el, vorig); return; }   /* tijd intussen om: geen nieuwe ronde meer */
+        try { OPN_VAK.verder(vorig); } catch (e) { } };
+    } else if (rest <= 0) {
+      p.textContent = volgend ? 'Deel 1 is klaar!' : 'Je Slimme Start is klaar!';
+      b.textContent = volgend ? 'Door naar deel 2: ' + volgend + ' →' : 'Terug naar alle vakken →';
+      const u = opnStartUrl(); b.href = u + (u.indexOf('?') > -1 ? '&' : '?') + (volgend ? 'verder=1' : 'slimklaar=1');
+      b.onclick = () => { try { ['opn-slim-tot', 'opn-slim-deel', 'opn-slim-volgend'].forEach(k => sessionStorage.removeItem(k)); localStorage.removeItem('opn-slimrest-vak'); } catch (e) { } };
+      const vanzelf = document.createElement('small'); vanzelf.style.cssText = 'display:block;margin-top:8px;font:500 14px/1.3 system-ui,sans-serif';
+      /* vanzelf verder pas na 20 s rust: tikken, scrollen of een toets zet de teller terug, en een open feestvenster (nieuwe ster) of
+         een tabblad op de achtergrond houdt hem stil (keuring 16 SR21). De tekst telt zichtbaar af. */
+      let n = 20; const zet = () => { vanzelf.textContent = 'Over ' + n + (n === 1 ? ' seconde' : ' seconden') + ' ga je vanzelf verder.'; }; zet(); setTimeout(() => knop.appendChild(vanzelf), 0);
+      const rust = () => { n = 20; zet(); }, ev = ['scroll', 'touchstart', 'pointerdown', 'keydown', 'wheel'];
+      ev.forEach(x => addEventListener(x, rust, { passive: true }));
+      const tik = setInterval(() => { if (!document.body.contains(b)) { clearInterval(tik); ev.forEach(x => removeEventListener(x, rust)); return; }
+        if (document.hidden || document.querySelector('.feest')) return; n--; zet();
+        if (n <= 0) { clearInterval(tik); ev.forEach(x => removeEventListener(x, rust)); b.onclick(); location.href = b.href; } }, 1000);
+    } else return false;
+    knop.appendChild(p); knop.appendChild(b);
+    if (rest > 0) {   // stoppen mag altijd; het startscherm onthoudt de resterende tijd voor vandaag (Sander 25-12)
+      const st = document.createElement('button'); st.type = 'button'; st.textContent = 'Stoppen';
+      st.style.cssText = 'display:block;margin:10px auto 0;background:none;border:0;color:#0C1D48;font:600 15px/1.2 system-ui,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px;min-width:120px;padding:8px 16px;border-radius:10px';
+      st.onfocus = () => { st.style.outline = '3px solid #0C1D48'; st.style.outlineOffset = '2px'; }; st.onblur = () => { st.style.outline = ''; };
+      st.onclick = () => { const u = opnStartUrl(), bijna = opnSlimTot() - Date.now() < 15000;   /* minder dan 15 s over: telt als klaar (keuring 16 SR2) */
+        try { ['opn-slim-tot', 'opn-slim-deel', 'opn-slim-volgend', 'opn-slim-start'].forEach(k => sessionStorage.removeItem(k)); localStorage.removeItem('opn-slimrest-vak'); } catch (e) { }
+        location.href = bijna ? u + (u.indexOf('?') > -1 ? '&' : '?') + (volgend ? 'verder=1' : 'slimklaar=1') : u; };
+      knop.appendChild(st);
+    }
+    el.insertBefore(knop, el.firstChild);
+    // tijdens het blok geen andere wegen uit de uitslag: de andere knoppen onderaan verdwijnen (stoppen mag; de rest blijft bewaard)
+    el.querySelectorAll('.voet button, .voet a, .rij button, .rij a').forEach(x => { if (!knop.contains(x)) x.style.display = 'none'; });
+    try { b.focus({ preventScroll: true }); } catch (e) { }
+    return true;
+  } catch (e) { return false; }
 }
 
 // Groep uit de app: op-niveau.nl/app geeft ?groep= mee, alleen een getal 3-14 (3-8 = groep 3-8, 9-14 = klas 1-6).
@@ -223,6 +321,15 @@ function opnLinkWeg(a) { const t = a.textContent.trim(); if (/^op-niveau\.nl$/.t
   }, true);
   const open = window.open; window.open = function (u) { return magLink(String(u || '')) ? open.apply(window, arguments) : null; };
 })();
+
+/* iPhone/iPad-app: de statusbalk (klok, batterij) krijgt de achtergrond van de pagina, zodat tekst die omhoog schuift
+   er niet onderdoor loopt (Sander 25-12, titel "Instaptoets" onder de klok). In een gewone browser is de hoogte 0. */
+function opnStatusBalk(){ try { if (document.getElementById('opnStatusBalk') || !document.body) return;
+  const kl = x => x && x !== 'transparent' && !/rgba\(0, 0, 0, 0\)/.test(x) ? x : '';
+  const d = document.createElement('div'); d.id = 'opnStatusBalk'; d.setAttribute('aria-hidden', 'true');
+  d.style.cssText = 'position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);z-index:9997;pointer-events:none;background:' + (kl(getComputedStyle(document.body).backgroundColor) || kl(getComputedStyle(document.documentElement).backgroundColor) || '#fff');
+  document.body.appendChild(d) } catch (e) { } }
+if (typeof document !== 'undefined') { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', opnStatusBalk); else opnStatusBalk() }
 
 // ===== Kop voor bezoekers van een vaksite: hetzelfde menu als op op-niveau.nl (gedeeld bestand, in elk vak gelijk) =====
 // Nodig in shell.html: <nav class="opmenu" id="opmenu" aria-label="Hoofdmenu"></nav> in .topnav .rij1, na de logoknop.
@@ -311,17 +418,21 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // geen eigen Google-server: Digitaal op Niveau werkt via de ouderomgeving (gezin.js); leeg = testmodus
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '28253cd8f3';
+const BOUW = '6fc92aca3b';
 const APP_NAAM = 'Digitaal op Niveau';
-// Groepen en klassen. Digitaal loopt van groep 3 tot en met klas 3: de kerndoelen digitale geletterdheid gelden voor po en onderbouw vo.
+// Groepen en klassen. De leerlijn loopt van groep 3 tot en met klas 3: de kerndoelen digitale geletterdheid gelden voor po en onderbouw vo.
 // Niveau 1-6 = groep 3-8 (kerndoelen po 22-24), niveau 7-9 = klas 1-3 (kerndoelen onderbouw vo 21-23).
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
-const SCHOOLTYPEN = [{id:'vmbo',jaren:3,start:6,doel:9},{id:'havo',jaren:3,start:6,doel:9},{id:'vwo',jaren:3,start:6,doel:9}];
-const KLASSEN = GROEPEN.concat(...SCHOOLTYPEN.map(t=>Array.from({length:t.jaren},(_,i)=>`klas ${i+1} ${t.id}`)));
 const VER = 3;                            // versie van de opgeslagen staat (zelfde nummering als de andere apps)
 // Ontwikkelaarsmodus (ontgrendeld met de docentcode): eigen opslag, niets naar de server, telt niet mee in statistieken.
 try{ localStorage.removeItem('don-master') }catch(e){}   // opslagnaam van de eerste master-inlog (24-12): opruimen
 const DEV_VLAG='diginiveau-dev', DEV = (()=>{ try{ const v=localStorage.getItem(DEV_VLAG); return gsMaster()&&v!=='0' }catch(e){ return false } })();   // alleen na de master-inlog (master.js); '0' = bewust uit
+// Keuze Sander 24-12-2026: eerst live voor groep 3 tot en met 8. Niveau 7-9 (klas 1-3) blijft dicht tot er genoeg gekeurde vragen zijn.
+// Zolang NIV_OPEN 6 is, bestaan de leerdoelen, niveaus en schoolklassen daarboven niet in de app (alleen in de ontwikkelaarsmodus).
+// Openzetten: NIV_OPEN op 9, en de teksten 'groep 3 tot en met 8' aanpassen (tools/niveaudichttest.js bewaakt het tot die tijd).
+const NIV_OPEN = DEV ? 9 : 6;
+const SCHOOLTYPEN = NIV_OPEN<9 ? [] : [{id:'vmbo',jaren:3,start:6,doel:9},{id:'havo',jaren:3,start:6,doel:9},{id:'vwo',jaren:3,start:6,doel:9}];
+const KLASSEN = GROEPEN.concat(...SCHOOLTYPEN.map(t=>Array.from({length:t.jaren},(_,i)=>`klas ${i+1} ${t.id}`)));
 const KEY = DEV ? 'diginiveau-dev-staat' : 'diginiveau-v1';
 const OUTBOX = 'diginiveau-outbox';
 const IDLE_MS = 90*1000;
@@ -338,7 +449,7 @@ const NIVEAUS = [
   {n:7,ref:'Klas 1',titel:'Systemen begrijpen',          sub:'Bestandstypen, cloud, functies, datasets en bronnen vergelijken'},
   {n:8,ref:'Klas 2',titel:'Ontwerpen en onderzoeken',    sub:'Prototypes, licenties, trainingsdata, versleuteling en nudging'},
   {n:9,ref:'Klas 3',titel:'Kritisch en digitaal vaardig',sub:'Eindniveau onderbouw: algoritmes, modellen, wetgeving en grote techbedrijven'}
-];
+].filter(x=>x.n<=NIV_OPEN);
 // Subdomeinen (onderdelen) = de thema's. Het wiel op de domeinpagina heeft per thema een ring per niveau.
 // De thema's zelf (met kernpunten en begrippen) staan in src/inhoud/b0-themas.js.
 const SUBDOMEINEN = {
@@ -349,12 +460,31 @@ const SUBDOMEINEN = {
   I:[{id:'zoeken',naam:'Zoeken en beoordelen'}],
   V:[{id:'veilig',naam:'Veilig en privé'},{id:'samen',naam:'Jij en de ander online'},{id:'wereld',naam:'Techniek en samenleving'}]
 };
-// Startniveau van de instaptoets: groep 3 = Niveau 1 ... groep 8 = 6; klas 1 = 7, klas 2 = 8, klas 3 = 9. Doelniveau vo: 9.
+// Startniveau van de instaptoets: groep 3 = Niveau 1 ... groep 8 = 6; klas 1 = 7, klas 2 = 8, klas 3 = 9, maar nooit hoger dan NIV_OPEN.
 function startNiveau(klas){ const k=String(klas||''); const g=k.match(/^groep (\d)/); if(g) return Math.max(1,Math.min(6,+g[1]-2));
-  const m=k.match(/^klas (\d) (\w+)/); if(m){ const t=SCHOOLTYPEN.find(x=>x.id===m[2])||SCHOOLTYPEN[2]; return Math.min(t.doel,t.start+ +m[1]) } return 5 }
-function doelNiveau(klas){ const m=String(klas||'').match(/^klas \d (\w+)/); return m?(SCHOOLTYPEN.find(x=>x.id===m[1])||{doel:9}).doel:6 }
+  const m=k.match(/^klas (\d)/); if(m) return Math.min(NIV_OPEN,6+ +m[1]); return 5 }
+function doelNiveau(klas){ return /^klas \d/.test(String(klas||''))?NIV_OPEN:6 }
+// een gekoppeld kind uit klas 1-6 (de ouder of school koos die klas) oefent zolang op het hoogste open niveau
+const klasGekoppeld = st => !!(st&&(st.gezin||st.school||st.pilot||st.srv)&&/^klas \d/.test(String(st.klas||'')));
 const STARTNIVEAU_KLAS = Object.fromEntries(KLASSEN.map(k=>[k,startNiveau(k)]));
-function migreer(st){ if(st&&typeof st==='object'&&!st.ver) st.ver=VER; return st }
+function migreer(st){ if(st&&typeof st==='object'&&!st.ver) st.ver=VER; return nivBegrens(st) }
+// Een profiel dat al op een dicht niveau stond, oefent zolang op het hoogste open niveau. De echte stand gaat niet verloren (keuring 16, D1):
+// die staat in nivDicht, gaat mee naar de server en komt terug zodra het niveau opengaat. Het veld u laat merge() de nieuwste kiezen;
+// is alleen het oude maximum nog hoog, dan is u 1 en wint een echte stand van een ander apparaat of de server.
+function nivBegrens(st){ if(!st||typeof st!=='object') return st;
+  const d=st.nivDicht, hoog=x=>!!x&&x.niv>NIV_OPEN, dicht=['niv','max','recNiv'].some(k=>st[k]>NIV_OPEN)||hoog(st.plaatsing)||(!!st.meting&&(hoog(st.meting.voor)||hoog(st.meting.na)));
+  if(dicht){
+    if(!d||d.klaar||st.niv>(d.niv||0)||st.max>(d.max||0)) st.nivDicht={u:st.niv>NIV_OPEN?Date.now():1,niv:st.niv,max:st.max,recNiv:st.recNiv,plaatsing:st.plaatsing||null,meting:st.meting||null};
+    if(st.niv>NIV_OPEN) st.rec=[];
+    for(const k of ['niv','max','recNiv']) if(st[k]>NIV_OPEN) st[k]=NIV_OPEN;
+    if(hoog(st.plaatsing)) st.plaatsing=Object.assign({},st.plaatsing,{niv:NIV_OPEN});
+    if(st.meting&&(hoog(st.meting.voor)||hoog(st.meting.na))) st.meting={};
+  } else if(d&&!d.klaar&&Math.max(d.niv||0,d.max||0)<=NIV_OPEN){   // het niveau is weer open: terug naar de echte stand
+    if(d.niv>st.niv){ st.niv=d.niv; st.recNiv=d.recNiv||d.niv; st.rec=[]; if(d.plaatsing) st.plaatsing=d.plaatsing }
+    st.max=Math.max(st.max||0,d.max||0); if(d.meting&&!(st.meting&&st.meting.voor)) st.meting=d.meting;
+    st.nivDicht={u:Date.now(),klaar:true};
+  }
+  return st }
 // Zes domeinen, afgeleid van de kerndoelen digitale geletterdheid (SLO, 2025): systemen, data en AI, programmeren, maken, informatie, veilig en samen.
 const DOMEINEN = [
   {id:'S',naam:'Digitale systemen',kort:'Systemen',k:'#2F6FB3',ic:'💻'},
@@ -436,6 +566,7 @@ function laad(){
   const lees=k=>{ const r=localStorage.getItem(k); if(!r) return null; const o=JSON.parse(r); if(!o.ver) o.ver=1; return Object.assign(nieuweStaat(),o) };
   try{ S=lees(KEY) }catch(e){ S=null }
   if(!S){ try{ S=lees(KEY+'-reserve') }catch(e){} }
+  nivBegrens(S);
   if(S&&(S.ver||1)<VER){ try{ localStorage.setItem(KEY+'-v1-kopie',JSON.stringify(S)) }catch(e){} S=migreer(S); bewaar(false) }
   if(S&&(S.gv||0)<3){ try{ gegevenOpschonen(S); bewaar(false); localStorage.setItem(KEY+'-reserve',JSON.stringify(S)); const vk=lees(KEY+'-v1-kopie'); if(vk){ gegevenDiep(vk,0); localStorage.setItem(KEY+'-v1-kopie',JSON.stringify(vk)) } }catch(e){} }   // getypte tekst volgens de witte lijst van 24-12 (privacy), ook de reservekopieën
 }
@@ -576,6 +707,39 @@ setInterval(()=>{
   if(S.tijd%120===0) bewaar(); else { try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} }
 },15000);
 
+// ---------- Getallen in woorden (verzoek 25-12) ----------
+// Bij een getalvraag telt "vijf", "de vijf" of "five" net zo goed als 5 (tot ver boven de 100), ook met dezelfde eenheid
+// erachter ("vijf jaar" = "5 jaar"). Niet andersom: is het goede antwoord een woord (Engels five), dan telt 5 niet. Niet bij ld.streng en niet als de vraag om het getal in letters vraagt.
+const GW_NL={nul:0,een:1,'één':1,twee:2,drie:3,vier:4,vijf:5,zes:6,zeven:7,acht:8,negen:9,tien:10,elf:11,twaalf:12,dertien:13,veertien:14,vijftien:15,zestien:16,zeventien:17,achttien:18,negentien:19};
+const GW_NL10={twintig:20,dertig:30,veertig:40,vijftig:50,zestig:60,zeventig:70,tachtig:80,negentig:90};
+const GW_EN={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
+function getalNl(s){ if(s==='') return 0;
+  let m=/^(.*?)duizend(.*)$/.exec(s); if(m){ const a=m[1]===''?1:getalNl(m[1]), b=getalNl(m[2]); return a==null||b==null||a<1?null:a*1000+b }
+  m=/^(.*?)honderd(.*)$/.exec(s); if(m){ const a=m[1]===''?1:getalNl(m[1]), b=getalNl(m[2]); return a==null||b==null||a<1||a>99||b>99?null:a*100+b }   /* ook twaalfhonderd */
+  if(s in GW_NL) return GW_NL[s]; if(s in GW_NL10) return GW_NL10[s];
+  m=/^(een|één|twee|drie|vier|vijf|zes|zeven|acht|negen)(?:en|ën)(twintig|dertig|veertig|vijftig|zestig|zeventig|tachtig|negentig)$/.exec(s);
+  return m?GW_NL[m[1]]+GW_NL10[m[2]]:null }
+function getalEn(w){ let tot=0, nu=0, ok=false;
+  for(const x of w){ if(x==='and') continue; if(x==='a'&&!ok){ nu=1; ok=true; continue }
+    if(x in GW_EN){ const v=GW_EN[x], l=nu%100; if(ok&&l!==0&&!(l>=20&&l%10===0&&v<10)) return null; nu+=v; ok=true }   /* twenty one wel, one one niet */ else if(x==='hundred'&&ok){ nu*=100 } else if(x==='thousand'&&ok){ tot+=nu*1000; nu=0 } else return null }
+  return ok?tot+nu:null }
+// de waarde van een getal in woorden (Nederlands of Engels), of null
+function getalUitWoord(t){ const s=String(t||'').toLowerCase().normalize('NFC').replace(/[‐-]/g,'-').trim(); if(!s||/\d/.test(s)) return null;
+  const nl=getalNl(s.replace(/[\s-]+/g,'')); if(nl!=null) return nl;
+  return getalEn(s.split(/[\s-]+/).filter(Boolean)) }
+const GETAL_IN_LETTERS=/\b(?:in letters|in woorden|in words|voluit|uitschrijven|uit in letters|spell|spelling|schrijf je het getal|hoe schrijf je|in cijfers|in digits)\b/i;
+function getalGelijk(x,goed,ld,vraag){ if(ld&&ld.streng||GETAL_IN_LETTERS.test(String(vraag||'').replace(/<[^>]+>/g,' '))) return false;
+  const kaal=t=>String(t==null?'':t).replace(/<[^>]+>/g,' ').toLowerCase().replace(/\s+/g,' ').trim().replace(/[.!?]+$/,'').replace(/^(?:de|het|the)\s+/,'');
+  const delen=t=>{ const w=kaal(t).split(' ');   // [waarde, rest]: het langste begin dat een getal is (5, 5,5 of vijf / twenty one)
+    for(let k=w.length;k>=1;k--){ const kop=w.slice(0,k).join(' '), rest=w.slice(k).join(' ');
+      if(/^-?\d+(?:[.,]\d+)?$/.test(kop)) return [Number(kop.replace(',','.')),rest];
+      const n=getalUitWoord(kop); if(n!=null) return [n,rest] } return null };
+  const a=delen(x); if(!a) return false;
+  return [].concat(goed).some(g=>{ const b=delen(g); return !!b&&b[0]===a[0]&&b[1]===a[1]&&!/\d/.test(kaal(x).split(' ')[0])&&/\d/.test(kaal(g).split(' ')[0]) }) }   // alleen: goed antwoord is een getal, ingetypt in woorden
+// ---------- Kringloop (verzoek 25-12) ----------
+// volgorde met kring:true (waterkringloop, levenscyclus) zonder begin in de vraag: elke draaiing van de goede volgorde telt
+const kringRotaties = n => Array.from({length:n},(_,k)=>Array.from({length:n},(_,i)=>(i+k)%n));
+
 /* Socialemediaknoppen Op Niveau: in de voettekst van elke site en app, in deze vaste volgorde.
    DIT IS DE ENIGE PLEK MET DE PROFIELLINKS. Dit bestand is in elke Op Niveau-repo precies hetzelfde:
    pas je een link aan, kopieer het bestand dan naar alle repo's (zie de README van op-niveau.nl).
@@ -678,6 +842,7 @@ function winkelKnoppen() {
 const LD = {}; const LDS = [];
 function L(def){
   def.rm = false;
+  if(def.niv>NIV_OPEN) return def;   // dicht niveau (core.js): het leerdoel bestaat dan niet in de app
   def.verwar = def.verwar||[];
   if(LD[def.id]) throw new Error('Dubbel leerdoel '+def.id);
   LD[def.id]=def; LDS.push(def); return def;
@@ -722,6 +887,89 @@ function tekstGelijk(x,goed,ld){ const a=normTekst(x,ld), soepel=!(ld&&ld.streng
   const naam=alle.some(g=>/\p{Lu}[\p{L}\p{N}'’.-]*$/u.test(kaal(g)));
   return alle.some(g=>{ const b=normTekst(g,ld); if(a===b) return true; if(!soepel||!a) return false; const sa=soepelTekst(a), sz=soepelTekst(zonderLidwoord(a)), sb=soepelTekst(b);
     return sa===sb||sz===sb||(!naam&&(sa===soepelTekst(zonderLidwoord(b))||sz===soepelTekst(zonderLidwoord(b)))) }) }
+// 25-12 (Sander: "lampje" bij licht; voorstel en keuring 16): bij een gewoon woord tellen enkelvoud, meervoud, verkleinwoord
+// en de vorm met -e als hetzelfde woord (lamp, lampen, lampje, lampjes), en mag er "je" voor of "aan" achter staan ("je lampjes aan").
+// Niet bij ld.streng, niet bij vakbegrippen uit BEGRIP (daar alleen de lijst), niet bij namen en niet bij getallen.
+let VORMEN_SOEPEL=true;
+const BEGRIP=new Set(['beleggen']);   // vakbegrippen waar een andere vorm een ander begrip is (keuring 16, 25-12)
+const isBegrip=(goed,ld)=>!!(ld&&ld.streng)||[].concat(goed).some(g=>BEGRIP.has(soepelTekst(normTekst(g,{}))));
+// ---------- Nederlandse woordvormen (soepel nakijken, keuring 16 r2, 25-12) ----------
+// Twee woorden zijn "hetzelfde woord" als ze allebei een vorm zijn van één grondwoord: het woord zelf, het meervoud,
+// het verkleinwoord (ook meervoud) of de vorm met -e (rode, witte). De vormen worden met de echte spellingregels gemaakt,
+// dus lamp/lampen/lampje/lampjes en boom/bomen/boompje tellen gelijk, maar mol/molen, kok/koken en bom/bomen niet.
+const nlOnbeklemtoond = w => /[^aeiou]e[lnrm]$/.test(w) && (w.match(/[aeiouy]+/g) || []).length >= 2;   // tafel, vader, bezem, wagen
+const NL_KORT_RE = /^(.*[^aeiou])?([aeiou])([bdfgklmnprst])$/;
+// Latijnse woorden op -tor/-sor/-nor/-mor (sector, motor, sensor, donor): meervoud op -en en -s, geen korte klinker
+// (sectoren/sectors, niet sectorren). Niet bij andere -or (bevror, gebor: stammen van werkwoorden; keuring K1, 25-12)
+const nlOpOr = w => /[tsnm]or$/.test(w) && (w.match(/[aeiouy]+/g) || []).length >= 2;
+const NL_KORT = { test: w => NL_KORT_RE.test(w) && !nlOnbeklemtoond(w) && !nlOpOr(w), exec: w => nlOnbeklemtoond(w) || nlOpOr(w) ? null : w.match(NL_KORT_RE) };   // korte klinker + één medeklinker: bal, mol, kat
+// meervoud met een lange klinker na een korte (vat/vaten, dag/dagen) en andere uitzonderingen
+const NL_ONREGELMATIG = { dag: ['dagen'], vat: ['vaten'], glas: ['glazen'], pad: ['paden'], gat: ['gaten'], slot: ['sloten'], schip: ['schepen'], lid: ['leden'], weg: ['wegen'], bad: ['baden'], blad: ['bladen', 'bladeren'], dak: ['daken'], hof: ['hoven'], god: ['goden'], staf: ['staven'], spel: ['spellen', 'spelen'], schildpad: ['schildpadden'], verbod: ['verboden'], gebod: ['geboden'], gebed: ['gebeden'], oorlog: ['oorlogen'], slag: ['slagen'], gebrek: ['gebreken'], bevel: ['bevelen'], kind: ['kinderen'], ei: ['eieren'], kalf: ['kalveren'], lam: ['lammeren'], rund: ['runderen'], volk: ['volken', 'volkeren'], stad: ['steden'], smid: ['smeden'], koe: ['koeien'], vlo: ['vlooien'], stoel: ['stoelen'] };
+// geen samenstelling, al lijkt het einde op een woord uit de lijst hierboven (over+dag, is+lam; keuring K2/K3)
+const NL_GEEN_SAMEN = new Set(['overdag', 'onderweg', 'islam', 'bevat', 'omvat']);
+// kleuren zijn bijvoeglijke naamwoorden: alleen de vorm met -e (rode), geen meervoud of verkleinwoord (witten, blauws)
+const NL_KLEUR = new Set(['rood', 'wit', 'geel', 'groen', 'blauw', 'zwart', 'oranje', 'paars', 'roze', 'grijs', 'bruin']);
+const NL_LANG = /^(.*[^aeiou])?(aa|ee|oo|uu)([^aeiouyj])$/;          // lange klinker + één medeklinker: boom, maag, been
+const nlZv = x => x.replace(/s$/, 'z').replace(/f$/, 'v');
+function nlMeervouden(w) {
+  const r = [];
+  if (NL_ONREGELMATIG[w]) return NL_ONREGELMATIG[w];
+  // samenstelling: het laatste deel bepaalt het meervoud (toeslag/toeslagen, werkdag/werkdagen, fietspad/fietspaden).
+  // Voorstuk minstens 3 letters en niet op ge-/be- (geslot, beweg, opgeslag zijn werkwoordstammen; keuring K2)
+  if (!NL_GEEN_SAMEN.has(w)) for (let i = 3; i <= w.length - 3; i++) { const st = w.slice(i), vs = w.slice(0, i);
+    if (NL_ONREGELMATIG[st] && !/(?:ge|be)$/.test(vs)) return NL_ONREGELMATIG[st].map(x => vs + x); }
+  if (nlOpOr(w)) return [w + 'en', w + 's'];
+  if (/heid$/.test(w)) return [w.slice(0, -4) + 'heden'];
+  if (nlOnbeklemtoond(w) || /(?:je)$/.test(w)) return [w + 's'];   // tafels, vaders, bezems, lampjes
+  if (/[aiouy]$/.test(w)) return [w + 's'];                                          // auto's (zonder apostrof)
+  if (/e$/.test(w)) return [w + 's', w + 'n'];                                       // ziektes, ziekten, bacterie(e)n
+  let m = w.match(NL_LANG); if (m) return [(m[1] || '') + m[2][0] + nlZv(m[3]) + 'en'];  // bomen, magen, benen
+  m = NL_KORT.exec(w); if (m) return [w + m[3] + 'en'];                              // ballen, mollen, katten
+  r.push(w + 'en'); const z = nlZv(w); if (z !== w) r.push(z + 'en');                // lampen, huizen, brieven
+  return r;
+}
+function nlVerkleinwoorden(w) {
+  const r = [];
+  if (NL_KORT.test(w) && /[lnrm]$/.test(w) || /[aeiou]ng$/.test(w)) r.push((/ng$/.test(w) ? w : w + w.slice(-1)) + 'etje');   // balletje, kammetje, ringetje
+  if (/m$/.test(w) && !NL_KORT.test(w)) r.push(w + 'pje', w + 'etje');                // boompje, bloempje, bloemetje (niet lampje van lam)
+  if (/(?:[aeiouy]|[aeiou][lnrw]|[lnr]w|e[lnr])$/.test(w) && !NL_KORT.test(w)) r.push(w + 'tje');   // stoeltje, deurtje, tafeltje, beentje
+  if (/(?:[aiouy])$/.test(w)) r.push(w + w.slice(-1) + 'tje');                        // autootje
+  if (/[bcdfgkpstxz]$/.test(w)) r.push(w + 'je');                                     // lampje, hartje, lichtje
+  return r.concat(r.map(x => x + 's'));
+}
+function nlEvorm(w) {                                                                 // rode, witte, groene
+  let m = w.match(NL_LANG); if (m) return (m[1] || '') + m[2][0] + nlZv(m[3]) + 'e';
+  m = NL_KORT.exec(w); if (m) return w + m[3] + 'e';
+  return /[^aeiouy]$/.test(w) ? nlZv(w) + 'e' : w;
+}
+function nlVormen(b) { if (b.length < 3) return new Set([b]); if (NL_KLEUR.has(b)) return new Set([b, nlEvorm(b)]); return new Set([b, ...nlMeervouden(b), ...nlVerkleinwoorden(b), nlEvorm(b)]); }
+function nlGrondwoorden(x) {                                                          // mogelijke grondwoorden van een vorm
+  const s = new Set([x]), voeg = y => { if (y && y.length >= 3) { s.add(y); s.add(y.replace(/z$/, 's').replace(/v$/, 'f')); } };
+  const kaal = x.replace(/s$/, '');
+  [/etje$/, /pje$/, /tje$/, /je$/].forEach(re => { if (re.test(kaal)) { const y = kaal.replace(re, ''); voeg(y); if (/(.)\1$/.test(y)) voeg(y.slice(0, -1)); if (/(.)\1$/.test(y.slice(0, -1) + 'x')) { } } });
+  if (/heden$/.test(x)) voeg(x.slice(0, -5) + 'heid');
+  if (/en$/.test(x)) { const y = x.slice(0, -2); voeg(y); if (/(.)\1$/.test(y)) voeg(y.slice(0, -1)); const m = y.match(/^(.*[^aeiou])?([aeiou])([^aeiou])$/); if (m) voeg((m[1] || '') + m[2] + m[2] + m[3]); }
+  if (/n$/.test(x)) voeg(x.slice(0, -1));
+  if (/s$/.test(x)) voeg(x.slice(0, -1));
+  if (/e$/.test(x)) { const y = x.slice(0, -1); voeg(y); if (/(.)\1$/.test(y)) voeg(y.slice(0, -1)); const m = y.match(/^(.*[^aeiou])?([aeiou])([^aeiou])$/); if (m) voeg((m[1] || '') + m[2] + m[2] + m[3]); }
+  return s;
+}
+// getallen in woorden altijd precies (zeven is ook het meervoud van zeef)
+const NL_GETAL = /^(?:nul|een|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf|dertien|veertien|vijftien|zestien|zeventien|achttien|negentien|twintig|dertig|veertig|vijftig|zestig|zeventig|tachtig|negentig|honderd|duizend|miljoen|miljard|eerste|tweede|derde|vierde|vijfde|zesde|zevende|achtste|negende|tiende|helft|kwart)$/;
+function nlZelfdeWoord(t, g) {
+  if (t === g) return true; if (t.length < 3 || g.length < 3 || NL_GETAL.test(t) || NL_GETAL.test(g)) return false;
+  for (const b of new Set([...nlGrondwoorden(t), ...nlGrondwoorden(g)])) { const v = nlVormen(b); if (v.has(t) && v.has(g)) return true; }
+  return false;
+}
+function vormGelijk(x,goed,ld){ if(!VORMEN_SOEPEL||isBegrip(goed,ld)) return false;
+  const alle=[].concat(goed), naam=alle.some(g=>/\p{Lu}[\p{L}\p{N}'’.-]*$/u.test(NORM_QUOTES(g).replace(/<[^>]+>/g,'').trim())); if(naam) return false;
+  const kaal=t=>soepelTekst(zonderLidwoord(normTekst(t,Object.assign({},ld,{hoofd:false})))).replace(/'/g,''), woorden=t=>t.split(/[\s/]+/).filter(Boolean);
+  const a=kaal(x); if(!a||/\d/.test(a)) return false;
+  return alle.some(g=>{ const b=kaal(g); if(!b||/\d/.test(b)) return false; let wa=woorden(a); const wb=woorden(b);
+    if(wa[0]==='je'&&wb[0]!=='je') wa=woorden(zonderLidwoord(wa.slice(1).join(' ')));
+    if(wa.length>1&&wa[wa.length-1]==='aan'&&wb[wb.length-1]!=='aan') wa=wa.slice(0,-1);
+    if(wa.join(' ')===b) return true; if(!wa.length||wa.length!==wb.length) return false;
+    return wa.every((w,k)=>w===wb[k]||nlZelfdeWoord(w,wb[k])) }) }
 const zonderHtml = s => String(s==null?'':s).replace(/<[^>]+>/g,'');
 
 // checkronde 17-12: een vrije verbetering (~) telt alleen goed als hij echt iets verbetert: hij deelt een inhoudswoord
@@ -730,18 +978,101 @@ const zonderHtml = s => String(s==null?'':s).replace(/<[^>]+>/g,'');
 // alle inhoudswoorden erin staan (volgorde vrij, tikfout mag bij woorden van 5+ letters), de ontkenningen van het voorbeeld erin
 // staan en er geen extra ontkenning bij komt ("niet vanwege de veiligheid" is fout), en er hooguit 2 onbekende woorden bij staan.
 const KORT_WOORD=/^(de|het|een|je|ik|we|wij|ze|zij|hij|is|in|op|en|of|te|om|bij|als|dat|die|dan|nu|er|al|zo|met|van|voor|naar|kan|kun|mag|wel|ook|wordt|worden|heeft|hebben|zijn|omdat|want|maar)$/u;
+/* Getallen bij een vrije verbetering (melding Economie 26-12; keuring 16 r4: klein en voorspelbaar). Gedeeld door Burgerschap,
+   Geschiedenis, N&T, Economie en Digitaal (kopie: project-files platform/verbetering/getalregel.js). Gebruikt getalNl uit core.js als die er is.
+   Wat telt als getal: cijfers (1.000 = 1 000 = 1000; 2,5 = 2,50 = 2.50; 9:30 = 9.30; 1/2; 2 euro 50; 18 miljoen; -5, min vijf, 5 graden onder nul;
+   eenheid of uitgang erachter valt weg: 5km, 17e, 3x, 50%), Nederlandse getalwoorden (twee, twintig, tweeduizend, eenentwintig),
+   rangtelwoorden (eerste, zeventiende, twintigste), half tien, helft/half/halve, kwart, anderhalf, dozijn, tiental, een Romeins
+   cijfer na een naam (Willem V), en vage woorden (paar, enkele) die precies zo terug moeten komen.
+   Nooit een getal: "een"/"één" als lidwoord, "ten", "in acht", cijfers vast aan letters (CO2, H2O). Vast geval: "een euro" = 1 euro.
+   Regel: de nieuwe getallen uit het goede antwoord moeten erin staan, en elk getypt getal staat in het goede antwoord of elders in de
+   opgave, maar is nooit het foute getal in het [stuk]. De regel maakt een
+   antwoord nooit goed, alleen fout; de gewone woordcontrole beslist de rest. Zonder [stuk] is er geen verbod op getallen uit de foute zin.
+   "een of" en "een paar" tellen als vaag: bij een exact getal fout. */
+const SAB_GW={nul:0,twee:2,drie:3,vier:4,vijf:5,zes:6,zeven:7,acht:8,negen:9,tien:10,elf:11,twaalf:12,dertien:13,veertien:14,vijftien:15,zestien:16,zeventien:17,achttien:18,negentien:19,twintig:20,dertig:30,veertig:40,vijftig:50,zestig:60,zeventig:70,tachtig:80,negentig:90,honderd:100,duizend:1000};
+const SAB_RANG={eerste:1,derde:3,achtste:8};
+const SAB_DEEL={half:0.5,halve:0.5,helft:0.5,kwart:0.25,anderhalf:1.5,anderhalve:1.5,dozijn:12,tiental:10};
+const SAB_VAAG=new Set(['paar','enkele','tientallen','honderden','duizenden','miljoenen','talloze']);
+function sabWoordGetal(w){ if(w==='een'||w==='één'||w==='ten') return null;
+  const n=typeof getalNl==='function'?getalNl(w):(w in SAB_GW?SAB_GW[w]:null); return n==null||w===''?null:n }
+function sabRang(w){ if(w in SAB_RANG) return SAB_RANG[w]; const m=/^(\p{L}+?)(?:ste|de)$/u.exec(w); return m?sabWoordGetal(m[1]):null }
+/* gelijk: ook 18 = 18 miljoen (het kind of het goede antwoord laat "miljoen" weg), maar 1 is nooit 1 miljoen */
+function sabZelfde(a,b){ if(a===b) return true; if(typeof a!=='number'||typeof b!=='number') return false; const z=(x,y)=>Math.abs(x-y)<=1e-9*Math.max(1,Math.abs(y));
+  return z(a,b)||a!==1&&b!==1&&(z(a,b*1e6)||z(b,a*1e6)||z(a,b*1e9)||z(b,a*1e9)) }
+function sabGetallen(t,opgave){ const s0=String(t||'').normalize('NFC'), tal=[], zelfde=sabZelfde;
+  let s=' '+s0.toLowerCase().replace(/eén/g,'één')+' ';
+  /* Romeins cijfer direct na een naam: Willem V, Lodewijk XIV */
+  const ro=s0.split(/[^\p{L}\d]+/u); for(let i=1;i<ro.length;i++) if(/^\p{Lu}\p{Ll}+$/u.test(ro[i-1])&&/^(?=[IVX])X{0,3}(?:IX|IV|V?I{0,3})$/.test(ro[i])){
+    let v=0,p=0; for(const c of ro[i].split('').reverse()){ const x={I:1,V:5,X:10}[c]; v+=x<p?-x:x; p=Math.max(p,x) } tal.push(v) }
+  const neem=(v,voor,na)=>{ if(/(?:^|[^\d\s])\s*min\s+$/u.test(voor)) v=-v;
+    if(/^\s*(?:graden\s+|°c?\s*)?onder (?:nul|het vriespunt)/.test(na)) v=-Math.abs(v); tal.push(v); return ' ' };
+  const getal=x=>/^\d{1,3}(?:[. \u00a0]\d{3})+(?:,\d+)?$/.test(x)?+x.replace(/[. \u00a0]/g,'').replace(',','.'):+x.replace(',','.');
+  const NUM='\\d{1,3}(?:[. \\u00a0]\\d{3})+(?:,\\d+)?(?!\\d)|\\d+(?:[.,:]\\d+)?';
+  s=s.replace(new RegExp('([^\\p{L}\\d])(-?)('+NUM+')(?:\\s*/\\s*(\\d+))?(?:\\s*euro\\s+(\\d{2})(?!\\d))?(?:\\s*(miljoen|miljard))?','gu'),(m,voor,min,a,b,c,mil,off,str)=>{
+    let v=/^\d{1,2}:\d{2}$/.test(a)?+a.split(':')[0]+a.split(':')[1]/100:getal(a);
+    if(b) v=v/+b; if(c) v=v+c/100; if(mil) v*=mil==='miljoen'?1e6:1e9; if(min) v=-v;
+    return voor+neem(v,str.slice(0,off+voor.length),str.slice(off+m.length)) });
+  const w=s.split(/[^\p{L}]+/u).filter(Boolean);
+  for(let i=0;i<w.length;i++){ const x=w[i], volg=w[i+1]||'', vorig=w[i-1]||'';
+    if((x==='een'||x==='één')&&volg==='of'){ tal.push('vaag:een-of'); continue }   /* een of twee: geen exact getal (een paar: via paar) */
+    if(x==='een'||x==='één'){ if(volg==='euro'||opgave&&!SAB_DEEL[volg]&&!SAB_VAAG.has(volg)&&volg!=='miljoen'&&volg!=='miljard') tal.push(1); continue }
+    if(x==='acht'&&vorig==='in'||x==='nul'&&vorig==='onder') continue;
+    if(x==='half'&&sabWoordGetal(volg)!=null){ tal.push(sabWoordGetal(volg)-1+0.3); i++; continue }
+    if(x==='miljoen'||x==='miljard'){ const f=x==='miljoen'?1e6:1e9; if(sabWoordGetal(vorig)!=null) tal[tal.length-1]*=f; else tal.push(f); continue }
+    if(x in SAB_DEEL){ tal.push(SAB_DEEL[x]); continue }
+    if(SAB_VAAG.has(x)){ tal.push('vaag:'+x); continue }
+    let v=sabWoordGetal(x); if(v==null) v=sabRang(x); if(v==null) continue;
+    if(vorig==='min'&&!/\d/.test(w[i-2]||'')) v=-v; if(/^(?:graden )?onder (?:nul|het vriespunt)/.test(w.slice(i+1,i+4).join(' '))) v=-Math.abs(v);
+    tal.push(v) }
+  tal.heeft=x=>tal.some(y=>zelfde(x,y)); return tal }
+function sabIsGetalWoord(x){ x=String(x).toLowerCase(); return /^\d/.test(x)||sabWoordGetal(x)!=null||sabRang(x)!=null||x in SAB_DEEL||SAB_VAAG.has(x)||x==='miljoen'||x==='miljard' }
+function sabGetallenKloppen(getypt,goed,sb){ sb=sb||{};
+  const T=sabGetallen(getypt), G=sabGetallen(goed), O=sabGetallen([sb.fw].concat(Array.isArray(sb.stappen)?sb.stappen:[],sb.vraag||'').join(' . '),true);
+  const F=sb.stuk&&sb.stuk.fout!=null?sabGetallen(sb.stuk.fout):[];   /* zonder [ ] geen verbod: dan geldt alleen de lijst (keuring 16 r4) */
+  const nieuw=G.filter(x=>!O.heeft(x));
+  if(nieuw.length?!nieuw.every(x=>T.heeft(x)):G.length&&!G.some(x=>T.heeft(x))) return false;   /* het goede getal moet erin */
+  return T.every(x=>G.heeft(x)||(O.heeft(x)&&!F.some(y=>sabZelfde(x,y)))) }   /* geen ander getal, nooit het foute */
 function vrijeVerbetering(getypt,sb){ const w=s=>soepelTekst(normTekst(s,{})).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
-  const tw=w(getypt); if(!tw.length) return false; const fw=new Set(w(sb.fw)), ontk=x=>/^(niet|geen|nooit)$/.test(x), neg=a=>a.filter(ontk).length;
-  const inhoud=x=>!KORT_WOORD.test(x)&&!ontk(x), lijkt=(x,y)=>x===y||(y.length>=5&&bijnaGoed(x,y));
-  return [sb.juist].concat(sb.alt||[]).some(v=>{ const k=w(v), ki=k.filter(inhoud); if(!ki.length||neg(tw)>neg(k)||!k.filter(ontk).every(n=>tw.includes(n))) return false;
+  const tw=w(getypt); if(!tw.length) return false; const fw=new Set(w([sb.fw].concat(Array.isArray(sb.stappen)?sb.stappen:[]).join(' '))), ontk=x=>/^(niet|geen|nooit)$/.test(x), neg=a=>a.filter(ontk).length;
+  const inhoud=x=>!KORT_WOORD.test(x)&&!ontk(x)&&!sabIsGetalWoord(x), lijkt=(x,y)=>x===y||(y.length>=5&&bijnaGoed(x,y));
+  return [sb.juist].concat(sb.alt||[]).some(v=>{ const k=w(v), ki=k.filter(inhoud); if((!ki.length&&!k.some(sabIsGetalWoord))||neg(tw)>neg(k)||!k.filter(ontk).every(n=>tw.includes(n))) return false;
+    if(!sabGetallenKloppen(getypt,v,sb)) return false;
     if(!ki.every(y=>tw.some(x=>lijkt(x,y)))) return false;
     // extra woorden: uit de foute zin mag (het kind schrijft de hele zin goed); anders hooguit 2, en alleen echte woorden uit dit vak (geen "abc")
     const extra=tw.filter(x=>inhoud(x)&&!/^\d+$/.test(x)&&!fw.has(x)&&!ki.some(y=>lijkt(x,y)));
     return extra.length<=2&&extra.every(x=>VAKWOORDEN.has(x)) }) }
 // alle woorden (4+ letters) uit de vakteksten; build.py vult de lijst bij het bouwen
-const VAKWOORDEN=new Set("aaeafaaabaagazgf aaien aanbeveling aanbevelingsalgoritme aanbieden aanbieder aandacht aandachtseconomie aandachtspunten aandoen aaneind aangaf aangeboden aangemaakt aangenomen aangepast aangesproken aangetikt aangeven aanhalingsteken aanhalingstekens aankan aanklikt aankomen aanmelden aanpak aanpassen aanraden aanraken aanroepen aanroept aansluit aansluiten aansteekt aanstelt aansturen aantal aantallen aantik aantikken aantikvraag aantoonbaar aanvaller aanvallers aanvoelen aanvullen aanvult aanzet aanzetten aarde aardig aardige abalk abbr abcd abcde abcdef abcdefghijklmnopqrstuvwxyzaaaaaaæceeeeiiiiðnoooooøuuuuyþ abonnement abort abortcontroller abstractie accent accenten accept accepted accepteren acceptnode account accountcode accounts accu acht achter achteraan achteren achtergrond achtergronden achterlaat achternaam achterstand achteruit achtervoegsel actie actief activeelement activeer activity actuator actueel adaptief adaptieve addeventlistener adem adopteert adres adresbalk adressen adverteerders advertentie advertenties advies afbeelding afbeeldingen afbreekt afdrogen afdrukken afgedrukt afgehaakt afgeleid afgelopen afgesloten afgewisseld afhaken afhankelijk afleider afleiders afleiding aflezen afloop afpakken afrekenen afronden afspeeltempo afspelen afspoelen afspraak afspraken afspreken afstand afstanden afterbegin afval afwachten afwassen afwegen afweging afwisselregel afzender agent akkoord albert alfabet algehad algemeen algemene algevraagd algoritme algoritmes align allang alle allebei alleen alleenprint allemaal allerlei alles alsapp alsnog alsof altijd altijdcent alvast amerika amsterdam analyse analysecsv anchor ander andere anderen anderevorm anders andershtml andersom android angst animatie annuleren anoniem anonieme anonimiseren anonimiteit anonymous antw antwoord antwoorden antwoordt antwtekst aoede aoedeapparaat aoedebalkels aoedebalkstart aoedebalkstop aoedebalktik aoedebalkzet aoedebalkzin aoedebalkzinklaar aoedelees aoedeontgrendel aoedespeel aoedestop aoedetempo aoedeurl aoedezinnen apart aplijst apparaat apparaatnr apparaatnummer apparaatsleutel apparaatstem apparaten appel appelfoto appels append appendchild appinstalled appje apple application apply apps archief archieven area argument arguments aria arnaud array artificiele artikel aside assen assign async atob audio auteur auteursrecht auto autocapitalize autocomplete autocorrect autolees autoleesknop autolezen automatisch automatische automatiseren avatar avond avonds await ayoub azijn baan baas back background backup badge badges badgesbijwerken bahh bakt balans balie balk balken balkje ballen banaan bananenschil band bandbreedte bandje bang banger bank bankgegevens banner base baseline basis basisschool batterij beantwoorde bedacht bedenk bedenken bedenkt bediening bedoeld bedoeling bedoelt bedrag bedreigd bedreigen bedrijf bedrijfsnaam bedrijfspagina bedrijven bedtijd beeindigd beeld beelden beeldkwaliteit beeldpunt beeldpunten beeldrechten beeldscherm beer beetjes beforeend beforeinstallprompt begeleider begin beginletter beginnen beginscherm beginstof begint beginwaarde begon begonnen begrepen begrijp begrijpen begrijpend begrijpt begrip begripbetekent begripkern begrippen begrippenflits begrippenvraag begripskeuze begripsvraag begripvraag behalve behandeld behandelt behavior beheerder beheers beheersing beheerst beheerste beheert beheren beide bekeek bekeken bekend bekende bekendste beker bekijk bekijken bekijkt belang belangenverstrengeling belangrijk belangrijke belangrijker belangrijkst belangrijkste belediging belg bellen bells beloning belooft beloven belt beneden bent beoordeel beoordeeld beoordelen beoordelingen bepaal bepaald bepaalt bepalen beperking beperkingen bereikbaar bereiken bereikt bereken berekenbtw berekend berekenen berekent berg bergen bericht berichten berichtenapp berichtje berichtjes beroemd beroemde bescherm beschermd beschermt beschikbaar beschrijven beschrijving beslissen beslissing beslist besloten besluit besluiten besparen besparing bespreek bespreken best bestaan bestaande bestaat bestand bestanden bestandje bestandsgrootte bestandsnaam bestandsnamen bestandstypen bestandsvorm beste besteedt bestellen bestestem bestond bestraffen besturen besturingssysteem betaal betaald betaalde betaalknoppen betaalscherm betaalt betalen betaler betekenen betekenis betekenisvorm betekent beter betere beterschap betrokken betrouwbaar betrouwbaarder betrouwbaarheid between beurt beurten bevat bevatten beveiligde beveiligen beveiliging bevestiging bevestigingsvooroordeel bevonden bevragen bewaakt bewaar bewaard bewaarde bewaarplek bewaart bewaren beweeg beweegt beweert bewegen beweging bewegingen bewegingsmelder bewegingsmeter bewering beweringen bewerken bewerkt bewezen bewijs bewijst bewijzen bewolkt bewoners bewust bewuste bezet bezig bezigmetvoorlezen bezoek bezoekers bezorgbedrijf bezorgt bezwaar bgbuur bgpool bgvraag bias bibliotheek biedt bijgewerkt bijna bijnaam bijnagoed bijsnijden bijten bijv bijvoorbeeld bijwerken bijzonder bijzondere bijzonders binair binaire binnen binnenblijven binnendringen binnenkomen binnenste bits blaadjes blaas blad bladeren bladgroen blaft blank blauw blauwe blazen bleef bleven blij blije blijf blijft blijven blind blinde blob block bloem blog blok blokkeer blokkeert blokken blokkendoos blokkeren bluetooth bochten body boek boeken boete boing bolletje boodschap boog boogjes bool booleaanse boolean boom boos boot bord borden border bordercolor bordopgave borduit bordvoet borstel boterham botst bottom bouw bouwen bouwplan boven bovenaan bovenbouw bovenin bovenste boze bram brand break breed breedte breekt brei breken breng brengen brengt brief brieven bril britse broden broekzak broer brommertheorie bron bronbestand broncode bronnen bronnenlijst brons bronvermelding brood browser browsers brugklas bruikbaar bruikbare bubbelsorteren bubbles build buiten buitengesloten buitenlands buitenlandse buitenshuis buitensluiten bureaublad buren burgerschap burgerschapopniveau button buur buurgevraagd buurjongen buurman buurt buurtfeest buurtkrant byte bytes cache caches cafe calc camera canada cancel cancelanimationframe canon captions capture case casten catch categorie ceil cellos cent center centimeter centimeters cesuur chantage characters charat charcodeat charset chatbot chatje check checkbox checked checken checklist checkniveauomlaag checkronde checkvastgelopen checkvraag childlist chip chirp chlorofyl chrome chromebook chtw cijfer cijfers circle cirkel cirkeldiagram cirkels citaat citaatrecht claire clamp class classlist classname claude clearinterval cleartimeout click clickbait clipboard clonenode close closest cloud club code codes codevelden colette color colspan column combinatie combinaties combineer combineert combineren commentaar commentaren commercieel commit commons company compleet complimenten compressie computer computerkaart computerprogramma computers computerstem computervirus concat concentrische conceptkerndoelen concluderen conclusie conclusies concurrent confirm conservatief consolas console const contact contacten contactformulier contactkaart contactmail contactmailto contains content continue contrast contrasthtml controle controleer controleert controleren controlescripts controls cookie cookies correlatie coulance createelement createobjectstore createobjecturl createrange createtreewalker creative crios cros crossorigin crypto cryptokey csstext ctxlds currentcolor currentnode currenttime cursor cyberpesten daalde daalt daan daar daarachter daarbij daarbinnen daarboven daardoor daarmee daarna daarnet daarom daaruit daarvan daarvoor dabbea dacht dagboek dagen dagenteller dagentot dagrem dagsleutel dagstart dank dark dashboard data database datacenter datacenters datalek dataminimalisatie datapakket dataset datasets datatabel datavisualisatie date datum datumfilter datumkort datums dcode debat debuggen debugging decimalen decodeuricomponent decompositie decoration deden deed deel deelde deelden deels deelt deepfake default defaultplaybackrate definitieve degene dekerkuil delen delete deletecontents deling demo demoacc democode democratie demofilm demofilmknop demofilmpje demofilmsluit demofilmtoets demomodus demostart demovideo dena denk denken denkfout denkfouten denkt denktaken deranged derde derivebits dertien deskundig deskundige detail details deugt deur deurbel deuren devaan devinstap devitem devklas devklassel devlabel devmodus devniv devniveau devreset devstaat devtab devtoets devuit devvergrendel devvormen devzetaan deze dezelfde dialog dicht dichtbij dichtdoen dichte dichten dichtst dictee dicteegehad dicteeknop didactiek didactieklabels dieetpillen diefstal diegene dienst dient dier dieren dierenarts dierenpark dierentuin digest diginiveau digit digitaal digitaalopniveau digitale ding dingen dino dinsdag diploma diplomas direct directeur direction disabled discr discriminatie discrimineren discussie disinhibitie display ditkan ditkunjenugesprek ditkunjenuhtml dkbody dkkop dkvoet docanalyse doceffect docent docentacties docentanalyse docentcode docentdashboard docentdemo docenteffect docentendashboard docentenscherm docentextrahtml docentin docentleerling docentlogin docentlokaal docentscherm docentstem docentvernieuw dock docstem document documentelement documentnummer docx doei doekje doel doelen doelgroep doelniveau doen doet dokter dokters domb domcontentloaded domein domeinen domeinnaam domeinpagina domeinstatus domgrid domkaart domkey domlayout doms domstatus domtoren donderdag donker donkerblauw donkerder donkere donut donutgetal donuts donutsvg dood door doordat doorgaan doorgeven doorkijken doorstroomtoets doorsturen doorstuurt doortoetsen doorverkopen doorvertellen doorwerken doos dorst dosis dots douche download downloaden downloadt downloadtijd doxing draad draadloos draadloze draai draaien draait draak dragen dreigen dreigt drempel drie drieen dringend drink drinken drinkt driver dromen droog droom droomde droomt druif druk drukken drukste drukt dubbel dubbele duen duet duidelijk duidelijke duidelijker duidelijkst duimpje duin duiz duizend duizenden duizendtallen duration dure duren durf durven dutch duur duurde duurmin duurt duwt dyslexie echt echte echtheid edac eddy edge edgios eekhoorn eenh eenheden eenheid eenheidvan eenmalig eens eenvoudige eerder eerdere eerlijk eerlijke eerst eerste effect effectgrootte effectmeting efficient efficienter efficientie efgh egel egels eigen eigenaar eigenlijk eigennaam eigens eind einddatum einde eindeloos eindesessie eindetoets eindetoetsgewoon eindigen eindigt eindmeting eindniveau eindtermen eindtoets eisen elders elektronica element elevenlabs elif elkaar elkaars elke ellen else embedded emma emmer emoji encode encodeuricomponent encryptie encyclopedie endpoint endswith endversleuteling enen energie energiedrankje enge engels engelse engelsopniveau engine engineering engs enhanced enige enkel enkele enkelen enorm enquete enter entergedrukt entries epsilon eraan erachter eraf erbij erdoor ergens erger erin ermee erna ernaar ernaast ernstig erom eromheen eronder erop erover eroverheen error ertoe ertussen eruit eruitzien eruitziet ervaren ervoor escape eten etensresten ethische etiket euro europa europese even evenlang event events eventueel evenveel every exact examen examens examples exec expertise expertsysteem expliciet expliciete export exportcsv exporteffect exportjson exportleerling exports expres extended extensie extensies externe extra extractable eyebrow faalt fabriek facebook factchecker factor faded false familie familieapp familielid family fase fbdue fbicoon fbna fbnieuw fbopen feedback feedbackscherm feedbacktekst feest feit feiten feitencheck fenna fetch fghjk fiets fietsen fietsenhok fietsers fietslamp figcaption figure figuren figuur figuurlabel fijn fijnste fill film filmbijnieuw filmdag filmen filmgroep filmkaart filmkaarthtml filmkaartvullen filmkader filmknop filmlaag filmlocal filmlocalzet filmnafout filmonder filmopen filmpje filmpjes filmpjesapp filmpjesapps filmprobeer filmref filmrij films filmsladen filmsluit filmtegel filmurl filmvak filmvenster filmvoorld filmzin filter filterbubbel filteren finally find findindex finn firefox firstchild firstelementchild fitantw fitbalk fitfb fitkaart fitklaar fitopties fitscherm fitscore fitsom fittijd fittik fitvolgende fitvraag fixed flatmap flemish fleur flex flink flits flitsleerdoelen floor focus focusable focusopscherm fomo font footer foreach formaat formatieve formulier formulieren foto fotodienst fotograaf fotografeert fotoprogramma fotosynthese fout foutanalysevraag foute fouten foutenbank foutenlog foutgetallen foutje foutloos foutmelding foutonder fouts fouttype fouttypering frac frank franse frij from fromentries fruit frustratie functie functies function functionele functions fxios gaan gaat gaatje gamet gang gast gaten geautomatiseerd geavanceerde gebeurd gebeurde gebeuren gebeurt gebeurtenis gebeurtenissen gebleven geblokkeerd geblokkeerde geboortedata geboortedatum gebouw gebouwd gebouwen gebruik gebruiken gebruiker gebruikers gebruikersnaam gebruikt gebruikte gecontroleerd gedaald gedaan gedachten gedeeld gedeelde gedraaid gedrag geduld geef geeft geel geen geenprint geentweeling gegaan gegenereerde gegeven gegevenafstand gegevendiep gegevenjuist gegevenkaal gegevenkeuze gegevenklein gegevenlengte gegevenlijkt gegevenoplijst gegevenopschonen gegevenplek gegevens gegevenschoon gegeventekst gegevenveilig gegroepeerd gehaald gehaalde gehackt gehad gehashte geheel geheim geheimen geheimhouden geheugen geheugenkaart geholpen geinstalleerd gekeurd geknipt gekocht gekomen gekopieerd gekoppeld gekozen gekregen geladen geld gelden gelderlander geldig geldige geldt geleden geleerd gelekt geletterdheid gelezen gelijk gelijke gelijkende geloof gelooft gelopen geloven geluid geluidsbestand geluidsknop geluidsmeter geluisterd geluk gemaakt gemaakte gemeen gemeens gemeente gemeld gemengd gemengde gemeten gemiddeld gemiddelde gemist gemiste geneest generatieve generator generatoren generatorrangtest genest genoeg genoemd genomen genummerd geoefend geopend geparkeerd gepest geplakt gepland geplande gepleegd geprobeerd gepseudonimiseerd geraden gerapporteerd gericht gerichte gerucht gerust geruststellen geschiedenis geschiedenisopniveau geschopt geschreven geslaagd geslacht geslagen gesloten gesorteerd gesorteerde gespeeld gesponsord gespreide gesprek gesprekgehad gesprekhtml gespreknoteer gespreksvraag gespreksvragen gesprekthema gesprekvraag gesprekzc gestart gestegen gestippeld gestopt gestuurd getal getalld getallen getallenlijn getattribute getclientrects getdate getday getekend geteld getelementbyid getest geteste getfullyear getinte getitem getmonth getoond getoonde getraind getroffen gettime gettimezoneoffset getutcdate getutcday getutcfullyear getvoices getypt getypte getypts geur gevaar gevaarlijk gevaarlijker geval gevallen geven gevoel gevoelens gevolgen gevonden gevraagd gevraagde gevuld geweest geweigerd geweigerde geweldig gewenste gewerkt geweten gewicht gewichten gewijzigd gewist gewogen gewone gewoon gezegd gezellig gezet gezicht gezichten gezichtje gezichtsherkenning gezien gezin gezinbeginschermuitleg gezinblok gezineerstbeginscherm gezingesloten gezinisontkoppeld gezinkoekjeweg gezinkoppel gezinontkoppeld gezinopstart gezinstand gezinstart gezintoegang gezinurl gezond gezonde gezondheid giet gieten gigabyte gijzelt ging gingen gisteren githack glas glazen glimlach globaal globalthis goed goede goedkeuring goedkoop goedkope goedop goeduitleg goeduitleghtml gofilm gokkans gokken gokknop gokte good google gooi gooien gooit gotdash goud graag graden grafiek grafieken grafische gram grammatica grandma grandpa grap grapje grapjes grappig grapstemmen gras gratis grens grenzen gretige grid grijs groefsema groei groeien groeikaart groeimeter groeit groeitekst groeiweek groen groene groep groepen groepje groepjes groepsapp groepsfoto groepsgetal groepsgetallen groet groetjes grond grondstoffen groot grootst grootste grootte grote groter grotere group gscode gslees gsmaster gsmastercheck gsmastercode gsmasterin gsmasternorm gsmastersleutel gsmasteruit gsnarekenen gsopslag gssleutelklopt gymles gzcode gzios gzstart gzuitleg haaien haakje haakjes haakt haal haalde haalsjablonen haalt haar haas haast haastig haat haatberichten hacken hackt hadden haken halen half hallucinatie halve halveert halveren halverwege hand handelaarsgegevens handen handig handigst hanna hard harde harder hardere hardnekkige hardnekkigste hardop hardware hasattribute hash hashes haten havo hbol hcode hdag head headers hebben hebt heeft heeftaccount heeftantwoord heeftinvulstap heeftopen heeftwoord heel heen heet height held heldknoppen hele helemaal helft help helpdesk helpen helpt hergebruik herhaal herhaald herhaalinfo herhaalmoment herhaalmomenten herhaalnu herhaalplanning herhaalstap herhaalt herhaalvelden herhalen herhaler herhaling herhalingen herhalingsmoment herhalingsmomenten herk herkansing herken herkenbaar herkenbare herkend herkennen herkent herstarten herstel herstelaccount herstelcode hersteld heten hetzelfde heuristiek hidden hier hieraan hierbij hiermee hierna hieronder hierop hiervan hindoeisme hinfo hint hintladder hintmogelijk hinttekst hist history hladder hobbysite hoef hoeft hoek hoeken hoelang hoes hoesje hoeveel hoeven hoger hogere home hond honden honderd honderden honger hongerig hoofd hoofdletter hoofdletters hoofdmenu hoog hoogst hoogste hoogstens hoogte hooguit hoop hoopte hoor hoorbaar hoort hopen horen hostname houd houdbaar houden houding houdt hour hout houten href hsoort hstrip hteller html http https huidig huidige huilende huilt huis huisadres huisdier huisdieren huishouden huisstijl huisstijlkleuren huiswerk hulp hulpfuncties hulpjes hulpmiddel hulpmiddelen hulpstandtoepassen hypercorrectie hysterical ibaaaaabaaeaqb iconen icons icoon icoonknoppen idee ideeen identiteit idle iedere iedereen iemand iemands iets ijsverkoop ijzer ilias illegale implementatie implementaties implementeer implementeren important importkey imul inbrekers incl includes inclusief indeling index indexeddb indexen indexof indicatie indicatiegrens indienen ineens infinity influencer influencers info informatica informatie informeert ingebed ingebouwd ingebouwde ingedeeld ingedrukt ingekort ingelogd ingepakte ingesteld ingevoerd ingevuld ingrijpen inhoud inhoudswoord inhoudswoorden inkleuren inkomsten inleveren inleverpunt inlezen inline inlog inlogcode inloggen inlogpagina inlogt inlogveld inneemt innerhtml inpakken inpakt input inputmode inputtype inschrijfcode inscope insertadjacenthtml insertnode inset inspectie inst instagram installeer installeernu installeren installlink instap instapantwoord instapblok instapintro instapintrojong instapjong instapklaar instaplaagste instapmin instapniveau instapniveaujong instapplafond instapprofiel instappunt instaptoets instapuitslagjong instapvorm instapvraag instelling instellingen instkaart instoreapp instructie instructiegroepjes instructiegroepjeshtml instructietafel inststappen intelligentie interactie interleaving intern internet internetbedrijven internetkabels internetverbinding intervalladder intervallen intro introband introbegrippen introgehad introkaart introklaar intronodig introscherm introsleutel introstop introthema introvoorlezen introwoorden intussen intypen intypt invloed invoer invoerstap invoervak invoervakken invullen invuloefening invulsom invulstap invulvak invulwaarde inzage inzageverzoek inzet inzicht inzien ipad ipados ipads iphone ipod iris isarray isbos isduin isfinite isinteger istest item itemanalyse itemevent itemextra itemhtml items itemsleutel itemvoor iteratie iterations jaar jaartal jager jaguar japan jaren jarig javascript jayden jesse jester jezelf jjjj join jong jonge jongeren jongvoorbeeld jouw jouwe json judo juist juiste juli julia jullie juni jury justify kaal kaars kaart kaarten kaartje kaartjes kaartkop kaas kabel kabels kaldi kamer kanaal kand kano kans kansen kansgoed kant kanten kapot kapotte kapper kapster karton kassaprogramma kast kastje katten kattenfoto kattenliedje kcheck kdcel kdcodes kdsec kdtabel keek keepalive keer keerwoord kenmerk kenmerken kennen kennis kennisvak kennisvraag kent keren kerkuil kern kerndoel kerndoelaanbod kerndoelen kerndoelenkaart kerngoed kernpunten kernwoord kernwoorden ketel keuring keus keuze keuzes keuzescherm keuzestatus keydown keys kies kiesfouttype kiesklas kiesoptie kiessab kiest kiesv kiezen kijk kijken kijker kijkers kijkgedrag kijkgeschiedenis kijkje kijkminuten kijkt kijktijd kijkwijzer kilo kilobyte kilogram kilometer kind kindcentrum kinderachtig kinderen kiwi kklas klaar klaargezet klaarstaat klaarurl klaarvoortoets klaarzet klaarzetten klagen klant klanten klantenservice klap klappen klas klasgenoot klasgenoten klasgrenzen klasinst klasinstelling klasinstellingen klasinstzet klaskiezen klasnaam klassamenvatting klasse klasselect klassen klassenoverzicht klassikaal klasu klasvanapp klein kleine kleiner kleinere kleinst kleinste klep kleren kleur kleuren kleurt kleuters klik klikken kliks kliksignaal klikt klikte klimt klinken klinkt klok klokje klokzien kloof kloon kloppen klopt klopte klus knap knikkers knip knippen knipperende knippert knop knopje knopjes knoppen knuffel knuffels koekje koeriers kolom kolommen komen komma komt konijn kookt koop koopscherm koopt koos kopen koper kopie kopieen kopieer kopieert kopieren kopjes koppel koppelcode koppelen koppelgrid koppeling koppellink koppelpaar koppelpagina koppelt koppelteken koptelefoon koptelefoons kort korte korter korting kortlijst kortst kortste kost kostbaar kosten koud kozen krabt kracht krachtigst krant kras kreeg kriebel krijg krijgen krijgt kritisch kruising kruisingen kunnen kunst kunstenaars kunstmatige kunt kussen kussens kvraag kwaad kwadraat kwaliteit kwaliteitscontrole kwaliteitsmeting kwaliteitsronde kwam kwartier kwartje kwetsen kwetst kwijt laad laadt laag laagste laarzen laat laatst laatste laatstetik laatstverstuurd label labels lach lachen lacht ladder laden lader laders lagen lager lagere lamp lampen lampje land landen lang lange langer langere langs langskomen langsloopt langst langste langzaam langzamer laptop laptops last lastig lastige lastiger laten latentie later laura lazy ldfout ldid ldids ldsvan learning ledenlijst ledlamp ledlampje leeft leeftijd leeg leegdrinken leegmelding leegstap leent leer leerde leerdoel leerdoelen leereffect leergedrag leerjaar leerkracht leerlijn leerling leerlingaccount leerlingacties leerlingdetail leerlingdossier leerlingen leerlingsterk leeropdracht leeropdrachthtml leert lees leesbaar leesbare leeslangzaam leeslijst leesniveau leesnorm leesregel leesstrategieen leest leesteken leestekens leestekst leesteksten leestempo leesvragen left lege legenda leger leggen legt leidend leiding leidt lekken lekker lekkerder lelijk lengte lengtes lengteverschil length lepel leren lesnaoefenhtml lessen letten letter letterhint letters lettertype leuk leukst leukste levelkaart levels leven levens levenshtein lever leveren levert lezen lezer lezers license licentie licenties lichaam licht lichte lichter lichtgele lichtgrijs lichtgrijze lichtmeter lidwoord lied liedje liedjes lief liefde liefst liegen liegt liep lieve lievelingsdier lievelingsfruit lievelingskleur lievelingstrui liever liggen ligt lijf lijken lijkt lijn lijngrafiek lijst lijsten liken likes lina line lineair linecap linejoin liniaal link linkedin linker linkerhand links lisa list liter live loading local localecompare localstorage locatie location loggen logische logo logoknop lokaal lokale lokken long loodgieter loont loop loopt lopen lopend losgekoppeld losgekoppelde losse lossen lost loterijnummer lotte lucht luidspreker luister luisteraar luisterbalk luisteren luisterknop luistert lukken lukt lukte luuk maaier maait maak maakitem maakitemkern maakitemletter maakitemorigineel maaknietmc maakt maakte maakten maaktoetsitems maaktoetsvolgenswijzer maan maand maandag maandcontrole maanden maar maarten maat machine machinelearning macht macintosh maglink magnetron mail mailadres mailen mailprogramma mails mailt mailto main maken maker makers makerstoegang makkelijk makkelijke makkelijker makkelijkere makkelijkste malware mama manier manieren manifest mannen mappen margin master masterbezig masterhash masterin match matches matchmedia maten math maximaal maximum maxlength maxtouchpoints mdicht medaille medailles media mediaan mediawijsheid medische meebeslissen meedoen meegaat meegeeft meegeven meel meelachen meelezen meeloopbalk meer meerdere meerkeuze meerkeuzevorm meerkeuzevraag meerkeuzevragen mees meest meestal meeste meesten meet meetellen meetelt meetkunde meevoelen megabit megabyte meld meldanoniem melddicht melden melding meldingen meldknop meldopen meldreden meldstuur meldt meldtekst meldvak melk mening meningen menlo mens mensen menu menukaart merge mergestaat merk merken merkt message meta metaal metadata meteen meten meter meters methint method methode meting metingbezig metingeerst metingeffect metingen metingklaar metingstaat metpunt metrokaart metstaat microfoon middelbare middelgroot middelste midden middernacht middle migreer mijn mijnbouw mila milan milieu milieuschade miljoen miljoenen milliliter millimeter mime mindagen minder mini minirij minister minst minste minstens minteken minute minuten minuut misbruiken misbruikt misc misconceptie misconcepties misdaad misdoet misgaat misging mishandeld misleid misleiden misleidend misleidende misleidt mislukte misschien missen misser mist mistag miste mistip mkop mobiele mobile mocht modal mode model modelhtml modellen modelpaneel modelsteun moderns module modulo modus moeder moeilijk moeilijke moeilijker moeilijkste moeite moet moeten mogelijk mogelijke mogelijkheden mogen mohammed moment momenten mond monospace month mooi mooie mooier mooiere moois mooist mooiste morgen motivatie motor mpeg muis muismat munten muren mutationobserver muur muziek naaktfoto naam naamwoord naar naardoel naarspiegel naartoe naast nacht nachtblauwe nachts nachtwacht nadeel nadelen nadenken nadenkt nadruk nagaan nagekeken nagemaakt nagoed nakijk nakijken nalopen name namen nameting nare narekenen narender narenderjong narendertoets nareview natte natural natuur natuurentechniekopniveau natuurfilmpjes nauwelijks navigatie navigator navraag nazoeken nbsp nearest nederland nederlands nederlandse neem neemt negatief negeer negen negeren nemen nepbericht nepberichten nepfoto nepinformatie nepnaam nepsite nepvideo nergens netjes nette nettiquette netwerk netwerken netwerkfout netwerkkabel neuraal neural neus neutraal neutrale news nextnode niemand niet nietbewaard nietld nietmcitem nietmcvormen niets nieuw nieuwaccount nieuwe nieuweseed nieuwestaat nieuwrecord nieuws nieuwsbrief nieuwsgierig nieuwsgierigheid nieuwssites nieuwste nieuwtje nivb nivbadge niveau niveaugetal niveaukop niveaus niveautoets nivkeuze nivmax nivmin nivnaam nivs nivtekst node nodefilter nodes nodevalue nodig noem noemde noemen noemt noemtaantal none noodrem noodremtekst nooit noopener noor noordzee nora noreferrer norm normaal normalize normtekst notatie nudging null nullen number numeric nummer nummering nummers nutteloos nuttig object objectstore observe oceaan octrooi odom oefen oefenactief oefendag oefendagen oefende oefenen oefening oefenmomenten oefenprogramma oefenronde oefenseconden oefensessie oefensessies oefent oefentel oefentijd oefentoets oefentoetsen oefentoetsscherm oefenvoortgang oefenvormen oefenvraag officiele offline offsetheight offsetwidth ogen olifant omcirkelen omdat omdraaien omgaan omgaat omgedraaid omgekeerd omgekeerde omgeving omgewisseld omgezet omhoog omlaag omlaagmelding omlaagnu omschrijvingen omvat omweg omzetten onaangeroerd onafhankelijk onafhankelijke onbekend onbekende onbelangrijk onbeleefd onblocked once onchange onclick oncomplete onder onderaan onderbouw onderdeel onderdelen onderdelenwiel onderhoud onderhoudbij onderhouddue onderin onderschat onderscheiden onderste ondertiteling ondertitels onderweg onderwerp onderwerpen onderwijs onderwijskwaliteit onderzoek onderzoeken onderzoeksvraag onderzoekt onduidelijk oneerlijk onend onended onerror oneven ongelezen ongeluk ongelukken ongeoefende ongesorteerde ongeveer oninput oniv onjuiste onkeydown onleesbaar online onlineplatforms onnodig onnodige onrust onrustig onschadelijk onscherp onsuccess ontbrak ontbreekt ontbreken ontdek ontdekken ontgrendel ontgrendeld ontgrendelen onthoud onthoudbegin onthouden onthoudt ontk ontkenning ontkenningen ontkoppeld ontkoppelen ontmaskerd ontouchstart ontsmet ontstaan ontstaat ontvanger ontvangt ontwerp ontwerpen ontwerper ontwerpstap ontwerpt ontwikkelaar ontwikkelaarscode ontwikkelaarsinlog ontwikkelaarsmodus ontwikkelaarsprofiel onupgradeneeded onveilig onwaar onware onze onzeker onzichtbaar onzichtbare onzin ooit ookgoed oordeel oordelen oorlog oorsprong oortjes oorzaak opacity opbergen opbouw opbouwt opdr opdracht opdrachtbijwerken opdrachtdocenthtml opdrachten opdrachtform opdrachtkaart opdrachtleerdoelen opdrachtnu opdrachtopslaan opdrachtsleutel opdrachttekst opdrachtvoortgang opdrachtzin opdrinken open openbaar openbare openen opengaat opensource openstaan opent openzet operatie operaties opeten opgave opgaven opgaveoverslaan opgavesjabloon opgavesoorten opgavetekst opgehaald opgelost opgeloste opgelostop opgenomen opgeslagen opgeteld opgezegd ophaalt ophalen opios opladen oplader oplet opletten oplichters oplichting oplossen oplossing oplossingen opmaak opmenu opmerkingen opnalle opnam opname opnapp opndossiervak opnemen opnieuw opniveau opniveauapp opnk opnknop opnlinkwacht opnlinkweg opnmenuhtml opnmenuvul opnnakoppelen opnslim opnslimbalk opnslimdeel opnslimtot opnslimvolgend opnstarturl opntest opntestdicht opntestkop opntestkoppel opntestlees opntestsleutel opnteststap opntestterug opntestuitslag opnvak opnweerinbeeld opnzowerkthet oppervlakte oproep opruimen opruimer opschrijft opschrijven opslaan opslaat opslag opslagnaam opslagruimte opsporen opstart optellen optgroup optie opties option optioneel opts opvallen opvallends opweg opzet opzoeken oranje orde ordenen organ organisaties organiseert origin origineel originele otot oude ouder ouderabonnement ouderaccount ouderdata ouderdeel oudere ouderkopieer ouderlijst ouderomgeving ouderoverzicht ouderplatform ouderportaal ouders oudertekst oudste oudstenietverstuurd outbox outcome outerhtml ovaal oven over overal overblijft overblijven overbodig overbodige overdreven overfitten overfitting overgebleven overgenomen overgeslagen overhalen overheid overheidsgegevens overhoort overig overige overkomen overkomt overleg overmaken overnemen overslaan overslaat overstappen overstroming overtuigen overtuigend overtuigt overtypen overzicht paar paars padding padstart padterug pageshow pagina paginakop paginakoppen pakken pakkende pakket pakketje pakketjes pakt pannenkoeken papa papier papieren param parameter parameters paraplu paren parentelement park parkeren parlement parse parsegetal parseint partijen passen passend passive password past pasta path pathname patient patienten patronen patroon pattern pause pauze pauzescherm pbkdf pctcel peer penningmeester percentage percentages perdom perdomein peren perfect perfecte perid perld perll perniv perref persbericht personage persoon persoonlijk persoonlijke persoonlijks persoonsgegeven persoonsgegevens pest pesten pester pgdnappzbdlukhtjpkhk pgoed phishing phishingmail pick pictographic pijl pijlen pijltje pijn pilot piloteind pilotmeting pilotmetingnodig pilots pilotscherm pilotwelkom pinguin pinguinknuffels pinguins pinpas pipe pitch pizza plaatje plaatjes plaats plaatsen plaatsing plaatsingsniveau plaatst plaatste place placeholder plafond plain plak plakken plakt plan planeet plank plannen planning planningkaart plansync plant planten plantje plastic play playbackrate playsinline plein plek plekken plezier plichten plus poes poetsen poetst poging pogingen pointer pointerdown pointerevents points polite politie pols polsbandjes polygon pool poppen popstate populair portaal portretrecht positief positieve position post postbode postcode postduif posten poster poten potlood praat praatje praten pratende precies precieze preciezer preload premium prentenboek prepend presentatie presenteren preservespitch pressed prettig preventdefault preventscroll prijs prijzen prikkelgevoelig prima primaire print printen printer privacy privacywet prive priveaccount priveberichten privevenster probeer probeert proberen probleem procent procenten procentpunt procentuele processor product producten productie proefjes proefleerling proefles proefversie proeven prof profiel profiellinks profile prog programma programmeerfout programmeert programmeertalen programmeren programmeur progressbar progressief progressiemeter progs progtekst project projectinstellingen promise prompt protocol protocollen prototype prototypes prullenbak pseudocode publiceren publieke punt punten puntenregen puntje puntjes push pushstate puur puzzel python pythons qbody qknoppen qkop queryselector queryselectorall quiz quizhtml quizscherm quot quotes qwertyuiopasdf raad raadt raak raakt raam raar raars race racespel raden radio radius raken ramen ramp rand randapparaat randen randgevallen random rang ransomware rapport rapportage rapportcijfers rapporten rapporteren rapportje rate ravi reactie reacties reactietijd readme readwrite readystate reageer reageert reageren recensie recent recente recentpool recept recht rechte rechten rechter rechterkol rechthoek rechts rechtsboven reclame reclamecookies recniv record rect recycling reden redenen redeneren redmiddel redt reduce reed reeks reeksen referentieniveau referrer refniv regel regelen regelkaart regelkaartknop regelmatig regels regelt regelversie regen regenmeter regent regering regexp regio reist reizen reject reken rekenblad rekende rekenen rekenend rekenende rekenenopniveau rekening rekenkracht rekenmachine rekenpunten rekenregels rekensom rekent rekentrainer rekenwerk reload rembrandt remove removeattribute removeeventlistener removeitem render rendert rendertgoed rent repareer repareren repetition replace replacestate replacewith repo representatief reputatie requestanimationframe reserve reservekopie reservekopieen resolve respect respectvol response rest restaurant resterende result resultaat resultaten return reversal reverse rgba richt richten richting richtingen richtwaarde right rijbewijs rijden rijdt rijen rijk rijn rijtje ring ringen ringensvg ringgetal risico rits ritten rivier rkgebruikt rmknop robot robotfouten robotloop robotopgave robotprog robotroute robots rocko rode roep roepen roept roer role rollen rommelmarkt rond rondaf ronde rondes rondetweeling rondje rondkijken rondt rood roos roostempo rooster roostersvg root rotate round route routebeschrijving routeplanner router routers routes routevragen rows ruben ruik ruiken ruikt ruim ruimte ruit rust rusten rustig rustige rustiger rustigst rustigste rustpauze ruyter ruzie saai sabgoed saboteur saboteurs sabstap sabstappen sabverb safari safe salt samen samengevat samengevoegde samenhang samenleven samenleving samenloop samenvatting samenvoegen samenwerking samesite sander sandy sans sara satelliet satellieten scan schaadt schade schadelijk schadelijke schaden schat schatting scheef scheiden schelden schema schepen scherm schermafbeeldingen schermen schermfocus schermlezer schermlezers schermnaam schermtijd schermwissel scherp scherper schets scheve schijf schijnen schijnt schil schilderde schillen schoen schoenen schokkende scholen scholenkop scholenplatform schoner school schoolaccount schoolaccounthtml schoolboek schooleigennaam schoolfeest schoolfoto schoolgebouw schoolinlog schoolinloggen schoolkaarthtml schoolomgeving schooloordeel schoolpilot schoolplein schoolsoort schoolthema schooltype schooltypen schoolurl schoolwerk schoon schoonmaken schoot schrap schreef schrift schrijf schrijfregels schrijft schrijven schrijver schrikken schrikt schud schudden schudtik schuif schuift schuin schuld scode scoort scooterrijbewijs scope score scores screenshot script scripteigenschappen scripts scroll scrollintoview scrollto search seconde seconden secretaris sectie section sectussen secure seed seeded segment seksueel select selected selectie selectionstart sensor sensoren sentences serieus serif server serverantwoord serverfout servermelding servermeldinghtml servermodus servers serverurl serverversie sessie sessionstorage setattribute setdate setend sethours setinterval setitem setselectionrange setstart settimeout setutcdate sexting shadow sheet shell shelley shift short show shuffle sign signaal signaalsamenvatting signal signalen signalenhtml signalenvan simple sinds sindsdien sindstussen site sites situatie situaties situatievragen size sjaal sjablonen sjabloon sjabloonfilter sjabloonhtml sjabloonstatus sjgeblokkeerd sjkey sjmin skip slaagregel slaan slaap slaapt slaaptekort slaat slagen slapen slaperig slecht slechte slechter slechtziend slepen sleutel sleutels sleutelsvan slice slim slimme slims slimst sloot slot slots sluit sluiten smaak smal small smalle smartphone smeert smiley smooth snaam snap snappen snapt sneeuw sneeuwpop sneeuwt snel snelheid snelkoppeling snelle sneller snellere snelst snelste snoep snoepfabriek sociaal sociaalknoppen sociaalkop social sociale socialemediaknoppen socials soep soepel soepeltekst soevereiniteit software sokken solid sollicitaties somber sombere some sommen sommige soms soort soorten sophie sorry sort sorteer sorteert sorteren source spaart space spaced spacing spam spamfilter span spanje spannend spannende spatie spaties speak speaker speaking specht speechsynthesis speechsynthesisutterance speel speelfilm speelstukken speelt spel spelbedrijf spelcomputer spelen speler spelfouten spellcheck spelletje spelletjes spelling spellingcontrole spellingprobleem spiegel spiegelgoed spiegelknop spiegellater spiegelopgaven spiegelvan spiegelvraag spiegelvragen spijt spin spionagesoftware splice split splits splitsen splitst spoelen spoor sporen sport sportclub spraakassistent spreek spreekbeurt spreekdictee spreekmodus spreekt spreeuw spreiding spreken spring springen springt sprong spruitjes spullen srclang srgb sstart staafdiagram staafsvg staan staat stad stagiair stam stamp stampen stand standaard standaardroutine standalone stap stapel stapgoed stapje stapjes stappen stappenplan stappenteller stapwoord start startadres starten startfit startinstap startk startkop startmeting startniveau startoefen startoefengesprek startoefentoets startopdracht startpagina startpilotmeting startscherm startswith starttoets stat statische statistieken statstrook status steden steeds steekproef steekt steken stekker stel stelen stellen stelt stem stemgezocht steminstelling stemmen stemmenklaar stemroos stemscore stemserver stemsleutel stemt step ster sterk sterke sterker sterkst sterkte sterren sterrenkunde steun steunt steunvanserver stevig stick sticks stiekem stijgt stijl stil stippen stoel stoelen stof stom stond stop stoplijst stoppen stoppropagation stopsessie stopt stopvoorlezen stopwatch store storyboard straat straf strafbaar strafbare straks strand streep streepje streepjes streng strenge strenger strikte string stringify stripverhaal stroke strook stroom stroomkabel stroomschema stuk stukgaat stukje stukjes stukken stukmaken stuks sturen stuur stuurde stuurprogramma stuurt style subb subdomeinen subject submap subs subtle subtree subvan succes succeservaring succesitem succesvraag summary supabase superstar switch sync syncfout syncgepland synchronisatie synclabel syncmislukt syncnasamen syncnietvoor syncpoging syncstatus synctijd synctimer synoniemen syntaxfout syntaxisfout systeem system systemen taak taal taaladvies taalenrekenenopniveau taalfout taalin taalladder taalmodel taalregels taaltoets taart taarten taartpunten tabblad tabel tabellen tabelwrap tabindex table tablet tafel tafelkaart tafels taken talstelsel tanden target tbody tbpool tech techbedrijven techniek technisch technische technologie tegel tegelijk tegels tegen tegenargument tegenkomt tegenover tegenvallen teherhalen teken tekenapp tekenen tekening tekeningen tekenkoppel tekenprogramma tekens tekent tekort tekst tekstalternatief tekstblok teksten tekstgelijk tekstje tekstkleur tekstschrijver tekstvak tekstveld telang telde telefoon telefoonboek telefoonnummer telefoons tellen teller tellers telling telmee telsignaal telt temperatuur temperatuurmeter tempo tempoknop tennis terecht term terug terugblik terugblikhtml teruggaat teruggeeft teruggegaan terughalen terugknop terugkomen terugkomst terugkomt teruglezen terugrekenen terugsturen terugval terugvalt terugvinden terwijl test testdeel testen testers testlink testmodus testtak testversie text textarea textcontent textencoder thead thee thema themakaart themakern themaleerdoelen themas themascherm then thermometer thermostaat thijs this thlds thnivstand thread thref throw thstart thuis thuisblijft thuisblijven thuistip thuisvraag tien tiende tientallen tijd tijdelijk tijden tijdens tijdje tijdlijn tijdlijnen tijdopdag tijdperapparaat tijdsdruk tijdslimiet tijdstip tijdvak tijdvakken tikfout tikken tikkop tikt tiktok tikvolg tikvormen tikvraagmetaantal tikwoord tikzin timer tips titel title tlbalk tldomein tlkenmerk tlkop tllegenda tlnaam tlnr tlpct tlrij tlrijen tlvensters toch todo todoitem todokaart toegang toegankelijk toegankelijkheid toen toepassen toepassingen toepast toespraak toestaan toestand toestel toestemming toets toetsangst toetsdomeinuitslag toetsen toetsenbord toetsenborden toetsherkdoms toetsintro toetsklok toetsklokstart toetskloktik toetskloktimer toetslds toetsomstandigheden toetsopen toetsopgaven toetsscore toetst toetsverlengen toetsvraag toetsvragen toetsvrij toeval toevoegen toezichthouder tofixed toggle token tolocaledatestring tolocaletimestring tolowercase tonen tools toon toonde toonfeedback toonfeedbackfilm toonhint toonitem toonitemintro toonregelkaart toonreview toonsync toont toontoetsuitslag toonwoord topfouten topmisc topmiscvandaag topnav topo topoopniveau tostring totaal totaaloverzicht touchend touchscreen touppercase traag traan track tracking trage trainen trainingsdata transaction transform translate trap trapsgewijs trede treden treft trefwoord trek trekken trekt trema trillen trillende trilling trilt trim trinoids trol troosten trots truc trucjes true trui trusted tuin tunnel turf turft turnen turven tussen tussendoor tussenvraag tvkop twaalf twee tweede tweefactorauthenticatie tweekeermc tweeling tweelingen tweelingsleutel tweelingsleutels tweelingvraag tweelingvragen tweestapsinlog tweestapsverificatie twijfel twijfelgeval twijfellijst twijfelt twijfelvraag twijfelvragen twintig typbaar typdiploma type typefout typen typenopniveau typeof types typsnelheid typt typvraag uilen uint uitbarst uitbarsting uitbreidende uitbreiding uitdoen uitdrukking uitgaan uitgaat uitgedeeld uitgeleend uitgeleende uitgestelde uitgevoerd uitgewerkt uitgewerkte uitgezet uitgezette uitkomst uitkomsten uitleg uitlegbibliotheek uitlegblok uitlegfilmpje uitlegfilmpjes uitleggen uitlegopdrachten uitlegopgave uitlegpagina uitlekken uitlezen uitlink uitloggen uitpakken uitprinten uitroeptekens uitrusten uitschelden uitschieter uitslag uitslagscherm uitsluiten uitspreken uitstaat uitstellen uitvallen uitvalt uitvinding uitvoer uitvoeren uitvoert uitwerking uitwerkinghtml uitwisselen uitzet uitzette uitzetten uitzien uitziet uitzondering uklgrigaaabxqvzfzm undefined unie uniek uniekitem uniekitemkern unshift update updaten updates uploaden uploadt uppercase urls urlsearchparams user useragent userchoice uzelf vaag vaak vaakst vaardig vaart vaccinaties vakantie vakantiefoto vaker vakgebied vakgenoot vakje vakjes vakken vaksite vakteksten vakwoorden valgoed vallen vals valt value valuemax valuemin valuenow values vanaf vanavond vandaag vandaagis vandaan vangen vangnet vangt vanuit vanwege vanzelf variabele variabelen variabelevragen varken varkens vast vaste vastgelopen vastklikken vastloopt vastpakken vaststaat vastzetten vechten veeg veel veilig veilige veiliger veiligheid veiligst veiligste veld velden velen venster verander veranderd veranderde veranderen verandering verandert verantwoord verantwoordelijk verantwoordelijkheid verb verband verbanden verberg verbergen verbergt verbeter verbeterd verbeteren verbetering verbeteringen verbeteropdrachten verbeterronde verbetert verbetervraag verbetervragen verbinden verbinding verbindingen verbindt verbod verboden verbogen verbonden verborgen verbruik verdacht verdampt verdedigbare verdeeld verdelen verdeling verder verdergaat verdiend verdienen verdienmodel verdient verdriet verdrietig verdrietiger verdrinken verdrinking verdubbel verdubbelingen verdwenen verdwijnen verdwijnt vereniging verf verft vergat vergeet vergeleken vergelijk vergelijkbaar vergelijken vergelijking vergelijkingsgroep vergelijkt vergeten vergrendelen vergrendelt vergroot verhaal verhouding verhoudingen verjaardag verkeer verkeerd verkeerde verkeerds verkeeropniveau verkeersexamen verkennen verklaart verklapt verklaring verkleinen verkocht verkoop verkopen verkoper verlaat verlagen verlaten verlengd verliesangst verliest verliezen verloopt verlopen verloren vermeldt vermenigvuldig vermenigvuldigen vernieuw vernieuwen veroorzaakt verordening verouderd verplaatst verplicht verraadt verraden vers verschijnen verschijnt verschil verschillen verschillend verschillende verschilt versie versiegeschiedenis versiering versies verslag versleuteld versleutelde versleuteling verspilling verspreid verspreiden verspreiding verstandig versterk versterken verstoppen versturen verstuurd verstuurt vertaalapp vertaald vertaalt vertalen verte vertekening vertel verteld vertellen vertelt vertical vertraging vertrouwd vertrouwen vertrouwt vervalt vervang vervangen vervangende vervangt vervelende verven vervoert vervuilt verwacht verwachte verwar verwarbaar verwarde verwarmen verwarming verwarring verwart verwerk verwerken verwerking verwerkstil verwerkt verwijder verwijderd verwijderen verwijst verwijzen verwijzing verwijzingen verwisseld verzamel verzameld verzamelen verzameling verzamelnaam verzamelt verzin verzinnen verzinsel verzint verzonnen verzorger verzwijgen video videobellen videogesprek videosite vier vierkant viewbox vijf vind vinden vindt vinger vingers vink vinkjes vinkjestotaal vinkt virus virussen visibilitychange visibilitystate visible vissen vlaams vlaamse vlag vlammetjes vlek vleugels vliegen vlinders vloed vlot vmbo voeding voedsel voeg voegt voel voelen voelt voeren voert voet voetafdruk voetbal voetsociaal voettekst vogel vogels voice voiceschanged void vold voldoet volg volgbron volgdoel volgen volgend volgende volgendeitem volgens volgorde volgordes volgt volhouden volle volledig volledigst voller volloopt volume volwassen volwassene volwassenen vond voor vooraan vooraf vooral voorbeeld voorbeeldantwoord voorbeeldbeurten voorbeelden voorbeeldverbetering voorbehouden voordat voordeel voordelen voordeuren voordoen voorgelezen voorkomen voorkomend voorkomt voorkwamen voorleesknop voorleesstem voorleest voorleestekst voorlezen voorloopnul voormeting voornaam vooroordeel voorpagina voorrang voorspelling voorspelt voorstel voortgang voortgangsgrafieken voortgezet vooruit vooruitgang voorwaarde voorwaarden voorzichtig voorzien vorig vorige vorigefout vorm vormen vormgetoond vormgeving vormkern vormmodel vormnaam vormt vpactie vpblok vpdoel vpey vpfilm vpgrijs vpheld vpicoon vpin vpinlog vpinlogknop vpkenmerk vpkenmerken vpladder vplead vplink vpnaar vpnaarinloggen vpnaarvoorpagina vpnavlink vpprivacy vprij vpschermen vpschool vpslim vpslimey vpslimic vpslimkop vpstart vptegel vptegels vpterug vptwee vpzuskaart vpzussen vraag vraagcode vraagcontrole vraagkern vraagkeuze vraagstaat vraagt vraagtekst vraagtype vraaguit vraagvorm vraagvormen vragen vragenbank vragenlijst vreemd vreemde vreemden vriend vrienden vriendin vriendschap vrij vrije vrijeverbetering vrijgegeven vrijitem vrijwillig vroeg vroeger vroegste vrolijk vrouwen vstap vuilnisbak vuistregel vulin vulkaan vulkanen vullen vult vuur vvraag waait waar waaraan waarbij waard waarde waarden waardoor waarheid waarin waarmee waarom waaronder waarop waarschijnlijk waarschijnlijke waarschuw waarschuwing waarschuwingsteken waarschuwingstekens waarschuwt waarvan waarvoor wacht wachten wachtrij wachtrijvragen wachttijd wachtwoord wachtwoorden wachtwoordmanager wachtwoordzin wachtzin wakker wanneer wanneertekst want ware waren warm warme warmer warms warmste warmte warn wasmachine wasmachines wast waste water wcag wcode wdag wdagen webadres webformulier webpagina website websites webwinkel wedstrijd weeg weegt week weekbegin weekday weekdoel weekid weekkaart weekoverzicht weer weermetingen wees weet wegduwen wegen weggehaald weggelaten weggezakt weggooide weggooien weggooit weghalen wegkijkt weglaten wegloopt wegvallen weigeren weigert weight weinig wekelijks weken wekker weleens welk welke welkom welkomstscherm werden wereld werelddelen wereldoorlog wereldwijd werk werkdagen werkdombij werken werkgeheugen werking werkstuk werkt werkte werkwijze werkwoordspelling weten wetenschap wetenschapper wetenschappers wetgeving wetten while whisper wide width wiel wielcel wielen wielkaart wielkop wiellabel wiellegenda wielmidden wielsvg wifi wifikastje wifikastjes wifisignaal wijst wijzelf wijzigen wijziging willekeurig willekeurige willen wilt window winkel winkeladres winkelknoppen winkelmandje winkelregels winkels winnen winst wint winter wissel wisselen wisselend wisselt wissen wist wisvolg witregels witruimte witte wklas wmaak wnaam wobble woensdag wolk wollen wonen woon woont woord woorden woordenlijst woordenmarkeren woordenschat woordgroep woordgroepen woordjes word worden wordt world wrap wrapper wrappers wrijven writetext xander xlsx yara youtube yqqaaacagica zaadje zaait zacht zachte zachter zachtjes zakgeld zaklamp zakt zakte zand zanger zarvox zcadvies zcbeoordeel zcbevat zcesc zchtml zclaadbegrippen zclijst zcna zcnakijken zcnorm zctel zcuitkomst zcvink zcvoorbeeld zcwoorden zeebodem zeekabel zeekabels zeep zeggen zeggenschap zegnu zegt zeker zekerfout zekerheid zekerknop zelden zelf zelfcheck zelfchecks zelfde zelfgemaakt zelfgemaakte zelfrijdende zelfstandig zelfstandige zelfuitleg zenders zetautolezen zetleeslangzaam zetoutbox zetregelkaart zetrustig zetsjabloon zetten zeven zfweekklaar zich zicht zichtbaar zichzelf ziek zieken ziekenhuis ziekenhuizen ziekte zien ziet zijn zijwaarts zilver zing zinnen zinsnummer zinvan zinvol zitten zoals zodat zodra zoek zoeken zoekhulp zoekmachine zoekopdracht zoekopdrachten zoekoperator zoekresultaat zoekresultaten zoekstrategieen zoekt zoekwoord zoekwoorden zolang zolder zomaar zonder zonderhtml zonderlidwoord zondertekens zondertweelingen zonlicht zonnebril zoomknop zorg zorgen zorgt zorgvuldigheid zouden zout zoveel zowel zuinig zuivelindustrie zulke zusje zwaar zwaardere zwaarst zwaarste zwak zwakdom zwakke zwakker zwakste zwakte zwart zwarte zwembad zwemleraar zwemmen".split(' '));
+const VAKWOORDEN=new Set("aaeafaaabaagazgf aaien aanbeveling aanbevelingsalgoritme aanbieden aanbieder aandacht aandachtseconomie aandachtspunten aandoen aaneind aangaf aangeboden aangemaakt aangenomen aangepast aangesproken aangetikt aangeven aanhalingsteken aanhalingstekens aankan aanklikt aankomen aanmelden aanpak aanpassen aanraden aanraken aanroepen aanroept aansluit aansluiten aanstaat aansteekt aanstelt aansturen aantal aantallen aantik aantikken aantikvraag aantikvragen aantoonbaar aantrekken aanvaller aanvallers aanvoelen aanvullen aanvult aanzet aanzetten aarde aardig aardige abalk abbr abcd abcde abcdef abcdefghijklmnopqrstuvwxyzaaaaaaæceeeeiiiiðnoooooøuuuuyþ abonnement abort abortcontroller abstractie abstraheren accent accenten accept accepted accepteren acceptnode account accountcode accounts accu acht achter achteraan achteren achtergrond achtergronden achterlaat achternaam achterstand achteruit achtervoegsel achtste achttien actie actief activeelement activeer activity actuator actueel adaptief adaptieve addeventlistener adem adopteert adres adresbalk adressen adverteerders advertentie advertenties advies aeiou aeiouy aeiouyj afbeelding afbeeldingen afbreekt afdekt afdrogen afdrukken afgebroken afgedrukt afgehaakt afgeleid afgelopen afgesloten afgewisseld afhaken afhankelijk afleider afleiders afleiding aflezen afloop afmaken afpakken afrekenen afronden afspeeltempo afspelen afspoelen afspraak afspraken afspreken afstand afstanden afstandsbediening afterbegin afval afwachten afwassen afwegen afweging afwisselen afwisselregel afzender agent aiouy akkoord albert alfabet algehad algemeen algemene algevraagd algoritme algoritmes align alineas allang alle allebei alleen alleenprint allemaal allerlei alles alsapp alsnog alsof altijd altijdcent alts alvast amerika amsterdam analyse analysecsv anchor ander andere anderen anderevorm anderhalf anderhalve anders andershtml andersom android angst animatie annuleren anoniem anonieme anonimiseren anonimiteit anonymous antw antwoord antwoorden antwoordt antwoordwoord antwtekst aoede aoedeapparaat aoedebalkels aoedebalkstart aoedebalkstop aoedebalktik aoedebalkzet aoedebalkzin aoedebalkzinklaar aoedelees aoedeontgrendel aoedespeel aoedestop aoedetempo aoedeurl aoedezinnen apart aplijst apostrof apparaat apparaatnr apparaatnummer apparaatsleutel apparaatstem apparaten appel appelfoto appels append appendchild appinstalled appje appjes apple application apply apps archief archieven area argument arguments aria arnaud array artificiele artikel aside assen assign async atob audio auteur auteursrecht auto autocapitalize autocomplete autocorrect autolees autoleesknop autolezen automatisch automatische automatiseren autootje avatar avond avonds await ayoub azijn baan baas back background backgroundcolor backup bacterie baden badge badges badgesbijwerken bahh bakken bakker bakt balans balie balk balken balkje ballen balletje banaan bananenschil band bandbreedte bandje bang banger bank bankgegevens banner base baseline basis basisschool batch batterij bcdfgkpstxz bdfgklmnprst beantwoorde bedacht bedenk bedenken bedenkt bediening bedoeld bedoeling bedoelt bedrag bedreigd bedreigen bedrijf bedrijfsnaam bedrijfspagina bedrijven bedtijd beeindigd beeld beelden beeldkwaliteit beeldpunt beeldpunten beeldrechten beeldscherm been beentje beer beetjes beforeend beforeinstallprompt begeleider begin beginletter beginnen beginscherm beginstof begint beginwaarde begon begonnen begrepen begrijp begrijpen begrijpend begrijpt begrip begripbetekent begripkern begrippen begrippenflits begrippenspel begrippenvraag begripskeuze begripsvraag begripvraag behalve behandeld behandelt behavior beheer beheerder beheers beheersing beheerst beheerste beheert beheren beide bekeek bekeken bekend bekende bekendste beker bekijk bekijken bekijkt belang belangenverstrengeling belangrijk belangrijke belangrijker belangrijkst belangrijkste belediging beleggen belg bellen bells beloning belooft beloven belt beneden benen bent beoordeel beoordeeld beoordelen beoordelingen bepaal bepaald bepaalt bepalen beperking beperkingen bereikbaar bereiken bereikt bereken berekenbtw berekend berekenen berekent berg bergen bericht berichten berichtenapp berichtje berichtjes beroemd beroemde bescherm beschermd beschermt beschikbaar beschrijven beschrijving beslissen beslissing beslist besloten besluit besluiten besparen besparing bespreek bespreken best bestaan bestaande bestaat bestand bestanden bestandje bestandsgrootte bestandsnaam bestandsnamen bestandstypen bestandsvorm beste besteedt bestellen bestestem bestond bestraffen besturen besturingssysteem betaal betaald betaalde betaalknoppen betaalscherm betaalt betalen betaler betekenen betekenis betekenisvorm betekent beter betere beterschap betrokken betrouwbaar betrouwbaarder betrouwbaarheid between beurt beurten bevat bevatten beveiligde beveiligen beveiliging bevel bevelen bevestiging bevestigingsvooroordeel bevonden bevragen bevror bewaakt bewaar bewaard bewaarde bewaarplek bewaart bewaren beweeg beweegt beweert beweg bewegen beweging bewegingen bewegingsmelder bewegingsmeter bewering beweringen bewerken bewerkt bewezen bewijs bewijst bewijzen bewolkt bewoners bewust bewuste bezem bezems bezet bezig bezigmetvoorlezen bezoek bezoekers bezorgbedrijf bezorgt bezwaar bgbuur bgpool bgvraag bias bibliotheek biedt bijbehorende bijgewerkt bijna bijnaam bijnagoed bijsnijden bijten bijv bijvoeglijke bijvoorbeeld bijwerken bijzonder bijzondere bijzonders binair binaire binnen binnenblijven binnendringen binnenkomen binnenste bits blaadjes blaas blad bladen bladeren bladgroen blaft blank blauw blauwe blauws blazen bleef bleven blij blije blijf blijft blijven blind blinde blob block bloem bloemetje bloempje blog blok blokkeer blokkeert blokken blokkendoos blokkeren bluetooth bochten body boek boeken boekje boete boing bolletje bomen boodschap boog boogjes bool booleaanse boolean boom boompje boos boot bord borden border bordercolor bordopgave borduit bordvoet borstel boter boterham botsing botst bottom bouw bouwen bouwplan boven bovenaan bovenbouw bovenin bovenste boze bram brand break breed breedte breekt brei breien breken breng brengen brengt brief brieven bril britse broden broekzak broer brommertheorie bron bronbestand broncode bronnen bronnenlijst brons bronvermelding brood browser browsers brugklas bruikbaar bruikbare bruin bubbelsorteren bubbles build buiten buitengesloten buitenlands buitenlandse buitenshuis buitensluiten bureaublad buren burgerschap burgerschapopniveau button buur buurgevraagd buurjongen buurman buurt buurtfeest buurtkrant byte bytes cache caches cafe calc callout camera canada cancel cancelanimationframe canon captions capture case casten catch categorie ceil cellos cent center centimeter centimeters cesuur chantage characters charat charcodeat charset chatbot chatje check checkbox checked checken checklist checkniveauomlaag checkronde checkvastgelopen checkvraag childlist chip chirp chlorofyl chrome chromebook chtw cijfer cijfers circle cirkel cirkeldiagram cirkels citaat citaatrecht claire clamp class classlist classname claude clearinterval cleartimeout click clickbait clipboard clonenode close closest cloud club code codes codevelden colette color colspan column combinatie combinaties combineer combineert combineren commentaar commentaren commercieel commit commons company compleet complimenten compressie computer computerkaart computerprogramma computers computerstem computervirus concat concentrische conceptkerndoelen concluderen conclusie conclusies concurrent confirm conservatief consolas console const contact contacten contactformulier contactkaart contactmail contactmailto contains content continue contrast contrasthtml controle controleer controleert controleren controlescripts controls cookie cookies core correlatie coulance createelement createobjectstore createobjecturl createrange createtreewalker creative crios cros crossorigin crypto cryptokey csstext ctxlds currentcolor currentnode currenttime cursor cyberpesten daalde daalt daan daar daarachter daarbij daarbinnen daarboven daardoor daarmee daarna daarnet daarom daarop daaruit daarvan daarvoor dabbea dacht dagboek dagen dagenteller dagentot dagrem dagsleutel dagstart daken dank dark dashboard data database datacenter datacenters datalek dataminimalisatie datapakket dataset datasets datatabel datavisualisatie date datum datumfilter datumkort datums dcode debat debuggen debugging decimalen decodeuricomponent decompositie decoration deden deed deel deelde deelden deels deelt deepfake default defaultplaybackrate definitieve degene dekerkuil delen delete deletecontents deling demo demoacc democode democratie demofilm demofilmknop demofilmpje demofilmsluit demofilmtoets demomodus demostart demovideo dena denk denken denkfout denkfouten denkt denktaken denkvormen deranged derde derivebits dertien dertig deskundig deskundige detail details deugt deur deurbel deuren deurtje devaan devinstap devitem devklas devklassel devlabel devmodus devniv devniveau devreset devstaat devtab devtoets devuit devvergrendel devvormen devzetaan deze dezelfde dialog dicht dichtbij dichtdoen dichte dichten dichtst dictee dicteegehad dicteeknop didactiek didactieklabels dieetpillen diefstal diegene dienst dient diep dier dieren dierenarts dierenpark dierentuin digest diginiveau digit digitaal digitaalopniveau digitale digits ding dingen dino dinsdag diploma diplomas direct directeur direction disabled discr discriminatie discrimineren discussie disinhibitie display ditkan ditkunjenugesprek ditkunjenuhtml dkbody dkkop dkvoet docanalyse doceffect docent docentacties docentanalyse docentcode docentdashboard docentdemo docenteffect docentendashboard docentenscherm docentextrahtml docentin docentleerling docentlogin docentlokaal docentscherm docentstem docentvernieuw dock docstem document documentelement documentnummer docx doei doekje doel doelen doelgroep doelniveau doen doet dokter dokters domb domcontentloaded domein domeinen domeinnaam domeinpagina domeinstatus domgrid domkaart domkey domlayout doms domstatus domtoren donderdag donker donkerblauw donkerder donkere donor donut donutgetal donuts donutsvg dood door doordat doorgaan doorgeven doorkijken doorstroomtoets doorsturen doorstuurt doortoetsen doorverkopen doorvertellen doorwerken doos dorst dosis dots douche download downloaden downloadt downloadtijd doxing dozijn draad draadloos draadloze draai draaien draaiing draait draak dragen draggable dreigen dreigt drempel drie drieen dringend drink drinken drinkt driver dromen droog droom droomde droomt druif druk drukken drukste drukt dubbel dubbele duen duet duidelijk duidelijke duidelijker duidelijkst duimpje duin duiz duizend duizenden duizendtal duizendtallen duration dure duren durf durven dutch duur duurde duurmin duurt duwt dyslexie echokamer echt echte echtheid economie edac eddy edge edgios eekhoorn eenentwintig eenh eenheden eenheid eenheidvan eenmalig eens eenvoudige eerder eerdere eerlijk eerlijke eerst eerste effect effectgrootte effectmeting efficient efficienter efficientie efgh egel egels eieren eigen eigenaar eigenlijk eigennaam eigens eight eighteen eighty eind einddatum einde eindeloos eindesessie eindetoets eindetoetsgewoon eindigen eindigt eindmeting eindniveau eindtermen eindtoets eisen elders elektronica element eleven elevenlabs elif elkaar elkaars elke ellen else embedded emma emmer emoji encode encodeuricomponent encryptie encyclopedie endpoint endswith endversleuteling enen energie energiedrankje enge engels engelse engelsopniveau engine engineering engs enhanced enige enkel enkele enkelen enkelvoud enorm enquete enter entergedrukt entries epsilon eraan erachter eraf erbij erboven erdoor ergens erger erin ermee erna ernaar ernaast ernstig erom eromheen eronder erop erover eroverheen error ertoe ertussen eruit eruitzien eruitziet ervaren ervoor escape eten etensresten ethische etiket etje etjes euro europa europese even evenlang event events eventueel evenveel every exact examen examens examples exec expertise expertsysteem expliciet expliciete export exportcsv exporteffect exportjson exportleerling exports expres extaalq extended extensie extensies externe extra extractable eyebrow faalt fabriek facebook factchecker factor faded false familie familieapp familielid family fase fbdue fbicoon fbitem fbna fbnieuw fbopen feedback feedbackscherm feedbacktekst feest feestvenster feit feiten feitencheck fenna fetch fghjk fiets fietsen fietsenhok fietsers fietslamp fietslampje fietspad fietspaden fifteen fifty figcaption figure figuren figuur figuurlabel fijn fijnste files fill film filmbeeld filmbijnieuw filmdag filmen filmgroep filmkaart filmkaarthtml filmkaartvullen filmkader filmknop filmlaag filmlocal filmlocalzet filmna filmnafout filmonder filmondertitel filmopen filmpje filmpjes filmpjesapp filmpjesapps filmprobeer filmref filmrij films filmsladen filmsluit filmtegel filmurl filmvak filmvenster filmvideo filmvoorld filmzin filter filterbubbel filteren finally find findindex finn firefox firstchild firstelementchild fitantw fitbalk fitfb fitkaart fitklaar fitopties fitscherm fitscore fitsom fittijd fittik fitvolgende fitvraag five fixed flatmap flemish fleur flex flink flits flitsleerdoelen floor focus focusable focusopscherm fomo font fontsize footer foreach formaat formatieve formulier formulieren forty foto fotodienst fotograaf fotografeert fotoprogramma fotosynthese four fourteen fout foutanalysevraag foute fouten foutenbank foutenlijst foutenlijsthtml foutenlog foutgetallen foutje foutloos foutmelding foutnr foutonder foutparen fouts fouttype fouttypering foutuitleghtml frac frank franse frij from fromentries fruit frustratie functie functies function functionele functions fxios gaan gaat gaatje gamet gang gast gaten geautomatiseerd geavanceerde gebed gebeden gebeurd gebeurde gebeuren gebeurt gebeurtenis gebeurtenissen gebleven geblokkeerd geblokkeerde gebod geboden geboortedata geboortedatum gebor gebouw gebouwd gebouwen gebrek gebreken gebruik gebruiken gebruiker gebruikers gebruikersnaam gebruikt gebruikte gecontroleerd gedaald gedaan gedachten gedeeld gedeelde gedraaid gedrag geduld geef geeft geel geen geendriemc geenprint geentweeling gegaan gegenereerde gegeven gegevenafstand gegevendiep gegevenjuist gegevenkaal gegevenkeuze gegevenklein gegevenlengte gegevenlijkt gegevenoplijst gegevenopschonen gegevenplek gegevens gegevenschoon gegeventekst gegevenveilig gegroepeerd gehaald gehaalde gehackt gehad gehashte geheel geheim geheimen geheimhouden geheugen geheugenkaart geholpen geinstalleerd gekeurd gekeurde geknipt gekocht gekomen gekopieerd gekoppeld gekozen gekregen geladen geld gelden gelderlander geldig geldige geldt geleden geleerd gelekt geletterdheid gelezen gelijk gelijke gelijkende geloof gelooft gelopen geloven geluid geluidsbestand geluidsknop geluidsmeter geluisterd geluk gemaakt gemaakte gemarkeerde gemeen gemeens gemeente gemeld gemene gemengd gemengde gemeten gemiddeld gemiddelde gemist gemiste geneest generatieve generator generatoren generatorrangtest genest genoeg genoemd genomen genummerd geoefend geopend geparkeerd gepest geplakt gepland geplande gepleegd geprobeerd gepseudonimiseerd geraden gerapporteerd gericht gerichte gerucht gerust geruststellen geschiedenis geschiedenisopniveau geschopt geschreven geschudde geslaagd geslacht geslagen geslot gesloten gesorteerd gesorteerde gespeeld gesponsord gespreide gesprek gesprekgehad gesprekhtml gespreknoteer gespreksvraag gespreksvragen gesprekthema gesprekvraag gesprekzc gestart gestegen gestippeld gestopt gestuurd getal getalen getalgelijk getalld getallen getallenlijn getalnl getalregel getalschrijf getaluitwoord getalvraag getalwoorden getattribute getclientrects getcomputedstyle getdate getday getekend geteld getelementbyid getest geteste getfullyear getinte getitem getmonth getoond getoonde getraind getroffen gettime gettimezoneoffset getutcdate getutcday getutcfullyear getvoices getypt getypte getypts geur gevaar gevaarlijk gevaarlijker geval gevallen geven gevoel gevoelens gevolg gevolgen gevonden gevraagd gevraagde gevuld geweest geweigerd geweigerde geweldig gewenste gewerkt geweten gewicht gewichten gewijzigd gewist gewogen gewone gewoon gezegd gezellig gezet gezicht gezichten gezichtje gezichtsherkenning gezien gezin gezinbeginschermuitleg gezinblok gezineerstbeginscherm gezingesloten gezinisontkoppeld gezinkoekjeweg gezinkoppel gezinontkoppeld gezinopstart gezinstand gezinstart gezintoegang gezinurl gezond gezonde gezondheid giet gieten gigabyte gijzelsoftware gijzelt ging gingen gisteren githack glas glazen glimlach globaal globalthis goden goed goede goedkeuring goedkoop goedkope goedop goedtxt goeduitleg goeduitleghtml gofilm gokkans gokken gokknop gokte good google gooi gooien gooit gotdash goud graag graden grafiek grafieken grafische gram grammatica grandma grandpa grap grapje grapjes grappig grapstemmen gras gratis grens grenzen gretige grid grijs groefsema groei groeien groeikaart groeimeter groeit groeitekst groeiteksttop groeiweek groen groene groep groepen groepje groepjes groepsapp groepsfoto groepsgetal groepsgetallen groet groetjes grond grondstoffen grondwoord grondwoorden groot grootst grootste grootte grote groter grotere group gscode gslees gsmaster gsmastercheck gsmastercode gsmasterin gsmasternorm gsmastersleutel gsmasteruit gsnarekenen gsopslag gssleutelklopt gymles gzcode gzios gzstart gzuitleg haaien haakje haakjes haakt haal haalde haalsjablonen haalt haar haas haast haastig haat haatberichten hacken hackt hadden haken halen half hallucinatie halve halveert halveren halverwege hamer hand handelaarsgegevens handen handig handigst hanna hard harde harder hardere hardnekkige hardnekkigste hardop hardware hart hartje hasattribute hash hashes haten havo hbol hcode hdag head headers hebben hebt heden heeft heeftaccount heeftantwoord heeftinvulstap heeftopen heeftwoord heel heen heet heid height held heldknoppen hele helemaal helft help helpdesk helpen helpt hergebruik herh herhaal herhaald herhaalinfo herhaalmoment herhaalmomenten herhaalnu herhaalplanning herhaalstap herhaalt herhaalvelden herhaalvraag herhalen herhaler herhaling herhalingen herhalingsmoment herhalingsmomenten herk herkansing herken herkenbaar herkenbare herkend herkennen herkent herstarten herstel herstelaccount herstelcode hersteld heten hetzelfde heuristiek hidden hier hieraan hierbij hierboven hiermee hierna hieronder hierop hiervan hindoeisme hinfo hint hintladder hintmogelijk hinttekst hist history hladder hobbysite hoed hoef hoeft hoek hoeken hoelang hoes hoesje hoeveel hoeven hoger hogere home hond honden honderd honderden honger hongerig hoofd hoofdletter hoofdletters hoofdmenu hoog hoogst hoogste hoogstens hoogte hooguit hoop hoopte hoor hoorbaar hoort hopen horen hostname houd houdbaar houden houding houdt hour hout houten hoven href hsoort hstrip hteller html http https huidig huidige huilende huilt huis huisadres huisdier huisdieren huishouden huisstijl huisstijlkleuren huiswerk huizen hulp hulpfuncties hulpjes hulpmiddel hulpmiddelen hulpstandtoepassen hundred hypercorrectie hysterical ibaaaaabaaeaqb iconen icons icoon icoonknoppen idee ideeen identiteit idle iedere iedereen iemand iemands iets ijsverkoop ijzer ilias illegale implementatie implementaties implementeer implementeren important importkey imul inbrekers incl includes inclusief indeling index indexeddb indexen indexof indicatie indicatiegrens indienen indrukken ineens infinity influencer influencers info informatica informatie informeert ingebed ingebouwd ingebouwde ingedeeld ingedrukt ingekort ingelogd ingepakte ingesteld ingetypt ingevoerd ingevuld ingrijpen inhoud inhoudswoord inhoudswoorden inkleuren inkomsten inleveren inleverpunt inlezen inline inlog inlogcode inloggen inlogpagina inlogt inlogveld inneemt innerhtml inpakken inpakt input inputmode inputtype inschrijfcode inscope insertadjacenthtml insertbefore insertnode inset inspectie inst instagram installeer installeernu installeren installlink instap instapantwoord instapblok instapintro instapintrojong instapjong instapklaar instaplaagste instapmin instapniveau instapniveaujong instapplafond instapprofiel instappunt instaptoets instapuitslagjong instapvorm instapvraag instelling instellingen instkaart instoreapp instructie instructiegroepjes instructiegroepjeshtml instructietafel inststappen intelligentie interactie interleaving intern internet internetbedrijven internetkabels internetverbinding intervalladder intervallen intro introband introbegrippen introgehad introkaart introklaar intronodig introscherm introsleutel introstop introthema introvoorlezen introwoorden intussen intypen intypt invloed invoer invoerstap invoervak invoervakken invullen invuloefening invulsom invulstap invulvak invulwaarde inzage inzageverzoek inzet inzicht inzien inzin ipad ipados ipads iphone ipod iris isarray isbegrip isbos isduin isfinite isinteger islam istest item itemanalyse itemevent itemextra itemhtml items itemsleutel itemvoor iteratie iterations jaar jaartal jager jaguar japan jaren jarig jarige javascript jayden jesse jester jezelf jjjj join jong jonge jongeren jongvoorbeeld jongvorm jouw jouwe json judo juist juiste juli julia jullie juni jury justify kaal kaars kaart kaarten kaartje kaartjes kaartkop kaas kabel kabels kaldi kalf kalveren kamer kammen kammetje kanaal kand kano kans kansen kansgoed kant kanten kapot kapotte kapper kapster karton kassaprogramma kast kastje katten kattenfoto kattenliedje kcheck kdcel kdcodes kdsec kdtabel keek keepalive keer keerwoord kenmerk kenmerken kennen kennis kennisvak kennisvraag kent keren kerkuil kern kerndoel kerndoelaanbod kerndoelen kerndoelenkaart kerngoed kernpunten kernwoord kernwoorden ketel keuring keus keuze keuzes keuzescherm keuzestatus keydown keys kies kiesfouttype kiesklas kiesoptie kiessab kiest kiesv kiezen kijk kijken kijker kijkers kijkgedrag kijkgeschiedenis kijkje kijkminuten kijkt kijktijd kijkwijzer kilo kilobyte kilogram kilometer kind kindcentrum kinderachtig kinderen kiwi kklas klaar klaargezet klaarstaat klaarurl klaarvoortoets klaarzet klaarzetten klagen klant klanten klantenservice klap klappen klas klasgekoppeld klasgenoot klasgenoten klasgrenzen klasinst klasinstelling klasinstellingen klasinstzet klaskiezen klasnaam klassamenvatting klasse klasselect klassen klassenoverzicht klassikaal klasu klasvanapp klein kleine kleiner kleinere kleinst kleinste klep kleren kleur kleuren kleurt kleuters klik klikbaar klikken kliks kliksignaal klikt klikte klimt klinken klinker klinkt klok klokje klokzien kloof kloon kloppen klopt klopte klus knap knikkers knip knippen knipperende knippert knop knopjes knoppen knuffel knuffels koeien koekje koeriers koken kolom kolommen komen komma komt konijn kookt koop koopscherm koopt koos kopen koper kopie kopieen kopieer kopieert kopieren kopje kopjes kopkop koppel koppelcode koppelde koppelen koppelgrid koppeling koppelkoppen koppellink koppelpaar koppelpagina koppelt koppelteken koppeluitleg koppelvraag koppelvragen koptelefoon koptelefoons koptitels kopuitvraag kopzinnen kort korte korter korting kortlijst kortst kortste kost kostbaar kosten koud kozen krabt kracht krachtigst krant kras kreeg kriebel krijg krijgen krijgt kring kringloop kringrotaties kritisch kruising kruisingen kunnen kunst kunstenaars kunstmatige kunt kussen kussens kvraag kwaad kwadraat kwaliteit kwaliteitscontrole kwaliteitsmeting kwaliteitsronde kwam kwart kwartier kwartje kwast kwetsen kwetst kwijt laad laadt laag laagste laarzen laat laatst laatste laatstetik laatstverstuurd label labels lach lachen lacht ladder laden lader laders lage lagen lager lagere lammeren lamp lampen lampje lampjes land landen lang lange langer langere langs langskomen langsloopt langst langste langzaam langzamer laptop laptops last lastig lastige lastiger laten latency latentie later latijnse laura lazy ldfout ldid ldids ldsvan learning leden ledenlijst ledlamp ledlampje leeft leeftijd leeg leegdrinken leegmelding leegstap leent leer leerde leerdoel leerdoelen leereffect leergedrag leerjaar leerkracht leerlijn leerling leerlingaccount leerlingacties leerlingdetail leerlingdossier leerlingen leerlingsterk leeropdracht leeropdrachthtml leert lees leesbaar leesbare leeslangzaam leeslijst leesniveau leesnorm leesregel leesstrategieen leest leesteken leestekens leestekst leesteksten leestempo leesvragen leeuw left lege legenda leger leggen legt leidend leiding leidt lekken lekker lekkerder lelijk lengte lengtes lengteverschil length lens lepel leren lesnaoefenhtml lessen lesstof letten letter letterhint letterlijk letters lettertype leuk leukst leukste levelkaart levels leven levens levenscyclus levenshtein lever leveren levert lezen lezer lezers license licentie licenties lichaam licht lichte lichter lichtgele lichtgrijs lichtgrijze lichtje lichtmeter lidwoord lied liedje liedjes lief liefde liefst liegen liegt liep lieve lievelingsdier lievelingsfruit lievelingskleur lievelingstrui liever liggen ligt lijf lijken lijkt lijn lijngrafiek lijst lijsten liken likes lina line lineair linecap linejoin liniaal link linkedin linker linkerhand links linksonder lisa list liter live lnrm lnrw loading local localecompare localstorage locatie location lodewijk loggen logische logo logoknop lokaal lokaalquiz lokale lokken long loodgieter loont loop loopt lopen lopend loper losgekoppeld losgekoppelde losse lossen lost loterijnummer lotte lucht luidspreker luister luisteraar luisterbalk luisteren luisterknop luistert luistervraag lukken lukt lukte luuk maag maaier maait maak maakitem maakitemkern maakitemletter maakitemorigineel maaknietmc maakt maakte maakten maaktoetsitems maaktoetsvolgenswijzer maan maand maandag maandcontrole maanden maar maarten maat machine machinelearning macht macintosh magen maglink magnetron mail mailadres mailen mailprogramma mails mailt mailtje mailto main maken maker makers makerstoegang makkelijk makkelijke makkelijker makkelijkere makkelijkste malware mama manier manieren manifest mannen mappen margin master masterbezig masterhash masterin match matchall matches matchmedia maten math maximaal maximum maxlength maxtouchpoints mdicht medaille medailles medeklinker media mediaan mediawijsheid medische meebeslissen meedoen meegaat meegeeft meegeven meel meelachen meelezen meeloopbalk meer meerdere meerkeuze meerkeuzevorm meerkeuzevraag meerkeuzevragen meervoud mees meest meestal meeste meesten meester meet meetellen meetelt meetkunde meevoelen megabit megabyte meld meldanoniem melddicht melden meldevent meldgegeven melding meldingen meldknop meldlijst meldlijstuittekst meldopen meldreden meldstammen meldstuur meldt meldtekst meldvak meldwoorden melk mening meningen menlo mens mensen menu menukaart merel merels merge mergestaat merk merken merkt message meta metaal metadata meteen meten meter meters methint method methode meting metingbezig metingeerst metingeffect metingen metingklaar metingstaat metpunt metrokaart metstaat microfoon middelbare middelgroot middelste midden middernacht middle migreer mijn mijnbouw mila milan milieu milieuschade miljard miljoen miljoenen milliliter millimeter million mime mindagen minder mini minirij minister minst minste minstens minteken minute minuten minuut misbruiken misbruikt misc misconceptie misconcepties misdaad misdoet misgaat misging mishandeld misleid misleiden misleidend misleidende misleidt mislukte misschien missen misser mist mistag miste mistip mkop mobiele mobile mocht modal mode model modelhtml modellen modelpaneel modelsteun moderns module modulo modus moeder moeilijk moeilijke moeilijker moeilijkste moeite moet moeten mogelijk mogelijke mogelijkheden mogen mohammed molen mollen moment momenten mond monospace month mooi mooie mooier mooiere moois mooist mooiste morgen motivatie motor motortekst mpeg muis muismat munt munten muren mutationobserver muur muziek naaktfoto naam naamknop naamwoord naamwoorden naar naardoel naarspiegel naartoe naast nacht nachtblauwe nachts nachtwacht nadeel nadelen nadenken nadenkt nadruk nagaan nagekeken nagemaakt nagoed nakijk nakijken nalopen name namen nameting nare narekenen narender narenderjong narendertoets nareview natte natural natuur natuurentechniekopniveau natuurfilmpjes nauwelijks navigatie navigator navraag nazoeken nbsp nearest nederland nederlands nederlandse neem neemt neerleggen negatief negeer negen negende negentien negentig negeren nemen nepbericht nepberichten nepfoto nepinformatie nepnaam nepsite nepvideo nergens netjes nette nettiquette netwerk netwerken netwerkfout netwerkkabel neuraal neural neus neutraal neutrale news nextnode nfkc niemand niet nietbewaard nietld nietmcitem nietmcvormen niets nieuw nieuwaccount nieuwe nieuweseed nieuwestaat nieuwrecord nieuws nieuwsbrief nieuwsgierig nieuwsgierigheid nieuwssites nieuwste nieuwtje nine nineteen ninety nivb nivbadge nivbegrens nivdicht niveau niveaudichttest niveaugetal niveaukop niveaus niveautoets nivkeuze nivmax nivmin nivnaam nivs nivtekst nlevorm nlgrondwoorden nlmeervouden nlonbeklemtoond nlopor nlverkleinwoorden nlvormen nlzelfdewoord nlzv node nodefilter nodes nodevalue nodig noem noemde noemen noemt noemtaantal none noodrem noodremtekst nooit noopener noor noordzee nora noreferrer norm normaal normalize normtekst notatie nudging null nullen number numeric nummer nummering nummers nutteloos nuttig object objectstore observe oceaan octrooi odom oefen oefenactief oefendag oefendagen oefende oefenen oefening oefenmomenten oefenprogramma oefenronde oefenseconden oefensessie oefensessies oefent oefentel oefentijd oefentoets oefentoetsen oefentoetsscherm oefenvoortgang oefenvormen oefenvraag officiele offline offsetheight offsetwidth ogen olifant omcirkelen omdat omdraaien omgaan omgaat omgedraaid omgekeerd omgekeerde omgeving omgewisseld omgezet omhoog omlaag omlaagmelding omlaagnu omschrijvingen omvat omweg omzetten onaangeroerd onafhankelijk onafhankelijke onbekend onbekende onbelangrijk onbeleefd onblocked onblur once onchange onclick oncomplete onder onderaan onderbouw onderdeel onderdelen onderdelenwiel onderdoor onderhoud onderhoudbij onderhouddue onderin onderschat onderscheiden onderste ondertiteling ondertitels onderweg onderwerp onderwerpen onderwijs onderwijskwaliteit onderzoek onderzoeken onderzoeksvraag onderzoekt onduidelijk oneerlijk onend onended onerror oneven onfocus ongelezen ongeluk ongelukken ongeoefende ongesorteerde ongeveer oninput oniv onjuiste onkeydown onleesbaar online onlineplatforms onnodig onnodige onregelmatig onrust onrustig onschadelijk onscherp onsuccess ontbrak ontbreekt ontbreken ontdek ontdekken ontgrendel ontgrendeld ontgrendelen onthoud onthoudbegin onthouden onthoudt ontk ontkenning ontkenningen ontkoppeld ontkoppelen ontmaskerd ontouchstart ontsmet ontstaan ontstaat ontvanger ontvangt ontwerp ontwerpen ontwerper ontwerpstap ontwerpt ontwikkelaar ontwikkelaarscode ontwikkelaarsinlog ontwikkelaarsmodus ontwikkelaarsprofiel onupgradeneeded onveilig onwaar onware onze onzeker onzichtbaar onzichtbare onzin ooit ookgoed oordeel oordelen oorlog oorlogen oorsprong oortjes oorzaak opacity opbergen opbouw opbouwt opdr opdracht opdrachtbijwerken opdrachtdocenthtml opdrachten opdrachtform opdrachtkaart opdrachtleerdoelen opdrachtnu opdrachtopslaan opdrachtsleutel opdrachttekst opdrachtvoortgang opdrachtzin opdrinken open openbaar openbare openen opengaat openklikken opensource openstaan opent openzet openzetten operatie operaties opeten opfris opgave opgaven opgaveoverslaan opgavesjabloon opgavesoorten opgavetekst opgehaald opgelost opgeloste opgelostop opgenomen opgeslag opgeslagen opgeteld opgezegd ophaalt ophalen opios opladen oplader oplet opletten oplichters oplichting oplossen oplossing oplossingen opmaak opmenu opmerkingen opnalle opnam opname opnapp opndossiervak opnemen opnieuw opniveau opniveauapp opnk opnknop opnlinkwacht opnlinkweg opnmenuhtml opnmenuvul opnnakoppelen opnschermnu opnslim opnslimbalk opnslimbewaar opnslimdeel opnslimnaronde opnslimtot opnslimverder opnslimvolgend opnslimvoorbij opnstarturl opnstatusbalk opntest opntestdicht opntestkop opntestkoppel opntestlees opntestsleutel opnteststap opntestterug opntestuitslag opnvak opnweerinbeeld opnzowerkthet oppervlakte oproep opruimen opruimer opschrijft opschrijven opslaan opslaat opslag opslagnaam opslagruimte opsporen opstart optellen optgroup optie opties option optioneel opts opvallen opvallends opweg opzet opzoeken oranje orde ordenen organ organisaties organiseert origin origineel originele otot oude ouder ouderabonnement ouderaccount ouderdata ouderdeel oudere ouderkopieer ouderlijst ouderomgeving ouderoverzicht ouderplatform ouderportaal ouders oudertekst oudste oudstenietverstuurd outbox outcome outerhtml outline outlineoffset ovaal oven over overal overblijft overblijven overbodig overbodige overdag overdreven overfitten overfitting overgebleven overgenomen overgeslagen overhalen overheid overheidsgegevens overhoort overig overige overkomen overkomt overlap overleg overmaken overnemen overslaan overslaat overstappen overstroming overtuigen overtuigend overtuigt overtypen overzicht paar paarcijfer paars padding paddingbottom paden padstart padterug pagehide pageshow pagina paginakop paginakoppen pakken pakkende pakket pakketje pakketjes pakt pannenkoeken papa papier papieren param parameter parameters paraplu paren parenhtml parentelement parentnode park parkeren parlement parse parsefloat parsegetal parseint partijen passen passend passive password past pasta path pathname patient patienten patronen patroon pattern pause pauze pauzeren pauzescherm pbkdf pctcel peer penningmeester percentage percentages perdom perdomein peren perfect perfecte perid perld perll perniv perref persbericht personage persoon persoonlijk persoonlijke persoonlijks persoonsgegeven persoonsgegevens pest pesten pester pgdnappzbdlukhtjpkhk pgoed phishing phishingmail pick pictographic pijl pijlen pijltje pijn pilot piloteind pilotmeting pilotmetingnodig pilots pilotscherm pilotwelkom pinguin pinguinknuffels pinguins pinpas pipe pitch pizza pjes plaatje plaatjes plaats plaatsen plaatsing plaatsingsniveau plaatst plaatste place placeholder plafond plain plak plakken plakt plan planeet plank plannen planning planningkaart plansync plant planten plantje plastic platform play playbackrate playsinline plein plek plekken plezier plichten plus poes poetsen poetst poging pogingen pointer pointerdown pointerevents points polite politie pols polsbandjes polygon pool poppen popstate populair portaal portretrecht positief positieve position post postbode postcode postduif posten poster poten potlood praat praatje praten pratende precies precieze preciezer preload premium prentenboek prepend presentatie presenteren preservespitch pressed prettig preventdefault preventscroll prijs prijzen prikkelgevoelig prima primaire print printen printer privacy privacywet prive priveaccount priveberichten privevenster probeer probeert proberen probleem procent procenten procentpunt procentuele processor product producten productie proefjes proefleerling proefles proefversie proeven prof profiel profiellinks profile prog programma programmeerfout programmeert programmeertalen programmeren programmeur progressbar progressief progressiemeter progs progtekst project projectinstellingen promise prompt protocol protocollen prototype prototypes prullenbak pseudocode publiceren publieke punt punten puntenregen puntje puntjes push pushstate puur puzzel python pythons qbody qknoppen qkop queryselector queryselectorall quiz quizhtml quizscherm quot quotes qwertyuiopasdf raad raadt raak raakt raam raar raars race racespel raden radio radius raken ramen ramp rand randapparaat randen randgevallen random rang rangtelwoorden ransomware rapport rapportage rapportcijfers rapporten rapporteren rapportje rate ravi reactie reacties reactietijd readme readwrite readystate reageer reageert reageren recensie recent recente recentpool recept recht rechte rechten rechter rechterkol rechthoek rechtop rechts rechtsboven rechtsonder reclame reclamecookies recniv record rect recycling reden redenen redeneren redmiddel redt reduce reed reeks reeksen referentieniveau referrer refniv regel regelen regelkaart regelkaartknop regelmatig regels regelt regelversie regen regenmeter regent regering regexp regio reist reizen reject reken rekenblad rekende rekenen rekenend rekenende rekenenopniveau rekening rekenkracht rekenmachine rekenpunten rekenregels rekensom rekent rekentrainer rekenwerk relatief reload rembrandt remove removeattribute removeeventlistener removeitem render rendert rendertgoed rent repareer repareren repetition replace replacestate replacewith repo representatief reputatie requestanimationframe reserve reservekopie reservekopieen resolve respect respectvol response rest restaurant resterende result resultaat resultaten return reversal reverse rgba richt richten richting richtingen richtwaarde right rijbewijs rijden rijdt rijen rijk rijn rijtje rijtjes ring ringen ringensvg ringetje ringgetal risico rits ritten rivier rkgebruikt rmknop robot robotfouten robotloop robotopgave robotprog robotroute robots rocko rode roep roepen roept roer role rollen romeins rommelmarkt rond rondaf ronde rondegrens rondes rondetweeling rondje rondkijken rondt rood roos roosje roostempo rooster roostersvg root rotate round route routebeschrijving routeplanner router routers routes routevragen rows roze ruben ruik ruiken ruikt ruim ruimte ruit rund runderen rust rusten rustig rustige rustiger rustigst rustigste rustpauze ruyter ruzie saai sabgetallen sabgetallenkloppen sabgoed sabisgetalwoord sabmetstuk saboteur saboteurs sabrang sabstap sabstappen sabverb sabwoorden sabwoordgetal sabzelfde sabzingoed safari safe salt samen samengevat samengevoegde samenhang samenleven samenleving samenloop samenstelling samenstellingen samenvatting samenvoegen samenwerking samesite sander sandy sans sara satelliet satellieten scan schaadt schaar schade schadelijk schadelijke schaden schat schatting scheef scheiden schelden schelp schelpen schema schep schepen scherm schermafbeeldingen schermen schermfocus schermlezer schermlezers schermnaam schermtijd schermwissel scherp scherper schets scheve schijf schijnen schijnt schil schilderde schildpad schildpadden schillen schip schoen schoenen schokkende scholen scholenkop scholenplatform schone schoner school schoolaccount schoolaccounthtml schoolboek schooleigennaam schoolfeest schoolfoto schoolgebouw schoolinlog schoolinloggen schoolkaarthtml schoolklassen schoolomgeving schooloordeel schoolpilot schoolplein schoolsoort schoolthema schooltype schooltypen schoolurl schoolwerk schoon schoonmaken schoot schrap schreef schrift schrijf schrijfregels schrijft schrijven schrijver schrikken schrikt schud schudden schudtik schuif schuift schuin schuld scode scoort scooterrijbewijs scope score scores screenshot script scripteigenschappen scripts scroll scrollen scrollintoview scrollto search seconde seconden secretaris sectie section sector sectoren sectorren sectors sectussen secure seed seeded seeds segment seksueel select selected selectie selectionstart sensor sensoren sentences serieus serif server serverantwoord serverfout servermelding servermeldinghtml servermodus servers serverurl serverversie sessie sessionstorage setattribute setdate setend sethours setinterval setitem setselectionrange setstart settimeout setutcdate seven seventeen seventy sexting shadow shared sheet shell shelley shift short show shuffle sign signaal signaalsamenvatting signal signalen signalenhtml signalenvan simple sinds sindsdien sindstussen site sites situatie situaties situatievragen sixteen sixty size sjaal sjablonen sjabloon sjabloonfilter sjabloonhtml sjabloonstatus sjgeblokkeerd sjkey sjmin skip slaagregel slaan slaap slaapt slaaptekort slaat slag slagen slapen slaperig slecht slechte slechter slechtziend slepen sleutel sleutels sleutelsvan slice slim slimdeel slimklaar slimme slimrest slims slimst slimtot slimverder sloot slot sloten slots sluit sluiten smaak smal small smalle smartphone smeden smeert smeren smid smiley smooth snaam snap snappen snapt sneeuw sneeuwpop sneeuwt snel snelheid snelkoppeling snelle sneller snellere snelst snelste snoep snoepfabriek sociaal sociaalknoppen sociaalkop social sociale socialemediaknoppen socials soep soepel soepeltekst soevereiniteit software sokken solid sollicitaties somber sombere some sommen sommige soms soort soorten sophie sorry sort sorteer sorteert sorteren source spaart space spaced spacing spam spamfilter span spanje spannend spannende spatie spaties speak speaker speaking specht speechsynthesis speechsynthesisutterance speel speelfilm speelstukken speelt spel spelbedrijf spelcomputer spelen speler spelfouten spell spellcheck spellen spelletje spelletjes spelling spellingcontrole spellingprobleem spellingregels spiegel spiegelgoed spiegelknop spiegellater spiegelopgaven spiegelvan spiegelvraag spiegelvragen spijt spin spionagesoftware splice split splits splitsen splitst spoelen spoor sporen sport sportclub spraakassistent spreek spreekbeurt spreekdictee spreekmodus spreekt spreeuw spreiding spreken spring springen springt sprong spruitjes spugen spullen srclang srgb sstart staafdiagram staafsvg staan staat stad staf stagiair stam stammen stamp stampen stand standaard standaardroutine standalone stap stapel stapgoed stapje stapjes stappen stappenplan stappenteller stapwoord start startadres starten startfit startinstap startk startkop startmeting startniveau startoefen startoefengesprek startoefentoets startopdracht startpagina startpilotmeting startscherm startswith starttoets stat state statische statistieken statstrook status statusbalk staven steden steeds steekproef steekt steen steken stekker stel stelen stellen stelt stem stemgezocht steminstelling stemmen stemmenklaar stemroos stemscore stemserver stemsleutel stemt step ster sterk sterke sterker sterkst sterkte sterren sterrenkunde steun steunt steunvanserver stevig stick sticks stiekem stijgt stijl stil stilzitten stippen stoel stoelen stoeltje stof stom stond stop stoplijst stoppen stoppropagation stopsessie stopt stopvoorlezen stopwatch store storyboard straat straf strafbaar strafbare straks strand streep streepje streepjes streng strenge strenger strikte string stringify stripverhaal stroke strook stroom stroomkabel stroomschema stuk stukgaat stukje stukjes stukken stukmaken stuks sturen stuur stuurde stuurprogramma stuurt style subb subdomeinen subject submap subs subtle subtree subvan succes succeservaring succesitem succesvraag summary supabase superstar switch sync syncfout syncgepland synchronisatie synclabel syncmislukt syncnasamen syncnietvoor syncpoging syncstatus synctijd synctimer synoniemen syntaxfout syntaxisfout systeem system systemen taak taal taaladvies taalenrekenenopniveau taalfout taalin taalladder taalmodel taalregels taaltoets taart taarten taartpunten tabblad tabel tabellen tabelwrap tabindex table tablet tachtig tafel tafelkaart tafels tafeltje taken talloze talstelsel tanden target tbody tbpool tech techbedrijven techniek technisch technische technologie tegel tegelijk tegels tegen tegenargument tegenkomt tegenover tegenvallen teherhalen teken tekenapp tekenen tekening tekeningen tekenkoppel tekenprogramma tekens tekent tekort tekst tekstalternatief tekstblok teksten tekstgelijk tekstje tekstkleur tekstschrijver tekstvak tekstveld telang telde telefoon telefoonboek telefoonnummer telefoons tellen teller tellers telling telmee telsignaal telt telwoord temperatuur temperatuurmeter tempo tempoknop tennis terecht term terug terugblik terugblikhtml teruggaat teruggeeft teruggegaan terughalen terugknop terugkomen terugkomst terugkomt terugkwam teruglezen terugrekenen terugsturen terugval terugvalt terugvinden terwijl test testdeel testen testers testlink testmodus testtak testversie text textalign textarea textcontent textencoder thead thee thema themakaart themakern themaleerdoelen themas themascherm then thermometer thermostaat thijs thirteen thirty this thlds thnivstand thousand thread three thref throw thstart thuis thuisblijft thuisblijven thuistip thuisvraag tien tiende tiental tientallen tijd tijdelijk tijden tijdens tijdje tijdlijn tijdlijnen tijdopdag tijdperapparaat tijdsdruk tijdslimiet tijdstip tijdvak tijdvakken tikfout tikiszin tikken tikkeuzeiszin tikkop tiklossewoorden tikt tiktok tikvolg tikvormen tikvraag tikvraagmetaantal tikwoord tikwoorden tikzijnzinnen tikzin timer tips titel title tjes tlbalk tldomein tlkenmerk tlkop tllegenda tlnaam tlnr tlpct tlrij tlrijen tlvensters toch todo todoitem todokaart toegang toegankelijk toegankelijkheid toen toepassen toepassingen toepast toeslag toeslagen toespraak toestaan toestand toestel toestemming toets toetsafwisseltest toetsangst toetsdomeinuitslag toetsen toetsenbord toetsenborden toetsherkdoms toetsintro toetsklok toetsklokstart toetskloktik toetskloktimer toetslds toetsnietmc toetsomstandigheden toetsopen toetsopgaven toetsscore toetst toetsverlengen toetsvraag toetsvragen toetsvrij toeval toevoegen toezichthouder tofixed toggle token tolocaledatestring tolocaletimestring tolowercase tonen tools toon toonde toonfeedback toonfeedbackfilm toonhint toonitem toonitemintro toonregelkaart toonreview toonsync toont toontoetsuitslag toonwoord topfouten topmisc topmiscvandaag topnav topo topoopniveau tostring totaal totaaloverzicht touch touchend touchscreen touchstart touppercase traag traan track tracking trage trainen trainingsdata transaction transform translate transparent trap trapsgewijs trede treden treft trefwoord trein trek trekken trekt trema trillen trillende trilling trilt trim trinoids trol troosten trots truc trucjes true trui trusted tsnm tuin tunnel turf turft turnen turven tussen tussendoor tussenvraag tvkop twaalf twaalfhonderd twee tweede tweeduizend tweefactorauthenticatie tweekeermc tweeling tweelingen tweelingsleutel tweelingsleutels tweelingvraag tweelingvragen tweestapsinlog tweestapsverificatie twelve twenty twijfel twijfelgeval twijfellijst twijfelt twijfelvraag twijfelvragen twintig twintigste typbaar typdiploma type typefout typen typenopniveau typeof types typsnelheid typt typvraag uilen uint uitbarst uitbarsting uitbreidende uitbreiding uitdoen uitdrukking uitgaan uitgaat uitgang uitgangen uitgedeeld uitgeleend uitgeleende uitgestelde uitgevoerd uitgewerkt uitgewerkte uitgezet uitgezette uitkomst uitkomsten uitlachen uitlaten uitleg uitlegbibliotheek uitlegblok uitlegfilmpje uitlegfilmpjes uitleggen uitlegopdrachten uitlegopgave uitlegpagina uitlekken uitlezen uitlink uitloggen uitpakken uitprinten uitroeptekens uitrusten uitschelden uitschieter uitschrijven uitslag uitslagscherm uitsluiten uitspreken uitstaat uitstellen uitvallen uitvalt uitvinding uitvoer uitvoeren uitvoert uitwerking uitwerkinghtml uitwisselen uitzet uitzette uitzetten uitzien uitziet uitzondering uitzonderingen uklgrigaaabxqvzfzm undefined underline unie uniek uniekitem uniekitemkern uniekofniets unshift update updaten updates uploaden uploadt uppercase urls urlsearchparams user useragent userchoice uzelf vaag vaak vaakst vaardig vaart vaccinaties vader vaders vage vakantie vakantiefoto vakbegrippen vaker vakgebied vakgenoot vakje vakjes vakken vaksite vakteksten vakwoorden valgoed vallen vals valt value valuemax valuemin valuenow values vanaf vanavond vandaag vandaagis vandaan vangen vangnet vangt vanuit vanwege vanzelf variabele variabelen variabelevragen varken varkens vast vaste vastgelopen vastklikken vastleggen vastloopt vastpakken vaststaat vastzetten vaten vechten veeg veel veertien veertig vegen veilig veilige veiliger veiligheid veiligst veiligste veld velden velen venster verander veranderd veranderde veranderen verandering verandert verantwoord verantwoordelijk verantwoordelijkheid verb verband verbanden verberg verbergen verbergt verbeter verbeterd verbeterde verbeteren verbetering verbeteringen verbeteropdrachten verbeterronde verbetert verbetervraag verbetervragen verbinden verbinding verbindingen verbindt verbod verboden verbogen verbonden verborgen verbruik verdacht verdampen verdampt verdedigbare verdeeld verdelen verdeling verder verdergaat verdiend verdienen verdienmodel verdient verdriet verdrietig verdrietiger verdrinken verdrinking verdubbel verdubbelingen verdwenen verdwijnen verdwijnt vereniging verf verft vergat vergeet vergeleken vergelijk vergelijkbaar vergelijken vergelijking vergelijkingsgroep vergelijkt vergeten vergrendelen vergrendelt vergroot verhaal verhouding verhoudingen verjaardag verkeer verkeerd verkeerde verkeerds verkeeropniveau verkeersexamen verkennen verklaart verklapt verklaring verkleinen verkleinwoord verkocht verkoop verkopen verkoper verlaat verlagen verlaten verlengd verliesangst verliest verliezen verloopt verlopen verloren vermeldt vermenigvuldig vermenigvuldigen vernieuw vernieuwen veroorzaakt verordening verouderd verplaatst verplicht verraadt verraden vers verschijnen verschijnt verschil verschillen verschillend verschillende verschilt versie versiegeschiedenis versiering versies verslag versleuteld versleutelde versleuteling verspilling verspreid verspreiden verspreiding verstandig versterk versterken verstoppen versturen verstuurd verstuurt vertaalapp vertaald vertaalt vertalen verte vertekening vertel verteld vertellen vertelt vertical vertraging vertrouwd vertrouwen vertrouwt vervalt vervang vervangen vervangende vervangt vervelende verven vervoert vervuilt verwacht verwachte verwar verwarbaar verwarde verwarmen verwarming verwarring verwart verwerk verwerken verwerking verwerkstil verwerkt verwijder verwijderd verwijderen verwijst verwijzen verwijzing verwijzingen verwisseld verzamel verzameld verzamelen verzameling verzamelnaam verzamelt verzin verzinnen verzinsel verzint verzoek verzonnen verzorger verzwijgen video videobellen videogesprek videosite viel vier vierde vierkant viewbox vijf vijfde vijftien vijftig vind vinden vindt vinger vingers vink vinkje vinkjes vinkjestotaal vinkt virus virussen visibilitychange visibilitystate visible vissen vlaams vlaamse vlag vlammetjes vlek vleugels vliegen vlinders vloed vlooien vlot vmbo voeding voedsel voeg voegt voel voelen voelt voeren voert voet voetafdruk voetbal voetsociaal voettekst vogel vogels vogezien voice voiceschanged void vold voldoet volg volgbron volgdoel volgen volgend volgende volgendeitem volgens volgorde volgordes volgt volhouden volk volken volkeren volle volledig volledigst voller volloopt voluit volume volwassen volwassene volwassenen vond voor vooraan vooraf vooral voorbeeld voorbeeldantwoord voorbeeldbeurten voorbeelden voorbeeldverbetering voorbehouden voordat voordeel voordelen voordeuren voordoen voorgelezen voorkeur voorkomen voorkomend voorkomt voorkwamen voorleesknop voorleesstem voorleest voorleestekst voorlezen voorloopnul voormeting voornaam vooroordeel voorpagina voorrang voorspelbaar voorspelling voorspelt voorstel voorstuk voortgang voortgangsgrafieken voortgezet vooruit vooruitgang voorvertoning voorwaarde voorwaarden voorzichtig voorzien voren vorig vorige vorigefout vorm vormen vormenvan vormgelijk vormgetoond vormgeving vormkern vormlabel vormmodel vormnaam vormt vormvraag vpactie vpblok vpdoel vpey vpfilm vpgrijs vpheld vpicoon vpin vpinlog vpinlogknop vpkenmerk vpkenmerken vpladder vplead vplink vpnaar vpnaarinloggen vpnaarvoorpagina vpnavlink vpprivacy vprij vpschermen vpschool vpslim vpslimey vpslimic vpslimkop vpstart vptegel vptegels vpterug vptwee vpzuskaart vpzussen vraag vraagcode vraagcontrole vraagkern vraagkeuze vraagstaat vraagt vraagtekst vraagtekstvan vraagtype vraaguit vraagvorm vraagvormen vraagzin vragen vragenbank vragenlijst vreemd vreemde vreemden vriend vrienden vriendin vriendschap vriespunt vrij vrije vrijeverbetering vrijgegeven vrijitem vrijwillig vroeg vroeger vroegste vrolijk vrouwen vstap vuile vuilnisbak vuistregel vulin vulkaan vulkanen vullen vult vuur vvraag waait waar waaraan waarbij waard waarde waarden waardoor waarheid waarin waarmee waarom waaronder waarop waarschijnlijk waarschijnlijke waarschuw waarschuwing waarschuwingsteken waarschuwingstekens waarschuwt waaruit waarvan waarvoor wacht wachten wachtrij wachtrijvragen wachttijd wachtwoord wachtwoorden wachtwoordmanager wachtwoordzin wachtzin wagen wakker wanneer wanneertekst want ware waren warm warme warmer warms warmste warmte warn wasmachine wasmachines wassen wast waste water waterkringloop wcag wcode wdag wdagen webadres webformulier webkit webkittouchcallout webpagina website websites webwinkel wedstrijd weeg weegt week weekbegin weekday weekdoel weekid weekkaart weekoverzicht weer weermetingen wees weet wegduwen wegen weggehaald weggelaten weggezakt weggooide weggooien weggooit weghalen wegkijkt weglaten wegloopt wegvallen weigeren weigert weight weinig wekelijks weken wekker weleens welk welke welkom welkomstscherm wens werd werden wereld werelddelen wereldoorlog wereldwijd werk werkdag werkdagen werkdombij werken werkgeheugen werking werkstuk werkt werkte werkwijze werkwoorden werkwoordspelling werkwoordstammen weten wetenschap wetenschapper wetenschappers wetgeving wetten wheel while whisper wide width wiel wielcel wielen wielkaart wielkop wiellabel wiellegenda wielmidden wielsvg wifi wifikastje wifikastjes wifisignaal wijst wijzelf wijzigen wijziging willekeurig willekeurige willem willen wilt window winkel winkeladres winkelknoppen winkelmandje winkelregels winkels winnen winst wint winter wissel wisselen wisselend wisselt wissen wist wisvolg witregels witruimte witte witten wklas wmaak wnaam wobble woensdag wolk wollen wonen woon woonplaats woont woord woordcontrole woorden woordenlijst woordenmarkeren woordenschat woordgroep woordgroepen woordjes woordvormen word worden words wordt world wrap wrapper wrappers wrijven writetext xander xlsx yara youtube yqqaaacagica zaadje zaait zacht zachte zachter zachtjes zakgeld zaklamp zakt zakte zand zanger zarvox zcadvies zcbeoordeel zcbevat zcesc zchtml zclaadbegrippen zclijst zcna zcnakijken zcnorm zctel zcuitkomst zcvink zcvoorbeeld zcwoorden zeebodem zeef zeekabel zeekabels zeep zeggen zeggenschap zegnu zegt zeker zekerfout zekerheid zekerknop zelden zelf zelfcheck zelfchecks zelfde zelfgemaakt zelfgemaakte zelfrijdende zelfstandig zelfstandige zelfuitleg zenders zero zesde zestien zestig zetautolezen zetleeslangzaam zetoutbox zetregelkaart zetrustig zetsjabloon zetten zeven zevende zeventien zeventiende zeventig zfweekklaar zich zicht zichtbaar zichzelf ziek zieken ziekenhuis ziekenhuizen ziekte ziekten ziektes zien ziet zijn zijwaarts zilver zing zinnen zinsnummer zinvan zinvol zitten zoals zodat zodra zoek zoeken zoekhulp zoekmachine zoekopdracht zoekopdrachten zoekoperator zoekresultaat zoekresultaten zoekstrategieen zoekt zoekwoord zoekwoorden zoet zolang zolder zomaar zonder zonderhtml zonderhtmlkp zonderlidwoord zondertekens zondertweelingen zonlicht zonnebril zoomknop zorg zorgen zorgt zorgvuldigheid zouden zout zoveel zowel zuinig zuivelindustrie zulke zusje zwaar zwaardere zwaarst zwaarste zwak zwakdom zwakke zwakker zwakste zwakte zwart zwarte zwembad zwemleraar zwemmen".split(' '));
 // ---------- opgave maken ----------
 // opt: {vorm, trede, seed, bron:'oefen'|'spiegel'|'herhaal'|'toets'|'instap'}
+/* Verbetervraag (sab): het foute stuk van de foute zin mag tussen [ ] staan, bijv. "*Het idee met de [minste] stemmen won."
+   Dan telt naast de lijst met goede antwoorden ook een goede woordgroep of de hele verbeterde zin goed: elk stuk van de
+   verbeterde zin waar het goede antwoord helemaal in staat ("de meeste stemmen", "Het idee met de meeste stemmen won.").
+   Zonder [ ] blijft alleen de lijst gelden: de plek van de fout raden is niet betrouwbaar genoeg (keuring 16, 25-12). */
+function sabMetStuk(sb){
+  if(!sb||typeof sb.fw!=='string') return sb;
+  /* [stuk]{alt1/alt2}: alleen die antwoorden passen op de plek van het stuk (keuring 16 batch J). Zonder {…} past
+     alleen sb.juist in de zin; de andere alts tellen dan alleen als los antwoord. */
+  const m=/\[([^\]]+)\](?:\{([^}]*)\})?/.exec(sb.fw); const weg=x=>typeof x==='string'?x.replace(/\[([^\]]+)\](?:\{[^}]*\})?/g,'$1'):x;
+  const uit=Object.assign({},sb,{fw:weg(sb.fw)});
+  if(Array.isArray(sb.stappen)) uit.stappen=sb.stappen.map(weg);
+  if(m){ const voor=weg(sb.fw.slice(0,m.index)); uit.stuk={voor,fout:m[1],inZin:m[2]!=null?m[2].split('/').map(x=>x.trim()).filter(Boolean):[sb.juist]} }
+  return uit }
+function sabWoorden(s){ return (typeof soepelTekst==='function'?soepelTekst:x=>x)(normTekst(String(s||'').replace(/<[^>]+>/g,' '),{})).split(/[^\p{L}\p{N}]+/u).filter(Boolean) }
+function sabZinGoed(getypt,sb){
+  if(!sb||!sb.stuk) return false;
+  const T=sabWoorden(getypt), F=sabWoorden(sb.fw), s=sabWoorden(sb.stuk.voor).length, k=sabWoorden(sb.stuk.fout).length;
+  if(!T.length||!k) return false;
+  return (sb.stuk.inZin||[sb.juist]).map(sabWoorden).filter(a=>a.length).some(a=>{
+    /* de rest van de zin blijft gelijk aan de foute zin: staat een woord van het goede antwoord al voor of na het
+       gemarkeerde stuk ('de meeste' na 'de'), dan telt dat woord maar één keer (keuring 16: geen 'de de meeste') */
+    let pre=F.slice(0,s), post=F.slice(s+k);
+    /* alleen als het antwoord meer is dan de overlap: 'Ik weet [wat] dat waar is.' met 'dat' blijft 'dat dat' */
+    for(let n=Math.min(a.length-1,pre.length);n>0;n--) if(a.slice(0,n).join(' ')===pre.slice(pre.length-n).join(' ')){ pre=pre.slice(0,pre.length-n); break }
+    for(let n=Math.min(a.length-1,post.length);n>0;n--) if(a.slice(a.length-n).join(' ')===post.slice(0,n).join(' ')){ post=post.slice(n); break }
+    const C=pre.concat(a,post), b=pre.length, e=b+a.length;
+    for(let i=0;i<=b;i++){ const j=i+T.length; if(j<e||j>C.length) continue; if(T.every((x,n)=>C[i+n]===x)) return true }
+    return false }) }
 function maakItem(ldId,opt={}){
   const ld=LD[ldId]; const seed=opt.seed||nieuweSeed(); const r=RNG(seed); const v=ld.gen(r);
   const trede=opt.trede||3;
@@ -757,7 +1088,7 @@ function maakItem(ldId,opt={}){
   const it={ key:ldId+'#'+seed, ld:ldId, niv:ld.niv, dom:ld.dom, sub:ld.sub, seed, v, vorm, trede, bron:opt.bron||'oefen', rm:false, r:RNG(seed+99) };
   it.vraag = ld.vraag?ld.vraag(v):'';
   it.tekst = ld.tekst?ld.tekst(v):'';
-  it.fig = ld.fig?ld.fig(v):'';
+  it.fig = ld.fig&&vorm!=='volgorde'&&vorm!=='koppel'?ld.fig(v):'';   // het plaatje hoort bij de vraag zelf, niet bij een tijdlijn of koppelvraag (25-12)
   it.dictee = ld.dictee?ld.dictee(v):'';
   if(ld.antw) it.antw = ld.antw(v);
   it.eenheid = '';
@@ -775,10 +1106,10 @@ function maakItem(ldId,opt={}){
   if(vorm==='faded2'){ const kand=it.stappen.map((s,i)=>i).filter(i=>typeof it.stappen[i][1]==='string'&&it.stappen[i][1]!=='');
     const midden=kand.filter(i=>i<it.stappen.length-1);
     it.leeg=(midden.length&&it.r.f()<.6)?it.r.pick(midden):kand[kand.length-1] }
-  if(vorm==='volgorde'){ const g=ld.volg(v); it.vvraag=g.vraag; it.stappen=g.delen.map(d=>[d]); it.ook=g.ook||[];
+  if(vorm==='volgorde'){ const g=ld.volg(v); it.vvraag=g.vraag; it.stappen=g.delen.map(d=>[d]); it.ook=g.ook||[]; it.kring=!!g.kring;
     it.volg=it.r.shuffle(it.stappen.map((s,i)=>i)); if(it.volg.every((x,i)=>x===i)) it.volg.reverse() }
-  if(vorm==='sab') it.sab=ld.sab(v);
-  if(vorm==='tik') it.tik=ld.tik(v);
+  if(vorm==='sab') it.sab=sabMetStuk(ld.sab(v));
+  if(vorm==='tik') it.tik=schudTik(ld.tik(v),it.r);
   if(vorm==='koppel'){ const k=ld.koppel(v,it.r); it.kvraag=k.vraag; it.paren=k.paren; it.rechts=it.r.shuffle(k.paren.map((p,i)=>i)) }
   if(vorm==='v3'){ const k=ld.v3(v); it.v3=k; it.v3volg=it.r.shuffle([0,1,2]) }
   return it;
@@ -788,6 +1119,16 @@ const spiegelVan = (it,bron='spiegel') => maakItem(it.ld,{trede:3,vorm:LD[it.ld]
 
 // ---------- tonen ----------
 const TREDE_LABEL={faded1:'Voorbeeld',faded2:'Invuloefening',open:'Zelf doen',mc:'Kies het goede antwoord',sab:'De Saboteur',volgorde:'Zet in de goede volgorde',koppel:'Koppel',v3:'Drie antwoorden vergelijken',tik:'Tik de goede woorden aan'};
+/* Kopje boven de vraag. Bij een tikvraag volgt het kopje de keuzes: hele zinnen geven 'zinnen', losse woorden 'woorden', woordgroepen 'antwoorden' (keuring 16, 25-12). */
+function tikLosseWoorden(t){ return ((t&&t.woorden)||[]).every(x=>!/\s/.test(String(x).replace(/<[^>]+>/g,' ').trim())) }   /* woordgroepen ('je schoolfoto') geven 'antwoorden' */
+/* een keuze is een zin als hij met een hoofdletter begint en op een leesteken eindigt (keuring 16): 'op je telefoon kijken' is geen zin */
+function tikKeuzeIsZin(x){ const s=String(x).replace(/<[^>]+>/g,' ').trim().replace(/^["'‘“(]+/,''); const c=s.charAt(0);
+  return s.split(/\s+/).length>=2&&c!==c.toLowerCase()&&/[.!?]["'’”)]*$/.test(s) }
+function tikZijnZinnen(t){ if(t&&t.kopZinnen===true) return true;   /* kopZinnen = kopje 'zinnen' vastleggen; los van zin (= niet schudden, tikIsZin) */ const w=((t&&t.woorden)||[]).map(x=>String(x).replace(/<[^>]+>/g,' ').trim()).filter(Boolean);
+  return w.length>0&&w.filter(tikKeuzeIsZin).length*2>w.length }
+function vormLabel(it){ if(it&&it.vorm==='tik'&&it.tik&&!it.tik.alineas) return tikZijnZinnen(it.tik)?'Tik de goede zinnen aan':tikLosseWoorden(it.tik)?'Tik de goede woorden aan':'Tik de goede antwoorden aan';
+  return TREDE_LABEL[it.vorm] }
+
 // Contrast bij het uitgewerkte voorbeeld: naast de goede vorm ook de meest gemaakte fout laten zien.
 function contrastHtml(it){
   try{ const ld=LD[it.ld]; if(!ld.fouten||it.antw==null) return ''; const f=ld.fouten(it.v).find(x=>x&&x[1]&&!tekstGelijk(x[0],it.antw,ld)); if(!f) return '';
@@ -826,7 +1167,7 @@ function itemHtml(it){
       h=`${tekstBlok(it)}<div class="vraag">${tikVraagMetAantal(it.tik)}</div><div class="tikzin">${it.tik.woorden.map((w,i)=>`<button type="button" class="tikwoord" data-i="${i}" onclick="tikWoord(${i})">${esc(w)}</button>`).join(' ')}</div><p class="zacht klein">${it.tik.goed.length>1?'Tik nog een keer om het weg te halen.':'Tik het woord aan. Tik nog een keer om het weg te halen.'}</p>`;
       break;
     case 'koppel':
-      h=`${tekstBlok(it)}<div class="vraag">${it.kvraag}</div><p class="zacht">Tik links, dan rechts om een paar te maken.</p><div class="koppelgrid"><div>${it.paren.map((p,i)=>`<button class="kp links" data-i="${i}" onclick="tikKop('l',${i})">${p[0]}</button>`).join('')}</div><div>${it.rechts.map(i=>`<button class="kp rechts" data-i="${i}" onclick="tikKop('r',${i})">${it.paren[i][1]}</button>`).join('')}</div></div>`;
+      h=`${tekstBlok(it)}<div class="vraag">${it.kvraag}</div><p class="zacht">${koppelUitleg(koppelKoppen(it))}</p><div class="koppelgrid"><div><div class="kopkop">${koppelKoppen(it)[0]}</div>${it.paren.map((p,i)=>`<button class="kp links" data-i="${i}" onclick="tikKop('l',${i})">${p[0]}</button>`).join('')}</div><div><div class="kopkop">${koppelKoppen(it)[1]}</div>${it.rechts.map(i=>`<button class="kp rechts" data-i="${i}" onclick="tikKop('r',${i})">${it.paren[i][1]}</button>`).join('')}</div></div>`;
       break;
     case 'v3':
       h=`${tekstBlok(it)}<div class="vraag">${it.v3.vraag}</div><label class="label">Stap 1 · Schrijf eerst zelf je antwoord</label><textarea id="eigen" rows="3" placeholder="Mijn antwoord…" autocapitalize="sentences"></textarea><div id="v3deel2" hidden></div>`;
@@ -835,6 +1176,26 @@ function itemHtml(it){
   return h;
 }
 const vulIn = s => String(s[0]).replace(/\{\?\}/,s[1]!=null?`<b>${esc(s[1])}</b>`:'');
+// ---------- Tikwoorden schudden (keuring 16, 24-12) ----------
+// Een lijst met keuzes komt elke keer in een andere volgorde, zodat de goede woorden niet steeds vooraan staan
+// en een kind niet kan raden. Een echte zin (alleen losse woorden, met een leesteken aan het eind of een
+// hoofdletter vooraan) blijft in de volgorde van de zin, en de zinnen van een tekst in de volgorde van de tekst.
+// Bron kan het vastleggen met zin:true of schud:false (nooit schudden) of zin:false of schud:true (altijd schudden).
+function tikIsZin(t){
+  if(t.zin===true||t.schud===false) return true;
+  if(t.zin===false||t.schud===true) return false;
+  const w=(t.woorden||[]).map(x=>String(x).trim());
+  // een zin in losse woorden: leesteken aan het eind, of een hoofdletter vooraan en verder vooral kleine letters (geen lijst als "AOW | WW | WIA")
+  if(w.length>0&&w.every(x=>x&&!/\s/.test(x))&&(/[.?!…]$/.test(w[w.length-1])||(/^\p{Lu}/u.test(w[0])&&w.slice(1).filter(x=>/^\p{Ll}/u.test(x)).length*2>=w.length-1))) return true;
+  // de zinnen van een tekst ("Tik op de zin met het antwoord", "Zoek het bewijs in de tekst") blijven in de volgorde van de tekst
+  const vr=String(t.vraag||'').replace(/<[^>]+>/g,' ');
+  return /\b(?:op|naar) de zin\b|\bde zin(?:nen)? (?:met|waarin|waarmee|waaruit|die|dat|uit)\b|\b(?:in|uit|van) de tekst\b|\bde (?:eerste|laatste|volgende) zin\b/i.test(vr) }
+function schudTik(t,r){
+  if(!t||!Array.isArray(t.woorden)||t.woorden.length<2||tikIsZin(t)) return t;
+  const goed=new Set([].concat(t.goed==null?[]:t.goed)), idx=t.woorden.map((_,i)=>i);
+  const volg=r&&typeof r.shuffle==='function'?r.shuffle(idx):shuffle(idx);
+  return Object.assign({},t,{woorden:volg.map(i=>t.woorden[i]),goed:volg.map((i,j)=>goed.has(i)?j:-1).filter(j=>j>=0)}) }
+
 
 // ---------- interactie per vorm (houdt de keuze bij in Q) ----------
 let Q=null;
@@ -866,10 +1227,23 @@ function tikKop(kant,i){
   for(const k in Q.paar) if(Q.paar[k]===i) delete Q.paar[k];
   Q.paar[Q.links]=i; Q.links=null; tekenKoppel();
 }
+// Koppelvragen (Sander 25-12): op een telefoon staan de twee rijtjes onder elkaar, dus elk rijtje krijgt een kopje
+// ("Oorzaak" / "Gevolg"), gehaald uit de vraag "Koppel elke oorzaak aan het gevolg." Lukt dat niet, dan algemene kopjes.
+function kopUitVraag(v){ const s=String(v||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+  /* de laatste zin die met Koppel begint, ook midden in de vraag (keuring 16 SR31) */
+  const m=[...s.matchAll(/(?:^|[.!?] )Koppel (?:elke?|iedere?|het|de|alle) (.+?) aan (?:het |de |een |haar |zijn |hun )?(.+?)(?=[.(?]|$)/gi)].pop(); if(!m) return null;
+  const kort=x=>{ x=x.replace(/^(?:goede|juiste|bijbehorende) /i,'').split(/ (?:die|dat|waar|waarin|over|op|in|van|met|bij|voor|om|en) /)[0].trim();
+    return x&&x.split(' ').length<=3&&!/^(?:wat|wie|hoe|waar|welke?)\b/i.test(x)?x[0].toUpperCase()+x.slice(1):null };
+  const l=kort(m[1]), r=kort(m[2]); return l?[l,r||'Hoort erbij']:null }
+function koppelKoppen(it){ if(it.kop) return it.kop; return (typeof kopTitels==='function'?kopTitels(it):null)||kopUitVraag(it.kvraag)||['Kies eerst','Hoort erbij'] }
+function koppelUitleg(k){ return k[0]==='Kies eerst'?'Tik eerst iets aan. Tik dan wat erbij hoort.':`Tik eerst iets aan bij <b>${k[0]}</b>. Tik dan wat erbij hoort.` }
+// elk paar: eigen kleur én hetzelfde cijfer in beide vakjes (ook voor wie kleuren slecht ziet); geen groen of rood, dat is goed/fout
+const KOPPEL_KLEUR=['#B35F00','#1B6FB0','#6F4FC9','#B0287A','#7A4E22','#0C1D48'];
+function zonderHtmlKp(b){ const c=b.cloneNode(true); c.querySelectorAll('.kb').forEach(x=>x.remove()); return c.textContent.trim() }   /* alleen het paarcijfer weg, niet de getallen van het antwoord (keuring 16 SR30) */
 function tekenKoppel(){
-  const kl=['#f08a09','#1b8fb0','#3f8f3a','#7a5bd6','#d6453d','#c49a00'];
-  $$('.kp').forEach(b=>{b.style.borderColor='';b.classList.remove('kies');b.querySelector('.kb')?.remove()});
-  Object.entries(Q.paar).forEach(([l,r])=>{ const c=kl[+l%kl.length]; const bl=$(`.kp.links[data-i="${l}"]`), br=$(`.kp.rechts[data-i="${r}"]`); [bl,br].forEach(b=>{b.style.borderColor=c;b.insertAdjacentHTML('afterbegin',`<i class="kb" style="background:${c}"></i>`)}) });
+  const kl=KOPPEL_KLEUR;
+  $$('.kp').forEach(b=>{b.style.borderColor='';b.classList.remove('kies');b.querySelector('.kb')?.remove();b.removeAttribute('aria-label')});
+  Object.entries(Q.paar).forEach(([l,r])=>{ const c=kl[+l%kl.length]; const bl=$(`.kp.links[data-i="${l}"]`), br=$(`.kp.rechts[data-i="${r}"]`); [bl,br].forEach(b=>{b.style.borderColor=c;b.insertAdjacentHTML('afterbegin',`<i class="kb" style="background:${c}" aria-hidden="true">${+l+1}</i>`)}); bl.setAttribute('aria-label',zonderHtmlKp(bl)+', paar '+(+l+1)); br.setAttribute('aria-label',zonderHtmlKp(br)+', paar '+(+l+1)) });
 }
 
 // is er iets ingevuld? (voordat Zeker/Gok werkt)
@@ -894,7 +1268,7 @@ function nakijk(){
   switch(it.vorm){
     case 'open': {
       gegeven=$('#antw').value.trim(); const alle=[it.antw].concat(ld.alt?ld.alt(it.v):[]);
-      goed=tekstGelijk(gegeven,alle,ld); juist=it.antw;
+      goed=tekstGelijk(gegeven,alle,ld)||vormGelijk(gegeven,alle,ld)||getalGelijk(gegeven,alle,ld,it.vraag); juist=it.antw;
       if(!goed&&ld.fouten){ const m=ld.fouten(it.v).find(f=>tekstGelijk(gegeven,f[0],ld)); if(m){ fb=m[1]; mis=m[2]||'misconceptie' } }
       if(!goed&&!fb&&normTekst(gegeven,Object.assign({},ld,{hoofd:false}))===normTekst(it.antw,Object.assign({},ld,{hoofd:false}))) fb='Bijna: let op de hoofdletter.';
       if(!goed&&!fb&&bijnaGoed(gegeven,it.antw)) fb='Je zit er dichtbij. Kijk letter voor letter.';
@@ -906,21 +1280,22 @@ function nakijk(){
       juist=zonderHtml(l.find(o=>o.goed).t);
       break; }
     case 'faded2': {
-      const s=it.stappen[it.leeg]; gegeven=$('#antw').value.trim(); goed=tekstGelijk(gegeven,s[1],ld); juist=s[1];
+      const s=it.stappen[it.leeg]; gegeven=$('#antw').value.trim(); goed=tekstGelijk(gegeven,s[1],ld)||getalGelijk(gegeven,s[1],ld,it.vraag); juist=s[1];
       if(!goed) fb=`In deze stap hoort <b>${esc(s[1])}</b>.`;
       break; }
     case 'sab': {
       const sb=it.sab; gegeven='zin '+(Q.sabStap+1)+': '+$('#antw').value.trim(); const stapGoed=Q.sabStap===sb.fout;
-      const getypt=$('#antw').value, valGoed=tekstGelijk(getypt,[sb.juist].concat(sb.alt||[]),Object.assign({},ld,{hoofd:false}))||(sb.vrij&&getypt.trim().length>2&&normTekst(getypt,{})!==normTekst(sb.fw,{})&&!normTekst(sb.fw,{}).includes(normTekst(getypt,{}))&&vrijeVerbetering(getypt,sb));
+      const goedTxt=sb.vraag?'Het goede antwoord':'Een goede verbetering';   /* eigen vraag (bijv. tijdvak): geen 'verbetering' (keuring 16 batch J) */
+      const getypt=$('#antw').value, valGoed=tekstGelijk(getypt,[sb.juist].concat(sb.alt||[]),Object.assign({},ld,{hoofd:false}))||(sb.vrij&&getypt.trim().length>2&&normTekst(getypt,{})!==normTekst(sb.fw,{})&&!normTekst(sb.fw,{}).includes(normTekst(getypt,{}))&&vrijeVerbetering(getypt,sb))||sabZinGoed(getypt,sb);
       goed=stapGoed&&valGoed; juist=sb.juist;
       $$('.sabstap').forEach((b,i)=>{ if(i===sb.fout) b.classList.add('goed'); else if(i===Q.sabStap) b.classList.add('fout') });
-      if(!stapGoed) fb=`De fout zit in zin ${sb.fout+1}. ${sb.uitleg}`;
-      else if(!valGoed) fb=`Goed gezien: zin ${sb.fout+1} is fout. ${sb.uitleg} Maar je verbetering klopt nog niet.`;
+      if(!stapGoed) fb=`De fout zit in zin ${sb.fout+1}. ${sb.uitleg} ${goedTxt}: <b>${esc(sb.juist)}</b>.`;
+      else if(!valGoed) fb=`Goed gezien: zin ${sb.fout+1} is fout. ${sb.uitleg} Maar je ${sb.vraag?'antwoord':'verbetering'} klopt nog niet. ${goedTxt}: <b>${esc(sb.juist)}</b>.`;   /* keuring 16, 25-12: altijd het goede antwoord laten zien */
       else fb=sb.uitleg+(sb.vrij?` Een mogelijke verbetering: <b>${esc(sb.juist)}</b>.`:'');
       if(!goed) mis=sb.tag||'';
       break; }
     case 'volgorde': {
-      const ok=[it.stappen.map((s,i)=>i)].concat(it.ook||[]); goed=ok.some(o=>o.length===Q.volg.length&&o.every((x,i)=>x===Q.volg[i]));
+      const ok=[it.stappen.map((s,i)=>i)].concat(it.ook||[]).concat(it.kring?kringRotaties(it.stappen.length):[]);   /* kringloop: elke draaiing goed */ goed=ok.some(o=>o.length===Q.volg.length&&o.every((x,i)=>x===Q.volg[i]));
       gegeven=Q.volg.map(x=>zonderHtml(it.stappen[x][0])).join(' / '); juist=it.stappen.map(s=>zonderHtml(s[0])).join(' / ');
       if(!goed) fb='De goede volgorde staat hieronder.';
       break; }
@@ -1211,8 +1586,10 @@ function volgende(ctx){
   // 1. foutenbank (Zeker én fout eerst)
   const due=fbDue().filter(([k])=>inScope(k)).sort((a,b)=>(b[1].zf-a[1].zf)||(a[1].t-b[1].t));
   const kans = ctx.modus==='fouten'||ctx.modus==='herhaal'?1 : due.length&&due[0][1].zf?.6:.35;
-  if(due.length&&Math.random()<kans) return maakItem(due[0][0],{trede:3,vorm:LD[due[0][0]].antw?'open':'mc',bron:'herhaal'});
-  if(ctx.modus==='fouten'){ const open=fbOpen().sort((a,b)=>(b[1].zf-a[1].zf)||(a[1].t-b[1].t)); if(open.length) return maakItem(open[0][0],{trede:3,vorm:LD[open[0][0]].antw?'open':'mc',bron:'herhaal'}); return null }
+  // herhaalvraag uit de foutenbank: geen tweeling van een vraag die net in de ronde was (keuring 16 R1, 24-12); anders het volgende leerdoel
+  const fbItem=lijst=>{ for(const [k] of lijst.slice(0,4)) for(let p=0;p<3;p++){ const x=maakItem(k,{trede:3,vorm:LD[k].antw?'open':'mc',bron:'herhaal'}); if(!rondeTweeling(x)) return x } return null };
+  if(due.length&&Math.random()<kans){ const x=fbItem(due); if(x) return x }
+  if(ctx.modus==='fouten'){ const open=fbOpen().sort((a,b)=>(b[1].zf-a[1].zf)||(a[1].t-b[1].t)); if(open.length) return fbItem(open)||maakItem(open[0][0],{trede:3,vorm:LD[open[0][0]].antw?'open':'mc',bron:'herhaal'}); return null }
   // 1b. herhaalmomenten (gespreide herhaling van beheerste leerdoelen)
   if(['slim','domein','herhaal'].includes(ctx.modus)){ const od=onderhoudDue().filter(([k])=>ctx.modus==='herhaal'||(LD[k].niv<=niv&&(!ctx.dom||LD[k].dom===ctx.dom)&&!recent.includes(k)));
     if(od.length&&(ctx.modus==='herhaal'||Math.random()<.3)) return maakItem(od[0][0],{trede:3,bron:'onderhoud'}); }
@@ -1321,7 +1698,7 @@ const BADGES = [
   {id:'zilver4',e:'🎯',naam:'Klaar voor de check',uit:'Alle zes domeinen op zilver',test:()=>S.niv&&DOMEINEN.every(d=>domB(S.niv,d.id)>=80)},
   {id:'dip1',e:'🎓',naam:'Eerste diploma',uit:'Een niveautoets gehaald',test:()=>Object.keys(S.diplomas).length>=1},
   {id:'po',e:'🏅',naam:'Klaar voor de brugklas',uit:'Niveautoets van Niveau 6 gehaald: alles van de basisschool',test:()=>!!S.diplomas[6]},
-  {id:'alle',e:'🏆',naam:'Digitaal vaardig',uit:'Niveautoets van Niveau 9 gehaald',test:()=>!!S.diplomas[9]}
+  {id:'alle',e:'🏆',naam:'Digitaal vaardig',uit:'Niveautoets van Niveau 9 gehaald',oud:NIV_OPEN<9,test:()=>!!S.diplomas[9]}
 ];
 function badgesBijwerken(){ BADGES.forEach(b=>{ if(!S.badges.includes(b.id)&&b.test()){ S.badges=S.badges.concat([b.id]); setTimeout(()=>melding(`${b.e} Badge: ${b.naam}`),600) } }) }
 
@@ -1334,6 +1711,8 @@ function tweelingSleutels(it){ if(!it) return [];
   const vr=schoon(it.vorm==='sab'?it.sab&&it.sab.intro:it.vorm==='koppel'?it.kvraag:it.vorm==='tik'?it.tik&&it.tik.vraag:it.vorm==='volgorde'?it.vvraag:it.vraag);
   const goed=(it.opties||[]).filter(o=>o.goed).map(o=>o.t)[0], antw=schoon(it.antw!=null&&it.antw!==''&&typeof it.antw!=='object'?it.antw:goed);
   if(vr&&antw&&!['koppel','volgorde','tik','sab'].includes(it.vorm)) uit.push(schoon(it.tekst).slice(0,80)+'|'+vr+'|'+antw);   // bij koppel, volgorde, tik en sab zegt de opdrachtzin alleen niet genoeg
+  if(it.vorm==='tik'&&it.tik&&vr){ const w=(it.tik.woorden||[]).map(String), g=[].concat(it.tik.goed==null?[]:it.tik.goed);   // zelfde tikvraag = zelfde opdracht, zelfde woorden en dezelfde goede woorden (24-12). Op de woorden zelf en niet op hun plek: een geschudde luistervraag blijft dezelfde, twee zinnen met de goede op plek 0 zijn verschillend
+    uit.push('tik|'+vr+'|'+w.slice().sort().join(' ')+'|'+g.map(i=>w[i]==null?String(i):w[i]).sort().join(' ')) }
   // zelfde vraagtekst en zelfde goede antwoord in hetzelfde leerdoel = zelfde vraag, welke vorm of keuzes er ook bij staan
   const nrm=t=>(t!=null&&typeof t==='object'?JSON.stringify(t):String(t==null?'':t)).replace(/<[^>]+>/g,' ').replace(/&[a-z]+;/g,' ').toLowerCase().replace(/[^\p{L}\p{N} ]/gu,' ').replace(/\s+/g,' ').trim();
   const q=it.sab?nrm('sab '+(it.sab.intro||'')+' '+(it.sab.fw||'')):nrm(it.vraag||it.v), gd=nrm(it.antw!=null?it.antw:(it.opties||[]).filter(o=>o.goed).map(o=>o.t).join(' '));
@@ -1436,7 +1815,6 @@ const evenLang = (lijst,n,r) => { const l=lijst.filter(x=>x.length>=n); if(!l.le
 const betekenisVorm = (b,n,ander) => { const v=([...b[0]].reduce((a,c)=>a+c.charCodeAt(0),0)+n)%2===0, kan=bet=>ander.some(x=>x[bet?1:0].length>=b[bet?1:0].length);
   return kan(v)||!kan(!v)?v:!v };
 // de woorden van een aantikvraag in willekeurige volgorde, zodat de plek niets verraadt
-const schudTik = (t,r) => { const p=r.shuffle(t.woorden.map((w,i)=>i)); return {niv:t.niv,vraag:t.vraag,woorden:p.map(i=>t.woorden[i]),goed:p.map((i,j)=>t.goed.includes(i)?j:-1).filter(j=>j>=0),uitleg:t.uitleg} };
 const begripKern = w => 'begrip '+w.toLowerCase();
 // Waar gaat een gewone vraag over? Keuring 16 (23-12, r3): een vraag die een begrip toetst, krijgt dezelfde kern als dat begrip,
 // zodat ze nooit samen in een ronde komen. Volgorde: vraag naar het begrip zelf ('Wat is een router?'), het begrip als antwoord,
@@ -1458,7 +1836,7 @@ function vraagKern(t,q){ const kaal=x=>String(x||'').replace(/<[^>]+>/g,'').toLo
     ||kies(w=>w===zelf)||kies(w=>smal(w)&&heeftWoord(g,w))||kies(w=>smal(w)&&heeftWoord(v,w));
   return b?begripKern(b[0]):undefined }
 // de kern van een volgorde-, aantik- of verbetervraag; zie kern.js
-const vormKern = (t,soort,x) => vraagKern(t,soort==='sab'?{vraag:x.fw,goed:x.juist}:{vraag:x.vraag,goed:''});
+const vormKern = (t,soort,x) => vraagKern(t,soort==='sab'?{vraag:sabMetStuk(x).fw,goed:x.juist}:{vraag:x.vraag,goed:''});
 const begripBetekent = x => `${Cap(x[0])}: ${metPunt(x[1])}`;
 // meerkeuze-leerdoel: maak(r) geeft {vraag, goed, fout:[...], uitleg}
 function MC(def){
@@ -1481,7 +1859,7 @@ const leesLijst = t => String(t||'').split('\n').map(x=>x.trim()).filter(x=>x&&!
 // kd = de kerndoelen en eindtermen waar het thema bij hoort.
 const THEMAS = [];
 const TH = {};
-function thema(t){ t.nr=THEMAS.length+1; t.vragen=[]; t.volg=[]; t.tik=[]; t.sab=[]; t.begrippen=t.begrippen||[]; THEMAS.push(t); TH[t.id]=t; return t }
+function thema(t){ t.tot=Math.min(t.tot,NIV_OPEN); t.nr=THEMAS.length+1; t.vragen=[]; t.volg=[]; t.tik=[]; t.sab=[]; t.begrippen=t.begrippen||[]; THEMAS.push(t); TH[t.id]=t; return t }
 // tag = de denkfout bij foute keuzes die zelf geen denkfout noemen ('fout § uitleg'); achter de uitleg van de vraag mag een eigen denkfout staan
 function vragen(id,lijst,tag,sit){ const l=leesLijst(lijst); l.forEach(q=>{ const [u,eigen]=q.uitleg.split('§').map(x=>x.trim()); q.uitleg=u;
   Object.values(q.ffb).forEach(e=>{ if(!e[1]) e[1]=eigen||tag||'begrip' }); if(sit) q.sit=true }); TH[id].vragen.push(...l) }
@@ -1514,7 +1892,7 @@ function themaLeerdoelen(t){
     if(pool.length) MC(Object.assign({id:`${t.id}.${n}`,niv:n,dom:t.dom,sub:t.id,tv:t.nr,naam:t.naam,
       uitleg:t.kern.join(' '),
       maak:r=>{ const q=r.pick(gewogen); const v={vraag:q.vraag,goed:q.goed,fout:q.fout.slice(),uitleg:q.uitleg,ffb:q.ffb}, kern=vraagKern(t,q); if(kern) v.kern=kern;
-        if(vo.length) v.vo=r.pick(vo); if(ti.length) v.ti=schudTik(r.pick(ti),r); if(sa.length) v.sa=r.pick(sa); return v },
+        if(vo.length) v.vo=r.pick(vo); if(ti.length) v.ti=r.pick(ti); if(sa.length) v.sa=r.pick(sa); return v },
       // na het antwoord: de uitleg bij de vorm die de leerling kreeg
       goedUitleg:(v,it)=>{ const vorm=it&&it.vorm;
         if(vorm==='volgorde') return v.vo.uitleg;   // de goede volgorde zelf toont de app al (uitwerking)
@@ -2342,48 +2720,48 @@ tikken('wereld',`
 `);
 // Verbeteropdrachten (De Saboteur): één zin klopt niet; de leerling tikt die aan en schrijft het goede woord op.
 saboteurs('apparaten',`
-5 | Eén zin klopt niet. | *Een beeldscherm is invoer. ; Een toetsenbord is invoer. ; Een microfoon is invoer. | uitvoer | Een scherm geeft beeld terug. Dat is uitvoer.
-7 | Eén zin klopt niet. | Een sensor meet iets. ; *Een sensor voert een beweging uit. ; De processor voert opdrachten uit. | actuator / een actuator | Bewegen doet een actuator. Een sensor meet alleen.
+5 | Eén zin klopt niet. | *Een beeldscherm is [invoer]. ; Een toetsenbord is invoer. ; Een microfoon is invoer. | uitvoer | Een scherm geeft beeld terug. Dat is uitvoer.
+7 | Eén zin klopt niet. | Een sensor meet iets. ; *Een [sensor]{actuator/motor} voert een beweging uit. ; De processor voert opdrachten uit. | actuator / een actuator / motor / een motor | Bewegen doet een actuator. Een sensor meet alleen.
 `);
 saboteurs('bestanden',`
-4 | Eén zin klopt niet. | Je bewaart bestanden in een map. ; Een update verbetert een app. ; *Iets van internet naar je tablet halen heet uploaden. | downloaden | Uploaden gaat naar internet toe. Downloaden komt naar jou toe.
-6 | Eén zin klopt niet. | *1 gigabyte is 100 megabyte. ; Een lied kan eindigen op mp3. ; Een foto kan eindigen op jpg. | 1000 / duizend / 1.000 | 1 gigabyte is 1000 megabyte.
+4 | Eén zin klopt niet. | Je bewaart bestanden in een map. ; Een update verbetert een app. ; *Iets van internet naar je tablet halen heet [uploaden]. | downloaden | Uploaden gaat naar internet toe. Downloaden komt naar jou toe.
+6 | Eén zin klopt niet. | *1 gigabyte is [100]{1000/duizend/1.000} megabyte. ; Een lied kan eindigen op mp3. ; Een foto kan eindigen op jpg. | 1000 / duizend / 1.000 | 1 gigabyte is 1000 megabyte.
 `);
 saboteurs('netwerk',`
-5 | Eén zin klopt niet. | Een website staat op een server. ; Wifi werkt zonder draad. ; *Met een router bekijk je websites. | browser / een browser | Websites bekijk je met een browser. De router stuurt gegevens door.
-8 | Eén zin klopt niet. | DNS zoekt een IP-adres bij een naam. ; *1 byte is 10 bits. ; Een protocol is een afspraak tussen apparaten. | 8 / acht | 1 byte is 8 bits.
+5 | Eén zin klopt niet. | Een website staat op een server. ; Wifi werkt zonder draad. ; *Met een [router] bekijk je websites. | browser / een browser | Websites bekijk je met een browser. De router stuurt gegevens door.
+8 | Eén zin klopt niet. | DNS zoekt een IP-adres bij een naam. ; *1 byte is [10]{8/acht} bits. ; Een protocol is een afspraak tussen apparaten. | 8 / acht | 1 byte is 8 bits.
 `);
 saboteurs('data',`
-4 | Eén zin klopt niet. | *Een kolom gaat van links naar rechts. ; Een rij gaat van links naar rechts. ; Een tabel heeft vakjes. | van boven naar beneden / boven naar beneden / van onder naar boven | Een kolom gaat van boven naar beneden.
-7 | Eén zin klopt niet. | Een uitschieter ligt ver van de rest. ; *De middelste waarde heet het gemiddelde. ; Een steekproef is een deel van een groep. | mediaan / de mediaan | De middelste waarde is de mediaan.
+4 | Eén zin klopt niet. | *Een kolom gaat [van links naar rechts]{van boven naar beneden/van onder naar boven/naar beneden}. ; Een rij gaat van links naar rechts. ; Een tabel heeft vakjes. | van boven naar beneden / boven naar beneden / naar beneden / van onder naar boven | Een kolom gaat van boven naar beneden.
+7 | Eén zin klopt niet. | Een uitschieter ligt ver van de rest. ; *De middelste waarde heet [het gemiddelde]{de mediaan/mediaan}. ; Een steekproef is een deel van een groep. | mediaan / de mediaan | De middelste waarde is de mediaan.
 `);
 saboteurs('ai',`
-6 | Eén zin klopt niet. | AI leert van voorbeelden. ; Een chatbot kan fouten maken. ; *Een nepvideo die echt lijkt, heet een prompt. | deepfake / een deepfake | Een nepvideo die echt lijkt, heet een deepfake. Een prompt is de vraag aan AI.
-8 | Eén zin klopt niet. | *Een verzonnen feit van een chatbot heet bias. ; Scheve trainingsdata geven scheve uitkomsten. ; Een taalmodel voorspelt woorden. | hallucinatie / een hallucinatie | Bias is een scheve uitkomst. Een verzinsel heet een hallucinatie.
+6 | Eén zin klopt niet. | AI leert van voorbeelden. ; Een chatbot kan fouten maken. ; *Een nepvideo die echt lijkt, heet een [prompt]. | deepfake / een deepfake | Een nepvideo die echt lijkt, heet een deepfake. Een prompt is de vraag aan AI.
+8 | Eén zin klopt niet. | *Een verzonnen feit van een chatbot heet [bias]{hallucinatie/een hallucinatie}. ; Scheve trainingsdata geven scheve uitkomsten. ; Een taalmodel voorspelt woorden. | hallucinatie / een hallucinatie | Bias is een scheve uitkomst. Een verzinsel heet een hallucinatie.
 `);
 saboteurs('stappen',`
-5 | Een robot staat stil. Eén regel klopt niet. | Loop 3 stappen vooruit: hij staat nu 3 verder. ; Loop 2 stappen achteruit: hij staat nu 1 verder. ; *Loop 4 stappen vooruit: hij staat nu 6 verder. | 5 / vijf | 1 + 4 = 5.
-7 | Eén zin klopt niet. | Een groot probleem splitsen heet decompositie. ; Pseudocode is gewone taal. ; *Onnodige details weglaten heet debuggen. | abstractie | Debuggen is fouten zoeken. Details weglaten heet abstractie.
+5 | Een robot staat stil. Eén regel klopt niet. | Loop 3 stappen vooruit: hij staat nu 3 verder. ; Loop 2 stappen achteruit: hij staat nu 1 verder. ; *Loop 4 stappen vooruit: hij staat nu [6]{5/vijf} verder. | 5 / vijf | 1 + 4 = 5.
+7 | Eén zin klopt niet. | Een groot probleem splitsen heet decompositie. ; Pseudocode is gewone taal. ; *Onnodige details weglaten heet [debuggen]{abstractie/abstraheren}. | abstractie / abstraheren | Debuggen is fouten zoeken. Details weglaten heet abstractie.
 `);
 saboteurs('code',`
-5 | Punten begint op 0. Eén regel klopt niet. | Tel er 2 bij: punten is 2. ; Tel er 3 bij: punten is 5. ; *Tel er 1 bij: punten is 8. | 6 / zes | 5 + 1 = 6.
-7 | Eén zin klopt niet. | Een functie is code met een naam. ; *Code die niet volgens de taalregels is geschreven, geeft een logische fout. ; Een lijst bevat meerdere waarden. | syntaxfout / een syntaxfout | Bij een logische fout draait de code wel, maar is de uitkomst verkeerd.
+5 | Punten begint op 0. Eén regel klopt niet. | Tel er 2 bij: punten is 2. ; Tel er 3 bij: punten is 5. ; *Tel er 1 bij: punten is [8]{6/zes}. | 6 / zes | 5 + 1 = 6.
+7 | Eén zin klopt niet. | Een functie is code met een naam. ; *Code die niet volgens de taalregels is geschreven, geeft een [logische fout]{syntaxfout/syntaxisfout}. ; Een lijst bevat meerdere waarden. | syntaxfout / een syntaxfout / syntaxisfout / een syntaxisfout | Bij een logische fout draait de code wel, maar is de uitkomst verkeerd.
 `);
 saboteurs('maken',`
-6 | Eén zin klopt niet. | *De mensen voor wie je iets maakt, heten de bron. ; Een prototype is een proefversie. ; Contrast maakt tekst leesbaar. | doelgroep / de doelgroep | De doelgroep zijn de mensen voor wie je iets maakt.
+6 | Eén zin klopt niet. | *De mensen voor wie je iets maakt, heten [de bron]{de doelgroep/doelgroep}. ; Een prototype is een proefversie. ; Contrast maakt tekst leesbaar. | doelgroep / de doelgroep | De doelgroep zijn de mensen voor wie je iets maakt.
 `);
 saboteurs('zoeken',`
-6 | Eén zin klopt niet. | Een advertentie is betaald. ; *Een kop die alleen kliks wil lokken, heet een feitencheck. ; Een auteur schreef de tekst. | clickbait | Zo'n kop heet clickbait. Een feitencheck onderzoekt juist of iets klopt.
+6 | Eén zin klopt niet. | Een advertentie is betaald. ; *Een kop die alleen kliks wil lokken, heet [een feitencheck]. ; Een auteur schreef de tekst. | clickbait | Zo'n kop heet clickbait. Een feitencheck onderzoekt juist of iets klopt.
 `);
 saboteurs('veilig',`
-6 | Eén zin klopt niet. | Een sterk wachtwoord is lang. ; Updates dichten gaten. ; *Een nepbericht dat je gegevens wil stelen, heet een cookie. | phishing | Zo'n nepbericht heet phishing. Een cookie is een bestandje van een website.
-8 | Eén zin klopt niet. | *Malware die je bestanden gijzelt, heet phishing. ; Een virus is een soort malware. ; Versleutelde tekst is onleesbaar zonder sleutel. | ransomware | Phishing is een nepbericht. Ransomware gijzelt je bestanden.
+6 | Eén zin klopt niet. | Een sterk wachtwoord is lang. ; Updates dichten gaten. ; *Een nepbericht dat je gegevens wil stelen, heet [een cookie]. | phishing | Zo'n nepbericht heet phishing. Een cookie is een bestandje van een website.
+8 | Eén zin klopt niet. | *Malware die je bestanden gijzelt, heet [phishing]{ransomware/gijzelsoftware}. ; Een virus is een soort malware. ; Versleutelde tekst is onleesbaar zonder sleutel. | ransomware / gijzelsoftware | Phishing is een nepbericht. Ransomware gijzelt je bestanden.
 `);
 saboteurs('samen',`
-5 | Eén zin klopt niet. | Vraag toestemming voor een foto. ; Bewaar bewijs als je gepest wordt. ; *Een foto die je wist, is altijd overal verdwenen. | ~nooit zeker / niet altijd / soms | Een ander kan de foto al hebben opgeslagen.
+5 | Eén zin klopt niet. | Vraag toestemming voor een foto. ; Bewaar bewijs als je gepest wordt. ; *Een foto die je wist, is [altijd overal]{niet altijd overal/soms overal/misschien overal/niet overal/nooit overal/niet altijd/soms/misschien} verdwenen. | niet altijd overal / niet altijd / soms / soms overal / misschien / misschien overal / niet overal / nooit overal / nooit zeker / niet zeker | Een ander kan de foto al hebben opgeslagen.
 `);
 saboteurs('wereld',`
-7 | Eén zin klopt niet. | Veel gratis apps verdienen aan reclame. ; *Als je alleen meningen ziet die op de jouwe lijken, zit je in een datacenter. ; Een algoritme kiest wat je ziet. | filterbubbel / een filterbubbel | Dan zit je in een filterbubbel. Een datacenter is een gebouw met servers.
+7 | Eén zin klopt niet. | Veel gratis apps verdienen aan reclame. ; *Als je alleen meningen ziet die op de jouwe lijken, zit je in een [datacenter]{filterbubbel/echokamer}. ; Een algoritme kiest wat je ziet. | filterbubbel / een filterbubbel / echokamer / een echokamer | Dan zit je in een filterbubbel. Een echokamer lijkt daarop: daar praten vooral mensen die hetzelfde vinden. Een datacenter is een gebouw met servers.
 `);
 // Groep 3 (niveau 1): in elk thema ook een vorm zonder vier keuzes
 tikken('apparaten',`
@@ -2415,10 +2793,10 @@ tikken('veilig',`
 9 | Tik aan wat past bij dataminimalisatie. Tik er drie aan. | gegevens doorverkopen ; extra vragen voor de zekerheid ; *oude gegevens wissen ; *alleen vragen wat nodig is ; *minder velden in een formulier ; alles bewaren voor later | Je verzamelt en bewaart niet meer dan nodig is.
 `);
 saboteurs('netwerk',`
-9 | Eén zin klopt niet. | *De vertraging tussen versturen en aankomen heet bandbreedte. ; Een protocol is een vaste afspraak tussen apparaten. ; DNS zoekt een IP-adres bij een domeinnaam. | latentie / de latentie | Bandbreedte is hoeveel gegevens er per seconde door kunnen. De vertraging heet latentie.
+9 | Eén zin klopt niet. | *De vertraging tussen versturen en aankomen heet [bandbreedte]{latentie/de latentie/latency}. ; Een protocol is een vaste afspraak tussen apparaten. ; DNS zoekt een IP-adres bij een domeinnaam. | latentie / de latentie / latency | Bandbreedte is hoeveel gegevens er per seconde door kunnen. De vertraging heet latentie.
 `);
 saboteurs('ai',`
-9 | Eén zin klopt niet. | Een model leert van trainingsdata. ; *Een model dat de voorbeelden uit het hoofd kent en faalt bij nieuwe, heeft last van hallucinatie. ; Test een model met data die het nog niet zag. | overfitting / de overfitting / overfitten | Dit heet overfitting. Een hallucinatie is een verzonnen feit van een AI.
+9 | Eén zin klopt niet. | Een model leert van trainingsdata. ; *Een model dat de voorbeelden uit het hoofd kent en faalt bij nieuwe, heeft last van [hallucinatie]. ; Test een model met data die het nog niet zag. | overfitting / de overfitting / overfitten | Dit heet overfitting. Een hallucinatie is een verzonnen feit van een AI.
 `);
 volgordes('stappen',`
 9 | Je zoekt 9 met binair zoeken in deze rij: 1, 3, 5, 7, 9, 11, 13. Zet de getallen die je bekijkt op volgorde. | 7 > 11 > 9 | Je bekijkt steeds het middelste getal van het stuk dat overblijft.
@@ -2427,6 +2805,90 @@ tikken('maken',`
 9 | Tik aan wat past bij inclusief ontwerpen. Tik er drie aan. | tekst die alleen in een plaatje staat ; informatie alleen met kleur aangeven ; *bediening met het toetsenbord ; heel kleine letters ; *grote knoppen ; *ondertiteling bij video | Zo kan iedereen de site gebruiken. Tekst in een plaatje, alleen kleur en kleine letters sluiten mensen juist uit.
 `);
 
+
+// ===== Extra aantikvragen voor niveau 1 tot en met 3 (groep 3 tot en met 5), 25-12 =====
+// Met alleen b7-vormen.js had de niveautoets hier te weinig vragen in een andere vorm (tools/toetsafwisseltest.js).
+// Zelfde opmaak: niveau | vraag | woorden (* = goed, altijd drie) | uitleg
+
+tikken('apparaten',`
+1 | Tik drie dingen aan die stroom nodig hebben. | *de tv; het boek; *de tablet; de bal; *de lamp; de schep | Zonder stroom doen ze het niet.
+1 | Waar komt geluid uit? Tik er drie aan. | het kussen; *de radio; *de telefoon; de sok; *de tv; de stoel | Uit deze drie kan geluid komen.
+1 | Wat kun je doen op een tablet? Tik er drie aan. | *een filmpje kijken; je haar wassen; *een spel spelen; brood bakken; *een foto maken; een trui breien | Een tablet kan veel. Maar geen brood bakken.
+1 | Tik drie dingen met knoppen aan. | *rekenmachine; kussen; *toetsenbord; lepel; *afstandsbediening; peer | Op een knop kun je drukken.
+2 | Hoe ben je zuinig op een tablet? Tik er drie aan. | *schone handen; ermee gooien; *een hoes erom; mee in bad nemen; *zacht neerleggen; erop gaan staan | Pas op met water. En laat hem niet vallen.
+3 | Tik drie apparaten aan die bij een computer horen. | *de printer; de gum; *de muis; de liniaal; *het toetsenbord; het schrift | Met een muis en een toetsenbord geef je opdrachten. De printer zet je werk op papier.
+`);
+
+tikken('bestanden',`
+1 | Wat kun je bewaren op een tablet? Tik er drie aan. | *een foto; een appel; *een filmpje; een schoen; *een liedje; een knuffel | Op een tablet bewaar je geen echte spullen.
+1 | Je maakt een foto van je poes. Tik drie goede namen aan. | *poes; auto; *mijn poes; aaa; *foto van poes; sok | De naam zegt wat je ziet.
+1 | Wat kun je met een foto doen? Tik er drie aan. | *bekijken; opeten; *wissen; aantrekken; *sturen; opdrinken | Zo werkt een foto op de tablet.
+2 | Jouw map heet Dieren. Welke drie foto's horen erin? | *foto van een koe; foto van een taart; *foto van een leeuw; foto van een auto; *foto van een konijn; foto van een huis | In deze map bewaar je foto's van dieren.
+3 | Hoe raak je een bestand niet kwijt? Tik er drie aan. | *in een map bewaren; het bestand wissen; *een goede naam geven; het bestand aaa noemen; *een kopie maken; stoppen zonder opslaan | Met een goede naam en een vaste map vind je het terug. Een kopie helpt als het misgaat.
+`);
+
+tikken('netwerk',`
+3 | De website opent niet. Wat kun je proberen? Tik er drie aan. | *kijken of de wifi aanstaat; harder typen; *de tablet opnieuw starten; de tablet schudden; *hulp vragen; het scherm poetsen | Kijk eerst naar de wifi. Vaak helpt opnieuw starten ook.
+`);
+
+tikken('data',`
+1 | Tik drie soorten fruit aan. | *appel; stoel; *peer; jas; *banaan; bal | Deze drie horen bij elkaar.
+1 | Je telt wat kan rijden. Tik er drie aan. | *auto; boom; *bus; huis; *fiets; bank | Auto, bus en fiets hebben wielen.
+1 | Tik drie dingen aan die rond zijn. | *bal; boek; *munt; deur; *wiel; ladder | Bal, munt en wiel zijn rond.
+2 | Je houdt een week het weer bij. Tik drie soorten weer aan. | *zon; brood; *regen; fiets; *sneeuw; lepel | Zon, regen en sneeuw zijn soorten weer.
+3 | Je maakt een grafiek over huisdieren. Wat hoort erin? Tik er drie aan. | *een titel; een mop; *de namen van de dieren; je adres; *de aantallen; je lievelingskleur | Zo ziet iedereen waar de grafiek over gaat.
+`);
+
+tikken('ai',`
+3 | Wat klopt er over AI? Tik er drie aan. | *AI maakt soms fouten; AI weet alles; *AI leert van voorbeelden; AI voelt verdriet; *AI is geen mens; AI heeft altijd gelijk | AI leert van voorbeelden en voelt niets. Controleer het antwoord dus zelf.
+`);
+
+tikken('stappen',`
+1 | Je poetst je tanden. Welke drie stappen horen erbij? | *pasta op de borstel; je jas aandoen; *poetsen; een bal gooien; *spugen; de hond uitlaten | Deze drie stappen horen bij tanden poetsen.
+1 | Je maakt een boterham met kaas. Welke drie stappen horen erbij? | *brood pakken; je schoen aandoen; *boter smeren; het licht uitdoen; *kaas erop doen; een bal gooien | Zo maak je stap voor stap een boterham.
+1 | Waar kan een robot heen? Tik er drie aan. | *naar links; blij; *naar rechts; zoet; *vooruit; rood | Een robot moet weten waar hij heen moet.
+2 | Je plant een zaadje. Welke drie stappen horen erbij? | *zaadje in de aarde doen; een deur verven; *water geven; je haar kammen; *in het licht zetten; een spel spelen | Een plantje heeft aarde, water en licht nodig.
+2 | De robot botst tegen een muur. Welke drie opdrachten helpen? | *stop; loop door; *draai om; loop harder; *ga terug; ga vooruit | De robot moet weg van de muur.
+3 | Jouw stappenplan werkt niet. Wat helpt? Tik er drie aan. | *elke stap nalopen; harder praten; *de foute stap verbeteren; alle stappen overslaan; *het plan opnieuw testen; het plan weggooien | Zoek de fout, maak hem beter en probeer het opnieuw.
+`);
+
+tikken('code',`
+3 | Tik drie als-dan-regels aan. | *als het regent, dan pak ik een paraplu; loop drie stappen; *als de score 10 is, dan win je; druk op start; *als je klikt, dan klinkt er een bel; speel een liedje | Bij als-dan gebeurt iets alleen als het eerste deel klopt.
+`);
+
+tikken('maken',`
+1 | Je tekent op een tablet. Wat heb je nodig? Tik er drie aan. | *een gum; een bed; *kleuren; soep; *een kwast; een jas | Daarmee kun je tekenen in een app.
+1 | Je maakt een filmpje. Wat helpt? Tik er drie aan. | *genoeg licht; een hand voor de lens; *stil houden; hard schudden; *duidelijk praten; het licht uit | Zo kun je alles goed zien en horen.
+1 | Je maakt een kaart voor oma. Wat past erop? Tik er drie aan. | *een hart; gemene woorden; *een bloem; een vuile sok; *lieve woorden; een natte steen | Bedenk wat oma mooi vindt.
+1 | Je tekent het strand op je tablet. Wat past erbij? Tik er drie aan. | *zee; bed; *zand; kast; *schelp; bus | Zee, zand en schelpen horen bij het strand.
+2 | Je maakt een boekje op de computer. Wat zet je erin? Tik er drie aan. | *een titel; een stoel; *plaatjes; een bord; *zinnen; een bal | In een boekje kun je lezen en kijken.
+2 | Hoe maak je jouw werk nog beter? Tik er drie aan. | *fouten eruit halen; alles weggooien; *iemand laten kijken; niet meer kijken; *nog eens lezen; snel stoppen | Kijk je werk na. Vraag ook een ander om te kijken.
+`);
+
+tikken('zoeken',`
+1 | Je zoekt iets over een vis. Tik drie goede woorden aan. | *vis; hoed; *water; trein; *zwemmen; kaas | Kies woorden die bij een vis passen.
+1 | Je zoekt iets over sneeuw. Tik drie goede woorden aan. | *sneeuw; stoel; *winter; banaan; *koud; boek | Kies woorden die bij sneeuw passen.
+1 | Je zoekt iets over brood. Tik drie goede woorden aan. | *brood; maan; *bakker; hamer; *meel; fiets | Kies woorden die bij brood passen.
+1 | Je wilt iets weten. Wat helpt? Tik er drie aan. | *een boek; een sok; *de juf; een lepel; *een site voor kinderen; een steen | Hier vind je een antwoord op je vraag.
+2 | Je zoekt iets over de maan. Tik drie goede zoekwoorden aan. | *maan; soep; *ruimte; trui; *nacht; schaar | Kies woorden die bij de maan passen.
+3 | Is een site goed? Tik aan waar je op let. Tik er drie aan. | *wie hem maakte; de kleur van de knoppen; *hoe oud de tekst is; hoe grappig de foto's zijn; *of een andere site hetzelfde zegt; hoe snel je hem vond | Een mooie site kan nog steeds fout zijn. Kijk dus naar de maker en vergelijk.
+`);
+
+tikken('veilig',`
+1 | Je ziet iets engs op de tablet. Wat doe je? Tik er drie aan. | *ik stop; ik kijk door; *ik leg hem weg; ik klik op alles; *ik vertel het thuis; ik stuur het door | Stop en vertel het aan een volwassene.
+1 | Wie mag jou helpen op de tablet? Tik er drie aan. | *mijn vader of moeder; een vreemde in een spel; *de juf of meester; iemand die ik niet ken; *mijn opa of oma; een vreemde in een app | Vraag hulp aan iemand die je goed kent.
+1 | Wanneer vraag je het eerst thuis? Tik er drie aan. | *een spel kost geld; je zit op de bank; *je wilt een nieuwe app; je moet lachen; *een vreemde vraagt je naam; je bent blij | Weet je het niet zeker? Vraag het dan altijd.
+2 | Wat past bij een goed wachtwoord? Tik er drie aan. | *lang; heel kort; *geheim; je eigen naam; *moeilijk te raden; bekend bij de hele klas | Een lang en geheim wachtwoord raadt niemand snel.
+3 | Een vreemde stuurt je een link. Wat doe je? Tik er drie aan. | *niet klikken; je adres sturen; *het aan een volwassene laten zien; de link doorsturen; *de afzender blokkeren; vragen wie het is | Je weet niet wat er achter de link zit. Klik niet en vraag hulp.
+`);
+
+tikken('samen',`
+1 | Wat kun je doen zonder scherm? Tik er drie aan. | *buiten spelen; een app openen; *een boek lezen; een filmpje kijken; *een hut bouwen; een foto sturen | Spelen kan ook heel goed zonder scherm.
+1 | Je wilt een foto van je vriend maken. Wat is aardig? Tik er drie aan. | *eerst vragen; stiekem doen; *stoppen bij nee; hem uitlachen; *de foto laten zien; de foto zomaar delen | Vraag het eerst. Nee is nee.
+1 | Een kind is verdrietig door een bericht. Wat doe je? Tik er drie aan. | *troosten; lachen; *vragen wat er is; ook iets gemeens sturen; *het de juf vertellen; het bericht doorsturen | Zo help je een ander.
+2 | Je verliest een spel op de tablet. Wat zeg je tegen de ander? Tik er drie aan. | *Goed gespeeld!; Jij bent stom!; *Nog een keer?; Jij speelt vals!; *Dat was leuk!; Ga weg! | Aardige woorden houden het spel leuk.
+3 | Hoe zorg je goed voor jezelf bij een scherm? Tik er drie aan. | *op tijd pauze nemen; de hele dag stilzitten; *rechtop zitten; tot diep in de nacht spelen; *stoppen voor het slapen; met je neus op het scherm | Je ogen en je lijf hebben rust en beweging nodig.
+`);
 
 // ===== Rekenende opgaven: elke keer een nieuwe robotroute, een nieuw programma, een nieuwe tabel of grafiek =====
 // Leerdoel-id's: <thema>.<niveau> met achtervoegsel r (robot), k (kies het programma), p (programma nalopen), g (gegevens), q (tabel bevragen),
@@ -2447,7 +2909,9 @@ function foutGetallen(r,goed,lijst,tag,min=0,buur,max=Infinity){ const mag=x=>Nu
   const kant=(n,laag)=>{ const uit=r.shuffle(denk.filter(d=>laag?d[0]<goed:d[0]>goed)).slice(0,n); for(let i=1;uit.length<n&&i<50;i++){ const x=goed+(laag?-i:i)*stap;
     if(mag(x)&&!uit.some(u=>u[0]===x)) uit.push(denk.find(d=>d[0]===x)||[x,buur?buur(x-goed):`Dit is ${Math.abs(x-goed)} te ${x>goed?'veel':'weinig'}. Loop elke stap nog eens na.`,tag]) } return uit };
   return kant(k,true).concat(kant(3-k,false)) }
-const getalLd = maak => ({ gen:maak, vraag:v=>v.vraag, fig:v=>v.fig||'', antw:v=>String(v.goed), alt:v=>(v.een||[]).flatMap(e=>[v.goed+' '+e,v.goed+e]),
+// ook goed: de eenheid uit de vraag erachter (12 stappen, 48%) en een duizendtal met punt of spatie (6.000). Keuring 16, 25-12.
+const getalSchrijf = (goed,een=[]) => { const g=String(goed), n=/^\d{4,}$/.test(g)?[g,g.replace(/\B(?=(\d{3})+$)/g,'.'),g.replace(/\B(?=(\d{3})+$)/g,' ')]:[g]; return n.slice(1).concat(n.flatMap(x=>een.flatMap(e=>[x+' '+e,x+e]))) };
+const getalLd = maak => ({ gen:maak, vraag:v=>v.vraag, fig:v=>v.fig||'', antw:v=>String(v.goed), alt:v=>getalSchrijf(v.goed,v.een),
   opties:v=>[[String(v.goed),true]].concat(v.fout.map(f=>[String(f[0]),false,f[1],f[2]])), fouten:v=>v.fout.map(f=>[String(f[0]),f[1],f[2]]), goedUitleg:v=>v.uitleg });
 const programma = regels => `<ol class="programma">${regels.map(x=>`<li>${x}.</li>`).join('')}</ol>`;
 const keerWoord = n => n===1?'1 keer':n+' keer';
@@ -2519,24 +2983,24 @@ for(const n of [1,2,3,4,5,6]){
 // ---------- een programma nalopen ----------
 const heel = (r,a,b) => a+Math.floor(r.f()*(b-a+1));
 const PROG = {
-  3:r=>{ const k=heel(r,2,5),a=heel(r,1,3),b=heel(r,1,4); return {regels:[`Herhaal ${k} keer: ga ${stapWoord(a)} vooruit`,`Ga daarna ${stapWoord(b)} vooruit`],v:'Hoeveel stappen zet de robot in totaal?',goed:k*a+b,
+  3:r=>{ const k=heel(r,2,5),a=heel(r,1,3),b=heel(r,1,4); return {regels:[`Herhaal ${k} keer: ga ${stapWoord(a)} vooruit`,`Ga daarna ${stapWoord(b)} vooruit`],v:'Hoeveel stappen zet de robot in totaal?',een:['stappen','stap'],goed:k*a+b,
     fout:[[a+b,'Je bent het herhalen vergeten.'],[k*a,'Je bent de laatste regel vergeten.'],[k*(a+b),'De laatste regel hoort niet bij het herhalen.']],u:`${k} keer ${a} is ${k*a}. Daar komt ${b} bij. Samen ${k*a+b}.`} },
   4:r=>{ const g=heel(r,8,15),x=r.ja()?heel(r,g-4,g):heel(r,g+1,g+5),a=heel(r,2,5),b=heel(r,6,9),ja=x>g; return {regels:[`Het getal is ${x}`,`Als het getal groter is dan ${g}: tel er ${a} bij`,`Anders: tel er ${b} bij`],v:'Wat is het getal aan het eind?',goed:ja?x+a:x+b,
     fout:[[ja?x+b:x+a,ja?`${x} is groter dan ${g}. Dan sla je de regel met anders over.`:`${x} is niet groter dan ${g}. Dan doe je de regel met anders.`],[x+a+b,'Je doet een van de twee regels, niet allebei.'],[x,'Er komt altijd iets bij: dan of anders.']],u:ja?`${x} is groter dan ${g}. Dus ${x} plus ${a} is ${x+a}.`:`${x} is niet groter dan ${g}. Dus ${x} plus ${b} is ${x+b}.`} },
-  5:r=>{ const a=heel(r,4,12),b=heel(r,3,9),c=heel(r,1,Math.min(a,b)-1); return {regels:[`Zet punten op ${a}`,`Maak punten ${b} hoger`,`Maak punten ${c} lager`],v:'Hoeveel is punten aan het eind?',goed:a+b-c,
+  5:r=>{ const a=heel(r,4,12),b=heel(r,3,9),c=heel(r,1,Math.min(a,b)-1); return {regels:[`Zet punten op ${a}`,`Maak punten ${b} hoger`,`Maak punten ${c} lager`],v:'Hoeveel is punten aan het eind?',een:['punten','punt'],goed:a+b-c,
     fout:[[a+b,'Je bent de laatste regel vergeten.'],[a+b+c,'De laatste regel haalt er punten af.'],[a-c,'Je bent de tweede regel vergeten.']],u:`${a} plus ${b} is ${a+b}. Min ${c} is ${a+b-c}.`} },
-  6:r=>{ const a=heel(r,2,10),k=heel(r,3,6),b=heel(r,2,5); return {regels:[`Zet score op ${a}`,`Herhaal ${k} keer: maak score ${b} hoger`],v:'Hoeveel is score aan het eind?',goed:a+k*b,
+  6:r=>{ const a=heel(r,2,10),k=heel(r,3,6),b=heel(r,2,5); return {regels:[`Zet score op ${a}`,`Herhaal ${k} keer: maak score ${b} hoger`],v:'Hoeveel is score aan het eind?',een:['punten','punt'],goed:a+k*b,
     fout:[[a+b,'Je bent het herhalen vergeten.'],[k*b,`De score begon niet bij 0, maar bij ${a}.`],[(a+b)*k,'De eerste regel hoort niet bij het herhalen.']],u:`${k} keer ${b} is ${k*b}. De score begon op ${a}. Samen ${a+k*b}.`} },
   7:r=>{ const a=heel(r,1,5),b=heel(r,3,5),c=heel(r,1,2),k=heel(r,4,5),g=a+b+heel(r,1,b); const loop=(K,c2)=>{ let x=a; const w=[x]; for(let i=0;i<K;i++){ x=x<g?x+b:x-c2; w.push(x) } return w }; const w=loop(k,c), e=w[k];
     return {regels:[`Zet x op ${a}`,`Herhaal ${k} keer: als x kleiner is dan ${g}, maak x dan ${b} hoger, maak x anders ${c} lager`],v:'Hoeveel is x aan het eind?',goed:e,
     fout:[[a+k*b,'Je deed steeds hetzelfde. Kijk elke ronde opnieuw of de voorwaarde waar is.'],[w[k-1],'Je bent een ronde te vroeg gestopt.'],[loop(k+1,c)[k+1],'Je deed een ronde te veel.']],u:`De waarden van x zijn achter elkaar: ${w.join(', ')}.`} },
-  8:r=>{ const k=heel(r,3,6),m=heel(r,2,5); return {regels:[`Herhaal ${k} keer regel 2 en 3`,`Herhaal ${m} keer: teken een ster`,'Teken een cirkel'],v:'Hoeveel figuren staan er aan het eind?',goed:k*(m+1),
+  8:r=>{ const k=heel(r,3,6),m=heel(r,2,5); return {regels:[`Herhaal ${k} keer regel 2 en 3`,`Herhaal ${m} keer: teken een ster`,'Teken een cirkel'],v:'Hoeveel figuren staan er aan het eind?',een:['figuren'],goed:k*(m+1),
     fout:[...(r.ja(.6)?[[(k+1)*(m+1),'Je telde een ronde te veel.']]:[]),[k*m,'Je bent de cirkels vergeten.'],[k*m+1,'De cirkel wordt ook elke ronde getekend.'],[k+m+1,'De herhalingen zitten in elkaar. Dan vermenigvuldig je.']],u:`Per ronde ${m} sterren en 1 cirkel, dus ${m+1} figuren. ${k} keer ${m+1} is ${k*(m+1)}.`} },
   9:r=>{ const a=heel(r,1,4),g=heel(r,20,90); let x=a,t=0; const w=[a]; while(x<g){ x*=2; t++; w.push(x) } return {regels:[`Zet x op ${a} en zet teller op 0`,`Zolang x kleiner is dan ${g}: verdubbel x en maak teller 1 hoger`],v:'Hoeveel is teller aan het eind?',goed:t,
     fout:[[t-1,`Je stopt een ronde te vroeg. x is dan nog kleiner dan ${g}.`],[t+1,`Je telt de beginwaarde mee, of je gaat door terwijl x al ${g} of meer is.`],[x,'Dit is de waarde van x. Er wordt gevraagd naar teller.']],u:`De waarden van x zijn: ${w.join(', ')}. Dat zijn ${t} verdubbelingen.`} }
 };
 for(const n of [3,4,5,6,7,8,9]) gen_('code.'+n+'p',n,'Programma nalopen',['','','','Lees regel voor regel van boven naar beneden. Bij herhalen doe je hetzelfde een paar keer.','Kijk eerst of het klopt wat achter als staat. Kies dan de goede regel.','Schrijf na elke regel op hoeveel punten er zijn.','Een variabele houdt zijn waarde. Bij elke herhaling verandert die weer.','Maak een tabel met een rij per ronde. Kijk elke ronde opnieuw naar de voorwaarde.','Bij een lus in een lus doe je de binnenste lus helemaal, elke keer opnieuw.','Zolang betekent: controleer eerst, doe dan een ronde, en controleer daarna weer.'][n],
-  getalLd(r=>{ const p=PROG[n](r); return {vraag:`Het programma doet dit.${programma(p.regels)}${p.v}`,goed:p.goed,fout:foutGetallen(r,p.goed,p.fout,'voorwaarde'),uitleg:p.u} }));
+  getalLd(r=>{ const p=PROG[n](r); return {vraag:`Het programma doet dit.${programma(p.regels)}${p.v}`,goed:p.goed,fout:foutGetallen(r,p.goed,p.fout,'voorwaarde'),een:p.een,uitleg:p.u} }));
 
 // ---------- tabellen en grafieken ----------
 const ONDERWERP = [['Lievelingsfruit van de klas','kinderen kozen',['appel','banaan','druif','peer','kiwi']],['Huisdieren in groep 6','kinderen hebben als huisdier een',['hond','kat','konijn','vis','vogel']],['Sport na school','kinderen kozen',['voetbal','zwemmen','turnen','judo','tennis']],['Lievelingskleur van de klas','kinderen kozen',['rood','blauw','groen','geel','paars']]];
@@ -2548,17 +3012,17 @@ function staafSvg(titel,labels,w){ const max=Math.max(...w), stap=max>12?5:2, to
 const verschillend = (r,n,a,b) => { const s=new Set(); while(s.size<n) s.add(heel(r,a,b)); return r.shuffle([...s]) };
 const som = w => w.reduce((a,b)=>a+b,0);
 const DATA = {
-  2:r=>{ const [t,z,l0]=r.pick(ONDERWERP), l=r.shuffle(l0).slice(0,4), w=verschillend(r,4,2,12), i=heel(r,0,3); return {fig:staafSvg(t,l,w),vraag:`Kijk naar de balk bij ${l[i]}. Welk getal hoort erbij?`,goed:w[i],
+  2:r=>{ const [t,z,l0]=r.pick(ONDERWERP), l=r.shuffle(l0).slice(0,4), w=verschillend(r,4,2,12), i=heel(r,0,3); return {fig:staafSvg(t,l,w),vraag:`Kijk naar de balk bij ${l[i]}. Welk getal hoort erbij?`,een:['kinderen','kind'],goed:w[i],
     fout:l.map((x,j)=>[w[j],`Dat getal hoort bij ${x}.`]).filter((x,j)=>j!==i),uitleg:`Zoek het woord ${l[i]} onder de balk. Daar staat ${w[i]}.`} },
-  3:r=>{ const [t,z,l0]=r.pick(ONDERWERP), l=r.shuffle(l0).slice(0,4), w=verschillend(r,4,3,16); const [i,j]=w[0]>w[1]?[0,1]:[1,0]; return {fig:staafSvg(t,l,w),vraag:`Hoeveel meer kinderen horen er bij ${l[i]} dan bij ${l[j]}?`,goed:w[i]-w[j],
+  3:r=>{ const [t,z,l0]=r.pick(ONDERWERP), l=r.shuffle(l0).slice(0,4), w=verschillend(r,4,3,16); const [i,j]=w[0]>w[1]?[0,1]:[1,0]; return {fig:staafSvg(t,l,w),vraag:`Hoeveel meer kinderen horen er bij ${l[i]} dan bij ${l[j]}?`,een:['kinderen','kind'],goed:w[i]-w[j],
     fout:[...(w[i]-w[j]>1&&r.ja()?[[w[i]-w[j]-1,'Bijna. Lees de twee balken nog eens af.']]:[]),[w[i]+w[j],'Je hebt opgeteld. Hoeveel meer is een verschil.'],[w[i],`Dat is alleen het getal bij ${l[i]}.`],[w[j],`Dat is alleen het getal bij ${l[j]}.`]],uitleg:`${w[i]} min ${w[j]} is ${w[i]-w[j]}.`} },
-  4:r=>{ const [t,z,l0]=r.pick(ONDERWERP), l=r.shuffle(l0).slice(0,4), w=verschillend(r,4,3,12), i=heel(r,0,3), S=som(w); return {fig:staafSvg(t,l,w),vraag:`Elk kind koos één ding. Hoeveel kinderen kozen niet ${l[i]}?`,goed:S-w[i],
+  4:r=>{ const [t,z,l0]=r.pick(ONDERWERP), l=r.shuffle(l0).slice(0,4), w=verschillend(r,4,3,12), i=heel(r,0,3), S=som(w); return {fig:staafSvg(t,l,w),vraag:`Elk kind koos één ding. Hoeveel kinderen kozen niet ${l[i]}?`,een:['kinderen','kind'],goed:S-w[i],
     fout:[[S,`Dit is iedereen. De kinderen bij ${l[i]} tellen niet mee.`],[w[i],`Dit zijn juist de kinderen bij ${l[i]}.`],[S-w[i]-w[(i+1)%4],'Je bent één balk vergeten.']],uitleg:`Tel de andere drie balken op. ${w.filter((x,j)=>j!==i).join(' plus ')} is ${S-w[i]}.`} },
-  5:r=>{ let w; do{ w=verschillend(r,4,3,16) }while(som(w)%4); const d=['maandag','dinsdag','woensdag','donderdag'], g=som(w)/4, s=w.slice().sort((a,b)=>a-b); return {fig:staafSvg('Uitgeleende boeken',['ma','di','wo','do'],w),vraag:'Hoeveel boeken zijn er gemiddeld per dag uitgeleend?',goed:g,
+  5:r=>{ let w; do{ w=verschillend(r,4,3,16) }while(som(w)%4); const d=['maandag','dinsdag','woensdag','donderdag'], g=som(w)/4, s=w.slice().sort((a,b)=>a-b); return {fig:staafSvg('Uitgeleende boeken',['ma','di','wo','do'],w),vraag:'Hoeveel boeken zijn er gemiddeld per dag uitgeleend?',een:['boeken','boek'],goed:g,
     fout:[[som(w),'Dit is het totaal. Deel nog door het aantal dagen.'],[s[3],'Dit is de drukste dag.'],[s[3]-s[0],'Dit is het verschil tussen de drukste en de rustigste dag.'],[w[3],'Dit is alleen donderdag. Tel eerst alle dagen op en deel door 4.']],uitleg:`Samen ${som(w)}. Gedeeld door 4 dagen is ${g}.`} },
   6:r=>{ const T=r.pick([20,25,50]), l=['ja','nee','soms']; let a,b; do{ a=heel(r,3,T-6); b=heel(r,2,T-a-2) }while(a===b||a*100/T===a||T-a-b<2); const p=a*100/T; return {fig:staafSvg('Lees jij elke dag?',l,[a,b,T-a-b]),vraag:`Er zijn ${T} kinderen gevraagd. Hoeveel procent zei ja?`,een:['procent','%'],goed:p,
     fout:[[a,'Dit is het aantal kinderen, niet het percentage.'],[100-p,'Dit is het percentage dat geen ja zei.'],[b*100/T,'Dit is het percentage dat nee zei.'],[(T-a-b)*100/T,'Dit is het percentage dat soms zei.']],uitleg:`${a} van de ${T} is ${p} van de 100. Dat is ${p} procent.`} },
-  7:r=>{ const n=r.pick([5,7]); let w,s,m; do{ w=verschillend(r,n,2,30); s=w.slice().sort((a,b)=>a-b); m=s[(n-1)/2] }while(w[(n-1)/2]===m); const gem=som(w)/n; return {vraag:`Een app meet elke dag de schermtijd in minuten: <b>${w.join(', ')}</b>.<br>Wat is de mediaan?`,goed:m,
+  7:r=>{ const n=r.pick([5,7]); let w,s,m; do{ w=verschillend(r,n,2,30); s=w.slice().sort((a,b)=>a-b); m=s[(n-1)/2] }while(w[(n-1)/2]===m); const gem=som(w)/n; return {vraag:`Een app meet elke dag de schermtijd in minuten: <b>${w.join(', ')}</b>.<br>Wat is de mediaan?`,een:['minuten','minuut'],goed:m,
     fout:[[w[(n-1)/2],'Zet de getallen eerst op volgorde van klein naar groot.'],[Number.isInteger(gem)?gem:Math.round(gem),'Dit ligt bij het gemiddelde. De mediaan is de middelste waarde.'],[s[n-1]-s[0],'Dit is het verschil tussen de hoogste en de laagste waarde.'],[som(w),'Dit is het totaal. De mediaan is de middelste waarde.']],uitleg:`Op volgorde: ${s.join(', ')}. De middelste is ${m}.`} },
   9:r=>{ let a,p,op,d,b; do{ a=r.pick([40,50,80,200]); p=r.pick(a===50?[10,20,30,40]:[10,20,25,30,40]); op=r.ja(); d=a*p/100; b=op?a+d:a-d }while(new Set([p,d,Math.round(d/b*100),Math.round(b/a*100)]).size<4); return {vraag:`Een site had in mei <b>${a}</b> bezoekers per dag en in juni <b>${b}</b>. Met hoeveel procent is dat ${op?'gestegen':'gedaald'}?`,een:['procent','%'],goed:p,
     fout:[[d,'Dit is het verschil in bezoekers. Deel het nog door het begin.'],[Math.round(d/b*100),'Je deelde door de nieuwe waarde. Vergelijk met het begin.'],[Math.round(b/a*100),'Dit is de nieuwe waarde als percentage van de oude, niet de verandering.']],uitleg:`Het verschil is ${d}. ${d} gedeeld door ${a} is ${p} procent.`} }
@@ -2588,14 +3052,14 @@ for(const n of [3,4,5,6,7,8]) gen_('data.'+n+'q',n,'Tabel bevragen',n<5?'Loop de
     fout=fout.filter((f,i)=>fout.findIndex(x=>x[0]===f[0])===i);
     const kop=['Dier','Plek','Aantal'].concat(q.foto?['Foto']:[]), pas=rij.filter(q.p).map(x=>x[0]).join(', ');
     return {fig:`<div class="tabelwrap"><table class="kdtabel datatabel"><thead><tr>${kop.map(k=>`<th scope="col">${k}</th>`).join('')}</tr></thead><tbody>${rij.map(x=>`<tr>${kop.map((k,i)=>`<td>${x[i]}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`,
-      vraag:`Kijk in de tabel. ${q.v}`,goed,fout:foutGetallen(r,goed,fout,'data',0,d=>d>0?`Je telde ${d===1?'een rij':d+' rijen'} te veel. Kijk bij elke rij of die past.`:`Je miste ${d===-1?'een rij':-d+' rijen'}. Loop de tabel nog eens langs.`),uitleg:`${goed===1?'Deze past':'Deze passen'}: ${pas}. Dat ${goed===1?'is':'zijn'} er ${goed}.`} }));
+      vraag:`Kijk in de tabel. ${q.v}`,een:n<5?['soorten','soort','soorten dieren','soort dier','dieren','dier']:['rijen','rij'],goed,fout:foutGetallen(r,goed,fout,'data',0,d=>d>0?`Je telde ${d===1?'een rij':d+' rijen'} te veel. Kijk bij elke rij of die past.`:`Je miste ${d===-1?'een rij':-d+' rijen'}. Loop de tabel nog eens langs.`),uitleg:`${goed===1?'Deze past':'Deze passen'}: ${pas}. Dat ${goed===1?'is':'zijn'} er ${goed}.`} }));
 
 // ---------- bestandsgrootte en snelheid ----------
 const MAAT = {
   6:r=>{ const g=heel(r,2,9),h=r.ja(),m=g*1000+(h?500:0); return {vraag:`Een map is ${h?g+',5':g} gigabyte. Hoeveel megabyte is dat?`,een:['megabyte','MB'],goed:m,fout:[[m/10,'Je deed keer 100. Het moet keer 1000.'],[m/1000*8,'Keer 8 reken je van bytes naar bits. Van gigabyte naar megabyte is keer 1000.'],...(h?[[g*1000+50,'0,5 gigabyte is 500 megabyte, niet 50.']]:[]),[m*10,'Je deed keer 10.000. Het moet keer 1000.']],uitleg:`1 gigabyte is 1000 megabyte. ${h?g+',5':g} keer 1000 is ${m}.`} },
-  7:r=>{ const f=r.pick([4,5,8,10]),g=r.pick([1,2,4]),n=g*1000/f; return {vraag:`Je hebt nog ${g} gigabyte vrij. Eén foto is ${f} megabyte. Hoeveel foto's passen erop?`,goed:n,fout:[[Math.floor(n/10),'Je rekende 1 gigabyte als 100 megabyte. Het is 1000.'],[g*1000,'Dit is de ruimte in megabyte. Deel nog door de grootte van een foto.'],[g*f,'Je deed keer. Reken om naar megabyte en deel door de grootte van één foto.']],uitleg:`${g} gigabyte is ${g*1000} megabyte. ${g*1000} gedeeld door ${f} is ${n}.`} },
-  8:r=>{ const v=r.pick([40,80,160]),t=heel(r,3,12),M=v/8*t; return {vraag:`Een bestand is ${M} megabyte. De verbinding haalt ${v} megabit per seconde. Hoeveel seconden duurt het downloaden?`,goed:t,fout:[[M/v,'Je vergat dat 1 byte 8 bits is.'],[t*8,'Je deed een keer te veel keer 8.'],[M*8,'Dit is het aantal megabit. Deel nog door de snelheid.'],[v/8,'Dit is het aantal megabyte per seconde. Deel de bestandsgrootte daardoor.']].filter(x=>Number.isInteger(x[0])),uitleg:`${v} megabit per seconde is ${v/8} megabyte per seconde. ${M} gedeeld door ${v/8} is ${t}.`} },
-  9:r=>{ const b=r.pick([2000,3000,4000,5000,6000]),h=r.pick([1000,2000,3000,4000].filter(x=>x<=b&&b*x!==4e6)),M=b*h*3/1e6; return {vraag:`Een foto is ${b} bij ${h} beeldpunten. Elk beeldpunt kost 3 bytes. Hoeveel megabyte is de foto zonder compressie?`,goed:M,fout:[[b*h/1e6,'Je vergat dat elk beeldpunt 3 bytes kost.'],[(b+h)*3/1000,`Je telde ${b/1000} en ${h/1000} op. Vermenigvuldig breedte en hoogte.`],[M*8,'Dit is het aantal megabit, niet megabyte.'],[b*h*4/1e6,'Je rekende met 4 bytes per beeldpunt. Het zijn er 3.']],uitleg:`${b} keer ${h} is ${b*h/1e6} miljoen beeldpunten. Keer 3 bytes is ${M} megabyte.`} }
+  7:r=>{ const f=r.pick([4,5,8,10]),g=r.pick([1,2,4]),n=g*1000/f; return {vraag:`Je hebt nog ${g} gigabyte vrij. Eén foto is ${f} megabyte. Hoeveel foto's passen erop?`,een:["foto's"],goed:n,fout:[[Math.floor(n/10),'Je rekende 1 gigabyte als 100 megabyte. Het is 1000.'],[g*1000,'Dit is de ruimte in megabyte. Deel nog door de grootte van een foto.'],[g*f,'Je deed keer. Reken om naar megabyte en deel door de grootte van één foto.']],uitleg:`${g} gigabyte is ${g*1000} megabyte. ${g*1000} gedeeld door ${f} is ${n}.`} },
+  8:r=>{ const v=r.pick([40,80,160]),t=heel(r,3,12),M=v/8*t; return {vraag:`Een bestand is ${M} megabyte. De verbinding haalt ${v} megabit per seconde. Hoeveel seconden duurt het downloaden?`,een:['seconden','seconde'],goed:t,fout:[[M/v,'Je vergat dat 1 byte 8 bits is.'],[t*8,'Je deed een keer te veel keer 8.'],[M*8,'Dit is het aantal megabit. Deel nog door de snelheid.'],[v/8,'Dit is het aantal megabyte per seconde. Deel de bestandsgrootte daardoor.']].filter(x=>Number.isInteger(x[0])),uitleg:`${v} megabit per seconde is ${v/8} megabyte per seconde. ${M} gedeeld door ${v/8} is ${t}.`} },
+  9:r=>{ const b=r.pick([2000,3000,4000,5000,6000]),h=r.pick([1000,2000,3000,4000].filter(x=>x<=b&&b*x!==4e6)),M=b*h*3/1e6; return {vraag:`Een foto is ${b} bij ${h} beeldpunten. Elk beeldpunt kost 3 bytes. Hoeveel megabyte is de foto zonder compressie?`,een:['megabyte','MB'],goed:M,fout:[[b*h/1e6,'Je vergat dat elk beeldpunt 3 bytes kost.'],[(b+h)*3/1000,`Je telde ${b/1000} en ${h/1000} op. Vermenigvuldig breedte en hoogte.`],[M*8,'Dit is het aantal megabit, niet megabyte.'],[b*h*4/1e6,'Je rekende met 4 bytes per beeldpunt. Het zijn er 3.']],uitleg:`${b} keer ${h} is ${b*h/1e6} miljoen beeldpunten. Keer 3 bytes is ${M} megabyte.`} }
 };
 for(const n of [6,7,8,9]) gen_('bestanden.'+n+'m',n,n===8?'Downloadtijd berekenen':'Bestandsgrootte berekenen',{6:'Van gigabyte naar megabyte: keer 1000.',7:'Reken eerst alles om naar megabyte. Deel daarna.',8:'1 byte is 8 bits. Deel de snelheid in megabit door 8 voor megabyte per seconde.',9:'Aantal beeldpunten is breedte keer hoogte. Keer 3 bytes voor de kleur.'}[n],
   getalLd(r=>{ const d=MAAT[n](r); return Object.assign(d,{fout:foutGetallen(r,d.goed,d.fout,'opslag',1)}) }));
@@ -2674,7 +3138,7 @@ didactiekLabels();
 // De opdracht komt via de klasinstelling van de server mee (S.klasinst.opdracht). De leerling ziet hem bovenaan
 // het dashboard tot en met de einddatum; de voortgang staat in S.opdr (zichtbaar in het leerlingdetail van de docent).
 function opdrachtNu(){
-  const o=S&&S.klasinst&&S.klasinst.opdracht; if(!o||!o.niv) return null;
+  const o=S&&S.klasinst&&S.klasinst.opdracht; if(!o||!o.niv||o.niv>NIV_OPEN) return null;
   if(o.tot&&vandaag()>o.tot) return null;
   if(o.ld&&!LD[o.ld]) return null;
   return o;
@@ -2705,7 +3169,7 @@ function opdrachtBijwerken(){
 // Paginakoppen: geen foto's meer (huisstijl Op Niveau: nachtblauwe banner, geen externe verbinding met een fotodienst).
 // foto(k) bestaat nog zodat oude aanroepen blijven werken; de kleur komt uit .foto in huisstijl-app.css.
 const foto=()=>'';
-const VOET=()=>`<footer class="voettekst"><div class="in"><b>Digitaal op <span class="o">Niveau</span></b><span>Digitale geletterdheid, adaptief geoefend van groep 3 tot en met klas 3.</span><a href="#" onclick="go('contact');return false">Contact</a><span style="margin-left:auto">© 2026 Op Niveau · Alle rechten voorbehouden${typeof STEM!=='undefined'&&STEM.actief?' · Voorleesstem: ElevenLabs':''}</span>${voetSociaal()}</div></footer>`;
+const VOET=()=>`<footer class="voettekst"><div class="in"><b>Digitaal op <span class="o">Niveau</span></b><span>Digitale geletterdheid, adaptief geoefend van groep 3 tot en met 8.</span><a href="#" onclick="go('contact');return false">Contact</a><span style="margin-left:auto">© 2026 Op Niveau · Alle rechten voorbehouden${typeof STEM!=='undefined'&&STEM.actief?' · Voorleesstem: ElevenLabs':''}</span>${voetSociaal()}</div></footer>`;
 // socialemediaknoppen (src/sociaal.js), niet in de schoolomgeving: daar alleen de app zelf
 const voetSociaal=()=>((typeof SCHOOL!=='undefined'&&SCHOOL)||(typeof S!=='undefined'&&S&&S.pilot)||(typeof schoolthema==='function'&&schoolthema()))?'':sociaalKnoppen();
 
@@ -2765,10 +3229,10 @@ const balk=(b,k)=>`<div class="balk"><i style="width:${Math.max(0,Math.min(100,b
 
 // ---------- account ----------
 function klasSelect(id,gekozen=''){ if(!gekozen&&globalThis.OPN_GROEP&&KLASSEN.includes('groep '+OPN_GROEP)) gekozen='groep '+OPN_GROEP; const opt=k=>`<option ${k===gekozen?'selected':''}>${esc(k)}</option>`;
-  return `<select id="${id}" aria-label="Groep of klas"><option value="" disabled ${gekozen?'':'selected'}>Kies…</option><optgroup label="Basisschool">${GROEPEN.map(opt).join('')}</optgroup>${SCHOOLTYPEN.map(t=>`<optgroup label="${t.id}">${KLASSEN.filter(k=>k.endsWith(' '+t.id)).map(opt).join('')}</optgroup>`).join('')}</select>` }
+  return `<select id="${id}" aria-label="${NIV_OPEN<9?'Groep':'Groep of klas'}"><option value="" disabled ${gekozen?'':'selected'}>Kies…</option><optgroup label="Basisschool">${GROEPEN.map(opt).join('')}</optgroup>${SCHOOLTYPEN.map(t=>`<optgroup label="${t.id}">${KLASSEN.filter(k=>k.endsWith(' '+t.id)).map(opt).join('')}</optgroup>`).join('')}</select>` }
 async function nieuwAccount(){
   const naam=$('#wNaam').value.trim().replace(/\s+/g,' '), klas=$('#wKlas').value;
-  if(!KLASSEN.includes(klas)){ melding('Kies je groep of klas.'); return }
+  if(!KLASSEN.includes(klas)){ melding('Kies je groep.'); return }
   if(naam.length<2){ melding('Vul een bijnaam in.'); return }  // anoniem door ontwerp: nooit om een echte naam vragen
   const inschrijfcode=($('#wCode')&&$('#wCode').value||'').trim();
   if(serverModus()&&inschrijfcode.length<6){ melding('Vul de inschrijfcode in. Die krijg je van je leerkracht of via Contact onderaan de pagina.'); return }
@@ -2794,7 +3258,7 @@ async function herstelAccount(){
 // zonder het opnieuw te vragen. Alleen een klas op de middelbare school (welk schooltype?) of een groep waarvoor het vak
 // nog niets heeft (TE_JONG) is een twijfelgeval: dan toont het vak het keuzescherm.
 function klasVanApp(){ const g=+globalThis.OPN_GROEP, k='groep '+g; return g>=3&&g<=8&&KLASSEN.includes(k)&&!(typeof TE_JONG!=='undefined'&&TE_JONG.includes(k))?k:'' }
-function kiesKlas(gekozen){ const k=gekozen||$('#kKlas').value; if(!KLASSEN.includes(k)){ melding('Kies je groep of klas.'); return } S.klas=k; S.klasU=Date.now();
+function kiesKlas(gekozen){ const k=gekozen||$('#kKlas').value; if(!KLASSEN.includes(k)){ melding('Kies je groep.'); return } S.klas=k; S.klasU=Date.now();
   if(S.demo&&!S.opnTest&&!S.niv){ const n=startNiveau(k); S.niv=n; S.max=n; S.rec=[]; S.recNiv=n; DOMEINEN.forEach(d=>werkDomBij(n,d.id)) }
   bewaar(); go(S.niv?'home':'instapIntro') }
 function uitloggen(){ if(!confirm(S&&S.school?'Weet je zeker dat je wilt uitloggen? Met de inlogcode van je kaartje kom je later weer binnen.':S&&S.gezin?'Weet je zeker dat je dit apparaat wilt ontkoppelen? Je voortgang blijft bewaard; met een nieuwe koppelcode van je ouder ga je verder.':'Weet je zeker dat je wilt uitloggen? Schrijf eerst je leerling-ID en herstelcode op.')) return; sync().finally(()=>{ try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-reserve');localStorage.removeItem(OUTBOX);localStorage.removeItem(SYNC_KEY)}catch(e){} S=null; go('welkom') }) }
@@ -2817,7 +3281,7 @@ instapIntro(){
    <p>Deze toets bepaalt op welk niveau je begint.</p>
    ${opnieuw?'<p class="zacht">Je huidige niveau wordt vervangen door de uitslag van deze toets. Je oefenvoortgang blijft bewaard.</p>':''}
    <div class="voet" style="justify-content:flex-start"><button class="knop groot" onclick="startInstap()">Start de instaptoets</button></div>
-   <p>Je krijgt ${INSTAP_N} vragen over alle zes domeinen. Je begint op het niveau van je groep of klas. Na een fout wordt de vraag makkelijker. Na twee keer goed wordt hij moeilijker. Zo vinden we jouw niveau.</p>
+   <p>Je krijgt ${INSTAP_N} vragen over alle zes domeinen. Je begint op het niveau van je groep. Na een fout wordt de vraag makkelijker. Na twee keer goed wordt hij moeilijker. Zo vinden we jouw niveau.</p>
    <ul class="lijst"><li>Het duurt ongeveer 20 minuten.</li><li>Uitleg krijg je pas later, bij het oefenen.</li><li>Kies steeds <b>Zeker (!)</b> of <b>Gok (?)</b>. Wees eerlijk. Een goede gok telt maar half.</li><li>Lees elke vraag rustig. Met 🔊 Lees voor hoor je de vraag.</li></ul></div></div>`;
 },
 home(){
@@ -2839,6 +3303,7 @@ home(){
      <button class="knop groot" onclick="startOefen({modus:'slim'})">Verder oefenen</button></div></section>
    <div class="wrap">
    ${omlaagNu?`<div class="kaart melden"><b>We zijn een niveau teruggegaan.</b> De laatste opgaven op Niveau ${n+1} gingen nog lastig. Op Niveau ${n} maak je de basis eerst sterker. Haal de niveautoets van Niveau ${n} en je gaat weer omhoog.</div>`:''}
+   ${klasGekoppeld(S)&&NIV_OPEN<9&&!S.voGezien?`<div class="kaart melden"><b>Digitaal op Niveau gaat nu tot en met groep 8.</b> De stof van de middelbare school komt later. Je oefent nu de basis. <button class="knop zacht klein" onclick="S.voGezien=true;bewaar();go('home')">Oké</button></div>`:''}
    ${opdrachtKaart()}
    ${themaKaart()}
    <div class="gotdash">
@@ -2871,18 +3336,18 @@ domein(p){
    <div class="wrap"><div class="domlayout">
     <div class="kaart wielkaart"><div class="wielkop"><h3 class="kaartkop">Jouw voortgang per onderdeel</h3>${nivKeuze}</div>${wielSvg(p.dom,n)}
       <div class="wiellegenda"><span><i style="background:${d.k}"></i>beheerst (80%+)</span><span><i style="background:${d.k};opacity:.62"></i>op weg (50%+)</span><span><i style="background:${d.k};opacity:.32"></i>gestart</span><span><i style="background:var(--ring-leeg)"></i>nog niet gestart</span></div>
-      <p class="zacht klein mid">Binnen is Niveau 1, buiten Niveau 9. Tik op een vakje om dat onderdeel en niveau te bekijken.</p>
+      <p class="zacht klein mid">Binnen is Niveau 1, buiten Niveau ${NIVEAUS.length}. Tik op een vakje om dat onderdeel en niveau te bekijken.</p>
       <div class="voet" style="justify-content:center"><button class="knop" style="background:color-mix(in srgb,${d.k} 70%,#000)" onclick="startOefen({modus:'domein',dom:'${p.dom}',niv:${n}})">Oefen ${esc(d.naam.toLowerCase())}${n!==S.niv?' (Niveau '+n+')':''}</button></div></div>
     <aside class="kaart todokaart"><h3 class="kaartkop">To do · Niveau ${n}</h3>${todo||'<p class="zacht">Geen onderdelen op dit niveau.</p>'}</aside>
    </div></div>${VOET()}`;
 },
 niveaus(){
-  return `<section class="foto paginakop" style="${foto('niveaus')};border-radius:0;min-height:210px"><div class="wrap" style="width:100%;padding-bottom:0"><span class="eyebrow" style="color:var(--acc)">Jouw route</span><h1>Niveau 1 tot en met 9</h1></div></section>
+  return `<section class="foto paginakop" style="${foto('niveaus')};border-radius:0;min-height:210px"><div class="wrap" style="width:100%;padding-bottom:0"><span class="eyebrow" style="color:var(--acc)">Jouw route</span><h1>Niveau 1 tot en met ${NIVEAUS.length}</h1></div></section>
    <div class="wrap"><div class="levels">${NIVEAUS.map(x=>{ const dicht=x.n>S.niv; const b=dicht?0:nivB(x.n); const dip=S.diplomas[x.n];
     return `<div class="levelkaart ${dicht?'dicht':''}"><div class="boven"><span>Niveau ${x.n} · ${esc(x.ref)}</span><span>${dip?'🎓':x.n===S.niv?'📍':dicht?'🔒':''}</span></div><h3>${esc(x.titel)}</h3><p>${esc(x.sub)}</p>
      ${dicht?'':`${DOMEINEN.map(d=>`<div class="minirij"><span>${d.kort}</span>${balk(domB(x.n,d.id),d.k)}<b>${domB(x.n,d.id)}%</b></div>`).join('')}`}
      <div class="onder">${dicht?'<span class="zacht">Haal eerst de toets van het niveau ervoor</span>':`<button class="knop zacht klein" onclick="startOefen({modus:'slim',niv:${x.n}})">Oefen dit niveau</button>`}${dip?`<span class="zacht">${dip.score}%</span>`:''}</div></div>` }).join('')}</div>
-   <p class="zacht" style="margin-top:20px">Niveau 1 tot en met 6 horen bij groep 3 tot en met 8. Niveau 6 is het eindniveau van de basisschool. Niveau 7, 8 en 9 horen bij klas 1, 2 en 3. Jouw doel: Niveau ${doelNiveau(S.klas)}.</p></div>${VOET()}`;
+   <p class="zacht" style="margin-top:20px">Niveau 1 tot en met 6 horen bij groep 3 tot en met 8. Niveau 6 is het eindniveau van de basisschool. ${NIV_OPEN>6?'Niveau 7, 8 en 9 horen bij klas 1, 2 en 3.':''} Jouw doel: Niveau ${doelNiveau(S.klas)}.</p></div>${VOET()}`;
 },
 fouten(){
   const open=fbOpen().sort((a,b)=>(b[1].zf-a[1].zf)||(b[1].t-a[1].t));
@@ -2896,15 +3361,15 @@ fouten(){
 },
 klasKiezen(){
   if(!S.klas&&klasVanApp()){ const k=klasVanApp(); setTimeout(()=>kiesKlas(k),0); return '<div class="wrap"></div>' }   // groep al gekozen in de app
-  return `<div class="wrap" style="max-width:560px"><div class="kaart"><span class="eyebrow" style="color:var(--knop)">${S.opnTest?'Gratis instaptoets':S.demo?'Demo':'Nieuw in Digitaal op Niveau'}</span><h2 style="margin-top:6px">In welke groep of klas zit je?</h2>
-   <p>${S.demo?'Dan begin je op het niveau dat bij je groep of klas past.':'Digitaal op Niveau loopt van groep 3 tot en met klas 3. Kies je groep of klas. Je voortgang blijft gewoon bewaard.'}</p>${klasSelect('kKlas',S.klas)}
+  return `<div class="wrap" style="max-width:560px"><div class="kaart"><span class="eyebrow" style="color:var(--knop)">${S.opnTest?'Gratis instaptoets':S.demo?'Demo':'Nieuw in Digitaal op Niveau'}</span><h2 style="margin-top:6px">In welke groep zit je?</h2>
+   <p>${S.demo?'Dan begin je op het niveau dat bij je groep past.':'Digitaal op Niveau is er voor groep 3 tot en met 8. Kies je groep. Je voortgang blijft gewoon bewaard.'}${NIV_OPEN<9?' Zit je al op de middelbare school? Kies dan groep 8.':''}</p>${klasSelect('kKlas',S.klas)}
    <div class="voet"><button class="knop vol" onclick="kiesKlas()">Opslaan</button></div></div></div>`;
 },
 account(){
   return `<div class="wrap smal"><h1>Account</h1>${typeof schoolAccountHtml==='function'?schoolAccountHtml():''}<div class="kaart">
    ${S.gezin?`<p><b>${esc(S.naam)}</b> · ${esc(S.klas)} · thuis met ouderaccount</p>
    <p class="klein zacht">Naam en groep past je ouder aan in <a href="${esc(GEZIN.portaal)}" target="_blank" rel="noopener">het ouderportaal</a>.${S.toegang&&S.toegang.tot?' Abonnement loopt tot '+datumKort(S.toegang.tot)+'.':''}</p>`:
-   `<p><b>${esc(S.naam)}</b> · ${esc(S.klas)} · <a href="#" onclick="go('klasKiezen');return false">groep of klas wijzigen</a></p>
+   `<p><b>${esc(S.naam)}</b> · ${esc(S.klas)} · <a href="#" onclick="go('klasKiezen');return false">groep wijzigen</a></p>
    <p class="zacht" style="margin-bottom:2px">Leerling-ID</p><div class="code">${esc(S.id||'–')}</div>
    <p class="zacht" style="margin-bottom:2px">Herstelcode</p><div class="code">${esc(S.code||'–')}</div>`}
    <p>${syncLabel()}</p>${syncStatus==='fout'&&syncFout?`<p class="klein zacht">Reden: ${esc(syncFout)}</p>`:''}
@@ -2918,10 +3383,10 @@ uitslag(p){ return p.html },
 // Oefensessies, instaptoets en taaltoets (één quizscherm)
 // ===================================================================
 let SES=null;
-function startOefen(ctx){
+function startOefen(ctx,vormenVan){   // vormenVan: de laatste vormen van de vorige ronde (Slimme Start: nooit 3x meerkeuze over de rondegrens)
   ctx=Object.assign({niv:ctx.niv||S.niv},ctx);
   const titel = ctx.opdracht?'Opdracht van je docent': ctx.modus==='fouten'?'Herhaal je fouten': ctx.modus==='herhaal'?'Herhaalmomenten': ctx.modus==='ld'?LD[ctx.ld].naam : ctx.modus==='tijdvak'?'Thema: '+THEMAS[ctx.tv-1].naam : ctx.modus==='sub'?subVan(ctx.dom,ctx.sub).naam : ctx.modus==='domein'?DOM[ctx.dom].naam : 'Slim oefenen';
-  SES={soort:'oefen',ctx,titel,n:ctx.modus==='fouten'?Math.min(10,Math.max(1,fbOpen().length)):ctx.modus==='herhaal'?Math.min(10,Math.max(1,herhaalNu())):ctx.n||10,i:0,res:[],recent:[],start:{b:DOMEINEN.map(d=>domB(ctx.niv,d.id)),ld:{}}};
+  SES={soort:'oefen',ctx,titel,n:ctx.modus==='fouten'?Math.min(10,Math.max(1,fbOpen().length)):ctx.modus==='herhaal'?Math.min(10,Math.max(1,herhaalNu())):ctx.n||10,i:0,res:[],recent:[],vormen:(vormenVan||[]).slice(-2),start:{b:DOMEINEN.map(d=>domB(ctx.niv,d.id)),ld:{}}};
   volgendeItem();
 }
 // zoekt een vraag die nog niet geweest is: eerst op dit niveau, bij de slimme ronde en een thema daarna ook lager, binnen het gekozen domein, onderdeel of thema
@@ -2931,6 +3396,7 @@ function vrijItem(ctx,tw){ const niv=ctx.niv||S.niv, kort=(SES.recent||[]).slice
   return null }
 function volgendeItem(){
   if(SES.i>=SES.n) return eindeSessie();
+  if(SES.soort==='oefen'&&typeof opnSlimVoorbij==='function'&&opnSlimVoorbij(SES)) return eindeSessie();   /* Slimme Start: tijd om, de ronde stopt na de vraag van nu */
   let it;
   if(SES.soort==='oefen'){ if(SES.noodrem&&(SES.ctx.modus!=='ld'||(SES.sindsTussen==null?99:SES.sindsTussen)>=2)){ const ld=SES.noodrem; SES.noodrem=null; for(let p=0;p<4&&!it;p++){ let x=succesItem(SES.ctx,ld); if(x&&SES.ctx.modus==='ld'&&x.vorm==='mc') x=andereVorm(x); if(x&&!rondeTweeling(x)) it=x } }   /* bij één leerdoel is de succesvraag een tussenvraag: dan geen meerkeuze */   // ook de succesvraag niet als tweeling (keuring 16 C4)
     if(!it){ const gehad=[].concat(...(SES.tw||[])), tw=x=>x&&tweelingSleutels(x).some(k=>gehad.includes(k));   // tweelingvragen: dezelfde vraag niet twee keer in een ronde
@@ -2955,7 +3421,7 @@ function toonItem(it){ if(SES&&SES.soort==='oefen') vormGetoond(it);   /* wissel
 function quizHtml(){
   const it=Q.it, ld=LD[it.ld], d=DOM[it.dom];
   const dots = `<div class="voortgang">${Array.from({length:SES.n},(_,i)=>`<i class="${i<SES.res.length?(SES.res[i]?'g':'f'):i===SES.i?'nu':''}"></i>`).join('')}</div>`;
-  const label = it.tussen&&it.bron!=='spiegel'&&it.bron!=='succes'?'Even iets anders, daarna weer verder met je onderdeel':it.bron==='spiegel'?'Spiegelvraag · zelfde regel, andere opgave':it.bron==='succes'?'Even iets wat je al goed kunt':it.bron==='herhaal'?'Uit je foutenbank':it.bron==='onderhoud'?'Herhaalmoment · haal op wat je al kon':TREDE_LABEL[it.vorm];
+  const label = it.tussen&&it.bron!=='spiegel'&&it.bron!=='succes'?'Even iets anders, daarna weer verder met je onderdeel':it.bron==='spiegel'?'Spiegelvraag · zelfde regel, andere opgave':it.bron==='succes'?'Even iets wat je al goed kunt':it.bron==='herhaal'?'Uit je foutenbank':it.bron==='onderhoud'?'Herhaalmoment · haal op wat je al kon':vormLabel(it);
   const fase = SES.soort==='oefen'&&it.bron!=='spiegel'&&it.bron!=='succes'&&it.bron!=='herhaal'&&it.bron!=='onderhoud'?(it.trede===1?'Fase 1':it.trede===2?'Fase 2':'Fase 3'):'';
   const tk = regelkaartKnop(it);
   const knoppen = (it.vorm==='faded1'||it.vorm==='v3') ? `<button class="knop" id="kCheck" onclick="indienen(null)">Controleer</button>`
@@ -3152,7 +3618,7 @@ function start(){
   // één keer kiezen in de app: de groep uit de app wint van een oude groep in dit vak (alleen de groep, nooit het niveau).
   // Bij een gekoppeld account (ouder, school of pilot) blijft de groep van de server leidend.
   if(S&&S.klas&&!S.gezin&&!S.school&&!S.pilot&&!S.srv&&klasVanApp()&&S.klas!==klasVanApp()){ S.klas=klasVanApp(); bewaar() }
-  if(!KLASSEN.includes(S.klas)) return go('klasKiezen');
+  if(!KLASSEN.includes(S.klas)&&!klasGekoppeld(S)) return go('klasKiezen');
   if(!S.niv) return go('instapIntro');
   go('home'); planSync(1500); setTimeout(()=>{ try{ haalSjablonen() }catch(e){} },2500);
 }
@@ -3539,15 +4005,87 @@ function meldOpen(){
     <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="knop klein" onclick="meldStuur()">Versturen</button><button type="button" class="knop zacht klein" onclick="meldDicht()">Annuleren</button></div></div>`;
 }
 function meldDicht(){ const vak=$('#meldVak'); if(vak) vak.innerHTML=`<button type="button" class="knop zacht klein" onclick="meldOpen()">Klopt deze vraag niet?</button>` }
+// Getypt antwoord bij een melding "Er zijn meer goede antwoorden" (Sander 25-12-2026; keuring 16 en privacy 19, ronde 3):
+// een WITTE LIJST met alleen de woordenschat van DIT vak. Mee gaat alleen een antwoord van hooguit 2 woorden met alleen
+// letters (na NFKC), waarvan elk woord in de lesstof van het vak staat, of een gewone vorm daarvan is (lampjes, katten,
+// bomen, verdampt), of uit twee woorden van de lesstof bestaat (fietslampje). Woorden uit de vraag of de opties mogen
+// ook. Een woord van de stoplijst (contact, social, school, familie, 'ik', 'mijn') of een telwoord mag alleen als het in
+// de vraag of de opties staat. Een voornaam alleen als hij zelf in de lesstof staat (roos, merel), nooit via een
+// vorm of samenstelling. Al het andere wordt null. De lijst per vak: meldwoorden.txt (gemaakt door
+// tools/meldwoorden/maak.py in Rekenen). Opgeslagen in kleine letters. Letterlijk dezelfde regel in de app
+// (src/kwaliteit.js) en op de server (_shared/regels.js). In beheer is een getypt antwoord pas te zien als het minstens
+// 3 keer los gemeld is.
+const MELD_GEGEVEN_MAX=30;
+const MELD_TEL=/^(nul|één|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf|dertien|veertien|vijftien|zestien|zeventien|achttien|negentien|twintig|dertig|veertig|vijftig|zestig|zeventig|tachtig|negentig|honderd|duizend|miljoen|zero|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million)(de|ste|e|en|s)?$/;
+function meldLijstUitTekst(t){
+  const w={blok:new Set(),naam:new Set(),nl:new Set(),en:new Set(),groep:new Set()};let deel=null;
+  for(const r of String(t).split('\n')){ if(r==='#blok'||r==='#naam'||r==='#nl'||r==='#en'||r==='#groep'){deel=w[r.slice(1)];continue} if(deel&&r&&r[0]!=='#') deel.add(r) }
+  return w;
+}
+// de vormen van een getypt woord terug naar het woord uit de lesstof: lampjes -> lamp, katten -> kat, bomen -> boom,
+// verdampt -> verdampen. Alleen gewone uitgangen; een meervoud op -s alleen na -el, -er, -en, -em of -je (tafels).
+const MELD_AF=['etjes','etje','tjes','pjes','jes','tje','pje','je','en','e'], MELD_WW=['ten','den','te','de','t','d'], MELD_EN=['ies','es','ed','ing','s'];
+function meldStammen(k,engels){
+  const uit=new Set([k]);
+  const stam=b=>{ uit.add(b);
+    if(b.length>=4&&b[b.length-1]===b[b.length-2]) uit.add(b.slice(0,-1));
+    const l=/[^aeiou][aeiou][^aeiou]$/.test(b)?b.slice(0,-2)+b[b.length-2]+b.slice(-2):null;
+    for(const x of l?[b,l]:[b]){ uit.add(x); if(x.endsWith('v')) uit.add(x.slice(0,-1)+'f'); if(x.endsWith('z')) uit.add(x.slice(0,-1)+'s') } };
+  for(const s of MELD_AF) if(k.endsWith(s)&&k.length-s.length>=3) stam(k.slice(0,-s.length));
+  if(/(el|er|en|em|je)s$/.test(k)) uit.add(k.slice(0,-1));
+  for(const s of MELD_WW) if(k.endsWith(s)&&k.length-s.length>=3){ const b=k.slice(0,-s.length); uit.add(b+'en'); if(b.endsWith('v')) uit.add(b.slice(0,-1)+'ven'); if(b.endsWith('z')) uit.add(b.slice(0,-1)+'zen') }
+  if(k.length>=6&&k.startsWith('ge')) for(const s of ['t','d']) if(k.endsWith(s)) uit.add(k.slice(2,-1)+'en');
+  if(engels) for(const s of MELD_EN) if(k.endsWith(s)&&k.length-s.length>=3){ const b=k.slice(0,-s.length); uit.add(b); if(s==='ies'||s==='ied') uit.add(b+'y'); if(s==='ed'||s==='ing') uit.add(b+'e') }
+  return uit;
+}
+function meldGegeven(g,vraag,opties,w,engels){
+  if(typeof g!=='string'||!w||!w.nl||!w.nl.size) return null;
+  const n=g.normalize('NFKC');
+  if(/[\p{C}\p{N}<>&@:\/]/u.test(n)) return null;
+  const s=n.toLowerCase().replace(/\s+/g,' ').trim();
+  if(s.length<2||s.length>MELD_GEGEVEN_MAX||!/^[a-zà-öø-ÿ' -]+$/.test(s)) return null;
+  // ronde 5 (keuring 16, 25-12): één woord, eventueel met een lidwoord ervoor. Meer woorden alleen als die hele woordgroep
+  // letterlijk zo een antwoord van dit vak is (tweede kamer, rode loper): een lijst van woordgroepen, niet per woord.
+  // Zo kan een voornaam + achternaam of een naam + woonplaats er nooit door. Geen samenstellingen buiten de lijst.
+  const kern=s.replace(/^(?:de|het|een|'t|the|an|a) /,'');
+  if(kern.indexOf(' ')>-1||kern.indexOf('-')>-1) return w.groep&&w.groep.has(kern)?s:null;
+  const k=kern.replace(/^'+|'+$/g,'');
+  if(k.length<2) return null;
+  for(const y of meldStammen(k,engels)) if(w.blok.has(y)) return null;   // ook mailtje, appjes: de stoplijst geldt voor elke vorm
+  const bekend=new Set(String((vraag==null?'':vraag)+' '+(opties==null?'':opties)).normalize('NFKC').toLowerCase().split(/[^a-zà-öø-ÿ'-]+/));
+  if(k.length>2&&bekend.has(k)) return s;   // staat in de vraag of de opties van deze melding
+  if(MELD_TEL.test(k)||/^(een|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf)(jarig|jarige|jaar)/.test(k)) return null;
+  if(w.nl.has(k)) return s;   // precies een antwoordwoord van dit vak (ook roos de bloem)
+  if(w.naam&&w.naam.has(k)) return null;
+  // een gewone vorm van een antwoordwoord (lampjes -> lamp), maar nooit van een voornaam of plaats (roosje, merels: keuring R4-09)
+  const st=[...meldStammen(k,engels)];
+  if(w.naam&&st.some(y=>w.naam.has(y))) return null;
+  for(const y of st) if(y.length>=2&&w.nl.has(y)) return s;
+  return null;
+}
+// De woordenlijst van dit vak (meldwoorden.txt, rond 100 kB) laden we pas bij een melding met een getypt antwoord.
+// Lukt dat niet (offline, oude browser), dan gaat het getypte antwoord niet mee. Relatief pad: werkt ook als het vak
+// later onder op-niveau.nl/<vak>/ staat (privacy 19, R2-11).
+let MELD_LIJST=null;
+function meldLijst(){
+  if(!MELD_LIJST) MELD_LIJST=fetch('meldwoorden.txt').then(r=>r.ok?r.text():Promise.reject(r.status)).then(meldLijstUitTekst).catch(()=>{MELD_LIJST=null;return null});
+  return MELD_LIJST;
+}
 const meldTekst=(s,n)=>String(s==null?'':s).replace(/<svg[\s\S]*?<\/svg>/g,'[figuur]').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,n);
 function meldStuur(){
   if(!MELD) return; const {it,res}=MELD; const r=document.querySelector('input[name="meldReden"]:checked');
-  const vc=vraagCode(it);
-  if(!S||!S.id||S.demo||demoModus||!serverModus()) meldAnoniem({vc,sj:sjKey(it.ld,it.vorm),ld:it.ld,niv:it.niv,reden:r?r.value:'antwoord',
-    vraag:meldTekst(it.vraag,400),opties:it.opties?it.opties.map(o=>meldTekst(o.t,80)).join(' | ').slice(0,400):''});
-  else event({t:'melding',vc,sj:sjKey(it.ld,it.vorm),ld:it.ld,vorm:it.vorm,niv:it.niv,reden:r?r.value:'antwoord',
-    vraag:meldTekst(it.vraag,400),opties:it.opties?it.opties.map(o=>meldTekst(o.t,80)).join(' | ').slice(0,400):'',
-    juist:meldTekst(res&&res.juist,120),gegeven:meldTekst(gegevenVeilig(it,res),GEGEVEN_MAX),goed:!!(res&&res.goed)});
+  const vc=vraagCode(it), reden=r?r.value:'antwoord', vraag=meldTekst(it.vraag,400), opties=it.opties?it.opties.map(o=>meldTekst(o.t,80)).join(' | ').slice(0,400):'';
+  const basis={vc,sj:sjKey(it.ld,it.vorm),ld:it.ld,niv:it.niv,reden,vraag,opties};
+  const anoniem=!S||!S.id||S.demo||demoModus||!serverModus();
+  const gewoon=()=>{ if(anoniem) meldAnoniem(basis); else event({t:'melding',vc,sj:sjKey(it.ld,it.vorm),ld:it.ld,vorm:it.vorm,niv:it.niv,reden,vraag,opties,
+    juist:meldTekst(res&&res.juist,120),gegeven:meldTekst(gegevenVeilig(it,res),GEGEVEN_MAX),goed:!!(res&&res.goed)}) };
+  // getypt antwoord alleen bij "meer goede antwoorden" en een typvraag, door de witte lijst (Sander 25-12-2026, keuring 16 + 19).
+  // Rekenen stuurt nooit een getypt antwoord mee: daar zijn het bijna altijd getallen (keuring R4-11).
+  // Gaat het mee, dan alleen in een losse melding zonder koppeling; een gekoppeld meldevent slaan we dan over (MG-07).
+  const getypt=reden==='meer'&&!it.opties&&!(typeof GEZIN_APP!=='undefined'&&GEZIN_APP==='rekenen')&&res&&!res.goed&&typeof res.gegeven==='string'&&res.gegeven.trim()?res.gegeven:null;
+  if(!getypt) gewoon();
+  else meldLijst().then(w=>{ const g=meldGegeven(getypt,vraag,opties,w,typeof GEZIN_APP!=='undefined'&&GEZIN_APP==='engels');
+    if(g) meldAnoniem(Object.assign({},basis,{gegeven:g})); else gewoon() });   /* geen vlag kg: die koppelde meldingen aan elkaar (R5-01) */
   if(!GEMELD.includes(vc)){ GEMELD.push(vc); try{ localStorage.setItem(GEMELD_KEY,JSON.stringify(GEMELD.slice(-200))) }catch(e){} }
   MELD=null; const vak=$('#meldVak'); if(vak) vak.innerHTML=`<p class="zacht klein">Dank je! We kijken deze vraag na. Jij krijgt hem niet meer.</p>`;
 }
@@ -3682,10 +4220,39 @@ const VAST = it => { const l=LD[it.ld]; if(!l.antw) return 'mc'; return !l.optie
 
 // Vaste regel: nooit twee keer dezelfde vraag in één toets of meting. Een begrip kan als kennisvraag én als begripsvraag
 // (b-leerdoel, een niveau hoger) bestaan; dan trekt de toets bij een herhaling een andere vraag (hooguit 60 pogingen).
-const itemSleutel = it => [it.vraag,it.tekst,it.sab&&it.sab.intro,it.vo&&it.vo.vraag].map(x=>String(x||'').replace(/<[^>]+>/g,' ')).join(' ').toLowerCase().replace(/[^a-zà-ÿ0-9]+/g,' ').trim();
+// Elke vorm heeft zijn eigen vraagzin (24-12, melding thread 10): bij tik staat de echte vraag in it.tik, bij koppel en volgorde
+// in kvraag en vvraag; it.vraag is daar de meerkeuzevraag van het leerdoel. De vorm hoort bij de sleutel, zodat een tikvraag
+// niet met een meerkeuzevraag botst die er niets mee te maken heeft.
+const vormVraag = it => it.vorm==='tik'?(it.tik?(w=>[it.tik.vraag,w.slice().sort().join(' '),[].concat(it.tik.goed||[]).map(i=>w[i]==null?String(i):w[i]).sort().join(' ')].join('|'))((it.tik.woorden||[]).map(String)):''):it.vorm==='koppel'?it.kvraag:it.vorm==='volgorde'?it.vvraag:it.vraag;
+const itemSleutel = it => [['tik','koppel','volgorde'].includes(it.vorm)?it.vorm:'',vormVraag(it),it.tekst,it.sab&&it.sab.intro,it.vo&&it.vo.vraag].map(x=>String(x||'').replace(/<[^>]+>/g,' ')).join(' ').toLowerCase().replace(/[^a-zà-ÿ0-9]+/g,' ').trim();
 // tweelingvragen (12-12): ook dezelfde vraag in een andere vorm of met andere keuzes telt als dubbel (tweelingSleutel in adaptief.js)
 const sleutelsVan = it => [itemSleutel(it)].concat(tweelingSleutels(it)).filter(Boolean);
-function uniekItem(maak,gezien){ let it; for(let i=0;i<60;i++){ it=maak(); if(!sleutelsVan(it).some(k=>gezien.has(k))) break } sleutelsVan(it).forEach(k=>gezien.add(k)); return it }
+function uniekItem(maak,gezien,reserve){ const nieuw=x=>!sleutelsVan(x).some(k=>gezien.has(k)); let it; for(let i=0;i<60;i++){ it=maak(); if(nieuw(it)) break }
+  if(!nieuw(it)&&reserve) zoek: for(const m of reserve) for(let i=0;i<5;i++){ const x=m(); if(nieuw(x)){ it=x; break zoek } }   // geen nieuwe vraag meer in dit leerdoel: een ander leerdoel (keuring 16 G1)
+  sleutelsVan(it).forEach(k=>gezien.add(k)); return it }
+
+// Zoals uniekItem, maar geeft null als er geen nieuwe vraag meer is (dan liever een extra vraag minder dan een tweeling; keuring 16 G1).
+function uniekOfNiets(maak,gezien,reserve){ const voor=new Set(gezien); const it=uniekItem(maak,gezien,reserve); return sleutelsVan(it).some(k=>voor.has(k))?null:it }
+// Vaste regel (norm A6): nooit drie meerkeuzevragen achter elkaar, ook niet in de niveautoets en bij doortoetsen (24-12).
+// De derde wordt een andere vorm (zelfde leerdoel, anders een ander leerdoel van hetzelfde domein en niveau), anders wisselen
+// vragen van plek; nooit een ander domein of niveau. vanaf = de eerste vraag die nog niet getoond is.
+function toetsNietMc(ld,bron){ if(!ld) return null; const vs=(typeof nietMcVormen==='function'?nietMcVormen(ld):[]).filter(v=>v!=='mc'&&v!=='v3'&&v!=='volgorde'&&!(typeof DENKVORMEN!=='undefined'&&DENKVORMEN.includes(v)));
+  for(const vorm of shuffle(vs)){ try{ const it=maakItem(ld.id,{trede:3,vorm,bron}); if(it&&it.vorm!=='mc') return it }catch(e){} } return null }
+function geenDrieMc(items,bron,vanaf=0,gezien=null){
+  const drie=k=>k>=2&&k<items.length&&items[k].vorm==='mc'&&items[k-1].vorm==='mc'&&items[k-2].vorm==='mc';
+  for(let i=Math.max(2,vanaf);i<items.length;i++){ if(!drie(i)) continue;
+    const bezet=new Set(items.filter((x,k)=>k!==i).flatMap(sleutelsVan)); if(gezien) gezien.forEach(k=>bezet.add(k));
+    const eigen=new Set(sleutelsVan(items[i])); const vrij=x=>!!x&&!sleutelsVan(x).some(k=>bezet.has(k)&&!eigen.has(k));
+    const poging=ld=>{ for(let t=0;t<8;t++){ const x=toetsNietMc(ld,bron); if(vrij(x)) return x } return null };   // een paar seeds proberen: één botsing betekent niet dat het leerdoel op is (keuring 16 B2)
+    const it0=items[i]; let n=poging(LD[it0.ld]);
+    if(!n) for(const ld of shuffle(LDS.filter(l=>l.dom===it0.dom&&l.niv===it0.niv&&l.id!==it0.ld&&!l.kort))){ const x=poging(ld); if(x){ n=x; break } }
+    if(n){ items[i]=n; if(gezien) sleutelsVan(n).forEach(k=>gezien.add(k)); continue }
+    // geen andere vorm binnen dit leerdoel of domein: vragen van plek wisselen (de verdeling over domeinen blijft gelijk)
+    const j=items.findIndex((x,k)=>k>i&&x.vorm!=='mc'); if(j>0){ items[i]=items[j]; items[j]=it0; continue }
+    // aan het eind: een eerdere vraag in een andere vorm (nog niet getoond) naar voren halen, als dat daar geen drie op rij maakt
+    if(i-1>=vanaf) for(let k=i-3;k>=vanaf;k--){ if(items[k].vorm==='mc') continue; const t=items[k]; items[k]=items[i-1]; items[i-1]=t;
+      if(![k,k+1,k+2,i-1,i,i+1].some(drie)) break; items[i-1]=items[k]; items[k]=t } }
+  return items }
 
 const nivMax=()=>Math.max(...LDS.map(l=>l.niv));
 const nivMin=()=>Math.min(...LDS.map(l=>l.niv));
@@ -3699,13 +4266,13 @@ function instapBlok(k){
 // Plaatsing is voorzichtig: een niveau telt pas met minstens 3 vragen op dat niveau en 60% goed; een goed
 // antwoord met "Gok" telt half (de gokkans bij meerkeuze is 25%). Bij twijfel het lagere niveau: omhoog gaat vanzelf.
 const INSTAP_N = 20;
-// Groep 3-4 (Sander 22-12): succes ervaren gaat voor. De toets is korter, begint op het laagste niveau en blijft bij de stof
+// Groep 3-4 (22-12): succes ervaren gaat voor. De toets is korter, begint op het laagste niveau en blijft bij de stof
 // van de eigen groep: groep 3 krijgt groep-3-vragen, groep 4 een mix van groep 3 en 4. Pas na drie keer zeker goed achter
 // elkaar gaat de toets één niveau omhoog, hooguit één niveau boven de eigen groep. Pas na twee fouten achter elkaar omlaag.
 const INSTAP_JONG_N = 10;
 const instapJong = klas => /^groep [34]$/.test(String(klas||''));
 const instapLaagste = () => typeof instapMin==='function' ? instapMin() : nivMin();
-// Plafond groep 3-4 (Sander 22-12): groep 3 krijgt alleen groep-3-stof; groep 4 mag door naar groep 5, pas na 4x zeker goed op rij op groep-4-stof.
+// Plafond groep 3-4 (22-12): groep 3 krijgt alleen groep-3-stof; groep 4 mag door naar groep 5, pas na 4x zeker goed op rij op groep-4-stof.
 function instapPlafond(J){ return Math.min(nivMax(),J.klas==='groep 3'?J.eigen:J.eigen+1) }
 // Plaatsing groep 3-4: groep 3 hooguit de eigen groep; groep 4 alleen op groep 5 als alle vragen op groep-5-stof zeker goed waren (minstens 3).
 function instapNiveauJong(niv){
@@ -3721,7 +4288,7 @@ function instapUitslagJong(niv){
   go('uitslag',{html:`<div class="wrap smal"><div class="kaart mid instapjong"><div id="qbody"><span class="eyebrow" style="color:var(--knop)">Klaar!</span><div class="nivbadge">${niv}</div>
    <h2 style="margin:6px 0">Je had er ${g} van de ${n} goed.</h2>
    <ul class="lijst" style="text-align:left"><li>${g*2>=n?'Goed gedaan!':'Fout is niet erg.'}</li><li>Je oefent nu op niveau ${niv}.</li><li>Eerst doen we het samen.</li><li>Daarna doe je het zelf.</li></ul></div>
-   <div class="voet" style="justify-content:center"><button class="knop zacht" onclick="voorlezen()">🔊 Lees voor</button><button class="knop groot" onclick="go('home')">Verder</button></div></div></div>`});
+   ${foutenLijstHtml(SES.log.filter(x=>!x.goed&&x.it),true)}<div class="voet" style="justify-content:center"><button class="knop zacht" onclick="voorlezen()">🔊 Lees voor</button><button class="knop groot" onclick="go('home')">Verder</button></div></div></div>`});
   setTimeout(()=>{ try{ if(document.querySelector('.instapjong')) voorlezen() }catch(e){} },500);   // groep 3-4: uitslag ook vanzelf voorlezen
 }
 function instapIntroJong(){
@@ -3750,7 +4317,7 @@ function instapVraag(){
   SES.blok=[it]; SES.bi=0;
 }
 function startInstap(){
-  const k=Math.max(nivMin(),Math.min(STARTNIVEAU_KLAS[S.klas]||5,nivMax()));
+  const k=Math.max(nivMin(),Math.min(startNiveau(S.klas),nivMax()));
   SES={soort:'instap',titel:'Instaptoets',k,startK:k,reeks:0,gebruikt:[],log:[],res:[],i:0,n:INSTAP_N,start:Date.now()};
   if(instapJong(S.klas)){ const eigen=Math.max(nivMin(),Math.min(nivMax(),typeof startNiveau==='function'?startNiveau(S.klas):nivMin()));
     SES.jong={eigen,fout:0,klas:S.klas}; SES.n=INSTAP_JONG_N; SES.k=SES.startK=Math.max(instapLaagste(),eigen-1) }   // groep 3: de beginstof, groep 4: de stof van groep 3
@@ -3776,7 +4343,8 @@ function instapProfiel(log,niv){
   return p;
 }
 function instapAntwoord(res){
-  const it=Q.it; SES.log.push({niv:it.niv,dom:it.dom,ld:it.ld,goed:res.goed,zeker:res.zeker}); SES.res.push(res.goed); SES.i++;
+  const it=Q.it; if(it.vorm==='koppel'&&Q.paar) res.paar=Object.assign({},Q.paar);   // voor de foutenlijst: welke paren waren fout?
+  SES.log.push({niv:it.niv,dom:it.dom,ld:it.ld,goed:res.goed,zeker:res.zeker,it,res}); SES.res.push(res.goed); SES.i++;
   if(SES.jong){ const J=SES.jong;
     // groep 3-4: omhoog na 3x zeker goed op rij (4x op rij als het naar boven de eigen groep gaat), nooit boven het plafond;
     // omlaag na 2 fouten op rij. Gok-goed telt niet mee en breekt beide reeksen (op rij = zonder iets ertussen).
@@ -3787,6 +4355,21 @@ function instapAntwoord(res){
   else { SES.reeks=0; if(SES.k>nivMin()) SES.k--; }
   if(SES.log.length>=(SES.n||INSTAP_N)) return instapKlaar(instapNiveauJong(instapNiveau(SES.log)));
   instapVraag(); volgendeItem();
+}
+// Leer van je fouten: na de instaptoets kun je elke foute vraag openklikken (zoals in Rekenen, Taal en Engels; ontbrak hier, 25-12).
+// Per vraag: jouw antwoord, het goede antwoord, de uitleg bij jouw foute keuze en de uitleg bij de vraag zelf.
+function vraagTekstVan(it){ return it.vorm==='sab'?it.sab.intro:it.vorm==='koppel'?it.kvraag:it.vorm==='tik'?(typeof tikVraagMetAantal==='function'?tikVraagMetAantal(it.tik):it.tik.vraag):it.vorm==='volgorde'?it.vvraag:it.vraag }
+function foutUitlegHtml(it){ const ld=LD[it.ld]; let u=''; try{ u=ld.goedUitleg?ld.goedUitleg(it.v,it):'' }catch(e){} const w=uitwerkingHtml(it); return it.vorm==='volgorde'&&u?`<p>${u}</p>`:w||(u?`<p>${u}</p>`:andersHtml(it)) }   // volgorde: de goede volgorde staat al bij het goede antwoord, hier het waarom
+// koppelen: elk paar op een eigen regel met ✓ of ✗, en bij een fout paar wat het moet zijn (keuring 16, 25-12)
+function parenHtml(it,paar){ const goed=it.paren.filter((p,i)=>paar[i]===i).length;
+  return `<p>Jouw antwoord: <b>${goed} van de ${it.paren.length} goed</b></p><ul class="foutparen">${it.paren.map((p,i)=>{ const k=it.paren[paar[i]];
+    return paar[i]===i?`<li class="ok"><span aria-hidden="true">✓</span> <b>${p[0]}</b>: ${p[1]}</li>`:`<li class="mis"><span aria-hidden="true">✗</span> <b>${p[0]}</b>${k?`: jij koos <i>${k[1]}</i>`:''}<br>Goed antwoord: <b>${p[1]}</b></li>` }).join('')}</ul>` }
+function foutenLijstHtml(fout,jong){
+  if(!fout.length) return '';
+  return `<div class="foutenlijst"><h3>${jong?'Kijk nog eens':'Leer van je fouten'}</h3><p class="zacht klein">${jong?'Tik op een vraag. Dan zie je het goede antwoord.':'Tik op een vraag. Je ziet dan het goede antwoord en waarom het zo is.'}</p>${fout.map((a,n)=>{ const it=a.it, d=DOM[it.dom], uitleg=foutUitlegHtml(it), paren=it.vorm==='koppel'&&a.res.paar; return `<details class="kaart fout-open" style="--k:${d.k}"><summary><span class="foutnr">${n+1}</span>${esc(d.naam)} · ${esc(LD[it.ld].naam)}</summary>
+   ${it.tekst?`<details><summary>Bekijk de tekst</summary><div class="leestekst">${it.tekst}</div></details>`:''}<div class="vraag">${vraagTekstVan(it)}</div>${it.fig?`<div class="figuur">${it.fig}</div>`:''}
+   ${paren?`<div class="fb fout">${parenHtml(it,paren)}</div></details>`:`<div class="fb fout"><p>Jouw antwoord: <b>${esc(a.res.gegeven||'')}</b></p>${a.res.juist?`<p>Goed antwoord: <b>${esc(a.res.juist)}</b></p>`:''}${a.res.fb&&!['koppel','volgorde'].includes(it.vorm)&&!uitleg.includes(a.res.fb)?`<p>${a.res.fb}</p>`:''}</div>
+   <div class="anders"><span class="eyebrow" style="color:var(--knop)">Zo zit het</span>${uitleg}</div></details>`}` }).join('')}</div>`;
 }
 function instapKlaar(niv){
   oefenActief=false;
@@ -3807,6 +4390,7 @@ function instapKlaar(niv){
    <p>Je maakte ${S.plaatsing.vragen} opgaven en had er ${S.plaatsing.goed} goed. ${vorige&&vorige!==niv?`Je stond eerst op Niveau ${vorige}.`:''}</p>
    <div style="text-align:left;margin:16px auto;max-width:380px">${Object.keys(perNiv).sort().map(n=>`<div class="minirij"><span>Niveau ${n}</span>${balk(100*perNiv[n][0]/perNiv[n][1])}<b>${perNiv[n][0]}/${perNiv[n][1]}</b></div>`).join('')}</div>
    ${DOMEINEN.some(d=>S.plaatsing.profiel[d.id]<niv)?`<div class="kaart melden" style="text-align:left"><b>Dit ging nog wat lastiger:</b><ul class="lijst">${DOMEINEN.filter(d=>S.plaatsing.profiel[d.id]<niv).map(d=>`<li>${d.naam}: rond Niveau ${S.plaatsing.profiel[d.id]}</li>`).join('')}</ul>Daar krijg je eerst vaker makkelijkere vragen.</div>`:''}
+   ${foutenLijstHtml(SES.log.filter(x=>!x.goed&&x.it))}
    <p>${typeof OPN_TEST!=='undefined'&&OPN_TEST?'Dit is jouw niveau. Wil je hierna verder oefenen? Vraag je ouder of verzorger om dit vak te koppelen.':'Vanaf nu oefen je op jouw niveau. Staan alle zes domeinen op 80%? Dan maak je de niveautoets.'}</p>
    <div class="voet" style="justify-content:center"><button class="knop groot" onclick="go('home')">Naar mijn dashboard</button></div></div></div>`});
 }
@@ -3817,6 +4401,7 @@ function toetsHerkDoms(n){ // domeinen die na een niet-gehaalde toets nog moeten
   return laatste.terug&&laatste.terug.length?laatste.terug:null;
 }
 SCHERMEN.toetsIntro=function(p){
+  if(p&&p.niv>nivMax()){ setTimeout(()=>go('home'),0); return '<div class="wrap"></div>' }   // dicht niveau
   const n=p.niv, herk=toetsHerkDoms(n); const doms=herk||DOMEINEN.map(d=>d.id); const per=herk?8:6;
   return `<section class="foto paginakop" style="${foto('toets')};border-radius:0;min-height:240px"><div class="wrap" style="width:100%;padding-bottom:0"><button class="terug" onclick="go('home')">← Dashboard</button><span class="eyebrow" style="color:var(--acc);display:block;margin-top:10px">Niveautoets</span><h1>${herk?'Herkansing ':''}Niveau ${n}</h1></div></section>
    <div class="wrap smal"><div class="kaart">
@@ -3824,14 +4409,19 @@ SCHERMEN.toetsIntro=function(p){
    <ul class="lijst"><li>${doms.length*per} opgaven. Je krijgt pas na de toets te zien wat goed en fout was.</li><li>Gehaald als je per domein minstens 80% goed hebt. Zit je in een domein net onder die grens, dan krijg je daar 4 extra vragen. Met 70% van alle vragen in dat domein goed haal je het dan alsnog.${n<nivMax()?` Dan ga je door naar Niveau ${n+1}.`:''}</li><li>Lees rustig. Bij leesvragen mag je de tekst zo vaak teruglezen als je wilt.</li></ul>
    <div class="voet"><button class="knop groot" onclick="startToets(${n})">Start de toets</button></div></div></div>`;
 };
-function startToets(n){
+// Jonge leerlingen (invoer met tikken) krijgen bij trede 3 standaard meerkeuze. Heeft het leerdoel ook tikken of koppelen,
+// dan komt in de niveautoets ongeveer 4 op 10 keer die vorm (bij de extra vragen na doortoetsen 7 op 10), zodat ook de lage niveaus afwisselen (24-12).
+function jongVorm(it,ld,kans=0.4){ if(!it||it.vorm!=='mc'||typeof invoerStap!=='function'||invoerStap(ld)!=='tik'||Math.random()>=kans) return it;
+  const vs=(typeof nietMcVormen==='function'?nietMcVormen(ld):[]).filter(v=>v==='tik'||v==='koppel');
+  for(const vorm of shuffle(vs)){ try{ const n=maakItem(ld.id,{trede:3,vorm,bron:it.bron}); if(n&&n.vorm===vorm) return n }catch(e){} } return it }
+function startToets(n){ if(n>nivMax()) return go('home');
   const herk=toetsHerkDoms(n); const doms=herk||DOMEINEN.map(d=>d.id); const per=herk?8:6; const items=[]; const gezien=new Set();
-  doms.forEach(d=>{ const lds=shuffle(toetsLds(n,d)); for(let i=0;i<per;i++){ const ld=lds[i%lds.length]; items.push(uniekItem(()=>{ let it=maakItem(ld.id,{trede:3,bron:'toets'}); if(it.vorm==='volgorde'||it.vorm==='v3') it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'toets'}); return it },gezien)) } });
+  doms.forEach(d=>{ const lds=shuffle(toetsLds(n,d)); for(let i=0;i<per;i++){ const ld=lds[i%lds.length]; items.push(uniekItem(()=>{ let it=maakItem(ld.id,{trede:3,bron:'toets'}); if(it.vorm==='volgorde'||it.vorm==='v3') it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'toets'}); it=jongVorm(it,ld); return it },gezien)) } });
   // minstens 3 toetsopgaven in de stijl van de doorstroomtoets (als het niveau ze heeft)
   const ctxLds=shuffle(LDS.filter(l=>l.niv===n&&l.ctx&&doms.includes(l.dom)));
   for(const ld of ctxLds){ if(items.filter(x=>LD[x.ld].ctx).length>=3) break; if(items.some(x=>x.ld===ld.id)) continue; const j=items.findIndex(x=>x.dom===ld.dom&&!LD[x.ld].ctx); if(j>=0){ items[j]=uniekItem(()=>{ let it=maakItem(ld.id,{trede:3,bron:'toets'}); if(!['open','mc'].includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'toets'}); return it },gezien) } }
   if(!items.some(x=>x.vorm==='sab')){ const kan=items.map((x,i)=>i).filter(i=>LD[items[i].ld].sab); if(kan.length){ const i=kan[Math.floor(Math.random()*kan.length)]; items[i]=uniekItem(()=>maakItem(items[i].ld,{trede:3,vorm:'sab',bron:'toets'}),gezien) } }
-  SES={soort:'toets',titel:'Niveautoets Niveau '+n,niv:n,herk,gezien,items:shuffle(items),antw:[],res:[],i:0,n:items.length,start:Date.now()};
+  SES={soort:'toets',titel:'Niveautoets Niveau '+n,niv:n,herk,gezien,items:geenDrieMc(shuffle(items),'toets',0,gezien),antw:[],res:[],i:0,n:items.length,start:Date.now()};
   volgendeItem();
 }
 // Slaagregel met doortoetsen. Met 6 vragen per domein en 80% in álle domeinen zakte een leerling die 85% echt
@@ -3849,8 +4439,8 @@ function toetsVerlengen(){
   const twijfel=doms.filter(d=>toetsDomeinUitslag(d).twijfel); SES.verlengd=twijfel; if(!twijfel.length) return false;
   const extra=[]; twijfel.forEach(d=>{ const gehad=SES.antw.filter(a=>a.it.dom===d).map(a=>a.it.ld); const lds=shuffle(toetsLds(SES.niv,d)).sort((a,b)=>gehad.filter(x=>x===a.id).length-gehad.filter(x=>x===b.id).length);
     const gezien=SES.gezien||new Set(SES.items.flatMap(sleutelsVan));
-    for(let i=0;i<TOETS_EXTRA;i++){ const ld=lds[i%lds.length]; extra.push(uniekItem(()=>{ let it=maakItem(ld.id,{trede:3,bron:'toets'}); if(!['open','mc','sab','tabel'].includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'toets'}); return it },gezien)) } });
-  SES.items=SES.items.concat(shuffle(extra)); SES.n=SES.items.length;
+    const maak=ld=>()=>{ let it=maakItem(ld.id,{trede:3,bron:'toets'}); if(!['open','mc','sab','tabel'].includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'toets'}); it=jongVorm(it,ld,0.7); return it }; for(let i=0;i<TOETS_EXTRA;i++){ const ld=lds[i%lds.length]; { const x=uniekOfNiets(maak(ld),gezien,shuffle(lds.filter(x=>x!==ld)).map(maak)); if(x) extra.push(x) } } });
+  SES.items=geenDrieMc(SES.items.concat(shuffle(extra)),'toets',SES.i,SES.gezien||null); SES.n=SES.items.length;
   melding(`Bijna! In ${twijfel.map(d=>DOM[d].naam).join(' en ')} zit je net onder de grens. Je krijgt nog ${extra.length} vragen om het zeker te weten.`,6000);
   return true;
 }
@@ -3885,7 +4475,8 @@ function toonToetsUitslag(){
   const t=SES.uitslag, n=t.niveau; const fout=SES.antw.filter(a=>!a.res.goed).length;
   go('uitslag',{html:`<div class="wrap smal"><div class="kaart mid"><span class="eyebrow" style="color:var(--knop)">Niveautoets Niveau ${n}</span>
    <div class="cijfer ${t.geslaagd?'vold':''}">${t.totaal}%</div>
-   <h2>${t.geslaagd?(n<nivMax()?`Gehaald! Je gaat door naar Niveau ${n+1}.`:'Gehaald! Je hebt het hoogste niveau van de app gehaald (4F-niveau).'):'Nog niet gehaald'}</h2>
+   <h2>${t.geslaagd?(n<nivMax()?`Gehaald! Je gaat door naar Niveau ${n+1}.`:`Gehaald! Niveau ${n} is het hoogste niveau. Knap gedaan!`):'Nog niet gehaald'}</h2>
+   ${t.geslaagd&&n>=nivMax()?`<p>Je hebt de toets van ${esc(NIVEAUS[n-1].ref.toLowerCase())} gehaald. Blijf af en toe herhalen. Dan onthoud je het goed.</p>`:''}
    <div style="text-align:left;margin:16px auto;max-width:420px">${Object.keys(t.perDomein).map(d=>`<div class="minirij"><span>${DOM[d].kort}</span>${balk(t.perDomein[d],DOM[d].k)}<b>${t.perDomein[d]}%</b></div>`).join('')}</div>
    ${(t.verlengd||[]).length?`<p class="zacht klein">Extra vragen gehad in ${t.verlengd.map(d=>DOM[d].naam).join(', ')}. Daar telde 70% over alle vragen van dat domein.</p>`:''}
    ${t.geslaagd?'':`<p>Je gaat terug naar <b>${t.terug.map(d=>DOM[d].naam).join(', ')}</b>. Staat dat weer op 80%, dan maak je een herkansing met alleen die domeinen.</p>`}
@@ -3898,7 +4489,7 @@ function toonReview(){
   const it=a.it; const d=DOM[it.dom];
   go('uitslag',{html:`<div class="wrap" id="qz"><div class="top"><h1>Fout ${SES.ri+1} van ${fout.length}</h1></div><div class="kaart" style="--k:${d.k}">
    <span class="eyebrow" style="color:${d.k}">${esc(d.naam)} · ${esc(LD[it.ld].naam)}</span>
-   ${it.tekst?`<details><summary>Bekijk de tekst</summary><div class="leestekst">${it.tekst}</div></details>`:''}<div class="vraag">${it.vorm==='sab'?it.sab.intro:it.vorm==='koppel'?it.kvraag:it.vorm==='tik'?it.tik.vraag:it.vorm==='volgorde'?it.vvraag:it.vraag}</div>${it.fig?`<div class="figuur">${it.fig}</div>`:''}
+   ${it.tekst?`<details><summary>Bekijk de tekst</summary><div class="leestekst">${it.tekst}</div></details>`:''}<div class="vraag">${it.vorm==='sab'?it.sab.intro:it.vorm==='koppel'?it.kvraag:it.vorm==='tik'?(typeof tikVraagMetAantal==='function'?tikVraagMetAantal(it.tik):it.tik.vraag):it.vorm==='volgorde'?it.vvraag:it.vraag}</div>${it.fig?`<div class="figuur">${it.fig}</div>`:''}
    <div class="fb fout"><p>Jouw antwoord: <b>${esc(a.res.gegeven)}</b>${a.res.zeker===true?' (zeker)':a.res.zeker===false?' (gok)':''}</p>${a.res.juist?`<p>Goed antwoord: <b>${esc(a.res.juist)}</b></p>`:''}${a.res.fb?`<p>${a.res.fb}</p>`:''}</div>
    <div class="anders"><span class="eyebrow" style="color:var(--knop)">Uitwerking (kijkwijzer)</span>${uitwerkingHtml(it)||andersHtml(it)}</div>
    <label class="label">Wat ging er mis? Kies zelf.</label><div class="segment breed">${['Niet geweten','Begrippen door elkaar','Niet goed gelezen','Te snel gewerkt'].map(f=>`<button onclick="kiesFouttype('${f}')">${f}</button>`).join('')}</div></div></div>`});
@@ -4296,7 +4887,7 @@ async function masterIn(code,auto){
 // demo voor een presentatie: verzonnen leerlingen (alleen nummers), niets naar een server
 function docentDemo(){
   let z=17; const rnd=()=>(z=(z*9301+49297)%233280)/233280; const kl=['groep 6','groep 7']; const L=[];
-  kl.forEach(k=>{ const g=+k.split(' ')[1]; for(let i=1;i<=26;i++){ const nr=String(i).padStart(2,'0'), niv=Math.max(1,Math.min(8,g-2+Math.round((rnd()-.45)*3))), pc=()=>Math.round(25+rnd()*72);
+  kl.forEach(k=>{ const g=+k.split(' ')[1]; for(let i=1;i<=26;i++){ const nr=String(i).padStart(2,'0'), niv=Math.max(1,Math.min(NIVEAUS.length,g-2+Math.round((rnd()-.45)*3))), pc=()=>Math.round(25+rnd()*72);
     const r={'Leerling-ID':`G${g}-${nr}`,'Naam':`Groep ${g} nr ${nr}`,'Klas':k,'Herstelcode':'demo','Laatst gezien':Date.now()-Math.floor(rnd()*6)*864e5,'Huidig niveau':niv,'Hoogst ontgrendeld':niv,
       'Oefentijd totaal (min)':Math.round(60+rnd()*400),'Oefentijd deze week (min)':Math.round(rnd()*75),'Opgaven gemaakt':Math.round(40+rnd()*600),'Open fouten':Math.round(rnd()*12),'Zeker én fout (open)':Math.round(rnd()*4),'Toetsen geslaagd':Math.round(rnd()*2),Signalen:[]};
     KOLOM.forEach(c=>r[c]=pc()); L.push(r) } });
@@ -4500,12 +5091,12 @@ function kdCodes(kd){ const uit=new Set();
 const kerndoelAanbod = (sec,code,niv) => { const th=THEMAS.filter(t=>niv>=t.van&&niv<=t.tot&&kdCodes(t.kd).includes(sec+':'+code));
   return {th,lds:LDS.filter(l=>l.niv===niv&&th.some(t=>t.nr===l.tv))} };
 SCHERMEN.kerndoelen=function(p){
-  const sec=(p&&p.sec)||DOC.kdSec||'po'; DOC.kdSec=sec; const K=KERNDOELEN[sec];
+  const open=Object.entries(KERNDOELEN).filter(([,x])=>Math.max(...x.niv)<=NIV_OPEN), wens=(p&&p.sec)||DOC.kdSec, sec=open.some(([k])=>k===wens)?wens:'po'; DOC.kdSec=sec; const K=KERNDOELEN[sec];
   const cel=(code,n)=>{ const a=kerndoelAanbod(sec,code,n); return a.lds.length?`<td class="kdcel"><span title="${esc(a.th.map(t=>t.naam).join(', '))}">${a.lds.length}</span></td>`:'<td class="kdcel leeg">–</td>' };
   return `<div class="wrap"><div class="top geenprint"><button class="terug" onclick="go(S&&S.niv?'home':DOC.data?'docent':'welkom')">← Terug</button><h1>Kerndoelenkaart</h1><button class="knop zacht klein" onclick="window.print()">🖨 Printen</button></div>
    <h1 class="alleenprint">Kerndoelenkaart digitale geletterdheid · ${esc(K.naam)}</h1>
    <p class="zacht">Het getal is het aantal leerdoelen in de app bij dit kerndoel, op dit niveau. Alles in de app is op het scherm te oefenen. Echt samen ontwerpen, bouwen en presenteren hoort bij uw eigen lessen.</p>
-   <div class="nivkeuze geenprint" role="group" aria-label="Schoolsoort">${Object.entries(KERNDOELEN).map(([k,x])=>`<button class="${k===sec?'aan':''}" onclick="go('kerndoelen',{sec:'${k}'})">${esc(x.naam)}</button>`).join('')}</div>
+   ${open.length<2?'':`<div class="nivkeuze geenprint" role="group" aria-label="Schoolsoort">${open.map(([k,x])=>`<button class="${k===sec?'aan':''}" onclick="go('kerndoelen',{sec:'${k}'})">${esc(x.naam)}</button>`).join('')}</div>`}
    <div class="kaart tabelwrap" style="margin-top:12px"><table class="kdtabel"><thead><tr><th>Kerndoel</th>${K.niv.map(n=>`<th>Niv. ${n}<br><span class="zacht klein">${esc(NIVEAUS[n-1].ref)}</span></th>`).join('')}</tr></thead>
    <tbody>${K.doelen.map(([code,naam,uit])=>`<tr><th scope="row">${esc(code)} ${esc(naam)}<br><span class="zacht klein">${esc(uit)}</span></th>${K.niv.map(n=>cel(code,n)).join('')}</tr>`).join('')}</tbody></table></div>
    <p class="zacht klein">Bron: SLO, definitieve conceptkerndoelen burgerschap en digitale geletterdheid (juli 2025), hier kort samengevat. Afgedrukt op ${new Date().toLocaleDateString('nl-NL')}.</p>
@@ -4594,7 +5185,7 @@ function ouderKopieer(){ const t=ouderTekst(ouderData()); (navigator.clipboard?n
 const EXAMENS=[
   {id:'po',naam:'Eindtoets basisschool · digitale geletterdheid',ref:'groep 8',niveaus:[5,6],n:30,min:40,voor:'Voor groep 7 en 8',info:'Systemen, data en AI, programmeren, maken, informatie en veiligheid door elkaar. Zo zie je of je klaar bent voor de brugklas.',verdeling:{S:.2,D:.2,P:.2,M:.1,I:.1,V:.2}},
   {id:'ob',naam:'Eindtoets onderbouw · digitale geletterdheid',ref:'klas 2-3',niveaus:[8,9],n:30,min:45,voor:'Voor klas 2 en 3',info:'Alle domeinen door elkaar, op het niveau van het eind van de onderbouw.',verdeling:{S:.2,D:.2,P:.2,M:.1,I:.1,V:.2}},
-];
+].filter(e=>Math.max(...e.niveaus)<=NIV_OPEN);
 SCHERMEN.oefentoets=function(){
   const laatste=id=>(S.toetsen||[]).filter(t=>t.soort==='Oefentoets'&&t.examen===id).slice(-1)[0];
   return `<div class="wrap smal"><div class="top"><h1>Oefentoets</h1></div><p class="zacht">Oefen onder toetsomstandigheden: met een vaste tijd en zonder uitleg tussendoor. De klok is verborgen tot je hem zelf aanzet; in de laatste 5 minuten zie je hem altijd. Na afloop zie je je score per domein en bekijk je je fouten.</p>
@@ -4614,7 +5205,7 @@ function maakToetsVolgensWijzer(e,bron){
 }
 const maakToetsItems=(niveaus,n,bron)=>maakToetsVolgensWijzer({n,niveaus,verdeling:Object.fromEntries(DOMEINEN.map(d=>[d.id,1/DOMEINEN.length]))},bron);
 function startOefentoets(id){
-  const e=EXAMENS.find(x=>x.id===id); const items=maakToetsVolgensWijzer(e,'toets');
+  const e=EXAMENS.find(x=>x.id===id); if(!e) return go('home'); const items=maakToetsVolgensWijzer(e,'toets');
   SES={soort:'toets',oefentoets:e,titel:'Oefentoets '+e.naam,niv:Math.max(...e.niveaus),herk:null,items:zonderTweelingen(items),antw:[],res:[],i:0,n:items.length,start:Date.now(),eind:Date.now()+e.min*60000*(S.rustig?1.5:1)};
   toetsKlokStart(); volgendeItem();
 }
@@ -4766,13 +5357,13 @@ function startPilotMeting(soort){ startMeting(soort) }
 // of met de master-ontwikkelaarscode (master.js): dan staat deze modus op dit apparaat meteen aan.
 // Het ontwikkelaarsprofiel staat apart opgeslagen; het gewone leerlingaccount op dit apparaat blijft onaangeroerd.
 // In deze modus gaat er niets naar de server: geen synchronisatie, geen foutenlog, niet in de vraagcontrole.
-function devStaat(niv){ return Object.assign(nieuweStaat(),{naam:'Ontwikkelaar',klas:'klas 3 vwo',niv:niv||9,max:NIVEAUS.length,plaatsing:{niv:niv||9},ver:VER,dev:true}) }
+function devStaat(niv){ return Object.assign(nieuweStaat(),{naam:'Ontwikkelaar',klas:'klas 3 vwo',niv:niv||9,max:9,plaatsing:{niv:niv||9},ver:VER,dev:true}) }
 function devAan(){
   if(!gsMaster()){ melding('Vul eerst de ontwikkelaarscode in.'); return }
   if(!devZetAan()){ melding('Opslaan lukt niet op dit apparaat.'); return }
   location.hash=''; location.reload();
 }
-function devZetAan(){ try{ localStorage.setItem(DEV_VLAG,'1'); if(!localStorage.getItem(DEV_VLAG+'-staat')) localStorage.setItem(DEV_VLAG+'-staat',JSON.stringify(devStaat(NIVEAUS.length))); return true }catch(e){ return false } }
+function devZetAan(){ try{ localStorage.setItem(DEV_VLAG,'1'); if(!localStorage.getItem(DEV_VLAG+'-staat')) localStorage.setItem(DEV_VLAG+'-staat',JSON.stringify(devStaat())); return true }catch(e){ return false } }
 // '0' = bewust uit; met de master-inlog gaat de modus dan niet vanzelf weer aan
 function devUit(){ try{ localStorage.setItem(DEV_VLAG,'0') }catch(e){} location.hash=''; location.reload() }
 function devVergrendel(){ if(!confirm('Master-inlog op dit apparaat uitzetten? Daarna heb je de code weer nodig.')) return; gsMasterUit(); try{ localStorage.removeItem(DEV_VLAG) }catch(e){} location.hash=''; location.reload() }
@@ -4884,7 +5475,7 @@ SCHERMEN.thema=function(p){
     <h2 class="sectie">Wat je moet weten</h2>
     <div class="kaart"><ul class="tlkenmerk">${themaKern(t,Math.max(n,t.van)).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
     ${bg.length?`<h2 class="sectie">Begrippen (${bg.length})</h2><div class="kaart"><dl class="begrippen">${bg.map(x=>`<dt>${esc(x[0])}</dt><dd>${esc(Cap(x[1]))}.</dd>`).join('')}</dl></div>`:''}
-    <p class="zacht klein" style="margin-top:14px">Hoort bij: kerndoelen digitale geletterdheid (${esc(t.kd||'')}).</p>
+    <p class="zacht klein" style="margin-top:14px">Hoort bij: kerndoelen digitale geletterdheid (${esc(NIV_OPEN<9?String(t.kd||'').replace(/ · vo .*/,''):t.kd||'')}).</p>
     <div class="voet" style="justify-content:center;margin-top:24px">${i>0?`<button class="knop rand" onclick="go('thema',{th:${buren[i-1].nr}})">← ${esc(buren[i-1].naam)}</button>`:''}${i<buren.length-1?`<button class="knop rand" onclick="go('thema',{th:${buren[i+1].nr}})">${esc(buren[i+1].naam)} →</button>`:''}</div>
    </div>${VOET()}`;
 };
@@ -5095,7 +5686,8 @@ function gesprekGehad(){ try{ return JSON.parse(localStorage.getItem(GESPREK_SLE
 function gesprekNoteer(k){ try{ const g=gesprekGehad(); g[k]=1; localStorage.setItem(GESPREK_SLEUTEL,JSON.stringify(g)) }catch(e){} }
 function gesprekVraag(t,n){ const v=GESPREK[t.id]; if(!v) return null; return n<=4?(v[0]||null):(v[1]||null) }
 const _startOefenGesprek=startOefen;
-startOefen=function(ctx){ const r=_startOefenGesprek(ctx); try{ if(SES&&SES.soort==='oefen'){ const n=(ctx&&ctx.niv)||S.niv; SES.thStart=THEMAS.map(t=>thB(t.nr,n)) } }catch(e){} return r };
+startOefen=function(ctx,vormenVan){ if(ctx&&(ctx.niv>NIV_OPEN||(ctx.ld&&!LD[ctx.ld]))) return go('home');   // dicht niveau (core.js)
+  const r=_startOefenGesprek(ctx,vormenVan); try{ if(SES&&SES.soort==='oefen'){ const n=(ctx&&ctx.niv)||S.niv; SES.thStart=THEMAS.map(t=>thB(t.nr,n)) } }catch(e){} return r };
 // Welk thema hoort bij deze ronde? Een thema-ronde, of een thema dat in deze ronde de 80% haalde.
 function gesprekThema(){
   if(!SES||SES.soort!=='oefen'||!SES.ctx||SES.ctx.opdracht) return null;
@@ -5127,6 +5719,10 @@ ditKunJeNuHtml=function(){ let h=_ditKunJeNuGesprek(); try{ h+=gesprekHtml() }ca
 // van de uitleg vooraf (INTRO_JONG), niet de kern voor de bovenbouw. Zo leest een kind in groep 3-4 korte zinnen.
 (function(){ try{ for(const ld of LDS){ if(ld.niv>4||!ld.tv||/[bw]$/.test(ld.id)) continue; const t=THEMAS[ld.tv-1]; if(!t||!INTRO_JONG[t.id]) continue;
   if(ld.uitleg===t.kern.join(' ')) ld.uitleg=themaKern(t,ld.niv).join(' ') } }catch(e){} })();
+
+// Hoogste open niveau en alles beheerst: de motortekst belooft dan een volgend niveau dat er niet is.
+const _groeiTekstTop=groeiTekst;
+groeiTekst=function(n,p,g){ return n>=NIVEAUS.length&&!(S.diplomas&&S.diplomas[n])&&klaarVoorToets(n)?`<b>Klaar voor de toets van ${nivTekst(n)}.</b> Dat is het hoogste niveau. Je bent er bijna!`:_groeiTekstTop(n,p,g) };
 
 // Digitaal op Niveau © 2026 Op Niveau. Keuring 16 (23-12-2026): twee vragen over hetzelfde komen nooit samen in een ronde of toets.
 // De motor vergelijkt it.v.kern (tweelingSleutels in adaptief.js). Een leerdoel met meer vormen maakt eerst een gewone vraag en kiest
@@ -5200,13 +5796,30 @@ function filmNaFout(it){
   const d=filmLocal(); if(d.a&&d.a[it.ld]===filmDag()) return '';
   filmLocalZet(x=>{ x.a=Object.assign({},x.a,{[it.ld]:filmDag()}) });
   const zin=filmZin(it.ld);
-  return `<div class="filmkaart"><span class="eyebrow">Uitlegfilmpje</span>${zin?`<p>${zin}</p>`:''}<p class="klein zacht">In het filmpje "${esc(f.titel)}" zie je hoe het werkt.</p><button class="knop zacht klein" type="button" onclick="filmOpen('${f.id}','${it.ld}')">▶ Bekijk de uitleg</button></div>`;
+  return `<div class="filmkaart"><span class="eyebrow">Uitlegfilmpje</span>${zin?`<p>${zin}</p>`:''}<p class="klein zacht">In het filmpje "${esc(f.titel)}" zie je hoe het werkt.</p>${filmBeeld(f,it.ld)}</div>`;
 }
 // knop bij de leeropdracht van een nieuw leerdoel (vraag.js leeropdrachtHtml)
 function filmBijNieuw(ld){
   const f=filmVoorLd(ld); if(!f) return '';
-  return `<p><button class="knop zacht klein" type="button" onclick="filmOpen('${f.id}')">▶ Bekijk ook het uitlegfilmpje</button></p>`;
+  return `${filmBeeld(f)}`;
 }
+// Het filmpje staat meteen als beeld (poster) in de vraag of de feedback: één tik en het speelt af (wens Sander 25-12).
+// Geen knop en geen los venster meer. Bij afspelen: voorlezen stopt, andere filmpjes pauzeren, "bekeken" lokaal.
+function filmVideo(f){
+  const ot=typeof filmOndertitel!=='function'||filmOndertitel();
+  return `<video class="filmvideo" controls playsinline preload="none" crossorigin="anonymous" data-film="${f.id}" aria-label="Uitlegfilmpje: ${esc(f.titel)}" poster="${filmUrl(f,'-poster.jpg')}"><source src="${filmUrl(f,'.mp4')}" type="video/mp4"><track kind="captions" srclang="nl" label="Nederlands" src="${filmUrl(f,'.vtt')}"${ot?' default':''}></video>`;
+}
+function filmBeeld(f,ld){
+  const probeer=ld&&LD[ld]&&scherm==='quiz'&&typeof SES!=='undefined'&&SES&&SES.soort==='oefen';
+  return `<div class="filmbeeld">${filmVideo(f)}${probeer?`<p class="filmna" hidden><button class="knop klein" type="button" onclick="filmProbeer('${ld}')">Probeer er nu zelf een →</button></p>`:''}</div>`;
+}
+document.addEventListener('play',e=>{
+  const v=e.target; if(!v||!v.dataset||!v.dataset.film) return;
+  try{ if(typeof stopVoorlezen==='function') stopVoorlezen() }catch(x){}
+  document.querySelectorAll('video').forEach(w=>{ if(w!==v) try{ w.pause() }catch(x){} });
+  const id=v.dataset.film; filmLocalZet(x=>{ x.b=Object.assign({},x.b,{[id]:1}) });
+  const na=v.parentNode&&v.parentNode.querySelector('.filmna'); if(na) na.hidden=false;
+},true);
 function filmOpen(id,ld){
   const f=FILMS&&FILMS.perId[id]; if(!f) return;
   try{ if(typeof stopVoorlezen==='function') stopVoorlezen() }catch(e){}
@@ -5246,7 +5859,7 @@ SCHERMEN.films=function(){
   if(FILMS===null){ filmsLaden(); return kop+`<div class="wrap smal"><div class="kaart"><p>Even laden…</p></div></div>` }
   if(!FILMS) return kop+`<div class="wrap smal"><div class="kaart"><p>De filmpjes zijn nu niet te laden. Probeer het later nog eens.</p><button class="knop zacht" onclick="go('home')">Terug</button></div></div>`;
   const b=filmLocal().b||{}, g=filmGroep(S&&S.niv);
-  const tegel=f=>`<button class="filmtegel" type="button" onclick="filmOpen('${f.id}')"><img src="${filmUrl(f,'-poster.jpg')}" alt="" loading="lazy"><span><b>${esc(f.titel)}</b>${b[f.id]?'<small>✓ bekeken</small>':''}</span></button>`;
+  const tegel=f=>`<div class=\"filmtegel\">${filmVideo(f)}<span><b>${esc(f.titel)}</b>${b[f.id]?'<small>✓ bekeken</small>':''}</span></div>`;
   const groepen=[...new Set(FILMS.lijst.map(f=>f.groep))].sort((x,y)=>Math.abs(x-g)-Math.abs(y-g)||x-y);
   const naam=x=>x<=8?'groep '+x:'klas '+(x-8);
   const blok=x=>{ const l=FILMS.lijst.filter(f=>f.groep===x); return `<div class="filmrij">${l.map(tegel).join('')}</div>` };
@@ -5277,10 +5890,10 @@ const VP = {
   app: 'Digitaal op Niveau',
   basis: 'https://op-niveau.nl/',
   kop: 'Snappen hoe de digitale wereld werkt',
-  intro: 'Digitaal op Niveau is een online oefenprogramma voor digitale geletterdheid, van groep 3 tot en met klas 3. Leerlingen leren programmeren, gegevens lezen, slim zoeken en veilig online zijn. Ze oefenen op hun eigen niveau, met uitleg bij elke fout.',
+  intro: 'Digitaal op Niveau is een online oefenprogramma voor digitale geletterdheid, van groep 3 tot en met 8. Leerlingen leren programmeren, gegevens lezen, slim zoeken en veilig online zijn. Ze oefenen op hun eigen niveau, met uitleg bij elke fout.',
   usp: ['Op jouw niveau', 'Gebouwd op de conceptkerndoelen', 'Een kaart die volloopt'],
   domeinen: 'Digitale systemen · Data en AI · Programmeren · Ontwerpen en maken · Zoeken en informatie · Veilig en samen',
-  niveaus: 'Negen niveaus: niveau 1 tot en met 6 horen bij groep 3 tot en met 8, niveau 7 tot en met 9 bij klas 1 tot en met 3.',
+  niveaus: 'Zes niveaus: niveau 1 hoort bij groep 3 en niveau 6 bij groep 8.',
   kenmerken: [
     ['🎯', 'Op het eigen niveau', 'Een korte instaptoets bepaalt waar je begint. Gaat het goed, dan worden de vragen moeilijker. Gaat het mis, dan makkelijker.'],
     ['🤖', 'Echt denken als een programmeur', 'Stuur een robot over een rooster, loop een programma na en zoek de fout. Elke keer met een nieuwe opgave.'],
@@ -5336,7 +5949,7 @@ SCHERMEN.welkom = function () {
   if (vpSchool() && !(S && S.naam)) return SCHERMEN.pilotWelkom();
   const ladder = NIVEAUS.map(x => `<li><b>${x.n}</b><span>${esc(x.ref)}</span></li>`).join('');
   return `<section class="foto held vpheld" style="${foto('start', 1800)}"><div class="in"><div>
-    <span class="eyebrow">${esc(VP.app)} · groep 3 tot en met klas 3</span>
+    <span class="eyebrow">${esc(VP.app)} · groep 3 tot en met 8</span>
     <h1>${esc(VP.kop)}</h1>
     <p>${esc(VP.intro)}</p>
     <div class="heldknoppen"><a class="knop groot vpactie" href="${VP.basis}account.html?aanmelden=1">Probeer 7 dagen gratis</a><button class="knop groot zacht" onclick="vpNaarInloggen()">Inloggen</button>${typeof DEMOFILM !== 'undefined' && DEMOFILM ? demoFilmKnop() : typeof demoStart === 'function' ? '<button class="knop groot filmknop" type="button" onclick="demoStart()">Probeer de demo</button>' : ''}</div>
@@ -5345,15 +5958,15 @@ SCHERMEN.welkom = function () {
    <section class="vpblok"><div class="vpin">
     <span class="eyebrow vpey">Wat is ${esc(VP.app)}?</span>
     <h2>Eén leerlijn zonder klasgrenzen</h2>
-    <p class="vplead">Niet het niveau van de klas telt, maar dat van de leerling. Wie verder is, gaat door. Wie iets nog lastig vindt, krijgt extra oefening en uitleg. Het werkt in de browser op Chromebook, iPad, laptop en telefoon.</p>
+    <p class="vplead">Niet het niveau van de klas telt, maar dat van de leerling. Wie verder is, gaat door, tot en met het niveau van groep 8. Wie iets nog lastig vindt, krijgt extra oefening en uitleg. Het werkt in de browser op Chromebook, iPad, laptop en telefoon.</p>
     <div class="vpkenmerken">${VP.kenmerken.map(([i, t, x]) => `<div class="kaart vpkenmerk"><span class="vpicoon" aria-hidden="true">${i}</span><h3>${esc(t)}</h3><p>${esc(x)}</p></div>`).join('')}</div>
     ${vpSlim()}
    </div></section>
    <section class="vpblok vpgrijs"><div class="vpin">
     <span class="eyebrow vpey">Voor wie?</span>
-    <h2>Van groep 3 tot en met klas 3</h2>
+    <h2>Van groep 3 tot en met 8</h2>
     <p class="vplead">${esc(VP.niveaus)} Iedere leerling begint op het niveau dat bij hem of haar past. Onderdelen: ${esc(VP.domeinen)}.</p>
-    <ol class="vpladder" aria-label="De negen niveaus">${ladder}</ol>
+    <ol class="vpladder" aria-label="De zes niveaus">${ladder}</ol>
    </div></section>
    <section class="vpblok" id="zo-ziet-het-eruit"><div class="vpin">
     <span class="eyebrow vpey">Zo ziet het eruit</span>
@@ -5414,7 +6027,7 @@ SCHERMEN.inloggen = function () {
     `<div class="kaart"><h3 style="margin-top:0">Testmodus</h3><p class="zacht" style="margin:0">Er is nog geen server ingesteld. De voortgang staat alleen op dit apparaat.</p></div>`}
    <div class="kaart"><span class="eyebrow" style="color:var(--knop)">Eerste keer</span><h3 style="margin:6px 0 0">Ik ben nieuw</h3>
     <label class="label" for="wNaam">Je bijnaam (geen echte naam)</label><input type="text" id="wNaam" autocomplete="off">
-    <label class="label" for="wKlas">Je groep of klas</label>${klasSelect('wKlas')}
+    <label class="label" for="wKlas">Je groep</label>${klasSelect('wKlas')}
     ${serverModus() ? `<label class="label" for="wCode">Inschrijfcode</label><input type="text" id="wCode" autocomplete="off" autocapitalize="characters">
     <p class="zacht" style="margin:6px 0 0;font-size:14px">Een nieuw account maken kan alleen met een inschrijfcode. Die krijg je van je leerkracht. Thuis oefenen? Dan maakt je ouder een <a href="${VP.basis}">ouderaccount</a>.</p>` : ''}
     <div class="voet"><button class="knop zacht vol" id="wMaak" onclick="nieuwAccount()">Account maken</button></div></div></div>
@@ -5438,6 +6051,15 @@ const OPN_VAK = {
   slim() { if (S && S.niv) startOefen({ modus: 'slim' }); },
   // Slimme Start deel 1 (herhalen): eerst wat op tijd terug moet komen, dan de foutenbank; is er niets, dan gewoon slim oefenen
   herhaal() { if (!S || !S.niv) return; startOefen({ modus: onderhoudDue().length ? 'herhaal' : fbDue().length ? 'fouten' : 'slim' }); },
+  // Slimme Start: de ronde is klaar, maar het blok van 10 minuten loopt nog (opnapp.js opnSlimNaRonde). Na het herhalen
+  // nieuwe stof in het onderdeel dat het meest terugkwam (de motor kiest net boven wat je al kunt); daarna gewoon slim oefenen.
+  verder(vorig) {
+    if (!S || !S.niv) return;
+    const c = vorig && vorig.ctx, tel = {};
+    if (c && (c.modus === 'herhaal' || c.modus === 'fouten')) for (const k of vorig.recent || []) { const d = LD[k] && LD[k].dom; if (d) tel[d] = (tel[d] || 0) + 1; }
+    const dom = Object.keys(tel).sort((a, b) => tel[b] - tel[a])[0];
+    startOefen(dom && DOM[dom] ? { modus: 'domein', dom } : { modus: 'slim' }, vorig && vorig.vormen);
+  },
   // Gratis instaptoets in de app (zie opnapp.js): een anonieme toestand op dit apparaat ('Gast', demo: er gaat niets naar
   // de server), groep of klas kiezen, de instaptoets, daarna dicht. Uitslag: niveau en per domein het niveau van de plaatsing.
   test: {
