@@ -95,7 +95,7 @@ function schilNiveau(g){
 }
 // Adres van een vak, met Slimme Start (?slim=15) of gewoon. In de browser met ?schil=1, zodat het vak de weg terug kent.
 function schilVakUrl(u, slim){
-  const gr = schilGroep(), extra = [slim ? 'slim=15' : '', winkelApp() ? '' : 'schil=1', gr ? 'groep=' + gr : ''].filter(Boolean).join('&');
+  const gr = schilGroep(), extra = [slim ? 'slim=15' + (typeof slim === 'number' ? '&slims=' + slim : '') : '', winkelApp() ? '' : 'schil=1', gr ? 'groep=' + gr : ''].filter(Boolean).join('&');
   const sl = schilSleutel(u), k = sl ? '' : schilKoppelCode(u), nw = k && schilDemoNieuw(schilVakVan(u)), alles = [extra, k ? 'koppel=' + k : '', nw ? 'opnieuw=1' : ''].filter(Boolean).join('&');
   return (alles ? u + (u.indexOf('?') > -1 ? '&' : '?') + alles : u) + (schilMakerHash(u) || (sl ? '#opnk=' + encodeURIComponent(sl) : ''));
 }
@@ -222,6 +222,13 @@ function schilSlimPlan(OPEN, VG){
 // Het startscherm onthoudt die rest voor vandaag (localStorage 'opn-slimrest', alleen op dit apparaat). De grote knop
 // gaat dan verder met alleen die resterende tijd, in hetzelfde vak en hetzelfde deel. De volgende dag weer 10 minuten.
 function schilSlimRestLees(){
+  /* Slimme Start van één vak (15 min) gestopt: de rest per vak voor vandaag, voor "Speel nog 5 min voor een ster" (Sander 27-12).
+     Alleen voor het vak waarvan hier vandaag een kwartier begon (opn-slimvakbezig, < 3 uur); een los adres geeft niets. */
+  const mv = /[?&]slimrest=(\d{1,5})&slimdeel=vak/.exec(location.search);
+  if (mv) { try { const rest = Math.min(900, +mv[1]), vak = JSON.parse(localStorage.getItem('opn-slimvakbezig') || 'null'), o = schilVakResten();
+      if (rest >= 15 && vak && vak.v && Date.now() - (+vak.t || 0) < 3 * 3600000) { o[vak.v] = { d: schilDatum(0), rest }; localStorage.setItem('opn-slimvakrest', JSON.stringify(o)) }
+      history.replaceState(null, '', location.pathname + location.search.replace(/[?&]slimrest=\d+&slimdeel=vak/, '').replace(/^&/, '?') + location.hash) } catch (e) {}
+    return }
   const m = /[?&]slimrest=(\d{1,5})&slimdeel=(herhaal|nieuw)/.exec(location.search);
   if (!m) return;
   try { const rest = Math.min(600, +m[1]), oud = JSON.parse(localStorage.getItem('opn-slimrest') || 'null');
@@ -273,6 +280,9 @@ function schilWeekBalk(){
 }
 // terug uit een vak na de hele Slimme Start: vinkje voor vandaag en een compliment
 let schilSlimVan = '', schilVakFeest = '';
+// rest van een gestopte Slimme Start per vak, alleen van vandaag: { rekenen: { d, rest } } (Sander 27-12)
+function schilVakResten(){ try { const o = JSON.parse(localStorage.getItem('opn-slimvakrest') || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {} } catch (e) { return {} } }
+function schilVakRest(v){ const r = schilVakResten()[v]; return r && r.d === schilDatum(0) && +r.rest >= 15 ? Math.min(900, +r.rest) : 0 }
 // sterren per vak: hoe vaak de Slimme Start van dat vak (15 min) is afgemaakt; telt alleen op, in de kleur van het vak
 function schilVakSterren(){ try { const o = JSON.parse(localStorage.getItem('opn-slimvakster') || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {} } catch (e) { return {} } }
 function schilVakSter(v, naam){ const n = Math.max(0, parseInt(schilVakSterren()[v], 10) || 0), nu = schilVakFeest === v;
@@ -287,7 +297,8 @@ function schilSlimKlaar(){
   // Slimme Start van één vak (15 min) afgemaakt: een ster bij dat vak, los van de grote ster en de weekvinkjes (Sander 25-12)
   if (vak && vak.v && Date.now() - (+vak.t || 0) < 3 * 3600000 && !(begon > +vak.t)) {
     schilSlimVan = ''; schilVakFeest = vak.v;
-    try { const o = schilVakSterren(); o[vak.v] = (o[vak.v] || 0) + 1; localStorage.setItem('opn-slimvakster', JSON.stringify(o)) } catch (e) {}
+    try { const o = schilVakSterren(); o[vak.v] = (o[vak.v] || 0) + 1; localStorage.setItem('opn-slimvakster', JSON.stringify(o));
+      const r = schilVakResten(); delete r[vak.v]; localStorage.setItem('opn-slimvakrest', JSON.stringify(r)) } catch (e) {}
     return true;
   }
   try { localStorage.removeItem('opn-slimrest') } catch (e) {}
@@ -481,7 +492,7 @@ function schilDemoBalk(){
 function schilDemoLeeg(){
     const dm = schilDemo(), open = schilOpen(), nu = Date.now(), links = {};
     try {
-      ['opn-voortgang', 'opn-slimplan', 'opn-koppel-sleutels', 'opn-slimweek', 'opn-slimteller', 'opn-slimlaatst', 'opn-slimdag', 'opn-slimbezig', 'opn-slimrest', 'opn-slimvakbezig', 'opn-slimvakster'].forEach(k => localStorage.removeItem(k));
+      ['opn-voortgang', 'opn-slimplan', 'opn-koppel-sleutels', 'opn-slimweek', 'opn-slimteller', 'opn-slimlaatst', 'opn-slimdag', 'opn-slimbezig', 'opn-slimrest', 'opn-slimvakbezig', 'opn-slimvakster', 'opn-slimvakrest'].forEach(k => localStorage.removeItem(k));
       for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (k && k.indexOf('opn-test-') === 0) localStorage.removeItem(k) }
       // Begrijpend Lezen bewaart op deze site zelf (opn-bl): een proefleerling daar meteen leegmaken
       const bl = JSON.parse(localStorage.getItem('opn-bl') || 'null'); if (bl && bl.gezin && bl.gezin.naam === 'Demo') localStorage.removeItem('opn-bl');
@@ -523,7 +534,7 @@ function schilScherm(){
       <button class="s-vakknop" data-v="${v.id}"><span class="s-vakkop"><img class="s-ic" src="../huisstijl/logo/vak/${v.id}.svg?v=3" alt="" width="48" height="48"><span><b>${esc(v.naam)}</b><small>${open ? schilNiveau(g) : '<svg class="s-slot" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="2.5" y="7" width="11" height="8" rx="2" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg> ' + (VG[v.id] && VG[v.id].n && v.id !== 'typen' ? `Instaptoets: niveau ${VG[v.id].n}` : v.id === 'typen' ? 'Gratis proefles' : 'Gratis instaptoets')}</small></span>${open ? '<span class="s-pijl" aria-hidden="true">→</span>' : ''}</span>
       ${g && g.n < 12 ? `<span class="s-balk" aria-hidden="true"><i data-css="width:${Math.round(g.p)}%"></i></span>` : ''}
       <span class="s-ringen${v.delen.length > 5 ? ' vijf zes' : v.delen.length > 4 ? ' vijf' : ''}">${v.delen.map((d, i) => schilRing(d, i, open, g ? g.d[i] : undefined)).join('')}</span></button>
-      ${open && schilPastBijGroep(v, schilGroep()) ? `<span class="s-slimvakrij"><a class="s-slimvak" href="${esc(schilVakUrl(OPEN[v.id], true))}">${schilKlokSvg()}<span>Slimme Start ${esc(v.naam)} <span class="s-nw">· 15 min</span></span></a>${schilVakSter(v.id, v.naam)}</span>${schilVakFeest === v.id ? `<span class="s-vakfeest" id="sVakFeest" role="status" tabindex="-1">🎉 Goed gedaan! Je hebt een kwartier geoefend.</span>` : ''}` : ''}</div>` }).join('')}</div>
+      ${open && schilPastBijGroep(v, schilGroep()) ? `<span class="s-slimvakrij"><a class="s-slimvak" href="${esc(schilVakUrl(OPEN[v.id], schilVakRest(v.id) || true))}">${schilKlokSvg()}<span>${schilVakRest(v.id) ? `${esc(v.naam)}: speel nog ${Math.max(1, Math.round(schilVakRest(v.id) / 60))} min <span class="s-nw">voor een ster</span>` : `Slimme Start ${esc(v.naam)} <span class="s-nw">· 15 min</span>`}</span></a>${schilVakSter(v.id, v.naam)}</span>${schilVakFeest === v.id ? `<span class="s-vakfeest" id="sVakFeest" role="status" tabindex="-1">🎉 Goed gedaan! Je hebt een kwartier geoefend.</span>` : ''}` : ''}</div>` }).join('')}</div>
     ${DM ? feest : ''}
     <p class="s-privacy"><button class="s-watis" id="sPrivacy">Wat gebeurt er met jouw gegevens?</button></p>
     ${kerstVoet()}`);
