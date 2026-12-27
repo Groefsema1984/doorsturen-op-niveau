@@ -280,7 +280,7 @@
     'Met deze wetten werden Joden in Duitsland tweederangsburgers. Het was een stap in de vervolging die uitliep op de Holocaust.');
   vo('B.9.3', 'Zet deze stappen in de Jodenvervolging in Nederland in de goede volgorde.', ['Joodse ambtenaren worden ontslagen', 'De Februaristaking in Amsterdam', 'Joden moeten een gele ster dragen', 'De treinen vanuit Westerbork naar Auschwitz beginnen te rijden'],
     'Het ontslag van Joodse ambtenaren was in november 1940 en de Februaristaking in 1941. De Jodenster kwam in mei 1942 en de deportaties begonnen in juli 1942.');
-  mc('B.9.3', 'b', 'Wat was deze Februaristaking?', 'Een protest in Amsterdam tegen de razzia’s op Joden', ['Een staking van boeren tegen hoge belastingen', 'Een protest van vrouwen voor kiesrecht', 'Een staking van arbeiders voor hogere lonen'],
+  mc('B.9.3', 'b', 'Wat was deze Februaristaking?', 'Een protest in Amsterdam tegen de razzia’s op Joden', ['Een staking van boeren tegen hoge belastingen', 'Een protest van vrouwen voor kiesrecht', 'Een staking van Amsterdamse arbeiders voor hogere lonen'],
     'Op 25 en 26 februari 1941 legden duizenden mensen het werk neer. Het was het eerste grote openlijke protest tegen de Jodenvervolging in bezet Europa.', { ctx: 'Op 25 februari 1941 legden in Amsterdam duizenden mensen het werk neer. Trams reden niet meer en fabrieken lagen stil.' });
   mc('B.9.4', 'b', 'Wat is collaboratie?', 'Samenwerken met de vijand, zoals de NSB deed', ['Verzet plegen tegen de Duitse bezetter', 'Onderduikers verbergen en eten geven', 'Vluchten naar Engeland om de geallieerden te helpen'],
     'Collaborateurs werkten mee met de Duitse bezetter. Na de oorlog werden velen van hen berecht.');
@@ -637,7 +637,7 @@
     'Op 27 december 1949 (C) droeg Nederland de soevereiniteit over aan Indonesië. Indonesië had zich in 1945 al onafhankelijk verklaard.');
   lt('B.10.2', 't', 'Bij welke letter viel de Berlijnse Muur?', 'D', tb2,
     'De Berlijnse Muur viel in november 1989 (D). Kort daarna kwam er een einde aan de Koude Oorlog.');
-  mc('A.3', 't', 'In welk tijdvak valt het moment bij letter A, het begin van de Eerste Wereldoorlog?', 'Tijd van wereldoorlogen', ['Tijd van burgers en stoommachines', 'Tijd van televisie en computer', 'Tijd van pruiken en revoluties'],
+  mc('A.3', 't', 'In welk tijdvak valt het begin van de Eerste Wereldoorlog?', 'Tijd van wereldoorlogen', ['Tijd van burgers en stoommachines', 'Tijd van televisie en computer', 'Tijd van pruiken en revoluties'],
     'De Eerste Wereldoorlog begon in 1914. Het tijdvak van wereldoorlogen loopt van 1900 tot 1950.', { fig: tb2 });
 
   const kies = { tabel: { titel: 'Wie mocht stemmen voor de Tweede Kamer?', kop: ['Vanaf', 'Kiesrecht voor'], rijen: [['1848', 'mannen die veel belasting betaalden'], ['1887 en 1896', 'meer mannen, met een bepaald inkomen of bezit'], ['1917', 'alle mannen vanaf 25 jaar'], ['1919', 'ook alle vrouwen vanaf 25 jaar']] } };

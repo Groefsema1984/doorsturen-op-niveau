@@ -242,7 +242,7 @@
     if (!t || !B[id]) { T.beeldMis.push(v + ' (' + id + ')'); return; }
     t.beeld = Object.assign({ id, bijschrift }, B[id]);
   };
-  bij('Hoe verklaar je dat?', 'ak-b01', 'Satellietfoto van Egypte en de rivier de Nijl.');
+  bij('Hoe verklaar je dat?', 'ak-b01', 'Satellietfoto van Egypte.');
   bij('Hoe kunnen boeren daar toch gewassen verbouwen?', 'ak-b01', 'Satellietfoto van Egypte en de rivier de Nijl.');
   bij('Waarom komen orkanen vooral in de late zomer en de herfst voor?', 'ak-b03', 'Satellietfoto van orkaan Katrina boven de Golf van Mexico, augustus 2005.');
   bij('Waarom is het rond de evenaar het hele jaar warm?', 'ak-b04', 'Bos in het Amazonegebied ten noorden van Manaus, Brazilië.');
@@ -253,23 +253,23 @@
   bij('Hoe is een rivierdelta, zoals die van de Rijn en de Maas, ontstaan?', 'ak-b09', 'Satellietfoto van de delta van de Ganges en de Brahmaputra.');
   bij('Hoe ontstaat een delta?', 'ak-b09', 'Satellietfoto van de delta van de Ganges en de Brahmaputra.');
   bij('Wat verklaart vooral dat er in Bangladesh zoveel mensen wonen?', 'ak-b09', 'Satellietfoto van de delta van de Ganges en de Brahmaputra in Bangladesh.');
-  bij('Wat waren de Deltawerken?', 'ak-b10', 'De Maeslantkering in de Nieuwe Waterweg bij Hoek van Holland.');
-  bij('Hoe zijn de heuvels van de Veluwe ontstaan?', 'ak-b13', 'Stuifzand op de stuwwal van de Veluwe.');
+  bij('Wat waren de Deltawerken?', 'ak-b10', 'De Maeslantkering.');
+  bij('Hoe zijn de heuvels van de Veluwe ontstaan?', 'ak-b13', 'Stuifzand en dennen op de Veluwe.');
   bij('Welk grondgebruik is typisch voor het veenweidelandschap, bijvoorbeeld rond Gouda?', 'ak-b14', 'De Krimpenerwaard, ten zuiden van Gouda, vanuit een vliegtuig.');
   bij('Wat is een tsunami?', 'ak-b15', 'De tsunami van 26 december 2004 aan de kust van Thailand.');
   bij('Waarom vallen er bij een even sterke aardbeving in een arm land vaak meer doden dan in een rijk land?', 'ak-b16', 'Port-au-Prince in Haïti, vijf dagen na de aardbeving van januari 2010.');
   bij('Welke maatregel beperkt de schade bij aardbevingen?', 'ak-b16', 'Port-au-Prince in Haïti, vijf dagen na de aardbeving van januari 2010.');
   bij('Welke algemene regel helpt dat te verklaren?', 'ak-b17', 'De haven van Rotterdam van boven, 2016.');
   bij('Waarom ligt er bij Rotterdam veel (petro)chemische industrie?', 'ak-b17', 'De haven van Rotterdam van boven, 2016.');
-  bij('Wat is een gevolg van globalisering voor Nederland?', 'ak-b17', 'De haven van Rotterdam van boven, 2016.');
-  bij('Welke maatregel hoort bij Ruimte voor de Rivier?', 'ak-b18', 'De nevengeul van de Waal bij Nijmegen, aangelegd voor Ruimte voor de Rivier.');
+  bij('Wat is een gevolg van globalisering voor Nederland?', 'ak-b17', 'Een groot havengebied van boven, 2016.');
+  bij('Welke maatregel hoort bij Ruimte voor de Rivier?', 'ak-b18', 'Een geul naast de Waal bij Nijmegen.');
   bij('Wat is suburbanisatie?', 'ak-b19', 'Almere in Flevoland, een stad die vanaf 1976 werd gebouwd.');
   bij('Waarom groeiden plaatsen als Almere, Purmerend en Zoetermeer in die tijd zo snel?', 'ak-b19', 'Almere in Flevoland, een stad die vanaf 1976 werd gebouwd.');
   bij('Wat is een oorzaak van files rond de grote steden?', 'ak-b20', 'De snelweg A12 bij Gouda.');
   bij('Bij welke sector hoort een staalfabriek, zoals die in IJmuiden?', 'ak-b21', 'De hoogovens in IJmuiden, 2005.');
   bij('Waarom waren containers zo belangrijk voor de globalisering?', 'ak-b22', 'Containers bij de Europe Container Terminal in Rotterdam, 1985.');
   bij('Wat is globalisering?', 'ak-b22', 'Containers bij de Europe Container Terminal in Rotterdam, 1985.');
-  bij('Waar ligt de toendra?', 'ak-b23', 'Toendra in het noorden van Alaska.');
+  bij('Waar ligt de toendra?', 'ak-b23', 'Een toendralandschap.');
   bij('Waar ligt het heuvellandschap van Nederland, met de Vaalserberg?', 'ak-b24', 'Uitzicht vanaf de uitkijktoren op de Vaalserberg, 2017.');
   bij('Waarom is het in de Sahara zo droog?', 'ak-b25', 'Noord-Afrika en de Sahara, gezien vanuit de ruimte in 1972.');
   bij('Hoe zijn de Alpen ontstaan?', 'ak-b26', 'De Matterhorn in de Alpen, op de grens van Zwitserland en Italië.');

@@ -295,7 +295,7 @@
   bij('Wanneer werd Nederland bevrijd?', 'gs-b33', 'Inwoners van Utrecht vieren de komst van Canadese soldaten.');
   bij('Welke keizer gaf de christenen deze vrijheid?', 'gs-b34', 'Hoofd van een reuzenbeeld van een Romeinse keizer, gemaakt in het begin van de 4e eeuw.');
   bij('Wat veranderde er daardoor voor de christenen in het Romeinse Rijk?', 'gs-b34', 'Hoofd van een reuzenbeeld van keizer Constantijn, begin 4e eeuw.');
-  bij('Welk idee uit het oude Griekenland gebruiken we nog steeds?', 'gs-b35', 'De Pnyx, een heuvel in Athene. In de 5e eeuw v.C. kwamen hier duizenden burgers bijeen.');
+  bij('Welk idee uit het oude Griekenland gebruiken we nog steeds?', 'gs-b35', 'De Pnyx, een heuvel in Athene.');
   bij('Welk idee uit de Griekse oudheid herken je in deze bron?', 'gs-b35', 'De Pnyx, een heuvel in Athene.');
   bij('Wat maakte de ontdekkingsreizen technisch mogelijk?', 'gs-b36', 'Een nagebouwde karveel op de Taag bij Lissabon.');
   bij('Waarom konden Europese schepen rond 1500 verder de oceaan op dan eerder?', 'gs-b36', 'Een nagebouwde karveel op de Taag bij Lissabon.');
@@ -349,9 +349,7 @@
   bij('Welke gebeurtenis hoort bij de tijd van regenten en vorsten (1600-1700)?', 'gs-b71', 'Johan de Witt (1625-1672), raadpensionaris van Holland.');
   bij('Waarin week de Republiek in de 17e eeuw af van landen als Frankrijk?', 'gs-b71', 'Johan de Witt, raadpensionaris van Holland van 1653 tot 1672.');
   bij('Over de emancipatie van vrouwen worden twee uitspraken gedaan. Uitspraak 1: Aletta Jacobs was de eerste vrouw die officieel als student aan een Nederlandse universiteit werd toegelaten. Uitspraak 2: Vrouwen kregen in Nederland in 1848 kiesrecht. Welke uitspraak is juist?', 'gs-b21', 'Aletta Jacobs, gefotografeerd rond 1900.');
-  bij('Welke rol speelde de nationalistische beweging in Indonesië?', 'gs-b23', 'Jakarta, 17 augustus 1945: de proclamatie wordt voorgelezen.');
   bij('Wat betekent ministeriële verantwoordelijkheid, sinds 1848 in de Grondwet?', 'gs-b25', 'Thorbecke, de staatsman die de grondwet van 1848 opstelde.');
-  bij('Wat was deze Februaristaking?', 'gs-b32', 'Het Raamplein in Amsterdam op 25 februari 1941.');
   bij('Over Nederland in de Tweede Wereldoorlog worden twee uitspraken gedaan. Uitspraak 1: Nederland werd in mei 1940 binnengevallen door Duitsland. Uitspraak 2: Het zuiden van Nederland werd in mei 1945 als laatste bevrijd. Welke uitspraak is juist?', 'gs-b33', 'Inwoners van Utrecht vieren de komst van Canadese soldaten.');
   bij('Waarom wordt de Koude Oorlog zo genoemd?', 'gs-b43', 'De VS laten in de Verenigde Naties luchtfoto’s van raketbases op Cuba zien, oktober 1962.');
   bij('Wat was de Koude Oorlog?', 'gs-b19', 'De Berlijnse Muur, gezien vanuit West-Berlijn, 1986.');
@@ -406,7 +404,6 @@
   bij('Zet deze gebeurtenissen uit de Opstand in de goede volgorde.', 'gs-b20', 'Willem van Oranje, rond 1579.');
   bij('Hoe lang regeerde hij?', 'gs-b16', 'Een beeld van keizer Augustus.');
   bij('Waarom bouwden jagers-verzamelaars meestal geen stevige huizen?', 'gs-b10', 'Rotstekening in de grot van Lascaux in Frankrijk.');
-  bij('In welk jaar droeg Nederland de soevereiniteit over aan Indonesië?', 'gs-b75', 'De vlag van Indonesië wordt gehesen in Jakarta, 17 augustus 1945.');
   bij('Hoe hielp de crisis van de jaren dertig Hitler aan de macht?', 'gs-b70', 'Een menigte in Berlijn, januari 1933.');
   bij('Welke organisatie richtten de Verenigde Staten en West-Europese landen daarom in 1949 op als bondgenootschap?', 'gs-b43', 'Een vergadering tijdens de Cubacrisis, 1962.');
   bij('Bij welke traditionele periode, van ongeveer 500 tot 1500, horen deze voorwerpen?', 'gs-b07', 'Een van de eerste gedrukte bijbels.');

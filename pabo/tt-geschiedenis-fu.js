@@ -536,7 +536,7 @@
 "Op 25 februari 1941 legden in Amsterdam duizenden mensen het werk neer. Trams reden niet meer en fabrieken lagen stil.|Wat was deze Februaristaking?|Een protest in Amsterdam tegen de razzia’s op Joden": {
 "Een staking van boeren tegen hoge belastingen": "De staking was in Amsterdam, niet van boeren.",
 "Een protest van vrouwen voor kiesrecht": "Vrouwen hadden al kiesrecht.",
-"Een staking van arbeiders voor hogere lonen": "Het ging om de Jodenvervolging, niet om loon."
+"Een staking van Amsterdamse arbeiders voor hogere lonen": "Het ging om de Jodenvervolging, niet om loon."
 },
 "|Wat is collaboratie?|Samenwerken met de vijand, zoals de NSB deed": {
 "Verzet plegen tegen de Duitse bezetter": "Verzet is juist het tegendeel.",
@@ -1048,7 +1048,7 @@
 "Een verandering in de geschiedenis die heel langzaam verloopt": "Een langzame verandering is een geleidelijke ontwikkeling.",
 "Een gebeurtenis die in de geschiedenis steeds opnieuw op dezelfde manier terugkomt": "Iets wat steeds terugkomt, is een herhaling, geen anachronisme."
 },
-"|In welk tijdvak valt het moment bij letter A, het begin van de Eerste Wereldoorlog?|Tijd van wereldoorlogen": {
+"|In welk tijdvak valt het begin van de Eerste Wereldoorlog?|Tijd van wereldoorlogen": {
 "Tijd van burgers en stoommachines": "Dat tijdvak loopt van 1800 tot 1900; A staat bij 1914.",
 "Tijd van televisie en computer": "Dat tijdvak begint pas in 1950.",
 "Tijd van pruiken en revoluties": "Dat tijdvak hoort bij de 18e eeuw."
