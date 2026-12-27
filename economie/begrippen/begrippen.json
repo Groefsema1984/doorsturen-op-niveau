@@ -1,8 +1,8 @@
 {
  "versie": "2026",
  "vak": "economie",
- "schaal": "vo",
- "toelichting": "niv op de gedeelde schaal: 7-9 = klas 1 t/m 3. dom = domein in de app (K kiezen en kopen, G geld en bank, M markt en prijs, W werk en bedrijf, O de overheid, I Nederland en de wereld).",
+ "schaal": "po-vo",
+ "toelichting": "niv op de gedeelde schaal: 3-6 = groep 5 t/m 8, 7-9 = klas 1 t/m 3. Komt een woord op meer niveaus voor, dan staat hier de uitleg van het laagste niveau. dom = domein in de app (K kiezen en kopen, G geld en bank, M markt en prijs, W werk en bedrijf, O de overheid, I Nederland en de wereld).",
  "begrippen": {
   "aanbieder": {
    "uitleg": "Iemand die iets verkoopt.",
@@ -10,9 +10,17 @@
    "dom": "M",
    "ook": []
   },
+  "aanbieding": {
+   "uitleg": "Iets is voor korte tijd goedkoper.",
+   "niv": 4,
+   "dom": "K",
+   "ook": [
+    "burgerschap"
+   ]
+  },
   "aanbod": {
-   "uitleg": "Hoeveel verkopers willen verkopen bij een prijs.",
-   "niv": 7,
+   "uitleg": "Hoeveel er te koop is.",
+   "niv": 5,
    "dom": "M",
    "ook": []
   },
@@ -46,6 +54,14 @@
    "dom": "G",
    "ook": []
   },
+  "abonnement": {
+   "uitleg": "Vaste betaling elke maand of elk jaar voor een dienst.",
+   "niv": 4,
+   "dom": "G",
+   "ook": [
+    "burgerschap"
+   ]
+  },
   "accijns": {
    "uitleg": "Extra heffing op benzine, alcohol en tabak.",
    "niv": 8,
@@ -53,14 +69,16 @@
    "ook": []
   },
   "achteraf betalen": {
-   "uitleg": "Nu kopen en later het geld overmaken.",
-   "niv": 8,
+   "uitleg": "Nu iets kopen en het geld pas later overmaken.",
+   "niv": 6,
    "dom": "G",
-   "ook": []
+   "ook": [
+    "burgerschap"
+   ]
   },
   "aflossen": {
-   "uitleg": "Een lening terugbetalen.",
-   "niv": 7,
+   "uitleg": "Een lening in stukjes terugbetalen.",
+   "niv": 6,
    "dom": "G",
    "ook": []
   },
@@ -70,10 +88,32 @@
    "dom": "W",
    "ook": []
   },
+  "afspraak": {
+   "uitleg": "Samen iets beslissen en je eraan houden.",
+   "niv": 4,
+   "dom": "G",
+   "ook": [
+    "burgerschap"
+   ]
+  },
   "aftrekpost": {
    "uitleg": "Bedrag waardoor je belastbaar inkomen lager wordt.",
    "niv": 9,
    "dom": "O",
+   "ook": []
+  },
+  "afval": {
+   "uitleg": "Wat je weggooit.",
+   "niv": 5,
+   "dom": "I",
+   "ook": [
+    "burgerschap"
+   ]
+  },
+  "afwegen": {
+   "uitleg": "Voordelen en nadelen naast elkaar leggen.",
+   "niv": 6,
+   "dom": "K",
    "ook": []
   },
   "afzet": {
@@ -96,7 +136,7 @@
   },
   "ambtenaar": {
    "uitleg": "Iemand die voor de overheid werkt.",
-   "niv": 7,
+   "niv": 6,
    "dom": "O",
    "ook": []
   },
@@ -110,7 +150,9 @@
    "uitleg": "Basisinkomen van de overheid voor ouderen.",
    "niv": 7,
    "dom": "O",
-   "ook": []
+   "ook": [
+    "burgerschap"
+   ]
   },
   "appreciatie": {
    "uitleg": "Een munt wordt meer waard door vraag en aanbod.",
@@ -128,7 +170,9 @@
    "uitleg": "Meer werken levert nauwelijks extra geld op.",
    "niv": 9,
    "dom": "O",
-   "ook": []
+   "ook": [
+    "burgerschap"
+   ]
   },
   "assortiment": {
    "uitleg": "Alle producten die een winkel verkoopt.",
@@ -160,6 +204,18 @@
    "dom": "W",
    "ook": []
   },
+  "bankpas": {
+   "uitleg": "Kaart waarmee je in de winkel betaalt.",
+   "niv": 3,
+   "dom": "G",
+   "ook": []
+  },
+  "bankrekening": {
+   "uitleg": "Plek waar jouw geld veilig wordt bijgehouden.",
+   "niv": 3,
+   "dom": "G",
+   "ook": []
+  },
   "bankrun": {
    "uitleg": "Veel klanten halen tegelijk hun geld weg.",
    "niv": 9,
@@ -185,14 +241,14 @@
    "ook": []
   },
   "bedenktijd": {
-   "uitleg": "Dagen waarin je een aankoop op afstand mag terugdraaien.",
-   "niv": 8,
+   "uitleg": "Dagen waarin je een online aankoop mag terugsturen.",
+   "niv": 6,
    "dom": "K",
    "ook": []
   },
   "begroting": {
    "uitleg": "Plan van je inkomsten en uitgaven.",
-   "niv": 7,
+   "niv": 5,
    "dom": "G",
    "ook": []
   },
@@ -202,16 +258,30 @@
    "dom": "O",
    "ook": []
   },
-  "belasting": {
-   "uitleg": "Verplichte betaling aan de overheid.",
-   "niv": 7,
-   "dom": "O",
+  "behoefte": {
+   "uitleg": "Alles wat mensen nodig hebben of willen hebben.",
+   "niv": 6,
+   "dom": "K",
    "ook": []
+  },
+  "belasting": {
+   "uitleg": "Verplichte betaling aan de overheid voor dingen van ons allemaal.",
+   "niv": 5,
+   "dom": "O",
+   "ook": [
+    "burgerschap"
+   ]
   },
   "belastingdienst": {
    "uitleg": "Organisatie die geld int voor het Rijk.",
    "niv": 7,
    "dom": "O",
+   "ook": []
+  },
+  "beroep": {
+   "uitleg": "Werk dat iemand geleerd heeft.",
+   "niv": 3,
+   "dom": "W",
    "ook": []
   },
   "beroepsbevolking": {
@@ -236,6 +306,20 @@
    "uitleg": "Laatste vangnet als je geen ander inkomen hebt.",
    "niv": 8,
    "dom": "O",
+   "ook": [
+    "burgerschap"
+   ]
+  },
+  "biljetten": {
+   "uitleg": "Papiergeld van 5 euro of meer.",
+   "niv": 3,
+   "dom": "G",
+   "ook": []
+  },
+  "bon": {
+   "uitleg": "Papiertje waarop staat wat je hebt betaald.",
+   "niv": 3,
+   "dom": "K",
    "ook": []
   },
   "break-evenpunt": {
@@ -263,10 +347,20 @@
    "ook": []
   },
   "btw": {
-   "uitleg": "Heffing die bij bijna elke aankoop in de prijs zit.",
-   "niv": 7,
+   "uitleg": "Belasting die je betaalt bij het kopen van spullen en diensten.",
+   "niv": 6,
    "dom": "O",
-   "ook": []
+   "ook": [
+    "burgerschap"
+   ]
+  },
+  "budget": {
+   "uitleg": "Het bedrag dat je voor iets kunt uitgeven.",
+   "niv": 4,
+   "dom": "G",
+   "ook": [
+    "burgerschap"
+   ]
   },
   "budgetlijn": {
    "uitleg": "Lijn met alles wat je van twee producten kunt betalen.",
@@ -276,8 +370,14 @@
   },
   "buffer": {
    "uitleg": "Spaargeld voor onverwachte kosten.",
-   "niv": 7,
+   "niv": 6,
    "dom": "G",
+   "ook": []
+  },
+  "buitenland": {
+   "uitleg": "Alle landen behalve je eigen land.",
+   "niv": 4,
+   "dom": "I",
    "ook": []
   },
   "bv": {
@@ -290,7 +390,9 @@
    "uitleg": "Afspraken over werk voor een hele bedrijfstak of een groot bedrijf.",
    "niv": 8,
    "dom": "W",
-   "ook": []
+   "ook": [
+    "burgerschap"
+   ]
   },
   "chartaal geld": {
    "uitleg": "Munten en biljetten.",
@@ -302,7 +404,9 @@
    "uitleg": "Systeem waarin materialen steeds opnieuw worden gebruikt.",
    "niv": 8,
    "dom": "I",
-   "ook": []
+   "ook": [
+    "burgerschap"
+   ]
   },
   "collectief belang": {
    "uitleg": "Voordeel voor de hele groep.",
@@ -320,6 +424,12 @@
    "uitleg": "Iets voor iedereen dat de overheid regelt.",
    "niv": 7,
    "dom": "O",
+   "ook": []
+  },
+  "collega": {
+   "uitleg": "Iemand die bij hetzelfde bedrijf werkt.",
+   "niv": 3,
+   "dom": "W",
    "ook": []
   },
   "commerciële reclame": {
@@ -348,7 +458,7 @@
   },
   "concurrent": {
    "uitleg": "Ander bedrijf dat dezelfde klanten wil.",
-   "niv": 7,
+   "niv": 6,
    "dom": "M",
    "ook": []
   },
@@ -373,6 +483,12 @@
   "consumptie": {
    "uitleg": "Goederen en diensten gebruiken.",
    "niv": 7,
+   "dom": "I",
+   "ook": []
+  },
+  "container": {
+   "uitleg": "Grote metalen bak voor spullen op een schip.",
+   "niv": 5,
    "dom": "I",
    "ook": []
   },
@@ -410,7 +526,9 @@
    "uitleg": "De klanten op wie een bedrijf zich richt.",
    "niv": 8,
    "dom": "K",
-   "ook": []
+   "ook": [
+    "burgerschap"
+   ]
   },
   "doorvoer": {
    "uitleg": "Goederen gaan via ons land naar een ander land.",
@@ -419,10 +537,12 @@
    "ook": []
   },
   "duurzaam": {
-   "uitleg": "Goed voor nu en voor mensen die na ons komen.",
-   "niv": 7,
+   "uitleg": "Zo leven dat de aarde later nog goed is.",
+   "niv": 6,
    "dom": "I",
-   "ook": []
+   "ook": [
+    "burgerschap"
+   ]
   },
   "economische groei": {
    "uitleg": "De productie van een land neemt toe.",
@@ -435,6 +555,14 @@
    "niv": 8,
    "dom": "W",
    "ook": []
+  },
+  "eerlijke handel": {
+   "uitleg": "Kopen en verkopen waarbij de makers een redelijke prijs krijgen.",
+   "niv": 6,
+   "dom": "I",
+   "ook": [
+    "burgerschap"
+   ]
   },
   "eigen risico": {
    "uitleg": "Deel van de schade dat je zelf betaalt.",
@@ -452,19 +580,25 @@
    "uitleg": "Voordeel voor alleen jezelf.",
    "niv": 8,
    "dom": "K",
-   "ook": []
+   "ook": [
+    "burgerschap"
+   ]
   },
   "emissiehandel": {
    "uitleg": "Bedrijven kopen en verkopen rechten om uit te stoten.",
    "niv": 9,
    "dom": "I",
-   "ook": []
+   "ook": [
+    "burgerschap"
+   ]
   },
   "europese unie": {
    "uitleg": "Groep van 27 landen die nauw samenwerken.",
    "niv": 7,
    "dom": "I",
-   "ook": []
+   "ook": [
+    "burgerschap"
+   ]
   },
   "eurozone": {
    "uitleg": "Landen met dezelfde Europese munt.",
@@ -479,8 +613,8 @@
    "ook": []
   },
   "export": {
-   "uitleg": "Goederen en diensten verkopen aan andere landen.",
-   "niv": 7,
+   "uitleg": "Spullen verkopen aan een ander land.",
+   "niv": 6,
    "dom": "I",
    "ook": []
   },
@@ -488,6 +622,12 @@
    "uitleg": "Gevolg voor anderen dat niet in de prijs zit.",
    "niv": 8,
    "dom": "I",
+   "ook": []
+  },
+  "fabriek": {
+   "uitleg": "Gebouw waar machines spullen maken.",
+   "niv": 5,
+   "dom": "W",
    "ook": []
   },
   "fair trade": {
@@ -515,15 +655,23 @@
    "ook": []
   },
   "garantie": {
-   "uitleg": "Belofte dat een kapot product wordt hersteld of vervangen.",
-   "niv": 8,
+   "uitleg": "Belofte dat de winkel iets maakt of vervangt als het vanzelf stukgaat.",
+   "niv": 6,
    "dom": "K",
    "ook": []
   },
   "gemeente": {
-   "uitleg": "Laag van de overheid die het dichtst bij je staat.",
-   "niv": 7,
+   "uitleg": "Bestuur van een dorp of stad.",
+   "niv": 5,
    "dom": "O",
+   "ook": [
+    "burgerschap"
+   ]
+  },
+  "gevolg": {
+   "uitleg": "Wat er door een keuze gebeurt.",
+   "niv": 4,
+   "dom": "K",
    "ook": []
   },
   "giraal geld": {
@@ -544,15 +692,37 @@
    "dom": "K",
    "ook": []
   },
+  "gratis": {
+   "uitleg": "Je hoeft er geen geld voor te geven.",
+   "niv": 3,
+   "dom": "K",
+   "ook": []
+  },
   "greenwashing": {
    "uitleg": "Een bedrijf doet zich groener voor dan het is.",
    "niv": 9,
    "dom": "I",
-   "ook": []
+   "ook": [
+    "burgerschap"
+   ]
+  },
+  "groepsdruk": {
+   "uitleg": "Het gevoel dat je mee moet doen met anderen.",
+   "niv": 5,
+   "dom": "K",
+   "ook": [
+    "burgerschap"
+   ]
   },
   "grondstof": {
-   "uitleg": "Materiaal waar je een product van maakt.",
-   "niv": 7,
+   "uitleg": "Materiaal uit de natuur, zoals hout of katoen.",
+   "niv": 5,
+   "dom": "W",
+   "ook": []
+  },
+  "handel": {
+   "uitleg": "Kopen en verkopen van spullen.",
+   "niv": 5,
    "dom": "I",
    "ook": []
   },
@@ -568,17 +738,37 @@
    "dom": "I",
    "ook": []
   },
+  "haven": {
+   "uitleg": "Plek waar schepen laden en lossen.",
+   "niv": 5,
+   "dom": "I",
+   "ook": []
+  },
   "heffingskorting": {
    "uitleg": "Bedrag dat van je te betalen belasting af gaat.",
    "niv": 9,
    "dom": "O",
    "ook": []
   },
+  "herinnering": {
+   "uitleg": "Bericht dat je nog niet hebt betaald.",
+   "niv": 6,
+   "dom": "G",
+   "ook": []
+  },
+  "herkomst": {
+   "uitleg": "De plek waar iets vandaan komt.",
+   "niv": 4,
+   "dom": "I",
+   "ook": []
+  },
   "herverdeling": {
    "uitleg": "Geld gaat via de overheid van hoge naar lage inkomens.",
    "niv": 9,
    "dom": "O",
-   "ook": []
+   "ook": [
+    "burgerschap"
+   ]
   },
   "heterogeen product": {
    "uitleg": "In de ogen van de koper verschillend per aanbieder.",
@@ -611,16 +801,18 @@
    "ook": []
   },
   "import": {
-   "uitleg": "Goederen en diensten kopen uit andere landen.",
-   "niv": 7,
+   "uitleg": "Spullen kopen uit een ander land.",
+   "niv": 6,
    "dom": "I",
    "ook": []
   },
   "impulsaankoop": {
-   "uitleg": "Iets kopen zonder plan, op gevoel.",
-   "niv": 8,
+   "uitleg": "Iets kopen zonder erover na te denken.",
+   "niv": 5,
    "dom": "K",
-   "ook": []
+   "ook": [
+    "burgerschap"
+   ]
   },
   "incidentele uitgave": {
    "uitleg": "Grote aankoop die je af en toe doet.",
@@ -638,7 +830,9 @@
    "uitleg": "Gemiddelde stijging van de prijzen.",
    "niv": 8,
    "dom": "G",
-   "ook": []
+   "ook": [
+    "burgerschap"
+   ]
   },
   "informele sector": {
    "uitleg": "Werk dat niet bij de overheid bekend is.",
@@ -646,11 +840,27 @@
    "dom": "I",
    "ook": []
   },
+  "ingrediënten": {
+   "uitleg": "Alles wat je nodig hebt om eten te maken.",
+   "niv": 4,
+   "dom": "W",
+   "ook": []
+  },
+  "inkomsten": {
+   "uitleg": "Geld dat je krijgt, zoals zakgeld.",
+   "niv": 3,
+   "dom": "G",
+   "ook": [
+    "burgerschap"
+   ]
+  },
   "inkomstenbelasting": {
    "uitleg": "Heffing over wat je verdient.",
    "niv": 8,
    "dom": "O",
-   "ook": []
+   "ook": [
+    "burgerschap"
+   ]
   },
   "inkoopprijs": {
    "uitleg": "Bedrag dat een winkel zelf voor een product betaalt.",
@@ -662,6 +872,14 @@
    "uitleg": "Vrij verkeer van goederen, diensten, geld en mensen in de EU.",
    "niv": 8,
    "dom": "I",
+   "ook": [
+    "burgerschap"
+   ]
+  },
+  "investeren": {
+   "uitleg": "Nu geld uitgeven om later meer te verdienen.",
+   "niv": 6,
+   "dom": "W",
    "ook": []
   },
   "invoerrechten": {
@@ -682,22 +900,64 @@
    "dom": "K",
    "ook": []
   },
+  "keus": {
+   "uitleg": "Er is meer dan één mogelijkheid.",
+   "niv": 6,
+   "dom": "M",
+   "ook": []
+  },
+  "kiezen": {
+   "uitleg": "Het ene nemen en het andere laten.",
+   "niv": 3,
+   "dom": "K",
+   "ook": [
+    "burgerschap"
+   ]
+  },
   "kinderbijslag": {
    "uitleg": "Bijdrage voor ouders in de kosten van opvoeden.",
    "niv": 7,
    "dom": "O",
+   "ook": [
+    "burgerschap"
+   ]
+  },
+  "klant": {
+   "uitleg": "Iemand die iets koopt in een winkel.",
+   "niv": 3,
+   "dom": "K",
+   "ook": []
+  },
+  "klus": {
+   "uitleg": "Klein werkje dat je voor iemand doet.",
+   "niv": 3,
+   "dom": "W",
    "ook": []
   },
   "koopkracht": {
    "uitleg": "Hoeveel goederen en diensten je van je inkomen kunt betalen.",
    "niv": 8,
    "dom": "G",
-   "ook": []
+   "ook": [
+    "burgerschap"
+   ]
   },
   "koopovereenkomst": {
    "uitleg": "Afspraak waarbij de een levert en de ander betaalt.",
    "niv": 8,
    "dom": "K",
+   "ook": []
+  },
+  "korting": {
+   "uitleg": "Bedrag dat van de prijs af gaat.",
+   "niv": 5,
+   "dom": "K",
+   "ook": []
+  },
+  "kosten": {
+   "uitleg": "Geld dat je uitgeeft om iets te maken of te verkopen.",
+   "niv": 4,
+   "dom": "W",
    "ook": []
   },
   "krappe arbeidsmarkt": {
@@ -706,9 +966,41 @@
    "dom": "W",
    "ook": []
   },
+  "kwaliteit": {
+   "uitleg": "Hoe goed iets gemaakt is.",
+   "niv": 6,
+   "dom": "M",
+   "ook": []
+  },
+  "label": {
+   "uitleg": "Kaartje met het land en de stof.",
+   "niv": 4,
+   "dom": "I",
+   "ook": []
+  },
+  "leefbaar": {
+   "uitleg": "Fijn en veilig om te wonen.",
+   "niv": 6,
+   "dom": "I",
+   "ook": []
+  },
+  "lenen": {
+   "uitleg": "Geld krijgen dat je later terug moet betalen.",
+   "niv": 4,
+   "dom": "G",
+   "ook": [
+    "burgerschap"
+   ]
+  },
+  "leverancier": {
+   "uitleg": "Bedrijf dat spullen aan winkels verkoopt.",
+   "niv": 5,
+   "dom": "W",
+   "ook": []
+  },
   "loon": {
-   "uitleg": "Beloning voor arbeid.",
-   "niv": 7,
+   "uitleg": "Wat je verdient als je werkt.",
+   "niv": 3,
    "dom": "W",
    "ook": []
   },
@@ -731,8 +1023,8 @@
    "ook": []
   },
   "markt": {
-   "uitleg": "Vragers en aanbieders van een product samen.",
-   "niv": 7,
+   "uitleg": "Kopers en verkopers van iets samen.",
+   "niv": 5,
    "dom": "M",
    "ook": []
   },
@@ -764,6 +1056,14 @@
    "uitleg": "Naam of logo waaraan je een product herkent.",
    "niv": 7,
    "dom": "K",
+   "ook": [
+    "burgerschap"
+   ]
+  },
+  "milieu": {
+   "uitleg": "De natuur, het water en de lucht om ons heen.",
+   "niv": 5,
+   "dom": "I",
    "ook": []
   },
   "misleidende reclame": {
@@ -796,6 +1096,18 @@
    "dom": "I",
    "ook": []
   },
+  "munten": {
+   "uitleg": "Rond geld van metaal.",
+   "niv": 3,
+   "dom": "G",
+   "ook": []
+  },
+  "nadeel": {
+   "uitleg": "Reden om iets liever niet te kiezen.",
+   "niv": 4,
+   "dom": "K",
+   "ook": []
+  },
   "nettoloon": {
    "uitleg": "Bedrag dat je echt op je rekening krijgt.",
    "niv": 8,
@@ -812,6 +1124,12 @@
    "uitleg": "Inkomensverschillen kleiner maken.",
    "niv": 9,
    "dom": "O",
+   "ook": []
+  },
+  "nodig": {
+   "uitleg": "Je kunt er niet goed zonder.",
+   "niv": 3,
+   "dom": "K",
    "ook": []
   },
   "nudge": {
@@ -840,7 +1158,7 @@
   },
   "ondernemer": {
    "uitleg": "Iemand met een eigen bedrijf.",
-   "niv": 7,
+   "niv": 6,
    "dom": "W",
    "ook": []
   },
@@ -862,10 +1180,46 @@
    "dom": "I",
    "ook": []
   },
+  "oogst": {
+   "uitleg": "Alles wat een boer van het land haalt.",
+   "niv": 5,
+   "dom": "M",
+   "ook": []
+  },
+  "oorzaak": {
+   "uitleg": "Waardoor iets gebeurt.",
+   "niv": 6,
+   "dom": "M",
+   "ook": []
+  },
+  "opbrengst": {
+   "uitleg": "Al het geld dat je met verkopen binnenkrijgt.",
+   "niv": 4,
+   "dom": "W",
+   "ook": []
+  },
+  "openbaar": {
+   "uitleg": "Voor iedereen bedoeld.",
+   "niv": 5,
+   "dom": "O",
+   "ook": []
+  },
+  "opleiding": {
+   "uitleg": "Lessen volgen voor een beroep.",
+   "niv": 5,
+   "dom": "W",
+   "ook": []
+  },
   "opzegtermijn": {
    "uitleg": "Periode tussen stoppen aanvragen en echt stoppen.",
    "niv": 9,
    "dom": "K",
+   "ook": []
+  },
+  "overheid": {
+   "uitleg": "Bestuur van het land, de provincies en de gemeenten.",
+   "niv": 5,
+   "dom": "O",
    "ook": []
   },
   "overschot": {
@@ -886,17 +1240,53 @@
    "dom": "O",
    "ook": []
   },
+  "personeel": {
+   "uitleg": "Alle mensen die bij een bedrijf werken.",
+   "niv": 6,
+   "dom": "W",
+   "ook": []
+  },
+  "pincode": {
+   "uitleg": "Geheim getal dat bij je pas hoort.",
+   "niv": 3,
+   "dom": "G",
+   "ook": []
+  },
+  "pinnen": {
+   "uitleg": "Betalen met je bankpas.",
+   "niv": 3,
+   "dom": "K",
+   "ook": [
+    "burgerschap"
+   ]
+  },
   "polis": {
    "uitleg": "Bewijs van je verzekering.",
    "niv": 8,
    "dom": "G",
    "ook": []
   },
+  "politie": {
+   "uitleg": "Mensen die letten op veiligheid en regels.",
+   "niv": 5,
+   "dom": "O",
+   "ook": [
+    "burgerschap"
+   ]
+  },
   "premie": {
    "uitleg": "Bedrag dat je betaalt om verzekerd te zijn.",
    "niv": 8,
    "dom": "G",
    "ook": []
+  },
+  "prijs": {
+   "uitleg": "Bedrag dat je voor iets betaalt.",
+   "niv": 3,
+   "dom": "K",
+   "ook": [
+    "burgerschap"
+   ]
   },
   "prijsdiscriminatie": {
    "uitleg": "Klanten betalen verschillende bedragen voor hetzelfde.",
@@ -932,7 +1322,9 @@
    "uitleg": "Dag waarop het kabinet de plannen voor volgend jaar toont.",
    "niv": 8,
    "dom": "O",
-   "ook": []
+   "ook": [
+    "burgerschap"
+   ]
   },
   "prioriteit": {
    "uitleg": "Wat voor jou het eerst komt.",
@@ -988,11 +1380,21 @@
    "dom": "I",
    "ook": []
   },
+  "reclame": {
+   "uitleg": "Boodschap die wil dat je iets koopt.",
+   "niv": 4,
+   "dom": "K",
+   "ook": [
+    "burgerschap"
+   ]
+  },
   "recyclen": {
-   "uitleg": "Van afval nieuwe grondstof maken.",
-   "niv": 7,
+   "uitleg": "Van oud materiaal of afval nieuwe spullen maken.",
+   "niv": 5,
    "dom": "I",
-   "ook": []
+   "ook": [
+    "burgerschap"
+   ]
   },
   "reële rente": {
    "uitleg": "Spaaropbrengst na aftrek van de inflatie.",
@@ -1001,15 +1403,23 @@
    "ook": []
   },
   "rente": {
-   "uitleg": "Vergoeding voor het lenen of sparen van geld.",
-   "niv": 7,
+   "uitleg": "Extra geld dat je betaalt bij lenen of krijgt bij sparen.",
+   "niv": 5,
    "dom": "G",
-   "ook": []
+   "ook": [
+    "burgerschap"
+   ]
   },
   "rente op rente": {
    "uitleg": "Ook over eerdere spaaropbrengst krijg je een vergoeding.",
    "niv": 8,
    "dom": "G",
+   "ook": []
+  },
+  "repareren": {
+   "uitleg": "Iets wat kapot is weer maken.",
+   "niv": 5,
+   "dom": "I",
    "ook": []
   },
   "reserveren": {
@@ -1024,6 +1434,12 @@
    "dom": "W",
    "ook": []
   },
+  "ruilen": {
+   "uitleg": "Iets terugbrengen en er iets anders voor krijgen.",
+   "niv": 6,
+   "dom": "K",
+   "ook": []
+  },
   "ruilmiddel": {
    "uitleg": "Functie van geld bij het betalen.",
    "niv": 7,
@@ -1032,8 +1448,20 @@
   },
   "saldo": {
    "uitleg": "Bedrag dat op je rekening staat.",
-   "niv": 7,
+   "niv": 5,
    "dom": "G",
+   "ook": []
+  },
+  "samenwerken": {
+   "uitleg": "Met anderen iets doen of maken.",
+   "niv": 4,
+   "dom": "W",
+   "ook": []
+  },
+  "schaars": {
+   "uitleg": "Er is minder van dan mensen willen.",
+   "niv": 5,
+   "dom": "M",
    "ook": []
   },
   "schaarste": {
@@ -1041,6 +1469,20 @@
    "niv": 7,
    "dom": "K",
    "ook": []
+  },
+  "schade": {
+   "uitleg": "Iets is kapot en dat kost geld.",
+   "niv": 6,
+   "dom": "G",
+   "ook": []
+  },
+  "schuld": {
+   "uitleg": "Geld dat je nog moet terugbetalen.",
+   "niv": 4,
+   "dom": "G",
+   "ook": [
+    "burgerschap"
+   ]
   },
   "schuldhulpverlening": {
    "uitleg": "Steun van de gemeente bij grote betalingsproblemen.",
@@ -1052,6 +1494,12 @@
    "uitleg": "Fabrieken en bouw.",
    "niv": 7,
    "dom": "W",
+   "ook": []
+  },
+  "service": {
+   "uitleg": "Hulp die je als klant krijgt.",
+   "niv": 6,
+   "dom": "M",
    "ook": []
   },
   "sociaal dilemma": {
@@ -1070,7 +1518,29 @@
    "uitleg": "Gezonde en zieke mensen betalen samen.",
    "niv": 9,
    "dom": "G",
+   "ook": [
+    "burgerschap"
+   ]
+  },
+  "solliciteren": {
+   "uitleg": "Vragen of je ergens mag komen werken.",
+   "niv": 6,
+   "dom": "W",
    "ook": []
+  },
+  "spaardoel": {
+   "uitleg": "Iets waarvoor je geld opzijlegt.",
+   "niv": 3,
+   "dom": "G",
+   "ook": []
+  },
+  "sparen": {
+   "uitleg": "Geld bewaren voor later.",
+   "niv": 3,
+   "dom": "G",
+   "ook": [
+    "burgerschap"
+   ]
   },
   "spreiding": {
    "uitleg": "Je geld verdelen over verschillende beleggingen.",
@@ -1085,8 +1555,8 @@
    "ook": []
   },
   "subsidie": {
-   "uitleg": "Geld van de overheid om iets te stimuleren.",
-   "niv": 8,
+   "uitleg": "Geld van de overheid om iets mogelijk te maken.",
+   "niv": 6,
    "dom": "O",
    "ook": []
   },
@@ -1098,7 +1568,7 @@
   },
   "tekort": {
    "uitleg": "Je geeft meer uit dan er binnenkomt.",
-   "niv": 7,
+   "niv": 5,
    "dom": "G",
    "ook": []
   },
@@ -1118,13 +1588,29 @@
    "uitleg": "Bijdrage van het Rijk aan bijvoorbeeld huur of zorg.",
    "niv": 7,
    "dom": "O",
-   "ook": []
+   "ook": [
+    "burgerschap"
+   ]
   },
   "toetredingsdrempel": {
    "uitleg": "Iets wat het voor nieuwe bedrijven moeilijk maakt om te beginnen.",
    "niv": 9,
    "dom": "M",
    "ook": []
+  },
+  "tweedehands": {
+   "uitleg": "Al eerder van iemand anders geweest.",
+   "niv": 5,
+   "dom": "I",
+   "ook": []
+  },
+  "uitgaven": {
+   "uitleg": "Geld dat weggaat als je iets koopt of betaalt.",
+   "niv": 3,
+   "dom": "G",
+   "ook": [
+    "burgerschap"
+   ]
   },
   "uitkering": {
    "uitleg": "Geld van de overheid voor wie geen of te weinig loon heeft.",
@@ -1134,7 +1620,7 @@
   },
   "vacature": {
    "uitleg": "Baan waarvoor een bedrijf iemand zoekt.",
-   "niv": 8,
+   "niv": 6,
    "dom": "W",
    "ook": []
   },
@@ -1142,7 +1628,9 @@
    "uitleg": "Vereniging die opkomt voor mensen in loondienst.",
    "niv": 8,
    "dom": "W",
-   "ook": []
+   "ook": [
+    "burgerschap"
+   ]
   },
   "vangnet": {
    "uitleg": "Regeling die voorkomt dat je zonder inkomen zit.",
@@ -1154,6 +1642,12 @@
    "uitleg": "Uitgaven die stijgen als je meer maakt.",
    "niv": 8,
    "dom": "W",
+   "ook": []
+  },
+  "vaste klant": {
+   "uitleg": "Iemand die steeds bij dezelfde winkel koopt.",
+   "niv": 6,
+   "dom": "M",
    "ook": []
   },
   "vaste kosten": {
@@ -1168,6 +1662,18 @@
    "dom": "G",
    "ook": []
   },
+  "vaste uitgaven": {
+   "uitleg": "Bedragen die elke maand terugkomen.",
+   "niv": 5,
+   "dom": "G",
+   "ook": []
+  },
+  "vergelijken": {
+   "uitleg": "Kijken wat gelijk is en wat anders.",
+   "niv": 4,
+   "dom": "K",
+   "ook": []
+  },
   "vergrijzing": {
    "uitleg": "Het aandeel ouderen in de bevolking groeit.",
    "niv": 9,
@@ -1175,8 +1681,8 @@
    "ook": []
   },
   "verlies": {
-   "uitleg": "De kosten zijn hoger dan de verkoopopbrengst.",
-   "niv": 7,
+   "uitleg": "Je kosten zijn hoger dan je opbrengst.",
+   "niv": 4,
    "dom": "W",
    "ook": []
   },
@@ -1184,6 +1690,18 @@
    "uitleg": "Wat iemand echt bezit als alle leningen eraf zijn.",
    "niv": 9,
    "dom": "G",
+   "ook": []
+  },
+  "verspilling": {
+   "uitleg": "Iets weggooien dat nog goed is.",
+   "niv": 6,
+   "dom": "I",
+   "ook": []
+  },
+  "vervoer": {
+   "uitleg": "Spullen van de ene naar de andere plek brengen.",
+   "niv": 4,
+   "dom": "I",
    "ook": []
   },
   "verzonken kosten": {
@@ -1196,7 +1714,9 @@
    "uitleg": "Sociale regeling voor iedereen die hier woont.",
    "niv": 8,
    "dom": "O",
-   "ook": []
+   "ook": [
+    "burgerschap"
+   ]
   },
   "volledige mededinging": {
    "uitleg": "Heel veel aanbieders van precies hetzelfde product.",
@@ -1204,9 +1724,27 @@
    "dom": "M",
    "ook": []
   },
+  "voordeel": {
+   "uitleg": "Iets goeds aan een keuze.",
+   "niv": 4,
+   "dom": "K",
+   "ook": []
+  },
+  "voorraad": {
+   "uitleg": "Spullen die een winkel nog heeft liggen.",
+   "niv": 6,
+   "dom": "M",
+   "ook": []
+  },
+  "voorwaarden": {
+   "uitleg": "Regels die bij een koop of actie horen.",
+   "niv": 5,
+   "dom": "K",
+   "ook": []
+  },
   "vraag": {
-   "uitleg": "Hoeveel kopers willen kopen bij een prijs.",
-   "niv": 7,
+   "uitleg": "Hoeveel mensen iets willen kopen.",
+   "niv": 5,
    "dom": "M",
    "ook": []
   },
@@ -1240,6 +1778,14 @@
    "dom": "I",
    "ook": []
   },
+  "vrijwilliger": {
+   "uitleg": "Iemand die helpt zonder loon.",
+   "niv": 4,
+   "dom": "W",
+   "ook": [
+    "burgerschap"
+   ]
+  },
   "webwinkel": {
    "uitleg": "Bedrijf dat online verkoopt.",
    "niv": 7,
@@ -1252,15 +1798,21 @@
    "dom": "I",
    "ook": []
   },
+  "wens": {
+   "uitleg": "Iets wat je graag wilt hebben.",
+   "niv": 3,
+   "dom": "K",
+   "ook": []
+  },
   "werkgever": {
-   "uitleg": "Iemand die personeel in dienst heeft.",
-   "niv": 7,
+   "uitleg": "Bedrijf of persoon die loon betaalt.",
+   "niv": 5,
    "dom": "W",
    "ook": []
   },
   "werknemer": {
-   "uitleg": "Iemand die in dienst is bij een baas.",
-   "niv": 7,
+   "uitleg": "Iemand die voor loon bij een ander werkt.",
+   "niv": 5,
    "dom": "W",
    "ook": []
   },
@@ -1268,12 +1820,20 @@
    "uitleg": "Sociale regeling voor mensen in loondienst.",
    "niv": 8,
    "dom": "O",
-   "ook": []
+   "ook": [
+    "burgerschap"
+   ]
   },
   "winst": {
-   "uitleg": "Wat overblijft als alle kosten betaald zijn.",
-   "niv": 7,
+   "uitleg": "Wat overblijft als je de kosten eraf haalt.",
+   "niv": 4,
    "dom": "W",
+   "ook": []
+  },
+  "wisselgeld": {
+   "uitleg": "Wat je terugkrijgt als je te veel geeft.",
+   "niv": 3,
+   "dom": "K",
    "ook": []
   },
   "wisselkoers": {
@@ -1286,6 +1846,14 @@
    "uitleg": "Tijdelijk inkomen als je je baan verliest.",
    "niv": 8,
    "dom": "O",
+   "ook": [
+    "burgerschap"
+   ]
+  },
+  "zakgeld": {
+   "uitleg": "Bedrag dat een kind elke week of maand krijgt.",
+   "niv": 3,
+   "dom": "G",
    "ook": []
   },
   "zelfvoorziening": {
