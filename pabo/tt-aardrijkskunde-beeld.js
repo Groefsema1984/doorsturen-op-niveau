@@ -19,7 +19,7 @@
     'ak-b09': { alt: 'Satellietfoto van een kustgebied: veel rivieren en kreken splitsen zich in een groot, plat gebied en monden uit in zee.', bron: 'NASA, 1994. Publiek domein' + WC },
     'ak-b10': { alt: 'Luchtfoto van een brede waterweg met aan beide kanten een enorme witte, gebogen deur in een droog dok. Een schip vaart ertussendoor.', bron: 'Eszter Simonfi, DeltaWorks Online. CC BY-SA 3.0' + WC },
     'ak-b11': { alt: 'Foto vanuit de ruimte van een zeer hoge wolk met een plat, breed uitlopende top, boven een laag van kleinere wolken.', bron: 'NASA, 2008. Publiek domein' + WC },
-    'ak-b12': { alt: 'Foto van een akker op een helling met een diepe, modderige geul die door stromend water is uitgeslepen. Een man staat ernaast.', bron: 'USDA NRCS. Publiek domein' + WC },
+    'ak-b12': { alt: 'Foto van een akker op een helling met een diepe, modderige geul. Een man staat ernaast.', bron: 'USDA NRCS. Publiek domein' + WC },
     'ak-b13': { alt: 'Zwart-witfoto van een heuvel met los zand en kleine dennen.', bron: 'Nationaal Archief. CC0' + WC },
     'ak-b14': { alt: 'Foto vanuit een vliegtuig: onder de vleugel liggen groene en gele weilanden met lange, smalle kavels.', bron: 'WindwalkerNld, 2014. CC BY-SA 3.0' + WC },
     'ak-b15': { alt: 'Foto van mensen tussen palmbomen die weglopen van een grote, opspattende golf.', bron: 'David Rydevik, 26 december 2004. Publiek domein' + WC },

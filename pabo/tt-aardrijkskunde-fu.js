@@ -751,7 +751,7 @@
 "Overal even steil": "De afstand tussen de lijnen verschilt; de heuvel is dus niet overal even steil."
 },
 "|Hoe hoog ligt punt P?|Hoger dan 50 meter": {
-"Tussen 40 en 50 meter": "A ligt binnen de lijn van 50 meter, dus hoger.",
+"Tussen 40 en 50 meter": "P ligt binnen de lijn van 50 meter, dus hoger.",
 "Lager dan 10 meter": "Lager dan 10 meter is de voet van de heuvel.",
 "Precies 30 meter": "Punt P ligt binnen de lijn van 50 meter. Het ligt dus hoger dan 50 meter, niet op 30 meter."
 },

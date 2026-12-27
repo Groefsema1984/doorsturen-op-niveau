@@ -549,3 +549,4 @@ body.pabo .on-balk nav .on-tab{padding-left:.55rem;padding-right:.55rem}
 .p-vgd-kop{flex-wrap:wrap}
 .p-vgd-kop h2{flex:1 1 8rem;min-width:0}
 .p-toegang>section.p-kaart{padding:1.3rem 1.3rem 1.4rem}
+.p-code-in::placeholder{letter-spacing:0;text-transform:none;font-size:1rem;font-weight:600}

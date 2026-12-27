@@ -1049,7 +1049,7 @@
 "Een gebeurtenis die in de geschiedenis steeds opnieuw op dezelfde manier terugkomt": "Iets wat steeds terugkomt, is een herhaling, geen anachronisme."
 },
 "|In welk tijdvak valt het begin van de Eerste Wereldoorlog?|Tijd van wereldoorlogen": {
-"Tijd van burgers en stoommachines": "Dat tijdvak loopt van 1800 tot 1900; A staat bij 1914.",
+"Tijd van burgers en stoommachines": "Dat tijdvak loopt van 1800 tot 1900; de Eerste Wereldoorlog begon in 1914.",
 "Tijd van televisie en computer": "Dat tijdvak begint pas in 1950.",
 "Tijd van pruiken en revoluties": "Dat tijdvak hoort bij de 18e eeuw."
 },
