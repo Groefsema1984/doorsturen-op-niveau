@@ -8,7 +8,7 @@
   const T = window.TT; if (!T) return;
   const WC = ', via Wikimedia Commons';
   const B = {
-    'ak-b01': { alt: 'Satellietfoto van Noordoost-Afrika: een groot geel-bruin woestijngebied met een smalle groene strook van zuid naar noord, die bij de zee breder wordt.', bron: 'NASA, Jacques Descloitres (MODIS), 2003. Publiek domein' + WC },
+    'ak-b01': { alt: 'Satellietfoto van Noordoost-Afrika: een groot geel-bruin woestijngebied met een smalle groene strook van zuid naar noord, die bij de zee in het noorden breder wordt. Rechts een smalle zee met bergen ernaast.', bron: 'NASA, Jacques Descloitres (MODIS), 2003. Publiek domein' + WC },
     'ak-b02': { alt: 'Kaart van de aarde bij nacht. Lichtpunten van steden zijn vooral te zien in Europa, het oosten van de Verenigde Staten, Japan en India. Grote delen van Afrika, Zuid-Amerika en Australië zijn donker.', bron: 'NASA en NOAA, Craig Mayhew en Robert Simmon, 1994-1995. Publiek domein' + WC },
     'ak-b03': { alt: 'Satellietfoto van een enorme ronde wolkenmassa met een duidelijk oog in het midden, boven een zee bij de kust.', bron: 'NASA, Jeff Schmaltz (MODIS), 28 augustus 2005. Publiek domein' + WC },
     'ak-b04': { alt: 'Foto van boven op een dicht, groen bos met hoge bomen zo ver als je kunt kijken.', bron: 'Phil P Harris, 2001. CC BY-SA 2.5' + WC },
@@ -24,7 +24,7 @@
     'ak-b14': { alt: 'Foto vanuit een vliegtuig: onder de vleugel liggen groene en gele weilanden met lange, smalle kavels.', bron: 'WindwalkerNld, 2014. CC BY-SA 3.0' + WC },
     'ak-b15': { alt: 'Foto van mensen tussen palmbomen die weglopen van een grote, opspattende golf.', bron: 'David Rydevik, 26 december 2004. Publiek domein' + WC },
     'ak-b16': { alt: 'Foto van een ingestort huis met een dak van golfplaat boven op een auto.', bron: 'Jeremy Lock, Amerikaanse luchtmacht, januari 2010. Publiek domein' + WC },
-    'ak-b17': { alt: 'Satellietfoto van een lang havengebied met veel bekkens aan de kust.', bron: 'NASA Earth Observatory, 8 mei 2016. Publiek domein' + WC },
+    'ak-b17': { alt: 'Satellietfoto: links de zee. Van daaruit loopt een brede waterweg ver het land in, met langs het water veel havenbekkens, verderop een stad en weilanden.', bron: 'NASA Earth Observatory, 8 mei 2016. Publiek domein' + WC },
     'ak-b18': { alt: 'Foto van een brede geul met water naast een dijk met gras, met een brug in de verte.', bron: 'JakobHosp, 2024. CC BY 4.0' + WC },
     'ak-b19': { alt: 'Foto van een stad met nieuwe, hoge gebouwen aan het water.', bron: 'Bart Winkelhuijzen, 2007. CC BY-SA 3.0' + WC },
     'ak-b20': { alt: 'Foto van een brede snelweg met lange rijen auto’s die stilstaan.', bron: 'Kliek, 2008. CC BY-SA 4.0' + WC },

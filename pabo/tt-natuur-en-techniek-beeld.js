@@ -15,7 +15,7 @@
     'nt-b05': { alt: 'Foto van de hele aarde vanuit de ruimte: blauwe zee, witte wolken, bruin land van Afrika en wit ijs onderaan.', bron: 'NASA, bemanning Apollo 17, 7 december 1972. Publiek domein' + WC },
     'nt-b06': { alt: 'Foto van een lichtgele planeet met brede, platte ringen eromheen, tegen een zwarte achtergrond.', bron: 'NASA, JPL en Space Science Institute (Cassini), 2008. Publiek domein' + WC },
     'nt-b07': { alt: 'Close-up van een honingbij op een gele bloem. Aan haar achterpoot zit een oranje bolletje.', bron: 'Andreas Trepte, 2009. CC BY-SA 2.5' + WC },
-    'nt-b08': { alt: 'Oude tekening van ijzervijlsel dat lijnen vormt rond een staafmagneet met de letters N en S.', bron: 'Newton Henry Black, 1913. Publiek domein' + WC },
+    'nt-b08': { alt: 'Oude tekening van ijzervijlsel dat lijnen vormt rond een staafmagneet met de letters N en S. Bij N en S ligt het vijlsel het dichtst.', bron: 'Newton Henry Black, 1913. Publiek domein' + WC },
     'nt-b09': { alt: 'Foto van een dikke ijzeren ketting die bruin en ruw is van de roest.', bron: 'fujikumo, 2008. CC BY 3.0' + WC },
     'nt-b10': { alt: 'Close-up van een spinnenweb vol kleine waterdruppels in het ochtendlicht.', bron: 'Luc Viatour, 2007. CC BY-SA 3.0' + WC },
     'nt-b11': { alt: 'Foto van de bijna volle maan met lichte en donkere vlekken en kraters.', bron: 'Luc Viatour, 2006. CC BY-SA 3.0' + WC },

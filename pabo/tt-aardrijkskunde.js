@@ -531,7 +531,7 @@
 
   // Hoogtelijnen en schaal
   const hl = fig({ grafiek: 'hoogte', titel: 'Kaart met hoogtelijnen', steil: 'oost', punten: [{ x: 196, y: 175, l: 'P' }, { x: 380, y: 292, l: 'Q' }] },
-    'Kaart met hoogtelijnen van 10 tot 50 meter rond een heuvel, met een punt P en een punt Q.');
+    'Kaart met hoogtelijnen van 10 tot 50 meter rond een heuvel. Aan de westkant liggen de hoogtelijnen ongeveer drie keer zo ver uit elkaar als aan de oostkant. Punt P ligt binnen de lijn van 50 meter, punt Q buiten alle lijnen.');
   V.push({ soort: 'mc', ld: 'A.3.1', niv: 't', v: 'Aan welke kant is deze heuvel het steilst?', goed: 'Aan de oostkant', opties: ['Aan de oostkant', 'Aan de westkant', 'Aan de noordkant', 'Overal even steil'], fig: hl,
     uitleg: 'Waar hoogtelijnen dicht bij elkaar liggen, stijgt het land over een korte afstand veel: daar is de helling steil.' });
   V.push({ soort: 'mc', ld: 'A.3.1', niv: 'b', v: 'Hoe hoog ligt punt P?', goed: 'Hoger dan 50 meter', opties: ['Hoger dan 50 meter', 'Tussen 40 en 50 meter', 'Lager dan 10 meter', 'Precies 30 meter'], fig: hl,
