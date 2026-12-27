@@ -19,7 +19,7 @@ const BL_DELEN = [
 ];
 const blSes = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k) || ''; if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v) } catch (e) { return '' } };
 (() => { try {
-  const q = new URLSearchParams(location.search), m = /^\d+$/.exec(q.get('slim') || ''), s = /^\d+$/.exec(q.get('slims') || '');
+  const q = new URLSearchParams(location.search), m = /^\d+$/.exec(q.get('slim') || ''), s = /^(1[5-9]|[2-9]\d|\d{3,5})$/.exec(q.get('slims') || '');   /* slims onder 15 is ongeldig, niet ophogen (keuring 16 V2) */
   if (m || s) {   // slims: de resterende seconden van een blok dat eerder vandaag gestopt is (Sander 25-12)
     blSes('opn-slim-tot', String(Date.now() + (s ? Math.min(q.get('deel') ? 600 : 900, Math.max(15, +s[0])) * 1000 : Math.min(30, Math.max(5, +m[0])) * 60000))); blSes('opn-slim-start', '1');
     const deel = q.get('deel'), volgend = q.get('volgend') || '';
@@ -59,7 +59,9 @@ function blStartUrl(){
   if (v) u += (u.indexOf('?') > -1 ? '&' : '?') + 'vg=' + ['lezen', v.n, Math.round(v.p), v.d.map(x => Math.max(0, Math.min(100, Math.round(x)))).join('.'), Math.min(999, v.h)].join('~');
   try {   // nog tijd over in een blok van de Slimme Start? Dan onthoudt het startscherm die rest voor vandaag (Sander 25-12)
     const tot = blSlimTot(), deel = blSes('opn-slim-deel') || (tot ? 'vak' : '');   /* 'vak' = Slimme Start van alleen dit vak (Sander 27-12) */
-    if (deel && tot - Date.now() >= 15000) u += (u.indexOf('?') > -1 ? '&' : '?') + 'slimrest=' + Math.round((tot - Date.now()) / 1000) + '&slimdeel=' + deel;
+    /* slimvak: het startscherm geeft rest en ster alleen aan het vak dat ze stuurt (keuring 16 V1) */
+    if (deel && tot - Date.now() >= 15000) u += (u.indexOf('?') > -1 ? '&' : '?') + 'slimrest=' + Math.round((tot - Date.now()) / 1000) + '&slimdeel=' + deel + (deel === 'vak' ? '&slimvak=lezen' : '');
+    else if (deel === 'vak') u += (u.indexOf('?') > -1 ? '&' : '?') + 'slimvak=lezen';
   } catch (e) { }
   return u;
 }
@@ -78,6 +80,8 @@ function blAppKop(){
 const BL_SLIM_OUD = 3600000;
 const blSlimTot = () => { const tot = +blSes('opn-slim-tot') || 0; if (tot && Date.now() - tot > BL_SLIM_OUD) { ['opn-slim-tot', 'opn-slim-start', 'opn-slim-deel', 'opn-slim-volgend', 'opn-slim-dag'].forEach(k => blSes(k, null)); return 0 } return +blSes('opn-slim-tot') || 0 };
 // de resterende tijd van een blok ook bewaren (Sander 25-12): app helemaal dicht midden in een blok, dan later vandaag verder met de rest
+// 'nog 5 minuten', 'nog 1 minuut', onder een minuut 'nog even' (keuring 16 T1)
+const blMinuten = tot => { const ms = tot - Date.now(), r = Math.ceil(ms / 60000); return ms < 60000 ? 'even' : r === 1 ? '1 minuut' : r + ' minuten' };
 function blSlimBewaar(){ try {
   const tot = +blSes('opn-slim-tot') || 0, deel = blSes('opn-slim-deel') || (tot ? 'vak' : ''); if (!deel) return;
   const d = new Date(), rest = Math.round((tot - Date.now()) / 1000);
@@ -118,7 +122,7 @@ function blSlimBalk(){
   b.hidden = false;
   const rest = Math.ceil((tot - Date.now()) / 60000);
   const wat = deel === 'herhaal' ? 'Deel 1 · herhalen' : deel === 'nieuw' ? 'Deel 2 · nieuwe stof' : 'Slimme Start';
-  if (rest > 0) { b.textContent = '⏱ ' + (deel ? wat + ' · ' + (tot - Date.now() < 60000 ? 'nog even' : 'nog ' + rest + ' min') : (tot - Date.now() < 60000 ? 'Nog even' : 'Nog ' + rest + ' min') + ' voor een ster'); b.removeAttribute('href'); b.classList.remove('klaar') }
+  if (rest > 0) { b.textContent = '⏱ ' + (deel ? wat + ' · ' + (tot - Date.now() < 60000 ? 'nog even' : 'nog ' + rest + ' min') : 'Nog ' + blMinuten(tot) + ' voor een ster'); b.removeAttribute('href'); b.classList.remove('klaar') }
   else {
     b.textContent = volgend ? '✓ Deel 1 klaar! Door naar deel 2: ' + volgend : deel === 'nieuw' ? '✓ Klaar voor vandaag! Terug naar alle vakken' : '✓ Kwartier geoefend! Terug naar alle vakken';
     b.href = klaarUrl(); b.classList.add('klaar');
@@ -161,7 +165,7 @@ function blSlimNaRonde(vorig){
       const nog = tot - Date.now() < 60000 ? 'Nog even' : 'Nog ' + rest + ' min';   /* onder een minuut geen 'Nog 1 min.' */
       p.textContent = vorig && vorig.modus === 'herhaal' ? 'Goed herhaald! Nu lees je een nieuwe tekst. ' + nog + '.' : 'Goed bezig! ' + nog + ' lezen.';
       /* Slimme Start van alleen dit vak: de knop noemt de minuten tot de ster (Sander 27-12) */
-      if (!blSes('opn-slim-deel')) { p.textContent = (vorig && vorig.modus === 'herhaal' ? 'Goed herhaald! Nu lees je een nieuwe tekst. ' : 'Goed bezig! ') + nog + ' tot je ster.'; b.textContent = 'Lees ' + nog.toLowerCase() + ' voor een ster →'; }
+      if (!blSes('opn-slim-deel')) { p.textContent = (vorig && vorig.modus === 'herhaal' ? 'Goed herhaald! Nu lees je een nieuwe tekst. ' : 'Goed bezig! ') + 'Nog ' + blMinuten(tot) + ' tot je ster.'; b.textContent = 'Lees nog ' + blMinuten(tot) + ' voor een ster →'; }
       else b.textContent = 'Verder lezen →';
       b.onclick = () => { if (Date.now() >= blSlimTot()) { knop.remove(); blSlimNaRonde(vorig); return } blSlimVerder(vorig) };   /* tijd intussen om: geen nieuwe tekst meer */
     } else {
