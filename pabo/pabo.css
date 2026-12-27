@@ -540,3 +540,13 @@ body.pabo .on-balk nav .on-tab{padding-left:.55rem;padding-right:.55rem}
 .p-tabelwrap{max-width:100%}
 .p-tabelwrap .p-tabel{margin:0}
 .p-lslink a{display:inline-flex;align-items:center;min-height:44px}
+
+/* Kwaliteitsronde 27-12: niets breder dan een telefoonscherm */
+@media (max-width:900px){.p-toegang,.p-vgd{grid-template-columns:minmax(0,1fr)}}
+.p-coderij{flex-wrap:wrap}
+.p-coderij .p-code-in{flex:1 1 9rem;min-width:0}
+.p-vgd .p-kaart,.p-toegang>*{min-width:0}
+.p-vgd-kop{flex-wrap:wrap}
+.p-vgd-kop h2{flex:1 1 8rem;min-width:0}
+.p-toegang>section.p-kaart{padding:1.3rem 1.3rem 1.4rem}
+.p-code-in::placeholder{letter-spacing:0;text-transform:none;font-size:1rem;font-weight:600}

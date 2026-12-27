@@ -386,7 +386,6 @@
   bij('Waarom?', 'nt-b75', 'Een kiemende eikel.', 'Een boon kiemt');
   bij('Welke energiebron is niet duurzaam?', 'nt-b04', 'Windturbines in de Noordzee, op de Thorntonbank voor de Belgische kust.');
   bij('Over licht en geluid worden twee uitspraken gedaan. Uitspraak 1: Licht gaat veel sneller dan geluid. Uitspraak 2: Geluid kan zich ook voortplanten in een ruimte zonder lucht (vacuüm). Welke uitspraak is juist?', 'nt-b03', 'Bliksem boven Oradea, Roemenië, 2005.');
-  bij('Welke stof is een mengsel?', 'nt-b59', 'Zoutpannen in India.');
   bij('Over faseovergangen worden twee uitspraken gedaan. Uitspraak 1: Bij verdampen gaat een stof van vloeibaar naar gas. Uitspraak 2: Bij smelten komt er warmte vrij. Welke uitspraak is juist?', 'nt-b48', 'Kokend water in een pan.');
   bij('Hoeveel elektrische energie gebruikt hij?', 'nt-b38', 'Een elektrische waterkoker.');
   bij('Je sluit twee dezelfde lampjes eerst in serie en daarna parallel aan op dezelfde batterij. Wanneer branden ze het felst?', 'nt-b21', 'Een gloeilamp.');

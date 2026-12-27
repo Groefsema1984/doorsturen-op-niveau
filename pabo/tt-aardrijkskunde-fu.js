@@ -750,10 +750,10 @@
 "Aan de noordkant": "Aan de noordkant liggen de lijnen niet het dichtst bij elkaar.",
 "Overal even steil": "De afstand tussen de lijnen verschilt; de heuvel is dus niet overal even steil."
 },
-"|Hoe hoog ligt punt A?|Hoger dan 50 meter": {
-"Tussen 40 en 50 meter": "A ligt binnen de lijn van 50 meter, dus hoger.",
+"|Hoe hoog ligt punt P?|Hoger dan 50 meter": {
+"Tussen 40 en 50 meter": "P ligt binnen de lijn van 50 meter, dus hoger.",
 "Lager dan 10 meter": "Lager dan 10 meter is de voet van de heuvel.",
-"Precies 30 meter": "Punt A ligt binnen de lijn van 50 meter. Het ligt dus hoger dan 50 meter, niet op 30 meter."
+"Precies 30 meter": "Punt P ligt binnen de lijn van 50 meter. Het ligt dus hoger dan 50 meter, niet op 30 meter."
 },
 "Op een kaart met schaal 1 : 250.000 meet je 6 cm tussen twee steden.|Hoe ver is dat in werkelijkheid?|15 km": {
 "1,5 km": "Je bent een nul vergeten: 6 × 250.000 cm = 1.500.000 cm = 15 km.",
