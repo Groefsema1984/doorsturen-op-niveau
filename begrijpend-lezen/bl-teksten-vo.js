@@ -273,7 +273,7 @@ BL_TEKSTEN.push(
         o: [{ t: 'Het laagste loon dat je mag krijgen', ok: 1 }, { t: 'Het loon dat alle jongeren precies krijgen', f: 'eigen' }, { t: 'Het zakgeld dat je van je ouders krijgt', f: 'eigen' }, { t: 'Een extra beloning als je heel hard hebt gewerkt', f: 'eigen' }],
         bw: [4, 3], hint: 'De zin na het woord legt uit wat het is.',
         uitleg: 'De tekst legt het zelf uit: het is het laagste loon dat een werkgever je mag betalen.' },
-      { vh: 'structuur', vorm: 'schema', v: 'Vul het schema in: waar gaat elke alinea over?',
+      { vh: 'structuur', vorm: 'schema', v: 'Maak het schema af: waar gaat elke alinea over?',
         vakken: ['Alinea 2', 'Alinea 3', 'Alinea 5'],
         items: ['Het soort werk', 'De werktijden op schooldagen', 'Wat er verandert vanaf vijftien'],
         hint: 'Lees steeds de eerste zin van de alinea.', uitleg: 'Alinea 2 begint met "De eerste regel gaat over het soort werk", alinea 3 met "De tweede regel gaat over de tijd" en alinea 5 met "Vanaf je vijftiende verandert er veel".' },
@@ -411,7 +411,7 @@ BL_TEKSTEN.push(
       ['Wat heb je er vooral van geleerd?', '"Plannen.', 'Als ik op zaterdag een taart moet leveren, moet ik mijn huiswerk dus eerder af hebben.', 'En ik heb geleerd om met klanten te praten.', 'Vroeger vond ik dat eng, nu bel ik gewoon op.', 'Dat had ik op school nooit zo goed geleerd."']
     ],
     vragen: [
-      { vh: 'structuur', vorm: 'schema', v: 'Vul het schema in: waar gaat elk antwoord van Lotte over?',
+      { vh: 'structuur', vorm: 'schema', v: 'Maak het schema af: waar gaat elk antwoord van Lotte over?',
         vakken: ['Alinea 2', 'Alinea 3', 'Alinea 5'],
         items: ['Hoe Lotte begon', 'Wat er misging', 'Wat Lotte heeft geleerd'],
         hint: 'Lees steeds de vraag aan het begin van de alinea.', uitleg: 'Elke alinea begint met een vraag. Alinea 2 vraagt hoe ze op het idee kwam, alinea 3 of alles meteen goed ging, en alinea 5 wat ze ervan heeft geleerd.' },
@@ -617,7 +617,7 @@ BL_TEKSTEN.push(
         ok: [[0, 3], [0, 2]], al: 0,
         hint: 'Wat willen de schrijvers precies veranderen?',
         uitleg: '"Wij stellen voor dat de kantine op woensdag geen vlees verkoopt." Dat is het standpunt. De zin ervoor zegt het al in het algemeen.' },
-      { vh: 'structuur', vorm: 'schema', v: 'Vul het schema in: wat staat er in elke alinea?',
+      { vh: 'structuur', vorm: 'schema', v: 'Maak het schema af: wat staat er in elke alinea?',
         vakken: ['Alinea 2', 'Alinea 3', 'Alinea 4'],
         items: ['Eerste argument', 'Tweede argument', 'Tegenargument en weerlegging'],
         hint: 'Zoek de woorden "eerste", "tweede" en "Sommige leerlingen zeggen".',
@@ -895,7 +895,7 @@ BL_TEKSTEN.push(
       ['De eerste week is lastig, want hij is bang dat hij iets mist.', 'Maar na een paar weken merkt Jesse het verschil.', 'Hij komt makkelijker uit bed en in de les let hij beter op.', 'Bij de volgende toets wiskunde haalt hij een 6,9.', 'Zijn telefoon ligt nog steeds elke avond in de gang.', 'Zijn wiskundeleraar complimenteert hem zelfs met zijn concentratie.']
     ],
     vragen: [
-      { vh: 'structuur', vorm: 'schema', v: 'Vul het schema in: waar gaat elke alinea over?',
+      { vh: 'structuur', vorm: 'schema', v: 'Maak het schema af: waar gaat elke alinea over?',
         vakken: ['Alinea 1', 'Alinea 3', 'Alinea 4'],
         items: ['Jesse kijkt tot diep in de nacht filmpjes.', 'Jesse krijgt een slecht cijfer.', 'Jesse legt zijn telefoon in de gang.'],
         hint: 'Lees de eerste zinnen van elke alinea.',
@@ -1020,7 +1020,7 @@ BL_TEKSTEN.push(
       ['Gebruik een chatbot dus gerust als hulpje, maar niet als enige bron.', 'Controleer belangrijke feiten altijd op een betrouwbare website of in je schoolboek.', 'En gebruik hem niet om je huiswerk te laten maken: dan leer je er zelf niets van.']
     ],
     vragen: [
-      { vh: 'structuur', vorm: 'schema', v: 'Vul het schema in: waar gaat elke alinea over?',
+      { vh: 'structuur', vorm: 'schema', v: 'Maak het schema af: waar gaat elke alinea over?',
         vakken: ['Alinea 2', 'Alinea 3', 'Alinea 4'],
         items: ['Hoe een chatbot werkt', 'Waar een chatbot goed in is', 'Wat het nadeel is'],
         hint: 'Lees de eerste zin van elke alinea.',
@@ -1380,7 +1380,7 @@ BL_TEKSTEN.push(
         ok: [[0, 3], [0, 2], [0, 4]], al: 0,
         hint: 'Wat vindt de schrijver dat er moet veranderen?',
         uitleg: '"Jongeren van zestien en zeventien moeten ook mogen stemmen." Dat is het standpunt. De zin ervoor kondigt het aan.' },
-      { vh: 'structuur', vorm: 'schema', v: 'Vul het schema in: wat staat er in elke alinea?',
+      { vh: 'structuur', vorm: 'schema', v: 'Maak het schema af: wat staat er in elke alinea?',
         vakken: ['Alinea 2', 'Alinea 3', 'Alinea 4'],
         items: ['Eerste argument', 'Tweede argument', 'Tegenargument en weerlegging'],
         hint: 'Zoek "Ten eerste", "Ten tweede" en "Tegenstanders zeggen".',
@@ -1781,7 +1781,7 @@ BL_TEKSTEN.push(
       ['De wolf is in Nederland een beschermd dier.', 'Je mag hem dus niet zomaar doden.', 'Wie er een ziet, kan dat het best melden, zodat onderzoekers weten waar de wolven leven.', 'Zie je er een van dichtbij, blijf dan rustig, maak jezelf groot en loop langzaam weg.']
     ],
     vragen: [
-      { vh: 'structuur', vorm: 'schema', v: 'Vul het schema in: waar gaat elke alinea over?',
+      { vh: 'structuur', vorm: 'schema', v: 'Maak het schema af: waar gaat elke alinea over?',
         vakken: ['Alinea 2', 'Alinea 3', 'Alinea 4'],
         items: ['Waarom de wolf goed is voor de natuur', 'Welke problemen de wolf geeft', 'Hoe mens en wolf kunnen samenleven'],
         hint: 'Lees steeds de eerste zin van de alinea.',
@@ -5010,7 +5010,7 @@ BL_TEKSTEN.push(
       { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 2 op de zin die de derde factor uit het voorbeeld noemt.',
         ok: [[1, 3]], al: 1, hint: 'Welke factor verklaart zowel de ijsjes als het verdrinken?',
         uitleg: 'Het warme weer verklaart beide: mensen kopen ijs en gaan vaker zwemmen.' },
-      { vh: 'structuur', vorm: 'schema', v: 'Vul het schema in voor het voorbeeld van het ontbijt uit alinea 3.',
+      { vh: 'structuur', vorm: 'schema', v: 'Maak het schema af voor het voorbeeld van het ontbijt uit alinea 3.',
         vakken: ['Gevonden verband', 'Snelle conclusie', 'Mogelijke derde factor'],
         items: ['Kinderen die ontbijten halen betere cijfers', 'Ontbijten maakt slimmer', 'Rust en regelmaat thuis'],
         hint: 'Alinea 3 noemt eerst het bericht, dan de verleiding en dan een andere verklaring.',
@@ -5341,7 +5341,7 @@ BL_TEKSTEN.push(
         o: [{ t: 'Het probleem zit op bepaalde plekken en tijden', ok: 1 }, { t: 'Elektrische auto\'s veroorzaken de files', f: 'eigen' }, { t: 'Er is in het hele land te weinig stroom om alle huishoudens van energie te voorzien', f: 'omgekeerd' }, { t: 'Stroomkabels liggen vaak langs snelwegen', f: 'letterlijk' }],
         hint: 'Lees de vergelijking: is er overal te weinig, of alleen op sommige plekken en tijden?',
         uitleg: 'Net als bij de spits is er niet overal een tekort, maar op sommige plekken en momenten loopt het vast.' },
-      { vh: 'structuur', vorm: 'schema', v: 'Vul het schema in.',
+      { vh: 'structuur', vorm: 'schema', v: 'Maak het schema af: tik bij elk vak het kopje dat past.',
         vakken: ['Probleem', 'Oorzaak', 'Oplossing 1', 'Oplossing 2'], wissel: [2, 3],
         items: ['Het stroomnet zit vol', 'Veel meer vraag naar en aanbod van elektriciteit', 'Nieuwe kabels en verdeelstations', 'Stroom gebruiken op rustige momenten'],
         hint: 'Alinea 1 en 2: probleem. Alinea 3: oorzaak. Alinea 4 en 5: oplossingen.',
@@ -5634,7 +5634,7 @@ BL_TEKSTEN.push(
       { vh: 'bewaken', vorm: 'wn', v: 'Volgens de tekst kunnen de meeste laaggeletterden helemaal niet lezen.', ok: 'niet', bw: [1, 1],
         hint: 'Lees de tweede zin van alinea 2.',
         uitleg: 'De meeste laaggeletterden kunnen wel lezen, maar niet goed genoeg voor een ingewikkelde tekst.' },
-      { vh: 'structuur', vorm: 'schema', v: 'Vul het schema in.',
+      { vh: 'structuur', vorm: 'schema', v: 'Maak het schema af: tik bij elk vak het kopje dat past.',
         vakken: ['Probleem', 'Gevolg', 'Waarom het onzichtbaar blijft', 'Oplossing'],
         items: ['Miljoenen mensen zijn laaggeletterd', 'Minder kans op goed werk', 'Mensen schamen zich en verbergen het', 'Teksten eenvoudiger maken'],
         hint: 'Volg de alinea\'s: probleem, gevolgen, schaamte, oplossingen.',
@@ -5676,7 +5676,7 @@ BL_TEKSTEN.push(
       { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 2 op de zin die uitlegt hoe apps met jouw gegevens geld verdienen.',
         ok: [[1, 1]], al: 1, hint: 'Zoek de zin over advertenties en adverteerders.',
         uitleg: 'Ze tonen advertenties die bij jou passen, en adverteerders betalen daar extra voor.' },
-      { vh: 'structuur', vorm: 'schema', v: 'Vul het schema in.',
+      { vh: 'structuur', vorm: 'schema', v: 'Maak het schema af: tik bij elk vak het kopje dat past.',
         vakken: ['Probleem', 'Risico', 'Bescherming door de wet', 'Wat je zelf kunt doen'],
         items: ['Apps verzamelen veel gegevens over jou', 'Gegevens komen bij een datalek bij criminelen', 'Je mag opvragen welke gegevens een bedrijf heeft', 'Kiezen voor alleen noodzakelijke cookies'],
         hint: 'Volg de alinea\'s: wat apps doen, de risico\'s, de AVG en tips.',
