@@ -102,7 +102,7 @@
 .ot-bladkop h2{color:#fff;margin:2px 0 4px!important}.ot-bladkop p{margin:0;color:#DCE1EC}
 .ot-bladmerk{color:#F08A09!important;font-weight:800}
 .ot-ouder{display:flex;gap:16px;align-items:center;background:#FFF6E5;border-radius:14px;padding:14px 18px;margin:14px 0}
-.ot-ouderqr{flex:0 0 96px;background:#fff;border-radius:8px;padding:4px}.ot-ouderqr svg{display:block;width:100%;height:auto}
+.ot-ouderqr{flex:0 0 150px;background:#fff;border-radius:8px;padding:0}.ot-ouderqr svg path,.ot-ouderqr svg rect[fill='#000000']{fill:#000}.ot-ouderqr svg{display:block;width:100%;height:auto}
 .ot-ouder p{margin:0}
 .ot-hulp-blok{background:#fff;border:2px solid #F08A09;border-radius:14px;padding:14px 18px;margin:12px 0}
 .ot-plaatje{display:block;width:100%;max-width:520px;border:1px solid var(--lijn);border-radius:8px;margin:10px 0}
@@ -142,7 +142,7 @@ html.ot-app .on-banner a[href="../"]{pointer-events:none}
   .ot-bladkop{-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:10px 14px;margin-bottom:8px}
   .ot-od,.ot-badge,.ot-tel p,.ot-stap3 li,.ot-stap3 li::before,.ot-ouder,.ot-uw-ant p,.ot-uw-uitleg,.ot-punten li::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .ot-tel b{font-size:14pt}.ot-plan,.ot-hoe{padding:8px 12px;margin:6px 0}.ot-stap3 li{padding:6px 8px 6px 40px}.ot-stap3 li::before{width:22px;height:22px;top:6px;left:8px}
-  .ot-ouder{padding:8px 12px;margin:6px 0}.ot-ouderqr{flex-basis:70px}
+  .ot-ouder{padding:8px 12px;margin:6px 0}.ot-ouderqr{flex-basis:110px}
   .ot-blad .ot-scores{grid-template-columns:repeat(3,1fr)}.ot-plan-knop{display:none!important}.ot-od{border-top-color:var(--stk,#F08A09)}.ot-blad .ot-tel{grid-template-columns:1fr}.ot-blad .ot-tel span{display:inline}
   .ot-blad h3,.ot-plan h3,.ot-hoe h3{margin:0 0 4px!important;padding:0!important;font-size:11.5pt}.ot-plan,.ot-hoe,.ot-od{break-inside:avoid}.ot-plan li{margin-bottom:2px}.ot-od-kop{margin-bottom:4px!important}.ot-od-naam{font-size:12pt}.ot-tel{gap:4px;margin-bottom:4px}.ot-tel p{padding:3px 8px}.ot-stap3{gap:6px}
   .ot-blad{font-size:9.5pt}.ot-blad .ot-tel p{font-size:8.5pt;line-height:1.2}.ot-blad .ot-tel b{font-size:11pt}.ot-blad .ot-plan,.ot-blad .ot-hoe{font-size:9pt}.ot-blad .ot-punten li{margin-bottom:1px;line-height:1.25}.ot-bladkop{padding:8px 14px!important}.ot-blad .ot-fouten{display:block}.ot-blad .ot-uw{margin-bottom:5px}.ot-uw-nr{-webkit-print-color-adjust:exact;print-color-adjust:exact}.ot-bladkop h2{font-size:15pt}.ot-stap3 li{line-height:1.3}

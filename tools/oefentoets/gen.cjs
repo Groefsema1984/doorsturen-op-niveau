@@ -231,11 +231,21 @@ for (const q of taal) { if (!TAALUITLEG[q.ld]) throw new Error('taaluitleg ontbr
 { const q = vind(taal, 'S7.homofonen'); if (!/^Ik ___ het niet erg\.$/.test(q.vraag)) throw new Error('homofonen: andere zin'); q.vraag = 'Welke vorm is goed?<br><i>Ik ___ het niet erg. (vinden)</i>' }
 const EIGENSTAP = {
   'X2.webshop': ['Zonder racket: 45 + 40 = € 85. Dat is minder dan € 100, dus komt er € 4,95 verzendkosten bij: € 89,95.', 'Met racket: 45 + 40 + 40 = € 125. Dat is meer dan € 100, dus geen verzendkosten.', 'Het verschil: 125 − 89,95 = € 35,05.'],
+  'B05.gemiddelde': ['Nodig in totaal: 5 × 8 = 40.', 'Nu heeft Finn: 9 + 8,5 + 7 + 8,5 = 33.', 'Finn moet minstens halen: 40 − 33 = 7.'],
   'B1.tabel': ['Tel alle bedragen op: 15 + 45 + 75 + 75 + 30 = 240.', 'Deel door het aantal maanden: 240 : 5 = € 48.'],
   'eigen.kaars': ['Er moet 24 − 9 = 15 cm opbranden.', 'Elk uur brandt er 1,5 cm op: 15 : 1,5 = 10 uur.'],
   'B2.dienstregeling': ['Je bent om 8:40 bij Centrum. Rit 1 is daar om 8:36 al weg.', 'Rit 2 is om 8:51 bij Centrum en om 9:06 bij het Zwembad. Dat is op tijd.', 'Rit 3 is pas om 9:21 bij het Zwembad. Dan ben je te laat.']
 };
+// uitleg bij foute keuzes die nog ontbrak (keuring 16)
+const zetFb = (l, id, t, fb) => { const o = vind(l, id).opties.find(o => o.t === t); if (!o || o.goed) throw new Error('keuze ' + t + ' bij ' + id); o.fb = fb };
+zetFb(rek, 'X5.tegels', '16 tegels', 'Je rekende de omtrek uit (5 + 3 + 5 + 3). Het hele terras moet vol.');
+zetFb(rek, 'M06.hoeken', '2310 graden', 'Je schreef een 0 te veel.');
+zetFb(rek, 'M06.hoeken', '241 graden', 'Reken 360 − 129 nog eens: 300 − 100 = 200 en 60 − 29 = 31.');
+zetFb(taal, 'S6.apostrof', "baby'en", "-en past niet na een klinker als y. Het is baby's.");
 for (const q of rek) { if (EIGENSTAP[q.ld]) q.stappen = EIGENSTAP[q.ld]; if (!q.stappen || !q.stappen.length) throw new Error('rekenstappen ontbreken: ' + q.ld) }
+for (const q of rek) { if (q.vorm !== 'open' || typeof q.antw !== 'number') continue;
+  const g = (q.stappen.join(' ').match(/-?\d+(?:\.\d{3})*(?:,\d+)?/g) || []).pop(); const w = g == null ? NaN : parseFloat(g.replace(/\./g, '').replace(',', '.'));
+  if (Math.abs(w - q.antw) > 1e-9) throw new Error('uitleg en antwoord verschillen bij ' + q.ld + ': ' + g + ' / ' + q.antw) }
 // De opdracht staat los en vet boven de zin (Sander 28-12: de opdracht moet je niet kunnen missen).
 for (const q of taal) { q.vraag = q.vraag.replace(/^([^<]+?[.?:])\s*(<br>|<i>)/, (m, o, na) => '<b class="ot-opdr">' + o.trim() + '</b>' + (na === '<i>' ? '<br><i>' : '<br>')) }
 const lezen = { teksten: [tekst2, tekst3, { id: t.id, titel: t.titel, al, vragen: lees }] };
@@ -249,7 +259,7 @@ const lezen = { teksten: [tekst2, tekst3, { id: t.id, titel: t.titel, al, vragen
   { const q = vr(z, /boete/); q.v = 'De moeder van Mees heeft het hesje gekocht in een winkel vlak bij school.'; q.ok = 'staat'; q.uitleg = 'De tekst zegt alleen dat Mees het hesje van zijn moeder kreeg. Waar ze het kocht, staat er niet.' }
   mcL(vr(z, /mompelt/), [['Zegt luid en duidelijk'], ['Zegt zacht en onduidelijk', 1], ['Vraagt het aan zijn vader'], ['Zegt het lachend tegen de anderen']]);
   mcL(vr(z, /boodschap/), [['Vrachtwagenchauffeurs moeten beter opletten bij een oversteekplaats.'], ['Met vrienden fietsen is gezelliger dan alleen.'], ['Veiligheid is belangrijker dan wat anderen cool vinden.', 1], ['Een school die ver weg ligt, is niet handig.']]);
-  const e = tk('n6-dw-2'); e.titel = 'Waarom eenden geen last hebben van koude voeten';
+  const e = tk('n6-dw-2'); e.titel = 'Waarom eenden geen last hebben van koude voeten'; zet(e, 2, 4, 'waar de eend haar het hardst nodig heeft', 'waar de eend die warmte het hardst nodig heeft');
   { const q = vr(e, /tegenstroomprincipe werkt/); q.ok = [[1, 1], [1, 2]] }
   mcL(vr(e, /ventilatiesystemen in huizen/), [['Om uit te leggen hoe je een ventilatiesysteem in je huis bouwt'], ['Om te laten zien dat eenden het idee van mensen hebben afgekeken'], ['Om te zeggen dat ventilatiesystemen slecht zijn voor eenden'], ['Om te laten zien dat mensen het idee uit de natuur gebruiken', 1]]);
   const b = tk('n6-bij-1');

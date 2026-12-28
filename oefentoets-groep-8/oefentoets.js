@@ -251,7 +251,7 @@
   var OUDER = 'Voor de ouder: om verder te oefenen maakt u een account op op-niveau.nl. De eerste 7 dagen zijn gratis.';
   var LET = 'Dit is een oefentoets van Op Niveau. Hij voorspelt niet je schooladvies en is niet de echte doorstroomtoets.';
   var QR_URL = 'https://op-niveau.nl/?van=uitslag';
-  function qrSvg() { try { var c = qrcode(0, 'M'); c.addData(QR_URL); c.make(); return c.createSvgTag({ cellSize: 3, margin: 1, scalable: true }) } catch (e) { return '' } }
+  function qrSvg() { try { var c = qrcode(0, 'M'); c.addData(QR_URL); c.make(); return c.createSvgTag({ cellSize: 3, margin: 4, scalable: true }) } catch (e) { return '' } }
   // ---------- blad voor de ouder: past op één A4 ----------
   var BLAD = null;
   function ouderblad() {
@@ -376,14 +376,15 @@
     STAPPEN.forEach(function (s, i) {
       var x = M + i * (sw + 24); c.fillStyle = '#F5F6F9'; rond(x, sy, sw, 210, 16); c.fill();
       c.fillStyle = '#F08A09'; c.beginPath(); c.arc(x + 40, sy + 42, 22, 0, 7); c.fill(); c.fillStyle = '#fff'; F('800', 26); c.textAlign = 'center'; c.fillText(String(i + 1), x + 40, sy + 29); c.textAlign = 'left';
-      c.fillStyle = '#0C1D48'; F('800', 25); c.fillText(s[0], x + 74, sy + 30); y = sy + 82; F('400', 22); schrijf(s[1], x + 24, sw - 48, 29);
+      c.fillStyle = '#0C1D48'; F('800', 25); for (var fs = 25; fs > 16 && c.measureText(s[0]).width > sw - 90; fs--) F('800', fs - 1); c.fillText(s[0], x + 74, sy + 30); y = sy + 82; F('400', 22); schrijf(s[1], x + 24, sw - 48, 29);
     });
     y = sy + 240;
-    var qy = y; c.fillStyle = '#FFF6E5'; rond(M, qy, W - 2 * M, 200, 16); c.fill();
-    try { var q = qrcode(0, 'M'); q.addData(QR_URL); q.make(); var n = q.getModuleCount(), cs = Math.floor(160 / n); c.fillStyle = '#fff'; c.fillRect(M + 18, qy + 18, n * cs + 8, n * cs + 8); c.fillStyle = '#0C1D48';
-      for (var r = 0; r < n; r++) for (var k = 0; k < n; k++) if (q.isDark(r, k)) c.fillRect(M + 22 + k * cs, qy + 22 + r * cs, cs, cs) } catch (e) {}
-    y = qy + 40; c.fillStyle = '#0C1D48'; F('400', 25); schrijf(OUDER + ' Scan de code met de camera van uw telefoon.', M + 220, W - 2 * M - 250, 34);
-    y = qy + 230; c.fillStyle = '#5A6480'; F('400', 21); schrijf(LET, M, W - 2 * M, 28); y += 4; c.fillText('op-niveau.nl', M, y);
+    var qy = y; c.fillStyle = '#FFF6E5'; rond(M, qy, W - 2 * M, 272, 16); c.fill();
+    // QR: zwart op wit, met een witte rand van 4 vakjes (anders leest een camera hem slecht)
+    try { var q = qrcode(0, 'M'); q.addData(QR_URL); q.make(); var n = q.getModuleCount(), cs = Math.floor(240 / (n + 8)), qx = M + 16, qy2 = qy + 16; c.fillStyle = '#fff'; c.fillRect(qx, qy2, (n + 8) * cs, (n + 8) * cs); c.fillStyle = '#000';
+      for (var r = 0; r < n; r++) for (var k = 0; k < n; k++) if (q.isDark(r, k)) c.fillRect(qx + (k + 4) * cs, qy2 + (r + 4) * cs, cs, cs) } catch (e) {}
+    y = qy + 70; c.fillStyle = '#0C1D48'; F('400', 25); schrijf(OUDER + ' Scan de code met de camera van uw telefoon.', M + 300, W - 2 * M - 330, 34);
+    y = qy + 292; c.fillStyle = '#5A6480'; F('400', 21); schrijf(LET, M, W - 2 * M, 28); y += 4; c.fillText('op-niveau.nl', M, y);
     return cv;
   }
   if (APP) { start(); return }

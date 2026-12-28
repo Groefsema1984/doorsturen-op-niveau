@@ -168,7 +168,7 @@ const OT_VRAGEN = {
     {
      "t": "16 tegels",
      "goed": false,
-     "fb": "Je telde de tegels langs de rand. Het hele terras moet vol."
+     "fb": "Je rekende de omtrek uit (5 + 3 + 5 + 3). Het hele terras moet vol."
     }
    ],
    "antw": 60,
@@ -251,9 +251,9 @@ const OT_VRAGEN = {
    "antw": 7,
    "eenheid": "",
    "stappen": [
-    "Nodig totaal: 5 × 7,5 = 37,5",
-    "Nu: 9 + 8,5 + 7 + 8,5 = 33",
-    "37,5 − 33 = 4,5"
+    "Nodig in totaal: 5 × 8 = 40.",
+    "Nu heeft Finn: 9 + 8,5 + 7 + 8,5 = 33.",
+    "Finn moet minstens halen: 40 − 33 = 7."
    ]
   },
   {
@@ -329,7 +329,7 @@ const OT_VRAGEN = {
     {
      "t": "2310 graden",
      "goed": false,
-     "fb": ""
+     "fb": "Je schreef een 0 te veel."
     },
     {
      "t": "231 graden",
@@ -344,7 +344,7 @@ const OT_VRAGEN = {
     {
      "t": "241 graden",
      "goed": false,
-     "fb": ""
+     "fb": "Reken 360 − 129 nog eens: 300 − 100 = 200 en 60 − 29 = 31."
     }
    ],
    "antw": 231,
@@ -858,7 +858,7 @@ const OT_VRAGEN = {
     {
      "t": "baby'en",
      "goed": false,
-     "fb": ""
+     "fb": "-en past niet na een klinker als y. Het is baby's."
     },
     {
      "t": "babys",
@@ -1399,7 +1399,7 @@ const OT_VRAGEN = {
       "Die blijven koud, net boven het vriespunt.",
       "Dat klinkt vervelend, maar het is juist slim.",
       "Koude voeten verliezen namelijk veel minder warmte aan het ijs dan warme voeten.",
-      "Zo blijft de warmte in het lichaam, waar de eend haar het hardst nodig heeft."
+      "Zo blijft de warmte in het lichaam, waar de eend die warmte het hardst nodig heeft."
      ],
      [
       "Eenden hebben nog een trucje.",
