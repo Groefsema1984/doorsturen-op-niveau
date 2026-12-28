@@ -18,6 +18,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(!r.kaart&&r.wacht&&!r.mag,'account, 5 dagen geleden: nog niet, met de datum');
   r=await zie({groep:5,niv:5,hoogst:5,gezin:gz,instap:{d:'x',t:Date.now()-31*D,g:5,niv:5}});
   ok(r.kaart&&r.mag,'account, 31 dagen geleden: weer opnieuw');
+  ok(await p.evaluate(()=>/nooit omlaag.*over een maand/.test((document.getElementById('blInstapKaart')||{}).textContent||'')),'account: kaart legt uit dat het niveau nooit zakt en wanneer het weer kan');
   r=await zie({groep:5,niv:5,hoogst:5,gezin:gz,instap:{d:new Date(Date.now()-40*D).toISOString().slice(0,10),g:5,niv:5}});
   ok(r.mag,'oude uitslag zonder tijdstip: telt vanaf de datum');
   r=await zie({groep:5,niv:6,hoogst:6,gezin:gz,instap:{d:'x',t:Date.now()-2*D,g:5,niv:6,omhoog:true}});

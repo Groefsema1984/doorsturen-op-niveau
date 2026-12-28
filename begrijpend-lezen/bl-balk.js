@@ -43,7 +43,7 @@ function blInstapStart(){
   startInstap(blInstapBeginNiv(), 'a', []);
 }
 const blInstapKaart = opnieuw => `<button class="bl-instapkaart" id="blInstapKaart"><b>🧭 ${opnieuw ? 'Doe de instaptoets opnieuw' : 'Instaptoets · vind je niveau'}</b>
-  <small>${opnieuw ? 'Kijk opnieuw welke teksten het best bij je passen.' : 'Lees één of twee korte teksten. Dan weet je welke teksten bij je passen.'}</small><span aria-hidden="true">→</span></button>`;
+  <small>${opnieuw ? 'Kijk opnieuw welke teksten het best bij je passen.' + (blGekoppeld() ? ' Je niveau gaat hierdoor nooit omlaag. Kom je hoger uit? Dan ga je omhoog. Je mag de toets dan meteen nog eens doen. Anders kan het weer over een maand.' : '') : 'Lees één of twee korte teksten. Dan weet je welke teksten bij je passen.'}</small><span aria-hidden="true">→</span></button>`;
 
 // ---------- dashboard ----------
 if (typeof thuis === 'function') {
