@@ -11,14 +11,14 @@ const OT_VRAGEN = {
    "dom": "G",
    "punt": "Verhaalsommen met geld",
    "vorm": "open",
-   "vraag": "Bram trakteert in de klas. Er zijn 31 kinderen en iedereen krijgt 2 mini-koekjes. In een zak zitten 20 mini-koekjes en een zak kost € 1,89. Hoeveel moet Bram minstens betalen?",
+   "vraag": "Bram trakteert in de klas. Er zijn 31 kinderen en iedereen krijgt 2 minikoekjes. In een zak zitten 20 minikoekjes en een zak kost € 1,89. Hoeveel moet Bram minstens betalen?",
    "fig": "",
    "tekst": "",
    "opties": null,
    "antw": 7.56,
    "eenheid": "€",
    "stappen": [
-    "31 × 2 = 62 mini-koekjes",
+    "31 × 2 = 62 minikoekjes",
     "62 : 20 = 3,1, dus 4 zakken",
     "4 × € 1,89 = € 7,56"
    ]
