@@ -10,7 +10,7 @@ const kaal = s => String(s || '').replace(/<[^>]+>/g, ' ').replace(/&quot;/g, '"
 // lijst: [leerdoel, vorm, optioneel: regex die de vraag moet bevatten]
 function pak(ctx, lijst, seed0) {
   const uit = []; let s = seed0;
-  for (const [id, vorm, moet, vast] of lijst) {
+  for (const [id, vorm, moet, vast, soort, dom, punt] of lijst) {
     let ok = null;
     for (let t = 0; t < (vast ? 1 : 300) && !ok; t++) {
       let it; try { it = ctx.maakItem(id, { seed: vast || (s += 7919), trede: 3, vorm }) } catch (e) { continue }
@@ -27,7 +27,8 @@ function pak(ctx, lijst, seed0) {
     let opties = ok.opties ? ok.opties.map(o => ({ t: o.t, goed: !!o.goed, fb: o.fb || '' })) : null;
     // "Zin 1" t/m "Zin 4" in de gewone volgorde
     if (opties && opties.every(o => /^Zin \d$/.test(o.t))) opties.sort((a, b) => a.t.localeCompare(b.t));
-    uit.push({ ld: id, niv: ld.niv, vorm, vraag: ok.vraag, fig: ok.model ? '' : (ok.fig || ''), tekst: ok.tekst || '', opties,
+    if (!/^(basis|pittig)$/.test(soort) || !dom || !punt) throw new Error('soort, domein of oefenpunt ontbreekt: ' + id);
+    uit.push({ ld: id, niv: ld.niv, soort, dom, punt, vorm, vraag: ok.vraag, fig: ok.model ? '' : (ok.fig || ''), tekst: ok.tekst || '', opties,
       antw: ok.antw == null ? null : ok.antw, eenheid: ok.eenheid || '' });
   }
   return uit;
@@ -35,14 +36,56 @@ function pak(ctx, lijst, seed0) {
 
 const R = laad(process.env.REKENEN || '../RekenenopNiveau');
 // elke vraag met een vaste seed, zodat de selectie niet verschuift als er één vraag verandert
-const rek = pak(R, [['X5.traktatie', 'open', null, 8920], ['X6.kaartschaal', 'mc', null, 16839], ['G1.breukvan', 'open', null, 24758],
-  ['X2.webshop', 'mc', null, 32677], ['B1.staaf', 'open', /tennis en zwemmen/, 104729], ['X5.tegels', 'mc', null, 48515],
-  ['X5.skeelers', 'open', null, 56434], ['G3.breukoptellen', 'mc', null, 64353], ['B05.gemiddelde', 'open', null, 72272],
-  ['X5.trein', 'mc', null, 80191], ['G05.cijferkeer', 'open', null, 88110], ['M06.hoeken', 'mc', null, 103948]], 1001);
+// Deel 1 Rekenen: 24 vragen, per domein 6 (3 basis, 3 pittig). Basis = bedoeld voor 1F, pittig = bedoeld voor 1S/2F
+// (advies Onderwijskwaliteit 28-12). G getallen, V verhoudingen, M meten en meetkunde, B verbanden.
+const rek = pak(R, [
+  ['X5.traktatie', 'open', null, 8920, 'basis', 'G', 'Verhaalsommen met geld'],
+  ['X6.kaartschaal', 'mc', null, 16839, 'pittig', 'V', 'Rekenen met de schaal van een kaart'],
+  ['G1.breukvan', 'open', null, 24758, 'basis', 'G', 'Een breuk van een aantal'],
+  ['X2.webshop', 'mc', null, 32677, 'pittig', 'G', 'Rekenen met prijzen uit een tabel'],
+  ['B1.staaf', 'open', /tennis en zwemmen/, 104729, 'basis', 'B', 'Een staafdiagram aflezen'],
+  ['X5.tegels', 'mc', null, 48515, 'basis', 'M', 'Hoeveel tegels er op een vlak passen'],
+  ['X5.skeelers', 'open', null, 56434, 'basis', 'V', 'Korting uitrekenen'],
+  ['G3.breukoptellen', 'mc', null, 64353, 'pittig', 'G', 'Breuken optellen'],
+  ['B05.gemiddelde', 'open', null, 72272, 'pittig', 'B', 'Het gemiddelde'],
+  ['X5.trein', 'mc', null, 80191, 'basis', 'M', 'Rekenen met tijd'],
+  ['G05.cijferkeer', 'open', null, 88110, 'basis', 'G', 'Onder elkaar vermenigvuldigen'],
+  ['M06.hoeken', 'mc', null, 103948, 'basis', 'M', 'Hoeken in graden'],
+  // erbij 28-12
+  ['G3.negatief', 'mc', null, 1, 'pittig', 'G', 'Rekenen met negatieve getallen'],
+  ['V1.vtabel', 'open', null, 1, 'basis', 'V', 'Rekenen met een verhoudingstabel'],
+  ['V1.verdelen', 'mc', null, 998, 'basis', 'V', 'Eerlijk verdelen in een verhouding'],
+  ['V06.procentstijging', 'mc', null, 1, 'pittig', 'V', 'Hoeveel procent iets duurder wordt'],
+  ['V3.snelheid', 'open', null, 1, 'pittig', 'V', 'De gemiddelde snelheid'],
+  ['M1.tijd', 'open', null, 1, 'basis', 'M', 'Rekenen met tijd'],
+  ['M2.inhoud', 'mc', null, 1, 'pittig', 'M', 'De inhoud in liters'],
+  ['M3.driehoek', 'open', null, 1, 'pittig', 'M', 'De oppervlakte van een driehoek'],
+  ['B1.tabel', 'mc', null, 1, 'basis', 'B', 'Informatie uit een tabel halen'],
+  ['B2.lijngrafiek', 'open', null, 998, 'pittig', 'B', 'Een lijngrafiek aflezen'],
+  ['B2.dienstregeling', 'mc', null, 998, 'pittig', 'B', 'Een dienstregeling lezen'],
+  ['B3.mediaan', 'open', null, 998, 'pittig', 'B', 'De modus vinden']], 1001);
 const T = laad(process.env.TAAL || '../TaalopNiveau');
-const taal = pak(T, [['S6.ww-bn', 'open', /ontdekken\) geheim/, 25759], ['S5.leestekens', 'mc', /Welke zin is goed.*herrie/, 104949],
-  ['S6.ww-mix', 'open', /Vandaag ___ \(beantwoorden\) u de vraag/, 261327], ['S6.tussen-n', 'mc', null, 120787], ['S6.getallen', 'open', null, 128706],
-  ['S6.apostrof', 'mc', null, 136625], ['Z6.formuleren', 'mc', /Meestal gaan we altijd/, 651360], ['S7.engels', 'open', /liken/, 683036]], 2002);
+// Deel 2 Taalverzorging: 18 vragen (9 basis, 9 pittig). W werkwoorden, S spelling, L leestekens en hoofdletters, Z zinnen.
+const taal = pak(T, [
+  ['S6.ww-bn', 'open', /ontdekken\) geheim/, 25759, 'pittig', 'W', 'Het voltooid deelwoord voor een zelfstandig naamwoord'],
+  ['S5.leestekens', 'mc', /Welke zin is goed.*herrie/, 104949, 'basis', 'L', 'Leestekens als iemand iets zegt'],
+  ['S6.ww-mix', 'open', /Vandaag ___ \(beantwoorden\) u de vraag/, 261327, 'pittig', 'W', 'Werkwoorden: d, t of dt'],
+  ['S6.tussen-n', 'mc', null, 120787, 'pittig', 'S', 'Samengestelde woorden met of zonder tussen-n'],
+  ['S6.getallen', 'open', null, 128706, 'pittig', 'S', 'Getallen in letters schrijven'],
+  ['S6.apostrof', 'mc', null, 136625, 'basis', 'S', "Meervoud met 's"],
+  ['Z6.formuleren', 'mc', /Meestal gaan we altijd/, 651360, 'pittig', 'Z', 'Zinnen die dubbelop zijn'],
+  ['S7.engels', 'open', /liken/, 683036, 'pittig', 'W', 'Engelse werkwoorden in het Nederlands'],
+  // erbij 28-12
+  ['S5.ww-vt', 'open', /reizen/, 1, 'basis', 'W', "Verleden tijd: -te of -de ('t kofschip)"],
+  ['S5.ww-vd', 'mc', /pakken/, 998, 'basis', 'W', 'Voltooid deelwoord: d of t'],
+  ['S5.ww-jij', 'open', /rijden\) jij/, 1, 'pittig', 'W', 'Het werkwoord als jij achter het werkwoord staat'],
+  ['S5.meervoud', 'mc', /pyjama/, 998, 'basis', 'S', "Meervoud: -s, -'s of -en"],
+  ['S7.hoofdletters', 'mc', /Wereldoorlog/, 1, 'basis', 'L', 'Hoofdletters bij namen'],
+  ['S7.bijvnw', 'open', /lief/, 1, 'basis', 'S', 'Bijvoeglijk naamwoord: met of zonder -e'],
+  ['S7.homofonen', 'mc', /niet erg/, 1, 'basis', 'W', 'Werkwoorden die hetzelfde klinken'],
+  ['Z7.hunhen', 'mc', /jassen/, 1, 'pittig', 'Z', 'Hun, hen of zij'],
+  ['S6.saboteur', 'mc', /taart/, 1, 'pittig', 'W', 'Een fout vinden in een tekst'],
+  ['S7.saboteur', 'mc', /leerlingenraad/, 998, 'pittig', 'W', 'Een fout vinden in een tekst']], 2002);
 // G3.breukoptellen: geen voorbeeld in de vraag, afleiders met een echte denkfout (keuring r2)
 { const q = rek[7]; if (!/<sup>1<\/sup><sub>2<\/sub>.*<sup>1<\/sup><sub>3<\/sub>/.test(q.vraag)) throw new Error('G3: andere breuken');
   q.vraag = q.vraag.replace(/ ?Geef je antwoord als breuk, bijvoorbeeld 5\/6\./, '');
@@ -79,28 +122,73 @@ const V = t.vragen, o = (txt, ok) => ok ? { t: txt, ok: 1 } : { t: txt };
 const zetGoed = (q, plek) => { const goed = q.o.find(x => x.ok), rest = q.o.filter(x => !x.ok); rest.splice(plek, 0, goed); return rest };
 if (V[2].vorm !== 'klik' || JSON.stringify(V[2].ok) !== '[[4,0],[4,1]]') throw new Error('BL-vraag 3 veranderd');
 const lees = [
-  { vorm: 'mc', v: V[0].v, o: zetGoed(V[0], 2), uitleg: V[0].uitleg },
-  { vorm: 'mc', v: V[1].v, o: zetGoed(V[1], 1), uitleg: V[1].uitleg },
-  { vorm: 'klik', v: V[2].v, ok: V[2].ok, al: null, uitleg: V[2].uitleg },
-  { vorm: 'mc', v: V[3].v, o: zetGoed(V[3], 3), uitleg: V[3].uitleg },
-  { vorm: 'wn', v: V[4].v, ok: V[4].ok, uitleg: V[4].uitleg },
-  { vorm: 'mc', v: 'In alinea 4 staat: "Daar hebben alle soorten iets aan." Waar verwijst "Daar" naar?',
+  { soort: 'pittig', vh: 'structuur', vorm: 'mc', v: V[0].v, o: zetGoed(V[0], 2), uitleg: V[0].uitleg },
+  { soort: 'pittig', vh: 'signaal', vorm: 'mc', v: V[1].v, o: zetGoed(V[1], 1), uitleg: V[1].uitleg },
+  { soort: 'pittig', vh: 'kritisch', vorm: 'klik', v: V[2].v, ok: V[2].ok, al: null, uitleg: V[2].uitleg },
+  { soort: 'basis', vh: 'kritisch', vorm: 'mc', v: V[3].v, o: zetGoed(V[3], 3), uitleg: V[3].uitleg },
+  { soort: 'basis', vh: 'bewaken', vorm: 'wn', v: V[4].v, ok: V[4].ok, uitleg: V[4].uitleg },
+  { soort: 'basis', vh: 'verwijzen', vorm: 'mc', v: 'In alinea 4 staat: "Daar hebben alle soorten iets aan." Waar verwijst "Daar" naar?',
     o: [o('meer bloemen', 1), o('de bijenkasten'), o('de onderzoekers'), o('de wilde bijen')],
     uitleg: '"Daar" gaat terug naar de zin ervoor: de onderzoekers raden meer bloemen aan. Aan bloemen hebben alle bijen iets.' },
-  { vorm: 'wn', v: V[6].v, ok: V[6].ok, uitleg: V[6].uitleg },
-  { vorm: 'mc', v: 'In alinea 3 staat: "Bovendien kunnen honingbijen ziektes overdragen op wilde soorten." Wat betekent "overdragen" hier?',
+  { soort: 'basis', vh: 'bewaken', vorm: 'wn', v: V[6].v, ok: V[6].ok, uitleg: V[6].uitleg },
+  { soort: 'basis', vh: 'woord', vorm: 'mc', v: 'In alinea 3 staat: "Bovendien kunnen honingbijen ziektes overdragen op wilde soorten." Wat betekent "overdragen" hier?',
     o: [o('genezen bij'), o('meenemen naar'), o('doorgeven aan', 1), o('verstoppen voor')],
     uitleg: 'Overdragen betekent hier doorgeven: een zieke honingbij kan een wilde bij besmetten.' }
 ];
 for (const q of lees) if (q.vorm === 'mc' && q.o.filter(x => x.ok).length !== 1) throw new Error('mc zonder één goed antwoord');
-// goede antwoorden gelijk verdeeld over A-D (keuring r2): plek per meerkeuzevraag
+// Twee teksten erbij (28-12): een verhaal en een uitleggende tekst uit Begrijpend Lezen groep 8, vragen ongewijzigd.
+// Per vraag: [nummer in de bron, basis of pittig, plek van het goede antwoord]. Klikvragen op één woord laten we weg.
+// spelling zoals in BL PR 279 (n6-vk-3): zin gesplitst, "onder in", "uitgaat". Werkt ook als de bron al is bijgewerkt.
+const OUD_ONTBIJT = 'Bij het ontbijt twijfelde hij nog even, maar uiteindelijk stopte hij het hesje toch weer onderin zijn tas.';
+const NIEUW_ONTBIJT = ['Bij het ontbijt twijfelde hij nog even.', 'Toch stopte hij het hesje weer onder in zijn tas.'];
+function extraTekst(id, keus) {
+  const tk = c.T.find(x => x.id === id); if (!tk) throw new Error('tekst ontbreekt: ' + id);
+  const vr = keus.map(([n, soort, plk]) => {
+    const q = tk.vragen[n]; if (!q) throw new Error(id + ': vraag ' + n + ' ontbreekt');
+    if (!/^(mc|wn|klik)$/.test(q.vorm)) throw new Error(id + ': vorm ' + q.vorm);
+    if (q.vorm === 'klik' && q.ok.some(p => p.length !== 2)) throw new Error(id + ': klik op een woord');
+    const uit = { soort, vh: q.vh, vorm: q.vorm, v: q.v, uitleg: q.uitleg };
+    if (q.vorm === 'mc') {
+      if (q.o.filter(x => x.ok).length !== 1) throw new Error(id + ': mc zonder één goed');
+      uit.o = zetGoed(q, plk == null ? q.o.findIndex(x => x.ok) : plk).map(x => x.ok ? { t: x.t, ok: 1 } : { t: x.t });
+    } else { uit.ok = q.ok; if (q.vorm === 'klik') uit.al = null }
+    return uit;
+  });
+  return { id: tk.id, titel: tk.titel, al: JSON.parse(JSON.stringify(tk.al)).map(a => a.flatMap(z => z === OUD_ONTBIJT ? NIEUW_ONTBIJT : [z.replace('de deur uit gaat', 'de deur uitgaat')])), vragen: vr };
+}
+// de klikvragen wijzen naar deze zinnen; breek af als de bron verandert
+const vk = c.T.find(x => x.id === 'n6-vk-3'), dw = c.T.find(x => x.id === 'n6-dw-2');
+if (vk.al[1][2] !== 'Dus bleef het hesje in de tas.' || vk.al[2][3] !== 'Daans achterlampje doet het niet, en hij draagt een zwarte jas.') throw new Error('n6-vk-3 veranderd');
+if (!/^Warm bloed dat van het lichaam/.test(dw.al[1][2])) throw new Error('n6-dw-2 veranderd');
+const tekst2 = extraTekst('n6-vk-3', [[0, 'pittig', 1], [3, 'basis'], [2, 'basis', 3], [4, 'basis'], [5, 'pittig', 2]]);
+// keuring 16: ook "nog bijna donker" (alinea 1, zin 2) verklaart waarom de chauffeur Daan laat ziet
+if (vk.al[0][1] !== 'Het is november en nog bijna donker.') throw new Error('n6-vk-3 veranderd');
+tekst2.vragen[3].ok = [[2, 3], [0, 1]];
+const tekst3 = extraTekst('n6-dw-2', [[0, 'basis', 3], [1, 'pittig'], [2, 'pittig', 0], [5, 'pittig', 1], [3, 'pittig']]);
+// goede antwoorden verdeeld over A-D: vaste plek per meerkeuzevraag (keuring r2 23-12)
 const plek = (q, i) => { const goed = q.opties.find(x => x.goed), rest = q.opties.filter(x => !x.goed); rest.splice(i, 0, goed); q.opties = rest };
 plek(rek[5], 0); plek(rek[7], 3); plek(taal[1], 1); plek(taal[5], 0);
-const letters = {}; [...rek, ...taal].filter(q => q.opties).forEach(q => { const i = q.opties.findIndex(x => x.goed); letters[i] = (letters[i] || 0) + 1 });
-lees.filter(q => q.vorm === 'mc').forEach(q => { const i = q.o.findIndex(x => x.ok); letters[i] = (letters[i] || 0) + 1 });
-console.log('goed op A-D:', JSON.stringify(letters)); if (Object.values(letters).some(n => n > 5)) throw new Error('goede antwoorden te vaak op dezelfde plek');
-const lezen = { id: t.id, titel: t.titel, al, vragen: lees };
-const data = { gemaakt: '2026-12-23', bron: 'Rekenen op Niveau, Taal op Niveau en Begrijpend Lezen (groep 7-8), vaste selectie', rekenen: rek, taal, lezen };
+plek(rek[12], 2); plek(rek[14], 0); plek(rek[15], 3); plek(rek[18], 1); plek(rek[20], 2); plek(rek[22], 3);
+plek(taal[9], 0); plek(taal[11], 2); plek(taal[12], 3); plek(taal[14], 1); plek(taal[15], 0);
+const lezen = { teksten: [tekst2, tekst3, { id: t.id, titel: t.titel, al, vragen: lees }] };
+// volgorde taalverzorging: nooit meer dan twee meerkeuzevragen achter elkaar (vaste regel)
+const TAALVOLG = ['S6.ww-bn', 'S5.leestekens', 'S6.ww-mix', 'S6.tussen-n', 'S7.saboteur', 'S6.getallen', 'S6.apostrof', 'Z6.formuleren', 'S7.engels',
+  'S5.ww-vt', 'S5.ww-vd', 'S5.meervoud', 'S5.ww-jij', 'S7.hoofdletters', 'S7.homofonen', 'S7.bijvnw', 'Z7.hunhen', 'S6.saboteur'];
+const taalUit = TAALVOLG.map(id => taal.find(q => q.ld === id)); if (taalUit.some(q => !q) || taalUit.length !== taal.length) throw new Error('TAALVOLG klopt niet');
+const mcRij = l => { let n = 0, m = 0; for (const q of l) { n = q.vorm === 'mc' ? n + 1 : 0; m = Math.max(m, n) } return m };
+for (const [naam, l] of [['rekenen', rek], ['taal', taalUit], ['lezen', lezen.teksten.flatMap(tk => tk.vragen)]]) if (mcRij(l) > 2) throw new Error(naam + ': meer dan twee meerkeuzevragen achter elkaar');
+const letters = {}; const telPlek = (i, n) => { const k = 'ABCDE'[i]; letters[k] = (letters[k] || 0) + 1 };
+[...rek, ...taal].filter(q => q.opties && !q.opties.every(o => /^Zin \d$/.test(o.t))).forEach(q => telPlek(q.opties.findIndex(x => x.goed)));
+lezen.teksten.forEach(tk => tk.vragen.filter(q => q.vorm === 'mc').forEach(q => telPlek(q.o.findIndex(x => x.ok))));
+console.log('goed op A-D:', JSON.stringify(letters)); if (Object.values(letters).some(n => n > 9)) throw new Error('goede antwoorden te vaak op dezelfde plek');
+// aantallen per deel en soort (advies 16: rekenen 24, lezen 18, taalverzorging 18, steeds half basis, half pittig)
+const soorten = l => l.reduce((m, q) => (m[q.soort] = (m[q.soort] || 0) + 1, m), {});
+const lv = lezen.teksten.flatMap(tk => tk.vragen);
+console.log('rekenen', JSON.stringify(soorten(rek)), 'taal', JSON.stringify(soorten(taal)), 'lezen', JSON.stringify(soorten(lv)));
+if (rek.length !== 24 || taal.length !== 18 || lv.length !== 18) throw new Error('aantallen kloppen niet');
+// ongeveer de helft basis (keuring 16 28-12 verschoof een paar labels in taal)
+for (const l of [rek, taal, lv]) { const n = soorten(l); if (Math.abs(n.basis - n.pittig) > 2) throw new Error('basis en pittig te ongelijk') }
+const data = { gemaakt: '2026-12-28', bron: 'Rekenen op Niveau, Taal op Niveau en Begrijpend Lezen (groep 7-8), vaste selectie', rekenen: rek, taal: taalUit, lezen };
 fs.writeFileSync(OUT, '/* Oefentoets groep 8: vaste vragen uit de gekeurde vragenbanken van Rekenen, Taal en Begrijpend Lezen.\n   Gemaakt met tools/oefentoets/gen.cjs. Niet met de hand wijzigen. */\nconst OT_VRAGEN = ' + JSON.stringify(data, null, 1) + ';\n');
-console.log(rek.length, taal.length, lezen.vragen.length);
-for (const x of [...rek, ...taal]) console.log(x.ld, x.vorm, '|', kaal(x.vraag).slice(-110), '|', x.opties ? x.opties.map(o => (o.goed ? '*' : '') + o.t).join(' / ') : x.antw + ' ' + x.eenheid);
+for (const x of [...rek, ...taalUit]) console.log(x.ld, x.soort, x.vorm, '|', kaal(x.vraag).slice(-110), '|', x.opties ? x.opties.map(o => (o.goed ? '*' : '') + o.t).join(' / ') : x.antw + ' ' + x.eenheid);
+for (const tk of lezen.teksten) for (const q of tk.vragen) console.log(tk.id, q.soort, q.vorm, '|', q.v, '|', q.o ? q.o.map(o => (o.ok ? '*' : '') + o.t).join(' / ') : JSON.stringify(q.ok));

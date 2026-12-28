@@ -49,6 +49,9 @@ EEN_PAAR_DOET | Een paar jongens bekladden | Een paar jongens bekladden een bush
 EEN_PAAR_DOET | Een paar leerlingen lopen | Een paar leerlingen lopen, omdat ze vlak bij de school wonen.
 EEN_PAAR_DOET | Een paar roestplekken zijn | Een paar roestplekken zijn minder erg dan ongelukken op een gladde weg.
 EEN_VAN_DE_MAN | best | Bing Crosby zong "White Christmas" in 1942. Het is een van de best verkochte liedjes ooit.
+EIGENNAMEN_HOOFDLETTER | Tweede wereldoorlog | In de Tweede wereldoorlog werd Rotterdam gebombardeerd.
+EIGENNAMEN_HOOFDLETTER | tweede Wereldoorlog | In de tweede Wereldoorlog werd Rotterdam gebombardeerd.
+EIGENNAMEN_HOOFDLETTER | tweede wereldoorlog | In de tweede wereldoorlog werd Rotterdam gebombardeerd.
 HET_FIETS | Het Gelredome | Het Gelredome staat in Arnhem. Er was veel kritiek op de concerten, maar het eerste concert bleef rustig.
 HET_FIETS | het Gelredome | Rapper Ye gaf in juni twee concerten in het Gelredome. In welke stad staat dat stadion?
 HET_FIETS | het Haarlemmermeer | In 1836 joegen stormen het water van het Haarlemmermeer tot aan Amsterdam en Leiden. Daarna besloot het Rijk het meer droog te malen.
@@ -79,12 +82,15 @@ LICHT_AMANDELGEUR | fout krijg | Bij een fout krijg je eerst een hint en daarna 
 LICHT_AMANDELGEUR | fout krijg | Leren van fouten. Bij een fout krijg je eerst een tip en daarna uitleg. Aan het eind zie je welke vragen je fout had.
 LICHT_AMANDELGEUR | fout krijg | Vond je het leuk om op je eigen niveau te oefenen? Zo werkt Op Niveau ook voor rekenen, taal, topo, Engels, begrijpend lezen en typen: bij een fout krijg je uit
 LOOPT_IK | betekent ik | I have a brother. I am betekent ik ben. Has gebruik je bij he, she en it.
+MORFOLOGIK_RULE_NL_NL | -'s | Meervoud: -s, -'s of -en
 MORFOLOGIK_RULE_NL_NL | -at | Boom en droom eindigen op -oom, huis en muis op -uis, kat en mat op -at.
 MORFOLOGIK_RULE_NL_NL | -biljetten | Twaalf landen gaan met euromunten en -biljetten betalen
 MORFOLOGIK_RULE_NL_NL | -de | De ik-vorm is speel. De l zit niet in 't kofschip, dus -de: speelde.
 MORFOLOGIK_RULE_NL_NL | -de | Een ezelsbruggetje voor de verleden tijd. Eindigt de ik-vorm op een medeklinker uit 't kofschip (t, k, f, s, ch, p) of op een x, dan krijgt de verleden tijd -te
 MORFOLOGIK_RULE_NL_NL | -de | Een ezelsbruggetje voor de verleden tijd. Eindigt de ik-vorm op een medeklinker uit 't kofschip (t, k, f, s, ch, p), dan krijgt de verleden tijd -te. Anders -de
+MORFOLOGIK_RULE_NL_NL | -de | Verleden tijd: -te of -de ('t kofschip)
 MORFOLOGIK_RULE_NL_NL | -den | De ik-vorm is beantwoord. De d zit niet in 't kofschip, dus -den erachter: beantwoordden.
+MORFOLOGIK_RULE_NL_NL | -e | Bijvoeglijk naamwoord: met of zonder -e
 MORFOLOGIK_RULE_NL_NL | -eau | Het meervoud van cadeau is cadeaus. Woorden op -eau krijgen gewoon een s.
 MORFOLOGIK_RULE_NL_NL | -es | Het meervoud: -s, -es en uitzonderingen
 MORFOLOGIK_RULE_NL_NL | -es | Na een x, s, sh of ch komt er -es achter: box, boxes.
@@ -109,12 +115,14 @@ MORFOLOGIK_RULE_NL_NL | -s | Bij he, she en it komt er in de present simple een 
 MORFOLOGIK_RULE_NL_NL | -s | Bij he, she en it zet je een -s achter het werkwoord: she walks.
 MORFOLOGIK_RULE_NL_NL | -s | He doesn’t like football. Bij he, she en it is het does not, kort doesn’t. Het werkwoord like krijgt dan geen -s.
 MORFOLOGIK_RULE_NL_NL | -s | Het meervoud: -s, -es en uitzonderingen
+MORFOLOGIK_RULE_NL_NL | -s | Meervoud: -s, -'s of -en
 MORFOLOGIK_RULE_NL_NL | -s | Na can komt het werkwoord zonder -s: he can swim, niet he can swims.
 MORFOLOGIK_RULE_NL_NL | -te | De ik-vorm is werk. De k zit in 't kofschip, dus -te: werkte.
 MORFOLOGIK_RULE_NL_NL | -te | De stam dans eindigt op een s. Die zit in ’t kofschip, dus -te. Meervoud: -ten. Wij dansten.
 MORFOLOGIK_RULE_NL_NL | -te | De stam werk eindigt op een k. Die zit in ’t kofschip, dus schrijf je -te: werkte.
 MORFOLOGIK_RULE_NL_NL | -te | Een ezelsbruggetje voor de verleden tijd. Eindigt de ik-vorm op een medeklinker uit 't kofschip (t, k, f, s, ch, p) of op een x, dan krijgt de verleden tijd -te
 MORFOLOGIK_RULE_NL_NL | -te | Een ezelsbruggetje voor de verleden tijd. Eindigt de ik-vorm op een medeklinker uit 't kofschip (t, k, f, s, ch, p), dan krijgt de verleden tijd -te. Anders -de
+MORFOLOGIK_RULE_NL_NL | -te | Verleden tijd: -te of -de ('t kofschip)
 MORFOLOGIK_RULE_NL_NL | -ten | De stam dans eindigt op een s. Die zit in ’t kofschip, dus -te. Meervoud: -ten. Wij dansten.
 MORFOLOGIK_RULE_NL_NL | -uis | Boom en droom eindigen op -oom, huis en muis op -uis, kat en mat op -at.
 MORFOLOGIK_RULE_NL_NL | Aconcagua | De Aconcagua in de Andes, de hoogste berg van Zuid-Amerika.
@@ -369,6 +377,8 @@ MORFOLOGIK_RULE_NL_NL | Nieuwswekker | NOS Jeugdjournaal, Nieuwswekker 16 januar
 MORFOLOGIK_RULE_NL_NL | Nieuwswekker | NOS Jeugdjournaal, Nieuwswekker 2026
 MORFOLOGIK_RULE_NL_NL | Nieuwswekker | NOS Jeugdjournaal, Nieuwswekker 8 mei 2026
 MORFOLOGIK_RULE_NL_NL | Niveau-app | De Op Niveau-app komt binnenkort in de App Store en Google Play. Tot die tijd zet je deze pagina op je beginscherm, dan werkt hij als een app.
+MORFOLOGIK_RULE_NL_NL | Niveau-app | Gratis oefentoets voor groep 8 in de Op Niveau-app, in twee delen: rekenen, en taal met lezen en taalverzorging. Zonder account, met een uitslag per onderdeel e
+MORFOLOGIK_RULE_NL_NL | Niveau-app | Uw kind maakt de oefentoets in de gratis Op Niveau-app, op een tablet of telefoon.
 MORFOLOGIK_RULE_NL_NL | Niveau-app | Zet de Op Niveau-app op je telefoon. Daar kun je de 3 blijven spelen, en je kunt er ook alle tien de vakken oefenen.
 MORFOLOGIK_RULE_NL_NL | Nochebuena | In dat land heet de plant flor de Nochebuena: bloem van de kerstnacht.
 MORFOLOGIK_RULE_NL_NL | Nordmann-den | De Nordmann-den (Nordmannspar) is de populairste kerstboom. Hij verliest weinig naalden. Eik, berk en wilg zijn loofbomen.
@@ -421,6 +431,7 @@ MORFOLOGIK_RULE_NL_NL | Purityofspirit | Purityofspirit, 2007. Publiek domein
 MORFOLOGIK_RULE_NL_NL | Pushfactor | Pushfactor die steeds belangrijker wordt
 MORFOLOGIK_RULE_NL_NL | Pushfactoren | Pushfactoren duwen mensen weg, pullfactoren trekken ze aan. Over welke oorzaak gaat alinea 5?
 MORFOLOGIK_RULE_NL_NL | Pushfactoren | Pushfactoren zijn omstandigheden die mensen uit hun land wegduwen, zoals oorlog, vervolging, armoede of natuurrampen.
+MORFOLOGIK_RULE_NL_NL | Pyjamaas | Pyjamaas bestaat niet. Na een a aan het eind komt 's.
 MORFOLOGIK_RULE_NL_NL | Père | De Kerstman heet in Frankrijk Père Noël. Dat betekent letterlijk "vader kerst".
 MORFOLOGIK_RULE_NL_NL | Père | Engeland: Father Christmas. Frankrijk: Père Noël. Italië: La Befana, een oude vrouw op een bezem. Rusland: Ded Moroz, Grootvader Vorst.
 MORFOLOGIK_RULE_NL_NL | Père | In Frankrijk heet de Kerstman Père ...
@@ -583,6 +594,7 @@ MORFOLOGIK_RULE_NL_NL | banana | Apple is appel, banana is banaan en milk is mel
 MORFOLOGIK_RULE_NL_NL | bb | Bb × Bb geeft BB, Bb, Bb en bb. Alleen bb geeft blauw: 1 op 4.
 MORFOLOGIK_RULE_NL_NL | belplek | "Daarvoor kan de school een vaste belplek of een computer in de mediatheek regelen." Zo weerlegt de schrijver het tegenargument.
 MORFOLOGIK_RULE_NL_NL | belplek | Daarvoor kan de school een vaste belplek of een computer in de mediatheek regelen.
+MORFOLOGIK_RULE_NL_NL | besteldt | 3 Hij had zelf een grote taart besteldt.
 MORFOLOGIK_RULE_NL_NL | biggest | Engels groep 8: de past simple: regelmatig (played) en onregelmatig (went), was en were, did en didn't, vergelijken: bigger, the biggest, more beautiful
 MORFOLOGIK_RULE_NL_NL | biggest | Engels in groep 8: de past simple (went, was, were), vergelijken (bigger, the biggest) en me, him en her. Klaar voor de brugklas, met voorbeeldvragen en uitleg.
 MORFOLOGIK_RULE_NL_NL | biggest | Vergelijken: bigger, the biggest, more beautiful
@@ -1010,6 +1022,7 @@ MORFOLOGIK_RULE_NL_NL | uienrok | Waarom heeft een cel van een uienrok geen blad
 MORFOLOGIK_RULE_NL_NL | uitgiftedag | Op de uitgiftedag zorgen ze ervoor dat iedereen zijn pakket krijgt.
 MORFOLOGIK_RULE_NL_NL | us | Me, him, her, us en them
 MORFOLOGIK_RULE_NL_NL | us | Na een werkwoord zoals help gebruik je me, him, her, us of them.
+MORFOLOGIK_RULE_NL_NL | utrecht | Mijn vader werkt bij de gemeente utrecht.
 MORFOLOGIK_RULE_NL_NL | verbandvraagstukken | D.5 Rekenen in verbandvraagstukken
 MORFOLOGIK_RULE_NL_NL | verbandvraagstukken | Rekenen in verbandvraagstukken
 MORFOLOGIK_RULE_NL_NL | vinum | Een paar Latijnse woorden met hun betekenis: murus (muur), fenestra (venster), tegula (tegel), vinum (wijn).
@@ -1102,6 +1115,7 @@ NL_CHECKCASE_DE_TELEGRAAF | de telegraaf | Dat gebeurde bij de telegraaf, bij de
 NL_CHECKCASE_DR_ | Dr. | Encyclopaedia Britannica, Dr. Seuss
 NL_CHECKCASE_DR_ | Dr. | In "How the Grinch Stole Christmas!" van Dr. Seuss wil de groene Grinch kerst stelen van de inwoners van Whoville.
 NL_CHECKCASE_DR_ | Dr. | Over welke figuur gaat het boek van Dr. Seuss uit 1957 dat kerst wil stelen?
+NL_CHECKCASE_GEMEENTE | Gemeente | Mijn vader werkt bij de Gemeente Utrecht.
 NL_CHECKCASE_JR | Jr | Ernest McGray, Jr., CC BY-SA 2.0
 NL_CHECKCASE_KONINGIN | Koningin | Een verzonnen voorbeeld (1898). Een gedicht bij de inhuldiging van koningin Wilhelmina: “Ons aller hart klopt voor U, Koningin. Nooit was een vorstin zo geliefd
 NL_CHECKCASE_OMA | Oma | De zin ervoor is "Oma is jarig." De taart is dus voor oma.
@@ -1201,7 +1215,9 @@ NL_MULTITOKEN_SPELLING_TWO | open access | gratis|open access|toegankelijk|vrij
 NL_MULTITOKEN_SPELLING_TWO | open access | gratis|open access|toegankelijk|vrij te lezen|vrij beschikbaar
 NL_SIMPLE_REPLACE_ANNA_MARIA | Anna Maria | Aletta Jacobs werd in 1871 in Groningen als eerste vrouw officieel als student toegelaten. Anna Maria van Schurman volgde in 1636 al colleges in Utrecht, maar n
 NL_SIMPLE_REPLACE_CO_ | CO2 | uitstoot|CO2|broeikasgassen|klimaat|een kwart|25 procent|minder uitstoot
+NL_SIMPLE_REPLACE_DT | dt | Deze zin is goed. Tip voor de foute zin: Voltooid deelwoord: verleng het woord, de bestelde taart. Je hoort een d. Een voltooid deelwoord eindigt nooit op dt.
 NL_SIMPLE_REPLACE_DT | dt | Laat uw kind uitleggen waarom het d, t of dt schrijft. Dan ziet u of de regel klopt.
+NL_SIMPLE_REPLACE_DT | dt | Werkwoorden: d, t of dt
 NL_SIMPLE_REPLACE_EEN_DE | een de | welke welk wat hoe heet waarom waar wanneer zijn het een de van in op met door voor naar als bij dat die dit deze is wordt worden je ze zij hij er ook niet maar
 NL_SIMPLE_REPLACE_EN_SNIJDT_ZE | en snijdt ze | Als ik het fout doe, legt ze haar hand op de mijne en snijdt ze samen met mij, langzaam, tot ik het voel.
 NL_SIMPLE_REPLACE_EN_T | en t | Taal groep 8: werkwoordsvormen met d en t (vindt, vind jij), verleden tijd meervoud (beantwoordden), bijvoeglijk gebruikt voltooid deelwoord (het verbrande broo
@@ -1241,6 +1257,7 @@ STAM_DING | kan dingen | Een mier kan dingen dragen die vele keren zwaarder zijn
 STAM_ZONDER_IK | is red | Kies het goede woord: Tom is a boy. ... bike is red. (His / Her)
 STAM_ZONDER_IK | is red | Kies het goede woord: Tom is a boy. ... bike is red. (His / Her) Antwoord: His
 STAM_ZONDER_IK | is red | Welke kleur is red?
+STAM_ZONDER_IK | is vind | De stam van vinden is vind, met een d.
 STAM_ZONDER_IK | stam vind | Bij hij schrijf je de stam + t: hij loopt, hij vindt. De stam vind eindigt al op een d, maar de t komt er toch achter.
 STRAAT_HL | marktplein | In dezelfde periode organiseerde de gemeente voor het eerst een grote vuurwerkshow op het marktplein.
 STRAAT_HL | middenweg | Alinea 2: de canon als gedeeld erfgoed. Alinea 3: vrije keuze voor leesplezier. Alinea 5: de middenweg.
@@ -1272,7 +1289,10 @@ T | t | Taal oefenen groep 4: ei en ij, au en ou, d of t en hoofdletters
 T | t | Taal oefenen groep 4: ei en ij, au en ou, d of t en hoofdletters · Op Niveau
 T | t | Tips om uw kind thuis te helpen met leren lezen, spelling (d of t, ei of ij) en begrijpend lezen. Per groep wat er aan bod komt, met voorbeelden.
 T | t | Vanaf groep 4 gaat het om spellingregels: ei of ij, een d of een t aan het eind, verkleinwoorden en meervouden. Later komen werkwoorden: word of wordt, en de ve
+T | t | Verleng het woord: de gepakte … (je hoort een t). Of gebruik 't kofschip: k zit wél in 't kofschip.
 T | t | Voltooid deelwoord met d of t (gefietst, gehoord)
+T | t | Voltooid deelwoord: d of t
+T | t | Werkwoorden: d, t of dt
 T | t | Zet loopt op de plek van het werkwoord: hij loopt. Hoort er een t achter?
 T2 | 't | De ik-vorm is beantwoord. De d zit niet in 't kofschip, dus -den erachter: beantwoordden.
 T2 | 't | De ik-vorm is fiets. De s zit in 't kofschip. Dus eindigt het op een t: gefietst.
@@ -1290,6 +1310,7 @@ T2 | 't | Taal oefenen groep 6: werkwoordspelling, 't kofschip en zinsdelen
 T2 | 't | Taal oefenen groep 6: werkwoordspelling, 't kofschip en zinsdelen · Op Niveau
 T2 | 't | Vanaf groep 4 gaat het om spellingregels: ei of ij, een d of een t aan het eind, verkleinwoorden en meervouden. Later komen werkwoorden: word of wordt, en de ve
 T2 | 't | Verleden tijd met 't kofschip (werkte, speelde)
+T2 | 't | Verleng het woord: de gepakte … (je hoort een t). Of gebruik 't kofschip: k zit wél in 't kofschip.
 T2 | 't | Wat is 't kofschip?
 U | U | Een verzonnen voorbeeld (1898). Een gedicht bij de inhuldiging van koningin Wilhelmina: “Ons aller hart klopt voor U, Koningin. Nooit was een vorstin zo geliefd
 U | U | een vel karton gevouwen als een U

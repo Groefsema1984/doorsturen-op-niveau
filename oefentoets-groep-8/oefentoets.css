@@ -56,3 +56,49 @@
 .ot-zin.ot-gekozen{background:#FCD9A0;outline:2px solid #0C1D48}
 .breuk{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.85em;line-height:1.05;margin:0 2px}
 .breuk sup{border-bottom:1.5px solid currentColor;padding:0 2px;font-size:1em;vertical-align:baseline}.breuk sub{font-size:1em;vertical-align:baseline}
+/* twee delen (28-12) */
+.ot-delen{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0}
+.ot-deel{background:#fff;border:1px solid var(--lijn);border-radius:14px;padding:16px 20px}
+.ot-deel h2{margin:0 0 6px;font-size:1.2rem}
+.ot-gedaan{color:var(--goed);font-weight:700}
+.ot-od{background:#fff;border:1px solid var(--lijn);border-radius:14px;padding:14px 18px}
+.ot-od h3{margin:0 0 6px!important;padding:0;font-size:1.1rem}
+.ot-od>:last-child{margin-bottom:0}
+.vtabel{overflow-x:auto;margin:10px 0 14px}
+.vtab{border-collapse:collapse;font-weight:400}
+.vtab th,.vtab td{border:1px solid #CBD1DE;padding:6px 10px;text-align:center}
+.vtab th{background:#F5F6F9;text-align:left}
+.ot-od p{margin:0 0 6px}
+.ot-pkop{font-weight:700}
+.ot-punten{margin:0 0 4px;padding-left:1.3em}
+.ot-printvoet{display:none}
+.knoppen .on-knop+.on-knop{margin-left:10px}
+@media (max-width:560px){.vtab th,.vtab td{padding:5px 5px;font-size:.9em}.ot-delen{grid-template-columns:1fr}.knoppen .on-knop+.on-knop{margin:10px 0 0}}
+/* app-stand (stand.js): geen menu, voettekst, prijzen of aanmelden */
+html.ot-app .on-banner nav,html.ot-app .menu-rechts,html.ot-app footer,html.ot-app .ot-verder{display:none!important}
+html.ot-app .on-banner a[href="../"]{pointer-events:none}
+/* printen: alleen het blad voor de ouder, op één A4 */
+@media print{
+  @page{size:A4;margin:14mm}
+  header,footer,.licht-held,.ot-geenprint{display:none!important}
+  body{background:#fff}
+  .ot{max-width:none;margin:0}
+  main.wrap,.verhaal.ot-blad{padding:0!important;margin:0!important;box-shadow:none!important;border:0!important}
+  .ot-blad{font-size:10.5pt;line-height:1.35}
+  .ot-blad p{margin:0 0 4px}
+  .ot-od h3{margin:0 0 3px!important;padding:0!important;font-size:11.5pt}
+  .ot-punten{margin:0}
+  .ot-blad h2{margin-top:0}
+  .ot-od{break-inside:avoid;border-color:#bbb;padding:8px 12px;margin-bottom:6px}
+  .ot-scores{gap:6px}
+  .ot-let{border-left-color:#999;background:none}
+  .ot-printvoet{display:block;margin-top:10px;color:#333}
+}
+/* website: uitleg met downloadknoppen, toets alleen in de app (28-12) */
+.ot-stappen li{margin-bottom:10px}
+.ot-winkels{display:block;margin-top:8px}
+.ot-qr{display:flex;gap:18px;align-items:center;background:#fff;border:1px solid var(--lijn);border-radius:14px;padding:14px 18px;margin:8px 0 18px}
+.ot-qr[hidden]{display:none}
+.ot-qr #otQr{flex:0 0 140px;width:140px}
+.ot-qr #otQr svg{width:100%;height:auto;display:block}
+.ot-qr p{margin:0}
