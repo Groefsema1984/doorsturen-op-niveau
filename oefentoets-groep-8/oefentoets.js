@@ -297,26 +297,30 @@
     var fouten = []; [1, 2].forEach(function (n) { if (KLAAR[n]) KLAAR[n].alle.forEach(function (f) { if (!f.ok) fouten.push(f) }) });
     BLAD = { per: per, sub: sub, fouten: fouten };
     var alle = []; [1, 2].forEach(function (n) { if (KLAAR[n]) KLAAR[n].alle.forEach(function (f) { alle.push(f) }) });
-    var h = '<article class="verhaal ot-blad"><div id="otBewaar" class="ot-geenprint"></div><div class="ot-bladkop"><p class="ot-bladmerk">Op Niveau</p><h2>' + (nog.length ? (nog[0] === 2 ? 'Uitslag rekenen' : 'Uitslag lezen en taalverzorging') : 'Uitslag oefentoets groep 8') + '</h2><p>' + esc(sub) + '</p></div>' +
+    var h = '<article class="verhaal ot-blad"><div id="otBewaar" class="ot-geenprint"></div><div class="ot-bladkop"><div class="ot-bladtop"><img class="ot-bladlogo" src="../huisstijl/logo/woordmerk-algemeen-licht.svg" alt="Op Niveau" width="174" height="43"><span class="ot-bladsite">op-niveau.nl</span></div><h2>' + (nog.length ? (nog[0] === 2 ? 'Uitslag rekenen' : 'Uitslag lezen en taalverzorging') : 'Uitslag oefentoets groep 8') + '</h2><p class="ot-bladsub">Oefentoets voor de doorstroomtoets</p><p>' + esc(sub) + '</p><div class="ot-regenboog"></div></div>' +
       onderdelen(per, nog[0]) + (nog.length ? hoeHtml() : planHtml(per, true)) +
       '<div class="ot-ouder"><div class="ot-ouderqr">' + qrSvg() + '</div><p>' + esc(OUDER) + ' Scan de code met de camera van uw telefoon.</p></div>' +
       '<section class="ot-rapport ot-geenprint"><h2>' + (fouten.length ? 'Jouw uitwerkingen' : 'Alle vragen goed. Knap gedaan!') + '</h2><p class="zacht klein">Tik op een onderdeel om de uitwerkingen te zien.</p><div id="otLijst">' + groepen(per, fouten, fouten, false) + '</div>' +
       '<p class="knoppen"><button type="button" class="on-knop on-knop-rand" id="otAlles">Bekijk alle ' + alle.length + ' vragen</button></p></section>' +
       (fouten.length ? '<section class="ot-bladfouten ot-alleenprint"><h2>Uitwerkingen: wat nog niet goed ging</h2><ol class="ot-fouten">' + fouten.map(kaart).join('') + '</ol></section>' : '') +
       '<p class="ot-let">' + LET + '</p>' +
-      '<p class="knoppen ot-geenprint"><button type="button" class="on-knop on-knop-actie" id="otPrint">Bewaar of print</button><button type="button" class="on-knop on-knop-rand" id="otTerug">Terug naar de delen</button></p></article>';
+      '<div class="ot-bewaarkeuze ot-geenprint"><h3>Bewaar of print</h3><p class="knoppen"><button type="button" class="on-knop on-knop-actie" id="otPrint">Alleen de uitslag en het oefenplan</button>' + (fouten.length ? '<button type="button" class="on-knop on-knop-rand" id="otPrintAlles">Alles, met de uitwerkingen</button>' : '') + '</p></div>' +
+      '<p class="knoppen ot-geenprint"><button type="button" class="on-knop on-knop-rand" id="otTerug">Terug naar de delen</button></p></article>';
     scherm(h); window.scrollTo(0, 0);
-    $('#otPrint').onclick = bewaar;
+    $('#otPrint').onclick = function () { bewaar(false) }; var pa = $('#otPrintAlles'); if (pa) pa.onclick = function () { bewaar(true) };
     [].forEach.call(ot.querySelectorAll('.ot-od-nog [data-deel]'), function (b) { b.onclick = function () { begin(+b.dataset.deel) } });
     wisselAlles($('#otAlles'), per, alle, fouten);
     $('#otTerug').onclick = start;
   }
   // ---------- bewaren: printen in de browser; in de winkel-app een plaatje (window.print werkt daar niet) ----------
   var WINKEL = /OpNiveauApp/.test(navigator.userAgent || '');
-  function bewaar() {
-    if (!WINKEL && typeof window.print === 'function') { try { window.print(); return } catch (e) {} }
-    var knop = $('#otPrint'); if (knop) { knop.disabled = true; knop.textContent = 'Even geduld…' }
-    var klaarKnop = function () { if (knop) { knop.disabled = false; knop.textContent = 'Bewaar of print' } };
+  // alles: true = uitslag, oefenplan en alle uitwerkingen; false = alleen uitslag en oefenplan op één blad (keuze Sander 28-12)
+  function bewaar(alles) {
+    BLAD.alles = !!alles;
+    if (!WINKEL && typeof window.print === 'function') { try { document.documentElement.classList.toggle('ot-print-kort', !alles); window.print(); return } catch (e) {} }
+    var knop = $(alles ? '#otPrintAlles' : '#otPrint'), tekst = knop ? knop.textContent : '';
+    if (knop) { knop.disabled = true; knop.textContent = 'Even geduld…' }
+    var klaarKnop = function () { if (knop) { knop.disabled = false; knop.textContent = tekst } };
     var bladen;
     try { bladen = tekenBladen() } catch (e) { klaarKnop(); return toonHulp([]) }
     var urls = bladen.map(function (cv) { return cv.toDataURL('image/png') });
@@ -337,7 +341,7 @@
     var m = model(BLAD.per), t = ['Uitslag oefentoets groep 8 (Op Niveau)', BLAD.sub, ''];
     m.ods.forEach(function (o) { t.push(o.naam + ': ' + o.oordeel + ' (basis ' + o.basis[0] + ' van ' + o.basis[1] + ', pittig ' + o.pittig[0] + ' van ' + o.pittig[1] + ')'); o.punten.forEach(function (p) { t.push('- ' + p) }) });
     t.push('', 'Oefenplan:'); m.plan.forEach(function (p, i) { t.push((i + 1) + '. ' + p) });
-    if (BLAD.fouten.length) { t.push('', 'Uitwerkingen:'); BLAD.fouten.forEach(function (f) { var u = uitwerking(f); t.push('', 'Vraag ' + f.nr + ' (' + NAAM[f.x.od] + '): ' + u.vraag, 'Jouw antwoord: ' + u.jouw, 'Goed antwoord: ' + u.goed); if (u.waarom) t.push('Waarom niet? ' + u.waarom); if (u.bij) t.push('In de tekst staat: ' + citaat(u.bij)); u.stappen.forEach(function (x) { t.push('- ' + x) }) }) }
+    if (BLAD.alles && BLAD.fouten.length) { t.push('', 'Uitwerkingen:'); BLAD.fouten.forEach(function (f) { var u = uitwerking(f); t.push('', 'Vraag ' + f.nr + ' (' + NAAM[f.x.od] + '): ' + u.vraag, 'Jouw antwoord: ' + u.jouw, 'Goed antwoord: ' + u.goed); if (u.waarom) t.push('Waarom niet? ' + u.waarom); if (u.bij) t.push('In de tekst staat: ' + citaat(u.bij)); u.stappen.forEach(function (x) { t.push('- ' + x) }) }) }
     t.push('', OUDER, LET); return t.join('\n');
   }
   function toonHulp(urls) {
@@ -385,7 +389,8 @@
     return uit;
   }
   // A4 staand op 150 dpi, met de hand getekend (geen html2canvas)
-  function tekenBladen() { var b = [tekenBlad()]; return b.concat(tekenFouten()) }
+  var LOGO = new Image(); LOGO.src = '../huisstijl/logo/woordmerk-algemeen-licht.svg';
+  function tekenBladen() { var b = [tekenBlad()]; return BLAD.alles ? b.concat(tekenFouten()) : b }
   function tekenBlad() {
     var W = 1240, H = 1754, M = 80, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     var c = cv.getContext('2d'), font = (getComputedStyle(document.body).fontFamily || 'sans-serif'), y = 0, m = model(BLAD.per);
@@ -394,10 +399,12 @@
     var schrijf = function (t, x, maxW, lh) { regels(t, maxW).forEach(function (r) { c.fillText(r, x, y); y += lh }) };
     var rond = function (x, yy, w, h, r) { c.beginPath(); c.moveTo(x + r, yy); c.arcTo(x + w, yy, x + w, yy + h, r); c.arcTo(x + w, yy + h, x, yy + h, r); c.arcTo(x, yy + h, x, yy, r); c.arcTo(x, yy, x + w, yy, r); c.closePath() };
     c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); c.textBaseline = 'top';
-    c.fillStyle = '#0C1D48'; c.fillRect(0, 0, W, 210); c.fillStyle = '#F08A09'; c.fillRect(0, 210, W, 10);
-    c.fillStyle = '#F08A09'; F('800', 30); c.fillText('Op Niveau', M, 44);
-    c.fillStyle = '#fff'; F('800', 58); c.fillText('Uitslag oefentoets groep 8', M, 84); F('400', 26); c.fillText(BLAD.sub, M, 158);
-    y = 252;
+    c.fillStyle = '#0C1D48'; c.fillRect(0, 0, W, 250);
+    var gr = c.createLinearGradient(0, 0, W, 0); ['#F26B1D', '#F7C948', '#22B8A7', '#7B55D6'].forEach(function (k, i) { gr.addColorStop(i / 3, k) }); c.fillStyle = gr; c.fillRect(0, 250, W, 12);
+    if (LOGO.complete && LOGO.naturalWidth) c.drawImage(LOGO, M, 34, 216, 53); else { c.fillStyle = '#F08A09'; F('800', 34); c.fillText('Op Niveau', M, 44) }
+    c.fillStyle = '#DCE1EC'; F('600', 26); var st = 'op-niveau.nl'; c.fillText(st, W - M - c.measureText(st).width, 50);
+    c.fillStyle = '#fff'; F('800', 56); c.fillText('Uitslag oefentoets groep 8', M, 112); c.fillStyle = '#F7C948'; F('700', 28); c.fillText('Oefentoets voor de doorstroomtoets', M, 178); c.fillStyle = '#DCE1EC'; F('400', 24); c.fillText(BLAD.sub, M, 214);
+    y = 312;
     var kw = (W - 2 * M - 2 * 24) / 3;
     m.ods.forEach(function (o, i) {
       var x = M + i * (kw + 24), y0 = 252; c.strokeStyle = '#E3E1DC'; c.lineWidth = 2; rond(x, y0, kw, 470, 18); c.stroke();

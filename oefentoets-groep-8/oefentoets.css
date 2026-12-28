@@ -190,3 +190,14 @@ html.ot-app .on-banner a[href="../"]{pointer-events:none}
 .ot-alleenprint{display:none}
 @media print{.ot-alleenprint{display:block}.ot-plan-onder{display:none}}
 @media (max-width:480px){.ot-ouder{flex-direction:column;align-items:flex-start}}
+.ot-bewaarkeuze{background:#fff;border:1px solid var(--lijn,#DDE2EC);border-radius:14px;padding:14px 18px;margin:16px 0}
+.ot-bewaarkeuze h3{margin:0 0 4px}
+@media print{html.ot-print-kort .ot-bladfouten{display:none!important}}
+/* banner van de uitslag in de huisstijl (Sander 28-12) */
+.ot-bladkop{position:relative;overflow:hidden;border-bottom:0;padding:18px 22px 24px;background:#0C1D48}
+.ot-bladtop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.ot-bladlogo{height:40px;width:auto;display:block}
+.ot-bladsite{color:#DCE1EC;font-weight:600;font-size:.95rem}
+.ot-bladkop .ot-bladsub{color:#F7C948!important;font-weight:700;margin:0 0 4px!important}
+.ot-regenboog{position:absolute;left:0;right:0;bottom:0;height:8px;background:linear-gradient(90deg,#F26B1D,#F7C948,#22B8A7,#7B55D6)}
+@media print{.ot-bladkop{padding:10px 14px 16px!important}.ot-bladlogo{height:34px}.ot-bladtop{margin-bottom:4px}.ot-regenboog{height:5px;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
