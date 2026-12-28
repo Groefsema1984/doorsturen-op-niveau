@@ -205,3 +205,4 @@ html.ot-app .on-banner a[href="../"]{pointer-events:none}
 .ot-uw-fig svg{max-width:100%;height:auto}
 .ot-uw-fig .bron,.ot-uw-fig .vtabel{margin:0}
 @media print{.ot-uw-fig{break-inside:avoid}.ot-uw-fig svg{max-height:60mm;width:auto}}
+.ot-linkknop{background:none;border:0;padding:0;font:inherit;color:#18337F;text-decoration:underline;cursor:pointer}
