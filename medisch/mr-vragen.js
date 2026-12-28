@@ -1054,7 +1054,7 @@
     s = s.replace(/^[\u2212\u2013]/, '-');
     if (eenheid === 'tijd') { var m = /^(\d{1,2})[:.](\d{2})/.exec(s); return m && +m[1] < 24 && +m[2] < 60 ? +m[1] * 60 + +m[2] : null; }
     /* Keuring 28-12: breuken als 1/2 en 1 1/2 en het woord anderhalf. */
-    s = s.replace(/^anderhalve?\b/, '1,5');
+    s = s.replace(/^anderhal(f|ve)\b/, '1,5');
     var br = /^(?:(\d+)\s+)?(\d+)\s*\/\s*(\d+)(?![\d,.])/.exec(s);
     if (br && +br[3] === 0) return null;
     if (br) s = String((br[1] ? +br[1] : 0) + br[2] / br[3]).replace('.', ',') + s.slice(br[0].length);

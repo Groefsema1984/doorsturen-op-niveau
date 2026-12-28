@@ -136,7 +136,7 @@ for (const route of MR.ROUTES) {
   console.log('Route ' + route.naam + ': ' + ids.length + ' sjablonen, ' + dom.size + ' domeinen');
 }
 /* Keuring 28-12: getypte breuken. */
-for (const [in_, uit] of [['1/2', 0.5], ['½', 0.5], ['1 1/2', 1.5], ['2 1/2 tablet', 2.5], ['anderhalve tablet', 1.5], ['een halve', 0.5], ['12,5 ml', 12.5], ['5 mg/ml', 5], ['1.000', 1000], ['1/0', null]])
+for (const [in_, uit] of [['1/2', 0.5], ['½', 0.5], ['1 1/2', 1.5], ['2 1/2 tablet', 2.5], ['anderhalve tablet', 1.5], ['anderhalf', 1.5], ['een halve', 0.5], ['12,5 ml', 12.5], ['5 mg/ml', 5], ['1.000', 1000], ['1/0', null]])
   if (MR.leesGetal(in_, 'ml') !== uit) meld('leesGetal("' + in_ + '") geeft ' + MR.leesGetal(in_, 'ml') + ' in plaats van ' + uit);
 if (fouten) { console.error(fouten + ' fout(en) gevonden.'); process.exit(1); }
 console.log('Medisch rekenen: alle controles groen (' + Object.keys(telling).length + ' sjabloon-routes × 2000 opgaven).');
