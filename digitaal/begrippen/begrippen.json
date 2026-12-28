@@ -10,6 +10,12 @@
    "dom": "D",
    "ook": []
   },
+  "aanbieding": {
+   "uitleg": "Iets is even goedkoper.",
+   "niv": 3,
+   "dom": "I",
+   "ook": []
+  },
   "aandachtseconomie": {
    "uitleg": "Bedrijven verdienen aan hoe lang jij blijft kijken.",
    "niv": 7,
@@ -146,6 +152,12 @@
    "uitleg": "Een spelletje of programma op een telefoon.",
    "niv": 2,
    "dom": "S",
+   "ook": []
+  },
+  "as": {
+   "uitleg": "Lijn langs een grafiek met getallen of namen.",
+   "niv": 5,
+   "dom": "D",
    "ook": []
   },
   "auteur": {
@@ -322,6 +334,12 @@
    "dom": "I",
    "ook": []
   },
+  "brainstorm": {
+   "uitleg": "In korte tijd zo veel mogelijk ideeën bedenken.",
+   "niv": 5,
+   "dom": "M",
+   "ook": []
+  },
   "bron": {
    "uitleg": "Waar informatie vandaan komt.",
    "niv": 3,
@@ -364,6 +382,12 @@
    "dom": "D",
    "ook": []
   },
+  "cirkeldiagram": {
+   "uitleg": "Ronde grafiek die de delen van een geheel toont.",
+   "niv": 5,
+   "dom": "D",
+   "ook": []
+  },
   "citaatrecht": {
    "uitleg": "Je mag een kort stukje overnemen om erover te schrijven, met de naam van de maker.",
    "niv": 9,
@@ -386,6 +410,12 @@
    "uitleg": "Opslag op computers van een bedrijf, via internet.",
    "niv": 5,
    "dom": "S",
+   "ook": []
+  },
+  "column": {
+   "uitleg": "Stukje in de krant waarin de schrijver zijn mening geeft.",
+   "niv": 5,
+   "dom": "I",
    "ook": []
   },
   "combinatie": {
@@ -418,6 +448,12 @@
    "dom": "P",
    "ook": []
   },
+  "conclusie": {
+   "uitleg": "Wat je aan het eind uit je gegevens opmaakt.",
+   "niv": 4,
+   "dom": "D",
+   "ook": []
+  },
   "context": {
    "uitleg": "Wat eromheen hoort, zoals plaats, tijd en aanleiding.",
    "niv": 5,
@@ -428,6 +464,12 @@
    "uitleg": "Verschil tussen licht en donker, zodat je tekst goed leest.",
    "niv": 6,
    "dom": "M",
+   "ook": []
+  },
+  "controlegroep": {
+   "uitleg": "Deel dat niets nieuws krijgt, om mee te vergelijken.",
+   "niv": 6,
+   "dom": "D",
    "ook": []
   },
   "controleren": {
@@ -592,6 +634,12 @@
    "dom": "V",
    "ook": []
   },
+  "duidelijk": {
+   "uitleg": "Je snapt het meteen.",
+   "niv": 3,
+   "dom": "M",
+   "ook": []
+  },
   "e-waste": {
    "uitleg": "Oude apparaten en kapotte elektronica.",
    "niv": 4,
@@ -604,6 +652,12 @@
    "dom": "I",
    "ook": []
   },
+  "eenheid": {
+   "uitleg": "Maat achter een getal, zoals cm of kg.",
+   "niv": 4,
+   "dom": "D",
+   "ook": []
+  },
   "eerste": {
    "uitleg": "Staat vooraan in de rij.",
    "niv": 1,
@@ -614,6 +668,12 @@
    "uitleg": "Een probleem oplossen met weinig stappen, tijd of geheugen.",
    "niv": 9,
    "dom": "P",
+   "ook": []
+  },
+  "eis": {
+   "uitleg": "Dit moet je werk echt kunnen.",
+   "niv": 4,
+   "dom": "M",
    "ook": []
   },
   "embedded systeem": {
@@ -730,6 +790,18 @@
    "dom": "P",
    "ook": []
   },
+  "gebruiker": {
+   "uitleg": "Persoon voor wie de app of het spel is.",
+   "niv": 3,
+   "dom": "M",
+   "ook": []
+  },
+  "gebruiksvriendelijk": {
+   "uitleg": "Makkelijk te bedienen, ook zonder uitleg.",
+   "niv": 6,
+   "dom": "M",
+   "ook": []
+  },
   "gegevens": {
    "uitleg": "Dingen die je weet of meet, zoals leeftijd of lengte.",
    "niv": 3,
@@ -814,6 +886,12 @@
    "dom": "D",
    "ook": []
   },
+  "handleiding": {
+   "uitleg": "Tekst die uitlegt hoe een apparaat werkt.",
+   "niv": 4,
+   "dom": "M",
+   "ook": []
+  },
   "hardware": {
    "uitleg": "Alle onderdelen die je kunt aanraken.",
    "niv": 4,
@@ -850,6 +928,24 @@
    "dom": "V",
    "ook": []
   },
+  "hypothese": {
+   "uitleg": "Wat je vooraf denkt dat eruit komt.",
+   "niv": 5,
+   "dom": "D",
+   "ook": []
+  },
+  "icoon": {
+   "uitleg": "Klein plaatje dat zegt wat een knop doet.",
+   "niv": 5,
+   "dom": "M",
+   "ook": []
+  },
+  "influencer": {
+   "uitleg": "Iemand met veel volgers die dingen aanraadt.",
+   "niv": 4,
+   "dom": "I",
+   "ook": []
+  },
   "infographic": {
    "uitleg": "Tekening die informatie uitlegt met korte tekst en getallen.",
    "niv": 6,
@@ -874,6 +970,12 @@
    "dom": "S",
    "ook": []
   },
+  "interview": {
+   "uitleg": "Gesprek waarin je iemand vragen stelt.",
+   "niv": 5,
+   "dom": "M",
+   "ook": []
+  },
   "invoer": {
    "uitleg": "Alles wat je in een computer stopt.",
    "niv": 3,
@@ -896,6 +998,12 @@
    "uitleg": "Één ronde van maken, testen en verbeteren.",
    "niv": 7,
    "dom": "M",
+   "ook": []
+  },
+  "journalist": {
+   "uitleg": "Iemand die berichten voor de krant maakt.",
+   "niv": 3,
+   "dom": "I",
    "ook": []
   },
   "kabel": {
@@ -952,6 +1060,12 @@
    "dom": "S",
    "ook": []
   },
+  "krantenkop": {
+   "uitleg": "Grote tekst boven een bericht.",
+   "niv": 4,
+   "dom": "I",
+   "ook": []
+  },
   "laatste": {
    "uitleg": "Staat achteraan in de rij.",
    "niv": 1,
@@ -968,6 +1082,12 @@
    "uitleg": "Hoe tekst en beeld over een pagina verdeeld zijn.",
    "niv": 6,
    "dom": "M",
+   "ook": []
+  },
+  "legenda": {
+   "uitleg": "Uitleg van de kleuren in een grafiek.",
+   "niv": 4,
+   "dom": "D",
    "ook": []
   },
   "lens": {
@@ -1048,6 +1168,12 @@
    "dom": "P",
    "ook": []
   },
+  "lootbox": {
+   "uitleg": "Gesloten kist in een spel, je weet niet wat je krijgt.",
+   "niv": 5,
+   "dom": "I",
+   "ook": []
+  },
   "luidspreker": {
    "uitleg": "Laat geluid horen.",
    "niv": 2,
@@ -1108,6 +1234,12 @@
    "dom": "D",
    "ook": []
   },
+  "meetfout": {
+   "uitleg": "Verschil met de echte waarde door slordig werken.",
+   "niv": 5,
+   "dom": "D",
+   "ook": []
+  },
   "megabyte": {
    "uitleg": "Ongeveer een miljoen bytes.",
    "niv": 6,
@@ -1126,10 +1258,28 @@
    "dom": "I",
    "ook": []
   },
+  "menu": {
+   "uitleg": "Lijst met keuzes in een app.",
+   "niv": 5,
+   "dom": "M",
+   "ook": []
+  },
+  "merk": {
+   "uitleg": "Naam van een bedrijf op een product.",
+   "niv": 3,
+   "dom": "I",
+   "ook": []
+  },
   "metadata": {
    "uitleg": "Gegevens over een bestand, zoals datum en plaats van een foto.",
    "niv": 9,
    "dom": "S",
+   "ook": []
+  },
+  "meten": {
+   "uitleg": "Kijken hoe lang, zwaar of warm iets is.",
+   "niv": 3,
+   "dom": "D",
    "ook": []
   },
   "microfoon": {
@@ -1210,6 +1360,18 @@
    "dom": "D",
    "ook": []
   },
+  "nieuws": {
+   "uitleg": "Berichten over wat er net is gebeurd.",
+   "niv": 3,
+   "dom": "I",
+   "ook": []
+  },
+  "objectief": {
+   "uitleg": "Zonder je eigen mening erin.",
+   "niv": 6,
+   "dom": "I",
+   "ook": []
+  },
   "oefenen": {
    "uitleg": "Iets vaak doen tot het lukt.",
    "niv": 2,
@@ -1240,6 +1402,18 @@
    "dom": "M",
    "ook": []
   },
+  "onderzoeken": {
+   "uitleg": "Uitzoeken hoe iets zit.",
+   "niv": 3,
+   "dom": "D",
+   "ook": []
+  },
+  "onderzoeksvraag": {
+   "uitleg": "Wat je met je metingen wilt uitzoeken.",
+   "niv": 4,
+   "dom": "D",
+   "ook": []
+  },
   "online": {
    "uitleg": "Met internet.",
    "niv": 2,
@@ -1262,6 +1436,12 @@
    "uitleg": "Plan voor wat je gaat maken.",
    "niv": 2,
    "dom": "M",
+   "ook": []
+  },
+  "oorzaak": {
+   "uitleg": "Dat waardoor iets gebeurt.",
+   "niv": 6,
+   "dom": "D",
    "ook": []
   },
   "opdracht": {
@@ -1342,10 +1522,22 @@
    "dom": "V",
    "ook": []
   },
+  "persona": {
+   "uitleg": "Verzonnen mens die een groep klanten voorstelt.",
+   "niv": 6,
+   "dom": "M",
+   "ook": []
+  },
   "persoonsgegevens": {
    "uitleg": "Gegevens die over jou gaan, zoals naam, adres en foto.",
    "niv": 3,
    "dom": "V",
+   "ook": []
+  },
+  "persvrijheid": {
+   "uitleg": "Kranten mogen schrijven zonder dat de regering het verbiedt.",
+   "niv": 6,
+   "dom": "I",
    "ook": []
   },
   "phishing": {
@@ -1406,6 +1598,18 @@
    "uitleg": "Alleen voor jou, niet voor iedereen.",
    "niv": 2,
    "dom": "V",
+   "ook": []
+  },
+  "probleem": {
+   "uitleg": "Iets lastigs waar je een oplossing voor zoekt.",
+   "niv": 4,
+   "dom": "M",
+   "ook": []
+  },
+  "procent": {
+   "uitleg": "Één van elke honderd.",
+   "niv": 6,
+   "dom": "D",
    "ook": []
   },
   "processor": {
@@ -1474,6 +1678,12 @@
    "dom": "S",
    "ook": []
   },
+  "randvoorwaarde": {
+   "uitleg": "Grens die vooraf vaststaat, zoals geld of tijd.",
+   "niv": 6,
+   "dom": "M",
+   "ook": []
+  },
   "ransomware": {
    "uitleg": "Gijzelt je bestanden tot je betaalt.",
    "niv": 8,
@@ -1495,6 +1705,12 @@
   "reclame": {
    "uitleg": "Wil dat je iets koopt.",
    "niv": 2,
+   "dom": "I",
+   "ook": []
+  },
+  "redactie": {
+   "uitleg": "Groep mensen die samen de krant maakt.",
+   "niv": 5,
    "dom": "I",
    "ook": []
   },
@@ -1600,6 +1816,12 @@
    "dom": "M",
    "ook": []
   },
+  "schets": {
+   "uitleg": "Snelle tekening van je idee.",
+   "niv": 3,
+   "dom": "M",
+   "ook": []
+  },
   "screenshot": {
    "uitleg": "Foto van wat er op je scherm staat.",
    "niv": 6,
@@ -1642,10 +1864,22 @@
    "dom": "V",
    "ook": []
   },
+  "slogan": {
+   "uitleg": "Korte zin die je aan een bedrijf laat denken.",
+   "niv": 4,
+   "dom": "I",
+   "ook": []
+  },
   "slot": {
    "uitleg": "Zorgt dat iets dicht blijft.",
    "niv": 1,
    "dom": "V",
+   "ook": []
+  },
+  "sluikreclame": {
+   "uitleg": "Promotie die verstopt zit in een film of programma.",
+   "niv": 5,
+   "dom": "I",
    "ook": []
   },
   "software": {
@@ -1664,6 +1898,12 @@
    "uitleg": "Bij elkaar leggen wat hetzelfde is.",
    "niv": 2,
    "dom": "D",
+   "ook": []
+  },
+  "sponsor": {
+   "uitleg": "Bedrijf dat betaalt om genoemd te worden.",
+   "niv": 4,
+   "dom": "I",
    "ook": []
   },
   "spraakassistent": {
@@ -1744,6 +1984,12 @@
    "dom": "P",
    "ook": []
   },
+  "subjectief": {
+   "uitleg": "Gekleurd door wat iemand zelf vindt.",
+   "niv": 6,
+   "dom": "I",
+   "ook": []
+  },
   "symbool": {
    "uitleg": "Teken dat iets betekent.",
    "niv": 3,
@@ -1792,6 +2038,12 @@
    "dom": "P",
    "ook": []
   },
+  "thermometer": {
+   "uitleg": "Zegt hoe warm of koud het is.",
+   "niv": 3,
+   "dom": "D",
+   "ook": []
+  },
   "titel": {
    "uitleg": "Naam boven je werk.",
    "niv": 2,
@@ -1834,6 +2086,12 @@
    "dom": "I",
    "ook": []
   },
+  "trend": {
+   "uitleg": "Richting waarin getallen over langere tijd gaan.",
+   "niv": 6,
+   "dom": "D",
+   "ook": []
+  },
   "trol": {
    "uitleg": "Iemand die online expres ruzie of verwarring zaait.",
    "niv": 6,
@@ -1856,6 +2114,12 @@
    "uitleg": "Extra controle bij inloggen, bijvoorbeeld met een code op je telefoon.",
    "niv": 6,
    "dom": "V",
+   "ook": []
+  },
+  "uitkomst": {
+   "uitleg": "Wat je na het tellen weet.",
+   "niv": 3,
+   "dom": "D",
    "ook": []
   },
   "uitloggen": {
@@ -1910,6 +2174,12 @@
    "uitleg": "Plek met een naam waarin je een waarde bewaart.",
    "niv": 5,
    "dom": "P",
+   "ook": []
+  },
+  "verbeteren": {
+   "uitleg": "Iets nog beter maken na een tip.",
+   "niv": 4,
+   "dom": "M",
    "ook": []
   },
   "verdienmodel": {
@@ -2032,6 +2302,18 @@
    "dom": "S",
    "ook": []
   },
+  "wederhoor": {
+   "uitleg": "Ook de andere kant laten reageren.",
+   "niv": 6,
+   "dom": "I",
+   "ook": []
+  },
+  "wens": {
+   "uitleg": "Wat iemand graag wil hebben.",
+   "niv": 3,
+   "dom": "M",
+   "ook": []
+  },
   "werkgeheugen": {
    "uitleg": "Bewaart tijdelijk waar je nu mee bezig bent.",
    "niv": 6,
@@ -2042,6 +2324,12 @@
    "uitleg": "Verbinding zonder draad met het kastje in huis.",
    "niv": 3,
    "dom": "S",
+   "ook": []
+  },
+  "wireframe": {
+   "uitleg": "Simpele opzet van een scherm, zonder kleur of foto's.",
+   "niv": 6,
+   "dom": "M",
    "ook": []
   },
   "zijwaarts lezen": {
