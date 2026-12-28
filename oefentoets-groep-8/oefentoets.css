@@ -102,3 +102,5 @@ html.ot-app .on-banner a[href="../"]{pointer-events:none}
 .ot-qr #otQr{flex:0 0 140px;width:140px}
 .ot-qr #otQr svg{width:100%;height:auto;display:block}
 .ot-qr p{margin:0}
+.ot-groot{margin:0 0 18px}
+.ot-groot .on-knop{display:block;text-align:center;font-size:1.15rem;padding:16px 18px}

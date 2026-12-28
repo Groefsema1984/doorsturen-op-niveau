@@ -199,6 +199,21 @@
     $('#otTerug').onclick = start;
   }
   if (APP) { start(); return }
+  // Website op een telefoon of tablet: grote downloadknop bovenaan voor de eigen winkel.
+  // Komt de bezoeker via een link met ?van= (Facebook, mail), dan gaan we één keer per sessie vanzelf naar de winkel.
+  // Wie via Google komt (zonder ?van=), ziet gewoon de uitleg. De bezoekersteller (teller.js) telt ?van= eerst.
+  var ua = navigator.userAgent || '', W = typeof OP_NIVEAU_WINKELS === 'object' ? OP_NIVEAU_WINKELS : {};
+  var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), android = /Android/.test(ua);
+  var winkel = ios ? W.ios : android ? W.android : '';
+  if (winkel) {
+    var art = ot.querySelector('article'), k = document.createElement('p');
+    k.className = 'knoppen ot-groot';
+    k.innerHTML = '<a class="on-knop on-knop-actie" id="otWinkel" href="' + esc(winkel) + '">Download de gratis app in ' + (ios ? 'de App Store' : 'Google Play') + '</a>';
+    art.insertBefore(k, art.firstChild);
+    $('#otWinkel').onclick = function () { tel('oefentoets-groep-8-winkel') };
+    var door = false; try { door = /[?&]van=[a-z0-9-]{2,}/i.test(location.search) && sessionStorage.getItem('opn-ot8-door') !== '1'; if (door) sessionStorage.setItem('opn-ot8-door', '1') } catch (e) { door = false }
+    if (door) setTimeout(function () { tel('oefentoets-groep-8-winkel'); location.href = winkel }, 900);
+  }
   // Website: de toets gaat alleen open in de app. Op een groot scherm een QR-code naar deze pagina (voor de telefoon of tablet).
   try {
     if (window.matchMedia && matchMedia('(min-width: 800px) and (pointer: fine)').matches && typeof qrcode === 'function') {
