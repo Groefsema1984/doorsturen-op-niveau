@@ -16,7 +16,12 @@ const OT_VRAGEN = {
    "tekst": "",
    "opties": null,
    "antw": 7.56,
-   "eenheid": "€"
+   "eenheid": "€",
+   "stappen": [
+    "31 × 2 = 62 mini-koekjes",
+    "62 : 20 = 3,1, dus 4 zakken",
+    "4 × € 1,89 = € 7,56"
+   ]
   },
   {
    "ld": "X6.kaartschaal",
@@ -51,7 +56,11 @@ const OT_VRAGEN = {
     }
    ],
    "antw": 3.4,
-   "eenheid": "km"
+   "eenheid": "km",
+   "stappen": [
+    "6,8 × 500 = 3400 meter",
+    "3400 meter = 3,4 km"
+   ]
   },
   {
    "ld": "G1.breukvan",
@@ -65,42 +74,51 @@ const OT_VRAGEN = {
    "tekst": "",
    "opties": null,
    "antw": 9,
-   "eenheid": ""
+   "eenheid": "",
+   "stappen": [
+    "24 : 8 = 3 (dat is 1 deel)",
+    "3 delen: 3 × 3 = 9"
+   ]
   },
   {
    "ld": "X2.webshop",
    "niv": 6,
    "soort": "pittig",
    "dom": "G",
-   "punt": "Rekenen met prijzen uit een tabel",
+   "punt": "Rekenen met prijzen en verzendkosten",
    "vorm": "mc",
-   "vraag": "<div class=\"bron\"><div class=\"bronkop\">🛒 Webshop SportZone</div><table class=\"brontab\"><thead><tr><th>Artikel</th><th>Prijs met btw</th><th>Beoordeling</th><th>Levering</th></tr></thead><tbody><tr><td>hoodie</td><td>€ 45,-</td><td>★★★★★</td><td>morgen in huis</td></tr><tr><td>spijkerbroek</td><td>€ 40,-</td><td>★★★★☆</td><td>2–3 werkdagen</td></tr><tr><td>racket</td><td>€ 40,-</td><td>★★★★☆</td><td>morgen in huis</td></tr></tbody></table><p class=\"bronvoet\">Verzendkosten € 4,95 · <b>gratis vanaf € 100,-</b></p></div>Je bestelt één hoodie en één spijkerbroek. Wat betaal je in totaal, inclusief eventuele verzendkosten?",
+   "vraag": "<div class=\"bron\"><div class=\"bronkop\">🛒 Webshop SportZone</div><table class=\"brontab\"><thead><tr><th>Artikel</th><th>Prijs met btw</th><th>Beoordeling</th><th>Levering</th></tr></thead><tbody><tr><td>hoodie</td><td>€ 45,-</td><td>★★★★★</td><td>morgen in huis</td></tr><tr><td>spijkerbroek</td><td>€ 40,-</td><td>★★★★☆</td><td>2–3 werkdagen</td></tr><tr><td>racket</td><td>€ 40,-</td><td>★★★★☆</td><td>morgen in huis</td></tr></tbody></table><p class=\"bronvoet\">Verzendkosten € 4,95 · <b>gratis vanaf € 100,-</b></p></div>Je bestelt een hoodie en een spijkerbroek. Neem je er een racket bij, dan betaal je geen verzendkosten. Hoeveel euro betaal je dan méér dan zonder racket?",
    "fig": "",
    "tekst": "",
    "opties": [
     {
-     "t": "€ 85,-",
+     "t": "€ 40,-",
      "goed": false,
-     "fb": "Je vergat de verzendkosten."
+     "fb": "Zonder racket betaal je ook verzendkosten. Die hoef je met racket niet te betalen."
     },
     {
-     "t": "€ 9,-",
+     "t": "€ 44,95",
      "goed": false,
-     "fb": ""
+     "fb": "Met racket betaal je juist géén verzendkosten."
     },
     {
-     "t": "€ 89,95",
+     "t": "€ 35,05",
      "goed": true,
      "fb": ""
     },
     {
      "t": "€ 125,-",
      "goed": false,
-     "fb": "Je telde ook het derde artikel mee."
+     "fb": "Dat is wat je in totaal betaalt, niet hoeveel meer."
     }
    ],
-   "antw": 89.95,
-   "eenheid": "€"
+   "antw": null,
+   "eenheid": "",
+   "stappen": [
+    "Zonder racket: 45 + 40 = € 85. Dat is minder dan € 100, dus komt er € 4,95 verzendkosten bij: € 89,95.",
+    "Met racket: 45 + 40 + 40 = € 125. Dat is meer dan € 100, dus geen verzendkosten.",
+    "Het verschil: 125 − 89,95 = € 35,05."
+   ]
   },
   {
    "ld": "B1.staaf",
@@ -114,7 +132,12 @@ const OT_VRAGEN = {
    "tekst": "",
    "opties": null,
    "antw": 30,
-   "eenheid": ""
+   "eenheid": "",
+   "stappen": [
+    "tennis: 40 leerlingen",
+    "zwemmen: 10 leerlingen",
+    "Verschil: 30"
+   ]
   },
   {
    "ld": "X5.tegels",
@@ -145,11 +168,16 @@ const OT_VRAGEN = {
     {
      "t": "16 tegels",
      "goed": false,
-     "fb": "Je telde de tegels langs de rand. Het hele terras moet vol."
+     "fb": "Je rekende de omtrek uit (5 + 3 + 5 + 3). Het hele terras moet vol."
     }
    ],
    "antw": 60,
-   "eenheid": "tegels"
+   "eenheid": "tegels",
+   "stappen": [
+    "In de lengte: 5 × 2 = 10 tegels",
+    "In de breedte: 3 × 2 = 6 tegels",
+    "Samen: 10 × 6 = 60"
+   ]
   },
   {
    "ld": "X5.skeelers",
@@ -163,7 +191,11 @@ const OT_VRAGEN = {
    "tekst": "",
    "opties": null,
    "antw": 45,
-   "eenheid": "€"
+   "eenheid": "€",
+   "stappen": [
+    "25% van € 60,- = € 15,-",
+    "Je betaalt € 60,- − € 15,- = € 45,-"
+   ]
   },
   {
    "ld": "G3.breukoptellen",
@@ -198,7 +230,12 @@ const OT_VRAGEN = {
     }
    ],
    "antw": 0.833333333,
-   "eenheid": ""
+   "eenheid": "",
+   "stappen": [
+    "Gelijke noemer: 6",
+    "1/2 = 3/6 en 1/3 = 2/6",
+    "3 + 2 = 5, dus 5/6"
+   ]
   },
   {
    "ld": "B05.gemiddelde",
@@ -212,7 +249,12 @@ const OT_VRAGEN = {
    "tekst": "",
    "opties": null,
    "antw": 7,
-   "eenheid": ""
+   "eenheid": "",
+   "stappen": [
+    "Nodig in totaal: 5 × 8 = 40.",
+    "Nu heeft Finn: 9 + 8,5 + 7 + 8,5 = 33.",
+    "Finn moet minstens halen: 40 − 33 = 7."
+   ]
   },
   {
    "ld": "X5.trein",
@@ -247,7 +289,12 @@ const OT_VRAGEN = {
     }
    ],
    "antw": 106,
-   "eenheid": "minuten"
+   "eenheid": "minuten",
+   "stappen": [
+    "Van 8:50 tot 9:00: 10 minuten",
+    "Van 9:00 tot 10:36: 96 minuten",
+    "Samen: 10 + 96 = 106"
+   ]
   },
   {
    "ld": "G05.cijferkeer",
@@ -261,7 +308,12 @@ const OT_VRAGEN = {
    "tekst": "",
    "opties": null,
    "antw": 1449,
-   "eenheid": ""
+   "eenheid": "",
+   "stappen": [
+    "63 × 3 = 189",
+    "63 × 20 = 1260",
+    "189 + 1260 = 1449"
+   ]
   },
   {
    "ld": "M06.hoeken",
@@ -277,7 +329,7 @@ const OT_VRAGEN = {
     {
      "t": "2310 graden",
      "goed": false,
-     "fb": ""
+     "fb": "Je schreef een 0 te veel."
     },
     {
      "t": "231 graden",
@@ -292,11 +344,15 @@ const OT_VRAGEN = {
     {
      "t": "241 graden",
      "goed": false,
-     "fb": ""
+     "fb": "Reken 360 − 129 nog eens: 300 − 100 = 200 en 60 − 29 = 31."
     }
    ],
    "antw": 231,
-   "eenheid": "graden"
+   "eenheid": "graden",
+   "stappen": [
+    "Samen is het 360°",
+    "360 − 129 = 231"
+   ]
   },
   {
    "ld": "G3.negatief",
@@ -305,33 +361,38 @@ const OT_VRAGEN = {
    "dom": "G",
    "punt": "Rekenen met negatieve getallen",
    "vorm": "mc",
-   "vraag": "Je bent in de Alpen. 's Middags is het 8 °C. 's Nachts daalt de temperatuur 20 graden. Hoe koud is het dan?",
+   "vraag": "Je bent in Lapland. 's Nachts is het −11 °C en overdag 3 °C. Hoeveel graden is het verschil?",
    "fig": "",
    "tekst": "",
    "opties": [
     {
-     "t": "28 °C",
+     "t": "8 °C",
      "goed": false,
-     "fb": "De temperatuur daalt: je moet aftrekken."
+     "fb": "Je trok 3 van 11 af. Van −11 naar 0 is al 11 graden."
     },
     {
-     "t": "−11 °C",
+     "t": "15 °C",
      "goed": false,
-     "fb": ""
+     "fb": "Je telde de 0 dubbel."
     },
     {
-     "t": "−12 °C",
+     "t": "14 °C",
      "goed": true,
      "fb": ""
     },
     {
-     "t": "12 °C",
+     "t": "−8 °C",
      "goed": false,
-     "fb": "Het is onder nul: vergeet het minteken niet."
+     "fb": "Je trok de getallen zonder minteken van elkaar af. Onder nul tellen de graden óók mee."
     }
    ],
-   "antw": -12,
-   "eenheid": "°C"
+   "antw": 14,
+   "eenheid": "°C",
+   "stappen": [
+    "Van −11 naar 0: 11 graden",
+    "Van 0 naar 3: 3 graden",
+    "Samen: 11 + 3 = 14"
+   ]
   },
   {
    "ld": "V1.vtabel",
@@ -345,7 +406,12 @@ const OT_VRAGEN = {
    "tekst": "",
    "opties": null,
    "antw": 27,
-   "eenheid": "€"
+   "eenheid": "€",
+   "stappen": [
+    "4 T-shirts kosten € 12",
+    "1 stuk: 12 : 4 = € 3",
+    "9 stuks: 9 × 3 = € 27"
+   ]
   },
   {
    "ld": "V1.verdelen",
@@ -380,7 +446,12 @@ const OT_VRAGEN = {
     }
    ],
    "antw": 25,
-   "eenheid": "€"
+   "eenheid": "€",
+   "stappen": [
+    "Samen 4 + 5 = 9 delen",
+    "1 deel = 45 : 9 = € 5",
+    "Milan: 5 × 5 = € 25"
+   ]
   },
   {
    "ld": "V06.procentstijging",
@@ -389,33 +460,38 @@ const OT_VRAGEN = {
    "dom": "V",
    "punt": "Hoeveel procent iets duurder wordt",
    "vorm": "mc",
-   "vraag": "Een abonnement op een app kostte eerst € 40,-. Nu kost het € 44,-. Met hoeveel procent is de prijs gestegen?",
+   "vraag": "Een abonnement op een app kostte eerst € 12,-. Nu kost het € 15,-. Met hoeveel procent is de prijs gestegen?",
    "fig": "",
    "tekst": "",
    "opties": [
     {
-     "t": "100%",
-     "goed": false,
-     "fb": ""
-    },
-    {
-     "t": "11%",
-     "goed": false,
-     "fb": ""
-    },
-    {
-     "t": "110%",
+     "t": "125%",
      "goed": false,
      "fb": "Dat is de nieuwe prijs in procenten van de oude. Trek er 100% vanaf."
     },
     {
-     "t": "10%",
+     "t": "20%",
+     "goed": false,
+     "fb": "Je deelde door de nieuwe prijs. Een stijging vergelijk je met de oude prijs."
+    },
+    {
+     "t": "3%",
+     "goed": false,
+     "fb": "Dat is hoeveel euro erbij kwam, niet hoeveel procent."
+    },
+    {
+     "t": "25%",
      "goed": true,
      "fb": ""
     }
    ],
-   "antw": 10,
-   "eenheid": "%"
+   "antw": 25,
+   "eenheid": "%",
+   "stappen": [
+    "Erbij: € 15,- − € 12,- = € 3,-",
+    "3 van de 12 = 3 : 12 = 0,25",
+    "0,25 = 25%"
+   ]
   },
   {
    "ld": "V3.snelheid",
@@ -424,12 +500,17 @@ const OT_VRAGEN = {
    "dom": "V",
    "punt": "De gemiddelde snelheid",
    "vorm": "open",
-   "vraag": "Je loopt een stuk van de wandeltocht: 9 km in 90 minuten. Wat is je gemiddelde snelheid in km/u?",
+   "vraag": "Je fietst naar de sportclub: 3 km in 12 minuten. Wat is je gemiddelde snelheid in km/u?",
    "fig": "",
    "tekst": "",
    "opties": null,
-   "antw": 6,
-   "eenheid": "km/u"
+   "antw": 15,
+   "eenheid": "km/u",
+   "stappen": [
+    "12 minuten → 3 km",
+    "60 minuten is 5 keer zo lang",
+    "3 × 5 = 15 km/u"
+   ]
   },
   {
    "ld": "M1.tijd",
@@ -443,7 +524,13 @@ const OT_VRAGEN = {
    "tekst": "",
    "opties": null,
    "antw": 113,
-   "eenheid": "min"
+   "eenheid": "min",
+   "stappen": [
+    "Van 15:15 naar 16:00: 45 minuten",
+    "Van 16:00 naar 17:00: 60 minuten",
+    "Van 17:00 naar 17:08: 8 minuten",
+    "Samen: 45 + 60 + 8 = 113 minuten"
+   ]
   },
   {
    "ld": "M2.inhoud",
@@ -478,7 +565,12 @@ const OT_VRAGEN = {
     }
    ],
    "antw": 64,
-   "eenheid": "liter"
+   "eenheid": "liter",
+   "stappen": [
+    "80 × 20 × 40 = 64.000 cm³",
+    "1 liter = 1000 cm³",
+    "64.000 : 1000 = 64 liter"
+   ]
   },
   {
    "ld": "M3.driehoek",
@@ -492,105 +584,100 @@ const OT_VRAGEN = {
    "tekst": "",
    "opties": null,
    "antw": 16.5,
-   "eenheid": "m²"
+   "eenheid": "m²",
+   "stappen": [
+    "Rechthoek eromheen: 11 × 3 = 33 m²",
+    "Driehoek is de helft: 33 : 2 = 16,5 m²"
+   ]
   },
   {
    "ld": "B1.tabel",
    "niv": 5,
    "soort": "basis",
    "dom": "B",
-   "punt": "Informatie uit een tabel halen",
-   "vorm": "mc",
-   "vraag": "Thijs houdt bij hoeveel euro er per maand op de spaarrekening komt.<div class=\"vtabel\"><table class=\"vtab\"><tbody><tr><th>Maand</th><td>mei</td><td>juni</td><td>juli</td><td>augustus</td><td>september</td></tr><tr><th>Gespaard (€)</th><td>15</td><td>45</td><td>75</td><td>75</td><td>30</td></tr></tbody></table></div>Hoeveel euro spaarde Thijs in deze vijf maanden samen?",
+   "punt": "Het gemiddelde uit een tabel",
+   "vorm": "open",
+   "vraag": "Thijs houdt bij hoeveel euro er per maand op de spaarrekening komt.<div class=\"vtabel\"><table class=\"vtab\"><tbody><tr><th>Maand</th><td>mei</td><td>juni</td><td>juli</td><td>augustus</td><td>september</td></tr><tr><th>Gespaard (€)</th><td>15</td><td>45</td><td>75</td><td>75</td><td>30</td></tr></tbody></table></div>Hoeveel euro spaarde Thijs gemiddeld per maand?",
    "fig": "",
    "tekst": "",
-   "opties": [
-    {
-     "t": "€ 2.400,-",
-     "goed": false,
-     "fb": ""
-    },
-    {
-     "t": "€ 250,-",
-     "goed": false,
-     "fb": ""
-    },
-    {
-     "t": "€ 240,-",
-     "goed": true,
-     "fb": ""
-    },
-    {
-     "t": "€ 375,-",
-     "goed": false,
-     "fb": "Niet elke maand is evenveel gespaard. Tel alle bedragen op."
-    }
-   ],
-   "antw": 240,
-   "eenheid": "€"
+   "opties": null,
+   "antw": 48,
+   "eenheid": "€",
+   "stappen": [
+    "Tel alle bedragen op: 15 + 45 + 75 + 75 + 30 = 240.",
+    "Deel door het aantal maanden: 240 : 5 = € 48."
+   ]
   },
   {
-   "ld": "B2.lijngrafiek",
+   "ld": "eigen.kaars",
    "niv": 6,
    "soort": "pittig",
    "dom": "B",
-   "punt": "Een lijngrafiek aflezen",
+   "punt": "Rekenen met een vaste afname",
    "vorm": "open",
-   "vraag": "De grafiek laat de temperatuur op een zomerdag zien. Hoeveel graden scheelt het tussen de hoogste en de laagste temperatuur?",
-   "fig": "<svg class=\"fig\" viewBox=\"0 0 560 320\" role=\"img\"  xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"60\" y1=\"270\" x2=\"540\" y2=\"270\" class=\"rast\"/><text x=\"52\" y=\"275\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">0</text><line x1=\"60\" y1=\"245\" x2=\"540\" y2=\"245\" class=\"rast\"/><text x=\"52\" y=\"250\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">2</text><line x1=\"60\" y1=\"220\" x2=\"540\" y2=\"220\" class=\"rast\"/><text x=\"52\" y=\"225\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">4</text><line x1=\"60\" y1=\"195\" x2=\"540\" y2=\"195\" class=\"rast\"/><text x=\"52\" y=\"200\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">6</text><line x1=\"60\" y1=\"170\" x2=\"540\" y2=\"170\" class=\"rast\"/><text x=\"52\" y=\"175\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">8</text><line x1=\"60\" y1=\"145\" x2=\"540\" y2=\"145\" class=\"rast\"/><text x=\"52\" y=\"150\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">10</text><line x1=\"60\" y1=\"120\" x2=\"540\" y2=\"120\" class=\"rast\"/><text x=\"52\" y=\"125\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">12</text><line x1=\"60\" y1=\"95\" x2=\"540\" y2=\"95\" class=\"rast\"/><text x=\"52\" y=\"100\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">14</text><line x1=\"60\" y1=\"70\" x2=\"540\" y2=\"70\" class=\"rast\"/><text x=\"52\" y=\"75\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">16</text><line x1=\"60\" y1=\"45\" x2=\"540\" y2=\"45\" class=\"rast\"/><text x=\"52\" y=\"50\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">18</text><line x1=\"60\" y1=\"20\" x2=\"540\" y2=\"20\" class=\"rast\"/><text x=\"52\" y=\"25\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">20</text><line x1=\"60\" y1=\"20\" x2=\"60\" y2=\"270\" class=\"rast\"/><text x=\"60\" y=\"290\" text-anchor=\"middle\" class=\"zacht\" font-size=\"14\">6:00</text><line x1=\"128.57142857142856\" y1=\"20\" x2=\"128.57142857142856\" y2=\"270\" class=\"rast\"/><text x=\"128.57142857142856\" y=\"290\" text-anchor=\"middle\" class=\"zacht\" font-size=\"14\">8:00</text><line x1=\"197.14285714285714\" y1=\"20\" x2=\"197.14285714285714\" y2=\"270\" class=\"rast\"/><text x=\"197.14285714285714\" y=\"290\" text-anchor=\"middle\" class=\"zacht\" font-size=\"14\">10:00</text><line x1=\"265.71428571428567\" y1=\"20\" x2=\"265.71428571428567\" y2=\"270\" class=\"rast\"/><text x=\"265.71428571428567\" y=\"290\" text-anchor=\"middle\" class=\"zacht\" font-size=\"14\">12:00</text><line x1=\"334.2857142857143\" y1=\"20\" x2=\"334.2857142857143\" y2=\"270\" class=\"rast\"/><text x=\"334.2857142857143\" y=\"290\" text-anchor=\"middle\" class=\"zacht\" font-size=\"14\">14:00</text><line x1=\"402.8571428571429\" y1=\"20\" x2=\"402.8571428571429\" y2=\"270\" class=\"rast\"/><text x=\"402.8571428571429\" y=\"290\" text-anchor=\"middle\" class=\"zacht\" font-size=\"14\">16:00</text><line x1=\"471.4285714285714\" y1=\"20\" x2=\"471.4285714285714\" y2=\"270\" class=\"rast\"/><text x=\"471.4285714285714\" y=\"290\" text-anchor=\"middle\" class=\"zacht\" font-size=\"14\">18:00</text><line x1=\"540\" y1=\"20\" x2=\"540\" y2=\"270\" class=\"rast\"/><text x=\"540\" y=\"290\" text-anchor=\"middle\" class=\"zacht\" font-size=\"14\">20:00</text><line x1=\"60\" y1=\"270\" x2=\"540\" y2=\"270\" class=\"ax\"/><line x1=\"60\" y1=\"20\" x2=\"60\" y2=\"270\" class=\"ax\"/><text x=\"300\" y=\"312\" text-anchor=\"middle\" class=\"\" font-size=\"15\">tijd (uur)</text><text x=\"14\" y=\"145\" transform=\"rotate(-90 14 145)\" text-anchor=\"middle\" font-size=\"15\">temperatuur (°C)</text><polyline points=\"60,95 128.57142857142856,107.5 197.14285714285714,107.5 265.71428571428567,120 334.2857142857143,95 402.8571428571429,95 471.4285714285714,82.5 540,70\" class=\"serie s0\" fill=\"none\"/><circle cx=\"60\" cy=\"95\" r=\"4\" class=\"pt s0\"/><circle cx=\"128.57142857142856\" cy=\"107.5\" r=\"4\" class=\"pt s0\"/><circle cx=\"197.14285714285714\" cy=\"107.5\" r=\"4\" class=\"pt s0\"/><circle cx=\"265.71428571428567\" cy=\"120\" r=\"4\" class=\"pt s0\"/><circle cx=\"334.2857142857143\" cy=\"95\" r=\"4\" class=\"pt s0\"/><circle cx=\"402.8571428571429\" cy=\"95\" r=\"4\" class=\"pt s0\"/><circle cx=\"471.4285714285714\" cy=\"82.5\" r=\"4\" class=\"pt s0\"/><circle cx=\"540\" cy=\"70\" r=\"4\" class=\"pt s0\"/></svg>",
+   "vraag": "Een kaars is 24 cm lang. Elk uur brandt er 1,5 cm van op. Na hoeveel uur is de kaars nog 9 cm lang?",
+   "fig": "",
    "tekst": "",
    "opties": null,
-   "antw": 4,
-   "eenheid": "°C"
+   "antw": 10,
+   "eenheid": "uur",
+   "stappen": [
+    "Er moet 24 − 9 = 15 cm opbranden.",
+    "Elk uur brandt er 1,5 cm op: 15 : 1,5 = 10 uur."
+   ]
   },
   {
    "ld": "B2.dienstregeling",
    "niv": 6,
    "soort": "pittig",
    "dom": "B",
-   "punt": "Een dienstregeling lezen",
+   "punt": "Een reis plannen met een dienstregeling",
    "vorm": "mc",
-   "vraag": "Hier zie je de dienstregeling van een buslijn.<div class=\"vtabel\"><table class=\"vtab\"><tbody><tr><th>Halte</th><td>Station</td><td>Centrum</td><td>Sporthal</td><td>School</td><td>Zwembad</td></tr><tr><th>Rit 1</th><td>8:32</td><td>8:36</td><td>8:41</td><td>8:44</td><td>8:51</td></tr><tr><th>Rit 2</th><td>8:47</td><td>8:51</td><td>8:56</td><td>8:59</td><td>9:06</td></tr><tr><th>Rit 3</th><td>9:02</td><td>9:06</td><td>9:11</td><td>9:14</td><td>9:21</td></tr></tbody></table></div>Je neemt rit 2 van Station naar School. Hoeveel minuten zit je in de bus?",
+   "vraag": "Hier zie je de dienstregeling van een buslijn.<div class=\"vtabel\"><table class=\"vtab\"><tbody><tr><th>Halte</th><td>Station</td><td>Centrum</td><td>Sporthal</td><td>School</td><td>Zwembad</td></tr><tr><th>Rit 1</th><td>8:32</td><td>8:36</td><td>8:41</td><td>8:44</td><td>8:51</td></tr><tr><th>Rit 2</th><td>8:47</td><td>8:51</td><td>8:56</td><td>8:59</td><td>9:06</td></tr><tr><th>Rit 3</th><td>9:02</td><td>9:06</td><td>9:11</td><td>9:14</td><td>9:21</td></tr></tbody></table></div>Je staat om 8:40 bij de halte Centrum. Je moet om 9:10 bij het Zwembad zijn. Welke rit neem je?",
    "fig": "",
    "tekst": "",
    "opties": [
     {
-     "t": "11 min",
+     "t": "Rit 1",
      "goed": false,
-     "fb": ""
+     "fb": "Rit 1 is om 8:36 al bij Centrum vertrokken."
     },
     {
-     "t": "10 min",
-     "goed": false,
-     "fb": ""
-    },
-    {
-     "t": "9 min",
-     "goed": false,
-     "fb": "Je stopte een halte te vroeg."
-    },
-    {
-     "t": "12 min",
+     "t": "Rit 2",
      "goed": true,
      "fb": ""
+    },
+    {
+     "t": "Rit 3",
+     "goed": false,
+     "fb": "Rit 3 komt pas om 9:21 bij het Zwembad. Dan ben je te laat."
     }
    ],
-   "antw": 12,
-   "eenheid": "min"
+   "antw": null,
+   "eenheid": "",
+   "stappen": [
+    "Je bent om 8:40 bij Centrum. Rit 1 is daar om 8:36 al weg.",
+    "Rit 2 is om 8:51 bij Centrum en om 9:06 bij het Zwembad. Dat is op tijd.",
+    "Rit 3 is pas om 9:21 bij het Zwembad. Dan ben je te laat."
+   ]
   },
   {
    "ld": "B3.mediaan",
    "niv": 7,
    "soort": "pittig",
    "dom": "B",
-   "punt": "De modus vinden",
+   "punt": "De mediaan vinden",
    "vorm": "open",
-   "vraag": "Dit zijn de cijfers voor een toets in een groep: 4, 2, 6, 6, 5, 6, 10, 8, 6, 1. Wat is de modus?",
+   "vraag": "Dit zijn de aantallen doelpunten per wedstrijd van een team: 0, 5, 4, 0, 1, 6. Wat is de mediaan?",
    "fig": "",
    "tekst": "",
    "opties": null,
-   "antw": 6,
-   "eenheid": ""
+   "antw": 2.5,
+   "eenheid": "",
+   "stappen": [
+    "Op volgorde: 0, 0, 1, 4, 5, 6",
+    "De middelste twee: 1 en 4, gemiddeld 2,5"
+   ]
   }
  ],
  "taal": [
@@ -601,12 +688,15 @@ const OT_VRAGEN = {
    "dom": "W",
    "punt": "Het voltooid deelwoord voor een zelfstandig naamwoord",
    "vorm": "open",
-   "vraag": "Schrijf de goede vorm.<br><i>Dit is het ___ (ontdekken) geheim.</i>",
+   "vraag": "<b class=\"ot-opdr\">Schrijf de goede vorm.</b><br><i>Dit is het ___ (ontdekken) geheim.</i>",
    "fig": "",
    "tekst": "",
    "opties": null,
    "antw": "ontdekte",
-   "eenheid": ""
+   "eenheid": "",
+   "stappen": [
+    "Het woord staat vóór een zelfstandig naamwoord: het ontdekte geheim. Dan neem je het voltooid deelwoord (ontdekt) en zet je er een e achter: ontdekte."
+   ]
   },
   {
    "ld": "S5.leestekens",
@@ -641,21 +731,10 @@ const OT_VRAGEN = {
     }
    ],
    "antw": "\"Wat een herrie!\" riep de buurman.",
-   "eenheid": ""
-  },
-  {
-   "ld": "S6.ww-mix",
-   "niv": 6,
-   "soort": "pittig",
-   "dom": "W",
-   "punt": "Werkwoorden: d, t of dt",
-   "vorm": "open",
-   "vraag": "Schrijf de goede vorm van het werkwoord.<br><i>Morgen ___ (beantwoorden) u de vraag.</i>",
-   "fig": "",
-   "tekst": "",
-   "opties": null,
-   "antw": "beantwoordt",
-   "eenheid": ""
+   "eenheid": "",
+   "stappen": [
+    "Het uitroepteken hoort bij wat de buurman roept. Dus staat het binnen de aanhalingstekens. Daarna komt geen komma meer. Wat iemand zegt, begint met een hoofdletter."
+   ]
   },
   {
    "ld": "S6.tussen-n",
@@ -664,7 +743,7 @@ const OT_VRAGEN = {
    "dom": "S",
    "punt": "Samengestelde woorden met of zonder tussen-n",
    "vorm": "mc",
-   "vraag": "Welk woord past en is goed geschreven?<br><i>Een <span class=\"gat\"></span> kan gevaarlijk zijn.</i>",
+   "vraag": "<b class=\"ot-opdr\">Welk woord past en is goed geschreven?</b><br><i>Een <span class=\"gat\"></span> kan gevaarlijk zijn.</i>",
    "fig": "",
    "tekst": "",
    "opties": [
@@ -685,7 +764,27 @@ const OT_VRAGEN = {
     }
    ],
    "antw": "slangenbeet",
-   "eenheid": ""
+   "eenheid": "",
+   "stappen": [
+    "Slang heeft alleen het meervoud slangen. Dan schrijf je -en- in het midden: slangenbeet."
+   ]
+  },
+  {
+   "ld": "S6.ww-mix",
+   "niv": 6,
+   "soort": "pittig",
+   "dom": "W",
+   "punt": "Werkwoorden: d, t of dt",
+   "vorm": "open",
+   "vraag": "<b class=\"ot-opdr\">Schrijf de goede vorm van het werkwoord.</b><br><i>Morgen ___ (beantwoorden) u de vraag.</i>",
+   "fig": "",
+   "tekst": "",
+   "opties": null,
+   "antw": "beantwoordt",
+   "eenheid": "",
+   "stappen": [
+    "Het onderwerp is u. Bij u schrijf je de stam + t: beantwoord + t = beantwoordt."
+   ]
   },
   {
    "ld": "S7.saboteur",
@@ -694,7 +793,7 @@ const OT_VRAGEN = {
    "dom": "W",
    "punt": "Een fout vinden in een tekst",
    "vorm": "mc",
-   "vraag": "Lees de tekst over het schoolplein.<br><span class=\"zinnr\">1</span> Ons schoolplein is grijs en kaal.<br><span class=\"zinnr\">2</span> Er staat bijna geen boom.<br><span class=\"zinnr\">3</span> De school wil een groener schoolplein.<br><span class=\"zinnr\">4</span> De leerlingenraad verzamelden vorige maand ideeën.<br><span class=\"zinnr\">5</span> Er komen bomen, bankjes en een moestuin.<br><span class=\"zinnr\">6</span> De werkzaamheden beginnen in april.<br><b>In welke zin staat een fout?</b>",
+   "vraag": "<b class=\"ot-opdr\">Lees de tekst over het schoolplein.</b><br><span class=\"zinnr\">1</span> Ons schoolplein is grijs en kaal.<br><span class=\"zinnr\">2</span> Er staat bijna geen boom.<br><span class=\"zinnr\">3</span> De school wil een groener schoolplein.<br><span class=\"zinnr\">4</span> De leerlingenraad verzamelden vorige maand ideeën.<br><span class=\"zinnr\">5</span> Er komen bomen, bankjes en een moestuin.<br><span class=\"zinnr\">6</span> De werkzaamheden beginnen in april.<br><b>In welke zin staat een fout?</b>",
    "fig": "",
    "tekst": "",
    "opties": [
@@ -730,21 +829,10 @@ const OT_VRAGEN = {
     }
    ],
    "antw": null,
-   "eenheid": ""
-  },
-  {
-   "ld": "S6.getallen",
-   "niv": 6,
-   "soort": "pittig",
-   "dom": "S",
-   "punt": "Getallen in letters schrijven",
-   "vorm": "open",
-   "vraag": "Schrijf in letters: 22",
-   "fig": "",
-   "tekst": "",
-   "opties": null,
-   "antw": "tweeëntwintig",
-   "eenheid": ""
+   "eenheid": "",
+   "stappen": [
+    "In zin 4 is het onderwerp de leerlingenraad. Dat is één raad. Dan hoort er een enkelvoud bij: de leerlingenraad verzamelde."
+   ]
   },
   {
    "ld": "S6.apostrof",
@@ -770,7 +858,7 @@ const OT_VRAGEN = {
     {
      "t": "baby'en",
      "goed": false,
-     "fb": ""
+     "fb": "-en past niet na een klinker als y. Het is baby's."
     },
     {
      "t": "babys",
@@ -779,28 +867,48 @@ const OT_VRAGEN = {
     }
    ],
    "antw": "baby's",
-   "eenheid": ""
+   "eenheid": "",
+   "stappen": [
+    "Baby eindigt op een y. Dan krijgt het meervoud een apostrof + s, zodat je de klank goed blijft lezen: baby's."
+   ]
+  },
+  {
+   "ld": "S6.getallen",
+   "niv": 6,
+   "soort": "pittig",
+   "dom": "S",
+   "punt": "Getallen in letters schrijven",
+   "vorm": "open",
+   "vraag": "Schrijf in letters: 22",
+   "fig": "",
+   "tekst": "",
+   "opties": null,
+   "antw": "tweeëntwintig",
+   "eenheid": "",
+   "stappen": [
+    "Getallen tot duizend schrijf je aan elkaar. In twee-en komen twee e's tegen elkaar. Dan krijgt de tweede e een trema: tweeëntwintig."
+   ]
   },
   {
    "ld": "Z6.formuleren",
    "niv": 6,
    "soort": "pittig",
    "dom": "Z",
-   "punt": "Zinnen die dubbelop zijn",
+   "punt": "Werkwoordspelling: hij of zij wordt",
    "vorm": "mc",
-   "vraag": "Lees de tekst.<br><span class=\"zinnr\">1</span> Ons team speelt zaterdag een toernooi.<br><span class=\"zinnr\">2</span> We moeten om acht uur verzamelen.<br><span class=\"zinnr\">3</span> Meestal gaan we altijd met de auto.<br><span class=\"zinnr\">4</span> Na afloop eten we samen friet.<br><b>In welke zin staat een fout?</b>",
+   "vraag": "<b class=\"ot-opdr\">Lees de tekst.</b><br><span class=\"zinnr\">1</span> Ons team speelt zaterdag een toernooi.<br><span class=\"zinnr\">2</span> We moeten om acht uur verzamelen.<br><span class=\"zinnr\">3</span> Mijn moeder word die dag extra vroeg wakker.<br><span class=\"zinnr\">4</span> Na afloop eten we samen friet.<br><b>In welke zin staat een fout?</b>",
    "fig": "",
    "tekst": "",
    "opties": [
     {
      "t": "Zin 1",
      "goed": false,
-     "fb": "Deze zin is goed. Tip voor de foute zin: Meestal en altijd spreken elkaar tegen: kies er één."
+     "fb": "Deze zin is goed. Kijk nog eens naar zin 3: bij hij of zij komt er een t achter de stam: zij wordt."
     },
     {
      "t": "Zin 2",
      "goed": false,
-     "fb": "Deze zin is goed. Tip voor de foute zin: Meestal en altijd spreken elkaar tegen: kies er één."
+     "fb": "Deze zin is goed. Kijk nog eens naar zin 3: bij hij of zij komt er een t achter de stam: zij wordt."
     },
     {
      "t": "Zin 3",
@@ -810,69 +918,14 @@ const OT_VRAGEN = {
     {
      "t": "Zin 4",
      "goed": false,
-     "fb": "Deze zin is goed. Tip voor de foute zin: Meestal en altijd spreken elkaar tegen: kies er één."
+     "fb": "Deze zin is goed. Kijk nog eens naar zin 3: bij hij of zij komt er een t achter de stam: zij wordt."
     }
    ],
    "antw": null,
-   "eenheid": ""
-  },
-  {
-   "ld": "S7.engels",
-   "niv": 7,
-   "soort": "pittig",
-   "dom": "W",
-   "punt": "Engelse werkwoorden in het Nederlands",
-   "vorm": "open",
-   "vraag": "Schrijf de goede vorm.<br><i>Hij heeft de foto <span class=\"gat\"></span> (liken).</i>",
-   "fig": "",
-   "tekst": "",
-   "opties": null,
-   "antw": "geliket",
-   "eenheid": ""
-  },
-  {
-   "ld": "S5.ww-vt",
-   "niv": 5,
-   "soort": "basis",
-   "dom": "W",
-   "punt": "Verleden tijd: -te of -de ('t kofschip)",
-   "vorm": "open",
-   "vraag": "Schrijf de verleden tijd.<br><i>Ik ___ (reizen) door Spanje.</i>",
-   "fig": "",
-   "tekst": "",
-   "opties": null,
-   "antw": "reisde",
-   "eenheid": ""
-  },
-  {
-   "ld": "S5.ww-vd",
-   "niv": 5,
-   "soort": "basis",
-   "dom": "W",
-   "punt": "Voltooid deelwoord: d of t",
-   "vorm": "mc",
-   "vraag": "Kies het voltooid deelwoord.<br><i>De kinderen hebben de tas ___ (pakken).</i>",
-   "fig": "",
-   "tekst": "",
-   "opties": [
-    {
-     "t": "gepakt",
-     "goed": true,
-     "fb": ""
-    },
-    {
-     "t": "gepakd",
-     "goed": false,
-     "fb": "Verleng het woord: de gepakte … (je hoort een t). Of gebruik 't kofschip: k zit wél in 't kofschip."
-    },
-    {
-     "t": "pakt",
-     "goed": false,
-     "fb": "Het voltooid deelwoord begint hier met ge-."
-    }
-   ],
-   "antw": "gepakt",
-   "eenheid": ""
+   "eenheid": "",
+   "stappen": [
+    "In zin 3 is het onderwerp mijn moeder (zij). Bij zij schrijf je de stam + t: word + t = wordt."
+   ]
   },
   {
    "ld": "S5.meervoud",
@@ -902,21 +955,60 @@ const OT_VRAGEN = {
     }
    ],
    "antw": "pyjama's",
-   "eenheid": ""
+   "eenheid": "",
+   "stappen": [
+    "Pyjama eindigt op een a. Met alleen een s lees je de a kort. Daarom schrijf je apostrof + s: pyjama's."
+   ]
   },
   {
-   "ld": "S5.ww-jij",
-   "niv": 5,
+   "ld": "S7.engels",
+   "niv": 7,
    "soort": "pittig",
    "dom": "W",
-   "punt": "Het werkwoord als jij achter het werkwoord staat",
+   "punt": "Engelse werkwoorden in het Nederlands",
    "vorm": "open",
-   "vraag": "Schrijf de goede vorm van het werkwoord.<br><i>Soms ___ (rijden) jij op een paard.</i>",
+   "vraag": "<b class=\"ot-opdr\">Schrijf de goede vorm.</b><br><i>Hij heeft de foto <span class=\"gat\"></span> (liken).</i>",
    "fig": "",
    "tekst": "",
    "opties": null,
-   "antw": "rijd",
-   "eenheid": ""
+   "antw": "geliket",
+   "eenheid": "",
+   "stappen": [
+    "Een Engels werkwoord vervoeg je als een Nederlands werkwoord. De stam is like. Je hoort aan het eind een k. De k zit in 't kofschip, dus: ge + like + t = geliket."
+   ]
+  },
+  {
+   "ld": "S5.ww-vd",
+   "niv": 5,
+   "soort": "basis",
+   "dom": "W",
+   "punt": "Voltooid deelwoord: d of t",
+   "vorm": "mc",
+   "vraag": "<b class=\"ot-opdr\">Kies het voltooid deelwoord.</b><br><i>De kinderen hebben de tas ___ (pakken).</i>",
+   "fig": "",
+   "tekst": "",
+   "opties": [
+    {
+     "t": "gepakt",
+     "goed": true,
+     "fb": ""
+    },
+    {
+     "t": "gepakd",
+     "goed": false,
+     "fb": "Verleng het woord: de gepakte … (je hoort een t). Of gebruik 't kofschip: k zit wél in 't kofschip."
+    },
+    {
+     "t": "pakt",
+     "goed": false,
+     "fb": "Het voltooid deelwoord begint hier met ge-."
+    }
+   ],
+   "antw": "gepakt",
+   "eenheid": "",
+   "stappen": [
+    "De stam is pak. De k zit in 't kofschip, dus het voltooid deelwoord eindigt op een t: ge + pak + t = gepakt."
+   ]
   },
   {
    "ld": "S7.hoofdletters",
@@ -951,7 +1043,27 @@ const OT_VRAGEN = {
     }
    ],
    "antw": "In de Tweede Wereldoorlog werd Rotterdam gebombardeerd.",
-   "eenheid": ""
+   "eenheid": "",
+   "stappen": [
+    "De Tweede Wereldoorlog is de naam van een gebeurtenis. Elk deel van zo'n naam krijgt een hoofdletter."
+   ]
+  },
+  {
+   "ld": "S5.ww-vt",
+   "niv": 5,
+   "soort": "basis",
+   "dom": "W",
+   "punt": "Verleden tijd: -te of -de ('t kofschip)",
+   "vorm": "open",
+   "vraag": "<b class=\"ot-opdr\">Schrijf de verleden tijd.</b><br><i>Vorige zomer ___ (reizen) ik door Spanje.</i>",
+   "fig": "",
+   "tekst": "",
+   "opties": null,
+   "antw": "reisde",
+   "eenheid": "",
+   "stappen": [
+    "Vorige zomer is voorbij, dus verleden tijd. De stam is reis (van reizen: je hoort een z). De z zit niet in 't kofschip, dus stam + de: reisde."
+   ]
   },
   {
    "ld": "S7.homofonen",
@@ -960,7 +1072,7 @@ const OT_VRAGEN = {
    "dom": "W",
    "punt": "Werkwoorden die hetzelfde klinken",
    "vorm": "mc",
-   "vraag": "Ik ___ het niet erg.",
+   "vraag": "<b class=\"ot-opdr\">Welke vorm is goed?</b><br><i>Ik ___ het niet erg. (vinden)</i>",
    "fig": "",
    "tekst": "",
    "opties": [
@@ -986,7 +1098,10 @@ const OT_VRAGEN = {
     }
    ],
    "antw": "vind",
-   "eenheid": ""
+   "eenheid": "",
+   "stappen": [
+    "Het onderwerp is ik. Bij ik schrijf je alleen de stam: ik vind."
+   ]
   },
   {
    "ld": "S7.bijvnw",
@@ -994,22 +1109,58 @@ const OT_VRAGEN = {
    "soort": "basis",
    "dom": "S",
    "punt": "Bijvoeglijk naamwoord: met of zonder -e",
+   "vorm": "mc",
+   "vraag": "<b class=\"ot-opdr\">Welk woord is goed?</b><br><i>De ___ jongen helpt zijn opa. (lief)</i>",
+   "fig": "",
+   "tekst": "",
+   "opties": [
+    {
+     "t": "lief",
+     "goed": false,
+     "fb": "Voor een woord met de of voor meer dingen komt er een e achter: de lieve jongen."
+    },
+    {
+     "t": "liefe",
+     "goed": false,
+     "fb": "Met een e erachter wordt de f een v: lieve."
+    },
+    {
+     "t": "lieve",
+     "goed": true,
+     "fb": ""
+    }
+   ],
+   "antw": null,
+   "eenheid": "",
+   "stappen": [
+    "Jongen is een de-woord. Dan krijgt lief een e erachter. De f wordt dan een v: de lieve jongen."
+   ]
+  },
+  {
+   "ld": "S5.ww-jij",
+   "niv": 5,
+   "soort": "pittig",
+   "dom": "W",
+   "punt": "Het werkwoord als jij achter het werkwoord staat",
    "vorm": "open",
-   "vraag": "Vul in: \"de ___ jongen\" (lief)",
+   "vraag": "<b class=\"ot-opdr\">Schrijf de goede vorm van het werkwoord.</b><br><i>Elke zaterdag ___ (rijden) jij op een paard.</i>",
    "fig": "",
    "tekst": "",
    "opties": null,
-   "antw": "lieve",
-   "eenheid": ""
+   "antw": "rijd",
+   "eenheid": "",
+   "stappen": [
+    "Jij staat hier achter het werkwoord. Dan schrijf je alleen de stam, zonder t: rijd jij. (Wel: jij rijdt.)"
+   ]
   },
   {
    "ld": "Z7.hunhen",
    "niv": 7,
    "soort": "pittig",
    "dom": "Z",
-   "punt": "Hun, hen of zij",
+   "punt": "Hun of hen: na een voorzetsel hen, anders hun",
    "vorm": "mc",
-   "vraag": "Welk woord past? <i>De kinderen pakken ___ jassen.</i>",
+   "vraag": "<b class=\"ot-opdr\">Welk woord past?</b><br><i>Ik heb ___ een cadeau gegeven.</i>",
    "fig": "",
    "tekst": "",
    "opties": [
@@ -1021,16 +1172,19 @@ const OT_VRAGEN = {
     {
      "t": "hen",
      "goed": false,
-     "fb": "Bezit: hun."
+     "fb": "Hier krijgen ze iets: dan is het hun. Hen gebruik je na een voorzetsel (aan hen) of als ze zelf iets ondergaan (ik zie hen)."
     },
     {
      "t": "zij",
      "goed": false,
-     "fb": "Bij van wie iets is, gebruik je hun."
+     "fb": "Zij doen hier niets zelf. Ze krijgen iets: dan is het hun."
     }
    ],
    "antw": "hun",
-   "eenheid": ""
+   "eenheid": "",
+   "stappen": [
+    "Ze krijgen iets, en er staat geen voorzetsel voor. Dan gebruik je hun: ik heb hun een cadeau gegeven."
+   ]
   },
   {
    "ld": "S6.saboteur",
@@ -1039,7 +1193,7 @@ const OT_VRAGEN = {
    "dom": "W",
    "punt": "Een fout vinden in een tekst",
    "vorm": "mc",
-   "vraag": "Lees de tekst over de verjaardag.<br><span class=\"zinnr\">1</span> Bij ons thuis was het feest.<br><span class=\"zinnr\">2</span> Mijn broer is gisteren twaalf geworden.<br><span class=\"zinnr\">3</span> Hij had zelf een grote taart besteldt.<br><span class=\"zinnr\">4</span> Al zijn vrienden kwamen langs.<br><span class=\"zinnr\">5</span> Het was een gezellige dag.<br><b>In welke zin staat een fout?</b>",
+   "vraag": "<b class=\"ot-opdr\">Lees de tekst over de verjaardag.</b><br><span class=\"zinnr\">1</span> Bij ons thuis was het feest.<br><span class=\"zinnr\">2</span> Mijn broer is gisteren twaalf geworden.<br><span class=\"zinnr\">3</span> Hij had zelf een grote taart besteldt.<br><span class=\"zinnr\">4</span> Al zijn vrienden kwamen langs.<br><span class=\"zinnr\">5</span> Het was een gezellige dag.<br><b>In welke zin staat een fout?</b>",
    "fig": "",
    "tekst": "",
    "opties": [
@@ -1070,7 +1224,10 @@ const OT_VRAGEN = {
     }
    ],
    "antw": null,
-   "eenheid": ""
+   "eenheid": "",
+   "stappen": [
+    "In zin 3 is besteld een voltooid deelwoord (hij had ... besteld). De stam is bestel. De l zit niet in 't kofschip, dus eindigt het op een d: besteld."
+   ]
   }
  ],
  "lezen": {
@@ -1090,7 +1247,7 @@ const OT_VRAGEN = {
       "Toch stopte hij het hesje weer onder in zijn tas."
      ],
      [
-      "\"Zo'n ding is echt niet cool\", had Daan op de eerste dag gezegd.",
+      "\"Zo'n ding is echt niet cool\", had Daan gezegd toen Mees het hesje liet zien.",
       "De anderen hadden gelachen.",
       "Dus bleef het hesje in de tas.",
       "Niemand wilde de enige zijn met zo'n opvallend geel ding."
@@ -1109,7 +1266,7 @@ const OT_VRAGEN = {
       "Bij de kruising stopt Mees.",
       "Hij pakt zijn hesje uit zijn tas en trekt het aan.",
       "Hij zegt niets, maar hij voelt de blikken van de anderen.",
-      "Een paar seconden later kijkt Daan naar zijn zwarte jas.",
+      "Een paar seconden later kijkt Daan naar zijn eigen zwarte jas.",
       "\"Mijn vader heeft er ook nog een in de schuur\", mompelt hij."
      ]
     ],
@@ -1134,14 +1291,18 @@ const OT_VRAGEN = {
        {
         "t": "Het is nog niet donker."
        }
+      ],
+      "bij": [
+       1,
+       3
       ]
      },
      {
       "soort": "basis",
       "vh": "bewaken",
       "vorm": "wn",
-      "v": "Daan krijgt een boete omdat zijn achterlampje kapot is.",
-      "uitleg": "Er staat dat Daans achterlampje het niet doet en dat de vrachtwagen bijna botst. Over een boete staat niets.",
+      "v": "De moeder van Mees heeft het hesje gekocht in een winkel vlak bij school.",
+      "uitleg": "De tekst zegt alleen dat Mees het hesje van zijn moeder kreeg. Waar ze het kocht, staat er niet.",
       "ok": "staat"
      },
      {
@@ -1152,18 +1313,25 @@ const OT_VRAGEN = {
       "uitleg": "Mompelen is zacht en onduidelijk praten. Daan geeft niet graag toe dat hij van gedachten is veranderd.",
       "o": [
        {
-        "t": "Roept heel hard naar zijn vrienden"
-       },
-       {
-        "t": "Lacht"
-       },
-       {
-        "t": "Vraagt boos"
+        "t": "Zegt luid en duidelijk",
+        "ok": false
        },
        {
         "t": "Zegt zacht en onduidelijk",
-        "ok": 1
+        "ok": true
+       },
+       {
+        "t": "Vraagt het aan zijn vader",
+        "ok": false
+       },
+       {
+        "t": "Zegt het lachend tegen de anderen",
+        "ok": false
        }
+      ],
+      "bij": [
+       3,
+       5
       ]
      },
      {
@@ -1192,17 +1360,20 @@ const OT_VRAGEN = {
       "uitleg": "Eerst wilden ze geen hesje omdat het niet cool was. Na de schrik kiezen ze toch voor veiligheid.",
       "o": [
        {
-        "t": "Je moet nooit samen met vrienden naar school fietsen."
+        "t": "Vrachtwagenchauffeurs moeten beter opletten bij een oversteekplaats.",
+        "ok": false
        },
        {
-        "t": "Vrachtwagens horen niet op de provinciale weg."
+        "t": "Met vrienden fietsen is gezelliger dan alleen.",
+        "ok": false
        },
        {
         "t": "Veiligheid is belangrijker dan wat anderen cool vinden.",
-        "ok": 1
+        "ok": true
        },
        {
-        "t": "Nieuwe scholen liggen altijd ver weg."
+        "t": "Een school die ver weg ligt, is niet handig.",
+        "ok": false
        }
       ]
      }
@@ -1210,7 +1381,7 @@ const OT_VRAGEN = {
    },
    {
     "id": "n6-dw-2",
-    "titel": "Waarom eenden geen koude voeten krijgen",
+    "titel": "Waarom eenden geen last hebben van koude voeten",
     "al": [
      [
       "Het vriest al dagen, en op de vijver in het park staan eenden gewoon op het ijs.",
@@ -1228,7 +1399,7 @@ const OT_VRAGEN = {
       "Die blijven koud, net boven het vriespunt.",
       "Dat klinkt vervelend, maar het is juist slim.",
       "Koude voeten verliezen namelijk veel minder warmte aan het ijs dan warme voeten.",
-      "Zo blijft de warmte in het lichaam, waar de eend haar het hardst nodig heeft."
+      "Zo blijft de warmte in het lichaam, waar de eend die warmte het hardst nodig heeft."
      ],
      [
       "Eenden hebben nog een trucje.",
@@ -1264,6 +1435,10 @@ const OT_VRAGEN = {
         "t": "Hoe kan een eend op ijs staan zonder kou te lijden?",
         "ok": 1
        }
+      ],
+      "bij": [
+       0,
+       2
       ]
      },
      {
@@ -1273,6 +1448,10 @@ const OT_VRAGEN = {
       "v": "Klik op de zin die uitlegt hoe het tegenstroomprincipe werkt.",
       "uitleg": "Warm bloed gaat naar de voeten. Het geeft zijn warmte af aan het koude bloed dat terugstroomt. Dat is het tegenstroomprincipe.",
       "ok": [
+       [
+        1,
+        1
+       ],
        [
         1,
         2
@@ -1300,6 +1479,10 @@ const OT_VRAGEN = {
        {
         "t": "Hij vat de tekst samen."
        }
+      ],
+      "bij": [
+       2,
+       3
       ]
      },
      {
@@ -1310,18 +1493,25 @@ const OT_VRAGEN = {
       "uitleg": "Ingenieurs hebben het principe afgekeken van de natuur. De schrijver laat zien dat de natuur ons op ideeën brengt. Hij wil niets verkopen.",
       "o": [
        {
-        "t": "Om reclame te maken voor ventilatiesystemen in huizen"
+        "t": "Om uit te leggen hoe je een ventilatiesysteem in je huis bouwt",
+        "ok": false
+       },
+       {
+        "t": "Om te laten zien dat eenden het idee van mensen hebben afgekeken",
+        "ok": false
+       },
+       {
+        "t": "Om te zeggen dat ventilatiesystemen slecht zijn voor eenden",
+        "ok": false
        },
        {
         "t": "Om te laten zien dat mensen het idee uit de natuur gebruiken",
-        "ok": 1
-       },
-       {
-        "t": "Om uit te leggen waarom eenden in huizen wonen"
-       },
-       {
-        "t": "Om te zeggen dat pinguïns het beter doen"
+        "ok": true
        }
+      ],
+      "bij": [
+       4,
+       2
       ]
      },
      {
@@ -1330,7 +1520,11 @@ const OT_VRAGEN = {
       "vorm": "wn",
       "v": "Als de voeten van een eend warm waren, zou de eend meer warmte verliezen.",
       "uitleg": "Warme voeten verliezen veel meer warmte aan het ijs. De eend zou dan meer warmte kwijtraken.",
-      "ok": "waar"
+      "ok": "waar",
+      "bij": [
+       2,
+       3
+      ]
      }
     ]
    },
@@ -1361,7 +1555,7 @@ const OT_VRAGEN = {
       "Bovendien kunnen honingbijen ziektes overdragen op wilde soorten."
      ],
      [
-      "Wie bijen echt wil helpen, kan volgens deze onderzoekers beter zorgen voor meer bloemen.",
+      "Wie bijen echt wil helpen, kan volgens deze onderzoekers beter zorgen voor meer bloemen en nestplekken.",
       "Daar hebben alle soorten iets aan.",
       "Denk aan een bloemrijke berm, een tuin zonder tegels of een bijenhotel.",
       "Ook een balkon met bloeiende planten in potten helpt al."
@@ -1395,7 +1589,11 @@ const OT_VRAGEN = {
         "f": "eigen"
        }
       ],
-      "uitleg": "Veel bijenkasten kunnen wilde bijen benadelen, legt de tekst uit. Hij raadt aan om voor meer bloemen te zorgen."
+      "uitleg": "Veel bijenkasten kunnen wilde bijen benadelen, legt de tekst uit. Hij raadt aan om voor meer bloemen te zorgen.",
+      "bij": [
+       3,
+       0
+      ]
      },
      {
       "soort": "pittig",
@@ -1420,13 +1618,17 @@ const OT_VRAGEN = {
         "f": "signaal"
        }
       ],
-      "uitleg": "\"Daarentegen\" zet twee dingen tegenover elkaar: veel wilde bijen zijn bedreigd, de honingbij niet."
+      "uitleg": "\"Daarentegen\" zet twee dingen tegenover elkaar: veel wilde bijen zijn bedreigd, de honingbij niet.",
+      "bij": [
+       1,
+       3
+      ]
      },
      {
       "soort": "pittig",
       "vh": "kritisch",
       "vorm": "klik",
-      "v": "Klik op een zin waarin de schrijver zelf een mening geeft. Niet wat anderen vinden.",
+      "v": "Klik op een zin waarin de schrijver zelf een mening geeft. Het gaat niet om wat anderen vinden.",
       "ok": [
        [
         4,
@@ -1463,7 +1665,11 @@ const OT_VRAGEN = {
         "ok": 1
        }
       ],
-      "uitleg": "Veel honingbijen halen een groot deel van het voedsel uit de bloemen weg. Voor wilde bijen blijft er dan minder over."
+      "uitleg": "Veel honingbijen halen een groot deel van het voedsel uit de bloemen weg. Voor wilde bijen blijft er dan minder over.",
+      "bij": [
+       2,
+       2
+      ]
      },
      {
       "soort": "basis",
@@ -1480,7 +1686,7 @@ const OT_VRAGEN = {
       "v": "In alinea 4 staat: \"Daar hebben alle soorten iets aan.\" Waar verwijst \"Daar\" naar?",
       "o": [
        {
-        "t": "meer bloemen",
+        "t": "meer bloemen en nestplekken",
         "ok": 1
        },
        {
@@ -1493,7 +1699,11 @@ const OT_VRAGEN = {
         "t": "de wilde bijen"
        }
       ],
-      "uitleg": "\"Daar\" gaat terug naar de zin ervoor: de onderzoekers raden meer bloemen aan. Aan bloemen hebben alle bijen iets."
+      "uitleg": "\"Daar\" gaat terug naar de zin ervoor: de onderzoekers raden meer bloemen en nestplekken aan. Daar hebben alle bijen iets aan.",
+      "bij": [
+       3,
+       0
+      ]
      },
      {
       "soort": "basis",
@@ -1501,7 +1711,11 @@ const OT_VRAGEN = {
       "vorm": "wn",
       "v": "Ongeveer de helft van alle bijensoorten in Nederland is een honingbij.",
       "ok": "niet",
-      "uitleg": "De honingbij is maar één soort. \"De helft\" gaat over de wilde bijen die bedreigd zijn."
+      "uitleg": "De honingbij is maar één soort. \"De helft\" gaat over de wilde bijen die bedreigd zijn.",
+      "bij": [
+       1,
+       1
+      ]
      },
      {
       "soort": "basis",

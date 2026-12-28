@@ -8,6 +8,12 @@ const OUT = path.join(__dirname, '../../oefentoets-groep-8/vragen.js');
 const kaal = s => String(s || '').replace(/<[^>]+>/g, ' ').replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
 
 // lijst: [leerdoel, vorm, optioneel: regex die de vraag moet bevatten]
+function stappenUit(ctx, it) {
+  if (typeof ctx.uitwerkingHtml !== 'function') return null;
+  let h = ''; try { h = ctx.uitwerkingHtml(it) || '' } catch (e) { return null }
+  const li = [...String(h).matchAll(/<li>([\s\S]*?)<\/li>/g)].map(m => kaal(m[1].replace(/<span class="breuk"><sup>(\d+)<\/sup><sub>(\d+)<\/sub><\/span>/g, ' $1/$2 ')).replace(/ ([.,])/g, '$1').trim()).filter(Boolean);
+  return li.length ? li : null;
+}
 function pak(ctx, lijst, seed0) {
   const uit = []; let s = seed0;
   for (const [id, vorm, moet, vast, soort, dom, punt] of lijst) {
@@ -29,7 +35,7 @@ function pak(ctx, lijst, seed0) {
     if (opties && opties.every(o => /^Zin \d$/.test(o.t))) opties.sort((a, b) => a.t.localeCompare(b.t));
     if (!/^(basis|pittig)$/.test(soort) || !dom || !punt) throw new Error('soort, domein of oefenpunt ontbreekt: ' + id);
     uit.push({ ld: id, niv: ld.niv, soort, dom, punt, vorm, vraag: ok.vraag, fig: ok.model ? '' : (ok.fig || ''), tekst: ok.tekst || '', opties,
-      antw: ok.antw == null ? null : ok.antw, eenheid: ok.eenheid || '' });
+      antw: ok.antw == null ? null : ok.antw, eenheid: ok.eenheid || '', stappen: stappenUit(ctx, ok) });
   }
   return uit;
 }
@@ -52,18 +58,18 @@ const rek = pak(R, [
   ['G05.cijferkeer', 'open', null, 88110, 'basis', 'G', 'Onder elkaar vermenigvuldigen'],
   ['M06.hoeken', 'mc', null, 103948, 'basis', 'M', 'Hoeken in graden'],
   // erbij 28-12
-  ['G3.negatief', 'mc', null, 1, 'pittig', 'G', 'Rekenen met negatieve getallen'],
+  ['G3.negatief', 'mc', /−11/, 9, 'pittig', 'G', 'Rekenen met negatieve getallen'],
   ['V1.vtabel', 'open', null, 1, 'basis', 'V', 'Rekenen met een verhoudingstabel'],
   ['V1.verdelen', 'mc', null, 998, 'basis', 'V', 'Eerlijk verdelen in een verhouding'],
-  ['V06.procentstijging', 'mc', null, 1, 'pittig', 'V', 'Hoeveel procent iets duurder wordt'],
-  ['V3.snelheid', 'open', null, 1, 'pittig', 'V', 'De gemiddelde snelheid'],
+  ['V06.procentstijging', 'mc', null, 14, 'pittig', 'V', 'Hoeveel procent iets duurder wordt'],
+  ['V3.snelheid', 'open', null, 23, 'pittig', 'V', 'De gemiddelde snelheid'],
   ['M1.tijd', 'open', null, 1, 'basis', 'M', 'Rekenen met tijd'],
   ['M2.inhoud', 'mc', null, 1, 'pittig', 'M', 'De inhoud in liters'],
   ['M3.driehoek', 'open', null, 1, 'pittig', 'M', 'De oppervlakte van een driehoek'],
   ['B1.tabel', 'mc', null, 1, 'basis', 'B', 'Informatie uit een tabel halen'],
   ['B2.lijngrafiek', 'open', null, 998, 'pittig', 'B', 'Een lijngrafiek aflezen'],
   ['B2.dienstregeling', 'mc', null, 998, 'pittig', 'B', 'Een dienstregeling lezen'],
-  ['B3.mediaan', 'open', null, 998, 'pittig', 'B', 'De modus vinden']], 1001);
+  ['B3.mediaan', 'open', null, 39, 'pittig', 'B', 'De mediaan vinden']], 1001);
 const T = laad(process.env.TAAL || '../TaalopNiveau');
 // Deel 2 Taalverzorging: 18 vragen (9 basis, 9 pittig). W werkwoorden, S spelling, L leestekens en hoofdletters, Z zinnen.
 const taal = pak(T, [
@@ -170,10 +176,103 @@ const plek = (q, i) => { const goed = q.opties.find(x => x.goed), rest = q.optie
 plek(rek[5], 0); plek(rek[7], 3); plek(taal[1], 1); plek(taal[5], 0);
 plek(rek[12], 2); plek(rek[14], 0); plek(rek[15], 3); plek(rek[18], 1); plek(rek[20], 2); plek(rek[22], 3);
 plek(taal[9], 0); plek(taal[11], 2); plek(taal[12], 3); plek(taal[14], 1); plek(taal[15], 0);
+// Eigen bewerkingen na de niveaucheck van 16 (28-12, na opmerkingen van Sander): sommige bankvragen waren alleen aflezen.
+// We houden de bron (tabel of plaatje) uit de bank en stellen een vraag met een echte denkstap.
+const vind = (l, id) => { const q = l.find(x => x.ld === id); if (!q) throw new Error('eigen: ' + id + ' ontbreekt'); return q };
+const mcEigen = (q, vraag, opties) => { q.vorm = 'mc'; q.vraag = vraag; q.opties = opties.map(([t, goed, fb]) => ({ t, goed: !!goed, fb: fb || '' })); q.antw = null; q.eenheid = ''; if (q.opties.filter(o => o.goed).length !== 1) throw new Error('eigen mc: niet één goed') };
+{ const q = vind(rek, 'X2.webshop'), bron = q.vraag.slice(0, q.vraag.lastIndexOf('</div>') + 6);
+  if (!/hoodie<\/td><td>€\s45,-[\s\S]*spijkerbroek<\/td><td>€\s40,-[\s\S]*racket<\/td><td>€\s40,-[\s\S]*€\s4,95[\s\S]*€\s100,-/.test(bron)) throw new Error('webshop: andere prijzen');
+  mcEigen(q, bron + 'Je bestelt een hoodie en een spijkerbroek. Neem je er een racket bij, dan betaal je geen verzendkosten. Hoeveel euro betaal je dan méér dan zonder racket?',
+    [['€\u00a040,-', 0, 'Zonder racket betaal je ook verzendkosten. Die hoef je met racket niet te betalen.'], ['€\u00a044,95', 0, 'Met racket betaal je juist géén verzendkosten.'], ['€\u00a035,05', 1], ['€\u00a0125,-', 0, 'Dat is wat je in totaal betaalt, niet hoeveel meer.']]); q.punt = 'Rekenen met prijzen en verzendkosten' }
+{ const q = vind(rek, 'B1.tabel'); if (!/15<\/td><td>45<\/td><td>75<\/td><td>75<\/td><td>30/.test(q.vraag)) throw new Error('spaartabel: andere bedragen');
+  q.vraag = q.vraag.replace('Hoeveel euro spaarde Thijs in deze vijf maanden samen?', 'Hoeveel euro spaarde Thijs gemiddeld per maand?'); q.vorm = 'open'; q.opties = null; q.antw = 48; q.eenheid = '€'; q.punt = 'Het gemiddelde uit een tabel' }
+{ const q = vind(rek, 'B2.lijngrafiek'); q.ld = 'eigen.kaars'; q.fig = ''; q.vorm = 'open'; q.antw = 10; q.eenheid = 'uur'; q.opties = null; q.punt = 'Rekenen met een vaste afname';
+  q.vraag = 'Een kaars is 24 cm lang. Elk uur brandt er 1,5 cm van op. Na hoeveel uur is de kaars nog 9 cm lang?' }
+{ const q = vind(rek, 'B2.dienstregeling'), bron = q.vraag.slice(0, q.vraag.indexOf('</div>') + 6);
+  if (!/Rit 1<\/th><td>8:32<\/td><td>8:36<[\s\S]*Rit 2<\/th><td>8:47<\/td><td>8:51<[\s\S]*9:06<\/td><\/tr><tr><th>Rit 3<\/th><td>9:02<\/td><td>9:06<[\s\S]*9:21</.test(bron)) throw new Error('dienstregeling: andere tijden');
+  mcEigen(q, bron + 'Je staat om 8:40 bij de halte Centrum. Je moet om 9:10 bij het Zwembad zijn. Welke rit neem je?',
+    [['Rit 1', 0, 'Rit 1 is om 8:36 al bij Centrum vertrokken.'], ['Rit 2', 1], ['Rit 3', 0, 'Rit 3 komt pas om 9:21 bij het Zwembad. Dan ben je te laat.']]); q.punt = 'Een reis plannen met een dienstregeling' }
+{ const q = vind(rek, 'G3.negatief'), o = q.opties.find(x => /^140\s°C$/.test(x.t)); if (!o || o.goed) throw new Error('G3.negatief: keuze 140 °C ontbreekt');
+  o.t = '8\u00a0°C'; o.fb = 'Je trok 3 van 11 af. Van −11 naar 0 is al 11 graden.' }
+{ const q = vind(taal, 'S5.ww-vt'); if (!/Ik ___ \(reizen\) door Spanje/.test(q.vraag)) throw new Error('reizen: andere zin');
+  q.vraag = q.vraag.replace('Ik ___ (reizen) door Spanje.', 'Vorige zomer ___ (reizen) ik door Spanje.') }
+{ const q = vind(taal, 'Z7.hunhen');
+  mcEigen(q, 'Welk woord past? <i>Ik heb ___ een cadeau gegeven.</i>', [['hun', 1], ['hen', 0, 'Hier krijgen ze iets: dan is het hun. Hen gebruik je na een voorzetsel (aan hen) of als ze zelf iets ondergaan (ik zie hen).'], ['zij', 0, 'Zij doen hier niets zelf. Ze krijgen iets: dan is het hun.']]); q.antw = 'hun'; q.punt = 'Hun of hen: na een voorzetsel hen, anders hun' }
+// Keuring 16 na vergelijking met de echte toetsen (28-12, keuring-60/RAPPORT-16.md)
+{ const q = vind(taal, 'S5.ww-jij'); if (!/Soms ___ \(rijden\) jij/.test(q.vraag)) throw new Error('rijden: andere zin'); q.vraag = q.vraag.replace('Soms ___ (rijden) jij', 'Elke zaterdag ___ (rijden) jij') }
+{ const q = vind(taal, 'Z6.formuleren'); if (!/Meestal gaan we altijd met de auto\./.test(q.vraag)) throw new Error('formuleren: andere zin');
+  q.vraag = q.vraag.replace('Meestal gaan we altijd met de auto.', 'Mijn moeder word die dag extra vroeg wakker.'); q.punt = 'Werkwoordspelling: hij of zij wordt';
+  q.opties.forEach(o => { if (!o.goed) o.fb = 'Deze zin is goed. Kijk nog eens naar zin 3: bij hij of zij komt er een t achter de stam: zij wordt.' }) }
+{ const q = vind(taal, 'S7.bijvnw'); mcEigen(q, '<b class="ot-opdr">Welk woord is goed?</b><br><i>De ___ jongen helpt zijn opa. (lief)</i>',
+    [['lief', 0, 'Voor een woord met de of voor meer dingen komt er een e achter: de lieve jongen.'], ['liefe', 0, 'Met een e erachter wordt de f een v: lieve.'], ['lieve', 1]]) }
+{ const q = vind(taal, 'Z7.hunhen'); q.vraag = q.vraag.replace('<b class="ot-opdr">Welk woord past?</b>', '<b class="ot-opdr">Welk woord is goed in een nette zin?</b>') }
+// "Zo doe je het" bij elke taalvraag (Sander 28-12: na een fout zie je wat je had moeten doen). Kort en precies voor deze zin.
+const TAALUITLEG = {
+  'S6.ww-bn': 'Het woord staat vóór een zelfstandig naamwoord: het ontdekte geheim. Dan neem je het voltooid deelwoord (ontdekt) en zet je er een e achter: ontdekte.',
+  'S5.leestekens': 'Het uitroepteken hoort bij wat de buurman roept. Dus staat het binnen de aanhalingstekens. Daarna komt geen komma meer. Wat iemand zegt, begint met een hoofdletter.',
+  'S6.ww-mix': 'Het onderwerp is u. Bij u schrijf je de stam + t: beantwoord + t = beantwoordt.',
+  'S6.tussen-n': 'Slang heeft alleen het meervoud slangen. Dan schrijf je -en- in het midden: slangenbeet.',
+  'S7.saboteur': 'In zin 4 is het onderwerp de leerlingenraad. Dat is één raad. Dan hoort er een enkelvoud bij: de leerlingenraad verzamelde.',
+  'S6.getallen': 'Getallen tot duizend schrijf je aan elkaar. In twee-en komen twee e\'s tegen elkaar. Dan krijgt de tweede e een trema: tweeëntwintig.',
+  'S6.apostrof': 'Baby eindigt op een y. Dan krijgt het meervoud een apostrof + s, zodat je de klank goed blijft lezen: baby\'s.',
+  'Z6.formuleren': 'In zin 3 is het onderwerp mijn moeder (zij). Bij zij schrijf je de stam + t: word + t = wordt.',
+  'S7.engels': 'Een Engels werkwoord vervoeg je als een Nederlands werkwoord. De stam is like. Je hoort aan het eind een k. De k zit in \'t kofschip, dus: ge + like + t = geliket.',
+  'S5.ww-vt': 'Vorige zomer is voorbij, dus verleden tijd. De stam is reis (van reizen: je hoort een z). De z zit niet in \'t kofschip, dus stam + de: reisde.',
+  'S5.ww-vd': 'De stam is pak. De k zit in \'t kofschip, dus het voltooid deelwoord eindigt op een t: ge + pak + t = gepakt.',
+  'S5.meervoud': 'Pyjama eindigt op een a. Met alleen een s lees je de a kort. Daarom schrijf je apostrof + s: pyjama\'s.',
+  'S5.ww-jij': 'Jij staat hier achter het werkwoord. Dan schrijf je alleen de stam, zonder t: rijd jij. (Wel: jij rijdt.)',
+  'S7.hoofdletters': 'De Tweede Wereldoorlog is de naam van een gebeurtenis. Elk deel van zo\'n naam krijgt een hoofdletter.',
+  'S7.homofonen': 'Het onderwerp is ik. Bij ik schrijf je alleen de stam: ik vind.',
+  'S7.bijvnw': 'Jongen is een de-woord. Dan krijgt lief een e erachter. De f wordt dan een v: de lieve jongen.',
+  'Z7.hunhen': 'Ze krijgen iets, en er staat geen voorzetsel voor. Dan gebruik je hun: ik heb hun een cadeau gegeven.',
+  'S6.saboteur': 'In zin 3 is besteld een voltooid deelwoord (hij had ... besteld). De stam is bestel. De l zit niet in \'t kofschip, dus eindigt het op een d: besteld.'
+};
+for (const q of taal) { if (!TAALUITLEG[q.ld]) throw new Error('taaluitleg ontbreekt: ' + q.ld); q.stappen = [TAALUITLEG[q.ld]] }
+{ const q = vind(taal, 'S7.homofonen'); if (!/^Ik ___ het niet erg\.$/.test(q.vraag)) throw new Error('homofonen: andere zin'); q.vraag = 'Welke vorm is goed?<br><i>Ik ___ het niet erg. (vinden)</i>' }
+const EIGENSTAP = {
+  'X2.webshop': ['Zonder racket: 45 + 40 = € 85. Dat is minder dan € 100, dus komt er € 4,95 verzendkosten bij: € 89,95.', 'Met racket: 45 + 40 + 40 = € 125. Dat is meer dan € 100, dus geen verzendkosten.', 'Het verschil: 125 − 89,95 = € 35,05.'],
+  'B05.gemiddelde': ['Nodig in totaal: 5 × 8 = 40.', 'Nu heeft Finn: 9 + 8,5 + 7 + 8,5 = 33.', 'Finn moet minstens halen: 40 − 33 = 7.'],
+  'B1.tabel': ['Tel alle bedragen op: 15 + 45 + 75 + 75 + 30 = 240.', 'Deel door het aantal maanden: 240 : 5 = € 48.'],
+  'eigen.kaars': ['Er moet 24 − 9 = 15 cm opbranden.', 'Elk uur brandt er 1,5 cm op: 15 : 1,5 = 10 uur.'],
+  'B2.dienstregeling': ['Je bent om 8:40 bij Centrum. Rit 1 is daar om 8:36 al weg.', 'Rit 2 is om 8:51 bij Centrum en om 9:06 bij het Zwembad. Dat is op tijd.', 'Rit 3 is pas om 9:21 bij het Zwembad. Dan ben je te laat.']
+};
+// uitleg bij foute keuzes die nog ontbrak (keuring 16)
+const zetFb = (l, id, t, fb) => { const o = vind(l, id).opties.find(o => o.t === t); if (!o || o.goed) throw new Error('keuze ' + t + ' bij ' + id); o.fb = fb };
+zetFb(rek, 'X5.tegels', '16 tegels', 'Je rekende de omtrek uit (5 + 3 + 5 + 3). Het hele terras moet vol.');
+zetFb(rek, 'M06.hoeken', '2310 graden', 'Je schreef een 0 te veel.');
+zetFb(rek, 'M06.hoeken', '241 graden', 'Reken 360 − 129 nog eens: 300 − 100 = 200 en 60 − 29 = 31.');
+zetFb(taal, 'S6.apostrof', "baby'en", "-en past niet na een klinker als y. Het is baby's.");
+for (const q of rek) { if (EIGENSTAP[q.ld]) q.stappen = EIGENSTAP[q.ld]; if (!q.stappen || !q.stappen.length) throw new Error('rekenstappen ontbreken: ' + q.ld) }
+for (const q of rek) { if (q.vorm !== 'open' || typeof q.antw !== 'number') continue;
+  const g = (q.stappen.join(' ').match(/-?\d+(?:\.\d{3})*(?:,\d+)?/g) || []).pop(); const w = g == null ? NaN : parseFloat(g.replace(/\./g, '').replace(',', '.'));
+  if (Math.abs(w - q.antw) > 1e-9) throw new Error('uitleg en antwoord verschillen bij ' + q.ld + ': ' + g + ' / ' + q.antw) }
+// De opdracht staat los en vet boven de zin (Sander 28-12: de opdracht moet je niet kunnen missen).
+for (const q of taal) { q.vraag = q.vraag.replace(/^([^<]+?[.?:])\s*(<br>|<i>)/, (m, o, na) => '<b class="ot-opdr">' + o.trim() + '</b>' + (na === '<i>' ? '<br><i>' : '<br>')) }
 const lezen = { teksten: [tekst2, tekst3, { id: t.id, titel: t.titel, al, vragen: lees }] };
+{ // keuring 16 (28-12): teksten kloppen met zichzelf, foute keuzes lijken op de tekst, één goed antwoord
+  const tk = id => { const x = lezen.teksten.find(t => t.id === id); if (!x) throw new Error('tekst ' + id + ' ontbreekt'); return x };
+  const vr = (t, re) => { const q = t.vragen.find(q => re.test(q.v)); if (!q) throw new Error('leesvraag ' + re + ' ontbreekt'); return q };
+  const zet = (t, a, z, oud, nieuw) => { if (t.al[a][z].indexOf(oud) < 0) throw new Error('zin ' + t.id + ' ' + a + '.' + z + ' anders'); t.al[a][z] = t.al[a][z].replace(oud, nieuw) };
+  const mcL = (q, opties) => { q.o = opties.map(([t, ok]) => ({ t, ok: !!ok })); if (q.o.filter(o => o.ok).length !== 1) throw new Error('leesvraag niet één goed') };
+  const z = tk('n6-vk-3');
+  zet(z, 1, 0, 'had Daan op de eerste dag gezegd', 'had Daan gezegd toen Mees het hesje liet zien'); zet(z, 3, 4, 'kijkt Daan naar zijn zwarte jas', 'kijkt Daan naar zijn eigen zwarte jas');
+  { const q = vr(z, /boete/); q.v = 'De moeder van Mees heeft het hesje gekocht in een winkel vlak bij school.'; q.ok = 'staat'; q.uitleg = 'De tekst zegt alleen dat Mees het hesje van zijn moeder kreeg. Waar ze het kocht, staat er niet.' }
+  mcL(vr(z, /mompelt/), [['Zegt luid en duidelijk'], ['Zegt zacht en onduidelijk', 1], ['Vraagt het aan zijn vader'], ['Zegt het lachend tegen de anderen']]);
+  mcL(vr(z, /boodschap/), [['Vrachtwagenchauffeurs moeten beter opletten bij een oversteekplaats.'], ['Met vrienden fietsen is gezelliger dan alleen.'], ['Veiligheid is belangrijker dan wat anderen cool vinden.', 1], ['Een school die ver weg ligt, is niet handig.']]);
+  const e = tk('n6-dw-2'); e.titel = 'Waarom eenden geen last hebben van koude voeten'; zet(e, 2, 4, 'waar de eend haar het hardst nodig heeft', 'waar de eend die warmte het hardst nodig heeft');
+  { const q = vr(e, /tegenstroomprincipe werkt/); q.ok = [[1, 1], [1, 2]] }
+  mcL(vr(e, /ventilatiesystemen in huizen/), [['Om uit te leggen hoe je een ventilatiesysteem in je huis bouwt'], ['Om te laten zien dat eenden het idee van mensen hebben afgekeken'], ['Om te zeggen dat ventilatiesystemen slecht zijn voor eenden'], ['Om te laten zien dat mensen het idee uit de natuur gebruiken', 1]]);
+  const b = tk('n6-bij-1');
+  zet(b, 3, 0, 'beter zorgen voor meer bloemen', 'beter zorgen voor meer bloemen en nestplekken');
+  { const q = vr(b, /Waar verwijst "Daar"/); q.o.forEach(o => { if (o.ok) o.t = 'meer bloemen en nestplekken' }); q.uitleg = '"Daar" gaat terug naar de zin ervoor: de onderzoekers raden meer bloemen en nestplekken aan. Daar hebben alle bijen iets aan.' }
+  const bij = (t, re, a, zz) => { const q = vr(t, re); if (!t.al[a] || !t.al[a][zz]) throw new Error('bewijszin ontbreekt'); q.bij = [a, zz] };
+  bij(z, /hesje eerst niet/, 1, 3); bij(z, /mompelt/, 3, 5); bij(e, /centraal/, 0, 2); bij(e, /zin daarna/, 2, 3); bij(e, /ventilatiesystemen in huizen/, 4, 2); bij(e, /voeten van een eend warm/, 2, 3);
+  bij(b, /hoofdgedachte/, 3, 0); bij(b, /daarentegen/, 1, 3); bij(b, /argument/, 2, 2); bij(b, /Waar verwijst "Daar"/, 3, 0); bij(b, /helft van alle bijensoorten/, 1, 1);
+  { const q = vr(b, /zelf een mening/); q.v = 'Klik op een zin waarin de schrijver zelf een mening geeft. Het gaat niet om wat anderen vinden.' }
+}
 // volgorde taalverzorging: nooit meer dan twee meerkeuzevragen achter elkaar (vaste regel)
-const TAALVOLG = ['S6.ww-bn', 'S5.leestekens', 'S6.ww-mix', 'S6.tussen-n', 'S7.saboteur', 'S6.getallen', 'S6.apostrof', 'Z6.formuleren', 'S7.engels',
-  'S5.ww-vt', 'S5.ww-vd', 'S5.meervoud', 'S5.ww-jij', 'S7.hoofdletters', 'S7.homofonen', 'S7.bijvnw', 'Z7.hunhen', 'S6.saboteur'];
+const TAALVOLG = ['S6.ww-bn', 'S5.leestekens', 'S6.tussen-n', 'S6.ww-mix', 'S7.saboteur', 'S6.apostrof', 'S6.getallen', 'Z6.formuleren', 'S5.meervoud',
+  'S7.engels', 'S5.ww-vd', 'S7.hoofdletters', 'S5.ww-vt', 'S7.homofonen', 'S7.bijvnw', 'S5.ww-jij', 'Z7.hunhen', 'S6.saboteur'];
 const taalUit = TAALVOLG.map(id => taal.find(q => q.ld === id)); if (taalUit.some(q => !q) || taalUit.length !== taal.length) throw new Error('TAALVOLG klopt niet');
 const mcRij = l => { let n = 0, m = 0; for (const q of l) { n = q.vorm === 'mc' ? n + 1 : 0; m = Math.max(m, n) } return m };
 for (const [naam, l] of [['rekenen', rek], ['taal', taalUit], ['lezen', lezen.teksten.flatMap(tk => tk.vragen)]]) if (mcRij(l) > 2) throw new Error(naam + ': meer dan twee meerkeuzevragen achter elkaar');
