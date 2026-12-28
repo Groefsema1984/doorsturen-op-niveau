@@ -1086,7 +1086,8 @@ const OT_VRAGEN = {
       "Sinds een week heeft hij een fluorescerend hesje in zijn tas, gekregen van zijn moeder.",
       "Hij heeft het nog geen enkele keer aangehad.",
       "Zijn moeder had hem ook gewaarschuwd voor de drukke provinciale weg.",
-      "Bij het ontbijt twijfelde hij nog even, maar uiteindelijk stopte hij het hesje toch weer onder in zijn tas."
+      "Bij het ontbijt twijfelde hij nog even.",
+      "Toch stopte hij het hesje weer onder in zijn tas."
      ],
      [
       "\"Zo'n ding is echt niet cool\", had Daan op de eerste dag gezegd.",

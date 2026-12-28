@@ -138,6 +138,9 @@ const lees = [
 for (const q of lees) if (q.vorm === 'mc' && q.o.filter(x => x.ok).length !== 1) throw new Error('mc zonder één goed antwoord');
 // Twee teksten erbij (28-12): een verhaal en een uitleggende tekst uit Begrijpend Lezen groep 8, vragen ongewijzigd.
 // Per vraag: [nummer in de bron, basis of pittig, plek van het goede antwoord]. Klikvragen op één woord laten we weg.
+// spelling zoals in BL PR 279 (n6-vk-3): zin gesplitst, "onder in", "uitgaat". Werkt ook als de bron al is bijgewerkt.
+const OUD_ONTBIJT = 'Bij het ontbijt twijfelde hij nog even, maar uiteindelijk stopte hij het hesje toch weer onderin zijn tas.';
+const NIEUW_ONTBIJT = ['Bij het ontbijt twijfelde hij nog even.', 'Toch stopte hij het hesje weer onder in zijn tas.'];
 function extraTekst(id, keus) {
   const tk = c.T.find(x => x.id === id); if (!tk) throw new Error('tekst ontbreekt: ' + id);
   const vr = keus.map(([n, soort, plk]) => {
@@ -151,7 +154,7 @@ function extraTekst(id, keus) {
     } else { uit.ok = q.ok; if (q.vorm === 'klik') uit.al = null }
     return uit;
   });
-  return { id: tk.id, titel: tk.titel, al: JSON.parse(JSON.stringify(tk.al)).map(a => a.map(z => z.replace('de deur uit gaat', 'de deur uitgaat').replace('onderin zijn tas', 'onder in zijn tas'))), vragen: vr };
+  return { id: tk.id, titel: tk.titel, al: JSON.parse(JSON.stringify(tk.al)).map(a => a.flatMap(z => z === OUD_ONTBIJT ? NIEUW_ONTBIJT : [z.replace('de deur uit gaat', 'de deur uitgaat')])), vragen: vr };
 }
 // de klikvragen wijzen naar deze zinnen; breek af als de bron verandert
 const vk = c.T.find(x => x.id === 'n6-vk-3'), dw = c.T.find(x => x.id === 'n6-dw-2');
