@@ -170,6 +170,24 @@ const plek = (q, i) => { const goed = q.opties.find(x => x.goed), rest = q.optie
 plek(rek[5], 0); plek(rek[7], 3); plek(taal[1], 1); plek(taal[5], 0);
 plek(rek[12], 2); plek(rek[14], 0); plek(rek[15], 3); plek(rek[18], 1); plek(rek[20], 2); plek(rek[22], 3);
 plek(taal[9], 0); plek(taal[11], 2); plek(taal[12], 3); plek(taal[14], 1); plek(taal[15], 0);
+// Eigen bewerkingen na de niveaucheck van 16 (28-12, na opmerkingen van Sander): sommige bankvragen waren alleen aflezen.
+// We houden de bron (tabel of plaatje) uit de bank en stellen een vraag met een echte denkstap.
+const vind = (l, id) => { const q = l.find(x => x.ld === id); if (!q) throw new Error('eigen: ' + id + ' ontbreekt'); return q };
+const mcEigen = (q, vraag, opties) => { q.vorm = 'mc'; q.vraag = vraag; q.opties = opties.map(([t, goed, fb]) => ({ t, goed: !!goed, fb: fb || '' })); q.antw = null; q.eenheid = ''; if (q.opties.filter(o => o.goed).length !== 1) throw new Error('eigen mc: niet één goed') };
+{ const q = vind(rek, 'X2.webshop'), bron = q.vraag.slice(0, q.vraag.lastIndexOf('</div>') + 6);
+  if (!/hoodie<\/td><td>€\s45,-[\s\S]*spijkerbroek<\/td><td>€\s40,-[\s\S]*racket<\/td><td>€\s40,-[\s\S]*€\s4,95[\s\S]*€\s100,-/.test(bron)) throw new Error('webshop: andere prijzen');
+  mcEigen(q, bron + 'Je bestelt een hoodie en een spijkerbroek. Neem je er een racket bij, dan betaal je geen verzendkosten. Hoeveel euro betaal je dan méér dan zonder racket?',
+    [['€\u00a040,-', 0, 'Zonder racket betaal je ook verzendkosten. Die hoef je met racket niet te betalen.'], ['€\u00a044,95', 0, 'Met racket betaal je juist géén verzendkosten.'], ['€\u00a035,05', 1], ['€\u00a0125,-', 0, 'Dat is wat je in totaal betaalt, niet hoeveel meer.']]); q.punt = 'Rekenen met prijzen en verzendkosten' }
+{ const q = vind(rek, 'B1.tabel'); if (!/15<\/td><td>45<\/td><td>75<\/td><td>75<\/td><td>30/.test(q.vraag)) throw new Error('spaartabel: andere bedragen');
+  q.vraag = q.vraag.replace('Hoeveel euro spaarde Thijs in deze vijf maanden samen?', 'Hoeveel euro spaarde Thijs gemiddeld per maand?'); q.vorm = 'open'; q.opties = null; q.antw = 48; q.eenheid = '€'; q.punt = 'Het gemiddelde uit een tabel' }
+{ const q = vind(rek, 'B2.lijngrafiek'); q.ld = 'eigen.kaars'; q.fig = ''; q.vorm = 'open'; q.antw = 10; q.eenheid = 'uur'; q.opties = null; q.punt = 'Rekenen met een vaste afname';
+  q.vraag = 'Een kaars is 24 cm lang. Elk uur brandt er 1,5 cm van op. Na hoeveel uur is de kaars nog 9 cm lang?' }
+{ const q = vind(rek, 'B2.dienstregeling'), bron = q.vraag.slice(0, q.vraag.indexOf('</div>') + 6);
+  if (!/Rit 1<\/th><td>8:32<\/td><td>8:36<[\s\S]*Rit 2<\/th><td>8:47<\/td><td>8:51<[\s\S]*9:06<\/td><\/tr><tr><th>Rit 3<\/th><td>9:02<\/td><td>9:06<[\s\S]*9:21</.test(bron)) throw new Error('dienstregeling: andere tijden');
+  mcEigen(q, bron + 'Je staat om 8:40 bij de halte Centrum. Je moet om 9:10 bij het Zwembad zijn. Welke rit neem je?',
+    [['Rit 1', 0, 'Rit 1 is om 8:36 al bij Centrum vertrokken.'], ['Rit 2', 1], ['Rit 3', 0, 'Rit 3 komt pas om 9:21 bij het Zwembad. Dan ben je te laat.']]); q.punt = 'Een reis plannen met een dienstregeling' }
+{ const q = vind(taal, 'Z7.hunhen');
+  mcEigen(q, 'Welk woord past? <i>Ik heb ___ een cadeau gegeven.</i>', [['hun', 1], ['hen', 0, 'Hen gebruik je na een voorzetsel: ik gaf het aan hen. Zonder aan wordt het hun.'], ['zij', 0, 'Zij doen hier niets zelf. Ze krijgen iets: dan is het hun.']]); q.antw = 'hun'; q.punt = 'Hun of hen: na een voorzetsel hen, anders hun' }
 const lezen = { teksten: [tekst2, tekst3, { id: t.id, titel: t.titel, al, vragen: lees }] };
 // volgorde taalverzorging: nooit meer dan twee meerkeuzevragen achter elkaar (vaste regel)
 const TAALVOLG = ['S6.ww-bn', 'S5.leestekens', 'S6.ww-mix', 'S6.tussen-n', 'S7.saboteur', 'S6.getallen', 'S6.apostrof', 'Z6.formuleren', 'S7.engels',

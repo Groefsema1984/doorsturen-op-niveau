@@ -72,35 +72,35 @@ const OT_VRAGEN = {
    "niv": 6,
    "soort": "pittig",
    "dom": "G",
-   "punt": "Rekenen met prijzen uit een tabel",
+   "punt": "Rekenen met prijzen en verzendkosten",
    "vorm": "mc",
-   "vraag": "<div class=\"bron\"><div class=\"bronkop\">🛒 Webshop SportZone</div><table class=\"brontab\"><thead><tr><th>Artikel</th><th>Prijs met btw</th><th>Beoordeling</th><th>Levering</th></tr></thead><tbody><tr><td>hoodie</td><td>€ 45,-</td><td>★★★★★</td><td>morgen in huis</td></tr><tr><td>spijkerbroek</td><td>€ 40,-</td><td>★★★★☆</td><td>2–3 werkdagen</td></tr><tr><td>racket</td><td>€ 40,-</td><td>★★★★☆</td><td>morgen in huis</td></tr></tbody></table><p class=\"bronvoet\">Verzendkosten € 4,95 · <b>gratis vanaf € 100,-</b></p></div>Je bestelt één hoodie en één spijkerbroek. Wat betaal je in totaal, inclusief eventuele verzendkosten?",
+   "vraag": "<div class=\"bron\"><div class=\"bronkop\">🛒 Webshop SportZone</div><table class=\"brontab\"><thead><tr><th>Artikel</th><th>Prijs met btw</th><th>Beoordeling</th><th>Levering</th></tr></thead><tbody><tr><td>hoodie</td><td>€ 45,-</td><td>★★★★★</td><td>morgen in huis</td></tr><tr><td>spijkerbroek</td><td>€ 40,-</td><td>★★★★☆</td><td>2–3 werkdagen</td></tr><tr><td>racket</td><td>€ 40,-</td><td>★★★★☆</td><td>morgen in huis</td></tr></tbody></table><p class=\"bronvoet\">Verzendkosten € 4,95 · <b>gratis vanaf € 100,-</b></p></div>Je bestelt een hoodie en een spijkerbroek. Neem je er een racket bij, dan betaal je geen verzendkosten. Hoeveel euro betaal je dan méér dan zonder racket?",
    "fig": "",
    "tekst": "",
    "opties": [
     {
-     "t": "€ 85,-",
+     "t": "€ 40,-",
      "goed": false,
-     "fb": "Je vergat de verzendkosten."
+     "fb": "Zonder racket betaal je ook verzendkosten. Die hoef je met racket niet te betalen."
     },
     {
-     "t": "€ 9,-",
+     "t": "€ 44,95",
      "goed": false,
-     "fb": ""
+     "fb": "Met racket betaal je juist géén verzendkosten."
     },
     {
-     "t": "€ 89,95",
+     "t": "€ 35,05",
      "goed": true,
      "fb": ""
     },
     {
      "t": "€ 125,-",
      "goed": false,
-     "fb": "Je telde ook het derde artikel mee."
+     "fb": "Dat is wat je in totaal betaalt, niet hoeveel meer."
     }
    ],
-   "antw": 89.95,
-   "eenheid": "€"
+   "antw": null,
+   "eenheid": ""
   },
   {
    "ld": "B1.staaf",
@@ -499,84 +499,58 @@ const OT_VRAGEN = {
    "niv": 5,
    "soort": "basis",
    "dom": "B",
-   "punt": "Informatie uit een tabel halen",
-   "vorm": "mc",
-   "vraag": "Thijs houdt bij hoeveel euro er per maand op de spaarrekening komt.<div class=\"vtabel\"><table class=\"vtab\"><tbody><tr><th>Maand</th><td>mei</td><td>juni</td><td>juli</td><td>augustus</td><td>september</td></tr><tr><th>Gespaard (€)</th><td>15</td><td>45</td><td>75</td><td>75</td><td>30</td></tr></tbody></table></div>Hoeveel euro spaarde Thijs in deze vijf maanden samen?",
+   "punt": "Het gemiddelde uit een tabel",
+   "vorm": "open",
+   "vraag": "Thijs houdt bij hoeveel euro er per maand op de spaarrekening komt.<div class=\"vtabel\"><table class=\"vtab\"><tbody><tr><th>Maand</th><td>mei</td><td>juni</td><td>juli</td><td>augustus</td><td>september</td></tr><tr><th>Gespaard (€)</th><td>15</td><td>45</td><td>75</td><td>75</td><td>30</td></tr></tbody></table></div>Hoeveel euro spaarde Thijs gemiddeld per maand?",
    "fig": "",
    "tekst": "",
-   "opties": [
-    {
-     "t": "€ 2.400,-",
-     "goed": false,
-     "fb": ""
-    },
-    {
-     "t": "€ 250,-",
-     "goed": false,
-     "fb": ""
-    },
-    {
-     "t": "€ 240,-",
-     "goed": true,
-     "fb": ""
-    },
-    {
-     "t": "€ 375,-",
-     "goed": false,
-     "fb": "Niet elke maand is evenveel gespaard. Tel alle bedragen op."
-    }
-   ],
-   "antw": 240,
+   "opties": null,
+   "antw": 48,
    "eenheid": "€"
   },
   {
-   "ld": "B2.lijngrafiek",
+   "ld": "eigen.kaars",
    "niv": 6,
    "soort": "pittig",
    "dom": "B",
-   "punt": "Een lijngrafiek aflezen",
+   "punt": "Rekenen met een vaste afname",
    "vorm": "open",
-   "vraag": "De grafiek laat de temperatuur op een zomerdag zien. Hoeveel graden scheelt het tussen de hoogste en de laagste temperatuur?",
-   "fig": "<svg class=\"fig\" viewBox=\"0 0 560 320\" role=\"img\"  xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"60\" y1=\"270\" x2=\"540\" y2=\"270\" class=\"rast\"/><text x=\"52\" y=\"275\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">0</text><line x1=\"60\" y1=\"245\" x2=\"540\" y2=\"245\" class=\"rast\"/><text x=\"52\" y=\"250\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">2</text><line x1=\"60\" y1=\"220\" x2=\"540\" y2=\"220\" class=\"rast\"/><text x=\"52\" y=\"225\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">4</text><line x1=\"60\" y1=\"195\" x2=\"540\" y2=\"195\" class=\"rast\"/><text x=\"52\" y=\"200\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">6</text><line x1=\"60\" y1=\"170\" x2=\"540\" y2=\"170\" class=\"rast\"/><text x=\"52\" y=\"175\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">8</text><line x1=\"60\" y1=\"145\" x2=\"540\" y2=\"145\" class=\"rast\"/><text x=\"52\" y=\"150\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">10</text><line x1=\"60\" y1=\"120\" x2=\"540\" y2=\"120\" class=\"rast\"/><text x=\"52\" y=\"125\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">12</text><line x1=\"60\" y1=\"95\" x2=\"540\" y2=\"95\" class=\"rast\"/><text x=\"52\" y=\"100\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">14</text><line x1=\"60\" y1=\"70\" x2=\"540\" y2=\"70\" class=\"rast\"/><text x=\"52\" y=\"75\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">16</text><line x1=\"60\" y1=\"45\" x2=\"540\" y2=\"45\" class=\"rast\"/><text x=\"52\" y=\"50\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">18</text><line x1=\"60\" y1=\"20\" x2=\"540\" y2=\"20\" class=\"rast\"/><text x=\"52\" y=\"25\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">20</text><line x1=\"60\" y1=\"20\" x2=\"60\" y2=\"270\" class=\"rast\"/><text x=\"60\" y=\"290\" text-anchor=\"middle\" class=\"zacht\" font-size=\"14\">6:00</text><line x1=\"128.57142857142856\" y1=\"20\" x2=\"128.57142857142856\" y2=\"270\" class=\"rast\"/><text x=\"128.57142857142856\" y=\"290\" text-anchor=\"middle\" class=\"zacht\" font-size=\"14\">8:00</text><line x1=\"197.14285714285714\" y1=\"20\" x2=\"197.14285714285714\" y2=\"270\" class=\"rast\"/><text x=\"197.14285714285714\" y=\"290\" text-anchor=\"middle\" class=\"zacht\" font-size=\"14\">10:00</text><line x1=\"265.71428571428567\" y1=\"20\" x2=\"265.71428571428567\" y2=\"270\" class=\"rast\"/><text x=\"265.71428571428567\" y=\"290\" text-anchor=\"middle\" class=\"zacht\" font-size=\"14\">12:00</text><line x1=\"334.2857142857143\" y1=\"20\" x2=\"334.2857142857143\" y2=\"270\" class=\"rast\"/><text x=\"334.2857142857143\" y=\"290\" text-anchor=\"middle\" class=\"zacht\" font-size=\"14\">14:00</text><line x1=\"402.8571428571429\" y1=\"20\" x2=\"402.8571428571429\" y2=\"270\" class=\"rast\"/><text x=\"402.8571428571429\" y=\"290\" text-anchor=\"middle\" class=\"zacht\" font-size=\"14\">16:00</text><line x1=\"471.4285714285714\" y1=\"20\" x2=\"471.4285714285714\" y2=\"270\" class=\"rast\"/><text x=\"471.4285714285714\" y=\"290\" text-anchor=\"middle\" class=\"zacht\" font-size=\"14\">18:00</text><line x1=\"540\" y1=\"20\" x2=\"540\" y2=\"270\" class=\"rast\"/><text x=\"540\" y=\"290\" text-anchor=\"middle\" class=\"zacht\" font-size=\"14\">20:00</text><line x1=\"60\" y1=\"270\" x2=\"540\" y2=\"270\" class=\"ax\"/><line x1=\"60\" y1=\"20\" x2=\"60\" y2=\"270\" class=\"ax\"/><text x=\"300\" y=\"312\" text-anchor=\"middle\" class=\"\" font-size=\"15\">tijd (uur)</text><text x=\"14\" y=\"145\" transform=\"rotate(-90 14 145)\" text-anchor=\"middle\" font-size=\"15\">temperatuur (°C)</text><polyline points=\"60,95 128.57142857142856,107.5 197.14285714285714,107.5 265.71428571428567,120 334.2857142857143,95 402.8571428571429,95 471.4285714285714,82.5 540,70\" class=\"serie s0\" fill=\"none\"/><circle cx=\"60\" cy=\"95\" r=\"4\" class=\"pt s0\"/><circle cx=\"128.57142857142856\" cy=\"107.5\" r=\"4\" class=\"pt s0\"/><circle cx=\"197.14285714285714\" cy=\"107.5\" r=\"4\" class=\"pt s0\"/><circle cx=\"265.71428571428567\" cy=\"120\" r=\"4\" class=\"pt s0\"/><circle cx=\"334.2857142857143\" cy=\"95\" r=\"4\" class=\"pt s0\"/><circle cx=\"402.8571428571429\" cy=\"95\" r=\"4\" class=\"pt s0\"/><circle cx=\"471.4285714285714\" cy=\"82.5\" r=\"4\" class=\"pt s0\"/><circle cx=\"540\" cy=\"70\" r=\"4\" class=\"pt s0\"/></svg>",
+   "vraag": "Een kaars is 24 cm lang. Elk uur brandt er 1,5 cm van op. Na hoeveel uur is de kaars nog 9 cm lang?",
+   "fig": "",
    "tekst": "",
    "opties": null,
-   "antw": 4,
-   "eenheid": "°C"
+   "antw": 10,
+   "eenheid": "uur"
   },
   {
    "ld": "B2.dienstregeling",
    "niv": 6,
    "soort": "pittig",
    "dom": "B",
-   "punt": "Een dienstregeling lezen",
+   "punt": "Een reis plannen met een dienstregeling",
    "vorm": "mc",
-   "vraag": "Hier zie je de dienstregeling van een buslijn.<div class=\"vtabel\"><table class=\"vtab\"><tbody><tr><th>Halte</th><td>Station</td><td>Centrum</td><td>Sporthal</td><td>School</td><td>Zwembad</td></tr><tr><th>Rit 1</th><td>8:32</td><td>8:36</td><td>8:41</td><td>8:44</td><td>8:51</td></tr><tr><th>Rit 2</th><td>8:47</td><td>8:51</td><td>8:56</td><td>8:59</td><td>9:06</td></tr><tr><th>Rit 3</th><td>9:02</td><td>9:06</td><td>9:11</td><td>9:14</td><td>9:21</td></tr></tbody></table></div>Je neemt rit 2 van Station naar School. Hoeveel minuten zit je in de bus?",
+   "vraag": "Hier zie je de dienstregeling van een buslijn.<div class=\"vtabel\"><table class=\"vtab\"><tbody><tr><th>Halte</th><td>Station</td><td>Centrum</td><td>Sporthal</td><td>School</td><td>Zwembad</td></tr><tr><th>Rit 1</th><td>8:32</td><td>8:36</td><td>8:41</td><td>8:44</td><td>8:51</td></tr><tr><th>Rit 2</th><td>8:47</td><td>8:51</td><td>8:56</td><td>8:59</td><td>9:06</td></tr><tr><th>Rit 3</th><td>9:02</td><td>9:06</td><td>9:11</td><td>9:14</td><td>9:21</td></tr></tbody></table></div>Je staat om 8:40 bij de halte Centrum. Je moet om 9:10 bij het Zwembad zijn. Welke rit neem je?",
    "fig": "",
    "tekst": "",
    "opties": [
     {
-     "t": "11 min",
+     "t": "Rit 1",
      "goed": false,
-     "fb": ""
+     "fb": "Rit 1 is om 8:36 al bij Centrum vertrokken."
     },
     {
-     "t": "10 min",
-     "goed": false,
-     "fb": ""
-    },
-    {
-     "t": "9 min",
-     "goed": false,
-     "fb": "Je stopte een halte te vroeg."
-    },
-    {
-     "t": "12 min",
+     "t": "Rit 2",
      "goed": true,
      "fb": ""
+    },
+    {
+     "t": "Rit 3",
+     "goed": false,
+     "fb": "Rit 3 komt pas om 9:21 bij het Zwembad. Dan ben je te laat."
     }
    ],
-   "antw": 12,
-   "eenheid": "min"
+   "antw": null,
+   "eenheid": ""
   },
   {
    "ld": "B3.mediaan",
@@ -1007,9 +981,9 @@ const OT_VRAGEN = {
    "niv": 7,
    "soort": "pittig",
    "dom": "Z",
-   "punt": "Hun, hen of zij",
+   "punt": "Hun of hen: na een voorzetsel hen, anders hun",
    "vorm": "mc",
-   "vraag": "Welk woord past? <i>De kinderen pakken ___ jassen.</i>",
+   "vraag": "Welk woord past? <i>Ik heb ___ een cadeau gegeven.</i>",
    "fig": "",
    "tekst": "",
    "opties": [
@@ -1021,12 +995,12 @@ const OT_VRAGEN = {
     {
      "t": "hen",
      "goed": false,
-     "fb": "Bezit: hun."
+     "fb": "Hen gebruik je na een voorzetsel: ik gaf het aan hen. Zonder aan wordt het hun."
     },
     {
      "t": "zij",
      "goed": false,
-     "fb": "Bij van wie iets is, gebruik je hun."
+     "fb": "Zij doen hier niets zelf. Ze krijgen iets: dan is het hun."
     }
    ],
    "antw": "hun",
