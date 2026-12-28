@@ -52,6 +52,7 @@ function blGzNeemOver(staat){
   const m = Object.assign({}, oud, nieuw);
   for (const k of ['klaar', 'vh', 'micro', 'nv']) m[k] = Object.assign({}, oud[k] || {}, nieuw[k] || {});
   m.hoogst = Math.max(oud.hoogst || 0, nieuw.hoogst || 0);
+  if (oud.instapVrij || nieuw.instapVrij) { const tijd = x => +x || Date.parse(x) || 0; m.instapVrij = Math.max(tijd(oud.instapVrij), tijd(nieuw.instapVrij)) }   // ouder staat instaptoets eerder toe (server)
   m.tijd = Object.assign({}, oud.tijd || {}); for (const [d, v] of Object.entries(nieuw.tijd || {})) m.tijd[d] = Math.max(m.tijd[d] || 0, v || 0);   // oefentijd per dag
   if (Array.isArray(B.ev)) m.ev = B.ev;
   const klas = staat.klas;

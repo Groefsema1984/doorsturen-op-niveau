@@ -310,8 +310,10 @@ function instapVerder(s){
   const gemeten = fase === 'b' ? (s.goed >= 4 ? niv : niv - 1) : s.goed <= 2 && niv > 1 ? niv - 1 : niv;
   // instaptoets opnieuw (onder Niveaus): alleen omhoog, nooit onder het niveau dat het kind al had (keuring 16, balk-groep)
   const uit = B.instapWas ? Math.max(gemeten, B.instapWas) : gemeten; delete B.instapWas;
+  // omhoog: dit was een herhaalde instaptoets en het niveau ging omhoog; dan mag hij meteen weer (Sander 28-12)
+  const voor = B.niv, eerder = !!(B.instap && !B.instap.overgeslagen && B.instap.g === B.groep);
   B.niv = uit; if (uit > start) B.hoogst = Math.max(B.hoogst || 0, uit);
-  B.instap = { d: new Date().toISOString().slice(0, 10), g: B.groep, niv: uit };
+  B.instap = { d: new Date().toISOString().slice(0, 10), t: nu(), g: B.groep, niv: uit, omhoog: eerder && uit > voor };
   mis.forEach(m => { const x = vhVan(m.vh); x.stap = 0; x.due = nu() + BL_RITME[0] * BL_DAG });
   blBewaar();
   if (blTestAan() && blTestKlaar(uit, mis)) return;
