@@ -203,7 +203,7 @@ const OT_VRAGEN = {
   {
    "ld": "B05.gemiddelde",
    "niv": 5,
-   "soort": "basis",
+   "soort": "pittig",
    "dom": "B",
    "punt": "Het gemiddelde",
    "vorm": "open",
@@ -266,7 +266,7 @@ const OT_VRAGEN = {
   {
    "ld": "M06.hoeken",
    "niv": 6,
-   "soort": "pittig",
+   "soort": "basis",
    "dom": "M",
    "punt": "Hoeken in graden",
    "vorm": "mc",
@@ -537,10 +537,10 @@ const OT_VRAGEN = {
    "punt": "Een lijngrafiek aflezen",
    "vorm": "open",
    "vraag": "De grafiek laat de temperatuur op een zomerdag zien. Hoeveel graden scheelt het tussen de hoogste en de laagste temperatuur?",
-   "fig": "<svg class=\"fig\" viewBox=\"0 0 560 320\" role=\"img\"  xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"60\" y1=\"270\" x2=\"540\" y2=\"270\" class=\"rast\"/><text x=\"52\" y=\"275\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">0</text><line x1=\"60\" y1=\"220\" x2=\"540\" y2=\"220\" class=\"rast\"/><text x=\"52\" y=\"225\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">5</text><line x1=\"60\" y1=\"170\" x2=\"540\" y2=\"170\" class=\"rast\"/><text x=\"52\" y=\"175\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">10</text><line x1=\"60\" y1=\"120\" x2=\"540\" y2=\"120\" class=\"rast\"/><text x=\"52\" y=\"125\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">15</text><line x1=\"60\" y1=\"70\" x2=\"540\" y2=\"70\" class=\"rast\"/><text x=\"52\" y=\"75\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">20</text><line x1=\"60\" y1=\"20\" x2=\"540\" y2=\"20\" class=\"rast\"/><text x=\"52\" y=\"25\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">25</text><line x1=\"60\" y1=\"20\" x2=\"60\" y2=\"270\" class=\"rast\"/><text x=\"60\" y=\"290\" text-anchor=\"middle\" class=\"zacht\" font-size=\"14\">6:00</text><line x1=\"128.57142857142856\" y1=\"20\" x2=\"128.57142857142856\" y2=\"270\" class=\"rast\"/><text x=\"128.57142857142856\" y=\"290\" text-anchor=\"middle\" class=\"zacht\" font-size=\"14\">8:00</text><line x1=\"197.14285714285714\" y1=\"20\" x2=\"197.14285714285714\" y2=\"270\" class=\"rast\"/><text x=\"197.14285714285714\" y=\"290\" text-anchor=\"middle\" class=\"zacht\" font-size=\"14\">10:00</text><line x1=\"265.71428571428567\" y1=\"20\" x2=\"265.71428571428567\" y2=\"270\" class=\"rast\"/><text x=\"265.71428571428567\" y=\"290\" text-anchor=\"middle\" class=\"zacht\" font-size=\"14\">12:00</text><line x1=\"334.2857142857143\" y1=\"20\" x2=\"334.2857142857143\" y2=\"270\" class=\"rast\"/><text x=\"334.2857142857143\" y=\"290\" text-anchor=\"middle\" class=\"zacht\" font-size=\"14\">14:00</text><line x1=\"402.8571428571429\" y1=\"20\" x2=\"402.8571428571429\" y2=\"270\" class=\"rast\"/><text x=\"402.8571428571429\" y=\"290\" text-anchor=\"middle\" class=\"zacht\" font-size=\"14\">16:00</text><line x1=\"471.4285714285714\" y1=\"20\" x2=\"471.4285714285714\" y2=\"270\" class=\"rast\"/><text x=\"471.4285714285714\" y=\"290\" text-anchor=\"middle\" class=\"zacht\" font-size=\"14\">18:00</text><line x1=\"540\" y1=\"20\" x2=\"540\" y2=\"270\" class=\"rast\"/><text x=\"540\" y=\"290\" text-anchor=\"middle\" class=\"zacht\" font-size=\"14\">20:00</text><line x1=\"60\" y1=\"270\" x2=\"540\" y2=\"270\" class=\"ax\"/><line x1=\"60\" y1=\"20\" x2=\"60\" y2=\"270\" class=\"ax\"/><text x=\"300\" y=\"312\" text-anchor=\"middle\" class=\"\" font-size=\"15\">tijd (uur)</text><text x=\"14\" y=\"145\" transform=\"rotate(-90 14 145)\" text-anchor=\"middle\" font-size=\"15\">temperatuur (°C)</text><polyline points=\"60,200 128.57142857142856,180 197.14285714285714,140 265.71428571428567,100 334.2857142857143,100 402.8571428571429,80 471.4285714285714,50 540,40\" class=\"serie s0\" fill=\"none\"/><circle cx=\"60\" cy=\"200\" r=\"4\" class=\"pt s0\"/><circle cx=\"128.57142857142856\" cy=\"180\" r=\"4\" class=\"pt s0\"/><circle cx=\"197.14285714285714\" cy=\"140\" r=\"4\" class=\"pt s0\"/><circle cx=\"265.71428571428567\" cy=\"100\" r=\"4\" class=\"pt s0\"/><circle cx=\"334.2857142857143\" cy=\"100\" r=\"4\" class=\"pt s0\"/><circle cx=\"402.8571428571429\" cy=\"80\" r=\"4\" class=\"pt s0\"/><circle cx=\"471.4285714285714\" cy=\"50\" r=\"4\" class=\"pt s0\"/><circle cx=\"540\" cy=\"40\" r=\"4\" class=\"pt s0\"/></svg>",
+   "fig": "<svg class=\"fig\" viewBox=\"0 0 560 320\" role=\"img\"  xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"60\" y1=\"270\" x2=\"540\" y2=\"270\" class=\"rast\"/><text x=\"52\" y=\"275\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">0</text><line x1=\"60\" y1=\"245\" x2=\"540\" y2=\"245\" class=\"rast\"/><text x=\"52\" y=\"250\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">2</text><line x1=\"60\" y1=\"220\" x2=\"540\" y2=\"220\" class=\"rast\"/><text x=\"52\" y=\"225\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">4</text><line x1=\"60\" y1=\"195\" x2=\"540\" y2=\"195\" class=\"rast\"/><text x=\"52\" y=\"200\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">6</text><line x1=\"60\" y1=\"170\" x2=\"540\" y2=\"170\" class=\"rast\"/><text x=\"52\" y=\"175\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">8</text><line x1=\"60\" y1=\"145\" x2=\"540\" y2=\"145\" class=\"rast\"/><text x=\"52\" y=\"150\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">10</text><line x1=\"60\" y1=\"120\" x2=\"540\" y2=\"120\" class=\"rast\"/><text x=\"52\" y=\"125\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">12</text><line x1=\"60\" y1=\"95\" x2=\"540\" y2=\"95\" class=\"rast\"/><text x=\"52\" y=\"100\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">14</text><line x1=\"60\" y1=\"70\" x2=\"540\" y2=\"70\" class=\"rast\"/><text x=\"52\" y=\"75\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">16</text><line x1=\"60\" y1=\"45\" x2=\"540\" y2=\"45\" class=\"rast\"/><text x=\"52\" y=\"50\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">18</text><line x1=\"60\" y1=\"20\" x2=\"540\" y2=\"20\" class=\"rast\"/><text x=\"52\" y=\"25\" text-anchor=\"end\" class=\"zacht\" font-size=\"14\">20</text><line x1=\"60\" y1=\"20\" x2=\"60\" y2=\"270\" class=\"rast\"/><text x=\"60\" y=\"290\" text-anchor=\"middle\" class=\"zacht\" font-size=\"14\">6:00</text><line x1=\"128.57142857142856\" y1=\"20\" x2=\"128.57142857142856\" y2=\"270\" class=\"rast\"/><text x=\"128.57142857142856\" y=\"290\" text-anchor=\"middle\" class=\"zacht\" font-size=\"14\">8:00</text><line x1=\"197.14285714285714\" y1=\"20\" x2=\"197.14285714285714\" y2=\"270\" class=\"rast\"/><text x=\"197.14285714285714\" y=\"290\" text-anchor=\"middle\" class=\"zacht\" font-size=\"14\">10:00</text><line x1=\"265.71428571428567\" y1=\"20\" x2=\"265.71428571428567\" y2=\"270\" class=\"rast\"/><text x=\"265.71428571428567\" y=\"290\" text-anchor=\"middle\" class=\"zacht\" font-size=\"14\">12:00</text><line x1=\"334.2857142857143\" y1=\"20\" x2=\"334.2857142857143\" y2=\"270\" class=\"rast\"/><text x=\"334.2857142857143\" y=\"290\" text-anchor=\"middle\" class=\"zacht\" font-size=\"14\">14:00</text><line x1=\"402.8571428571429\" y1=\"20\" x2=\"402.8571428571429\" y2=\"270\" class=\"rast\"/><text x=\"402.8571428571429\" y=\"290\" text-anchor=\"middle\" class=\"zacht\" font-size=\"14\">16:00</text><line x1=\"471.4285714285714\" y1=\"20\" x2=\"471.4285714285714\" y2=\"270\" class=\"rast\"/><text x=\"471.4285714285714\" y=\"290\" text-anchor=\"middle\" class=\"zacht\" font-size=\"14\">18:00</text><line x1=\"540\" y1=\"20\" x2=\"540\" y2=\"270\" class=\"rast\"/><text x=\"540\" y=\"290\" text-anchor=\"middle\" class=\"zacht\" font-size=\"14\">20:00</text><line x1=\"60\" y1=\"270\" x2=\"540\" y2=\"270\" class=\"ax\"/><line x1=\"60\" y1=\"20\" x2=\"60\" y2=\"270\" class=\"ax\"/><text x=\"300\" y=\"312\" text-anchor=\"middle\" class=\"\" font-size=\"15\">tijd (uur)</text><text x=\"14\" y=\"145\" transform=\"rotate(-90 14 145)\" text-anchor=\"middle\" font-size=\"15\">temperatuur (°C)</text><polyline points=\"60,95 128.57142857142856,107.5 197.14285714285714,107.5 265.71428571428567,120 334.2857142857143,95 402.8571428571429,95 471.4285714285714,82.5 540,70\" class=\"serie s0\" fill=\"none\"/><circle cx=\"60\" cy=\"95\" r=\"4\" class=\"pt s0\"/><circle cx=\"128.57142857142856\" cy=\"107.5\" r=\"4\" class=\"pt s0\"/><circle cx=\"197.14285714285714\" cy=\"107.5\" r=\"4\" class=\"pt s0\"/><circle cx=\"265.71428571428567\" cy=\"120\" r=\"4\" class=\"pt s0\"/><circle cx=\"334.2857142857143\" cy=\"95\" r=\"4\" class=\"pt s0\"/><circle cx=\"402.8571428571429\" cy=\"95\" r=\"4\" class=\"pt s0\"/><circle cx=\"471.4285714285714\" cy=\"82.5\" r=\"4\" class=\"pt s0\"/><circle cx=\"540\" cy=\"70\" r=\"4\" class=\"pt s0\"/></svg>",
    "tekst": "",
    "opties": null,
-   "antw": 16,
+   "antw": 4,
    "eenheid": "°C"
   },
   {
@@ -688,9 +688,54 @@ const OT_VRAGEN = {
    "eenheid": ""
   },
   {
+   "ld": "S7.saboteur",
+   "niv": 7,
+   "soort": "pittig",
+   "dom": "W",
+   "punt": "Een fout vinden in een tekst",
+   "vorm": "mc",
+   "vraag": "Lees de tekst over het schoolplein.<br><span class=\"zinnr\">1</span> Ons schoolplein is grijs en kaal.<br><span class=\"zinnr\">2</span> Er staat bijna geen boom.<br><span class=\"zinnr\">3</span> De school wil een groener schoolplein.<br><span class=\"zinnr\">4</span> De leerlingenraad verzamelden vorige maand ideeën.<br><span class=\"zinnr\">5</span> Er komen bomen, bankjes en een moestuin.<br><span class=\"zinnr\">6</span> De werkzaamheden beginnen in april.<br><b>In welke zin staat een fout?</b>",
+   "fig": "",
+   "tekst": "",
+   "opties": [
+    {
+     "t": "Zin 1",
+     "goed": false,
+     "fb": "Deze zin is goed. Tip voor de foute zin: Het onderwerp (de leerlingenraad) is enkelvoud: verzamelde, zonder n."
+    },
+    {
+     "t": "Zin 2",
+     "goed": false,
+     "fb": "Deze zin is goed. Tip voor de foute zin: Het onderwerp (de leerlingenraad) is enkelvoud: verzamelde, zonder n."
+    },
+    {
+     "t": "Zin 3",
+     "goed": false,
+     "fb": "Deze zin is goed. Tip voor de foute zin: Het onderwerp (de leerlingenraad) is enkelvoud: verzamelde, zonder n."
+    },
+    {
+     "t": "Zin 4",
+     "goed": true,
+     "fb": ""
+    },
+    {
+     "t": "Zin 5",
+     "goed": false,
+     "fb": "Deze zin is goed. Tip voor de foute zin: Het onderwerp (de leerlingenraad) is enkelvoud: verzamelde, zonder n."
+    },
+    {
+     "t": "Zin 6",
+     "goed": false,
+     "fb": "Deze zin is goed. Tip voor de foute zin: Het onderwerp (de leerlingenraad) is enkelvoud: verzamelde, zonder n."
+    }
+   ],
+   "antw": null,
+   "eenheid": ""
+  },
+  {
    "ld": "S6.getallen",
    "niv": 6,
-   "soort": "basis",
+   "soort": "pittig",
    "dom": "S",
    "punt": "Getallen in letters schrijven",
    "vorm": "open",
@@ -830,20 +875,6 @@ const OT_VRAGEN = {
    "eenheid": ""
   },
   {
-   "ld": "S5.ww-jij",
-   "niv": 5,
-   "soort": "basis",
-   "dom": "W",
-   "punt": "Het werkwoord als jij achter het werkwoord staat",
-   "vorm": "open",
-   "vraag": "Schrijf de goede vorm van het werkwoord.<br><i>Soms ___ (rijden) jij op een paard.</i>",
-   "fig": "",
-   "tekst": "",
-   "opties": null,
-   "antw": "rijd",
-   "eenheid": ""
-  },
-  {
    "ld": "S5.meervoud",
    "niv": 5,
    "soort": "basis",
@@ -874,6 +905,20 @@ const OT_VRAGEN = {
    "eenheid": ""
   },
   {
+   "ld": "S5.ww-jij",
+   "niv": 5,
+   "soort": "pittig",
+   "dom": "W",
+   "punt": "Het werkwoord als jij achter het werkwoord staat",
+   "vorm": "open",
+   "vraag": "Schrijf de goede vorm van het werkwoord.<br><i>Soms ___ (rijden) jij op een paard.</i>",
+   "fig": "",
+   "tekst": "",
+   "opties": null,
+   "antw": "rijd",
+   "eenheid": ""
+  },
+  {
    "ld": "S7.hoofdletters",
    "niv": 7,
    "soort": "basis",
@@ -885,47 +930,33 @@ const OT_VRAGEN = {
    "tekst": "",
    "opties": [
     {
-     "t": "Mijn vader werkt bij de gemeente utrecht.",
+     "t": "In de Tweede wereldoorlog werd Rotterdam gebombardeerd.",
      "goed": false,
-     "fb": "Utrecht is een naam, dus een hoofdletter."
+     "fb": "Tweede Wereldoorlog is een naam: alle woorden met een hoofdletter."
     },
     {
-     "t": "Mijn vader werkt bij de Gemeente Utrecht.",
+     "t": "In de tweede wereldoorlog werd Rotterdam gebombardeerd.",
      "goed": false,
-     "fb": "Gemeente is een soortnaam."
+     "fb": "Een bekende historische gebeurtenis is een naam."
     },
     {
-     "t": "Mijn Vader werkt bij de gemeente Utrecht.",
+     "t": "In de tweede Wereldoorlog werd Rotterdam gebombardeerd.",
      "goed": false,
-     "fb": "Vader is een gewoon woord, geen naam."
+     "fb": "Tweede Wereldoorlog is een naam: alle woorden met een hoofdletter."
     },
     {
-     "t": "Mijn vader werkt bij de gemeente Utrecht.",
+     "t": "In de Tweede Wereldoorlog werd Rotterdam gebombardeerd.",
      "goed": true,
      "fb": ""
     }
    ],
-   "antw": "Mijn vader werkt bij de gemeente Utrecht.",
-   "eenheid": ""
-  },
-  {
-   "ld": "S7.bijvnw",
-   "niv": 7,
-   "soort": "basis",
-   "dom": "S",
-   "punt": "Bijvoeglijk naamwoord: met of zonder -e",
-   "vorm": "open",
-   "vraag": "Vul in: \"de ___ jongen\" (lief)",
-   "fig": "",
-   "tekst": "",
-   "opties": null,
-   "antw": "lieve",
+   "antw": "In de Tweede Wereldoorlog werd Rotterdam gebombardeerd.",
    "eenheid": ""
   },
   {
    "ld": "S7.homofonen",
    "niv": 7,
-   "soort": "pittig",
+   "soort": "basis",
    "dom": "W",
    "punt": "Werkwoorden die hetzelfde klinken",
    "vorm": "mc",
@@ -958,16 +989,46 @@ const OT_VRAGEN = {
    "eenheid": ""
   },
   {
+   "ld": "S7.bijvnw",
+   "niv": 7,
+   "soort": "basis",
+   "dom": "S",
+   "punt": "Bijvoeglijk naamwoord: met of zonder -e",
+   "vorm": "open",
+   "vraag": "Vul in: \"de ___ jongen\" (lief)",
+   "fig": "",
+   "tekst": "",
+   "opties": null,
+   "antw": "lieve",
+   "eenheid": ""
+  },
+  {
    "ld": "Z7.hunhen",
    "niv": 7,
    "soort": "pittig",
    "dom": "Z",
    "punt": "Hun, hen of zij",
-   "vorm": "open",
+   "vorm": "mc",
    "vraag": "Welk woord past? <i>De kinderen pakken ___ jassen.</i>",
    "fig": "",
    "tekst": "",
-   "opties": null,
+   "opties": [
+    {
+     "t": "hun",
+     "goed": true,
+     "fb": ""
+    },
+    {
+     "t": "hen",
+     "goed": false,
+     "fb": "Bezit: hun."
+    },
+    {
+     "t": "zij",
+     "goed": false,
+     "fb": "Bij van wie iets is, gebruik je hun."
+    }
+   ],
    "antw": "hun",
    "eenheid": ""
   },
@@ -1010,51 +1071,6 @@ const OT_VRAGEN = {
    ],
    "antw": null,
    "eenheid": ""
-  },
-  {
-   "ld": "S7.saboteur",
-   "niv": 7,
-   "soort": "pittig",
-   "dom": "W",
-   "punt": "Een fout vinden in een tekst",
-   "vorm": "mc",
-   "vraag": "Lees de tekst over het schoolplein.<br><span class=\"zinnr\">1</span> Ons schoolplein is grijs en kaal.<br><span class=\"zinnr\">2</span> Er staat bijna geen boom.<br><span class=\"zinnr\">3</span> De school wil een groener schoolplein.<br><span class=\"zinnr\">4</span> De leerlingenraad verzamelden vorige maand ideeën.<br><span class=\"zinnr\">5</span> Er komen bomen, bankjes en een moestuin.<br><span class=\"zinnr\">6</span> De werkzaamheden beginnen in april.<br><b>In welke zin staat een fout?</b>",
-   "fig": "",
-   "tekst": "",
-   "opties": [
-    {
-     "t": "Zin 1",
-     "goed": false,
-     "fb": "Deze zin is goed. Tip voor de foute zin: Het onderwerp (de leerlingenraad) is enkelvoud: verzamelde, zonder n."
-    },
-    {
-     "t": "Zin 2",
-     "goed": false,
-     "fb": "Deze zin is goed. Tip voor de foute zin: Het onderwerp (de leerlingenraad) is enkelvoud: verzamelde, zonder n."
-    },
-    {
-     "t": "Zin 3",
-     "goed": false,
-     "fb": "Deze zin is goed. Tip voor de foute zin: Het onderwerp (de leerlingenraad) is enkelvoud: verzamelde, zonder n."
-    },
-    {
-     "t": "Zin 4",
-     "goed": true,
-     "fb": ""
-    },
-    {
-     "t": "Zin 5",
-     "goed": false,
-     "fb": "Deze zin is goed. Tip voor de foute zin: Het onderwerp (de leerlingenraad) is enkelvoud: verzamelde, zonder n."
-    },
-    {
-     "t": "Zin 6",
-     "goed": false,
-     "fb": "Deze zin is goed. Tip voor de foute zin: Het onderwerp (de leerlingenraad) is enkelvoud: verzamelde, zonder n."
-    }
-   ],
-   "antw": null,
-   "eenheid": ""
   }
  ],
  "lezen": {
@@ -1064,13 +1080,13 @@ const OT_VRAGEN = {
     "titel": "Zichtbaar",
     "al": [
      [
-      "Het is half acht als Mees de deur uit gaat.",
+      "Het is half acht als Mees de deur uitgaat.",
       "Het is november en nog bijna donker.",
       "Zijn nieuwe school ligt elf kilometer verderop, en hij fietst samen met drie klasgenoten.",
       "Sinds een week heeft hij een fluorescerend hesje in zijn tas, gekregen van zijn moeder.",
       "Hij heeft het nog geen enkele keer aangehad.",
       "Zijn moeder had hem ook gewaarschuwd voor de drukke provinciale weg.",
-      "Bij het ontbijt twijfelde hij nog even, maar uiteindelijk stopte hij het hesje toch weer onderin zijn tas."
+      "Bij het ontbijt twijfelde hij nog even, maar uiteindelijk stopte hij het hesje toch weer onder in zijn tas."
      ],
      [
       "\"Zo'n ding is echt niet cool\", had Daan op de eerste dag gezegd.",
@@ -1159,6 +1175,10 @@ const OT_VRAGEN = {
        [
         2,
         3
+       ],
+       [
+        0,
+        1
        ]
       ],
       "al": null

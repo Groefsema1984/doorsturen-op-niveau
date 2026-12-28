@@ -49,6 +49,9 @@ EEN_PAAR_DOET | Een paar jongens bekladden | Een paar jongens bekladden een bush
 EEN_PAAR_DOET | Een paar leerlingen lopen | Een paar leerlingen lopen, omdat ze vlak bij de school wonen.
 EEN_PAAR_DOET | Een paar roestplekken zijn | Een paar roestplekken zijn minder erg dan ongelukken op een gladde weg.
 EEN_VAN_DE_MAN | best | Bing Crosby zong "White Christmas" in 1942. Het is een van de best verkochte liedjes ooit.
+EIGENNAMEN_HOOFDLETTER | Tweede wereldoorlog | In de Tweede wereldoorlog werd Rotterdam gebombardeerd.
+EIGENNAMEN_HOOFDLETTER | tweede Wereldoorlog | In de tweede Wereldoorlog werd Rotterdam gebombardeerd.
+EIGENNAMEN_HOOFDLETTER | tweede wereldoorlog | In de tweede wereldoorlog werd Rotterdam gebombardeerd.
 HET_FIETS | Het Gelredome | Het Gelredome staat in Arnhem. Er was veel kritiek op de concerten, maar het eerste concert bleef rustig.
 HET_FIETS | het Gelredome | Rapper Ye gaf in juni twee concerten in het Gelredome. In welke stad staat dat stadion?
 HET_FIETS | het Haarlemmermeer | In 1836 joegen stormen het water van het Haarlemmermeer tot aan Amsterdam en Leiden. Daarna besloot het Rijk het meer droog te malen.
