@@ -435,7 +435,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // geen eigen Google-server: Economie op Niveau werkt via de ouderomgeving (gezin.js); leeg = testmodus
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'd4b2659e8e';
+const BOUW = '10c41ec29c';
 const APP_NAAM = 'Economie op Niveau';
 // Groep 5 tot en met klas 3. De niveaus houden de nummers van het hele platform: niveau 3 tot en met 6 = groep 5 tot en met 8
 // (kerndoel Mens en maatschappij 28A), niveau 7, 8 en 9 = klas 1, 2 en 3 (27A en 27B). Niveau 10-12 (examenstof) volgt in fase 2.
@@ -7940,11 +7940,13 @@ SCHERMEN.inloggen = function () {
 // Voortgang die mee teruggaat naar het startscherm (alleen getallen) en hoe Slimme Start begint. Zie opnapp.js.
 // n = niveau (3 t/m 9), p = hoe ver op weg in dat niveau (gemiddelde van de domeinen), d = procent per domein.
 // Zelfde opbouw als Engels op Niveau; Economie heeft zes domeinen (K, G, M, W, O, I); groep 5 en 6 hebben er nog drie of vier (domsVan).
+const OPN_TEGEL = ['K', 'G', 'W', 'I', 'M', 'O'];
 const OPN_VAK = {
   id: 'economie', naam: 'Economie',
   voortgang() {
     if (typeof S === 'undefined' || !S || !S.niv) return null;
-    const d = domsVan(S.niv).map(x => domB(S.niv, x.id));
+    // vaste volgorde van de cirkels op de tegel (K, G, W, I, M, O): groep 5 heeft de eerste drie, groep 6 de eerste vier
+    const heeft = domsVan(S.niv).map(x => x.id), d = OPN_TEGEL.filter(x => heeft.includes(x)).map(x => domB(S.niv, x));
     return { n: S.niv, p: d.reduce((a, b) => a + b, 0) / (d.length || 1), d, h: this.teHerhalen() };
   },
   // h = hoeveel er klaarstaat om te herhalen: herhalingen die op tijd terug moeten komen + fouten uit de foutenbank
