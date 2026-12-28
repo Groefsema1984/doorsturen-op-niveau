@@ -310,9 +310,9 @@ const OT_VRAGEN = {
    "tekst": "",
    "opties": [
     {
-     "t": "140 °C",
+     "t": "8 °C",
      "goed": false,
-     "fb": ""
+     "fb": "Je trok 3 van 11 af. Van −11 naar 0 is al 11 graden."
     },
     {
      "t": "15 °C",
@@ -995,7 +995,7 @@ const OT_VRAGEN = {
     {
      "t": "hen",
      "goed": false,
-     "fb": "Hen gebruik je na een voorzetsel: ik gaf het aan hen. Zonder aan wordt het hun."
+     "fb": "Hier krijgen ze iets: dan is het hun. Hen gebruik je na een voorzetsel (aan hen) of als ze zelf iets ondergaan (ik zie hen)."
     },
     {
      "t": "zij",

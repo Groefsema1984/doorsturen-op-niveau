@@ -186,8 +186,10 @@ const mcEigen = (q, vraag, opties) => { q.vorm = 'mc'; q.vraag = vraag; q.opties
   if (!/Rit 1<\/th><td>8:32<\/td><td>8:36<[\s\S]*Rit 2<\/th><td>8:47<\/td><td>8:51<[\s\S]*9:06<\/td><\/tr><tr><th>Rit 3<\/th><td>9:02<\/td><td>9:06<[\s\S]*9:21</.test(bron)) throw new Error('dienstregeling: andere tijden');
   mcEigen(q, bron + 'Je staat om 8:40 bij de halte Centrum. Je moet om 9:10 bij het Zwembad zijn. Welke rit neem je?',
     [['Rit 1', 0, 'Rit 1 is om 8:36 al bij Centrum vertrokken.'], ['Rit 2', 1], ['Rit 3', 0, 'Rit 3 komt pas om 9:21 bij het Zwembad. Dan ben je te laat.']]); q.punt = 'Een reis plannen met een dienstregeling' }
+{ const q = vind(rek, 'G3.negatief'), o = q.opties.find(x => /^140\s°C$/.test(x.t)); if (!o || o.goed) throw new Error('G3.negatief: keuze 140 °C ontbreekt');
+  o.t = '8\u00a0°C'; o.fb = 'Je trok 3 van 11 af. Van −11 naar 0 is al 11 graden.' }
 { const q = vind(taal, 'Z7.hunhen');
-  mcEigen(q, 'Welk woord past? <i>Ik heb ___ een cadeau gegeven.</i>', [['hun', 1], ['hen', 0, 'Hen gebruik je na een voorzetsel: ik gaf het aan hen. Zonder aan wordt het hun.'], ['zij', 0, 'Zij doen hier niets zelf. Ze krijgen iets: dan is het hun.']]); q.antw = 'hun'; q.punt = 'Hun of hen: na een voorzetsel hen, anders hun' }
+  mcEigen(q, 'Welk woord past? <i>Ik heb ___ een cadeau gegeven.</i>', [['hun', 1], ['hen', 0, 'Hier krijgen ze iets: dan is het hun. Hen gebruik je na een voorzetsel (aan hen) of als ze zelf iets ondergaan (ik zie hen).'], ['zij', 0, 'Zij doen hier niets zelf. Ze krijgen iets: dan is het hun.']]); q.antw = 'hun'; q.punt = 'Hun of hen: na een voorzetsel hen, anders hun' }
 const lezen = { teksten: [tekst2, tekst3, { id: t.id, titel: t.titel, al, vragen: lees }] };
 // volgorde taalverzorging: nooit meer dan twee meerkeuzevragen achter elkaar (vaste regel)
 const TAALVOLG = ['S6.ww-bn', 'S5.leestekens', 'S6.ww-mix', 'S6.tussen-n', 'S7.saboteur', 'S6.getallen', 'S6.apostrof', 'Z6.formuleren', 'S7.engels',
