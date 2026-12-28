@@ -389,32 +389,32 @@ const OT_VRAGEN = {
    "dom": "V",
    "punt": "Hoeveel procent iets duurder wordt",
    "vorm": "mc",
-   "vraag": "Een abonnement op een app kostte eerst € 40,-. Nu kost het € 44,-. Met hoeveel procent is de prijs gestegen?",
+   "vraag": "Een abonnement op een app kostte eerst € 12,-. Nu kost het € 15,-. Met hoeveel procent is de prijs gestegen?",
    "fig": "",
    "tekst": "",
    "opties": [
     {
-     "t": "100%",
-     "goed": false,
-     "fb": ""
-    },
-    {
-     "t": "11%",
-     "goed": false,
-     "fb": ""
-    },
-    {
-     "t": "110%",
+     "t": "125%",
      "goed": false,
      "fb": "Dat is de nieuwe prijs in procenten van de oude. Trek er 100% vanaf."
     },
     {
-     "t": "10%",
+     "t": "20%",
+     "goed": false,
+     "fb": "Je deelde door de nieuwe prijs. Een stijging vergelijk je met de oude prijs."
+    },
+    {
+     "t": "3%",
+     "goed": false,
+     "fb": "Dat is hoeveel euro erbij kwam, niet hoeveel procent."
+    },
+    {
+     "t": "25%",
      "goed": true,
      "fb": ""
     }
    ],
-   "antw": 10,
+   "antw": 25,
    "eenheid": "%"
   },
   {
@@ -424,11 +424,11 @@ const OT_VRAGEN = {
    "dom": "V",
    "punt": "De gemiddelde snelheid",
    "vorm": "open",
-   "vraag": "Je loopt een stuk van de wandeltocht: 9 km in 90 minuten. Wat is je gemiddelde snelheid in km/u?",
+   "vraag": "Je fietst naar de sportclub: 3 km in 12 minuten. Wat is je gemiddelde snelheid in km/u?",
    "fig": "",
    "tekst": "",
    "opties": null,
-   "antw": 6,
+   "antw": 15,
    "eenheid": "km/u"
   },
   {
@@ -583,13 +583,13 @@ const OT_VRAGEN = {
    "niv": 7,
    "soort": "pittig",
    "dom": "B",
-   "punt": "De modus vinden",
+   "punt": "De mediaan vinden",
    "vorm": "open",
-   "vraag": "Dit zijn de cijfers voor een toets in een groep: 4, 2, 6, 6, 5, 6, 10, 8, 6, 1. Wat is de modus?",
+   "vraag": "Dit zijn de aantallen doelpunten per wedstrijd van een team: 0, 5, 4, 0, 1, 6. Wat is de mediaan?",
    "fig": "",
    "tekst": "",
    "opties": null,
-   "antw": 6,
+   "antw": 2.5,
    "eenheid": ""
   }
  ],

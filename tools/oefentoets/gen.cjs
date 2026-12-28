@@ -55,15 +55,15 @@ const rek = pak(R, [
   ['G3.negatief', 'mc', null, 1, 'pittig', 'G', 'Rekenen met negatieve getallen'],
   ['V1.vtabel', 'open', null, 1, 'basis', 'V', 'Rekenen met een verhoudingstabel'],
   ['V1.verdelen', 'mc', null, 998, 'basis', 'V', 'Eerlijk verdelen in een verhouding'],
-  ['V06.procentstijging', 'mc', null, 1, 'pittig', 'V', 'Hoeveel procent iets duurder wordt'],
-  ['V3.snelheid', 'open', null, 1, 'pittig', 'V', 'De gemiddelde snelheid'],
+  ['V06.procentstijging', 'mc', null, 14, 'pittig', 'V', 'Hoeveel procent iets duurder wordt'],
+  ['V3.snelheid', 'open', null, 23, 'pittig', 'V', 'De gemiddelde snelheid'],
   ['M1.tijd', 'open', null, 1, 'basis', 'M', 'Rekenen met tijd'],
   ['M2.inhoud', 'mc', null, 1, 'pittig', 'M', 'De inhoud in liters'],
   ['M3.driehoek', 'open', null, 1, 'pittig', 'M', 'De oppervlakte van een driehoek'],
   ['B1.tabel', 'mc', null, 1, 'basis', 'B', 'Informatie uit een tabel halen'],
   ['B2.lijngrafiek', 'open', null, 998, 'pittig', 'B', 'Een lijngrafiek aflezen'],
   ['B2.dienstregeling', 'mc', null, 998, 'pittig', 'B', 'Een dienstregeling lezen'],
-  ['B3.mediaan', 'open', null, 998, 'pittig', 'B', 'De modus vinden']], 1001);
+  ['B3.mediaan', 'open', null, 39, 'pittig', 'B', 'De mediaan vinden']], 1001);
 const T = laad(process.env.TAAL || '../TaalopNiveau');
 // Deel 2 Taalverzorging: 18 vragen (9 basis, 9 pittig). W werkwoorden, S spelling, L leestekens en hoofdletters, Z zinnen.
 const taal = pak(T, [
