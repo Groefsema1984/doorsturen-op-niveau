@@ -642,7 +642,7 @@ const BL_KAL = {
 const BL_ZEKER_VOORLEES = ['Hoe zeker ben je van je antwoord?', 'Weet je het zeker? Kies dan Zeker.', 'Weet je het niet zeker? Kies dan Twijfel.'];
 function vraagZeker(knop, k){
   $$('#blAntw .gekozen').forEach(e => e.classList.remove('gekozen')); knop.classList.add('gekozen');
-  zetFb(`<div class="k-fb bl-zeker"><b>Hoe zeker ben je van je antwoord?</b><p class="zacht klein">Weet je het niet zeker? Kies dan <b>? Twijfel</b>.${B.niv > 2 ? ' Goede lezers merken zelf of ze het bewijs in de tekst hebben gevonden.' : ''}</p><div class="k-knoppen"><button class="on-knop on-knop-vak" id="blZeker" title="Ik weet het zeker"><b>!</b> Zeker</button><button class="on-knop on-knop-rand donker" id="blTwijfel" title="Ik twijfel"><b>?</b> Twijfel</button><button class="bl-link" id="blZekerVoor" type="button">🔊 Lees voor</button></div></div>`);
+  zetFb(`<div class="k-fb bl-zeker"><b>Hoe zeker ben je van je antwoord?</b><p class="zacht klein">Weet je het niet zeker? Kies dan <b>? Twijfel</b>.${B.niv > 2 ? ' Goede lezers merken zelf of ze het bewijs in de tekst hebben gevonden.' : ''}</p><div class="k-knoppen"><button class="on-knop on-knop-rand donker" id="blZeker" title="Ik weet het zeker"><b>!</b> Zeker</button><button class="on-knop on-knop-rand donker" id="blTwijfel" title="Ik twijfel"><b>?</b> Twijfel</button><button class="bl-link" id="blZekerVoor" type="button">🔊 Lees voor</button></div></div>`);
   const kies = z => { aoedeStop(); SES.kal = z; knop.classList.remove('gekozen'); antwoord(knop, k) };
   $('#blZeker').onclick = () => kies('zeker'); $('#blTwijfel').onclick = () => kies('twijfel');
   $('#blZekerVoor').onclick = () => leesVoor(BL_ZEKER_VOORLEES);
