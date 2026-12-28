@@ -156,6 +156,8 @@ html.ot-app .on-banner a[href="../"]{pointer-events:none}
 .ot-qr #otQr{flex:0 0 140px;width:140px}
 .ot-qr #otQr svg{width:100%;height:auto;display:block}
 .ot-qr p{margin:0}
+.ot-groot{margin:0 0 18px}
+.ot-groot .on-knop{display:block;text-align:center;font-size:1.15rem;padding:16px 18px}
 .ot-hulp{margin:-10px 0 12px;color:#33405F;font-size:.92rem}
 /* de algemene regel "main section" / ".vp section" geeft secties veel ruimte boven; in de uitslag niet */
 .vp .ot section.ot-od,.vp .ot section.ot-plan,.vp .ot section.ot-hoe,main .ot section.ot-od,main .ot section.ot-plan,main .ot section.ot-hoe{padding:14px 18px}
