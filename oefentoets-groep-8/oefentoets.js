@@ -184,10 +184,12 @@
     // oefenpunten: eerst die van foute basisvragen, dan die van foute pittige vragen
     Object.keys(per).forEach(function (od) { var r = per[od]; r.punten = r.pb.concat(r.pp.filter(function (p) { return r.pb.indexOf(p) < 0 })); delete r.pb; delete r.pp });
     KLAAR[S.deel] = { tijd: Date.now() - S.start, per: per, alle: alle };
+    // Na elk deel dezelfde uitslagpagina; het oefenplan komt pas als beide delen klaar zijn (Sander 28-12)
+    S = null; return ouderblad();
     var h = '<article class="verhaal ot-uitslag"><h2>' + DELEN[S.deel].titel + ': klaar!</h2><p>' + (APP ? 'Je was ' : 'Uw kind was ') + minuten(KLAAR[S.deel].tijd) + ' bezig.</p>';
     h += onderdelen(per);
     h += '<section class="ot-rapport"><h2>' + (fout.length ? 'Bekijk wat nog niet goed ging' : 'Alle vragen goed. Knap gedaan!') + '</h2>' +
-      (fout.length ? '<ol class="ot-fouten" id="otLijst">' + fout.map(kaart).join('') + '</ol>' : '<ol class="ot-fouten" id="otLijst" hidden></ol>') +
+      '<p class="zacht klein">Tik op een onderdeel om de uitwerkingen te zien.</p><div id="otLijst">' + groepen(per, fout, fout, false) + '</div>' +
       '<p class="knoppen"><button type="button" class="on-knop on-knop-rand" id="otAlles">Bekijk alle ' + alle.length + ' vragen</button></p></section>';
     h += planHtml(per);
     h += '<p class="knoppen">' + (APP ? '<button type="button" class="on-knop on-knop-actie" id="otBlad">Bekijk en bewaar het rapport</button>' : '<button type="button" class="on-knop on-knop-actie" id="otBlad">Bewaar of print het rapport</button>') +
@@ -198,15 +200,29 @@
     h += '</article>';
     S = null; scherm(h);
     $('#otBlad').onclick = ouderblad;
-    var allesAan = false;
-    $('#otAlles').onclick = function () {
-      allesAan = !allesAan; var l = $('#otLijst'); l.hidden = false;
-      l.innerHTML = (allesAan ? alle : fout).map(kaart).join('');
-      this.textContent = allesAan ? 'Toon alleen wat nog niet goed ging' : 'Bekijk alle ' + alle.length + ' vragen';
-    };
+    wisselAlles($('#otAlles'), per, alle, fout);
     $('#otDelen').onclick = function () { var ander = KLAAR[1] && !KLAAR[2] ? 2 : KLAAR[2] && !KLAAR[1] ? 1 : 0; if (ander) begin(ander); else start() };
     var am = $('#otAanmelden'); if (am) am.onclick = function () { tel('oefentoets-groep-8-aanmelden') };
   }
+  // Uitwerkingen per onderdeel om uit te klappen (Sander 28-12), zodat uitslag en oefenplan overzichtelijk blijven.
+  function groepen(per, lijst, fout, allesZien) {
+    return ['rekenen', 'lezen', 'taal'].filter(function (od) { return per[od] }).map(function (od) {
+      var l = lijst.filter(function (f) { return f.x.od === od }), nf = fout.filter(function (f) { return f.x.od === od }).length;
+      var kop = NAAM[od] + ': ' + (allesZien ? l.length + ' vragen' : nf ? nf + (nf === 1 ? ' vraag' : ' vragen') + ' nog niet goed' : 'alles goed');
+      return '<details class="ot-uwgroep" data-od="' + od + '"' + (l.length ? '' : ' data-leeg="1"') + '><summary><span>' + esc(kop) + '</span><span class="ot-uwopen">' + (l.length ? 'Bekijk de uitwerkingen' : '') + '</span></summary>' +
+        (l.length ? '<ol class="ot-fouten">' + l.map(kaart).join('') + '</ol>' : '') + '</details>';
+    }).join('');
+  }
+  function wisselAlles(knop, per, alle, fout) {
+    var aan = false;
+    knop.onclick = function () {
+      aan = !aan; var l = $('#otLijst'), open = [].map.call(l.querySelectorAll('details[open]'), function (d) { return d.dataset.od });
+      l.innerHTML = groepen(per, aan ? alle : fout, fout, aan);
+      [].forEach.call(l.querySelectorAll('details'), function (d) { if (aan || open.indexOf(d.dataset.od) >= 0) d.open = true });
+      knop.textContent = aan ? 'Toon alleen wat nog niet goed ging' : 'Bekijk alle ' + alle.length + ' vragen';
+    };
+  }
+  window.onbeforeprint = function () { [].forEach.call(document.querySelectorAll('details.ot-uwgroep'), function (d) { d.open = true }) };
   // ---------- één vraag in het rapport: jouw antwoord, het goede antwoord, waarom niet en hoe het wel moet ----------
   function uitwerking(f) {
     var x = f.x, q = x.q, u = { vraag: x.od === 'lezen' ? q.v : alleenVraag(q.vraag), jouw: jouwTekst(x, f.a), goed: goedTekst(x), waarom: '', bij: '', kop: '', stappen: [] };
@@ -248,18 +264,23 @@
   var STAPPEN = [['Doe de instaptoets', 'Gratis en zonder account, één keer per vak. Je ziet op welk niveau je zit.'],
     ['Oefen op jouw niveau', 'Elke dag kort. Bij een fout krijg je uitleg. Gaat het goed, dan worden de vragen moeilijker.'],
     ['Herhaal op tijd', 'De app onthoudt wat je nog moet herhalen, zodat je het niet vergeet.']];
-  function onderdelen(per) {
+  function onderdelen(per, nogDeel) {
+    var nog = nogDeel ? '<section class="ot-od ot-od-nog"><p class="ot-od-kop"><span class="ot-od-naam">' + (nogDeel === 2 ? 'Lezen en Taalverzorging' : 'Rekenen') + '</span></p><p>Dit deel heb je nog niet gemaakt. Daarna krijg je jouw oefenplan.</p>' +
+      '<p class="knoppen"><button type="button" class="on-knop on-knop-actie" data-deel="' + nogDeel + '">Doe de oefentoets ' + (nogDeel === 2 ? 'Lezen en Taalverzorging' : 'Rekenen') + '</button></p></section>' : '';
     return '<div class="ot-scores">' + model(per).ods.map(function (o) {
       return '<section class="ot-od ot-st-' + o.st + '"><p class="ot-od-kop"><span class="ot-od-naam">' + o.naam + '</span><span class="ot-badge">' + o.oordeel + '</span></p>' +
         '<div class="ot-tel"><p><b>' + o.basis[0] + '</b> van ' + o.basis[1] + ' <span>basisvragen goed</span></p><p><b>' + o.pittig[0] + '</b> van ' + o.pittig[1] + ' <span>pittige vragen goed</span></p></div>' +
         (o.punten.length ? '<p class="ot-pkop">Oefenpunten</p><ul class="ot-punten">' + o.punten.map(function (p) { return '<li>' + esc(p) + '</li>' }).join('') + '</ul>' : '<p>Alle vragen van dit onderdeel goed.</p>') + '</section>';
-    }).join('') + '</div>';
+    }).join('') + nog + '</div>';
   }
-  function planHtml(per) {
+  function planHtml(per, onder) {
     var m = model(per);
     return '<section class="ot-plan"><h3>Jouw oefenplan</h3><ol>' + m.plan.map(function (t) { return '<li>' + esc(t) + '</li>' }).join('') + '</ol>' +
-      (APP ? '<p class="ot-plan-knop">' + m.ods.map(function (o) { return '<a class="on-knop on-knop-rand" href="../app/?vak=' + o.od + '">Instaptoets ' + VAK[o.od] + '</a>' }).join('') + '</p>' : '') + '</section>' +
-      '<section class="ot-hoe"><h3>Zo werkt Op Niveau</h3><ol class="ot-stap3">' + STAPPEN.map(function (s) { return '<li><b>' + s[0] + '</b>' + s[1] + '</li>' }).join('') + '</ol></section>';
+      (onder ? '<p class="ot-plan-onder">Onderaan deze pagina staan je uitwerkingen. Per vraag zie je wat je goed en fout deed, met uitleg hoe het moet.</p>' : '') +
+      (APP ? '<p class="ot-plan-knop">' + m.ods.map(function (o) { return '<a class="on-knop on-knop-rand" href="../app/?vak=' + o.od + '">Instaptoets ' + VAK[o.od] + '</a>' }).join('') + '</p>' : '') + '</section>' + hoeHtml();
+  }
+  function hoeHtml() {
+    return '<section class="ot-hoe"><h3>Zo werkt Op Niveau</h3><ol class="ot-stap3">' + STAPPEN.map(function (s) { return '<li><b>' + s[0] + '</b>' + s[1] + '</li>' }).join('') + '</ol></section>';
   }
   var OUDER = 'Voor de ouder: om verder te oefenen maakt u een account op op-niveau.nl. De eerste 7 dagen zijn gratis.';
   var LET = 'Dit is een oefentoets van Op Niveau. Hij voorspelt niet je schooladvies en is niet de echte doorstroomtoets.';
@@ -275,15 +296,20 @@
     var sub = vandaag + ' · gemaakt: ' + tijd.join(' en ') + '.' + (nog.length ? ' Deel ' + nog[0] + ' is nog niet gemaakt.' : '');
     var fouten = []; [1, 2].forEach(function (n) { if (KLAAR[n]) KLAAR[n].alle.forEach(function (f) { if (!f.ok) fouten.push(f) }) });
     BLAD = { per: per, sub: sub, fouten: fouten };
-    var h = '<article class="verhaal ot-blad"><p class="knoppen ot-geenprint"><button type="button" class="on-knop on-knop-actie" id="otPrint">Bewaar of print</button><button type="button" class="on-knop on-knop-rand" id="otTerug">Terug</button></p><div id="otBewaar" class="ot-geenprint"></div><div class="ot-bladkop"><p class="ot-bladmerk">Op Niveau</p><h2>Uitslag oefentoets groep 8</h2><p>' + esc(sub) + '</p></div>' +
-      onderdelen(per) + planHtml(per) +
+    var alle = []; [1, 2].forEach(function (n) { if (KLAAR[n]) KLAAR[n].alle.forEach(function (f) { alle.push(f) }) });
+    var h = '<article class="verhaal ot-blad"><div id="otBewaar" class="ot-geenprint"></div><div class="ot-bladkop"><p class="ot-bladmerk">Op Niveau</p><h2>' + (nog.length ? (nog[0] === 2 ? 'Uitslag rekenen' : 'Uitslag lezen en taalverzorging') : 'Uitslag oefentoets groep 8') + '</h2><p>' + esc(sub) + '</p></div>' +
+      onderdelen(per, nog[0]) + (nog.length ? hoeHtml() : planHtml(per, true)) +
       '<div class="ot-ouder"><div class="ot-ouderqr">' + qrSvg() + '</div><p>' + esc(OUDER) + ' Scan de code met de camera van uw telefoon.</p></div>' +
+      '<section class="ot-rapport ot-geenprint"><h2>' + (fouten.length ? 'Jouw uitwerkingen' : 'Alle vragen goed. Knap gedaan!') + '</h2><p class="zacht klein">Tik op een onderdeel om de uitwerkingen te zien.</p><div id="otLijst">' + groepen(per, fouten, fouten, false) + '</div>' +
+      '<p class="knoppen"><button type="button" class="on-knop on-knop-rand" id="otAlles">Bekijk alle ' + alle.length + ' vragen</button></p></section>' +
+      (fouten.length ? '<section class="ot-bladfouten ot-alleenprint"><h2>Uitwerkingen: wat nog niet goed ging</h2><ol class="ot-fouten">' + fouten.map(kaart).join('') + '</ol></section>' : '') +
       '<p class="ot-let">' + LET + '</p>' +
-      (fouten.length ? '<section class="ot-bladfouten"><h2>Uitwerkingen: wat nog niet goed ging</h2><ol class="ot-fouten">' + fouten.map(kaart).join('') + '</ol></section>' : '<p><b>Alle vragen goed. Knap gedaan!</b></p>') +
-      '<p class="knoppen ot-geenprint"><button type="button" class="on-knop on-knop-actie" id="otPrint2">Bewaar of print</button><button type="button" class="on-knop on-knop-rand" id="otTerug2">Terug</button></p></article>';
-    scherm(h);
-    $('#otPrint').onclick = $('#otPrint2').onclick = bewaar;
-    $('#otTerug').onclick = $('#otTerug2').onclick = start;
+      '<p class="knoppen ot-geenprint"><button type="button" class="on-knop on-knop-actie" id="otPrint">Bewaar of print</button><button type="button" class="on-knop on-knop-rand" id="otTerug">Terug naar de delen</button></p></article>';
+    scherm(h); window.scrollTo(0, 0);
+    $('#otPrint').onclick = bewaar;
+    [].forEach.call(ot.querySelectorAll('.ot-od-nog [data-deel]'), function (b) { b.onclick = function () { begin(+b.dataset.deel) } });
+    wisselAlles($('#otAlles'), per, alle, fouten);
+    $('#otTerug').onclick = start;
   }
   // ---------- bewaren: printen in de browser; in de winkel-app een plaatje (window.print werkt daar niet) ----------
   var WINKEL = /OpNiveauApp/.test(navigator.userAgent || '');

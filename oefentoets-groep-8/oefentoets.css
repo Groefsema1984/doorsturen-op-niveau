@@ -174,3 +174,19 @@ html.ot-app .on-banner a[href="../"]{pointer-events:none}
 /* Onderdeel en vraagnummer nooit tegen elkaar aan (melding Sander 28-12): ruimte ertussen, op een smal scherm onder elkaar */
 .ot-voortgang{flex-wrap:wrap;gap:2px 14px}
 @media (max-width:480px){.ot-voortgang{flex-direction:column;align-items:flex-start}}
+/* uitwerkingen per onderdeel om uit te klappen */
+.ot-uwgroep{border:1px solid var(--lijn,#DDE2EC);border-radius:14px;background:#fff;margin:0 0 12px}
+.ot-uwgroep>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:14px 16px;font-weight:700;color:#0C1D48}
+.ot-uwgroep>summary::-webkit-details-marker{display:none}
+.ot-uwgroep>summary::after{content:'▾';margin-left:auto}
+.ot-uwgroep[open]>summary::after{content:'▴'}
+.ot-uwgroep[data-leeg]>summary{cursor:default}
+.ot-uwgroep[data-leeg]>summary::after{content:'✓'}
+.ot-uwopen{font-weight:600;color:#1b5fb0;text-decoration:underline}
+.ot-uwgroep[open] .ot-uwopen{display:none}
+.ot-uwgroep>.ot-fouten{padding:0 12px 6px;margin:0}
+@media print{.ot-uwgroep>summary::after,.ot-uwopen{display:none}}
+.ot-plan-onder{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:#EEF3FB;font-size:.95em}
+.ot-alleenprint{display:none}
+@media print{.ot-alleenprint{display:block}.ot-plan-onder{display:none}}
+@media (max-width:480px){.ot-ouder{flex-direction:column;align-items:flex-start}}
