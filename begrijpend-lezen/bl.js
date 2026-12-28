@@ -605,7 +605,7 @@ function antwoord(knop, k){
   if (SES.modus === 'tekst' && !SES.isExtra && SES.i === SES.kalI && SES.poging === 0 && !SES.kal && isKeuze(q.vorm)) return vraagZeker(knop, k);
   SES.poging++;
   const goed = isGoed(q, k);
-  if (SES.kal && !SES.kalKlaar) { SES.kalKlaar = true; const sl = SES.kal[0] + (goed ? 'g' : 'f'); B.kal = Object.assign({}, B.kal); B.kal[sl] = (B.kal[sl] || 0) + 1; SES.kalFb = BL_KAL[sl] }
+  if (SES.kal && !SES.kalKlaar) { SES.kalKlaar = true; const sl = (SES.kal === 'zeker' ? 'z' : 'g') + (goed ? 'g' : 'f'); B.kal = Object.assign({}, B.kal); B.kal[sl] = (B.kal[sl] || 0) + 1; SES.kalFb = BL_KAL[sl] }
   if (q.vorm === 'gat' && goed && $('#blGat')) { $('#blGat').textContent = q.woord; $('#blGat').classList.add('gevuld') }
   if (isRij(q)) return antwoordOrden(q, goed, k);
   if (goed) {
@@ -632,19 +632,22 @@ function antwoord(knop, k){
   const conclusie = q.vorm === 'klik' ? `Het goede antwoord is groen gemaakt in de tekst.` : `Het goede antwoord is: "${goedAntwoordTekst(q).replace(/\.$/, '')}".`;
   afronden(false, vh, `<div class="k-fb fout"><b>Zo vind je het antwoord:</b><ol class="bl-stappen"><li><b>Zoek de plek.</b> ${esc(plek)}</li><li><b>Lees het verband.</b> ${esc(q.uitleg)}</li><li><b>Conclusie.</b> ${esc(conclusie)}</li></ol></div>`);
 }
-// Zeker of gok? Eén keer per tekst schat het kind in hoe zeker het is, voordat het hoort of het goed is.
+// Zeker of Twijfel? Eén keer per tekst schat het kind in hoe zeker het is, voordat het hoort of het goed is (Sander 28-12: overal Twijfel).
 const BL_KAL = {
   zg: 'Je was zeker, en het klopte. Goed ingeschat!',
   zf: 'Je was zeker, maar het klopte niet. Kijk bij zo’n vraag nog één keer naar het bewijs voordat je kiest.',
   gg: 'Je twijfelde, maar het was goed. Als je het bewijs in de tekst vindt, mag je op jezelf vertrouwen.',
   gf: 'Je twijfelde, en dat klopte. Goed dat je het merkte! Zoek bij twijfel de zin in de tekst die het bewijst.'
 };
+const BL_ZEKER_VOORLEES = ['Hoe zeker ben je van je antwoord?', 'Weet je het zeker? Kies dan Zeker.', 'Weet je het niet zeker? Kies dan Twijfel.'];
 function vraagZeker(knop, k){
   $$('#blAntw .gekozen').forEach(e => e.classList.remove('gekozen')); knop.classList.add('gekozen');
-  zetFb(`<div class="k-fb bl-zeker"><b>Hoe zeker ben je van je antwoord?</b><p class="zacht klein">Goede lezers merken zelf of ze het bewijs in de tekst hebben gevonden.</p><div class="k-knoppen"><button class="on-knop on-knop-vak" id="blZeker">Zeker, ik heb het bewijs</button><button class="on-knop on-knop-rand donker" id="blGok">Ik twijfel</button></div></div>`);
-  const kies = z => { SES.kal = z; knop.classList.remove('gekozen'); antwoord(knop, k) };
-  $('#blZeker').onclick = () => kies('zeker'); $('#blGok').onclick = () => kies('gok');
+  zetFb(`<div class="k-fb bl-zeker"><b>Hoe zeker ben je van je antwoord?</b><p class="zacht klein">Weet je het niet zeker? Kies dan <b>? Twijfel</b>.${B.niv > 2 ? ' Goede lezers merken zelf of ze het bewijs in de tekst hebben gevonden.' : ''}</p><div class="k-knoppen"><button class="on-knop on-knop-vak" id="blZeker" title="Ik weet het zeker"><b>!</b> Zeker</button><button class="on-knop on-knop-rand donker" id="blTwijfel" title="Ik twijfel"><b>?</b> Twijfel</button><button class="bl-link" id="blZekerVoor" type="button">🔊 Lees voor</button></div></div>`);
+  const kies = z => { aoedeStop(); SES.kal = z; knop.classList.remove('gekozen'); antwoord(knop, k) };
+  $('#blZeker').onclick = () => kies('zeker'); $('#blTwijfel').onclick = () => kies('twijfel');
+  $('#blZekerVoor').onclick = () => leesVoor(BL_ZEKER_VOORLEES);
   toonFb();
+  if (B.niv <= 2) leesVoor(BL_ZEKER_VOORLEES);   // groep 3-4: de uitleg klinkt vanzelf
 }
 function kalFb(){ const t = SES.kalFb; SES.kalFb = null; return t ? `<p class="bl-kal">${esc(t)}</p>` : '' }
 function inschatHtml(){
