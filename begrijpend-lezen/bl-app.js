@@ -102,7 +102,7 @@ function blSlimBegin(){
 function blVolgendeTekst(vorig){
   const rij = BL_TEKSTEN.filter(t => !t.toets && !t.instap && t.niv === B.niv).sort((a, b) => ((b.begin ? 1 : 0) - (a.begin ? 1 : 0)) || a.nr - b.nr);   // eerste zinnen (begin groep 3) eerst
   const open = rij.filter(t => B.klaar[t.id] == null);
-  // Zelf gekozen onderwerp: verder lezen blijft bij dat onderwerp tot het kind zelf iets anders kiest (Sander 28-12)
+  // Onderwerp van de vorige tekst (zelf gekozen of al bezig): verder lezen blijft daarbij tot het kind zelf iets anders kiest (Sander 28-12)
   const zelf = blKeuzeThema(vorig), eigen = zelf ? open.find(t => t.thema === zelf) : null;
   const bezig = open.find(t => rij.some(x => x.thema === t.thema && B.klaar[x.id] != null));
   return eigen || bezig || open[0] || null;
