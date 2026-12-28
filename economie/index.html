@@ -267,7 +267,7 @@ select.goed,input.goed{border-color:var(--goed);border-width:2px} select.fout,in
 .voet{display:flex;gap:10px;margin-top:20px;justify-content:flex-end;flex-wrap:wrap}
 .voortgang{display:flex;gap:5px;margin:16px 0}
 .voortgang i{flex:1;height:6px;border-radius:9px;background:var(--lijn)}
-.voortgang i.g{background:var(--goed)} .voortgang i.f{background:var(--fout)} .voortgang i.nu{background:transparent;box-shadow:inset 0 0 0 2px var(--ink)}   /* keuring 16 H1: nu = omlijnd, niet te verwarren met nog fout */
+.voortgang i.b{background:#18337F} body.th-nacht .voortgang i.b{background:#7C9BFF} .voortgang i.g{background:var(--goed)} .voortgang i.f{background:var(--fout)} .voortgang i.nu{background:transparent;box-shadow:inset 0 0 0 2px var(--ink)}   /* keuring 16 H1: nu = omlijnd, niet te verwarren met nog fout */
 .voortgang i.h,.voortgang-uitleg i.h{background:repeating-linear-gradient(135deg,var(--goed) 0 3px,#a9d8b8 3px 6px)}   /* hersteld (27-12) */
 .voortgang-uitleg{display:flex;gap:14px;margin:-10px 0 12px;font-size:13px;color:var(--zacht,#666)}
 .voortgang-uitleg span{display:inline-flex;align-items:center;gap:5px}
@@ -974,7 +974,7 @@ body[data-fase=jong] .optie,body[data-fase=midden] .optie{font-size:19px;font-we
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app" tabindex="-1"><!--vindtekst--><section class="vindtekst" style="max-width:46rem;margin:2rem auto;padding:0 1.25rem;line-height:1.6"><h1>Economie oefenen op het eigen niveau, voor groep 5 tot en met klas 3</h1><p>Economie op Niveau is er voor de basisschool vanaf groep 5 en voor de onderbouw van het voortgezet onderwijs. Leerlingen oefenen op hun eigen niveau en krijgen bij elke fout uitleg.</p><h2>Wat oefen je?</h2><ul><li><b>Kiezen en kopen</b>: keuzes maken, reclame en je rechten.</li><li><b>Geld en bank</b>: rondkomen, sparen, lenen en verzekeren.</li><li><b>Markt en prijs</b>: vraag, aanbod en concurrentie.</li><li><b>Werk en bedrijf</b>: loon, kosten en winst.</li><li><b>De overheid</b>: belasting en sociale zekerheid.</li><li><b>Nederland en de wereld</b>: handel, welvaart en milieu.</li></ul><p>Economie op Niveau hoort bij <a href="https://op-niveau.nl/">Op Niveau</a>. Gemaakt door een docent en vader.</p></section><!--/vindtekst--></div>
-<script src="app.10c41ec29c.js"></script>
+<script src="app.617172e1d0.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
