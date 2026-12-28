@@ -188,8 +188,12 @@ const mcEigen = (q, vraag, opties) => { q.vorm = 'mc'; q.vraag = vraag; q.opties
     [['Rit 1', 0, 'Rit 1 is om 8:36 al bij Centrum vertrokken.'], ['Rit 2', 1], ['Rit 3', 0, 'Rit 3 komt pas om 9:21 bij het Zwembad. Dan ben je te laat.']]); q.punt = 'Een reis plannen met een dienstregeling' }
 { const q = vind(rek, 'G3.negatief'), o = q.opties.find(x => /^140\s°C$/.test(x.t)); if (!o || o.goed) throw new Error('G3.negatief: keuze 140 °C ontbreekt');
   o.t = '8\u00a0°C'; o.fb = 'Je trok 3 van 11 af. Van −11 naar 0 is al 11 graden.' }
+{ const q = vind(taal, 'S5.ww-vt'); if (!/Ik ___ \(reizen\) door Spanje/.test(q.vraag)) throw new Error('reizen: andere zin');
+  q.vraag = q.vraag.replace('Ik ___ (reizen) door Spanje.', 'Vorige zomer ___ ik (reizen) door Spanje.') }
 { const q = vind(taal, 'Z7.hunhen');
   mcEigen(q, 'Welk woord past? <i>Ik heb ___ een cadeau gegeven.</i>', [['hun', 1], ['hen', 0, 'Hier krijgen ze iets: dan is het hun. Hen gebruik je na een voorzetsel (aan hen) of als ze zelf iets ondergaan (ik zie hen).'], ['zij', 0, 'Zij doen hier niets zelf. Ze krijgen iets: dan is het hun.']]); q.antw = 'hun'; q.punt = 'Hun of hen: na een voorzetsel hen, anders hun' }
+// De opdracht staat los en vet boven de zin (Sander 28-12: de opdracht moet je niet kunnen missen).
+for (const q of taal) { q.vraag = q.vraag.replace(/^([^<]+?[.?:])\s*(<br>|<i>)/, (m, o, na) => '<b class="ot-opdr">' + o.trim() + '</b>' + (na === '<i>' ? '<br><i>' : '<br>')) }
 const lezen = { teksten: [tekst2, tekst3, { id: t.id, titel: t.titel, al, vragen: lees }] };
 // volgorde taalverzorging: nooit meer dan twee meerkeuzevragen achter elkaar (vaste regel)
 const TAALVOLG = ['S6.ww-bn', 'S5.leestekens', 'S6.ww-mix', 'S6.tussen-n', 'S7.saboteur', 'S6.getallen', 'S6.apostrof', 'Z6.formuleren', 'S7.engels',

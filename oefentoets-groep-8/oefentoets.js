@@ -140,6 +140,17 @@
     var w = typeof q.antw === 'number' ? (q.eenheid === '€' ? q.antw.toFixed(2) : String(q.antw)).replace('.', ',') : String(q.antw);
     return q.eenheid === '€' ? '€ ' + w : w + (q.eenheid ? ' ' + q.eenheid : '');
   }
+  function jouwTekst(x, a) {
+    var q = x.q, leeg = '(niets ingevuld)';
+    if (a === undefined || a === null || a === '') return leeg;
+    if (x.od === 'lezen') {
+      if (q.vorm === 'mc') return q.o[a] ? q.o[a].t : leeg;
+      if (q.vorm === 'wn') return { waar: 'Waar', niet: 'Niet waar', staat: 'Staat niet in de tekst' }[a] || leeg;
+      return a && x.tk.al[a[0]] ? '"' + x.tk.al[a[0]][a[1]] + '"' : leeg;
+    }
+    if (q.vorm === 'mc') return q.opties[a] ? q.opties[a].t : leeg;
+    var w = String(a).trim(); return q.eenheid === '€' ? '€ ' + w : w + (q.eenheid ? ' ' + q.eenheid : '');
+  }
   var punt = function (x) { return x.od === 'lezen' ? LEESPUNT[x.q.vh] || 'Goed lezen wat er gevraagd wordt' : x.q.punt };
   // De vaste regel: minder dan 2/3 van de basisvragen goed: eerst de basis. Anders meer dan de helft van de pittige goed: gaat al goed.
   function oordeel(r) {
@@ -154,7 +165,7 @@
     L.forEach(function (x, i) {
       var r = per[x.od] = per[x.od] || { basis: [0, 0], pittig: [0, 0], pb: [], pp: [] }, ok = klopt(x, S.antw[i]);
       r[x.q.soort][1]++; if (ok) r[x.q.soort][0]++;
-      else { fout.push({ x: x, a: S.antw[i] }); var p = punt(x), l = x.q.soort === 'basis' ? r.pb : r.pp; if (l.indexOf(p) < 0) l.push(p) }
+      else { fout.push({ x: x, a: S.antw[i], nr: i + 1 }); var p = punt(x), l = x.q.soort === 'basis' ? r.pb : r.pp; if (l.indexOf(p) < 0) l.push(p) }
     });
     // oefenpunten: eerst die van foute basisvragen, dan die van foute pittige vragen
     Object.keys(per).forEach(function (od) { var r = per[od]; r.punten = r.pb.concat(r.pp.filter(function (p) { return r.pb.indexOf(p) < 0 })); delete r.pb; delete r.pp });
@@ -169,7 +180,10 @@
         var x = f.x, q = x.q, vr, uitleg = '';
         if (x.od === 'lezen') { vr = esc(q.v); uitleg = q.uitleg }
         else { vr = esc(alleenVraag(q.vraag)); if (q.vorm === 'mc' && typeof f.a === 'number' && q.opties[f.a]) uitleg = q.opties[f.a].fb || '' }
-        return '<li><span class="zacht klein">' + NAAM[x.od] + (x.tk ? ' · ' + esc(x.tk.titel) : '') + ' · ' + (q.soort === 'basis' ? 'basisvraag' : 'pittige vraag') + '</span><br>' + vr + '<br><b>Goed antwoord:</b> ' + esc(goedTekst(x)) + (uitleg ? '<br><span class="zacht">' + esc(kaal(uitleg)) + '</span>' : '') + '</li>';
+        return '<li class="ot-uw"><p class="ot-uw-kop"><span class="ot-uw-nr">Vraag ' + f.nr + '</span> ' + NAAM[x.od] + (x.tk ? ' · ' + esc(x.tk.titel) : '') + ' · ' + (q.soort === 'basis' ? 'basisvraag' : 'pittige vraag') + '</p>' +
+          '<p class="ot-uw-v">' + vr + '</p>' +
+          '<div class="ot-uw-ant"><p class="ot-uw-jij"><span>Jouw antwoord</span>' + esc(jouwTekst(x, f.a)) + '</p><p class="ot-uw-goed"><span>Goed antwoord</span>' + esc(goedTekst(x)) + '</p></div>' +
+          '<p class="ot-uw-uitleg">' + (uitleg ? esc(kaal(uitleg)) : '<b>Oefenpunt:</b> ' + esc(punt(x))) + '</p></li>';
       }).join('') + '</ol>';
     } else h += '<p><b>Alle vragen goed. Knap gedaan!</b></p>';
     h += '<p class="ot-let">Dit is een oefentoets van Op Niveau. Hij voorspelt niet je schooladvies en is niet de echte doorstroomtoets.</p>';

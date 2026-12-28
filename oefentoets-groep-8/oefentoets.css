@@ -27,7 +27,20 @@
 .ot-score .ot-balk{margin:0}
 .ot-verder{background:#0C1D48;color:#fff;border-radius:16px;padding:18px 22px;margin:22px 0}
 .ot-verder h2{color:#fff;margin-top:0}
-.ot-fouten li{margin-bottom:12px}
+.ot-fouten{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:14px}
+.ot-uw{background:#fff;border:1px solid var(--lijn);border-radius:14px;padding:14px 18px}
+.ot-uw p{margin:0}
+.ot-uw-kop{color:#33405F;font-size:.92rem;margin-bottom:6px!important}
+.ot-uw-nr{display:inline-block;background:#0C1D48;color:#fff;font-weight:800;border-radius:999px;padding:2px 10px;margin-right:6px}
+.ot-uw-v{font-weight:600;font-size:1.05rem;line-height:1.5;margin-bottom:10px!important}
+.ot-uw-ant{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.ot-uw-ant p{border-radius:10px;padding:8px 12px;font-weight:700;line-height:1.4}
+.ot-uw-ant span{display:block;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;margin-bottom:2px}
+.ot-uw-jij{background:#FDECEA;color:#8E2A1F}.ot-uw-jij span{color:#8E2A1F}
+.ot-uw-goed{background:#E8F4E6;color:#235A1F}.ot-uw-goed span{color:#235A1F}
+.ot-uw-uitleg{color:#0C1D48;line-height:1.55;border-left:4px solid #F08A09;padding-left:10px}
+.ot-opdr{display:block;color:#0C1D48;margin-bottom:4px}
+@media (max-width:560px){.ot-uw-ant{grid-template-columns:1fr}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (max-width:560px){.ot-score{grid-template-columns:1fr 1fr}.ot-score .ot-balk{grid-column:1/-1}}
 /* breedte balk in stappen van 5% (geen inline stijl door CSP) */
