@@ -25,6 +25,8 @@ jobs:
         run: node tools/zelfchecktest.js
       - name: Zelfcheck herkent korte kernwoorden, woorddelen en gescheiden werkwoorden (keuring 16, 27-12)
         run: node tools/zelfcheckkerntest.js
+      - name: Zelfcheck geen Sterk bij losse kernwoorden
+        run: node tools/zelfcheckzintest.js
       - name: Slimme Start past bij de groep (en begint elke dag opnieuw)
         run: node tools/slimgroeptest.js
       - name: Groep met account bepaalt de ouder (geen Wijzig)
@@ -88,6 +90,9 @@ jobs:
           node tools/bl-leesknoptest.js
           node tools/bl-afwisseltest.js
           node tools/bl-openvotest.js
+          node tools/bl-twijfeltest.js
+          node tools/bl-leerroutetest.js
+          node tools/bl-toetsbalktest.js
           node tools/bl-vo-laadtest.js
           node tools/bl-filmtest.js
           node tools/bl-praattest.js

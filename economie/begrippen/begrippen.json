@@ -43,7 +43,7 @@
    "ook": []
   },
   "aanmaning": {
-   "uitleg": "Brief dat je nog steeds moet betalen.",
+   "uitleg": "Laatste brief om te betalen voordat er kosten bij komen.",
    "niv": 9,
    "dom": "G",
    "ook": []
@@ -147,7 +147,7 @@
    "ook": []
   },
   "aow": {
-   "uitleg": "Basisinkomen van de overheid voor ouderen.",
+   "uitleg": "Basispensioen van de overheid.",
    "niv": 7,
    "dom": "O",
    "ook": [
@@ -381,7 +381,7 @@
    "ook": []
   },
   "bv": {
-   "uitleg": "Rechtsvorm waarbij het bedrijf zelf aansprakelijk is.",
+   "uitleg": "Bedrijf met aandelen die niet vrij te koop zijn.",
    "niv": 8,
    "dom": "W",
    "ook": []
@@ -815,7 +815,7 @@
    ]
   },
   "incidentele uitgave": {
-   "uitleg": "Grote aankoop die je af en toe doet.",
+   "uitleg": "Bedrag dat je onverwacht of maar af en toe betaalt.",
    "niv": 7,
    "dom": "G",
    "ook": []
@@ -855,7 +855,7 @@
    ]
   },
   "inkomstenbelasting": {
-   "uitleg": "Heffing over wat je verdient.",
+   "uitleg": "Belasting die je met een aangifte over je hele inkomen betaalt.",
    "niv": 8,
    "dom": "O",
    "ook": [
@@ -993,7 +993,7 @@
    ]
   },
   "leverancier": {
-   "uitleg": "Bedrijf dat spullen aan winkels verkoopt.",
+   "uitleg": "Bedrijf waar een winkel of fabriek zijn spullen koopt.",
    "niv": 5,
    "dom": "W",
    "ook": []
@@ -1133,7 +1133,7 @@
    "ook": []
   },
   "nudge": {
-   "uitleg": "Duwtje dat je keuze stuurt en je vrij laat.",
+   "uitleg": "Kleine prikkel die je keuze stuurt en je vrij laat.",
    "niv": 9,
    "dom": "K",
    "ook": []
@@ -1417,13 +1417,13 @@
    "ook": []
   },
   "repareren": {
-   "uitleg": "Iets wat kapot is weer maken.",
+   "uitleg": "Zorgen dat iets wat kapot is weer werkt.",
    "niv": 5,
    "dom": "I",
    "ook": []
   },
   "reserveren": {
-   "uitleg": "Elke maand geld opzijzetten voor later.",
+   "uitleg": "Geld opzijzetten voor een uitgave die zeker komt.",
    "niv": 8,
    "dom": "G",
    "ook": []
@@ -1633,7 +1633,7 @@
    ]
   },
   "vangnet": {
-   "uitleg": "Regeling die voorkomt dat je zonder inkomen zit.",
+   "uitleg": "Alle regelingen samen die mensen zonder inkomen helpen.",
    "niv": 8,
    "dom": "O",
    "ook": []
@@ -1651,7 +1651,7 @@
    "ook": []
   },
   "vaste kosten": {
-   "uitleg": "Uitgaven die niet veranderen als je meer maakt.",
+   "uitleg": "Uitgaven van een bedrijf die niet veranderen als het meer maakt.",
    "niv": 8,
    "dom": "W",
    "ook": []
@@ -1863,7 +1863,7 @@
    "ook": []
   },
   "zzp": {
-   "uitleg": "Zelfstandige zonder personeel.",
+   "uitleg": "Eigen bedrijf waarin je alleen werkt.",
    "niv": 9,
    "dom": "W",
    "ook": []

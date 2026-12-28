@@ -267,7 +267,14 @@ select.goed,input.goed{border-color:var(--goed);border-width:2px} select.fout,in
 .voet{display:flex;gap:10px;margin-top:20px;justify-content:flex-end;flex-wrap:wrap}
 .voortgang{display:flex;gap:5px;margin:16px 0}
 .voortgang i{flex:1;height:6px;border-radius:9px;background:var(--lijn)}
-.voortgang i.g{background:var(--goed)} .voortgang i.f{background:var(--fout)} .voortgang i.nu{background:var(--acc)}
+.voortgang i.g{background:var(--goed)} .voortgang i.f{background:var(--fout)} .voortgang i.nu{background:transparent;box-shadow:inset 0 0 0 2px var(--ink)}   /* keuring 16 H1: nu = omlijnd, niet te verwarren met nog fout */
+.voortgang i.h,.voortgang-uitleg i.h{background:repeating-linear-gradient(135deg,var(--goed) 0 3px,#a9d8b8 3px 6px)}   /* hersteld (27-12) */
+.voortgang-uitleg{display:flex;gap:14px;margin:-10px 0 12px;font-size:13px;color:var(--zacht,#666)}
+.voortgang-uitleg span{display:inline-flex;align-items:center;gap:5px}
+.voortgang-uitleg i{display:inline-block;width:18px;height:6px;border-radius:9px}
+.voortgang-uitleg i.g{background:var(--goed)} .voortgang-uitleg i.f{background:var(--fout)}
+/* invulvak zo breed als het kader: lange antwoorden blijven zichtbaar (27-12) */
+.reken.taalin input,body[data-fase] .reken.taalin #antw{width:100%;max-width:100%}
 .label{display:block;font-weight:700;margin:14px 0 6px}
 .code{font:700 24px ui-monospace,Menlo,monospace;letter-spacing:.08em;color:var(--knop)}
 
@@ -427,8 +434,9 @@ body.th-nacht{--ring:#2b323d;--ring-leeg:#232a33}
 .vstap:disabled{opacity:.3}
 .koppelgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .koppelgrid>div{display:grid;gap:8px;align-content:start}
-.kp{position:relative;text-align:left;border:2px solid var(--lijn);background:var(--kaart);border-radius:8px;padding:12px 14px 12px 28px;font-size:16px;min-height:54px}
-.kp.kies{border-color:var(--ink)}.kp .kb{position:absolute;left:8px;top:50%;width:10px;height:10px;border-radius:50%;transform:translateY(-50%)}
+.kopkop{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--zacht,#5b6475)}
+.kp{position:relative;text-align:left;border:2px solid var(--lijn);background:var(--kaart);border-radius:8px;padding:12px 14px 12px 40px;font-size:16px;min-height:54px}
+.kp.kies{border-color:var(--ink)}.kp .kb{position:absolute;left:8px;top:50%;width:24px;height:24px;border-radius:50%;transform:translateY(-50%);display:grid;place-items:center;color:#fff;font:700 13px/1 system-ui,sans-serif;font-style:normal}
 .kp.goed{background:color-mix(in srgb,var(--goed) 9%,var(--kaart))}.kp.fout{background:color-mix(in srgb,var(--fout) 8%,var(--kaart))}
 textarea{width:100%;font:inherit;padding:12px;border-radius:6px;border:1px solid color-mix(in srgb,var(--ink) 22%,var(--lijn));background:var(--kaart);color:var(--ink)}
 .v3ant{border:1px solid var(--lijn);border-radius:8px;padding:10px 14px;margin:10px 0;background:var(--bg)}
@@ -463,7 +471,7 @@ table tr.klik{cursor:pointer}table tr.klik:hover td{background:color-mix(in srgb
 @media (max-width:1180px){.gotdash{grid-template-columns:270px minmax(0,1fr)}.rechterkol{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,1fr)}}
 @media (max-width:980px){.domlayout{grid-template-columns:1fr}}
 @media (max-width:860px){.gotdash,.gotdash.docent{grid-template-columns:1fr}.rechterkol{grid-template-columns:1fr}.domgrid{grid-template-columns:1fr}.niveaukop h1{font-size:34px}}
-@media (max-width:560px){.dkbody{grid-template-columns:96px minmax(0,1fr)}.koppelgrid{grid-template-columns:1fr}.minirij{grid-template-columns:80px 1fr 40px auto}.zekerknop,.gokknop{flex:1;min-width:0}}
+@media (max-width:560px){.dkbody{grid-template-columns:96px minmax(0,1fr)}.koppelgrid{grid-template-columns:1fr;gap:22px}.minirij{grid-template-columns:80px 1fr 40px auto}.zekerknop,.gokknop{flex:1;min-width:0}}
 .kp .mini{width:120px;height:auto;display:block;color:var(--zacht)}
 .breuk{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.85em;line-height:1.05;margin:0 2px}
 .breuk sup{border-bottom:1.5px solid currentColor;padding:0 2px;font-size:1em;vertical-align:baseline}.breuk sub{font-size:1em;vertical-align:baseline}
@@ -822,7 +830,8 @@ body.th-nacht .vpgrijs{background:var(--kaart)}
 .fb .zf{color:#a8322b}
 
 /* Leer van je fouten (na de instaptoets): foute vragen openklikken (zoals Rekenen en Engels) */
-.foutenlijst{text-align:left;margin:18px 0}
+.foutenlijst{text-align:left;margin:18px 0;max-width:100%;overflow-wrap:anywhere}
+.foutenlijst .figuur,.foutenlijst details{max-width:100%;min-width:0}
 .foutenlijst h3{margin:0 0 4px}
 details.fout-open{border-left:5px solid var(--fout);padding:12px 14px}
 details.fout-open>summary{display:flex;gap:10px;align-items:center;cursor:pointer;font-weight:700;list-style:none}
@@ -842,6 +851,28 @@ details.fout-open[open]>summary{margin-bottom:8px}
 .plaat .munt1{fill:#cfa640}.plaat .munt2{fill:#dcc27a}.plaat .munt3{fill:#c98a5a}.plaat .munt1,.plaat .munt2,.plaat .munt3{stroke:#6d5520;stroke-width:1.5}
 .plaat .b5{fill:#c3cbc4}.plaat .b10{fill:#eba79c}.plaat .b20{fill:#a5c4ea}.plaat .b50{fill:#f3c58a}.plaat .b5,.plaat .b10,.plaat .b20,.plaat .b50{stroke:#5b5f6b;stroke-width:1.5}.plaat .wat{fill:#fff;opacity:.55}
 .plaat .dik{fill:none}
+/* spelfout bij een begrip: overtikken, in vakjes voor groep 3-6 (27-12, zoals Topo) */
+.overtik{margin-top:12px;padding:12px 14px;border-radius:var(--r);background:#fff7e8;border:1px solid #f3d6a4}
+.overtik p{margin:0 0 8px}
+.overtik .knop{margin-top:8px}
+mark.spelfout{background:#ffd9a8;color:inherit;border-radius:3px;padding:0 1px}
+.vakjes{position:relative;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.vakje{width:34px;height:42px;border:2px solid var(--lijn);border-radius:6px;background:#fff;color:#171c24;display:flex;align-items:center;justify-content:center;font:700 22px var(--kop,inherit)}
+.vakje.nu{border-color:var(--acc);box-shadow:0 0 0 3px rgba(0,0,0,.06)}
+.vakje.goed{border-color:var(--goed);background:#e3f4ea}
+.vakje.mis{animation:otschud .3s;border-color:var(--fout);background:#fbe6e2}
+.otvast{font:700 22px var(--kop,inherit);min-width:10px;text-align:center}
+.vakjes.klaar .vakje{border-color:var(--goed)}
+.otvakin{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;border:0;padding:0;cursor:pointer}
+@keyframes otschud{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media (max-width:420px){.vakje{width:28px;height:36px;font-size:19px}.otvast{font-size:19px}}
+.sabkies{display:grid;gap:8px;margin-top:10px}   /* verbetervraag: kiezen uit drie (27-12) */
+@media (max-width:360px){.vakjes{gap:3px}.vakje{width:24px;height:32px;font-size:17px}.otvast{font-size:17px}}   /* keuring 16 U1 */   /* na de 420px-regel */
+
+/* niveautoets bovenaan bij Jouw groei (27-12) */
+.groeitoets{margin:12px 0 4px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--knop) 6%,transparent)}
+.groeitoets .groeitoetskop{margin:0 0 6px;font-size:15px}
+.groeitoets p{margin:0 0 8px}
 
 /* zelfcheck.js: open opdracht zelf nakijken (gedeeld, in elk vak gelijk; kleuren via de variabelen van het vak) */
 .zelfcheck textarea{width:100%;box-sizing:border-box;font:inherit;font-size:17px;line-height:1.5;padding:12px;border:2px solid var(--lijn);border-radius:var(--r,10px);background:var(--kaart);color:var(--ink)}
@@ -943,7 +974,7 @@ body[data-fase=jong] .optie,body[data-fase=midden] .optie{font-size:19px;font-we
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app" tabindex="-1"><!--vindtekst--><section class="vindtekst" style="max-width:46rem;margin:2rem auto;padding:0 1.25rem;line-height:1.6"><h1>Economie oefenen op het eigen niveau, voor groep 5 tot en met klas 3</h1><p>Economie op Niveau is er voor de basisschool vanaf groep 5 en voor de onderbouw van het voortgezet onderwijs. Leerlingen oefenen op hun eigen niveau en krijgen bij elke fout uitleg.</p><h2>Wat oefen je?</h2><ul><li><b>Kiezen en kopen</b>: keuzes maken, reclame en je rechten.</li><li><b>Geld en bank</b>: rondkomen, sparen, lenen en verzekeren.</li><li><b>Markt en prijs</b>: vraag, aanbod en concurrentie.</li><li><b>Werk en bedrijf</b>: loon, kosten en winst.</li><li><b>De overheid</b>: belasting en sociale zekerheid.</li><li><b>Nederland en de wereld</b>: handel, welvaart en milieu.</li></ul><p>Economie op Niveau hoort bij <a href="https://op-niveau.nl/">Op Niveau</a>. Gemaakt door een docent en vader.</p></section><!--/vindtekst--></div>
-<script src="app.8285851656.js"></script>
+<script src="app.10c41ec29c.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

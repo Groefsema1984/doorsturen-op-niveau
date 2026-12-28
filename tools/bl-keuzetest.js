@@ -14,7 +14,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
     const uit={};
     const reeks=th=>BL_TEKSTEN.filter(x=>!x.toets&&!x.instap&&x.thema===th&&x.niv===3).sort((a,b)=>a.nr-b.nr);
     const th=BL_THEMAS.find(t=>reeks(t.id).length>=2).id, [t1,t2]=reeks(th);
-    const rond=t=>{ startTekst(t,true); SES.geschreven=true; SES.i=SES.rij.length; SES.goed=2; volgende() };
+    const rond=t=>{ startTekst(t,true); SES.geschreven=true; SES.i=SES.rij.length; SES.goed=SES.rij.length; volgende() };   // goed gelezen: anders zakt het niveau (leerroute 28-12)
     const knoppen=()=>[...document.querySelectorAll('[data-kies]')].map(k=>({id:k.dataset.kies,tekst:k.textContent,th:BL_TEKSTEN.find(x=>x.id===k.dataset.kies).thema}));
     const sleutels=()=>Object.keys(JSON.parse(localStorage.getItem('opn-bl'))).filter(k=>k!=='vk').sort().join(',');   // vk = voorkennis gelezen, bestond al
     rond(t1); const k1=knoppen(); uit.drie=k1.length===3; uit.eersteVerder=k1[0]&&k1[0].id===t2.id&&/Verder/.test(k1[0].tekst);
