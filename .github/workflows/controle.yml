@@ -88,6 +88,7 @@ jobs:
           node tools/bl-openvotest.js
           node tools/bl-twijfeltest.js
           node tools/bl-leerroutetest.js
+          node tools/bl-toetsbalktest.js
           node tools/bl-vo-laadtest.js
           node tools/bl-filmtest.js
           node tools/bl-praattest.js

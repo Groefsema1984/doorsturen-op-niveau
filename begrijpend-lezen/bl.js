@@ -543,7 +543,8 @@ function toonVraag(item, isExtra){
   const kop = isExtra ? 'Vergelijkbare opgave' : SES.modus === 'strategie' ? (item.samen ? 'Stap 2 · Samen' : 'Stap 3 · Zelf') : SES.modus === 'herhaal' ? `Herhalen · ${nr} van ${totaal}` : SES.modus === 'toets' ? `${SES.lang ? 'Lang oefenexamen' : SES.examen ? 'Oefenexamen' : SES.instap ? 'Instaptoets' : 'Niveautoets'} · ${nr} van ${totaal}` : SES.modus === 'begrip' ? `Examenbegrip · ${nr} van ${totaal}` : `Vraag ${nr} van ${totaal}`;
   const stelling = q.vorm === 'wn' ? `<p class="bl-stelling">“${esc(jongTekst(q.v))}”</p>` : `<h3 id="blV" class="bl-vraag">${esc(jongTekst(q.v))}</h3>`;
   app(`<div class="k-vraagkop"><button class="k-stop" id="blStop">✕ Stoppen</button><span>${kop}</span>${SES.klok ? '<span class="bl-klok" id="blKlok"></span>' : ''}</div>
-    <div class="bl-stippen" aria-hidden="true">${SES.rij.map((_, n) => `<i class="${n < SES.res.length ? (SES.res[n] ? 'g' : 'f') : n === SES.i ? 'nu' : ''}"></i>`).join('')}</div>
+    <div class="bl-stippen" aria-hidden="true">${SES.rij.map((_, n) => n < SES.res.length && SES.modus === 'toets' ? '<i class="m" title="gemaakt"></i>'   // toets: alleen gemaakt, goed/fout pas bij de uitslag (Sander 28-12)
+      : `<i class="${n < SES.res.length ? (SES.res[n] ? 'g' : 'f') : n === SES.i ? 'nu' : ''}"></i>`).join('')}</div>
     <div class="bl-lees">
       <section class="bl-tekst${item.micro || isExtra ? ' micro' : ''}" aria-label="Leestekst">
         <div class="bl-tekstbalk">${kanVoorlezen() && !tekst.begin ? `<button class="bl-link" id="blVoorTekst">🔊 Lees de tekst voor</button>` : ''}<button class="bl-link bl-inklap" id="blInklap" aria-expanded="true">Tekst verbergen</button></div>
