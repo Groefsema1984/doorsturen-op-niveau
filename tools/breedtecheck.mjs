@@ -18,7 +18,7 @@ try {
   for (const [w, h, naam] of MATEN) {
     const p = await browser.newPage({ viewport: { width: w, height: h } });
     await p.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => r.abort());
-    await p.addInitScript(v => { localStorage.setItem('opn-vakken', JSON.stringify(v)); localStorage.setItem('opn-groep', '6'); }, vakken);
+    await p.addInitScript(v => { localStorage.setItem('opn-vakken', JSON.stringify(v)); /* testvakken staan er alleen met een sleutel */ localStorage.setItem('opn-koppel-sleutels', JSON.stringify(Object.fromEntries(['digitaal', 'economie'].map(k => [k, { i: '00000000-0000-4000-8000-000000000000', t: 'gz_testsleutel_0123456789' }])))); localStorage.setItem('opn-groep', '6'); }, vakken);
     await p.goto(`http://127.0.0.1:${POORT}/app/?winkel=1`);
     await p.waitForSelector('.s-vak');
     await p.waitForTimeout(300);
