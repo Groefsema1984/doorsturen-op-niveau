@@ -7369,7 +7369,7 @@ Object.assign(BL_EXAMEN_OPEN, {
     checklist: ['Ik noem waar de bedienaar zit.', 'Ik noem hoe hij de boten ziet.', 'Ik noem hoe hij met de schippers praat.'],
     voorbeeld: 'De bedienaar zit in een centrale post en bedient de sluizen op afstand. Met camera’s kijkt hij of de boten goed liggen, en via de marifoon praat hij met de schippers.' }],
   'ex2-2': [{ begrip: 'argumentatie', v: 'Noem in je eigen woorden de twee argumenten die de schrijver geeft voor een telefoonvrije pauze.',
-    kern: ['praten|kletsen|samen|elkaar', 'veilig|pesten|foto'], min: 8, max: 35,
+    kern: ['praten|kletsen|samen|elkaar', 'veilig|pesten|foto|naaktfoto|groepsfoto'], min: 8, max: 35,
     checklist: ['Ik noem twee argumenten.', 'Ik noem geen nadeel of oplossing.', 'Ik schrijf in mijn eigen woorden.'],
     voorbeeld: 'Zonder telefoon praten leerlingen in de pauze weer met elkaar. En de pauze wordt veiliger, omdat er minder stiekem foto’s worden gemaakt en gedeeld.' }],
   'ex2-3': [{ begrip: 'hoofdgedachte', v: 'Opa vindt de zelfscankassa eerst helemaal niks en op het eind een uitstekende uitvinding. Leg uit wat ervoor zorgt dat zijn mening verandert.',
