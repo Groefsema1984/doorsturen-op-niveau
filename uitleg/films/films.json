@@ -417,7 +417,7 @@
   "id": "gs5-hunebedden",
   "vak": "geschiedenis",
   "groep": 5,
-  "titel": "De eerste boeren en hunebedden"
+  "titel": "Vroege boeren en hunebedden"
  },
  {
   "id": "gs5-romeinen",
@@ -772,5 +772,11 @@
   "vak": "economie",
   "groep": 8,
   "titel": "Import en export"
+ },
+ {
+  "id": "ty5-thuisrij",
+  "vak": "typen",
+  "groep": 5,
+  "titel": "Goed zitten en de thuisrij"
  }
 ]
