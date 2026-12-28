@@ -44,7 +44,7 @@ function blGzNeemOver(staat){
   if (!staat || typeof staat !== 'object') return;
   const gezin = B.gezin, [oud, nieuw] = (B.upd || 0) <= (staat.upd || 0) ? [B, staat] : [staat, B];
   const m = Object.assign({}, oud, nieuw);
-  for (const k of ['klaar', 'vh', 'micro']) m[k] = Object.assign({}, oud[k] || {}, nieuw[k] || {});
+  for (const k of ['klaar', 'vh', 'micro', 'nv']) m[k] = Object.assign({}, oud[k] || {}, nieuw[k] || {});
   m.hoogst = Math.max(oud.hoogst || 0, nieuw.hoogst || 0);
   m.tijd = Object.assign({}, oud.tijd || {}); for (const [d, v] of Object.entries(nieuw.tijd || {})) m.tijd[d] = Math.max(m.tijd[d] || 0, v || 0);   // oefentijd per dag
   if (Array.isArray(B.ev)) m.ev = B.ev;
