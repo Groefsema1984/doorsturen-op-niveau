@@ -32,7 +32,12 @@
     } catch (e) {}
   }
   function getal(s) {
-    var t = String(s).replace(/€|euro/gi, '').replace(/\s+/g, '').replace(/[a-zA-Z°²/]+$/, '');
+    // breuken: ½ ¼ ¾, een gemengd getal (2 1/2, 2½) en een gewone breuk (5/2) tellen als getal (keuring 16 28-12)
+    var u = String(s).replace(/€|euro/gi, '').replace(/[a-zA-Z°²]+(\/[a-zA-Z]+)?\s*$/, '').trim()
+      .replace(/\s*½/, ' 1/2').replace(/\s*¼/, ' 1/4').replace(/\s*¾/, ' 3/4').trim();
+    var m = u.match(/^(?:(-?\d+)\s+)?(\d+)\s*\/\s*(\d+)$/);
+    if (m && +m[3] > 0) { var hel = m[1] ? +m[1] : 0, br = +m[2] / +m[3]; return hel < 0 ? hel - br : hel + br }
+    var t = u.replace(/\s+/g, '');
     if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) t = t.replace(/\./g, '');   // 1.500 of 1.500,5
     t = t.replace(/^[−–]/, '-').replace(',', '.').replace(/[.,]-$/, '');
     return /^-?\d+(\.\d+)?$/.test(t) ? parseFloat(t) : NaN;
@@ -76,7 +81,7 @@
         '<p class="knoppen"><button type="button" class="on-knop ' + (k ? 'on-knop-rand' : 'on-knop-actie') + '" data-deel="' + n + '">' + (k ? 'Maak deel ' + n + ' opnieuw' : 'Start deel ' + n) + '</button></p></div>';
     };
     var h = '<article class="verhaal"><p class="intro">' + (APP ? 'Kies een deel. Je kunt de delen los van elkaar maken, ook op een andere dag.' : 'Kies een deel. Uw kind kan de delen los van elkaar maken, ook op verschillende dagen.') + '</p>' +
-      '<div class="ot-delen">' + kaart(1, 'Getallen, verhoudingen, meten en meetkunde, tabellen en grafieken.', '35 minuten') + kaart(2, 'Drie teksten met vragen, en vragen over spelling, werkwoorden en zinnen.', '45 minuten') + '</div>' +
+      '<div class="ot-delen">' + kaart(1, 'Getallen, verhoudingen, meten en meetkunde, tabellen en grafieken. Zonder rekenmachine; kladpapier en een potlood mogen wel.', '35 minuten') + kaart(2, 'Drie teksten met vragen, en vragen over spelling, werkwoorden en zinnen.', '45 minuten') + '</div>' +
       '<p class="zacht klein">Er is geen tijdslimiet. ' + (APP ? 'Je ziet wel hoe lang je al bezig bent.' : 'Uw kind ziet wel hoe lang het al bezig is.') + ' De helft van de vragen is basis, de andere helft is pittiger.</p>' +
       (KLAAR[1] || KLAAR[2] ? '<p class="knoppen"><button type="button" class="on-knop on-knop-actie" id="otBlad">' + (APP ? 'Laat dit aan je ouder zien' : 'Bekijk de uitslag') + '</button></p>' : '') +
       '<p class="ot-let">Dit is een oefentoets van Op Niveau. Hij voorspelt niet je schooladvies en is niet de echte doorstroomtoets.</p>' +
@@ -96,6 +101,7 @@
   function vraag() {
     var L = DELEN[S.deel].lijst, x = L[S.i], q = x.q, n = L.length, h = '';
     h += '<div class="ot-voortgang"><span>' + NAAM[x.od] + '</span><span>Vraag ' + (S.i + 1) + ' van ' + n + ' · <span id="otKlok">' + minuten(Date.now() - S.start) + '</span></span></div><div class="ot-balk"><span class="ot-b' + Math.round(S.i / n * 20) + '"></span></div>';
+    if (x.od === 'rekenen') h += '<p class="ot-hulp">Zonder rekenmachine. Kladpapier en een potlood mogen wel.</p>';
     if (x.od === 'lezen') {
       h += tekstHtml(x.tk, q.vorm === 'klik', q.al);
       h += '<div class="ot-vraag"><p class="ot-v">' + esc(q.v) + '</p>';

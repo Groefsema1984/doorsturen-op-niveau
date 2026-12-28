@@ -52,7 +52,7 @@ const rek = pak(R, [
   ['G05.cijferkeer', 'open', null, 88110, 'basis', 'G', 'Onder elkaar vermenigvuldigen'],
   ['M06.hoeken', 'mc', null, 103948, 'basis', 'M', 'Hoeken in graden'],
   // erbij 28-12
-  ['G3.negatief', 'mc', null, 1, 'pittig', 'G', 'Rekenen met negatieve getallen'],
+  ['G3.negatief', 'mc', /−11/, 9, 'pittig', 'G', 'Rekenen met negatieve getallen'],
   ['V1.vtabel', 'open', null, 1, 'basis', 'V', 'Rekenen met een verhoudingstabel'],
   ['V1.verdelen', 'mc', null, 998, 'basis', 'V', 'Eerlijk verdelen in een verhouding'],
   ['V06.procentstijging', 'mc', null, 14, 'pittig', 'V', 'Hoeveel procent iets duurder wordt'],

@@ -305,32 +305,32 @@ const OT_VRAGEN = {
    "dom": "G",
    "punt": "Rekenen met negatieve getallen",
    "vorm": "mc",
-   "vraag": "Je bent in de Alpen. 's Middags is het 8 °C. 's Nachts daalt de temperatuur 20 graden. Hoe koud is het dan?",
+   "vraag": "Je bent in Lapland. 's Nachts is het −11 °C en overdag 3 °C. Hoeveel graden is het verschil?",
    "fig": "",
    "tekst": "",
    "opties": [
     {
-     "t": "28 °C",
-     "goed": false,
-     "fb": "De temperatuur daalt: je moet aftrekken."
-    },
-    {
-     "t": "−11 °C",
+     "t": "140 °C",
      "goed": false,
      "fb": ""
     },
     {
-     "t": "−12 °C",
+     "t": "15 °C",
+     "goed": false,
+     "fb": "Je telde de 0 dubbel."
+    },
+    {
+     "t": "14 °C",
      "goed": true,
      "fb": ""
     },
     {
-     "t": "12 °C",
+     "t": "−8 °C",
      "goed": false,
-     "fb": "Het is onder nul: vergeet het minteken niet."
+     "fb": "Je trok de getallen zonder minteken van elkaar af. Onder nul tellen de graden óók mee."
     }
    ],
-   "antw": -12,
+   "antw": 14,
    "eenheid": "°C"
   },
   {
