@@ -163,3 +163,14 @@ html.ot-app .on-banner a[href="../"]{pointer-events:none}
 .vp .ot section.ot-od,.vp .ot section.ot-plan,.vp .ot section.ot-hoe,main .ot section.ot-od,main .ot section.ot-plan,main .ot section.ot-hoe{padding:14px 18px}
 .vp .ot section.ot-rapport,.vp .ot section.ot-bladfouten,main .ot section.ot-rapport,main .ot section.ot-bladfouten{padding:0}
 @media print{.vp .ot section.ot-od,.vp .ot section.ot-plan,.vp .ot section.ot-hoe,main .ot section.ot-od,main .ot section.ot-plan,main .ot section.ot-hoe{padding:6px 10px}}
+/* Telefoon rechtop: tabellen in de toets nooit breder dan het scherm (site.css geeft tabellen min-width 520px) */
+.ot table,.ot-uw table{min-width:0}
+.ot .vtabel{overflow-x:visible}
+.ot-volgende{margin:16px 0 0}
+.ot-volgende .on-knop{min-width:12rem}
+.ot-volgende .on-knop[disabled]{opacity:.45;cursor:not-allowed}
+@media (max-width:480px){.ot-vraag{padding:14px 12px}.ot-volgende .on-knop{display:block;width:100%}.brontab th,.brontab td{padding:7px 10px}}
+.ot-h1sub{display:block;font-size:.55em;font-weight:700;margin-top:.2em;opacity:.85}
+/* Onderdeel en vraagnummer nooit tegen elkaar aan (melding Sander 28-12): ruimte ertussen, op een smal scherm onder elkaar */
+.ot-voortgang{flex-wrap:wrap;gap:2px 14px}
+@media (max-width:480px){.ot-voortgang{flex-direction:column;align-items:flex-start}}

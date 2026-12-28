@@ -288,6 +288,16 @@ if (rek.length !== 24 || taal.length !== 18 || lv.length !== 18) throw new Error
 // ongeveer de helft basis (keuring 16 28-12 verschoof een paar labels in taal)
 for (const l of [rek, taal, lv]) { const n = soorten(l); if (Math.abs(n.basis - n.pittig) > 2) throw new Error('basis en pittig te ongelijk') }
 const data = { gemaakt: '2026-12-28', bron: 'Rekenen op Niveau, Taal op Niveau en Begrijpend Lezen (groep 7-8), vaste selectie', rekenen: rek, taal: taalUit, lezen };
+// Webshop: alleen de kolommen die je nodig hebt (artikel, prijs), anders past de tabel niet op een telefoon.
+{ const q = vind(rek, 'X2.webshop'); q.vraag = q.vraag.replace(/<table class="brontab">[\s\S]*?<\/table>/, t => t.replace(/<tr>((?:<t[hd]>[\s\S]*?<\/t[hd]>){2})(?:<t[hd]>[\s\S]*?<\/t[hd]>)*<\/tr>/g, '<tr>$1</tr>').replace('Prijs met btw', 'Prijs')); if (/Levering|★/.test(q.vraag)) throw new Error('webshop-tabel niet ingekort') }
+// Brede tabellen (meer dan 4 kolommen) draaien we een kwart slag: op een telefoon rechtop past dan alles (melding Sander 28-12).
+const draai = h => h.replace(/<table class="vtab"><tbody>([\s\S]*?)<\/tbody><\/table>/g, (m, body) => {
+  const rijen = [...body.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(r => [...r[1].matchAll(/<(th|td)>([\s\S]*?)<\/\1>/g)].map(c => c[2]));
+  if (!rijen.length || rijen[0].length <= 4 || rijen.some(r => r.length !== rijen[0].length)) return m;
+  const uit = rijen[0].map((_, k) => '<tr>' + rijen.map((r, i) => k === 0 ? '<th>' + r[k] + '</th>' : (i === 0 ? '<th>' + r[k] + '</th>' : '<td>' + r[k] + '</td>')).join('') + '</tr>');
+  return '<table class="vtab"><tbody>' + uit.join('') + '</tbody></table>' });
+for (const q of rek) { q.vraag = draai(q.vraag); if (q.fig) q.fig = draai(q.fig) }
+for (const q of rek) for (const m of (q.vraag + (q.fig || '')).matchAll(/<table[^>]*>[\s\S]*?<tr>([\s\S]*?)<\/tr>/g)) if ((m[1].match(/<t[hd]>/g) || []).length > 4) throw new Error('tabel te breed voor een telefoon: ' + q.ld)
 fs.writeFileSync(OUT, '/* Oefentoets groep 8: vaste vragen uit de gekeurde vragenbanken van Rekenen, Taal en Begrijpend Lezen.\n   Gemaakt met tools/oefentoets/gen.cjs. Niet met de hand wijzigen. */\nconst OT_VRAGEN = ' + JSON.stringify(data, null, 1) + ';\n');
 for (const x of [...rek, ...taalUit]) console.log(x.ld, x.soort, x.vorm, '|', kaal(x.vraag).slice(-110), '|', x.opties ? x.opties.map(o => (o.goed ? '*' : '') + o.t).join(' / ') : x.antw + ' ' + x.eenheid);
 for (const tk of lezen.teksten) for (const q of tk.vragen) console.log(tk.id, q.soort, q.vorm, '|', q.v, '|', q.o ? q.o.map(o => (o.ok ? '*' : '') + o.t).join(' / ') : JSON.stringify(q.ok));

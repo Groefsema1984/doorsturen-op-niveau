@@ -108,10 +108,11 @@
       if (q.vorm === 'mc') h += '<div class="ot-opties">' + q.o.map(function (o, i) { return '<button type="button" class="ot-optie" data-i="' + i + '">' + esc(o.t) + '</button>' }).join('') + '</div>';
       else if (q.vorm === 'wn') h += '<p class="zacht klein">Klopt deze zin volgens de tekst?</p><div class="ot-opties">' + [['waar', 'Waar'], ['niet', 'Niet waar'], ['staat', 'Staat niet in de tekst']].map(function (o) { return '<button type="button" class="ot-optie" data-i="' + o[0] + '">' + o[1] + '</button>' }).join('') + '</div>';
       else h += '<p class="zacht klein">Klik in de tekst hierboven op de zin.' + (q.al != null ? ' Je kunt alleen in alinea ' + (q.al + 1) + ' klikken.' : '') + '</p>';
-      h += '</div>';
+      h += verderKnop() + '</div>';
     } else {
       h += '<div class="ot-vraag"><div class="ot-v vraag">' + q.vraag + '</div>' + (q.fig || '');
       if (q.vorm === 'mc') h += '<div class="ot-opties">' + q.opties.map(function (o, i) { return '<button type="button" class="ot-optie" data-i="' + i + '">' + esc(o.t) + '</button>' }).join('') + '</div>';
+      if (q.vorm === 'mc') h += verderKnop();
       else h += '<form class="ot-open" id="otForm"><label class="vh" for="otIn">Je antwoord</label>' + (q.eenheid === '€' ? '<span class="ot-eenheid">€</span>' : '') + '<input id="otIn" type="text" inputmode="' + (typeof q.antw === 'number' ? 'decimal' : 'text') + '" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30">' + (q.eenheid && q.eenheid !== '€' ? '<span class="ot-eenheid">' + esc(q.eenheid) + '</span>' : '') + '<button type="submit" class="on-knop on-knop-actie">Volgende</button></form>';
       h += '</div>';
     }
@@ -120,12 +121,24 @@
     var eerder = S.antw[S.i];
     [].forEach.call(ot.querySelectorAll('.ot-optie'), function (b) { if (eerder != null && String(eerder) === b.dataset.i) { b.classList.add('ot-gekozen'); b.setAttribute('aria-pressed', 'true') } });
     [].forEach.call(ot.querySelectorAll('.ot-zin'), function (b) { if (eerder && eerder[0] === +b.dataset.a && eerder[1] === +b.dataset.z) b.classList.add('ot-gekozen') });
-    [].forEach.call(ot.querySelectorAll('.ot-optie'), function (b) { b.onclick = function () { var d = b.dataset.i; antwoord(/^\d+$/.test(d) ? +d : d) } });
-    [].forEach.call(ot.querySelectorAll('.ot-zin'), function (b) { b.onclick = function () { antwoord([+b.dataset.a, +b.dataset.z]) } });
+    // Een tik kiest alleen het antwoord; pas met "Volgende" ga je door (Sander 28-12: anders klik je er zo doorheen).
+    var nu = Date.now(), keuze = eerder, vk = $('#otVerder');
+    var markeer = function (sel, is) { [].forEach.call(ot.querySelectorAll(sel), function (b) { var ja = is(b); b.classList.toggle('ot-gekozen', ja); if (b.classList.contains('ot-optie')) b.setAttribute('aria-pressed', ja ? 'true' : 'false') }) };
+    var kies = function (a) {
+      if (Date.now() - nu < 350) return; // een snelle dubbele tik van de vorige vraag telt niet
+      keuze = a; markeer('.ot-optie', function (b) { return String(a) === b.dataset.i }); markeer('.ot-zin', function (b) { return a && a[0] === +b.dataset.a && a[1] === +b.dataset.z });
+      if (vk) { vk.disabled = false; zichtbaar(vk) }
+    };
+    [].forEach.call(ot.querySelectorAll('.ot-optie'), function (b) { b.onclick = function () { var d = b.dataset.i; kies(/^\d+$/.test(d) ? +d : d) } });
+    [].forEach.call(ot.querySelectorAll('.ot-zin'), function (b) { b.onclick = function () { kies([+b.dataset.a, +b.dataset.z]) } });
+    if (vk) { vk.disabled = keuze == null; vk.onclick = function () { if (Date.now() - nu < 450 || keuze == null) return; antwoord(keuze) } }
     var f = $('#otForm'); if (f) { var inp = $('#otIn'); if (S.antw[S.i] != null) inp.value = S.antw[S.i]; inp.focus(); f.onsubmit = function (e) { e.preventDefault(); if (!inp.value.trim()) { inp.focus(); return } antwoord(inp.value.trim()) } }
     var vg = $('#otVorige'); if (vg) vg.onclick = function () { S.i--; vraag() };
     var sp = $('#otStop'); if (sp) sp.onclick = start;
   }
+  function verderKnop() { var laatst = S.i === DELEN[S.deel].lijst.length - 1; return '<p class="knoppen ot-volgende"><button type="button" class="on-knop on-knop-actie" id="otVerder" disabled>' + (laatst ? 'Klaar, naar de uitslag' : 'Volgende') + '</button></p>' }
+  // Staat de knop onder de rand van het scherm, schuif dan net genoeg om hem te zien.
+  function zichtbaar(el) { try { var r = el.getBoundingClientRect(); if (r.bottom > (window.innerHeight || 0) - 8 || r.top < 0) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }) } catch (e) {} }
   function antwoord(a) { S.antw[S.i] = a; S.i++; if (S.i < DELEN[S.deel].lijst.length) vraag(); else klaar() }
 
   // ---------- uitslag ----------
