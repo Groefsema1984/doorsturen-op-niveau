@@ -94,3 +94,11 @@ html.ot-app .on-banner a[href="../"]{pointer-events:none}
   .ot-let{border-left-color:#999;background:none}
   .ot-printvoet{display:block;margin-top:10px;color:#333}
 }
+/* website: uitleg met downloadknoppen, toets alleen in de app (28-12) */
+.ot-stappen li{margin-bottom:10px}
+.ot-winkels{display:block;margin-top:8px}
+.ot-qr{display:flex;gap:18px;align-items:center;background:#fff;border:1px solid var(--lijn);border-radius:14px;padding:14px 18px;margin:8px 0 18px}
+.ot-qr[hidden]{display:none}
+.ot-qr #otQr{flex:0 0 140px;width:140px}
+.ot-qr #otQr svg{width:100%;height:auto;display:block}
+.ot-qr p{margin:0}

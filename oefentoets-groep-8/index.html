@@ -8,10 +8,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://pgdnappzbdlukhtjpkhk.supabase.co; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Gratis oefentoets doorstroomtoets groep 8: rekenen, taal en lezen · Op Niveau</title>
-<meta name="description" content="Gratis oefentoets voor groep 8 in twee delen: rekenen, en taal met lezen en taalverzorging. Zonder account. Met een uitslag per onderdeel en oefenpunten.">
+<meta name="description" content="Gratis oefentoets voor groep 8 in de Op Niveau-app, in twee delen: rekenen, en taal met lezen en taalverzorging. Zonder account, met een uitslag per onderdeel en oefenpunten.">
 <link rel="canonical" href="https://op-niveau.nl/oefentoets-groep-8/">
 <meta property="og:title" content="Gratis oefentoets groep 8: rekenen, taal en lezen">
-<meta property="og:description" content="Oefen thuis voor de doorstroomtoets. Gratis en zonder account.">
+<meta property="og:description" content="Oefen thuis voor de doorstroomtoets, in de gratis Op Niveau-app. Zonder account.">
 <meta property="og:image" content="https://op-niveau.nl/huisstijl/logo/png/og-algemeen.png">
 <meta name="theme-color" content="#0C1D48">
 <link rel="icon" href="../huisstijl/logo/icoon.svg" type="image/svg+xml">
@@ -19,9 +19,9 @@
 <link rel="stylesheet" href="../huisstijl/op-niveau.css">
 <link rel="stylesheet" href="../site.css?v=34">
 <link rel="stylesheet" href="../voorpagina.css?v=18">
-<link rel="stylesheet" href="oefentoets.css?v=3">
-<script src="../js/winkel.js"></script>
-<script src="stand.js?v=1"></script>
+<link rel="stylesheet" href="oefentoets.css?v=4">
+<script src="../js/winkel.js?v=2"></script>
+<script src="stand.js?v=2"></script>
 </head>
 <body class="on-body vp vp-sub">
 
@@ -46,16 +46,23 @@
 <main class="wrap">
 <div id="ot" class="ot" aria-live="polite">
   <article class="verhaal">
-    <p class="intro">Zo oefent uw kind rustig thuis voor de doorstroomtoets in groep 8.</p>
+    <p class="intro">Uw kind maakt de oefentoets in de gratis Op Niveau-app, op een tablet of telefoon.</p>
+    <h2>Zo begint uw kind</h2>
+    <ol class="ot-stappen">
+      <li><b>Download de app</b>. Hij is gratis, en voor de oefentoets is geen account nodig.<span class="ot-winkels" data-winkels></span></li>
+      <li><b>Kies groep 8</b> in de app.</li>
+      <li>Tik op <b>Gratis oefentoets groep 8</b>.</li>
+    </ol>
+    <div class="ot-qr" id="otQrBlok" hidden><div id="otQr"></div><p>Zit u nu achter de computer? Scan deze code met de telefoon of tablet van uw kind. U komt dan op deze pagina, met de knoppen om de app te downloaden.</p></div>
+    <h2>Wat zit erin?</h2>
     <ul>
-      <li><b>Twee delen</b>, los van elkaar te maken: deel 1 Rekenen (24 vragen) en deel 2 Taal (18 vragen bij drie teksten en 18 vragen taalverzorging).</li>
-      <li>Elk deel duurt ongeveer <b>35 tot 45 minuten</b>. Er is geen tijdslimiet; uw kind ziet alleen hoe lang het al bezig is.</li>
+      <li><b>Deel 1 Rekenen</b>: 24 vragen, ongeveer 35 minuten.</li>
+      <li><b>Deel 2 Taal</b>: 18 vragen bij drie teksten en 18 vragen taalverzorging, ongeveer 45 minuten.</li>
+      <li>De delen zijn los van elkaar te maken. Er is geen tijdslimiet.</li>
       <li>De helft van de vragen is basis, de andere helft is pittiger. Per onderdeel ziet u hoe het ging, met oefenpunten. De uitslag kunt u bewaren of printen.</li>
-      <li>Er is geen account nodig. We bewaren niets over uw kind.</li>
+      <li>We bewaren niets over uw kind.</li>
     </ul>
     <p class="ot-let">Dit is een oefentoets van Op Niveau. Hij voorspelt niet je schooladvies en is niet de echte doorstroomtoets.</p>
-    <p class="knoppen"><button type="button" class="on-knop on-knop-actie" id="otStart">Start de oefentoets</button></p>
-    <noscript><p>Voor de oefentoets is JavaScript nodig.</p></noscript>
   </article>
 </div>
 </main>
@@ -76,8 +83,9 @@
   </div>
 </footer>
 <script src="../js/sociaal.js?v=5"></script>
+<script src="../vendor/qrcode-generator-1.4.4.js"></script>
 <script src="vragen.js?v=8"></script>
-<script src="oefentoets.js?v=5"></script>
+<script src="oefentoets.js?v=6"></script>
 <script src="../js/teller.js?v=3" defer></script>
 </body>
 </html>

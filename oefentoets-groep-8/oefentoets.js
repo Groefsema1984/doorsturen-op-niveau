@@ -4,7 +4,8 @@
    Uitslag per onderdeel in één van drie zinnen (advies Onderwijskwaliteit 28-12), met tellingen en oefenpunten.
    Anoniem door ontwerp: geen account, niets op het apparaat bewaard, niets over het kind naar een server.
    Alleen anonieme tellingen "gestart", "afgemaakt" en "aanmelden" (een aantal per dag, zoals de bezoekersteller).
-   In de app (html.ot-app, zie stand.js): geen prijzen, geen aanmelden, geen links naar buiten. */
+   De toets zelf gaat alleen open in de app (html.ot-app, zie stand.js): daar geen prijzen, geen aanmelden, geen links naar buiten.
+   Op de website toont de pagina uitleg met de downloadknoppen. */
 (function () {
   'use strict';
   var V = OT_VRAGEN, $ = function (s) { return document.querySelector(s) }, ot = $('#ot');
@@ -197,6 +198,12 @@
     $('#otPrint').onclick = function () { window.print() };
     $('#otTerug').onclick = start;
   }
-  var st = $('#otStart'); if (st) st.onclick = start;
-  if (APP) start();
+  if (APP) { start(); return }
+  // Website: de toets gaat alleen open in de app. Op een groot scherm een QR-code naar deze pagina (voor de telefoon of tablet).
+  try {
+    if (window.matchMedia && matchMedia('(min-width: 800px) and (pointer: fine)').matches && typeof qrcode === 'function') {
+      var c = qrcode(0, 'M'); c.addData('https://op-niveau.nl/oefentoets-groep-8/?van=qr'); c.make();
+      $('#otQr').innerHTML = c.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); $('#otQrBlok').hidden = false;
+    }
+  } catch (e) {}
 })();

@@ -12,7 +12,8 @@
   if (!winkel) return;
   var pad = location.pathname.replace(/\/+$/, '/');
   var start = '/app/?winkel=1';
-  if (/\/(index\.html)?$/.test(pad) && !/\/app\/$/.test(pad) || /\/(prijzen|account)\.html$/.test(pad)) { location.replace(start); return; }
+  // de oefentoets groep 8 gaat juist alleen open in de app, dus die pagina niet terugsturen
+  if (/\/(index\.html)?$/.test(pad) && !/\/(app|oefentoets-groep-8)\/$/.test(pad) || /\/(prijzen|account)\.html$/.test(pad)) { location.replace(start); return; }
   document.documentElement.classList.add('winkel');
   function verberg() {
     var links = document.querySelectorAll('a[href]');
