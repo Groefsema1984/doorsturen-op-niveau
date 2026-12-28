@@ -42,11 +42,11 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   const r7=await p.evaluate(()=>{ B=Object.assign(blLeeg(),{groep:5,niv:3,hoogst:3}); blBewaar(); blInstapStart(); SES.goed=0; instapVerder(SES); return B.niv });
   ok(r7===2,'eerste instaptoets met alles fout: wel een niveau lager ('+r7+')');
   // met account: geen "opnieuw" onder Niveaus, en ook een eerste instaptoets laat het niveau niet zakken
-  const r8=await p.evaluate(()=>{ B=Object.assign(blLeeg(),{groep:5,niv:5,hoogst:5,instap:{d:'2026-12-01',g:5,niv:5},gezin:{id:'k',code:'c',naam:''}}); blNiveaus();
-    const kaart=!!document.getElementById('blInstapKaart'), tekst=document.body.textContent.includes('Je niveau past je ouder aan.');
+  const r8=await p.evaluate(()=>{ B=Object.assign(blLeeg(),{groep:5,niv:5,hoogst:5,instap:{d:'2026-12-01',t:Date.now()-5*864e5,g:5,niv:5},gezin:{id:'k',code:'c',naam:''}}); blNiveaus();
+    const kaart=!!document.getElementById('blInstapKaart'), tekst=document.body.textContent.includes('één keer per maand opnieuw');
     B=Object.assign(blLeeg(),{groep:5,niv:4,hoogst:4,gezin:{id:'k',code:'c',naam:''}}); blInstapStart(); SES.goed=0; instapVerder(SES);
     return {kaart,tekst,niv:B.niv} });
-  ok(!r8.kaart&&r8.tekst,'account: onder Niveaus geen "opnieuw", wel "Je niveau past je ouder aan."');
+  ok(!r8.kaart&&r8.tekst,'account, instaptoets deze maand al gedaan: geen "opnieuw", wel de datum waarop het weer kan');
   ok(r8.niv===4,'account: instaptoets met alles fout laat niveau 4 staan ('+r8.niv+')');
   // oudervenster zonder account
   const r9=await p.evaluate(()=>{ B=Object.assign(blLeeg(),{groep:5,niv:3,hoogst:3}); blAccount(); const knop=!!document.getElementById('blVraagOuder');

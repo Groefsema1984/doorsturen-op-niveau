@@ -18,7 +18,24 @@ const blInstapBeginNiv = () => nivVanGroep(B.groep);
 const blInstapKan = () => !!B.groep && !(typeof blTestAan === 'function' && blTestAan()) && !!(instapTekst(blInstapBeginNiv()) || (B.groep === 3 && instapBegin()));
 // nog niet gedaan: nooit gedaan, overgeslagen, of gedaan in een andere groep
 const blInstapOpen = () => blInstapKan() && (!B.instap || B.instap.overgeslagen || B.instap.g !== B.groep);
+// Instaptoets opnieuw (Sander 28-12, gelijk in alle vakken, regel van thread 20): met een account (gezin of school) één keer
+// per maand. Ging het niveau de vorige keer omhoog, dan mag het meteen weer. Een ouder kan het eerder toestaan (B.instapVrij,
+// tijd van het toestaan, schrijft alleen de server). Zonder account (alleen dit apparaat) en met makerstoegang altijd.
+const BL_INSTAP_WACHT = 30 * 864e5;
+function blInstapMag(){
+  const p = B.instap;
+  if (!p || p.overgeslagen || !blGekoppeld() || (typeof blMaker === 'function' && blMaker())) return { mag: true };
+  const t = p.t || Date.parse(p.d) || 0;
+  const vrij = +B.instapVrij || Date.parse(B.instapVrij) || 0;
+  if (vrij > t) return { mag: true, ouder: true };
+  if (p.omhoog) return { mag: true };
+  const vanaf = t + BL_INSTAP_WACHT; return { mag: Date.now() >= vanaf, vanaf };
+}
+const blInstapVanaf = m => new Date(m.vanaf).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long' });
+const blInstapWacht = m => `<div class="bl-tip"><p class="zacht klein">Je kunt de instaptoets één keer per maand opnieuw maken. Dat kan weer vanaf <b>${blInstapVanaf(m)}</b>.</p>
+  <p class="zacht klein">Ging je niveau de vorige keer omhoog, dan mag het meteen weer. Je ouder kan het ook eerder toestaan.</p></div>`;
 function blInstapStart(){
+  if (!blInstapOpen() && !blInstapMag().mag) return blNiveaus();   // knop is er dan niet; voor de zekerheid
   // opnieuw: de uitslag kan het niveau niet laten zakken (zie instapVerder in bl.js)
   // met een account zakt het niveau nooit door een instaptoets (zelfde regel als de andere vakken, thread 20)
   B.instapWas = blInstapOpen() && !blGekoppeld() ? 0 : Math.max(B.niv || 0, B.hoogst || 0);
@@ -46,7 +63,7 @@ function blNiveaus(){
   const rij = i => { const r = BL_TEKSTEN.filter(t => !t.toets && !t.instap && !t.nieuws && t.niv === i), k = r.filter(t => B.klaar[t.id] != null).length;
     return `<li class="bl-nivrij${i === B.niv ? ' nu' : ''}"><b>${hoofd(naamNiv(i))}</b><small>${i === B.niv ? 'Hier lees je nu. ' : ''}${k} van de ${r.length} teksten gelezen</small></li>` };
   app(`${blBalkHtml('niveaus')}<div class="bl-kop"><div><span class="on-label">${hoofd(naamGroep(B.groep))}</span><h1>Niveaus</h1></div></div>
-    ${!blInstapKan() ? '' : blInstapOpen() ? blInstapKaart(false) : blGekoppeld() ? '<p class="zacht klein bl-tip">Je niveau past je ouder aan.</p>' : blInstapKaart(true)}
+    ${!blInstapKan() ? '' : blInstapOpen() ? blInstapKaart(false) : (m => m.mag ? blInstapKaart(true) : blInstapWacht(m))(blInstapMag())}
     ${kanToets() ? `<button class="bl-toetskaart" id="blToets"><b>🏅 Niveautoets</b><small>Klaar voor de teksten van ${naamNiv(B.niv + 1)}? Lees nieuwe teksten, zonder hints.</small><span aria-hidden="true">→</span></button>` : ''}
     <p class="zacht klein bl-tip">Je leest nu de teksten van ${naamNiv(B.niv)}. Haal je de niveautoets, dan lees je daarna de teksten van het volgende niveau.</p>
     <ol class="bl-nivlijst">${n.map(rij).join('')}</ol>${voet()}`);
