@@ -6741,7 +6741,7 @@ const BL_SAMENVAT = [
     al: [['In de winter zie je bijna nooit een egel.', 'Egels houden dan een winterslaap.', 'Ze slapen vanaf ongeveer november tot het voorjaar.'],
       ['In de herfst eten egels zo veel mogelijk.', 'Ze zoeken kevers, wormen en slakken.', 'Zo leggen ze een laag vet aan, want van dat vet moeten ze de hele winter leven.'],
       ['Voor hun winterslaap zoeken egels een beschut plekje.', 'Ze maken een nest van bladeren onder een struik of een houtstapel.', 'Bij ons in de tuin sliep er een egel onder de schuur.', 'Een rommelige hoek in de tuin helpt egels dus de winter door.']],
-    kern: ['winterslaap', 'eten|vet|lichaamsvet|vetlaag', 'nest|plek|winternest|slaapplek|vogelnest'],
+    kern: ['winterslaap', 'eten|eet|at|vet|lichaamsvet|vetlaag', 'nest|plek|winternest|slaapplek|vogelnest'],
     vragen: [
       { vh: 'structuur', vorm: 'schema', v: 'Zet bij elke alinea de zin die zegt waar die alinea over gaat.', vakken: ['Alinea 1', 'Alinea 2', 'Alinea 3'],
         items: ['Egels houden een winterslaap', 'In de herfst eten egels een vetlaag bij elkaar', 'Egels slapen in een nest op een beschutte plek'],
@@ -6781,7 +6781,7 @@ const BL_SAMENVAT = [
     al: [['Elk jaar komt er veel plastic in zee terecht.', 'Het waait van stranden, spoelt via rivieren naar zee of wordt van schepen gegooid.', 'Plastic verdwijnt niet vanzelf: het kan honderden jaren in het water blijven.'],
       ['In zee valt plastic langzaam uit elkaar in steeds kleinere stukjes.', 'Die kleine deeltjes heten microplastics.', 'Vissen en vogels zien ze aan voor voedsel en eten ze op.', 'Tijdens een strandwandeling vond mijn zusje een flesdop met Engelse letters erop.'],
       ['Er wordt veel gedaan om het probleem kleiner te maken.', 'Vrijwilligers ruimen stranden op, en in Nederland betaal je statiegeld op plastic flesjes en blikjes.', 'Toch blijft het belangrijkste dat er minder plastic wordt gebruikt.']],
-    kern: ['plastic|zee|noordzee|zeewater', 'microplastics|stukjes', 'opruimen|statiegeld|minder'],
+    kern: ['plastic|zee|noordzee|zeewater', 'microplastics|microplastic|stukjes|korrels|korreltjes|deeltjes', 'opruimen|op te ruimen|ruimt op|statiegeld|minder'],
     vragen: [
       { vh: 'structuur', vorm: 'schema', v: 'Zet bij elke alinea de zin die de kern het best samenvat.', vakken: ['Alinea 1', 'Alinea 2', 'Alinea 3'],
         items: ['Er komt veel plastic in zee dat er heel lang blijft', 'Plastic valt uiteen in kleine deeltjes die dieren opeten', 'Opruimen en statiegeld helpen, maar minder plastic gebruiken is het belangrijkst'],

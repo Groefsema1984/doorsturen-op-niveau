@@ -129,13 +129,15 @@ function bgNaHerhaal(id, goed){
 }
 
 // Een korte oefentekst kiezen: zelfde niveau (anders het dichtstbijzijnde, liefst lager) en deelvaardigheid, het langst niet gezien; houdt de afwisselregel aan.
-function kiesMicro(vh, vormen, nietId){
-  const twee = vormen.length >= 2 && isKeuze(vormen[vormen.length - 1]) && isKeuze(vormen[vormen.length - 2]);
+// Ook de vragen die erna komen tellen mee (ronde 28-12: wn, mc, extra mc, mc gaf drie keuzevragen op rij).
+function kiesMicro(vh, vormen, nietId, erna){
+  const drie = v => { const n = vormen.slice(-2).concat([v], (erna || []).slice(0, 2)); for (let i = 2; i < n.length; i++) if (isKeuze(n[i]) && isKeuze(n[i - 1]) && isKeuze(n[i - 2])) return true; return false };
   const alle = BL_MICRO.filter(m => m.vh === vh && m.id !== nietId);
   const afst = m => Math.abs(m.niv - B.niv) * 2 + (m.niv > B.niv ? 1 : 0);
   const best = Math.min(...alle.map(afst));
   let kand = alle.filter(m => afst(m) === best);
-  const goedeVorm = kand.filter(m => !(twee && isKeuze(m.q.vorm)));
+  let goedeVorm = kand.filter(m => !drie(m.q.vorm));
+  if (!goedeVorm.length) goedeVorm = alle.filter(m => !drie(m.q.vorm)).sort((x, y) => afst(x) - afst(y)).filter((m, i, r) => afst(m) === afst(r[0]));
   if (goedeVorm.length) kand = goedeVorm;
   return kand.map(m => [(B.micro[m.id] || 0) + Math.random(), m]).sort((a, b) => a[0] - b[0])[0][1];
 }
@@ -261,7 +263,7 @@ function kiesGroep(){
   // Groep al gekozen in de app (OPN_GROEP, zie bl-app.js): die staat dan klaar. Een eigen keuze gaat voor.
   const voor = B.groep || (BL_GROEPEN.includes(globalThis.OPN_GROEP) ? OPN_GROEP : 0);
   app(`<section class="bl-held"><span class="on-label geel">Nieuw</span><h1>Begrijpend lezen</h1>
-    <p>Lees korte, echte teksten over één onderwerp tegelijk. Bij elke vraag zoek je het bewijs in de tekst. Gaat het mis, dan krijg je eerst een hint en daarna uitleg in drie stappen.</p></section>
+    <p>Lees korte en lange teksten over één onderwerp tegelijk. Bij elke vraag zoek je het bewijs in de tekst. Gaat het mis, dan krijg je eerst een hint en daarna uitleg in drie stappen.</p></section>
     <div class="k-kaart"><h2>${voKlaar() ? 'In welke groep of klas zit je?' : 'In welke groep zit je?'}</h2><p class="zacht">Dan krijg je teksten op jouw niveau.</p>
     <select id="blGroepKies" class="bl-kies" aria-label="${voKlaar() ? 'Groep of klas' : 'Groep'}"><option value="" disabled ${voor ? '' : 'selected'}>Kies…</option><optgroup label="Basisschool">${BL_GROEPEN.map(g => `<option value="${g}"${g === voor ? ' selected' : ''}>Groep ${g}</option>`).join('')}</optgroup>${voKlaar() ? `<optgroup label="Middelbare school">${BL_KLASSEN.map(g => `<option value="${g}"${g === voor ? ' selected' : ''}>${hoofd(naamGroep(g))}</option>`).join('')}</optgroup>` : ''}${voKlaar() && bovenbouwOpen().length ? `<optgroup label="Havo en vwo, bovenbouw">${bovenbouwOpen().map(g => `<option value="${g}"${g === voor ? ' selected' : ''}>${hoofd(naamGroep(g))}</option>`).join('')}</optgroup>` : ''}</select>
     <p class="k-fb fout" id="blGroepFout" role="alert" hidden>Kies eerst je groep.</p>
@@ -331,7 +333,7 @@ function thuis(){
     ${her.length ? `<button class="bl-herhaal" id="blHerhaal"><b>Herhalen · ${her.length} ${teHerhalenBegrip().length ? (her.length === 1 ? 'onderdeel' : 'onderdelen') : her.length === 1 ? 'vaardigheid' : 'vaardigheden'}</b><small>Korte nieuwe teksten om vast te houden wat je hebt geleerd.</small><span aria-hidden="true">→</span></button>` : ''}
     ${kanToets() ? `<button class="bl-toetskaart" id="blToets"><b>🏅 Niveautoets</b><small>Klaar voor de teksten van ${naamNiv(B.niv + 1)}? Lees nieuwe teksten, zonder hints.</small><span aria-hidden="true">→</span></button>` : ''}
     ${examenOpen() ? `<button class="bl-toetskaart" id="blExamen"><b>📝 Oefenexamen lezen ${examenNaam()}</b><small>Drie teksten en 18 vragen, zoals op het centraal examen. Daarna zie je per examenbegrip hoe het ging.</small><span aria-hidden="true">→</span></button>` : ''}
-    ${langOpen() ? `<button class="bl-toetskaart" id="blLangExamen"><b>📚 Volledig oefenexamen ${langNaam()}</b><small>${langTeksten().length} lange teksten en ${langTeksten().reduce((a, t) => a + t.vragen.length, 0)} vragen, op echte examenlengte. Een klok kan aan, als je wilt.</small><span aria-hidden="true">→</span></button>` : ''}
+    ${langOpen() ? `<button class="bl-toetskaart" id="blLangExamen"><b>📚 Lang oefenexamen ${langNaam()}</b><small>${langTeksten().length} lange teksten en ${langTeksten().reduce((a, t) => a + t.vragen.length, 0)} vragen. De teksten zijn zo lang als op het echte examen. Een klok kan aan, als je wilt.</small><span aria-hidden="true">→</span></button>` : ''}
     ${nws ? `<button class="bl-toetskaart bl-nieuws" id="blNieuws"><b>📰 Nieuws van de maand</b><small>${esc(nws.titel)}${B.klaar[nws.id] != null ? ' · gelezen' : ''}</small><span aria-hidden="true">→</span></button>` : ''}
     <h2 class="bl-tussen">Kies een onderwerp</h2>
     <p class="zacht klein bl-tip">Lees de teksten van een onderwerp op volgorde. Wat je in tekst 1 leert, helpt je bij tekst 2 en 3.</p>
@@ -499,7 +501,7 @@ function toonVraag(item, isExtra){
   SES.item = item; SES.poging = 0; SES.klaar = false; SES.isExtra = isExtra; SES.keuze = null; SES.vormen.push(q.vorm); SES.res = SES.res || [];
   if (isRij(q)) { SES.orden = schud(rijItems(q, tekst).map((_, i) => i)); if (SES.orden.every((x, i) => x === i)) SES.orden.reverse(); SES.rijtje = [] }
   const totaal = SES.rij.length, nr = SES.i + 1;
-  const kop = isExtra ? 'Vergelijkbare opgave' : SES.modus === 'strategie' ? (item.samen ? 'Stap 2 · Samen' : 'Stap 3 · Zelf') : SES.modus === 'herhaal' ? `Herhalen · ${nr} van ${totaal}` : SES.modus === 'toets' ? `${SES.lang ? 'Volledig oefenexamen' : SES.examen ? 'Oefenexamen' : SES.instap ? 'Instaptoets' : 'Niveautoets'} · ${nr} van ${totaal}` : SES.modus === 'begrip' ? `Examenbegrip · ${nr} van ${totaal}` : `Vraag ${nr} van ${totaal}`;
+  const kop = isExtra ? 'Vergelijkbare opgave' : SES.modus === 'strategie' ? (item.samen ? 'Stap 2 · Samen' : 'Stap 3 · Zelf') : SES.modus === 'herhaal' ? `Herhalen · ${nr} van ${totaal}` : SES.modus === 'toets' ? `${SES.lang ? 'Lang oefenexamen' : SES.examen ? 'Oefenexamen' : SES.instap ? 'Instaptoets' : 'Niveautoets'} · ${nr} van ${totaal}` : SES.modus === 'begrip' ? `Examenbegrip · ${nr} van ${totaal}` : `Vraag ${nr} van ${totaal}`;
   const stelling = q.vorm === 'wn' ? `<p class="bl-stelling">“${esc(jongTekst(q.v))}”</p>` : `<h3 id="blV" class="bl-vraag">${esc(jongTekst(q.v))}</h3>`;
   app(`<div class="k-vraagkop"><button class="k-stop" id="blStop">✕ Stoppen</button><span>${kop}</span>${SES.klok ? '<span class="bl-klok" id="blKlok"></span>' : ''}</div>
     <div class="bl-stippen" aria-hidden="true">${SES.rij.map((_, n) => `<i class="${n < SES.res.length ? (SES.res[n] ? 'g' : 'f') : n === SES.i ? 'nu' : ''}"></i>`).join('')}</div>
@@ -741,8 +743,8 @@ function afronden(goed, vh, fb){
   const laatste = !SES.isExtra && SES.i + 1 >= SES.rij.length;
   knoppen.push(`<button class="on-knop ${knoppen.length ? 'on-knop-rand donker' : 'on-knop-actie'}" id="blVerder">${SES.isExtra ? 'Terug naar de tekst →' : laatste ? 'Klaar, bekijk je resultaat' : 'Volgende vraag →'}</button>`);
   $('#blKnoppen').innerHTML = knoppen.join('');
-  if ($('#blSucces')) $('#blSucces').onclick = () => { const m = kiesMicro(sterk, SES.vormen, item.tekst.id); SES.extra = { tekst: m, q: m.q, micro: true, succes: true }; volgende() };
-  if ($('#blExtra')) $('#blExtra').onclick = () => { const m = kiesMicro(vh, SES.vormen, item.tekst.id); SES.extra = { tekst: m, q: m.q, micro: true }; SES.i++; volgende() };
+  if ($('#blSucces')) $('#blSucces').onclick = () => { const m = kiesMicro(sterk, SES.vormen, item.tekst.id, SES.rij.slice(SES.isExtra ? SES.i : SES.i + 1).map(x => x.q.vorm)); SES.extra = { tekst: m, q: m.q, micro: true, succes: true }; volgende() };
+  if ($('#blExtra')) $('#blExtra').onclick = () => { const m = kiesMicro(vh, SES.vormen, item.tekst.id, SES.rij.slice(SES.i + 1).map(x => x.q.vorm)); SES.extra = { tekst: m, q: m.q, micro: true }; SES.i++; volgende() };
   $('#blVerder').onclick = () => { if (!SES.isExtra) SES.i++; volgende() };
   ($('#blExtra') || $('#blVerder')).focus();
 }
@@ -1008,8 +1010,8 @@ function langExamenUitleg(){
   const teksten = langTeksten(), n = teksten.reduce((a, t) => a + t.vragen.length, 0), min = BL_LANG_KLOK[langNiv()];
   const dys = typeof blSteunAan === 'function' && blSteunAan();
   const woorden = t => t.al.flat().join(' ').split(/\s+/).length;
-  app(`<div class="k-kaart"><span class="on-label">Volledig oefenexamen · lezen ${langNaam()}</span><h1>Een examen op echte lengte</h1>
-    <p>Je leest ${teksten.length} lange teksten en beantwoordt ${n} vragen, zonder hints. Zo oefen je ook je leesconditie. Het examen wordt niet tussendoor bewaard, dus begin als je ongeveer ${min} minuten hebt.</p>
+  app(`<div class="k-kaart"><span class="on-label">Lang oefenexamen · lezen ${langNaam()}</span><h1>Teksten op examenlengte</h1>
+    <p>Je leest ${teksten.length} lange teksten en beantwoordt ${n} vragen, zonder hints. De teksten zijn zo lang als op het echte examen. Het echte examen heeft wel meer teksten en vragen. Zo oefen je ook je leesconditie. Het examen wordt niet tussendoor bewaard, dus begin als je ongeveer ${min} minuten hebt.</p>
     ${BL_EXAMEN_STAPPEN}
     <ul class="bl-boeken">${teksten.map(t => `<li><b>${esc(t.titel)}</b><small>${esc(t.label)} · ongeveer ${Math.round(woorden(t) / 50) * 50} woorden · ${t.vragen.length} vragen</small></li>`).join('')}</ul>
     <label class="bl-steunvink"><input type="checkbox" id="blKlokAan"${dys ? ' disabled' : ''}> <b>Met klok</b> (${min} minuten)</label>
@@ -1045,7 +1047,7 @@ function examenUitslag(s){
   const zwak = rijen.filter(r => r.zwak);
   B.zwak = zwak.map(r => r.b.id); B.zwak.forEach(bgZwak); blBewaar();   // zwakke begrippen staan daarna bovenaan en oranje in het overzicht
   app(`<div class="k-kaart k-midden bl-klaar"><span class="k-groot" aria-hidden="true">📝</span>
-    <h1>${s.lang ? 'Volledig oefenexamen' : `Oefenexamen ${[...new Set(examenTeksten().map(t => t.examen))].sort((a, b) => a - b).indexOf(s.examen) + 1}`} klaar</h1>
+    <h1>${s.lang ? 'Lang oefenexamen' : `Oefenexamen ${[...new Set(examenTeksten().map(t => t.examen))].sort((a, b) => a - b).indexOf(s.examen) + 1}`} klaar</h1>
     <p>Je had er <b>${s.goed} van de ${n}</b> goed.</p>
     <p class="zacht">${zwak.length ? 'Hieronder zie je per examenbegrip hoe het ging. Oefen eerst de begrippen met een oranje rand.' : 'Bij elk examenbegrip had je drie kwart of meer goed. Knap gelezen!'}</p>
     <div class="bl-strats bl-examenbegrippen">${rijen.map(({ b, p, zwak }) => `<button class="bl-strat${zwak ? ' zwak' : ''}" data-b="${b.id}"><b>${b.ic} ${esc(b.naam)}</b><small>${p.g} van de ${p.n} goed${zwak ? ' · oefen dit begrip' : ''}</small></button>`).join('')}</div>

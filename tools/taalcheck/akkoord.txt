@@ -688,6 +688,7 @@ MORFOLOGIK_RULE_NL_NL | examenbegrip | 📝 Oefenexamen lezen vmboDrie teksten e
 MORFOLOGIK_RULE_NL_NL | examenbegrippen | 7. Middelbare school: examenbegrippen en oefenexamens
 MORFOLOGIK_RULE_NL_NL | examenbegrippen | Voor vmbo, havo en vwo zijn er langere teksten, zoals beschouwingen, betogen en teksten met een tabel of staafdiagram. Uw kind leert de examenbegrippen die op h
 MORFOLOGIK_RULE_NL_NL | examenbegrippen | Zo werkt Begrijpend Lezen op Niveau: korte echte teksten, het bewijs zoeken in de tekst, hints, uitleg in drie stappen en slim herhalen. Met examenbegrippen en 
+MORFOLOGIK_RULE_NL_NL | examenlengte | Lang oefenexamen · lezen 3 Teksten op examenlengte
 MORFOLOGIK_RULE_NL_NL | examenlengte | 📚 Volledig oefenexamen 33 lange teksten en 3 vragen, op echte examenlengte. Een klok kan aan, als je wilt.→
 MORFOLOGIK_RULE_NL_NL | excelsis | Engelen zingen in het kerstverhaal "Gloria in excelsis Deo". Wat betekent "gloria"?
 MORFOLOGIK_RULE_NL_NL | excelsis | Gloria is Latijn voor eer. "Gloria in excelsis Deo" betekent: eer aan God in de hoge.
