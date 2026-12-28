@@ -757,6 +757,10 @@ function schilScherm(){
   // vanaf de demopagina een vaktegel gekozen (?open=rekenen): meteen door naar dat vak
   const om = /[?&]open=([a-z]+)/.exec(location.search);
   if (om && OPEN[om[1]]) { try { history.replaceState(null, '', location.pathname) } catch (e) {} const h = schilVakUrl(OPEN[om[1]], false); schilDemoGeopend(om[1]); location.href = h; return }
+  // vanaf de uitslag van de oefentoets (?vak=rekenen): het vak openen als het open is, anders de gratis instaptoets ervan aanbieden
+  const vm = /[?&]vak=([a-z]+)/.exec(location.search), vv = vm && SCHIL_VAKKEN.find(x => x.id === vm[1] && !x.later);
+  if (vm) { try { history.replaceState(null, '', location.pathname + (winkelApp() ? '?winkel=1' : '')) } catch (e) {} }
+  if (vv && !DM) { if (OPEN[vv.id]) { location.href = schilVakUrl(OPEN[vv.id], false); return } schilDicht(vv.id); return }
   if (/[?&]toets=groep8\b/.test(location.search) && !DM) { try { history.replaceState(null, '', location.pathname + (winkelApp() ? '?winkel=1' : '')) } catch (e) {} schilOt8Keuze(); return }
   if (/[?&]gekoppeld=/.test(location.search)) { melding('Je vakken staan klaar!'); try { history.replaceState(null, '', location.pathname + (winkelApp() ? '?winkel=1' : '')) } catch (e) {} }
 }
