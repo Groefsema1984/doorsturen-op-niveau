@@ -852,6 +852,7 @@ MORFOLOGIK_RULE_NL_NL | on-knop-rand | on-knop-rand donker
 MORFOLOGIK_RULE_NL_NL | oo | Hak het woord: r, oo, s. Dat zijn 3 klanken.
 MORFOLOGIK_RULE_NL_NL | orgaan-op-een-chip | "Zulke methoden" zijn de orgaantjes uit menselijke cellen en de orgaan-op-een-chip.
 MORFOLOGIK_RULE_NL_NL | orgaan-op-een-chip | Onderzoekers kweken tegenwoordig minuscule orgaantjes uit menselijke cellen, en met een zogenoemde orgaan-op-een-chip kunnen ze nabootsen hoe een menselijk orga
+MORFOLOGIK_RULE_NL_NL | ot-groot | knoppen ot-groot
 MORFOLOGIK_RULE_NL_NL | ou | In groep 4 schrijft uw kind steeds meer zelf. Nu komen de lastige woorden: ei of ij, au of ou, d of t aan het eind. Ook leert het dat een zin begint met een hoo
 MORFOLOGIK_RULE_NL_NL | ou | Taal groep 4: woorden met ei en ij, au en ou, woorden met ng en nk, een d of een t aan het eind (hond, kat)
 MORFOLOGIK_RULE_NL_NL | ou | Taal in groep 4: woorden met ei en ij, au en ou, ng en nk, d of t aan het eind, meervoud en hoofdletters. Met voorbeelden, uitleg en tips voor thuis.
