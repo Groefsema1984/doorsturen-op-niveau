@@ -435,7 +435,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // geen eigen Google-server: Economie op Niveau werkt via de ouderomgeving (gezin.js); leeg = testmodus
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '410f0ea571';
+const BOUW = '849ba0a0dd';
 const APP_NAAM = 'Economie op Niveau';
 // Groep 5 tot en met klas 3. De niveaus houden de nummers van het hele platform: niveau 3 tot en met 6 = groep 5 tot en met 8
 // (kerndoel Mens en maatschappij 28A), niveau 7, 8 en 9 = klas 1, 2 en 3 (27A en 27B). Niveau 10-12 (examenstof) volgt in fase 2.
@@ -4981,7 +4981,7 @@ uitslag(p){ return p.html },
 let SES=null;
 function startOefen(ctx,vormenVan){   // vormenVan: de laatste vormen van de vorige ronde (Slimme Start: nooit 3x meerkeuze over de rondegrens)
   ctx=Object.assign({niv:ctx.niv||S.niv},ctx);
-  const titel = ctx.opdracht?'Opdracht van je docent': ctx.modus==='fouten'?'Herhaal je fouten': ctx.modus==='herhaal'?'Herhaalmomenten': ctx.modus==='ld'?LD[ctx.ld].naam : ctx.modus==='tijdvak'?'Thema: '+THEMAS[ctx.tv-1].naam : ctx.modus==='sub'?subVan(ctx.dom,ctx.sub).naam : ctx.modus==='domein'?DOM[ctx.dom].naam : 'Slim oefenen';
+  const titel = ctx.opdracht?'Opdracht van je docent': ctx.modus==='fouten'?'Herhaal je fouten': ctx.modus==='herhaal'?'Herhaalmomenten': ctx.modus==='ld'?LD[ctx.ld].naam : ctx.modus==='tijdvak'?'Thema: '+THEMAS[ctx.tv-1].naam : ctx.modus==='sub'?subVan(ctx.dom,ctx.sub).naam : ctx.modus==='domein'?DOM[ctx.dom].naam : 'Slim oefenen'+(ctx.niv<S.niv?' · Niveau '+ctx.niv:'');
   SES={soort:'oefen',ctx,titel,n:ctx.modus==='fouten'?Math.min(10,Math.max(1,fbOpen().length)):ctx.modus==='herhaal'?Math.min(10,Math.max(1,herhaalNu())):ctx.n||10,i:0,res:[],recent:[],vormen:(vormenVan||[]).slice(-2),start:{b:domsVan(ctx.niv).map(d=>domB(ctx.niv,d.id)),ld:{}}};
   volgendeItem();
 }
@@ -5188,7 +5188,7 @@ function eindeSessie(){
   oefenActief=false; planSync(800,true); try{ opdrachtBijwerken() }catch(e){} const g=SES.res.filter(x=>x).length, n=SES.res.length; const niv=SES.ctx.niv;
   const nu=domsVan(niv).map(d=>domB(niv,d.id));
   const rijen=domsVan(niv).map((d,i)=>{ const v=SES.start.b[i], w=nu[i]; return w!==v?`<div class="minirij"><span>${d.kort}</span>${balk(w,d.k)}<b>${w}%</b><small class="${w>v?'plus':'min'}">${w>v?'+':''}${w-v}</small></div>`:'' }).join('');
-  const open=toetsOpen(S.niv);
+  const lager=niv<S.niv, open=!lager&&toetsOpen(S.niv);   // op een zelf gekozen lager niveau: gewoon door op dat niveau
   go('uitslag',{html:`<div class="wrap smal"><div class="kaart mid"><div class="groot">${g/n>=.8?'🚀':g/n>=.5?'💪':'🧠'}</div><h2 style="margin-top:0">${g} van de ${n} goed</h2>
     <p class="zacht">${g/n>=.8?'Sterk gewerkt!':g/n>=.5?'Goed bezig. De fouten komen later terug in je foutenbank.':'Lastige ronde. Juist hiervan leer je het meest: je fouten komen terug met uitleg.'}</p>
     ${SES.alGehad?'<p class="zacht">Je hebt alle vragen van dit onderdeel gehad. Kies een ander onderdeel of oefen later nog eens.</p>':''}
@@ -5196,7 +5196,7 @@ function eindeSessie(){
     ${ditKunJeNuHtml()}
     ${SES.ctx.les?lesNaOefenHtml(SES.ctx.les):''}
     ${open?`<div class="kaart melden"><b>Alle domeinen staan op 80% of meer.</b> Je mag de niveautoets van Niveau ${S.niv} maken.</div>`:''}
-    <div class="voet" style="justify-content:center"><button class="knop zacht" onclick="go('home')">Naar dashboard</button>${open?`<button class="knop" onclick="go('toetsIntro',{niv:${S.niv}})">Naar de niveautoets</button>`:`<button class="knop" onclick="startOefen(SES.ctx)">Nog een ronde</button>`}</div></div></div>`});
+    <div class="voet" style="justify-content:center"><button class="knop zacht" onclick="go('home')">Naar dashboard</button>${open?`<button class="knop" onclick="go('toetsIntro',{niv:${S.niv}})">Naar de niveautoets</button>`:`<button class="knop" onclick="startOefen(SES.ctx)">Nog een ronde${lager?' op Niveau '+niv:''}</button>`}</div></div></div>`});
 }
 
 // ---------- drie antwoorden vergelijken ----------
@@ -7970,6 +7970,8 @@ const OPN_VAK = {
     const c = vorig && vorig.ctx, tel = {};
     if (c && (c.modus === 'herhaal' || c.modus === 'fouten')) for (const k of vorig.recent || []) { const d = LD[k] && LD[k].dom; if (d) tel[d] = (tel[d] || 0) + 1; }
     const dom = Object.keys(tel).sort((a, b) => tel[b] - tel[a])[0];
+    // zelf een lager niveau gekozen (Niveaus of een domein): dezelfde keuze gaat door, tot de leerling iets anders kiest (melding 28-12)
+    if (c && c.niv && c.niv < S.niv && !['herhaal', 'fouten'].includes(c.modus)) return startOefen(c, vorig.vormen);
     startOefen(dom && DOM[dom] ? { modus: 'domein', dom } : { modus: 'slim' }, vorig && vorig.vormen);
   },
   // Gratis instaptoets in de app (zie opnapp.js): een anonieme toestand op dit apparaat ('Gast', demo: er gaat niets naar
