@@ -759,6 +759,7 @@ function schrijf(){
       <div class="k-knoppen midden"><button class="on-knop on-knop-actie" id="blVerteld">Ik heb het verteld</button><button class="on-knop on-knop-rand donker" id="blSlaOver">Sla over</button></div></div>${voet()}`);
     $('#blVerteld').onclick = () => verder(true); $('#blSlaOver').onclick = () => verder(false); return;
   }
+  if (t.samKern && t.sam && typeof zcHtml === 'function') return schrijfOpen(t, verder);
   const sam = !!t.sam && n % 2 === 0;
   const voorbeelden = t.vragen.filter(q => q.vorm === 'mc' && (q.vh === 'infereren' || q.vh === 'structuur')).slice(0, 2);
   app(`<div class="k-vraagkop"><button class="k-stop" id="blSlaOver">Sla over</button><span>${sam ? 'Samenvatten' : 'Zelf een vraag bedenken'}</span></div>
@@ -786,6 +787,31 @@ function schrijf(){
     $('#blKnoppen').innerHTML = `<button class="on-knop on-knop-actie" id="blSchrijfKlaar">Klaar, bekijk je resultaat</button>`;
     $('#blSchrijfKlaar').onclick = () => verder(true); toonFb();
   };
+}
+// Open vraag na een VO-tekst (kwaliteitsronde 28-12): de kern in eigen woorden, zoals op het examen. De gratis app-check kijkt na
+// op kernwoorden, lengte en een checklist. Telt niet mee; wat de leerling schrijft, wordt niet bewaard of verstuurd.
+function openVraagVan(t){
+  if (t.soort === 'twee') return ['Wat zeggen de twee teksten? Schrijf in één of twee zinnen waar ze over gaan en waarin ze verschillen.', ['Ik noem waar beide teksten over gaan.', 'Ik noem het verschil tussen de teksten.', 'Ik schrijf in mijn eigen woorden.']];
+  if (/^(verhaal|gedicht)$/.test(t.soort) || t.thema === 'literatuur') return [`Waar gaat het ${t.soort === 'gedicht' ? 'gedicht' : 'verhaal'} over? Schrijf het in één of twee zinnen.`, ['Ik noem wie of wat centraal staat.', 'Ik noem wat er gebeurt of verandert.', 'Ik schrijf in mijn eigen woorden.']];
+  if (/^(betoog|column)$/.test(t.soort)) return ['Wat vindt de schrijver, en waarom? Schrijf het in één of twee zinnen.', ['Ik noem het standpunt van de schrijver.', 'Ik noem het belangrijkste argument.', 'Ik schrijf in mijn eigen woorden.']];
+  return ['Wat is de hoofdgedachte van de tekst? Schrijf het in één of twee zinnen.', ['Ik noem het onderwerp van de hele tekst.', 'Ik noem het belangrijkste, geen detail.', 'Ik schrijf in mijn eigen woorden.']];
+}
+function schrijfOpen(t, verder){
+  const [v, checklist] = openVraagVan(t);
+  app(`<div class="k-vraagkop"><button class="k-stop" id="blSlaOver">Sla over</button><span>Open vraag</span></div>
+    <div class="bl-lees">
+      <section class="bl-tekst" aria-label="Leestekst"><div class="bl-tekstbalk"><button class="bl-link bl-inklap" id="blInklap" aria-expanded="true">Tekst verbergen</button></div><div id="blTekst">${tekstHtml(t, {})}</div></section>
+      <section class="bl-vraagvak k-kaart"><span class="k-cat">Open vraag · telt niet mee</span>
+        <h3 class="bl-vraag" id="blV">${esc(v)}</h3>
+        <p class="zacht klein">Zo krijg je op het examen ook open vragen. Schrijf eerst, kijk daarna pas naar het voorbeeld.</p>
+        ${zcHtml('sam-' + t.id, { kern: t.samKern, min: 10, max: 45, checklist, voorbeeld: t.sam })}
+        <p class="klein zacht" id="blEigen" hidden>De app zoekt alleen naar een paar kernwoorden. Zeg je hetzelfde in eigen woorden? Dan is dat ook goed.</p>
+        <div class="k-knoppen" id="blKnoppen"><button class="on-knop on-knop-actie" id="blSchrijfKlaar">Klaar, bekijk je resultaat</button></div>
+      </section></div>${voet()}`, true);
+  $('#blSlaOver').onclick = () => verder(false);
+  $('#blInklap').onclick = () => { const x = $('#blTekst'), open = !x.hidden; x.hidden = open; $('#blInklap').textContent = open ? 'Tekst tonen' : 'Tekst verbergen' };
+  $('#blSchrijfKlaar').onclick = () => verder(true);
+  const na = document.querySelector('[data-zc-na]'); if (na) na.addEventListener('click', () => { $('#blEigen').hidden = false });
 }
 function klaar(){
   if (SES.modus === 'tekst' && !SES.geschreven) return schrijf();
