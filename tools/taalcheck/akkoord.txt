@@ -1196,6 +1196,7 @@ NL_CHECKCASE_RENAISSANCE | Renaissance | Bekijk het antwoord en de uitleg Antwoo
 NL_MULTITOKEN_SPELLING_TWO | John Robison | John Robison, naar James Watt, 1822. Publiek domein
 NL_MULTITOKEN_SPELLING_TWO | Mirra Andrejeva | Mirra Andrejeva won in juni Roland Garros. Hoe oud was ze?
 NL_MULTITOKEN_SPELLING_TWO | Willem I | Willem I was koning tot 1840.
+NL_MULTITOKEN_SPELLING_TWO | open access | gratis|open access|toegankelijk|vrij
 NL_SIMPLE_REPLACE_ANNA_MARIA | Anna Maria | Aletta Jacobs werd in 1871 in Groningen als eerste vrouw officieel als student toegelaten. Anna Maria van Schurman volgde in 1636 al colleges in Utrecht, maar n
 NL_SIMPLE_REPLACE_DT | dt | Laat uw kind uitleggen waarom het d, t of dt schrijft. Dan ziet u of de regel klopt.
 NL_SIMPLE_REPLACE_EEN_DE | een de | welke welk wat hoe heet waarom waar wanneer zijn het een de van in op met door voor naar als bij dat die dit deze is wordt worden je ze zij hij er ook niet maar
