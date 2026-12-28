@@ -61,6 +61,12 @@
       }).join('') + '</p>';
     }).join('') + '</div>';
   }
+  // de figuur (kaart, tabel, grafiek) van een vraag, voor het rapport en de print (keuring 16, 28-12)
+  function figuur(q) {
+    var d = document.createElement('div'), uit = ''; d.innerHTML = String(q.vraag || '');
+    [].forEach.call(d.querySelectorAll('.bron,.fig,svg,.vtabel'), function (e) { if (!e.parentElement || !e.parentElement.closest('.bron,.fig,.vtabel')) uit += e.outerHTML });
+    return uit + (q.fig || '');
+  }
   function alleenVraag(html) {
     var d = document.createElement('div'); d.innerHTML = String(html || '').replace(/<span class="gat"><\/span>/g, '___').replace(/<br\s*\/?>|<div/g, function (m) { return m === '<div' ? ' <div' : ' ' });
     [].forEach.call(d.querySelectorAll('.bron,.fig,svg,.vtabel,table'), function (e) { e.remove() });
@@ -225,7 +231,7 @@
   window.onbeforeprint = function () { [].forEach.call(document.querySelectorAll('details.ot-uwgroep'), function (d) { d.open = true }) };
   // ---------- één vraag in het rapport: jouw antwoord, het goede antwoord, waarom niet en hoe het wel moet ----------
   function uitwerking(f) {
-    var x = f.x, q = x.q, u = { vraag: x.od === 'lezen' ? q.v : alleenVraag(q.vraag), jouw: jouwTekst(x, f.a), goed: goedTekst(x), waarom: '', bij: '', kop: '', stappen: [] };
+    var x = f.x, q = x.q, u = { fig: x.od === 'lezen' ? '' : figuur(q), vraag: x.od === 'lezen' ? q.v : alleenVraag(q.vraag), jouw: jouwTekst(x, f.a), goed: goedTekst(x), waarom: '', bij: '', kop: '', stappen: [] };
     if (!f.ok && x.od !== 'lezen' && q.vorm === 'mc' && typeof f.a === 'number' && q.opties[f.a]) u.waarom = kaal(q.opties[f.a].fb || '');
     if (x.od === 'lezen') { u.kop = 'Uitleg'; u.stappen = [kaal(q.uitleg)]; if (q.bij && x.tk.al[q.bij[0]]) u.bij = x.tk.al[q.bij[0]][q.bij[1]] }
     else { u.kop = x.od === 'rekenen' ? 'Zo reken je het uit' : 'Zo doe je het'; u.stappen = (q.stappen || []).map(kaal) }
@@ -236,7 +242,7 @@
   function kaart(f) {
     var x = f.x, q = x.q, u = uitwerking(f);
     return '<li class="ot-uw' + (f.ok ? ' ot-uw-ok' : '') + '"><p class="ot-uw-kop"><span class="ot-uw-nr">Vraag ' + f.nr + '</span> ' + NAAM[x.od] + (x.tk ? ' · ' + esc(x.tk.titel) : '') + ' · ' + (q.soort === 'basis' ? 'basisvraag' : 'pittige vraag') + '</p>' +
-      '<p class="ot-uw-v">' + esc(u.vraag) + '</p>' +
+      '<p class="ot-uw-v">' + esc(u.vraag) + '</p>' + (u.fig ? '<div class="ot-uw-fig">' + u.fig + '</div>' : '') +
       (f.ok ? '<div class="ot-uw-ant ot-uw-een"><p class="ot-uw-goed"><span>✓ Jouw antwoord is goed</span>' + esc(u.jouw) + '</p></div>'
         : '<div class="ot-uw-ant"><p class="ot-uw-jij"><span>✗ Jouw antwoord</span>' + esc(u.jouw) + '</p><p class="ot-uw-goed"><span>✓ Goed antwoord</span>' + esc(u.goed) + '</p></div>') +
       (u.waarom ? '<p class="ot-uw-waarom"><b>Waarom niet?</b> ' + esc(u.waarom) + '</p>' : '') +
@@ -290,14 +296,14 @@
   var BLAD = null;
   function ouderblad() {
     var per = {}, tijd = [];
-    [1, 2].forEach(function (n) { if (KLAAR[n]) { Object.keys(KLAAR[n].per).forEach(function (od) { per[od] = KLAAR[n].per[od] }); tijd.push('deel ' + n + ' in ' + minuten(KLAAR[n].tijd)) } });
+    [1, 2].forEach(function (n) { if (KLAAR[n]) { Object.keys(KLAAR[n].per).forEach(function (od) { per[od] = KLAAR[n].per[od] }); tijd.push((n === 1 ? 'Rekenen' : 'Lezen en Taalverzorging') + ' in ' + minuten(KLAAR[n].tijd)) } });
     var nog = [1, 2].filter(function (n) { return !KLAAR[n] });
     var vandaag = new Date().toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
-    var sub = vandaag + ' · gemaakt: ' + tijd.join(' en ') + '.' + (nog.length ? ' Deel ' + nog[0] + ' is nog niet gemaakt.' : '');
+    var sub = vandaag + ' · gemaakt: ' + tijd.join(' en ') + '.' + (nog.length ? ' ' + (nog[0] === 1 ? 'Rekenen' : 'Lezen en Taalverzorging') + ' is nog niet gemaakt.' : '');
     var fouten = []; [1, 2].forEach(function (n) { if (KLAAR[n]) KLAAR[n].alle.forEach(function (f) { if (!f.ok) fouten.push(f) }) });
     BLAD = { per: per, sub: sub, fouten: fouten };
     var alle = []; [1, 2].forEach(function (n) { if (KLAAR[n]) KLAAR[n].alle.forEach(function (f) { alle.push(f) }) });
-    var h = '<article class="verhaal ot-blad"><div id="otBewaar" class="ot-geenprint"></div><div class="ot-bladkop"><div class="ot-bladtop"><img class="ot-bladlogo" src="../huisstijl/logo/woordmerk-algemeen-licht.svg" alt="Op Niveau" width="174" height="43"><span class="ot-bladsite">op-niveau.nl</span></div><h2>' + (nog.length ? (nog[0] === 2 ? 'Uitslag rekenen' : 'Uitslag lezen en taalverzorging') : 'Uitslag oefentoets groep 8') + '</h2><p class="ot-bladsub">Oefentoets voor de doorstroomtoets</p><p>' + esc(sub) + '</p><div class="ot-regenboog"></div></div>' +
+    var h = '<article class="verhaal ot-blad"><div id="otBewaar" class="ot-geenprint"></div><div class="ot-bladkop"><div class="ot-bladtop"><img class="ot-bladlogo" src="../huisstijl/logo/woordmerk-algemeen-licht.svg" alt="Op Niveau" width="174" height="43"><span class="ot-bladsite">op-niveau.nl</span></div><h2>' + (nog.length ? (nog[0] === 2 ? 'Uitslag Rekenen' : 'Uitslag Lezen en Taalverzorging') : 'Uitslag oefentoets groep 8') + '</h2><p class="ot-bladsub">Oefentoets voor de doorstroomtoets</p><p>' + esc(sub) + '</p><div class="ot-regenboog"></div></div>' +
       onderdelen(per, nog[0]) + (nog.length ? hoeHtml() : planHtml(per, true)) +
       '<div class="ot-ouder"><div class="ot-ouderqr">' + qrSvg() + '</div><p>' + esc(OUDER) + ' Scan de code met de camera van uw telefoon.</p></div>' +
       '<section class="ot-rapport ot-geenprint"><h2>' + (fouten.length ? 'Jouw uitwerkingen' : 'Alle vragen goed. Knap gedaan!') + '</h2><p class="zacht klein">Tik op een onderdeel om de uitwerkingen te zien.</p><div id="otLijst">' + groepen(per, fouten, fouten, false) + '</div>' +
@@ -370,6 +376,9 @@
       var u = uitwerking(f), r = [];
       r.push(['700', 19, '#33405F', 'Vraag ' + f.nr + ' · ' + NAAM[f.x.od] + ' · ' + (f.x.q.soort === 'basis' ? 'basisvraag' : 'pittige vraag')]);
       r.push(['700', 22, '#0C1D48', u.vraag]);
+      if (u.fig) { var fd = document.createElement('div'); fd.innerHTML = u.fig; var rijen = fd.querySelectorAll('tr');
+        if (rijen.length && !fd.querySelector('svg')) [].forEach.call(rijen, function (tr) { r.push(['400', 19, '#33405F', [].map.call(tr.children, function (c) { return c.textContent.trim() }).filter(Boolean).join('  |  ')]) });
+        else r.push(['400', 19, '#33405F', '(Bij deze vraag hoort een plaatje. Je ziet het in het rapport op het scherm.)']) }
       r.push(['700', 21, '#8E2A1F', '✗ Jouw antwoord: ' + u.jouw]);
       r.push(['700', 21, '#235A1F', '✓ Goed antwoord: ' + u.goed]);
       if (u.waarom) r.push(['400', 20, '#0C1D48', 'Waarom niet? ' + u.waarom]);

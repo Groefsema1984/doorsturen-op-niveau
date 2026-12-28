@@ -290,6 +290,8 @@ for (const l of [rek, taal, lv]) { const n = soorten(l); if (Math.abs(n.basis - 
 const data = { gemaakt: '2026-12-28', bron: 'Rekenen op Niveau, Taal op Niveau en Begrijpend Lezen (groep 7-8), vaste selectie', rekenen: rek, taal: taalUit, lezen };
 // Webshop: alleen de kolommen die je nodig hebt (artikel, prijs), anders past de tabel niet op een telefoon.
 { const q = vind(rek, 'X2.webshop'); q.vraag = q.vraag.replace(/<table class="brontab">[\s\S]*?<\/table>/, t => t.replace(/<tr>((?:<t[hd]>[\s\S]*?<\/t[hd]>){2})(?:<t[hd]>[\s\S]*?<\/t[hd]>)*<\/tr>/g, '<tr>$1</tr>').replace('Prijs met btw', 'Prijs')); if (/Levering|★/.test(q.vraag)) throw new Error('webshop-tabel niet ingekort') }
+// Woordenlijst: minikoekjes (keuring 16, 28-12)
+{ const i = rek.findIndex(q => q.ld === 'X5.traktatie'); if (i >= 0) rek[i] = JSON.parse(JSON.stringify(rek[i]).replace(/mini-koekjes/g, 'minikoekjes')) }
 // Brede tabellen (meer dan 4 kolommen) draaien we een kwart slag: op een telefoon rechtop past dan alles (melding Sander 28-12).
 const draai = h => h.replace(/<table class="vtab"><tbody>([\s\S]*?)<\/tbody><\/table>/g, (m, body) => {
   const rijen = [...body.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(r => [...r[1].matchAll(/<(th|td)>([\s\S]*?)<\/\1>/g)].map(c => c[2]));
