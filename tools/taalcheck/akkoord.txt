@@ -79,6 +79,7 @@ LICHT_AMANDELGEUR | bericht leest | Wie een bericht leest over een nieuw verband
 LICHT_AMANDELGEUR | bericht leest | Wie tijdens het fietsen of autorijden een bericht leest, kijkt seconden lang niet naar de weg.
 LICHT_AMANDELGEUR | fout krijg | Bij een fout krijg je eerst een hint en daarna de uitleg in stappen. Precies de uitleg die je straks aan kinderen geeft.
 LICHT_AMANDELGEUR | fout krijg | Bij een fout krijg je eerst een hint en daarna de uitleg in stappen. Wat fout ging, komt terug na 1, 3, 7 en 14 dagen.
+LICHT_AMANDELGEUR | fout krijg | Elke dag kort. Bij een fout krijg je uitleg. Gaat het goed, dan worden de vragen moeilijker.
 LICHT_AMANDELGEUR | fout krijg | Leren van fouten. Bij een fout krijg je eerst een tip en daarna uitleg. Aan het eind zie je welke vragen je fout had.
 LICHT_AMANDELGEUR | fout krijg | Vond je het leuk om op je eigen niveau te oefenen? Zo werkt Op Niveau ook voor rekenen, taal, topo, Engels, begrijpend lezen en typen: bij een fout krijg je uit
 LOOPT_IK | betekent ik | I have a brother. I am betekent ik ben. Has gebruik je bij he, she en it.
@@ -92,6 +93,7 @@ MORFOLOGIK_RULE_NL_NL | -de | Verleden tijd: -te of -de ('t kofschip)
 MORFOLOGIK_RULE_NL_NL | -den | De ik-vorm is beantwoord. De d zit niet in 't kofschip, dus -den erachter: beantwoordden.
 MORFOLOGIK_RULE_NL_NL | -e | Bijvoeglijk naamwoord: met of zonder -e
 MORFOLOGIK_RULE_NL_NL | -eau | Het meervoud van cadeau is cadeaus. Woorden op -eau krijgen gewoon een s.
+MORFOLOGIK_RULE_NL_NL | -en- | Slang heeft alleen het meervoud slangen. Dan schrijf je -en- in het midden: slangenbeet.
 MORFOLOGIK_RULE_NL_NL | -es | Het meervoud: -s, -es en uitzonderingen
 MORFOLOGIK_RULE_NL_NL | -es | Na een x, s, sh of ch komt er -es achter: box, boxes.
 MORFOLOGIK_RULE_NL_NL | -ig | Aan het eind hoor je "ug". Dat schrijf je meestal als -ig.
@@ -1248,6 +1250,7 @@ NL_SIMPLE_REPLACE_VOOR__EN | voor -en | Kijk naar het hele werkwoord: verven. We
 NL_SIMPLE_REPLACE_WORDT_JIJ | wordt jij | Taal groep 7: voltooid deelwoord met d of t (gefietst, gehoord), word jij of wordt jij, onderwerp en persoonsvorm
 NL_SIMPLE_REPLACE_WORDT_JIJ | wordt jij | Taal in groep 7: het voltooid deelwoord (gefietst, gehoord), word jij of wordt jij, het onderwerp en komma's in een opsomming. Met voorbeelden, uitleg en tips.
 NL_SIMPLE_REPLACE_WORDT_JIJ | wordt jij | Word jij of wordt jij
+NL_SIMPLE_REPLACE___DE | + de | Vorige zomer is voorbij, dus verleden tijd. De stam is reis (van reizen: je hoort een z). De z zit niet in 't kofschip, dus stam + de: reisde.
 NL_SIMPLE_REPLACE_ÉÉN_OP_ÉÉN | één op één | Bij bijles krijgt uw kind uitleg van een persoon, vaak één op één. Dat past als uw kind iets echt niet begrijpt en het steeds anders uitgelegd moet krijgen. Bij
 RECHTERLIJK | Rechterlijk | Wetgevend: wetten maken. Uitvoerend: wetten uitvoeren. Rechterlijk: oordelen of de wet is overtreden.
 SAMENSTELLING_EIGENNAAM | Deliveroo werknemers | De Hoge Raad besliste in 2023 dat maaltijdbezorgers van Deliveroo werknemers zijn en geen zelfstandigen, wat gevolgen kan hebben voor andere platformbedrijven.
@@ -1268,6 +1271,8 @@ T | t | Bij hij schrijf je de ik-vorm plus t: fiets + t = fietst.
 T | t | Bij hij schrijf je de ik-vorm plus t: vind + t = vindt.
 T | t | Bij hij schrijf je de stam + t: hij loopt, hij vindt. De stam vind eindigt al op een d, maar de t komt er toch achter.
 T | t | De ik-vorm is fiets. De s zit in 't kofschip. Dus eindigt het op een t: gefietst.
+T | t | De stam is pak. De k zit in 't kofschip, dus het voltooid deelwoord eindigt op een t: ge + pak + t = gepakt.
+T | t | Deze zin is goed. Kijk nog eens naar zin 3: bij hij of zij komt er een t achter de stam: zij wordt.
 T | t | Een d of een t aan het eind (hond, kat)
 T | t | Groep 4 4 filmpjes Uw browser kan dit filmpje niet afspelen. d of t aan het eind Uw browser kan dit filmpje niet afspelen. ei of ij Uw browser kan dit filmpje n
 T | t | Groep 6 2 filmpjes Uw browser kan dit filmpje niet afspelen. De persoonsvorm vinden Uw browser kan dit filmpje niet afspelen. Stam en stam plus t
@@ -1276,6 +1281,7 @@ T | t | In groep 5 gaat spelling over regels. Uw kind leert hoe het meervoud en 
 T | t | In groep 7 wordt werkwoordspelling lastiger. Uw kind leert het voltooid deelwoord schrijven en wanneer de t verdwijnt bij "word jij". Ook ontleedt het zinnen in
 T | t | Je schrijft kerstkaart aan elkaar: kerst + kaart. Kaart eindigt op een t (de kaarten).
 T | t | Jij staat achter de persoonsvorm. Dan komt er geen t: vind jij.
+T | t | Jij staat hier achter het werkwoord. Dan schrijf je alleen de stam, zonder t: rijd jij. (Wel: jij rijdt.)
 T | t | Jij staat voor het werkwoord. Dan schrijf je de ik-vorm plus t: word + t.
 T | t | Kerstversiering is kerst + versiering, aan elkaar. De t van kerst blijft staan.
 T | t | Laat uw kind uitleggen waarom het d, t of dt schrijft. Dan ziet u of de regel klopt.
@@ -1299,10 +1305,13 @@ T2 | 't | De ik-vorm is beantwoord. De d zit niet in 't kofschip, dus -den erach
 T2 | 't | De ik-vorm is fiets. De s zit in 't kofschip. Dus eindigt het op een t: gefietst.
 T2 | 't | De ik-vorm is speel. De l zit niet in 't kofschip, dus -de: speelde.
 T2 | 't | De ik-vorm is werk. De k zit in 't kofschip, dus -te: werkte.
+T2 | 't | De stam is pak. De k zit in 't kofschip, dus het voltooid deelwoord eindigt op een t: ge + pak + t = gepakt.
+T2 | 't | Een Engels werkwoord vervoeg je als een Nederlands werkwoord. De stam is like. Je hoort aan het eind een k. De k zit in 't kofschip, dus: ge + like + t = gelike
 T2 | 't | Een ezelsbruggetje voor de verleden tijd. Eindigt de ik-vorm op een medeklinker uit 't kofschip (t, k, f, s, ch, p) of op een x, dan krijgt de verleden tijd -te
 T2 | 't | Een ezelsbruggetje voor de verleden tijd. Eindigt de ik-vorm op een medeklinker uit 't kofschip (t, k, f, s, ch, p), dan krijgt de verleden tijd -te. Anders -de
 T2 | 't | Hoor is de ik-vorm. De r zit niet in 't kofschip. Dus eindigt het op een d: gehoord.
 T2 | 't | In groep 6 begint de echte werkwoordspelling. Uw kind leert de keuze tussen word en wordt, en hoe de verleden tijd werkt met 't kofschip. Ook leert het de perso
+T2 | 't | In zin 3 is besteld een voltooid deelwoord (hij had ... besteld). De stam is bestel. De l zit niet in 't kofschip, dus eindigt het op een d: besteld.
 T2 | 't | Kijk naar het hele werkwoord: verhuizen, met een z. De z zit niet in 't kofschip, dus eindigt het op een d: verhuisd.
 T2 | 't | Oefen 't kofschip met werkwoorden uit het dagelijks leven: fietsen, koken, spelen.
 T2 | 't | Taal groep 6: tegenwoordige tijd: word of wordt, verleden tijd met 't kofschip (werkte, speelde), de persoonsvorm vinden
@@ -1312,6 +1321,7 @@ T2 | 't | Taal oefenen groep 6: werkwoordspelling, 't kofschip en zinsdelen · O
 T2 | 't | Vanaf groep 4 gaat het om spellingregels: ei of ij, een d of een t aan het eind, verkleinwoorden en meervouden. Later komen werkwoorden: word of wordt, en de ve
 T2 | 't | Verleden tijd met 't kofschip (werkte, speelde)
 T2 | 't | Verleng het woord: de gepakte … (je hoort een t). Of gebruik 't kofschip: k zit wél in 't kofschip.
+T2 | 't | Vorige zomer is voorbij, dus verleden tijd. De stam is reis (van reizen: je hoort een z). De z zit niet in 't kofschip, dus stam + de: reisde.
 T2 | 't | Wat is 't kofschip?
 U | U | Een verzonnen voorbeeld (1898). Een gedicht bij de inhuldiging van koningin Wilhelmina: “Ons aller hart klopt voor U, Koningin. Nooit was een vorstin zo geliefd
 U | U | een vel karton gevouwen als een U
@@ -1331,7 +1341,9 @@ WEEKDAGEN_MAANDEN | Maandag | Wat betekent "Monday"? Antwoord: Maandag
 WERD_VERWAARLOOST | zijn minst sterk verkleint | "Of op zijn minst sterk verkleint": de schrijver zou ook tevreden zijn als het verschil kleiner wordt.
 WERD_VERWAARLOOST | zijn minst sterk verkleint | Het wordt tijd dat de politiek het jeugdloon afschaft, of op zijn minst sterk verkleint.
 WORDT_OMHULT | verandert | De vrucht wordt rijp en verandert van kleur.
+WORD_ZONDER_IK | word | 3 Mijn moeder word die dag extra vroeg wakker.
 WORD_ZONDER_IK | word | In groep 6 begint de echte werkwoordspelling. Uw kind leert de keuze tussen word en wordt, en hoe de verleden tijd werkt met 't kofschip. Ook leert het de perso
+X-EN | twee-en | Getallen tot duizend schrijf je aan elkaar. In twee-en komen twee e's tegen elkaar. Dan krijgt de tweede e een trema: tweeëntwintig.
 XXXYJE | : -er | Het klinkt aan het eind hetzelfde: -er.
 XXXYJE | komt -er | Bij een kort woord zoals big komt -er achter het woord. De g wordt dubbel: bigger.
 XXXYJE | op -er | Ster en ver rijmen: ze eindigen allebei op -er.

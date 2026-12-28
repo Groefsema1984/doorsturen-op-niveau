@@ -21,6 +21,10 @@ const SCHIL_TESTVAKKEN = [
   { id: 'digitaal', van: 3, tot: 8, naam: 'Digitaal', k: '#9A2F86', ic: '💻', url: 'https://op-niveau.nl/digitaal/', delen: ['Systemen', 'Data en AI', 'Programmeren', 'Maken', 'Informatie', 'Veilig'] },
   { id: 'economie', van: 5, tot: 11, naam: 'Economie', k: '#5E6B12', ic: '📈', url: 'https://op-niveau.nl/economie/', delen: ['Kiezen', 'Geld', 'Werk', 'Wereld', 'Markt', 'Overheid'] }
 ];
+// Vaste volgorde op het startscherm (Sander 28-12): basis eerst, Typen als laatste. Alleen voor de weergave:
+// SCHIL_VAKKEN zelf blijft zoals hij is, zodat de Slimme Start bij gelijke stand hetzelfde vak kiest als voorheen.
+const SCHIL_VOLGORDE = ['rekenen', 'taal', 'lezen', 'engels', 'natuur', 'geschiedenis', 'topo', 'burgerschap', 'verkeer', 'economie', 'digitaal', 'typen'];
+const schilOpVolgorde = l => l.slice().sort((a, b) => { const i = x => { const n = SCHIL_VOLGORDE.indexOf(x.id); return n < 0 ? 99 : n }; return i(a) - i(b) });
 // zoeken op id, ook tussen de testvakken (voor wat de server terugstuurt)
 const schilVakVanId = id => SCHIL_VAKKEN.concat(SCHIL_TESTVAKKEN).find(x => x.id === id);
 function schilTestvakkenBij(){
@@ -62,17 +66,17 @@ function schilRing(naam, i, open, pct){
   const label = esc(naam) + (open ? (heeft ? `: ${p} procent` : '') : ': nog niet open');
   return `<figure class="s-ring"><svg viewBox="0 0 ${W} ${W}" width="${W}" height="${W}" role="img" aria-label="${label}"><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${open ? k : 'var(--on-ring)'}" stroke-opacity="${open ? .3 : 1}" stroke-width="7"/>${boog}${getal}</svg><figcaption>${esc(naam)}</figcaption></figure>`;
 }
-// Voortgang die een vak meegeeft als je terugkomt: ?vg=rekenen~5~42~40.50.30.48~6 (vak, niveau 1-12, procent op weg,
-// procent per onderdeel, hoeveel er klaarstaat om te herhalen).
+// Voortgang die een vak meegeeft als je terugkomt: ?vg=rekenen~5~42~40.50.30.48~6~120 (vak, niveau 1-12, procent op weg,
+// procent per onderdeel, hoeveel er klaarstaat om te herhalen, en eventueel het aantal antwoorden in dat vak).
 // Alleen getallen, geen naam; bewaard op dit apparaat in localStorage 'opn-voortgang'.
 function schilVoortgang(){
   let o = {};
   try { o = JSON.parse(localStorage.getItem('opn-voortgang') || '{}') || {} } catch (e) {}
-  const m = /[?&]vg=([a-z]+)~(\d{1,2})~(\d{1,3})~([\d.]*)(?:~(\d{1,3}))?/.exec(location.search), v = m && schilVakVanId(m[1]);
+  const m = /[?&]vg=([a-z]+)~(\d{1,2})~(\d{1,3})~([\d.]*)(?:~(\d{1,3}))?(?:~(\d{1,5}))?/.exec(location.search), v = m && schilVakVanId(m[1]);
   if (v) {
     const n = +m[2], d = m[4] ? m[4].split('.').slice(0, v.delen.length).map(x => Math.min(100, +x || 0)) : [];
     if (v) schilDemoGeopend(v.id);   // demo: dit vak is na Opnieuw beginnen al geopend
-    if (n >= 1 && n <= 12) { o[v.id] = { n, p: Math.min(100, +m[3]), d, h: +m[5] || 0, t: Date.now() }; try { localStorage.setItem('opn-voortgang', JSON.stringify(o)) } catch (e) {} }
+    if (n >= 1 && n <= 12) { o[v.id] = { n, p: Math.min(100, +m[3]), d, h: +m[5] || 0, a: +m[6] || (o[v.id] && o[v.id].a) || 0, t: Date.now() }; try { localStorage.setItem('opn-voortgang', JSON.stringify(o)) } catch (e) {} }
     try { history.replaceState(null, '', location.pathname + location.search.replace(/[?&]vg=[^&]*/, '').replace(/^&/, '?') + location.hash) } catch (e) {}
   }
   return o;
@@ -97,7 +101,7 @@ async function schilStandOphalen(){
       const n = +x.n; if (!(n >= 1 && n <= 12)) continue;
       if (o[id] && (+o[id].t || 0) > (+x.t || 0)) continue;   // wat hier net is teruggemeld, is nieuwer
       const d = Array.isArray(x.d) ? x.d.slice(0, v.delen.length).map(y => Math.max(0, Math.min(100, +y || 0))) : [];
-      o[id] = { n, p: Math.max(0, Math.min(100, +x.p || 0)), d, h: +x.h || 0, t: +x.t || Date.now() }; anders = true;
+      o[id] = { n, p: Math.max(0, Math.min(100, +x.p || 0)), d, h: +x.h || 0, a: +x.a || (o[id] && o[id].a) || 0, t: +x.t || Date.now() }; anders = true;
     }
     if (anders) { localStorage.setItem('opn-voortgang', JSON.stringify(o)); if (!location.hash && document.getElementById('sKop')) schilScherm() }
   } catch (e) {} finally { SCHIL_STAND_BEZIG = false }
@@ -299,6 +303,65 @@ function schilMakerHash(u){
 // Slimme Start voor alle vakken: 10 minuten herhalen in het vak waar het meeste klaarstaat om te herhalen,
 // daarna 10 minuten nieuwe stof in een ander vak (het vak waarin het langst niet is geoefend). Eén vak open: beide delen daarin.
 const schilPastBijGroep = (v, g) => !g || (g >= (v.van || 3) && g <= (v.tot || 14));
+// ---------- Verdeling van de nieuwe stof over de vakken (Sander 28-12, "met bijsturen per kind"; advies Onderwijskwaliteit) ----------
+// Per week 10 blokjes nieuwe stof, per groep verdeeld over Lezen, Taal, Rekenen, Engels, Wereld en Overig. Alleen open vakken tellen;
+// het gewicht van een dicht vak gaat naar verhouding naar de open vakken. Typen telt niet mee (cursus). Deel 1 (herhalen) blijft zoals het was.
+const SCHIL_SOORT = { lezen: 'L', taal: 'T', rekenen: 'R', engels: 'E', geschiedenis: 'W', natuur: 'W', topo: 'W', burgerschap: 'O', verkeer: 'O', digitaal: 'O', economie: 'O' };
+function schilSlimGewicht(g){
+  if (g && g <= 4) return { L: 4, T: 2, R: 3, E: 0, W: 1, O: 0 };
+  if (g && g <= 6) return { L: 3, T: 2, R: 3, E: 1, W: 1, O: .5 };   // Overig 1x per 2 weken
+  if (g && g <= 8) return { L: 2, T: 2, R: 3, E: 1, W: 1, O: 1 };
+  if (g >= 9) return { L: 3, T: 2, R: 2, E: 1, W: 1, O: 1 };
+  return { L: 3, T: 2, R: 3, E: 1, W: 1, O: .5 };   // groep onbekend: zoals groep 5-6
+}
+// Welk vak de Slimme Start kreeg, per dag en deel; alleen op dit apparaat, 14 dagen (Sander 28-12 punt 5)
+function schilSlimVakLog(){ try { const l = JSON.parse(localStorage.getItem('opn-slimvak') || '[]'); return Array.isArray(l) ? l.filter(x => x && typeof x.v === 'string') : [] } catch (e) { return [] } }
+function schilSlimVakBewaar(deel, id){
+  try {
+    const d = schilDatum(0), weg = {}; for (let i = 0; i < 14; i++) weg[schilDatum(-i)] = 1;
+    const l = schilSlimVakLog().filter(x => weg[x.d]);
+    if (!l.some(x => x.d === d && x.deel === deel && x.v === id)) l.push({ d, deel, v: id });
+    localStorage.setItem('opn-slimvak', JSON.stringify(l.slice(-80)));
+  } catch (e) {}
+}
+// Doelaandeel per open vak (som 1). Bijsturen per kind pas na 20 antwoorden in dat vak (VG.a): het vak met de grootste
+// achterstand onder het verwachte niveau +1, een vak minstens 1 niveau erboven -1. Plafond: één vak nooit meer dan de helft.
+function schilSlimAandeel(lijst, VG, g){
+  const W = schilSlimGewicht(g), w = {}, per = {};
+  for (const v of lijst) { const s = SCHIL_SOORT[v.id]; if (s) per[s] = (per[s] || 0) + 1 }
+  for (const v of lijst) { const s = SCHIL_SOORT[v.id]; w[v.id] = s ? (W[s] || 0) / per[s] : 0 }
+  const verwacht = g ? g - 2 : 0, rijp = lijst.filter(v => VG[v.id] && (+VG[v.id].a || 0) >= 20);
+  if (verwacht && rijp.length > 1) {
+    const ach = v => verwacht - ((+VG[v.id].n || 0) + (+VG[v.id].p || 0) / 100);
+    const zwak = rijp.slice().sort((a, b) => ach(b) - ach(a))[0];
+    if (zwak && ach(zwak) > 0) w[zwak.id] += 1;
+    for (const v of rijp) if (v !== zwak && ach(v) <= -1) w[v.id] = Math.max(0, w[v.id] - 1);   /* sterk = minstens 1 niveau boven groep-2 (keuring 16) */
+  }
+  let som = lijst.reduce((a, v) => a + w[v.id], 0);
+  if (!som) { for (const v of lijst) w[v.id] = 1; som = lijst.length }
+  const a = {}; for (const v of lijst) a[v.id] = w[v.id] / som;
+  if (lijst.length > 1) for (let k = 0; k < 4; k++) {   // plafond 50%, het teveel naar verhouding naar de rest
+    const over = lijst.filter(v => a[v.id] > .5 + 1e-9); if (!over.length) break;
+    let teveel = 0; for (const v of over) { teveel += a[v.id] - .5; a[v.id] = .5 }
+    const rest = lijst.filter(v => a[v.id] < .5 - 1e-9), rs = rest.reduce((x, v) => x + a[v.id], 0);
+    for (const v of rest) a[v.id] += rs ? teveel * a[v.id] / rs : teveel / rest.length;
+  }
+  return a;
+}
+// Kiest het vak voor deel 2 (nieuwe stof): eerst een open vak dat 14 dagen niet aan de beurt was (vloer 1x per 2 weken,
+// alleen vakken met een gewicht), anders het vak dat het verst achterloopt op zijn aandeel van de laatste 7 dagen.
+function schilSlimNieuwVak(kies, alle, VG, g, t){
+  const lijst = alle.filter(v => v.id !== 'typen'); if (!lijst.length) return null;
+  const mag = kies.filter(v => v.id !== 'typen'); if (!mag.length) return null;
+  const a = schilSlimAandeel(lijst, VG, g), log = schilSlimVakLog().filter(x => x.deel === 'nieuw');
+  const week = {}; for (let i = 0; i < 7; i++) week[schilDatum(-i)] = 1;
+  const twee = {}; for (let i = 0; i < 14; i++) twee[schilDatum(-i)] = 1;
+  const n7 = id => log.filter(x => x.v === id && week[x.d]).length, n14 = id => log.filter(x => x.v === id && twee[x.d]).length;
+  const totaal = log.filter(x => week[x.d]).length + 1;
+  const vloer = mag.filter(v => a[v.id] > 0 && !n14(v.id)).sort((x, y) => (a[y.id] - a[x.id]) || (t(x) - t(y)));
+  if (vloer.length && log.length >= lijst.length) return vloer[0];   // pas als er al een paar blokjes zijn geweest
+  return mag.slice().sort((x, y) => ((a[y.id] * totaal - n7(y.id)) - (a[x.id] * totaal - n7(x.id))) || (t(x) - t(y)))[0];
+}
 function schilSlimPlan(OPEN, VG){
   const g = schilGroep();
   let open = SCHIL_VAKKEN.filter(v => OPEN[v.id] && schilPastBijGroep(v, g));
@@ -328,7 +391,10 @@ function schilSlimPlan(OPEN, VG){
     const ander = kies.filter(v => v !== een && h(v) > 0).sort((a, b) => (h(b) - h(a)) || (t(a) - t(b)))[0];
     if (ander) een = ander;
   }
-  const twee = kies.filter(v => v !== een).sort((a, b) => t(a) - t(b))[0] || open.filter(v => v !== een).sort((a, b) => t(a) - t(b))[0] || een;
+  /* aandeel over alle open vakken (ook het herhaalvak van vandaag), kiezen uit de andere */
+  const twee = schilSlimNieuwVak(kies.filter(v => v !== een), open, VG, g, t) || schilSlimNieuwVak(open.filter(v => v !== een), open, VG, g, t)
+    || kies.filter(v => v !== een).sort((a, b) => t(a) - t(b))[0] || open.filter(v => v !== een).sort((a, b) => t(a) - t(b))[0] || een;
+  schilSlimVakBewaar('herhaal', een.id); schilSlimVakBewaar('nieuw', twee.id);
   try { localStorage.setItem('opn-slimdag', JSON.stringify({ d: schilDatum(0), een: een.id, twee: twee.id, gehad })) } catch (e) {}
   return { een, twee };
 }
@@ -476,8 +542,17 @@ function schilSlimVerder(OPEN){
   }
   try { localStorage.setItem('opn-slimrest', JSON.stringify({ d: schilDatum(0), deel: 'nieuw', geschat: true })) } catch (e) {}   /* deel 2 loopt; app dicht = later verder (SR1) */
   const h = schilMetParam(schilVakUrl(OPEN[plan.v], false), 'slim=10&deel=nieuw'); schilDemoGeopend(plan.v);
+  schilSlimVerderScherm(plan.v, h);   /* nooit een leeg scherm (melding Sander 28-12): laadt het tweede vak niet, dan staat hier een knop */
   location.replace(h);
   return true;
+}
+// Scherm terwijl deel 2 opent: meteen een knop naar het tweede vak en een weg terug, voor als het laden blijft steken.
+function schilSlimVerderScherm(id, h){
+  const v = SCHIL_VAKKEN.find(x => x.id === id), naam = v ? v.naam : 'het volgende vak', esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  try {
+    app(`<section class="s-welkom s-verder"><h1 id="sKop">Deel 2: ${esc(naam)}</h1><p class="zacht">Even geduld, ${esc(naam)} gaat open.</p>
+      <p><a class="knop s-verderknop" href="${esc(h)}">Ga naar ${esc(naam)} →</a></p><p><a href="${esc(location.pathname + (winkelApp() ? '?winkel=1' : ''))}">← Alle vakken</a></p></section>`);
+  } catch (e) {}
 }
 function schilKlokSvg(){
   return '<svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="22" r="14" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M20 22V14M20 22l6 4" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M15 4h10" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M20 8 A14 14 0 0 1 34 22 L20 22 Z" fill="currentColor" opacity=".45"/></svg>';
@@ -546,7 +621,7 @@ function schilKerst(){
 // Een oefentoets van Op Niveau, geen officiële doorstroomtoets; voorspelt geen advies. Zonder account, niets bewaard.
 // In de winkel-app krijgt de pagina ?app=1 mee: dan geen menu, prijzen of aanmeldknop, en onderaan terug naar alle vakken.
 const schilOt8Url = () => (SITE === '..' ? '../' : 'https://op-niveau.nl/') + 'oefentoets-groep-8/' + (winkelApp() || schilGeinstalleerd() ? '?app=1' : '');
-const schilOt8Tekst = '28 vragen over rekenen, taal en lezen. Duurt ongeveer 30 minuten.';
+const schilOt8Tekst = 'Twee delen: rekenen (24 vragen) en taal met lezen (36 vragen). Elk deel maak je los.';
 function schilOt8Blok(){
   if (schilDemo() || schilGroep() !== 8) return '';
   return `<a class="s-kerst s-ot8" id="sOt8" href="${esc(schilOt8Url())}">
@@ -670,7 +745,7 @@ function schilDemoBalk(){
 function schilDemoLeeg(){
     const dm = schilDemo(), open = schilOpen(), nu = Date.now(), links = {};
     try {
-      ['opn-voortgang', 'opn-slimplan', 'opn-koppel-sleutels', 'opn-slimweek', 'opn-slimteller', 'opn-slimlaatst', 'opn-slimdag', 'opn-slimbezig', 'opn-slimrest', 'opn-slimvakbezig', 'opn-slimvakster', 'opn-slimvakrest'].forEach(k => localStorage.removeItem(k));
+      ['opn-voortgang', 'opn-slimplan', 'opn-koppel-sleutels', 'opn-slimweek', 'opn-slimteller', 'opn-slimlaatst', 'opn-slimdag', 'opn-slimbezig', 'opn-slimrest', 'opn-slimvakbezig', 'opn-slimvakster', 'opn-slimvakrest', 'opn-slimvak'].forEach(k => localStorage.removeItem(k));
       for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (k && k.indexOf('opn-test-') === 0) localStorage.removeItem(k) }
       // Begrijpend Lezen bewaart op deze site zelf (opn-bl): een proefleerling daar meteen leegmaken
       const bl = JSON.parse(localStorage.getItem('opn-bl') || 'null'); if (bl && bl.gezin && bl.gezin.naam === 'Demo') localStorage.removeItem('opn-bl');
@@ -711,7 +786,7 @@ function schilScherm(){
     ${schilOt8Blok()}
     ${DM ? '' : feest}
     <h2 class="s-tussen">Vakken</h2>
-    <div class="s-vakken">${SCHIL_VAKKEN.map(v => { const open = !!OPEN[v.id], g = open ? VG[v.id] : null; return `<div class="s-vak${open ? ' open' : ''}" data-css="--vk:${v.k}">
+    <div class="s-vakken">${schilOpVolgorde(SCHIL_VAKKEN).map(v => { const open = !!OPEN[v.id], g = open ? VG[v.id] : null; return `<div class="s-vak${open ? ' open' : ''}" data-css="--vk:${v.k}">
       <button class="s-vakknop" data-v="${v.id}"><span class="s-vakkop"><img class="s-ic" src="../huisstijl/logo/vak/${v.id}.svg?v=3" alt="" width="48" height="48"><span><b>${esc(v.naam)}</b><small>${open ? schilNiveau(g) : '<svg class="s-slot" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="2.5" y="7" width="11" height="8" rx="2" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg> ' + (VG[v.id] && VG[v.id].n && v.id !== 'typen' ? `Instaptoets: niveau ${VG[v.id].n}` : v.id === 'typen' ? 'Gratis proefles' : 'Gratis instaptoets')}</small></span>${open ? '<span class="s-pijl" aria-hidden="true">→</span>' : ''}</span>
       ${g && g.n < 12 ? `<span class="s-balk" aria-hidden="true"><i data-css="width:${Math.round(g.p)}%"></i></span>` : ''}
       <span class="s-ringen${v.delen.length > 5 ? ' vijf zes' : v.delen.length > 4 ? ' vijf' : ''}">${v.delen.map((d, i) => schilRing(d, i, open, g ? g.d[i] : undefined)).join('')}</span></button>
@@ -748,6 +823,10 @@ function schilScherm(){
   // vanaf de demopagina een vaktegel gekozen (?open=rekenen): meteen door naar dat vak
   const om = /[?&]open=([a-z]+)/.exec(location.search);
   if (om && OPEN[om[1]]) { try { history.replaceState(null, '', location.pathname) } catch (e) {} const h = schilVakUrl(OPEN[om[1]], false); schilDemoGeopend(om[1]); location.href = h; return }
+  // vanaf de uitslag van de oefentoets (?vak=rekenen): het vak openen als het open is, anders de gratis instaptoets ervan aanbieden
+  const vm = /[?&]vak=([a-z]+)/.exec(location.search), vv = vm && SCHIL_VAKKEN.find(x => x.id === vm[1] && !x.later);
+  if (vm) { try { history.replaceState(null, '', location.pathname + (winkelApp() ? '?winkel=1' : '')) } catch (e) {} }
+  if (vv && !DM) { if (OPEN[vv.id]) { location.href = schilVakUrl(OPEN[vv.id], false); return } schilDicht(vv.id); return }
   if (/[?&]toets=groep8\b/.test(location.search) && !DM) { try { history.replaceState(null, '', location.pathname + (winkelApp() ? '?winkel=1' : '')) } catch (e) {} schilOt8Keuze(); return }
   if (/[?&]gekoppeld=/.test(location.search)) { melding('Je vakken staan klaar!'); try { history.replaceState(null, '', location.pathname + (winkelApp() ? '?winkel=1' : '')) } catch (e) {} }
 }
@@ -921,8 +1000,16 @@ function route(){
   schilSluit();
   const sp = /^#(kerst|nieuwjaar|tieners)$/.exec(location.hash);
   document.body.classList.remove('k-klas');
-  if (sp) { kiesSpecial(sp[1]); if (!SES) kerstIntro() } else { SES = null; kiesSpecial('kerst'); schilScherm() }
+  if (sp) { kiesSpecial(sp[1]); if (!SES) kerstIntro() } else { SES = null; kiesSpecial('kerst'); schilSchermVeilig() }
 }
+// Startscherm opbouwen; gaat er iets mis, dan nooit een leeg scherm maar een knop om opnieuw te laden (melding Sander 28-12)
+function schilSchermVeilig(){
+  try { schilScherm() } catch (e) {
+    try { app(`<section class="s-welkom"><h1 id="sKop">Alle vakken</h1><p class="zacht">Er ging iets mis bij het openen.</p><p><button class="knop" type="button" onclick="location.replace(location.pathname + (winkelApp() ? '?winkel=1' : ''))">Opnieuw laden</button></p></section>`) } catch (e2) {}
+  }
+}
+/* terug uit een vak (iPad bewaart de pagina): staat er niets in beeld, dan het startscherm opnieuw opbouwen */
+window.addEventListener('pageshow', e => { const m = document.getElementById('app'); if (e.persisted && m && !m.textContent.trim() && !location.hash) schilSchermVeilig() });
 window.addEventListener('hashchange', route);
 // In de winkel-app: een koppellink (opniveau://koppel#... of vanaf versie 1.2 de gewone link op-niveau.nl/koppel.html#...) opent de koppelpagina in de app.
 (function(){
