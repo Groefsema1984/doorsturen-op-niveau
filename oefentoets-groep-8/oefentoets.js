@@ -61,6 +61,12 @@
       }).join('') + '</p>';
     }).join('') + '</div>';
   }
+  // de figuur (kaart, tabel, grafiek) van een vraag, voor het rapport en de print (keuring 16, 28-12)
+  function figuur(q) {
+    var d = document.createElement('div'), uit = ''; d.innerHTML = String(q.vraag || '');
+    [].forEach.call(d.querySelectorAll('.bron,.fig,svg,.vtabel'), function (e) { if (!e.parentElement || !e.parentElement.closest('.bron,.fig,.vtabel')) uit += e.outerHTML });
+    return uit + (q.fig || '');
+  }
   function alleenVraag(html) {
     var d = document.createElement('div'); d.innerHTML = String(html || '').replace(/<span class="gat"><\/span>/g, '___').replace(/<br\s*\/?>|<div/g, function (m) { return m === '<div' ? ' <div' : ' ' });
     [].forEach.call(d.querySelectorAll('.bron,.fig,svg,.vtabel,table'), function (e) { e.remove() });
@@ -184,10 +190,12 @@
     // oefenpunten: eerst die van foute basisvragen, dan die van foute pittige vragen
     Object.keys(per).forEach(function (od) { var r = per[od]; r.punten = r.pb.concat(r.pp.filter(function (p) { return r.pb.indexOf(p) < 0 })); delete r.pb; delete r.pp });
     KLAAR[S.deel] = { tijd: Date.now() - S.start, per: per, alle: alle };
+    // Na elk deel dezelfde uitslagpagina; het oefenplan komt pas als beide delen klaar zijn (Sander 28-12)
+    S = null; return ouderblad();
     var h = '<article class="verhaal ot-uitslag"><h2>' + DELEN[S.deel].titel + ': klaar!</h2><p>' + (APP ? 'Je was ' : 'Uw kind was ') + minuten(KLAAR[S.deel].tijd) + ' bezig.</p>';
     h += onderdelen(per);
     h += '<section class="ot-rapport"><h2>' + (fout.length ? 'Bekijk wat nog niet goed ging' : 'Alle vragen goed. Knap gedaan!') + '</h2>' +
-      (fout.length ? '<ol class="ot-fouten" id="otLijst">' + fout.map(kaart).join('') + '</ol>' : '<ol class="ot-fouten" id="otLijst" hidden></ol>') +
+      '<p class="zacht klein">Tik op een onderdeel om de uitwerkingen te zien.</p><div id="otLijst">' + groepen(per, fout, fout, false) + '</div>' +
       '<p class="knoppen"><button type="button" class="on-knop on-knop-rand" id="otAlles">Bekijk alle ' + alle.length + ' vragen</button></p></section>';
     h += planHtml(per);
     h += '<p class="knoppen">' + (APP ? '<button type="button" class="on-knop on-knop-actie" id="otBlad">Bekijk en bewaar het rapport</button>' : '<button type="button" class="on-knop on-knop-actie" id="otBlad">Bewaar of print het rapport</button>') +
@@ -198,18 +206,32 @@
     h += '</article>';
     S = null; scherm(h);
     $('#otBlad').onclick = ouderblad;
-    var allesAan = false;
-    $('#otAlles').onclick = function () {
-      allesAan = !allesAan; var l = $('#otLijst'); l.hidden = false;
-      l.innerHTML = (allesAan ? alle : fout).map(kaart).join('');
-      this.textContent = allesAan ? 'Toon alleen wat nog niet goed ging' : 'Bekijk alle ' + alle.length + ' vragen';
-    };
+    wisselAlles($('#otAlles'), per, alle, fout);
     $('#otDelen').onclick = function () { var ander = KLAAR[1] && !KLAAR[2] ? 2 : KLAAR[2] && !KLAAR[1] ? 1 : 0; if (ander) begin(ander); else start() };
     var am = $('#otAanmelden'); if (am) am.onclick = function () { tel('oefentoets-groep-8-aanmelden') };
   }
+  // Uitwerkingen per onderdeel om uit te klappen (Sander 28-12), zodat uitslag en oefenplan overzichtelijk blijven.
+  function groepen(per, lijst, fout, allesZien) {
+    return ['rekenen', 'lezen', 'taal'].filter(function (od) { return per[od] }).map(function (od) {
+      var l = lijst.filter(function (f) { return f.x.od === od }), nf = fout.filter(function (f) { return f.x.od === od }).length;
+      var kop = NAAM[od] + ': ' + (allesZien ? l.length + ' vragen' : nf ? nf + (nf === 1 ? ' vraag' : ' vragen') + ' nog niet goed' : 'alles goed');
+      return '<details class="ot-uwgroep" data-od="' + od + '"' + (l.length ? '' : ' data-leeg="1"') + '><summary><span>' + esc(kop) + '</span><span class="ot-uwopen">' + (l.length ? 'Bekijk de uitwerkingen' : '') + '</span></summary>' +
+        (l.length ? '<ol class="ot-fouten">' + l.map(kaart).join('') + '</ol>' : '') + '</details>';
+    }).join('');
+  }
+  function wisselAlles(knop, per, alle, fout) {
+    var aan = false;
+    knop.onclick = function () {
+      aan = !aan; var l = $('#otLijst'), open = [].map.call(l.querySelectorAll('details[open]'), function (d) { return d.dataset.od });
+      l.innerHTML = groepen(per, aan ? alle : fout, fout, aan);
+      [].forEach.call(l.querySelectorAll('details'), function (d) { if (aan || open.indexOf(d.dataset.od) >= 0) d.open = true });
+      knop.textContent = aan ? 'Toon alleen wat nog niet goed ging' : 'Bekijk alle ' + alle.length + ' vragen';
+    };
+  }
+  window.onbeforeprint = function () { [].forEach.call(document.querySelectorAll('details.ot-uwgroep'), function (d) { d.open = true }) };
   // ---------- één vraag in het rapport: jouw antwoord, het goede antwoord, waarom niet en hoe het wel moet ----------
   function uitwerking(f) {
-    var x = f.x, q = x.q, u = { vraag: x.od === 'lezen' ? q.v : alleenVraag(q.vraag), jouw: jouwTekst(x, f.a), goed: goedTekst(x), waarom: '', bij: '', kop: '', stappen: [] };
+    var x = f.x, q = x.q, u = { fig: x.od === 'lezen' ? '' : figuur(q), vraag: x.od === 'lezen' ? q.v : alleenVraag(q.vraag), jouw: jouwTekst(x, f.a), goed: goedTekst(x), waarom: '', bij: '', kop: '', stappen: [] };
     if (!f.ok && x.od !== 'lezen' && q.vorm === 'mc' && typeof f.a === 'number' && q.opties[f.a]) u.waarom = kaal(q.opties[f.a].fb || '');
     if (x.od === 'lezen') { u.kop = 'Uitleg'; u.stappen = [kaal(q.uitleg)]; if (q.bij && x.tk.al[q.bij[0]]) u.bij = x.tk.al[q.bij[0]][q.bij[1]] }
     else { u.kop = x.od === 'rekenen' ? 'Zo reken je het uit' : 'Zo doe je het'; u.stappen = (q.stappen || []).map(kaal) }
@@ -220,7 +242,7 @@
   function kaart(f) {
     var x = f.x, q = x.q, u = uitwerking(f);
     return '<li class="ot-uw' + (f.ok ? ' ot-uw-ok' : '') + '"><p class="ot-uw-kop"><span class="ot-uw-nr">Vraag ' + f.nr + '</span> ' + NAAM[x.od] + (x.tk ? ' · ' + esc(x.tk.titel) : '') + ' · ' + (q.soort === 'basis' ? 'basisvraag' : 'pittige vraag') + '</p>' +
-      '<p class="ot-uw-v">' + esc(u.vraag) + '</p>' +
+      '<p class="ot-uw-v">' + esc(u.vraag) + '</p>' + (u.fig ? '<div class="ot-uw-fig">' + u.fig + '</div>' : '') +
       (f.ok ? '<div class="ot-uw-ant ot-uw-een"><p class="ot-uw-goed"><span>✓ Jouw antwoord is goed</span>' + esc(u.jouw) + '</p></div>'
         : '<div class="ot-uw-ant"><p class="ot-uw-jij"><span>✗ Jouw antwoord</span>' + esc(u.jouw) + '</p><p class="ot-uw-goed"><span>✓ Goed antwoord</span>' + esc(u.goed) + '</p></div>') +
       (u.waarom ? '<p class="ot-uw-waarom"><b>Waarom niet?</b> ' + esc(u.waarom) + '</p>' : '') +
@@ -248,18 +270,23 @@
   var STAPPEN = [['Doe de instaptoets', 'Gratis en zonder account, één keer per vak. Je ziet op welk niveau je zit.'],
     ['Oefen op jouw niveau', 'Elke dag kort. Bij een fout krijg je uitleg. Gaat het goed, dan worden de vragen moeilijker.'],
     ['Herhaal op tijd', 'De app onthoudt wat je nog moet herhalen, zodat je het niet vergeet.']];
-  function onderdelen(per) {
+  function onderdelen(per, nogDeel) {
+    var nog = nogDeel ? '<section class="ot-od ot-od-nog"><p class="ot-od-kop"><span class="ot-od-naam">' + (nogDeel === 2 ? 'Lezen en Taalverzorging' : 'Rekenen') + '</span></p><p>Dit deel heb je nog niet gemaakt. Daarna krijg je jouw oefenplan.</p>' +
+      '<p class="knoppen"><button type="button" class="on-knop on-knop-actie" data-deel="' + nogDeel + '">Doe de oefentoets ' + (nogDeel === 2 ? 'Lezen en Taalverzorging' : 'Rekenen') + '</button></p></section>' : '';
     return '<div class="ot-scores">' + model(per).ods.map(function (o) {
       return '<section class="ot-od ot-st-' + o.st + '"><p class="ot-od-kop"><span class="ot-od-naam">' + o.naam + '</span><span class="ot-badge">' + o.oordeel + '</span></p>' +
         '<div class="ot-tel"><p><b>' + o.basis[0] + '</b> van ' + o.basis[1] + ' <span>basisvragen goed</span></p><p><b>' + o.pittig[0] + '</b> van ' + o.pittig[1] + ' <span>pittige vragen goed</span></p></div>' +
         (o.punten.length ? '<p class="ot-pkop">Oefenpunten</p><ul class="ot-punten">' + o.punten.map(function (p) { return '<li>' + esc(p) + '</li>' }).join('') + '</ul>' : '<p>Alle vragen van dit onderdeel goed.</p>') + '</section>';
-    }).join('') + '</div>';
+    }).join('') + nog + '</div>';
   }
-  function planHtml(per) {
+  function planHtml(per, onder) {
     var m = model(per);
     return '<section class="ot-plan"><h3>Jouw oefenplan</h3><ol>' + m.plan.map(function (t) { return '<li>' + esc(t) + '</li>' }).join('') + '</ol>' +
-      (APP ? '<p class="ot-plan-knop">' + m.ods.map(function (o) { return '<a class="on-knop on-knop-rand" href="../app/?vak=' + o.od + '">Instaptoets ' + VAK[o.od] + '</a>' }).join('') + '</p>' : '') + '</section>' +
-      '<section class="ot-hoe"><h3>Zo werkt Op Niveau</h3><ol class="ot-stap3">' + STAPPEN.map(function (s) { return '<li><b>' + s[0] + '</b>' + s[1] + '</li>' }).join('') + '</ol></section>';
+      (onder ? '<p class="ot-plan-onder">Onderaan deze pagina staan je uitwerkingen. Per vraag zie je wat je goed en fout deed, met uitleg hoe het moet.</p>' : '') +
+      (APP ? '<p class="ot-plan-knop">' + m.ods.map(function (o) { return '<a class="on-knop on-knop-rand" href="../app/?vak=' + o.od + '">Instaptoets ' + VAK[o.od] + '</a>' }).join('') + '</p>' : '') + '</section>' + hoeHtml();
+  }
+  function hoeHtml() {
+    return '<section class="ot-hoe"><h3>Zo werkt Op Niveau</h3><ol class="ot-stap3">' + STAPPEN.map(function (s) { return '<li><b>' + s[0] + '</b>' + s[1] + '</li>' }).join('') + '</ol></section>';
   }
   var OUDER = 'Voor de ouder: om verder te oefenen maakt u een account op op-niveau.nl. De eerste 7 dagen zijn gratis.';
   var LET = 'Dit is een oefentoets van Op Niveau. Hij voorspelt niet je schooladvies en is niet de echte doorstroomtoets.';
@@ -269,28 +296,37 @@
   var BLAD = null;
   function ouderblad() {
     var per = {}, tijd = [];
-    [1, 2].forEach(function (n) { if (KLAAR[n]) { Object.keys(KLAAR[n].per).forEach(function (od) { per[od] = KLAAR[n].per[od] }); tijd.push('deel ' + n + ' in ' + minuten(KLAAR[n].tijd)) } });
+    [1, 2].forEach(function (n) { if (KLAAR[n]) { Object.keys(KLAAR[n].per).forEach(function (od) { per[od] = KLAAR[n].per[od] }); tijd.push((n === 1 ? 'Rekenen' : 'Lezen en Taalverzorging') + ' in ' + minuten(KLAAR[n].tijd)) } });
     var nog = [1, 2].filter(function (n) { return !KLAAR[n] });
     var vandaag = new Date().toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
-    var sub = vandaag + ' · gemaakt: ' + tijd.join(' en ') + '.' + (nog.length ? ' Deel ' + nog[0] + ' is nog niet gemaakt.' : '');
+    var sub = vandaag + ' · gemaakt: ' + tijd.join(' en ') + '.' + (nog.length ? ' ' + (nog[0] === 1 ? 'Rekenen' : 'Lezen en Taalverzorging') + ' is nog niet gemaakt.' : '');
     var fouten = []; [1, 2].forEach(function (n) { if (KLAAR[n]) KLAAR[n].alle.forEach(function (f) { if (!f.ok) fouten.push(f) }) });
     BLAD = { per: per, sub: sub, fouten: fouten };
-    var h = '<article class="verhaal ot-blad"><p class="knoppen ot-geenprint"><button type="button" class="on-knop on-knop-actie" id="otPrint">Bewaar of print</button><button type="button" class="on-knop on-knop-rand" id="otTerug">Terug</button></p><div id="otBewaar" class="ot-geenprint"></div><div class="ot-bladkop"><p class="ot-bladmerk">Op Niveau</p><h2>Uitslag oefentoets groep 8</h2><p>' + esc(sub) + '</p></div>' +
-      onderdelen(per) + planHtml(per) +
+    var alle = []; [1, 2].forEach(function (n) { if (KLAAR[n]) KLAAR[n].alle.forEach(function (f) { alle.push(f) }) });
+    var h = '<article class="verhaal ot-blad"><div id="otBewaar" class="ot-geenprint"></div><div class="ot-bladkop"><div class="ot-bladtop"><img class="ot-bladlogo" src="../huisstijl/logo/woordmerk-algemeen-licht.svg" alt="Op Niveau" width="174" height="43"><span class="ot-bladsite">op-niveau.nl</span></div><h2>' + (nog.length ? (nog[0] === 2 ? 'Uitslag Rekenen' : 'Uitslag Lezen en Taalverzorging') : 'Uitslag oefentoets groep 8') + '</h2><p class="ot-bladsub">Oefentoets voor de doorstroomtoets</p><p>' + esc(sub) + '</p><div class="ot-regenboog"></div></div>' +
+      onderdelen(per, nog[0]) + (nog.length ? hoeHtml() : planHtml(per, true)) +
       '<div class="ot-ouder"><div class="ot-ouderqr">' + qrSvg() + '</div><p>' + esc(OUDER) + ' Scan de code met de camera van uw telefoon.</p></div>' +
+      '<section class="ot-rapport ot-geenprint"><h2>' + (fouten.length ? 'Jouw uitwerkingen' : 'Alle vragen goed. Knap gedaan!') + '</h2><p class="zacht klein">Tik op een onderdeel om de uitwerkingen te zien.</p><div id="otLijst">' + groepen(per, fouten, fouten, false) + '</div>' +
+      '<p class="knoppen"><button type="button" class="on-knop on-knop-rand" id="otAlles">Bekijk alle ' + alle.length + ' vragen</button></p></section>' +
+      (fouten.length ? '<section class="ot-bladfouten ot-alleenprint"><h2>Uitwerkingen: wat nog niet goed ging</h2><ol class="ot-fouten">' + fouten.map(kaart).join('') + '</ol></section>' : '') +
       '<p class="ot-let">' + LET + '</p>' +
-      (fouten.length ? '<section class="ot-bladfouten"><h2>Uitwerkingen: wat nog niet goed ging</h2><ol class="ot-fouten">' + fouten.map(kaart).join('') + '</ol></section>' : '<p><b>Alle vragen goed. Knap gedaan!</b></p>') +
-      '<p class="knoppen ot-geenprint"><button type="button" class="on-knop on-knop-actie" id="otPrint2">Bewaar of print</button><button type="button" class="on-knop on-knop-rand" id="otTerug2">Terug</button></p></article>';
-    scherm(h);
-    $('#otPrint').onclick = $('#otPrint2').onclick = bewaar;
-    $('#otTerug').onclick = $('#otTerug2').onclick = start;
+      '<div class="ot-bewaarkeuze ot-geenprint"><h3>Bewaar of print</h3><p class="knoppen"><button type="button" class="on-knop on-knop-actie" id="otPrint">Alleen de uitslag en het oefenplan</button>' + (fouten.length ? '<button type="button" class="on-knop on-knop-rand" id="otPrintAlles">Alles, met de uitwerkingen</button>' : '') + '</p></div>' +
+      '<p class="knoppen ot-geenprint"><button type="button" class="on-knop on-knop-rand" id="otTerug">Terug naar de delen</button></p></article>';
+    scherm(h); window.scrollTo(0, 0);
+    $('#otPrint').onclick = function () { bewaar(false) }; var pa = $('#otPrintAlles'); if (pa) pa.onclick = function () { bewaar(true) };
+    [].forEach.call(ot.querySelectorAll('.ot-od-nog [data-deel]'), function (b) { b.onclick = function () { begin(+b.dataset.deel) } });
+    wisselAlles($('#otAlles'), per, alle, fouten);
+    $('#otTerug').onclick = start;
   }
   // ---------- bewaren: printen in de browser; in de winkel-app een plaatje (window.print werkt daar niet) ----------
   var WINKEL = /OpNiveauApp/.test(navigator.userAgent || '');
-  function bewaar() {
-    if (!WINKEL && typeof window.print === 'function') { try { window.print(); return } catch (e) {} }
-    var knop = $('#otPrint'); if (knop) { knop.disabled = true; knop.textContent = 'Even geduld…' }
-    var klaarKnop = function () { if (knop) { knop.disabled = false; knop.textContent = 'Bewaar of print' } };
+  // alles: true = uitslag, oefenplan en alle uitwerkingen; false = alleen uitslag en oefenplan op één blad (keuze Sander 28-12)
+  function bewaar(alles) {
+    BLAD.alles = !!alles;
+    if (!WINKEL && typeof window.print === 'function') { try { document.documentElement.classList.toggle('ot-print-kort', !alles); window.print(); return } catch (e) {} }
+    var knop = $(alles ? '#otPrintAlles' : '#otPrint'), tekst = knop ? knop.textContent : '';
+    if (knop) { knop.disabled = true; knop.textContent = 'Even geduld…' }
+    var klaarKnop = function () { if (knop) { knop.disabled = false; knop.textContent = tekst } };
     var bladen;
     try { bladen = tekenBladen() } catch (e) { klaarKnop(); return toonHulp([]) }
     var urls = bladen.map(function (cv) { return cv.toDataURL('image/png') });
@@ -311,7 +347,7 @@
     var m = model(BLAD.per), t = ['Uitslag oefentoets groep 8 (Op Niveau)', BLAD.sub, ''];
     m.ods.forEach(function (o) { t.push(o.naam + ': ' + o.oordeel + ' (basis ' + o.basis[0] + ' van ' + o.basis[1] + ', pittig ' + o.pittig[0] + ' van ' + o.pittig[1] + ')'); o.punten.forEach(function (p) { t.push('- ' + p) }) });
     t.push('', 'Oefenplan:'); m.plan.forEach(function (p, i) { t.push((i + 1) + '. ' + p) });
-    if (BLAD.fouten.length) { t.push('', 'Uitwerkingen:'); BLAD.fouten.forEach(function (f) { var u = uitwerking(f); t.push('', 'Vraag ' + f.nr + ' (' + NAAM[f.x.od] + '): ' + u.vraag, 'Jouw antwoord: ' + u.jouw, 'Goed antwoord: ' + u.goed); if (u.waarom) t.push('Waarom niet? ' + u.waarom); if (u.bij) t.push('In de tekst staat: ' + citaat(u.bij)); u.stappen.forEach(function (x) { t.push('- ' + x) }) }) }
+    if (BLAD.alles && BLAD.fouten.length) { t.push('', 'Uitwerkingen:'); BLAD.fouten.forEach(function (f) { var u = uitwerking(f); t.push('', 'Vraag ' + f.nr + ' (' + NAAM[f.x.od] + '): ' + u.vraag, 'Jouw antwoord: ' + u.jouw, 'Goed antwoord: ' + u.goed); if (u.waarom) t.push('Waarom niet? ' + u.waarom); if (u.bij) t.push('In de tekst staat: ' + citaat(u.bij)); u.stappen.forEach(function (x) { t.push('- ' + x) }) }) }
     t.push('', OUDER, LET); return t.join('\n');
   }
   function toonHulp(urls) {
@@ -340,6 +376,9 @@
       var u = uitwerking(f), r = [];
       r.push(['700', 19, '#33405F', 'Vraag ' + f.nr + ' · ' + NAAM[f.x.od] + ' · ' + (f.x.q.soort === 'basis' ? 'basisvraag' : 'pittige vraag')]);
       r.push(['700', 22, '#0C1D48', u.vraag]);
+      if (u.fig) { var fd = document.createElement('div'); fd.innerHTML = u.fig; var rijen = fd.querySelectorAll('tr');
+        if (rijen.length && !fd.querySelector('svg')) [].forEach.call(rijen, function (tr) { r.push(['400', 19, '#33405F', [].map.call(tr.children, function (c) { return c.textContent.trim() }).filter(Boolean).join('  |  ')]) });
+        else r.push(['400', 19, '#33405F', '(Bij deze vraag hoort een plaatje. Je ziet het in het rapport op het scherm.)']) }
       r.push(['700', 21, '#8E2A1F', '✗ Jouw antwoord: ' + u.jouw]);
       r.push(['700', 21, '#235A1F', '✓ Goed antwoord: ' + u.goed]);
       if (u.waarom) r.push(['400', 20, '#0C1D48', 'Waarom niet? ' + u.waarom]);
@@ -359,7 +398,8 @@
     return uit;
   }
   // A4 staand op 150 dpi, met de hand getekend (geen html2canvas)
-  function tekenBladen() { var b = [tekenBlad()]; return b.concat(tekenFouten()) }
+  var LOGO = new Image(); LOGO.src = '../huisstijl/logo/woordmerk-algemeen-licht.svg';
+  function tekenBladen() { var b = [tekenBlad()]; return BLAD.alles ? b.concat(tekenFouten()) : b }
   function tekenBlad() {
     var W = 1240, H = 1754, M = 80, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     var c = cv.getContext('2d'), font = (getComputedStyle(document.body).fontFamily || 'sans-serif'), y = 0, m = model(BLAD.per);
@@ -368,10 +408,12 @@
     var schrijf = function (t, x, maxW, lh) { regels(t, maxW).forEach(function (r) { c.fillText(r, x, y); y += lh }) };
     var rond = function (x, yy, w, h, r) { c.beginPath(); c.moveTo(x + r, yy); c.arcTo(x + w, yy, x + w, yy + h, r); c.arcTo(x + w, yy + h, x, yy + h, r); c.arcTo(x, yy + h, x, yy, r); c.arcTo(x, yy, x + w, yy, r); c.closePath() };
     c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); c.textBaseline = 'top';
-    c.fillStyle = '#0C1D48'; c.fillRect(0, 0, W, 210); c.fillStyle = '#F08A09'; c.fillRect(0, 210, W, 10);
-    c.fillStyle = '#F08A09'; F('800', 30); c.fillText('Op Niveau', M, 44);
-    c.fillStyle = '#fff'; F('800', 58); c.fillText('Uitslag oefentoets groep 8', M, 84); F('400', 26); c.fillText(BLAD.sub, M, 158);
-    y = 252;
+    c.fillStyle = '#0C1D48'; c.fillRect(0, 0, W, 250);
+    var gr = c.createLinearGradient(0, 0, W, 0); ['#F26B1D', '#F7C948', '#22B8A7', '#7B55D6'].forEach(function (k, i) { gr.addColorStop(i / 3, k) }); c.fillStyle = gr; c.fillRect(0, 250, W, 12);
+    if (LOGO.complete && LOGO.naturalWidth) c.drawImage(LOGO, M, 34, 216, 53); else { c.fillStyle = '#F08A09'; F('800', 34); c.fillText('Op Niveau', M, 44) }
+    c.fillStyle = '#DCE1EC'; F('600', 26); var st = 'op-niveau.nl'; c.fillText(st, W - M - c.measureText(st).width, 50);
+    c.fillStyle = '#fff'; F('800', 56); c.fillText('Uitslag oefentoets groep 8', M, 112); c.fillStyle = '#F7C948'; F('700', 28); c.fillText('Oefentoets voor de doorstroomtoets', M, 178); c.fillStyle = '#DCE1EC'; F('400', 24); c.fillText(BLAD.sub, M, 214);
+    y = 312;
     var kw = (W - 2 * M - 2 * 24) / 3;
     m.ods.forEach(function (o, i) {
       var x = M + i * (kw + 24), y0 = 252; c.strokeStyle = '#E3E1DC'; c.lineWidth = 2; rond(x, y0, kw, 470, 18); c.stroke();

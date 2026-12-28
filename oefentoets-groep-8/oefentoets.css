@@ -174,3 +174,34 @@ html.ot-app .on-banner a[href="../"]{pointer-events:none}
 /* Onderdeel en vraagnummer nooit tegen elkaar aan (melding Sander 28-12): ruimte ertussen, op een smal scherm onder elkaar */
 .ot-voortgang{flex-wrap:wrap;gap:2px 14px}
 @media (max-width:480px){.ot-voortgang{flex-direction:column;align-items:flex-start}}
+/* uitwerkingen per onderdeel om uit te klappen */
+.ot-uwgroep{border:1px solid var(--lijn,#DDE2EC);border-radius:14px;background:#fff;margin:0 0 12px}
+.ot-uwgroep>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:14px 16px;font-weight:700;color:#0C1D48}
+.ot-uwgroep>summary::-webkit-details-marker{display:none}
+.ot-uwgroep>summary::after{content:'▾';margin-left:auto}
+.ot-uwgroep[open]>summary::after{content:'▴'}
+.ot-uwgroep[data-leeg]>summary{cursor:default}
+.ot-uwgroep[data-leeg]>summary::after{content:'✓'}
+.ot-uwopen{font-weight:600;color:#1b5fb0;text-decoration:underline}
+.ot-uwgroep[open] .ot-uwopen{display:none}
+.ot-uwgroep>.ot-fouten{padding:0 12px 6px;margin:0}
+@media print{.ot-uwgroep>summary::after,.ot-uwopen{display:none}}
+.ot-plan-onder{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:#EEF3FB;font-size:.95em}
+.ot-alleenprint{display:none}
+@media print{.ot-alleenprint{display:block}.ot-plan-onder{display:none}}
+@media (max-width:480px){.ot-ouder{flex-direction:column;align-items:flex-start}}
+.ot-bewaarkeuze{background:#fff;border:1px solid var(--lijn,#DDE2EC);border-radius:14px;padding:14px 18px;margin:16px 0}
+.ot-bewaarkeuze h3{margin:0 0 4px}
+@media print{html.ot-print-kort .ot-bladfouten{display:none!important}}
+/* banner van de uitslag in de huisstijl (Sander 28-12) */
+.ot-bladkop{position:relative;overflow:hidden;border-bottom:0;padding:18px 22px 24px;background:#0C1D48}
+.ot-bladtop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.ot-bladlogo{height:40px;width:auto;display:block}
+.ot-bladsite{color:#DCE1EC;font-weight:600;font-size:.95rem}
+.ot-bladkop .ot-bladsub{color:#F7C948!important;font-weight:700;margin:0 0 4px!important}
+.ot-regenboog{position:absolute;left:0;right:0;bottom:0;height:8px;background:linear-gradient(90deg,#F26B1D,#F7C948,#22B8A7,#7B55D6)}
+@media print{.ot-bladkop{padding:10px 14px 16px!important}.ot-bladlogo{height:34px}.ot-bladtop{margin-bottom:4px}.ot-regenboog{height:5px;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.ot-uw-fig{margin:6px 0 10px;max-width:100%;overflow:hidden}
+.ot-uw-fig svg{max-width:100%;height:auto}
+.ot-uw-fig .bron,.ot-uw-fig .vtabel{margin:0}
+@media print{.ot-uw-fig{break-inside:avoid}.ot-uw-fig svg{max-height:60mm;width:auto}}
