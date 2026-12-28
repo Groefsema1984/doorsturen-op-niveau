@@ -21,7 +21,30 @@
   };
   V.lezen.teksten.forEach(function (tk) { tk.vragen.forEach(function (q) { DELEN[2].lijst.push({ od: 'lezen', q: q, tk: tk }) }) });
   V.taal.forEach(function (q) { DELEN[2].lijst.push({ od: 'taal', q: q }) });
-  var KLAAR = {};             // uitslag per deel, alleen zolang de pagina open is
+  // Uitslag per deel. Hij blijft 60 dagen op dit apparaat (localStorage), zodat je hem terugvindt na een instaptoets
+  // of via de kaart op het startscherm (Sander 28-12). Alleen de antwoorden, geen naam; er gaat niets naar een server.
+  var BEWAAR = 'opn-ot8-uitslag', BEWAARDAGEN = 60;
+  var KLAAR = laadUitslag();
+  function laadUitslag() {
+    var k = {};
+    try {
+      var b = JSON.parse(localStorage.getItem(BEWAAR) || 'null');
+      if (!b || !b.d || Date.now() - (b.t || 0) > BEWAARDAGEN * 864e5) return k;
+      [1, 2].forEach(function (n) {
+        var x = b.d[n], L = DELEN[n].lijst;
+        if (!x || !x.a || x.a.length !== L.length) return;   // andere vragenset: oude uitslag niet tonen
+        k[n] = { tijd: x.tijd, per: x.per, alle: L.map(function (q, i) { return { x: q, a: x.a[i], nr: i + 1, ok: klopt(q, x.a[i]) } }) };
+      });
+    } catch (e) {}
+    return k;
+  }
+  function bewaarUitslag() {
+    try {
+      var d = {}; [1, 2].forEach(function (n) { if (KLAAR[n]) d[n] = { tijd: KLAAR[n].tijd, per: KLAAR[n].per, a: KLAAR[n].alle.map(function (f) { return f.a === undefined ? null : f.a }) } });
+      localStorage.setItem(BEWAAR, JSON.stringify({ t: Date.now(), d: d }));
+    } catch (e) {}
+  }
+  function wisUitslag() { KLAAR = {}; try { localStorage.removeItem(BEWAAR) } catch (e) {} }
   var S = null, klok = null;
 
   function tel(naam) {
@@ -90,11 +113,13 @@
       '<div class="ot-delen">' + kaart(1, 'Getallen, verhoudingen, meten en meetkunde, tabellen en grafieken. Zonder rekenmachine; kladpapier en een potlood mogen wel.', '35 minuten') + kaart(2, 'Drie teksten met vragen, en vragen over spelling, werkwoorden en zinnen.', '45 minuten') + '</div>' +
       '<p class="zacht klein">Er is geen tijdslimiet. ' + (APP ? 'Je ziet wel hoe lang je al bezig bent.' : 'Uw kind ziet wel hoe lang het al bezig is.') + ' De helft van de vragen is basis, de andere helft is pittiger.</p>' +
       (KLAAR[1] || KLAAR[2] ? '<p class="knoppen"><button type="button" class="on-knop on-knop-actie" id="otBlad">' + (APP ? 'Laat dit aan je ouder zien' : 'Bekijk de uitslag') + '</button></p>' : '') +
+      (KLAAR[1] || KLAAR[2] ? '<p class="zacht klein">Je uitslag blijft ' + BEWAARDAGEN + ' dagen op dit apparaat bewaard. <button type="button" class="ot-linkknop" id="otWis">Wis de uitslag en begin opnieuw</button></p>' : '') +
       '<p class="ot-let">Dit is een oefentoets van Op Niveau. Hij voorspelt niet je schooladvies en is niet de echte doorstroomtoets.</p>' +
       (APP ? '<p class="knoppen"><a class="on-knop on-knop-rand" href="../app/">Terug naar alle vakken</a></p>' : '') + '</article>';
     scherm(h);
     [].forEach.call(ot.querySelectorAll('[data-deel]'), function (b) { b.onclick = function () { begin(+b.dataset.deel) } });
     var bl = $('#otBlad'); if (bl) bl.onclick = ouderblad;
+    var ws = $('#otWis'); if (ws) ws.onclick = function () { wisUitslag(); start() };
   }
   function begin(n) {
     tel('oefentoets-groep-8-start');
@@ -190,6 +215,7 @@
     // oefenpunten: eerst die van foute basisvragen, dan die van foute pittige vragen
     Object.keys(per).forEach(function (od) { var r = per[od]; r.punten = r.pb.concat(r.pp.filter(function (p) { return r.pb.indexOf(p) < 0 })); delete r.pb; delete r.pp });
     KLAAR[S.deel] = { tijd: Date.now() - S.start, per: per, alle: alle };
+    bewaarUitslag();
     // Na elk deel dezelfde uitslagpagina; het oefenplan komt pas als beide delen klaar zijn (Sander 28-12)
     S = null; return ouderblad();
     var h = '<article class="verhaal ot-uitslag"><h2>' + DELEN[S.deel].titel + ': klaar!</h2><p>' + (APP ? 'Je was ' : 'Uw kind was ') + minuten(KLAAR[S.deel].tijd) + ' bezig.</p>';
@@ -442,7 +468,7 @@
     y = qy + 292; c.fillStyle = '#5A6480'; F('400', 21); schrijf(LET, M, W - 2 * M, 28); y += 4; c.fillText('op-niveau.nl', M, y);
     return cv;
   }
-  if (APP) { start(); return }
+  if (APP) { if (/[?&]uitslag=1\b/.test(location.search) && (KLAAR[1] || KLAAR[2])) ouderblad(); else start(); return }
   // Website op een telefoon of tablet: grote downloadknop bovenaan voor de eigen winkel.
   // Komt de bezoeker via een link met ?van= (Facebook, mail), dan gaan we één keer per sessie vanzelf naar de winkel.
   // Wie via Google komt (zonder ?van=), ziet gewoon de uitleg. De bezoekersteller (teller.js) telt ?van= eerst.

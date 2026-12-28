@@ -622,8 +622,21 @@ function schilKerst(){
 // In de winkel-app krijgt de pagina ?app=1 mee: dan geen menu, prijzen of aanmeldknop, en onderaan terug naar alle vakken.
 const schilOt8Url = () => (SITE === '..' ? '../' : 'https://op-niveau.nl/') + 'oefentoets-groep-8/' + (winkelApp() || schilGeinstalleerd() ? '?app=1' : '');
 const schilOt8Tekst = 'Twee delen: rekenen (24 vragen) en taal met lezen (36 vragen). Elk deel maak je los.';
+// Heb je de oefentoets al (deels) gemaakt, dan staat de kaart er ook buiten groep 8, met een knop naar je uitslag (Sander 28-12).
+// De uitslag zelf bewaart de toetspagina 60 dagen op dit apparaat (opn-ot8-uitslag); hier lezen we alleen welke delen klaar zijn.
+function schilOt8Gemaakt(){
+  try { const b = JSON.parse(localStorage.getItem('opn-ot8-uitslag') || 'null'); if (!b || !b.d || Date.now() - (b.t || 0) > 60 * 864e5) return [];
+    return [1, 2].filter(n => b.d[n]) } catch (e) { return [] }
+}
 function schilOt8Blok(){
-  if (schilDemo() || schilGroep() !== 8) return '';
+  if (schilDemo()) return '';
+  const gem = schilOt8Gemaakt();
+  if (gem.length) { const u = schilOt8Url(); return `<a class="s-kerst s-ot8" id="sOt8" href="${esc(u + (u.indexOf('?') < 0 ? '?' : '&') + 'uitslag=1')}">
+    <span class="s-kerstboom s-ot8ic" aria-hidden="true"><svg viewBox="0 0 64 64" width="56" height="56"><rect x="12" y="8" width="40" height="50" rx="7" fill="#fff"/><rect x="24" y="4" width="16" height="9" rx="3" fill="#F7C948"/><path d="M20 24l4 4 7-8M20 38l4 4 7-8" fill="none" stroke="#F28C28" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M35 25h10M35 39h10" stroke="#0C1D48" stroke-width="3.5" stroke-linecap="round"/></svg></span>
+    <span class="s-kersttekst"><span class="on-label geel">Gratis · groep 8</span><b>Jouw oefentoets groep 8</b>
+    <small>${gem.length === 2 ? 'Je hebt de oefentoets gemaakt. Bekijk je uitslag, je oefenplan en je uitwerkingen.' : `Je hebt ${gem[0] === 1 ? 'Rekenen' : 'Lezen en Taalverzorging'} gemaakt. Bekijk je uitslag of maak ${gem[0] === 1 ? 'Lezen en Taalverzorging' : 'Rekenen'}.`}</small></span>
+    <span class="s-pijl" aria-hidden="true">→</span></a>` }
+  if (schilGroep() !== 8) return '';
   return `<a class="s-kerst s-ot8" id="sOt8" href="${esc(schilOt8Url())}">
     <span class="s-kerstboom s-ot8ic" aria-hidden="true"><svg viewBox="0 0 64 64" width="56" height="56"><rect x="12" y="8" width="40" height="50" rx="7" fill="#fff"/><rect x="24" y="4" width="16" height="9" rx="3" fill="#F7C948"/><path d="M20 24l4 4 7-8M20 38l4 4 7-8" fill="none" stroke="#F28C28" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M35 25h10M35 39h10" stroke="#0C1D48" stroke-width="3.5" stroke-linecap="round"/></svg></span>
     <span class="s-kersttekst"><span class="on-label geel">Gratis · groep 8</span><b>Oefentoets groep 8</b>
