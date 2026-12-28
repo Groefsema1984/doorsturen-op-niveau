@@ -546,7 +546,7 @@ function schilKerst(){
 // Een oefentoets van Op Niveau, geen officiële doorstroomtoets; voorspelt geen advies. Zonder account, niets bewaard.
 // In de winkel-app krijgt de pagina ?app=1 mee: dan geen menu, prijzen of aanmeldknop, en onderaan terug naar alle vakken.
 const schilOt8Url = () => (SITE === '..' ? '../' : 'https://op-niveau.nl/') + 'oefentoets-groep-8/' + (winkelApp() || schilGeinstalleerd() ? '?app=1' : '');
-const schilOt8Tekst = '28 vragen over rekenen, taal en lezen. Duurt ongeveer 30 minuten.';
+const schilOt8Tekst = 'Twee delen: rekenen (24 vragen) en taal met lezen (36 vragen). Elk deel maak je los.';
 function schilOt8Blok(){
   if (schilDemo() || schilGroep() !== 8) return '';
   return `<a class="s-kerst s-ot8" id="sOt8" href="${esc(schilOt8Url())}">
