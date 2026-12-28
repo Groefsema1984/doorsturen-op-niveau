@@ -56,7 +56,7 @@ function blStartUrl(){
   let u = location.hostname === 'raw.githack.com' ? 'https://raw.githack.com/Groefsema1984/doorsturen-op-niveau/claude/project-thread-alvmdi/app/index.html' : '../app/';
   if (BL_APP && location.hostname !== 'raw.githack.com') u = '../app/?winkel=1';
   const v = blVoortgang();
-  if (v) u += (u.indexOf('?') > -1 ? '&' : '?') + 'vg=' + ['lezen', v.n, Math.round(v.p), v.d.map(x => Math.max(0, Math.min(100, Math.round(x)))).join('.'), Math.min(999, v.h)].join('~');
+  if (v) u += (u.indexOf('?') > -1 ? '&' : '?') + 'vg=' + ['lezen', v.n, Math.round(v.p), v.d.map(x => Math.max(0, Math.min(100, Math.round(x)))).join('.'), Math.min(999, v.h), Math.min(99999, Object.values(B.vh || {}).reduce((a, x) => a + (+(x && x.t) || 0), 0))].join('~');   /* 6e veld: aantal antwoorden, startscherm stuurt pas bij na 20 (doorsturen 281) */
   try {   // nog tijd over in een blok van de Slimme Start? Dan onthoudt het startscherm die rest voor vandaag (Sander 25-12)
     const tot = blSlimTot(), deel = blSes('opn-slim-deel') || (tot ? 'vak' : '');   /* 'vak' = Slimme Start van alleen dit vak (Sander 27-12) */
     /* slimvak: het startscherm geeft rest en ster alleen aan het vak dat ze stuurt (keuring 16 V1) */

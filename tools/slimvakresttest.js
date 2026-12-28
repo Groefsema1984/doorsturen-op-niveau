@@ -88,7 +88,7 @@ delete opslag['opn-slimvakbezig']; terug('?slimrest=300&slimdeel=vak&slimvak=nat
 opslag['opn-slimvakbezig'] = JSON.stringify({ v: 'natuur', t: +nu - 4 * 3600000 }); terug('?slimrest=300&slimdeel=vak&slimvak=natuur'); ok(ctx.rest('natuur') === 0, 'een kwartier van meer dan 3 uur geleden telt niet');
 ctx.klik('rekenen'); verder(10); terug('?slimrest=300&slimdeel=vak&slimvak=rekenen');
 nu = new Date(2026, 11, 28, 9); ok(ctx.rest('rekenen') === 0 && !ctx.geschat('rekenen'), 'de volgende dag weer de volle 15 minuten');
-ok(/'opn-slimvakster', 'opn-slimvakrest'\]/.test(src), 'demo opnieuw: ook de rest weg');
+ok(/'opn-slimvakster', 'opn-slimvakrest'[,\]]/.test(src), 'demo opnieuw: ook de rest weg');
 nu = new Date(2026, 11, 28, 11); delete opslag['opn-slimvakrest']; ctx.klik('rekenen'); verder(5); terug('?slimrest=240&slimdeel=herhaal'); ok(ctx.rest('rekenen') === 0, 'rest van de grote Slimme Start komt niet bij het vak');
 ok(/if \(OPEN\[v\]\) a\.href = schilVakUrl\(OPEN\[v\], rest \|\| true\);/.test(src), 'klik: het adres opnieuw berekend (scherm over middernacht open, N1)');
 
