@@ -99,12 +99,15 @@ function blSlimBegin(){
   return false;
 }
 // De eerste nog niet gelezen tekst op dit niveau: liefst verder in een onderwerp waar je al aan begonnen bent.
-function blVolgendeTekst(){
+function blVolgendeTekst(vorig){
   const rij = BL_TEKSTEN.filter(t => !t.toets && !t.instap && t.niv === B.niv).sort((a, b) => ((b.begin ? 1 : 0) - (a.begin ? 1 : 0)) || a.nr - b.nr);   // eerste zinnen (begin groep 3) eerst
   const open = rij.filter(t => B.klaar[t.id] == null);
+  // Zelf gekozen onderwerp: verder lezen blijft bij dat onderwerp tot het kind zelf iets anders kiest (Sander 28-12)
+  const zelf = blKeuzeThema(vorig), eigen = zelf ? open.find(t => t.thema === zelf) : null;
   const bezig = open.find(t => rij.some(x => x.thema === t.thema && B.klaar[x.id] != null));
-  return bezig || open[0] || null;
+  return eigen || bezig || open[0] || null;
 }
+const blKeuzeThema = vorig => vorig && vorig.modus === 'tekst' && vorig.tekst && !vorig.tekst.nieuws ? vorig.tekst.thema : null;
 function blSlimBalk(){
   blSlimBewaar();   /* elke 20 seconden (en bij terugkomen) de rest bewaren */
   const tot = blSlimTot(); let b = document.getElementById('opnSlim');
@@ -141,13 +144,14 @@ function blSlimVerder(vorig){
     if (!(vorig && vorig.modus === 'herhaal') && teHerhalen().length) return startHerhaal();   /* een korte herhaling past nog */
     /* anders de kortste tekst die nog open is, zodat het blok tot de 10 minuten doorloopt (keuring 16 r2) */
     const lang = t => (t.al || []).flat().join(' ').split(/\s+/).length + 15 * (t.vragen || []).length;
-    const kort = BL_TEKSTEN.filter(t => !t.toets && !t.instap && t.niv === B.niv && B.klaar[t.id] == null).sort((a, b) => lang(a) - lang(b))[0];
+    const zelf = blKeuzeThema(vorig), korte = BL_TEKSTEN.filter(t => !t.toets && !t.instap && t.niv === B.niv && B.klaar[t.id] == null).sort((a, b) => lang(a) - lang(b));
+    const kort = (zelf && korte.find(t => t.thema === zelf && lang(t) <= lang(korte[0]) * 1.5)) || korte[0];   /* liefst het eigen onderwerp, als die tekst ook kort is */
     if (kort) return startTekst(kort);
     blSes('opn-slim-tot', String(Date.now())); blSlimBalk();   /* niets meer open: dit deel is klaar, meteen de knop naar deel 2 of klaar */
     const k = document.getElementById('opnSlimVerder'); if (k) k.remove(); return blSlimNaRonde(vorig);
   }
   if (!(vorig && vorig.modus === 'herhaal') && teHerhalen().length) return startHerhaal();
-  const t = blVolgendeTekst(); if (t) return startTekst(t);
+  const t = blVolgendeTekst(vorig); if (t) return startTekst(t);
   if (teHerhalen().length) return startHerhaal();
   thuis();
 }
