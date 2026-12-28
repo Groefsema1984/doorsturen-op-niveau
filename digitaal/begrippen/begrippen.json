@@ -4,6 +4,12 @@
  "schaal": "po-vo",
  "toelichting": "niv op de gedeelde schaal: 1-6 = groep 3 t/m 8, 7-9 = klas 1 t/m 3. dom = domein in de app (S digitale systemen, D data en AI, P programmeren, M ontwerpen en maken, I zoeken en informatie, V veilig en samen).",
  "begrippen": {
+  "a/b-test": {
+   "uitleg": "Twee versies vergelijken bij twee groepen.",
+   "niv": 8,
+   "dom": "M",
+   "ook": []
+  },
   "aanbeveling": {
    "uitleg": "Tip van een app over wat je misschien leuk vindt.",
    "niv": 4,
@@ -76,6 +82,12 @@
    "dom": "I",
    "ook": []
   },
+  "advertorial": {
+   "uitleg": "Reclame in de vorm van een gewoon artikel.",
+   "niv": 7,
+   "dom": "I",
+   "ook": []
+  },
   "aflopend": {
    "uitleg": "Van groot naar klein.",
    "niv": 4,
@@ -134,6 +146,12 @@
    "uitleg": "Losse plaatjes na elkaar die lijken te bewegen.",
    "niv": 6,
    "dom": "M",
+   "ook": []
+  },
+  "anoniem": {
+   "uitleg": "Zonder dat je naam bekend is.",
+   "niv": 7,
+   "dom": "I",
    "ook": []
   },
   "anonimiseren": {
@@ -280,6 +298,12 @@
    "dom": "V",
    "ook": []
   },
+  "bijschrift": {
+   "uitleg": "Tekst onder een foto die vertelt wat je ziet.",
+   "niv": 7,
+   "dom": "M",
+   "ook": []
+  },
   "bijsnijden": {
    "uitleg": "De randen van een foto weghalen.",
    "niv": 3,
@@ -346,6 +370,12 @@
    "dom": "I",
    "ook": []
   },
+  "bronbescherming": {
+   "uitleg": "Een journalist hoeft niet te zeggen wie iets vertelde.",
+   "niv": 7,
+   "dom": "I",
+   "ook": []
+  },
   "bronvermelding": {
    "uitleg": "Erbij zetten van wie je iets hebt gebruikt.",
    "niv": 4,
@@ -380,6 +410,12 @@
    "uitleg": "Computer waarmee je kunt praten door te typen.",
    "niv": 3,
    "dom": "D",
+   "ook": []
+  },
+  "cherrypicking": {
+   "uitleg": "Alleen het bewijs laten zien dat jou goed uitkomt.",
+   "niv": 8,
+   "dom": "I",
    "ook": []
   },
   "cirkeldiagram": {
@@ -628,10 +664,22 @@
    "dom": "S",
    "ook": []
   },
+  "drogreden": {
+   "uitleg": "Redenering die logisch lijkt, maar niet klopt.",
+   "niv": 8,
+   "dom": "I",
+   "ook": []
+  },
   "dsa": {
    "uitleg": "Europese wet met regels voor onlineplatforms, zoals tegen illegale inhoud.",
    "niv": 9,
    "dom": "V",
+   "ook": []
+  },
+  "dubbelblind": {
+   "uitleg": "Deelnemer en onderzoeker weten niet wie wat krijgt.",
+   "niv": 8,
+   "dom": "D",
    "ook": []
   },
   "duidelijk": {
@@ -778,10 +826,34 @@
    "dom": "P",
    "ook": []
   },
+  "frame": {
+   "uitleg": "Één stilstaand beeld uit een video.",
+   "niv": 8,
+   "dom": "M",
+   "ook": []
+  },
+  "framing": {
+   "uitleg": "Woorden kiezen die een verhaal een bepaalde kleur geven.",
+   "niv": 8,
+   "dom": "I",
+   "ook": []
+  },
+  "frequentie": {
+   "uitleg": "Hoe vaak iets voorkomt.",
+   "niv": 7,
+   "dom": "D",
+   "ook": []
+  },
   "functie": {
    "uitleg": "Stukje code met een naam dat je vaker kunt gebruiken.",
    "niv": 7,
    "dom": "P",
+   "ook": []
+  },
+  "functionaliteit": {
+   "uitleg": "Alles wat een app of apparaat kan.",
+   "niv": 7,
+   "dom": "M",
    "ook": []
   },
   "gebeurtenis": {
@@ -793,6 +865,18 @@
   "gebruiker": {
    "uitleg": "Persoon voor wie de app of het spel is.",
    "niv": 3,
+   "dom": "M",
+   "ook": []
+  },
+  "gebruikersreis": {
+   "uitleg": "Alle stappen die iemand zet, van begin tot eind.",
+   "niv": 8,
+   "dom": "M",
+   "ook": []
+  },
+  "gebruiksgemak": {
+   "uitleg": "Hoe makkelijk mensen met iets kunnen werken.",
+   "niv": 8,
    "dom": "M",
    "ook": []
   },
@@ -850,6 +934,12 @@
    "dom": "D",
    "ook": []
   },
+  "gevolgtrekking": {
+   "uitleg": "Wat je afleidt uit wat je al weet.",
+   "niv": 7,
+   "dom": "P",
+   "ook": []
+  },
   "gezichtsherkenning": {
    "uitleg": "Computer die ziet wie er op een foto staat.",
    "niv": 3,
@@ -860,6 +950,12 @@
    "uitleg": "Iets om te lachen.",
    "niv": 1,
    "dom": "I",
+   "ook": []
+  },
+  "greenscreen": {
+   "uitleg": "Groen doek dat je later vervangt door een andere achtergrond.",
+   "niv": 8,
+   "dom": "M",
    "ook": []
   },
   "groep": {
@@ -904,6 +1000,12 @@
    "dom": "V",
    "ook": []
   },
+  "herhaalbaar": {
+   "uitleg": "Een ander kan de meting overdoen en krijgt ongeveer hetzelfde.",
+   "niv": 7,
+   "dom": "D",
+   "ook": []
+  },
   "herhalen": {
    "uitleg": "Hetzelfde nog een keer doen.",
    "niv": 3,
@@ -922,6 +1024,12 @@
    "dom": "D",
    "ook": []
   },
+  "hoax": {
+   "uitleg": "Verzonnen verhaal dat als echt wordt rondgestuurd.",
+   "niv": 7,
+   "dom": "I",
+   "ook": []
+  },
   "hulp vragen": {
    "uitleg": "Praten met een volwassene.",
    "niv": 1,
@@ -937,6 +1045,12 @@
   "icoon": {
    "uitleg": "Klein plaatje dat zegt wat een knop doet.",
    "niv": 5,
+   "dom": "M",
+   "ook": []
+  },
+  "inclusief": {
+   "uitleg": "Zo gemaakt dat niemand wordt buitengesloten.",
+   "niv": 7,
    "dom": "M",
    "ook": []
   },
@@ -976,6 +1090,12 @@
    "dom": "M",
    "ook": []
   },
+  "invalshoek": {
+   "uitleg": "Kant van waaruit een verhaal wordt verteld.",
+   "niv": 8,
+   "dom": "I",
+   "ook": []
+  },
   "invoer": {
    "uitleg": "Alles wat je in een computer stopt.",
    "niv": 3,
@@ -1010,6 +1130,12 @@
    "uitleg": "Draad voor stroom of internet.",
    "niv": 2,
    "dom": "S",
+   "ook": []
+  },
+  "kadrering": {
+   "uitleg": "Keuze van wat wel en niet binnen de rand van het beeld valt.",
+   "niv": 7,
+   "dom": "M",
    "ook": []
   },
   "kenmerk": {
@@ -1064,6 +1190,12 @@
    "uitleg": "Grote tekst boven een bericht.",
    "niv": 4,
    "dom": "I",
+   "ook": []
+  },
+  "kwadraat": {
+   "uitleg": "Een getal keer zichzelf.",
+   "niv": 8,
+   "dom": "P",
    "ook": []
   },
   "laatste": {
@@ -1210,6 +1342,12 @@
    "dom": "V",
    "ook": []
   },
+  "manipuleren": {
+   "uitleg": "Iets of iemand stiekem beïnvloeden.",
+   "niv": 7,
+   "dom": "I",
+   "ook": []
+  },
   "map": {
    "uitleg": "Plek om bestanden in te bewaren.",
    "niv": 2,
@@ -1288,6 +1426,12 @@
    "dom": "S",
    "ook": []
   },
+  "microtargeting": {
+   "uitleg": "Reclame die precies op een kleine groep mensen is gericht.",
+   "niv": 8,
+   "dom": "I",
+   "ook": []
+  },
   "minder": {
    "uitleg": "Een kleiner aantal.",
    "niv": 1,
@@ -1330,6 +1474,12 @@
    "dom": "D",
    "ook": []
   },
+  "navigatie": {
+   "uitleg": "Manier waarop je van de ene naar de andere pagina gaat.",
+   "niv": 7,
+   "dom": "M",
+   "ook": []
+  },
   "nep": {
    "uitleg": "Het lijkt waar, maar het klopt niet.",
    "niv": 1,
@@ -1370,6 +1520,12 @@
    "uitleg": "Zonder je eigen mening erin.",
    "niv": 6,
    "dom": "I",
+   "ook": []
+  },
+  "observeren": {
+   "uitleg": "Goed kijken wat iemand doet, zonder te helpen.",
+   "niv": 7,
+   "dom": "M",
    "ook": []
   },
   "oefenen": {
@@ -1430,6 +1586,12 @@
    "uitleg": "Zo laat jij op internet zien wie je bent.",
    "niv": 5,
    "dom": "V",
+   "ook": []
+  },
+  "ontkenning": {
+   "uitleg": "Zin die het omgekeerde zegt met NIET.",
+   "niv": 8,
+   "dom": "P",
    "ook": []
   },
   "ontwerp": {
@@ -1504,6 +1666,12 @@
    "dom": "D",
    "ook": []
   },
+  "palindroom": {
+   "uitleg": "Woord of getal dat van achter naar voren hetzelfde is.",
+   "niv": 8,
+   "dom": "P",
+   "ook": []
+  },
   "parameter": {
    "uitleg": "Waarde die je meegeeft als je een stuk code aanroept.",
    "niv": 8,
@@ -1520,6 +1688,12 @@
    "uitleg": "Even stoppen en uitrusten.",
    "niv": 1,
    "dom": "V",
+   "ook": []
+  },
+  "persbureau": {
+   "uitleg": "Bedrijf dat berichten levert aan kranten en omroepen.",
+   "niv": 7,
+   "dom": "I",
    "ook": []
   },
   "persona": {
@@ -1558,6 +1732,12 @@
    "dom": "I",
    "ook": []
   },
+  "placebo-effect": {
+   "uitleg": "Je voelt je beter doordat je dat verwacht.",
+   "niv": 8,
+   "dom": "D",
+   "ook": []
+  },
   "plan": {
    "uitleg": "Wat je eerst bedenkt.",
    "niv": 1,
@@ -1570,6 +1750,12 @@
    "dom": "M",
    "ook": []
   },
+  "populatie": {
+   "uitleg": "Iedereen over wie je onderzoek gaat, ook wie je niet vraagt.",
+   "niv": 8,
+   "dom": "D",
+   "ook": []
+  },
   "portretrecht": {
    "uitleg": "Jij mag meebeslissen over foto's van jou.",
    "niv": 8,
@@ -1578,6 +1764,12 @@
   },
   "primaire bron": {
    "uitleg": "Stuk uit de tijd zelf of van iemand die erbij was.",
+   "niv": 7,
+   "dom": "I",
+   "ook": []
+  },
+  "primeur": {
+   "uitleg": "Nieuws dat één krant als eerste brengt.",
    "niv": 7,
    "dom": "I",
    "ook": []
@@ -1634,6 +1826,12 @@
    "uitleg": "De vraag of opdracht die je aan een chatbot geeft.",
    "niv": 5,
    "dom": "D",
+   "ook": []
+  },
+  "propaganda": {
+   "uitleg": "Eenzijdige berichten die mensen met opzet één kant op sturen.",
+   "niv": 7,
+   "dom": "I",
    "ook": []
   },
   "protocol": {
@@ -1748,6 +1946,12 @@
    "uitleg": "Het aantal beeldpunten van een foto of video.",
    "niv": 6,
    "dom": "M",
+   "ook": []
+  },
+  "respondent": {
+   "uitleg": "Iemand die jouw vragenlijst invult.",
+   "niv": 7,
+   "dom": "D",
    "ook": []
   },
   "rij": {
@@ -1888,6 +2092,12 @@
    "dom": "S",
    "ook": []
   },
+  "sokpop": {
+   "uitleg": "Nepaccount waarmee iemand doet alsof hij iemand anders is.",
+   "niv": 8,
+   "dom": "I",
+   "ook": []
+  },
   "soort": {
    "uitleg": "Groep dingen die op elkaar lijken.",
    "niv": 2,
@@ -1900,6 +2110,12 @@
    "dom": "D",
    "ook": []
   },
+  "soundtrack": {
+   "uitleg": "Alle muziek die bij een film hoort.",
+   "niv": 7,
+   "dom": "M",
+   "ook": []
+  },
   "sponsor": {
    "uitleg": "Bedrijf dat betaalt om genoemd te worden.",
    "niv": 4,
@@ -1909,6 +2125,18 @@
   "spraakassistent": {
    "uitleg": "Luistert naar je stem en geeft antwoord.",
    "niv": 3,
+   "dom": "D",
+   "ook": []
+  },
+  "spreiding": {
+   "uitleg": "Hoe ver de waarden uit elkaar liggen.",
+   "niv": 8,
+   "dom": "D",
+   "ook": []
+  },
+  "spreidingsdiagram": {
+   "uitleg": "Grafiek met losse punten, één punt per persoon of ding.",
+   "niv": 7,
    "dom": "D",
    "ook": []
   },
@@ -1948,6 +2176,12 @@
    "dom": "D",
    "ook": []
   },
+  "stelling": {
+   "uitleg": "Zin die waar of niet waar is.",
+   "niv": 7,
+   "dom": "P",
+   "ook": []
+  },
   "stem": {
    "uitleg": "Hiermee praat en zing je.",
    "niv": 1,
@@ -1964,6 +2198,12 @@
    "uitleg": "Hier houdt het op.",
    "niv": 2,
    "dom": "P",
+   "ook": []
+  },
+  "stop-motion": {
+   "uitleg": "Film van losse foto's waarbij je steeds iets kleins verplaatst.",
+   "niv": 8,
+   "dom": "M",
    "ook": []
   },
   "storyboard": {
@@ -1996,6 +2236,12 @@
    "dom": "P",
    "ook": []
   },
+  "symmetrie": {
+   "uitleg": "De ene helft is het spiegelbeeld van de andere.",
+   "niv": 7,
+   "dom": "P",
+   "ook": []
+  },
   "syntaxfout": {
    "uitleg": "Typefout waardoor de computer de code niet kan lezen.",
    "niv": 7,
@@ -2012,6 +2258,12 @@
    "uitleg": "Lijst met rijen en kolommen.",
    "niv": 2,
    "dom": "D",
+   "ook": []
+  },
+  "tegenspraak": {
+   "uitleg": "Twee beweringen die niet samen waar kunnen zijn.",
+   "niv": 7,
+   "dom": "P",
    "ook": []
   },
   "tegenvoorbeeld": {
@@ -2098,6 +2350,12 @@
    "dom": "V",
    "ook": []
   },
+  "trollenleger": {
+   "uitleg": "Groep die met veel nepaccounts een mening verspreidt.",
+   "niv": 8,
+   "dom": "I",
+   "ook": []
+  },
   "truc": {
    "uitleg": "Slim kunstje van een goochelaar.",
    "niv": 2,
@@ -2170,10 +2428,34 @@
    "dom": "S",
    "ook": []
   },
+  "user story": {
+   "uitleg": "Korte zin over wat een gebruiker wil en waarom.",
+   "niv": 8,
+   "dom": "M",
+   "ook": []
+  },
+  "valse balans": {
+   "uitleg": "Twee kanten lijken even sterk, maar zijn dat niet.",
+   "niv": 8,
+   "dom": "I",
+   "ook": []
+  },
   "variabele": {
    "uitleg": "Plek met een naam waarin je een waarde bewaart.",
    "niv": 5,
    "dom": "P",
+   "ook": []
+  },
+  "variant": {
+   "uitleg": "Één van de mogelijke manieren of combinaties.",
+   "niv": 8,
+   "dom": "P",
+   "ook": []
+  },
+  "vectorbestand": {
+   "uitleg": "Tekening van lijnen en vormen die bij vergroten scherp blijft.",
+   "niv": 7,
+   "dom": "M",
    "ook": []
   },
   "verbeteren": {
@@ -2329,6 +2611,12 @@
   "wireframe": {
    "uitleg": "Simpele opzet van een scherm, zonder kleur of foto's.",
    "niv": 6,
+   "dom": "M",
+   "ook": []
+  },
+  "witruimte": {
+   "uitleg": "Lege plek die een ontwerp rustig maakt.",
+   "niv": 8,
    "dom": "M",
    "ook": []
   },
