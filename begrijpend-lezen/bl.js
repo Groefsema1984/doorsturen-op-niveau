@@ -805,11 +805,13 @@ function schrijfOpen(t, verder){
         <h3 class="bl-vraag" id="blV">${esc(v)}</h3>
         <p class="zacht klein">Zo krijg je op het examen ook open vragen. Schrijf eerst, kijk daarna pas naar het voorbeeld.</p>
         ${zcHtml('sam-' + t.id, { kern: t.samKern, min: 10, max: 45, checklist, voorbeeld: t.sam })}
+        <p class="klein zacht" id="blEigen" hidden>De app zoekt alleen naar een paar kernwoorden. Zeg je hetzelfde in eigen woorden? Dan is dat ook goed.</p>
         <div class="k-knoppen" id="blKnoppen"><button class="on-knop on-knop-actie" id="blSchrijfKlaar">Klaar, bekijk je resultaat</button></div>
       </section></div>${voet()}`, true);
   $('#blSlaOver').onclick = () => verder(false);
   $('#blInklap').onclick = () => { const x = $('#blTekst'), open = !x.hidden; x.hidden = open; $('#blInklap').textContent = open ? 'Tekst tonen' : 'Tekst verbergen' };
   $('#blSchrijfKlaar').onclick = () => verder(true);
+  const na = document.querySelector('[data-zc-na]'); if (na) na.addEventListener('click', () => { $('#blEigen').hidden = false });
 }
 function klaar(){
   if (SES.modus === 'tekst' && !SES.geschreven) return schrijf();

@@ -18,11 +18,12 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
         const kaart=vak&&vak.closest('.bl-vraagvak'); const a=vak&&vak.getBoundingClientRect(), c=kaart&&kaart.getBoundingClientRect();
         const uit={ open:!!document.querySelector('[data-zc-na]'), vraag:(document.querySelector('#blV')||{}).textContent||'', binnen:!!a&&a.right<=c.right+0.5&&a.left>=c.left-0.5 };
         vak.value='Ik weet het niet.'; vak.dispatchEvent(new Event('input',{bubbles:true})); document.querySelector('[data-zc-na]').click();
-        uit.zwak=document.querySelector('.zcadvies').textContent;
+        uit.zwak=document.querySelector('.zcadvies').textContent; uit.eigen=!document.querySelector('#blEigen').hidden;
         vak.value=t.sam; document.querySelector('[data-zc-na]').click(); uit.goed=document.querySelector('.zcadvies').textContent;
         uit.bewaard=JSON.stringify(B).includes(t.sam.slice(0,30)) || Object.keys(localStorage).some(k=>String(localStorage.getItem(k)).includes(t.sam.slice(0,30)));
         document.querySelector('#blSchrijfKlaar').click(); uit.klaar=!!document.querySelector('.bl-klaar'); return uit },id);
       ok(r.open&&r.binnen,`${naam}, ${id}: open vraag met app-check, tekstvak binnen het kader ("${r.vraag.slice(0,45)}…")`);
+      ok(r.eigen,`${naam}, ${id}: na nakijken staat er dat eigen woorden ook goed zijn`);
       ok(/nog niet|meer/.test(r.zwak)&&!/Sterk/.test(r.zwak),`${naam}, ${id}: een kaal antwoord krijgt tips, geen "Sterk!"`);
       ok(!/nog niet/.test(r.goed),`${naam}, ${id}: het voorbeeldantwoord haalt de app-check`);
       ok(!r.bewaard&&r.klaar,`${naam}, ${id}: antwoord niet bewaard, daarna het resultaat`);

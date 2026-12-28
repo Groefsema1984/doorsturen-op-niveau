@@ -895,6 +895,7 @@ MORFOLOGIK_RULE_NL_NL | pushfactor | Geweld duwt mensen weg en is ook een pushfa
 MORFOLOGIK_RULE_NL_NL | pushfactor | Te weinig land is een reden om te vertrekken, dus een pushfactor.
 MORFOLOGIK_RULE_NL_NL | pushfactor | Welke factor is een pushfactor bij migratie?
 MORFOLOGIK_RULE_NL_NL | pushfactoren | Oorlog en vervolging zijn voorbeelden van pushfactoren.
+MORFOLOGIK_RULE_NL_NL | pushfactoren | oorlog|armoede|pushfactoren|weg willen
 MORFOLOGIK_RULE_NL_NL | père | père noël
 MORFOLOGIK_RULE_NL_NL | radslaan | Ze fietst langs de bakker, langs het park waar ze als kind leerde radslaan, langs de school waar ze na de zomer in de vijfde klas zal zitten als ze niet wordt a
 MORFOLOGIK_RULE_NL_NL | raining | Rain is regen. It is raining betekent dat het nu regent.
@@ -1197,7 +1198,9 @@ NL_MULTITOKEN_SPELLING_TWO | John Robison | John Robison, naar James Watt, 1822.
 NL_MULTITOKEN_SPELLING_TWO | Mirra Andrejeva | Mirra Andrejeva won in juni Roland Garros. Hoe oud was ze?
 NL_MULTITOKEN_SPELLING_TWO | Willem I | Willem I was koning tot 1840.
 NL_MULTITOKEN_SPELLING_TWO | open access | gratis|open access|toegankelijk|vrij
+NL_MULTITOKEN_SPELLING_TWO | open access | gratis|open access|toegankelijk|vrij te lezen|vrij beschikbaar
 NL_SIMPLE_REPLACE_ANNA_MARIA | Anna Maria | Aletta Jacobs werd in 1871 in Groningen als eerste vrouw officieel als student toegelaten. Anna Maria van Schurman volgde in 1636 al colleges in Utrecht, maar n
+NL_SIMPLE_REPLACE_CO_ | CO2 | uitstoot|CO2|broeikasgassen|klimaat|een kwart|25 procent|minder uitstoot
 NL_SIMPLE_REPLACE_DT | dt | Laat uw kind uitleggen waarom het d, t of dt schrijft. Dan ziet u of de regel klopt.
 NL_SIMPLE_REPLACE_EEN_DE | een de | welke welk wat hoe heet waarom waar wanneer zijn het een de van in op met door voor naar als bij dat die dit deze is wordt worden je ze zij hij er ook niet maar
 NL_SIMPLE_REPLACE_EN_SNIJDT_ZE | en snijdt ze | Als ik het fout doe, legt ze haar hand op de mijne en snijdt ze samen met mij, langzaam, tot ik het voel.
