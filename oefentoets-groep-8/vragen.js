@@ -87,7 +87,7 @@ const OT_VRAGEN = {
    "dom": "G",
    "punt": "Rekenen met prijzen en verzendkosten",
    "vorm": "mc",
-   "vraag": "<div class=\"bron\"><div class=\"bronkop\">🛒 Webshop SportZone</div><table class=\"brontab\"><thead><tr><th>Artikel</th><th>Prijs met btw</th><th>Beoordeling</th><th>Levering</th></tr></thead><tbody><tr><td>hoodie</td><td>€ 45,-</td><td>★★★★★</td><td>morgen in huis</td></tr><tr><td>spijkerbroek</td><td>€ 40,-</td><td>★★★★☆</td><td>2–3 werkdagen</td></tr><tr><td>racket</td><td>€ 40,-</td><td>★★★★☆</td><td>morgen in huis</td></tr></tbody></table><p class=\"bronvoet\">Verzendkosten € 4,95 · <b>gratis vanaf € 100,-</b></p></div>Je bestelt een hoodie en een spijkerbroek. Neem je er een racket bij, dan betaal je geen verzendkosten. Hoeveel euro betaal je dan méér dan zonder racket?",
+   "vraag": "<div class=\"bron\"><div class=\"bronkop\">🛒 Webshop SportZone</div><table class=\"brontab\"><thead><tr><th>Artikel</th><th>Prijs</th></tr></thead><tbody><tr><td>hoodie</td><td>€ 45,-</td></tr><tr><td>spijkerbroek</td><td>€ 40,-</td></tr><tr><td>racket</td><td>€ 40,-</td></tr></tbody></table><p class=\"bronvoet\">Verzendkosten € 4,95 · <b>gratis vanaf € 100,-</b></p></div>Je bestelt een hoodie en een spijkerbroek. Neem je er een racket bij, dan betaal je geen verzendkosten. Hoeveel euro betaal je dan méér dan zonder racket?",
    "fig": "",
    "tekst": "",
    "opties": [
@@ -597,7 +597,7 @@ const OT_VRAGEN = {
    "dom": "B",
    "punt": "Het gemiddelde uit een tabel",
    "vorm": "open",
-   "vraag": "Thijs houdt bij hoeveel euro er per maand op de spaarrekening komt.<div class=\"vtabel\"><table class=\"vtab\"><tbody><tr><th>Maand</th><td>mei</td><td>juni</td><td>juli</td><td>augustus</td><td>september</td></tr><tr><th>Gespaard (€)</th><td>15</td><td>45</td><td>75</td><td>75</td><td>30</td></tr></tbody></table></div>Hoeveel euro spaarde Thijs gemiddeld per maand?",
+   "vraag": "Thijs houdt bij hoeveel euro er per maand op de spaarrekening komt.<div class=\"vtabel\"><table class=\"vtab\"><tbody><tr><th>Maand</th><th>Gespaard (€)</th></tr><tr><th>mei</th><td>15</td></tr><tr><th>juni</th><td>45</td></tr><tr><th>juli</th><td>75</td></tr><tr><th>augustus</th><td>75</td></tr><tr><th>september</th><td>30</td></tr></tbody></table></div>Hoeveel euro spaarde Thijs gemiddeld per maand?",
    "fig": "",
    "tekst": "",
    "opties": null,
@@ -633,7 +633,7 @@ const OT_VRAGEN = {
    "dom": "B",
    "punt": "Een reis plannen met een dienstregeling",
    "vorm": "mc",
-   "vraag": "Hier zie je de dienstregeling van een buslijn.<div class=\"vtabel\"><table class=\"vtab\"><tbody><tr><th>Halte</th><td>Station</td><td>Centrum</td><td>Sporthal</td><td>School</td><td>Zwembad</td></tr><tr><th>Rit 1</th><td>8:32</td><td>8:36</td><td>8:41</td><td>8:44</td><td>8:51</td></tr><tr><th>Rit 2</th><td>8:47</td><td>8:51</td><td>8:56</td><td>8:59</td><td>9:06</td></tr><tr><th>Rit 3</th><td>9:02</td><td>9:06</td><td>9:11</td><td>9:14</td><td>9:21</td></tr></tbody></table></div>Je staat om 8:40 bij de halte Centrum. Je moet om 9:10 bij het Zwembad zijn. Welke rit neem je?",
+   "vraag": "Hier zie je de dienstregeling van een buslijn.<div class=\"vtabel\"><table class=\"vtab\"><tbody><tr><th>Halte</th><th>Rit 1</th><th>Rit 2</th><th>Rit 3</th></tr><tr><th>Station</th><td>8:32</td><td>8:47</td><td>9:02</td></tr><tr><th>Centrum</th><td>8:36</td><td>8:51</td><td>9:06</td></tr><tr><th>Sporthal</th><td>8:41</td><td>8:56</td><td>9:11</td></tr><tr><th>School</th><td>8:44</td><td>8:59</td><td>9:14</td></tr><tr><th>Zwembad</th><td>8:51</td><td>9:06</td><td>9:21</td></tr></tbody></table></div>Je staat om 8:40 bij de halte Centrum. Je moet om 9:10 bij het Zwembad zijn. Welke rit neem je?",
    "fig": "",
    "tekst": "",
    "opties": [
