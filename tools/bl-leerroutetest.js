@@ -32,6 +32,8 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
     uit.z1=routeNaTekst(5,1,5); uit.z2=routeNaTekst(5,2,5); uit.nivNa2=B.niv; uit.z3=routeNaTekst(5,1,5); uit.nivNa3=B.niv; uit.hoogst=B.hoogst; uit.toets=B.toets.length;
     // een goede tekst tussendoor: niet zakken
     leeg(); routeNaTekst(5,1,5); routeNaTekst(5,4,5); routeNaTekst(5,1,5); routeNaTekst(5,0,5); uit.tussendoor=B.niv;
+    // VO: de zin noemt de klas, niet een groep
+    B=Object.assign(blLeeg(),{groep:8+1,niv:8,hoogst:8}); routeNaTekst(8,0,6); routeNaTekst(8,1,6); uit.vo=routeNaTekst(8,2,6); uit.voNiv=B.niv;
     // niveau 1 zakt nooit
     B=Object.assign(blLeeg(),{groep:3,niv:1}); routeNaTekst(1,0,4); routeNaTekst(1,0,4); routeNaTekst(1,0,4); uit.niv1=B.niv;
     // via de echte flow: tekst lezen met alles fout, zin op het eindscherm
@@ -49,6 +51,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(r.nivNa3===4&&/best lastig/.test(r.z3),'na 3 zwakke teksten op rij: een niveau terug, met een vriendelijke zin');
   ok(r.hoogst===6&&r.toets===1,'gehaalde niveautoets en hoogste niveau blijven staan');
   ok(r.tussendoor===5,'een goede tekst tussendoor: niet zakken');
+  ok(r.voNiv===7&&/klas 1\./.test(r.vo)&&!/groep/.test(r.vo),`VO: zin noemt de klas (${r.vo})`);
   ok(r.niv1===1,'niveau 1 zakt nooit');
   ok(/best lastig/.test(r.scherm)&&r.nivFlow===4,'in de app: de zin staat op het eindscherm van de tekst');
   ok(/klaar voor bent/.test(r.toetsScherm)&&/Lees nog 2 teksten/.test(r.toetsScherm),'Oefentoets-scherm zegt wat nog nodig is voor de niveautoets');
