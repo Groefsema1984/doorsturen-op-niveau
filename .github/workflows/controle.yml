@@ -110,6 +110,11 @@ jobs:
           python3 -m http.server 8799 --bind 127.0.0.1 >/dev/null 2>&1 &
           sleep 1
           node tools/lanceercheck.js 8799 /begrijpend-lezen/
+      - name: Slimme Start deel 2 nooit een leeg scherm (melding Sander 28-12)
+        run: |
+          python3 -m http.server 8797 --bind 127.0.0.1 >/dev/null 2>&1 &
+          sleep 1
+          POORT=8797 node tools/slimverdertest.js
       - name: Meldknop zonder koppeling (anoniem, geen tekstveld)
         run: |
           python3 -m http.server 8798 --bind 127.0.0.1 >/dev/null 2>&1 &
