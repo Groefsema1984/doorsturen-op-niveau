@@ -168,7 +168,8 @@
     S.gehad.add(q.nr); if (q.tw) S.tw.add(q.tw); S.vorige.push(q.soort); S.niv = n;
     return maak(q);
   }
-  function oefen(ids) { S = { modus: 'oefen', ids, aantal: 10, n: 0, goed: 0, gehad: new Set(), tw: new Set(), vorige: [] }; oefenVraag(); }
+  // Bij "Nog 10 vragen" lopen de vragen van de vorige ronde door: die komen niet meteen terug.
+  function oefen(ids, vorig) { S = { modus: 'oefen', ids, aantal: 10, n: 0, goed: 0, gehad: new Set(vorig ? vorig.gehad : []), tw: new Set(vorig ? vorig.tw : []), vorige: [] }; oefenVraag(); }
   function oefenVraag() {
     if (S.n >= S.aantal) return oefenKlaar();
     const q = kiesVolgende(); S.q = q; S.poging = 0; S.dicht = false; S.toets = false;
@@ -202,7 +203,7 @@
     doos.innerHTML = `<div class="p-kaart"><h2 tabindex="-1" id="pVraag">Klaar: ${S.goed} van ${S.aantal} in één keer goed</h2>
       <p>${p >= .8 ? 'Mooi zo. Dit onderdeel zit goed. Kies een volgend onderdeel of doe de proeftoets.' : 'Oefen dit onderdeel nog een keer. Vragen die fout gingen komen dan eerst terug.'}</p>
       <div class="p-knoppen"><button type="button" class="on-knop on-knop-actie" id="pNog">Nog 10 vragen</button><a class="on-knop on-knop-rand" href="#">Terug naar het overzicht</a></div></div>`;
-    $('#pNog').onclick = () => oefen(ids); $('#pVraag').focus({ preventScroll: true });
+    $('#pNog').onclick = () => oefen(ids, S); $('#pVraag').focus({ preventScroll: true });
   }
 
   // ---------- toetsen: instaptoets en proeftoets ----------
