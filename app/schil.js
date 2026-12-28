@@ -15,6 +15,21 @@ const SCHIL_VAKKEN = [
   { id: 'verkeer', van: 3, tot: 12, naam: 'Verkeer', k: '#B73A3A', ic: '🚦', url: 'https://verkeeropniveau.nl/', delen: ['Lopen', 'Fietsen', 'Borden', 'Voorrang', 'Veilig', 'Brommer'] },
   { id: 'geschiedenis', van: 5, tot: 11, naam: 'Geschiedenis', k: '#8A4B2A', ic: '📜', url: 'https://geschiedenisopniveau.nl/', delen: ['Tijd', 'Tijdvakken', 'Canon', 'Begrippen', 'Bronnen', 'Verbanden'] }
 ];
+// Testvakken: nog niet gelanceerd. De tegel komt er alleen bij als de server dit apparaat een sleutel voor het vak gaf (beheer zet dat
+// per kind aan) of met makerstoegang. Voor alle anderen staat er niets, ook geen slotje. Livegang: de regel naar SCHIL_VAKKEN verplaatsen.
+const SCHIL_TESTVAKKEN = [
+  { id: 'digitaal', van: 3, tot: 8, naam: 'Digitaal', k: '#9A2F86', ic: '💻', url: 'https://op-niveau.nl/digitaal/', delen: ['Systemen', 'Data en AI', 'Programmeren', 'Maken', 'Informatie', 'Veilig'] },
+  { id: 'economie', van: 5, tot: 11, naam: 'Economie', k: '#5E6B12', ic: '📈', url: 'https://op-niveau.nl/economie/', delen: ['Kiezen', 'Geld', 'Werk', 'Wereld', 'Markt', 'Overheid'] }
+];
+// zoeken op id, ook tussen de testvakken (voor wat de server terugstuurt)
+const schilVakVanId = id => SCHIL_VAKKEN.concat(SCHIL_TESTVAKKEN).find(x => x.id === id);
+function schilTestvakkenBij(){
+  let sl = {}; try { sl = JSON.parse(localStorage.getItem('opn-koppel-sleutels') || '{}') || {} } catch (e) {}
+  for (const v of SCHIL_TESTVAKKEN) {
+    const i = SCHIL_VAKKEN.indexOf(v), aan = !!(sl[v.id] && sl[v.id].t) || schilMaker();
+    if (aan && i < 0) SCHIL_VAKKEN.push(v); else if (!aan && i > -1) SCHIL_VAKKEN.splice(i, 1);
+  }
+}
 // In de winkel-app (App Store, Google Play) staat nergens een link om te kopen; in de browser wel.
 function winkelApp(){
   try {
@@ -53,7 +68,7 @@ function schilRing(naam, i, open, pct){
 function schilVoortgang(){
   let o = {};
   try { o = JSON.parse(localStorage.getItem('opn-voortgang') || '{}') || {} } catch (e) {}
-  const m = /[?&]vg=([a-z]+)~(\d{1,2})~(\d{1,3})~([\d.]*)(?:~(\d{1,3}))?/.exec(location.search), v = m && SCHIL_VAKKEN.find(x => x.id === m[1]);
+  const m = /[?&]vg=([a-z]+)~(\d{1,2})~(\d{1,3})~([\d.]*)(?:~(\d{1,3}))?/.exec(location.search), v = m && schilVakVanId(m[1]);
   if (v) {
     const n = +m[2], d = m[4] ? m[4].split('.').slice(0, v.delen.length).map(x => Math.min(100, +x || 0)) : [];
     if (v) schilDemoGeopend(v.id);   // demo: dit vak is na Opnieuw beginnen al geopend
@@ -78,7 +93,7 @@ async function schilStandOphalen(){
     if (!r.ok || !j || !j.vakken) return;
     const o = JSON.parse(localStorage.getItem('opn-voortgang') || '{}') || {}; let anders = false;
     for (const id in j.vakken) {
-      const v = SCHIL_VAKKEN.find(x => x.id === id), x = j.vakken[id]; if (!v || !x) continue;
+      const v = schilVakVanId(id), x = j.vakken[id]; if (!v || !x) continue;
       const n = +x.n; if (!(n >= 1 && n <= 12)) continue;
       if (o[id] && (+o[id].t || 0) > (+x.t || 0)) continue;   // wat hier net is teruggemeld, is nieuwer
       const d = Array.isArray(x.d) ? x.d.slice(0, v.delen.length).map(y => Math.max(0, Math.min(100, +y || 0))) : [];
@@ -647,6 +662,7 @@ function schilDemoOpnieuw(){
 function schilScherm(){
   schilGroepJaarwissel();
   schilGekoppeld();
+  schilTestvakkenBij();
   const van = /[?&]van=kerst/.test(location.search), vanNj = /[?&]van=nieuwjaar/.test(location.search), OPEN = schilOpen(), VG = schilVoortgang();
   if (schilSlimVerder(OPEN)) return;
   const slimKlaar = schilSlimKlaar();
@@ -787,7 +803,7 @@ function schilKoppelLink(){
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.sleutels) throw new Error(j.fout || j.error || 'Koppelen lukte niet. Probeer het opnieuw.');
       const sl = JSON.parse(localStorage.getItem('opn-koppel-sleutels') || '{}') || {}, vk = JSON.parse(localStorage.getItem('opn-vakken') || '{}') || {};
-      for (const a in j.sleutels) { const v = SCHIL_VAKKEN.find(x => x.id === a); if (!v) continue; sl[a] = { i: j.sleutels[a].i, t: j.sleutels[a].t }; vk[a] = v.url }
+      for (const a in j.sleutels) { const v = schilVakVanId(a); if (!v) continue; sl[a] = { i: j.sleutels[a].i, t: j.sleutels[a].t }; vk[a] = v.url }
       localStorage.setItem('opn-koppel-sleutels', JSON.stringify(sl)); localStorage.setItem('opn-vakken', JSON.stringify(vk));
       schilGroepVanOuder(j.groep);
       localStorage.removeItem('opn-demo');
@@ -908,7 +924,7 @@ async function schilVakkenBij(){
     try { if (j.kiesKlas) localStorage.setItem('opn-kies-klas', '1'); else localStorage.removeItem('opn-kies-klas') } catch (e) {}
     if (j.kiesKlas && schilMoetKlasKiezen()) schilKlasKiesDlg();   /* niet als het kind vandaag 'nog in groep 8' koos (keuring 16) */
     let n = 0;
-    for (const a in j.sleutels) { const v = SCHIL_VAKKEN.find(x => x.id === a); if (!v || sl[a]) continue; sl[a] = { i: j.sleutels[a].i, t: j.sleutels[a].t }; vk[a] = v.url; n++ }
+    for (const a in j.sleutels) { const v = schilVakVanId(a); if (!v || sl[a]) continue; sl[a] = { i: j.sleutels[a].i, t: j.sleutels[a].t }; vk[a] = v.url; n++ }
     if (!n) return;
     localStorage.setItem('opn-koppel-sleutels', JSON.stringify(sl)); localStorage.setItem('opn-vakken', JSON.stringify(vk));
     schilScherm(); melding(n === 1 ? 'Er staat een nieuw vak voor je open.' : 'Er staan ' + n + ' nieuwe vakken voor je open.');
