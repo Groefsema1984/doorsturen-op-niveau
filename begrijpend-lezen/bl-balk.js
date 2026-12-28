@@ -81,7 +81,7 @@ function blOefentoets(){
     ${kanToets() ? `<button class="bl-toetskaart" id="blToets"><b>🏅 Niveautoets</b><small>Klaar voor de teksten van ${naamNiv(B.niv + 1)}? Lees nieuwe teksten, zonder hints.</small><span aria-hidden="true">→</span></button>`
       : heeftToets ? `<div class="k-kaart"><p><b>🏅 Niveautoets</b></p><p class="zacht">Lees eerst 3 teksten van ${naamNiv(B.niv)}. Dan kun je de niveautoets doen. Je hebt er nu ${Math.min(gelezen, 3)} gelezen.</p></div>` : ''}
     ${examenOpen() ? `<button class="bl-toetskaart" id="blExamen"><b>📝 Oefenexamen lezen ${examenNaam()}</b><small>Drie teksten en 18 vragen, zoals op het centraal examen. Daarna zie je per examenbegrip hoe het ging.</small><span aria-hidden="true">→</span></button>` : ''}
-    ${langOpen() ? `<button class="bl-toetskaart" id="blLangExamen"><b>📚 Volledig oefenexamen ${langNaam()}</b><small>${langTeksten().length} lange teksten en ${langTeksten().reduce((a, t) => a + t.vragen.length, 0)} vragen, op echte examenlengte. Een klok kan aan, als je wilt.</small><span aria-hidden="true">→</span></button>` : ''}
+    ${langOpen() ? `<button class="bl-toetskaart" id="blLangExamen"><b>📚 Lang oefenexamen ${langNaam()}</b><small>${langTeksten().length} lange teksten en ${langTeksten().reduce((a, t) => a + t.vragen.length, 0)} vragen. De teksten zijn zo lang als op het echte examen. Een klok kan aan, als je wilt.</small><span aria-hidden="true">→</span></button>` : ''}
     ${vorige.length ? `<h2 class="bl-tussen">Eerdere niveautoetsen</h2><ul class="bl-laterlijst">${vorige.map(t => `<li><b>${hoofd(naamNiv(t.niv))}</b><small>${t.g} van de ${t.n} goed${t.g / t.n >= BL_TOETS_GRENS ? ' · gehaald' : ''}</small></li>`).join('')}</ul>` : ''}
     ${voet()}`);
   blBalkKlik();

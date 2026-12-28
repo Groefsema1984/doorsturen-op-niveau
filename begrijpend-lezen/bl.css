@@ -70,7 +70,7 @@
 .bl-stappen li{margin:.35rem 0}
 @media (min-width:900px){
   .bl-lees{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}
-  .bl-tekst{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+  .bl-lees .bl-tekst{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
   .bl-inklap{display:none}
 }
 .bl-klaar h1{margin:6px 0}
