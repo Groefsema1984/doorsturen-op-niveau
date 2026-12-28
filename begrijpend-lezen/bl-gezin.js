@@ -32,10 +32,16 @@ const blMaker = () => typeof gsMaster === 'function' && gsMaster();
 const blGekoppeld = () => !!(B && B.gezin && B.gezin.id);
 const blToegang = () => !blGekoppeld() || !B.gezin.toegang || B.gezin.toegang.ok !== false;
 
+const BL_GZ_WACHT = 8000;
 async function blGzPost(d, viaSchool){
   const functie = viaSchool || (B && B.gezin && B.gezin.via === 'school') ? 'school' : 'app';
-  const r = await fetch(BL_GZ.url.replace(/\/$/, '') + '/functions/v1/' + functie + '?app=' + BL_GZ.app, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+  // Nooit eindeloos wachten (melding 28-12: leeg scherm bij Slimme Start): na BL_GZ_WACHT ms stopt de vraag aan de server.
+  const ac = typeof AbortController === 'function' ? new AbortController() : null, klok = ac ? setTimeout(() => ac.abort(), BL_GZ_WACHT) : 0;
+  let r;
+  try { r = await fetch(BL_GZ.url.replace(/\/$/, '') + '/functions/v1/' + functie + '?app=' + BL_GZ.app, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d), signal: ac ? ac.signal : undefined }) }
+  catch (e) { clearTimeout(klok); if (ac && ac.signal.aborted) { const f = new Error('Fout tijd'); f.tijd = true; throw f } throw e }
   let j = {}; try { j = await r.json() } catch (e) { }
+  clearTimeout(klok);
   if (!r.ok || j.fout) { const f = new Error(j.fout || j.error || ('Fout ' + r.status)); f.status = r.status; throw f }
   return j;
 }
@@ -150,7 +156,10 @@ function blGzStart(){
   if (BL_SCHOOL && !(B.gezin && B.gezin.via === 'school')) { blSchoolScherm(); return true }
   if (BL_GZ_SLEUTEL && !blGekoppeld()) {   // stil koppelen met de sleutel van het startscherm; lukt dat niet, dan het gewone koppelscherm
     app(`<div class="k-kaart k-midden bl-klaar"><span class="k-groot" aria-hidden="true">🔗</span><h1>Even geduld…</h1><p>We koppelen dit apparaat.</p></div>`);
-    blKoppel('').then(() => { B.groep ? thuis() : kiesGroep() }).catch(() => blGzKoppelScherm(BL_GZ_LINK || ''));
+    const sl = BL_GZ_SLEUTEL;
+    blKoppel('').then(() => { B.groep ? thuis() : kiesGroep() }).catch(e => {
+      if (e && e.tijd) { BL_GZ_SLEUTEL = sl; blGzKoppelScherm(BL_GZ_LINK || '', true) }   // te lang: koppelscherm met "Probeer opnieuw"
+      else blGzKoppelScherm(BL_GZ_LINK || '') });
     return true;
   }
   if (BL_GZ_LINK && blGekoppeld()) { try { history.replaceState(null, '', location.pathname + location.hash) } catch (e) { } }   // al gekoppeld: code negeren
@@ -162,16 +171,17 @@ function blGzStart(){
   if (BL_DICHT && !(typeof blTestAan === 'function' && blTestAan())) { blGzDicht(); return true }
   return false;
 }
-function blGzKoppelScherm(code){
+function blGzKoppelScherm(code, teLang){
   app(`<div class="k-kaart k-midden bl-klaar"><span class="k-groot" aria-hidden="true">🔗</span>
     <h1>Koppel Begrijpend Lezen</h1>
     <p>Typ de koppelcode die je van je ouder of verzorger hebt gekregen.</p>
     <form id="blKoppelForm" class="bl-koppel"><label class="zacht klein" for="blCode">Koppelcode</label>
       <input id="blCode" class="k-invoer" data-code="2" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" placeholder="ABCD-EFGH" value="${esc(code)}">
-      <p class="k-fb fout" id="blKoppelFout" role="alert" hidden></p>
-      <div class="k-knoppen midden"><button class="on-knop on-knop-actie" id="blKoppelKnop">Koppelen</button></div></form>
+      <p class="k-fb fout" id="blKoppelFout" role="alert"${teLang ? '' : ' hidden'}>${teLang ? 'Het koppelen duurde te lang. Controleer de internetverbinding en probeer het opnieuw.' : ''}</p>
+      <div class="k-knoppen midden">${teLang && BL_GZ_SLEUTEL ? '<button type="button" class="on-knop on-knop-actie" id="blOpnieuw">Probeer opnieuw</button>' : ''}<button class="on-knop ${teLang && BL_GZ_SLEUTEL ? 'on-knop-rand donker' : 'on-knop-actie'}" id="blKoppelKnop">Koppelen</button></div></form>
     <p class="zacht klein">Een koppelcode werkt 7 dagen, één keer.</p></div>${voet()}`);
   const f = $('#blKoppelForm'), fout = $('#blKoppelFout');
+  if ($('#blOpnieuw')) $('#blOpnieuw').onclick = () => { if (!blGzStart()) B.groep ? thuis() : kiesGroep() };   // stil koppelen nog een keer, met dezelfde sleutel
   f.onsubmit = async e => {
     e.preventDefault();
     const c = blGzSchoon($('#blCode').value); if (c.replace(/-/g, '').length !== 8) { fout.textContent = 'Een koppelcode heeft 8 tekens, bijvoorbeeld ABCD-EFGH.'; fout.hidden = false; return }
@@ -186,7 +196,7 @@ function blGzKoppelScherm(code){
         <div class="k-knoppen midden"><button class="on-knop on-knop-actie" id="blVerder2">Begin met lezen</button></div></div>${voet()}`);
       $('#blVerder2').onclick = () => B.groep ? thuis() : kiesGroep();
     } catch (x) {
-      fout.textContent = x.status === 429 ? 'Even te vaak geprobeerd. Wacht een kwartier en probeer het dan opnieuw.' : (x.message && !/^Fout \d|fetch/i.test(x.message) ? x.message : 'Koppelen lukt nu niet. Controleer de internetverbinding en probeer het opnieuw.');
+      fout.textContent = x.tijd ? 'Het koppelen duurde te lang. Controleer de internetverbinding en probeer het opnieuw.' : x.status === 429 ? 'Even te vaak geprobeerd. Wacht een kwartier en probeer het dan opnieuw.' : (x.message && !/^Fout \d|fetch/i.test(x.message) ? x.message : 'Koppelen lukt nu niet. Controleer de internetverbinding en probeer het opnieuw.');
       fout.hidden = false; $('#blKoppelKnop').disabled = false;
     }
   };
