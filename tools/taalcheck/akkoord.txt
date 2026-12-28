@@ -124,6 +124,7 @@ MORFOLOGIK_RULE_NL_NL | Agencia | Agencia de Noticias Andes, 2017. CC BY-SA 2.0
 MORFOLOGIK_RULE_NL_NL | Aletschgletsjer | De Grote Aletschgletsjer in Zwitserland, 2008.
 MORFOLOGIK_RULE_NL_NL | Anchrit | In 2011 introduceerden de bestuurskundigen Mark Bovens en Anchrit Wille de term diplomademocratie om te beschrijven hoe sterk hoogopgeleiden het politieke leven
 MORFOLOGIK_RULE_NL_NL | Anefo | Bert Verhoeff, Anefo, 24 november 1975. CC BY-SA 4.0
+MORFOLOGIK_RULE_NL_NL | Anefo | Bert Verhoeff, Anefo. CC BY-SA 4.0
 MORFOLOGIK_RULE_NL_NL | Anefo | Rob Bogaerts, Anefo, 1985. CC0
 MORFOLOGIK_RULE_NL_NL | Antonela | Antonela Roccuzzo
 MORFOLOGIK_RULE_NL_NL | Antonela | Antonela Roccuzzo is de vrouw van Messi.
