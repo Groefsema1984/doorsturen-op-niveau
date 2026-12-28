@@ -319,10 +319,11 @@
   function planBewaar(k) { try { localStorage.setItem(PLANSL, JSON.stringify(k)) } catch (e) {} }
   function weekplan(per, k) {
     var m = model(per), volg = { basis: 0, pittig: 1, goed: 2 }, ond = [];
-    m.ods.slice().sort(function (a, b) { return volg[a.st] - volg[b.st] }).forEach(function (o) {
-      if (o.punten.length) o.punten.forEach(function (p) { ond.push({ od: o.od, t: p }) });
-      else ond.push({ od: o.od, t: 'Een mix van alles, zodat je het blijft kunnen', mix: true });
+    // vakken om en om (interleaving, keuring 16): het zwakste onderdeel eerst, dan steeds het volgende onderdeel
+    var rijen = m.ods.slice().sort(function (a, b) { return volg[a.st] - volg[b.st] }).map(function (o) {
+      return o.punten.length ? o.punten.map(function (p) { return { od: o.od, t: p } }) : [{ od: o.od, t: 'Een mix van alles, zodat je het blijft kunnen', mix: true }];
     });
+    for (var r = 0; rijen.some(function (x) { return x.length > r }); r++) rijen.forEach(function (x) { if (x[r]) ond.push(x[r]) });
     var weken = 4;
     if (k.week) { var d = (new Date(k.week + 'T00:00:00') - new Date()) / 864e5; weken = Math.max(1, Math.min(6, Math.floor(d / 7))) }
     var n = Math.min(MAXDAGEN, weken * k.dagen), dagen = [];
@@ -345,7 +346,7 @@
       '<p class="ot-weekuitleg">Elke oefendag is ongeveer 10 minuten, met één onderwerp. Je begint met wat nog niet goed ging. Daarna komt elk onderwerp nog een keer terug, zodat je het onthoudt.' + (k.week ? '' : ' Weet je de week van de toets nog niet? Dan is het plan 4 weken.') + '</p>' +
       '<p class="ot-weekstand ot-geenprint" aria-live="polite">' + klaar + ' van de ' + w.dagen.length + ' oefendagen gedaan.</p>' +
       '<div class="ot-weken">' + h + '</div>' +
-      '<p class="ot-weekhoe"><b>Zo oefen je:</b> met een account open je in de app het vak (' + VAK.rekenen + ', ' + VAK.taal + ' of ' + VAK.lezen + '). De app kiest de vragen op jouw niveau. Zonder account lees je de uitwerkingen van dit onderwerp onderaan deze pagina. Daarna maak je die vragen nog eens zelf, zonder te kijken.</p>' +
+      '<p class="ot-weekhoe"><b>Zo oefen je:</b> met een account open je in de app het vak (' + VAK.rekenen + ', ' + VAK.taal + ' of ' + VAK.lezen + '). De app kiest de vragen op jouw niveau. Zonder account maak je de vragen van dit onderwerp onderaan deze pagina nog eens zelf, zonder te kijken. Ging een vraag fout, lees dan eerst de uitleg.</p>' +
       '<p class="ot-weekhoe">Een dag gemist? Geen probleem. Ga gewoon verder met de volgende oefendag.</p></section>';
   }
   function weekplanKoppel(per) {
@@ -500,7 +501,7 @@
       rij = Math.max(rij, y + 14);
     }
     y = Math.max(y, rij) + 10; c.fillStyle = '#0C1D48'; F('400', 20);
-    schrijf('Zo oefen je: met een account open je in de app het vak. De app kiest de vragen op jouw niveau. Zonder account lees je de uitwerkingen van dit onderwerp en maak je die vragen nog eens zelf, zonder te kijken.', M, W - 2 * M, 28);
+    schrijf('Zo oefen je: met een account open je in de app het vak. De app kiest de vragen op jouw niveau. Zonder account maak je de vragen van dit onderwerp nog eens zelf, zonder te kijken. Ging een vraag fout, lees dan eerst de uitleg.', M, W - 2 * M, 28);
     y += 6; schrijf('Een dag gemist? Geen probleem. Ga gewoon verder met de volgende oefendag.', M, W - 2 * M, 28);
     return [cv];
   }
