@@ -130,14 +130,21 @@ function bgNaHerhaal(id, goed){
 
 // Een korte oefentekst kiezen: zelfde niveau (anders het dichtstbijzijnde, liefst lager) en deelvaardigheid, het langst niet gezien; houdt de afwisselregel aan.
 // Ook de vragen die erna komen tellen mee (ronde 28-12: wn, mc, extra mc, mc gaf drie keuzevragen op rij).
+const BL_MICRO_VERS = 60 * 60 * 1000;
 function kiesMicro(vh, vormen, nietId, erna){
   const drie = v => { const n = vormen.slice(-2).concat([v], (erna || []).slice(0, 2)); for (let i = 2; i < n.length; i++) if (isKeuze(n[i]) && isKeuze(n[i - 1]) && isKeuze(n[i - 2])) return true; return false };
   const alle = BL_MICRO.filter(m => m.vh === vh && m.id !== nietId);
   const afst = m => Math.abs(m.niv - B.niv) * 2 + (m.niv > B.niv ? 1 : 0);
   const best = Math.min(...alle.map(afst));
   let kand = alle.filter(m => afst(m) === best);
-  let goedeVorm = kand.filter(m => !drie(m.q.vorm));
-  if (!goedeVorm.length) goedeVorm = alle.filter(m => !drie(m.q.vorm)).sort((x, y) => afst(x) - afst(y)).filter((m, i, r) => afst(m) === afst(r[0]));
+  // Een oefentekst die het kind het afgelopen uur al deed, komt niet meteen terug (melding 28-12: dezelfde vraag twee keer).
+  // Liever een andere oefentekst van dezelfde soort, eventueel een niveau ernaast; pas als er niets anders past, een herhaling.
+  const vers = m => !((B.micro[m.id] || 0) > nu() - BL_MICRO_VERS);
+  const dichtst = r => r.sort((x, y) => afst(x) - afst(y)).filter((m, i, rr) => afst(m) === afst(rr[0]));
+  let goedeVorm = kand.filter(m => !drie(m.q.vorm) && vers(m));
+  if (!goedeVorm.length) goedeVorm = dichtst(alle.filter(m => !drie(m.q.vorm) && vers(m)));
+  if (!goedeVorm.length) goedeVorm = kand.filter(m => !drie(m.q.vorm));
+  if (!goedeVorm.length) goedeVorm = dichtst(alle.filter(m => !drie(m.q.vorm)));
   if (goedeVorm.length) kand = goedeVorm;
   return kand.map(m => [(B.micro[m.id] || 0) + Math.random(), m]).sort((a, b) => a[0] - b[0])[0][1];
 }
