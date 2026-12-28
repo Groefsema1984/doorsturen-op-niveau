@@ -58,6 +58,9 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
     B.klaar[inA[0].id]=3; B.klaar[inC[0].id]=3;   // twee onderwerpen begonnen; het kind las net een tekst uit onderwerp c
     const zelf=blVolgendeTekst({modus:'tekst',tekst:inC[0]}), zonder=blVolgendeTekst(); B=B0;
     return !!zelf&&zelf.thema===c&&!!zonder&&zonder.thema===a }),'verder lezen blijft bij het zelf gekozen onderwerp (zonder keuze: het eerste begonnen onderwerp)');
+  // ?vg= naar het startscherm: 6e veld = aantal antwoorden (de verdeling van de Slimme Start stuurt pas bij na 20, doorsturen 281)
+  ok(await p.evaluate(()=>{ const v0=B.vh; B.vh={'a':{g:3,t:5},'b':{g:10,t:17}}; const u=blStartUrl(); B.vh=v0; const m=u.match(/vg=([^&]*)/); const f=m?decodeURIComponent(m[1]).split('~'):[];
+    return f[0]==='lezen'&&f.length===6&&f[5]==='22' }),'startscherm krijgt het aantal antwoorden als 6e veld van vg');
   ok(!errs.length,'geen scriptfouten'+(errs.length?': '+errs.slice(0,2).join(' | '):''));
   await b.close(); srv.kill(); console.log(fouten?fouten+' fout(en)':'Begrijpend Lezen: Slimme Start-blok gaat door tot de tijd om is'); process.exit(fouten?1:0);
 })();
