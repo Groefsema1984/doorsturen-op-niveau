@@ -209,7 +209,7 @@
 .bl-boeken{list-style:none;padding:0;margin:10px 0;display:grid;gap:10px;text-align:left}
 .bl-boeken li{background:var(--on-kaart);border:1px solid var(--on-lijn);border-left:5px solid var(--on-vak);border-radius:12px;padding:10px 14px}
 .bl-boeken small{display:block;color:var(--on-zacht);font-size:.86rem;line-height:1.4;margin-top:2px}
-/* Zeker of gok? */
+/* Zeker of Twijfel? */
 .bl-zeker .k-knoppen{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .bl-kal{margin:8px 0 0;font-weight:600;color:var(--on-vak)}
 .bl-kalthuis{background:var(--on-vak-bg);border-radius:10px;padding:10px 14px;margin:10px 0}

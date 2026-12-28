@@ -778,5 +778,11 @@
   "vak": "typen",
   "groep": 5,
   "titel": "Goed zitten en de thuisrij"
+ },
+ {
+  "id": "to5-provincies",
+  "vak": "topo",
+  "groep": 5,
+  "titel": "De twaalf provincies"
  }
 ]
