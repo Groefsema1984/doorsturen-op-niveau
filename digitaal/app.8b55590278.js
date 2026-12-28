@@ -435,7 +435,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // geen eigen Google-server: Digitaal op Niveau werkt via de ouderomgeving (gezin.js); leeg = testmodus
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '56913d1048';
+const BOUW = '8b55590278';
 const APP_NAAM = 'Digitaal op Niveau';
 // Groepen en klassen. De leerlijn loopt van groep 3 tot en met klas 3: de kerndoelen digitale geletterdheid gelden voor po en onderbouw vo.
 // Niveau 1-6 = groep 3-8 (kerndoelen po 22-24), niveau 7-9 = klas 1-3 (kerndoelen onderbouw vo 21-23).
@@ -3928,7 +3928,7 @@ uitslag(p){ return p.html },
 let SES=null;
 function startOefen(ctx,vormenVan){   // vormenVan: de laatste vormen van de vorige ronde (Slimme Start: nooit 3x meerkeuze over de rondegrens)
   ctx=Object.assign({niv:ctx.niv||S.niv},ctx);
-  const titel = ctx.opdracht?'Opdracht van je docent': ctx.modus==='fouten'?'Herhaal je fouten': ctx.modus==='herhaal'?'Herhaalmomenten': ctx.modus==='ld'?LD[ctx.ld].naam : ctx.modus==='tijdvak'?'Thema: '+THEMAS[ctx.tv-1].naam : ctx.modus==='sub'?subVan(ctx.dom,ctx.sub).naam : ctx.modus==='domein'?DOM[ctx.dom].naam : 'Slim oefenen';
+  const titel = ctx.opdracht?'Opdracht van je docent': ctx.modus==='fouten'?'Herhaal je fouten': ctx.modus==='herhaal'?'Herhaalmomenten': ctx.modus==='ld'?LD[ctx.ld].naam : ctx.modus==='tijdvak'?'Thema: '+THEMAS[ctx.tv-1].naam : ctx.modus==='sub'?subVan(ctx.dom,ctx.sub).naam : ctx.modus==='domein'?DOM[ctx.dom].naam : 'Slim oefenen'+(ctx.niv<S.niv?' · Niveau '+ctx.niv:'');
   SES={soort:'oefen',ctx,titel,n:ctx.modus==='fouten'?Math.min(10,Math.max(1,fbOpen().length)):ctx.modus==='herhaal'?Math.min(10,Math.max(1,herhaalNu())):ctx.n||10,i:0,res:[],recent:[],vormen:(vormenVan||[]).slice(-2),start:{b:DOMEINEN.map(d=>domB(ctx.niv,d.id)),ld:{}}};
   volgendeItem();
 }
@@ -4134,6 +4134,7 @@ function eindeSessie(){
   oefenActief=false; planSync(800,true); try{ opdrachtBijwerken() }catch(e){} const g=SES.res.filter(x=>x).length, n=SES.res.length; const niv=SES.ctx.niv;
   const nu=DOMEINEN.map(d=>domB(niv,d.id));
   const rijen=DOMEINEN.map((d,i)=>{ const v=SES.start.b[i], w=nu[i]; return w!==v?`<div class="minirij"><span>${d.kort}</span>${balk(w,d.k)}<b>${w}%</b><small class="${w>v?'plus':'min'}">${w>v?'+':''}${w-v}</small></div>`:'' }).join('');
+  const lager=niv<S.niv&&!['herhaal','fouten'].includes(SES.ctx.modus);   // zelf een lager niveau gekozen: de knop blijft op dat niveau (Sander 28-12)
   const open=toetsOpen(S.niv);
   go('uitslag',{html:`<div class="wrap smal"><div class="kaart mid"><div class="groot">${g/n>=.8?'🚀':g/n>=.5?'💪':'🧠'}</div><h2 style="margin-top:0">${g} van de ${n} goed</h2>
     <p class="zacht">${g/n>=.8?'Sterk gewerkt!':g/n>=.5?'Goed bezig. De fouten komen later terug in je foutenbank.':'Lastige ronde. Juist hiervan leer je het meest: je fouten komen terug met uitleg.'}</p>
@@ -4142,7 +4143,7 @@ function eindeSessie(){
     ${ditKunJeNuHtml()}
     ${SES.ctx.les?lesNaOefenHtml(SES.ctx.les):''}
     ${open?`<div class="kaart melden"><b>Alle domeinen staan op 80% of meer.</b> Je mag de niveautoets van Niveau ${S.niv} maken.</div>`:''}
-    <div class="voet" style="justify-content:center"><button class="knop zacht" onclick="go('home')">Naar dashboard</button>${open?`<button class="knop" onclick="go('toetsIntro',{niv:${S.niv}})">Naar de niveautoets</button>`:`<button class="knop" onclick="startOefen(SES.ctx)">Nog een ronde</button>`}</div></div></div>`});
+    <div class="voet" style="justify-content:center"><button class="knop zacht" onclick="go('home')">Naar dashboard</button>${open&&!lager?`<button class="knop" onclick="go('toetsIntro',{niv:${S.niv}})">Naar de niveautoets</button>`:`<button class="knop" onclick="startOefen(SES.ctx)">Nog een ronde${lager?' op Niveau '+niv:''}</button>`}</div></div></div>`});
 }
 
 // ---------- drie antwoorden vergelijken ----------
@@ -6525,8 +6526,6 @@ uniekItem=function(maak,gezien){ const voor=new Set(gezien), it=_uniekItemKern(m
 // op het scherm en in het voorlezen. Wrapper om maakItem, zodat de gedeelde motor (vraag.js) gelijk blijft.
 const _maakItemLetter=maakItem;
 maakItem=function(id,opt){ const it=_maakItemLetter(id,opt);
-  // stap 4 (25-12): een afbeelding hoort bij de meerkeuzevraag zelf, niet bij een tik-, volgorde- of koppelvraag van hetzelfde leerdoel
-  if(it&&it.vorm!=='mc'&&it.v&&it.v.fig) it.fig='';
   if(it&&it.vorm==='mc'&&typeof it.vraag==='string') it.vraag=it.vraag.replace(/<br><span class="zacht klein letterhint">[\s\S]*?<\/span>/,'');
   return it };
 
@@ -6834,6 +6833,9 @@ const OPN_VAK = {
     if (!S || !S.niv) return;
     const c = vorig && vorig.ctx, tel = {};
     if (c && (c.modus === 'herhaal' || c.modus === 'fouten')) for (const k of vorig.recent || []) { const d = LD[k] && LD[k].dom; if (d) tel[d] = (tel[d] || 0) + 1; }
+    // zelf een lager niveau gekozen: blijf op dat niveau (Sander 28-12). Een opdracht, een les of een onderdeel zonder nieuwe vragen begint niet opnieuw.
+    if (c && c.niv && c.niv < S.niv && !['herhaal', 'fouten'].includes(c.modus))
+      return startOefen(c.opdracht || c.les || vorig.alGehad ? { modus: 'slim', niv: c.niv } : c, vorig.vormen);
     const dom = Object.keys(tel).sort((a, b) => tel[b] - tel[a])[0];
     startOefen(dom && DOM[dom] ? { modus: 'domein', dom } : { modus: 'slim' }, vorig && vorig.vormen);
   },
