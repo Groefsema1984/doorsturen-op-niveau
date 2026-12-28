@@ -31,6 +31,8 @@ jobs:
         run: node tools/zelfcheckzintest.js
       - name: Slimme Start past bij de groep (en begint elke dag opnieuw)
         run: node tools/slimgroeptest.js
+      - name: Vaste vakvolgorde op het startscherm en in het portaal
+        run: node tools/vakvolgordetest.js
       - name: Slimme Start verdeelt de nieuwe stof over de vakken
         run: node tools/slimverdelingtest.js
       - name: Groep met account bepaalt de ouder (geen Wijzig)
