@@ -26,13 +26,13 @@ const profiel=(groep,niv,extra)=>JSON.stringify(Object.assign({v:1,groep,niv,hoo
     // zonder klok: geen klok in beeld
     thuis(); document.querySelector('#blLangExamen').click(); document.querySelector('#blStart').click(); uit.zonder=!document.querySelector('#blKlok');
     return uit });
-  ok(r.knop,'knop Volledig oefenexamen vmbo staat op het overzicht');
+  ok(r.knop,'knop Lang oefenexamen vmbo staat op het overzicht');
   ok(r.losVanKort,'het gewone oefenexamen blijft apart (geen lange teksten erin)');
   ok(r.lang>=3&&r.woorden,`${r.lang} teksten van 700-1.200 woorden`);
   ok(r.klokUit,'de klok staat standaard uit');
   ok(/^Nog (60:00|59:5\d)$/.test(r.klok),'de klok loopt als het kind hem aanzet: '+r.klok);
-  ok(/Volledig oefenexamen/.test(r.kop),'de vraagkop noemt het volledige oefenexamen');
-  ok(/Volledig oefenexamen klaar/.test(r.uitslag)&&r.nr===5,'uitslag van het volledige examen wordt getoond en bewaard');
+  ok(/Lang oefenexamen/.test(r.kop),'de vraagkop noemt het lange oefenexamen');
+  ok(/Lang oefenexamen klaar/.test(r.uitslag)&&r.nr===5,'uitslag van het lange examen wordt getoond en bewaard');
   ok(r.zonder,'zonder vinkje geen klok');
   if(process.argv[2]) await p.screenshot({path:process.argv[2]});
   // dyslexiemodus: klok altijd uit
@@ -50,5 +50,5 @@ const profiel=(groep,niv,extra)=>JSON.stringify(Object.assign({v:1,groep,niv,hoo
   }
   ok(!errs.length,'geen fouten in de pagina '+errs.join(' | '));
   await b.close(); srv.kill();
-  console.log(fouten?`\n${fouten} fout(en)`:'\nVolledig oefenexamen Begrijpend Lezen werkt'); process.exit(fouten?1:0);
+  console.log(fouten?`\n${fouten} fout(en)`:'\nLang oefenexamen Begrijpend Lezen werkt'); process.exit(fouten?1:0);
 })();

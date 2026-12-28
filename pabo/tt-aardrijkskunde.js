@@ -530,12 +530,12 @@
     uitleg: 'Wind en zon zijn hernieuwbaar: 15 + 10 = 25%. Kernenergie stoot geen CO₂ uit, maar uranium raakt op. Het is dus geen hernieuwbare bron.' });
 
   // Hoogtelijnen en schaal
-  const hl = fig({ grafiek: 'hoogte', titel: 'Kaart met hoogtelijnen', steil: 'oost', punten: [{ x: 196, y: 175, l: 'A' }, { x: 380, y: 292, l: 'B' }] },
-    'Kaart met hoogtelijnen van 10 tot 50 meter rond een heuvel. Aan de oostkant liggen de lijnen dicht bij elkaar, aan de westkant ver uit elkaar. Punt A ligt binnen de bovenste lijn, punt B buiten alle lijnen.');
+  const hl = fig({ grafiek: 'hoogte', titel: 'Kaart met hoogtelijnen', steil: 'oost', punten: [{ x: 196, y: 175, l: 'P' }, { x: 380, y: 292, l: 'Q' }] },
+    'Kaart met hoogtelijnen van 10 tot 50 meter rond een heuvel. Aan de westkant liggen de hoogtelijnen ongeveer drie keer zo ver uit elkaar als aan de oostkant. Punt P ligt binnen de lijn van 50 meter, punt Q buiten alle lijnen.');
   V.push({ soort: 'mc', ld: 'A.3.1', niv: 't', v: 'Aan welke kant is deze heuvel het steilst?', goed: 'Aan de oostkant', opties: ['Aan de oostkant', 'Aan de westkant', 'Aan de noordkant', 'Overal even steil'], fig: hl,
     uitleg: 'Waar hoogtelijnen dicht bij elkaar liggen, stijgt het land over een korte afstand veel: daar is de helling steil.' });
-  V.push({ soort: 'mc', ld: 'A.3.1', niv: 'b', v: 'Hoe hoog ligt punt A?', goed: 'Hoger dan 50 meter', opties: ['Hoger dan 50 meter', 'Tussen 40 en 50 meter', 'Lager dan 10 meter', 'Precies 30 meter'], fig: hl,
-    uitleg: 'Punt A ligt binnen de hoogtelijn van 50 meter, op de top van de heuvel. Het ligt dus hoger dan 50 meter.' });
+  V.push({ soort: 'mc', ld: 'A.3.1', niv: 'b', v: 'Hoe hoog ligt punt P?', goed: 'Hoger dan 50 meter', opties: ['Hoger dan 50 meter', 'Tussen 40 en 50 meter', 'Lager dan 10 meter', 'Precies 30 meter'], fig: hl,
+    uitleg: 'Punt P ligt binnen de hoogtelijn van 50 meter, op de top van de heuvel. Het ligt dus hoger dan 50 meter.' });
   mc('A.3.1', 't', 'Hoe ver is dat in werkelijkheid?', '15 km', ['1,5 km', '150 km', '25 km'],
     '1 cm is 250.000 cm = 2,5 km. 6 × 2,5 km = 15 km.', { ctx: 'Op een kaart met schaal 1 : 250.000 meet je 6 cm tussen twee steden.' });
   mc('A.3.1', 'v', 'Wat is de schaal van de kaart?', '1 : 500.000', ['1 : 50.000', '1 : 5.000.000', '1 : 180.000'],

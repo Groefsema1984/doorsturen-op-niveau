@@ -3,8 +3,9 @@ WEBVTT
 00:00:00.467 --> 00:00:01.043
 Hoi!
 
-00:00:01.323 --> 00:00:05.979
-Vandaag leer je wat achteraf betalen is en waar je op moet letten.
+00:00:01.323 --> 00:00:05.979 line:6%
+Vandaag leer je wat achteraf betalen
+is en waar je op moet letten.
 
 00:00:07.267 --> 00:00:11.011
 Bij achteraf betalen krijg je iets nu en betaal je later.
@@ -45,7 +46,7 @@ Je koopt een jas.
 00:00:44.465 --> 00:00:46.121
 Je vergeet te betalen.
 
-00:00:46.401 --> 00:00:48.177
+00:00:46.401 --> 00:00:48.177 line:11%
 Er komen kosten bij.
 
 00:00:48.457 --> 00:00:50.593

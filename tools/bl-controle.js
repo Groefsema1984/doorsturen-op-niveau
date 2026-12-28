@@ -272,6 +272,15 @@ for (const nr of [...new Set(BL_EXAMEN.map(t => t.examen))]) {
     }
   }
 }
+// Open vraag na elke VO-tekst (kwaliteitsronde 28-12): elke gewone tekst vanaf niveau 7 heeft kernwoorden (samKern) en een
+// voorbeeld (sam) dat zelf door de app-check komt, binnen 10-45 woorden.
+{ const zc = require(path.join(__dirname, '..', 'begrijpend-lezen', 'zelfcheck.js'));
+  for (const t of BL_TEKSTEN.filter(x => x.niv >= 7 && !x.toets && !x.examen && !x.nieuws && !/^instap/.test(x.id))) {
+    if (!t.sam || !Array.isArray(t.samKern) || t.samKern.length < 2) { fout(`${t.id}: open vraag VO mist sam of kernwoorden (samKern)`); continue }
+    const r = zc.zcBeoordeel(t.sam, { kern: t.samKern, min: 10, max: 45 });
+    if (r.mist.length || r.teKort || r.teLang) fout(`${t.id}: voorbeeld (sam) haalt de app-check van de open vraag niet (${r.mist.join(', ')} ${r.woorden} woorden)`);
+  }
+}
 // Vaste regel Op Niveau (Sander 12-12): dezelfde vraag hooguit één keer per oefenronde, toets, instaptoets of oefenexamen,
 // ook niet in een andere vorm of met andere keuzes. Nagekeken paren die geen tweeling zijn staan in tools/bl-tweeling-akkoord.json.
 { const { nieuw } = require(path.join(__dirname, 'bl-tweeling.js'));

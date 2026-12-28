@@ -6,7 +6,8 @@
 .bl-kop{display:flex;align-items:flex-end;gap:10px;margin:4px 0 12px}
 .bl-kop h1{font-size:1.7rem}
 .bl-link{background:none;border:0;color:var(--on-vak);font-family:var(--on-kop);font-weight:700;font-size:.88rem;cursor:pointer;padding:8px 0;min-height:40px}
-.bl-kop .bl-link{margin-left:auto}
+.bl-kop .bl-link,.bl-kop .bl-groepvast{margin-left:auto}
+.bl-groepvast{color:var(--on-zacht,#5b6473);font-size:.82rem;padding:8px 0;text-align:right}
 .on-body .bl-tussen{font-size:1.15rem;margin:22px 0 6px}
 .bl-tip{margin:0 0 10px}
 .bl-herhaal{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;position:relative;cursor:pointer;border:0;border-radius:14px;padding:14px 44px 14px 16px;background:var(--on-vak);color:#fff}
@@ -69,7 +70,7 @@
 .bl-stappen li{margin:.35rem 0}
 @media (min-width:900px){
   .bl-lees{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}
-  .bl-tekst{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+  .bl-lees .bl-tekst{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
   .bl-inklap{display:none}
 }
 .bl-klaar h1{margin:6px 0}
@@ -108,7 +109,8 @@
 .bl-z.bl-regel{display:block}
 .bl-z.bl-regel{padding-left:1.2em;text-indent:-1.2em;line-height:1.5;margin-bottom:.25em}
 /* Slimme Start (vanaf het startscherm): klokje rechtsboven */
-.bl-slim{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:61;background:#F28C28;color:#0C1D48;font:700 15px/1.2 system-ui,sans-serif;padding:12px 16px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);max-width:calc(100vw - 96px);pointer-events:none;opacity:.94}
+.bl-slim{display:block;position:relative;z-index:9;box-sizing:border-box;width:100%;background:#F28C28;color:#0C1D48;font:700 15px/1.25 system-ui,sans-serif;padding:9px 16px;text-align:center;text-decoration:none;pointer-events:none;opacity:.94}
+.bl-slim.klaar{font-size:17px;padding:12px 16px}
 .bl-slim.klaar{pointer-events:auto;opacity:1}
 .bl-slim{-webkit-touch-callout:none}
 /* gratis instaptoets: uitslag */
@@ -120,6 +122,7 @@
 .bl-stippen{display:flex;gap:5px;margin:10px 0 4px}
 .bl-stippen i{flex:1;height:7px;border-radius:9px;background:var(--on-ring,#E3E6EF)}
 .bl-stippen i.g{background:var(--on-goed)} .bl-stippen i.f{background:var(--on-fout)} .bl-stippen i.nu{background:var(--on-oranje)}
+.bl-stippen i.m{background:#18337F}   /* toets: gemaakt, in het blauw van het logo */
 /* Toets: gekozen antwoord (nog geen goed/fout) */
 #blAntw .k-optie.gekozen{border-color:var(--on-vak);background:var(--on-vak-bg);box-shadow:inset 0 0 0 1px var(--on-vak)}
 .bl-z.gekozen,.bl-w.gekozen{background:var(--on-vak-bg);outline:2px solid var(--on-vak);border-radius:4px}
@@ -147,6 +150,7 @@
   :root:not([data-thema="licht"]) .bl-al.licht{background:#2E2712}
   :root:not([data-thema="licht"]) .bl-z.bewijs{background:#24366E;box-shadow:0 0 0 2px #24366E}
   :root:not([data-thema="licht"]) .bl-toetskaart{background:#2E2712}
+  :root:not([data-thema="licht"]) .bl-stippen i.m{background:#7C9BFF}
   :root:not([data-thema="licht"]) .bl-schema li{background:var(--on-kaart)}
   :root:not([data-thema="licht"]) .bl-testdelen li{border-bottom-color:var(--on-lijn)}
   :root:not([data-thema="licht"]) .bl-praat{background:#2E2712}
@@ -207,12 +211,12 @@
 .bl-boeken{list-style:none;padding:0;margin:10px 0;display:grid;gap:10px;text-align:left}
 .bl-boeken li{background:var(--on-kaart);border:1px solid var(--on-lijn);border-left:5px solid var(--on-vak);border-radius:12px;padding:10px 14px}
 .bl-boeken small{display:block;color:var(--on-zacht);font-size:.86rem;line-height:1.4;margin-top:2px}
-/* Zeker of gok? */
+/* Zeker of Twijfel? */
 .bl-zeker .k-knoppen{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .bl-kal{margin:8px 0 0;font-weight:600;color:var(--on-vak)}
 .bl-kalthuis{background:var(--on-vak-bg);border-radius:10px;padding:10px 14px;margin:10px 0}
 /* Samenvatten en eigen vraag */
-.bl-schrijf{display:block;width:100%;font:inherit;font-size:1.05rem;line-height:1.5;padding:12px 14px;border:2px solid var(--on-lijn);border-radius:12px;background:var(--on-kaart);color:var(--on-ink);resize:vertical;margin:8px 0}
+.bl-schrijf{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:1.05rem;line-height:1.5;padding:12px 14px;border:2px solid var(--on-lijn);border-radius:12px;background:var(--on-kaart);color:var(--on-ink);resize:vertical;margin:8px 0}
 .bl-schrijf:focus-visible{outline:3px solid var(--on-geel);outline-offset:1px;border-color:var(--on-vak)}
 .bl-checks{text-align:left;margin:10px 0}
 .bl-checks p{margin:0 0 6px}
@@ -281,3 +285,22 @@ body.bl-filmopen{overflow:hidden}
 .bl-filmna{margin:10px 0 0}
 .bl-filmrij{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 .bl-filmtegel{cursor:default}
+/* balk bovenin, zoals in de andere vakken (Sander 25-12) */
+.bl-balk{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 14px;padding:4px 0 10px;border-bottom:1px solid var(--on-lijn)}
+.bl-balk::-webkit-scrollbar{display:none}
+.bl-balk button{border:0;background:none;border-radius:999px;padding:8px 13px;font:600 .95rem var(--on-kop);color:var(--on-ink);white-space:nowrap;cursor:pointer;min-height:40px}
+.bl-balk button:hover{background:var(--on-ring)}
+.bl-balk button.aan{background:var(--on-oranje);color:var(--on-navy)}
+.bl-instapkaart{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;position:relative;cursor:pointer;border:0;border-radius:14px;padding:14px 44px 14px 16px;background:var(--on-paars);color:#fff;margin-top:10px}
+.bl-instapkaart b{font-family:var(--on-kop);font-size:1.05rem}
+.bl-instapkaart span{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:1.3rem}
+.bl-nivlijst,.bl-laterlijst{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
+.bl-nivrij,.bl-laterlijst li{background:var(--on-kaart);border:1px solid var(--on-lijn);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column}
+.bl-nivrij.nu{border:2px solid var(--on-oranje)}
+.bl-nivrij small,.bl-laterlijst small{color:var(--on-zacht)}
+.k-kaart .bl-groepvast{display:block;text-align:left;padding:2px 0 0}
+.bl-groepknoppen{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.bl-groepknop{border:1px solid var(--on-lijn);background:var(--on-kaart);border-radius:999px;padding:8px 14px;font:600 .9rem var(--on-kop);color:var(--on-ink);cursor:pointer;min-height:40px}
+.bl-groepknop.gekozen{background:var(--on-oranje);border-color:var(--on-oranje);color:var(--on-navy)}
+/* tekstvakken nooit breder dan hun kader (iPad, Sander 27-12) */
+#app textarea,#app input:not([type=checkbox]):not([type=radio]){box-sizing:border-box;max-width:100%}

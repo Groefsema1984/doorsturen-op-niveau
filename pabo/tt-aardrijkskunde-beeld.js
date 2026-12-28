@@ -8,23 +8,23 @@
   const T = window.TT; if (!T) return;
   const WC = ', via Wikimedia Commons';
   const B = {
-    'ak-b01': { alt: 'Satellietfoto van Noordoost-Afrika: een groot geel-bruin woestijngebied met een smalle groene strook langs een rivier, die bij de zee uitwaaiert in een groene driehoek.', bron: 'NASA, Jacques Descloitres (MODIS), 2003. Publiek domein' + WC },
+    'ak-b01': { alt: 'Satellietfoto van Noordoost-Afrika: een groot geel-bruin woestijngebied met een smalle groene strook van zuid naar noord, die bij de zee in het noorden breder wordt. Rechts een smalle zee met bergen ernaast.', bron: 'NASA, Jacques Descloitres (MODIS), 2003. Publiek domein' + WC },
     'ak-b02': { alt: 'Kaart van de aarde bij nacht. Lichtpunten van steden zijn vooral te zien in Europa, het oosten van de Verenigde Staten, Japan en India. Grote delen van Afrika, Zuid-Amerika en Australië zijn donker.', bron: 'NASA en NOAA, Craig Mayhew en Robert Simmon, 1994-1995. Publiek domein' + WC },
     'ak-b03': { alt: 'Satellietfoto van een enorme ronde wolkenmassa met een duidelijk oog in het midden, boven een zee bij de kust.', bron: 'NASA, Jeff Schmaltz (MODIS), 28 augustus 2005. Publiek domein' + WC },
     'ak-b04': { alt: 'Foto van boven op een dicht, groen bos met hoge bomen zo ver als je kunt kijken.', bron: 'Phil P Harris, 2001. CC BY-SA 2.5' + WC },
     'ak-b05': { alt: 'Foto van een lange, steile rotswand van donker gesteente, met een vlag erboven en grasland ervoor.', bron: 'Andreas Tille, 1998. CC BY-SA 4.0' + WC },
-    'ak-b06': { alt: 'Foto van een steile berghelling die is omgebouwd tot vele smalle, vlakke trappen met groene akkers.', bron: 'Bangaliboy, 2005. Publiek domein' + WC },
+    'ak-b06': { alt: 'Foto van een steile, groene berghelling met vele smalle trappen.', bron: 'Bangaliboy, 2005. Publiek domein' + WC },
     'ak-b07': { alt: 'Foto van een groot kruispunt in een stad, vol overstekende mensen, met hoge gebouwen vol reclameborden.', bron: 'Hide1228, 2016. CC BY-SA 4.0' + WC },
     'ak-b08': { alt: 'Foto van een lange ijsrivier met donkere strepen in een dal tussen hoge bergen.', bron: 'Jo in Riederalp, 2008. Publiek domein' + WC },
     'ak-b09': { alt: 'Satellietfoto van een kustgebied: veel rivieren en kreken splitsen zich in een groot, plat gebied en monden uit in zee.', bron: 'NASA, 1994. Publiek domein' + WC },
     'ak-b10': { alt: 'Luchtfoto van een brede waterweg met aan beide kanten een enorme witte, gebogen deur in een droog dok. Een schip vaart ertussendoor.', bron: 'Eszter Simonfi, DeltaWorks Online. CC BY-SA 3.0' + WC },
     'ak-b11': { alt: 'Foto vanuit de ruimte van een zeer hoge wolk met een plat, breed uitlopende top, boven een laag van kleinere wolken.', bron: 'NASA, 2008. Publiek domein' + WC },
-    'ak-b12': { alt: 'Foto van een akker op een helling met een diepe, modderige geul die door stromend water is uitgeslepen. Een man staat ernaast.', bron: 'USDA NRCS. Publiek domein' + WC },
+    'ak-b12': { alt: 'Foto van een akker op een helling met een diepe, modderige geul. Een man staat ernaast.', bron: 'USDA NRCS. Publiek domein' + WC },
     'ak-b13': { alt: 'Zwart-witfoto van een heuvel met los zand en kleine dennen.', bron: 'Nationaal Archief. CC0' + WC },
     'ak-b14': { alt: 'Foto vanuit een vliegtuig: onder de vleugel liggen groene en gele weilanden met lange, smalle kavels.', bron: 'WindwalkerNld, 2014. CC BY-SA 3.0' + WC },
     'ak-b15': { alt: 'Foto van mensen tussen palmbomen die weglopen van een grote, opspattende golf.', bron: 'David Rydevik, 26 december 2004. Publiek domein' + WC },
     'ak-b16': { alt: 'Foto van een ingestort huis met een dak van golfplaat boven op een auto.', bron: 'Jeremy Lock, Amerikaanse luchtmacht, januari 2010. Publiek domein' + WC },
-    'ak-b17': { alt: 'Satellietfoto van een lang havengebied met veel bekkens aan een brede rivier die uitkomt in zee.', bron: 'NASA Earth Observatory, 8 mei 2016. Publiek domein' + WC },
+    'ak-b17': { alt: 'Satellietfoto: links de zee. Van daaruit loopt een brede waterweg ver het land in, met langs het water veel havenbekkens, verderop een stad en weilanden.', bron: 'NASA Earth Observatory, 8 mei 2016. Publiek domein' + WC },
     'ak-b18': { alt: 'Foto van een brede geul met water naast een dijk met gras, met een brug in de verte.', bron: 'JakobHosp, 2024. CC BY 4.0' + WC },
     'ak-b19': { alt: 'Foto van een stad met nieuwe, hoge gebouwen aan het water.', bron: 'Bart Winkelhuijzen, 2007. CC BY-SA 3.0' + WC },
     'ak-b20': { alt: 'Foto van een brede snelweg met lange rijen auto’s die stilstaan.', bron: 'Kliek, 2008. CC BY-SA 4.0' + WC },
@@ -242,7 +242,7 @@
     if (!t || !B[id]) { T.beeldMis.push(v + ' (' + id + ')'); return; }
     t.beeld = Object.assign({ id, bijschrift }, B[id]);
   };
-  bij('Hoe verklaar je dat?', 'ak-b01', 'Satellietfoto van Egypte en de rivier de Nijl.');
+  bij('Hoe verklaar je dat?', 'ak-b01', 'Satellietfoto van Egypte.');
   bij('Hoe kunnen boeren daar toch gewassen verbouwen?', 'ak-b01', 'Satellietfoto van Egypte en de rivier de Nijl.');
   bij('Waarom komen orkanen vooral in de late zomer en de herfst voor?', 'ak-b03', 'Satellietfoto van orkaan Katrina boven de Golf van Mexico, augustus 2005.');
   bij('Waarom is het rond de evenaar het hele jaar warm?', 'ak-b04', 'Bos in het Amazonegebied ten noorden van Manaus, Brazilië.');
@@ -253,23 +253,23 @@
   bij('Hoe is een rivierdelta, zoals die van de Rijn en de Maas, ontstaan?', 'ak-b09', 'Satellietfoto van de delta van de Ganges en de Brahmaputra.');
   bij('Hoe ontstaat een delta?', 'ak-b09', 'Satellietfoto van de delta van de Ganges en de Brahmaputra.');
   bij('Wat verklaart vooral dat er in Bangladesh zoveel mensen wonen?', 'ak-b09', 'Satellietfoto van de delta van de Ganges en de Brahmaputra in Bangladesh.');
-  bij('Wat waren de Deltawerken?', 'ak-b10', 'De Maeslantkering in de Nieuwe Waterweg bij Hoek van Holland.');
-  bij('Hoe zijn de heuvels van de Veluwe ontstaan?', 'ak-b13', 'Stuifzand op de stuwwal van de Veluwe.');
+  bij('Wat waren de Deltawerken?', 'ak-b10', 'De Maeslantkering.');
+  bij('Hoe zijn de heuvels van de Veluwe ontstaan?', 'ak-b13', 'Stuifzand en dennen op de Veluwe.');
   bij('Welk grondgebruik is typisch voor het veenweidelandschap, bijvoorbeeld rond Gouda?', 'ak-b14', 'De Krimpenerwaard, ten zuiden van Gouda, vanuit een vliegtuig.');
   bij('Wat is een tsunami?', 'ak-b15', 'De tsunami van 26 december 2004 aan de kust van Thailand.');
   bij('Waarom vallen er bij een even sterke aardbeving in een arm land vaak meer doden dan in een rijk land?', 'ak-b16', 'Port-au-Prince in Haïti, vijf dagen na de aardbeving van januari 2010.');
   bij('Welke maatregel beperkt de schade bij aardbevingen?', 'ak-b16', 'Port-au-Prince in Haïti, vijf dagen na de aardbeving van januari 2010.');
   bij('Welke algemene regel helpt dat te verklaren?', 'ak-b17', 'De haven van Rotterdam van boven, 2016.');
   bij('Waarom ligt er bij Rotterdam veel (petro)chemische industrie?', 'ak-b17', 'De haven van Rotterdam van boven, 2016.');
-  bij('Wat is een gevolg van globalisering voor Nederland?', 'ak-b17', 'De haven van Rotterdam van boven, 2016.');
-  bij('Welke maatregel hoort bij Ruimte voor de Rivier?', 'ak-b18', 'De nevengeul van de Waal bij Nijmegen, aangelegd voor Ruimte voor de Rivier.');
+  bij('Wat is een gevolg van globalisering voor Nederland?', 'ak-b17', 'Een groot havengebied van boven, 2016.');
+  bij('Welke maatregel hoort bij Ruimte voor de Rivier?', 'ak-b18', 'Een geul naast de Waal bij Nijmegen.');
   bij('Wat is suburbanisatie?', 'ak-b19', 'Almere in Flevoland, een stad die vanaf 1976 werd gebouwd.');
   bij('Waarom groeiden plaatsen als Almere, Purmerend en Zoetermeer in die tijd zo snel?', 'ak-b19', 'Almere in Flevoland, een stad die vanaf 1976 werd gebouwd.');
   bij('Wat is een oorzaak van files rond de grote steden?', 'ak-b20', 'De snelweg A12 bij Gouda.');
   bij('Bij welke sector hoort een staalfabriek, zoals die in IJmuiden?', 'ak-b21', 'De hoogovens in IJmuiden, 2005.');
   bij('Waarom waren containers zo belangrijk voor de globalisering?', 'ak-b22', 'Containers bij de Europe Container Terminal in Rotterdam, 1985.');
   bij('Wat is globalisering?', 'ak-b22', 'Containers bij de Europe Container Terminal in Rotterdam, 1985.');
-  bij('Waar ligt de toendra?', 'ak-b23', 'Toendra in het noorden van Alaska.');
+  bij('Waar ligt de toendra?', 'ak-b23', 'Een toendralandschap.');
   bij('Waar ligt het heuvellandschap van Nederland, met de Vaalserberg?', 'ak-b24', 'Uitzicht vanaf de uitkijktoren op de Vaalserberg, 2017.');
   bij('Waarom is het in de Sahara zo droog?', 'ak-b25', 'Noord-Afrika en de Sahara, gezien vanuit de ruimte in 1972.');
   bij('Hoe zijn de Alpen ontstaan?', 'ak-b26', 'De Matterhorn in de Alpen, op de grens van Zwitserland en Italië.');
@@ -285,11 +285,10 @@
   bij('Waarom stijgt de zeespiegel als de aarde opwarmt?', 'ak-b33', 'De rand van de ijskap van Groenland.');
   bij('Waarom is het Suezkanaal zo belangrijk voor de handel tussen Azië en Europa?', 'ak-b34', 'Twee containerschepen.');
   bij('Welke vergelijking gaat over ruimte en niet over tijd?', 'ak-b24', 'Uitzicht vanaf de uitkijktoren op de Vaalserberg in Zuid-Limburg, 2017.');
-  bij('Welke algemene regel verklaart dat?', 'ak-b14', 'De Krimpenerwaard, een veenweidegebied ten zuiden van Gouda.');
+  bij('Welke algemene regel verklaart dat?', 'ak-b14', 'De Krimpenerwaard, ten zuiden van Gouda.');
   bij('Wat is een sloppenwijk?', 'ak-b35', 'De favela Rocinha in Rio de Janeiro, Brazilië.');
   bij('Welke godsdienst heeft de meeste aanhangers in India?', 'ak-b36', 'Varanasi aan de rivier de Ganges, India.');
   bij('Hoe is het klimaat daar?', 'ak-b37', 'Quito, de hoofdstad van Ecuador, tussen de bergen.');
-  bij('Welk hooggebergte ligt langs de westkust van Zuid-Amerika, waar een oceanische plaat onder het continent schuift?', 'ak-b37', 'Een stad in Zuid-Amerika, tussen hoge bergen.');
   bij('Waardoor werd het Ruhrgebied in Duitsland vroeger een groot industriegebied?', 'ak-b21', 'Ter vergelijking: de hoogovens in IJmuiden, aan het Noordzeekanaal.');
   // BIJ_HIER
 

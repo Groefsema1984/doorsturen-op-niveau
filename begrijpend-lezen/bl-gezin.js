@@ -32,10 +32,16 @@ const blMaker = () => typeof gsMaster === 'function' && gsMaster();
 const blGekoppeld = () => !!(B && B.gezin && B.gezin.id);
 const blToegang = () => !blGekoppeld() || !B.gezin.toegang || B.gezin.toegang.ok !== false;
 
+const BL_GZ_WACHT = 8000;
 async function blGzPost(d, viaSchool){
   const functie = viaSchool || (B && B.gezin && B.gezin.via === 'school') ? 'school' : 'app';
-  const r = await fetch(BL_GZ.url.replace(/\/$/, '') + '/functions/v1/' + functie + '?app=' + BL_GZ.app, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+  // Nooit eindeloos wachten (melding 28-12: leeg scherm bij Slimme Start): na BL_GZ_WACHT ms stopt de vraag aan de server.
+  const ac = typeof AbortController === 'function' ? new AbortController() : null, klok = ac ? setTimeout(() => ac.abort(), BL_GZ_WACHT) : 0;
+  let r;
+  try { r = await fetch(BL_GZ.url.replace(/\/$/, '') + '/functions/v1/' + functie + '?app=' + BL_GZ.app, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d), signal: ac ? ac.signal : undefined }) }
+  catch (e) { clearTimeout(klok); if (ac && ac.signal.aborted) { const f = new Error('Fout tijd'); f.tijd = true; throw f } throw e }
   let j = {}; try { j = await r.json() } catch (e) { }
+  clearTimeout(klok);
   if (!r.ok || j.fout) { const f = new Error(j.fout || j.error || ('Fout ' + r.status)); f.status = r.status; throw f }
   return j;
 }
@@ -44,13 +50,33 @@ function blGzNeemOver(staat){
   if (!staat || typeof staat !== 'object') return;
   const gezin = B.gezin, [oud, nieuw] = (B.upd || 0) <= (staat.upd || 0) ? [B, staat] : [staat, B];
   const m = Object.assign({}, oud, nieuw);
-  for (const k of ['klaar', 'vh', 'micro']) m[k] = Object.assign({}, oud[k] || {}, nieuw[k] || {});
+  for (const k of ['klaar', 'vh', 'micro', 'nv']) m[k] = Object.assign({}, oud[k] || {}, nieuw[k] || {});
   m.hoogst = Math.max(oud.hoogst || 0, nieuw.hoogst || 0);
+  if (oud.instapVrij || nieuw.instapVrij) { const tijd = x => +x || Date.parse(x) || 0; m.instapVrij = Math.max(tijd(oud.instapVrij), tijd(nieuw.instapVrij)) }   // ouder staat instaptoets eerder toe (server)
   m.tijd = Object.assign({}, oud.tijd || {}); for (const [d, v] of Object.entries(nieuw.tijd || {})) m.tijd[d] = Math.max(m.tijd[d] || 0, v || 0);   // oefentijd per dag
   if (Array.isArray(B.ev)) m.ev = B.ev;
+  const klas = staat.klas;
   for (const k of ['id', 'naam', 'klas']) delete m[k];
   B = Object.assign(blLeeg(), m, { gezin, upd: Math.max(B.upd || 0, staat.upd || 0) });
+  if (gezin && klas) blGroepVanServer(klas, gezin.via === 'school');
   try { localStorage.setItem(BL_SLEUTEL, JSON.stringify(B)) } catch (e) { }
+}
+// Groep van de ouder (portaal) of de school. Die geldt altijd, net als bij Rekenen: het kind kan de groep dan niet zelf wijzigen.
+// Verandert de groep, dan gaat het niveau mee, maar nooit lager dan het niveau dat het kind al haalde.
+function blGroepUitKlas(klas, viaSchool){
+  const k = String(klas || ''), g = /(\d+)/.exec(k), vo = /klas|brug|vmbo|havo|vwo/i.test(k);
+  if (!g) return 0;
+  if (viaSchool) return +g[1] >= 3 && +g[1] <= 8 && !vo ? +g[1] : 0;
+  const bb = +g[1] >= 4 ? (/havo/i.test(k) ? 13 + Math.min(+g[1], 5) - 4 : /vwo/i.test(k) ? 15 + Math.min(+g[1], 6) - 4 : 0) : 0;   // havo 4 = 13, vwo 4 = 15
+  const gr = bb && bovenbouwOpen().includes(bb) ? bb : vo ? Math.min(+g[1] + 8, 12) : +g[1];
+  return gr >= 3 && (gr <= 8 || (voKlaar() && (gr <= 12 || bovenbouwOpen().includes(gr)))) ? gr : 0;
+}
+function blGroepVanServer(klas, viaSchool){
+  const st = /vmbo|havo|vwo/i.exec(String(klas || '')); if (st) B.st = st[0].toLowerCase();
+  const gr = blGroepUitKlas(klas, viaSchool);
+  if (!gr || gr === B.groep) return false;
+  B.groep = gr; B.gj = blSchooljaar(); B.niv = Math.min(nivMax(), Math.max(nivVanGroep(gr), B.hoogst || 0));
+  return true;
 }
 const blGzVerstuur = () => { const o = Object.assign({}, B); delete o.gezin; delete o.ev; return o };
 
@@ -86,11 +112,8 @@ async function blKoppel(code){
   const sl = !code && BL_GZ_SLEUTEL;
   let j; try { j = await blGzPost(sl ? { actie: 'koppel', id: sl.i, token: sl.t } : { actie: 'koppel', code }) } catch (e) { BL_GZ_SLEUTEL = null; throw e }
   B.gezin = { id: j.id, code: j.code, naam: j.naam || '' };
-  const k = String(j.klas || ''), g = /(\d)/.exec(k), vo = /klas|brug|vmbo|havo|vwo/i.test(k);
-  const bb = g && +g[1] >= 4 ? (/havo/i.test(k) ? 13 + Math.min(+g[1], 5) - 4 : /vwo/i.test(k) ? 15 + Math.min(+g[1], 6) - 4 : 0) : 0;   // havo 4 = 13, vwo 4 = 15
-  const gr = bb && bovenbouwOpen().includes(bb) ? bb : g ? (vo ? Math.min(+g[1] + 8, 12) : +g[1]) : 0;
-  if (!B.groep && gr >= 3 && (gr <= 8 || (voKlaar() && (gr <= 12 || bovenbouwOpen().includes(gr))))) { B.groep = gr; B.niv = Math.max(nivVanGroep(B.groep), B.hoogst || 0) }
   if (j.staat) blGzNeemOver(j.staat);
+  blGroepVanServer(j.klas);
   blGzStand(j.toegang); B.upd = Date.now(); blBewaar();
   try { history.replaceState(null, '', location.pathname + location.hash) } catch (e) { }
   return j;
@@ -99,8 +122,8 @@ async function blKoppel(code){
 async function blSchoolInloggen(code){
   const j = await blGzPost({ actie: 'activeer', code }, true);
   B.gezin = { id: j.id, code: j.code, naam: '', via: 'school', school: String(j.school || ''), nr: String(j.naam || '') };
-  const g = /(\d)/.exec(String(j.klas || '')); if (!B.groep && g && +g[1] >= 3 && +g[1] <= 8) { B.groep = +g[1]; B.niv = Math.max(nivVanGroep(B.groep), B.hoogst || 0) }
   if (j.staat) blGzNeemOver(j.staat);
+  blGroepVanServer(j.klas, true);
   B.upd = Date.now(); blBewaar();
   return j;
 }
@@ -119,6 +142,7 @@ async function blGzSync(){
     const j = await blGzPost(Object.assign({ actie: 'sync2', id: B.gezin.id, code: B.gezin.code, staat: blGzVerstuur(), events: [] }, vak ? { vak } : {}));
     blGzStand(j.toegang);
     if (j.staat) blGzNeemOver(j.staat);
+    if (j.klas && blGroepVanServer(j.klas, B.gezin && B.gezin.via === 'school') && typeof thuis === 'function' && document.querySelector('.bl-balk [data-balk="home"].aan')) thuis();
     try { localStorage.setItem(BL_SLEUTEL, JSON.stringify(B)) } catch (e) { }
   } catch (e) {
     if (e.status === 401 && B.gezin) { B.gezin.toegang = { ok: false, status: 'ontkoppeld' }; try { localStorage.setItem(BL_SLEUTEL, JSON.stringify(B)) } catch (x) { } }
@@ -133,7 +157,10 @@ function blGzStart(){
   if (BL_SCHOOL && !(B.gezin && B.gezin.via === 'school')) { blSchoolScherm(); return true }
   if (BL_GZ_SLEUTEL && !blGekoppeld()) {   // stil koppelen met de sleutel van het startscherm; lukt dat niet, dan het gewone koppelscherm
     app(`<div class="k-kaart k-midden bl-klaar"><span class="k-groot" aria-hidden="true">🔗</span><h1>Even geduld…</h1><p>We koppelen dit apparaat.</p></div>`);
-    blKoppel('').then(() => { B.groep ? thuis() : kiesGroep() }).catch(() => blGzKoppelScherm(BL_GZ_LINK || ''));
+    const sl = BL_GZ_SLEUTEL;
+    blKoppel('').then(() => { B.groep ? thuis() : kiesGroep() }).catch(e => {
+      if (e && e.tijd) { BL_GZ_SLEUTEL = sl; blGzKoppelScherm(BL_GZ_LINK || '', true) }   // te lang: koppelscherm met "Probeer opnieuw"
+      else blGzKoppelScherm(BL_GZ_LINK || '') });
     return true;
   }
   if (BL_GZ_LINK && blGekoppeld()) { try { history.replaceState(null, '', location.pathname + location.hash) } catch (e) { } }   // al gekoppeld: code negeren
@@ -145,16 +172,17 @@ function blGzStart(){
   if (BL_DICHT && !(typeof blTestAan === 'function' && blTestAan())) { blGzDicht(); return true }
   return false;
 }
-function blGzKoppelScherm(code){
+function blGzKoppelScherm(code, teLang){
   app(`<div class="k-kaart k-midden bl-klaar"><span class="k-groot" aria-hidden="true">🔗</span>
     <h1>Koppel Begrijpend Lezen</h1>
     <p>Typ de koppelcode die je van je ouder of verzorger hebt gekregen.</p>
     <form id="blKoppelForm" class="bl-koppel"><label class="zacht klein" for="blCode">Koppelcode</label>
       <input id="blCode" class="k-invoer" data-code="2" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" placeholder="ABCD-EFGH" value="${esc(code)}">
-      <p class="k-fb fout" id="blKoppelFout" role="alert" hidden></p>
-      <div class="k-knoppen midden"><button class="on-knop on-knop-actie" id="blKoppelKnop">Koppelen</button></div></form>
+      <p class="k-fb fout" id="blKoppelFout" role="alert"${teLang ? '' : ' hidden'}>${teLang ? 'Het koppelen duurde te lang. Controleer de internetverbinding en probeer het opnieuw.' : ''}</p>
+      <div class="k-knoppen midden">${teLang && BL_GZ_SLEUTEL ? '<button type="button" class="on-knop on-knop-actie" id="blOpnieuw">Probeer opnieuw</button>' : ''}<button class="on-knop ${teLang && BL_GZ_SLEUTEL ? 'on-knop-rand donker' : 'on-knop-actie'}" id="blKoppelKnop">Koppelen</button></div></form>
     <p class="zacht klein">Een koppelcode werkt 7 dagen, één keer.</p></div>${voet()}`);
   const f = $('#blKoppelForm'), fout = $('#blKoppelFout');
+  if ($('#blOpnieuw')) $('#blOpnieuw').onclick = () => { if (!blGzStart()) B.groep ? thuis() : kiesGroep() };   // stil koppelen nog een keer, met dezelfde sleutel
   f.onsubmit = async e => {
     e.preventDefault();
     const c = blGzSchoon($('#blCode').value); if (c.replace(/-/g, '').length !== 8) { fout.textContent = 'Een koppelcode heeft 8 tekens, bijvoorbeeld ABCD-EFGH.'; fout.hidden = false; return }
@@ -169,7 +197,7 @@ function blGzKoppelScherm(code){
         <div class="k-knoppen midden"><button class="on-knop on-knop-actie" id="blVerder2">Begin met lezen</button></div></div>${voet()}`);
       $('#blVerder2').onclick = () => B.groep ? thuis() : kiesGroep();
     } catch (x) {
-      fout.textContent = x.status === 429 ? 'Even te vaak geprobeerd. Wacht een kwartier en probeer het dan opnieuw.' : (x.message && !/^Fout \d|fetch/i.test(x.message) ? x.message : 'Koppelen lukt nu niet. Controleer de internetverbinding en probeer het opnieuw.');
+      fout.textContent = x.tijd ? 'Het koppelen duurde te lang. Controleer de internetverbinding en probeer het opnieuw.' : x.status === 429 ? 'Even te vaak geprobeerd. Wacht een kwartier en probeer het dan opnieuw.' : (x.message && !/^Fout \d|fetch/i.test(x.message) ? x.message : 'Koppelen lukt nu niet. Controleer de internetverbinding en probeer het opnieuw.');
       fout.hidden = false; $('#blKoppelKnop').disabled = false;
     }
   };
@@ -196,7 +224,7 @@ function blSchoolScherm(){
 function blGzDicht(){
   app(`<div class="k-kaart k-midden bl-klaar"><span class="k-groot" aria-hidden="true">📚</span>
     <h1>Begrijpend Lezen open je met een account</h1>
-    <p>Lees korte, echte teksten op je eigen niveau. Bij elke vraag zoek je het bewijs in de tekst.</p>
+    <p>Lees teksten op je eigen niveau. Bij elke vraag zoek je het bewijs in de tekst.</p>
     <p>Wil je verder oefenen? Vraag je ouder of verzorger om Begrijpend Lezen te koppelen.</p>
     ${BL_APP ? '' : '<p class="zacht klein">Voor ouders: op <b>op-niveau.nl</b> kunt u alle vakken 7 dagen gratis proberen.</p>'}
     <div class="k-knoppen midden">${typeof blTestUitslag === 'function' && !blTestUitslag() ? '<a class="on-knop on-knop-actie" href="?test=1">Doe de gratis instaptoets</a>' : ''}<button class="on-knop ${typeof blTestUitslag === 'function' && !blTestUitslag() ? 'on-knop-rand donker' : 'on-knop-actie'}" id="blHebCode">Ik heb een koppelcode</button><a class="on-knop on-knop-rand donker" href="${esc(blStartUrl())}">← Alle vakken</a></div></div>${voet()}`);

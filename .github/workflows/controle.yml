@@ -13,6 +13,10 @@ jobs:
           node-version: 22
       - name: Werkt op oude iPads (geen lookbehind in regexen, Safari onder 16.4)
         run: node tools/oudsafaricheck.js
+      - name: Oefentoets groep 8, getallen nakijken (komma, eenheid, breuken)
+        run: node tools/oefentoets/getaltest.js
+      - name: Tabellen oefentoets passen op een telefoon
+        run: node tools/oefentoets/tabeltest.js
       - name: Uitspraak bij voorlezen (gelijk in alle vakken)
         run: node tools/uitspraaktest.js
       - name: Begrijpend lezen, inhoud (plekken, één goed antwoord, afwisseling, leesniveau)
@@ -23,16 +27,30 @@ jobs:
         run: node tools/bl-kerndoelen.js --check
       - name: Zelf nakijken (gedeelde zelfcheck, telt goed, bewaart en verstuurt niets)
         run: node tools/zelfchecktest.js
+      - name: Zelfcheck herkent korte kernwoorden, woorddelen en gescheiden werkwoorden (keuring 16, 27-12)
+        run: node tools/zelfcheckkerntest.js
+      - name: Zelfcheck geen Sterk bij losse kernwoorden
+        run: node tools/zelfcheckzintest.js
       - name: Slimme Start past bij de groep (en begint elke dag opnieuw)
         run: node tools/slimgroeptest.js
+      - name: Vaste vakvolgorde op het startscherm en in het portaal
+        run: node tools/vakvolgordetest.js
+      - name: Slimme Start verdeelt de nieuwe stof over de vakken
+        run: node tools/slimverdelingtest.js
+      - name: Groep met account bepaalt de ouder (geen Wijzig)
+        run: node tools/groepoudertest.js
       - name: Slimme Start, weekvinkjes, teller en wisselend herhaalvak
         run: node tools/slimweektest.js
+      - name: Slimme Start per vak (nog minuten tot de ster)
+        run: node tools/slimvakresttest.js
       - name: App (elk vak op het startscherm opent in de Op Niveau-app)
         run: node tools/app-domeinen.mjs
       - name: Pabo op Niveau, rekentoets (alle eindtermen, één goed antwoord, eigen antwoord wordt goed nagekeken)
         run: node tools/pabo-controle.js
       - name: Pabo op Niveau, toelatingstoetsen (alle leerdoelen, vier verschillende antwoorden, genoeg vragen voor de proeftoets)
         run: node tools/pabo-toelating-controle.js
+      - name: Pabo-grafieken passen bij hun beschrijving
+        run: node tools/pabo-fig/maak.js --check
       - name: Pabo op Niveau, herhaalmomenten (fout = morgen, op niveau = 1, 3, 7, 14 dagen)
         run: node tools/pabo-herhaaltest.js
       - name: Pabo-rekenmachine (alle combinaties, doorrekenen na =)
@@ -58,6 +76,8 @@ jobs:
           node tools/sitecontrole.mjs
       - name: Startscherm app op telefoon, iPad en tablet (niets buiten beeld)
         run: node tools/breedtecheck.mjs
+      - name: Testvakken alleen zichtbaar met een sleutel van de server
+        run: node tools/testvakkentest.mjs
       - name: Taalcheck (spelling en grammatica met LanguageTool, zie KWALITEIT.md)
         uses: actions/cache@v4
         with:
@@ -72,6 +92,18 @@ jobs:
           npm install --no-save playwright@1.49.1
           npx playwright install --with-deps chromium
           node tools/bl-noodremtest.js
+          node tools/bl-groeptest.js
+          node tools/bl-balktest.js
+          node tools/bl-tekstvaktest.js
+          node tools/bl-leesknoptest.js
+          node tools/bl-afwisseltest.js
+          node tools/bl-dubbeltest.js
+          node tools/bl-koppeltijdtest.js
+          node tools/bl-instapopnieuwtest.js
+          node tools/bl-openvotest.js
+          node tools/bl-twijfeltest.js
+          node tools/bl-leerroutetest.js
+          node tools/bl-toetsbalktest.js
           node tools/bl-vo-laadtest.js
           node tools/bl-filmtest.js
           node tools/bl-praattest.js
@@ -88,6 +120,11 @@ jobs:
           python3 -m http.server 8799 --bind 127.0.0.1 >/dev/null 2>&1 &
           sleep 1
           node tools/lanceercheck.js 8799 /begrijpend-lezen/
+      - name: Slimme Start deel 2 nooit een leeg scherm (melding Sander 28-12)
+        run: |
+          python3 -m http.server 8797 --bind 127.0.0.1 >/dev/null 2>&1 &
+          sleep 1
+          POORT=8797 node tools/slimverdertest.js
       - name: Meldknop zonder koppeling (anoniem, geen tekstveld)
         run: |
           python3 -m http.server 8798 --bind 127.0.0.1 >/dev/null 2>&1 &

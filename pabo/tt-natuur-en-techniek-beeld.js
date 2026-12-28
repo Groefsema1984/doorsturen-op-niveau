@@ -14,14 +14,14 @@
     'nt-b04': { alt: 'Foto van een hoge windturbine met drie wieken, op een paal in zee. Verder weg staan meer turbines.', bron: 'Hans Hillewaert, 2008. CC BY-SA 4.0' + WC },
     'nt-b05': { alt: 'Foto van de hele aarde vanuit de ruimte: blauwe zee, witte wolken, bruin land van Afrika en wit ijs onderaan.', bron: 'NASA, bemanning Apollo 17, 7 december 1972. Publiek domein' + WC },
     'nt-b06': { alt: 'Foto van een lichtgele planeet met brede, platte ringen eromheen, tegen een zwarte achtergrond.', bron: 'NASA, JPL en Space Science Institute (Cassini), 2008. Publiek domein' + WC },
-    'nt-b07': { alt: 'Close-up van een honingbij op een gele bloem. Aan haar achterpoot zit een oranje bolletje stuifmeel.', bron: 'Andreas Trepte, 2009. CC BY-SA 2.5' + WC },
-    'nt-b08': { alt: 'Oude tekening van ijzervijlsel dat lijnen vormt tussen de polen N en S.', bron: 'Newton Henry Black, 1913. Publiek domein' + WC },
+    'nt-b07': { alt: 'Close-up van een honingbij op een gele bloem. Aan haar achterpoot zit een oranje bolletje.', bron: 'Andreas Trepte, 2009. CC BY-SA 2.5' + WC },
+    'nt-b08': { alt: 'Oude tekening van ijzervijlsel dat lijnen vormt rond een staafmagneet met de letters N en S. Bij N en S ligt het vijlsel het dichtst.', bron: 'Newton Henry Black, 1913. Publiek domein' + WC },
     'nt-b09': { alt: 'Foto van een dikke ijzeren ketting die bruin en ruw is van de roest.', bron: 'fujikumo, 2008. CC BY 3.0' + WC },
     'nt-b10': { alt: 'Close-up van een spinnenweb vol kleine waterdruppels in het ochtendlicht.', bron: 'Luc Viatour, 2007. CC BY-SA 3.0' + WC },
     'nt-b11': { alt: 'Foto van de bijna volle maan met lichte en donkere vlekken en kraters.', bron: 'Luc Viatour, 2006. CC BY-SA 3.0' + WC },
     'nt-b12': { alt: 'Foto van groene lichtbanen aan een nachtelijke hemel boven een besneeuwd landschap met bomen.', bron: 'Joshua Strang, Amerikaanse luchtmacht, 2005. Publiek domein' + WC },
     'nt-b13': { alt: 'Foto van witte stapelwolken met platte onderkanten tegen een blauwe lucht.', bron: 'Michael Jastremski, 2004. CC BY-SA 2.0' + WC },
-    'nt-b14': { alt: 'Foto van een witte ijsbeer met een dikke vacht die over de sneeuw loopt.', bron: 'Alan Wilson, 2007. CC BY-SA 3.0' + WC },
+    'nt-b14': { alt: 'Foto van een witte ijsbeer die over de sneeuw loopt.', bron: 'Alan Wilson, 2007. CC BY-SA 3.0' + WC },
     'nt-b15': { alt: 'Foto van hoge, zuilvormige cactussen in een droog landschap.', bron: 'Tyrv, 2007. CC BY-SA 4.0' + WC },
     'nt-b16': { alt: 'Foto van een zwaluw met een rode keel en een blauwzwarte rug, op de grond.', bron: 'Andreas Trepte, 2015. CC BY-SA 2.5' + WC },
     'nt-b17': { alt: 'Foto van een egel met stekels in het gras.', bron: 'Michael Gäbler, 2013. CC BY-SA 3.0' + WC },
@@ -158,7 +158,7 @@
      ['IJs', 'IJs zie je alleen aan de polen. Dat is maar een klein deel.'],
      ['Woestijn', 'Woestijnen zijn een deel van het land, en land is maar 30% van het oppervlak.']],
     'Ongeveer 70% van het aardoppervlak is bedekt met water. Daarom heet de aarde ook wel de blauwe planeet.');
-  q('B.10.3', 'v', 'nt-b05', 'De aarde, gefotografeerd vanuit Apollo 17 op 7 december 1972. Onderaan zie je Antarctica, het gebied rond de zuidpool.',
+  q('B.10.3', 'v', 'nt-b05', 'De aarde, gefotografeerd vanuit Apollo 17 op 7 december 1972. Onderaan zie je Antarctica.',
     'Op de foto is Antarctica helemaal verlicht. Waarom kan dat in december?',
     'Het is er zomer: de zuidpool helt naar de zon.',
     [['Het is daar winter, en dan schijnt de zon het meest.', 'In de winter is het bij de pool juist lang of altijd donker.'],
@@ -346,7 +346,7 @@
   bij('Hoe helpt een vaccinatie je lichaam?', 'nt-b35', 'Een meisje krijgt een vaccinatie.');
   bij('Wat doen antistoffen in je lichaam?', 'nt-b35', 'Een meisje krijgt een vaccinatie.');
   bij('Wat doet een zekering in de groepenkast?', 'nt-b37', 'Een oude groepenkast met zekeringen.');
-  bij('Wat gebeurt er waarschijnlijk?', 'nt-b37', 'Een oude groepenkast met zekeringen.');
+  bij('Wat gebeurt er waarschijnlijk?', 'nt-b37', 'Een oude groepenkast.');
   bij('Een waterkoker van 2000 W staat elke dag 15 minuten aan. Hoeveel kWh gebruikt hij per week?', 'nt-b38', 'Een elektrische waterkoker.');
   bij('Hoe ver van het draaipunt zit het kind van 40 kg aan de andere kant?', 'nt-b39', 'Wippen in een speeltuin.');
   bij('Waarom zie je in hijskranen en hoogspanningsmasten veel driehoeken?', 'nt-b40', 'Een hoogspanningsmast van stalen balken.');
@@ -386,7 +386,6 @@
   bij('Waarom?', 'nt-b75', 'Een kiemende eikel.', 'Een boon kiemt');
   bij('Welke energiebron is niet duurzaam?', 'nt-b04', 'Windturbines in de Noordzee, op de Thorntonbank voor de Belgische kust.');
   bij('Over licht en geluid worden twee uitspraken gedaan. Uitspraak 1: Licht gaat veel sneller dan geluid. Uitspraak 2: Geluid kan zich ook voortplanten in een ruimte zonder lucht (vacuüm). Welke uitspraak is juist?', 'nt-b03', 'Bliksem boven Oradea, Roemenië, 2005.');
-  bij('Welke stof is een mengsel?', 'nt-b59', 'Zoutpannen in India.');
   bij('Over faseovergangen worden twee uitspraken gedaan. Uitspraak 1: Bij verdampen gaat een stof van vloeibaar naar gas. Uitspraak 2: Bij smelten komt er warmte vrij. Welke uitspraak is juist?', 'nt-b48', 'Kokend water in een pan.');
   bij('Hoeveel elektrische energie gebruikt hij?', 'nt-b38', 'Een elektrische waterkoker.');
   bij('Je sluit twee dezelfde lampjes eerst in serie en daarna parallel aan op dezelfde batterij. Wanneer branden ze het felst?', 'nt-b21', 'Een gloeilamp.');

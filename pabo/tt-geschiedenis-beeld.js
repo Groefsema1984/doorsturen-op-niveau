@@ -13,7 +13,7 @@
     'gs-b03': { alt: 'Deel van een geborduurd wandkleed: mannen wijzen naar een ster met een staart aan de hemel.', bron: 'Tapijt van Bayeux, rond 1070, foto Myrabella. Publiek domein' + WC },
     'gs-b04': { alt: 'Zwart-witte prent: een man op een ladder slaat met een hamer een heiligenbeeld in een kerk kapot, onder hem een menigte.', bron: 'Prent uit 1882, maker onbekend. Publiek domein' + WC },
     'gs-b05': { alt: 'Middeleeuwse tekening: mensen dragen veel doodskisten en begraven ze.', bron: 'Kroniek van Gilles Li Muisis, Doornik, rond 1350. Publiek domein' + WC },
-    'gs-b06': { alt: 'Schilderij: een vrouw met een rood-wit-blauwe vlag leidt gewapende burgers over een barricade met gesneuvelden.', bron: 'Eugène Delacroix, De vrijheid leidt het volk, 1830. Publiek domein' + WC },
+    'gs-b06': { alt: 'Schilderij: een vrouw met een rood-wit-blauwe vlag leidt gewapende burgers over een barricade met gesneuvelden.', bron: 'Eugène Delacroix, 1830. Publiek domein' + WC },
     'gs-b07': { alt: 'Foto van een groot oud boek dat openligt in een vitrine, met twee kolommen gedrukte tekst.', bron: 'Gutenbergbijbel, New York Public Library, foto Kevin Eng, 2009. CC BY-SA 2.0' + WC },
     'gs-b08': { alt: 'Foto van een lange rij grote zwerfkeien in een bos: een hunebed.', bron: 'Hunebed D27 in Borger, foto Minko Soomers, 2021. CC0' + WC },
     'gs-b09': { alt: 'Groot schilderij van een groep gewapende mannen met speren, musketten en een vaandel, in donker en licht.', bron: 'Rembrandt van Rijn, 1642, Rijksmuseum Amsterdam. Publiek domein' + WC },
@@ -22,7 +22,7 @@
     'gs-b12': { alt: 'Portret van een man met een zwarte baret en een zwart gewaad.', bron: 'Lucas Cranach de Oude, 1529. Publiek domein' + WC },
     'gs-b13': { alt: 'Foto van een stenen brug met drie rijen bogen boven een rivier.', bron: 'Pont du Gard, Frankrijk, foto Benh Lieu Song, 2014. CC BY-SA 3.0' + WC },
     'gs-b14': { alt: 'Tekening van een grote burcht met torens, rook en een menigte met geweren en kanonnen ervoor.', bron: 'Jean-Pierre Houël, 1789. Publiek domein' + WC },
-    'gs-b15': { alt: 'Bouwtekening van een schip van boven en van opzij, vol kleine getekende figuren.', bron: 'Prent van tegenstanders van de slavenhandel, Londen, rond 1789. Publiek domein' + WC },
+    'gs-b15': { alt: 'Bouwtekening van een schip van boven en van opzij, vol kleine getekende figuren.', bron: 'Prent, Londen, rond 1789. Publiek domein' + WC },
     'gs-b16': { alt: 'Marmeren beeld van een man in een harnas die zijn arm opheft.', bron: 'Augustus van Prima Porta, Vaticaanse Musea, foto Till Niermann. Publiek domein' + WC },
     'gs-b17': { alt: 'Foto van een grote tempel met zuilen op een rotsachtige heuvel.', bron: 'Foto Steve Swayne, 1978. CC BY 2.0' + WC },
     'gs-b18': { alt: 'Schilderij van een stad aan het water, met kerktorens, poorten en grote wolken.', bron: 'Johannes Vermeer, 1660-1661, Mauritshuis Den Haag. Publiek domein' + WC },
@@ -64,7 +64,7 @@
     'gs-b56': { alt: 'Foto van een rij gladde, spitse stenen werktuigen in een museumvitrine.', bron: 'Silar, 2019. CC BY-SA 4.0' + WC },
     'gs-b57': { alt: 'Gravure van een geestelijke met een mijter en een staf, die een kerkgebouw in zijn hand houdt.', bron: 'Prent uit 1630-1677, Rijksmuseum Amsterdam. CC0' + WC },
     'gs-b58': { alt: 'Prent van bezoekers aan het hof van een vorst, met veel mensen om hen heen.', bron: 'Prent uit een reisverhaal, Leipzig, 1748. Publiek domein' + WC },
-    'gs-b59': { alt: 'Zwart-witfoto van twee mannen in pak die samen een grote vlag met een ster vasthouden.', bron: 'Bert Verhoeff, Anefo, 24 november 1975. CC BY-SA 4.0' + WC },
+    'gs-b59': { alt: 'Zwart-witfoto van twee mannen in pak die samen een grote vlag met een ster vasthouden.', bron: 'Bert Verhoeff, Anefo. CC BY-SA 4.0' + WC },
     'gs-b60': { alt: 'Foto van een boomstam met een schuine snee in de bast. Het witte sap loopt in een bakje dat aan de boom vastzit.', bron: 'Tropenmuseum. CC BY-SA 3.0' + WC },
     'gs-b61': { alt: 'Schilderij van vijf mannen in zwarte kleding met witte kragen rond een tafel, en een knecht.', bron: 'Frans Hals, 1664. Publiek domein' + WC },
     'gs-b62': { alt: 'Gekleurde prent van een grote zaal vol mannen in zwarte kleding en hoeden, met vaandels aan het plafond.', bron: 'Schoolplaat uit 1878-1880, Rijksmuseum Amsterdam. CC0' + WC },
@@ -295,7 +295,7 @@
   bij('Wanneer werd Nederland bevrijd?', 'gs-b33', 'Inwoners van Utrecht vieren de komst van Canadese soldaten.');
   bij('Welke keizer gaf de christenen deze vrijheid?', 'gs-b34', 'Hoofd van een reuzenbeeld van een Romeinse keizer, gemaakt in het begin van de 4e eeuw.');
   bij('Wat veranderde er daardoor voor de christenen in het Romeinse Rijk?', 'gs-b34', 'Hoofd van een reuzenbeeld van keizer Constantijn, begin 4e eeuw.');
-  bij('Welk idee uit het oude Griekenland gebruiken we nog steeds?', 'gs-b35', 'De Pnyx, een heuvel in Athene. In de 5e eeuw v.C. kwamen hier duizenden burgers bijeen.');
+  bij('Welk idee uit het oude Griekenland gebruiken we nog steeds?', 'gs-b35', 'De Pnyx, een heuvel in Athene.');
   bij('Welk idee uit de Griekse oudheid herken je in deze bron?', 'gs-b35', 'De Pnyx, een heuvel in Athene.');
   bij('Wat maakte de ontdekkingsreizen technisch mogelijk?', 'gs-b36', 'Een nagebouwde karveel op de Taag bij Lissabon.');
   bij('Waarom konden Europese schepen rond 1500 verder de oceaan op dan eerder?', 'gs-b36', 'Een nagebouwde karveel op de Taag bij Lissabon.');
@@ -309,7 +309,7 @@
   bij('Waarom was deze crisis zo gevaarlijk?', 'gs-b43', 'De VS laten in de Verenigde Naties luchtfoto’s van raketbases op Cuba zien, oktober 1962.');
   bij('Welk gevolg van de landbouwrevolutie zie je terug in de hunebedden?', 'gs-b08', 'Een hunebed bij Borger in Drenthe.');
   bij('Welke uitspraak past bij het absolutisme?', 'gs-b11', 'Lodewijk XIV, geschilderd in 1701.');
-  bij('Wat beschrijft deze bron?', 'gs-b15', 'Een tekening van tegenstanders van de slavenhandel, Londen, rond 1789.');
+  bij('Wat beschrijft deze bron?', 'gs-b15', 'Een tekening uit Londen, rond 1789.');
   bij('Wat is een gevolg, en geen oorzaak, van de Franse Revolutie?', 'gs-b14', 'De bestorming van de Bastille in Parijs, 14 juli 1789.');
   bij('Waar stond de Berlijnse Muur voor?', 'gs-b19', 'De Berlijnse Muur, gezien vanuit West-Berlijn, 1986.');
   bij('In welk jaar viel de Berlijnse Muur?', 'gs-b19', 'De Berlijnse Muur, gezien vanuit West-Berlijn, 1986.');
@@ -349,9 +349,7 @@
   bij('Welke gebeurtenis hoort bij de tijd van regenten en vorsten (1600-1700)?', 'gs-b71', 'Johan de Witt (1625-1672), raadpensionaris van Holland.');
   bij('Waarin week de Republiek in de 17e eeuw af van landen als Frankrijk?', 'gs-b71', 'Johan de Witt, raadpensionaris van Holland van 1653 tot 1672.');
   bij('Over de emancipatie van vrouwen worden twee uitspraken gedaan. Uitspraak 1: Aletta Jacobs was de eerste vrouw die officieel als student aan een Nederlandse universiteit werd toegelaten. Uitspraak 2: Vrouwen kregen in Nederland in 1848 kiesrecht. Welke uitspraak is juist?', 'gs-b21', 'Aletta Jacobs, gefotografeerd rond 1900.');
-  bij('Welke rol speelde de nationalistische beweging in Indonesië?', 'gs-b23', 'Jakarta, 17 augustus 1945: de proclamatie wordt voorgelezen.');
   bij('Wat betekent ministeriële verantwoordelijkheid, sinds 1848 in de Grondwet?', 'gs-b25', 'Thorbecke, de staatsman die de grondwet van 1848 opstelde.');
-  bij('Wat was deze Februaristaking?', 'gs-b32', 'Het Raamplein in Amsterdam op 25 februari 1941.');
   bij('Over Nederland in de Tweede Wereldoorlog worden twee uitspraken gedaan. Uitspraak 1: Nederland werd in mei 1940 binnengevallen door Duitsland. Uitspraak 2: Het zuiden van Nederland werd in mei 1945 als laatste bevrijd. Welke uitspraak is juist?', 'gs-b33', 'Inwoners van Utrecht vieren de komst van Canadese soldaten.');
   bij('Waarom wordt de Koude Oorlog zo genoemd?', 'gs-b43', 'De VS laten in de Verenigde Naties luchtfoto’s van raketbases op Cuba zien, oktober 1962.');
   bij('Wat was de Koude Oorlog?', 'gs-b19', 'De Berlijnse Muur, gezien vanuit West-Berlijn, 1986.');
@@ -406,7 +404,6 @@
   bij('Zet deze gebeurtenissen uit de Opstand in de goede volgorde.', 'gs-b20', 'Willem van Oranje, rond 1579.');
   bij('Hoe lang regeerde hij?', 'gs-b16', 'Een beeld van keizer Augustus.');
   bij('Waarom bouwden jagers-verzamelaars meestal geen stevige huizen?', 'gs-b10', 'Rotstekening in de grot van Lascaux in Frankrijk.');
-  bij('In welk jaar droeg Nederland de soevereiniteit over aan Indonesië?', 'gs-b75', 'De vlag van Indonesië wordt gehesen in Jakarta, 17 augustus 1945.');
   bij('Hoe hielp de crisis van de jaren dertig Hitler aan de macht?', 'gs-b70', 'Een menigte in Berlijn, januari 1933.');
   bij('Welke organisatie richtten de Verenigde Staten en West-Europese landen daarom in 1949 op als bondgenootschap?', 'gs-b43', 'Een vergadering tijdens de Cubacrisis, 1962.');
   bij('Bij welke traditionele periode, van ongeveer 500 tot 1500, horen deze voorwerpen?', 'gs-b07', 'Een van de eerste gedrukte bijbels.');
