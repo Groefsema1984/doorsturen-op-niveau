@@ -4,7 +4,7 @@ const GROEPEN = ['groep 3', 'groep 4', 'groep 5', 'groep 6', 'groep 7', 'groep 8
   'klas 1 vmbo', 'klas 2 vmbo', 'klas 3 vmbo', 'klas 4 vmbo', 'klas 1 havo', 'klas 2 havo', 'klas 3 havo', 'klas 4 havo', 'klas 5 havo',
   'klas 1 vwo', 'klas 2 vwo', 'klas 3 vwo', 'klas 4 vwo', 'klas 5 vwo', 'klas 6 vwo'];
 // volgorde = volgorde op het scherm (Sander 28-12); de pakketlogica gebruikt APP_VOLGORDE
-const APPNAAM_ALLE = { rekenen: 'Rekenen op Niveau', taal: 'Taal op Niveau', lezen: 'Begrijpend Lezen op Niveau', engels: 'Engels op Niveau', natuur: 'Natuur & Techniek op Niveau', geschiedenis: 'Geschiedenis op Niveau', topo: 'Topo op Niveau', burgerschap: 'Burgerschap op Niveau', verkeer: 'Verkeer op Niveau', digitaal: 'Digitaal op Niveau', typen: 'Typen op Niveau', woordjes: 'Woordjes op Niveau' };
+const APPNAAM_ALLE = { rekenen: 'Rekenen op Niveau', taal: 'Taal op Niveau', lezen: 'Begrijpend Lezen op Niveau', engels: 'Engels op Niveau', natuur: 'Natuur & Techniek op Niveau', geschiedenis: 'Geschiedenis op Niveau', topo: 'Topo op Niveau', burgerschap: 'Burgerschap op Niveau', verkeer: 'Verkeer op Niveau', economie: 'Economie op Niveau', digitaal: 'Digitaal op Niveau', typen: 'Typen op Niveau', woordjes: 'Woordjes op Niveau' };
 // Alleen gelanceerde vakken laten zien (ook bij een gratis account met alle apps). Erbij: OPNIVEAU.vakken in config.js.
 const VAK_LIVE = (window.OPNIVEAU || {}).vakken;   // zonder lijst: alle apps (zoals bij toon)
 const schermPlek = a => { const n = Object.keys(APPNAAM_ALLE).indexOf(a); return n < 0 ? 99 : n };
