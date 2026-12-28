@@ -34,13 +34,15 @@ ok(Object.keys(g7.tel).length === 2 && Object.values(g7.tel).every(n => n >= 10)
 // 3) één vak
 const e1 = speel({ groep: 5, open: ['engels'] }); ok(e1.tel.engels === 28 && e1.herh.engels === 28, 'één vak open: beide delen altijd in dat vak');
 // 4) sterk en zwak vak (groep 6, verwacht niveau 4)
-const sz = speel({ groep: 6, open: ['rekenen', 'taal', 'lezen'], VG: { rekenen: { n: 2, p: 30, a: 50 }, taal: { n: 4, p: 85, a: 60 }, lezen: { n: 4, p: 40, a: 40 } } });
+const sz = speel({ groep: 6, open: ['rekenen', 'taal', 'lezen'], VG: { rekenen: { n: 2, p: 30, a: 50 }, taal: { n: 5, p: 20, a: 60 }, lezen: { n: 4, p: 40, a: 40 } } });
 console.log('  sterk/zwak groep 6:', JSON.stringify(sz.tel));
 const zonder = speel({ groep: 6, open: ['rekenen', 'taal', 'lezen'] }); console.log('  zonder bijsturen:', JSON.stringify(zonder.tel));
 ok((sz.tel.rekenen || 0) > (zonder.tel.rekenen || 0), 'zwak vak (Rekenen onder het eigen niveau) krijgt vaker nieuwe stof dan zonder bijsturen');
-ok((sz.tel.taal || 0) < (zonder.tel.taal || 0), 'sterk vak (Taal op 80%) krijgt minder vaak nieuwe stof');
+ok((sz.tel.taal || 0) < (zonder.tel.taal || 0), 'sterk vak (Taal een niveau boven groep 6) krijgt minder vaak nieuwe stof');
 ok((sz.tel.taal || 0) >= 2, 'sterk vak komt nog wel aan de beurt');
-const weinig = speel({ groep: 6, open: ['rekenen', 'taal', 'lezen'], VG: { rekenen: { n: 2, p: 30, a: 10 }, taal: { n: 4, p: 85, a: 10 }, lezen: { n: 4, p: 40, a: 10 } } });
+const vlak = g3.ctx.aandeel(g3.ctx.V.filter(v => ['rekenen', 'taal', 'lezen'].includes(v.id)), { rekenen: { n: 4, p: 40, a: 50 }, taal: { n: 4, p: 85, a: 60 }, lezen: { n: 4, p: 40, a: 40 } }, 6);
+ok(Math.abs(vlak.taal - 2 / 8) < 1e-9, 'Taal op het eigen niveau met 85% (vlak voor de niveautoets) wordt NIET verlaagd');
+const weinig = speel({ groep: 6, open: ['rekenen', 'taal', 'lezen'], VG: { rekenen: { n: 2, p: 30, a: 10 }, taal: { n: 5, p: 20, a: 10 }, lezen: { n: 4, p: 40, a: 10 } } });
 ok(JSON.stringify(weinig.tel) === JSON.stringify(zonder.tel), 'minder dan 20 antwoorden: geen bijsturen');
 // 5) vloer: in groep 7 met alle vakken komt elk vak met gewicht minstens 1x per 14 dagen
 const g7a = speel({ groep: 7, open: ALLE.filter(x => x !== 'typen') }); console.log('  groep 7 alle vakken:', JSON.stringify(g7a.tel));

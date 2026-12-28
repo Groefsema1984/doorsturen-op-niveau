@@ -320,7 +320,7 @@ function schilSlimVakBewaar(deel, id){
   } catch (e) {}
 }
 // Doelaandeel per open vak (som 1). Bijsturen per kind pas na 20 antwoorden in dat vak (VG.a): het vak met de grootste
-// achterstand onder het eigen niveau +1, een vak op 80% of meer -1. Plafond: één vak nooit meer dan de helft.
+// achterstand onder het verwachte niveau +1, een vak minstens 1 niveau erboven -1. Plafond: één vak nooit meer dan de helft.
 function schilSlimAandeel(lijst, VG, g){
   const W = schilSlimGewicht(g), w = {}, per = {};
   for (const v of lijst) { const s = SCHIL_SOORT[v.id]; if (s) per[s] = (per[s] || 0) + 1 }
@@ -330,7 +330,7 @@ function schilSlimAandeel(lijst, VG, g){
     const ach = v => verwacht - ((+VG[v.id].n || 0) + (+VG[v.id].p || 0) / 100);
     const zwak = rijp.slice().sort((a, b) => ach(b) - ach(a))[0];
     if (zwak && ach(zwak) > 0) w[zwak.id] += 1;
-    for (const v of rijp) if (v !== zwak && (+VG[v.id].p || 0) >= 80) w[v.id] = Math.max(0, w[v.id] - 1);
+    for (const v of rijp) if (v !== zwak && ach(v) <= -1) w[v.id] = Math.max(0, w[v.id] - 1);   /* sterk = minstens 1 niveau boven groep-2 (keuring 16) */
   }
   let som = lijst.reduce((a, v) => a + w[v.id], 0);
   if (!som) { for (const v of lijst) w[v.id] = 1; som = lijst.length }
