@@ -285,11 +285,10 @@
   bij('Waarom stijgt de zeespiegel als de aarde opwarmt?', 'ak-b33', 'De rand van de ijskap van Groenland.');
   bij('Waarom is het Suezkanaal zo belangrijk voor de handel tussen Azië en Europa?', 'ak-b34', 'Twee containerschepen.');
   bij('Welke vergelijking gaat over ruimte en niet over tijd?', 'ak-b24', 'Uitzicht vanaf de uitkijktoren op de Vaalserberg in Zuid-Limburg, 2017.');
-  bij('Welke algemene regel verklaart dat?', 'ak-b14', 'De Krimpenerwaard, een veenweidegebied ten zuiden van Gouda.');
+  bij('Welke algemene regel verklaart dat?', 'ak-b14', 'De Krimpenerwaard, ten zuiden van Gouda.');
   bij('Wat is een sloppenwijk?', 'ak-b35', 'De favela Rocinha in Rio de Janeiro, Brazilië.');
   bij('Welke godsdienst heeft de meeste aanhangers in India?', 'ak-b36', 'Varanasi aan de rivier de Ganges, India.');
   bij('Hoe is het klimaat daar?', 'ak-b37', 'Quito, de hoofdstad van Ecuador, tussen de bergen.');
-  bij('Welk hooggebergte ligt langs de westkust van Zuid-Amerika, waar een oceanische plaat onder het continent schuift?', 'ak-b37', 'Een stad in Zuid-Amerika, tussen hoge bergen.');
   bij('Waardoor werd het Ruhrgebied in Duitsland vroeger een groot industriegebied?', 'ak-b21', 'Ter vergelijking: de hoogovens in IJmuiden, aan het Noordzeekanaal.');
   // BIJ_HIER
 

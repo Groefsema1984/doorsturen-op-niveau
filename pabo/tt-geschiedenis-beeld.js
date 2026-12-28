@@ -13,7 +13,7 @@
     'gs-b03': { alt: 'Deel van een geborduurd wandkleed: mannen wijzen naar een ster met een staart aan de hemel.', bron: 'Tapijt van Bayeux, rond 1070, foto Myrabella. Publiek domein' + WC },
     'gs-b04': { alt: 'Zwart-witte prent: een man op een ladder slaat met een hamer een heiligenbeeld in een kerk kapot, onder hem een menigte.', bron: 'Prent uit 1882, maker onbekend. Publiek domein' + WC },
     'gs-b05': { alt: 'Middeleeuwse tekening: mensen dragen veel doodskisten en begraven ze.', bron: 'Kroniek van Gilles Li Muisis, Doornik, rond 1350. Publiek domein' + WC },
-    'gs-b06': { alt: 'Schilderij: een vrouw met een rood-wit-blauwe vlag leidt gewapende burgers over een barricade met gesneuvelden.', bron: 'Eugène Delacroix, De vrijheid leidt het volk, 1830. Publiek domein' + WC },
+    'gs-b06': { alt: 'Schilderij: een vrouw met een rood-wit-blauwe vlag leidt gewapende burgers over een barricade met gesneuvelden.', bron: 'Eugène Delacroix, 1830. Publiek domein' + WC },
     'gs-b07': { alt: 'Foto van een groot oud boek dat openligt in een vitrine, met twee kolommen gedrukte tekst.', bron: 'Gutenbergbijbel, New York Public Library, foto Kevin Eng, 2009. CC BY-SA 2.0' + WC },
     'gs-b08': { alt: 'Foto van een lange rij grote zwerfkeien in een bos: een hunebed.', bron: 'Hunebed D27 in Borger, foto Minko Soomers, 2021. CC0' + WC },
     'gs-b09': { alt: 'Groot schilderij van een groep gewapende mannen met speren, musketten en een vaandel, in donker en licht.', bron: 'Rembrandt van Rijn, 1642, Rijksmuseum Amsterdam. Publiek domein' + WC },
@@ -22,7 +22,7 @@
     'gs-b12': { alt: 'Portret van een man met een zwarte baret en een zwart gewaad.', bron: 'Lucas Cranach de Oude, 1529. Publiek domein' + WC },
     'gs-b13': { alt: 'Foto van een stenen brug met drie rijen bogen boven een rivier.', bron: 'Pont du Gard, Frankrijk, foto Benh Lieu Song, 2014. CC BY-SA 3.0' + WC },
     'gs-b14': { alt: 'Tekening van een grote burcht met torens, rook en een menigte met geweren en kanonnen ervoor.', bron: 'Jean-Pierre Houël, 1789. Publiek domein' + WC },
-    'gs-b15': { alt: 'Bouwtekening van een schip van boven en van opzij, vol kleine getekende figuren.', bron: 'Prent van tegenstanders van de slavenhandel, Londen, rond 1789. Publiek domein' + WC },
+    'gs-b15': { alt: 'Bouwtekening van een schip van boven en van opzij, vol kleine getekende figuren.', bron: 'Prent, Londen, rond 1789. Publiek domein' + WC },
     'gs-b16': { alt: 'Marmeren beeld van een man in een harnas die zijn arm opheft.', bron: 'Augustus van Prima Porta, Vaticaanse Musea, foto Till Niermann. Publiek domein' + WC },
     'gs-b17': { alt: 'Foto van een grote tempel met zuilen op een rotsachtige heuvel.', bron: 'Foto Steve Swayne, 1978. CC BY 2.0' + WC },
     'gs-b18': { alt: 'Schilderij van een stad aan het water, met kerktorens, poorten en grote wolken.', bron: 'Johannes Vermeer, 1660-1661, Mauritshuis Den Haag. Publiek domein' + WC },
@@ -64,7 +64,7 @@
     'gs-b56': { alt: 'Foto van een rij gladde, spitse stenen werktuigen in een museumvitrine.', bron: 'Silar, 2019. CC BY-SA 4.0' + WC },
     'gs-b57': { alt: 'Gravure van een geestelijke met een mijter en een staf, die een kerkgebouw in zijn hand houdt.', bron: 'Prent uit 1630-1677, Rijksmuseum Amsterdam. CC0' + WC },
     'gs-b58': { alt: 'Prent van bezoekers aan het hof van een vorst, met veel mensen om hen heen.', bron: 'Prent uit een reisverhaal, Leipzig, 1748. Publiek domein' + WC },
-    'gs-b59': { alt: 'Zwart-witfoto van twee mannen in pak die samen een grote vlag met een ster vasthouden.', bron: 'Bert Verhoeff, Anefo, 24 november 1975. CC BY-SA 4.0' + WC },
+    'gs-b59': { alt: 'Zwart-witfoto van twee mannen in pak die samen een grote vlag met een ster vasthouden.', bron: 'Bert Verhoeff, Anefo. CC BY-SA 4.0' + WC },
     'gs-b60': { alt: 'Foto van een boomstam met een schuine snee in de bast. Het witte sap loopt in een bakje dat aan de boom vastzit.', bron: 'Tropenmuseum. CC BY-SA 3.0' + WC },
     'gs-b61': { alt: 'Schilderij van vijf mannen in zwarte kleding met witte kragen rond een tafel, en een knecht.', bron: 'Frans Hals, 1664. Publiek domein' + WC },
     'gs-b62': { alt: 'Gekleurde prent van een grote zaal vol mannen in zwarte kleding en hoeden, met vaandels aan het plafond.', bron: 'Schoolplaat uit 1878-1880, Rijksmuseum Amsterdam. CC0' + WC },
@@ -309,7 +309,7 @@
   bij('Waarom was deze crisis zo gevaarlijk?', 'gs-b43', 'De VS laten in de Verenigde Naties luchtfoto’s van raketbases op Cuba zien, oktober 1962.');
   bij('Welk gevolg van de landbouwrevolutie zie je terug in de hunebedden?', 'gs-b08', 'Een hunebed bij Borger in Drenthe.');
   bij('Welke uitspraak past bij het absolutisme?', 'gs-b11', 'Lodewijk XIV, geschilderd in 1701.');
-  bij('Wat beschrijft deze bron?', 'gs-b15', 'Een tekening van tegenstanders van de slavenhandel, Londen, rond 1789.');
+  bij('Wat beschrijft deze bron?', 'gs-b15', 'Een tekening uit Londen, rond 1789.');
   bij('Wat is een gevolg, en geen oorzaak, van de Franse Revolutie?', 'gs-b14', 'De bestorming van de Bastille in Parijs, 14 juli 1789.');
   bij('Waar stond de Berlijnse Muur voor?', 'gs-b19', 'De Berlijnse Muur, gezien vanuit West-Berlijn, 1986.');
   bij('In welk jaar viel de Berlijnse Muur?', 'gs-b19', 'De Berlijnse Muur, gezien vanuit West-Berlijn, 1986.');

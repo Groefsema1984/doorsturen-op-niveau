@@ -158,7 +158,7 @@
      ['IJs', 'IJs zie je alleen aan de polen. Dat is maar een klein deel.'],
      ['Woestijn', 'Woestijnen zijn een deel van het land, en land is maar 30% van het oppervlak.']],
     'Ongeveer 70% van het aardoppervlak is bedekt met water. Daarom heet de aarde ook wel de blauwe planeet.');
-  q('B.10.3', 'v', 'nt-b05', 'De aarde, gefotografeerd vanuit Apollo 17 op 7 december 1972. Onderaan zie je Antarctica, het gebied rond de zuidpool.',
+  q('B.10.3', 'v', 'nt-b05', 'De aarde, gefotografeerd vanuit Apollo 17 op 7 december 1972. Onderaan zie je Antarctica.',
     'Op de foto is Antarctica helemaal verlicht. Waarom kan dat in december?',
     'Het is er zomer: de zuidpool helt naar de zon.',
     [['Het is daar winter, en dan schijnt de zon het meest.', 'In de winter is het bij de pool juist lang of altijd donker.'],
@@ -346,7 +346,7 @@
   bij('Hoe helpt een vaccinatie je lichaam?', 'nt-b35', 'Een meisje krijgt een vaccinatie.');
   bij('Wat doen antistoffen in je lichaam?', 'nt-b35', 'Een meisje krijgt een vaccinatie.');
   bij('Wat doet een zekering in de groepenkast?', 'nt-b37', 'Een oude groepenkast met zekeringen.');
-  bij('Wat gebeurt er waarschijnlijk?', 'nt-b37', 'Een oude groepenkast met zekeringen.');
+  bij('Wat gebeurt er waarschijnlijk?', 'nt-b37', 'Een oude groepenkast.');
   bij('Een waterkoker van 2000 W staat elke dag 15 minuten aan. Hoeveel kWh gebruikt hij per week?', 'nt-b38', 'Een elektrische waterkoker.');
   bij('Hoe ver van het draaipunt zit het kind van 40 kg aan de andere kant?', 'nt-b39', 'Wippen in een speeltuin.');
   bij('Waarom zie je in hijskranen en hoogspanningsmasten veel driehoeken?', 'nt-b40', 'Een hoogspanningsmast van stalen balken.');
