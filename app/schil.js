@@ -249,7 +249,8 @@ function schilGroepKlik(root){
 }
 function schilGroepZet(g){
   try { localStorage.setItem('opn-groep', String(g)); localStorage.setItem('opn-groep-jaar', String(schilSchooljaar())); if (g < 9) localStorage.removeItem('opn-groep-niveau') } catch (e) {}
-  schilSluit(); schilScherm(); melding('Jij zit in ' + schilGroepNaam(g));
+  schilSluit(); schilScherm();
+  if (g === 8 && !schilDemo()) schilOt8Keuze(); else melding('Jij zit in ' + schilGroepNaam(g));
 }
 // Het kind kiest één keer; daarna past alleen de ouder de groep aan. Daarom eerst bevestigen (Sander 25-12).
 function schilGroepBevestig(g){
@@ -541,6 +542,41 @@ function schilKerst(){
     <small>${n ? `Jouw kerstniveau: ${n} van 12. Train het omhoog!` : 'Tien vragen, op jouw niveau. Daarna train je je niveau omhoog.'}</small></span>
     <span class="s-pijl" aria-hidden="true">→</span></button>`;
 }
+// ===== Gratis oefentoets groep 8 (pagina van 14: /oefentoets-groep-8/, Sander 28-12) =====
+// Een oefentoets van Op Niveau, geen officiële doorstroomtoets; voorspelt geen advies. Zonder account, niets bewaard.
+// In de winkel-app krijgt de pagina ?app=1 mee: dan geen menu, prijzen of aanmeldknop, en onderaan terug naar alle vakken.
+const schilOt8Url = () => (SITE === '..' ? '../' : 'https://op-niveau.nl/') + 'oefentoets-groep-8/' + (winkelApp() ? '?app=1' : '');
+const schilOt8Tekst = '28 vragen over rekenen, taal en lezen. Duurt ongeveer 30 minuten.';
+function schilOt8Blok(){
+  if (schilDemo() || schilGroep() !== 8) return '';
+  return `<a class="s-kerst s-ot8" id="sOt8" href="${esc(schilOt8Url())}">
+    <span class="s-kerstboom s-ot8ic" aria-hidden="true"><svg viewBox="0 0 64 64" width="56" height="56"><rect x="12" y="8" width="40" height="50" rx="7" fill="#fff"/><rect x="24" y="4" width="16" height="9" rx="3" fill="#F7C948"/><path d="M20 24l4 4 7-8M20 38l4 4 7-8" fill="none" stroke="#F28C28" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M35 25h10M35 39h10" stroke="#0C1D48" stroke-width="3.5" stroke-linecap="round"/></svg></span>
+    <span class="s-kersttekst"><span class="on-label geel">Gratis · groep 8</span><b>Oefentoets groep 8</b>
+    <small>${schilOt8Tekst} Een oefentoets, geen officiële toets.</small></span>
+    <span class="s-pijl" aria-hidden="true">→</span></a>`;
+}
+// Wie groep 8 kiest (of via de link ?toets=groep8 binnenkomt), kiest eerst: de oefentoets of de instaptoetsen per vak.
+function schilOt8Keuze(){
+  schilSluit();
+  const d = document.createElement('div'); d.id = 'sDlg'; d.className = 's-dlg';
+  d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'sDlgKop');
+  // in de browser (niet in de app): ook de winkelknoppen, op een iPhone of iPad alleen de App Store, op Android alleen Google Play
+  const W = typeof KERST_WINKEL === 'object' ? KERST_WINKEL : {}, ua = navigator.userAgent || '', ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), andr = /Android/.test(ua);
+  const winkels = schilGeinstalleerd() ? '' : [!andr && W.ios && `<a class="on-knop on-knop-rand donker" href="${W.ios}" rel="noopener">Download in de App Store</a>`,
+    !ios && W.android && `<a class="on-knop on-knop-rand donker" href="${W.android}" rel="noopener">Download in Google Play</a>`].filter(Boolean).join('');
+  d.innerHTML = `<div class="s-dlgin"><h2 id="sDlgKop">Wat wil je eerst doen?</h2>
+    <div class="s-dlgknoppen">
+      <a class="on-knop on-knop-actie" id="sOt8Start" href="${esc(schilOt8Url())}">Gratis oefentoets groep 8</a>
+      <p class="zacht s-ot8uitleg">${schilOt8Tekst} Een oefentoets van Op Niveau, geen officiële toets.</p>
+      <button class="on-knop on-knop-rand donker" id="sOt8Vakken">Instaptoetsen per vak</button>
+      <p class="zacht s-ot8uitleg">Kies een vak en ontdek op welk niveau je zit. Gratis, één keer per vak.</p>
+    </div>
+    ${winkels ? `<p class="zacht">Liever in de app? Download Op Niveau gratis.</p><div class="s-dlgknoppen">${winkels}</div>` : ''}</div>`;
+  d.addEventListener('click', e => { if (e.target === d) schilSluit() });
+  document.body.appendChild(d);
+  $('#sOt8Vakken').onclick = () => { schilSluit(); const v = document.querySelector('.s-vakken'); if (v) v.scrollIntoView({ block: 'start' }) };
+  $('#sOt8Start').focus();
+}
 // ===== Makerstoegang (alleen voor de maker van Op Niveau) =====
 // Tik vijf keer op "Alle vakken" en typ de master-code. De controle en de opslag doet master.js (dezelfde als in de vakken):
 // de code zelf wordt NIET bewaard, alleen een sleutel die niet uit te lezen is (IndexedDB 'opn-master', keuring 16 P09, 24-12).
@@ -672,6 +708,7 @@ function schilScherm(){
   app(`${schilDemoBalk()}<section class="s-welkom"><h1 id="sKop">Alle vakken</h1><p class="zacht">Kies wat je wilt doen.</p>${schilGroepBlok()}</section>
     ${schilWebappLet(OPEN)}
     ${schilSlimBlok(OPEN, VG)}
+    ${schilOt8Blok()}
     ${DM ? '' : feest}
     <h2 class="s-tussen">Vakken</h2>
     <div class="s-vakken">${SCHIL_VAKKEN.map(v => { const open = !!OPEN[v.id], g = open ? VG[v.id] : null; return `<div class="s-vak${open ? ' open' : ''}" data-css="--vk:${v.k}">
@@ -711,6 +748,7 @@ function schilScherm(){
   // vanaf de demopagina een vaktegel gekozen (?open=rekenen): meteen door naar dat vak
   const om = /[?&]open=([a-z]+)/.exec(location.search);
   if (om && OPEN[om[1]]) { try { history.replaceState(null, '', location.pathname) } catch (e) {} const h = schilVakUrl(OPEN[om[1]], false); schilDemoGeopend(om[1]); location.href = h; return }
+  if (/[?&]toets=groep8\b/.test(location.search) && !DM) { try { history.replaceState(null, '', location.pathname + (winkelApp() ? '?winkel=1' : '')) } catch (e) {} schilOt8Keuze(); return }
   if (/[?&]gekoppeld=/.test(location.search)) { melding('Je vakken staan klaar!'); try { history.replaceState(null, '', location.pathname + (winkelApp() ? '?winkel=1' : '')) } catch (e) {} }
 }
 function schilDicht(id){

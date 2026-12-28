@@ -28,6 +28,10 @@ button{font:inherit}
 .s-kersttekst b{font-family:var(--on-kop);font-size:1.25rem;line-height:1.2}
 .s-kersttekst small{color:#D9E8DF;font-size:.88rem;line-height:1.35}
 .s-pijl{font-size:1.6rem;font-weight:800}
+.s-ot8{box-sizing:border-box;background:linear-gradient(125deg,#18337F,#0C1D48 70%);text-decoration:none;margin-bottom:12px}
+.s-ot8 .s-kersttekst small{color:#C9D2EA}
+.s-ot8ic img{display:block;border-radius:12px}
+.s-ot8uitleg{margin:-4px 0 6px;font-size:.88rem}
 .s-uitgelicht .s-kerst{animation:s-pols 1.2s ease 2;box-shadow:0 0 0 4px var(--on-geel),var(--on-schaduw)}
 @keyframes s-pols{50%{transform:scale(1.03)}}
 .on-body .s-tussen{font-size:1.1rem;margin:22px 0 10px}
