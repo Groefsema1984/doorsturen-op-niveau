@@ -4,6 +4,7 @@
   'use strict';
   var app = document.getElementById('app');
   var OPSLAG = 'mr-oefen-3';
+  var GOED_RECENT = [];      /* vraagteksten van de laatste 20 goede antwoorden (alleen in het geheugen) */
   var VENSTER = 12;          /* score = deel goed van de laatste 12 antwoorden per domein */
   var INSTAP_PER_DOMEIN = 6;  /* volledige instaptoets: 2 sommen per trede per domein */
   var INSTAP_DOMEIN = 9;      /* instaptoets van één domein: 3 per trede */
@@ -449,6 +450,8 @@
     else id = kiesSjabloon(dom);
     staat.vorige = id; bewaar();
     var o = MR.maak(id, staat.route);
+    /* Keuring 28-12: een som die je goed had, komt de eerste 20 sommen niet letterlijk terug. */
+    for (var p = 0; p < 30 && GOED_RECENT.indexOf(o.tekst) >= 0; p++) o = MR.maak(basis || p < 15 ? id : kiesSjabloon(dom), staat.route);
     leeg();
     var kaart = el('div', 'm-kaart');
     kaart.appendChild(el('div', 'm-meta', (basis ? 'Eerst de basis · ' : domNaam(dom) + ' · ') + o.titel));
@@ -504,6 +507,7 @@
   function nakijken(o, gekozen, kaart, dom, basis) {
     o.opties.forEach(function (x) { if (!x.knop) return; x.knop.disabled = true; if (x.goed) x.knop.classList.add('goed'); });
     if (!basis) telAntwoord(dom, gekozen.goed, o.trede);
+    if (gekozen.goed) { GOED_RECENT.push(o.tekst); if (GOED_RECENT.length > 20) GOED_RECENT.shift(); }
     var uitleg = el('div');
     if (!gekozen.knop && gekozen.tekst) uitleg.appendChild(el('p', 'm-meta', 'Jouw antwoord: ' + gekozen.tekst));
     if (gekozen.goed) {
