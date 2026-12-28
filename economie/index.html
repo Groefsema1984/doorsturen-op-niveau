@@ -407,6 +407,7 @@ body.th-nacht{--ring:#2b323d;--ring-leeg:#232a33}
 .fig .vlak.a{fill:var(--acc)}.fig .vlak.b{fill:#1b8fb0}.fig .vlak.c{fill:#3f8f3a}.fig .vlak.leeg{fill:var(--ring);stroke:var(--zacht);stroke-width:1}
 .fig .vlak.goed{fill:var(--goed)}.fig .vlak.fout{fill:var(--fout)}.fig .vlak.zacht{fill:#a7afbf}
 .fig .vlak.t0{fill:#f08a09}.fig .vlak.t1{fill:#1b8fb0}.fig .vlak.t2{fill:#3f8f3a}.fig .vlak.t3{fill:#7a5bd6}.fig .vlak.t4{fill:#a7afbf}
+.fig .vlak.mvak{fill-opacity:.3}
 .fig .vlak{stroke:var(--kaart);stroke-width:2}
 .fig .lijn{stroke:var(--ink);stroke-width:1.5;fill:none}.fig .dik{stroke:var(--ink);stroke-width:4}
 .fig .ax{stroke:var(--ink);stroke-width:2}.fig .rast{stroke:var(--lijn);stroke-width:1}
@@ -873,6 +874,16 @@ mark.spelfout{background:#ffd9a8;color:inherit;border-radius:3px;padding:0 1px}
 .groeitoets{margin:12px 0 4px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--knop) 6%,transparent)}
 .groeitoets .groeitoetskop{margin:0 0 6px;font-size:15px}
 .groeitoets p{margin:0 0 8px}
+/* weten, gebruiken en redeneren, geldproef en leerlijnkaart */
+.denkrij{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(70px,1fr) 104px;gap:12px;align-items:center;margin:10px 0;text-align:left}
+.denkrij small{display:block;color:var(--zacht);font-size:14px;line-height:1.35}
+.denkrij em{font-style:normal;font-weight:700;font-size:14px;text-align:right}
+.geldproef{max-width:460px;margin:16px auto}
+.lltabel{table-layout:fixed;min-width:820px}.lltabel th,.lltabel td{vertical-align:top;text-align:left;white-space:normal;font-size:15px;line-height:1.4}
+.lltabel th[scope=row]{text-transform:none;letter-spacing:0;color:var(--ink);background:var(--kaart)}
+@media (max-width:480px){.denkrij{grid-template-columns:1fr 96px}.denkrij .balk{grid-row:2;grid-column:1/-1}}
+@page leerlijn{size:A4 landscape;margin:12mm}
+@media print{.leerlijn{page:leerlijn}.lltabel{min-width:0}.leerlijn .kaart{break-inside:auto;padding:0;border:0}.leerlijn p{font-size:11px;margin:4px 0}.leerlijn h1{font-size:20px;margin:0}.lltabel th,.lltabel td{font-size:11px;padding:4px 6px}}
 
 /* zelfcheck.js: open opdracht zelf nakijken (gedeeld, in elk vak gelijk; kleuren via de variabelen van het vak) */
 .zelfcheck textarea{width:100%;box-sizing:border-box;font:inherit;font-size:17px;line-height:1.5;padding:12px;border:2px solid var(--lijn);border-radius:var(--r,10px);background:var(--kaart);color:var(--ink)}
@@ -974,7 +985,7 @@ body[data-fase=jong] .optie,body[data-fase=midden] .optie{font-size:19px;font-we
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app" tabindex="-1"><!--vindtekst--><section class="vindtekst" style="max-width:46rem;margin:2rem auto;padding:0 1.25rem;line-height:1.6"><h1>Economie oefenen op het eigen niveau, voor groep 5 tot en met klas 3</h1><p>Economie op Niveau is er voor de basisschool vanaf groep 5 en voor de onderbouw van het voortgezet onderwijs. Leerlingen oefenen op hun eigen niveau en krijgen bij elke fout uitleg.</p><h2>Wat oefen je?</h2><ul><li><b>Kiezen en kopen</b>: keuzes maken, reclame en je rechten.</li><li><b>Geld en bank</b>: rondkomen, sparen, lenen en verzekeren.</li><li><b>Markt en prijs</b>: vraag, aanbod en concurrentie.</li><li><b>Werk en bedrijf</b>: loon, kosten en winst.</li><li><b>De overheid</b>: belasting en sociale zekerheid.</li><li><b>Nederland en de wereld</b>: handel, welvaart en milieu.</li></ul><p>Economie op Niveau hoort bij <a href="https://op-niveau.nl/">Op Niveau</a>. Gemaakt door een docent en vader.</p></section><!--/vindtekst--></div>
-<script src="app.c13d920632.js"></script>
+<script src="app.57495773f5.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

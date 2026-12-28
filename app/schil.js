@@ -19,7 +19,7 @@ const SCHIL_VAKKEN = [
 // per kind aan) of met makerstoegang. Voor alle anderen staat er niets, ook geen slotje. Livegang: de regel naar SCHIL_VAKKEN verplaatsen.
 const SCHIL_TESTVAKKEN = [
   { id: 'digitaal', van: 3, tot: 11, naam: 'Digitaal', k: '#9A2F86', ic: '💻', url: 'https://op-niveau.nl/digitaal/', delen: ['Systemen', 'Data en AI', 'Programmeren', 'Maken', 'Informatie', 'Veilig'] },
-  { id: 'economie', van: 5, tot: 11, naam: 'Economie', k: '#5E6B12', ic: '📈', url: 'https://op-niveau.nl/economie/', delen: ['Kiezen', 'Geld', 'Werk', 'Wereld', 'Markt', 'Overheid'] }
+  { id: 'economie', van: 5, tot: 11, naam: 'Economie', k: '#5E6B12', ic: '📈', url: 'https://op-niveau.nl/economie/', delen: ['Kiezen', 'Geld', 'Werk', 'Overheid', 'Wereld', 'Markt'] }
 ];
 // Vaste volgorde op het startscherm (Sander 28-12): basis eerst, Typen als laatste. Alleen voor de weergave:
 // SCHIL_VAKKEN zelf blijft zoals hij is, zodat de Slimme Start bij gelijke stand hetzelfde vak kiest als voorheen.

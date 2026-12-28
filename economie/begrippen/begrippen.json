@@ -160,9 +160,21 @@
    "dom": "I",
    "ook": []
   },
+  "arbeidsintensief": {
+   "uitleg": "Er is veel menskracht nodig per product.",
+   "niv": 8,
+   "dom": "W",
+   "ook": []
+  },
+  "arbeidsparticipatie": {
+   "uitleg": "Deel van de mensen dat betaald werk heeft.",
+   "niv": 8,
+   "dom": "W",
+   "ook": []
+  },
   "arbeidsproductiviteit": {
    "uitleg": "Hoeveel iemand in een bepaalde tijd maakt.",
-   "niv": 9,
+   "niv": 8,
    "dom": "W",
    "ook": []
   },
@@ -322,6 +334,12 @@
    "dom": "K",
    "ook": []
   },
+  "brandweer": {
+   "uitleg": "Mensen die een brand blussen.",
+   "niv": 3,
+   "dom": "O",
+   "ook": []
+  },
   "break-evenpunt": {
    "uitleg": "Aantal waarbij je geen winst en geen verlies hebt.",
    "niv": 9,
@@ -346,6 +364,12 @@
    "dom": "W",
    "ook": []
   },
+  "brutowinstopslag": {
+   "uitleg": "Bedrag dat een winkel boven op de inkoopprijs zet.",
+   "niv": 8,
+   "dom": "W",
+   "ook": []
+  },
   "btw": {
    "uitleg": "Belasting die je betaalt bij het kopen van spullen en diensten.",
    "niv": 6,
@@ -364,7 +388,7 @@
   },
   "budgetlijn": {
    "uitleg": "Lijn met alles wat je van twee producten kunt betalen.",
-   "niv": 8,
+   "niv": 9,
    "dom": "K",
    "ook": []
   },
@@ -378,6 +402,18 @@
    "uitleg": "Alle landen behalve je eigen land.",
    "niv": 4,
    "dom": "I",
+   "ook": []
+  },
+  "burgemeester": {
+   "uitleg": "Iemand die de gemeente leidt.",
+   "niv": 4,
+   "dom": "O",
+   "ook": []
+  },
+  "buurt": {
+   "uitleg": "De straten om je huis heen.",
+   "niv": 4,
+   "dom": "O",
    "ook": []
   },
   "bv": {
@@ -474,6 +510,12 @@
    "dom": "K",
    "ook": []
   },
+  "consumentenprijs": {
+   "uitleg": "Wat de klant betaalt, met btw erbij.",
+   "niv": 8,
+   "dom": "W",
+   "ook": []
+  },
   "consumentensurplus": {
    "uitleg": "Verschil tussen wat een koper wil betalen en echt betaalt.",
    "niv": 9,
@@ -508,6 +550,12 @@
    "uitleg": "Werk dat iemand voor een ander doet.",
    "niv": 7,
    "dom": "K",
+   "ook": []
+  },
+  "dijk": {
+   "uitleg": "Hoge wal die het water tegenhoudt.",
+   "niv": 3,
+   "dom": "O",
    "ook": []
   },
   "directe belasting": {
@@ -668,6 +716,18 @@
     "burgerschap"
    ]
   },
+  "gemeentehuis": {
+   "uitleg": "Gebouw waar mensen voor het dorp of de stad werken.",
+   "niv": 3,
+   "dom": "O",
+   "ook": []
+  },
+  "gevangenendilemma": {
+   "uitleg": "Los van elkaar kiezen is voor beide partijen slechter dan samenwerken.",
+   "niv": 9,
+   "dom": "K",
+   "ook": []
+  },
   "gevolg": {
    "uitleg": "Wat er door een keuze gebeurt.",
    "niv": 4,
@@ -820,6 +880,12 @@
    "dom": "G",
    "ook": []
   },
+  "indexcijfer": {
+   "uitleg": "Getal dat een waarde vergelijkt met die in het basisjaar.",
+   "niv": 8,
+   "dom": "G",
+   "ook": []
+  },
   "indirecte belasting": {
    "uitleg": "Heffing die via de winkelprijs bij de overheid komt.",
    "niv": 8,
@@ -886,6 +952,12 @@
    "uitleg": "Heffing op producten uit het buitenland.",
    "niv": 8,
    "dom": "I",
+   "ook": []
+  },
+  "kapitaalintensief": {
+   "uitleg": "Er zijn vooral machines nodig per product.",
+   "niv": 8,
+   "dom": "W",
    "ook": []
   },
   "kartel": {
@@ -1080,7 +1152,7 @@
   },
   "monopolistische concurrentie": {
    "uitleg": "Veel aanbieders met producten die net iets verschillen.",
-   "niv": 8,
+   "niv": 9,
    "dom": "M",
    "ook": []
   },
@@ -1198,6 +1270,12 @@
    "dom": "W",
    "ook": []
   },
+  "opbrengstentabel": {
+   "uitleg": "Overzicht van wat elke combinatie van keuzes oplevert.",
+   "niv": 9,
+   "dom": "K",
+   "ook": []
+  },
   "openbaar": {
    "uitleg": "Voor iedereen bedoeld.",
    "niv": 5,
@@ -1226,6 +1304,12 @@
    "uitleg": "Er blijft geld over.",
    "niv": 7,
    "dom": "G",
+   "ook": []
+  },
+  "park": {
+   "uitleg": "Groene plek waar iedereen mag komen.",
+   "niv": 3,
+   "dom": "O",
    "ook": []
   },
   "patent": {
@@ -1336,6 +1420,18 @@
    "uitleg": "Iemand die goederen of diensten maakt.",
    "niv": 7,
    "dom": "K",
+   "ook": []
+  },
+  "productiecapaciteit": {
+   "uitleg": "Wat een bedrijf hooguit kan maken in een periode.",
+   "niv": 7,
+   "dom": "W",
+   "ook": []
+  },
+  "productiefactoren": {
+   "uitleg": "Arbeid, natuur, kapitaal en ondernemerschap.",
+   "niv": 7,
+   "dom": "W",
    "ook": []
   },
   "proeftijd": {
@@ -1450,6 +1546,12 @@
    "uitleg": "Bedrag dat op je rekening staat.",
    "niv": 5,
    "dom": "G",
+   "ook": []
+  },
+  "samen betalen": {
+   "uitleg": "Allemaal een deel van het geld geven.",
+   "niv": 4,
+   "dom": "O",
    "ook": []
   },
   "samenwerken": {
@@ -1580,7 +1682,7 @@
   },
   "toegevoegde waarde": {
    "uitleg": "Verkoopopbrengst min ingekochte goederen en diensten.",
-   "niv": 9,
+   "niv": 8,
    "dom": "W",
    "ook": []
   },
@@ -1720,7 +1822,7 @@
   },
   "volledige mededinging": {
    "uitleg": "Heel veel aanbieders van precies hetzelfde product.",
-   "niv": 8,
+   "niv": 9,
    "dom": "M",
    "ook": []
   },
@@ -1804,6 +1906,12 @@
    "dom": "K",
    "ook": []
   },
+  "werkgelegenheid": {
+   "uitleg": "Alle banen in een gebied samen.",
+   "niv": 7,
+   "dom": "W",
+   "ook": []
+  },
   "werkgever": {
    "uitleg": "Bedrijf of persoon die loon betaalt.",
    "niv": 5,
@@ -1860,6 +1968,12 @@
    "uitleg": "Iets zelf maken in plaats van het te kopen.",
    "niv": 7,
    "dom": "K",
+   "ook": []
+  },
+  "zwart werk": {
+   "uitleg": "Klussen waarover je geen belasting betaalt.",
+   "niv": 7,
+   "dom": "W",
    "ook": []
   },
   "zzp": {
