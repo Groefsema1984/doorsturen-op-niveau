@@ -25,6 +25,7 @@ for (const f of bestanden) {
   let inhoud = fs.readFileSync(van);
   if (f.endsWith('.html')) {
     let t = inhoud.toString('utf8');
+    t = t.replace(/[ \t]*<noscript>\s*<meta[^>]*\bdata-verhuis\b[^>]*>\s*<\/noscript>\s*\n?/gi, '');
     t = t.replace(/[ \t]*<meta[^>]*\bdata-verhuis\b[^>]*>\s*\n?/gi, '');
     if (!cfg.live && !/<meta name="robots"/i.test(t)) t = t.replace(/<head([^>]*)>/i, '<head$1>\n<meta name="robots" content="noindex">');
     if (!cfg.live) t = t.replace(/<meta name="robots" content="[^"]*">/i, '<meta name="robots" content="noindex">');
