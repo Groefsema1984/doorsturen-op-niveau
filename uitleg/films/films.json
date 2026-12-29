@@ -784,5 +784,59 @@
   "vak": "topo",
   "groep": 5,
   "titel": "De twaalf provincies"
+ },
+ {
+  "id": "g3-dubbelen",
+  "vak": "rekenen",
+  "groep": 3,
+  "titel": "Dubbelen tot 20"
+ },
+ {
+  "id": "g4-halveren",
+  "vak": "rekenen",
+  "groep": 4,
+  "titel": "Halveren"
+ },
+ {
+  "id": "g4-compenseren",
+  "vak": "rekenen",
+  "groep": 4,
+  "titel": "Handig rekenen met 9"
+ },
+ {
+  "id": "v3-stoep",
+  "vak": "verkeer",
+  "groep": 3,
+  "titel": "Stoep en straat"
+ },
+ {
+  "id": "v3-zebrapad",
+  "vak": "verkeer",
+  "groep": 3,
+  "titel": "Zebrapad en voetgangerslicht"
+ },
+ {
+  "id": "t5-verlengen",
+  "vak": "taal",
+  "groep": 5,
+  "titel": "Verlengen: d of t aan het eind"
+ },
+ {
+  "id": "t5-ei-ij",
+  "vak": "taal",
+  "groep": 5,
+  "titel": "Ei of ij?"
+ },
+ {
+  "id": "n6-vast-vloeibaar-gas",
+  "vak": "nt",
+  "groep": 6,
+  "titel": "Vast, vloeibaar en gas"
+ },
+ {
+  "id": "bs8-machten",
+  "vak": "burgerschap",
+  "groep": 8,
+  "titel": "Wie maakt de wetten?"
  }
 ]
