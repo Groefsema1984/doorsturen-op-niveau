@@ -104,7 +104,7 @@
   "groep": 5,
   "titel": "Plus en min tot 1000",
   "vragen": [
-   "Je rekent 320 + 140. Hoe splits je 140?|100 en 40|14 en 0|10 en 4|24|Splits 140 in 100 en 40. Dan doe je eerst de 100 erbij en dan de 40."
+   "Je rekent 320 + 140. Hoe splits je 140?|100 en 40|14 en 0|10 en 4|13|Splits 140 in 100 en 40. Doe eerst de 100 erbij, dan de 40."
   ]
  },
  {
@@ -113,7 +113,7 @@
   "groep": 6,
   "titel": "Breuken: delen van een geheel",
   "vragen": [
-   "Een pizza is in 8 gelijke stukken gesneden. Je eet er 3. Welke breuk heb je gegeten?|3/8|8/3|3/5|57|De noemer is het aantal stukken: 8. De teller is wat je neemt: 3."
+   "Een pizza is in 8 gelijke stukken gesneden. Je eet er 3. Welke breuk heb je gegeten?|3/8|8/3|3/5|45|De noemer is het aantal stukken: 8. De teller is wat je neemt: 3."
   ]
  },
  {
@@ -122,7 +122,7 @@
   "groep": 6,
   "titel": "Kommagetallen",
   "vragen": [
-   "Welk getal ligt precies tussen 0 en 1 in het midden?|0,5|0,05|1,5|11|Tussen 0 en 1 liggen 10 tienden. Het midden is 5 tienden: 0,5."
+   "Welk getal ligt precies in het midden tussen 0 en 1?|0,5|0,05|1,5|11|Tussen 0 en 1 liggen 10 tienden. Het midden is 5 tienden: 0,5."
   ]
  },
  {
@@ -131,7 +131,7 @@
   "groep": 6,
   "titel": "Cijferend optellen",
   "vragen": [
-   "Je telt cijferend 247 + 136 op. Waar begin je?|Rechts, bij de eenheden|Links, bij de honderdtallen|In het midden, bij de tientallen|23|Je begint altijd rechts. 7 + 6 is 13: schrijf 3 op en onthoud 1."
+   "Je telt cijferend 247 + 136 op. Waar begin je?|Rechts, bij de eenheden|Links, bij de honderdtallen|In het midden, bij de tientallen|20|Je begint altijd rechts. 7 + 6 is 13: schrijf 3 op en onthoud 1."
   ]
  },
  {
@@ -140,7 +140,7 @@
   "groep": 6,
   "titel": "Keersommen slim splitsen",
   "vragen": [
-   "Je rekent 3 × 26. Hoe splits je 26 handig?|20 en 6|2 en 6|13 en 13|21|Splits in tientallen en eenheden. 3 × 20 = 60 en 3 × 6 = 18. Samen 78."
+   "Je rekent 3 × 26. Hoe splits je 26 handig?|20 en 6|2 en 6|20 en 60|21|Splits in tientallen en eenheden. 3 × 20 = 60 en 3 × 6 = 18. Samen 78."
   ]
  },
  {
@@ -239,7 +239,7 @@
   "groep": 3,
   "titel": "Klanken met twee letters",
   "vragen": [
-   "Welk woord heeft een klank met twee letters?|huis|hok|pen|17|In huis hoor je ui. Dat is één klank."
+   "Welk woord heeft een klank met twee letters?|huis|hok|pen|11|In huis hoor je ui. Dat is één klank."
   ]
  },
  {
@@ -293,7 +293,7 @@
   "groep": 5,
   "titel": "Eén of twee klinkers",
   "vragen": [
-   "Eén maan, twee ...?|manen|maanen|mannen|21|Hak in klankgroepen: ma-nen. De klankgroep eindigt op een lange klank. Dan schrijf je één a."
+   "Eén maan, twee ...?|manen|maanen|mannen|16|Hak in klankgroepen: ma-nen. De klankgroep eindigt op een lange klank. Dan schrijf je één a."
   ]
  },
  {
@@ -302,7 +302,7 @@
   "groep": 5,
   "titel": "Twee dezelfde medeklinkers",
   "vragen": [
-   "Eén pot, twee ...?|potten|poten|potens|16|Hak in klankgroepen: po-ten zou je lang lezen. Na een korte klank schrijf je twee t's."
+   "Eén pot, twee ...?|potten|poten|potens|16|Hak in klankgroepen: pot-ten. Je hoort een korte o. Daarom schrijf je twee t's."
   ]
  },
  {
@@ -329,7 +329,7 @@
   "groep": 7,
   "titel": "Verleden tijd met 't kofschip",
   "vragen": [
-   "Gisteren ... ik met mijn broer. (spelen)|speelde|speelte|speelden|42|Haal -en van spelen af: spel. De l zit niet in 't kofschip. Dus speel plus de: speelde."
+   "Gisteren ... ik met mijn broer. (spelen)|speelde|speelte|speelden|42|De ik-vorm van spelen is speel. De l zit niet in 't kofschip. Dus speel plus de: speelde."
   ]
  },
  {
@@ -347,7 +347,7 @@
   "groep": 8,
   "titel": "Word of wordt",
   "vragen": [
-   "Mijn broer ... morgen twaalf. (worden)|wordt|word|wort|16|Het onderwerp is mijn broer. Dat is stam plus t: word + t = wordt."
+   "Mijn broer ... morgen twaalf. (worden)|wordt|word|wort|16|Mijn broer is een hij. Bij hij schrijf je stam plus t: wordt."
   ]
  },
  {
@@ -374,7 +374,7 @@
   "groep": 4,
   "titel": "De tafel van 5",
   "vragen": [
-   "Welk getal hoort bij de tafel van 5?|35|32|26|22|Die uitkomsten eindigen op 0 of 5."
+   "Welk getal hoort bij de tafel van 5?|35|32|26|22|De uitkomsten eindigen op 0 of 5. 35 eindigt op 5."
   ]
  },
  {
@@ -428,7 +428,7 @@
   "groep": 7,
   "titel": "Het gemiddelde",
   "vragen": [
-   "Drie kinderen lezen 3, 6 en 9 boeken. Wat is het gemiddelde?|6|18|9|29|Tel op: 3 + 6 + 9 = 18. Deel door het aantal kinderen: 18 : 3 = 6."
+   "Drie kinderen lezen 4, 7 en 10 boeken. Wat is het gemiddelde?|7|21|10|29|Tel op: 4 + 7 + 10 = 21. Deel door het aantal kinderen: 21 : 3 = 7."
   ]
  },
  {
@@ -446,7 +446,7 @@
   "groep": 8,
   "titel": "Liter en milliliter",
   "vragen": [
-   "Hoeveel milliliter is een kwart liter?|250 milliliter|25 milliliter|400 milliliter|18|1 liter is 1000 milliliter. Een kwart daarvan is 250 milliliter."
+   "Hoeveel milliliter is een kwart liter?|250 milliliter|25 milliliter|400 milliliter|24|1 liter is 1000 milliliter. Een kwart daarvan is 250 milliliter."
   ]
  },
  {
@@ -482,7 +482,7 @@
   "groep": 5,
   "titel": "Een moeilijk woord snappen",
   "vragen": [
-   "Het meisje was doodsbang. Ze trilde en durfde niet te kijken. Wat betekent doodsbang?|Heel erg bang|Een beetje moe|Heel erg blij|23|Lees de zinnen eromheen. Ze trilde en durfde niet te kijken. Dan is ze heel erg bang."
+   "De kat was schichtig. Bij elk geluid schrok hij en rende hij weg. Wat betekent schichtig?|Snel bang|Heel erg moe|Heel erg groot|23|Lees de zinnen eromheen. Hij schrok bij elk geluid en rende weg. Dus schichtig is snel bang."
   ]
  },
  {
@@ -500,7 +500,7 @@
   "groep": 6,
   "titel": "De hoofdgedachte",
   "vragen": [
-   "Wat is een hoofdgedachte?|Het belangrijkste van de hele tekst|Een leuk detail uit de tekst|De eerste zin van de tekst|37|De hoofdgedachte vat de hele tekst samen in één zin. Een detail is maar een klein stukje."
+   "Wat is een hoofdgedachte?|Het belangrijkste van de hele tekst|Een leuk detail uit de tekst|De eerste zin van de tekst|20|De hoofdgedachte vat de hele tekst samen in één zin. Een detail is maar een klein stukje."
   ]
  },
  {
@@ -581,7 +581,7 @@
   "groep": 7,
   "titel": "Het hart en het bloed",
   "vragen": [
-   "Waarom klopt je hart sneller als je rent?|Je spieren hebben meer zuurstof nodig|Je hart wordt dan kleiner|Je bloed wordt dan kouder|44|Bij rennen hebben je spieren meer zuurstof nodig. Het hart pompt dan sneller bloed rond."
+   "Waarom klopt je hart sneller als je rent?|Je spieren hebben meer zuurstof nodig|Je longen worden dan groter|Je bloed stroomt dan langzamer|44|Bij rennen hebben je spieren meer zuurstof nodig. Het hart pompt dan sneller bloed rond."
   ]
  },
  {
@@ -617,7 +617,7 @@
   "groep": 5,
   "titel": "In welke eeuw?",
   "vragen": [
-   "In welke eeuw ligt het jaar 1700?|De 17e eeuw|De 18e eeuw|De 7e eeuw|39|Eindigt een jaartal op 00? Dan tel je er niets bij op. 1700 hoort nog bij de 17e eeuw."
+   "In welke eeuw ligt het jaar 1750?|De 18e eeuw|De 17e eeuw|De 8e eeuw|12|Neem de eerste twee cijfers: 17. Tel er één bij op. Dan krijg je de 18e eeuw."
   ]
  },
  {
@@ -644,7 +644,7 @@
   "groep": 6,
   "titel": "De middeleeuwen",
   "vragen": [
-   "Wie woonden er in de steden die groeiden?|Kooplieden en ambachtslieden|Vooral ridders|Alleen monniken|39|Later groeiden de steden flink. Daar woonden kooplieden en ambachtslieden."
+   "Later groeiden de steden. Wie woonden er vooral in die steden?|Kooplieden en ambachtslieden|Vooral ridders|Alleen monniken|39|Later groeiden de steden flink. Daar woonden kooplieden en ambachtslieden."
   ]
  },
  {
@@ -761,7 +761,7 @@
   "groep": 4,
   "titel": "Tellen tot tien",
   "vragen": [
-   "Wat is drie in het Engels?|three|tree|ten|21|Drie is three. Tree betekent boom."
+   "Wat is drie in het Engels?|three|tree|ten|32|Drie is three. Tree betekent boom."
   ]
  },
  {
@@ -770,7 +770,7 @@
   "groep": 5,
   "titel": "Kleuren in het Engels",
   "vragen": [
-   "Welke kleur is een banaan in het Engels?|yellow|jellow|green|24|Een banaan is geel. Geel is yellow, met een y."
+   "Een rijpe banaan is geel. Hoe zeg je geel in het Engels?|yellow|jellow|green|24|Geel is yellow, met een y. Green is groen."
   ]
  },
  {
@@ -860,7 +860,7 @@
   "groep": 7,
   "titel": "Pruiken en revoluties",
   "vragen": [
-   "Waar begon de Franse Revolutie?|In Frankrijk|In Nederland|In Suriname|37|De Franse Revolutie begon in Frankrijk. Het had wel gevolgen voor Nederland."
+   "In welk jaar begon de Franse Revolutie?|1789|1689|1889|37|De Franse Revolutie begon in 1789. Dat was aan het eind van de achttiende eeuw."
   ]
  },
  {
@@ -905,7 +905,7 @@
   "groep": 5,
   "titel": "Rechts gaat voor",
   "vragen": [
-   "Een fietser komt van rechts. Jij zit in een auto. Wie gaat er voor?|De fietser|De auto, want die is groter|Wie het eerst toetert|24|Grootte maakt niets uit. Op een gelijkwaardig kruispunt gaan bestuurders van rechts voor."
+   "Op een kruispunt zijn geen borden of haaientanden. Een fietser komt van rechts. Jij zit in een auto. Wie gaat er voor?|De fietser|De auto, want die is groter|Wie het eerst toetert|37|Grootte maakt niets uit. Op een gelijkwaardig kruispunt gaan bestuurders van rechts voor."
   ]
  },
  {
@@ -914,7 +914,7 @@
   "groep": 7,
   "titel": "De dode hoek",
   "vragen": [
-   "Je wacht bij het stoplicht achter een vrachtwagen. Hoeveel afstand houd je minstens?|3 meter|Een halve meter|Je gaat er rechts naast staan|37|Blijf minstens 3 meter achter de vrachtwagen. Naast de cabine ziet de chauffeur je niet."
+   "Je wacht bij het stoplicht achter een vrachtwagen. Hoeveel afstand houd je minstens?|3 meter|Een halve meter|1 meter|37|Blijf minstens 3 meter achter de vrachtwagen. Naast de cabine ziet de chauffeur je niet."
   ]
  },
  {
@@ -986,7 +986,7 @@
   "groep": 7,
   "titel": "Het werkwoordelijk gezegde",
   "vragen": [
-   "Wat is het werkwoordelijk gezegde in: Wij zijn gisteren gaan schaatsen?|zijn gaan schaatsen|zijn|gisteren gaan schaatsen|33|Het gezegde bestaat uit alle werkwoorden: zijn, gaan en schaatsen. Gisteren hoort er niet bij."
+   "Wat is het werkwoordelijk gezegde in: Wij zijn gisteren gaan schaatsen?|zijn gaan schaatsen|zijn|gisteren gaan schaatsen|33|Het werkwoordelijk gezegde bestaat uit alle werkwoorden: zijn, gaan en schaatsen. Gisteren hoort er niet bij."
   ]
  },
  {
@@ -1004,7 +1004,7 @@
   "groep": 7,
   "titel": "Dubbelop",
   "vragen": [
-   "Welke zin is dubbelop?|We gaan weer opnieuw beginnen.|We gaan opnieuw beginnen.|We gaan weer beginnen.|29|Weer en opnieuw betekenen allebei: nog een keer. Je hebt er maar één nodig."
+   "Welke zin is dubbelop?|We gaan weer opnieuw beginnen.|We gaan opnieuw beginnen.|We gaan weer beginnen.|25|Weer en opnieuw betekenen allebei: nog een keer. Je hebt er maar één nodig."
   ]
  },
  {
@@ -1013,7 +1013,7 @@
   "groep": 7,
   "titel": "Hij vindt: d plus t",
   "vragen": [
-   "Opa ... de krant vast. (houden)|houdt|houd|hout|62|De stam is houd. Bij opa komt er een t bij: houdt."
+   "Opa ... de krant vast. (houden)|houdt|houd|hout|41|De stam is houd. Bij opa komt er een t bij: houdt."
   ]
  },
  {
@@ -1022,7 +1022,7 @@
   "groep": 8,
   "titel": "Het lijdend voorwerp",
   "vragen": [
-   "Welke zin heeft geen lijdend voorwerp?|Lisa fietst.|Lisa leest een boek.|Lisa eet een appel.|62|Wie of wat fietst Lisa? Die vraag kun je niet stellen. Dus er is geen lijdend voorwerp."
+   "Welke zin heeft geen lijdend voorwerp?|Lisa fietst.|Lisa leest een boek.|Lisa eet een appel.|49|Wie of wat fietst Lisa? Die vraag kun je niet stellen. Dus er is geen lijdend voorwerp."
   ]
  },
  {
@@ -1067,7 +1067,7 @@
   "groep": 6,
   "titel": "Naar de bovenrij",
   "vragen": [
-   "Welke vinger typt de e?|Je linkermiddelvinger|Je linkerwijsvinger|Je rechterpink|8|Je linkermiddelvinger rust op de d. Voor de e reikt hij schuin omhoog."
+   "Welke vinger typt de e?|Je linkermiddelvinger|Je linkerwijsvinger|Je rechterpink|19|Je linkermiddelvinger rust op de d. Voor de e reikt hij schuin omhoog."
   ]
  },
  {
@@ -1076,7 +1076,7 @@
   "groep": 5,
   "titel": "Nodig of willen?",
   "vragen": [
-   "Welke vraag helpt als je twijfelt of je iets nodig hebt?|Kan ik zonder?|Is het nieuw?|Heeft mijn vriend het ook?|33|Stel jezelf drie vragen: kan ik zonder, heb ik dit al, en kan het ook later?"
+   "Welke vraag helpt als je twijfelt of je iets nodig hebt?|Kan ik zonder?|Is het nieuw?|Heeft mijn vriend het ook?|33|Stel jezelf drie vragen. Kan ik zonder? Heb ik dit al? Kan het ook later?"
   ]
  },
  {
@@ -1085,7 +1085,7 @@
   "groep": 5,
   "titel": "Sparen voor iets groots",
   "vragen": [
-   "Wat betekent sparen?|Geld opzijleggen en niet uitgeven|Geld lenen van een ander|Geld meteen uitgeven|13|Bij sparen leg je geld opzij. Zo wordt je stapeltje steeds groter."
+   "Wat betekent sparen?|Geld opzijleggen en niet uitgeven|Geld lenen van een ander|Geld wisselen bij de bank|13|Bij sparen leg je geld opzij. Zo wordt je stapeltje steeds groter."
   ]
  },
  {
@@ -1112,7 +1112,7 @@
   "groep": 7,
   "titel": "Waarom stijgt een prijs?",
   "vragen": [
-   "Hoe heet hoeveel er van iets te koop is?|Aanbod|Vraag|Winst|5|Aanbod is hoeveel er te koop is. Vraag is hoeveel mensen iets willen kopen."
+   "Hoe noem je hoeveel er van iets te koop is?|Aanbod|Vraag|Winst|5|Aanbod is hoeveel er te koop is. Vraag is hoeveel mensen iets willen kopen."
   ]
  },
  {
@@ -1148,7 +1148,7 @@
   "groep": 8,
   "titel": "Waar gaat belasting heen?",
   "vragen": [
-   "Waaraan geeft de overheid belastinggeld uit?|Aan dijken en wegen|Aan jouw spelcomputer|Aan het zakgeld van kinderen|34|De overheid betaalt met belasting dingen voor iedereen, zoals scholen, wegen en dijken."
+   "Waaraan geeft de overheid belastinggeld uit?|Aan dijken en wegen|Aan de boodschappen van gezinnen|Aan het zakgeld van kinderen|34|De overheid betaalt met belasting dingen voor iedereen, zoals scholen, wegen en dijken."
   ]
  },
  {
@@ -1166,7 +1166,7 @@
   "groep": 5,
   "titel": "Goed zitten en de thuisrij",
   "vragen": [
-   "Waar liggen je duimen als je typt?|Op de spatiebalk|Op de f en de j|Naast het toetsenbord|21|Je vingers liggen op de thuisrij. Je duimen liggen op de spatiebalk."
+   "Waar liggen je duimen als je typt?|Op de spatiebalk|Op de f en de j|Naast het toetsenbord|34|Je vingers liggen op de thuisrij. Je duimen liggen op de spatiebalk."
   ]
  },
  {
@@ -1184,7 +1184,7 @@
   "groep": 3,
   "titel": "Dubbelen tot 20",
   "vragen": [
-   "Je weet 6 + 6 = 12. Hoeveel is 6 + 7?|13|12|14|21|6 + 7 is één meer. Dus 13."
+   "Je weet 6 + 6 = 12. Hoeveel is 6 + 7?|13|12|14|21|6 + 6 = 12. 6 + 7 is één meer. Dus 13."
   ]
  },
  {
@@ -1202,7 +1202,7 @@
   "groep": 4,
   "titel": "Handig rekenen met 9",
   "vragen": [
-   "Hoe reken je 45 − 9 handig uit?|Eerst min 10, dan 1 erbij|Eerst min 10, dan 1 eraf|Eerst plus 10, dan 1 eraf|26|Bij min 9 haal je er 10 af. Dan heb je 1 te veel weggehaald."
+   "Hoe reken je 45 − 9 handig uit?|Eerst min 10, dan 1 erbij|Eerst min 10, dan 1 eraf|Eerst plus 10, dan 1 eraf|26|Bij min 9 haal je eerst 10 eraf. Dat is 1 te veel. Doe er dan 1 bij."
   ]
  },
  {
@@ -1229,7 +1229,7 @@
   "groep": 5,
   "titel": "Verlengen: d of t aan het eind",
   "vragen": [
-   "Hoe schrijf je het?|het bed|het bet|het bedt|25|Verleng het woord: bedden. Je hoort een d. Dus bed met een d."
+   "Je slaapt erin. Hoe schrijf je het?|het bed|het bet|het bedt|25|Verleng het woord: bedden. Je hoort een d. Dus bed met een d."
   ]
  },
  {
