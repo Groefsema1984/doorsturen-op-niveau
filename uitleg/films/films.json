@@ -1580,7 +1580,7 @@
   "groep": 3,
   "titel": "Licht en donker",
   "vragen": [
-   "Waar komt licht vandaan, behalve van de zon?|Van een lamp|Van een schaduw|Van de nacht|10|Licht komt ook van een lamp, een kaars of een zaklamp."
+   "Waar komt licht vandaan, behalve van de zon?|Van een lamp|Van de maan|Van een spiegel|10|Licht komt ook van een lamp, een kaars of een zaklamp. De maan en een spiegel kaatsen licht alleen terug."
   ]
  },
  {
@@ -1589,7 +1589,7 @@
   "groep": 5,
   "titel": "Verkeerslichten",
   "vragen": [
-   "Wat betekent een oranje licht?|Het licht wordt zo rood|Het licht wordt zo groen|Alleen fietsers mogen rijden|36|Oranje betekent: het licht wordt zo rood. Kun je nog veilig stoppen? Dan stop je."
+   "Wat betekent een oranje licht?|Het licht wordt zo rood|Het licht wordt zo groen|Je mag extra snel rijden|36|Oranje betekent: het licht wordt zo rood. Kun je nog veilig stoppen? Dan stop je."
   ]
  },
  {
@@ -1598,7 +1598,7 @@
   "groep": 4,
   "titel": "Je fiets in orde",
   "vragen": [
-   "Welke kleur heeft het licht achter op je fiets?|Rood|Wit|Geel|17|Achter zit een rood licht. Voor zit een wit of geel licht."
+   "Welke kleur heeft je achterlicht?|Rood|Wit|Geel|17|Achter zit een rood licht. Voor zit een wit of geel licht."
   ]
  },
  {
@@ -1616,7 +1616,7 @@
   "groep": 4,
   "titel": "Regels en afspraken",
   "vragen": [
-   "Wat is een norm?|Een regel voor hoe we met elkaar omgaan|Een spel op het plein|Een straf voor kinderen|22|Een norm zegt hoe we met elkaar omgaan. Zo is het fijn voor iedereen."
+   "Wat is een norm?|Hoe we met elkaar omgaan|Een regel die in de wet staat|Een straf als je iets fout doet|22|Een norm zegt hoe we met elkaar omgaan. Zo is het fijn voor iedereen."
   ]
  }
 ]
