@@ -435,7 +435,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // geen eigen Google-server: Economie op Niveau werkt via de ouderomgeving (gezin.js); leeg = testmodus
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '57495773f5';
+const BOUW = '9662fb5f5c';
 const APP_NAAM = 'Economie op Niveau';
 // Groep 5 tot en met klas 3. De niveaus houden de nummers van het hele platform: niveau 3 tot en met 6 = groep 5 tot en met 8
 // (kerndoel Mens en maatschappij 28A), niveau 7, 8 en 9 = klas 1, 2 en 3 (27A en 27B). Niveau 10-12 (examenstof) volgt in fase 2.
@@ -4838,7 +4838,7 @@ rekenP('handel.6re','Rekenen: eerlijke handel','Bereken het verschil per zak. Ve
     uitleg:`Het verschil is ${d} euro per zak. ${kg} keer ${d} is ${nl(kg*d)} euro.`} });
 
 // ===== Filmpjes met kijkvragen (groep 5 tot en met 8) =====
-// De filmpjes maakt de thread Uitlegfilmpjes. Ze staan op op-niveau.nl/uitleg/films/economie/ (één plek voor alle vakken, films.json).
+// De filmpjes maakt de thread Uitlegfilmpjes. Ze staan op media.op-niveau.nl/uitleg/films/economie/ (één plek voor alle vakken, films.json).
 // Het filmpje staat als beeld in de vraag: één tik en het speelt af. Is het filmpje er niet (offline), dan staat de vraag er zonder filmpje.
 // Daarom kun je elke vraag ook zonder filmpje maken, en gebruikt geen enkele vraag het voorbeeld uit de quiz van het filmpje.
 // Een leerdoel met een filmpje komt niet in de instaptoets of de niveautoets (oefen: alleen om te oefenen).
@@ -8181,12 +8181,12 @@ maakItem=function(id,opt){ const it=_maakItemLetter(id,opt);
   return it };
 
 // ===== Uitlegfilmpjes (Economie op Niveau, overgenomen van Rekenen PR 179) =====
-// De filmpjes staan op op-niveau.nl/uitleg/films (één plek voor alle vakken). films.json geeft {id,vak,groep,titel},
+// De filmpjes staan op media.op-niveau.nl/uitleg/films (één plek voor alle vakken). films.json geeft {id,vak,groep,titel},
 // koppeling.json per vak: film-id -> lijst leerdoel-id's. Lukt het laden niet (offline, nog niet live), dan is er
 // gewoon geen filmknop. Wat het kind bekeken heeft, blijft alleen op dit apparaat (localStorage, nooit naar de server).
 // Adaptief: na 2 fouten op hetzelfde leerdoel in één sessie een kaartje met één zin uitleg en het filmpje als beeld
 // (nooit verplicht, hoogstens 1x per dag per leerdoel). Na het filmpje: een makkelijkere vraag van hetzelfde leerdoel.
-const FILM_BASIS='https://op-niveau.nl/uitleg/films/', FILM_VAK='economie', FILM_SLEUTEL='opn-films-'+FILM_VAK, FILM_FOUTEN=2;
+const FILM_BASIS='https://media.op-niveau.nl/uitleg/films/', FILM_VAK='economie', FILM_SLEUTEL='opn-films-'+FILM_VAK, FILM_FOUTEN=2;
 let FILMS=null;   // null = nog niet geladen, false = niet beschikbaar, anders {lijst,perLd,perId}
 function filmsLaden(){
   if(FILMS!==null||filmsLaden.bezig||typeof fetch!=='function') return; filmsLaden.bezig=true;
