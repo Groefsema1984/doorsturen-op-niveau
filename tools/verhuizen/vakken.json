@@ -1,0 +1,4 @@
+{
+  "_uitleg": "Vakken die naar op-niveau.nl/<map>/ verhuizen (verhuisplan 24-12). live=false: de kopie krijgt noindex en er linkt nog niets naartoe. weg: extra paden die niet mee hoeven.",
+  "burgerschap": { "repo": "Groefsema1984/BurgerschapopNiveau", "tak": "claude/project-thread-d6aq73", "map": "burgerschap", "oud": "burgerschapopniveau.nl", "live": false, "weg": ["server"] }
+}
