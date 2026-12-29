@@ -39,7 +39,7 @@ await stap('demopagina', async () => {
 });
 
 await stap('filmpjes', async () => {
-  const bron = new URL('../../uitleg/films/', SITE).href, lijst = await (await fetch(bron + 'films.json')).json();
+  const bron = 'https://media.op-niveau.nl/uitleg/films/', lijst = await (await fetch(bron + 'films.json')).json();
   const vakken = [...new Set(lijst.map(f => f.vak))], kapot = [];
   for (const vak of vakken) {
     const f = lijst.find(x => x.vak === vak);
