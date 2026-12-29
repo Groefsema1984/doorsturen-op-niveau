@@ -305,11 +305,64 @@
         (o.punten.length ? '<p class="ot-pkop">Oefenpunten</p><ul class="ot-punten">' + o.punten.map(function (p) { return '<li>' + esc(p) + '</li>' }).join('') + '</ul>' : '<p>Alle vragen van dit onderdeel goed.</p>') + '</section>';
     }).join('') + nog + '</div>';
   }
+  // ---------- weekplan: wanneer en hoeveel (Sander 28-12) ----------
+  // Het kind of de ouder kiest het aantal oefendagen per week en de week van de toets. Elke oefendag is één onderwerp van
+  // ongeveer 10 minuten: eerst de onderwerpen waar het fout ging, daarna komt elk onderwerp nog eens terug (herhalen met
+  // tussenpozen). Keuzes en vinkjes blijven alleen op dit apparaat (opn-ot8-plan); er gaat niets naar ons.
+  var PLANSL = 'opn-ot8-plan', MAXDAGEN = 24;
+  var TOETSWEKEN = [['2027-01-25', 'week van 25 januari'], ['2027-02-01', 'week van 1 februari'], ['2027-02-08', 'week van 8 februari'], ['', 'weet ik nog niet']];
+  function planKeuze() {
+    var k = { dagen: 4, week: '', af: [] };
+    try { var b = JSON.parse(localStorage.getItem(PLANSL) || 'null'); if (b) { if ([3, 4, 5].indexOf(b.dagen) >= 0) k.dagen = b.dagen; if (TOETSWEKEN.some(function (w) { return w[0] === b.week })) k.week = b.week; if (Array.isArray(b.af)) k.af = b.af.filter(function (x) { return typeof x === 'number' }) } } catch (e) {}
+    return k;
+  }
+  function planBewaar(k) { try { localStorage.setItem(PLANSL, JSON.stringify(k)) } catch (e) {} }
+  function weekplan(per, k) {
+    var m = model(per), volg = { basis: 0, pittig: 1, goed: 2 }, ond = [];
+    // vakken om en om (interleaving, keuring 16): het zwakste onderdeel eerst, dan steeds het volgende onderdeel
+    var rijen = m.ods.slice().sort(function (a, b) { return volg[a.st] - volg[b.st] }).map(function (o) {
+      return o.punten.length ? o.punten.map(function (p) { return { od: o.od, t: p } }) : [{ od: o.od, t: 'Een mix van alles, zodat je het blijft kunnen', mix: true }];
+    });
+    for (var r = 0; rijen.some(function (x) { return x.length > r }); r++) rijen.forEach(function (x) { if (x[r]) ond.push(x[r]) });
+    var weken = 4;
+    if (k.week) { var d = (new Date(k.week + 'T00:00:00') - new Date()) / 864e5; weken = Math.max(1, Math.min(6, Math.floor(d / 7))) }
+    var n = Math.min(MAXDAGEN, weken * k.dagen), dagen = [];
+    // eerst elk onderwerp één keer, daarna weer van voren af aan als herhaling
+    for (var i = 0; i < n; i++) dagen.push({ nr: i + 1, od: ond[i % ond.length].od, t: ond[i % ond.length].t, herh: i >= ond.length && !ond[i % ond.length].mix, mix: ond[i % ond.length].mix });
+    return { weken: Math.ceil(n / k.dagen), dagen: dagen, per: k.dagen };
+  }
+  function weekplanHtml(per) {
+    var k = planKeuze(), w = weekplan(per, k), h = '';
+    for (var wk = 0; wk < w.weken; wk++) {
+      h += '<div class="ot-week"><p class="ot-weekkop">Week ' + (wk + 1) + '</p><ul>' + w.dagen.slice(wk * w.per, (wk + 1) * w.per).map(function (d) {
+        var af = k.af.indexOf(d.nr) >= 0;
+        return '<li class="ot-dag' + (af ? ' af' : '') + '"><label><input type="checkbox" data-dag="' + d.nr + '"' + (af ? ' checked' : '') + '><span><b>Oefendag ' + d.nr + '</b> · ' + NAAM[d.od] + (d.herh ? ' · herhalen' : '') + '<br>' + esc(d.t) + '</span></label></li>';
+      }).join('') + '</ul></div>';
+    }
+    var kies = function (naam, opties, nu) { return '<select id="' + naam + '">' + opties.map(function (o) { return '<option value="' + esc(String(o[0])) + '"' + (String(o[0]) === String(nu) ? ' selected' : '') + '>' + esc(o[1]) + '</option>' }).join('') + '</select>' };
+    var klaar = k.af.filter(function (x) { return x <= w.dagen.length }).length;
+    return '<section class="ot-weekplan" id="otWeekplan"><h3>Jouw weekplan</h3>' +
+      '<p class="ot-weekkies ot-geenprint"><label>Ik oefen ' + kies('otDagen', [[3, '3 dagen'], [4, '4 dagen'], [5, '5 dagen']], k.dagen) + ' per week</label> <label>De toets op school is in de ' + kies('otWeek', TOETSWEKEN, k.week) + '</label></p>' +
+      '<p class="ot-weekuitleg">Elke oefendag is ongeveer 10 minuten, met één onderwerp. Je begint met wat nog niet goed ging. Daarna komt elk onderwerp nog een keer terug, zodat je het onthoudt.' + (k.week ? '' : ' Weet je de week van de toets nog niet? Dan is het plan 4 weken.') + '</p>' +
+      '<p class="ot-weekstand ot-geenprint" aria-live="polite">' + klaar + ' van de ' + w.dagen.length + ' oefendagen gedaan.</p>' +
+      '<div class="ot-weken">' + h + '</div>' +
+      '<p class="ot-weekhoe"><b>Zo oefen je:</b> met een account open je in de app het vak (' + VAK.rekenen + ', ' + VAK.taal + ' of ' + VAK.lezen + '). De app kiest de vragen op jouw niveau. Zonder account maak je de vragen van dit onderwerp onderaan deze pagina nog eens zelf, zonder te kijken. Ging een vraag fout, lees dan eerst de uitleg.</p>' +
+      '<p class="ot-weekhoe">Een dag gemist? Geen probleem. Ga gewoon verder met de volgende oefendag.</p></section>';
+  }
+  function weekplanKoppel(per) {
+    var sec = $('#otWeekplan'); if (!sec) return;
+    var opnieuw = function () { var k = planKeuze(); k.dagen = +$('#otDagen').value; k.week = $('#otWeek').value; planBewaar(k); sec.outerHTML = weekplanHtml(per); weekplanKoppel(per) };
+    $('#otDagen').onchange = opnieuw; $('#otWeek').onchange = opnieuw;
+    [].forEach.call(sec.querySelectorAll('input[data-dag]'), function (c) {
+      c.onchange = function () { var k = planKeuze(), nr = +c.dataset.dag; k.af = k.af.filter(function (x) { return x !== nr }); if (c.checked) k.af.push(nr); planBewaar(k);
+        c.closest('.ot-dag').classList.toggle('af', c.checked); var st = sec.querySelector('.ot-weekstand'); if (st) st.textContent = sec.querySelectorAll('input[data-dag]:checked').length + ' van de ' + sec.querySelectorAll('input[data-dag]').length + ' oefendagen gedaan.' };
+    });
+  }
   function planHtml(per, onder) {
     var m = model(per);
     return '<section class="ot-plan"><h3>Jouw oefenplan</h3><ol>' + m.plan.map(function (t) { return '<li>' + esc(t) + '</li>' }).join('') + '</ol>' +
       (onder ? '<p class="ot-plan-onder">Onderaan deze pagina staan je uitwerkingen. Per vraag zie je wat je goed en fout deed, met uitleg hoe het moet.</p>' : '') +
-      (APP ? '<p class="ot-plan-knop">' + m.ods.map(function (o) { return '<a class="on-knop on-knop-rand" href="../app/?vak=' + o.od + '">Instaptoets ' + VAK[o.od] + '</a>' }).join('') + '</p>' : '') + '</section>' + hoeHtml();
+      (APP ? '<p class="ot-plan-knop">' + m.ods.map(function (o) { return '<a class="on-knop on-knop-rand" href="../app/?vak=' + o.od + '">Instaptoets ' + VAK[o.od] + '</a>' }).join('') + '</p>' : '') + '</section>' + weekplanHtml(per) + hoeHtml();
   }
   function hoeHtml() {
     return '<section class="ot-hoe"><h3>Zo werkt Op Niveau</h3><ol class="ot-stap3">' + STAPPEN.map(function (s) { return '<li><b>' + s[0] + '</b>' + s[1] + '</li>' }).join('') + '</ol></section>';
@@ -342,6 +395,7 @@
     $('#otPrint').onclick = function () { bewaar(false) }; var pa = $('#otPrintAlles'); if (pa) pa.onclick = function () { bewaar(true) };
     [].forEach.call(ot.querySelectorAll('.ot-od-nog [data-deel]'), function (b) { b.onclick = function () { begin(+b.dataset.deel) } });
     wisselAlles($('#otAlles'), per, alle, fouten);
+    weekplanKoppel(per);
     $('#otTerug').onclick = start;
   }
   // ---------- bewaren: printen in de browser; in de winkel-app een plaatje (window.print werkt daar niet) ----------
@@ -373,6 +427,7 @@
     var m = model(BLAD.per), t = ['Uitslag oefentoets groep 8 (Op Niveau)', BLAD.sub, ''];
     m.ods.forEach(function (o) { t.push(o.naam + ': ' + o.oordeel + ' (basis ' + o.basis[0] + ' van ' + o.basis[1] + ', pittig ' + o.pittig[0] + ' van ' + o.pittig[1] + ')'); o.punten.forEach(function (p) { t.push('- ' + p) }) });
     t.push('', 'Oefenplan:'); m.plan.forEach(function (p, i) { t.push((i + 1) + '. ' + p) });
+    if (m.ods.length === 3) { var wp = weekplan(BLAD.per, planKeuze()); t.push('', 'Weekplan (' + wp.per + ' oefendagen per week, elke dag ongeveer 10 minuten):'); wp.dagen.forEach(function (d) { t.push('[ ] Oefendag ' + d.nr + ' (week ' + Math.ceil(d.nr / wp.per) + '): ' + NAAM[d.od] + (d.herh ? ', herhalen' : '') + ': ' + d.t) }) }
     if (BLAD.alles && BLAD.fouten.length) { t.push('', 'Uitwerkingen:'); BLAD.fouten.forEach(function (f) { var u = uitwerking(f); t.push('', 'Vraag ' + f.nr + ' (' + NAAM[f.x.od] + '): ' + u.vraag, 'Jouw antwoord: ' + u.jouw, 'Goed antwoord: ' + u.goed); if (u.waarom) t.push('Waarom niet? ' + u.waarom); if (u.bij) t.push('In de tekst staat: ' + citaat(u.bij)); u.stappen.forEach(function (x) { t.push('- ' + x) }) }) }
     t.push('', OUDER, LET); return t.join('\n');
   }
@@ -425,7 +480,32 @@
   }
   // A4 staand op 150 dpi, met de hand getekend (geen html2canvas)
   var LOGO = new Image(); LOGO.src = '../huisstijl/logo/woordmerk-algemeen-licht.svg';
-  function tekenBladen() { var b = [tekenBlad()]; return BLAD.alles ? b.concat(tekenFouten()) : b }
+  function tekenWeekplan() {
+    if (model(BLAD.per).ods.length < 3) return [];
+    var W = 1240, H = 1754, M = 80, cv = document.createElement('canvas'), c = cv.getContext('2d'), y;
+    var font = (getComputedStyle(document.body).fontFamily || 'sans-serif'), F = function (w, px) { c.font = w + ' ' + px + 'px ' + font };
+    var schrijf = function (t, x, maxW, lh) { var w = String(t).split(' '), l = ''; w.forEach(function (z) { var p = l ? l + ' ' + z : z; if (c.measureText(p).width > maxW && l) { c.fillText(l, x, y); y += lh; l = z } else l = p }); if (l) { c.fillText(l, x, y); y += lh } };
+    cv.width = W; cv.height = H; c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); c.textBaseline = 'top';
+    c.fillStyle = '#0C1D48'; c.fillRect(0, 0, W, 110); c.fillStyle = '#fff'; F('800', 36); c.fillText('Jouw weekplan', M, 36);
+    var k = planKeuze(), wp = weekplan(BLAD.per, k); y = 140;
+    c.fillStyle = '#0C1D48'; F('400', 22); schrijf(wp.per + ' oefendagen per week, elke dag ongeveer 10 minuten met één onderwerp. Eerst wat nog niet goed ging, daarna komt elk onderwerp nog een keer terug.', M, W - 2 * M, 30);
+    y += 10; var kol = 2, kb = (W - 2 * M - 30) / kol, y0 = y, rij = 0;
+    for (var wk = 0; wk < wp.weken; wk++) {
+      var x = M + (wk % kol) * (kb + 30); if (wk % kol === 0 && wk) { y0 = rij; } y = y0;
+      F('800', 24); c.fillStyle = '#18337F'; c.fillText('Week ' + (wk + 1), x, y); y += 36;
+      wp.dagen.slice(wk * wp.per, (wk + 1) * wp.per).forEach(function (d) {
+        var af = k.af.indexOf(d.nr) >= 0; c.strokeStyle = '#0C1D48'; c.lineWidth = 2; c.strokeRect(x, y + 2, 22, 22); if (af) { F('800', 22); c.fillStyle = '#235A1F'; c.fillText('✓', x + 3, y) }
+        c.fillStyle = '#0C1D48'; F('700', 20); c.fillText('Oefendag ' + d.nr + ' · ' + NAAM[d.od] + (d.herh ? ' · herhalen' : ''), x + 34, y + 2); y += 28;
+        F('400', 19); c.fillStyle = '#33405F'; var x0 = x + 34; schrijf(d.t, x0, kb - 40, 25); y += 10;
+      });
+      rij = Math.max(rij, y + 14);
+    }
+    y = Math.max(y, rij) + 10; c.fillStyle = '#0C1D48'; F('400', 20);
+    schrijf('Zo oefen je: met een account open je in de app het vak. De app kiest de vragen op jouw niveau. Zonder account maak je de vragen van dit onderwerp nog eens zelf, zonder te kijken. Ging een vraag fout, lees dan eerst de uitleg.', M, W - 2 * M, 28);
+    y += 6; schrijf('Een dag gemist? Geen probleem. Ga gewoon verder met de volgende oefendag.', M, W - 2 * M, 28);
+    return [cv];
+  }
+  function tekenBladen() { var b = [tekenBlad()].concat(tekenWeekplan()); return BLAD.alles ? b.concat(tekenFouten()) : b }
   function tekenBlad() {
     var W = 1240, H = 1754, M = 80, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     var c = cv.getContext('2d'), font = (getComputedStyle(document.body).fontFamily || 'sans-serif'), y = 0, m = model(BLAD.per);
