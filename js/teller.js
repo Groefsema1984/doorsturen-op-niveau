@@ -30,12 +30,22 @@
         var a = e.target.closest && e.target.closest('a[href],button'); if (!a) return;
         if (a.id === 'koopKnop') return klik('cadeau-kopen');
         if (a.id === 'kBetaal') return klik('pabo-betalen');
+        if (a.id === 'betaalKnop') return klik('aanmelden-ideal');
         if (!a.href) return;
         var u = new URL(a.href, location.href);
         if (u.hostname === location.hostname && /^\/pabo\/voortgang\/?$/.test(u.pathname) && !/^\/pabo\/voortgang/.test(location.pathname)) return klik('pabo-instaptoets');
         if (/(^|&)test=1(&|$)/.test(u.search.slice(1)) && VAK[u.hostname]) klik('instaptoets/' + VAK[u.hostname]);
+        if (u.hostname === 'apps.apple.com') return klik('winkel-ios');
+        if (u.hostname === 'play.google.com') return klik('winkel-android');
       } catch (x) { /* nooit storen */ }
     }, true);
+    // Aanmelden (29-12, voor het weeklijstje): formulier geopend en de stap met de iDEAL-knop in beeld, elk één keer per
+    // paginabezoek. Alleen een vaste naam; nooit een code of andere parameter uit het adres.
+    if (/\/account\.html$/.test(location.pathname) && p.get('aanmelden') === '1') {
+      klik('aanmelden-open');
+      var bk = document.getElementById('betaalKnop');
+      if (bk && 'IntersectionObserver' in window) { var io = new IntersectionObserver(function (l) { if (l.some(function (x) { return x.isIntersecting })) { io.disconnect(); klik('aanmelden-betaalstap') } }); io.observe(bk) }
+    }
     // ?van= is geteld: haal het uit het adres, zodat het niet wordt doorgedeeld en niet nog eens telt bij verversen
     if (p.has('van') && history.replaceState && !/\/app\//.test(location.pathname)) { p.delete('van'); var q = p.toString(); history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash); }
   } catch (e) { /* tellen mag nooit de pagina storen */ }

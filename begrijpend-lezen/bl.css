@@ -283,6 +283,7 @@ body.bl-filmopen{overflow:hidden}
 .bl-filmbeeld{margin:8px 0 2px}
 .bl-filmvideo{width:100%;aspect-ratio:16/9;border-radius:var(--on-radius-klein);background:#0f1c3f;display:block}
 .bl-filmna{margin:10px 0 0}
+#blFilmProbeer[hidden]{display:none}.bl-kijkvraag{margin-top:12px}.bl-kvvraag{font-weight:600;margin:4px 0 8px}.bl-kijkvraag .k-optie{text-align:left}.bl-kijkvraag .k-optie b{margin-right:6px}.bl-kijkvraag .k-optie.goed:disabled,.bl-kijkvraag .k-optie.fout:disabled{opacity:1}
 .bl-filmrij{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 .bl-filmtegel{cursor:default}
 /* balk bovenin, zoals in de andere vakken (Sander 25-12) */

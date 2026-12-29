@@ -26,7 +26,7 @@
   function video(f) {
     var b = bron + f.vak + '/' + f.id, spoor = { kind: 'subtitles', srclang: 'nl', label: 'Nederlands', src: b + '.vtt' };
     if (f.groep >= 5) spoor['default'] = '';   // jonge kinderen lezen nog niet mee; vanaf groep 5 staan de ondertitels aan
-    return el('figure', { 'class': 'dm-film' }, [el('video', { controls: '', playsinline: '', preload: 'none', poster: b + '-poster.jpg' },
+    return el('figure', { 'class': 'dm-film' }, [el('video', { crossorigin: 'anonymous', controls: '', playsinline: '', preload: 'none', poster: b + '-poster.jpg' },
       [el('source', { src: b + '.mp4', type: 'video/mp4' }), el('track', spoor), 'Uw browser kan dit filmpje niet afspelen.'])]);
   }
   fetch(bron + 'films.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (lijst) {

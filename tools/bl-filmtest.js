@@ -8,7 +8,7 @@ const KOP={lezen:{'b5-verwijswoorden':['niv3.verwijzen','niv4.verwijzen'],'b6-si
 (async()=>{
   const srv=spawn('python3',['-m','http.server','8792','--bind','127.0.0.1'],{cwd:path.join(__dirname,'..'),stdio:'ignore'}); await new Promise(r=>setTimeout(r,800));
   const b=await chromium.launch(); const p=await b.newPage(); const errs=[], extern=[]; p.on('pageerror',e=>errs.push(e.message));
-  p.on('request',r=>{ if(!r.url().startsWith('http://127.0.0.1')) extern.push(r.url()) });
+  p.on('request',r=>{ if(!r.url().startsWith('http://127.0.0.1')&&!r.url().startsWith('https://media.op-niveau.nl/')) extern.push(r.url()) });
   await p.route(/supabase|google|unsplash/,r=>r.abort());
   await p.route(/uitleg\/films\/films\.json/,r=>r.fulfill({contentType:'application/json',body:JSON.stringify(FILMS)}));
   await p.route(/uitleg\/films\/koppeling\.json/,r=>r.fulfill({contentType:'application/json',body:JSON.stringify(KOP)}));
@@ -52,12 +52,12 @@ const KOP={lezen:{'b5-verwijswoorden':['niv3.verwijzen','niv4.verwijzen'],'b6-si
   ok(/Uitlegfilmpje/.test(r.kaartTekst)&&/Signaalwoorden/.test(r.kaartTekst)&&/verbanden/.test(r.kaartTekst),'na 2 fouten op hetzelfde leerdoel: kaartje met één zin uitleg en de juiste film');
   ok(r.noodrem,'de noodrem werkt nog naast het kaartje');
   ok(!r.nogEens,'hoogstens 1x per dag per leerdoel');
-  ok(r.src==='../uitleg/films/lezen/b6-signaalwoorden.mp4'&&/\.vtt$/.test(r.vtt),'filmpje meteen als beeld in het kaartje, met ondertitels van op-niveau.nl/uitleg/films ('+r.src+')');
+  ok(r.src==='https://media.op-niveau.nl/uitleg/films/lezen/b6-signaalwoorden.mp4'&&/\.vtt$/.test(r.vtt),'filmpje meteen als beeld in het kaartje, met ondertitels van media.op-niveau.nl/uitleg/films ('+r.src+')');
   ok(r.naProbeer,'na afspelen verschijnt "Probeer er nu zelf een" en opent de vergelijkbare opgave');
   ok(r.bieb&&r.tegels===3&&r.eersteRij==='b6-signaalwoorden','bibliotheek: alleen BL-films, eigen niveau (groep 6) bovenaan');
   ok(r.open&&r.dicht,'bibliotheek: filmpjes meteen als beeld, geen venster');
   ok(r.opslag.length===1&&r.opslag[0]==='opn-films-begrijpend-lezen','alleen localStorage opn-films-begrijpend-lezen');
-  ok(!extern.length,'niets naar buiten '+extern.join(' '));
+  ok(!extern.length,'niets naar buiten (behalve onze eigen media-site) '+extern.join(' '));
   // zonder films (nog niet live of offline): geen knop en geen fouten
   const p2=await b.newPage(); p2.on('pageerror',e=>errs.push(e.message));
   await p2.route(/supabase|google|unsplash/,r=>r.abort()); await p2.route(/uitleg\/films\//,r=>r.fulfill({status:404,body:''}));

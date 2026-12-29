@@ -206,3 +206,19 @@ html.ot-app .on-banner a[href="../"]{pointer-events:none}
 .ot-uw-fig .bron,.ot-uw-fig .vtabel{margin:0}
 @media print{.ot-uw-fig{break-inside:avoid}.ot-uw-fig svg{max-height:60mm;width:auto}}
 .ot-linkknop{background:none;border:0;padding:0;font:inherit;color:#18337F;text-decoration:underline;cursor:pointer}
+/* weekplan (Sander 28-12) */
+.ot-weekplan{background:#fff;border:1px solid var(--lijn);border-radius:14px;padding:14px 18px;margin:14px 0}
+.ot-weekplan h3{margin:0 0 8px!important;font-size:1.2rem}
+.ot-weekkies{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 8px}
+.ot-weekkies select{font:inherit;padding:6px 8px;border:2px solid var(--lijn);border-radius:10px;margin:0 4px;background:#fff;color:inherit;max-width:100%}
+.ot-weekuitleg,.ot-weekhoe{margin:6px 0;font-size:.95em}
+.ot-weekstand{margin:4px 0 8px;font-weight:700;color:#18337F}
+.ot-weken{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:8px 0}
+.ot-week{background:#F6F8FC;border-radius:12px;padding:10px 12px}
+.ot-weekkop{margin:0 0 6px;font-weight:800;color:#18337F}
+.ot-week ul{list-style:none;margin:0;padding:0}
+.ot-dag{margin:0 0 8px}.ot-dag label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;line-height:1.35}
+.ot-dag input{width:22px;height:22px;flex:0 0 22px;margin:1px 0 0;accent-color:#22B8A7}
+.ot-dag.af span{color:#5A6480}
+@media print{.ot-weekplan{padding:6px 10px;margin:6px 0;break-inside:avoid;font-size:9pt}.ot-weken{grid-template-columns:repeat(3,1fr);gap:6px}.ot-week{padding:6px 8px;break-inside:avoid}.ot-dag{margin:0 0 4px}.ot-dag input{width:12px;height:12px;flex-basis:12px}.ot-weekplan h3{font-size:11.5pt}}
+@media print{.ot-weekplan{break-before:page;break-inside:auto}main .ot .ot-weekplan p,main .ot .ot-weekplan li,.vp .ot .ot-weekplan p,.vp .ot .ot-weekplan li{font-size:9pt!important;line-height:1.3!important;margin-top:2px!important;margin-bottom:2px!important}.ot-dag label{line-height:1.25}.ot-weekplan .ot-dag{margin:0 0 3px!important}}

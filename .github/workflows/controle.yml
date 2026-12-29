@@ -100,12 +100,14 @@ jobs:
           node tools/bl-dubbeltest.js
           node tools/bl-koppeltijdtest.js
           node tools/bl-instapopnieuwtest.js
+          node tools/bl-kijkvraagtest.js
           node tools/bl-openvotest.js
           node tools/bl-twijfeltest.js
           node tools/bl-leerroutetest.js
           node tools/bl-toetsbalktest.js
           node tools/bl-vo-laadtest.js
           node tools/bl-filmtest.js
+          node tools/oefentoets/weekplantest.js
           node tools/bl-praattest.js
           node tools/bl-keuzetest.js
           node tools/bl-langexamtest.js
