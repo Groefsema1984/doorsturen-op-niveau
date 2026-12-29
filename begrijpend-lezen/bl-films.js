@@ -62,6 +62,7 @@ if (typeof afronden === 'function') {
 function filmNaFout(item, vh){
   if (!FILMS || !item || SES.modus === 'toets') return;
   const x = filmLd(item, vh); if (!x) return;
+  if (SES.modus === 'herhaal') return filmHulpHerhaal(x, vh);
   SES.ldFout = SES.ldFout || {}; const n = SES.ldFout[x.ld] = (SES.ldFout[x.ld] || 0) + 1;
   if (n < FILM_FOUTEN) return;
   const f = filmVoorLd(x.ld, x.niv); if (!f) return;
@@ -72,6 +73,58 @@ function filmNaFout(item, vh){
   fb.insertAdjacentHTML('beforeend', `<div class="k-fb bl-filmkaart"><span class="on-label">Uitlegfilmpje</span>${zin ? `<p>${esc(zin)}</p>` : ''}<p class="zacht klein">In het filmpje "${esc(f.titel)}" zie je hoe het werkt.</p><div class="bl-filmbeeld">${filmVideo(f)}${document.getElementById('blExtra') ? '<p class="bl-filmna" hidden><button class="on-knop on-knop-actie" type="button">Probeer er nu zelf een →</button></p>' : ''}</div></div>`);
   const na = fb.querySelector('.bl-filmkaart:last-child .bl-filmna button'); if (na) na.onclick = () => { const e = document.getElementById('blExtra'); if (e) e.click() };
 }
+
+// Herhaling (Sander 29-12, "Ja, alle drie", zoals in de andere vakken): het leerdoel komt eerst terug zonder filmpje, want zelf
+// ophalen werkt beter dan opnieuw kijken (Roediger en Karpicke 2006). Gaat de herhaalvraag fout, dan staat het filmpje er als
+// hulp bij, achter een knop. Hoogstens 1x per dag per leerdoel.
+function filmHulpHerhaal(x, vh){
+  const f = filmVoorLd(x.ld, x.niv); if (!f) return;
+  const d = filmLocal(); if (d.h && d.h[x.ld] === filmDag()) return;
+  const fb = document.getElementById('blFb'); if (!fb) return;
+  filmLocalZet(y => { y.h = Object.assign({}, y.h, { [x.ld]: filmDag() }) });
+  fb.insertAdjacentHTML('beforeend', `<div class="k-fb bl-filmkaart bl-filmhulp"><span class="on-label">Hulp</span><p class="zacht klein">Wil je het nog eens zien? In het filmpje "${esc(f.titel)}" zie je hoe het werkt.</p><p><button class="on-knop on-knop-rand donker" type="button" id="blFilmHulp">▶ Bekijk het filmpje</button></p><div class="bl-filmbeeld" hidden>${filmVideo(f)}</div></div>`);
+  const k = document.getElementById('blFilmHulp');
+  if (k) k.onclick = () => { const beeld = k.closest('.bl-filmhulp').querySelector('.bl-filmbeeld'); beeld.hidden = false; k.parentNode.remove(); try { beeld.querySelector('video').play() } catch (e) {} };
+}
+
+// ---------- kijkvraag na het filmpje ----------
+// Is een filmpje uitgekeken, dan volgt één vraag over wat er te zien was (films.json, veld vragen:
+// 'vraag|goed|fout[|fout[|fout]]|seconde|uitleg'). Bij een fout: "Kijk terug vanaf m:ss". Vragen vlak na een filmpje helpen
+// beter onthouden (Szpunar, Khan en Schacter 2013). Het antwoord blijft op dit apparaat; er gaat niets naar de server.
+function kvLees(s){
+  const p = String(s == null ? '' : s).split('|').map(x => x.trim()), n = p.length;
+  if (n < 5 || n > 7 || !p[0] || !p[1]) return null;
+  const sec = Number(p[n - 2]), fout = p.slice(2, n - 2).filter(Boolean);
+  if (!fout.length || fout.length !== n - 4 || !(sec >= 0) || fout.includes(p[1])) return null;
+  return { vraag: p[0], goed: p[1], fout, sec: Math.floor(sec), uitleg: p[n - 1] };
+}
+const kvVragen = f => (f && Array.isArray(f.vragen) ? f.vragen : []).map(kvLees).filter(Boolean);
+const kvTijd = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+function kvKies(f){   // om de beurt, zodat wie opnieuw kijkt een andere vraag krijgt
+  const l = kvVragen(f); if (!l.length) return null;
+  const d = filmLocal(), k = (d.k && d.k[f.id]) || 0; filmLocalZet(x => { x.k = Object.assign({}, x.k, { [f.id]: k + 1 }) });
+  return l[k % l.length];
+}
+if (typeof document !== 'undefined') document.addEventListener('ended', e => {
+  const v = e.target; if (!v || !v.dataset || !v.dataset.uitleg || !v.parentNode) return;
+  const f = FILMS && FILMS.perId[v.dataset.uitleg]; if (!f || v.parentNode.querySelector('.bl-kijkvraag')) return;
+  const q = kvKies(f); if (!q) return;
+  const mix = [q.goed, ...q.fout].map((t, i) => ({ t, goed: i === 0 })).map(o => [Math.random(), o]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  const blok = document.createElement('div'); blok.className = 'bl-kijkvraag'; blok.setAttribute('role', 'group'); blok.setAttribute('aria-label', 'Kijkvraag');
+  blok.innerHTML = `<span class="on-label">Kijkvraag</span><p class="bl-kvvraag">${esc(q.vraag)}</p><div class="k-opties">${mix.map((o, i) => `<button class="k-optie bl-kvoptie" type="button" data-kv="${i}"><b>${'ABCD'[i]}</b> ${esc(o.t)}</button>`).join('')}</div><div class="bl-kvfb" aria-live="polite"></div>`;
+  const na = v.parentNode.querySelector('.bl-filmna'); if (na) v.parentNode.insertBefore(blok, na); else v.parentNode.appendChild(blok);
+  try { if (SES && Array.isArray(SES.vormen) && SES.modus !== 'toets') SES.vormen.push('mc') } catch (x) {}   // telt als keuzevraag: nooit 3 op rij
+  blok.querySelectorAll('.bl-kvoptie').forEach(b => b.onclick = () => {
+    if (blok.dataset.klaar) return; blok.dataset.klaar = '1';
+    const o = mix[+b.dataset.kv];
+    blok.querySelectorAll('.bl-kvoptie').forEach((k, i) => { k.disabled = true; if (mix[i].goed) k.classList.add('goed'); else if (k === b) k.classList.add('fout') });
+    const fb = blok.querySelector('.bl-kvfb');
+    fb.innerHTML = o.goed ? `<div class="k-fb goed"><p><b>Goed gezien!</b> ${esc(q.uitleg)}</p></div>`
+      : `<div class="k-fb fout"><p><b>Het goede antwoord is: ${esc(q.goed)}.</b> ${esc(q.uitleg)}</p><p><button class="on-knop on-knop-rand donker" type="button" id="blKvTerug">Kijk terug vanaf ${kvTijd(q.sec)}</button></p></div>`;
+    const t = fb.querySelector('#blKvTerug'); if (t) t.onclick = () => { try { v.currentTime = q.sec; v.play() } catch (y) {} };
+  });
+  try { blok.querySelector('.bl-kvoptie').focus({ preventScroll: true }) } catch (x) {}
+}, true);
 
 // ---------- het filmpje ----------
 // Het filmpje staat meteen als beeld (poster): één tik en het speelt af (wens Sander 25-12). Geen knop of venster meer.
@@ -93,7 +146,7 @@ function filmOpen(id, vanVraag){
   const laag = document.createElement('div'); laag.className = 'bl-filmlaag'; laag.id = 'blFilmLaag';
   laag.setAttribute('role', 'dialog'); laag.setAttribute('aria-modal', 'true'); laag.setAttribute('aria-label', f.titel);
   laag.innerHTML = `<div class="bl-filmvak"><h2>${esc(f.titel)}</h2>
-    <video controls playsinline preload="metadata" poster="${filmUrl(f, '-poster.jpg')}"><source src="${filmUrl(f, '.mp4')}" type="video/mp4"><track kind="captions" srclang="nl" label="Nederlands" src="${filmUrl(f, '.vtt')}" default></video>
+    <video controls playsinline preload="metadata" data-uitleg="${f.id}" poster="${filmUrl(f, '-poster.jpg')}"><source src="${filmUrl(f, '.mp4')}" type="video/mp4"><track kind="captions" srclang="nl" label="Nederlands" src="${filmUrl(f, '.vtt')}" default></video>
     <div class="k-knoppen">${probeer ? `<button class="on-knop on-knop-actie" type="button" id="blFilmProbeer">Probeer er nu zelf een →</button>` : ''}<button class="on-knop on-knop-rand donker" type="button" id="blFilmSluit">Sluiten</button></div></div>`;
   laag.addEventListener('click', e => { if (e.target === laag) filmSluit() });
   laag._terug = terug; document.body.appendChild(laag); document.body.classList.add('bl-filmopen');
