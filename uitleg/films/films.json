@@ -1492,5 +1492,131 @@
   "vragen": [
    "Waarmee ademen vissen?|Met kieuwen|Met longen|Met hun huid|30|Vissen ademen met kieuwen."
   ]
+ },
+ {
+  "id": "g5-recept",
+  "vak": "rekenen",
+  "groep": 5,
+  "titel": "Een recept omrekenen",
+  "vragen": [
+   "Een recept is voor 2 personen. Je kookt voor 1 persoon. Wat doe je?|Alles delen door twee|Alles keer twee doen|Eén gram minder nemen|51|Voor één persoon deel je alles door twee. Honderd gram meel wordt vijftig gram."
+  ]
+ },
+ {
+  "id": "t5-verdubbelen",
+  "vak": "taal",
+  "groep": 5,
+  "titel": "Medeklinker verdubbelen",
+  "vragen": [
+   "Hoe schrijf je meer dan één boom?|bomen|boommen|boomen|47|Bo-men: je hoort een lange o. Dan schrijf je één m."
+  ]
+ },
+ {
+  "id": "t5-woordvorming",
+  "vak": "taal",
+  "groep": 5,
+  "titel": "Nieuwe woorden maken",
+  "vragen": [
+   "Hoe schrijf je een tas voor school?|schooltas|school tas|school-tas|13|Een samenstelling schrijf je aan elkaar: schooltas."
+  ]
+ },
+ {
+  "id": "t5-hoofdzaak",
+  "vak": "taal",
+  "groep": 5,
+  "titel": "Waar gaat de tekst over?",
+  "vragen": [
+   "Wat helpt je vaak om de hoofdzaak te vinden?|De titel|Het langste woord|Het aantal woorden|52|De titel zegt vaak al waar de tekst over gaat."
+  ]
+ },
+ {
+  "id": "t6-woordrelaties",
+  "vak": "taal",
+  "groep": 6,
+  "titel": "Woorden die bij elkaar horen",
+  "vragen": [
+   "Wat zijn licht en donker?|Een tegenstelling|Synoniemen|Een overkoepelend woord|28|Licht en donker betekenen het omgekeerde. Dat is een tegenstelling."
+  ]
+ },
+ {
+  "id": "bs5-online",
+  "vak": "burgerschap",
+  "groep": 5,
+  "titel": "Veilig online",
+  "vragen": [
+   "Wat kan er met een foto gebeuren die je online deelt?|Hij blijft soms lang online|Hij is na een dag weg|Alleen jij kunt hem zien|25|Een foto kan heel lang online blijven. Ook als je hem weghaalt."
+  ]
+ },
+ {
+  "id": "g3-lengte",
+  "vak": "rekenen",
+  "groep": 3,
+  "titel": "Langer en korter",
+  "vragen": [
+   "Hoe lang is de gum?|Drie blokjes|Zes blokjes|Vijf blokjes|39|De gum is drie blokjes lang."
+  ]
+ },
+ {
+  "id": "v4-gordel",
+  "vak": "verkeer",
+  "groep": 4,
+  "titel": "Meerijden in de auto",
+  "vragen": [
+   "Waar zit je het veiligst in de auto?|Achterin|Voorin|Het maakt niet uit|34|Achterin zit je het veiligst."
+  ]
+ },
+ {
+  "id": "v6-haaientanden",
+  "vak": "verkeer",
+  "groep": 6,
+  "titel": "Haaientanden en voorrangsweg",
+  "vragen": [
+   "Hoe ziet het bord voorrangsweg eruit?|Een gele ruit|Een rode driehoek|Een blauw rondje|35|Een gele ruit betekent: dit is een voorrangsweg."
+  ]
+ },
+ {
+  "id": "n3-licht",
+  "vak": "nt",
+  "groep": 3,
+  "titel": "Licht en donker",
+  "vragen": [
+   "Waar komt licht vandaan, behalve van de zon?|Van een lamp|Van een schaduw|Van de nacht|10|Licht komt ook van een lamp, een kaars of een zaklamp."
+  ]
+ },
+ {
+  "id": "v5-verkeerslichten",
+  "vak": "verkeer",
+  "groep": 5,
+  "titel": "Verkeerslichten",
+  "vragen": [
+   "Wat betekent een oranje licht?|Het licht wordt zo rood|Het licht wordt zo groen|Alleen fietsers mogen rijden|36|Oranje betekent: het licht wordt zo rood. Kun je nog veilig stoppen? Dan stop je."
+  ]
+ },
+ {
+  "id": "v4-fiets-in-orde",
+  "vak": "verkeer",
+  "groep": 4,
+  "titel": "Je fiets in orde",
+  "vragen": [
+   "Welke kleur heeft het licht achter op je fiets?|Rood|Wit|Geel|17|Achter zit een rood licht. Voor zit een wit of geel licht."
+  ]
+ },
+ {
+  "id": "e4-familie",
+  "vak": "engels",
+  "groep": 4,
+  "titel": "Familie in het Engels",
+  "vragen": [
+   "Wat betekent sister?|Zus|Broer|Oma|21|Sister is zus. Brother is broer."
+  ]
+ },
+ {
+  "id": "bs4-normen",
+  "vak": "burgerschap",
+  "groep": 4,
+  "titel": "Regels en afspraken",
+  "vragen": [
+   "Wat is een norm?|Een regel voor hoe we met elkaar omgaan|Een spel op het plein|Een straf voor kinderen|22|Een norm zegt hoe we met elkaar omgaan. Zo is het fijn voor iedereen."
+  ]
  }
 ]
