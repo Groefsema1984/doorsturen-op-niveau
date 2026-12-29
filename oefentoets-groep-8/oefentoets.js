@@ -367,9 +367,10 @@
   function hoeHtml() {
     return '<section class="ot-hoe"><h3>Zo werkt Op Niveau</h3><ol class="ot-stap3">' + STAPPEN.map(function (s) { return '<li><b>' + s[0] + '</b>' + s[1] + '</li>' }).join('') + '</ol></section>';
   }
-  var OUDER = 'Voor de ouder: om verder te oefenen maakt u een account op op-niveau.nl. De eerste 7 dagen zijn gratis.';
+  var OUDER = 'Voor de ouder: wilt u dat uw kind verder oefent met dit weekplan? Op op-niveau.nl/groep8 leest u hoe. De eerste 7 dagen zijn gratis.';
+  var OUDER_QR = 'Scan de code met de camera van uw telefoon, of typ het adres in op uw telefoon of computer.';
   var LET = 'Dit is een oefentoets van Op Niveau. Hij voorspelt niet je schooladvies en is niet de echte doorstroomtoets.';
-  var QR_URL = 'https://op-niveau.nl/?van=uitslag';
+  var QR_URL = 'https://op-niveau.nl/groep8/?van=uitslag';
   function qrSvg() { try { var c = qrcode(0, 'M'); c.addData(QR_URL); c.make(); return c.createSvgTag({ cellSize: 3, margin: 4, scalable: true }) } catch (e) { return '' } }
   // ---------- blad voor de ouder: past op één A4 ----------
   var BLAD = null;
@@ -384,7 +385,7 @@
     var alle = []; [1, 2].forEach(function (n) { if (KLAAR[n]) KLAAR[n].alle.forEach(function (f) { alle.push(f) }) });
     var h = '<article class="verhaal ot-blad"><div id="otBewaar" class="ot-geenprint"></div><div class="ot-bladkop"><div class="ot-bladtop"><img class="ot-bladlogo" src="../huisstijl/logo/woordmerk-algemeen-licht.svg" alt="Op Niveau" width="174" height="43"><span class="ot-bladsite">op-niveau.nl</span></div><h2>' + (nog.length ? (nog[0] === 2 ? 'Uitslag Rekenen' : 'Uitslag Lezen en Taalverzorging') : 'Uitslag oefentoets groep 8') + '</h2><p class="ot-bladsub">Oefentoets voor de doorstroomtoets</p><p>' + esc(sub) + '</p><div class="ot-regenboog"></div></div>' +
       onderdelen(per, nog[0]) + (nog.length ? hoeHtml() : planHtml(per, true)) +
-      '<div class="ot-ouder"><div class="ot-ouderqr">' + qrSvg() + '</div><p>' + esc(OUDER) + ' Scan de code met de camera van uw telefoon.</p></div>' +
+      '<div class="ot-ouder"><div class="ot-ouderqr">' + qrSvg() + '</div><p>' + esc(OUDER) + ' ' + esc(OUDER_QR) + '</p></div>' +
       '<section class="ot-rapport ot-geenprint"><h2>' + (fouten.length ? 'Jouw uitwerkingen' : 'Alle vragen goed. Knap gedaan!') + '</h2><p class="zacht klein">Tik op een onderdeel om de uitwerkingen te zien.</p><div id="otLijst">' + groepen(per, fouten, fouten, false) + '</div>' +
       '<p class="knoppen"><button type="button" class="on-knop on-knop-rand" id="otAlles">Bekijk alle ' + alle.length + ' vragen</button></p></section>' +
       (fouten.length ? '<section class="ot-bladfouten ot-alleenprint"><h2>Uitwerkingen: wat nog niet goed ging</h2><ol class="ot-fouten">' + fouten.map(kaart).join('') + '</ol></section>' : '') +
@@ -544,7 +545,7 @@
     // QR: zwart op wit, met een witte rand van 4 vakjes (anders leest een camera hem slecht)
     try { var q = qrcode(0, 'M'); q.addData(QR_URL); q.make(); var n = q.getModuleCount(), cs = Math.floor(240 / (n + 8)), qx = M + 16, qy2 = qy + 16; c.fillStyle = '#fff'; c.fillRect(qx, qy2, (n + 8) * cs, (n + 8) * cs); c.fillStyle = '#000';
       for (var r = 0; r < n; r++) for (var k = 0; k < n; k++) if (q.isDark(r, k)) c.fillRect(qx + (k + 4) * cs, qy2 + (r + 4) * cs, cs, cs) } catch (e) {}
-    y = qy + 70; c.fillStyle = '#0C1D48'; F('400', 25); schrijf(OUDER + ' Scan de code met de camera van uw telefoon.', M + 300, W - 2 * M - 330, 34);
+    y = qy + 70; c.fillStyle = '#0C1D48'; F('400', 25); schrijf(OUDER + ' ' + OUDER_QR, M + 300, W - 2 * M - 330, 34);
     y = qy + 292; c.fillStyle = '#5A6480'; F('400', 21); schrijf(LET, M, W - 2 * M, 28); y += 4; c.fillText('op-niveau.nl', M, y);
     return cv;
   }
