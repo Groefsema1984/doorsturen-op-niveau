@@ -3,840 +3,1260 @@
   "id": "g3-splitsen",
   "vak": "rekenen",
   "groep": 3,
-  "titel": "Splitsen tot 10"
+  "titel": "Splitsen tot 10",
+  "vragen": [
+   "Bovenin staat 7. Onderin staat 5. Wat hoort erbij?|2|3|12|25|5 en 2 is samen 7. Het hele getal staat bovenin."
+  ]
  },
  {
   "id": "g3-erbij-eraf",
   "vak": "rekenen",
   "groep": 3,
-  "titel": "Erbij en eraf tot 10"
+  "titel": "Erbij en eraf tot 10",
+  "vragen": [
+   "Er zitten 4 kinderen in de bus. Er stappen 3 in. Hoeveel zijn het er nu?|7|1|6|10|Instappen is erbij. 4 plus 3 is 7."
+  ]
  },
  {
   "id": "g3-getallenlijn-20",
   "vak": "rekenen",
   "groep": 3,
-  "titel": "Tellen tot 20 op de getallenlijn"
+  "titel": "Tellen tot 20 op de getallenlijn",
+  "vragen": [
+   "Begin bij 15. Doe 3 stapjes terug. Waar kom je uit?|12|18|13|25|Terug is naar links. 14, 13, 12."
+  ]
  },
  {
   "id": "g3-over-tien",
   "vak": "rekenen",
   "groep": 3,
-  "titel": "Over de tien"
+  "titel": "Over de tien",
+  "vragen": [
+   "Reken 9 + 4. Hoeveel is er eerst nodig tot 10?|1|4|3|13|9 en 1 is 10. Daarna komen er nog 3 bij: 13."
+  ]
  },
  {
   "id": "g4-tientallen",
   "vak": "rekenen",
   "groep": 4,
-  "titel": "Tientallen en eenheden"
+  "titel": "Tientallen en eenheden",
+  "vragen": [
+   "6 staven en 3 losse blokjes. Welk getal is dat?|63|36|9|19|6 tientallen is 60. Met 3 eenheden erbij is het 63."
+  ]
  },
  {
   "id": "g4-plus-tot-100",
   "vak": "rekenen",
   "groep": 4,
-  "titel": "Plussommen tot 100"
+  "titel": "Plussommen tot 100",
+  "vragen": [
+   "Wat is 52 + 30?|82|55|85|38|Bij 30 komen er 3 tientallen bij. 52, 62, 72, 82."
+  ]
  },
  {
   "id": "g4-keer",
   "vak": "rekenen",
   "groep": 4,
-  "titel": "Keer is groepjes"
+  "titel": "Keer is groepjes",
+  "vragen": [
+   "4 bordjes met elk 2 koekjes. Welke som past?|4 × 2|4 + 2|2 + 2|28|Het eerste getal is het aantal groepjes. Het tweede getal is hoeveel per groepje."
+  ]
  },
  {
   "id": "g4-klok",
   "vak": "rekenen",
   "groep": 4,
-  "titel": "Klokkijken: hele en halve uren"
+  "titel": "Klokkijken: hele en halve uren",
+  "vragen": [
+   "De lange wijzer staat op de 12. De korte wijzer staat op de 5. Hoe laat is het?|5 uur|half 5|12 uur|19|Op de 12 is een heel uur. De korte wijzer zegt welk uur."
+  ]
  },
  {
   "id": "g5-delen",
   "vak": "rekenen",
   "groep": 5,
-  "titel": "Delen is eerlijk verdelen"
+  "titel": "Delen is eerlijk verdelen",
+  "vragen": [
+   "Welke deelsom hoort bij 4 × 6 = 24?|24 : 4 = 6|24 : 2 = 12|6 : 4 = 24|39|Delen is het omgekeerde van keer. 4 keer 6 is 24. Dus 24 gedeeld door 4 is 6."
+  ]
  },
  {
   "id": "g5-tot-1000",
   "vak": "rekenen",
   "groep": 5,
-  "titel": "Getallen tot 1000"
+  "titel": "Getallen tot 1000",
+  "vragen": [
+   "Welk getal is 6 plakken, 2 staven en 0 blokjes?|620|62|602|46|6 honderdtallen, 2 tientallen en geen eenheden. Bij de E schrijf je een 0."
+  ]
  },
  {
   "id": "g5-kwartier",
   "vak": "rekenen",
   "groep": 5,
-  "titel": "Klokkijken: kwart over en kwart voor"
+  "titel": "Klokkijken: kwart over en kwart voor",
+  "vragen": [
+   "De lange wijzer staat op de 9. De korte wijzer is bijna bij de 3. Hoe laat is het?|Kwart voor 3|Kwart voor 2|Kwart over 3|62|Op de 9 is kwart voor. Je kijkt naar het uur dat eraan komt."
+  ]
  },
  {
   "id": "g5-plus-tot-1000",
   "vak": "rekenen",
   "groep": 5,
-  "titel": "Plus en min tot 1000"
+  "titel": "Plus en min tot 1000",
+  "vragen": [
+   "Je rekent 320 + 140. Hoe splits je 140?|100 en 40|14 en 0|10 en 4|24|Splits 140 in 100 en 40. Dan doe je eerst de 100 erbij en dan de 40."
+  ]
  },
  {
   "id": "g6-breuken",
   "vak": "rekenen",
   "groep": 6,
-  "titel": "Breuken: delen van een geheel"
+  "titel": "Breuken: delen van een geheel",
+  "vragen": [
+   "Een pizza is in 8 gelijke stukken gesneden. Je eet er 3. Welke breuk heb je gegeten?|3/8|8/3|3/5|57|De noemer is het aantal stukken: 8. De teller is wat je neemt: 3."
+  ]
  },
  {
   "id": "g6-kommagetallen",
   "vak": "rekenen",
   "groep": 6,
-  "titel": "Kommagetallen"
+  "titel": "Kommagetallen",
+  "vragen": [
+   "Welk getal ligt precies tussen 0 en 1 in het midden?|0,5|0,05|1,5|11|Tussen 0 en 1 liggen 10 tienden. Het midden is 5 tienden: 0,5."
+  ]
  },
  {
   "id": "g6-cijferen-plus",
   "vak": "rekenen",
   "groep": 6,
-  "titel": "Cijferend optellen"
+  "titel": "Cijferend optellen",
+  "vragen": [
+   "Je telt cijferend 247 + 136 op. Waar begin je?|Rechts, bij de eenheden|Links, bij de honderdtallen|In het midden, bij de tientallen|23|Je begint altijd rechts. 7 + 6 is 13: schrijf 3 op en onthoud 1."
+  ]
  },
  {
   "id": "g6-keer-splitsen",
   "vak": "rekenen",
   "groep": 6,
-  "titel": "Keersommen slim splitsen"
+  "titel": "Keersommen slim splitsen",
+  "vragen": [
+   "Je rekent 3 × 26. Hoe splits je 26 handig?|20 en 6|2 en 6|13 en 13|21|Splits in tientallen en eenheden. 3 × 20 = 60 en 3 × 6 = 18. Samen 78."
+  ]
  },
  {
   "id": "g7-procenten",
   "vak": "rekenen",
   "groep": 7,
-  "titel": "Procenten"
+  "titel": "Procenten",
+  "vragen": [
+   "Hoeveel is 50% van 90?|45|50|9|33|50% is de helft. De helft van 90 is 45."
+  ]
  },
  {
   "id": "g7-breuken-vergelijken",
   "vak": "rekenen",
   "groep": 7,
-  "titel": "Breuken vergelijken"
+  "titel": "Breuken vergelijken",
+  "vragen": [
+   "Wat is meer: 2/3 of 3/4?|3/4|2/3|Ze zijn even groot|57|Maak ze gelijknamig: 2/3 = 8/12 en 3/4 = 9/12. 9/12 is meer."
+  ]
  },
  {
   "id": "g7-delen-happen",
   "vak": "rekenen",
   "groep": 7,
-  "titel": "Delen met grote getallen"
+  "titel": "Delen met grote getallen",
+  "vragen": [
+   "Je rekent 168 : 14. Je neemt eerst 10 × 14 = 140. Hoeveel blijft er over?|28|14|154|11|168 min 140 is 28. Daarna past 14 er nog 2 keer in. Het antwoord is 12."
+  ]
  },
  {
   "id": "g7-metriek",
   "vak": "rekenen",
   "groep": 7,
-  "titel": "Het metriek stelsel"
+  "titel": "Het metriek stelsel",
+  "vragen": [
+   "Hoeveel meter is 3 kilometer?|3.000 meter|300 meter|30 meter|30|Van kilometer naar meter zijn drie stappen naar rechts. Dat is keer 1.000."
+  ]
  },
  {
   "id": "g8-verhoudingstabel",
   "vak": "rekenen",
   "groep": 8,
-  "titel": "De verhoudingstabel"
+  "titel": "De verhoudingstabel",
+  "vragen": [
+   "2 schriften kosten € 5. Wat kosten 6 schriften?|€ 15|€ 9|€ 30|28|Van 2 naar 6 is keer 3. Wat je boven doet, doe je onder: 5 × 3 = 15."
+  ]
  },
  {
   "id": "g8-procent-van",
   "vak": "rekenen",
   "groep": 8,
-  "titel": "Procent van een bedrag"
+  "titel": "Procent van een bedrag",
+  "vragen": [
+   "Een spel kost € 40. Je krijgt 10% korting. Hoeveel euro korting is dat?|€ 4|€ 10|€ 36|24|10% is een tiende deel. 40 gedeeld door 10 is 4."
+  ]
  },
  {
   "id": "g8-komma-schuiven",
   "vak": "rekenen",
   "groep": 8,
-  "titel": "Keer en gedeeld door 10 en 100"
+  "titel": "Keer en gedeeld door 10 en 100",
+  "vragen": [
+   "Hoeveel is 0,8 × 100?|80|0,800|8|21|Bij keer 100 schuiven de cijfers twee plekken naar links. Een lege plek vul je met een nul."
+  ]
  },
  {
   "id": "g8-omtrek-oppervlakte",
   "vak": "rekenen",
   "groep": 8,
-  "titel": "Omtrek en oppervlakte"
+  "titel": "Omtrek en oppervlakte",
+  "vragen": [
+   "Een vierkant is 3 meter lang en 3 meter breed. Wat is de omtrek?|12 meter|9 meter|9 vierkante meter|12|De omtrek is de rand. Tel alle zijden op: 3 + 3 + 3 + 3 = 12 meter."
+  ]
  },
  {
   "id": "t3-hakken-plakken",
   "vak": "taal",
   "groep": 3,
-  "titel": "Hakken en plakken"
+  "titel": "Hakken en plakken",
+  "vragen": [
+   "Hoeveel hokjes heb je nodig voor maan?|3 hokjes|4 hokjes|2 hokjes|18|m - aa - n. De aa is één klank. Die staat in één hokje."
+  ]
  },
  {
   "id": "t3-lang-kort",
   "vak": "taal",
   "groep": 3,
-  "titel": "Lange en korte klanken"
+  "titel": "Lange en korte klanken",
+  "vragen": [
+   "Welk woord heeft een lange klank?|boos|bos|zak|25|In boos klinkt de o lang. Je schrijft twee o's."
+  ]
  },
  {
   "id": "t3-twee-letters",
   "vak": "taal",
   "groep": 3,
-  "titel": "Klanken met twee letters"
+  "titel": "Klanken met twee letters",
+  "vragen": [
+   "Welk woord heeft een klank met twee letters?|huis|hok|pen|17|In huis hoor je ui. Dat is één klank."
+  ]
  },
  {
   "id": "t3-zin",
   "vak": "taal",
   "groep": 3,
-  "titel": "Een zin schrijven"
+  "titel": "Een zin schrijven",
+  "vragen": [
+   "Welke zin is goed geschreven?|Ik zie een vis.|ik zie een vis.|Ik zie een vis|26|Een zin begint met een hoofdletter. Aan het eind staat een punt."
+  ]
  },
  {
   "id": "t4-d-of-t",
   "vak": "taal",
   "groep": 4,
-  "titel": "d of t aan het eind"
+  "titel": "d of t aan het eind",
+  "vragen": [
+   "Dit dier hinnikt en je kunt erop rijden. Hoe schrijf je het?|paard|paart|paardt|15|Maak het woord langer: paarden. Je hoort een d. Dus paard."
+  ]
  },
  {
   "id": "t4-ei-ij",
   "vak": "taal",
   "groep": 4,
-  "titel": "ei of ij"
+  "titel": "ei of ij",
+  "vragen": [
+   "Welk woord is goed geschreven?|geit|gijt|gyt|38|Geit schrijf je met de korte ei. Dat moet je onthouden."
+  ]
  },
  {
   "id": "t4-ng-nk",
   "vak": "taal",
   "groep": 4,
-  "titel": "ng of nk"
+  "titel": "ng of nk",
+  "vragen": [
+   "Je kleinste vinger heeft een naam. Hoe schrijf je die?|pink|ping|pingk|13|Je hoort aan het eind een k. Dan schrijf je nk."
+  ]
  },
  {
   "id": "t4-meervoud",
   "vak": "taal",
   "groep": 4,
-  "titel": "Eén en meer: het meervoud"
+  "titel": "Eén en meer: het meervoud",
+  "vragen": [
+   "Eén lepel, twee ...?|lepels|lepelen|lepel|13|Lepel en tafel krijgen meestal een s."
+  ]
  },
  {
   "id": "t5-ramen",
   "vak": "taal",
   "groep": 5,
-  "titel": "Eén of twee klinkers"
+  "titel": "Eén of twee klinkers",
+  "vragen": [
+   "Eén maan, twee ...?|manen|maanen|mannen|21|Hak in klankgroepen: ma-nen. De klankgroep eindigt op een lange klank. Dan schrijf je één a."
+  ]
  },
  {
   "id": "t5-katten",
   "vak": "taal",
   "groep": 5,
-  "titel": "Twee dezelfde medeklinkers"
+  "titel": "Twee dezelfde medeklinkers",
+  "vragen": [
+   "Eén pot, twee ...?|potten|poten|potens|16|Hak in klankgroepen: po-ten zou je lang lezen. Na een korte klank schrijf je twee t's."
+  ]
  },
  {
   "id": "t6-persoonsvorm",
   "vak": "taal",
   "groep": 6,
-  "titel": "De persoonsvorm vinden"
+  "titel": "De persoonsvorm vinden",
+  "vragen": [
+   "Wat is de persoonsvorm in: Mijn zus leest een boek?|leest|zus|boek|23|Zet de zin in een andere tijd: mijn zus las een boek. Leest verandert. Dat is de persoonsvorm."
+  ]
  },
  {
   "id": "t6-tegenwoordige-tijd",
   "vak": "taal",
   "groep": 6,
-  "titel": "Stam en stam plus t"
+  "titel": "Stam en stam plus t",
+  "vragen": [
+   "Welke zin is goed geschreven?|Noor praat met haar vriendin.|Noor praatt met haar vriendin.|Noor praten met haar vriendin.|62|De stam is praat. Die eindigt al op een t. Er komt geen tweede t bij."
+  ]
  },
  {
   "id": "t7-kofschip",
   "vak": "taal",
   "groep": 7,
-  "titel": "Verleden tijd met 't kofschip"
+  "titel": "Verleden tijd met 't kofschip",
+  "vragen": [
+   "Gisteren ... ik met mijn broer. (spelen)|speelde|speelte|speelden|42|Haal -en van spelen af: spel. De l zit niet in 't kofschip. Dus speel plus de: speelde."
+  ]
  },
  {
   "id": "t7-voltooid-deelwoord",
   "vak": "taal",
   "groep": 7,
-  "titel": "Het voltooid deelwoord"
+  "titel": "Het voltooid deelwoord",
+  "vragen": [
+   "Ik heb hard ... (werken)|gewerkt|gewerkd|gewerken|19|Haal -en van werken af. De k zit in 't kofschip. Dus gewerkt, met een t."
+  ]
  },
  {
   "id": "t8-wordt",
   "vak": "taal",
   "groep": 8,
-  "titel": "Word of wordt"
+  "titel": "Word of wordt",
+  "vragen": [
+   "Mijn broer ... morgen twaalf. (worden)|wordt|word|wort|16|Het onderwerp is mijn broer. Dat is stam plus t: word + t = wordt."
+  ]
  },
  {
   "id": "t8-aanhalingstekens",
   "vak": "taal",
   "groep": 8,
-  "titel": "Schrijven wat iemand zegt"
+  "titel": "Schrijven wat iemand zegt",
+  "vragen": [
+   "Welke zin is goed geschreven?|'Ik ben klaar,' zegt Noor.|'Ik ben klaar' zegt Noor.|'Ik ben klaar:' zegt Noor.|47|Staat het stukje met zegt achteraan? Dan komt er een komma voor het laatste aanhalingsteken."
+  ]
  },
  {
   "id": "g3-geld",
   "vak": "rekenen",
   "groep": 3,
-  "titel": "Betalen met munten"
+  "titel": "Betalen met munten",
+  "vragen": [
+   "Je hebt 3 munten van 1 euro. Hoeveel euro is dat?|3 euro|1 euro|6 euro|13|Elke munt is 1 euro. 1 en 1 en 1 is 3 euro."
+  ]
  },
  {
   "id": "g4-tafel-van-5",
   "vak": "rekenen",
   "groep": 4,
-  "titel": "De tafel van 5"
+  "titel": "De tafel van 5",
+  "vragen": [
+   "Welk getal hoort bij de tafel van 5?|35|32|26|22|Die uitkomsten eindigen op 0 of 5."
+  ]
  },
  {
   "id": "g5-afronden",
   "vak": "rekenen",
   "groep": 5,
-  "titel": "Afronden op tientallen"
+  "titel": "Afronden op tientallen",
+  "vragen": [
+   "Rond 34 af op een tiental.|30|40|35|50|De eenheid is 4. Dat is minder dan 5. Dus rond je af naar beneden."
+  ]
  },
  {
   "id": "g5-meter-centimeter",
   "vak": "rekenen",
   "groep": 5,
-  "titel": "Meter en centimeter"
+  "titel": "Meter en centimeter",
+  "vragen": [
+   "Hoeveel centimeter is anderhalve meter?|150 centimeter|15 centimeter|105 centimeter|35|1 meter is 100 centimeter. Een halve meter is 50 centimeter. Samen 150."
+  ]
  },
  {
   "id": "g6-staafgrafiek",
   "vak": "rekenen",
   "groep": 6,
-  "titel": "Een staafgrafiek lezen"
+  "titel": "Een staafgrafiek lezen",
+  "vragen": [
+   "De as telt per 5. Een staaf komt 4 streepjes hoog. Hoeveel is dat?|20|4|9|27|Elk streepje is 5. 4 streepjes van 5 is 20."
+  ]
  },
  {
   "id": "g6-schatten",
   "vak": "rekenen",
   "groep": 6,
-  "titel": "Schatten"
+  "titel": "Schatten",
+  "vragen": [
+   "Een tas kost € 41 en een pet € 18. Hoeveel is dat samen ongeveer?|Ongeveer € 60|Ongeveer € 50|Ongeveer € 70|20|Rond eerst af: 41 is ongeveer 40, 18 is ongeveer 20. 40 + 20 = 60."
+  ]
  },
  {
   "id": "g7-negatieve-getallen",
   "vak": "rekenen",
   "groep": 7,
-  "titel": "Onder nul"
+  "titel": "Onder nul",
+  "vragen": [
+   "Het is 3 graden. Het wordt 7 graden kouder. Hoe koud is het dan?|−4 graden|4 graden|−10 graden|25|Kouder is naar links. Eerst 3 stappen naar 0, dan nog 4. Je komt op −4."
+  ]
  },
  {
   "id": "g7-gemiddelde",
   "vak": "rekenen",
   "groep": 7,
-  "titel": "Het gemiddelde"
+  "titel": "Het gemiddelde",
+  "vragen": [
+   "Drie kinderen lezen 3, 6 en 9 boeken. Wat is het gemiddelde?|6|18|9|29|Tel op: 3 + 6 + 9 = 18. Deel door het aantal kinderen: 18 : 3 = 6."
+  ]
  },
  {
   "id": "g8-schaal",
   "vak": "rekenen",
   "groep": 8,
-  "titel": "Rekenen met schaal"
+  "titel": "Rekenen met schaal",
+  "vragen": [
+   "De schaal is 1 : 100.000. In het echt is een weg 3 km. Hoe lang is hij op de kaart?|3 cm|30 cm|0,3 cm|28|1 cm op de kaart is 1 km in het echt. 3 km is dus 3 cm op de kaart."
+  ]
  },
  {
   "id": "g8-inhoud",
   "vak": "rekenen",
   "groep": 8,
-  "titel": "Liter en milliliter"
+  "titel": "Liter en milliliter",
+  "vragen": [
+   "Hoeveel milliliter is een kwart liter?|250 milliliter|25 milliliter|400 milliliter|18|1 liter is 1000 milliliter. Een kwart daarvan is 250 milliliter."
+  ]
  },
  {
   "id": "b3-titel-plaatje",
   "vak": "lezen",
   "groep": 3,
-  "titel": "Kijk eerst naar titel en plaatje"
+  "titel": "Kijk eerst naar titel en plaatje",
+  "vragen": [
+   "Wat doe je eerst, voor je gaat lezen?|Naar de titel en het plaatje kijken|Meteen de tekst lezen|Het boek dichtdoen|32|Eerst lees je de titel. Dan bekijk je het plaatje. Dan bedenk je waar het over gaat."
+  ]
  },
  {
   "id": "b4-wie-wat-waar",
   "vak": "lezen",
   "groep": 4,
-  "titel": "Wie, wat en waar"
+  "titel": "Wie, wat en waar",
+  "vragen": [
+   "Mila zit op het strand. Ze bouwt een kasteel. Waar is Mila?|Op het strand|In het kasteel|Op school|25|Bij waar zoek je de plek. Die staat in de tekst: op het strand."
+  ]
  },
  {
   "id": "b5-verwijswoorden",
   "vak": "lezen",
   "groep": 5,
-  "titel": "Verwijswoorden"
+  "titel": "Verwijswoorden",
+  "vragen": [
+   "Oma bakt een taart. Ze zet hem in de oven. Waar wijst hem naar?|De taart|Oma|De oven|31|Hem wijst terug naar iets wat eerder genoemd is. Oma bakt een taart. Die zet ze in de oven."
+  ]
  },
  {
   "id": "b5-moeilijk-woord",
   "vak": "lezen",
   "groep": 5,
-  "titel": "Een moeilijk woord snappen"
+  "titel": "Een moeilijk woord snappen",
+  "vragen": [
+   "Het meisje was doodsbang. Ze trilde en durfde niet te kijken. Wat betekent doodsbang?|Heel erg bang|Een beetje moe|Heel erg blij|23|Lees de zinnen eromheen. Ze trilde en durfde niet te kijken. Dan is ze heel erg bang."
+  ]
  },
  {
   "id": "b6-signaalwoorden",
   "vak": "lezen",
   "groep": 6,
-  "titel": "Signaalwoorden"
+  "titel": "Signaalwoorden",
+  "vragen": [
+   "Welk signaalwoord geeft een reden?|want|maar|daarna|22|Want geeft een reden. Maar geeft een tegenstelling. Daarna geeft een volgorde in de tijd."
+  ]
  },
  {
   "id": "b6-hoofdgedachte",
   "vak": "lezen",
   "groep": 6,
-  "titel": "De hoofdgedachte"
+  "titel": "De hoofdgedachte",
+  "vragen": [
+   "Wat is een hoofdgedachte?|Het belangrijkste van de hele tekst|Een leuk detail uit de tekst|De eerste zin van de tekst|37|De hoofdgedachte vat de hele tekst samen in één zin. Een detail is maar een klein stukje."
+  ]
  },
  {
   "id": "b7-feit-mening",
   "vak": "lezen",
   "groep": 7,
-  "titel": "Feit of mening"
+  "titel": "Feit of mening",
+  "vragen": [
+   "Welke zin is een feit?|Amsterdam is de hoofdstad van Nederland.|Amsterdam is de leukste stad.|Ik vind Amsterdam te druk.|6|Een feit kun je opzoeken en controleren. Leukste en vind zijn woorden die bij een mening horen."
+  ]
  },
  {
   "id": "b8-tekstdoel",
   "vak": "lezen",
   "groep": 8,
-  "titel": "Waarom is een tekst geschreven?"
+  "titel": "Waarom is een tekst geschreven?",
+  "vragen": [
+   "Een tekst legt uit hoe je een vlieger bouwt. Wat is het doel?|Instrueren|Amuseren|Overtuigen|19|Een tekst die uitlegt hoe je iets doet, geeft stappen. Het doel is dan instrueren."
+  ]
  },
  {
   "id": "n3-plant",
   "vak": "nt",
   "groep": 3,
-  "titel": "Wat heeft een plant nodig?"
+  "titel": "Wat heeft een plant nodig?",
+  "vragen": [
+   "Wat halen wortels uit de grond?|Water|Licht|Zand|14|Wortels halen water uit de grond. Licht komt van de zon."
+  ]
  },
  {
   "id": "n4-drijven-zinken",
   "vak": "nt",
   "groep": 4,
-  "titel": "Drijven of zinken"
+  "titel": "Drijven of zinken",
+  "vragen": [
+   "Waarom drijft een groot ijzeren schip?|Het is hol en er zit veel lucht in|IJzer is heel licht|Het schip is heel zwaar|34|Er zit veel lucht in het schip. Zo is het licht voor zijn grootte."
+  ]
  },
  {
   "id": "n5-waterkringloop",
   "vak": "nt",
   "groep": 5,
-  "titel": "De kringloop van water"
+  "titel": "De kringloop van water",
+  "vragen": [
+   "Hoe heet het als waterdamp afkoelt en weer druppeltjes worden?|Condenseren|Verdampen|Smelten|28|Hoog in de lucht is het koud. Daar wordt waterdamp weer druppeltjes. Dat heet condenseren."
+  ]
  },
  {
   "id": "n5-stroomkring",
   "vak": "nt",
   "groep": 5,
-  "titel": "Een lampje laten branden"
+  "titel": "Een lampje laten branden",
+  "vragen": [
+   "De schakelaar staat open. Brandt het lampje?|Nee, er zit een gat in de kring|Ja, want de batterij is vol|Ja, want de draden zitten vast|19|Bij een open schakelaar is de kring niet rond. De stroom kan dan niet rondgaan."
+  ]
  },
  {
   "id": "n6-voedselketen",
   "vak": "nt",
   "groep": 6,
-  "titel": "De voedselketen"
+  "titel": "De voedselketen",
+  "vragen": [
+   "Wat staat bijna altijd vooraan in een voedselketen?|Een plant|Een vos|Een mens|29|Planten maken hun eigen voedsel met zonlicht. Daarom begint een keten bijna altijd met een plant."
+  ]
  },
  {
   "id": "n7-dag-nacht",
   "vak": "nt",
   "groep": 7,
-  "titel": "Dag en nacht"
+  "titel": "Dag en nacht",
+  "vragen": [
+   "Waarom wordt het in Nederland nacht?|Nederland draait van de zon weg|De zon gaat uit|De zon draait om de aarde|35|De aarde draait om haar eigen as. Draait Nederland van de zon weg? Dan wordt het donker."
+  ]
  },
  {
   "id": "n7-hart",
   "vak": "nt",
   "groep": 7,
-  "titel": "Het hart en het bloed"
+  "titel": "Het hart en het bloed",
+  "vragen": [
+   "Waarom klopt je hart sneller als je rent?|Je spieren hebben meer zuurstof nodig|Je hart wordt dan kleiner|Je bloed wordt dan kouder|44|Bij rennen hebben je spieren meer zuurstof nodig. Het hart pompt dan sneller bloed rond."
+  ]
  },
  {
   "id": "n8-geleiders",
   "vak": "nt",
   "groep": 8,
-  "titel": "Geleiders en isolatoren"
+  "titel": "Geleiders en isolatoren",
+  "vragen": [
+   "Welke stof is een isolator?|Rubber|IJzer|Koper|39|Een isolator laat geen stroom door. Rubber, plastic en droog hout zijn isolatoren."
+  ]
  },
  {
   "id": "gs3-vroeger-nu",
   "vak": "geschiedenis",
   "groep": 3,
-  "titel": "Vroeger en nu"
+  "titel": "Vroeger en nu",
+  "vragen": [
+   "Hoe was de televisie vroeger?|Dik en zwart-wit|Plat en in kleur|Klein als een telefoon|18|Vroeger was de televisie dik en zwart-wit. Nu is hij plat en in kleur."
+  ]
  },
  {
   "id": "gs4-tijdlijn",
   "vak": "geschiedenis",
   "groep": 4,
-  "titel": "Een tijdlijn"
+  "titel": "Een tijdlijn",
+  "vragen": [
+   "Wat staat links op een tijdlijn?|Wat eerder was|Wat later kwam|Wat het leukste was|5|Links staat wat eerder was. Rechts staat wat later kwam."
+  ]
  },
  {
   "id": "gs5-eeuwen",
   "vak": "geschiedenis",
   "groep": 5,
-  "titel": "In welke eeuw?"
+  "titel": "In welke eeuw?",
+  "vragen": [
+   "In welke eeuw ligt het jaar 1700?|De 17e eeuw|De 18e eeuw|De 7e eeuw|39|Eindigt een jaartal op 00? Dan tel je er niets bij op. 1700 hoort nog bij de 17e eeuw."
+  ]
  },
  {
   "id": "gs5-hunebedden",
   "vak": "geschiedenis",
   "groep": 5,
-  "titel": "Vroege boeren en hunebedden"
+  "titel": "Vroege boeren en hunebedden",
+  "vragen": [
+   "Waarvoor werd een hunebed gebruikt?|Als graf|Als huis om in te wonen|Als kerk|36|Een hunebed was een grafkamer van zware stenen. Mensen woonden er niet in."
+  ]
  },
  {
   "id": "gs5-romeinen",
   "vak": "geschiedenis",
   "groep": 5,
-  "titel": "De Romeinen in Nederland"
+  "titel": "De Romeinen in Nederland",
+  "vragen": [
+   "Welke rivier was de grens van het Romeinse Rijk in Nederland?|De Rijn|De Maas|De Amstel|26|De Rijn was de noordgrens. Die grenslijn heette de limes."
+  ]
  },
  {
   "id": "gs6-middeleeuwen",
   "vak": "geschiedenis",
   "groep": 6,
-  "titel": "De middeleeuwen"
+  "titel": "De middeleeuwen",
+  "vragen": [
+   "Wie woonden er in de steden die groeiden?|Kooplieden en ambachtslieden|Vooral ridders|Alleen monniken|39|Later groeiden de steden flink. Daar woonden kooplieden en ambachtslieden."
+  ]
  },
  {
   "id": "gs6-gouden-eeuw",
   "vak": "geschiedenis",
   "groep": 6,
-  "titel": "De Gouden Eeuw"
+  "titel": "De Gouden Eeuw",
+  "vragen": [
+   "In welk jaar werd de VOC opgericht?|1602|1492|1700|39|In 1602 werd de VOC opgericht. Schepen van de VOC voeren naar Azië."
+  ]
  },
  {
   "id": "gs7-fabrieken",
   "vak": "geschiedenis",
   "groep": 7,
-  "titel": "De tijd van fabrieken"
+  "titel": "De tijd van fabrieken",
+  "vragen": [
+   "Wat zorgde ervoor dat er grote fabrieken kwamen?|De stoommachine|De boekdrukkunst|Het internet|28|Een stoommachine kon veel meer werk doen dan een mens. Zo kwamen er grote fabrieken."
+  ]
  },
  {
   "id": "gs8-tweede-wereldoorlog",
   "vak": "geschiedenis",
   "groep": 8,
-  "titel": "De Tweede Wereldoorlog"
+  "titel": "De Tweede Wereldoorlog",
+  "vragen": [
+   "Wat doen we op 4 mei?|We herdenken de doden|We vieren de bevrijding|We vieren Koningsdag|38|Op 4 mei herdenken we. Op 5 mei vieren we Bevrijdingsdag."
+  ]
  },
  {
   "id": "bs3-afspraken",
   "vak": "burgerschap",
   "groep": 3,
-  "titel": "Afspraken in de klas"
+  "titel": "Afspraken in de klas",
+  "vragen": [
+   "Wie maakt de afspraken in de klas?|We maken ze samen|Alleen het kind dat het eerst komt|Niemand|23|Afspraken maak je samen. Dan weet iedereen wat de bedoeling is."
+  ]
  },
  {
   "id": "bs5-gemeente",
   "vak": "burgerschap",
   "groep": 5,
-  "titel": "Wat doet de gemeente?"
+  "titel": "Wat doet de gemeente?",
+  "vragen": [
+   "Wie kiezen de gemeenteraad?|De inwoners van de gemeente|De burgemeester|De regering in Den Haag|32|Eens in de vier jaar zijn er verkiezingen. Dan kiezen de inwoners de gemeenteraad."
+  ]
  },
  {
   "id": "bs6-democratie",
   "vak": "burgerschap",
   "groep": 6,
-  "titel": "Wat is democratie?"
+  "titel": "Wat is democratie?",
+  "vragen": [
+   "Wat hoort bij democratie?|Iedereen heeft een stem|Eén persoon beslist alles|Alleen de grootste groep telt|34|Bij democratie beslis je samen. Iedereen heeft een stem en je luistert naar elkaar."
+  ]
  },
  {
   "id": "bs6-tweede-kamer",
   "vak": "burgerschap",
   "groep": 6,
-  "titel": "Wie bestuurt Nederland?"
+  "titel": "Wie bestuurt Nederland?",
+  "vragen": [
+   "Hoeveel leden heeft de Tweede Kamer?|150|100|18|22|De Tweede Kamer heeft 150 leden. Zij controleren de regering."
+  ]
  },
  {
   "id": "bs7-grondwet",
   "vak": "burgerschap",
   "groep": 7,
-  "titel": "Artikel 1 van de Grondwet"
+  "titel": "Artikel 1 van de Grondwet",
+  "vragen": [
+   "Wat staat er in artikel 1 van de Grondwet?|Iedereen wordt in gelijke gevallen gelijk behandeld|Kinderen moeten naar school|Je mag stemmen vanaf 18 jaar|25|Artikel 1 gaat over gelijke behandeling. Discriminatie is verboden."
+  ]
  },
  {
   "id": "bs7-kinderrechten",
   "vak": "burgerschap",
   "groep": 7,
-  "titel": "Kinderrechten"
+  "titel": "Kinderrechten",
+  "vragen": [
+   "Tot welke leeftijd geldt het Kinderrechtenverdrag?|Tot 18 jaar|Tot 12 jaar|Tot 21 jaar|26|Het verdrag geldt voor alle kinderen tot 18 jaar."
+  ]
  },
  {
   "id": "bs8-nepnieuws",
   "vak": "burgerschap",
   "groep": 8,
-  "titel": "Echt of nep?"
+  "titel": "Echt of nep?",
+  "vragen": [
+   "Een bericht wordt heel vaak gedeeld. Is het dan waar?|Niet altijd, je moet het controleren|Ja, anders deelt niemand het|Ja, als het op internet staat|56|Vaak gedeeld betekent nog niet dat het klopt. Kijk wie het maakte en of het ook op andere betrouwbare sites staat."
+  ]
  },
  {
   "id": "bs8-verkiezingen",
   "vak": "burgerschap",
   "groep": 8,
-  "titel": "Hoe werken verkiezingen?"
+  "titel": "Hoe werken verkiezingen?",
+  "vragen": [
+   "Waarom stem je in een stemhokje?|Zodat niemand ziet wat je kiest|Zodat het sneller gaat|Zodat je hulp krijgt bij het kiezen|15|Je stemt geheim. Zo kan niemand jou dwingen om op iemand te stemmen."
+  ]
  },
  {
   "id": "e3-groeten",
   "vak": "engels",
   "groep": 3,
-  "titel": "Hallo en dag in het Engels"
+  "titel": "Hallo en dag in het Engels",
+  "vragen": [
+   "Je komt op school. Wat zeg je?|Hello!|Goodbye!|5|Zie je iemand? Dan zeg je hello. Ga je weg? Dan zeg je goodbye."
+  ]
  },
  {
   "id": "e4-tellen",
   "vak": "engels",
   "groep": 4,
-  "titel": "Tellen tot tien"
+  "titel": "Tellen tot tien",
+  "vragen": [
+   "Wat is drie in het Engels?|three|tree|ten|21|Drie is three. Tree betekent boom."
+  ]
  },
  {
   "id": "e5-kleuren",
   "vak": "engels",
   "groep": 5,
-  "titel": "Kleuren in het Engels"
+  "titel": "Kleuren in het Engels",
+  "vragen": [
+   "Welke kleur is een banaan in het Engels?|yellow|jellow|green|24|Een banaan is geel. Geel is yellow, met een y."
+  ]
  },
  {
   "id": "e6-a-an",
   "vak": "engels",
   "groep": 6,
-  "titel": "a of an"
+  "titel": "a of an",
+  "vragen": [
+   "Hoe zeg je een appel in het Engels?|an apple|a apple|20|Apple begint met een klinkerklank. Dan zeg je an."
+  ]
  },
  {
   "id": "e6-to-be",
   "vak": "engels",
   "groep": 6,
-  "titel": "Zijn in het Engels"
+  "titel": "Zijn in het Engels",
+  "vragen": [
+   "Kies het goede woord: I ... happy.|am|is|are|17|Bij I hoort am. Bij he en she hoort is. Bij you hoort are."
+  ]
  },
  {
   "id": "e7-he-plays",
   "vak": "engels",
   "groep": 7,
-  "titel": "Een s bij hij, zij en het"
+  "titel": "Een s bij hij, zij en het",
+  "vragen": [
+   "Kies de goede zin.|She reads a book.|She readed a book.|She reading a book.|26|Bij he, she en it krijgt het werkwoord een s: she reads."
+  ]
  },
  {
   "id": "e8-past-ed",
   "vak": "engels",
   "groep": 8,
-  "titel": "De Engelse verleden tijd"
+  "titel": "De Engelse verleden tijd",
+  "vragen": [
+   "Wat is de verleden tijd van stop?|stopped|stoped|stopt|46|Stop heeft één lettergreep met een korte klinker. Je verdubbelt de p: stopped."
+  ]
  },
  {
   "id": "e8-vragen-do",
   "vak": "engels",
   "groep": 8,
-  "titel": "Vragen maken in het Engels"
+  "titel": "Vragen maken in het Engels",
+  "vragen": [
+   "Je wilt vragen: houdt hij van katten? Welke Engelse vraag past?|Does he like cats?|Do he like cats?|Likes he cats?|56|De vraag gaat over een jongen: he. Daarom begin je met does."
+  ]
  },
  {
   "id": "gs5-tien-tijdvakken",
   "vak": "geschiedenis",
   "groep": 5,
-  "titel": "De tien tijdvakken"
+  "titel": "De tien tijdvakken",
+  "vragen": [
+   "Hoe heet tijdvak 8?|Burgers en stoommachines|Wereldoorlogen|Grieken en Romeinen|49|Tijdvak 8 liep van 1800 tot 1900. Toen kwamen er treinen en fabrieken."
+  ]
  },
  {
   "id": "gs5-monniken-ridders",
   "vak": "geschiedenis",
   "groep": 5,
-  "titel": "Monniken en ridders"
+  "titel": "Monniken en ridders",
+  "vragen": [
+   "Hoe maakten monniken een boek?|Ze schreven het met de hand over|Ze drukten het met een drukpers|Ze kochten het in de stad|26|Er was nog geen drukpers. Monniken schreven boeken met de hand over."
+  ]
  },
  {
   "id": "gs6-steden-staten",
   "vak": "geschiedenis",
   "groep": 6,
-  "titel": "Steden en staten"
+  "titel": "Steden en staten",
+  "vragen": [
+   "Wat was een gilde?|Een groep ambachtslieden met hetzelfde vak|Een muur rond de stad|Een kasteel van een graaf|43|Ambachtslieden met hetzelfde vak zaten samen in een gilde. Denk aan bakkers of smeden."
+  ]
  },
  {
   "id": "gs6-ontdekkers-hervormers",
   "vak": "geschiedenis",
   "groep": 6,
-  "titel": "Ontdekkers en hervormers"
+  "titel": "Ontdekkers en hervormers",
+  "vragen": [
+   "Wie zeilde in 1492 naar Amerika?|Columbus|Maarten Luther|Karel de Grote|19|In 1492 zeilde Columbus naar Amerika. Luther kwam in 1517 met kritiek op de kerk."
+  ]
  },
  {
   "id": "gs7-pruiken-revoluties",
   "vak": "geschiedenis",
   "groep": 7,
-  "titel": "Pruiken en revoluties"
+  "titel": "Pruiken en revoluties",
+  "vragen": [
+   "Waar begon de Franse Revolutie?|In Frankrijk|In Nederland|In Suriname|37|De Franse Revolutie begon in Frankrijk. Het had wel gevolgen voor Nederland."
+  ]
  },
  {
   "id": "gs8-televisie-computer",
   "vak": "geschiedenis",
   "groep": 8,
-  "titel": "Televisie en computer"
+  "titel": "Televisie en computer",
+  "vragen": [
+   "Waarom werden de Deltawerken gebouwd?|Door de watersnoodramp van 1953|Door de Tweede Wereldoorlog|Door de komst van het internet|19|In 1953 was er een grote watersnoodramp. Daarna begon de bouw van de Deltawerken."
+  ]
  },
  {
   "id": "gs6-bronnen",
   "vak": "geschiedenis",
   "groep": 6,
-  "titel": "Wat vertelt de bron?"
+  "titel": "Wat vertelt de bron?",
+  "vragen": [
+   "Een munt uit de Romeinse tijd. Wat voor bron is dat?|Een primaire bron|Een secundaire bron|20|De munt komt uit de tijd zelf. Een bron uit de tijd zelf heet primair."
+  ]
  },
  {
   "id": "gs7-oorzaak-gevolg",
   "vak": "geschiedenis",
   "groep": 7,
-  "titel": "Oorzaak en gevolg"
+  "titel": "Oorzaak en gevolg",
+  "vragen": [
+   "Wat is een oorzaak?|Waardoor iets gebeurt|Wat er daarna gebeurt|Een jaartal op de tijdbalk|9|Een oorzaak is waardoor iets gebeurt. Een gevolg is wat er daardoor gebeurt."
+  ]
  },
  {
   "id": "v3-oversteken",
   "vak": "verkeer",
   "groep": 3,
-  "titel": "Veilig oversteken"
+  "titel": "Veilig oversteken",
+  "vragen": [
+   "Je staat bij de stoeprand. Waar kijk je eerst?|Naar links|Naar rechts|Naar de lucht|24|Kijk eerst naar links. Dan naar rechts. Dan nog een keer naar links."
+  ]
  },
  {
   "id": "v5-rechts-gaat-voor",
   "vak": "verkeer",
   "groep": 5,
-  "titel": "Rechts gaat voor"
+  "titel": "Rechts gaat voor",
+  "vragen": [
+   "Een fietser komt van rechts. Jij zit in een auto. Wie gaat er voor?|De fietser|De auto, want die is groter|Wie het eerst toetert|24|Grootte maakt niets uit. Op een gelijkwaardig kruispunt gaan bestuurders van rechts voor."
+  ]
  },
  {
   "id": "v7-dode-hoek",
   "vak": "verkeer",
   "groep": 7,
-  "titel": "De dode hoek"
+  "titel": "De dode hoek",
+  "vragen": [
+   "Je wacht bij het stoplicht achter een vrachtwagen. Hoeveel afstand houd je minstens?|3 meter|Een halve meter|Je gaat er rechts naast staan|37|Blijf minstens 3 meter achter de vrachtwagen. Naast de cabine ziet de chauffeur je niet."
+  ]
  },
  {
   "id": "g7-komma-vergelijken",
   "vak": "rekenen",
   "groep": 7,
-  "titel": "Kommagetallen vergelijken"
+  "titel": "Kommagetallen vergelijken",
+  "vragen": [
+   "Welk getal is groter: 0,7 of 0,65?|0,7|0,65|Ze zijn even groot|18|Maak ze even lang: 0,70 en 0,65. 70 honderdsten is meer dan 65."
+  ]
  },
  {
   "id": "g7-procent-anker",
   "vak": "rekenen",
   "groep": 7,
-  "titel": "Procenten handig uitrekenen"
+  "titel": "Procenten handig uitrekenen",
+  "vragen": [
+   "Hoeveel is 25% van 80?|20|40|25|37|25% is een kwart. Je deelt door 4: 80 : 4 = 20."
+  ]
  },
  {
   "id": "g8-procent-duurder",
   "vak": "rekenen",
   "groep": 8,
-  "titel": "Hoeveel procent duurder?"
+  "titel": "Hoeveel procent duurder?",
+  "vragen": [
+   "Een boek ging van € 20 naar € 22. Waarmee vergelijk je de € 2 erbij?|Met de oude prijs van € 20|Met de nieuwe prijs van € 22|Met € 100|50|Een prijsstijging vergelijk je met de oude prijs. 2 van de 20 is 10%."
+  ]
  },
  {
   "id": "g8-hoeken",
   "vak": "rekenen",
   "groep": 8,
-  "titel": "Hoeken uitrekenen"
+  "titel": "Hoeken uitrekenen",
+  "vragen": [
+   "Een rechte hoek is in twee stukken verdeeld. Eén stuk is 70 graden. Hoe groot is het andere stuk?|20 graden|110 graden|70 graden|38|Een rechte hoek is 90 graden. 90 min 70 is 20 graden."
+  ]
  },
  {
   "id": "k1-reistijd",
   "vak": "rekenen",
   "groep": 9,
-  "titel": "Reistijd in minuten"
+  "titel": "Reistijd in minuten",
+  "vragen": [
+   "Hoeveel minuten is 0,5 uur?|30 minuten|50 minuten|5 minuten|34|Een uur heeft 60 minuten. 0,5 keer 60 is 30 minuten."
+  ]
  },
  {
   "id": "k2-deel-van-deel",
   "vak": "rekenen",
   "groep": 10,
-  "titel": "Een deel van een deel"
+  "titel": "Een deel van een deel",
+  "vragen": [
+   "Hoeveel is 1/3 van 3/4?|1/4|4/7|1/12|25|Teller keer teller: 1 × 3 = 3. Noemer keer noemer: 3 × 4 = 12. 3/12 is 1/4."
+  ]
  },
  {
   "id": "t7-onderwerp",
   "vak": "taal",
   "groep": 7,
-  "titel": "Het onderwerp vinden"
+  "titel": "Het onderwerp vinden",
+  "vragen": [
+   "Wat is het onderwerp in: Vandaag zwemt mijn vader?|mijn vader|Vandaag|zwemt|26|Zoek eerst de persoonsvorm: zwemt. Vraag dan: wie zwemt? Mijn vader."
+  ]
  },
  {
   "id": "t7-gezegde",
   "vak": "taal",
   "groep": 7,
-  "titel": "Het werkwoordelijk gezegde"
+  "titel": "Het werkwoordelijk gezegde",
+  "vragen": [
+   "Wat is het werkwoordelijk gezegde in: Wij zijn gisteren gaan schaatsen?|zijn gaan schaatsen|zijn|gisteren gaan schaatsen|33|Het gezegde bestaat uit alle werkwoorden: zijn, gaan en schaatsen. Gisteren hoort er niet bij."
+  ]
  },
  {
   "id": "t7-jou-jouw",
   "vak": "taal",
   "groep": 7,
-  "titel": "Jou of jouw"
+  "titel": "Jou of jouw",
+  "vragen": [
+   "Is dit ... tas? Kies jou of jouw.|jouw|jou|22|Je kunt zeggen: is dit mijn tas? Past mijn? Dan schrijf je jouw."
+  ]
  },
  {
   "id": "t7-dubbelop",
   "vak": "taal",
   "groep": 7,
-  "titel": "Dubbelop"
+  "titel": "Dubbelop",
+  "vragen": [
+   "Welke zin is dubbelop?|We gaan weer opnieuw beginnen.|We gaan opnieuw beginnen.|We gaan weer beginnen.|29|Weer en opnieuw betekenen allebei: nog een keer. Je hebt er maar één nodig."
+  ]
  },
  {
   "id": "t7-hij-vindt",
   "vak": "taal",
   "groep": 7,
-  "titel": "Hij vindt: d plus t"
+  "titel": "Hij vindt: d plus t",
+  "vragen": [
+   "Opa ... de krant vast. (houden)|houdt|houd|hout|62|De stam is houd. Bij opa komt er een t bij: houdt."
+  ]
  },
  {
   "id": "t8-lijdend-voorwerp",
   "vak": "taal",
   "groep": 8,
-  "titel": "Het lijdend voorwerp"
+  "titel": "Het lijdend voorwerp",
+  "vragen": [
+   "Welke zin heeft geen lijdend voorwerp?|Lisa fietst.|Lisa leest een boek.|Lisa eet een appel.|62|Wie of wat fietst Lisa? Die vraag kun je niet stellen. Dus er is geen lijdend voorwerp."
+  ]
  },
  {
   "id": "t8-verbrande",
   "vak": "taal",
   "groep": 8,
-  "titel": "Verbrande of verbrandde"
+  "titel": "Verbrande of verbrandde",
+  "vragen": [
+   "Gisteren ... ik mijn vinger. (verbranden)|verbrandde|verbrande|verbrandte|20|Dit is de persoonsvorm in de verleden tijd. De stam is verbrand. Stam plus de is verbrandde."
+  ]
  },
  {
   "id": "t8-want-omdat",
   "vak": "taal",
   "groep": 8,
-  "titel": "Want of omdat"
+  "titel": "Want of omdat",
+  "vragen": [
+   "Welke zin is goed?|Ik ga slapen, want ik ben moe.|Ik ga slapen, want ik moe ben.|Ik ga slapen, omdat ik ben moe.|36|Na want blijft de gewone volgorde. Na omdat gaat de persoonsvorm naar het eind."
+  ]
  },
  {
   "id": "t8-alinea",
   "vak": "taal",
   "groep": 8,
-  "titel": "Een alinea opbouwen"
+  "titel": "Een alinea opbouwen",
+  "vragen": [
+   "Waar staat de kernzin van een alinea vaak?|Vooraan, als eerste zin|Altijd in het midden|Onder de titel van het boek|21|De kernzin vertelt waar de alinea over gaat. Vaak is dat de eerste zin."
+  ]
  },
  {
   "id": "t8-voorzetsels",
   "vak": "taal",
   "groep": 8,
-  "titel": "Voorzetsels"
+  "titel": "Voorzetsels",
+  "vragen": [
+   "Welk woord is een voorzetsel?|onder|de|rent|37|Onder de doos zegt waar iets is ten opzichte van de doos. Het woord de is een lidwoord."
+  ]
  },
  {
   "id": "ty6-bovenrij",
   "vak": "typen",
   "groep": 6,
-  "titel": "Naar de bovenrij"
+  "titel": "Naar de bovenrij",
+  "vragen": [
+   "Welke vinger typt de e?|Je linkermiddelvinger|Je linkerwijsvinger|Je rechterpink|8|Je linkermiddelvinger rust op de d. Voor de e reikt hij schuin omhoog."
+  ]
  },
  {
   "id": "ec5-nodig-of-willen",
   "vak": "economie",
   "groep": 5,
-  "titel": "Nodig of willen?"
+  "titel": "Nodig of willen?",
+  "vragen": [
+   "Welke vraag helpt als je twijfelt of je iets nodig hebt?|Kan ik zonder?|Is het nieuw?|Heeft mijn vriend het ook?|33|Stel jezelf drie vragen: kan ik zonder, heb ik dit al, en kan het ook later?"
+  ]
  },
  {
   "id": "ec5-sparen-voor-iets-groots",
   "vak": "economie",
   "groep": 5,
-  "titel": "Sparen voor iets groots"
+  "titel": "Sparen voor iets groots",
+  "vragen": [
+   "Wat betekent sparen?|Geld opzijleggen en niet uitgeven|Geld lenen van een ander|Geld meteen uitgeven|13|Bij sparen leg je geld opzij. Zo wordt je stapeltje steeds groter."
+  ]
  },
  {
   "id": "ec6-limonadekraam",
   "vak": "economie",
   "groep": 6,
-  "titel": "Winst met een limonadekraam"
+  "titel": "Winst met een limonadekraam",
+  "vragen": [
+   "Wat is de opbrengst?|Het geld dat je krijgt voor wat je verkoopt|Het geld dat overblijft na de kosten|Het geld dat je uitgeeft aan citroenen|16|De opbrengst is wat je krijgt. Wat overblijft na de kosten, is de winst."
+  ]
  },
  {
   "id": "ec6-lenen-en-terugbetalen",
   "vak": "economie",
   "groep": 6,
-  "titel": "Lenen en terugbetalen"
+  "titel": "Lenen en terugbetalen",
+  "vragen": [
+   "Je leent bij een bank. Hoe heet het extra geld dat je terugbetaalt?|Rente|Zakgeld|Winst|31|Bij een bank betaal je meer terug dan je leende. Dat extra geld heet rente."
+  ]
  },
  {
   "id": "ec7-waarom-stijgt-een-prijs",
   "vak": "economie",
   "groep": 7,
-  "titel": "Waarom stijgt een prijs?"
+  "titel": "Waarom stijgt een prijs?",
+  "vragen": [
+   "Hoe heet hoeveel er van iets te koop is?|Aanbod|Vraag|Winst|5|Aanbod is hoeveel er te koop is. Vraag is hoeveel mensen iets willen kopen."
+  ]
  },
  {
   "id": "ec7-van-boon-tot-reep",
   "vak": "economie",
   "groep": 7,
-  "titel": "Van boon tot reep"
+  "titel": "Van boon tot reep",
+  "vragen": [
+   "Waarom kost een reep in de winkel meer dan de bonen?|Bij elke stap komen er kosten bij|De boer vraagt veel geld|Bonen zijn duurder dan repen|34|Vervoer, machines, verpakking en loon kosten geld. Daarom is de reep duurder."
+  ]
  },
  {
   "id": "ec7-begroting-maken",
   "vak": "economie",
   "groep": 7,
-  "titel": "Een begroting maken"
+  "titel": "Een begroting maken",
+  "vragen": [
+   "Hoe heet geld dat binnenkomt, zoals zakgeld?|Inkomsten|Uitgaven|Schuld|12|Geld dat binnenkomt heet inkomsten. Geld dat je uitgeeft heet uitgaven."
+  ]
  },
  {
   "id": "ec8-achteraf-betalen",
   "vak": "economie",
   "groep": 8,
-  "titel": "Achteraf betalen"
+  "titel": "Achteraf betalen",
+  "vragen": [
+   "Wat kan er gebeuren als je te laat betaalt?|Er komen extra kosten bij|Het product wordt gratis|Je krijgt geld terug|29|Betaal je te laat? Dan komt er een herinnering. Daarna kunnen er extra kosten bij komen."
+  ]
  },
  {
   "id": "ec8-waar-gaat-belasting-heen",
   "vak": "economie",
   "groep": 8,
-  "titel": "Waar gaat belasting heen?"
+  "titel": "Waar gaat belasting heen?",
+  "vragen": [
+   "Waaraan geeft de overheid belastinggeld uit?|Aan dijken en wegen|Aan jouw spelcomputer|Aan het zakgeld van kinderen|34|De overheid betaalt met belasting dingen voor iedereen, zoals scholen, wegen en dijken."
+  ]
  },
  {
   "id": "ec8-import-en-export",
   "vak": "economie",
   "groep": 8,
-  "titel": "Import en export"
+  "titel": "Import en export",
+  "vragen": [
+   "Nederland haalt bananen uit Ecuador. Is dat import of export?|Import|Export|14|Import is spullen uit een ander land halen. Bananen groeien hier niet, dus halen we ze."
+  ]
  },
  {
   "id": "ty5-thuisrij",
   "vak": "typen",
   "groep": 5,
-  "titel": "Goed zitten en de thuisrij"
+  "titel": "Goed zitten en de thuisrij",
+  "vragen": [
+   "Waar liggen je duimen als je typt?|Op de spatiebalk|Op de f en de j|Naast het toetsenbord|21|Je vingers liggen op de thuisrij. Je duimen liggen op de spatiebalk."
+  ]
  },
  {
   "id": "to5-provincies",
   "vak": "topo",
   "groep": 5,
-  "titel": "De twaalf provincies"
+  "titel": "De twaalf provincies",
+  "vragen": [
+   "Welke provincie is gemaakt uit water?|Flevoland|Friesland|Zeeland|23|Flevoland is nieuw land. Het is gemaakt uit water."
+  ]
  },
  {
   "id": "g3-dubbelen",
   "vak": "rekenen",
   "groep": 3,
-  "titel": "Dubbelen tot 20"
+  "titel": "Dubbelen tot 20",
+  "vragen": [
+   "Je weet 6 + 6 = 12. Hoeveel is 6 + 7?|13|12|14|21|6 + 7 is één meer. Dus 13."
+  ]
  },
  {
   "id": "g4-halveren",
   "vak": "rekenen",
   "groep": 4,
-  "titel": "Halveren"
+  "titel": "Halveren",
+  "vragen": [
+   "Wat is de helft van 64?|32|23|34|16|De helft van 60 is 30. De helft van 4 is 2. Samen 32."
+  ]
  },
  {
   "id": "g4-compenseren",
   "vak": "rekenen",
   "groep": 4,
-  "titel": "Handig rekenen met 9"
+  "titel": "Handig rekenen met 9",
+  "vragen": [
+   "Hoe reken je 45 − 9 handig uit?|Eerst min 10, dan 1 erbij|Eerst min 10, dan 1 eraf|Eerst plus 10, dan 1 eraf|26|Bij min 9 haal je er 10 af. Dan heb je 1 te veel weggehaald."
+  ]
  },
  {
   "id": "v3-stoep",
   "vak": "verkeer",
   "groep": 3,
-  "titel": "Stoep en straat"
+  "titel": "Stoep en straat",
+  "vragen": [
+   "Waar loop je als er een stoep is?|Op de stoep|Midden op de straat|Op het fietspad|5|Lopen doe je op de stoep. De straat is voor auto's en fietsen."
+  ]
  },
  {
   "id": "v3-zebrapad",
   "vak": "verkeer",
   "groep": 3,
-  "titel": "Zebrapad en voetgangerslicht"
+  "titel": "Zebrapad en voetgangerslicht",
+  "vragen": [
+   "Het voetgangerslicht is rood. Wat doe je?|Je wacht|Je rent snel over|Je loopt rustig over|22|Bij rood wacht je. Bij groen mag je over. Kijk dan nog goed."
+  ]
  },
  {
   "id": "t5-verlengen",
   "vak": "taal",
   "groep": 5,
-  "titel": "Verlengen: d of t aan het eind"
+  "titel": "Verlengen: d of t aan het eind",
+  "vragen": [
+   "Hoe schrijf je het?|het bed|het bet|het bedt|25|Verleng het woord: bedden. Je hoort een d. Dus bed met een d."
+  ]
  },
  {
   "id": "t5-ei-ij",
   "vak": "taal",
   "groep": 5,
-  "titel": "Ei of ij?"
+  "titel": "Ei of ij?",
+  "vragen": [
+   "Welk woord is goed geschreven?|tijd|teid|tyd|33|Tijd is een weetwoord met de lange ij. Je moet het onthouden."
+  ]
  },
  {
   "id": "n6-vast-vloeibaar-gas",
   "vak": "nt",
   "groep": 6,
-  "titel": "Vast, vloeibaar en gas"
+  "titel": "Vast, vloeibaar en gas",
+  "vragen": [
+   "Hoe heet het als ijs water wordt?|Smelten|Stollen|Condenseren|6|IJs wordt warm. Het smelt en wordt water. Dat heet smelten."
+  ]
  },
  {
   "id": "bs8-machten",
   "vak": "burgerschap",
   "groep": 8,
-  "titel": "Wie maakt de wetten?"
+  "titel": "Wie maakt de wetten?",
+  "vragen": [
+   "Wie beslist of iemand een wet heeft overtreden?|Een rechter|De Tweede Kamer|De koning|31|De rechterlijke macht spreekt recht. Een rechter beslist of iemand een wet heeft overtreden."
+  ]
  }
 ]
