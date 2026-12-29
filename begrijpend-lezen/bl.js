@@ -924,7 +924,7 @@ const BL_VAK = {
   topo: { naam: 'Topo', ic: '🗺️', url: 'https://topoopniveau.nl/', van: 4, tot: 9 },
   geschiedenis: { naam: 'Geschiedenis', ic: '📜', url: 'https://geschiedenisopniveau.nl/', van: 5, tot: 11 },
   verkeer: { naam: 'Verkeer', ic: '🚦', url: 'https://verkeeropniveau.nl/', van: 3, tot: 12 },
-  burgerschap: { naam: 'Burgerschap', ic: '🗳️', url: 'https://burgerschapopniveau.nl/', van: 3, tot: 14 }
+  burgerschap: { naam: 'Burgerschap', ic: '🗳️', url: 'https://op-niveau.nl/burgerschap/', van: 3, tot: 14 }
 };
 const BL_KENNIS = {
   bijen: [['natuur', 'Meer over insecten en bloemen.']],
