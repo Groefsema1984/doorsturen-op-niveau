@@ -12,7 +12,7 @@
 // Dit bestand wikkelt afronden() en thuis() van bl.js in; de noodrem in afronden() blijft zoals hij is.
 
 const FILM_VAK = 'lezen', FILM_SLEUTEL = 'opn-films-begrijpend-lezen', FILM_FOUTEN = 2;   // filmbron: vak 'lezen' (map uitleg/films/lezen/)
-const FILM_BASIS = '../uitleg/films/';
+const FILM_BASIS = 'https://media.op-niveau.nl/uitleg/films/';   // eigen media-site (sinds 29-12), zodat op-niveau.nl onder 1 GB blijft
 let FILMS = null;   // null = nog niet geladen, false = niet beschikbaar, anders {lijst, perLd, perId}
 
 function filmsLaden(klaar){
@@ -76,7 +76,7 @@ function filmNaFout(item, vh){
 // ---------- het filmpje ----------
 // Het filmpje staat meteen als beeld (poster): één tik en het speelt af (wens Sander 25-12). Geen knop of venster meer.
 function filmVideo(f){
-  return `<video class="bl-filmvideo" controls playsinline preload="none" data-uitleg="${f.id}" aria-label="Uitlegfilmpje: ${esc(f.titel)}" poster="${filmUrl(f, '-poster.jpg')}"><source src="${filmUrl(f, '.mp4')}" type="video/mp4"><track kind="captions" srclang="nl" label="Nederlands" src="${filmUrl(f, '.vtt')}" default></video>`;
+  return `<video class="bl-filmvideo" crossorigin="anonymous" controls playsinline preload="none" data-uitleg="${f.id}" aria-label="Uitlegfilmpje: ${esc(f.titel)}" poster="${filmUrl(f, '-poster.jpg')}"><source src="${filmUrl(f, '.mp4')}" type="video/mp4"><track kind="captions" srclang="nl" label="Nederlands" src="${filmUrl(f, '.vtt')}" default></video>`;
 }
 if (typeof document !== 'undefined') document.addEventListener('play', e => {
   const v = e.target; if (!v || !v.dataset || !v.dataset.uitleg) return;
@@ -93,7 +93,7 @@ function filmOpen(id, vanVraag){
   const laag = document.createElement('div'); laag.className = 'bl-filmlaag'; laag.id = 'blFilmLaag';
   laag.setAttribute('role', 'dialog'); laag.setAttribute('aria-modal', 'true'); laag.setAttribute('aria-label', f.titel);
   laag.innerHTML = `<div class="bl-filmvak"><h2>${esc(f.titel)}</h2>
-    <video controls playsinline preload="metadata" poster="${filmUrl(f, '-poster.jpg')}"><source src="${filmUrl(f, '.mp4')}" type="video/mp4"><track kind="captions" srclang="nl" label="Nederlands" src="${filmUrl(f, '.vtt')}" default></video>
+    <video crossorigin="anonymous" controls playsinline preload="metadata" poster="${filmUrl(f, '-poster.jpg')}"><source src="${filmUrl(f, '.mp4')}" type="video/mp4"><track kind="captions" srclang="nl" label="Nederlands" src="${filmUrl(f, '.vtt')}" default></video>
     <div class="k-knoppen">${probeer ? `<button class="on-knop on-knop-actie" type="button" id="blFilmProbeer">Probeer er nu zelf een →</button>` : ''}<button class="on-knop on-knop-rand donker" type="button" id="blFilmSluit">Sluiten</button></div></div>`;
   laag.addEventListener('click', e => { if (e.target === laag) filmSluit() });
   laag._terug = terug; document.body.appendChild(laag); document.body.classList.add('bl-filmopen');
