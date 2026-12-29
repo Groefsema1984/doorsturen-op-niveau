@@ -5,7 +5,7 @@
   "groep": 3,
   "titel": "Splitsen tot 10",
   "vragen": [
-   "Bovenin staat 9. Onderin staat 6. Wat hoort erbij?|3|4|15|16|6 en 3 is samen 9. Het hele getal staat bovenin."
+   "Bovenin staat 7. Onderin staat 5. Wat hoort erbij?|2|3|12|25|5 en 2 is samen 7. Het hele getal staat bovenin."
   ]
  },
  {
@@ -104,7 +104,7 @@
   "groep": 5,
   "titel": "Plus en min tot 1000",
   "vragen": [
-   "Reken 320 + 140. Wat doe je eerst?|100 erbij|4 erbij|40 erbij|24|Splits 140 in 100 en 40. Eerst de 100 erbij, dan de 40."
+   "Je rekent 320 + 140. Hoe splits je 140?|100 en 40|14 en 0|10 en 4|24|Splits 140 in 100 en 40. Dan doe je eerst de 100 erbij en dan de 40."
   ]
  },
  {
@@ -257,7 +257,7 @@
   "groep": 4,
   "titel": "d of t aan het eind",
   "vragen": [
-   "Hoe schrijf je het?|paard|paart|paardt|15|Maak het woord langer: paarden. Je hoort een d. Dus paard."
+   "Hoe schrijf je het woord paard? Het is een dier.|paard|paart|paardt|15|Maak het woord langer: paarden. Je hoort een d. Dus paard."
   ]
  },
  {
@@ -275,7 +275,7 @@
   "groep": 4,
   "titel": "ng of nk",
   "vragen": [
-   "Hoe schrijf je het?|pink|ping|pingk|13|Je hoort aan het eind een k. Dan schrijf je nk."
+   "Hoe schrijf je pink, je kleinste vinger?|pink|ping|pingk|13|Je hoort aan het eind een k. Dan schrijf je nk."
   ]
  },
  {
@@ -320,7 +320,7 @@
   "groep": 6,
   "titel": "Stam en stam plus t",
   "vragen": [
-   "Welke zin is goed geschreven?|Zij praat met haar vriendin.|Zij praatt met haar vriendin.|Zij praten met haar vriendin.|62|De stam is praat. Die eindigt al op een t. Er komt geen tweede t bij."
+   "Welke zin is goed geschreven?|Noor praat met haar vriendin.|Noor praatt met haar vriendin.|Noor praten met haar vriendin.|62|De stam is praat. Die eindigt al op een t. Er komt geen tweede t bij."
   ]
  },
  {
@@ -428,7 +428,7 @@
   "groep": 7,
   "titel": "Het gemiddelde",
   "vragen": [
-   "Drie kinderen lezen 2, 5 en 8 boeken. Wat is het gemiddelde?|5|15|8|29|Tel op: 2 + 5 + 8 = 15. Deel door het aantal kinderen: 15 : 3 = 5."
+   "Drie kinderen lezen 3, 6 en 9 boeken. Wat is het gemiddelde?|6|18|9|29|Tel op: 3 + 6 + 9 = 18. Deel door het aantal kinderen: 18 : 3 = 6."
   ]
  },
  {
@@ -527,7 +527,7 @@
   "groep": 3,
   "titel": "Wat heeft een plant nodig?",
   "vragen": [
-   "Wat halen wortels uit de grond?|Water|Licht|Lucht|14|Wortels halen water uit de grond. Licht komt van de zon."
+   "Wat halen wortels uit de grond?|Water|Licht|Zand|14|Wortels halen water uit de grond. Licht komt van de zon."
   ]
  },
  {
@@ -680,7 +680,7 @@
   "groep": 3,
   "titel": "Afspraken in de klas",
   "vragen": [
-   "Wie maakt de afspraken in de klas?|We maken ze samen|Alleen het kind dat het eerst komt|Niemand|30|Afspraken maak je samen. Dan weet iedereen wat de bedoeling is."
+   "Wie maakt de afspraken in de klas?|We maken ze samen|Alleen het kind dat het eerst komt|Niemand|23|Afspraken maak je samen. Dan weet iedereen wat de bedoeling is."
   ]
  },
  {
@@ -689,7 +689,7 @@
   "groep": 5,
   "titel": "Wat doet de gemeente?",
   "vragen": [
-   "Wie kiezen de gemeenteraad?|De inwoners van de gemeente|De burgemeester|De regering in Den Haag|44|Eens in de vier jaar zijn er verkiezingen. Dan kiezen de inwoners de gemeenteraad."
+   "Wie kiezen de gemeenteraad?|De inwoners van de gemeente|De burgemeester|De regering in Den Haag|32|Eens in de vier jaar zijn er verkiezingen. Dan kiezen de inwoners de gemeenteraad."
   ]
  },
  {
@@ -797,7 +797,7 @@
   "groep": 7,
   "titel": "Een s bij hij, zij en het",
   "vragen": [
-   "Kies de goede zin.|She reads a book.|She read a book every day.|She reading a book.|26|Bij he, she en it krijgt het werkwoord een s: she reads."
+   "Kies de goede zin.|She reads a book.|She readed a book.|She reading a book.|26|Bij he, she en it krijgt het werkwoord een s: she reads."
   ]
  },
  {
@@ -896,7 +896,7 @@
   "groep": 3,
   "titel": "Veilig oversteken",
   "vragen": [
-   "Je staat bij de stoeprand. Waar kijk je eerst?|Naar links|Naar rechts|Naar de lucht|19|Kijk eerst naar links. Dan naar rechts. Dan nog een keer naar links."
+   "Je staat bij de stoeprand. Waar kijk je eerst?|Naar links|Naar rechts|Naar de lucht|24|Kijk eerst naar links. Dan naar rechts. Dan nog een keer naar links."
   ]
  },
  {
@@ -914,7 +914,7 @@
   "groep": 7,
   "titel": "De dode hoek",
   "vragen": [
-   "Je wacht bij het stoplicht achter een vrachtwagen. Hoeveel afstand houd je minstens?|3 meter|Een halve meter|Je gaat er rechts naast staan|27|Blijf minstens 3 meter achter de vrachtwagen. Naast de cabine ziet de chauffeur je niet."
+   "Je wacht bij het stoplicht achter een vrachtwagen. Hoeveel afstand houd je minstens?|3 meter|Een halve meter|Je gaat er rechts naast staan|37|Blijf minstens 3 meter achter de vrachtwagen. Naast de cabine ziet de chauffeur je niet."
   ]
  },
  {
@@ -1112,7 +1112,7 @@
   "groep": 7,
   "titel": "Waarom stijgt een prijs?",
   "vragen": [
-   "Er zijn veel minder aardbeien dan normaal. Wat gebeurt er vaak met de prijs?|De prijs stijgt|De prijs daalt|De prijs wordt nul|24|Er is minder aanbod. Minder aanbod kan de prijs laten stijgen."
+   "Hoe heet hoeveel er van iets te koop is?|Aanbod|Vraag|Winst|5|Aanbod is hoeveel er te koop is. Vraag is hoeveel mensen iets willen kopen."
   ]
  },
  {
@@ -1121,7 +1121,7 @@
   "groep": 7,
   "titel": "Van boon tot reep",
   "vragen": [
-   "Wat verkoopt de cacaoboer?|Cacaobonen|Chocoladerepen|Verpakkingen|24|De boer verkoopt de bonen. Een fabriek maakt er repen van. Een winkel verkoopt de repen."
+   "Waarom kost een reep in de winkel meer dan de bonen?|Bij elke stap komen er kosten bij|De boer vraagt veel geld|Bonen zijn duurder dan repen|34|Vervoer, machines, verpakking en loon kosten geld. Daarom is de reep duurder."
   ]
  },
  {
@@ -1175,7 +1175,7 @@
   "groep": 5,
   "titel": "De twaalf provincies",
   "vragen": [
-   "Welke provincie is gemaakt uit water?|Flevoland|Friesland|Zeeland|10|Flevoland is nieuw land. Het is gemaakt uit water."
+   "Welke provincie is gemaakt uit water?|Flevoland|Friesland|Zeeland|23|Flevoland is nieuw land. Het is gemaakt uit water."
   ]
  },
  {
@@ -1220,7 +1220,7 @@
   "groep": 3,
   "titel": "Zebrapad en voetgangerslicht",
   "vragen": [
-   "Het voetgangerslicht is rood. Wat doe je?|Je wacht|Je rent snel over|Je loopt rustig over|15|Bij rood wacht je. Bij groen mag je over. Kijk dan nog goed."
+   "Het voetgangerslicht is rood. Wat doe je?|Je wacht|Je rent snel over|Je loopt rustig over|22|Bij rood wacht je. Bij groen mag je over. Kijk dan nog goed."
   ]
  },
  {
