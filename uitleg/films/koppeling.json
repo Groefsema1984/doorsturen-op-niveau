@@ -158,6 +158,15 @@
   ],
   "k2-deel-van-deel": [
    "G08.deelvaneen"
+  ],
+  "g3-dubbelen": [
+   "G01.dubbel"
+  ],
+  "g4-halveren": [
+   "G02.halveren"
+  ],
+  "g4-compenseren": [
+   "G02.compenseren"
   ]
  },
  "taal": {
@@ -245,6 +254,12 @@
   ],
   "t8-voorzetsels": [
    "Z6.woordsoorten"
+  ],
+  "t5-verlengen": [
+   "S3.verlengen"
+  ],
+  "t5-ei-ij": [
+   "S3.ei-ij"
   ]
  },
  "typen": {
@@ -295,6 +310,9 @@
   "bs8-verkiezingen": [
    "verkiezingen.5",
    "verkiezingen.6"
+  ],
+  "bs8-machten": [
+   "machten.6"
   ]
  },
  "lezen": {
@@ -548,6 +566,12 @@
   ],
   "v7-dode-hoek": [
    "3S1"
+  ],
+  "v3-stoep": [
+   "1L1"
+  ],
+  "v3-zebrapad": [
+   "1L3"
   ]
  },
  "nt": {
@@ -598,6 +622,9 @@
    "K8.energie.in",
    "S8.eigen",
    "S8.eigen.in"
+  ],
+  "n6-vast-vloeibaar-gas": [
+   "S4.fase"
   ]
  },
  "topo": {
