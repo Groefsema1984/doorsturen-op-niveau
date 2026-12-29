@@ -108,7 +108,7 @@ function kvKies(f){   // om de beurt, zodat wie opnieuw kijkt een andere vraag k
 if (typeof document !== 'undefined') document.addEventListener('ended', e => {
   const v = e.target; if (!v || !v.dataset || !v.dataset.uitleg || !v.parentNode) return;
   const f = FILMS && FILMS.perId[v.dataset.uitleg]; if (!f || v.parentNode.querySelector('.bl-kijkvraag')) return;
-  const q = kvKies(f); if (!q) return;
+  const q = kvKies(f); if (!q) return kvProbeerTonen(v);
   const mix = [q.goed, ...q.fout].map((t, i) => ({ t, goed: i === 0 })).map(o => [Math.random(), o]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
   const blok = document.createElement('div'); blok.className = 'bl-kijkvraag'; blok.setAttribute('role', 'group'); blok.setAttribute('aria-label', 'Kijkvraag');
   blok.innerHTML = `<span class="on-label">Kijkvraag</span><p class="bl-kvvraag">${esc(q.vraag)}</p><div class="k-opties">${mix.map((o, i) => `<button class="k-optie bl-kvoptie" type="button" data-kv="${i}"><b>${'ABCD'[i]}</b> ${esc(o.t)}</button>`).join('')}</div><div class="bl-kvfb" aria-live="polite"></div>`;
@@ -121,6 +121,7 @@ if (typeof document !== 'undefined') document.addEventListener('ended', e => {
     const fb = blok.querySelector('.bl-kvfb');
     fb.innerHTML = o.goed ? `<div class="k-fb goed"><p><b>Goed gezien!</b> ${esc(q.uitleg)}</p></div>`
       : `<div class="k-fb fout"><p><b>Het goede antwoord is: ${esc(q.goed)}.</b> ${esc(q.uitleg)}</p><p><button class="on-knop on-knop-rand donker" type="button" id="blKvTerug">Kijk terug vanaf ${kvTijd(q.sec)}</button></p></div>`;
+    kvProbeerTonen(v);
     const t = fb.querySelector('#blKvTerug'); if (t) t.onclick = () => { try { v.currentTime = q.sec; v.play() } catch (y) {} };
   });
   try { blok.querySelector('.bl-kvoptie').focus({ preventScroll: true }) } catch (x) {}
@@ -136,8 +137,13 @@ if (typeof document !== 'undefined') document.addEventListener('play', e => {
   try { stopVoorlezen() } catch (x) {}
   document.querySelectorAll('video').forEach(w => { if (w !== v) try { w.pause() } catch (x) {} });
   const id = v.dataset.uitleg; filmLocalZet(x => { x.b = Object.assign({}, x.b, { [id]: 1 }) });
-  const na = v.parentNode && v.parentNode.querySelector('.bl-filmna'); if (na) na.hidden = false;
+  const na = v.parentNode && v.parentNode.querySelector('.bl-filmna'); if (na && !kvVragen(FILMS && FILMS.perId[id]).length) na.hidden = false;
 }, true);
+// "Probeer er nu zelf een" komt pas na het antwoord op de kijkvraag (zoals in de motorvakken), zodat niemand de vraag overslaat
+function kvProbeerTonen(v){
+  const na = v.parentNode && v.parentNode.querySelector('.bl-filmna'); if (na) na.hidden = false;
+  const l = v.closest && v.closest('#blFilmLaag'), k = l && l.querySelector('#blFilmProbeer'); if (k) k.hidden = false;
+}
 function filmOpen(id, vanVraag){
   const f = FILMS && FILMS.perId[id]; if (!f) return;
   try { stopVoorlezen() } catch (e) {}
@@ -147,7 +153,7 @@ function filmOpen(id, vanVraag){
   laag.setAttribute('role', 'dialog'); laag.setAttribute('aria-modal', 'true'); laag.setAttribute('aria-label', f.titel);
   laag.innerHTML = `<div class="bl-filmvak"><h2>${esc(f.titel)}</h2>
     <video controls playsinline preload="metadata" data-uitleg="${f.id}" poster="${filmUrl(f, '-poster.jpg')}"><source src="${filmUrl(f, '.mp4')}" type="video/mp4"><track kind="captions" srclang="nl" label="Nederlands" src="${filmUrl(f, '.vtt')}" default></video>
-    <div class="k-knoppen">${probeer ? `<button class="on-knop on-knop-actie" type="button" id="blFilmProbeer">Probeer er nu zelf een →</button>` : ''}<button class="on-knop on-knop-rand donker" type="button" id="blFilmSluit">Sluiten</button></div></div>`;
+    <div class="k-knoppen">${probeer ? `<button class="on-knop on-knop-actie" type="button" id="blFilmProbeer"${kvVragen(f).length ? ' hidden' : ''}>Probeer er nu zelf een →</button>` : ''}<button class="on-knop on-knop-rand donker" type="button" id="blFilmSluit">Sluiten</button></div></div>`;
   laag.addEventListener('click', e => { if (e.target === laag) filmSluit() });
   laag._terug = terug; document.body.appendChild(laag); document.body.classList.add('bl-filmopen');
   laag.querySelector('#blFilmSluit').onclick = filmSluit;
