@@ -30,9 +30,9 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
     const voorK=localStorage.getItem('opn-bl'); rond(reeks('water')[0]); const kw=kv();
     uit.kennis=kw.length===2&&kw.some(h=>h==='https://topoopniveau.nl/?groep=5')&&kw.some(h=>h==='https://geschiedenisopniveau.nl/?groep=5');
     rond(reeks('verhalen')[0]); uit.kennisNiet=kv().length===0;
-    uit.kennisBereik=BL_TEKSTEN.filter(t=>!t.toets&&!t.instap).every(t=>kennisVakken(t).every(v=>/^https:\/\/[a-z]+opniveau\.nl\/\?groep=\d+$/.test(v.url)));
+    uit.kennisBereik=BL_TEKSTEN.filter(t=>!t.toets&&!t.instap).every(t=>kennisVakken(t).every(v=>/^https:\/\/([a-z]+opniveau\.nl|op-niveau\.nl\/[a-z-]+)\/\?groep=\d+$/.test(v.url)));
     { const g0=B.groep; B.groep=15; const kb=kennisVakken({thema:'rechtsstaat',niv:10}); B.groep=17; const k6=kennisVakken({thema:'recht',niv:12}); B.groep=g0;
-      uit.kennisKlas=kb.length===1&&/burgerschapopniveau\.nl\/\?groep=12$/.test(kb[0].url)&&k6.length===1&&/groep=14$/.test(k6[0].url) }
+      uit.kennisKlas=kb.length===1&&/op-niveau\.nl\/burgerschap\/\?groep=12$/.test(kb[0].url)&&k6.length===1&&/groep=14$/.test(k6[0].url) }
     uit.kennisNietBewaard=!/topoopniveau|kennis/.test(localStorage.getItem('opn-bl'));
     // nieuws van de maand: kaart bovenaan voor de eigen leesband, na de houdbaarheidsdatum weg (datum hier vastgezet, zodat de test niet verloopt)
     const nws=BL_TEKSTEN.filter(t=>t.nieuws); nws.forEach(t=>t.tot='2999-12-31'); thuis();
