@@ -329,7 +329,7 @@
   "groep": 7,
   "titel": "Verleden tijd met 't kofschip",
   "vragen": [
-   "Gisteren ... ik met mijn broer. (spelen)|speelde|speelte|speelden|42|De ik-vorm van spelen is speel. De l zit niet in 't kofschip. Dus speel plus de: speelde."
+   "Hoe schrijf je de verleden tijd van verhuizen met ik?|Ik verhuisde|Ik verhuiste|Ik verhuisden|57|Van verhuizen haal je -en af. Je houdt een z over. De z zit niet in 't kofschip, dus schrijf je verhuisde."
   ]
  },
  {
@@ -473,7 +473,7 @@
   "groep": 5,
   "titel": "Verwijswoorden",
   "vragen": [
-   "Oma bakt een taart. Ze zet hem in de oven. Waar wijst hem naar?|De taart|Oma|De oven|31|Hem wijst terug naar iets wat eerder genoemd is. Oma bakt een taart. Die zet ze in de oven."
+   "Oma bakt een taart. Ze zet hem in de oven. Naar wie of wat wijst hem?|De taart|Oma|De oven|31|Hem wijst terug naar iets wat eerder genoemd is. Oma bakt een taart. Die zet ze in de oven."
   ]
  },
  {
@@ -1257,6 +1257,240 @@
   "titel": "Wie maakt de wetten?",
   "vragen": [
    "Wie beslist of iemand een wet heeft overtreden?|Een rechter|De Tweede Kamer|De koning|31|De rechterlijke macht spreekt recht. Een rechter beslist of iemand een wet heeft overtreden."
+  ]
+ },
+ {
+  "id": "g3-sprongen",
+  "vak": "rekenen",
+  "groep": 3,
+  "titel": "Sprongen op de getallenlijn",
+  "vragen": [
+   "Je staat op 3. Je springt tien verder. Waar kom je?|13|4|31|27|Van 3 spring je tien verder. Dan kom je bij 13."
+  ]
+ },
+ {
+  "id": "e6-de-weg",
+  "vak": "engels",
+  "groep": 6,
+  "titel": "De weg vragen",
+  "vragen": [
+   "Wat zeg je als je iemand iets wilt vragen?|Excuse me|Thank you|Turn left|5|Excuse me is netjes iets vragen. Thank you is bedanken."
+  ]
+ },
+ {
+  "id": "g3-groter-kleiner",
+  "vak": "rekenen",
+  "groep": 3,
+  "titel": "Groter en kleiner",
+  "vragen": [
+   "Welk getal is kleiner: 4 of 6?|4|6|Ze zijn even groot|9|Vier is minder dan zes. Vier is dus kleiner."
+  ]
+ },
+ {
+  "id": "g3-kalender",
+  "vak": "rekenen",
+  "groep": 3,
+  "titel": "Dagen van de week",
+  "vragen": [
+   "Welke dag komt na woensdag?|donderdag|dinsdag|vrijdag|23|Na woensdag komt donderdag."
+  ]
+ },
+ {
+  "id": "g5-gewicht",
+  "vak": "rekenen",
+  "groep": 5,
+  "titel": "Gram en kilogram",
+  "vragen": [
+   "Hoeveel gram is een halve kilo?|500 gram|50 gram|5000 gram|35|Eén kilo is 1000 gram. De helft daarvan is 500 gram."
+  ]
+ },
+ {
+  "id": "g5-prijs-per-stuk",
+  "vak": "rekenen",
+  "groep": 5,
+  "titel": "Prijs per stuk",
+  "vragen": [
+   "Vier broodjes kosten twee euro. Wat kost één broodje?|50 cent|2 euro|25 cent|28|Twee euro gedeeld door vier is vijftig cent."
+  ]
+ },
+ {
+  "id": "g7-kans",
+  "vak": "rekenen",
+  "groep": 7,
+  "titel": "Kans: zeker, mogelijk, onmogelijk",
+  "vragen": [
+   "Kun je met een gewone dobbelsteen een vier gooien?|Ja, dat is mogelijk|Ja, dat is zeker|Nee, dat is onmogelijk|24|Een vier kan, maar het hoeft niet. Dat noem je mogelijk."
+  ]
+ },
+ {
+  "id": "bs7-reclame",
+  "vak": "burgerschap",
+  "groep": 7,
+  "titel": "Reclame herkennen",
+  "vragen": [
+   "Waarom laat een influencer soms een product zien?|De influencer krijgt er geld of spullen voor|De influencer moet dat van school|De influencer wil je helpen sparen|34|Een influencer krijgt soms geld of spullen. Dan moet erbij staan dat het reclame is."
+  ]
+ },
+ {
+  "id": "g4-verschil",
+  "vak": "rekenen",
+  "groep": 4,
+  "titel": "Het verschil uitrekenen",
+  "vragen": [
+   "Wat is het verschil tussen 15 en 20?|5|35|15|40|Van 15 naar 20 zijn vijf stappen."
+  ]
+ },
+ {
+  "id": "g6-verhoudingen",
+  "vak": "rekenen",
+  "groep": 6,
+  "titel": "Verhoudingen",
+  "vragen": [
+   "1 deel siroop op 4 delen water. Je hebt 20 bekers water. Hoeveel siroop?|5 bekers|4 bekers|16 bekers|44|20 is vijf keer vier. Dus vijf bekers siroop."
+  ]
+ },
+ {
+  "id": "t4-woordbetekenis",
+  "vak": "taal",
+  "groep": 4,
+  "titel": "Wat betekent dat woord?",
+  "vragen": [
+   "Wat is een pup?|Een jonge hond|Een oude kat|Een kleine vis|15|Een pup is een jonge hond. Dat staat in de zin."
+  ]
+ },
+ {
+  "id": "t5-toonloze-e",
+  "vak": "taal",
+  "groep": 5,
+  "titel": "De toonloze e",
+  "vragen": [
+   "Bij welke woorden schrijf je ij in plaats van e?|Woorden op -lijk|Woorden op -ig|Alle woorden met een zachte e|46|Woorden op -lijk schrijf je met ij, zoals vrolijk. Woorden op -ig schrijf je met i."
+  ]
+ },
+ {
+  "id": "g3-zwaar-licht",
+  "vak": "rekenen",
+  "groep": 3,
+  "titel": "Zwaar en licht",
+  "vragen": [
+   "De bakjes gaan even hoog. Wat weet je?|Ze zijn even zwaar|De linker is zwaarder|De rechter is zwaarder|23|Gaan de bakjes even hoog? Dan zijn ze even zwaar."
+  ]
+ },
+ {
+  "id": "n3-weer",
+  "vak": "nt",
+  "groep": 3,
+  "titel": "Het weer",
+  "vragen": [
+   "Wat brengen grijze wolken vaak?|Regen|Zon|Sterren|13|Grijze wolken brengen vaak regen."
+  ]
+ },
+ {
+  "id": "g4-keer-zoveel",
+  "vak": "rekenen",
+  "groep": 4,
+  "titel": "Keer zoveel",
+  "vragen": [
+   "Tim heeft 3. Sara heeft twee keer zoveel. Hoeveel heeft Sara?|6|5|9|15|Twee keer drie is zes."
+  ]
+ },
+ {
+  "id": "e5-weer-maanden",
+  "vak": "engels",
+  "groep": 5,
+  "titel": "Het weer en de maanden",
+  "vragen": [
+   "Hoe schrijf je januari in het Engels?|January|january|Januari|27|In het Engels krijgt een maand een hoofdletter: January."
+  ]
+ },
+ {
+  "id": "n4-gezond",
+  "vak": "nt",
+  "groep": 4,
+  "titel": "Gezond leven",
+  "vragen": [
+   "Hoeveel uur slaap hebben kinderen ongeveer nodig?|Tien uur|Vijf uur|Twintig uur|26|Kinderen hebben ongeveer tien uur slaap nodig."
+  ]
+ },
+ {
+  "id": "g5-tijdsduur",
+  "vak": "rekenen",
+  "groep": 5,
+  "titel": "Hoe lang duurt het?",
+  "vragen": [
+   "Een film begint om zeven uur en duurt twee uur. Wanneer is hij klaar?|Om negen uur|Om acht uur|Om vijf uur|48|Je rekent vooruit. Zeven uur plus twee uur is negen uur."
+  ]
+ },
+ {
+  "id": "g6-hoeken",
+  "vak": "rekenen",
+  "groep": 6,
+  "titel": "Hoeken: recht, scherp en stomp",
+  "vragen": [
+   "Hoe groot is een rechte hoek?|90 graden|45 graden|180 graden|16|Een rechte hoek is negentig graden. Dat is een kwart van een rondje."
+  ]
+ },
+ {
+  "id": "t5-figuurlijk",
+  "vak": "taal",
+  "groep": 5,
+  "titel": "Figuurlijke taal",
+  "vragen": [
+   "Wat betekent: ik heb twee linkerhanden?|Ik ben niet handig|Ik ben linkshandig|Ik heb pijn aan mijn hand|12|Het is figuurlijk. Het betekent dat je niet handig bent."
+  ]
+ },
+ {
+  "id": "bs6-duurzaam",
+  "vak": "burgerschap",
+  "groep": 6,
+  "titel": "Zuinig op de aarde",
+  "vragen": [
+   "Wat betekent recyclen?|Van oud materiaal iets nieuws maken|Afval verbranden|Minder spullen kopen|21|Recyclen is van oud materiaal iets nieuws maken. Zoals nieuw papier van oud papier."
+  ]
+ },
+ {
+  "id": "n3-zintuigen",
+  "vak": "nt",
+  "groep": 3,
+  "titel": "Je vijf zintuigen",
+  "vragen": [
+   "Waarmee ruik je?|Met je neus|Met je tong|Met je oren|11|Je ruikt met je neus."
+  ]
+ },
+ {
+  "id": "g5-symmetrie",
+  "vak": "rekenen",
+  "groep": 5,
+  "titel": "Symmetrie",
+  "vragen": [
+   "Hoeveel spiegelassen heeft een vierkant?|Vier|Twee|Eén|32|Een vierkant heeft vier spiegelassen. Twee rechte en twee schuine."
+  ]
+ },
+ {
+  "id": "g4-tabel-lezen",
+  "vak": "rekenen",
+  "groep": 4,
+  "titel": "Een tabel lezen",
+  "vragen": [
+   "Wat staat in de bovenste rij?|De dagen|De boeken|De namen|11|Boven staan de dagen. Onder staat hoeveel boeken."
+  ]
+ },
+ {
+  "id": "bs6-discriminatie",
+  "vak": "burgerschap",
+  "groep": 6,
+  "titel": "Wat is discriminatie?",
+  "vragen": [
+   "Waar staat dat discriminatie in Nederland niet mag?|In de Grondwet|In het schoolreglement|In de spelregels van voetbal|26|Dat staat in de Grondwet. Gelijke gevallen moet je gelijk behandelen."
+  ]
+ },
+ {
+  "id": "n5-diergroepen",
+  "vak": "nt",
+  "groep": 5,
+  "titel": "Groepen dieren",
+  "vragen": [
+   "Waarmee ademen vissen?|Met kieuwen|Met longen|Met hun huid|30|Vissen ademen met kieuwen."
   ]
  }
 ]
