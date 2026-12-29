@@ -1,0 +1,48 @@
+name: vak-sync
+# Zet de live tak van een vak in zijn map op op-niveau.nl (verhuisplan 24-12).
+# Handmatig per vak (later ook elk uur voor alle vakken in tools/verhuizen/vakken.json).
+on:
+  workflow_dispatch:
+    inputs:
+      vak:
+        description: 'Vak uit tools/verhuizen/vakken.json (leeg = alle)'
+        required: false
+  # Elk uur aanzetten zodra de eerste verhuizing goed is gegaan:
+  # schedule:
+  #   - cron: '17 * * * *'
+permissions:
+  contents: write
+  pages: write
+concurrency: { group: vak-sync, cancel-in-progress: false }
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: claude/project-thread-alvmdi }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Vakken ophalen en kopiëren
+        run: |
+          set -e
+          VAKKEN="${{ github.event.inputs.vak }}"
+          [ -z "$VAKKEN" ] && VAKKEN=$(node -e "console.log(Object.keys(require('./tools/verhuizen/vakken.json')).filter(k=>!k.startsWith('_')).join(' '))")
+          for v in $VAKKEN; do
+            repo=$(node -e "console.log(require('./tools/verhuizen/vakken.json')['$v'].repo)")
+            tak=$(node -e "console.log(require('./tools/verhuizen/vakken.json')['$v'].tak)")
+            rm -rf "/tmp/vak-$v"
+            git clone -q --depth 1 --branch "$tak" "https://github.com/$repo.git" "/tmp/vak-$v"
+            node tools/verhuizen/sync.mjs "$v" "/tmp/vak-$v"
+          done
+      - name: Controles
+        run: node tools/sitecontrole.mjs --snel
+      - name: Vastleggen en publiceren
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "niets veranderd"; exit 0; fi
+          git commit -qm "vak-sync: ${{ github.event.inputs.vak || 'alle vakken' }}"
+          git push origin HEAD:claude/project-thread-alvmdi
+          curl -s -X POST -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages/builds" || true
