@@ -167,6 +167,48 @@
   ],
   "g4-compenseren": [
    "G02.compenseren"
+  ],
+  "g3-sprongen": [
+   "G01.sprongen"
+  ],
+  "g3-groter-kleiner": [
+   "G01.groter"
+  ],
+  "g3-kalender": [
+   "B01.kalender"
+  ],
+  "g5-gewicht": [
+   "M03.gewicht"
+  ],
+  "g5-prijs-per-stuk": [
+   "V03.perstuk"
+  ],
+  "g7-kans": [
+   "B06.kanswoorden"
+  ],
+  "g4-verschil": [
+   "G02.verschil"
+  ],
+  "g6-verhoudingen": [
+   "V04.verhouding"
+  ],
+  "g3-zwaar-licht": [
+   "M01.zwaar"
+  ],
+  "g4-keer-zoveel": [
+   "V02.keerzoveel"
+  ],
+  "g5-tijdsduur": [
+   "M03.tijdsduur"
+  ],
+  "g6-hoeken": [
+   "M04.hoeken"
+  ],
+  "g5-symmetrie": [
+   "M03.symmetrie"
+  ],
+  "g4-tabel-lezen": [
+   "B02.tabel"
   ]
  },
  "taal": {
@@ -260,6 +302,16 @@
   ],
   "t5-ei-ij": [
    "S3.ei-ij"
+  ],
+  "t4-woordbetekenis": [
+   "W2.betekenis",
+   "W2.context"
+  ],
+  "t5-toonloze-e": [
+   "S3.toonloos"
+  ],
+  "t5-figuurlijk": [
+   "W3.figuurlijk"
   ]
  },
  "typen": {
@@ -313,6 +365,15 @@
   ],
   "bs8-machten": [
    "machten.6"
+  ],
+  "bs7-reclame": [
+   "beinvloeding.5"
+  ],
+  "bs6-duurzaam": [
+   "duurzaam.4"
+  ],
+  "bs6-discriminatie": [
+   "discriminatie.4"
   ]
  },
  "lezen": {
@@ -625,6 +686,18 @@
   ],
   "n6-vast-vloeibaar-gas": [
    "S4.fase"
+  ],
+  "n3-weer": [
+   "A1.weer"
+  ],
+  "n4-gezond": [
+   "M2.gezond"
+  ],
+  "n3-zintuigen": [
+   "M1.zintuig"
+  ],
+  "n5-diergroepen": [
+   "D3.dier"
   ]
  },
  "topo": {
@@ -667,6 +740,13 @@
    "G4.vragen",
    "G5.ontkennen",
    "G6.nl-vragen"
+  ],
+  "e6-de-weg": [
+   "M4.weg"
+  ],
+  "e5-weer-maanden": [
+   "W3.weer.betekenis",
+   "W3.maanden.betekenis"
   ]
  },
  "economie": {
