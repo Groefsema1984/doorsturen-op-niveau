@@ -1,0 +1,123 @@
+// Natuur & Techniek op Niveau © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
+// ===== Uitlegfilmpjes =====
+// De filmpjes staan op media.op-niveau.nl/uitleg/films (sinds 29-12; eerder op-niveau.nl/uitleg/films) (één plek voor alle vakken). films.json geeft {id,vak,groep,titel},
+// koppeling.json per vak: film-id -> lijst leerdoel-id's. Lukt het laden niet (offline, nog niet live), dan is er
+// gewoon geen filmknop. Wat het kind bekeken heeft, blijft alleen op dit apparaat (localStorage, nooit naar de server).
+// Adaptief: na 2 fouten op hetzelfde leerdoel in één sessie een kaartje met één zin uitleg en "Bekijk de uitleg"
+// (nooit verplicht, hoogstens 1x per dag per leerdoel). Na het filmpje: een makkelijkere vraag van hetzelfde leerdoel.
+// Natuur & Techniek: zelfde bestand als Rekenen (src/films.js), maar haakt in via wrappers (ui.js is motorbestand en blijft gelijk).
+// testlink (raw.githack.com): films van een testtak van doorsturen-op-niveau, kies met ?filmref=<tak of commit>
+const FILM_TEST=location.hostname==='raw.githack.com'?(new URLSearchParams(location.search).get('filmref')||'claude/project-thread-n6mjf8').replace(/[^\w./-]/g,''):'';
+const FILM_BASIS=FILM_TEST?'https://raw.githack.com/Groefsema1984/doorsturen-op-niveau/'+FILM_TEST+'/uitleg/films/':'https://media.op-niveau.nl/uitleg/films/', FILM_VAK='nt', FILM_SLEUTEL='opn-films-'+FILM_VAK, FILM_FOUTEN=2;
+let FILMS=null;   // null = nog niet geladen, false = niet beschikbaar, anders {lijst,perLd,perId}
+function filmsLaden(){
+  if(FILMS!==null||filmsLaden.bezig||typeof fetch!=='function') return; filmsLaden.bezig=true;
+  const haal=f=>fetch(FILM_BASIS+f,{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject(r.status));
+  Promise.all([haal('films.json'),haal('koppeling.json')]).then(([lijst,kop])=>{
+    const k=(kop&&kop[FILM_VAK])||{}, perLd={}, perId={};
+    const eigen=(Array.isArray(lijst)?lijst:[]).filter(f=>f&&f.vak===FILM_VAK&&/^[a-z0-9-]+$/.test(f.id||'')&&f.titel);
+    eigen.forEach(f=>{ perId[f.id]=f; (Array.isArray(k[f.id])?k[f.id]:[]).forEach(ld=>{ if(LD[ld]) (perLd[ld]=perLd[ld]||[]).push(f) }) });
+    FILMS=eigen.length?{lijst:eigen,perLd,perId}:false;
+  }).catch(()=>{ FILMS=false }).finally(()=>{ filmsLaden.bezig=false; filmKaartVullen(); if(scherm==='films') go('films') });
+}
+const filmLocal=()=>{ try{ return JSON.parse(localStorage.getItem(FILM_SLEUTEL))||{} }catch(e){ return {} } };
+function filmLocalZet(f){ const d=filmLocal(); f(d); try{ localStorage.setItem(FILM_SLEUTEL,JSON.stringify(d)) }catch(e){} }
+const filmDag=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+const filmUrl=(f,ext)=>FILM_BASIS+FILM_VAK+'/'+f.id+ext;
+const filmGroep=niv=>{ const r=(NIVEAUS.find(x=>x.n===(niv||1))||{}).ref||'Groep 3', g=/Groep (\d)/.exec(r), k=/Klas (\d)/.exec(r); return g?+g[1]:k?8+(+k[1]):3 };   // N&T: groep 3-8, klas 1-3 = 9-11
+// bij meer films voor één leerdoel: de film waarvan de groep het dichtst bij het niveau van het leerdoel ligt
+function filmVoorLd(ld){
+  const l=FILMS&&FILMS.perLd[ld]; if(!l||!l.length||!LD[ld]) return null; const g=filmGroep(LD[ld].niv);
+  return l.slice().sort((a,b)=>Math.abs(a.groep-g)-Math.abs(b.groep-g)||a.groep-b.groep)[0];
+}
+// één zin uitleg: de eerste zin van de uitleg van het leerdoel, zonder opmaak
+function filmZin(ld){
+  const t=String((LD[ld]&&LD[ld].uitleg)||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+  const m=t.match(/^.{10,160}?[.!?](\s|$)/); return m?m[0].trim():t.length<=160?t:'';
+}
+// filmNaFout (kaartje in de feedback bij een fout antwoord) staat sinds 29-12 in kijkvraag.js, gedeeld in de zes motorvakken
+// knop bij de leeropdracht van een nieuw leerdoel (vraag.js leeropdrachtHtml)
+function filmBijNieuw(ld){
+  const f=filmVoorLd(ld); if(!f) return '';
+  return `${filmBeeld(f)}`;
+}
+// Het filmpje staat meteen als beeld (poster) in de vraag of de feedback: één tik en het speelt af (wens Sander 25-12).
+// Geen knop en geen los venster meer. Bij afspelen: voorlezen stopt, andere filmpjes pauzeren, "bekeken" lokaal.
+function filmVideo(f){
+  const ot=typeof filmOndertitel!=='function'||filmOndertitel();
+  return `<video class="filmvideo" controls playsinline preload="none" crossorigin="anonymous" data-film="${f.id}" aria-label="Uitlegfilmpje: ${esc(f.titel)}" poster="${filmUrl(f,'-poster.jpg')}"><source src="${filmUrl(f,'.mp4')}" type="video/mp4"><track kind="captions" srclang="nl" label="Nederlands" src="${filmUrl(f,'.vtt')}"${ot?' default':''}></video>`;
+}
+function filmBeeld(f,ld){
+  const probeer=ld&&LD[ld]&&scherm==='quiz'&&typeof SES!=='undefined'&&SES&&SES.soort==='oefen';
+  return `<div class="filmbeeld">${filmVideo(f)}${probeer?`<p class="filmna" hidden><button class="knop klein" type="button" onclick="filmProbeer('${ld}')">Probeer er nu zelf een →</button></p>`:''}</div>`;
+}
+document.addEventListener('play',e=>{
+  const v=e.target; if(!v||!v.dataset||!v.dataset.film) return;
+  try{ if(typeof stopVoorlezen==='function') stopVoorlezen() }catch(x){}
+  document.querySelectorAll('video').forEach(w=>{ if(w!==v) try{ w.pause() }catch(x){} });
+  const id=v.dataset.film; filmLocalZet(x=>{ x.b=Object.assign({},x.b,{[id]:1}) });
+  const na=v.parentNode&&v.parentNode.querySelector('.filmna'); if(na) na.hidden=false;
+},true);
+function filmOpen(id,ld){
+  const f=FILMS&&FILMS.perId[id]; if(!f) return;
+  try{ if(typeof stopVoorlezen==='function') stopVoorlezen() }catch(e){}
+  filmSluit(); const terug=document.activeElement;
+  const probeer=ld&&LD[ld]&&scherm==='quiz'&&typeof SES!=='undefined'&&SES&&SES.soort==='oefen';
+  const laag=document.createElement('div'); laag.className='filmlaag'; laag.id='filmLaag';
+  laag.setAttribute('role','dialog'); laag.setAttribute('aria-modal','true'); laag.setAttribute('aria-label',f.titel);
+  laag.innerHTML=`<div class="filmvak"><h2>${esc(f.titel)}</h2>
+    <video controls playsinline preload="metadata" crossorigin="anonymous" poster="${filmUrl(f,'-poster.jpg')}"><source src="${filmUrl(f,'.mp4')}" type="video/mp4"><track kind="captions" srclang="nl" label="Nederlands" src="${filmUrl(f,'.vtt')}" default></video>
+    <div class="knoppen">${probeer?`<button class="knop" type="button" onclick="filmProbeer('${ld}')">Probeer er nu zelf een →</button>`:''}<button class="knop zacht" type="button" onclick="filmSluit()">Sluiten</button></div></div>`;
+  laag.addEventListener('click',e=>{ if(e.target===laag) filmSluit() });
+  laag._terug=terug; document.body.appendChild(laag); document.body.classList.add('filmopen');
+  const v=laag.querySelector('video'); v.addEventListener('play',()=>filmLocalZet(x=>{ x.b=Object.assign({},x.b,{[id]:1}) }),{once:true});
+  try{ v.focus() }catch(e){}
+}
+function filmSluit(){
+  const l=document.getElementById('filmLaag'); if(!l) return;
+  try{ l.querySelector('video').pause() }catch(e){}
+  l.remove(); document.body.classList.remove('filmopen'); try{ l._terug&&l._terug.focus() }catch(e){}
+}
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&document.getElementById('filmLaag')) filmSluit() });
+// na het filmpje: een makkelijkere vraag van hetzelfde leerdoel (invulsom met de stappen, als het leerdoel die heeft)
+function filmProbeer(ld){
+  filmSluit(); let it; try{ it=maakItem(ld,{trede:2,bron:'film'}) }catch(e){ return }
+  Q={it,keuze:null,klaar:false}; go('quiz');
+}
+// ---- N&T: inhaken zonder motorbestanden te wijzigen ----
+// kaartje na 2 fouten op hetzelfde leerdoel, onder de feedback
+const _toonFeedbackZonderFilm = toonFeedback;
+toonFeedback = function(it,res){ _toonFeedbackZonderFilm(it,res); try{ if(res&&!res.goed){ const h=filmNaFout(it), fb=$('#qfb'); if(h&&fb) fb.insertAdjacentHTML('beforeend',h) } }catch(e){} };
+// knop bij de uitleg vooraf van een onderdeel: een film bij een leerdoel van dat onderdeel en niveau(s)
+function filmBijOnderdeel(dom,sub,niv){
+  if(!FILMS) return ''; const kand=LDS.filter(l=>l.dom===dom&&l.sub===sub&&Math.abs(l.niv-niv)<=1).sort((a,b)=>Math.abs(a.niv-niv)-Math.abs(b.niv-niv));
+  for(const l of kand){ const f=filmVoorLd(l.id); if(f) return `${filmBeeld(f)}` }
+  return '';
+}
+const _introSchermZonderFilm = SCHERMEN.intro;
+SCHERMEN.intro = function(p){ const h=_introSchermZonderFilm(p); try{ const f=p&&filmBijOnderdeel(p.dom,p.sub,p.niv); if(f) return h.replace('</div>\n   <div class="voet">',f+'</div>\n   <div class="voet">') }catch(e){} return h };
+// knop op het dashboard (bij Proefjes en Natuur buiten), zodra de lijst geladen is
+function filmKnop(){ return FILMS?`<button class="knop zacht klein" onclick="go('films')">🎬 Uitlegfilmpjes</button>`:'' }
+setTimeout(()=>{ try{ filmsLaden() }catch(e){} },1200);
+// kaart op het beginscherm (gevuld zodra de lijst geladen is)
+function filmKaartHtml(){
+  if(!FILMS) return '';
+  const g=filmGroep(S&&S.niv), n=FILMS.lijst.filter(f=>f.groep===g).length;
+  return `<div class="kaart"><h3 class="kaartkop">Uitlegfilmpjes</h3><p class="klein" style="margin:0 0 10px">${n?`${n} filmpjes bij jouw niveau.`:'Korte filmpjes die stap voor stap uitleggen hoe het werkt.'}</p><button class="knop zacht klein vol" onclick="go('films')">Bekijk de uitlegfilmpjes</button></div>`;
+}
+function filmKaartVullen(){ const el=document.getElementById('filmKaart'); if(el) el.innerHTML=filmKaartHtml(); const k=document.getElementById('filmKnop'); if(k) k.innerHTML=filmKnop() }
+// de uitlegbibliotheek: filmpjes van het eigen niveau bovenaan, de rest per groep om door te bladeren
+SCHERMEN.films=function(){
+  const kop=`<section class="foto paginakop" style="${foto('fouten')};border-radius:0;min-height:180px"><div class="wrap" style="width:100%;padding-bottom:0"><span class="eyebrow" style="color:var(--acc)">Uitlegfilmpjes</span><h1>Kijk hoe het werkt</h1></div></section>`;
+  if(FILMS===null){ filmsLaden(); return kop+`<div class="wrap smal"><div class="kaart"><p>Even laden…</p></div></div>` }
+  if(!FILMS) return kop+`<div class="wrap smal"><div class="kaart"><p>De filmpjes zijn nu niet te laden. Probeer het later nog eens.</p><button class="knop zacht" onclick="go('home')">Terug</button></div></div>`;
+  const b=filmLocal().b||{}, g=filmGroep(S&&S.niv);
+  const tegel=f=>`<div class=\"filmtegel\">${filmVideo(f)}<span><b>${esc(f.titel)}</b>${b[f.id]?'<small>✓ bekeken</small>':''}</span></div>`;
+  const groepen=[...new Set(FILMS.lijst.map(f=>f.groep))].sort((x,y)=>Math.abs(x-g)-Math.abs(y-g)||x-y);
+  const naam=x=>x<=8?'groep '+x:'klas '+(x-8);
+  const blok=x=>{ const l=FILMS.lijst.filter(f=>f.groep===x); return `<div class="filmrij">${l.map(tegel).join('')}</div>` };
+  const eigen=groepen[0];
+  return kop+`<div class="wrap smal"><div class="kaart"><h3 class="kaartkop">${eigen===g?'Bij jouw niveau':'Het dichtst bij jouw niveau'} <span class="zacht">(${naam(eigen)})</span></h3>${blok(eigen)}</div>
+    ${groepen.slice(1).map(x=>`<details class="kaart"><summary class="kaartkop">${naam(x)}</summary>${blok(x)}</details>`).join('')}
+    <p><button class="knop zacht" onclick="go('home')">Terug</button></p></div>${VOET()}`;
+};
