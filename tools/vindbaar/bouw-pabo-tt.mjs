@@ -151,7 +151,7 @@ for (const [vi, V] of VAKKEN.entries()) {
 <meta property="og:title" content="${esc(V.titel)}">
 <meta property="og:description" content="${esc(V.omschr)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE}huisstijl/logo/png/og-algemeen.png">
+<meta property="og:image" content="${SITE}huisstijl/logo/png/og-algemeen-v2.png">
 <meta name="theme-color" content="#0C1D48">
 ${STIJL}<script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>

@@ -45,7 +45,7 @@ function kop(diepte, titel, omschrijving, url, ld) {
 <meta property="og:description" content="${esc(omschrijving)}">
 <meta property="og:url" content="${url}">
 <meta property="og:type" content="article">
-<meta property="og:image" content="${SITE}huisstijl/logo/png/og-algemeen.png">
+<meta property="og:image" content="${SITE}huisstijl/logo/png/og-algemeen-v2.png">
 <meta name="theme-color" content="#0C1D48">
 <link rel="icon" href="${p}huisstijl/logo/icoon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${p}huisstijl/logo/png/icoon-vierkant-180.png">

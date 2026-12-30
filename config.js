@@ -1,6 +1,8 @@
 // Instellingen van de ouderomgeving. Deze waarden zijn openbaar (de anon-sleutel mag in de browser staan;
 // de beveiliging zit in Row Level Security en in de serverfuncties). Leeg = de omgeving is nog niet live.
 window.OPNIVEAU = {
+  // Nieuwjaarsactie (Sander 30-12): t/m 31-1-2027 krijgt elke gewone aanmelding 30 dagen gratis (maandcode NIEUWJAAR, ouder ziet geen code). Na de datum vanzelf weer de gewone aanmelding.
+  actie: { code: 'NIEUWJAAR', tot: '2027-01-31', kop: 'Nieuwjaarsactie: 30 dagen gratis', tekst: 'Meld u aan vóór 1 februari en uw kinderen oefenen 30 dagen lang met alle vakken van Compleet op Niveau. U betaalt niets en geeft geen bankrekening op. Na 30 dagen stopt het vanzelf, tenzij u zelf kiest om verder te gaan.' },
   supabaseUrl: 'https://pgdnappzbdlukhtjpkhk.supabase.co',   // project Op Niveau (EU, Ierland)
   supabaseAnonKey: 'sb_publishable_YJh51gvIeYXdC2mkO5r-sA_Py5yhB4I',   // openbare publishable key
   // Programma's die de site laat zien (aanmelden, prijzen, portaal). Nog niet gelanceerde apps staan er niet in.

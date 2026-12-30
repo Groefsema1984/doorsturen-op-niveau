@@ -209,6 +209,12 @@
   ],
   "g4-tabel-lezen": [
    "B02.tabel"
+  ],
+  "g5-recept": [
+   "V03.recept"
+  ],
+  "g3-lengte": [
+   "M01.lengte"
   ]
  },
  "taal": {
@@ -312,6 +318,27 @@
   ],
   "t5-figuurlijk": [
    "W3.figuurlijk"
+  ],
+  "t5-verdubbelen": [
+   "S3.verdubbelen"
+  ],
+  "t5-woordvorming": [
+   "W3.vorming"
+  ],
+  "t5-hoofdzaak": [
+   "L3.hoofdzaak"
+  ],
+  "t6-woordrelaties": [
+   "W4.relaties"
+  ],
+  "t6-verwarren": [
+   "W4.verwar"
+  ],
+  "t6-verbanden": [
+   "L4.verbanden"
+  ],
+  "t6-kritisch-lezen": [
+   "L4.kritisch"
   ]
  },
  "typen": {
@@ -374,6 +401,22 @@
   ],
   "bs6-discriminatie": [
    "discriminatie.4"
+  ],
+  "bs5-online": [
+   "online.3"
+  ],
+  "bs4-normen": [
+   "normen.2",
+   "basiswaarden.2"
+  ],
+  "bs5-samen-praten": [
+   "dialoog.3"
+  ],
+  "bs6-wat-is-nieuws": [
+   "nieuws.4"
+  ],
+  "bs4-meedoen": [
+   "meedoen.2"
   ]
  },
  "lezen": {
@@ -633,6 +676,21 @@
   ],
   "v3-zebrapad": [
    "1L3"
+  ],
+  "v4-gordel": [
+   "1S2"
+  ],
+  "v6-haaientanden": [
+   "2V2"
+  ],
+  "v5-verkeerslichten": [
+   "2B2"
+  ],
+  "v4-fiets-in-orde": [
+   "1F1"
+  ],
+  "v4-gezien-worden": [
+   "1S1"
   ]
  },
  "nt": {
@@ -698,6 +756,15 @@
   ],
   "n5-diergroepen": [
    "D3.dier"
+  ],
+  "n3-licht": [
+   "K1.licht"
+  ],
+  "n4-onderzoeken": [
+   "T2.onderzoek"
+  ],
+  "n7-krachten": [
+   "K5.kracht"
   ]
  },
  "topo": {
@@ -747,6 +814,13 @@
   "e5-weer-maanden": [
    "W3.weer.betekenis",
    "W3.maanden.betekenis"
+  ],
+  "e4-familie": [
+   "W2.familie.horen",
+   "W2.familie.zin"
+  ],
+  "e7-gevoelens": [
+   "W5.gevoel.betekenis"
   ]
  },
  "economie": {
