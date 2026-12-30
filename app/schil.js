@@ -580,6 +580,9 @@ function schilUitleg(){
 }
 // Jaaroverzicht 2026: de tegel staat er vanaf 20 december (eerder alleen via ?nj=1 of #nieuwjaar, om te bekijken)
 const NJ_VANAF = new Date(2026, 11, 20);
+// Kerstspecial en jaaroverzicht staan uit (Sander 30-12: "afgelopen, vol inzetten op onze producten"). Code en vragen blijven
+// bewaard voor volgend jaar: zet dit dan weer op true. De oefentoets groep 8 staat hier los van.
+const SCHIL_SPECIALS_AAN = false;
 function schilNieuwjaar(){
   if (!(SPECIALS.nieuwjaar.vragen.length && (new Date() >= NJ_VANAF || /[?&](nj=1|van=nieuwjaar)/.test(location.search)))) return '';
   const n = kLaad(SPECIALS.nieuwjaar.sleutel).niv;
@@ -791,7 +794,7 @@ function schilScherm(){
   if (schilSlimVerder(OPEN)) return;
   const slimKlaar = schilSlimKlaar();
   // in de demo voor scholen staan de vakken vooraan; kerst- en nieuwjaarsquiz onder de vakken
-  const DM = !!schilDemo(), feest = `<div class="${vanNj ? 's-uitgelicht' : ''}">${schilNieuwjaar()}</div>
+  const DM = !!schilDemo(), feest = !SCHIL_SPECIALS_AAN ? '' : `<div class="${vanNj ? 's-uitgelicht' : ''}">${schilNieuwjaar()}</div>
     <div class="${van ? 's-uitgelicht' : ''}">${schilKerst()}</div>`;
   app(`${schilDemoBalk()}<section class="s-welkom"><h1 id="sKop">Alle vakken</h1><p class="zacht">Kies wat je wilt doen.</p>${schilGroepBlok()}</section>
     ${schilWebappLet(OPEN)}
@@ -806,14 +809,14 @@ function schilScherm(){
       ${open && schilPastBijGroep(v, schilGroep()) ? `<span class="s-slimvakrij"><a class="s-slimvak" href="${esc(schilVakUrl(OPEN[v.id], schilVakRest(v.id) || true))}">${schilKlokSvg()}<span>${schilVakRest(v.id) ? `${esc(v.naam)}: speel nog ${schilMinuten(schilVakRest(v.id))} <span class="s-nw">voor een ster</span>` : schilVakGeschat(v.id) ? `${esc(v.naam)}: ga verder <span class="s-nw">voor je ster</span>` : `Slimme Start ${esc(v.naam)} <span class="s-nw">· 15 minuten</span>`}</span></a>${schilVakSter(v.id, v.naam)}</span>${schilVakFeest === v.id ? `<span class="s-vakfeest" id="sVakFeest" role="status" tabindex="-1">🎉 Goed gedaan! Je hebt een kwartier geoefend.</span>` : ''}` : ''}</div>` }).join('')}</div>
     ${DM ? feest : ''}
     <p class="s-privacy"><button class="s-watis" id="sPrivacy">Wat gebeurt er met jouw gegevens?</button></p>
-    ${kerstVoet()}`);
+    ${SCHIL_SPECIALS_AAN ? kerstVoet() : ''}`);
   $('#sPrivacy').onclick = schilPrivacy;
   schilStandOphalen();
   schilKoppelKnop();
   const gk = $('#sGroepKies'); if (gk) schilGroepKlik(gk);
   const gw = $('#sGroepWijzig'); if (gw) gw.onclick = schilGroepWijzig;
   let tik = 0, tikT = 0; $('#sKop').onclick = () => { const nu = Date.now(); tik = nu - tikT < 800 ? tik + 1 : 1; tikT = nu; if (tik >= 5) { tik = 0; schilMakerVraag() } };
-  $('#sKerst').onclick = () => { location.hash = 'kerst' };
+  const ke = $('#sKerst'); if (ke) ke.onclick = () => { location.hash = 'kerst' };
   if (slimKlaar) { const k = $('#sSlimFeest') || $('#sVakFeest'); if (k) { k.focus(); if (k.id === 'sVakFeest') k.scrollIntoView({ block: 'center' }) } schilSlimVan = ''; schilVakFeest = '' }
   const nj = $('#sNieuwjaar'); if (nj) nj.onclick = () => { location.hash = 'nieuwjaar' };
   const w = $('#sWatIs'); if (w) w.onclick = schilUitleg;
@@ -1013,7 +1016,7 @@ if (schilGeinstalleerd()) { const a = document.querySelector('.app-site'); if (a
 if (winkelApp()) document.documentElement.classList.add('winkel')
 function route(){
   schilSluit();
-  const sp = /^#(kerst|nieuwjaar|tieners)$/.exec(location.hash);
+  const sp = SCHIL_SPECIALS_AAN && /^#(kerst|nieuwjaar|tieners)$/.exec(location.hash);
   document.body.classList.remove('k-klas');
   if (sp) { kiesSpecial(sp[1]); if (!SES) kerstIntro() } else { SES = null; kiesSpecial('kerst'); schilSchermVeilig() }
 }
