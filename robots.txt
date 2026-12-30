@@ -39,4 +39,17 @@ Allow: /
 Disallow: /beheer.html
 Disallow: /account.html
 
+# Voorbeeld bij gedeelde links op Facebook en WhatsApp (thread 27): de aanmeldpagina mag worden opgehaald; noindex in account.html houdt hem uit zoekmachines
+User-agent: facebookexternalhit
+Allow: /
+Disallow: /beheer.html
+
+User-agent: Facebot
+Allow: /
+Disallow: /beheer.html
+
+User-agent: WhatsApp
+Allow: /
+Disallow: /beheer.html
+
 Sitemap: https://op-niveau.nl/sitemap.xml
