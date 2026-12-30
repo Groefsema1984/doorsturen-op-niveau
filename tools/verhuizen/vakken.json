@@ -16,5 +16,12 @@
     "map": "natuur-en-techniek",
     "oud": "natuurentechniekopniveau.nl",
     "live": true
+  },
+  "verkeer": {
+    "repo": "Groefsema1984/VerkeeropNiveau",
+    "tak": "main",
+    "map": "verkeer",
+    "oud": "verkeeropniveau.nl",
+    "live": false
   }
 }
