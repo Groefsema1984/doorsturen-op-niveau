@@ -1,0 +1,65 @@
+/* ===== Groep 3 en 4 uitgebreid (implementatievoorstel punt 5, 14-12-2026) =====
+   Elke les van niveau 1 krijgt minstens 20 vragen. Vooral waar/niet waar, volgorde, meer goede antwoorden en tikken,
+   zodat er weinig meerkeuze bij komt. Korte zinnen voor beginnende lezers. Geen feit dat al in een andere vraag van
+   dit niveau staat (tweelingregel). Zelfde opbouw als VARIA (zie inhoud-varia.js). */
+const GROEP34 = {
+  '1L1': [
+    { k: 'g1', t: 'mk', v: 'Een auto heeft witte lampen achter aan. Wat gaat hij doen?', o: ['Achteruitrijden', 'Naar voren wegrijden', 'Linksaf slaan'], a: 0, u: 'Witte lampen achter betekenen: deze auto rijdt achteruit. Blijf uit de buurt.' },
+    { k: 'g2', t: 'volg', v: 'Er staat een auto helemaal op de stoep. Zet in de goede volgorde.', o: ['Stop vlak voor de auto', 'Kijk of er verkeer aankomt', 'Loop er met een boog omheen', 'Ga meteen weer op de stoep'], u: 'Eerst stoppen en kijken. Is het veilig? Loop met een boog om de auto. Ga dan snel terug naar de stoep.' },
+    { k: 'g3', t: 'mm', v: 'Wie horen er op de stoep? Kies alles wat klopt.', o: ['Een moeder met een kinderwagen', 'Een man met zijn hond', 'Een kind dat naar school loopt', 'Een auto die hard rijdt'], a: [0, 1, 2], u: 'De stoep is voor mensen die lopen. Auto\'s rijden op de straat.' },
+    { k: 'g4', t: 'in', v: 'De rand tussen stoep en straat heet de …', sub: 'Typ één woord.', a: ['stoeprand'], getal: false, u: 'Dat is de stoeprand. Daar stop je altijd voor je oversteekt.' },
+    { k: 'g5', t: 'wn', v: 'Is de straat druk? Geef dan een grote mens een hand.', a: true, u: 'Met een hand blijf je dicht bij elkaar. Zo loop je niet zomaar de straat op.' },
+    { k: 'g6', t: 'mk', v: 'Wie mogen op een voetpad?', o: ['Voetgangers', 'Auto\'s', 'Brommers'], a: 0, u: 'Een voetpad is alleen voor mensen die lopen.' },
+    { k: 'g7', t: 'klik', v: 'Er is een fietspad. Tik op het kind dat goed loopt.', wat: 'het kind dat goed loopt', beeld: { weg: { fietspad: true, wie: [{ l: 'A', soort: 'voetganger', x: 250, baan: 'fietspad', richting: 'w' }, { l: 'B', soort: 'voetganger', x: 120, baan: 'stoep', richting: 'o' }, { soort: 'fiets', x: 60, baan: 'fietspad', richting: 'o' }] } }, a: 'B', u: 'B loopt op de stoep. A loopt op het fietspad. Daar komt een fietser aan.' },
+    { k: 'g8', t: 'pl', v: 'De stoep is smal. Hoe loop je met een vriendje?', beelden: [{ weg: { kader: [80, 14, 260, 143], wie: [{ soort: 'voetganger', x: 180, baan: 'stoep-boven', richting: 'o', jij: true }, { soort: 'voetganger', x: 215, baan: 'stoep-boven', richting: 'o', kleur: '#C8651A' }, { soort: 'auto', x: 125, baan: 'links', richting: 'w' }] } }, { weg: { kader: [80, 14, 260, 143], wie: [{ soort: 'voetganger', x: 200, baan: 'stoep-boven', richting: 'o', kleur: '#C8651A' }, { soort: 'voetganger', x: 200, baan: 'links', dy: -14, richting: 'o', jij: true }, { soort: 'auto', x: 300, baan: 'links', richting: 'w' }] } }], a: 0, u: 'Achter elkaar past iedereen op de stoep. Niemand loopt dan op straat.' },
+  ],
+  '1L2': [
+    { k: 'g1', t: 'mk', v: 'Er komt een snelle auto aan. Wanneer steek je over?', o: ['Als hij voorbij is', 'Snel voor hem langs', 'Als hij toetert'], a: 0, u: 'Rijdt een auto hard? Dan stopt hij pas laat. Wacht tot hij voorbij is.' },
+    { k: 'g2', t: 'mk', v: 'Je steekt over. Op wie let je?', o: ['Op al het verkeer', 'Alleen op auto\'s', 'Alleen op bussen'], a: 0, u: 'Let ook op fietsers en brommers. Een fietser kan heel snel zijn.' },
+    { k: 'g3', t: 'mk', v: 'Je steekt over. Wat doe je met je telefoon?', o: ['Je stopt hem weg', 'Je kijkt erop', 'Je belt even'], a: 0, u: 'Bij het oversteken let je op het verkeer. Dus je stopt je telefoon weg.' },
+    { k: 'g4', t: 'in', v: 'Je wilt oversteken. Je kijkt en je … of er iets komt.', sub: 'Typ één woord.', a: ['luistert', 'luister'], getal: false, u: 'Kijken én luisteren. Soms hoor je een auto al eerder.' },
+    { k: 'g5', t: 'wn', v: 'Een grote vrachtwagen rijdt voorbij. Daarachter kan nog een auto komen.', a: true, u: 'Achter een vrachtwagen zie je niets aankomen. Wacht tot hij weg is en kijk opnieuw.' },
+    { k: 'g6', t: 'wn', v: 'Een auto knippert met een oranje lampje. Hij gaat misschien afslaan.', a: true, u: 'Het oranje knipperlicht betekent: ik ga afslaan. Let extra goed op die auto.' },
+    { k: 'g7', t: 'wn', v: 'Een elektrische auto hoor je bijna niet aankomen.', a: true, u: 'Elektrische auto\'s maken weinig geluid. Kijk dus goed, ook als je niets hoort.' },
+  ],
+  '1L3': [
+    { k: 'g1', t: 'pl', v: 'Op welk plaatje zie je een zebrapad?', beelden: [{ weg: { zebra: 220, wie: [{ soort: 'auto', x: 90, baan: 'rechts' }] } }, { weg: { wie: [{ soort: 'auto', x: 90, baan: 'rechts' }] } }, { weg: { parkeren: true, wie: [{ soort: 'auto', x: 160, baan: 'parkeer' }, { soort: 'auto', x: 90, baan: 'rechts' }] } }], a: 0, u: 'Een zebrapad heeft witte strepen. Ze lijken op een zebra.' },
+    { k: 'g2', t: 'volg', v: 'Je steekt over bij een voetgangerslicht. Zet in de goede volgorde.', o: ['Druk op de knop', 'Wacht tot het licht groen is', 'Kijk of de auto\'s stoppen', 'Steek over'], u: 'Eerst op de knop drukken. Dan wachten op groen. Kijk dan of de auto\'s echt stoppen. Pas dan steek je over.' },
+    { k: 'g3', t: 'wn', v: 'Er zijn twee rijstroken. Eén auto stopt voor het zebrapad. Je kijkt ook naar de andere strook.', a: true, u: 'Op de andere strook komt misschien een auto. Die ziet jou soms niet.' },
+    { k: 'g4', t: 'pl', v: 'Je wilt oversteken bij het zebrapad. Waar wacht je?', beelden: [{ weg: { kader: [70, 14, 280, 140], zebra: 220, wie: [{ soort: 'voetganger', x: 220, baan: 'stoep-boven', richting: 's', jij: true }, { soort: 'auto', x: 90, baan: 'rechts' }] } }, { weg: { kader: [70, 14, 280, 140], zebra: 220, wie: [{ soort: 'voetganger', x: 220, baan: 'links', richting: 's', jij: true }, { soort: 'auto', x: 90, baan: 'rechts' }] } }], a: 0, u: 'Op de stoep ben je veilig. Stoppen de auto\'s? Dan loop je de strepen op.' },
+    { k: 'g5', t: 'wn', v: 'Je hebt groen licht. Een auto die afslaat, moet jou laten oversteken.', a: true, u: 'Afslaande auto\'s moeten wachten tot jij over bent. Kijk wel altijd of ze dat ook doen.' },
+    { k: 'g6', t: 'wn', v: 'Je staat bij het zebrapad op de stoep. Een auto moet jou dan al laten gaan.', a: true, u: 'Wil je oversteken? Dan moet een auto al stoppen. Maar kijk eerst of hij het echt doet.' },
+    { k: 'g7', t: 'wn', v: 'Wil iemand bij een zebrapad oversteken? Dan moet een bus ook stoppen.', a: true, u: 'Een bus moet stoppen, net als een auto. Een tram moet ook stoppen.' },
+  ],
+  '1S1': [
+    { k: 'g1', t: 'wn', v: 'Een chauffeur ziet niet alles rond zijn vrachtwagen.', a: true, u: 'Naast en voor de wagen ziet hij weinig. Blijf daar ver vandaan.' },
+    { k: 'g2', t: 'wn', v: 'Met een capuchon op zie je opzij minder.', a: true, u: 'Een capuchon zit voor je oren en ogen. Draai je hoofd dus extra goed.' },
+    { k: 'g3', t: 'mk', v: 'Je hebt muziek op. Wat hoor je dan slecht?', o: ['Het verkeer', 'Je muziek', 'Niets, je hoort alles'], a: 0, u: 'Dan hoor je geen auto of fietsbel. Doe je oortjes uit in het verkeer.' },
+    { k: 'g4', t: 'mm', v: 'Wat kun je horen in het verkeer? Kies alles wat klopt.', o: ['Een sirene van een ambulance', 'Een fietsbel', 'Een auto die toetert', 'Een reflector'], a: [0, 1, 2], u: 'Een sirene, bel en toeter hoor je. Een reflector hoor je niet: die zie je.' },
+    { k: 'g5', t: 'volg', v: 'Je hoort een sirene. Zet in de goede volgorde.', o: ['Stop en blijf op de stoep', 'Kijk waar het geluid vandaan komt', 'Wacht tot de auto met zwaailicht voorbij is'], u: 'Eerst stoppen. Dan kijken waar het geluid is. Wacht tot de ambulance of brandweer voorbij is.' },
+    { k: 'g6', t: 'wn', v: 'Een kind is kleiner dan een auto. Daardoor zien bestuurders een kind minder snel.', a: true, u: 'Kinderen zijn klein. Een bestuurder ziet jou daardoor soms pas laat.' },
+    { k: 'g7', t: 'wn', v: 'Laag zonlicht kan een bestuurder verblinden. Dan ziet hij jou slecht.', a: true, u: 'Schijnt de zon in zijn ogen? Dan ziet de bestuurder bijna niets. Wacht dus extra goed.' },
+    { k: 'g8', t: 'wn', v: 'Bestuurders letten niet altijd goed op. Daarom let jij zelf ook goed op.', a: true, u: 'Iedereen maakt weleens een fout. Als jij goed oplet, ben je veiliger.' },
+  ],
+  '1S2': [
+    { k: 'g1', t: 'wn', v: 'Je schreeuwt niet in de auto. Zo kan de bestuurder goed opletten.', a: true, u: 'De bestuurder moet op de weg letten. Rustig zijn in de auto is veilig.' },
+    { k: 'g2', t: 'pl', v: 'Je stapt uit de bus. Welk plaatje is veilig?', beelden: [{ weg: { kader: [100, 24, 280, 150], bushalte: 180, wie: [{ soort: 'bus', x: 235, baan: 'rechts', richting: 'o' }, { soort: 'voetganger', x: 160, baan: 'stoep', richting: 'n', jij: true }] } }, { weg: { kader: [100, 24, 280, 150], bushalte: 180, wie: [{ soort: 'bus', x: 235, baan: 'rechts', richting: 'o' }, { soort: 'voetganger', x: 300, baan: 'rechts', richting: 'n', jij: true }, { soort: 'auto', x: 330, baan: 'links', richting: 'w' }] } }], a: 0, u: 'Voor of achter de bus zie je weinig. Wacht op de stoep. Steek pas over als de bus weg is.' },
+    { k: 'g3', t: 'volg', v: 'Je gaat met de bus. Zet in de goede volgorde.', o: ['Wachten bij de halte', 'Instappen als de bus stilstaat', 'Gaan zitten of je vasthouden', 'Op de knop drukken voor je halte'], u: 'Wacht bij de halte. Stap in als de bus stilstaat. Zit of houd je vast. Druk op tijd op de knop.' },
+    { k: 'g4', t: 'wn', v: 'Een autostoeltje past bij je lengte en gewicht.', a: true, u: 'Is het stoeltje te groot of te klein? Dan beschermt het je slecht.' },
+    { k: 'g5', t: 'mm', v: 'Je stapt uit de auto. Wat doe je? Kies alles wat klopt.', o: ['Eerst kijken of er een fietser aankomt', 'Wachten tot de auto stilstaat', 'De deur voorzichtig openen', 'De deur snel wijd openzwaaien'], a: [0, 1, 2], u: 'Een fietser kan zomaar tegen de deur rijden. Kijk eerst en open de deur rustig.' },
+    { k: 'g6', t: 'wn', v: 'Je wilt iets pakken in de auto. Dan mag je gordel even los.', a: false, u: 'Je gordel blijft om zolang de auto rijdt. Vraag of iemand het voor je pakt.' },
+    { k: 'g7', t: 'wn', v: 'In de bus houd je je tas vast.', a: true, u: 'Een tas in het gangpad is gevaarlijk. Iemand kan erover vallen.' },
+    { k: 'g8', t: 'wn', v: 'Remt de auto hard? Dan vliegen losse spullen door de auto.', a: true, u: 'Leg spullen in de kofferbak. Of zet ze goed vast. Dan kunnen ze niemand raken.' },
+  ],
+  '1F1': [
+    { k: 'g1', t: 'wn', v: 'Kun je met je tenen bij de grond? Dan staat je zadel goed.', a: true, u: 'Raken je tenen de grond vanaf je zadel? Dan kun je snel stoppen en staan.' },
+    { k: 'g2', t: 'wn', v: 'Met een lekke band kun je gewoon fietsen.', a: false, u: 'Met een lekke band stuur je slecht. Laat hem eerst maken.' },
+    { k: 'g3', t: 'wn', v: 'Een sjaal kan in je spaken komen.', a: true, u: 'Stop je sjaal goed weg. Anders raakt hij vast en val je.' },
+    { k: 'g4', t: 'volg', v: 'Je gaat wegfietsen. Zet in de goede volgorde.', o: ['Naast je fiets staan', 'Kijken of er verkeer aankomt', 'Opstappen', 'Wegfietsen'], u: 'Eerst kijken, dan pas opstappen en wegrijden.' },
+    { k: 'g5', t: 'wn', v: 'Je tas hoort achterop of in een fietstas.', a: true, u: 'Een tas aan je stuur raakt je wiel. Achterop is veilig.' },
+    { k: 'g6', t: 'wn', v: 'Een fietshelm beschermt je hoofd als je valt.', a: true, u: 'Een helm vangt de klap op. Zet hem goed vast onder je kin.' },
+    { k: 'g7', t: 'mm', v: 'Wat kan er kapotgaan aan je fiets? Kies alles wat klopt.', o: ['De band', 'De ketting', 'De remmen', 'De stoeprand'], a: [0, 1, 2], u: 'Band, ketting en remmen kunnen kapotgaan. De stoeprand hoort niet bij je fiets.' },
+    { k: 'g8', t: 'wn', v: 'Kun je niet goed bij de trappers? Dan is je fiets te groot.', a: true, u: 'Een te grote fiets stuur je slecht. Kies een fiets die bij je past.' },
+  ],
+};
+for (const [ld, lijst] of Object.entries(GROEP34)) VARIA[ld] = (VARIA[ld] || []).concat(lijst);
