@@ -330,6 +330,15 @@
   ],
   "t6-woordrelaties": [
    "W4.relaties"
+  ],
+  "t6-verwarren": [
+   "W4.verwar"
+  ],
+  "t6-verbanden": [
+   "L4.verbanden"
+  ],
+  "t6-kritisch-lezen": [
+   "L4.kritisch"
   ]
  },
  "typen": {
@@ -399,6 +408,15 @@
   "bs4-normen": [
    "normen.2",
    "basiswaarden.2"
+  ],
+  "bs5-samen-praten": [
+   "dialoog.3"
+  ],
+  "bs6-wat-is-nieuws": [
+   "nieuws.4"
+  ],
+  "bs4-meedoen": [
+   "meedoen.2"
   ]
  },
  "lezen": {
@@ -670,6 +688,9 @@
   ],
   "v4-fiets-in-orde": [
    "1F1"
+  ],
+  "v4-gezien-worden": [
+   "1S1"
   ]
  },
  "nt": {
@@ -738,6 +759,12 @@
   ],
   "n3-licht": [
    "K1.licht"
+  ],
+  "n4-onderzoeken": [
+   "T2.onderzoek"
+  ],
+  "n7-krachten": [
+   "K5.kracht"
   ]
  },
  "topo": {
@@ -791,6 +818,9 @@
   "e4-familie": [
    "W2.familie.horen",
    "W2.familie.zin"
+  ],
+  "e7-gevoelens": [
+   "W5.gevoel.betekenis"
   ]
  },
  "economie": {

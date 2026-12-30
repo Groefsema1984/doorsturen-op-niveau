@@ -1618,5 +1618,95 @@
   "vragen": [
    "Wat is een norm?|Hoe we met elkaar omgaan|Een regel die in de wet staat|Een straf als je iets fout doet|22|Een norm zegt hoe we met elkaar omgaan. Zo is het fijn voor iedereen."
   ]
+ },
+ {
+  "id": "t6-verwarren",
+  "vak": "taal",
+  "groep": 6,
+  "titel": "Woorden die je verwart",
+  "vragen": [
+   "Welke zin is goed?|Ik zet de beker op tafel|Ik zit de beker op tafel|25|Je doet iets met de beker. Dan gebruik je zetten."
+  ]
+ },
+ {
+  "id": "t6-verbanden",
+  "vak": "taal",
+  "groep": 6,
+  "titel": "Signaal van een verband",
+  "vragen": [
+   "Welke woorden zeggen waarom iets gebeurt?|Omdat en doordat|Dus en daardoor|Maar en toch|12|Omdat en doordat zeggen waarom iets gebeurt. Dat is de oorzaak."
+  ]
+ },
+ {
+  "id": "bs5-samen-praten",
+  "vak": "burgerschap",
+  "groep": 5,
+  "titel": "Samen praten, ook als je het oneens bent",
+  "vragen": [
+   "Wat doe je eerst als iemand iets anders vindt?|Je luistert naar de ander|Je zegt meteen wat jij denkt|Je probeert de ander snel over te halen|17|Eerst luister je en laat je de ander uitpraten. Daarna zeg jij wat je denkt."
+  ]
+ },
+ {
+  "id": "bs6-wat-is-nieuws",
+  "vak": "burgerschap",
+  "groep": 6,
+  "titel": "Wat is nieuws?",
+  "vragen": [
+   "Wat doen journalisten?|Ze zoeken uit wat er echt gebeurd is|Ze schrijven alleen hun eigen mening op|Ze bedenken spannende verhalen|46|Journalisten zoeken uit wat er echt gebeurd is."
+  ]
+ },
+ {
+  "id": "bs4-meedoen",
+  "vak": "burgerschap",
+  "groep": 4,
+  "titel": "Meedoen in de klas",
+  "vragen": [
+   "Wat doe je als iemand iets niet snapt?|Je helpt die ander|Je zegt het antwoord voor|Je wacht tot de juf komt|10|Snapt iemand iets niet? Dan help je die ander."
+  ]
+ },
+ {
+  "id": "t6-kritisch-lezen",
+  "vak": "taal",
+  "groep": 6,
+  "titel": "Kritisch lezen",
+  "vragen": [
+   "Welke woorden wijzen vaak op een mening?|Mooi, leuk en beste|Meter, kilo en liter|Omdat, want en dus|33|Woorden als mooi, leuk en beste wijzen vaak op een mening."
+  ]
+ },
+ {
+  "id": "n4-onderzoeken",
+  "vak": "nt",
+  "groep": 4,
+  "titel": "Onderzoek doen",
+  "vragen": [
+   "Wat gebeurde er met de appel in het water?|Hij bleef drijven|Hij zonk naar de bodem|Hij werd zacht|23|De appel bleef drijven. Dat schrijf je op."
+  ]
+ },
+ {
+  "id": "v4-gezien-worden",
+  "vak": "verkeer",
+  "groep": 4,
+  "titel": "Goed gezien worden",
+  "vragen": [
+   "Wat doen de strepen op een hesje?|Ze kaatsen licht terug|Ze geven zelf licht|Ze maken geluid als er een auto komt|16|De strepen op een hesje kaatsen licht terug."
+  ]
+ },
+ {
+  "id": "n7-krachten",
+  "vak": "nt",
+  "groep": 7,
+  "titel": "Krachten",
+  "vragen": [
+   "Wat doet wrijving?|Het remt af|Het maakt iets lichter|Het trekt iets omlaag|33|Wrijving is een kracht die afremt."
+  ]
+ },
+ {
+  "id": "e7-gevoelens",
+  "vak": "engels",
+  "groep": 7,
+  "titel": "Gevoelens in het Engels",
+  "vragen": [
+   "Wat betekent angry?|Boos|Verdrietig|Zenuwachtig|12|Angry betekent boos."
+  ]
  }
 ]
