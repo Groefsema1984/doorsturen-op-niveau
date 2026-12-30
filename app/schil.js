@@ -10,7 +10,7 @@ const SCHIL_VAKKEN = [
   { id: 'typen', van: 5, tot: 14, naam: 'Typen', k: '#B23A6E', ic: '⌨️', url: 'https://typenopniveau.nl/', delen: ['Toetsen', 'Vlot typen', 'Voor school'] },
   { id: 'engels', van: 3, tot: 14, naam: 'Engels', k: '#6544B8', ic: '💬', url: 'https://engelsopniveau.nl/', delen: ['Luisteren', 'Woorden', 'Lezen', 'Grammatica', 'Spreken'] },
   { id: 'lezen', van: 3, tot: 14, naam: 'Begrijpend Lezen', k: '#2F6BC4', ic: '📚', url: 'https://op-niveau.nl/begrijpend-lezen/', delen: ['Woorden', 'Opbouw', 'Afleiden', 'Kritisch'] },
-  { id: 'natuur', van: 3, tot: 11, naam: 'Natuur & Techniek', k: '#2F7D45', ic: '🌱', url: 'https://natuurentechniekopniveau.nl/', delen: ['Mens', 'Natuur', 'Stoffen', 'Energie', 'Aarde', 'Techniek'] },
+  { id: 'natuur', van: 3, tot: 11, naam: 'Natuur & Techniek', k: '#2F7D45', ic: '🌱', url: 'https://op-niveau.nl/natuur-en-techniek/', delen: ['Mens', 'Natuur', 'Stoffen', 'Energie', 'Aarde', 'Techniek'] },
   { id: 'burgerschap', van: 3, tot: 14, naam: 'Burgerschap', k: '#B03A48', ic: '🗳️', url: 'https://op-niveau.nl/burgerschap/', delen: ['Democratie', 'Rechtsstaat', 'Waarden', 'Samenleven', 'Meedoen en geld', 'Media'] },
   { id: 'verkeer', van: 3, tot: 12, naam: 'Verkeer', k: '#B73A3A', ic: '🚦', url: 'https://verkeeropniveau.nl/', delen: ['Lopen', 'Fietsen', 'Borden', 'Voorrang', 'Veilig', 'Brommer'] },
   { id: 'geschiedenis', van: 5, tot: 11, naam: 'Geschiedenis', k: '#8A4B2A', ic: '📜', url: 'https://geschiedenisopniveau.nl/', delen: ['Tijd', 'Tijdvakken', 'Canon', 'Begrippen', 'Bronnen', 'Verbanden'] }

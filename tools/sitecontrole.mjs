@@ -29,12 +29,12 @@ const linksIn = h => [...h.matchAll(/<a\b[^>]*href="([^"]*)"[^>]*>(.*?)<\/a>/gs)
 // 1. Vakkaarten op de voorpagina: alleen "Meer over <vak>", nooit naar een instaptoets (Sander 14-12).
 const VAKKEN = {
   'Rekenen': 'rekenenopniveau.nl', 'Taal': 'taal-op-niveau.nl', 'Topo': 'topoopniveau.nl', 'Engels': 'engelsopniveau.nl',
-  'Begrijpend Lezen': 'begrijpend-lezen/', 'Natuur & Techniek': 'natuurentechniekopniveau.nl', 'Burgerschap': 'op-niveau.nl/burgerschap/',
+  'Begrijpend Lezen': 'begrijpend-lezen/', 'Natuur & Techniek': 'op-niveau.nl/natuur-en-techniek/', 'Burgerschap': 'op-niveau.nl/burgerschap/',
   'Geschiedenis': 'geschiedenisopniveau.nl', 'Verkeer': 'verkeeropniveau.nl', 'Typen': 'typenopniveau.nl'
 };
 // vakken met een eigen uitlegpagina: daar moeten "Meer over" en de onderbalk naartoe
 const UITLEG = { 'Rekenen': 'https://rekenenopniveau.nl/uitleg/', 'Taal': 'https://taal-op-niveau.nl/uitleg/', 'Topo': 'https://topoopniveau.nl/uitleg/',
-  'Engels': 'https://engelsopniveau.nl/uitleg/', 'Typen': 'https://typenopniveau.nl/uitleg/', 'Natuur & Techniek': 'https://natuurentechniekopniveau.nl/uitleg/', 'Burgerschap': 'https://op-niveau.nl/burgerschap/uitleg/',
+  'Engels': 'https://engelsopniveau.nl/uitleg/', 'Typen': 'https://typenopniveau.nl/uitleg/', 'Natuur & Techniek': 'https://op-niveau.nl/natuur-en-techniek/uitleg/', 'Burgerschap': 'https://op-niveau.nl/burgerschap/uitleg/',
   'Geschiedenis': 'https://geschiedenisopniveau.nl/uitleg/', 'Verkeer': 'https://verkeeropniveau.nl/uitleg/', 'Begrijpend Lezen': 'begrijpend-lezen/uitleg/' };
 {
   const h = lees('index.html');

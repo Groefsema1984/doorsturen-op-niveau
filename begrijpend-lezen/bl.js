@@ -920,7 +920,7 @@ function nieuwsTekst(){ return BL_TEKSTEN.find(t => t.nieuws && (t.band || [t.ni
 // dat ook in een ander vak zit, wijst een link naar dat vak. Alleen vakken die er zijn voor de groep van het kind.
 // Er wordt niets bewaard en er gaat niets mee, alleen de groep (een getal) zodat het vak op de goede plek begint.
 const BL_VAK = {
-  natuur: { naam: 'Natuur & Techniek', ic: '🌱', url: 'https://natuurentechniekopniveau.nl/', van: 3, tot: 11 },
+  natuur: { naam: 'Natuur & Techniek', ic: '🌱', url: 'https://op-niveau.nl/natuur-en-techniek/', van: 3, tot: 11 },
   topo: { naam: 'Topo', ic: '🗺️', url: 'https://topoopniveau.nl/', van: 4, tot: 9 },
   geschiedenis: { naam: 'Geschiedenis', ic: '📜', url: 'https://geschiedenisopniveau.nl/', van: 5, tot: 11 },
   verkeer: { naam: 'Verkeer', ic: '🚦', url: 'https://verkeeropniveau.nl/', van: 3, tot: 12 },
