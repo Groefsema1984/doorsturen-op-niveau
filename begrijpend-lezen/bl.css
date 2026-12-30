@@ -305,3 +305,5 @@ body.bl-filmopen{overflow:hidden}
 .bl-groepknop.gekozen{background:var(--on-oranje);border-color:var(--on-oranje);color:var(--on-navy)}
 /* tekstvakken nooit breder dan hun kader (iPad, Sander 27-12) */
 #app textarea,#app input:not([type=checkbox]):not([type=radio]){box-sizing:border-box;max-width:100%}
+
+.bl-ouderactie{margin:14px 0 6px;padding:12px 14px;border-radius:12px;background:#FFF3E6;border:2px solid #F28C28;font-size:15px;text-align:left;color:#0C1D48}.bl-ouderactie a{display:inline-block;margin-top:8px;color:#0C1D48;font-weight:700}

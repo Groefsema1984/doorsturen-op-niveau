@@ -235,6 +235,14 @@ function blTestKlaar(uit, mis){
   blTestDicht(mis);
   return true;
 }
+// Regel voor ouders onder de uitslag van de gratis instaptoets (Sander 30-12, gelijk aan opnOuderRegel() in de motorvakken).
+// In de app geen aanmeldlink (Apple 3.1.1(a)): alleen koppelen. In de browser t/m 31-1-2027 het kader "30 dagen gratis".
+function blOuderRegel(){
+  if (BL_APP) return '<p class="zacht klein">Voor ouders: heeft u al een account? Maak dan in het ouderportaal een QR-code en scan die hier met <b>Ik heb een koppelcode</b>.</p>';
+  const d = new Date(), actie = d >= new Date(2026, 11, 31) && d < new Date(2027, 1, 1);
+  if (!actie) return '<p class="zacht klein">Voor ouders: op <b>op-niveau.nl</b> kunt u alle vakken 7 dagen gratis proberen.</p>';
+  return '<div class="bl-ouderactie"><b>Voor ouders: nu 30 dagen gratis</b><br>Maak vóór 1 februari een account en probeer alle vakken 30 dagen gratis, zonder betaalgegevens. Daarna stopt het vanzelf. Na het aanmelden koppelt u dit apparaat met een QR-code.<br><a href="../account.html?aanmelden=1&amp;van=instaptoets">Account maken →</a></div>';
+}
 function blTestDicht(mis){
   const u = blTestUitslag() || {};
   app(`<div class="k-kaart k-midden bl-klaar"><span class="on-label">Gratis instaptoets</span>
@@ -243,7 +251,7 @@ function blTestDicht(mis){
     ${(u.delen || []).length ? `<ul class="bl-testdelen">${u.delen.map(([d, w]) => `<li><span>${esc(d)}</span><b>${esc(w)}</b></li>`).join('')}</ul>` : ''}
     ${mis && typeof foutenHtml === 'function' ? foutenHtml(mis) : ''}
     <p>Wil je verder oefenen op jouw niveau? Vraag je ouder of verzorger om Begrijpend Lezen te koppelen.</p>
-    ${BL_APP ? '' : '<p class="zacht klein">Voor ouders: op <b>op-niveau.nl</b> kunt u alle vakken 7 dagen gratis proberen.</p>'}
+    ${blOuderRegel()}
     <div class="k-knoppen midden"><button class="on-knop on-knop-actie" id="blHebCode">Ik heb een koppelcode</button><a class="on-knop on-knop-rand donker" id="blAlle" href="${esc(blStartUrl())}">← Alle vakken</a></div>
     <p class="zacht klein">De gratis instaptoets kun je één keer per vak doen.</p></div>${voet()}`);
   $('#blHebCode').onclick = () => { if (typeof blGzKoppelScherm === 'function') blGzKoppelScherm('') };
