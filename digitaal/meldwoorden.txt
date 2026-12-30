@@ -4573,7 +4573,6 @@ jonkersvaart
 jools
 joos
 joost
-jop
 joppe
 joran
 jorbe
@@ -9680,105 +9679,160 @@ aanbevelen
 aanbeveling
 aanbieding
 aandacht
+aandachtseconomie
 aandoen
 aangaat
+aangepast
+aanhalingstekens
 aanklikt
+aankomen
+aankondigen
 aanleiding
+aanmelden
 aanname
 aannemen
 aanpassen
+aanpassing
+aanpast
 aanraadt
 aanraakscherm
 aanraden
 aanraken
+aanroepen
+aanroept
+aansluit
 aansluiten
+aanspreken
 aanstaat
 aansteekt
 aanstelt
+aansturen
 aantal
 aantallen
+aanvoelen
 aanvullen
+aanvult
+aanwijzen
 aanzet
 aanzetten
+aardbeving
 aarde
 aardig
 aardige
 abc
 abd
+abonnees
+abstractie
 accounts
 accu
 achter
 achteraan
 achteren
 achtergrond
+achtergrondfoto
 achterin
 achterkant
 achterlaat
 achternaam
+acteurs
+actie
 actualiteit
+actuator
 actueel
 ademt
 adopteert
+adressen
 advertentie
 advertenties
+advertorial
+advies
 af
 afbeelding
 afbeeldingen
 afdrukken
 afgelopen
+afgeschaft
+afgesloten
+afhankelijk
+afleidt
 afloopt
 aflopend
+afmaken
+afneemt
 afpakken
 afspelen
 afspraak
+afspraken
+afspreken
 afstand
+afstanden
 afstrepen
+aftiteling
 afval
 afvalt
+afwachten
 afwasmachine
 afwassen
+afwijking
 afwijzen
 afzender
+agent
+agenten
+ai-verordening
+aiverordening
 al
 alarm
 alfabet
 algoritme
 algoritmes
+alinea's
 alle
 allebei
-alleen
 allemaal
 allerbeste
+allerlei
 alles
 als
 als-dan
 alsdan
 alsof
 altijd
+alvast
 ander
 andere
 anderen
 anders
 andersom
+angst
 animatie
 annuleren
+anoniem
+anonimiseren
 antwoord
 antwoorden
 antwoordt
+apart
 aparte
 apparaat
 apparaten
 appel
+appelboom
 appels
 apps
+archief
+arm
+armer
 artificial
 artificiele
 artificiële
 artikel
 artikelen
+arts
 artsen
 as
 assistent
+astroturfing
+atlas
 australië
 auteur
 auteursrecht
@@ -9788,6 +9842,7 @@ automatisch
 automatische
 avond
 avonds
+azijn
 baas
 bac
 back
@@ -9798,16 +9853,19 @@ bak
 bakken
 bakten
 bal
+balans
 balie
 balk
 balken
 ballen
 banaan
 band
+bandbreedte
 bandje
 bang
 bank
 bankgegevens
+bankpas
 batterij
 batterijen
 beamer
@@ -9819,38 +9877,57 @@ bedienen
 bedoeld
 bedoeling
 bedoelt
+bedrag
 bedreigen
 bedrijf
+bedrijfsnaam
 bedrijven
 beeld
 beelden
+beeldkwaliteit
 beeldpunten
 beeldscherm
 beer
 beetje
+begane
 begin
 beginnen
 begint
 begon
+begrijpen
 begrijpt
 behalve
 beide
+beiden
 bekeken
+bekend
+bekendmaakt
 bekendste
 beker
 bekers
 bekijken
 bekijkt
+belang
+belangenverstrengeling
 belangrijk
 belangrijkste
+belastinggeld
 belde
+belediging
+belonen
 beloning
 belt
 ben
 beneden
 bent
+benzine
+bepaalde
 bepaalt
 bepalen
+beperking
+bereik
+berekenbtw
+berekenen
 beren
 berg
 bericht
@@ -9859,11 +9936,16 @@ berichtje
 berichtjes
 beroemde
 bescheiden
+beschermen
+beschermt
 beslisboom
+beslissen
 beslist
 besluit
 besluiten
 bespaart
+besparen
+bespreekt
 bestaan
 bestaat
 bestand
@@ -9873,48 +9955,79 @@ bestandsextensie
 bestandsnaam
 beste
 besteedt
+besteld
+bestond
+bestraffen
 besturingssysteem
+bestuurslid
 betaald
 betaalden
 betaalt
 betalen
+betaler
+betekenen
+betekenis
 betekent
 beter
 betere
+betrokken
 betrouwbaar
 betrouwbaarder
 betrouwbaarheid
 betrouwbare
 beurt
+bevat
+bevatten
 beveiligd
+beveiligde
 beveiliging
+beveiligingsvragen
+bevestigingsvooroordeel
+bevestigt
 bewaard
 bewaarde
 bewaart
 bewaren
 beweegt
+beweert
 bewegen
 beweging
 bewegingsmeter
+bewegingssensor
 bewering
+beweringen
 bewerken
 bewerkt
 bewezen
 bewijs
 bewijst
+bewijzen
 bewoners
 bewoog
+bewust
 bezig
+bezocht
+bezoek
 bezoeker
+bezoekers
+beïnvloeden
+bias
+big
 bij
 bijen
+bijles
 bijna
+bijschrift
 bijsnijden
+bijstand
+bijsturen
 bijvoorbeeld
 bijwerken
+binair
 binnen
 binnenblijven
 binnenkomen
+binnenlaten
 blaadje
 blaadjes
 blaas
@@ -9931,6 +10044,7 @@ blijf
 blijft
 blijken
 blijven
+blik
 blikje
 bloem
 blog
@@ -9944,12 +10058,15 @@ boe
 boek
 boeken
 boete
+boetes
 bomen
 boodschap
 boogjes
+booleaanse
 boom
 boormachine
 boos
+boosheid
 boot
 bord
 borden
@@ -9958,8 +10075,12 @@ borstel
 bos
 bot
 boterham
+botsen
+botsing
 botst
 bouwen
+bouwer
+bouwt
 boven
 bovenaan
 bovenaf
@@ -9971,31 +10092,49 @@ brand
 branden
 brandt
 brandweer
+brandweerauto's
 breed
 brengen
+brengt
+breuk
+breuken
 brief
 briefje
+brieven
 bril
 broden
 broekzak
 bron
+bronbescherming
 bronnen
+bronnenlijst
 bronvermelding
 brood
 browser
+browsergeschiedenis
+browsers
 brug
+brugklas
+brugklassers
+bruikbaar
+btw
 bug
 bui
 buiten
 buitengesloten
+buitenlandse
+buitenshuis
 bureaublad
 buren
 burgemeester
-bus
+burgers
 bussen
 buur
 buurjongen
+buurman
 buurt
+buurtkrant
+byte
 bytes
 cad
 cadeau
@@ -10003,37 +10142,57 @@ camera
 camera's
 cameraman
 camerastandpunt
+cavia
 cbe
+cel
 cellen
+censuur
 centimeter
 chatbot
+chats
 checken
+cherrypicking
 chip
 chocola
 cijfer
 cijfers
+cirkelbewijs
 cirkeldiagram
+cirkels
+citaat
+citaatrecht
+citaten
+citeren
 clickbait
+client
 close
 close-up
 closeup
 cloud
 clown
 club
+clubs
 cm
 code
 codeblok
+color
 column
 combinatie
+combinaties
 comment
-compleet
+commentaar
+commentaren
 complimenten
 complottheorie
+compressie
 computer
 computers
 computervirus
 conclusie
+concurrent
+contact
 contacten
+contactpagina
 context
 contrast
 controle
@@ -10043,8 +10202,11 @@ controleren
 cookie
 cookies
 copyright
+correlatie
 cpu
 croppen
+crowdfunding
+csv
 cursus
 cyberpesten
 daar
@@ -10063,11 +10225,18 @@ dalend
 dan
 dans
 danst
+dark
 das
 dat
 data
+database
+datacenter
+datahandelaar
+datalek
+dataminimalisatie
 datapakket
 dataset
+datavisualisatie
 datum
 dcf
 de
@@ -10079,18 +10248,24 @@ deed
 deeg
 deel
 deelden
+deelnemer
 deelt
 deepfake
+deepfakes
 degene
 deksel
 delen
 denk
 denken
+denkfout
 denkt
 derde
 desinformatie
+destijds
 details
+detector
 deur
+deurbel
 deuren
 deze
 dezelfde
@@ -10101,43 +10276,62 @@ dichtdoen
 dichten
 dichter
 dichterbij
+dichtgaat
 dichthouden
+dichtklappen
 dichtst
 die
 dief
+diefstal
+dienst
 dier
 dieren
 dierenarts
 dierenorganisatie
 dierenpark
 dieven
+digibord
 digitaal
 digitale
 dik
 dikker
 dikste
 ding
+dingdatiknodigheb
 dingen
 dinsdag
+direct
+discussie
+disinhibitie
 dit
+docent
+docenten
 document
+document-van-mij-en-van-sara
 doe
 doek
 doekje
 doelgroep
+doelpunt
 doelpunten
 doen
 doet
 dokter
 dom
+domeinnaam
 donderdag
 donker
 donkerblauw
 donkerder
 donkere
+doolhof
 door
+doordat
+doorgaan
+doorgaat
 doorgeven
 doorkijken
+doorrijden
 doorsturen
 doorvertellen
 doorvertelt
@@ -10149,6 +10343,7 @@ dorpen
 dorstig
 douche
 downloaden
+dozen
 draad
 draadloos
 draadloze
@@ -10164,31 +10359,48 @@ drankje
 drink
 drinken
 drinkt
+drogreden
 dromen
+drone
+droog
 droom
 droomde
 droomt
+druif
 druk
 drukke
 drukken
 drukste
 drukt
+drukte
+drukten
 druppels
+dsa
 dubbel
+dubbelblind
+dubbele
 duidelijk
 duidelijke
 duidelijker
 duidelijkere
 duimpje
 dun
+dure
+duren
+durf
 durft
 durven
 dus
 duur
 duurde
 duurder
+duurste
 duurt
+duurzaam
 duwt
+duwtje
+dwang
+dwingen
 e-afval
 e-waste
 eb
@@ -10198,37 +10410,59 @@ een
 eend
 eenheid
 eens
+eenzijdige
 eerder
+eerdere
 eerlijk
+eerlijke
 eerlijker
 eerst
 eerste
 eet
+effect
+efficientie
+efficiëntie
 egel
 egelknuffels
 egels
 ei
 eigen
+eigenaar
 eigenlijk
 eind
 einde
 eindproduct
+eindpunt
+eindversie
 eis
+eisen
+eist
 elders
 elektronica
 elektronica-afval
 elektronicaafval
 elektronisch
+elfde
 elk
 elkaar
+elkaars
 elke
 elleboog
+embedded
+emmer
 emoji
+empathie
+emulator
 en
+encryptie
+encyclopedie
 ene
+enen
 energie
 eng
 enge
+engineering
+enige
 enkel
 enkele
 enorm
@@ -10236,13 +10470,18 @@ enquete
 enquête
 er
 eraan
+erachter
 eraf
 erbij
 erg
 ergens
 erger
+ergere
 erin
+ermee
+erna
 ernaar
+erom
 eromheen
 eronder
 erop
@@ -10253,22 +10492,32 @@ ertussen
 eruit
 eruitzien
 ervan
+ervaring
 ervoor
 eten
+ethische
 euro
 euro's
+europese
 even
 event
 evenveel
 ewaste
+exe
 expert
+experts
+expertsysteem
 expres
 extensie
 extra
+extremer
 eén
+faalt
 fabriek
+fabrikant
 factcheck
 fans
+farao
 favoriet
 favoriete
 feedback
@@ -10280,6 +10529,8 @@ feitencheck
 feitencontrole
 fel
 felle
+feller
+fellere
 fiets
 fiets-wolk-soep-lamp
 fietsbel
@@ -10289,24 +10540,32 @@ fietsers
 fietst
 fietstocht
 fietswinkels
+figuren
 fijn
 fijne
 film
 filmen
+filmer
 filmpje
 filmpjes
 films
 filmt
 filter
+filterbubbel
 filteren
+firewall
 fles
+flink
 flits
 fluister
 fluisteren
 fluit
+fomo
 font
 foppen
 formaat
+formule
+formules
 foto
 foto's
 fotoboek
@@ -10316,36 +10575,66 @@ fout
 foute
 fouten
 foutje
+foutloos
+foutmarge
+frame
+framing
+fraude
+frequentie
+fries
+friezen
 fruit
+functie
+functies
+functionaliteit
 functionele
 ga
 gaan
 gaat
 gaf
+galmt
 gamen
 gamers
 gamet
 gang
+gangen
+garantie
+gast
+gasten
 gat
 gaten
 gebeurd
+gebeurde
 gebeuren
 gebeurt
 gebeurtenis
+gebeurtenissen
 gebleven
+geboortedata
+geboortedatum
+gebouw
+gebruik
 gebruiken
 gebruiker
 gebruikers
+gebruikersreis
+gebruiksgemak
 gebruiksvriendelijk
 gebruikt
 gebruikte
 gecontroleerd
 gedaan
 gedeeld
+gedicht
+gedrukt
+geduld
+geduwd
 geef
 geeft
 geel
 geen
+gefilmd
+gefilmde
 gegeven
 gegevens
 gegroeid
@@ -10355,24 +10644,31 @@ geheime
 geheimhouden
 geheimschrift
 geheugen
+geheugenkaart
+geholpen
+gehoord
 gek
 gekeurd
 gekleurd
 geklikt
 gekocht
 gekozen
+gekraakt
 gekregen
 gekrompen
 geladen
 geld
+gelden
 geldt
 gele
 geleden
+geleerd
 gelezen
 gelijk
 gelijke
 gelogen
 geloof
+gelooft
 geloven
 geluid
 geluidsmeter
@@ -10381,47 +10677,76 @@ gemaakt
 gemeen
 gemeens
 gemeente
+gemeenteraad
 gemene
+gemengd
 gemeten
+gemiddeld
 gemiddelde
+gemiste
+gemoeten
+gemotiveerder
 genai
+geneest
 generatieve
 genoeg
 genoemd
+gepersonaliseerde
+gepest
 geplakt
+gepleegd
 geplukt
-geprint
+gepraat
 geraden
 gerecht
+gericht
 gerucht
+geschiedenis
 geschreven
+geslaagde
 gesloten
+gesorteerd
+gesorteerde
 gespeeld
 gespiekt
 gesprek
+gesproken
 gesteld
 gestopt
 gestuurd
 getal
 getallen
 getekend
+geteld
+getest
+geteste
+getinte
+getoond
 getypt
 geur
 gevaar
+gevaarlijk
 geval
 gevallen
 geven
 gevoel
 gevoelig
+gevoetbald
+gevolgtrekking
+gevonden
 gevraagd
 gewandeld
+geweigerde
 geweld
 geweldig
+gewenste
+gewicht
 gewist
 gewone
 gewonnen
 gewoon
 geworden
+gezag
 gezegd
 gezellig
 gezet
@@ -10435,14 +10760,20 @@ gezond
 gezondste
 gft-bak
 giet
+giftige
 gigabyte
+gijzelt
 ging
 giraf
+gissen
 gisteren
 glas
+glijbaan
 glimlach
 goed
 goede
+goedkeuren
+goedkoop
 goedkoper
 goedvindt
 gokken
@@ -10451,11 +10782,15 @@ goochelaar
 gooi
 gooien
 gooit
+gordijn
 gordijnen
 goud
+gouden
 graag
 graden
+grading
 grafiek
+grafieken
 grap
 grapje
 grapjes
@@ -10463,10 +10798,14 @@ grappen
 grappig
 grappige
 grappigere
+grappigst
 gras
 gratis
+greenscreen
+greenwashing
 grens
 grijs
+groei
 groeien
 groeit
 groen
@@ -10489,24 +10828,38 @@ gymles
 gymzaal
 haai
 haaien
+haakje
+haakjes
 haal
 haalt
 haar
 haast
+hacken
+hacker
+hackers
 had
+hadden
 hagelslag
 halen
 half
+hallucinatie
 halve
+halveren
 hand
+handdruk
 handelen
 handen
+handig
 handleiding
+handtekening
+hapert
 hard
 harde
 harder
 hardere
+hardloper
 hardop
+hardst
 hardste
 hardware
 hart
@@ -10519,44 +10872,65 @@ heeft
 heel
 heen
 heerlijke
+heers
 heette
+hekel
 heksen
 helaas
+helderheid
 hele
 helemaal
 helft
 helpen
 helpt
 hem
+hen
+hergebruik
 herhaal
+herhaalbaar
+herhaald
 herhalen
 herhaling
+herhalingen
+herinnering
 herkennen
 herkent
+herstarten
+herstelt
 hesje
 het
 hetzelfde
 hielp
 hier
 hiermee
+hierna
 hierop
 hij
 hit
+hitte
+hoax
+hobbysite
 hoe
 hoed
+hoeden
 hoef
 hoeft
+hoek
+hoeken
 hoelang
 hoes
 hoesje
 hoeveel
+hoeveelheden
 hoge
 hoger
+hogere
 hond
 honden
 honger
 hongerig
 hoofd
+hoofdletter
 hoofdletters
 hoog
 hoogst
@@ -10564,23 +10938,32 @@ hoogste
 hoogte
 hooguit
 hoop
+hoopte
 hoor
 hoort
 hop
 hopen
 horen
 horloge
+horrorfilm
+hotels
+hotspot
 houd
 houden
 houdt
 hout
 huid
+huidige
+huidkleuren
 huilen
 huilende
 huilt
 huis
+huisarts
 huisdier
 huisdieren
+huissleutel
+huisstijl
 huiswerk
 huizen
 hulp
@@ -10594,53 +10977,90 @@ idee
 ideeën
 identiteit
 ieder
+iedere
 iedereen
 iemand
 iemands
 iets
 ijs
 ijsjes
+ijsverkoop
 ijsverkoper
+ijzelde
 ijzer
+illegale
 in
+inbraken
+inclusief
 indeling
+indruk
 indrukken
 indrukt
 influencer
+influencers
 infographic
 informatie
 ingang
+ingebouwd
+ingepakte
+ingevoerd
+ingevuld
+ingezonden
 inhoud
 inhoudsopgave
 inkomsten
+inkt
+inleven
 inleveren
 inleverpunt
 inloggen
 inlogt
+inneemt
+innemen
 input
+inruilen
 installatie
 installeren
+instellingen
+instrueren
 intelligence
 intelligentie
+interactief
 interessant
 internet
 internetadres
+internetbedrijven
+internetverbinding
 interview
+interviews
+intussen
 intypen
 intypt
+invalshoek
 invoer
+invoerde
 invoeren
+invoerveld
 invullen
+invult
 inwoners
+inzageverzoek
 inzamelpunt
+inzichten
 inzoomen
+ip
+ipadres
 is
+item
+iteratie
 iyr
 ja
 jaar
 jaartallen
 jaguar
+jaloers
 jaren
+jarenlang
 jarig
 jas
 jassen
@@ -10648,12 +11068,19 @@ je
 jezelf
 jij
 jijzelf
+jong
+jonge
+jongens
 jonger
+jongeren
+jongste
+jop
 jou
 journalist
 journalisten
 jouw
 jpg
+juffen
 juist
 jullie
 kaars
@@ -10664,15 +11091,20 @@ kaartjes
 kaas
 kabel
 kabels
+kadrering
 kaft
 kamer
 kampvuur
 kan
+kanaal
 kans
 kant
+kanten
 kantine
 kapot
 kapotte
+kapper
+kapster
 karton
 kassa
 kast
@@ -10684,10 +11116,16 @@ kattenfoto's
 kattenliedje
 keek
 keer
+keken
 kenmerk
 kennen
+kenners
+kennis
 kent
+kentekens
+keren
 kernwoord
+kers
 ketel
 kettingbericht
 keuken
@@ -10701,6 +11139,8 @@ kijk
 kijken
 kijker
 kijkers
+kijkgeschiedenis
+kijkminuten
 kijkt
 kikker
 kikkers
@@ -10713,10 +11153,13 @@ kip
 kist
 kisten
 kiwi
+klaagt
 klaar
 klaarliggen
 klaarzet
 klaarzetten
+klacht
+klachten
 klagen
 klakken
 klant
@@ -10725,12 +11168,18 @@ klap
 klappen
 klapt
 klasgenoot
+klasgenoten
 klaslokaal
+klassen
+klassenapp
+kleding
 klein
 kleine
 kleiner
+kleins
 kleinst
 kleinste
+klep
 kleren
 kleur
 kleuren
@@ -10738,15 +11187,19 @@ kleurenblind
 kleuters
 klik
 klikken
+kliks
 klikt
 klikte
+klimaat
 klimt
 klinken
 klinkt
 klok
+klokkenluider
 kloof
 kloppen
 klopt
+kluis
 knap
 knippen
 knippert
@@ -10761,16 +11214,22 @@ koe
 koeien
 koek
 koel
+koeriers
 koffie
+koffiemerk
 kok
 koken
 kokosnoten
 kolom
 kolommen
 kom
+komedie
+komedies
 komen
+komma
 komt
 konijn
+kooien
 kookboek
 kookt
 koop
@@ -10781,8 +11240,10 @@ kopen
 koper
 kopie
 kopieren
+kopieën
 kopiëren
 kopjes
+koppen
 koptelefoon
 koptelefoons
 kort
@@ -10795,10 +11256,13 @@ kost
 kosten
 kostte
 koud
+kozen
 kraan
 kracht
+krachtigere
 krant
 kranten
+krantenartikel
 krantenbericht
 krantenkop
 kras
@@ -10809,6 +11273,10 @@ kriebelt
 krijg
 krijgen
 krijgt
+kringetje
+kritiek
+kruisingen
+kruiswoordpuzzels
 kun
 kunnen
 kunstenaars
@@ -10818,9 +11286,13 @@ kunt
 kussen
 kussens
 kwaad
+kwadraat
+kwaliteit
 kwam
 kwamen
 kwart
+kwartier
+kwijt
 kwijtraken
 la
 laad
@@ -10831,18 +11303,24 @@ laarzen
 laat
 laatst
 laatste
+labels
 lach
 lachebekje
 lachen
+lachend
 lachende
 lacht
 lachte
+lachten
 laden
 laders
 lage
+lagen
 lager
+lagere
 lamp
 lampen
+lampje
 land
 landen
 landkaart
@@ -10851,32 +11329,42 @@ lange
 langer
 langere
 langs
+langskomt
 langst
 langste
 langzaam
 langzame
 langzamer
 laptop
+laptops
 las
 last
 lastig
+lastige
 lastigs
 laten
+latentie
 later
 lawaai
 lay
 lay-out
 layout
+lazen
 lbu
+learning
 ledlampje
+leeft
 leeftijd
 leeg
 leegdrinken
 leegmaken
 leer
+leerde
+leerling
 leerlingen
 leert
 lees
+leesboek
 leest
 leeuw
 leg
@@ -10884,26 +11372,37 @@ lege
 legenda
 leggen
 leidt
+lek
+lekken
 lekker
 lekkerder
 lekkere
 lelijk
+lelijker
+lelijks
+lenen
 lengte
 lengtes
 lens
 leraar
 leren
 les
+lessen
 let
 letten
 letter
 letterkleur
+letterlijk
 letters
+lettertjes
 lettertype
+lettertypen
 leuk
 leuker
 leuks
+leukst
 leukste
+leunt
 level
 leven
 levens
@@ -10917,18 +11416,24 @@ licht
 lichte
 lichter
 lichtgele
+lichtgrijs
 lichtgrijze
 lichtmeter
+lichtsensor
+lichtste
 lied
 liedje
 liedjes
 lief
+liefst
 liefste
 liegen
 liegt
+liep
 liet
 lieve
 lievelingsauto
+lievelingsdier
 lievelingskleur
 lievelingstrui
 liever
@@ -10942,18 +11447,28 @@ lijnen
 lijngrafiek
 lijst
 lijstje
+liken
 likes
 limonade
+lineair
 liniaal
 link
 linkerhand
 links
+locatie
 loggen
 logica
+logisch
 logische
+logo
+lokaal
+lokale
 loket
 lol
 lonen
+longitudinaal
+loodgieter
+loog
 loon
 loop
 loopt
@@ -10961,11 +11476,15 @@ lootbox
 lopen
 lopend
 los
+losgekoppelde
+loskoppelen
 losse
 lossen
+lost
 loterijnummer
 lucht
 luidspreker
+luidsprekers
 luidsprekertje
 luidste
 luister
@@ -10973,62 +11492,92 @@ luisteren
 luistert
 lukt
 lus
+lussen
 lust
 maak
 maakt
 maakte
 maakten
+maalt
 maan
+maand
 maandag
 maar
+maart
 maat
 machine
+machinelearning
+macht
+machtigingen
 mag
 magnetron
+mailbox
 maken
 maker
 makers
 makkelijk
+makkelijke
 makkelijker
 makkelijkste
+malware
 mama's
 man
 manier
+manieren
+manipuleren
 mannen
 map
 mappen
+markt
 masker
 mat
+matrassen
 mb
 mcv
 medaille
+medailles
 media
+mediaan
+medische
 mee
+meebeslissen
 meedoen
+meegaat
+meegeeft
 meel
+meelachen
 meenemen
 meer
+meerdere
 meeschreef
+meeschrijven
 meest
 meestal
 meeste
+meesters
 meet
 meetfout
 megabyte
 megabytes
 meisje
+meisjes
 melden
 melding
 meldingen
 meldt
 melk
 mening
+meningen
 mens
 mensen
+mentor
 menu
 menukaart
 merk
+merken
+merkt
 met
+metadata
 meteen
 meten
 meter
@@ -11036,30 +11585,48 @@ meting
 metingen
 miauw
 microfoon
+microtargeting
+middag
+middel
 middelste
 midden
+miljard
+miljoenen
 minder
+minimum
 minister
 minst
 minstens
 minuten
 minuut
+misbruiken
+misdaad
 misgaat
 misgegaan
+misging
 misinformatie
 misleiden
+mislukt
 misschien
+missen
+misstand
+misstanden
 mist
+mobiele
 model
+modernere
+modulo
 moe
 moeder
 moeilijk
 moeilijke
 moeilijker
 moeilijkste
+moest
 moet
 moeten
 mogelijk
+mogelijke
 mogen
 mol
 moment
@@ -11073,6 +11640,10 @@ mooiere
 moois
 mooist
 mooiste
+mop
+morgen
+motion
+motor
 muis
 muismat
 muizen
@@ -11080,13 +11651,17 @@ munt
 munten
 muren
 mus
+musical
 muts
 muur
 muziek
 muziekapp
 na
 naar
+naartoe
 naast
+nabewerking
+nabijheidssensor
 nacht
 nachtje
 nachts
@@ -11096,71 +11671,109 @@ nadoen
 nagekeken
 nagemaakte
 nakijken
+nalezen
 nalopen
 nam
 namaken
 namen
 nare
+nasa
+naspelen
 natekenen
 natte
 natuur
 natuurmuseum
+natuurramp
+navigatie
 nazoeken
 nee
 neem
 neemt
+neerleggen
 neerzetten
+negatief
 negeren
 nemen
 nep
 nepaccount
+nepaccounts
 nepappel
 nepbericht
 nepfoto
+nepnaam
 nepnieuws
 nepvideo
 nergens
 netjes
+netneutraliteit
 netwerk
+netwerkfout
+netwerkkaart
+netwerkkabel
+neuraal
 neus
+neutraal
 niemand
 niet
 niets
 nieuw
 nieuwe
+nieuwer
 nieuwere
 nieuws
+nieuwsapp
+nieuwsbericht
+nieuwsbrief
+nieuwsgierigheid
 nieuwssite
 nieuwste
 nieuwsuitzending
+ninja
 nodig
 noem
 noemen
 noemt
 nog
+nood
 nooit
+normaal
 notificatie
 notificaties
 nu
+nudge
+nullen
+nuttige
+objecten
 objectief
+observeren
 oceaan
+ochtends
 oefenen
 of
+officiële
 offline
 ogen
 oké
 olifant
 olifanten
 om
+oma's
 omdat
 omdraaien
 omgekeerd
 omgekeerde
+omgezet
+omheen
 omhoog
+omkering
 omlaag
+omroep
+omroepen
 omslag
 omwisselen
 omzetten
+onafhankelijk
+onbekend
 onbeleefd
 onder
 onderaan
@@ -11168,6 +11781,7 @@ onderdeel
 onderdelen
 onderste
 ondersteboven
+ondertitelen
 ondertiteling
 ondertitels
 onderweg
@@ -11175,50 +11789,85 @@ onderwerp
 onderwerpen
 onderzoek
 onderzoeken
+onderzoeker
+onderzoekers
 onderzoeksvraag
 onderzoekt
 oneens
+oneerlijk
 oneven
+ongelezen
+ongelijk
 ongeluk
 ongeveer
 onjuiste
+onleesbaar
 online
 online-identiteit
+onlineplatforms
 onnodig
 onrustig
 ons
+onscherp
+onschuldig
+onschuldige
 ontbijten
+ontbreekt
+ontbreken
+ontevreden
 onthouden
 onthoudt
+ontkenning
+ontploft
 ontstaan
 ontvanger
 ontwerp
 ontwerpen
+ontwerper
+onveilig
 onwaar
+onzeker
 onzichtbaar
 onzin
 oog
 ooghoogte
+oogsten
 ooit
 ook
 ooliefant
 oor
+oorlog
+oorlogsfilm
 oortjes
 oorzaak
 op
+opa's
 opbergen
 opdracht
 opdrachten
 opdrinken
+opeens
 open
+openbaar
+openbare
 opendoen
 openen
+openingstijden
+openklappen
 openmaken
 openschroeven
+opensource
 openstaan
 opent
+operaties
+opereren
+opgaat
 opgegeten
+opgeladen
+opgeschreven
 opgeslagen
+opgesloten
+opgeteld
 ophalen
 opladen
 oplader
@@ -11229,40 +11878,65 @@ oplopend
 oplossen
 oplossing
 oplossingen
+oplost
 opmaakt
 opname
+opnames
 opnemen
 opnieuw
+oproep
+oproept
 opruimen
 opschrijven
 opslaan
 opslag
+opslagruimte
 opsporen
 opstaat
 optellen
 opvallendste
+opvragen
+opzeggen
 opzet
 opzoeken
+oren
+org-naam
+org-site
+organisatie
+origineel
+originele
 os
 oud
 oude
 ouder
+oudere
+ouderen
 ouders
+ouderwets
 oudheid
 oudst
 oudste
 out
 over
 overal
+overbelast
 overdag
+overdoen
 overdreven
 overdrijft
+overfitting
 overgang
+overgenomen
+overheen
 overheid
+overleg
 overleggen
 overmaken
 overnemen
+overschrijven
 overslaan
+overslaat
+overstappen
 overtypen
 overzetten
 overzicht
@@ -11278,28 +11952,49 @@ pakket
 pakketje
 pakketjes
 pakt
+palindroom
 pan
 pannenkoeken
 papier
 papierbak
 papieren
+parameter
+parameters
 paraplu
 paraplu's
 park
+partij
+partijen
 pas
+pasje
 passen
 passende
 past
 pasta
+pasten
+patch
+patiënt
+patiënten
+patronen
 patroon
+pattern
 pauze
 pauzes
+pdf
 peer
+peerreview
+peiling
+penningmeester
 per
+percentage
+percentages
 peren
 perfect
+persbureau
+perskaart
 persona
 persoon
+persoonlijk
 persoonlijke
 persoonsgegeven
 persoonsgegevens
@@ -11307,11 +12002,14 @@ persvrijheid
 pesten
 pester
 phishing
+phishingaanval
 pijl
 pijlen
 pijltje
 pijn
+pillen
 pindakaas
+ping
 pinguïn
 pinguïns
 pinpas
@@ -11321,51 +12019,82 @@ pizza
 pizza's
 plaatje
 plaatjes
+plaatjesgrafiek
 plaats
 plaatsen
+plaatser
 plaatst
 plaatste
+placebo
+placebo-effect
+placeboeffect
 plagen
 plakken
 plan
 planeet
 plank
+plannen
 plant
 planten
+platenbaas
+platform
+platte
+plein
 plek
+plicht
 plus
+plusteken
+png
 podcast
 poes
 poetsen
 poezen
+polarisatie
+politici
+politicus
 politie
 poolvos
 pop
 poppen
 poppetje
+populatie
+portretrecht
+positief
+positieve
 post
 postbode
 posten
-poster
 posters
 postzegel
 pot
 poten
 potlood
+pptx
 praat
 praatje
+prachtig
 praten
+prebunking
 precies
 preciezer
 prentenboek
 presentatie
 presenteren
+priemgetal
 prijs
+prijskaartje
 prijzen
+prima
+primaire
+primeur
 prins
+print
 printer
 privacy
+privacywet
 privé
+privésleutel
+privévenster
 probeert
 proberen
 probleem
@@ -11373,21 +12102,36 @@ procent
 processor
 product
 producten
+productplaatsing
 proefversie
 proeven
 profiel
+profielfoto
 programma
 programma's
+programmeert
 programmeren
+programmeur
 project
 promotie
 prompt
+promptinjectie
+propaganda
 protest
+protocol
 prototype
+prototypes
 prullenbak
+pseudocode
+publicatiebias
+publieke
+puistjes
 punten
 puppy
+puppy's
+puppyfilmpjes
 puzzel
+python
 quiz
 qwertyuiopasdf
 raad
@@ -11399,81 +12143,126 @@ raam
 racespel
 raden
 radio
+radiosignalen
+raketten
 ram
 ram-geheugen
 ramen
 rand
+randapparaat
 randen
 randvoorwaarde
+ransomware
+rapport
+rapportcijfers
 rapporteren
 reactie
 reacties
+reageer
 reageert
 reageren
+recensent
 recensie
 recept
 recepten
+rechtbank
+rechte
+rechthoekig
 rechts
+rechtstreeks
 reclame
 reclamecookies
+redacteur
 redactie
+redden
+redenering
+reed
 reeks
 reep
+refrein
 regel
 regelen
+regelmatig
 regels
 regelt
 regen
 regenboog
 regenboogkleuren
+regende
 regenmeter
 regent
 regering
+regio
+reikt
+reis
 reist
+reizen
 reken
 rekenblad
 rekenen
+rekenfouten
 rekening
+rekenkracht
 rekenmachine
+rekenpunten
 rekensom
+rekent
+remmen
 rennen
 repareren
+representatief
+reputatie
 reserve
 reservekopie
 resolutie
+respondent
 rest
 resultaat
+resultaten
 reus
 reuzen
 richting
 ridder
 rij
+rijbewijs
 rijd
 rijden
 rijdende
 rijdt
 rijen
 rijk
+rijke
+rijksoverheid
 rijpe
 rijtje
 risico
+risico's
+ritme
+ritten
 robot
 robots
 rode
 roep
 roepen
+roept
+roest
+rol
 rolstoel
+rolstoelen
 rolt
 rond
 ronde
 rondgaat
+rondgestuurd
 rondje
+rondt
 rood
 rook
 rooster
 route
 router
 rug
+rugzak
 ruik
 ruiken
 ruikt
@@ -11481,39 +12270,67 @@ ruim
 ruimte
 ruimtepak
 rust
+rustdagen
 rusten
 rustig
 rustige
+rustiger
 ruzie
 saai
+saaier
 samen
+samenvatting
 sandalen
+sans
 sap
+satelliet
 satellieten
 satire
+scan
+scanner
 scene
+schaadt
+schaal
 schaap
+schade
+schadelijke
 schakelaar
 schandalig
 schat
+schatten
+schatting
+scheidsrechter
+schelden
 schema
 schepen
 scherm
 schermafbeelding
 schermafbeeldingen
 schermafdruk
+schermen
+schermlezer
+schermlezers
 schermtijd
 scherp
 scherper
 scherpstellen
 schets
+schetsen
+scheve
 schijnen
 schijnt
+schilderde
 schilderij
+schildpadden
 schoen
 schoenen
+schoenmaat
+schokkend
+scholen
 schoner
 schoolbel
+schoolbieb
+schoolboek
 schoolplein
 schoolwerk
 schoon
@@ -11533,18 +12350,33 @@ schud
 schudden
 schuin
 schuine
+schuld
 schuren
+schurk
+scoort
 score
+scores
 screen
 screenshot
+script
+scrollen
 scène
+seconde
 seconden
+seksueel
 selfie
 sensor
+serieus
 server
+servers
+sexting
+sfeer
+shirts
 shot
+significant
 simkaart
 simpele
+sinds
 sirene
 site
 sites
@@ -11555,6 +12387,7 @@ slaan
 slaap
 slaapliedje
 slaapt
+slaat
 slangen
 slapen
 slaperig
@@ -11564,16 +12397,20 @@ slechter
 slepen
 sleutel
 slide
+slijt
 slim
 slimme
 slimmer
 slimste
+slingeren
 slippers
 sloeg
 slogan
 sloot
 slordig
 slot
+slotje
+slow
 sluikreclame
 sluit
 sluiten
@@ -11582,6 +12419,8 @@ smaakt
 smartphone
 snappen
 snapt
+snapte
+sneeuw
 sneeuwpop
 sneeuwscène
 sneeuwt
@@ -11595,26 +12434,41 @@ snelst
 snelste
 snijden
 snoep
+snoepjes
 snoer
+social
 sociale
 soep
+soevereiniteit
 software
 sok
 sokken
+sokpop
 som
+somber
+sombere
 sommen
+sommige
 soms
 soort
 soorten
 sorry
 sorteert
 sorteren
+soundtrack
+source
 spaarpot
+spaart
+spam
 spannend
 spannende
 spannendste
+spanning
 sparen
+spaties
 speel
+speelden
+speelfilm
 speelgoed
 speelhuisje
 speelt
@@ -11628,6 +12482,8 @@ spellen
 spelletje
 spelletjes
 spelling
+spellingcontrole
+spiegelbeeld
 spin
 spinnen
 spoelen
@@ -11636,19 +12492,29 @@ spookverhalen
 spoor
 sporen
 sport
+sportbond
 sporten
+sportkleding
 spotje
 spraak
 spraakassistent
+spraakberichten
 spreadsheet
+spreekbeurt
+spreekt
+spreiding
+spreidingsdiagram
 spreken
+spreker
 spring
 springen
 springt
+sprint
 sprookje
 spruitjes
 spullen
 spuwt
+staaf
 staafdiagram
 staafgrafiek
 staafjesgrafiek
@@ -11657,6 +12523,7 @@ staart
 staat
 stad
 stampen
+standaard
 standpunt
 stap
 stapel
@@ -11666,52 +12533,78 @@ stappenplan
 start
 startblok
 starten
+statief
+status
+steden
 steeds
 steek
 steekproef
 steen
 steken
 stekker
+stellen
+stelling
 stelt
 stem
 stemassistent
 stemde
 stemmen
+stemming
 step
 ster
 sterk
+sterker
 sterren
+sterrenkunde
+steun
 steunen
 stiekem
+stijgen
 stijgend
 stil
 stilhouden
 stille
+stilstaand
 stippen
 stoel
 stoelen
 stoep
+stoepen
 stof
+stoffen
 stom
 stond
+stonden
 stop
+stop-motion
 stopcontact
+stopmotion
 stoppen
 stopt
+stopwatch
+storingen
+story
 storyboard
+storyboarden
 stout
 straf
+strafbaar
 straks
+straling
 strand
+streamen
 streep
 streepje
 streepjes
 streng
+strenge
+strenger
 stripverhaal
 stroom
 stroomdiagram
 stroomkabel
 stroomschema
+stroomverbruik
 stuk
 stukje
 stukjes
@@ -11720,30 +12613,52 @@ stukmaken
 sturen
 stuur
 stuurde
+stuurprogramma
 stuurt
 subjectief
 submap
+subsidie
 suggestie
 suiker
 super
 symbool
+symmetrie
+synoniemen
+syntaxfout
+syntaxfouten
+syntaxisfout
+systeem
+systemen
+taak
 taal
+taalfout
+taalfouten
+taalmodel
 taart
 taarten
+tabblad
+tabbladen
 tabel
 tablet
+tablets
 tafel
 tak
 taken
+talen
 tandarts
 tandartsen
 tanden
 tandpasta
 tas
 te
+tech
 techniek
+technisch
 tegelijk
 tegen
+tegenover
+tegenspraak
+tegenstander
 tegenvoorbeeld
 teken
 tekenapp
@@ -11759,36 +12674,57 @@ tekstballon
 teksten
 tekstje
 tekstprogramma
+tekstschrijver
 tel
+telde
 telefoons
+televisie
 tellen
+telling
 telt
+temperatuur
 temperatuurmeter
 tempo
+terecht
 terug
+terugbetalen
 terugbladeren
 teruggaan
 teruggeeft
+terugkijken
 terugkomt
+terugpraten
 terugschelden
 terugsturen
 terugtypen
+terugvinden
+terugzetten
+terugzien
 test
 testen
+tester
 testers
 testresultaten
+tests
+tevreden
+tevredenheid
 thee
+thema
+thema's
 theorie
 thermometer
 thuis
 thuisblijft
 thuisblijven
+thuiswerken
 tientallen
 tijd
 tijdelijk
 tijden
 tijdens
+tijdje
 tijdlijn
+tijdsdruk
 tik
 tikken
 tikkertje
@@ -11798,19 +12734,27 @@ titel
 titels
 toch
 toe
+toegankelijkheid
+toegeven
 toen
+toespraak
 toestaan
 toestel
 toestellen
 toestemming
 toet
 toeter
+toeteren
 toets
 toetsen
 toetsenbord
+toetsenborden
 toeval
+toevallig
 toevoegen
+toneelspelen
 tonen
+toon
 toont
 toren
 tot
@@ -11839,13 +12783,17 @@ trilling
 trilt
 trol
 troll
+trollenleger
 trom
 troosten
 trots
+trouwe
 truc
+trucs
 truien
 tube
 tuin
+tunnel
 tunnels
 turven
 tussen
@@ -11856,39 +12804,57 @@ tweefactorauthenticatie
 tweefactorverificatie
 tweestapsinlog
 tweestapsverificatie
+twijfel
+twijfelt
+txt
 typ
+typefout
 typen
+typer
+typfout
 typt
+typte
 uil
 uit
 uitbarsting
 uitdelen
 uitdoen
+uiterlijk
 uitgaan
 uitgaat
+uitgekozen
 uitgevoerd
+uitgezet
 uitknop
 uitkomst
+uitkomsten
+uitkomt
 uitlachen
 uitlachte
 uitleg
 uitleggen
 uitlegt
+uitlenen
 uitloggen
 uitprinten
+uitroepteken
 uitroeptekens
 uitrust
 uitrusten
 uitschelden
+uitschieter
 uitslag
 uitslagen
 uitsluiten
 uitsnede
+uitspraak
 uitvinden
+uitvinder
 uitvinding
 uitvoer
 uitvoeren
 uitvoert
+uitwisselen
 uitzet
 uitzetten
 uitzien
@@ -11897,20 +12863,30 @@ uitzoeken
 uitzondering
 up
 update
+updates
 uploaden
 url
+usb-stick
 usb-sticks
+user
 uur
 vaak
 vaakst
+vaccin
 vader
+vage
 vak
 vaker
+vakgebied
 vakje
 vakjes
+vaktaal
 vallen
+vals
+valse
 valt
 van
+vanaf
 vanavond
 vandaag
 vandaan
@@ -11918,9 +12894,11 @@ vangen
 vangt
 vanochtend
 vanwaar
+vanwege
 vanzelf
 variabele
 variabelen
+variant
 varkens
 vast
 vaste
@@ -11929,22 +12907,32 @@ vastklikken
 vaststaat
 vat
 vechten
+vectorbestand
 veeg
 veegt
 veel
 vegen
 veilig
+veiligheid
+veld
+velen
 venster
+vensters
 ver
+veraf
 veranderd
 veranderen
 verandering
 veranderingen
 verandert
+verantwoordelijk
 verband
 verberg
+verbergen
 verbeteren
+verbetering
 verbeteringen
+verbetert
 verbieden
 verbiedt
 verbinden
@@ -11952,69 +12940,120 @@ verbinding
 verbindt
 verboden
 verbonden
+verborgen
 verbrandt
+verdacht
+verdedigen
+verdeel
 verdeeld
 verdelen
 verder
 verdienen
 verdienmodel
 verdient
+verdieping
 verdrietig
+verdrinking
 verdubbeld
 verdubbelen
+verdwenen
 verdwijnen
 verdwijnt
 veren
 verf
 verft
+vergadering
 vergeet
 vergelijken
+vergelijkt
 vergeten
 vergissen
 vergissing
 vergrendelen
 vergrendeling
+vergroten
 verhaal
 verhuisd
 verjaardag
 verjaardagskaarten
 verjaardagslied
 verkeerd
+verkeerde
+verklapt
+verkleinen
+verkocht
+verkoop
 verkoopbelang
 verkopen
+verkoper
+verlagen
+verlaten
+verlies
 verliest
 verliezen
+verlopen
 verloren
 vermelden
+veroorzaken
+verordening
 verouderd
 verplaatsen
+verplaatst
+verpleegkundige
+verplicht
+verraden
 verrassen
+verschijnt
 verschil
 verschillen
+verschillende
+verschuift
 versie
+versiegeschiedenis
 versies
 verslag
+versleten
 versleuteld
+versleuteling
+verspreidt
 verspringen
 verstaan
+versterkt
 verstond
 verstoppen
 verstopt
 versturen
+vertaalapp
+vertaalapps
+vertaald
+vertaalt
 vertalen
+vertaler
+vertaling
 verte
+vertekening
 vertel
+verteld
+vertelde
 vertellen
+verteller
 vertelt
+vertraging
 vertrouwen
 vertrouwt
+vervangen
+vervangt
 verven
+verwacht
 verwachten
 verwarming
 verwarring
 verwerken
+verwijderd
 verwijderen
 verwijten
+verzameld
+verzamelen
 verzameling
 verzamelt
 verzender
@@ -12022,21 +13061,31 @@ verzinnen
 verzint
 verzonnen
 verzorger
+verzwijgen
+vetter
 via
+viable
 video
+video's
 videobellen
 videogesprek
+videokaart
 vieren
+vijfde
 vijver
 vind
 vinden
 vindt
 vinger
+vingerafdruk
+vingerafdruksensor
 vingers
 vinnen
 virus
+virussen
 vis
 vissen
+visser
 vlag
 vlaggen
 vleermuis
@@ -12045,13 +13094,18 @@ vliegen
 vliegt
 vliegtuig
 vloed
+vloer
+vlot
 voelen
 voelt
 voeren
+voert
 voet
 voetafdruk
 voetbal
 voetballer
+voetbalsite
+voetbalteam
 voeten
 vogel
 vogelboek
@@ -12067,6 +13121,7 @@ volgt
 volle
 voller
 volume
+volumeknop
 volwassene
 volwassenen
 vond
@@ -12075,31 +13130,44 @@ voor
 vooraan
 vooraf
 vooral
+voorbeeld
 voorbeelden
 voordat
+voordeel
+voordelen
+voordeuren
+voorkeuren
+voorkomt
 voorleest
 voorlezen
 voorspellen
 voorspelling
 voorspelt
 voorstelt
+voortaan
 vooruit
 voorwaarde
+voorwaarden
 voorwerp
 voorzeggen
 voorzien
 voren
 vorige
 vorm
+vormen
 vos
 vraag
 vraagt
+vraagteken
 vragen
 vragenlijst
 vreemde
+vriendelijk
 vrienden
+vriendengroep
 vrij
 vrijdag
+vrije
 vroeg
 vroeger
 vrolijk
@@ -12110,6 +13178,7 @@ vuilnisbak
 vulkaan
 vulkanen
 vullen
+vult
 vuur
 vuurwerk
 waait
@@ -12117,6 +13186,10 @@ waar
 waaraan
 waarbij
 waard
+waarde
+waardeloos
+waarden
+waardoor
 waarheid
 waarheidstabel
 waarin
@@ -12124,15 +13197,19 @@ waarmee
 waarom
 waaronder
 waarop
+waarover
 waarschijnlijk
 waaruit
 waarvan
 waarvoor
 wacht
 wachten
+wachtrij
+wachtwoorden
 wachtwoordzin
 wachtzin
 wakker
+wanneer
 want
 waren
 warm
@@ -12142,6 +13219,7 @@ warmste
 warmte
 was
 wasmachine
+wasmachines
 wassen
 waste
 wat
@@ -12152,9 +13230,11 @@ we
 web
 webadres
 webbrowser
+webpagina
 website
 websiteadres
 websites
+webwinkel
 wederhoor
 wedstrijd
 wedstrijden
@@ -12163,17 +13243,25 @@ weegt
 week
 weer
 weerbericht
+weermetingen
+weersverwachting
 weet
 weg
 wegduwen
+wegen
+weggaat
+weggegooid
+weggegooide
 weggeven
 weggooien
 weggooit
 weggummen
+weghaalt
 weghalen
 wegkijkt
 wegklikken
 weglaten
+weglezen
 weglopen
 wegstrepen
 wegsturen
@@ -12189,32 +13277,50 @@ welke
 wens
 wensen
 werd
+wereld
 wereldwijd
 werk
+werkelijk
 werken
 werkgeheugen
+werkloos
+werknemer
 werkstuk
 werkt
 werkte
 wet
 weten
+wetenschap
+wetenschapper
 wetenschappers
+wetten
 wi-fi
 wie
 wiel
 wielen
 wifi
+wifikastjes
+wifinaam
+wifinet
+wifinetwerk
+wifisignaal
 wij
+wijken
 wijs
 wijst
 wil
 wilde
 willekeurig
+willekeurige
 willen
 wilt
 win
+wind
+windkap
 winkel
 winkels
+winnen
+winst
 wint
 winterslaap
 wireframe
@@ -12223,6 +13329,8 @@ wisselingen
 wissen
 wist
 wit
+witregels
+witruimte
 witte
 woef
 woensdag
@@ -12230,25 +13338,34 @@ wol
 wolf
 wolk
 wollen
+wolven
 won
 woonde
 woord
 woorden
+woordgrap
 woordje
+woordjes
 word
 worden
 wordt
+wuiven
 zaadje
 zaait
+zaal
 zacht
 zachte
 zachter
 zachtjes
 zag
+zaken
+zakken
 zaklamp
+zaklamp-app
 zal
 zalm
 zand
+zanger
 zaterdag
 ze
 zee
@@ -12259,44 +13376,68 @@ zeggen
 zegt
 zei
 zeker
+zekerder
 zelf
+zender
+zendmast
+zero-day
 zet
 zetten
 zeuren
+zevende
 zich
 zichzelf
 zie
 ziek
+zieken
+ziekenhuizen
+ziekte
 zien
 ziet
 zij
+zijden
+zijkant
 zijn
+zijwaarts
 zin
 zing
 zingen
 zinnen
+zip
+zip-bestand
+zipbestand
 zit
 zitten
 zo
+zo'n
 zoals
 zocht
 zodat
+zoek
 zoeken
+zoekknop
 zoekmachine
 zoekopdracht
+zoekoperator
 zoekresultaat
 zoekresultaten
 zoekt
+zoekverleden
+zoekvraag
 zoekwoord
 zoekwoorden
+zolang
 zolder
 zon
 zondag
 zonder
+zonnebrand
 zonnebril
 zonnig
+zorg
 zorgen
 zorgt
+zou
 zuchten
 zuigen
 zulke
@@ -12305,37 +13446,61 @@ zwaaien
 zwaan
 zwaar
 zwaarder
+zwak
+zwakker
 zwanen
 zware
 zwart
 zwarte
+zweeft
 zwembad
 zwembroek
 zwemkleding
+zwemleraar
 zwemmen
 zwemt
+ís
 #groep
 aan alle kinderen vragen
 aantal verandert steeds
+achtergrond valt weg
+afspraak is veranderd
+afspraken over de labels
+afstand blijft even groot
+afstanden tussen de adressen
+ai verordening
 alle antwoorden zelf nakijken
 alle drie de vragen
+alleen aantallen tellen
+alleen bekijken
+alleen uiterlijk verkopen
 als dan
 als het donker is
+ander voelt zich gehoord
 ander woord proberen
+andere hoek kiezen
 andere programma's starten
+apparaat uitlenen
+appelboom groei
 artificial intelligence
 artificiele intelligentie
 artificiële intelligentie
 auto's en stemmen
 back up
+bal en de vloer
 balie waar iemand helpt
 bedenken wat erop komt
 bedoeling van de verzender
+beeld aanpassen
 beeld bij een tekst
 beeld dat beweegt
 beeld op het scherm
 beeld van de camera
+beelden samen terugkijken
 beker pakken
+belang van het kind
+belangrijkste vooraan zetten
+bericht nalezen
 bericht wissen
 besturingssysteem bijwerken
 betalen met data
@@ -12344,27 +13509,50 @@ betalen met je data
 betalen met je gegevens
 bewaarde foto bekijken
 bezig op internet
+big tech
 bij de bovenste opdracht
 bij de router thuis
 bij dezelfde streep beginnen
 bij je foto's
 bij muziek
+bijschrift bij de foto
+binair zoeken
+boek van een dierenarts
+booleaanse waarde
 brief schrijven
+bron kan gevaar lopen
+bronnen openen en vergelijken
 bronnen vermelden
 brug is vandaag dicht
 close up
+color grading
+compressie zonder verlies
+computer in een wasmachine
 computer maakt een fout
+computer rondt binair af
 computer zet ze goed
+controle door andere experts
+creative commons
 dag lang streepjes zetten
 dan klopt het waarschijnlijk
+dark pattern
+dat ai heeft geholpen
+dat er betaald is
 dat geeft minder afval
 dat je klikt
 dat je steeds terugkomt
 dat stukje opnieuw opnemen
+dat waardoor iets gebeurt
 datum en de tijd
+datum in elke bestandsnaam
+denkfout in je code
 derde bron zoeken
+die ook opzoeken
+die wordt vaak extremer
 digitaal spoor
+digitale balans
 digitale kloof
+digitale soevereiniteit
 digitale sporen
 digitale voetafdruk
 ding dat je doet
@@ -12382,10 +13570,13 @@ draadloze oortjes gebruiken
 drie keer miauw
 drukken met de muis
 duidelijker praten
+duurzaam ontwerp
 e waste
 eerst een kopie maken
 eerst toestemming vragen
 eerst vragen
+eerste indruk blijft plakken
+eerste voorwaarde klopt al
 egel winterslaap
 elektronisch afval
 elke dag kijken
@@ -12394,22 +13585,30 @@ er is geen geluid
 er is wifi
 er komt minder afval
 er niets kopen
-er opent iets anders
+er ontbreken haakjes
 er staat geen balk
 ergens anders gaan staan
 erover praten met iemand
+ethische hacker
 even buiten spelen
+even wachten met antwoorden
 extra goed controleren
+eén bron
 eén gedeeld online document
 eén schakelaar omzetten
+eén van elke honderd
 fabriek wil snoep verkopen
 fans vertrouwen hem
 feest gaat niet door
 fem krijgt korting
+film alvast downloaden
+filmpjes starten vanzelf
 filter op leeftijd
 fleur eerst vragen
+formule laten tellen
 foto bij elk gerecht
 foto bijsnijden
+foto eerst verkleinen
 foto is bewerkt
 foto niet online zetten
 foto omgekeerd zoeken
@@ -12419,10 +13618,16 @@ foto's van honden
 fout in een programma
 fouten zoeken en oplossen
 functionele cookies
+gaat om weinig mensen
+gebruik je eigen woorden
+geen reactie geven
 geheime stuk eerst weghalen
 geluid en het tempo
 gemaakt door noor
 generatieve ai
+gepersonaliseerde reclame
+getal keer zichzelf
+gewoon opschrijven
 gezichten herkennen
 goed gespeeld
 goed zo
@@ -12430,25 +13635,37 @@ goede woord opzoeken
 goud en koper
 grafiek met balken
 groot en sterk
+groot gebouw vol servers
 grootste blok
+grootste getal achteraan
 grote plaatjes
 grote rode knoop
 groter aantal
 haalt een streep weg
 handen van dichtbij
 heb je een huisdier
+heel veel servers
 helpen en uitleggen
+herhaal steeds
 hier begint het
 hier druk je op
 hier houdt het op
 hiermee typ je letters
 hierop zie je beeld
+hij blijft zichzelf aanroepen
 hij botst
+hij gebruikt minder water
+hij is er sneller
 hij is stil
 hij meet de rand
+hij start sneller op
+hij twijfelt flink
 hoe lang je bent
 hoe oud sem is
 hoe spullen nu kwijtraken
+hoe vaak iets voorkomt
+hoe één kind verandert
+hoelang krijgen ze updates
 hoeveel fietsen staan er
 hoeveel huisdieren heb je
 hoeveel je beweegt
@@ -12456,7 +13673,12 @@ hond en paard
 hond op het strand
 hoort bij het spel
 houden voor later
+huidige status opzoeken
+hun locatie en zoekverleden
+hun risico's onderzoeken
 iedereen gebruikt het samen
+iemand gebruikt hun logo
+iemand in een rolstoel
 iemand tekende het zo
 iets is even goedkoper
 iets nieuws gaan kunnen
@@ -12477,9 +13699,15 @@ in een filmpje
 in een lijstje
 in een tekstballon
 in een tekstprogramma
+in het midden
+in kleine pakketjes
 in kleine stukjes verdelen
+informatie moet eerlijk zijn
+informatie over jezelf
 inloggen bij je bank
 internet is traag
+interviews die jij afneemt
+inzageverzoek sturen
 is een computer
 is geen woensdag
 is niet actueel
@@ -12492,12 +13720,15 @@ je gezicht herkennen
 je hebt toestemming nodig
 je jas dichtdoen
 je jas snel dichtdoen
+je kijkgeschiedenis
 je krijgt een medaille
+je nieuwsgierigheid gebruiken
 je snapt het meteen
 je speelt nog door
 je stem
 je tanden poetsen
 je verbinden zonder draad
+je verliest beeldkwaliteit
 je werk bewaren
 je wint nog niet
 jij zelf
@@ -12509,18 +13740,21 @@ kaas erop doen
 kant van je linkerhand
 kijken hoeveel er zijn
 kijken waar ze stoppen
+kinderen die er spelen
 kinderen uit alle groepen
 klaar met weinig stappen
 kleiner aantal
 kleinste blok
 kleuren aanpassen
 klik van de speler
+klinkt als een natuurramp
 knop voor zachter geluid
 koe in de wei
 komt uit het stopcontact
 kop overdrijft
 kopie maken
 kort verhaal zonder plaatjes
+krant neemt fouten serieus
 kunstmatige intelligentie
 laat de computer kiezen
 laat geluid horen
@@ -12528,22 +13762,45 @@ laatste blad opnieuw meten
 lamp aandoen
 lamp uitdoen
 lang geleden
+latentie is hoog
 lay out
+leerlingen uit alle klassen
+lek dichten en melden
+lenen van gezag
 lengtes van alle kinderen
 letter op het scherm
 letters groter maken
 licht buiten
 lief mens
 lijn op het scherm
+lijst moet gesorteerd zijn
+lineair zoeken
+logische fout
+lokale netwerk werkt nog
+longitudinaal onderzoek
+lus die zichzelf versterkt
+lus stopt nooit
 maakt foto's en filmpjes
+machine learning
 mag niet meedoen
 maken van het toestel
+maker noemen
+markt is intussen veranderd
+medailles per miljoen inwoners
+medische bronnen erbij zoeken
 meestal gooi je raak
+meeste gebruikers merken niets
+meetfout die steeds terugkomt
+mens controleert het eerst
+mensen boos laten reageren
 mensen zonder smartphone
+merk kan je aanspreken
+met aanhalingstekens eromheen
 met de camera
 met de muis
 met een rijtje stippen
 met een thermometer
+met gegevens van gebruikers
 met het toetsenbord
 met internet
 met je handen
@@ -12551,6 +13808,8 @@ met je vinger
 met reclame
 met videobellen
 met één zwarte zwaan
+meting van de sensor
+minimum viable product
 muren en de afstand
 mus heeft veren
 muziek om te horen
@@ -12568,6 +13827,8 @@ nakijken in een boek
 nakijken in een vogelboek
 nakijken of iets klopt
 namen weghalen
+nepaccount van een oplichter
+neuraal netwerk
 niet alleen
 niet antwoorden
 niet binnenblijven
@@ -12588,7 +13849,9 @@ om te onthouden hoeveel
 omgekeerd afbeeldingen zoeken
 omgekeerd zoeken
 omgekeerde zoekopdracht
+onderzoek zelf
 ongeveer een miljoen bytes
+online disinhibitie
 online identiteit
 online pesten
 ontbijten maakt je slimmer
@@ -12597,17 +13860,27 @@ op de vlag klikken
 op de weg
 op een server
 op olifant tikken
+opdracht preciezer maken
 opdrachten nakijken
 opdrachten uitvoeren
+open data
+open source
 opname van heel dichtbij
+originele toespraak zoeken
+oude filmpjes verwijderen
 oude foto's weghalen
 oude weggeven
+ouder moet toestemming geven
+overstappen wordt moeilijk
+overzicht van alle onderzoeken
 paar korte zinnen
 pagina laadt langzaam
 pagina wordt onrustig
 pasta op de borstel
+persoon kan onschuldig zijn
 persoonlijke gegevens
 plaatje ook laten werken
+placebo effect
 plan b
 plek vanwaar je gooit
 pop ademt niet
@@ -12618,18 +13891,30 @@ precies hetzelfde aantal
 precies wat jij zegt
 preciezer zoekwoord toevoegen
 prijs als getal invoeren
+primaire bron
+probleem dat je oplost
+probleem in delen knippen
 programma dat kan starten
 programma op je tablet
+programma van eisen
 programma's sluiten
+publieke omroep
+python -programmeren
+raad een koptelefoon aan
 recept voor pannenkoeken
 reclame maakt dingen mooier
 redactie van die site
+regende niet
+remmen en opletten
 richting veranderen
 robots nakijken
 rood bij rood
+rustdagen tellen ook mee
+rustige kop klopt beter
 samen een verhaal maken
 scherm donkerder zetten
 screen shot
+sensor en een verbinding
 sensor meet beweging
 site over dieren
 site van een dierenorganisatie
@@ -12638,41 +13923,62 @@ site van het knmi
 site van het zwembad
 slimme assistent
 slimme wasmachine
+sneeuw te herkennen
 snel ergens komen
 snel opslaan
+social engineering
+sorteren op datum
 spannendste momenten
+speelt met je gevoel
 spel weghalen
 spin heeft acht poten
 stap naar achteren
 stap voor stap nalopen
 stappen nakijken
 steeds hetzelfde doen
+steun en vertrouwen tellen
+stil blijven en meeschrijven
 stoel die loopt
 stond in het werkgeheugen
+stop motion
 strand is een submap
 streepje voor elke auto
+stroomverbruik per nacht
 stukje eraf knippen
+systeem bevestigt zichzelf
 tablet weg
 techniek kan werk veranderen
+tegen brand of diefstal
 teken dat iets betekent
 tekeningen overzetten
+tekens worden verkeerd gelezen
 tekst onder een filmpje
 teruggaan of hulp vragen
+testen op alle huidkleuren
+testers kunnen dan vergelijken
+tests die vanzelf draaien
 tijden kloppen
 tijden van de bussen
+titel telt hier minder
+toestemming van hun ouders
 toetsenbord en microfoon
 tussen twee filmpjes
 tv uitzetten
+twee blokken omwisselen
 twee deuren tegelijk gebruiken
 twee dezelfde
 twee dingen zonder verschil
 twee keer
 uil eten
+uit belgië
 uit de luidspreker
 uitleg laten voorlezen
+uitschieter trekt het omhoog
 uitzetten en weer aanzetten
 uitzoeken hoe iets zit
+user story
 vakjes onder elkaar
+valse balans
 van boven naar beneden
 van groot naar klein
 van heel veel foto's
@@ -12680,26 +13986,52 @@ van heel veel kattenfoto's
 van heel veel tekeningen
 van klein naar groot
 vangt geluid op
+vectorbestand van het logo
+verandering vooraf aankondigen
 verbinding is versleuteld
+verbinding wordt gedeeld
 verbonden apparaten
+verdeel en heers
 verder weg gaan staan
 verdrietig kind troosten
 vergrendelen van je scherm
+verschil is te klein
+verschil lijkt groter
+verschil lijkt te groot
 verschil lijkt veel groter
+vertrouwen van een mens
+verzonnen feit
 via internet
 vis zwemt
 voelt je vinger
 voice over
+volgende filmpje start vanzelf
+volgende papier neerleggen
+volgorde geeft betekenis
 volgorde klopt niet
+volgorde verandert het verhaal
+volume gelijk maken
 volwassene erbij halen
 volwassene roepen
 volwassene vragen
+voor kleine kinderen
+voor nieuws en openingstijden
 voor veel kijkers
 voorwaarde bij de deur
+voorwaarde klopt niet goed
+vraag eerst toestemming
 vraag om de pagina
+vraag stuurde de antwoorden
+vraag stuurt het antwoord
+vraag weglaten
 vragen aan een volwassene
 vragen of het mag
+vrouwen krijgen lagere scores
 vulkaan uitbarsting uitleg
+waarom ze daar stoppen
+waarschijnlijk geen toeval
+waarvoor is dat nodig
+wacht op een server
 wat de schrijver denkt
 wat hij ervan vindt
 wat hij leuk vindt
@@ -12707,24 +14039,39 @@ wat is er gebeurd
 wat je eerst bedenkt
 wat je wilt weten
 wat je wilt zeggen
+wat leerlingen erna kunnen
 water geven
 week lang bekers tellen
 wegstrepen wat niet kan
 weigeren en het melden
+welke melding hij ziet
 welke wetenschappers het zijn
 werkstuk bijen
 wie de foto maakte
+windkap op de microfoon
 wissen en niet doorsturen
 woord dat niemand raadt
 woord dier erbij typen
+woord opzoeken
 woorden in beeld
+worden gezichten bewaard
 zaklamp met batterijen
 ze is ervoor betaald
+ze worden niet weggegooid
+ze zijn misschien verzonnen
+zelf andere onderwerpen zoeken
 zet iets op papier
+ziekte van een klasgenoot
 zijn automatische accounts
 zijn er te weinig
 zijn gezicht is anders
 zijn gezicht van dichtbij
+zijn vaak beveiligingsvragen
+zijwaarts lezen
+zip bestand
+zoeken met engelse woorden
+zoekmachine zoekt naar egel
+zoekt het ip-adres erbij
 zonder internet
 zwart op wit
 zwarte hond
