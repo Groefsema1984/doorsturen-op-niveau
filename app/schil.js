@@ -12,7 +12,7 @@ const SCHIL_VAKKEN = [
   { id: 'lezen', van: 3, tot: 14, naam: 'Begrijpend Lezen', k: '#2F6BC4', ic: '📚', url: 'https://op-niveau.nl/begrijpend-lezen/', delen: ['Woorden', 'Opbouw', 'Afleiden', 'Kritisch'] },
   { id: 'natuur', van: 3, tot: 11, naam: 'Natuur & Techniek', k: '#2F7D45', ic: '🌱', url: 'https://op-niveau.nl/natuur-en-techniek/', delen: ['Mens', 'Natuur', 'Stoffen', 'Energie', 'Aarde', 'Techniek'] },
   { id: 'burgerschap', van: 3, tot: 14, naam: 'Burgerschap', k: '#B03A48', ic: '🗳️', url: 'https://op-niveau.nl/burgerschap/', delen: ['Democratie', 'Rechtsstaat', 'Waarden', 'Samenleven', 'Meedoen en geld', 'Media'] },
-  { id: 'verkeer', van: 3, tot: 12, naam: 'Verkeer', k: '#B73A3A', ic: '🚦', url: 'https://verkeeropniveau.nl/', delen: ['Lopen', 'Fietsen', 'Borden', 'Voorrang', 'Veilig', 'Brommer'] },
+  { id: 'verkeer', van: 3, tot: 12, naam: 'Verkeer', k: '#B73A3A', ic: '🚦', url: 'https://op-niveau.nl/verkeer/', delen: ['Lopen', 'Fietsen', 'Borden', 'Voorrang', 'Veilig', 'Brommer'] },
   { id: 'geschiedenis', van: 5, tot: 11, naam: 'Geschiedenis', k: '#8A4B2A', ic: '📜', url: 'https://geschiedenisopniveau.nl/', delen: ['Tijd', 'Tijdvakken', 'Canon', 'Begrippen', 'Bronnen', 'Verbanden'] }
 ];
 // Testvakken: nog niet gelanceerd. De tegel komt er alleen bij als de server dit apparaat een sleutel voor het vak gaf (beheer zet dat
