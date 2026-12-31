@@ -215,6 +215,9 @@
   ],
   "g3-lengte": [
    "M01.lengte"
+  ],
+  "g8-midden": [
+   "G06.midden"
   ]
  },
  "taal": {
@@ -339,6 +342,9 @@
   ],
   "t6-kritisch-lezen": [
    "L4.kritisch"
+  ],
+  "t8-bewijs": [
+   "L6.bewijs"
   ]
  },
  "typen": {
@@ -417,6 +423,15 @@
   ],
   "bs4-meedoen": [
    "meedoen.2"
+  ],
+  "bs7-dilemma": [
+   "dilemma.5"
+  ],
+  "bs8-europa": [
+   "europa.6"
+  ],
+  "bs7-recht": [
+   "recht.5"
   ]
  },
  "lezen": {
@@ -691,6 +706,12 @@
   ],
   "v4-gezien-worden": [
    "1S1"
+  ],
+  "v7-rotonde": [
+   "3V2"
+  ],
+  "v5-afslaan": [
+   "2F2"
   ]
  },
  "nt": {
@@ -765,6 +786,12 @@
   ],
   "n7-krachten": [
    "K5.kracht"
+  ],
+  "n8-energie": [
+   "K6.energie"
+  ],
+  "n5-techniek": [
+   "T3.techniek"
   ]
  },
  "topo": {
@@ -821,6 +848,9 @@
   ],
   "e7-gevoelens": [
    "W5.gevoel.betekenis"
+  ],
+  "e6-winkel": [
+   "M4.winkel"
   ]
  },
  "economie": {

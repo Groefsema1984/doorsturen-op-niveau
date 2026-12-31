@@ -1708,5 +1708,95 @@
   "vragen": [
    "Wat betekent angry?|Boos|Verdrietig|Zenuwachtig|12|Angry betekent boos."
   ]
+ },
+ {
+  "id": "bs7-dilemma",
+  "vak": "burgerschap",
+  "groep": 7,
+  "titel": "Een dilemma",
+  "vragen": [
+   "Wat is een middenweg bij de tekening van het paard?|Zeggen wat mooi is en wat beter kan|Zeggen dat de hele tekening mooi is|Niets zeggen over de tekening|50|Bij een middenweg ben je eerlijk en ook aardig. Je zegt wat mooi is en wat nog beter kan."
+  ]
+ },
+ {
+  "id": "bs8-europa",
+  "vak": "burgerschap",
+  "groep": 8,
+  "titel": "Nederland in de Europese Unie",
+  "vragen": [
+   "Hoe vaak kiezen de inwoners het Europees Parlement?|Elke vijf jaar|Elke twee jaar|Elke tien jaar|44|De inwoners van de EU kiezen het Europees Parlement elke vijf jaar."
+  ]
+ },
+ {
+  "id": "v7-rotonde",
+  "vak": "verkeer",
+  "groep": 7,
+  "titel": "De rotonde",
+  "vragen": [
+   "Welke kant gaat het verkeer op een rotonde op?|Tegen de klok in|Met de klok mee|Steeds de kortste kant|12|Op een rotonde gaat het verkeer tegen de klok in."
+  ]
+ },
+ {
+  "id": "n8-energie",
+  "vak": "nt",
+  "groep": 8,
+  "titel": "Energie omzetten",
+  "vragen": [
+   "Wat zet een windmolen om in elektrische energie?|De beweging van de wind|De warmte van de zon|Het licht van een lamp|38|Een windmolen zet de beweging van de wind om in elektrische energie."
+  ]
+ },
+ {
+  "id": "t8-bewijs",
+  "vak": "taal",
+  "groep": 8,
+  "titel": "Bewijs in de tekst",
+  "vragen": [
+   "Wat is volgens het filmpje bewijs bij een leesvraag?|Een zin uit de tekst die past|Wat jij zelf van de tekst vindt|Een woord dat ook in de vraag staat|12|Het bewijs is een zin uit de tekst. Die zin past precies bij je antwoord."
+  ]
+ },
+ {
+  "id": "bs7-recht",
+  "vak": "burgerschap",
+  "groep": 7,
+  "titel": "Wat doet een rechter?",
+  "vragen": [
+   "Wie helpt de verdachte bij de rechter?|De advocaat|De officier van justitie|De burgemeester|20|De officier van justitie zegt wat de verdachte fout zou hebben gedaan. De advocaat helpt de verdachte."
+  ]
+ },
+ {
+  "id": "n5-techniek",
+  "vak": "nt",
+  "groep": 5,
+  "titel": "Techniek om je heen",
+  "vragen": [
+   "Waar zie je volgens het filmpje een katrol?|Bij een vlaggenmast|Bij een flesopener|Bij een schaar|33|Een katrol zie je bij een vlaggenmast. Ook een bouwkraan gebruikt katrollen."
+  ]
+ },
+ {
+  "id": "v5-afslaan",
+  "vak": "verkeer",
+  "groep": 5,
+  "titel": "Richting aangeven en afslaan",
+  "vragen": [
+   "Welke arm steek je uit als je rechtsaf gaat?|Je rechterarm|Je linkerarm|Allebei je armen|13|Je steekt je arm uit naar de kant waar je heen gaat. Rechtsaf: je rechterarm."
+  ]
+ },
+ {
+  "id": "e6-winkel",
+  "vak": "engels",
+  "groep": 6,
+  "titel": "In de winkel",
+  "vragen": [
+   "Wat betekent how much is it?|Hoeveel kost het?|Hoe gaat het met je?|Hoe laat is het?|24|How much is it? betekent: hoeveel kost het?"
+  ]
+ },
+ {
+  "id": "g8-midden",
+  "vak": "rekenen",
+  "groep": 8,
+  "titel": "Het getal in het midden",
+  "vragen": [
+   "Welk getal ligt precies in het midden van 3 en 4?|3,5|3,4|4,5|50|Het midden kan ook een kommagetal zijn. Tussen 3 en 4 ligt 3,5."
+  ]
  }
 ]
