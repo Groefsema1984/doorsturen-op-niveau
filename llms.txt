@@ -2,7 +2,7 @@
 
 > Op Niveau is een Nederlandse oefenapp en website voor kinderen en jongeren van groep 3 tot en met 6 vwo. Elk kind oefent op het eigen niveau, niet op dat van de klas. Bij elke fout krijgt het kind uitleg, en wat al goed gaat komt na 2 dagen, 1 week, 2 weken, 1 maand en 2 maanden terug, zodat het onthouden wordt. Op Niveau is reclamevrij en anoniem door ontwerp: er worden geen namen of persoonsgegevens van kinderen opgeslagen.
 
-Op Niveau is bedoeld als extra oefening naast school, voor ouders die hun kind thuis willen helpen. Het is geen volledige lesmethode. Ouders kunnen 7 dagen gratis proberen; een korte demo werkt zonder account.
+Op Niveau is een adaptieve oefenapp die zich aanpast aan het niveau van elke leerling. Het is geen volledige lesmethode, maar extra oefening naast de eigen methode. Ouders kunnen 7 dagen gratis proberen; een korte demo werkt zonder account.
 
 ## Vakken
 
@@ -14,7 +14,7 @@ Op Niveau is bedoeld als extra oefening naast school, voor ouders die hun kind t
 - [Typen](https://typenopniveau.nl/uitleg/): blind typen, vanaf groep 5
 - [Natuur & Techniek](https://op-niveau.nl/natuur-en-techniek/uitleg/): groep 3 tot en met klas 3
 - [Geschiedenis](https://geschiedenisopniveau.nl/uitleg/): groep 5 tot en met klas 3
-- [Verkeer](https://verkeeropniveau.nl/uitleg/): groep 3 tot en met klas 4
+- [Verkeer](https://op-niveau.nl/verkeer/uitleg/): groep 3 tot en met klas 4
 - [Burgerschap](https://op-niveau.nl/burgerschap/uitleg/): groep 3 tot en met 6 vwo
 
 ## Voor ouders

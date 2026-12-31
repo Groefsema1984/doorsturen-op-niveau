@@ -22,6 +22,6 @@
     "tak": "main",
     "map": "verkeer",
     "oud": "verkeeropniveau.nl",
-    "live": false
+    "live": true
   }
 }
