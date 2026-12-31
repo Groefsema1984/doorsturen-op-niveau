@@ -345,6 +345,9 @@
   ],
   "t8-bewijs": [
    "L6.bewijs"
+  ],
+  "t7-schema": [
+   "L5.schema"
   ]
  },
  "typen": {
@@ -432,6 +435,21 @@
   ],
   "bs7-recht": [
    "recht.5"
+  ],
+  "bs6-geloven": [
+   "levensbeschouwing.4"
+  ],
+  "bs8-migratie": [
+   "migratie.6"
+  ],
+  "bs5-wie-ben-ik": [
+   "identiteit.3"
+  ],
+  "bs8-verzorgingsstaat": [
+   "verzorgingsstaat.6"
+  ],
+  "bs5-afval-scheiden": [
+   "duurzaam.3"
   ]
  },
  "lezen": {
@@ -712,6 +730,9 @@
   ],
   "v5-afslaan": [
    "2F2"
+  ],
+  "v8-inhalen": [
+   "3F1"
   ]
  },
  "nt": {
@@ -792,6 +813,15 @@
   ],
   "n5-techniek": [
    "T3.techniek"
+  ],
+  "n8-reactie": [
+   "S6.reactie"
+  ],
+  "n6-zintuigen-werken": [
+   "M4.zintuig"
+  ],
+  "n7-ontwerpen": [
+   "T5.ontwerp"
   ]
  },
  "topo": {

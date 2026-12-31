@@ -1798,5 +1798,95 @@
   "vragen": [
    "Welk getal ligt precies in het midden van 3 en 4?|3,5|3,4|4,5|50|Het midden kan ook een kommagetal zijn. Tussen 3 en 4 ligt 3,5."
   ]
+ },
+ {
+  "id": "bs6-geloven",
+  "vak": "burgerschap",
+  "groep": 6,
+  "titel": "Verschillende geloven",
+  "vragen": [
+   "Hoe heet het gebedshuis van moslims?|De moskee|De synagoge|De tempel|24|Christenen gaan naar de kerk. Moslims gaan naar de moskee."
+  ]
+ },
+ {
+  "id": "bs8-migratie",
+  "vak": "burgerschap",
+  "groep": 8,
+  "titel": "Verhuizen naar een ander land",
+  "vragen": [
+   "Hoe heet het als iemand om bescherming vraagt in een nieuw land?|Asiel aanvragen|Een visum halen|Emigreren|34|De vraag om bescherming heet asiel aanvragen. In Nederland beslist de overheid of iemand mag blijven."
+  ]
+ },
+ {
+  "id": "v8-inhalen",
+  "vak": "verkeer",
+  "groep": 8,
+  "titel": "Inhalen",
+  "vragen": [
+   "Wat doe je als de fietser voor je je niet hoort?|Je belt even|Je roept heel hard|Je duwt tegen zijn fiets|40|Hoort de fietser voor je je niet? Bel dan even. Zo schrikt die niet."
+  ]
+ },
+ {
+  "id": "n8-reactie",
+  "vak": "nt",
+  "groep": 8,
+  "titel": "Stoffen veranderen",
+  "vragen": [
+   "Wat heeft vuur nodig, naast brandstof en warmte?|Zuurstof|Water|IJzer|23|Voor vuur zijn drie dingen nodig: brandstof, zuurstof en genoeg warmte."
+  ]
+ },
+ {
+  "id": "t7-schema",
+  "vak": "taal",
+  "groep": 7,
+  "titel": "Een tekst in een schema",
+  "vragen": [
+   "Wat zet je bovenaan in een schema?|Het onderwerp|De details|De laatste zin|12|Bovenaan zet je het onderwerp. Waar gaat de hele tekst over?"
+  ]
+ },
+ {
+  "id": "bs5-wie-ben-ik",
+  "vak": "burgerschap",
+  "groep": 5,
+  "titel": "Wie ben ik?",
+  "vragen": [
+   "Welke groepen noemt het filmpje?|Je gezin, je klas en een sportclub|Je buren, de dokter en de bakker|Je juf, de meester en de conciërge|30|Je hoort bij veel groepen. Je gezin, je klas en misschien een sportclub."
+  ]
+ },
+ {
+  "id": "bs8-verzorgingsstaat",
+  "vak": "burgerschap",
+  "groep": 8,
+  "titel": "Samen zorgen voor elkaar",
+  "vragen": [
+   "Wat is AOW?|Geld van de overheid voor ouderen|Geld voor mensen die ziek zijn|Een verzekering voor de dokter|35|AOW is een pensioen van de overheid voor iedereen vanaf een bepaalde leeftijd."
+  ]
+ },
+ {
+  "id": "n6-zintuigen-werken",
+  "vak": "nt",
+  "groep": 6,
+  "titel": "Hoe je oog werkt",
+  "vragen": [
+   "Wat maakt het beeld scherp in je oog?|De lens|De pupil|Het netvlies|32|Achter de pupil zit de lens. De lens maakt het beeld scherp."
+  ]
+ },
+ {
+  "id": "n7-ontwerpen",
+  "vak": "nt",
+  "groep": 7,
+  "titel": "Een ontwerp maken",
+  "vragen": [
+   "Hoe heet een proefmodel van je ontwerp?|Een prototype|Een probleem|Een schets|38|Kies het beste idee en maak een proefmodel. Dat heet een prototype."
+  ]
+ },
+ {
+  "id": "bs5-afval-scheiden",
+  "vak": "burgerschap",
+  "groep": 5,
+  "titel": "Afval scheiden",
+  "vragen": [
+   "Wat wordt er van groente- en fruitafval gemaakt?|Compost|Nieuw papier|Nieuwe flessen|45|Groente- en fruitafval wordt compost. Dat is goede aarde voor planten."
+  ]
  }
 ]
