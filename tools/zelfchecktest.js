@@ -20,7 +20,7 @@ ok(!('tekst' in r) && Object.values(r).every(v => typeof v !== 'string'), 'uitko
 z.ZC.begrip.fotosynthese = { uitleg: 'Planten maken suiker met licht.' };
 ok(/Weet je nog\? fotosynthese: Planten maken/.test(z.zcAdvies(r, { ...o, begrippen: ['fotosynthese'] }, [])[1]), 'uitleg uit begrippen.json bij gemist begrip');
 const goed = z.zcBeoordeel('Bij fotosynthese gebruikt de plant zonlicht, water en koolstofdioxide. Zo maakt de plant suiker en zuurstof voor zichzelf.', o);
-ok(z.zcAdvies(goed, o, [])[0].startsWith('Sterk'), 'alles goed: compliment');
+ok(z.zcAdvies(goed, o, [])[0].startsWith('Goed zo!'), 'alles goed: compliment');
 ok(z.zcAdvies(z.zcBeoordeel('', o), o, [])[0].startsWith('Schrijf eerst'), 'leeg: eerst schrijven');
 ok(z.zcAdvies(z.zcBeoordeel('', { spreken: true }), { spreken: true }, [])[0].startsWith('Goed gedaan'), 'spreekopdracht: alleen checklist');
 const h = z.zcHtml('t1', { ...o, vraag: 'Leg <uit>' });

@@ -43,7 +43,12 @@
     if (n.nodeType !== 1 || /^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(n.nodeName)) return;
     for (var c = n.firstChild; c; c = c.nextSibling) loop(c);
   }
+  function zinnen() { /* hele zinnen die tijdens de actie anders zijn (data-actie) */
+    var l = document.querySelectorAll('[data-actie]');
+    for (var i = 0; i < l.length; i++) l[i].textContent = l[i].getAttribute('data-actie');
+  }
   function start() {
+    zinnen();
     loop(document.body);
     if (window.MutationObserver) new MutationObserver(function (ms) {
       for (var i = 0; i < ms.length; i++) { var m = ms[i]; if (m.type === 'characterData') loop(m.target); else for (var j = 0; j < m.addedNodes.length; j++) loop(m.addedNodes[j]); }

@@ -68,7 +68,7 @@ function laad(vak) {
   return ctx.window.TT;
 }
 
-const tabel = tb => `<div class="p-tabelwrap"><table class="p-tabel">${tb.titel ? `<caption>${esc(tb.titel)}</caption>` : ''}<thead><tr>${tb.kop.map(k => `<th scope="col">${esc(k)}</th>`).join('')}</tr></thead><tbody>${tb.rijen.map(r => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table>${tb.bron ? `<p class="p-bijschrift">Bron: ${esc(tb.bron)}</p>` : ''}</div>`;
+const tabel = tb => `<div class="p-tabelwrap" tabindex="0" role="region" aria-label="${esc(tb.titel || 'Tabel')}"><table class="p-tabel">${tb.titel ? `<caption>${esc(tb.titel)}</caption>` : ''}<thead><tr>${tb.kop.map(k => `<th scope="col">${esc(k)}</th>`).join('')}</tr></thead><tbody>${tb.rijen.map(r => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table>${tb.bron ? `<p class="p-bijschrift">Bron: ${esc(tb.bron)}</p>` : ''}</div>`;
 
 // Geschikt voor een pagina: meerkeuze, toetsniveau, zonder plaatje (figuur of foto) en geen proeftoetsvraag.
 // Keuring 16 (21-12, PR 180): deze vragen niet op de pagina (verkeerd onderdeel, antwoord staat in de inleiding,

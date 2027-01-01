@@ -51,7 +51,7 @@ const BL_SOORT = { betoog: 'Betoog', column: 'Column', nieuws: 'Nieuwsbericht', 
 const BL_BOEKEN = {
   jong: [['Jip en Janneke', 'Annie M.G. Schmidt', 'Korte verhaaltjes om samen of zelf te lezen.'], ['Kikker', 'Max Velthuijs', 'Prentenboeken over Kikker en zijn vrienden.'], ['Dikkie Dik', 'Jet Boeke', 'Korte verhalen over een grote rode kat.'], ['Nijntje', 'Dick Bruna', 'Om voor te lezen en daarna zelf te lezen.']],
   midden: [['Dolfje Weerwolfje', 'Paul van Loon', 'Spannend en grappig over een kleine weerwolf.'], ['Pluk van de Petteflet', 'Annie M.G. Schmidt', 'Pluk woont in een torenkamer en beleeft van alles.'], ['Mees Kees', 'Mirjam Oldenhave', 'Over een meester die anders is dan anderen.'], ['De Gorgels', 'Jochem Myjer', 'Over kleine wezentjes die kinderen beschermen.']],
-  oud: [['Koning van Katoren', 'Jan Terlouw', 'Stach moet zeven opdrachten volbrengen om koning te worden.'], ['Oorlogswinter', 'Jan Terlouw', 'Michiel in de laatste winter van de Tweede Wereldoorlog.'], ['Kruistocht in spijkerbroek', 'Thea Beckman', 'Dolf reist per ongeluk naar de middeleeuwen.'], ['Het leven van een Loser', 'Jeff Kinney', 'Het grappige dagboek van Greg.']],
+  oud: [['Koning van Katoren', 'Jan Terlouw', 'Stach moet zeven opdrachten volbrengen om koning te worden.'], ['Oorlogswinter', 'Jan Terlouw', 'Michiel in de laatste winter van de Tweede Wereldoorlog.'], ['Kruistocht in spijkerbroek', 'Thea Beckman', 'Dolf reist met een tijdmachine en belandt bij een kinderkruistocht.'], ['Het leven van een Loser', 'Jeff Kinney', 'Het grappige dagboek van Greg.']],
   vo: [['Oorlogsgeheimen', 'Jacques Vriens', 'Tuur ontdekt in de oorlog een geheim over zijn vriendin Maartje.'], ['Het boek van alle dingen', 'Guus Kuijer', 'Thomas ziet dingen die anderen niet zien, in een streng gelovig gezin.'], ['De jongen in de gestreepte pyjama', 'John Boyne', 'Een vriendschap aan twee kanten van een prikkeldraad.'], ['Wonder', 'R.J. Palacio', 'August gaat voor het eerst naar een gewone school.'], ['De Hongerspelen', 'Suzanne Collins', 'Katniss moet overleven in een wrede wedstrijd.'], ['Het Achterhuis', 'Anne Frank', 'Het dagboek van Anne in het Achterhuis.']]
 };
 const BL_GROEPEN = [3, 4, 5, 6, 7, 8];
@@ -150,7 +150,10 @@ function kiesMicro(vh, vormen, nietId, erna){
 }
 
 // ---------- tekenen ----------
-function app(html, breed){ stopVoorlezen();
+let BL_VRIJ_TEKST = null;   // de tekst bij een scherm met een tekstvak (schrijf, schrijfOpen)
+// Korte melding onderin (zelfde stijl als kerst.js, klasse k-melding uit app.css), bijvoorbeeld als voorlezen even niet lukt (keuring 16, 1-1-2027)
+function melding(t, ms){ try { document.querySelectorAll('.k-melding').forEach(x => x.remove()); const m = document.createElement('div'); m.className = 'k-melding'; m.setAttribute('role', 'status'); m.textContent = t; document.body.appendChild(m); setTimeout(() => m.remove(), ms || 4000) } catch (e) { } }
+function app(html, breed){ stopVoorlezen(); BL_VRIJ_TEKST = null;
   const m = document.getElementById('app');
   m.innerHTML = html;
   m.classList.toggle('breed', !!breed);
@@ -201,9 +204,22 @@ function voorleesVraag(q, volg, zelf){
   const punt = t => /[.!?]$/.test(t) ? t : t + '.';
   return [q.v].concat(q.o ? (volg || q.o.map((_, i) => i)).map(i => punt(q.o[i].t)) : []);
 }
+// Wat het kind zelf typt (eigen vraag, zin of examenantwoord) gaat nooit naar de voorleesstem: de opnames zijn openbaar
+// (thread 19, 1-1-2027). Het voorlezen leest alleen vaste teksten; deze rem haalt voor de zekerheid elke zin weg waarin
+// iets staat wat in een tekstvak op het scherm is getypt (class="vrij"), tenzij het een vaste opname van onze eigen tekst is.
+function blZonderVrij(rij, eigen){
+  const vrij = [...document.querySelectorAll('textarea, input.vrij, .vrij')].map(e => String(('value' in e ? e.value : e.textContent) || '').replace(/\s+/g, ' ').trim().toLowerCase().replace(/^[\s"“'.,;:!?]+|[\s"”'.,;:!?]+$/g, '')).filter(v => v.length >= 3);
+  if (!vrij.length) return rij;
+  let bekend = '';   // de vaste tekst en vragen van de huidige tekst: een overgetypte zin daaruit verraadt niets van het kind (keuring 16)
+  try { const t = BL_VRIJ_TEKST || (typeof SES !== 'undefined' && SES && (SES.tekst || (SES.item && SES.item.tekst))); if (t) bekend = JSON.stringify(t).replace(/\\"/g, '"').toLowerCase().replace(/\s+/g, ' ') } catch (e) { }
+  return rij.filter(z => { if (eigen && eigen(z)) return true;   // vaste opname van onze eigen tekst: gaat niet naar de server
+    const l = z.toLowerCase(), kaal = l.replace(/^[\s"“'.,;:!?]+|[\s"”'.,;:!?]+$/g, '');
+    if (kaal.length >= 12 && bekend.includes(kaal)) return true;
+    return !vrij.some(v => l.includes(v) || (v.length >= 12 && v.includes(l) && l.length >= 12)) });
+}
 async function leesVoor(stukken){
   aoedeStop(); aoedeOntgrendel(); laadOpnames(); const beurt = AOEDE.beurt; AOEDE.bezig = true;
-  const t = leesTempo(), rij = voorleesZinnen(stukken), eigen = z => BL_OPNAMES && BL_OPNAMES.has(zinSleutel(z));
+  const t = leesTempo(), eigen = z => BL_OPNAMES && BL_OPNAMES.has(zinSleutel(z)), rij = blZonderVrij(voorleesZinnen(stukken), eigen);
   rij.slice(0, 3).forEach(z => { if (!eigen(z)) aoedeUrl(z, 'nl') });
   aoedeBalkStart(rij.reduce((n, z) => n + z.length, 0));
   for (let i = 0; i < rij.length; i++) {
@@ -216,6 +232,10 @@ async function leesVoor(stukken){
     const url = await aoedeUrl(z, 'nl');
     if (beurt !== AOEDE.beurt) return;
     if (url && await aoedeSpeel(url, Math.max(0.8, Math.min(1, t + 0.05)))) { aoedeBalkZinKlaar(); continue }
+    if (beurt !== AOEDE.beurt) return;
+    // laadt stem.op-niveau.nl of stem2.op-niveau.nl niet? Dan dezelfde opname van Supabase (veld reserve, thread 20, 1-1-2027)
+    const res = url && AOEDE.reserve && AOEDE.reserve.get(url);
+    if (res && await aoedeSpeel(res, Math.max(0.8, Math.min(1, t + 0.05)))) { aoedeBalkZinKlaar(); continue }
     if (beurt !== AOEDE.beurt) return;
     if (!url && !AOEDE.vol) { await new Promise(r => setTimeout(r, 1500)); if (beurt !== AOEDE.beurt) return; const u2 = await aoedeUrl(z, 'nl');
       if (u2 && await aoedeSpeel(u2, Math.max(0.8, Math.min(1, t + 0.05)))) { aoedeBalkZinKlaar(); continue } }
@@ -304,9 +324,10 @@ function startInstap(niv, fase, mis, tel){
 }
 function instapVerder(s){
   const { fase, niv } = s.instap, mis = s.instap.mis.concat(s.mis), start = nivVanGroep(B.groep);
-  if (fase === 'begin' && s.goed >= 4) return startInstap(1, 'a', mis, { vorige: s.goed, vorigeN: s.rij.length });
+  const gezien = (s.instap.gezien || []).concat(s.rij.map(r => r.q.vh));   // welke soorten vragen echt gemaakt zijn (uitslag: alleen getoetste onderdelen)
+  if (fase === 'begin' && s.goed >= 4) return startInstap(1, 'a', mis, { vorige: s.goed, vorigeN: s.rij.length, gezien });
   B.begin = fase === 'begin';
-  if (fase === 'a' && s.goed >= 4 && instapTekst(niv + 1)) return startInstap(niv + 1, 'b', mis, { vorige: s.goed, vorigeN: s.rij.length });
+  if (fase === 'a' && s.goed >= 4 && instapTekst(niv + 1)) return startInstap(niv + 1, 'b', mis, { vorige: s.goed + (s.instap.vorige || 0), vorigeN: s.rij.length + (s.instap.vorigeN || 0), gezien });
   const gemeten = fase === 'b' ? (s.goed >= 4 ? niv : niv - 1) : s.goed <= 2 && niv > 1 ? niv - 1 : niv;
   // instaptoets opnieuw (onder Niveaus): alleen omhoog, nooit onder het niveau dat het kind al had (keuring 16, balk-groep)
   const uit = B.instapWas ? Math.max(gemeten, B.instapWas) : gemeten; delete B.instapWas;
@@ -316,8 +337,9 @@ function instapVerder(s){
   B.instap = { d: new Date().toISOString().slice(0, 10), t: nu(), g: B.groep, niv: uit, omhoog: eerder && uit > voor };
   mis.forEach(m => { const x = vhVan(m.vh); x.stap = 0; x.due = nu() + BL_RITME[0] * BL_DAG });
   blBewaar();
-  if (blTestAan() && blTestKlaar(uit, mis)) return;
-  const tekst = B.begin ? 'Je begint met de eerste zinnen: korte teksten om rustig te leren lezen. Gaat dat goed, dan lees je daarna de andere teksten van groep 3.'
+  if (blTestAan() && blTestKlaar(uit, mis, gezien)) return;
+  const tekst = gemeten < uit ? `Deze teksten waren nog best lastig. Je blijft bij de teksten van ${naamNiv(uit)}. Oefen rustig verder, dan gaat het steeds beter.`
+    : B.begin ? 'Je begint met korte teksten. Gaat dat goed? Dan krijg je langere teksten.'
     : uit > start ? `Knap! Je leest al teksten van ${naamNiv(uit)}. Daar ga je mee verder.`
     : uit < start ? `Je begint met de teksten van ${naamNiv(uit)}. Zo bouw je het rustig op. Met de niveautoets ga je daarna weer een stap omhoog.`
     : `De teksten van ${naamNiv(uit)} passen precies bij jou.`;
@@ -610,9 +632,14 @@ function koppelOrden(tekst){
   $('#blCheck').onclick = () => antwoord($('#blCheck'), SES.rijtje.slice());
   teken();
 }
+// wissel: [2, 3] (één groep) of [[0, 1], [2, 3]] (meer groepen). Binnen een groep telt elke volgorde.
+function wisselGroep(q, i){
+  const gr = Array.isArray(q.wissel[0]) ? q.wissel : [q.wissel];
+  return gr.find(g => g.includes(i)) || [];
+}
 function isGoed(q, k){
   if (q.vorm === 'mc' || q.vorm === 'gat') return !!q.o[k].ok;
-  if (isRij(q)) return k.every((x, i) => x === i) || (!!q.wissel && k.every((x, i) => x === (i === q.wissel[0] ? q.wissel[1] : i === q.wissel[1] ? q.wissel[0] : i)));   // wissel: twee vakken mogen om (bv. twee oplossingen)
+  if (isRij(q)) return k.every((x, i) => x === i) || (!!q.wissel && k.every((x, i) => x === i || wisselGroep(q, i).includes(x)));   // wissel: vakken uit één groep mogen om (bv. twee argumenten)
   if (q.vorm === 'wn') return k === q.ok;
   return q.ok.some(o => o[0] === k.a && o[1] === k.z && (q.doel !== 'woord' || normWoord(o[2]) === k.w)) || woordElders(q, k);
 }
@@ -637,8 +664,8 @@ function jongTekst(s){ return isJong() ? naarStukje(s) : s }
 function zetFb(html){ $('#blFb').innerHTML = isJong() ? naarStukje(html) : html }
 function foutTip(q, k){
   if (q.vorm === 'mc' || q.vorm === 'gat') { const f = q.o[k].f; return (f === 'verteller' && SES.item && SES.item.tekst && SES.item.tekst.niv <= 6 ? BL_FOUT.vertellerJong : BL_FOUT[f]) || '' }
-  if (q.vorm === 'schema') { const n = k.findIndex((x, i) => x !== i); return n === 0 ? `Het eerste vak (${q.vakken[0]}) klopt nog niet.` : `De eerste ${n} ${n === 1 ? 'vak klopt' : 'vakken kloppen'}. Bij "${q.vakken[n]}" gaat het mis.` }
-  if (q.vorm === 'orden') { const n = k.findIndex((x, i) => x !== i); return n === 0 ? 'De eerste zin klopt nog niet. Welke zin begint het verhaal?' : `De eerste ${n} ${n === 1 ? 'zin staat' : 'zinnen staan'} goed. Daarna gaat het mis.` }
+  if (q.vorm === 'schema') { const n = k.findIndex((x, i) => x !== i); return n === 0 ? `Het eerste vak (${q.vakken[0]}) klopt nog niet.` : `${n === 1 ? 'Het eerste vak klopt' : `De eerste ${n} vakken kloppen`}. Bij "${q.vakken[n]}" gaat het mis.` }
+  if (q.vorm === 'orden') { const n = k.findIndex((x, i) => x !== i); return n === 0 ? 'De eerste zin klopt nog niet. Welke zin begint het verhaal?' : `${n === 1 ? 'De eerste zin staat' : `De eerste ${n} zinnen staan`} goed. Daarna gaat het mis.` }
   if (q.vorm === 'wn') {
     if (k === 'staat') return 'Het staat wél in de tekst. Zoek de zin erover.';
     if (q.ok === 'staat') return 'Zoek het bewijs. Staat dit echt in de tekst, of denk je het er zelf bij?';
@@ -818,6 +845,7 @@ function afronden(goed, vh, fb){
 // Na de tekst: schrijven over wat je las. Om en om de tekst samenvatten in één zin en zelf een vraag bedenken.
 // Groep 3-4 vertelt het na. Wat het kind schrijft, wordt niet bewaard of verstuurd.
 function schrijf(){
+  const vrijT = SES.tekst; setTimeout(() => { BL_VRIJ_TEKST = vrijT }, 0);
   const t = SES.tekst, n = B.schrijf || 0, verder = tel => { SES.geschreven = true; if (tel) { B.schrijf = n + 1; blBewaar() } klaar() };
   if (isJong()) {
     app(`<div class="k-kaart k-midden bl-klaar"><span class="k-groot" aria-hidden="true">🗣️</span><h1>Vertel het na</h1>
@@ -836,7 +864,7 @@ function schrijf(){
         <h3 class="bl-vraag" id="blV">${sam ? 'Vat de hele tekst samen in één zin.' : 'Bedenk zelf een goede vraag over de tekst.'}</h3>
         <p class="zacht klein">${sam ? 'Schrijf op waar de tekst vooral over gaat. Laat details weg.' : 'Het antwoord moet in de tekst staan, of je moet het kunnen afleiden. Een vraag met Waarom of Hoe is vaak het sterkst.'}</p>
         <label class="bl-kieslabel" for="blSchrijf">Jouw ${sam ? 'zin' : 'vraag'}</label>
-        <textarea id="blSchrijf" class="bl-schrijf" rows="3" maxlength="300" autocomplete="off"></textarea>
+        <textarea id="blSchrijf" class="bl-schrijf vrij" rows="3" maxlength="300" autocomplete="off"></textarea>
         <p class="sterretje">* Wat je schrijft, blijft alleen op dit scherm. Het wordt niet bewaard of verstuurd.</p>
         <div id="blFb"></div><div class="k-knoppen" id="blKnoppen"><button class="on-knop on-knop-actie" id="blVergelijk">Vergelijk</button></div>
       </section></div>${voet()}`, true);
@@ -864,6 +892,7 @@ function openVraagVan(t){
   return ['Wat is de hoofdgedachte van de tekst? Schrijf het in één of twee zinnen.', ['Ik noem het onderwerp van de hele tekst.', 'Ik noem het belangrijkste, geen detail.', 'Ik schrijf in mijn eigen woorden.']];
 }
 function schrijfOpen(t, verder){
+  setTimeout(() => { BL_VRIJ_TEKST = t }, 0);
   const [v, checklist] = openVraagVan(t);
   app(`<div class="k-vraagkop"><button class="k-stop" id="blSlaOver">Sla over</button><span>Open vraag</span></div>
     <div class="bl-lees">
@@ -892,14 +921,16 @@ function klaar(){
     blBewaar() }
   const zak = s.modus === 'tekst' && !s.tekst.nieuws ? routeNaTekst(s.tekst.niv, s.goed, s.rij.length) : '';
   if (s.modus === 'tekst') { B.klaar[s.tekst.id] = s.goed; blBewaar() }
-  const n = s.rij.length, r = s.modus === 'tekst' ? BL_TEKSTEN.filter(x => x.thema === s.tekst.thema && x.niv === s.tekst.niv && !x.toets).sort((a, b) => a.nr - b.nr) : [];
-  const verder = s.modus === 'tekst' ? r.find(x => x.nr > s.tekst.nr && B.klaar[x.id] == null) : null;
-  const keuze = s.modus === 'tekst' ? themaKeuze(s.tekst, verder) : [];
+  // Net een niveau gezakt (kwaliteitscontrole 1-1-2027): de keuzes hierna komen van het nieuwe niveau, niet van de tekst die te lastig was.
+  const nivNu = zak ? B.niv : s.modus === 'tekst' ? s.tekst.niv : 0;
+  const n = s.rij.length, r = s.modus === 'tekst' ? BL_TEKSTEN.filter(x => x.thema === s.tekst.thema && x.niv === nivNu && !x.toets && !x.instap).sort((a, b) => a.nr - b.nr) : [];
+  const verder = s.modus === 'tekst' ? r.find(x => (zak || x.nr > s.tekst.nr) && B.klaar[x.id] == null) : null;
+  const keuze = s.modus === 'tekst' ? themaKeuze(s.tekst, verder, nivNu) : [];
   const kennis = s.modus === 'tekst' ? kennisVakken(s.tekst) : [];
   app(`<div class="k-kaart k-midden bl-klaar"><span class="k-groot" aria-hidden="true">${s.goed === n ? '🌟' : '📖'}</span>
     <h1>${s.modus === 'herhaal' ? 'Herhaling klaar' : s.modus === 'strategie' || s.modus === 'begrip' ? 'Goed geoefend!' : 'Tekst uitgelezen'}</h1>
     <p>Je had er <b>${s.goed} van de ${n}</b> in één keer goed.</p>
-    <p class="zacht">${s.goed === n ? 'Knap gelezen! Je hebt overal het bewijs gevonden.' : 'Wat nog lastig was, komt later terug in een korte nieuwe tekst. Zo onthoud je het beter.'}</p>
+    <p class="zacht">${s.goed === n ? 'Knap gelezen! Je hebt overal het bewijs gevonden.' : 'Wat nog lastig was, komt later terug in een korte tekst. Zo onthoud je het beter.'}</p>
     ${zak ? `<p class="bl-route-zak">${esc(zak)}</p>` : ''}
     ${s.modus === 'tekst' && s.tekst.praat ? `<div class="bl-praat"><b>💬 Praat erover met iemand thuis</b><p>${esc(s.tekst.praat)}</p><p class="zacht klein">Je hoeft hier niets in te vullen. Er wordt niets bewaard.</p></div>` : ''}
     ${keuze.length ? `<div class="bl-hierna"><b>Wat lees je hierna? Kies zelf.</b><div class="bl-kieslijst">${keuze.map((x, i) => { const th = BL_THEMAS.find(t => t.id === x.thema) || {};
@@ -913,8 +944,8 @@ function klaar(){
 // Leesmotivatie met keuze (adviesrapport 22-12, De Naeghel e.a. 2012): na een tekst kiest het kind zelf wat het hierna leest,
 // uit hooguit drie onderwerpen. Is het onderwerp nog niet af, dan is de volgende tekst daarvan de eerste keuze.
 // De keuze zelf wordt niet bewaard; alleen de uitslag van de gelezen tekst (B.klaar), zoals altijd.
-function themaKeuze(tekst, verder){
-  const eerste = th => BL_TEKSTEN.filter(x => !x.toets && !x.instap && x.thema === th.id && x.niv === tekst.niv).sort((a, b) => a.nr - b.nr).find(x => B.klaar[x.id] == null);
+function themaKeuze(tekst, verder, niv = tekst.niv){
+  const eerste = th => BL_TEKSTEN.filter(x => !x.toets && !x.instap && x.thema === th.id && x.niv === niv).sort((a, b) => a.nr - b.nr).find(x => B.klaar[x.id] == null);
   const anders = schud(BL_THEMAS.filter(th => th.id !== tekst.thema && th.id !== 'nieuws')).map(eerste).filter(Boolean);
   return (verder ? [verder] : []).concat(anders).slice(0, 3);
 }

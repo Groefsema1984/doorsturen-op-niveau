@@ -386,3 +386,5 @@ article .vp-cadeaubalk{margin:1.4rem 0 0}
 .vp-deur-toets .vp-deur-kop{color:#fff}
 .vp-deur.vp-deur-toets>span:not(.vp-label):not(.vp-deur-knop){color:rgba(255,255,255,.88)}
 .vp-label-licht{background:rgba(255,255,255,.16);color:#fff}
+.vp-actie:empty{display:none}
+.vp-actie{display:inline-block;margin:.2rem 0 .9rem;padding:.45rem .8rem;border-radius:10px;background:#FFF1DE;color:var(--on-navy,#0c1d48);font-weight:800;line-height:1.35}
