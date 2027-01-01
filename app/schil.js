@@ -436,7 +436,7 @@ function schilSlimBlok(OPEN, VG){
   /* korte zinnen (groep 3-4, hooguit 8 woorden; keuring 16 SR7); de knop noemt de echte rest (SR3) */
   const mn = r && !r.geschat && r.rest < 60 ? 'even' : `${min} ${min === 1 ? 'minuut' : 'minuten'}`;   /* onder een minuut: 'Nog even' (SR6) */
   /* nog niets te herhalen (nieuw kind): niet "herhalen" beloven (kwaliteitscontrole 1-1, expert-gedrag) */
-  const niksHerhalen = !((VG[p.een.id] && VG[p.een.id].h) > 0);
+  const niksHerhalen = !!(VG[p.een.id] && VG[p.een.id].h === 0);   /* alleen als het vak echt 0 meldt; geen h = onbekend */
   const uitleg = !r ? (niksHerhalen ? `Eerst 10 minuten nieuwe stof bij ${esc(p.een.naam)}, stap voor stap. Daarna 10 minuten bij ${esc(p.twee.naam)}.` : `10 minuten herhalen bij ${esc(p.een.naam)}. Daarna 10 minuten nieuwe stof bij ${esc(p.twee.naam)}.`)
     : r.deel === 'nieuw' ? (r.geschat ? `Ga verder met nieuwe stof bij ${esc(p.twee.naam)}.` : `Nog ${mn} nieuwe stof bij ${esc(p.twee.naam)}.`)
     : (r.geschat ? `Ga verder met herhalen bij ${esc(p.een.naam)}.` : `Nog ${mn} herhalen bij ${esc(p.een.naam)}.`) + ` Daarna nieuwe stof bij ${esc(p.twee.naam)}.`;
