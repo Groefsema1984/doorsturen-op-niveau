@@ -42,6 +42,15 @@ let fouten = 0; const ok = (v, t) => { if (!v) { fouten++; console.log('✗ ' + 
   ok(vo.length === 1 && await p.evaluate(() => !!globalThis.BL_VO), 'VO-niveau via account: VO-teksten geladen bij het overzicht');
   ok(await p.evaluate(() => BL_TEKSTEN.some(t => t.niv === 10) && !!document.querySelector('#app h1, #app h2')), 'VO-niveau via account: overzicht getekend');
   await ctx.close();
+  // 4b. groep 8 (niveau 6): VO-bestand meteen, zodat de niveautoets naar klas 1 en de instaptoets verder kunnen (kwaliteitscontrole 1-1-2027)
+  ({ p, vo, ctx } = await pagina('', { v: 1, groep: 8, niv: 6, hoogst: 6, klaar: {}, vh: {}, micro: {}, dagen: [], toets: [], instap: { d: '2026-12-14', g: 8, niv: 6 } }));
+  ok(vo.length === 1, 'groep 8: VO-bestand meteen geladen');
+  const g8 = await p.evaluate(() => { BL_TEKSTEN.filter(t => !t.toets && t.niv === 6).forEach(t => B.klaar[t.id] = 5);
+    B.nv = { 6: {} }; routeStand().forEach(x => B.nv[6][x.vh] = '1111111111');
+    const kt = kanToets(); blOefentoets(); return { kt, knop: !!document.getElementById('blToets'), instap7: !!instapTekst(7) } });
+  ok(g8.kt && g8.knop, 'groep 8: alles gelezen en 10 van de 10 goed, dan gaat de niveautoets open');
+  ok(g8.instap7, 'groep 8: de instaptoets kan door naar de tekst van klas 1');
+  await ctx.close();
   // 5. demo: VO meteen mee (de demo kan elke groep tonen)
   ({ p, vo, ctx } = await pagina('?demo=1'));
   ok(vo.length === 1, 'demo: VO-bestand meteen geladen');
