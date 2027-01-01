@@ -44,14 +44,18 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   // met account: geen "opnieuw" onder Niveaus, en ook een eerste instaptoets laat het niveau niet zakken
   const r8=await p.evaluate(()=>{ B=Object.assign(blLeeg(),{groep:5,niv:5,hoogst:5,instap:{d:'2026-12-01',t:Date.now()-5*864e5,g:5,niv:5},gezin:{id:'k',code:'c',naam:''}}); blNiveaus();
     const kaart=!!document.getElementById('blInstapKaart'), tekst=document.body.textContent.includes('één keer per maand opnieuw');
-    B=Object.assign(blLeeg(),{groep:5,niv:4,hoogst:4,gezin:{id:'k',code:'c',naam:''}}); blInstapStart(); SES.goed=0; instapVerder(SES);
+    B=Object.assign(blLeeg(),{groep:5,niv:4,hoogst:0,gezin:{id:'k',code:'c',naam:''}}); blInstapStart(); SES.goed=0; instapVerder(SES);
     const eerste=B.niv;
+    // eerste keer, maar al een hoger niveau verdiend (hoogst): daar nooit onder
+    B=Object.assign(blLeeg(),{groep:5,niv:4,hoogst:4,gezin:{id:'k',code:'c',naam:''}}); blInstapStart(); SES.goed=0; instapVerder(SES);
+    const verdiend=B.niv;
     // opnieuw (instaptoets al eens gedaan, omhoog toegestaan): met account zakt het niveau niet
     B=Object.assign(blLeeg(),{groep:5,niv:4,hoogst:4,instap:{d:'2026-11-01',t:Date.now()-40*864e5,g:5,niv:4},gezin:{id:'k',code:'c',naam:''}}); blInstapStart(); SES.goed=0; instapVerder(SES);
-    return {kaart,tekst,niv:B.niv,eerste,zin:document.body.textContent} });
+    return {kaart,tekst,niv:B.niv,eerste,verdiend,zin:document.body.textContent} });
   ok(!r8.kaart&&r8.tekst,'account, instaptoets deze maand al gedaan: geen "opnieuw", wel de datum waarop het weer kan');
   ok(r8.eerste===2,'account, eerste instaptoets met alles fout: lager beginnen, net als zonder account (keuze Sander 1-1-2027) ('+r8.eerste+')');
   ok(r8.niv===4,'account, instaptoets opnieuw met alles fout: niveau 4 blijft ('+r8.niv+')');
+  ok(r8.verdiend===4,'account, eerste instaptoets maar al niveau 4 verdiend: blijft 4 ('+r8.verdiend+')');
   ok(!r8.zin.includes('passen precies')&&r8.zin.includes('nog best lastig'),'account, alles fout: geen "passen precies bij jou", wel een eerlijke zin (kwaliteitscontrole 1-1-2027)');
   // oudervenster zonder account
   const r9=await p.evaluate(()=>{ B=Object.assign(blLeeg(),{groep:5,niv:3,hoogst:3}); blAccount(); const knop=!!document.getElementById('blVraagOuder');
