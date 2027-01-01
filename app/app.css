@@ -35,8 +35,8 @@ button{font:inherit}
 .s-uitgelicht .s-kerst{animation:s-pols 1.2s ease 2;box-shadow:0 0 0 4px var(--on-geel),var(--on-schaduw)}
 @keyframes s-pols{50%{transform:scale(1.03)}}
 .on-body .s-tussen{font-size:1.1rem;margin:22px 0 10px}
-.s-vakken{display:grid;gap:12px}
-.s-vak{display:flex;flex-direction:column;background:var(--on-kaart);border:1px solid var(--on-lijn);border-left:6px solid var(--vk,#999);border-radius:14px;padding:12px 14px;color:var(--on-ink)}
+.s-vakken{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.s-vak{min-width:0;box-sizing:border-box;display:flex;flex-direction:column;background:var(--on-kaart);border:1px solid var(--on-lijn);border-left:6px solid var(--vk,#999);border-radius:14px;padding:12px 14px;color:var(--on-ink)}
 .s-vakknop{display:block;width:100%;text-align:left;background:none;border:0;padding:0;cursor:pointer;color:inherit;border-radius:10px}
 .s-vakkop{display:flex;align-items:center;gap:10px}
 .s-vakkop b{display:block;font-family:var(--on-kop);font-size:1.1rem}
