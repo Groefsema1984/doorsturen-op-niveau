@@ -884,6 +884,8 @@ mark.spelfout{background:#ffd9a8;color:inherit;border-radius:3px;padding:0 1px}
 @media (max-width:480px){.denkrij{grid-template-columns:1fr 96px}.denkrij .balk{grid-row:2;grid-column:1/-1}}
 @page leerlijn{size:A4 landscape;margin:12mm}
 @media print{.leerlijn{page:leerlijn}.lltabel{min-width:0}.leerlijn .kaart{break-inside:auto;padding:0;border:0}.leerlijn p{font-size:11px;margin:4px 0}.leerlijn h1{font-size:20px;margin:0}.lltabel th,.lltabel td{font-size:11px;padding:4px 6px}}
+/* een bron met een tabel of grafiek (oefenexamen mavo) staat altijd helemaal in beeld: anders mist een leerling op een telefoon de cijfers */
+.leestekst:has(table,svg){max-height:none;overflow:visible}
 
 /* zelfcheck.js: open opdracht zelf nakijken (gedeeld, in elk vak gelijk; kleuren via de variabelen van het vak) */
 .zelfcheck textarea{width:100%;box-sizing:border-box;font:inherit;font-size:17px;line-height:1.5;padding:12px;border:2px solid var(--lijn);border-radius:var(--r,10px);background:var(--kaart);color:var(--ink)}
@@ -986,7 +988,7 @@ body[data-fase=jong] .optie,body[data-fase=midden] .optie{font-size:19px;font-we
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app" tabindex="-1"><!--vindtekst--><section class="vindtekst" style="max-width:46rem;margin:2rem auto;padding:0 1.25rem;line-height:1.6"><h1>Economie oefenen op het eigen niveau, voor groep 5 tot en met klas 3</h1><p>Economie op Niveau is er voor de basisschool vanaf groep 5 en voor de onderbouw van het voortgezet onderwijs. Leerlingen oefenen op hun eigen niveau en krijgen bij elke fout uitleg.</p><h2>Wat oefen je?</h2><ul><li><b>Kiezen en kopen</b>: keuzes maken, reclame en je rechten.</li><li><b>Geld en bank</b>: rondkomen, sparen, lenen en verzekeren.</li><li><b>Markt en prijs</b>: vraag, aanbod en concurrentie.</li><li><b>Werk en bedrijf</b>: loon, kosten en winst.</li><li><b>De overheid</b>: belasting en sociale zekerheid.</li><li><b>Nederland en de wereld</b>: handel, welvaart en milieu.</li></ul><p>Economie op Niveau hoort bij <a href="https://op-niveau.nl/">Op Niveau</a>. Gemaakt door een docent en vader.</p></section><!--/vindtekst--></div>
 <script src="actie.js"></script>
-<script src="app.d850abc568.js"></script>
+<script src="app.2c3bf66c77.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
