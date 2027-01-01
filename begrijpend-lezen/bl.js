@@ -428,9 +428,20 @@ function leesEerst(tekst){
   if ($('#blVoorTekst')) $('#blVoorTekst').onclick = () => leesVoor(voorleesTekst(tekst, {}));
   $('#blNaarVragen').onclick = () => startTekst(tekst, true);
 }
+// Referentiesets (Sander 1-1, advies 16 punt 4): in een lopende Slimme Start in groep 7-8 komt hoofdzaak en opbouw
+// (hoofdgedachte, samenvatten) in elke herhaalronde terug, zolang het kind die nog niet beheerst (onder 80%).
+// Die extra vraag telt als gewone vraag en verschuift het herhaalritme niet.
+const BL_HOOFD_GRENS = 80;
+function blExtraHoofd(){
+  const slim = typeof blSlimTot === 'function' && Date.now() < blSlimTot();
+  return !!slim && (B.groep === 7 || B.groep === 8) && vhOpen().includes('structuur') && vhPct('structuur') < BL_HOOFD_GRENS;
+}
 function startHerhaal(){
-  const bg = schud(teHerhalenBegrip()).slice(0, 2), her = schud(teHerhalen()).slice(0, 5 - bg.length), vormen = [], rij = [];
-  her.forEach(vh => { const m = kiesMicro(vh, vormen); vormen.push(m.q.vorm); rij.push({ tekst: m, q: m.q, micro: true }) });
+  const bg = schud(teHerhalenBegrip()).slice(0, 2), vormen = [], rij = [];
+  let her = schud(teHerhalen()).slice(0, 5 - bg.length);
+  const extra = blExtraHoofd() && !her.includes('structuur');
+  if (extra) her = her.slice(0, Math.max(0, 4 - bg.length)).concat('structuur');
+  her.forEach(vh => { const m = kiesMicro(vh, vormen); vormen.push(m.q.vorm); rij.push({ tekst: m, q: m.q, micro: true, extraHoofd: extra && vh === 'structuur' }) });
   bg.forEach(id => { const b = begripVan(id), l = b.oefen.vragen, x = (B.bg || {})[id] || {};
     let i = (x.i || 0) % l.length; const drie = vormen.length >= 2 && isKeuze(vormen[vormen.length - 1]) && isKeuze(vormen[vormen.length - 2]);
     if (drie) { const j = l.findIndex((q, k) => !isKeuze(q.vorm) && k >= i); if (j >= 0) i = j }
@@ -775,6 +786,7 @@ function afronden(goed, vh, fb){
   zetFb(fb); toonFb();
   if (item.micro || SES.isExtra) B.micro[item.tekst.id] = nu();
   if (SES.modus === 'herhaal' && !SES.isExtra && item.begrip) bgNaHerhaal(item.begrip, telt);
+  else if (SES.modus === 'herhaal' && !SES.isExtra && item.extraHoofd) vhNaVraag(vh, telt);
   else if (SES.modus === 'herhaal' && !SES.isExtra) vhNaHerhaal(vh, telt);
   else if (!SES.isExtra) { vhNaVraag(vh, telt); if (SES.modus === 'tekst' && item.tekst && BL_VH[vh]) routeNa(item.tekst.niv, vh, telt) }
   if (!SES.isExtra && telt) SES.goed++;
