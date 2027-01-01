@@ -201,9 +201,18 @@ function voorleesVraag(q, volg, zelf){
   const punt = t => /[.!?]$/.test(t) ? t : t + '.';
   return [q.v].concat(q.o ? (volg || q.o.map((_, i) => i)).map(i => punt(q.o[i].t)) : []);
 }
+// Wat het kind zelf typt (eigen vraag, zin of examenantwoord) gaat nooit naar de voorleesstem: de opnames zijn openbaar
+// (thread 19, 1-1-2027). Het voorlezen leest alleen vaste teksten; deze rem haalt voor de zekerheid elke zin weg waarin
+// iets staat wat in een tekstvak op het scherm is getypt (class="vrij"), tenzij het een vaste opname van onze eigen tekst is.
+function blZonderVrij(rij, eigen){
+  const vrij = [...document.querySelectorAll('textarea, input.vrij, .vrij')].map(e => String(('value' in e ? e.value : e.textContent) || '').replace(/\s+/g, ' ').trim().toLowerCase().replace(/^[\s"“'.,;:!?]+|[\s"”'.,;:!?]+$/g, '')).filter(v => v.length >= 3);
+  if (!vrij.length) return rij;
+  return rij.filter(z => { if (eigen && eigen(z)) return true;   // vaste opname van onze eigen tekst: gaat niet naar de server
+    const l = z.toLowerCase(); return !vrij.some(v => l.includes(v) || (v.length >= 12 && v.includes(l) && l.length >= 12)) });
+}
 async function leesVoor(stukken){
   aoedeStop(); aoedeOntgrendel(); laadOpnames(); const beurt = AOEDE.beurt; AOEDE.bezig = true;
-  const t = leesTempo(), rij = voorleesZinnen(stukken), eigen = z => BL_OPNAMES && BL_OPNAMES.has(zinSleutel(z));
+  const t = leesTempo(), eigen = z => BL_OPNAMES && BL_OPNAMES.has(zinSleutel(z)), rij = blZonderVrij(voorleesZinnen(stukken), eigen);
   rij.slice(0, 3).forEach(z => { if (!eigen(z)) aoedeUrl(z, 'nl') });
   aoedeBalkStart(rij.reduce((n, z) => n + z.length, 0));
   for (let i = 0; i < rij.length; i++) {
@@ -836,7 +845,7 @@ function schrijf(){
         <h3 class="bl-vraag" id="blV">${sam ? 'Vat de hele tekst samen in één zin.' : 'Bedenk zelf een goede vraag over de tekst.'}</h3>
         <p class="zacht klein">${sam ? 'Schrijf op waar de tekst vooral over gaat. Laat details weg.' : 'Het antwoord moet in de tekst staan, of je moet het kunnen afleiden. Een vraag met Waarom of Hoe is vaak het sterkst.'}</p>
         <label class="bl-kieslabel" for="blSchrijf">Jouw ${sam ? 'zin' : 'vraag'}</label>
-        <textarea id="blSchrijf" class="bl-schrijf" rows="3" maxlength="300" autocomplete="off"></textarea>
+        <textarea id="blSchrijf" class="bl-schrijf vrij" rows="3" maxlength="300" autocomplete="off"></textarea>
         <p class="sterretje">* Wat je schrijft, blijft alleen op dit scherm. Het wordt niet bewaard of verstuurd.</p>
         <div id="blFb"></div><div class="k-knoppen" id="blKnoppen"><button class="on-knop on-knop-actie" id="blVergelijk">Vergelijk</button></div>
       </section></div>${voet()}`, true);

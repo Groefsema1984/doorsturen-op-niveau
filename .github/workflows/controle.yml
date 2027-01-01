@@ -105,6 +105,7 @@ jobs:
           node tools/bl-ouderregeltest.js
           node tools/bl-slimhoofdtest.js
           node tools/bl-foutlogtest.js
+          node tools/bl-vrijtekstest.js
           node tools/bl-openvotest.js
           node tools/bl-twijfeltest.js
           node tools/bl-leerroutetest.js
