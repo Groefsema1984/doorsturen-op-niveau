@@ -1043,7 +1043,7 @@ window.addEventListener('hashchange', route);
     A.addListener('appUrlOpen', e => naar(e && e.url));
     // Android-teruggebaar op het startscherm (kwaliteitscontrole 1-1): eerst een open venster dicht, dan terug binnen het startscherm, anders de app dicht
     A.addListener('backButton', () => {
-      const d = document.getElementById('sDlg'); if (d) { const x = d.querySelector('#sDlgDicht'); if (x) x.click(); return }
+      const d = document.getElementById('sDlg'); if (d) { const x = d.querySelector('#sDlgDicht'); if (x) x.click(); else d.remove(); return }
       if (location.hash) { history.back(); return }
       try { A.exitApp() } catch (e) {}
     });
