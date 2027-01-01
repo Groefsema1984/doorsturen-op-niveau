@@ -60,12 +60,14 @@
     const naarApp = () => { try { history.replaceState(null, '', location.pathname); } catch (e) {} location.replace(inApp ? 'app/?winkel=1&gekoppeld=1' : 'app/?gekoppeld=1'); };
     if (!mis.length && !mis.net) { naarApp(); return; }
     // iets lukte niet: laten zien wat, met een knop om het nog eens te proberen of toch door te gaan
+    // dezelfde fout bij elk vak (meestal een verlopen link): één zin, en geen "Probeer opnieuw" als opnieuw proberen niet helpt (keuring 31)
+    const verlopen = !mis.net && mis.length > 0 && mis.every(m => /verlopen/.test(m));
     document.getElementById('tikUitleg').textContent = mis.net
       ? 'Niet alle vakken konden gekoppeld worden, omdat er even geen internet was. Probeer het nog eens als je internet hebt.'
-      : 'Niet alle vakken konden gekoppeld worden.';
-    document.getElementById('appKnoppen').innerHTML = (mis.length ? '<ul>' + mis.map(m => '<li>' + esc(m) + '</li>').join('') + '</ul>' : '') +
-      '<p><button class="knop vol" type="button" id="koppelOpnieuw">Probeer opnieuw</button></p><p><button class="knop" type="button" id="koppelDoor">Naar mijn vakken</button></p>';
-    document.getElementById('koppelOpnieuw').onclick = klaarzetten;
+      : verlopen ? 'Deze link is verlopen. Vraag je ouder om een nieuwe link.' : 'Niet alle vakken konden gekoppeld worden.';
+    document.getElementById('appKnoppen').innerHTML = (mis.length && !verlopen ? '<ul>' + mis.map(m => '<li>' + esc(m) + '</li>').join('') + '</ul>' : '') +
+      (mis.net ? '<p><button class="knop vol" type="button" id="koppelOpnieuw">Probeer opnieuw</button></p>' : '') + '<p><button class="knop" type="button" id="koppelDoor">Naar mijn vakken</button></p>';
+    const opnieuw = document.getElementById('koppelOpnieuw'); if (opnieuw) opnieuw.onclick = klaarzetten;
     document.getElementById('koppelDoor').onclick = naarApp;
   };
   document.getElementById('tikUitleg').textContent = 'Even geduld, we zetten al je vakken klaar…';

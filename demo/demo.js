@@ -379,13 +379,14 @@
   function uitslag() {
     zetVak(EEN);
     const n = S.lijst.length;
-    const anderen = `<p class="d-ook">Probeer ook: ${Object.keys(DEMO_VAKKEN).filter(v => v !== EEN).map(v => `<a class="d-ook-vak" href="?vak=${v}"><img src="../huisstijl/logo/vak/${v}.svg" alt="" width="24" height="24">${esc(DEMO_VAKKEN[v].naam)}</a>`).join(' ')}${EEN ? ' · <a href="./">de rondleiding langs alle vakken</a>' : ''}</p>`;
-    const knop = WINKEL ? '' : `<a class="on-knop on-knop-actie" href="../account.html?aanmelden=1">Start 7 dagen gratis</a>`;
+    const anderen = `<p class="d-ook">Probeer ook: ${Object.keys(DEMO_VAKKEN).filter(v => v !== EEN).concat(['lezen']).map(v => `<a class="d-ook-vak" href="?vak=${v}"><img src="../huisstijl/logo/vak/${v}.svg" alt="" width="24" height="24">${esc(v === 'lezen' ? 'Begrijpend Lezen' : DEMO_VAKKEN[v].naam)}</a>`).join(' ')}${EEN ? ' · <a href="./">de rondleiding langs alle vakken</a>' : ''}</p>`;
+    const knop = WINKEL ? '' : `<a class="on-knop on-knop-actie" href="../account.html?aanmelden=1">Start gratis</a>`;
     doos.innerHTML = `<div class="d-kaart d-uitslag">
       <div class="d-teller"><span class="d-demo">Demo</span><span class="on-label">Klaar!</span></div>
       <h2>Je had ${S.goed} van de ${n} vragen goed</h2>
       <p class="zacht">Dit was een demo. Zo zou de app nu verdergaan met deze antwoorden:</p>
-      <h3>Het niveau</h3>
+      <h3>Het niveau, als voorbeeld</h3>
+      <p class="zacht">Na een paar vragen zegt dit nog niets over het echte niveau. Dat bepaalt de instaptoets in de app.</p>
       ${VAKKEN.map(niveauBlok).join('')}
       <h3>Herhalen</h3>
       ${herhaalBlok()}
