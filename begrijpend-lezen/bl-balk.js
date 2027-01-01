@@ -38,7 +38,8 @@ function blInstapStart(){
   if (!blInstapOpen() && !blInstapMag().mag) return blNiveaus();   // knop is er dan niet; voor de zekerheid
   // opnieuw: de uitslag kan het niveau niet laten zakken (zie instapVerder in bl.js)
   // met een account zakt het niveau nooit door een instaptoets (zelfde regel als de andere vakken, thread 20)
-  B.instapWas = blInstapOpen() && !blGekoppeld() ? 0 : Math.max(B.niv || 0, B.hoogst || 0);
+  // de eerste keer telt de echte uitslag, ook met een account: te moeilijk = lager beginnen (keuze Sander 1-1-2027)
+  B.instapWas = blInstapOpen() ? 0 : Math.max(B.niv || 0, B.hoogst || 0);
   if (B.groep === 3 && instapBegin()) return startInstap(1, 'begin', []);
   startInstap(blInstapBeginNiv(), 'a', []);
 }
