@@ -450,6 +450,21 @@
   ],
   "bs5-afval-scheiden": [
    "duurzaam.3"
+  ],
+  "bs7-diversiteit": [
+   "diversiteit.5"
+  ],
+  "bs5-mensenrechten": [
+   "mensenrechten.3"
+  ],
+  "bs6-regels": [
+   "regels.4"
+  ],
+  "bs4-geld-kiezen": [
+   "geld.2"
+  ],
+  "bs6-online-prive": [
+   "online.4"
   ]
  },
  "lezen": {
@@ -692,6 +707,9 @@
    "C.48",
    "C.49",
    "C.50"
+  ],
+  "gs3-canon": [
+   "C1.canon"
   ]
  },
  "verkeer": {
@@ -733,6 +751,15 @@
   ],
   "v8-inhalen": [
    "3F1"
+  ],
+  "v6-borden-moet-mag-niet": [
+   "2B1"
+  ],
+  "v5-waar-fiets-je": [
+   "2F1"
+  ],
+  "v8-wie-bepaalt": [
+   "3S2"
   ]
  },
  "nt": {
@@ -822,6 +849,9 @@
   ],
   "n7-ontwerpen": [
    "T5.ontwerp"
+  ],
+  "n3-lichaam": [
+   "M1.lichaam"
   ]
  },
  "topo": {
