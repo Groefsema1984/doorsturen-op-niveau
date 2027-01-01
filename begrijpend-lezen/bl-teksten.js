@@ -292,7 +292,7 @@ const BL_TEKSTEN = [
         ok: [[1, 2]], al: 1,
         hint: 'Het water stroomde de dorpen in. Waar gingen de mensen naartoe?',
         uitleg: 'In alinea 2 staat: "Mensen klommen op zolders en daken om zich te redden."' },
-      { vh: 'infereren', vorm: 'wn', v: 'Toen de storm begon, was iedereen nog wakker.', ok: 'niet', bw: [0, 3],
+      { vh: 'infereren', vorm: 'wn', v: 'In de nacht van de storm was iedereen wakker.', ok: 'niet', bw: [0, 3],
         hint: 'Wanneer was de storm? En wat deden veel mensen toen?',
         uitleg: 'De storm was in de nacht en er staat: "Veel mensen lagen te slapen." Dus niet iedereen was wakker.' },
       { vh: 'woord', vorm: 'mc', v: 'Wat is een stormvloedkering?',
@@ -741,16 +741,16 @@ BL_TEKSTEN.push(
   { id: 'vk-b2', nakijken: '2027-09-01', soort: 'betoog', thema: 'verkeer', niv: 5, nr: 2, titel: 'Handen aan het stuur', struct: 'betoog',
     sam: 'Sinds 2019 mag je op de fiets je telefoon niet vasthouden, en de schrijver vindt dat een goede regel.',
     al: [
-      ['Sinds 1 juli 2019 mag je op de fiets je telefoon niet meer vasthouden.', 'Dat geldt ook als je stilstaat voor een stoplicht.', 'Word je betrapt, dan krijg je een boete.', 'Voor automobilisten gold zo’n verbod al sinds 2002.'],
+      ['Sinds 1 juli 2019 mag je op de fiets je telefoon niet meer vasthouden.', 'Dat geldt zolang je rijdt, ook als je langzaam fietst.', 'Word je betrapt, dan krijg je een boete.', 'Voor automobilisten gold zo’n verbod al sinds 2002.'],
       ['De regel kwam er omdat veel fietsers op hun scherm keken in plaats van op de weg.', 'Wie een bericht typt, kijkt al snel een paar seconden niet voor zich uit.', 'In die tijd fiets je al snel tien tot twintig meter zonder iets te zien.', 'Volgens onderzoekers reageren fietsers die met hun telefoon bezig zijn duidelijk later op gevaar.'],
       ['Niet iedereen was meteen enthousiast.', 'Sommige mensen vonden dat de overheid zich te veel bemoeide met wat fietsers doen.', 'Anderen wezen erop dat je met muziek via oordopjes ook minder goed oplet.'],
       ['Een telefoon in een houder op je stuur mag wel.', 'Kijk er dan alleen kort naar, bijvoorbeeld voor de route.', 'Ik vind dat een verstandige oplossing: zo blijven je handen aan het stuur en je ogen op de weg.']
     ],
     vragen: [
       { vh: 'bewaken', vorm: 'mc', v: 'Wanneer mag je volgens de tekst je telefoon op de fiets niet vasthouden?',
-        o: [{ t: 'Altijd, ook als je stilstaat', ok: 1 }, { t: 'Alleen als je hard fietst', f: 'eigen' }, { t: 'Alleen als je een bericht typt of een filmpje kijkt', f: 'deel' }, { t: 'Alleen in het donker', f: 'eigen' }],
+        o: [{ t: 'Zolang je rijdt, ook als je langzaam fietst', ok: 1 }, { t: 'Alleen als je hard fietst', f: 'eigen' }, { t: 'Alleen als je een bericht typt of een filmpje kijkt', f: 'deel' }, { t: 'Alleen in het donker', f: 'eigen' }],
         bw: [0, 1], hint: 'Lees alinea 1 helemaal, ook de tweede zin.',
-        uitleg: 'Je mag je telefoon niet vasthouden. "Dat geldt ook als je stilstaat voor een stoplicht."' },
+        uitleg: 'Je mag je telefoon niet vasthouden. "Dat geldt zolang je rijdt, ook als je langzaam fietst."' },
       { vh: 'structuur', vorm: 'mc', v: 'Welke zin vat de hele tekst het best samen?',
         o: [{ t: 'Fietsers mogen hun telefoon niet vasthouden, en dat vindt de schrijver goed.', ok: 1 }, { t: 'Met een telefoon in een houder op je stuur mag je fietsen.', f: 'deel' }, { t: 'De schrijver vindt het verbod overdreven, want de overheid bemoeit zich te veel.', f: 'omgekeerd' }, { t: 'Fietsers met oordopjes krijgen sinds 2019 ook een boete.', f: 'eigen' }],
         hint: 'Welke regel staat centraal, en wat vindt de schrijver er aan het eind van?', uitleg: 'De tekst legt de regel uit en waarom hij er kwam. Aan het eind zegt de schrijver dat hij de regel verstandig vindt.' },
@@ -2485,10 +2485,10 @@ BL_TEKSTEN.push(
       { vh: 'infereren', vorm: 'wn', v: 'Sam zweeft echt door de kamer.', ok: 'niet', bw: [3, 1],
         hint: 'Kan je in je eigen kamer echt zweven? Wat doet Sam?',
         uitleg: 'Sam doet alsof ze zweeft. Echt zweven kan alleen in de ruimte.' },
-      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'Er staat: "Ze zweeft door de kamer." Wie is "ze"? Klik op dat woord.',
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'Er staat: "Ze doet alsof ze zweeft." Wie is "ze"? Klik op dat woord.',
         ok: [[3, 0, 'sam']], al: 3,
         hint: 'Lees de zin ervoor. Wie oefent er nu al?',
-        uitleg: 'Sam oefent nu al. Zij zweeft door de kamer.' }
+        uitleg: 'Sam oefent nu al. Zij doet alsof ze zweeft.' }
     ] },
 
   // ---------- Dieren in de winter ----------
@@ -2528,7 +2528,7 @@ BL_TEKSTEN.push(
         hint: 'Lees de zin ervoor. Wat zit er onder zijn vacht?',
         uitleg: 'Onder zijn vacht zit een dikke laag vet. Die laag vet houdt hem warm.' },
       { vh: 'infereren', vorm: 'klik', doel: 'zin', v: 'Waarom is een witte vacht handig? Klik op die zin.',
-        ok: [[2, 1]], al: 2, hint: 'Lees het laatste stukje. Wat gebeurt er in de witte sneeuw?',
+        ok: [[2, 1], [2, 2]], al: 2, hint: 'Lees het laatste stukje. Wat gebeurt er in de witte sneeuw?',
         uitleg: 'Sneeuw is wit en een ijsbeer ook. Daarom valt hij niet op. Zo komt hij dicht bij een zeehond.' },
       { vh: 'bewaken', vorm: 'wn', v: 'Een ijsbeer eet zeehonden.', ok: 'waar', bw: [2, 3],
         hint: 'Lees de laatste twee zinnen.',
@@ -3590,7 +3590,7 @@ BL_TEKSTEN.push(
       ['Er wordt gezocht naar oplossingen.', 'Zo proberen onderzoekers gewassen te vinden die beter tegen zout kunnen.', 'Op andere plekken wordt regenwater in de winter opgeslagen in de bodem, zodat het in de zomer gebruikt kan worden.', 'Een makkelijke oplossing is er niet.']
     ],
     vragen: [
-      { vh: 'signaal', vorm: 'mc', v: 'Alinea 1 eindigt met een zin die begint met "Maar". Wat doet die zin?',
+      { vh: 'signaal', vorm: 'mc', v: 'In alinea 1 begint een zin met "Maar". Wat doet die zin?',
         o: [{ t: 'Hij laat zien dat er toch een probleem is.', ok: 1 }, { t: 'Hij geeft een voorbeeld van een dijk.', f: 'signaal' }, { t: 'Hij vat de hele tekst samen.', f: 'structuur' }, { t: 'Hij geeft al meteen de oplossing voor verzilting.', f: 'eigen' }],
         bw: [0, 2], hint: 'Eerst staat dat dijken het water tegenhouden. Wat zegt de zin met "Maar"?',
         uitleg: 'Dijken houden het water boven de grond tegen. "Maar" kondigt aan dat er onder de grond een probleem is. Zo begint het onderwerp van de tekst.' },
@@ -3924,7 +3924,7 @@ BL_TEKSTEN.push(
         hint: 'De schrijver geeft een standpunt en argumenten.',
         uitleg: 'Een tekst met een standpunt en argumenten om de lezer te overtuigen, is een betoog.' },
       { vh: 'kritisch', vorm: 'schema', v: 'Zet de onderdelen van het betoog in het schema.',
-        vakken: ['Standpunt', 'Argument 1', 'Argument 2', 'Tegenargument'],
+        vakken: ['Standpunt', 'Argument 1', 'Argument 2', 'Tegenargument'], wissel: [1, 2],
         items: ['We moeten terug naar de maan', 'Op de maan zit water voor drinkwater en brandstof', 'De maan is een goede oefenplek voor Mars', 'Het geld kan beter naar problemen op aarde'],
         hint: 'Gebruik "Ten eerste", "Ten tweede" en "Tegenstanders zeggen".',
         uitleg: 'Het standpunt staat in alinea 1. De argumenten staan na "Ten eerste" en "Ten tweede". Het tegenargument staat in alinea 4.' },
@@ -4159,7 +4159,7 @@ BL_TEKSTEN.push(
       ['In 1907 vond de Belgisch-Amerikaanse scheikundige Leo Baekeland bakeliet uit, een van de eerste kunststoffen.', 'Het werd gebruikt voor telefoons, radio\'s en lichtschakelaars.', 'Daarna volgden steeds meer soorten plastic.', 'Vandaag kun je je bijna geen dag voorstellen zonder.'],
       ['Plastic is ook echt een geweldige uitvinding.', 'Het is licht, sterk, goedkoop en waterdicht.', 'In ziekenhuizen zorgen plastic spuiten en slangetjes ervoor dat alles schoon en veilig blijft.', 'En omdat plastic verpakkingen zo licht zijn, kost het vervoer minder brandstof.', 'Ook veel speelgoed is van plastic gemaakt.'],
       ['Toch vind ik dat we veel te makkelijk met plastic omgaan.', 'Veel plastic gebruiken we maar een paar minuten, zoals een rietje of een zakje.', 'Daarna belandt het bij het afval, of erger: in de natuur.', 'Plastic vergaat niet, maar valt in steeds kleinere stukjes uiteen.', 'Het kan honderden jaren duren voordat het helemaal verdwenen is.', 'Vogels en vissen zien de stukjes aan voor voedsel.'],
-      ['Er gebeurt gelukkig al iets.', 'Sinds 2021 zit er in Nederland ook statiegeld op kleine flesjes, en sinds eind 2022 op blikjes.', 'Daardoor slingeren er minder flesjes en blikjes langs de weg.', 'Een leeg flesje is dan ineens iets waard.'],
+      ['Er gebeurt gelukkig al iets.', 'Sinds 2021 is er statiegeld op kleine flesjes, sinds april 2023 ook op blikjes.', 'Daardoor slingeren er minder flesjes en blikjes langs de weg.', 'Een leeg flesje is dan ineens iets waard.'],
       ['Maar het kan nog beter.', 'Neem je eigen drinkfles en boodschappentas mee en kies vaker voor dingen zonder verpakking.', 'Plastic is te handig om af te schaffen, maar ook te waardevol om na één keer weg te gooien.']
     ],
     vragen: [
@@ -4215,7 +4215,7 @@ BL_TEKSTEN.push(
         hint: 'Lees de tweede zin van alinea 1.',
         uitleg: 'Daarvoor was het niet verplicht, en sommige kinderen kregen maar één uur gym per week.' },
       { vh: 'kritisch', vorm: 'schema', v: 'Zet de onderdelen van het betoog in het schema.',
-        vakken: ['Feit', 'Argument 1', 'Argument 2', 'Tegenargument'],
+        vakken: ['Feit', 'Argument 1', 'Argument 2', 'Tegenargument'], wissel: [1, 2],
         items: ['Scholen moeten minstens twee lesuren gym geven', 'Veel kinderen bewegen buiten school te weinig', 'Bewegen helpt bij het leren', 'Er is in het rooster geen ruimte voor meer gym'],
         hint: 'Het feit staat in de eerste zin. De argumenten beginnen met "Mijn eerste argument" en "Mijn tweede argument".',
         uitleg: 'De wet is een feit. Daarna volgen twee argumenten van de schrijver, en in alinea 4 het tegenargument van tegenstanders.' },
@@ -4924,7 +4924,7 @@ BL_TEKSTEN.push(
       { vh: 'woord', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 3 op het woord dat betekent: weer heel maken.',
         ok: [[2, 2, 'herstellen'], [2, 3, 'herstel']], al: 2, hint: 'Er zijn kleine beschadigingen in je spieren. Wat doet je lichaam daarna?', uitleg: 'Je lichaam maakt de kleine beschadigingen weer heel. Dat herstellen doet pijn. Herstellen betekent weer heel maken.' },
       { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik op de zin die bewijst dat melkzuur niet de oorzaak is.',
-        ok: [[1, 3]], al: 1,
+        ok: [[1, 3], [1, 4]], al: 1,
         hint: 'Wanneer is het melkzuur weg? En wanneer komt de pijn?',
         uitleg: 'Het melkzuur is na een uur of twee al weg. Maar de pijn komt pas een dag later. Dan kan melkzuur de oorzaak niet zijn.' },
       { vh: 'infereren', vorm: 'mc', v: 'Lisa traint al een jaar elke week. Wat verwacht je na haar training?',
@@ -5439,7 +5439,7 @@ BL_TEKSTEN.push(
       ['Om zes uur gaan de broden de oven in.', 'De hele winkel ruikt lekker.', 'Om zeven uur komen de eerste klanten.', 'Zij willen vers brood voor bij het ontbijt.']
     ],
     vragen: [
-      { vh: 'structuur', vorm: 'klik', doel: 'zin', v: 'Wat doet Ahmed als eerste? Klik op de zin.',
+      { vh: 'structuur', vorm: 'klik', doel: 'zin', v: 'Wat doet Ahmed als eerste met het brood? Klik op de zin.',
         ok: [[1, 0]], al: 1, hint: '', uitleg: 'Er staat: "Eerst maakt hij het deeg."' },
       { vh: 'bewaken', vorm: 'wn', v: 'Ahmed staat op als het al licht is.', ok: 'niet', bw: [0, 1],
         hint: '', uitleg: 'Om vier uur is het nog donker buiten.' },
