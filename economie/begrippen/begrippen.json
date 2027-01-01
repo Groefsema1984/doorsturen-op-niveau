@@ -823,7 +823,7 @@
    "ook": []
   },
   "herverdeling": {
-   "uitleg": "Geld gaat via de overheid van hoge naar lage inkomens.",
+   "uitleg": "De overheid int geld bij de een en geeft het aan de ander.",
    "niv": 9,
    "dom": "O",
    "ook": [
@@ -1715,7 +1715,7 @@
    ]
   },
   "uitkering": {
-   "uitleg": "Geld van de overheid voor wie geen of te weinig loon heeft.",
+   "uitleg": "Verzamelnaam voor geld van de overheid als je geen of te weinig loon hebt.",
    "niv": 7,
    "dom": "O",
    "ook": []
