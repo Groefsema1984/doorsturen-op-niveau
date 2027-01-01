@@ -676,6 +676,7 @@ function antwoord(knop, k){
   }
   knop.classList.add('fout'); zetUit(knop);
   toonFb();
+  if (SES.poging === 1 && !SES.isExtra) if (typeof blFoutEvent === 'function') blFoutEvent(q, k, vh, SES.kal && SES.i === SES.kalI ? SES.kal === 'zeker' : null);
   if (SES.poging === 1) {
     const a = alineaVan(q); if (a != null) licht(`#blTekst .bl-al[data-a="${a}"]`, 'licht');
     zetFb(`${kalFb()}<div class="k-fb fout"><b>Nog niet goed. Probeer het nog een keer.</b><p>${esc(foutTip(q, k))}</p><p><b>Tip:</b> ${esc(q.hint)}</p></div>`);
@@ -718,6 +719,7 @@ function antwoordOrden(q, goed, k){
   const vh = q.vh || SES.item.tekst.vh, al = rijItems(q, SES.item.tekst);
   if (SES.modus === 'toets') return antwoordToets(q, goed, k);
   if (goed) return afronden(true, vh, `<div class="k-fb goed"><b>${SES.poging === 1 ? 'Goed zo!' : 'Nu goed!'}</b><p>${esc(q.uitleg)}</p></div>`);
+  if (SES.poging === 1 && !SES.isExtra && typeof blFoutEvent === 'function') blFoutEvent(q, k, vh, null);
   if (SES.poging === 1) {
     zetFb(`<div class="k-fb fout"><b>Nog niet goed. Probeer het nog een keer.</b><p>${esc(foutTip(q, k))}</p><p><b>Tip:</b> ${esc(q.hint)}</p></div>`);
     SES.rijtje = []; SES.tekenOrden(); toonFb(); return;
@@ -747,6 +749,7 @@ function antwoordToets(q, goed, k, gegeven){
   const tekst = SES.item.tekst;
   if (goed) SES.goed++;
   else SES.mis.push({ tekst, q, vh: q.vh || tekst.vh, gegeven: gegeven || gegevenTekst(q, k, tekst) });
+  if (!goed && typeof blFoutEvent === 'function') blFoutEvent(q, k, q.vh || tekst.vh, null);
   SES.i++; volgende();
 }
 const WN_TEKST = { waar: 'Waar', niet: 'Niet waar', staat: 'Staat niet in de tekst' };
