@@ -206,7 +206,7 @@ export const OUDERS = [
         'Kijk een week mee. Gaat uw kind vooruit? Ziet u wat beter gaat en waar het nog moeite mee heeft? Spelletjes en beloningen kunnen helpen, zolang er echt geoefend wordt.',
       ] },
       { kop: 'Probeer het zelf', alinea: [
-        'Bij Op Niveau doet uw kind zonder account een paar vragen, of de gratis instaptoets. Bij een abonnement zijn de eerste 7 dagen gratis.',
+        'Bij Op Niveau doet uw kind zonder account een paar vragen, of de gratis instaptoets. Een abonnement begint met een gratis proefperiode.',
         'Squla en Junior Einstein zijn merken van hun eigenaren. Op Niveau is niet met hen verbonden.',
       ] },
     ],
