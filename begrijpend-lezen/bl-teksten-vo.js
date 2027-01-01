@@ -208,7 +208,7 @@ BL_TEKSTEN.push(
       ['Met mijn code SANNE15 krijg je deze week 15 procent korting.', 'Ga snel, want op is op!'],
       ['Influencers verdienen vaak geld door producten aan te prijzen.', 'Een merk stuurt hun dan iets gratis op, of betaalt hun voor een bericht.', 'Daar is niets mis mee, zolang de volgers het maar weten.', 'Voor merken is dit aantrekkelijk, want volgers vertrouwen een influencer vaak meer dan een gewone reclame.'],
       ['Volgens de Reclamecode moet reclame altijd herkenbaar zijn.', 'Een influencer moet dus duidelijk zeggen of laten zien dat het om reclame gaat, bijvoorbeeld met #ad of #reclame bovenaan het bericht.', 'Een kortingscode is vaak een teken dat de influencer verdient aan elke verkoop.'],
-      ['Voor influencers die er echt hun werk van maken, geldt nog een extra regel.', 'Hebben ze meer dan 100.000 volgers, verdienen ze aan hun filmpjes en plaatsen ze er minstens 24 per jaar?', 'Staan ze ook nog ingeschreven bij de Kamer van Koophandel? Dan moeten ze zich laten registreren bij het Commissariaat voor de Media.', 'Die organisatie controleert of ze zich aan de regels houden.', 'Toch zie je nog vaak berichten waarbij niet duidelijk is dat er betaald is.', 'Kijk daarom zelf kritisch: wie heeft er belang bij dat jij dit koopt?']
+      ['Voor influencers die er echt hun werk van maken, geldt nog een extra regel.', 'Staan ze ingeschreven bij de Kamer van Koophandel en plaatsen ze in een jaar minstens 24 filmpjes waarvoor ze geld of spullen krijgen? Dan moeten ze zich laten registreren bij het Commissariaat voor de Media.', 'Die organisatie controleert of ze zich aan de regels houden.', 'Toch zie je nog vaak berichten waarbij niet duidelijk is dat er betaald is.', 'Kijk daarom zelf kritisch: wie heeft er belang bij dat jij dit koopt?']
     ],
     vragen: [
       { vh: 'kritisch', vorm: 'mc', v: 'Waarom is tekst A waarschijnlijk reclame?',
@@ -230,11 +230,11 @@ BL_TEKSTEN.push(
         o: [{ t: 'Je kunt zien dat het reclame is.', ok: 1 }, { t: 'Je kent de influencer al van eerdere filmpjes.', f: 'letterlijk' }, { t: 'De reclame is grappig.', f: 'eigen' }, { t: 'Het product is bekend.', f: 'eigen' }],
         bw: [3, 1], hint: 'Lees de zin erna. Wat moet de influencer doen?',
         uitleg: 'De influencer moet duidelijk laten zien dat het reclame is. Herkenbaar betekent hier: je kunt het als reclame herkennen.' },
-      { vh: 'verwijzen', vorm: 'wn', v: 'In alinea 5 verwijst "Die organisatie" naar het Commissariaat voor de Media.', ok: 'waar', bw: [4, 3],
+      { vh: 'verwijzen', vorm: 'wn', v: 'In alinea 5 verwijst "Die organisatie" naar het Commissariaat voor de Media.', ok: 'waar', bw: [4, 2],
         hint: 'Welke organisatie wordt in de zin ervoor genoemd?',
         uitleg: 'De zin ervoor noemt het Commissariaat voor de Media. Die organisatie controleert de regels.' },
       { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in tekst B op de vraag die je jezelf kunt stellen bij zo’n bericht.',
-        ok: [[4, 5]], al: 4,
+        ok: [[4, 4]], al: 4,
         hint: 'Zoek een zin met een vraagteken aan het eind van tekst B.',
         uitleg: '"Wie heeft er belang bij dat jij dit koopt?" Die vraag helpt je om kritisch te kijken.' }
     ] }
@@ -4686,7 +4686,7 @@ BL_TEKSTEN.push(
         uitleg: 'De schrijver noemt Australië en België als voorbeeld.' },
       { vh: 'kritisch', vorm: 'wn', v: 'De opkomstplicht heeft in Australië tot betere politici geleid.', ok: 'staat',
         hint: 'Wat zegt alinea 5 precies over Australië?',
-        uitleg: 'De schrijver noemt alleen de hoge opkomst. Over betere politici of onderzoek staat er niets.' },
+        uitleg: 'De schrijver noemt alleen de hoge opkomst. Over betere politici of onderzoek staat er niets. Misschien klopt het in het echt, maar in de tekst staat het niet.' },
       { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 4 op het woord waarmee de schrijver de tegenargumenten begint te weerleggen.',
         ok: [[3, 2, 'Maar']], al: 3, hint: 'Zoek een signaalwoord van tegenstelling aan het begin van een zin.',
         uitleg: '"Maar de opkomstplicht verplicht je alleen om te komen": zo spreekt de schrijver de tegenargumenten tegen.' },
@@ -5100,7 +5100,7 @@ BL_TEKSTEN.push(
         uitleg: '"Achter slot en grendel": opgesloten, niet vrij toegankelijk.' },
       { vh: 'kritisch', vorm: 'wn', v: 'Grote uitgevers maken samen elk jaar meer dan een miljard euro winst.', ok: 'staat',
         hint: 'Staat er in alinea 4 een bedrag bij de winsten?',
-        uitleg: 'De schrijver zegt dat de winsten hoger zijn dan de kosten, maar noemt geen bedragen.' }
+        uitleg: 'De schrijver zegt dat de winsten hoger zijn dan de kosten, maar noemt geen bedragen. Misschien klopt het in het echt, maar in de tekst staat het niet.' }
     ] },
   { id: 'h11-wt-4', thema: 'wetenschap', niv: 11, nr: 4, soort: 'twee', titel: 'Proeven op dieren: nodig of niet meer van deze tijd?', struct: 'vergelijking',
     sam: 'De ene schrijver vindt dierproeven voorlopig nog nodig voor veilige medicijnen, de andere vindt dat er sneller moet worden overgestapt op methoden zonder proefdieren.',
@@ -5136,7 +5136,7 @@ BL_TEKSTEN.push(
         uitleg: '"Zulke methoden" zijn de orgaantjes uit menselijke cellen en de orgaan-op-een-chip.' },
       { vh: 'kritisch', vorm: 'wn', v: 'In 2035 stoppen alle dierproeven in Nederland.', ok: 'staat',
         hint: 'Noemt de columnist bij "een duidelijk einddoel" ook een jaar?',
-        uitleg: 'De columnist wil een duidelijk einddoel, maar noemt geen jaartal.' }
+        uitleg: 'De columnist wil een duidelijk einddoel, maar noemt geen jaartal. Misschien klopt het in het echt, maar in de tekst staat het niet.' }
     ] },
   { id: 'h11-wt-5', thema: 'wetenschap', niv: 11, nr: 5, soort: 'beschouwing', titel: 'Als een onderzoek niet te herhalen is', struct: 'probleem',
     sam: 'Veel gepubliceerde onderzoeksresultaten blijken bij herhaling niet overeind te blijven, door druk om op te vallen en te publiceren; vooraf registreren en herhalen moeten dat verbeteren.',
@@ -5281,7 +5281,7 @@ BL_TEKSTEN.push(
         uitleg: 'Als de eerste centrale pas over vijftien jaar stroom levert, is dat te laat.' },
       { vh: 'kritisch', vorm: 'wn', v: 'Een nieuwe kerncentrale kost meer dan tien miljard euro.', ok: 'staat',
         hint: 'Staat er in alinea 5 een bedrag?',
-        uitleg: 'De schrijver zegt dat stroom uit een kerncentrale duurder is en spreekt van miljarden, maar noemt geen precies bedrag voor een centrale.' },
+        uitleg: 'De schrijver zegt dat stroom uit een kerncentrale duurder is en spreekt van miljarden, maar noemt geen precies bedrag voor een centrale. Misschien klopt het in het echt, maar in de tekst staat het niet.' },
       { vh: 'bewaken', vorm: 'wn', v: 'Volgens tekst 1 wordt Nederlands radioactief afval al diep onder de grond opgeslagen.', ok: 'niet', bw: [2, 1],
         hint: 'Lees de tweede zin van alinea 3. Waar ligt het afval nu?',
         uitleg: 'Het afval ligt opgeslagen in Zeeland, totdat er een plek diep onder de grond voor is.' }
@@ -5615,7 +5615,7 @@ BL_TEKSTEN.push(
         uitleg: 'Na een korte inleiding volgen vier vragen: over de grammatica, over andere landen, over de erkenning en over het werk.' },
       { vh: 'kritisch', vorm: 'wn', v: 'In Nederland wonen meer dan tienduizend dove mensen.', ok: 'staat',
         hint: 'Noemt Sanne ergens een aantal?',
-        uitleg: 'Sanne spreekt over de dovengemeenschap, maar noemt geen aantal.' }
+        uitleg: 'Sanne spreekt over de dovengemeenschap, maar noemt geen aantal. Misschien klopt het in het echt, maar in de tekst staat het niet.' }
     ] },
   { id: 'h11-tl-6', thema: 'taal', niv: 11, nr: 6, soort: 'beschouwing', titel: 'Als lezen niet vanzelf gaat', struct: 'probleem',
     sam: 'Miljoenen Nederlanders zijn laaggeletterd, wat hen in werk, gezondheid en contact met instanties belemmert; schaamte maakt het probleem onzichtbaar, maar met hulp en eenvoudiger teksten valt veel te winnen.',
@@ -5765,7 +5765,7 @@ BL_TEKSTEN.push(
         uitleg: '"Bovendien" voegt aan het bezwaar over familie een tweede bezwaar toe: je hebt de gegevens niet in de hand.' },
       { vh: 'kritisch', vorm: 'wn', v: 'De DNA-test van de blogger kostte minder dan honderd euro.', ok: 'staat',
         hint: 'Noemt de blogger ergens een prijs?',
-        uitleg: 'De blogger kreeg de test cadeau en noemt geen prijs.' }
+        uitleg: 'De blogger kreeg de test cadeau en noemt geen prijs. Misschien klopt het in het echt, maar in de tekst staat het niet.' }
     ] },
   { id: 'h11-et-4', tabel: { titel: 'Hoe vaak pakken leerlingen hun telefoon op?', kop: ['Groep', 'Aantal leerlingen', 'Gemiddeld aantal keer per dag'], rijen: [['Meldingen aan', '150', '85'], ['Meldingen uit', '100', '52']], bron: 'Enquête onder 250 leerlingen van één school (voorbeeld)' }, thema: 'ethiek', niv: 11, nr: 4, soort: 'beschouwing', titel: 'Waarom je je telefoon zo moeilijk weglegt', struct: 'oorzaak',
     sam: 'Apps zijn bewust zo ontworpen dat je ze moeilijk kunt wegleggen, met onvoorspelbare beloningen, eindeloos scrollen en meldingen; daarover ontstaat steeds meer discussie.',
@@ -5837,7 +5837,7 @@ BL_TEKSTEN.push(
         uitleg: 'Als iemand met goede bedoelingen de fout als eerste vindt, wint iedereen.' },
       { vh: 'kritisch', vorm: 'wn', v: 'Mila heeft al meer dan honderd lekken gevonden.', ok: 'staat',
         hint: 'Noemt Mila ergens een aantal?',
-        uitleg: 'Mila vertelt over haar meest bijzondere vondst, maar noemt geen totaal aantal.' }
+        uitleg: 'Mila vertelt over haar meest bijzondere vondst, maar noemt geen totaal aantal. Misschien klopt het in het echt, maar in de tekst staat het niet.' }
     ] },
   { id: 'h11-et-6', thema: 'ethiek', niv: 11, nr: 6, soort: 'beschouwing', titel: 'Wie is de maker?', struct: 'vergelijking',
     sam: 'Kunst die met AI is gemaakt, roept de vraag op wie de maker is; volgens de huidige regels wordt vooral menselijke creativiteit beschermd, maar de discussie is nog niet voorbij.',
@@ -5955,7 +5955,7 @@ BL_TEKSTEN.push(
       { vh: 'bewaken', vorm: 'wn', v: 'Volgens de tekst zijn bewegingssensoren een manier om lichtvervuiling te verminderen.', ok: 'waar', bw: [3, 2], hint: '',
         uitleg: 'Bewegingssensoren zorgen ervoor dat licht alleen brandt als er iemand is.' },
       { vh: 'kritisch', vorm: 'wn', v: 'Meer dan honderd gemeenten doen mee aan de Nacht van de Nacht.', ok: 'staat', hint: '',
-        uitleg: 'Er staat dat veel gemeenten meedoen, maar geen precies aantal.' }
+        uitleg: 'Er staat dat veel gemeenten meedoen, maar geen precies aantal. Misschien klopt het in het echt, maar in de tekst staat het niet.' }
     ] },
   { id: 'toets2-1011-1', thema: 'toets', niv: 11, toets: 10, versie: 2, nr: 1, titel: 'De ziekte die Europa veranderde', struct: 'oorzaak',
     al: [
@@ -6092,7 +6092,7 @@ BL_TEKSTEN.push(
       { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 5 op het woord waarmee de schrijver een tweede nadeel van twijfel toevoegt.', ok: [[4, 2, 'Bovendien']], al: 4,
         hint: 'Zoek een signaalwoord van opsomming aan het begin van een zin.', uitleg: '"Bovendien" voegt het misbruik van twijfel toe aan het eerste nadeel: geen beslissingen meer kunnen nemen.' },
       { vh: 'kritisch', vorm: 'wn', v: 'Tabaksfabrikanten begonnen al vóór 1950 twijfel te zaaien.', ok: 'staat',
-        hint: 'Staat er in alinea 5 een jaartal bij de tabaksfabrikanten?', uitleg: 'Er staat alleen dat ze het decennialang deden. Een jaartal wordt niet genoemd.' }
+        hint: 'Staat er in alinea 5 een jaartal bij de tabaksfabrikanten?', uitleg: 'Er staat alleen dat ze het decennialang deden. Een jaartal wordt niet genoemd. Misschien klopt het in het echt, maar in de tekst staat het niet.' }
     ] },
   { id: 'h12-fi-2', thema: 'filosofie', niv: 12, nr: 2, soort: 'beschouwing', titel: 'Hebben we een vrije wil?', struct: 'vergelijking',
     sam: 'Deterministen zien de vrije wil als illusie en voorstanders als echte keuze; veel filosofen kiezen een middenweg, en ook het recht houdt rekening met beperkte vrijheid.',
@@ -6197,7 +6197,7 @@ BL_TEKSTEN.push(
       { vh: 'structuur', vorm: 'mc', v: 'Hoe is het antwoord van Noor in alinea 3 opgebouwd?', o: [{ t: 'Als opsomming van drie vaardigheden', ok: 1 }, { t: 'Als oorzaak en gevolg van ruzies op sociale media', f: 'structuur' }, { t: 'Als vergelijking tussen twee verschillende docenten', f: 'structuur' }, { t: 'Als verhaal in de volgorde van de tijd', f: 'structuur' }],
         hint: 'Let op de woorden "de eerste", "de tweede" en "de derde".', uitleg: 'Noor somt drie vaardigheden op: begrippen verhelderen, redeneren en je mening loslaten.' },
       { vh: 'kritisch', vorm: 'wn', v: 'Oud-leerlingen van Noor halen op de universiteit hogere cijfers.', ok: 'staat',
-        hint: 'Zegt Noor iets over de cijfers van haar oud-leerlingen?', uitleg: 'Noor zegt alleen dat oud-leerlingen haar vertellen dat ze beter kunnen luisteren. Over hun cijfers op de universiteit staat niets in de tekst.' }
+        hint: 'Zegt Noor iets over de cijfers van haar oud-leerlingen?', uitleg: 'Noor zegt alleen dat oud-leerlingen haar vertellen dat ze beter kunnen luisteren. Over hun cijfers op de universiteit staat niets in de tekst. Misschien klopt het in het echt, maar in de tekst staat het niet.' }
     ] },
   { id: 'h12-fi-6', thema: 'filosofie', niv: 12, nr: 6, soort: 'beschouwing', titel: 'Wie moet de zelfrijdende auto sparen?', struct: 'probleem',
     sam: 'Het trolleyprobleem is door zelfrijdende auto\'s praktisch geworden; peilingen en richtlijnen helpen, maar lossen de morele vraag niet op, al is voorkomen van ongelukken belangrijker.',
@@ -6223,7 +6223,7 @@ BL_TEKSTEN.push(
       { vh: 'woord', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 6 op het woord dat betekent: in zeer hoge mate.', ok: [[5, 1, 'uiterst']], al: 5,
         hint: 'Het woord staat vlak voor "zeldzaam".', uitleg: '"Uiterst zeldzaam" betekent: heel erg zeldzaam.' },
       { vh: 'kritisch', vorm: 'wn', v: 'Elk jaar komen er tientallen mensen om bij ongelukken met zelfrijdende auto\'s.', ok: 'staat',
-        hint: 'Staat er ergens in de tekst een aantal slachtoffers per jaar?', uitleg: 'De tekst noemt geen aantallen slachtoffers, alleen dat keuzesituaties uiterst zeldzaam zijn.' }
+        hint: 'Staat er ergens in de tekst een aantal slachtoffers per jaar?', uitleg: 'De tekst noemt geen aantallen slachtoffers, alleen dat keuzesituaties uiterst zeldzaam zijn. Misschien klopt het in het echt, maar in de tekst staat het niet.' }
     ] }
 );
 
@@ -6320,7 +6320,7 @@ BL_TEKSTEN.push(
       { vh: 'woord', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 4 op het woord voor leerlingen die pas later laten zien wat ze kunnen.', ok: [[3, 2, 'laatbloeiers']], al: 3,
         hint: 'Het woord lijkt op een woord uit de natuur: iets dat later bloeit.', uitleg: 'Laatbloeiers zijn mensen die zich pas later ontwikkelen of laten zien wat ze kunnen.' },
       { vh: 'kritisch', vorm: 'wn', v: 'Scholen in wijken met veel achterstand krijgen per leerling duizend euro extra.', ok: 'staat',
-        hint: 'Staat er in alinea 6 een bedrag?', uitleg: 'Er staat alleen dat die scholen extra geld krijgen. Een bedrag wordt niet genoemd.' }
+        hint: 'Staat er in alinea 6 een bedrag?', uitleg: 'Er staat alleen dat die scholen extra geld krijgen. Een bedrag wordt niet genoemd. Misschien klopt het in het echt, maar in de tekst staat het niet.' }
     ] },
   { id: 'h12-sa-2', thema: 'samenleving', niv: 12, nr: 2, soort: 'beschouwing', titel: 'Van geboorte naar diploma', struct: 'tijd',
     sam: 'Waar vroeger je geboorte je plek bepaalde, bepaalt nu vooral je diploma die; dat is eerlijker, maar heeft volgens critici ook nieuwe scheidslijnen opgeleverd.',
@@ -6428,7 +6428,7 @@ BL_TEKSTEN.push(
       { vh: 'structuur', vorm: 'mc', v: 'Hoe is dit interview vooral opgebouwd?', o: [{ t: 'Als opsomming van drempels en hulp', ok: 1 }, { t: 'Als betoog voor gratis studeren met argumenten en een tegenargument', f: 'structuur' }, { t: 'Als vergelijking tussen twee universiteiten in de Randstad', f: 'structuur' }, { t: 'Als nieuwsbericht over een nieuwe wet', f: 'structuur' }],
         hint: 'Waar gaan de vragen in alinea 2 tot en met 5 over?', uitleg: 'Sem noemt achter elkaar drempels (regels, geld, erbij horen) en daarna wat hem hielp.' },
       { vh: 'kritisch', vorm: 'wn', v: 'Sem studeert in Rotterdam.', ok: 'staat',
-        hint: 'Staat er in alinea 1 in welke stad Sem studeert?', uitleg: 'Er staat alleen dat het een universiteit in de Randstad is. In welke stad staat er niet.' }
+        hint: 'Staat er in alinea 1 in welke stad Sem studeert?', uitleg: 'Er staat alleen dat het een universiteit in de Randstad is. In welke stad staat er niet. Misschien klopt het in het echt, maar in de tekst staat het niet.' }
     ] },
   { id: 'h12-sa-6', thema: 'samenleving', niv: 12, nr: 6, soort: 'beschouwing', titel: 'Een huis als loterij', struct: 'probleem',
     sam: 'Door een groot woningtekort en hoge prijzen vinden jongeren moeilijk een huis; meer bouwen, betaalbare woningen en betere doorstroming moeten helpen, al kost dat tijd.',
@@ -6454,7 +6454,7 @@ BL_TEKSTEN.push(
       { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in de derde zin van alinea 3 op het woord dat een tegenstelling aangeeft.', ok: [[2, 2, 'daarentegen']], al: 2,
         hint: 'Wie al lang een huis heeft, profiteert. Hoe zit het met jongeren?', uitleg: '"Daarentegen" zet de jongeren tegenover de mensen die al jaren geleden een huis kochten.' },
       { vh: 'kritisch', vorm: 'wn', v: 'Een woonwijk bouwen duurt gemiddeld tien jaar.', ok: 'staat',
-        hint: 'Staat er in alinea 6 een precies aantal jaren?', uitleg: 'Er staat alleen dat het "al snel jaren" duurt. Een precies aantal wordt niet genoemd.' }
+        hint: 'Staat er in alinea 6 een precies aantal jaren?', uitleg: 'Er staat alleen dat het "al snel jaren" duurt. Een precies aantal wordt niet genoemd. Misschien klopt het in het echt, maar in de tekst staat het niet.' }
     ] }
 );
 
@@ -6511,7 +6511,7 @@ BL_TEKSTEN.push(
       { vh: 'woord', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 4 op de zin met de uitdrukking die betekent: de schade die ontstaat doordat iets oud wordt.', ok: [[3, 0]], al: 3,
         hint: 'Zoek de uitdrukking met "tand".', uitleg: '"De tand des tijds" is de schade die ontstaat doordat iets ouder wordt.' },
       { vh: 'kritisch', vorm: 'wn', v: 'Operatie Nachtwacht heeft meer dan drie miljoen euro gekost.', ok: 'staat',
-        hint: 'Staat er ergens in de tekst een bedrag?', uitleg: 'De tekst noemt geen bedrag. Er staat niets over de kosten van het onderzoek.' }
+        hint: 'Staat er ergens in de tekst een bedrag?', uitleg: 'De tekst noemt geen bedrag. Er staat niets over de kosten van het onderzoek. Misschien klopt het in het echt, maar in de tekst staat het niet.' }
     ] },
   { id: 'h12-ku-3', thema: 'cultuur', niv: 12, nr: 3, soort: 'betoog', titel: 'Wat geroofd is, moet terug', struct: 'betoog',
     sam: 'De schrijver vindt dat Nederlandse musea alle in de koloniale tijd geroofde voorwerpen moeten teruggeven, omdat het onrecht was en de voorwerpen voor de herkomstlanden veel betekenen.',
@@ -6593,7 +6593,7 @@ BL_TEKSTEN.push(
       { vh: 'structuur', vorm: 'mc', v: 'Hoe is het antwoord van Ilse in alinea 3 opgebouwd?', o: [{ t: 'Als opsomming van moeilijke keuzes', ok: 1 }, { t: 'Als oorzaak en gevolg van fouten van vertaalprogramma\'s', f: 'structuur' }, { t: 'Als betoog met een standpunt en een tegenargument', f: 'structuur' }, { t: 'Als verhaal in de volgorde van de tijd', f: 'structuur' }],
         hint: 'Let op de woorden "Om te beginnen" en "Daarnaast".', uitleg: 'Ilse somt moeilijke keuzes op: eerst woordspelingen, daarna culturele verwijzingen.' },
       { vh: 'kritisch', vorm: 'wn', v: 'Ilse heeft ook kinderboeken vertaald.', ok: 'staat',
-        hint: 'Staat er welke soorten boeken Ilse heeft vertaald?', uitleg: 'Ilse vertaalde meer dan veertig boeken, van thrillers tot familiekronieken. Of daar kinderboeken bij zitten, staat er niet.' }
+        hint: 'Staat er welke soorten boeken Ilse heeft vertaald?', uitleg: 'Ilse vertaalde meer dan veertig boeken, van thrillers tot familiekronieken. Of daar kinderboeken bij zitten, staat er niet. Misschien klopt het in het echt, maar in de tekst staat het niet.' }
     ] },
   { id: 'h12-ku-6', thema: 'cultuur', niv: 12, nr: 6, soort: 'beschouwing', titel: 'Klassieker of eigen keuze?', struct: 'vergelijking',
     sam: 'Een vaste canon geeft leerlingen gedeelde kennis en uitdaging, vrije keuze vergroot het leesplezier; veel docenten combineren daarom beide.',
@@ -6619,7 +6619,7 @@ BL_TEKSTEN.push(
       { vh: 'woord', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 4 op het woord dat betekent: een getrouw beeld geven van.', ok: [[3, 2, 'weerspiegelen.']], al: 3,
         hint: 'Kijk in de derde zin van alinea 4.', uitleg: 'Een canon die de samenleving weerspiegelt, geeft een getrouw beeld van de diversiteit in die samenleving.' },
       { vh: 'kritisch', vorm: 'wn', v: 'Minder dan de helft van de jongeren leest in de vrije tijd.', ok: 'staat',
-        hint: 'Staat er in alinea 3 een percentage?', uitleg: 'Er staat alleen dat steeds minder jongeren lezen. Een percentage wordt niet genoemd.' }
+        hint: 'Staat er in alinea 3 een percentage?', uitleg: 'Er staat alleen dat steeds minder jongeren lezen. Een percentage wordt niet genoemd. Misschien klopt het in het echt, maar in de tekst staat het niet.' }
     ] }
 );
 
@@ -6676,7 +6676,7 @@ BL_TEKSTEN.push(
       { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 4 op het woord waar "hen" in de laatste zin naar verwijst.', ok: [[3, 2, 'arbeidsmigranten,']], al: 3,
         hint: 'Zonder wie zouden de sectoren moeite hebben om personeel te vinden?', uitleg: '"Hen" verwijst naar de arbeidsmigranten die in Nederland werken.' },
       { vh: 'kritisch', vorm: 'wn', v: 'Elk jaar komen er meer dan honderdduizend klimaatmigranten naar Europa.', ok: 'staat',
-        hint: 'Staat er in alinea 5 een aantal klimaatmigranten?', uitleg: 'Er staat juist dat klimaatmigratie moeilijk te meten is. Een aantal wordt niet genoemd.' }
+        hint: 'Staat er in alinea 5 een aantal klimaatmigranten?', uitleg: 'Er staat juist dat klimaatmigratie moeilijk te meten is. Een aantal wordt niet genoemd. Misschien klopt het in het echt, maar in de tekst staat het niet.' }
     ] },
   { id: 'h12-we-3', thema: 'wereld', niv: 12, nr: 3, soort: 'betoog', titel: 'Maak eerlijke handel de norm', struct: 'betoog',
     sam: 'De schrijver vindt dat bedrijven wettelijk verplicht moeten worden om misstanden in hun productieketen aan te pakken, omdat vrijwillige afspraken te weinig opleveren.',
@@ -6758,7 +6758,7 @@ BL_TEKSTEN.push(
       { vh: 'structuur', vorm: 'mc', v: 'Hoe is het antwoord van Daan in alinea 3 opgebouwd?', o: [{ t: 'Als opsomming van obstakels', ok: 1 }, { t: 'Als vergelijking tussen Afrika en Azië', f: 'structuur' }, { t: 'Als betoog met een standpunt en argumenten voor meer geld', f: 'structuur' }, { t: 'Als verhaal over één ramp in de volgorde van de tijd', f: 'structuur' }],
         hint: 'Let op de woorden "Om te beginnen", "Daarnaast" en "En ten slotte".', uitleg: 'Daan somt drie obstakels op: bereikbaarheid, bureaucratie en veiligheid.' },
       { vh: 'kritisch', vorm: 'wn', v: 'Daan werkt voor een organisatie uit Zwitserland.', ok: 'staat',
-        hint: 'Staat er in alinea 1 uit welk land de organisatie komt?', uitleg: 'Er staat alleen dat het een internationale noodhulporganisatie is. Uit welk land die komt, staat er niet.' }
+        hint: 'Staat er in alinea 1 uit welk land de organisatie komt?', uitleg: 'Er staat alleen dat het een internationale noodhulporganisatie is. Uit welk land die komt, staat er niet. Misschien klopt het in het echt, maar in de tekst staat het niet.' }
     ] },
   { id: 'h12-we-6', tabel: { grafiek: 'staaf', titel: 'Watervoetafdruk: liter water per kilo product (wereldwijd gemiddelde)', kop: ['Product', 'Liter water per kilo'], rijen: [['Chocolade', '17.200'], ['Rundvlees', '15.400'], ['Rijst', '2.500'], ['Brood', '1.600'], ['Aardappelen', '290'], ['Tomaten', '210']], bron: 'Water Footprint Network (Mekonnen en Hoekstra)' }, thema: 'wereld', niv: 12, nr: 6, soort: 'beschouwing', titel: 'Strijd om water', struct: 'probleem',
     sam: 'Door bevolkingsgroei, landbouw en klimaatverandering wordt zoet water schaarser en ontstaan spanningen tussen landen, zoals rond de Nijl; afspraken en zuiniger watergebruik kunnen helpen.',
@@ -6784,7 +6784,7 @@ BL_TEKSTEN.push(
       { vh: 'woord', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 4 op het woord dat betekent: met dwang ervoor zorgen dat iemand zich aan iets houdt.', ok: [[3, 2, 'afdwingen.']], al: 3,
         hint: 'Kijk aan het eind van de derde zin van alinea 4.', uitleg: 'Regels afdwingen betekent: zorgen dat landen zich eraan houden, desnoods met dwang.' },
       { vh: 'kritisch', vorm: 'wn', v: 'De stuwdam in Ethiopië kostte meer dan vier miljard dollar.', ok: 'staat',
-        hint: 'Staat er in de tekst iets over wat de dam kostte?', uitleg: 'De tekst zegt dat Ethiopië een enorme stuwdam bouwde, maar niet wat die kostte.' },
+        hint: 'Staat er in de tekst iets over wat de dam kostte?', uitleg: 'De tekst zegt dat Ethiopië een enorme stuwdam bouwde, maar niet wat die kostte. Misschien klopt het in het echt, maar in de tekst staat het niet.' },
       { vh: 'bewaken', vorm: 'mc', v: 'Welk product heeft volgens de tabel de grootste watervoetafdruk per kilo?', o: [{ t: 'Chocolade', ok: 1 }, { t: 'Rundvlees', f: 'eigen' }, { t: 'Rijst', f: 'eigen' }, { t: 'Tomaten', f: 'omgekeerd' }], hint: 'Kijk alleen naar de getallen in de tabel, niet naar wat je al denkt te weten.', uitleg: 'Chocolade staat bovenaan met 17.200 liter per kilo, nog meer dan rundvlees. Dat past bij de tekst: de landbouw gebruikt het meeste zoete water.' }
     ] }
 );
@@ -6804,7 +6804,7 @@ BL_TEKSTEN.push(
       { vh: 'infereren', vorm: 'mc', v: 'Waarom bleef de penicilline na de ontdekking ruim tien jaar grotendeels onbenut?', o: [{ t: 'Fleming kon de stof niet zuiver maken', ok: 1 }, { t: 'Fleming hield zijn ontdekking geheim voor andere wetenschappers', f: 'omgekeerd' }, { t: 'De Tweede Wereldoorlog maakte verder onderzoek onmogelijk', f: 'verkeerdeplek' }, { t: 'De stof bleek bij muizen niet te werken', f: 'omgekeerd' }], hint: '', uitleg: 'Fleming slaagde er niet in om de stof in grote hoeveelheden zuiver te maken. Daardoor kon niemand er iets mee.' },
       { vh: 'structuur', vorm: 'schema', v: 'Zet de gebeurtenissen in de volgorde van de tijd.', vakken: ['Eerst', 'Daarna', 'Daarna', 'Als laatste'], items: ['Fleming ziet een schimmel op een schaaltje', 'Florey en Chain maken de stof zuiver', 'Penicilline bij de landing in Normandië', 'De Nobelprijs voor drie onderzoekers'], hint: '', uitleg: '1928 Fleming, rond 1940 Florey en Chain, 1944 Normandië en 1945 de Nobelprijs.' },
       { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in de tweede zin van alinea 5 op het woord dat een tegenstelling aangeeft.', ok: [[4, 1, 'Toch']], al: 4, hint: '', uitleg: '"Toch" zet de waarschuwing van Fleming tegenover het succes van de antibiotica.' },
-      { vh: 'kritisch', vorm: 'wn', v: 'Elk jaar overlijden in Nederland meer dan duizend mensen door resistente bacteriën.', ok: 'staat', hint: '', uitleg: 'Er staat alleen dat resistente bacteriën een grote bedreiging zijn. Een aantal doden wordt niet genoemd.' }
+      { vh: 'kritisch', vorm: 'wn', v: 'Elk jaar overlijden in Nederland meer dan duizend mensen door resistente bacteriën.', ok: 'staat', hint: '', uitleg: 'Er staat alleen dat resistente bacteriën een grote bedreiging zijn. Een aantal doden wordt niet genoemd. Misschien klopt het in het echt, maar in de tekst staat het niet.' }
     ] },
   { id: 'toets-1112-2', thema: 'toets', niv: 12, toets: 11, nr: 2, titel: 'Gratis reizen voor jongeren', struct: 'betoog',
     al: [
@@ -6883,7 +6883,7 @@ BL_TEKSTEN.push(
       { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 2 op de zin die uitlegt waarom vroeg maaien gevaarlijk is voor de grutto.', ok: [[1, 2]], al: 1, hint: '', uitleg: 'Op het moment van maaien zitten er nog eieren in de nesten of lopen er kuikens in het gras.' },
       { vh: 'structuur', vorm: 'schema', v: 'Zet de onderdelen van de tekst in het schema.', vakken: ['Probleem', 'Oorzaak', 'Oplossing'], items: ['Er zijn veel minder grutto\'s', 'Boeren maaien vroeg in het voorjaar', 'Nesten markeren en later maaien'], hint: '', uitleg: 'Het probleem is de afname van de grutto. Een oorzaak is vroeg maaien. Een oplossing is nesten markeren en later maaien.' },
       { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in de eerste zin van alinea 3 op het woord dat een nieuwe oorzaak aankondigt.', ok: [[2, 0, 'Daarnaast']], al: 2, hint: '', uitleg: '"Daarnaast" kondigt een extra oorzaak aan: het eentonige landschap.' },
-      { vh: 'kritisch', vorm: 'wn', v: 'Boeren die later maaien, krijgen honderd euro per hectare.', ok: 'staat', hint: '', uitleg: 'Er staat alleen dat sommige boeren een vergoeding krijgen. Een bedrag wordt niet genoemd.' },
+      { vh: 'kritisch', vorm: 'wn', v: 'Boeren die later maaien, krijgen honderd euro per hectare.', ok: 'staat', hint: '', uitleg: 'Er staat alleen dat sommige boeren een vergoeding krijgen. Een bedrag wordt niet genoemd. Misschien klopt het in het echt, maar in de tekst staat het niet.' },
       { vh: 'infereren', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 5 op de zin die uitlegt waarom alleen nesten beschermen niet genoeg is.', ok: [[4, 1]], al: 4, hint: '', uitleg: 'Nesten beschermen helpt weinig als de kuikens daarna geen voedsel kunnen vinden.' }
     ] },
   { id: 'instap-12', thema: 'instap', niv: 12, instap: true, nr: 1, titel: 'Waarom complotdenken aantrekkelijk is', struct: 'oorzaak',
