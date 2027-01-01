@@ -1,5 +1,5 @@
 actie.js
-app.72192b9ff8.js
+app.adb3b45776.js
 begrippen/begrippen.json
 huisstijl/fonts/lexend-latin.woff2
 huisstijl/fonts/montserrat-latin.woff2
@@ -106,6 +106,7 @@ src/inhoud/b8q-beeld-extra.js
 src/inhoud/b8r-figuren.js
 src/inhoud/b8s-omschrijving2.js
 src/inhoud/b8t-bovenbouw-vormen.js
+src/inhoud/b8u-omschrijving-po.js
 src/inhoud/b9-leerdoelen.js
 src/installeren.js
 src/intro.js
