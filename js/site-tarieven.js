@@ -4,7 +4,7 @@
 'use strict';
 const TARIEVEN = {
   proefDagen: 7,
-  apps: { rekenen: 'Rekenen', taal: 'Taal', topo: 'Topo', engels: 'Engels', lezen: 'Begrijpend Lezen' },
+  apps: { rekenen: 'Rekenen', taal: 'Taal', topo: 'Topo', engels: 'Engels', lezen: 'Begrijpend Lezen', natuur: 'Natuur & Techniek', burgerschap: 'Burgerschap', geschiedenis: 'Geschiedenis', verkeer: 'Verkeer' },
   eenVak: { maand: 395, jaar: 2900 },      // één vak, per kind
   compleet: { maand: 795, jaar: 4900 },    // alle vakken, per kind
   korting: [0, 0.20, 0.30, 0.40],          // 1e kind volle prijs, 2e 20%, 3e 30%, 4e 40%
