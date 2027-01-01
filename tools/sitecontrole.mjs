@@ -30,12 +30,12 @@ const linksIn = h => [...h.matchAll(/<a\b[^>]*href="([^"]*)"[^>]*>(.*?)<\/a>/gs)
 const VAKKEN = {
   'Rekenen': 'rekenenopniveau.nl', 'Taal': 'taal-op-niveau.nl', 'Topo': 'topoopniveau.nl', 'Engels': 'engelsopniveau.nl',
   'Begrijpend Lezen': 'begrijpend-lezen/', 'Natuur & Techniek': 'op-niveau.nl/natuur-en-techniek/', 'Burgerschap': 'op-niveau.nl/burgerschap/',
-  'Geschiedenis': 'geschiedenisopniveau.nl', 'Verkeer': 'verkeeropniveau.nl', 'Typen': 'typenopniveau.nl'
+  'Geschiedenis': 'geschiedenisopniveau.nl', 'Verkeer': 'op-niveau.nl/verkeer/', 'Typen': 'typenopniveau.nl'
 };
 // vakken met een eigen uitlegpagina: daar moeten "Meer over" en de onderbalk naartoe
 const UITLEG = { 'Rekenen': 'https://rekenenopniveau.nl/uitleg/', 'Taal': 'https://taal-op-niveau.nl/uitleg/', 'Topo': 'https://topoopniveau.nl/uitleg/',
   'Engels': 'https://engelsopniveau.nl/uitleg/', 'Typen': 'https://typenopniveau.nl/uitleg/', 'Natuur & Techniek': 'https://op-niveau.nl/natuur-en-techniek/uitleg/', 'Burgerschap': 'https://op-niveau.nl/burgerschap/uitleg/',
-  'Geschiedenis': 'https://geschiedenisopniveau.nl/uitleg/', 'Verkeer': 'https://verkeeropniveau.nl/uitleg/', 'Begrijpend Lezen': 'begrijpend-lezen/uitleg/' };
+  'Geschiedenis': 'https://geschiedenisopniveau.nl/uitleg/', 'Verkeer': 'https://op-niveau.nl/verkeer/uitleg/', 'Begrijpend Lezen': 'begrijpend-lezen/uitleg/' };
 {
   const h = lees('index.html');
   const blok = h.slice(h.indexOf('id="vakken"'), h.indexOf('</section>', h.indexOf('id="vakken"')));

@@ -12,7 +12,7 @@ const SCHIL_VAKKEN = [
   { id: 'lezen', van: 3, tot: 14, naam: 'Begrijpend Lezen', k: '#2F6BC4', ic: '📚', url: 'https://op-niveau.nl/begrijpend-lezen/', delen: ['Woorden', 'Opbouw', 'Afleiden', 'Kritisch'] },
   { id: 'natuur', van: 3, tot: 11, naam: 'Natuur & Techniek', k: '#2F7D45', ic: '🌱', url: 'https://op-niveau.nl/natuur-en-techniek/', delen: ['Mens', 'Natuur', 'Stoffen', 'Energie', 'Aarde', 'Techniek'] },
   { id: 'burgerschap', van: 3, tot: 14, naam: 'Burgerschap', k: '#B03A48', ic: '🗳️', url: 'https://op-niveau.nl/burgerschap/', delen: ['Democratie', 'Rechtsstaat', 'Waarden', 'Samenleven', 'Meedoen en geld', 'Media'] },
-  { id: 'verkeer', van: 3, tot: 12, naam: 'Verkeer', k: '#B73A3A', ic: '🚦', url: 'https://verkeeropniveau.nl/', delen: ['Lopen', 'Fietsen', 'Borden', 'Voorrang', 'Veilig', 'Brommer'] },
+  { id: 'verkeer', van: 3, tot: 12, naam: 'Verkeer', k: '#B73A3A', ic: '🚦', url: 'https://op-niveau.nl/verkeer/', delen: ['Lopen', 'Fietsen', 'Borden', 'Voorrang', 'Veilig', 'Brommer'] },
   { id: 'geschiedenis', van: 5, tot: 11, naam: 'Geschiedenis', k: '#8A4B2A', ic: '📜', url: 'https://geschiedenisopniveau.nl/', delen: ['Tijd', 'Tijdvakken', 'Canon', 'Begrippen', 'Bronnen', 'Verbanden'] }
 ];
 // Testvakken: nog niet gelanceerd. De tegel komt er alleen bij als de server dit apparaat een sleutel voor het vak gaf (beheer zet dat
@@ -846,6 +846,8 @@ function schilScherm(){
   if (/[?&]toets=groep8\b/.test(location.search) && !DM) { try { history.replaceState(null, '', location.pathname + (winkelApp() ? '?winkel=1' : '')) } catch (e) {} schilOt8Keuze(); return }
   if (/[?&]gekoppeld=/.test(location.search)) { melding('Je vakken staan klaar!'); try { history.replaceState(null, '', location.pathname + (winkelApp() ? '?winkel=1' : '')) } catch (e) {} }
 }
+// Nieuwjaarsactie (Sander 30-12): nieuwe accounts die zich van 31 december t/m 31 januari aanmelden, proberen 30 dagen gratis
+const schilNieuwjaarsactie = () => { const d = new Date(); return d >= new Date(2026, 11, 31) && d < new Date(2027, 1, 1) };
 function schilDicht(id){
   const v = SCHIL_VAKKEN.find(x => x.id === id), winkel = winkelApp();
   schilSluit();
@@ -861,7 +863,7 @@ function schilDicht(id){
     <h2 id="sDlgKop">${esc(v.naam)} open je met een account</h2>
     <p>Bij ${esc(v.naam)} oefen je op je eigen niveau, met uitleg bij elke fout.</p>
     <p>${v.id === 'typen' ? 'Probeer eerst gratis les 1. Dat kan één keer.' : 'Wil je weten op welk niveau je zit? Doe gratis de instaptoets. Dat kan één keer.'}</p>
-    <p class="zacht">${winkel ? 'Voor ouders: heeft u al een account? Koppel dan dit apparaat.' : 'Voor ouders: u kunt alle vakken 7 dagen gratis proberen.'}</p>
+    <p class="zacht">${winkel ? 'Voor ouders: heeft u al een account? Koppel dan dit apparaat.' : (schilNieuwjaarsactie() ? 'Voor ouders: wie zich vóór 1 februari aanmeldt, probeert alle vakken 30 dagen gratis.' : 'Voor ouders: u kunt alle vakken 7 dagen gratis proberen.')}</p>
     <div class="s-dlgknoppen">${knoppen}<button class="k-opnieuw" id="sDlgDicht">Terug naar alle vakken</button></div></div>`;
   d.addEventListener('click', e => { if (e.target === d) schilSluit() });
   document.body.appendChild(d);

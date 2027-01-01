@@ -215,6 +215,9 @@
   ],
   "g3-lengte": [
    "M01.lengte"
+  ],
+  "g8-midden": [
+   "G06.midden"
   ]
  },
  "taal": {
@@ -339,6 +342,12 @@
   ],
   "t6-kritisch-lezen": [
    "L4.kritisch"
+  ],
+  "t8-bewijs": [
+   "L6.bewijs"
+  ],
+  "t7-schema": [
+   "L5.schema"
   ]
  },
  "typen": {
@@ -417,6 +426,45 @@
   ],
   "bs4-meedoen": [
    "meedoen.2"
+  ],
+  "bs7-dilemma": [
+   "dilemma.5"
+  ],
+  "bs8-europa": [
+   "europa.6"
+  ],
+  "bs7-recht": [
+   "recht.5"
+  ],
+  "bs6-geloven": [
+   "levensbeschouwing.4"
+  ],
+  "bs8-migratie": [
+   "migratie.6"
+  ],
+  "bs5-wie-ben-ik": [
+   "identiteit.3"
+  ],
+  "bs8-verzorgingsstaat": [
+   "verzorgingsstaat.6"
+  ],
+  "bs5-afval-scheiden": [
+   "duurzaam.3"
+  ],
+  "bs7-diversiteit": [
+   "diversiteit.5"
+  ],
+  "bs5-mensenrechten": [
+   "mensenrechten.3"
+  ],
+  "bs6-regels": [
+   "regels.4"
+  ],
+  "bs4-geld-kiezen": [
+   "geld.2"
+  ],
+  "bs6-online-prive": [
+   "online.4"
   ]
  },
  "lezen": {
@@ -659,6 +707,9 @@
    "C.48",
    "C.49",
    "C.50"
+  ],
+  "gs3-canon": [
+   "C1.canon"
   ]
  },
  "verkeer": {
@@ -691,6 +742,24 @@
   ],
   "v4-gezien-worden": [
    "1S1"
+  ],
+  "v7-rotonde": [
+   "3V2"
+  ],
+  "v5-afslaan": [
+   "2F2"
+  ],
+  "v8-inhalen": [
+   "3F1"
+  ],
+  "v6-borden-moet-mag-niet": [
+   "2B1"
+  ],
+  "v5-waar-fiets-je": [
+   "2F1"
+  ],
+  "v8-wie-bepaalt": [
+   "3S2"
   ]
  },
  "nt": {
@@ -765,6 +834,24 @@
   ],
   "n7-krachten": [
    "K5.kracht"
+  ],
+  "n8-energie": [
+   "K6.energie"
+  ],
+  "n5-techniek": [
+   "T3.techniek"
+  ],
+  "n8-reactie": [
+   "S6.reactie"
+  ],
+  "n6-zintuigen-werken": [
+   "M4.zintuig"
+  ],
+  "n7-ontwerpen": [
+   "T5.ontwerp"
+  ],
+  "n3-lichaam": [
+   "M1.lichaam"
   ]
  },
  "topo": {
@@ -821,6 +908,9 @@
   ],
   "e7-gevoelens": [
    "W5.gevoel.betekenis"
+  ],
+  "e6-winkel": [
+   "M4.winkel"
   ]
  },
  "economie": {

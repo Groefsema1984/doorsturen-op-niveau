@@ -11,7 +11,7 @@
 <meta name="description" content="Gratis oefentoets voor groep 8 in de Op Niveau-app, in twee delen: rekenen, en taal met lezen en taalverzorging. Zonder account, met een uitslag per onderdeel en oefenpunten.">
 <link rel="canonical" href="https://op-niveau.nl/oefentoets-groep-8/">
 <meta property="og:title" content="Gratis oefentoets groep 8: rekenen, taal en lezen">
-<meta property="og:description" content="Oefen thuis voor de doorstroomtoets, in de gratis Op Niveau-app. Zonder account.">
+<meta property="og:description" content="Oefen voor de doorstroomtoets, in de gratis Op Niveau-app. Zonder account.">
 <meta property="og:image" content="https://op-niveau.nl/huisstijl/logo/png/og-algemeen-v2.png">
 <meta name="theme-color" content="#0C1D48">
 <link rel="icon" href="../huisstijl/logo/icoon.svg" type="image/svg+xml">
@@ -63,6 +63,12 @@
       <li>We bewaren niets over uw kind.</li>
     </ul>
     <p class="ot-let">Dit is een oefentoets van Op Niveau. Hij voorspelt niet het schooladvies van uw kind en is niet de echte doorstroomtoets.</p>
+    <div class="ot-deel-ouders" id="otDeelBlok" hidden>
+      <h2>Kent u andere ouders met een kind in groep 8?</h2>
+      <p>Stuur ze de gratis oefentoets door. De uitslag van uw kind gaat niet mee.</p>
+      <p><button type="button" class="on-knop on-knop-rand" id="otDeel">Stuur door naar andere ouders</button></p>
+      <p class="zacht" id="otDeelMelding" hidden></p>
+    </div>
   </article>
 </div>
 </main>
@@ -73,7 +79,7 @@
     <div><h2>Taal en lezen</h2><ul><li><a href="https://taal-op-niveau.nl/spelling-oefenen/">Spelling oefenen</a></li><li><a href="https://taal-op-niveau.nl/werkwoordspelling-oefenen/">Werkwoordspelling oefenen</a></li><li><a href="https://taal-op-niveau.nl/begrijpend-lezen-oefenen/">Begrijpend lezen oefenen</a></li><li><a href="https://taal-op-niveau.nl/woordenschat-oefenen/">Woordenschat oefenen</a></li><li><a href="https://taal-op-niveau.nl/doorstroomtoets-taal-oefenen/">Doorstroomtoets taal oefenen</a></li></ul></div>
     <div><h2>Topo</h2><ul><li><a href="https://topoopniveau.nl/provincies-en-hoofdsteden-oefenen/">Provincies en hoofdsteden</a></li><li><a href="https://topoopniveau.nl/topografie-nederland-oefenen/">Topografie Nederland</a></li><li><a href="https://topoopniveau.nl/topografie-europa-oefenen/">Topografie Europa</a></li><li><a href="https://topoopniveau.nl/topografie-wereld-oefenen/">Topografie wereld</a></li><li><a href="https://topoopniveau.nl/topo-toets-oefenen/">Topo-overhoring oefenen</a></li></ul></div>
     <div><h2>Typen</h2><ul><li><a href="https://typenopniveau.nl/blind-typen-leren/">Blind typen leren</a></li><li><a href="https://typenopniveau.nl/typcursus-voor-kinderen/">Typcursus voor kinderen</a></li><li><a href="https://typenopniveau.nl/typdiploma-halen/">Typdiploma halen</a></li><li><a href="https://typenopniveau.nl/typen-voor-de-middelbare-school/">Typen voor de middelbare school</a></li><li><a href="https://typenopniveau.nl/sneller-leren-typen/">Sneller leren typen</a></li></ul></div>
-    <div><h2>Meer vakken</h2><ul><li><a href="https://engelsopniveau.nl/uitleg/">Engels</a></li><li><a href="https://op-niveau.nl/begrijpend-lezen/uitleg/">Begrijpend Lezen</a></li><li><a href="https://op-niveau.nl/natuur-en-techniek/uitleg/">Natuur &amp; Techniek</a></li><li><a href="https://geschiedenisopniveau.nl/uitleg/">Geschiedenis</a></li><li><a href="https://verkeeropniveau.nl/uitleg/">Verkeer</a></li><li><a href="https://op-niveau.nl/burgerschap/uitleg/">Burgerschap</a></li></ul></div><div><h2>Voor ouders</h2><ul><li><a href="../ouders/">Thuis helpen met leren</a></li><li><a href="../ouders/kind-thuis-helpen-met-rekenen/">Helpen met rekenen</a></li><li><a href="../ouders/kind-thuis-helpen-met-lezen-en-taal/">Helpen met lezen en taal</a></li><li><a href="../ouders/bijles-of-oefenapp/">Bijles of oefenapp?</a></li></ul></div>
+    <div><h2>Meer vakken</h2><ul><li><a href="https://engelsopniveau.nl/uitleg/">Engels</a></li><li><a href="https://op-niveau.nl/begrijpend-lezen/uitleg/">Begrijpend Lezen</a></li><li><a href="https://op-niveau.nl/natuur-en-techniek/uitleg/">Natuur &amp; Techniek</a></li><li><a href="https://geschiedenisopniveau.nl/uitleg/">Geschiedenis</a></li><li><a href="https://op-niveau.nl/verkeer/uitleg/">Verkeer</a></li><li><a href="https://op-niveau.nl/burgerschap/uitleg/">Burgerschap</a></li></ul></div><div><h2>Voor ouders</h2><ul><li><a href="../ouders/">Thuis helpen met leren</a></li><li><a href="../ouders/kind-thuis-helpen-met-rekenen/">Helpen met rekenen</a></li><li><a href="../ouders/kind-thuis-helpen-met-lezen-en-taal/">Helpen met lezen en taal</a></li><li><a href="../ouders/bijles-of-oefenapp/">Bijles of oefenapp?</a></li></ul></div>
   </nav>
   <div class="on-in">
     <img class="on-woordmerk wm-klein" src="../huisstijl/logo/woordmerk-algemeen-licht.svg" alt="Op Niveau" width="102" height="30">
@@ -82,10 +88,11 @@
     <span data-sociaal></span>
   </div>
 </footer>
-<script src="../js/sociaal.js?v=5"></script>
+<script src="../js/sociaal.js?v=7"></script>
 <script src="../vendor/qrcode-generator-1.4.4.js"></script>
 <script src="vragen.js?v=16"></script>
 <script src="oefentoets.js?v=10i"></script>
+<script src="deel.js?v=1"></script>
 <script src="../js/teller.js?v=4" defer></script>
 </body>
 </html>

@@ -1708,5 +1708,275 @@
   "vragen": [
    "Wat betekent angry?|Boos|Verdrietig|Zenuwachtig|12|Angry betekent boos."
   ]
+ },
+ {
+  "id": "bs7-dilemma",
+  "vak": "burgerschap",
+  "groep": 7,
+  "titel": "Een dilemma",
+  "vragen": [
+   "Wat is een middenweg bij de tekening van het paard?|Zeggen wat mooi is en wat beter kan|Zeggen dat de hele tekening mooi is|Niets zeggen over de tekening|50|Bij een middenweg ben je eerlijk en ook aardig. Je zegt wat mooi is en wat nog beter kan."
+  ]
+ },
+ {
+  "id": "bs8-europa",
+  "vak": "burgerschap",
+  "groep": 8,
+  "titel": "Nederland in de Europese Unie",
+  "vragen": [
+   "Hoe vaak kiezen de inwoners het Europees Parlement?|Elke vijf jaar|Elke twee jaar|Elke tien jaar|44|De inwoners van de EU kiezen het Europees Parlement elke vijf jaar."
+  ]
+ },
+ {
+  "id": "v7-rotonde",
+  "vak": "verkeer",
+  "groep": 7,
+  "titel": "De rotonde",
+  "vragen": [
+   "Welke kant gaat het verkeer op een rotonde op?|Tegen de klok in|Met de klok mee|Steeds de kortste kant|12|Op een rotonde gaat het verkeer tegen de klok in."
+  ]
+ },
+ {
+  "id": "n8-energie",
+  "vak": "nt",
+  "groep": 8,
+  "titel": "Energie omzetten",
+  "vragen": [
+   "Wat zet een windmolen om in elektrische energie?|De beweging van de wind|De warmte van de zon|Het licht van een lamp|38|Een windmolen zet de beweging van de wind om in elektrische energie."
+  ]
+ },
+ {
+  "id": "t8-bewijs",
+  "vak": "taal",
+  "groep": 8,
+  "titel": "Bewijs in de tekst",
+  "vragen": [
+   "Wat is volgens het filmpje bewijs bij een leesvraag?|Een zin uit de tekst die past|Wat jij zelf van de tekst vindt|Een woord dat ook in de vraag staat|12|Het bewijs is een zin uit de tekst. Die zin past precies bij je antwoord."
+  ]
+ },
+ {
+  "id": "bs7-recht",
+  "vak": "burgerschap",
+  "groep": 7,
+  "titel": "Wat doet een rechter?",
+  "vragen": [
+   "Wie helpt de verdachte bij de rechter?|De advocaat|De officier van justitie|De burgemeester|20|De officier van justitie zegt wat de verdachte fout zou hebben gedaan. De advocaat helpt de verdachte."
+  ]
+ },
+ {
+  "id": "n5-techniek",
+  "vak": "nt",
+  "groep": 5,
+  "titel": "Techniek om je heen",
+  "vragen": [
+   "Waar zie je volgens het filmpje een katrol?|Bij een vlaggenmast|Bij een flesopener|Bij een schaar|33|Een katrol zie je bij een vlaggenmast. Ook een bouwkraan gebruikt katrollen."
+  ]
+ },
+ {
+  "id": "v5-afslaan",
+  "vak": "verkeer",
+  "groep": 5,
+  "titel": "Richting aangeven en afslaan",
+  "vragen": [
+   "Welke arm steek je uit als je rechtsaf gaat?|Je rechterarm|Je linkerarm|Allebei je armen|13|Je steekt je arm uit naar de kant waar je heen gaat. Rechtsaf: je rechterarm."
+  ]
+ },
+ {
+  "id": "e6-winkel",
+  "vak": "engels",
+  "groep": 6,
+  "titel": "In de winkel",
+  "vragen": [
+   "Wat betekent how much is it?|Hoeveel kost het?|Hoe gaat het met je?|Hoe laat is het?|24|How much is it? betekent: hoeveel kost het?"
+  ]
+ },
+ {
+  "id": "g8-midden",
+  "vak": "rekenen",
+  "groep": 8,
+  "titel": "Het getal in het midden",
+  "vragen": [
+   "Welk getal ligt precies in het midden van 3 en 4?|3,5|3,4|4,5|50|Het midden kan ook een kommagetal zijn. Tussen 3 en 4 ligt 3,5."
+  ]
+ },
+ {
+  "id": "bs6-geloven",
+  "vak": "burgerschap",
+  "groep": 6,
+  "titel": "Verschillende geloven",
+  "vragen": [
+   "Hoe heet het gebedshuis van moslims?|De moskee|De synagoge|De tempel|24|Christenen gaan naar de kerk. Moslims gaan naar de moskee."
+  ]
+ },
+ {
+  "id": "bs8-migratie",
+  "vak": "burgerschap",
+  "groep": 8,
+  "titel": "Verhuizen naar een ander land",
+  "vragen": [
+   "Hoe heet het als iemand om bescherming vraagt in een nieuw land?|Asiel aanvragen|Een visum halen|Emigreren|34|De vraag om bescherming heet asiel aanvragen. In Nederland beslist de overheid of iemand mag blijven."
+  ]
+ },
+ {
+  "id": "v8-inhalen",
+  "vak": "verkeer",
+  "groep": 8,
+  "titel": "Inhalen",
+  "vragen": [
+   "Wat doe je als de fietser voor je je niet hoort?|Je belt even|Je roept heel hard|Je duwt tegen zijn fiets|40|Hoort de fietser voor je je niet? Bel dan even. Zo schrikt die niet."
+  ]
+ },
+ {
+  "id": "n8-reactie",
+  "vak": "nt",
+  "groep": 8,
+  "titel": "Stoffen veranderen",
+  "vragen": [
+   "Wat heeft vuur nodig, naast brandstof en warmte?|Zuurstof|Water|IJzer|23|Voor vuur zijn drie dingen nodig: brandstof, zuurstof en genoeg warmte."
+  ]
+ },
+ {
+  "id": "t7-schema",
+  "vak": "taal",
+  "groep": 7,
+  "titel": "Een tekst in een schema",
+  "vragen": [
+   "Wat zet je bovenaan in een schema?|Het onderwerp|De details|De laatste zin|12|Bovenaan zet je het onderwerp. Waar gaat de hele tekst over?"
+  ]
+ },
+ {
+  "id": "bs5-wie-ben-ik",
+  "vak": "burgerschap",
+  "groep": 5,
+  "titel": "Wie ben ik?",
+  "vragen": [
+   "Welke groepen noemt het filmpje?|Je gezin, je klas en een sportclub|Je buren, de dokter en de bakker|Je juf, de meester en de conciërge|30|Je hoort bij veel groepen. Je gezin, je klas en misschien een sportclub."
+  ]
+ },
+ {
+  "id": "bs8-verzorgingsstaat",
+  "vak": "burgerschap",
+  "groep": 8,
+  "titel": "Samen zorgen voor elkaar",
+  "vragen": [
+   "Wat is AOW?|Geld van de overheid voor ouderen|Geld voor mensen die ziek zijn|Een verzekering voor de dokter|35|AOW is een pensioen van de overheid voor iedereen vanaf een bepaalde leeftijd."
+  ]
+ },
+ {
+  "id": "n6-zintuigen-werken",
+  "vak": "nt",
+  "groep": 6,
+  "titel": "Hoe je oog werkt",
+  "vragen": [
+   "Wat maakt het beeld scherp in je oog?|De lens|De pupil|Het netvlies|32|Achter de pupil zit de lens. De lens maakt het beeld scherp."
+  ]
+ },
+ {
+  "id": "n7-ontwerpen",
+  "vak": "nt",
+  "groep": 7,
+  "titel": "Een ontwerp maken",
+  "vragen": [
+   "Hoe heet een proefmodel van je ontwerp?|Een prototype|Een probleem|Een schets|38|Kies het beste idee en maak een proefmodel. Dat heet een prototype."
+  ]
+ },
+ {
+  "id": "bs5-afval-scheiden",
+  "vak": "burgerschap",
+  "groep": 5,
+  "titel": "Afval scheiden",
+  "vragen": [
+   "Wat wordt er van groente- en fruitafval gemaakt?|Compost|Nieuw papier|Nieuwe flessen|45|Groente- en fruitafval wordt compost. Dat is goede aarde voor planten."
+  ]
+ },
+ {
+  "id": "n3-lichaam",
+  "vak": "nt",
+  "groep": 3,
+  "titel": "Je lichaam",
+  "vragen": [
+   "Waar zitten je hersenen?|In je hoofd|In je buik|In je voet|31|In je hoofd zitten je hersenen. Daarmee denk je."
+  ]
+ },
+ {
+  "id": "bs7-diversiteit",
+  "vak": "burgerschap",
+  "groep": 7,
+  "titel": "Iedereen is anders",
+  "vragen": [
+   "Wat is een vooroordeel?|Een mening over een groep die je niet kent|Een feit dat iedereen kan nakijken|Een regel uit de Grondwet|48|Een vooroordeel is een mening over een groep, terwijl je de mensen niet kent. Vaak klopt die niet."
+  ]
+ },
+ {
+  "id": "bs5-mensenrechten",
+  "vak": "burgerschap",
+  "groep": 5,
+  "titel": "Wat zijn mensenrechten?",
+  "vragen": [
+   "Wanneer zijn de mensenrechten opgeschreven?|In 1948|In 1848|In 2000|11|Na de Tweede Wereldoorlog schreven landen ze samen op. Dat was in 1948."
+  ]
+ },
+ {
+  "id": "bs6-regels",
+  "vak": "burgerschap",
+  "groep": 6,
+  "titel": "Waarom zijn er regels?",
+  "vragen": [
+   "Hoe heten de regels van het land?|Wetten|Afspraken|Spelregels|25|Regels van het land heten wetten. Die maakt de regering samen met de Tweede en de Eerste Kamer."
+  ]
+ },
+ {
+  "id": "v6-borden-moet-mag-niet",
+  "vak": "verkeer",
+  "groep": 6,
+  "titel": "Borden: wat mag niet en wat moet?",
+  "vragen": [
+   "Wat betekent een rond bord met een rode rand?|Dit mag niet|Dit moet|Hier is een parkeerplaats|11|Een rond bord met een rode rand is een verbodsbord. Het vertelt wat niet mag."
+  ]
+ },
+ {
+  "id": "v5-waar-fiets-je",
+  "vak": "verkeer",
+  "groep": 5,
+  "titel": "Waar fiets je?",
+  "vragen": [
+   "Wat is een fietsstrook?|Een strook op de weg voor fietsers, vaak rood|Een pad naast de weg voor mensen die lopen|Een streep midden op de weg voor auto's|26|Een fietsstrook is een strook op de weg, met een streep ernaast. Vaak is hij rood."
+  ]
+ },
+ {
+  "id": "v8-wie-bepaalt",
+  "vak": "verkeer",
+  "groep": 8,
+  "titel": "Wie bepaalt wat je doet?",
+  "vragen": [
+   "Wat heeft een verkeersregelaar aan?|Een geel hesje met tekst|Een blauw politiepak|Een rode jas met strepen|33|Een verkeersregelaar heeft een geel hesje met een tekst erop."
+  ]
+ },
+ {
+  "id": "bs4-geld-kiezen",
+  "vak": "burgerschap",
+  "groep": 4,
+  "titel": "Kiezen wat je koopt",
+  "vragen": [
+   "Wat koop je eerst?|Wat je nodig hebt|Iets leuks|Iets duurs|27|Eerst koop je wat je nodig hebt. Daarna pas iets leuks."
+  ]
+ },
+ {
+  "id": "bs6-online-prive",
+  "vak": "burgerschap",
+  "groep": 6,
+  "titel": "Wat deel je online?",
+  "vragen": [
+   "Aan wie geef je je wachtwoord?|Aan niemand|Aan je beste vriend|Aan iedereen in de klas|28|Je wachtwoord geef je aan niemand. Ook niet aan je beste vriend."
+  ]
+ },
+ {
+  "id": "gs3-canon",
+  "vak": "geschiedenis",
+  "groep": 3,
+  "titel": "De canon",
+  "vragen": [
+   "Hoeveel verhalen staan er in de canon?|Vijftig|Tien|Honderd|14|Er staan vijftig verhalen op de lijst."
+  ]
  }
 ]
