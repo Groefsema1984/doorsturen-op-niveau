@@ -464,6 +464,33 @@
   ],
   "bs6-online-prive": [
    "online.4"
+  ],
+  "bs3-iedereen-anders": [
+   "diversiteit.1"
+  ],
+  "bs5-nieuws-maken": [
+   "nieuws.3"
+  ],
+  "bs6-overtuigen": [
+   "beinvloeding.4"
+  ],
+  "bs8-basiswaarden": [
+   "basiswaarden.6"
+  ],
+  "bs3-luisteren": [
+   "dialoog.1"
+  ],
+  "bs4-mijn-groepen": [
+   "identiteit.2"
+  ],
+  "bs5-normen-waarden": [
+   "normen.3"
+  ],
+  "bs5-wie-wil-wat": [
+   "beinvloeding.3"
+  ],
+  "bs6-klopt-dit-bericht": [
+   "desinfo.4"
   ]
  },
  "lezen": {
@@ -873,6 +900,10 @@
   ],
   "e6-winkel": [
    "M4.winkel"
+  ],
+  "e4-school": [
+   "W2.school.horen",
+   "W2.school.zin"
   ]
  },
  "economie": {
