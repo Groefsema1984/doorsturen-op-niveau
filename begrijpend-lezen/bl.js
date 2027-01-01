@@ -204,11 +204,16 @@ function voorleesVraag(q, volg, zelf){
 // Wat het kind zelf typt (eigen vraag, zin of examenantwoord) gaat nooit naar de voorleesstem: de opnames zijn openbaar
 // (thread 19, 1-1-2027). Het voorlezen leest alleen vaste teksten; deze rem haalt voor de zekerheid elke zin weg waarin
 // iets staat wat in een tekstvak op het scherm is getypt (class="vrij"), tenzij het een vaste opname van onze eigen tekst is.
+let BL_VRIJ_TEKST = null;   // de tekst bij een scherm met een tekstvak (schrijf, schrijfOpen)
 function blZonderVrij(rij, eigen){
   const vrij = [...document.querySelectorAll('textarea, input.vrij, .vrij')].map(e => String(('value' in e ? e.value : e.textContent) || '').replace(/\s+/g, ' ').trim().toLowerCase().replace(/^[\s"“'.,;:!?]+|[\s"”'.,;:!?]+$/g, '')).filter(v => v.length >= 3);
   if (!vrij.length) return rij;
+  let bekend = '';   // de vaste tekst en vragen van de huidige tekst: een overgetypte zin daaruit verraadt niets van het kind (keuring 16)
+  try { const t = BL_VRIJ_TEKST || (typeof SES !== 'undefined' && SES && (SES.tekst || (SES.item && SES.item.tekst))); if (t) bekend = JSON.stringify(t).toLowerCase().replace(/\s+/g, ' ') } catch (e) { }
   return rij.filter(z => { if (eigen && eigen(z)) return true;   // vaste opname van onze eigen tekst: gaat niet naar de server
-    const l = z.toLowerCase(); return !vrij.some(v => l.includes(v) || (v.length >= 12 && v.includes(l) && l.length >= 12)) });
+    const l = z.toLowerCase(), kaal = l.replace(/^[\s"“'.,;:!?]+|[\s"”'.,;:!?]+$/g, '');
+    if (kaal.length >= 12 && bekend.includes(kaal.replace(/"/g, '\\"'))) return true;
+    return !vrij.some(v => l.includes(v) || (v.length >= 12 && v.includes(l) && l.length >= 12)) });
 }
 async function leesVoor(stukken){
   aoedeStop(); aoedeOntgrendel(); laadOpnames(); const beurt = AOEDE.beurt; AOEDE.bezig = true;
@@ -225,6 +230,10 @@ async function leesVoor(stukken){
     const url = await aoedeUrl(z, 'nl');
     if (beurt !== AOEDE.beurt) return;
     if (url && await aoedeSpeel(url, Math.max(0.8, Math.min(1, t + 0.05)))) { aoedeBalkZinKlaar(); continue }
+    if (beurt !== AOEDE.beurt) return;
+    // laadt stem.op-niveau.nl of stem2.op-niveau.nl niet? Dan dezelfde opname van Supabase (veld reserve, thread 20, 1-1-2027)
+    const res = url && AOEDE.reserve && AOEDE.reserve.get(url);
+    if (res && await aoedeSpeel(res, Math.max(0.8, Math.min(1, t + 0.05)))) { aoedeBalkZinKlaar(); continue }
     if (beurt !== AOEDE.beurt) return;
     if (!url && !AOEDE.vol) { await new Promise(r => setTimeout(r, 1500)); if (beurt !== AOEDE.beurt) return; const u2 = await aoedeUrl(z, 'nl');
       if (u2 && await aoedeSpeel(u2, Math.max(0.8, Math.min(1, t + 0.05)))) { aoedeBalkZinKlaar(); continue } }
@@ -827,6 +836,7 @@ function afronden(goed, vh, fb){
 // Na de tekst: schrijven over wat je las. Om en om de tekst samenvatten in één zin en zelf een vraag bedenken.
 // Groep 3-4 vertelt het na. Wat het kind schrijft, wordt niet bewaard of verstuurd.
 function schrijf(){
+  BL_VRIJ_TEKST = SES.tekst;
   const t = SES.tekst, n = B.schrijf || 0, verder = tel => { SES.geschreven = true; if (tel) { B.schrijf = n + 1; blBewaar() } klaar() };
   if (isJong()) {
     app(`<div class="k-kaart k-midden bl-klaar"><span class="k-groot" aria-hidden="true">🗣️</span><h1>Vertel het na</h1>
@@ -873,6 +883,7 @@ function openVraagVan(t){
   return ['Wat is de hoofdgedachte van de tekst? Schrijf het in één of twee zinnen.', ['Ik noem het onderwerp van de hele tekst.', 'Ik noem het belangrijkste, geen detail.', 'Ik schrijf in mijn eigen woorden.']];
 }
 function schrijfOpen(t, verder){
+  BL_VRIJ_TEKST = t;
   const [v, checklist] = openVraagVan(t);
   app(`<div class="k-vraagkop"><button class="k-stop" id="blSlaOver">Sla over</button><span>Open vraag</span></div>
     <div class="bl-lees">

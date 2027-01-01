@@ -34,6 +34,13 @@ const GEHEIM='Mijn poes Saffie woont in de Lindelaan';
   const lek=naarStem.filter(x=>String(x).toLowerCase().includes('saffie'));
   ok(naarStem.length>0,`de stemserver kreeg wel vaste zinnen (${naarStem.length} verzoeken)`);
   ok(!lek.length,'geen enkel verzoek aan de stemserver bevat wat het kind typte'+(lek.length?' · '+lek[0]:''));
+  // 3b. een zin die letterlijk in de huidige leestekst staat en die het kind overtypt, blijft voorgelezen (keuring 16)
+  const tekstZin=await p.evaluate(()=>{ const t=BL_TEKSTEN.find(x=>!x.toets&&x.niv===4); BL_VRIJ_TEKST=t; const z=t.al.flat().find(x=>x.split(' ').length>=5);
+    document.querySelector('textarea').value=z; return { z, blijft: blZonderVrij([z]).length, geheim: blZonderVrij([z, 'Mijn eigen geheim is dat ik graag zwem.']).length } });
+  ok(tekstZin.blijft===1,'een overgetypte zin uit de leestekst blijft voorgelezen: '+tekstZin.z);
+  await p.evaluate(()=>{ document.querySelector('textarea').value='Mijn eigen geheim is dat ik graag zwem'; });
+  const weg=await p.evaluate(()=>blZonderVrij(['Mijn eigen geheim is dat ik graag zwem.']).length);
+  ok(weg===0,'een eigen zin van het kind blijft weg, ook met een leestekst erbij');
   // 4. overgetypte zin uit de leestekst met vaste opname blijft voorgelezen
   const blijft=await p.evaluate(()=>{ const eigen=()=>true; document.querySelector('textarea').value='Hier staat een vaste zin.'; return blZonderVrij(['Hier staat een vaste zin.'],eigen).length });
   ok(blijft===1,'een zin met vaste opname blijft staan, ook als het kind hem overtypt');
