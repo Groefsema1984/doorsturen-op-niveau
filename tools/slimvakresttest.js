@@ -3,7 +3,7 @@
 // Alleen voor het vak waarvan hier vandaag een kwartier begon (slimvak), en alleen als de tijd echt voorbij is (keuring 16 V1, V2).
 // Draai: node tools/slimvakresttest.js
 const fs = require('fs'), vm = require('vm');
-const src = fs.readFileSync(__dirname + '/../app/schil.js', 'utf8');
+const src = fs.readFileSync(__dirname + '/../app/schil.js', 'utf8').replace('const SCHIL_STRENG = true;', 'var SCHIL_STRENG = false;');   /* gewone variant; streng: slimweektest */
 const fn = (naam, code) => { const a = code.indexOf('function ' + naam + '('); if (a < 0) throw new Error('niet gevonden: ' + naam); const b = code.indexOf('\nfunction ', a + 10), c = code.indexOf('\n//', a + 10), d = code.indexOf('\nconst ', a + 10); return code.slice(a, Math.min(...[b, c, d].map(x => x < 0 ? 1e9 : x))) };
 let fouten = 0; const ok = (c, t) => { console.log((c ? '✓ ' : '✗ ') + t); if (!c) fouten++ };
 const opslag = {}; let zoek = '';
@@ -49,7 +49,7 @@ ctx.klik('taal'); verder(13); zoek = '?slimklaar=1&slimvak=taal'; ok(ctx.klaar()
 // V3: app dicht in het vak: de knop zegt "ga verder", niet "15 min"; die tijd telt mee
 nu = new Date(2026, 11, 27, 16); ctx.klik('engels'); verder(10);
 ok(ctx.geschat('engels') && ctx.rest('engels') === 0, 'app dicht na 10 minuten: rest onbekend, de knop zegt "ga verder" (V3)');
-ok(/schilVakGeschat\(v\.id\) \? `\$\{esc\(v\.naam\)\}: ga verder <span class="s-nw">voor je ster<\/span>`/.test(src), 'op de knop: "Engels: ga verder voor je ster"');
+ok(/schilVakGeschat\(v\.id\) \? \(SCHIL_STRENG \? `\$\{esc\(v\.naam\)\}: ga verder` : `\$\{esc\(v\.naam\)\}: ga verder <span class="s-nw">voor je ster<\/span>`\)/.test(src), 'op de knop: "Engels: ga verder voor je ster"');
 ok(/slim=15(&|$)/.test(ctx.url('https://engelsopniveau.nl/', ctx.rest('engels') || true)), 'ga verder: zonder slims, het vak neemt zijn eigen rest');
 ctx.klik('engels'); verder(5); zoek = '?slimklaar=1&slimvak=engels'; ok(ctx.klaar() === true && ctx.sterren().engels === 1, 'daarna de laatste 5 minuten: ster (de tijd van de eerste beurt telt mee)');
 

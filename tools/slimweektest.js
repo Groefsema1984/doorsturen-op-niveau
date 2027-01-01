@@ -2,7 +2,8 @@
 // een teller die alleen optelt, "Goed gedaan" na ?slimklaar=1, een nieuwe week vanaf maandag, en niet twee dagen
 // achter elkaar hetzelfde herhaalvak als er elders ook iets te herhalen is. Draai: node tools/slimweektest.js
 const fs = require('fs'), vm = require('vm');
-const src = fs.readFileSync(__dirname + '/../app/schil.js', 'utf8');
+/* de gewone variant; de strenge variant (SCHIL_STRENG, kwaliteitscontrole 1-1) wordt onderaan apart getest */
+const src = fs.readFileSync(__dirname + '/../app/schil.js', 'utf8').replace('const SCHIL_STRENG = true;', 'var SCHIL_STRENG = false;');
 const stuk = (start, eind) => { const a = src.indexOf(start), b = src.indexOf(eind, a); if (a < 0 || b < 0) throw new Error('niet gevonden: ' + start); return src.slice(a, b) };
 let fouten = 0; const ok = (c, t) => { console.log((c ? '✓ ' : '✗ ') + t); if (!c) fouten++ };
 const opslag = {}; let zoek = '';
@@ -66,7 +67,7 @@ ok(ctx.klaar() === false && ctx.teller() === t0, 'alleen ?slimklaar=1 zonder ech
 opslag['opn-slimbezig'] = String(ctx.Date.now() - 4 * 3600000); zoek = '?slimklaar=1';
 ok(ctx.klaar() === false && ctx.teller() === t0, 'start van meer dan 3 uur geleden telt niet');
 ok(/'opn-slimteller'/.test(stuk('function schilDemoLeeg', '\n}\n')), 'demo opnieuw: teller en vinkjes gaan mee leeg');
-ok(/opn-slimlaatst/.test(stuk("const g = $('#sSlimGroot')", "\n  $$('.s-vakknop')")), 'klik op Slimme Start onthoudt het herhaalvak van vandaag');
+ok(/opn-slimlaatst/.test(stuk("const g = $('a#sSlimGroot')", "\n  $$('.s-vakknop')")), 'klik op Slimme Start onthoudt het herhaalvak van vandaag');
 ok(/if \(slimKlaar\)/.test(src) && /Goed gedaan!<\/b> Je hebt de Slimme Start afgerond/.test(src), 'melding "Goed gedaan" na afronden');
 // verder waar je gestopt bent (Sander 25-12): de rest van het blok blijft voor vandaag bewaard
 { vm.runInContext("var schilVakUrl=u=>'https://vak.nl/'+u+'/',schilMetParam=(u,x)=>u+'?'+x,schilVinkSvg=()=>'V',schilKlokSvg=()=>'K',schilWeekBalk=()=>'';" +
@@ -96,7 +97,7 @@ ok(/if \(slimKlaar\)/.test(src) && /Goed gedaan!<\/b> Je hebt de Slimme Start af
   opslag['opn-slimrest'] = JSON.stringify({ d: '2027-1-5', deel: 'herhaal', geschat: true });
   zoek = '?slimrest=99999&slimdeel=herhaal'; h = ctx.blok(O, V); ok(/slims=600&/.test(h), 'nooit meer dan 10 minuten rest');
   zoek = '?slimrest=120&slimdeel=raar'; delete opslag['opn-slimrest']; h = ctx.blok(O, V); ok(!/slims=/.test(h), 'alleen deel herhaal of nieuw');
-  const klik = stuk("const g = $('#sSlimGroot')", "\n  $$('.s-vakknop')");
+  const klik = stuk("const g = $('a#sSlimGroot')", "\n  $$('.s-vakknop')");
   ok(/if \(!g\.dataset\.deel\) localStorage\.setItem\('opn-slimrest', JSON\.stringify\(\{ d: schilDatum\(0\), deel: 'herhaal', geschat: true \}\)\)/.test(klik) && /dataset\.deel === 'nieuw'/.test(klik)
     && /localStorage\.setItem\('opn-slimrest', JSON\.stringify\(\{ d: schilDatum\(0\), deel: 'nieuw', geschat: true \}\)\)/.test(src), 'klik: een nieuwe start of deel 2 legt vast dat er een deel loopt (SR1)');
   ok(/'opn-slimrest'/.test(stuk('function schilDemoLeeg', '\n}\n')), 'demo opnieuw: ook de rest gaat leeg');
@@ -128,4 +129,13 @@ ok(/if \(slimKlaar\)/.test(src) && /Goed gedaan!<\/b> Je hebt de Slimme Start af
 { const src = fs.readFileSync(__dirname + '/../app/schil.js', 'utf8');
   ok(/schilMaker\(\)\) \{ let echt = \{\}; try \{ echt = JSON\.parse\(localStorage\.getItem\('opn-vakken'\)/.test(src) && /const k = open\.filter\(v => echt\[v\.id\]\); if \(k\.length\) open = k;/.test(src),
     'ontwikkelaarsstand: Slimme Start kiest alleen vakken die op dit apparaat gekoppeld zijn'); }
+{ /* strenge variant: geen rondjes en geen teller, alleen 'Deze week: N dagen' (en niets bij 0) */
+  ctx.SCHIL_STRENG = true;
+  zetDag(new Date(2026, 11, 30, 10)); opslag['opn-slimweek'] = JSON.stringify([]);
+  ok(ctx.balk() === '', 'streng: lege week toont niets');
+  opslag['opn-slimbezig'] = String(ctx.Date.now()); zoek = '?slimklaar=1'; ctx.klaar();
+  ok(/Deze week: 1 dag</.test(ctx.balk()) && !/s-dagbol|s-plus/.test(ctx.balk()), 'streng: "Deze week: 1 dag", zonder rondjes, teller of +1');
+  ctx.SCHIL_STRENG = false; }
+{ const s2 = fs.readFileSync(__dirname + '/../app/schil.js', 'utf8');
+  ok(/const SCHIL_STRENG = (true|false);/.test(s2) && /'Klaar voor vandaag'|<b>Klaar voor vandaag<\/b>/.test(s2) && /SCHIL_STRENG \? '' : schilVakSter\(/.test(s2), 'streng: schakelaar, "Klaar voor vandaag" en geen vakster'); }
 console.log(fouten ? fouten + ' fout(en)' : 'Slimme Start: weekvinkjes, teller, wisselend herhaalvak en verder waar je gestopt bent'); process.exit(fouten ? 1 : 0);
