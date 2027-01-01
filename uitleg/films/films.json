@@ -1978,5 +1978,95 @@
   "vragen": [
    "Hoeveel verhalen staan er in de canon?|Vijftig|Tien|Honderd|14|Er staan vijftig verhalen op de lijst."
   ]
+ },
+ {
+  "id": "e4-school",
+  "vak": "engels",
+  "groep": 4,
+  "titel": "School in het Engels",
+  "vragen": [
+   "Wat betekent chair?|Stoel|Tafel|Tas|21|Teacher is juf of meester. Table is tafel. Chair is stoel."
+  ]
+ },
+ {
+  "id": "bs3-iedereen-anders",
+  "vak": "burgerschap",
+  "groep": 3,
+  "titel": "Iedereen is anders",
+  "vragen": [
+   "Wat is anders bij sommige kinderen thuis?|Ze spreken een andere taal|Ze eten nooit samen|Ze hebben geen huisdier|21|Sommige kinderen spreken thuis een andere taal."
+  ]
+ },
+ {
+  "id": "bs5-nieuws-maken",
+  "vak": "burgerschap",
+  "groep": 5,
+  "titel": "Hoe wordt nieuws gemaakt?",
+  "vragen": [
+   "Welke vragen beantwoordt de journalist in zijn verhaal?|Wat, waar, wanneer en wie|Hoe oud, hoe groot en hoe duur|Wie wint, wie verliest en waarom|50|Vertellen doet de journalist zo duidelijk mogelijk. Wat gebeurde er, waar, wanneer en bij wie?"
+  ]
+ },
+ {
+  "id": "bs6-overtuigen",
+  "vak": "burgerschap",
+  "groep": 6,
+  "titel": "Overtuigen",
+  "vragen": [
+   "Wat is een argument?|Een reden waarom je iets vindt|Een ruzie tussen twee mensen|Een vraag die je aan de ander stelt|11|Een argument is een reden. Het zegt waarom jij iets vindt."
+  ]
+ },
+ {
+  "id": "bs8-basiswaarden",
+  "vak": "burgerschap",
+  "groep": 8,
+  "titel": "Basiswaarden",
+  "vragen": [
+   "Wat betekent gelijkwaardigheid?|Iedereen is evenveel waard|Iedereen krijgt evenveel geld|Iedereen denkt precies hetzelfde|37|Gelijkwaardigheid betekent dat iedereen evenveel waard is."
+  ]
+ },
+ {
+  "id": "bs3-luisteren",
+  "vak": "burgerschap",
+  "groep": 3,
+  "titel": "Goed luisteren",
+  "vragen": [
+   "Wat doe je als je iets niet snapt?|Je vraagt het daarna|Je roept het er meteen door|Je zegt er niets over|29|Snap je iets niet? Vraag het daarna."
+  ]
+ },
+ {
+  "id": "bs4-mijn-groepen",
+  "vak": "burgerschap",
+  "groep": 4,
+  "titel": "Groepen waar je bij hoort",
+  "vragen": [
+   "Wat is er in elke groep?|Afspraken|Een juf|Een bal|33|In elke groep zijn er afspraken. Zo gaat het goed samen."
+  ]
+ },
+ {
+  "id": "bs5-normen-waarden",
+  "vak": "burgerschap",
+  "groep": 5,
+  "titel": "Normen en waarden",
+  "vragen": [
+   "Wat is het verschil tussen een norm en een wet?|Een wet staat op papier, voor iedereen|Een norm staat altijd in een wetboek|Een wet leer je alleen van je ouders|53|Normen staan vaak niet op papier. Een wet staat wel op papier en geldt voor iedereen."
+  ]
+ },
+ {
+  "id": "bs5-wie-wil-wat",
+  "vak": "burgerschap",
+  "groep": 5,
+  "titel": "Wie wil dat jij iets doet?",
+  "vragen": [
+   "Wat doet reclame met een product?|Het laat het mooier zien dan het is|Het laat zien wat er mis mee is|Het vertelt hoe het gemaakt wordt|20|Reclame wil dat je iets koopt. Het laat het product mooier zien dan het is."
+  ]
+ },
+ {
+  "id": "bs6-klopt-dit-bericht",
+  "vak": "burgerschap",
+  "groep": 6,
+  "titel": "Klopt dit bericht?",
+  "vragen": [
+   "Wat willen veel hoofdletters en uitroeptekens?|Je boos of bang maken|Het bericht beter leesbaar maken|Laten zien dat het echt nieuws is|47|Let op de toon. Veel hoofdletters en uitroeptekens willen je boos of bang maken."
+  ]
  }
 ]
