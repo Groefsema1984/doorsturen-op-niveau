@@ -70,6 +70,8 @@ KOMMA_AANHALING | ," | "Sommige verhalen hoeven niet waar te zijn om te kloppen,
 KOMMA_AANHALING | ," | "Ze wilde het brood zelf opeten," zei hij, en heel even keek hij haar aan met ogen die precies wisten wie ze was.
 KOMMA_MAAR | gaat maar | Het gaat maar over één plaats.
 KOMMA_MAAR | hebt maar | Je hebt maar de helft van de kracht nodig.
+KOMMA_MAAR | het maar | Doping is gewoon toegestaan, zolang een sporter het maar eerlijk aan iedereen vertelt.
+KOMMA_MAAR | is maar | De schrijver wil dat mensen tegels weghalen. Groen neemt water op, geeft verkoeling en is mooier. De hoosbui is maar het begin.
 KOMMA_MAAR | toen maar | Mirthe bleef een paar minuten staan en ging toen maar weer naar huis.
 KOMMA_MAAR | werkt maar | Die werkt maar op één plek.
 KOMMA_MAAR | ze maar | De dokter kijkt de wachtkamer rond, en Iris probeert in een fractie van een seconde zijn gezicht te lezen, als een bladzijde in een taal die ze maar half begrij
@@ -77,6 +79,7 @@ KOMMA_MAAR | ze maar | Iris probeert het gezicht van de dokter te lezen "als een
 LICHT_AMANDELGEUR | bericht echt | Hoe weet je of een bericht echt is?
 LICHT_AMANDELGEUR | bericht leest | Wie een bericht leest over een nieuw verband, doet er dus goed aan om kritisch te blijven.
 LICHT_AMANDELGEUR | bericht leest | Wie tijdens het fietsen of autorijden een bericht leest, kijkt seconden lang niet naar de weg.
+LICHT_AMANDELGEUR | bericht schreef | Kijk wie een bericht schreef, waar het nog staat en hoe oud het is.
 LICHT_AMANDELGEUR | fout krijg | Bij een fout krijg je eerst een hint en daarna de uitleg in stappen. Precies de uitleg die je straks aan kinderen geeft.
 LICHT_AMANDELGEUR | fout krijg | Bij een fout krijg je eerst een hint en daarna de uitleg in stappen. Wat fout ging, komt terug na 1, 3, 7 en 14 dagen.
 LICHT_AMANDELGEUR | fout krijg | Elke dag kort. Bij een fout krijg je uitleg. Gaat het goed, dan worden de vragen moeilijker.
@@ -220,6 +223,7 @@ MORFOLOGIK_RULE_NL_NL | Dürer | Ja, want Dürer was een bekende en goede schild
 MORFOLOGIK_RULE_NL_NL | Dürer | Karel de Grote stierf in 814. Dürer had hem dus nooit gezien. Het schilderij laat vooral zien hoe men rond 1500 over Karel dacht.
 MORFOLOGIK_RULE_NL_NL | Dürer | Nee, Dürer leefde ongeveer 700 jaar na Karel de Grote.
 MORFOLOGIK_RULE_NL_NL | Dürer | Nee, want Dürer leefde 700 jaar na Karel.
+MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Ebbinghaus leerde lange lijsten met verzonnen woorden uit zijn hoofd.
 MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Ebbinghaus leerde ook zelf Engelse woordjes.
 MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Ebbinghaus ontdekte ook hoe je het vergeten tegengaat: door te herhalen.
 MORFOLOGIK_RULE_NL_NL | Ebbinghaus | Lees alinea 2. Wat leerde Ebbinghaus?
@@ -324,7 +328,10 @@ MORFOLOGIK_RULE_NL_NL | Kwolek | De collega wilde eerst niet, maar Kwolek bleef 
 MORFOLOGIK_RULE_NL_NL | Kwolek | De collega wilde niet. Wat deed Kwolek daartegenover?
 MORFOLOGIK_RULE_NL_NL | Kwolek | De eerste twee zinnen vertellen wat Kwolek zei en vond. "Dankzij haar doorzettingsvermogen..." is wat de schrijver zelf concludeert.
 MORFOLOGIK_RULE_NL_NL | Kwolek | De tekst vertelt hoe kevlar ontstond en waarvoor het wordt gebruikt. Over wat Kwolek verdiende, staat niets.
+MORFOLOGIK_RULE_NL_NL | Kwolek | Kwolek gaf het vreemde mengsel niet op. Daardoor ontstond kevlar, dat nu levens redt. De voorbeelden in alinea 4 zijn details.
+MORFOLOGIK_RULE_NL_NL | Kwolek | Kwolek gooide het mislukte mengsel weg, en daarna vond ze iets beters.
 MORFOLOGIK_RULE_NL_NL | Kwolek | Kwolek zei later dat ze bijna niet had doorgezet.
+MORFOLOGIK_RULE_NL_NL | Kwolek | Kwolek zette door met een vreemd mengsel, en zo ontstond het supersterke kevlar.
 MORFOLOGIK_RULE_NL_NL | Kwolek | Maar Kwolek bleef aandringen, en uiteindelijk gaf hij toe.
 MORFOLOGIK_RULE_NL_NL | Kwolek | Staat er in de tekst iets over geld voor Kwolek?
 MORFOLOGIK_RULE_NL_NL | Kwolek | Twee zinnen zeggen wat Kwolek vond. Welke zin niet?
@@ -604,14 +611,20 @@ MORFOLOGIK_RULE_NL_NL | boat | Gift is een cadeau (geen gif), room is een kamer 
 MORFOLOGIK_RULE_NL_NL | book | House is huis, book is boek en summer is zomer. Engels en Nederlands zijn familie, daarom lijken veel woorden op elkaar.
 MORFOLOGIK_RULE_NL_NL | boskikker | Als het gaat vriezen, kruipt de boskikker onder een laag dode bladeren.
 MORFOLOGIK_RULE_NL_NL | boskikker | Als organen langer goed blijven, kunnen ze vaker gebruikt worden om zieke mensen te helpen. Dat is waarom wetenschappers de boskikker bestuderen.
+MORFOLOGIK_RULE_NL_NL | boskikker | De boskikker bevriest in de winter, maar hij overleeft. Dat komt door suiker die als antivries werkt.
+MORFOLOGIK_RULE_NL_NL | boskikker | De boskikker gaat in de winter dood, en in het voorjaar komt er een nieuwe.
+MORFOLOGIK_RULE_NL_NL | boskikker | De boskikker is ongeveer zo groot als een duim.
 MORFOLOGIK_RULE_NL_NL | boskikker | De boskikker leeft ook in Nederland.
 MORFOLOGIK_RULE_NL_NL | boskikker | De boskikker overleeft bevriezen doordat suiker in zijn cellen werkt als antivries.
+MORFOLOGIK_RULE_NL_NL | boskikker | De boskikker overleeft het bevriezen, omdat suiker werkt als antivries.
+MORFOLOGIK_RULE_NL_NL | boskikker | De boskikker trekt in de winter naar een warmer land.
 MORFOLOGIK_RULE_NL_NL | boskikker | Een bevroren boskikker ademt nog heel langzaam.
 MORFOLOGIK_RULE_NL_NL | boskikker | Er staat dat de boskikker in Canada en het noorden van de Verenigde Staten leeft. Over Nederland staat niets.
 MORFOLOGIK_RULE_NL_NL | boskikker | In de bossen van Canada en het noorden van de Verenigde Staten leeft een bijzonder kikkertje: de boskikker.
 MORFOLOGIK_RULE_NL_NL | boskikker | In het voorjaar, als het warmer wordt, ontdooit de boskikker van binnen naar buiten.
 MORFOLOGIK_RULE_NL_NL | boskikker | Lees alinea 1. Waar leeft de boskikker?
 MORFOLOGIK_RULE_NL_NL | boskikker | Waarom willen wetenschappers weten hoe de boskikker dit doet?
+MORFOLOGIK_RULE_NL_NL | boskikker | Wat is het bijzondere aan de boskikker? Lees alinea 3 nog eens.
 MORFOLOGIK_RULE_NL_NL | boskikker | Wetenschappers bestuderen de boskikker om te leren hoe je organen langer goed kunt bewaren.
 MORFOLOGIK_RULE_NL_NL | bought | Kies het goede antwoord: Next week we ... a new bike. (are going to buy / bought)
 MORFOLOGIK_RULE_NL_NL | bought | Kies het goede antwoord: Next week we ... a new bike. (are going to buy / bought) Antwoord: are going to buy

@@ -135,6 +135,8 @@ const BL_TEKSTEN = [
         ok: [[3, 2]], al: 3,
         hint: '"Dat buitenwerk" wijst terug. Welke taak in alinea 4 gebeurt buiten de kast?',
         uitleg: 'Een wachter blijft bij de ingang. Een verzamelaar vliegt naar buiten om nectar, stuifmeel en water te verzamelen. Dat is het buitenwerk.' },
+      { vh: 'woord', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 4 op het woord dat betekent: dodelijk.',
+        ok: [[3, 3, 'fataal']], al: 3, hint: 'Lees de hele zin. Het buitenwerk is gevaarlijk. Wat kan er dan met de bij gebeuren?', uitleg: 'Het buitenwerk is gevaarlijk: vogels, regen en kou kunnen de bij doden. Fataal betekent dodelijk.' },
       { vh: 'bewaken', vorm: 'wn', v: 'Een jonge werkster gaat meteen na haar geboorte naar buiten om nectar te halen.', ok: 'niet', bw: [1, 0],
         hint: 'Wat doet een werkster in haar eerste dagen? Kijk in alinea 2.',
         uitleg: 'In alinea 2 staat dat de jonge werkster in de eerste dagen binnen blijft. Pas na een paar weken gaat ze naar buiten.' },
@@ -169,6 +171,9 @@ const BL_TEKSTEN = [
         o: [{ t: 'Stuifmeel van bloem naar bloem brengen', ok: 1 }, { t: 'Nectar uit een bloem drinken', f: 'deel' }, { t: 'Honing maken van de nectar uit veel bloemen', f: 'eigen' }, { t: 'Bloemen zaaien in de tuin zodat bijen eten hebben', f: 'eigen' }],
         bw: [1, 3], hint: 'Alinea 2 begint met "Bestuiving werkt zo." Lees wat er daarna gebeurt.',
         uitleg: 'Alinea 2 legt het stap voor stap uit. Stuifmeel blijft aan de bij plakken en gaat mee naar de volgende bloem. Daardoor kan een vrucht groeien.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Welke zin vat de hele tekst het best samen?',
+        o: [{ t: 'Bijen bestuiven bloemen, en daardoor groeit er veel fruit en groente.', ok: 1 }, { t: 'Ook zweefvliegen, vlinders en kevers bestuiven bloemen.', f: 'deel' }, { t: 'Fruittelers kunnen prima zonder bijen, want granen groeien ook zonder.', f: 'omgekeerd' }, { t: 'Bijen maken honing, en daarom zetten telers kasten tussen hun bomen.', f: 'eigen' }],
+        hint: 'Wat komt in bijna elke alinea terug? Dat is de kern van de tekst.', uitleg: 'De tekst legt uit hoe bijen bloemen bestuiven. Daardoor krijgen we fruit en groente. De rest zijn voorbeelden en details.' },
       { vh: 'signaal', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 2 op de zin die begint met een signaalwoord van gevolg.',
         ok: [[1, 4]], al: 1,
         hint: 'Zoek een signaalwoord dat een gevolg aankondigt, zoals "daardoor" of "hierdoor".',
@@ -226,9 +231,14 @@ const BL_TEKSTEN = [
         o: [{ t: 'Dan bloeien er meer bloemen, dus vinden bijen meer voedsel.', ok: 1 }, { t: 'Dan hebben bijen meer gras om te eten.', f: 'eigen' }, { t: 'Dan worden er in de berm minder bestrijdingsmiddelen gespoten.', f: 'eigen' }, { t: 'Dan komen er minder honingbijen.', f: 'eigen' }],
         bw: [4, 1], hint: 'Combineer alinea 2 (de oorzaak) met alinea 5 (de oplossing).',
         uitleg: 'Alinea 2 zegt dat bijen te weinig bloemen vinden. Minder maaien zorgt voor meer bloemen. Zo pakt de oplossing de belangrijkste oorzaak aan.' },
+      { vh: 'woord', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 4 op het woord dat betekent: minder sterk maken.',
+        ok: [[3, 1, 'verzwakken']], al: 3, hint: 'In het woord zit "zwak". Wat doen de middelen dan met de bijen?', uitleg: 'Verzwakken betekent zwakker of minder sterk maken. De middelen doden de bijen niet meteen, maar maken ze zwakker.' },
       { vh: 'bewaken', vorm: 'wn', v: 'Ongeveer veertig soorten wilde bijen zijn al uitgestorven.', ok: 'staat',
         hint: 'Lees alinea 1. Welke getallen staan er?',
-        uitleg: 'Er staat dat er 360 soorten zijn. Meer dan de helft staat op de Rode Lijst. Hoeveel soorten al zijn uitgestorven, staat er niet.' }
+        uitleg: 'Er staat dat er 360 soorten zijn. Meer dan de helft staat op de Rode Lijst. Hoeveel soorten al zijn uitgestorven, staat er niet.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Wat is de hoofdgedachte van de hele tekst?',
+        o: [{ t: 'Wilde bijen hebben het moeilijk, dus iedereen moet helpen.', ok: 1 }, { t: 'Veel wilde bijen graven een gangetje in kale grond.', f: 'deel' }, { t: 'Met de wilde bijen gaat het goed, dus er hoeft niets te gebeuren.', f: 'omgekeerd' }, { t: 'Boeren moeten direct stoppen met alle bestrijdingsmiddelen.', f: 'eigen' }],
+        hint: 'Lees de eerste en de laatste alinea nog eens. Wat is het probleem, en wat vindt de schrijver?', uitleg: 'De tekst noemt drie oorzaken waardoor wilde bijen het moeilijk hebben. Aan het eind vindt de schrijver dat iedereen moet helpen.' }
     ] },
 
   // ===================== WATER · niveau 3 (groep 5) =====================
@@ -364,7 +374,10 @@ const BL_TEKSTEN = [
       { vh: 'infereren', vorm: 'mc', v: 'Wat kun je afleiden als je alinea 1 en alinea 5 samen leest?',
         o: [{ t: 'Het gevaar van water uit zee én rivier wordt groter.', ok: 1 }, { t: 'Rivieren zijn geen handelsroutes meer, omdat schepen nu over zee varen.', f: 'eigen' }, { t: 'Dijken zijn niet meer nodig.', f: 'omgekeerd' }, { t: 'Nederland ligt niet meer in een delta.', f: 'eigen' }],
         bw: [4, 1], hint: 'Alinea 1 noemt twee kanten waar water vandaan komt. Wat zegt alinea 5 over die twee kanten?',
-        uitleg: 'Alinea 1: water komt uit zee en uit de rivieren. Alinea 5: de zeespiegel stijgt en rivieren moeten meer water afvoeren. Het risico groeit dus van twee kanten.' }
+        uitleg: 'Alinea 1: water komt uit zee en uit de rivieren. Alinea 5: de zeespiegel stijgt en rivieren moeten meer water afvoeren. Het risico groeit dus van twee kanten.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Welke zin vat de hele tekst het best samen?',
+        o: [{ t: 'Nederland ligt laag, dus mensen werken al eeuwen samen tegen het water.', ok: 1 }, { t: 'De Beemster werd in 1612 drooggemaakt.', f: 'deel' }, { t: 'Sinds de dijken klaar zijn, hoeft Nederland niets meer tegen het water te doen.', f: 'omgekeerd' }, { t: 'Elke boer in Nederland moest vroeger zelf een eigen dijk bouwen.', f: 'eigen' }],
+        hint: 'Waar gaat het in alle alinea\'s over? Kijk ook naar de titel.', uitleg: 'Door de ligging kan het water van twee kanten komen. Daarom werken mensen al eeuwen samen in waterschappen. De strijd is nooit klaar.' }
     ] },
 
   { id: 'wat-b2', thema: 'water', niv: 5, nr: 2, titel: 'Van ramp naar Deltawerken', struct: 'tijd',
@@ -400,9 +413,14 @@ const BL_TEKSTEN = [
         o: [{ t: 'Een kering die open kan', ok: 1 }, { t: 'Storm en springtij', f: 'verkeerdeplek' }, { t: 'De ramp van 1953', f: 'verkeerdeplek' }, { t: 'Rotterdam beschermd tegen de zee', f: 'verkeerdeplek' }],
         bw: [3, 2], hint: 'Een goede titel past bij de hele alinea, niet bij een andere alinea.',
         uitleg: 'Alinea 4 vertelt dat het plan veranderde. Er kwam een kering met schuiven die open en dicht kunnen.' },
+      { vh: 'woord', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 2 op het woord dat betekent: gingen kapot.',
+        ok: [[1, 0, 'bezweken']], al: 1, hint: 'Wat gebeurde er met de dijken door de storm en het hoge water? Lees ook wat er daarna gebeurde.', uitleg: 'Door de storm braken de dijken op tientallen plaatsen door. Daarna stroomde het water het land in. Bezwijken betekent het opgeven en kapotgaan.' },
       { vh: 'bewaken', vorm: 'wn', v: 'De Oosterscheldekering kostte ongeveer acht miljard gulden.', ok: 'staat',
         hint: 'Staat er in de tekst iets over wat de Deltawerken kostten?',
-        uitleg: 'De tekst vertelt waarom en hoe de Deltawerken werden gebouwd. Over de kosten staat niets.' }
+        uitleg: 'De tekst vertelt waarom en hoe de Deltawerken werden gebouwd. Over de kosten staat niets.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Welke zin vat de hele tekst het best samen?',
+        o: [{ t: 'Na de ramp van 1953 bouwde Nederland de Deltawerken.', ok: 1 }, { t: 'In de Oosterschelde kwam een kering met beweegbare schuiven.', f: 'deel' }, { t: 'Na de ramp van 1953 besloot Nederland de dijken niet meer te versterken.', f: 'omgekeerd' }, { t: 'In 1953 hadden de meeste mensen in Zeeland al een telefoon.', f: 'eigen' }],
+        hint: 'De tekst begint met een ramp. Wat gebeurde er daarna, in de rest van de tekst?', uitleg: 'De tekst vertelt over de ramp van 1953 en over de Deltawerken die daarna kwamen. De kering in de Oosterschelde is maar een deel.' }
     ] },
 
   { id: 'wat-b3', soort: 'betoog', thema: 'water', niv: 5, nr: 3, titel: 'Ruimte voor de rivier', struct: 'betoog',
@@ -419,6 +437,9 @@ const BL_TEKSTEN = [
         o: [{ t: 'Probleem, oplossing en reacties daarop', ok: 1 }, { t: 'Een verschijnsel en de verklaring ervan', f: 'structuur' }, { t: 'Een vergelijking tussen twee landen', f: 'structuur' }, { t: 'Een opsomming zonder probleem', f: 'structuur' }],
         hint: 'Bedenk per alinea: is dit een probleem, een oplossing of een reactie?',
         uitleg: 'Alinea 1 is het probleem (hoog water). Alinea 2 en 3 zijn de oplossing. Alinea 4 en 5 geven reacties: van bewoners, voorstanders en de schrijver.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Wat is de hoofdgedachte van de hele tekst?',
+        o: [{ t: 'Nederland gaf de rivieren meer ruimte, en dat vindt de schrijver slim.', ok: 1 }, { t: 'Bij Nijmegen werd een nevengeul naast de Waal gegraven.', f: 'deel' }, { t: 'Hogere dijken zijn altijd beter dan de rivier meer ruimte geven.', f: 'omgekeerd' }, { t: 'Alle bewoners langs de rivieren waren blij met het plan.', f: 'eigen' }],
+        hint: 'Kijk naar de tweede alinea en naar de laatste zin. Wat veranderde er, en wat vindt de schrijver?', uitleg: 'Na het hoge water kreeg de rivier meer ruimte in plaats van alleen hogere dijken. De schrijver vindt dat slim.' },
       { vh: 'woord', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 3 op het woord dat wordt uitgelegd als "extra rivierarmen".',
         ok: [[2, 1, 'nevengeulen']], al: 2,
         hint: 'Na een dubbele punt volgt vaak een uitleg. Welk woord staat vlak voor die dubbele punt?',
@@ -695,6 +716,8 @@ BL_TEKSTEN.push(
         ok: [[0, 2]], al: 0,
         hint: '"Dat" wijst terug naar het einde van alinea 1.',
         uitleg: '"Dat" verwijst naar het feit dat er op een rotonde minder ernstige ongelukken gebeuren.' },
+      { vh: 'woord', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 3 op het woord dat betekent: bijna niet.',
+        ok: [[2, 2, 'nauwelijks']], al: 2, hint: 'Vergelijk de rotonde met het kruispunt. Kan het op een rotonde vaker of minder vaak gebeuren?', uitleg: 'Op een kruispunt kunnen auto\'s elkaar van voren of opzij raken. Op een rotonde kan dat bijna niet. Nauwelijks betekent bijna niet.' },
       { vh: 'signaal', vorm: 'gat', v: 'Welk woord past op de lege plek in alinea 3?', plek: [2, 0], woord: 'Bovendien',
         o: [{ t: 'Bovendien', ok: 1 }, { t: 'Daarentegen', f: 'signaal' }, { t: 'Kortom', f: 'signaal' }, { t: 'Vroeger', f: 'signaal' }],
         hint: 'Alinea 2 gaf een eerste reden. Wat doet alinea 3?',
@@ -728,6 +751,9 @@ BL_TEKSTEN.push(
         o: [{ t: 'Altijd, ook als je stilstaat', ok: 1 }, { t: 'Alleen als je hard fietst', f: 'eigen' }, { t: 'Alleen als je een bericht typt of een filmpje kijkt', f: 'deel' }, { t: 'Alleen in het donker', f: 'eigen' }],
         bw: [0, 1], hint: 'Lees alinea 1 helemaal, ook de tweede zin.',
         uitleg: 'Je mag je telefoon niet vasthouden. "Dat geldt ook als je stilstaat voor een stoplicht."' },
+      { vh: 'structuur', vorm: 'mc', v: 'Welke zin vat de hele tekst het best samen?',
+        o: [{ t: 'Fietsers mogen hun telefoon niet vasthouden, en dat vindt de schrijver goed.', ok: 1 }, { t: 'Met een telefoon in een houder op je stuur mag je fietsen.', f: 'deel' }, { t: 'De schrijver vindt het verbod overdreven, want de overheid bemoeit zich te veel.', f: 'omgekeerd' }, { t: 'Fietsers met oordopjes krijgen sinds 2019 ook een boete.', f: 'eigen' }],
+        hint: 'Welke regel staat centraal, en wat vindt de schrijver er aan het eind van?', uitleg: 'De tekst legt de regel uit en waarom hij er kwam. Aan het eind zegt de schrijver dat hij de regel verstandig vindt.' },
       { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik op de zin waarin de schrijver een eigen mening geeft.',
         ok: [[3, 2]], al: 3,
         hint: 'Zoek woorden als "ik vind".',
@@ -762,10 +788,6 @@ BL_TEKSTEN.push(
       ['Of een schoolstraat werkt, verschilt dus per plek.', 'Daarom kiezen gemeenten er vaak voor om het eerst een paar weken te proberen.', 'Pas daarna besluiten ze of de schoolstraat mag blijven.', 'Zo zoekt elke school samen met de buurt naar de veiligste oplossing.']
     ],
     vragen: [
-      { vh: 'woord', vorm: 'klik', doel: 'zin', v: 'Klik op de zin die uitlegt wat een schoolstraat is.',
-        ok: [[1, 1]], al: 1,
-        hint: 'Welke zin zegt wat er in een schoolstraat niet mag?',
-        uitleg: 'In een schoolstraat mogen rond schooltijd geen auto’s rijden.' },
       { vh: 'structuur', vorm: 'mc', v: 'Welke opbouw heeft deze tekst?',
         o: [{ t: 'Probleem, oplossing, argumenten, conclusie', ok: 1 }, { t: 'Een verhaal in de volgorde van de tijd', f: 'structuur' }, { t: 'Een vergelijking tussen twee scholen in dezelfde straat', f: 'structuur' }, { t: 'Alleen argumenten voor een schoolstraat', f: 'deel' }],
         hint: 'Bedenk per alinea in een paar woorden waar hij over gaat.',
@@ -781,10 +803,17 @@ BL_TEKSTEN.push(
       { vh: 'infereren', vorm: 'wn', v: 'Een schoolstraat kan het op een andere plek in de wijk drukker maken.', ok: 'waar', bw: [3, 2],
         hint: 'Lees de laatste zin van alinea 4.',
         uitleg: 'Ouders vrezen dat ze hun kind verderop moeten afzetten, "waar het ook druk wordt". De drukte kan dus verschuiven.' },
+      { vh: 'woord', vorm: 'klik', doel: 'zin', v: 'Klik op de zin die uitlegt wat een schoolstraat is.',
+        ok: [[1, 1]], al: 1,
+        hint: 'Welke zin zegt wat er in een schoolstraat niet mag?',
+        uitleg: 'In een schoolstraat mogen rond schooltijd geen auto’s rijden.' },
       { vh: 'verwijzen', vorm: 'mc', v: 'In alinea 5 staat: "om het eerst een paar weken te proberen". Wat is "het"?',
         o: [{ t: 'Een schoolstraat', ok: 1 }, { t: 'Met de auto naar school gaan', f: 'verwijs' }, { t: 'Kritiek geven', f: 'verwijs' }, { t: 'De plek', f: 'verwijs' }],
         bw: [4, 0], hint: 'Wat proberen gemeenten volgens alinea 2 uit?',
-        uitleg: 'De hele tekst gaat over de schoolstraat. Gemeenten proberen eerst een paar weken een schoolstraat uit.' }
+        uitleg: 'De hele tekst gaat over de schoolstraat. Gemeenten proberen eerst een paar weken een schoolstraat uit.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Wat is de hoofdgedachte van de hele tekst?',
+        o: [{ t: 'Een schoolstraat kan helpen, maar het werkt niet overal even goed.', ok: 1 }, { t: 'In een schoolstraat houden vrijwilligers of een hek de auto\'s tegen.', f: 'deel' }, { t: 'Een schoolstraat werkt overal goed, dus iedere school moet er een krijgen.', f: 'omgekeerd' }, { t: 'Ouders mogen hun kind nooit meer met de auto naar school brengen.', f: 'eigen' }],
+        hint: 'De tekst noemt voor- en nadelen. Wat staat er in de laatste alinea?', uitleg: 'De tekst noemt voordelen en kritiek. In de laatste alinea staat dat het per plek verschilt. Daarom proberen gemeenten het eerst uit.' }
     ] },
 
   // ===================== NIVEAUTOETS niveau 3 -> 4 =====================
@@ -993,6 +1022,9 @@ BL_TEKSTEN.push(
         items: ['De vraag wat er met Pluto is gebeurd', 'Er worden steeds meer hemellichamen zoals Pluto gevonden', 'De nieuwe regel en waarom Pluto niet voldoet', 'Niet iedereen is het met de keuze eens'],
         hint: 'Lees per deel de eerste zin. Die vertelt vaak waar het stuk over gaat.',
         uitleg: 'De tekst begint met een vraag en vertelt dan wat er ontdekt werd. Daarna legt hij de nieuwe regel uit. Hij eindigt met de kritiek.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Welke zin vat de hele tekst het best samen?',
+        o: [{ t: 'Pluto heet nu een dwergplaneet, want hij voldoet niet aan alle regels.', ok: 1 }, { t: 'Eris leek groter dan Pluto en werd daarom ook een planeet.', f: 'deel' }, { t: 'Pluto is sinds 2006 weer een gewone planeet geworden.', f: 'omgekeerd' }, { t: 'Pluto is te klein en te koud om een planeet te zijn.', f: 'eigen' }],
+        hint: 'Waarom is Pluto geen planeet meer? Lees alinea 3 en 4 nog eens.', uitleg: 'Een planeet moet aan drie regels voldoen. Pluto heeft zijn baan niet schoongeveegd. Daarom heet hij sinds 2006 een dwergplaneet.' },
       { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 2 staat: "Eén ervan, Eris". Klik op het woord waar "ervan" naar verwijst.',
         ok: [[1, 0, 'hemellichamen']], al: 1,
         hint: 'Eris is één van … wat? Kijk in de zin ervoor.',
@@ -1031,6 +1063,9 @@ BL_TEKSTEN.push(
         o: [{ t: 'Moeilijkheden, voor- en tegenstanders, mening', ok: 1 }, { t: 'Eerst een mening, daarna alleen feiten', f: 'structuur' }, { t: 'In de volgorde van de tijd, van vroeger naar nu', f: 'structuur' }, { t: 'Een probleem met één oplossing', f: 'structuur' }],
         hint: 'Kijk per alinea: feiten, argumenten of een mening?',
         uitleg: 'Alinea 2 en 3 noemen de moeilijkheden. Alinea 4 noemt de voor- en tegenstanders, en alinea 5 de mening van de schrijver.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Wat is de hoofdgedachte van de hele tekst?',
+        o: [{ t: 'Een reis naar Mars is zwaar, dus eerst moeten robots gaan.', ok: 1 }, { t: 'Op Mars is het gemiddeld zestig graden onder nul.', f: 'deel' }, { t: 'Een reis naar Mars is makkelijk, dus we moeten er snel mensen heen sturen.', f: 'omgekeerd' }, { t: 'Astronauten kunnen op Mars eten kweken en water vinden.', f: 'eigen' }],
+        hint: 'De tekst noemt veel problemen. Wat vindt de schrijver er in de laatste alinea van?', uitleg: 'De tekst laat zien waarom een reis naar Mars zo moeilijk is. Aan het eind zegt de schrijver dat we eerst robots moeten sturen.' },
       { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik op de zin die zegt hoe lang de reis naar Mars duurt.',
         ok: [[1, 2]], al: 1,
         hint: 'Zoek in alinea 2 een zin met een aantal maanden.',
@@ -1091,7 +1126,10 @@ BL_TEKSTEN.push(
         uitleg: 'Van de stukjes tussen één en tien centimeter zijn er meer dan een miljoen.' },
       { vh: 'bewaken', vorm: 'wn', v: 'Nederland heeft zelf ook satellieten in de ruimte.', ok: 'staat',
         hint: 'Wordt Nederland in de tekst genoemd?',
-        uitleg: 'De tekst gaat over satellieten en afval in het algemeen. Over Nederlandse satellieten staat niets.' }
+        uitleg: 'De tekst gaat over satellieten en afval in het algemeen. Over Nederlandse satellieten staat niets.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Welke zin vat de hele tekst het best samen?',
+        o: [{ t: 'Ruimteafval is gevaarlijk, en er wordt gezocht naar manieren om het op te ruimen.', ok: 1 }, { t: 'Het ISS moet soms uitwijken voor een brokstuk.', f: 'deel' }, { t: 'Ruimteafval is niet gevaarlijk, omdat de stukjes vaak heel klein zijn en snel verbranden.', f: 'omgekeerd' }, { t: 'Er mogen geen nieuwe satellieten meer de ruimte in.', f: 'eigen' }],
+        hint: 'Waar gaat elke alinea over? Kijk vooral naar het probleem en de oplossing.', uitleg: 'De tekst legt uit wat ruimteafval is en waarom het gevaarlijk is. Aan het eind staan oplossingen van ingenieurs.' }
     ] }
 );
 
@@ -1211,10 +1249,6 @@ BL_TEKSTEN.push(
       ['De trek is wel gevaarlijk.', 'Vogels moeten over zeeën en woestijnen, en veel jonge vogels halen het eind niet.', 'Wie het wel haalt, komt in het voorjaar terug om te broeden.']
     ],
     vragen: [
-      { vh: 'woord', vorm: 'klik', doel: 'zin', v: 'Klik op de zin die uitlegt wat de vogeltrek is.',
-        ok: [[0, 1], [0, 2]], al: 0,
-        hint: 'Het woord "vogeltrek" staat in alinea 1. Welke reis wordt ermee bedoeld?',
-        uitleg: 'De vogeltrek is de reis van vogels naar het zuiden. Daar is het warmer en is er meer voedsel.' },
       { vh: 'signaal', vorm: 'gat', v: 'Welk woord past op de lege plek in alinea 3?', plek: [2, 3], woord: 'Daarnaast',
         o: [{ t: 'Daarnaast', ok: 1 }, { t: 'Daardoor', f: 'signaal' }, { t: 'Kortom', f: 'signaal' }, { t: 'Vroeger', f: 'signaal' }],
         hint: 'Na zon en sterren volgt nog een hulpmiddel. Welk woord kondigt iets extra’s aan?',
@@ -1232,9 +1266,16 @@ BL_TEKSTEN.push(
         o: [{ t: 'De jonge koekoeken', ok: 1 }, { t: 'De ouders van de koekoeken', f: 'verwijs' }, { t: 'De andere vogels die ze opvoeden', f: 'verwijs' }, { t: 'De wetenschappers', f: 'verwijs' }],
         bw: [3, 1], hint: 'Over wie gaat de zin vlak ervoor?',
         uitleg: 'De zin ervoor gaat over jonge koekoeken. Zij vinden helemaal alleen de weg naar Afrika.' },
+      { vh: 'woord', vorm: 'klik', doel: 'zin', v: 'Klik op de zin die uitlegt wat de vogeltrek is.',
+        ok: [[0, 1], [0, 2]], al: 0,
+        hint: 'Het woord "vogeltrek" staat in alinea 1. Welke reis wordt ermee bedoeld?',
+        uitleg: 'De vogeltrek is de reis van vogels naar het zuiden. Daar is het warmer en is er meer voedsel.' },
       { vh: 'bewaken', vorm: 'wn', v: 'Alle vogels die vertrekken, komen in het voorjaar terug.', ok: 'niet', bw: [4, 1],
         hint: 'Lees alinea 5. Halen alle vogels het eind?',
-        uitleg: 'In alinea 5 staat dat veel jonge vogels het eind niet halen. Dus niet alle vogels komen terug.' }
+        uitleg: 'In alinea 5 staat dat veel jonge vogels het eind niet halen. Dus niet alle vogels komen terug.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Wat is de hoofdgedachte van de hele tekst?',
+        o: [{ t: 'Trekvogels vliegen ver naar het zuiden en vinden op allerlei manieren de weg.', ok: 1 }, { t: 'Een boerenzwaluw vangt onderweg insecten in de lucht.', f: 'deel' }, { t: 'Trekvogels blijven in de winter gewoon in Nederland, omdat de lange reis te gevaarlijk is.', f: 'omgekeerd' }, { t: 'Trekvogels volgen altijd hun ouders, zodat ze de weg leren.', f: 'eigen' }],
+        hint: 'Kijk naar de titel en naar de eerste en derde alinea.', uitleg: 'De tekst gaat over de vogeltrek. Hoe lang is de reis, en hoe vinden vogels de weg?' }
     ] },
 
   { id: 'dw-b2', thema: 'winter', niv: 5, nr: 2, titel: 'Winterslaap of winterrust?', struct: 'vergelijking',
@@ -1251,6 +1292,9 @@ BL_TEKSTEN.push(
         o: [{ t: 'Een vergelijking tussen manieren van overwinteren', ok: 1 }, { t: 'Een verhaal over één dier in de volgorde van de tijd', f: 'structuur' }, { t: 'Een mening met argumenten', f: 'structuur' }, { t: 'Een probleem met één oplossing', f: 'structuur' }],
         hint: 'Waar gaat alinea 2 over, en waar alinea 3? Wat doet de schrijver met die twee?',
         uitleg: 'De schrijver zet winterslaap en winterrust naast elkaar en noemt het verschil. Dat is een vergelijking.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Welke zin vat de hele tekst het best samen?',
+        o: [{ t: 'Dieren sparen energie in de winter, bij winterslaap nog meer dan bij winterrust.', ok: 1 }, { t: 'De lichaamstemperatuur van een egel kan zakken tot een paar graden.', f: 'deel' }, { t: 'Bij een winterrust zakt de temperatuur van een dier veel verder dan bij een winterslaap.', f: 'omgekeerd' }, { t: 'Alle dieren die je in de winter niet ziet, houden een winterslaap.', f: 'eigen' }],
+        hint: 'Welk verschil legt de tekst uit? En wat is het doel, volgens de laatste alinea?', uitleg: 'De tekst vergelijkt winterslaap en winterrust. Het verschil zit in de temperatuur. Het doel is bij allebei energie sparen.' },
       { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik op de zin met een idee dat volgens de tekst niet klopt.',
         ok: [[0, 0]], al: 0,
         hint: 'Wat denken "veel mensen" volgens alinea 1?',
@@ -1302,6 +1346,9 @@ BL_TEKSTEN.push(
         ok: [[2, 3, 'ziekte']], al: 2,
         hint: 'Wat treft vooral groenlingen?',
         uitleg: '"die" verwijst naar de ziekte: het Geel is een ziekte die vooral groenlingen treft.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "op de loer liggen" in alinea 3?',
+        o: [{ t: 'Stil wachten', ok: 1 }, { t: 'Lekker in de zon liggen', f: 'letterlijk' }, { t: 'Op het dak slapen', f: 'eigen' }, { t: 'Vogels helpen zoeken', f: 'omgekeerd' }],
+        bw: [2, 5], hint: 'De katten komen op een voederplek af. Waarom is dat een nadeel voor de vogels?', uitleg: 'Katten wachten bij de voederplek tot ze een vogel kunnen pakken. Op de loer liggen betekent stil wachten om toe te slaan.' },
       { vh: 'infereren', vorm: 'wn', v: 'Wie de voederplek vaak verplaatst, verkleint de kans dat vogels ziek worden.', ok: 'waar', bw: [3, 1],
         hint: 'Waarom geven deskundigen tips? Lees alinea 3 en 4 samen.',
         uitleg: 'Ziektes verspreiden zich via de voederplek. Schoonmaken en verplaatsen zijn tips om dat tegen te gaan.' },
@@ -3430,6 +3477,8 @@ BL_TEKSTEN.push(
         o: [{ t: 'De honingbij is, anders dan wilde bijen, niet bedreigd.', ok: 1 }, { t: 'De honingbij is net zo bedreigd als de meeste wilde bijen.', f: 'omgekeerd' }, { t: 'Er volgt een voorbeeld van een wilde bij.', f: 'signaal' }, { t: 'Er volgt de oorzaak van het probleem.', f: 'signaal' }],
         bw: [1, 3], hint: 'Vergelijk de zin vóór en de zin met "daarentegen".',
         uitleg: '"Daarentegen" zet twee dingen tegenover elkaar: veel wilde bijen zijn bedreigd, de honingbij niet.' },
+      { vh: 'woord', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 2 op het woord dat betekent: in gevaar om te verdwijnen.',
+        ok: [[1, 2, 'bedreigd']], al: 1, hint: 'Vergelijk de wilde bijen met de honingbij. Voor wie zorgen imkers goed?', uitleg: 'De helft van de wilde bijen is bedreigd: die soorten kunnen verdwijnen. De honingbij niet, want imkers zorgen goed voor haar.' },
       { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik op een zin waarin de schrijver zelf een mening geeft. Niet wat anderen vinden.',
         ok: [[4, 0], [4, 1]],
         hint: 'De schrijver geeft pas aan het eind een eigen mening. Zoek woorden als "ik vind".',
@@ -3463,6 +3512,9 @@ BL_TEKSTEN.push(
         o: [{ t: 'Donker lijf met één oranje band en gele pootjes', ok: 1 }, { t: 'Geel met zwarte strepen, net als een gewone wesp', f: 'eigen' }, { t: 'Heel klein en helemaal zwart', f: 'omgekeerd' }, { t: 'Oranje met gele vleugels', f: 'eigen' }],
         bw: [0, 1], hint: 'Lees de tweede zin van alinea 1.',
         uitleg: 'Er staat: een donker lijf met één oranje band en gele pootjes. Hij is ook groter dan een gewone wesp.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Welke zin vat de hele tekst het best samen?',
+        o: [{ t: 'De hoornaar jaagt op honingbijen, dus meld hem en haal een nest niet zelf weg.', ok: 1 }, { t: 'De Aziatische hoornaar kwam waarschijnlijk per ongeluk met een vrachtschip uit Azië naar Europa.', f: 'deel' }, { t: 'De hoornaar is ongevaarlijk, dus je kunt een nest gerust zelf weghalen.', f: 'omgekeerd' }, { t: 'Imkers moeten hun bijenkasten in de winter naar binnen halen.', f: 'eigen' }],
+        hint: 'Wat is het probleem met de hoornaar? En wat moet je volgens de laatste alinea doen?', uitleg: 'De tekst legt uit dat de hoornaar op honingbijen jaagt. Aan het eind staat wat je moet doen: melden, en een nest niet zelf weghalen.' },
       { vh: 'signaal', vorm: 'klik', doel: 'zin', v: 'In alinea 2 staat "Daardoor". Klik op de zin met de oorzaak.',
         ok: [[1, 2]], al: 1,
         hint: 'De oorzaak staat vlak vóór de zin met "Daardoor".',
@@ -3498,11 +3550,6 @@ BL_TEKSTEN.push(
       ['Meester Ruben zette een bordje bij de bloemen: "Hier wonen wilde bijen. Een cadeau van groep 8."', 'Volgend jaar komt de klas terug om te tellen hoeveel soorten er dan zijn.']
     ],
     vragen: [
-      { vh: 'structuur', vorm: 'schema', v: 'Zet de gebeurtenissen in het schema.',
-        vakken: ['September', 'Daarna', 'Oktober', 'Mei'],
-        items: ['De klas stemt over het cadeau', 'De klas onderzoekt wat wilde bijen nodig hebben', 'Tegels eruit, bloemen erin', 'De eerste bijen komen'],
-        hint: 'Volg de maanden in de tekst.',
-        uitleg: 'In september wordt gestemd. Daarna onderzoekt de klas het probleem. In oktober gaan de tegels eruit, en in mei komen de bijen.' },
       { vh: 'woord', vorm: 'mc', v: 'Wat betekent "met nipt verschil"?',
         o: [{ t: 'Met een heel klein verschil', ok: 1 }, { t: 'Met heel veel meer stemmen dan de rest', f: 'omgekeerd' }, { t: 'Zonder te stemmen', f: 'eigen' }, { t: 'Na een ruzie', f: 'eigen' }],
         bw: [0, 3], hint: 'Niet iedereen was enthousiast. Hoe groot zal het verschil dan zijn?',
@@ -3519,9 +3566,17 @@ BL_TEKSTEN.push(
         o: [{ t: 'Het was een succes.', ok: 1 }, { t: 'De klas haalde twintig tegels weg.', f: 'kritisch' }, { t: 'De klas telde acht soorten bijen.', f: 'kritisch' }, { t: 'Thijs bouwde een bijenhotel.', f: 'kritisch' }],
         hint: 'Een feit kun je controleren door te tellen of te kijken. Een mening is wat iemand ervan vindt.',
         uitleg: 'Tegels tellen en bijen tellen kun je controleren. Of iets een succes is, is wat iemand ervan vindt.' },
+      { vh: 'structuur', vorm: 'schema', v: 'Zet de gebeurtenissen in het schema.',
+        vakken: ['September', 'Daarna', 'Oktober', 'Mei'],
+        items: ['De klas stemt over het cadeau', 'De klas onderzoekt wat wilde bijen nodig hebben', 'Tegels eruit, bloemen erin', 'De eerste bijen komen'],
+        hint: 'Volg de maanden in de tekst.',
+        uitleg: 'In september wordt gestemd. Daarna onderzoekt de klas het probleem. In oktober gaan de tegels eruit, en in mei komen de bijen.' },
       { vh: 'bewaken', vorm: 'wn', v: 'Fatima wil nu ook geen voetbalgoal meer.', ok: 'niet', bw: [3, 3],
         hint: 'Lees de laatste zin van alinea 4.',
-        uitleg: 'Fatima geeft toe dat het een succes is. Maar stiekem hoopt ze dat de volgende groep 8 een voetbalgoal kiest.' }
+        uitleg: 'Fatima geeft toe dat het een succes is. Maar stiekem hoopt ze dat de volgende groep 8 een voetbalgoal kiest.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Waar gaat het verhaal vooral over?',
+        o: [{ t: 'Groep 8 maakt het schoolplein bijvriendelijk, en dat wordt een succes.', ok: 1 }, { t: 'Thijs bouwt samen met zijn opa een groot bijenhotel van oud hout en bamboe.', f: 'deel' }, { t: 'Groep 8 kiest voor een voetbalgoal, omdat bijen eng zijn.', f: 'omgekeerd' }, { t: 'Meester Ruben leert de klas hoe je zelf honing maakt.', f: 'eigen' }],
+        hint: 'Wat doet de klas van september tot mei? En hoe loopt het af?', uitleg: 'De klas kiest een bijenplan. Ze zoeken uit wat bijen nodig hebben en leggen bloemen en een bijenhotel aan.' }
     ] },
 
   // ---------- Nederland en het water ----------
@@ -3535,10 +3590,6 @@ BL_TEKSTEN.push(
       ['Er wordt gezocht naar oplossingen.', 'Zo proberen onderzoekers gewassen te vinden die beter tegen zout kunnen.', 'Op andere plekken wordt regenwater in de winter opgeslagen in de bodem, zodat het in de zomer gebruikt kan worden.', 'Een makkelijke oplossing is er niet.']
     ],
     vragen: [
-      { vh: 'woord', vorm: 'klik', doel: 'zin', v: 'Klik op de zin die uitlegt wat verzilting is.',
-        ok: [[1, 0], [1, 1]], al: 1,
-        hint: 'Het woord "verzilting" staat aan het eind van alinea 2. De uitleg staat ervoor.',
-        uitleg: 'Zout zeewater drukt onder de dijken door en komt in de polders omhoog. Dat heet verzilting.' },
       { vh: 'signaal', vorm: 'mc', v: 'Alinea 1 eindigt met een zin die begint met "Maar". Wat doet die zin?',
         o: [{ t: 'Hij laat zien dat er toch een probleem is.', ok: 1 }, { t: 'Hij geeft een voorbeeld van een dijk.', f: 'signaal' }, { t: 'Hij vat de hele tekst samen.', f: 'structuur' }, { t: 'Hij geeft al meteen de oplossing voor verzilting.', f: 'eigen' }],
         bw: [0, 2], hint: 'Eerst staat dat dijken het water tegenhouden. Wat zegt de zin met "Maar"?',
@@ -3554,10 +3605,17 @@ BL_TEKSTEN.push(
       { vh: 'kritisch', vorm: 'wn', v: 'Volgens de schrijver is verzilting snel en makkelijk op te lossen.', ok: 'niet', bw: [4, 3],
         hint: 'Lees de laatste zin van de tekst.',
         uitleg: 'De schrijver eindigt met: "Een makkelijke oplossing is er niet." Er wordt nog gezocht.' },
+      { vh: 'woord', vorm: 'klik', doel: 'zin', v: 'Klik op de zin die uitlegt wat verzilting is.',
+        ok: [[1, 0], [1, 1]], al: 1,
+        hint: 'Het woord "verzilting" staat aan het eind van alinea 2. De uitleg staat ervoor.',
+        uitleg: 'Zout zeewater drukt onder de dijken door en komt in de polders omhoog. Dat heet verzilting.' },
       { vh: 'structuur', vorm: 'mc', v: 'Hoe is de tekst opgebouwd?',
         o: [{ t: 'Probleem, oorzaken, gevolgen, oplossingen', ok: 1 }, { t: 'Een verhaal in de volgorde van de tijd', f: 'structuur' }, { t: 'Een vergelijking tussen Nederland en een ander land', f: 'eigen' }, { t: 'Een lijst met tips voor boeren', f: 'eigen' }],
         hint: 'Kijk per alinea. Wat is het probleem? Waardoor komt het? Wat zijn de gevolgen, en wat doen we eraan?',
-        uitleg: 'De tekst noemt het probleem en legt de oorzaken uit. Dan beschrijft hij de gevolgen voor boeren en drinkwater. Hij eindigt met oplossingen.' }
+        uitleg: 'De tekst noemt het probleem en legt de oorzaken uit. Dan beschrijft hij de gevolgen voor boeren en drinkwater. Hij eindigt met oplossingen.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Wat is de hoofdgedachte van de hele tekst?',
+        o: [{ t: 'Zout water komt onder de dijken door het land in, en dat is lastig.', ok: 1 }, { t: 'Aardappelen en sla groeien slecht in zoute grond.', f: 'deel' }, { t: 'Verzilting is in droge zomers een kleiner probleem dan in natte zomers met regen.', f: 'omgekeerd' }, { t: 'Boeren moeten hun land laten overstromen met zeewater.', f: 'eigen' }],
+        hint: 'Welk probleem komt in elke alinea terug? Lees ook de laatste zin.', uitleg: 'De tekst legt uit hoe zout water het land in komt. Ook staat erin waarom dat een probleem is.' }
     ] },
 
   { id: 'n6-wat-2', thema: 'water', niv: 6, nr: 2, titel: 'Wonen op het water', struct: 'vergelijking',
@@ -3570,14 +3628,17 @@ BL_TEKSTEN.push(
       ['Toch denken veel deskundigen dat we in de toekomst vaker op het water gaan wonen.', 'Het is niet de oplossing voor alles, maar het kan wel helpen in een land met zo veel water en zo weinig ruimte.']
     ],
     vragen: [
-      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik op de zin die uitlegt wat er gebeurt als het water stijgt.',
-        ok: [[1, 3]], al: 1,
-        hint: 'Zoek in alinea 2 het woord "Stijgt".',
-        uitleg: 'Stijgt het water, dan gaat het huis gewoon mee omhoog. Het beweegt langs de palen.' },
       { vh: 'kritisch', vorm: 'mc', v: 'Welk argument tegen wonen op het water noemt de tekst?',
         o: [{ t: 'Ze zijn vaak duurder om te bouwen.', ok: 1 }, { t: 'Drijvende huizen zinken snel.', f: 'eigen' }, { t: 'Je mag er geen huisdieren houden, want die vallen in het water.', f: 'eigen' }, { t: 'Er is in Nederland te weinig water.', f: 'omgekeerd' }],
         bw: [3, 1], hint: 'Lees alinea 4, die over de nadelen gaat.',
         uitleg: 'Alinea 4 noemt nadelen. Bouwen is duurder en leidingen moeten mee bewegen. Bij harde wind word je zeeziek.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik op de zin die uitlegt wat er gebeurt als het water stijgt.',
+        ok: [[1, 3]], al: 1,
+        hint: 'Zoek in alinea 2 het woord "Stijgt".',
+        uitleg: 'Stijgt het water, dan gaat het huis gewoon mee omhoog. Het beweegt langs de palen.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat bedoelt de schrijver met "Dat klinkt als een sprookje" in alinea 1?',
+        o: [{ t: 'Het lijkt te mooi om echt te zijn', ok: 1 }, { t: 'Het is een verhaal voor het slapengaan', f: 'letterlijk' }, { t: 'Het is een heel duur plan', f: 'eigen' }, { t: 'Het is een oud idee van vroeger', f: 'eigen' }],
+        bw: [0, 4], hint: 'Lees wat er direct na die woorden staat: "maar het bestaat al."', uitleg: 'Drijvende huizen klinken onwerkelijk, als iets uit een verhaal. Maar de schrijver zegt dat ze al bestaan.' },
       { vh: 'signaal', vorm: 'mc', v: 'Alinea 4 en 5 beginnen allebei met "Toch". Wat laat "Toch" in alinea 5 zien?',
         o: [{ t: 'Ondanks de nadelen denken deskundigen dat het vaker gaat gebeuren.', ok: 1 }, { t: 'Er komen nog meer nadelen.', f: 'signaal' }, { t: 'De deskundigen zijn het eens met de nadelen en stoppen er helemaal mee.', f: 'omgekeerd' }, { t: 'Er volgt een voorbeeld uit Rotterdam.', f: 'verkeerdeplek' }],
         bw: [4, 0], hint: 'Waar ging alinea 4 over? En wat zegt alinea 5 daartegenover?',
@@ -3609,6 +3670,9 @@ BL_TEKSTEN.push(
         o: [{ t: 'Een betoog: de schrijver wil de lezer overtuigen', ok: 1 }, { t: 'Een nieuwsbericht dat alleen feiten geeft', f: 'kritisch' }, { t: 'Een handleiding voor het aanleggen van een tuin', f: 'eigen' }, { t: 'Een verhaal over de buurman en zijn betegelde tuin', f: 'deel' }],
         hint: 'Kijk naar zinnen als "Ik vind dat" en "Wip die tegels eruit!"',
         uitleg: 'De schrijver geeft een mening, argumenten en roept de lezer op om iets te doen. Dat is een betoog.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Welke zin vat de hele tekst het best samen?',
+        o: [{ t: 'Mensen moeten tegels uit hun tuin halen, want groen neemt water op.', ok: 1 }, { t: 'Vorige zomer stond de straat van de schrijver na een hoosbui blank.', f: 'deel' }, { t: 'De schrijver vindt dat tuinen juist meer tegels nodig hebben tegen wateroverlast.', f: 'omgekeerd' }, { t: 'Gemeenten moeten alle tegels in Nederland gratis weghalen.', f: 'eigen' }],
+        hint: 'Wat vindt de schrijver? Lees alinea 3 en de laatste alinea.', uitleg: 'De schrijver wil dat mensen tegels weghalen. Groen neemt water op, geeft verkoeling en is mooier. De hoosbui is maar het begin.' },
       { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik op de zin met het standpunt van de schrijver.',
         ok: [[2, 0]], al: 2,
         hint: 'Het standpunt is wat de schrijver vindt dat er moet gebeuren.',
@@ -3649,6 +3713,9 @@ BL_TEKSTEN.push(
         o: [{ t: 'Je hebt een kenteken en helm nodig en bent minstens zestien.', ok: 1 }, { t: 'De motor helpt je tot 25 kilometer per uur, net als bij een gewone e-bike.', f: 'verkeerdeplek' }, { t: 'Iedereen mag erop rijden zonder regels.', f: 'omgekeerd' }, { t: 'Je mag er alleen mee naar school.', f: 'eigen' }],
         bw: [1, 3], hint: 'Zoek in alinea 2 het woord "speedpedelecs" en lees verder.',
         uitleg: 'Voor speedpedelecs gelden strengere regels: kenteken, helm en minimaal zestien jaar. De 25 kilometer per uur hoort bij een gewone e-bike.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Welke zin vat de hele tekst het best samen?',
+        o: [{ t: 'Elektrische fietsen hebben voordelen, maar de snelheid geeft ook zorgen.', ok: 1 }, { t: 'Een speedpedelec kan tot 45 kilometer per uur.', f: 'deel' }, { t: 'Elektrische fietsen zijn gevaarlijk en hebben eigenlijk geen voordelen.', f: 'omgekeerd' }, { t: 'Iedereen op een elektrische fiets moet vanaf nu een helm dragen.', f: 'eigen' }],
+        hint: 'De tekst noemt voordelen en zorgen. Welke keuze noemt ze allebei?', uitleg: 'De tekst noemt de voordelen: verder fietsen en meer bewegen. Maar hij noemt ook zorgen over de snelheid op het fietspad.' },
       { vh: 'signaal', vorm: 'klik', doel: 'zin', v: 'Waarom is een opgevoerde fiets gevaarlijk? Klik op de zin met de reden.',
         ok: [[3, 3], [3, 4]], al: 3,
         hint: 'Lees alinea 4. Wat kan er misgaan als je fiets is opgevoerd?',
@@ -3705,10 +3772,15 @@ BL_TEKSTEN.push(
         o: [{ t: 'Fietsen en trein samen is erg populair.', ok: 1 }, { t: 'De stalling is mislukt omdat hij te klein is.', f: 'kritisch' }, { t: 'Je moet niet op drukke dagen met de trein.', f: 'eigen' }, { t: 'Er komen te veel buitenlandse bezoekers.', f: 'eigen' }],
         bw: [4, 1], hint: 'Lees de laatste zin. Wat "laat het zien"?',
         uitleg: 'De schrijver zegt niet dat de stalling mislukt is. Een volle stalling laat zien hoe populair fiets en trein samen zijn.' },
+      { vh: 'woord', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 3 op het woord dat betekent: een grote rommel.',
+        ok: [[2, 3, 'chaos']], al: 2, hint: 'Lees de zinnen ervoor. Hoe stonden de fietsen vroeger bij het station?', uitleg: 'De fietsen stonden overal en blokkeerden stoepen. Mensen konden hun fiets niet meer vinden. Chaos is een grote rommel zonder orde.' },
       { vh: 'signaal', vorm: 'mc', v: 'In alinea 2 staat: "Zo hoef je niet eindeloos te zoeken." Waarnaar verwijst "Zo"?',
         o: [{ t: 'Naar de lampjes bij vrije plekken', ok: 1 }, { t: 'Naar de brede helling waarover je de stalling in fietst', f: 'verwijs' }, { t: 'Naar het gratis stallen', f: 'verwijs' }, { t: 'Naar het Stationsplein', f: 'verwijs' }],
         bw: [1, 2], hint: 'Lees de zin vóór "Zo hoef je niet eindeloos te zoeken".',
-        uitleg: 'De borden met lampjes laten zien waar nog plek is. Daardoor hoef je niet lang te zoeken.' }
+        uitleg: 'De borden met lampjes laten zien waar nog plek is. Daardoor hoef je niet lang te zoeken.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Wat is de hoofdgedachte van de hele tekst?',
+        o: [{ t: 'Utrecht heeft een enorme stalling, omdat veel mensen fiets en trein samen gebruiken.', ok: 1 }, { t: 'De eerste 24 uur stallen is gratis.', f: 'deel' }, { t: 'De stalling is bijna altijd leeg, omdat bijna niemand met de fiets komt.', f: 'omgekeerd' }, { t: 'In Utrecht mogen geen fietsen meer op straat staan.', f: 'eigen' }],
+        hint: 'Waarom heeft één station zo veel plekken nodig? Lees alinea 3 en de laatste zin.', uitleg: 'De tekst beschrijft de grote stalling. Die is nodig, want veel mensen reizen met fiets en trein.' }
     ] },
 
   { id: 'n6-vk-3', soort: 'verhaal', thema: 'verkeer', niv: 6, nr: 3, titel: 'Zichtbaar', struct: 'tijd',
@@ -3823,9 +3895,14 @@ BL_TEKSTEN.push(
         o: [{ t: 'Om de lezer nieuwsgierig te maken met iets bekends', ok: 1 }, { t: 'Omdat noorderlicht alleen in mei voorkomt', f: 'eigen' }, { t: 'Om uit te leggen hoe zonnewind ontstaat op de zon', f: 'verkeerdeplek' }, { t: 'Omdat de schrijver toen jarig was', f: 'eigen' }],
         hint: 'Wat is het effect van een herkenbare gebeurtenis aan het begin van een tekst?',
         uitleg: 'Veel lezers herinneren zich die nacht. Door daarmee te beginnen, maakt de schrijver de lezer nieuwsgierig naar de uitleg.' },
+      { vh: 'woord', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 2 op het woord dat betekent: de hele tijd.',
+        ok: [[1, 1, 'voortdurend']], al: 1, hint: 'De zon stoot deeltjes uit. Gebeurt dat maar soms of steeds? Lees ook de zin over een uitbarsting.', uitleg: 'De zon stoot steeds deeltjes uit: dat is de zonnewind. Alleen bij een uitbarsting is die extra krachtig. Voortdurend betekent de hele tijd.' },
       { vh: 'bewaken', vorm: 'wn', v: 'Het noorderlicht van mei 2024 was het sterkste ooit gemeten.', ok: 'staat',
         hint: 'Lees alinea 1. Hoe sterk was het noorderlicht volgens de tekst?',
-        uitleg: 'Er staat dat het zo sterk was dat je het boven grote steden kon zien. Dat het het sterkste ooit was, staat er niet.' }
+        uitleg: 'Er staat dat het zo sterk was dat je het boven grote steden kon zien. Dat het het sterkste ooit was, staat er niet.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Welke zin vat de hele tekst het best samen?',
+        o: [{ t: 'Noorderlicht ontstaat als deeltjes van de zon bij de polen op de lucht botsen.', ok: 1 }, { t: 'De camera van je telefoon ziet vaak meer kleuren dan je eigen ogen zien.', f: 'deel' }, { t: 'Noorderlicht ontstaat als het licht van de maan op de wolken schijnt.', f: 'omgekeerd' }, { t: 'Noorderlicht zie je alleen in Noorwegen en IJsland.', f: 'eigen' }],
+        hint: 'De tekst begint met mei 2024. Maar wat legt de tekst daarna vooral uit?', uitleg: 'De tekst legt uit hoe noorderlicht ontstaat. Deeltjes van de zon botsen bij de polen op de lucht. Die gaat dan oplichten.' }
     ] },
 
   { id: 'n6-ru-3', soort: 'betoog', thema: 'ruimte', niv: 6, nr: 3, titel: 'Waarom we terug moeten naar de maan', struct: 'betoog',
@@ -3864,7 +3941,10 @@ BL_TEKSTEN.push(
         uitleg: 'De maan wordt een "tankstation in de ruimte", omdat raketten er brandstof zouden kunnen halen.' },
       { vh: 'infereren', vorm: 'wn', v: 'De schrijver weet zeker dat er water op de maan is.', ok: 'niet', bw: [1, 1],
         hint: 'Let op het woord "waarschijnlijk" in alinea 2.',
-        uitleg: 'Er staat "waarschijnlijk bevroren water". De schrijver weet het dus niet zeker.' }
+        uitleg: 'Er staat "waarschijnlijk bevroren water". De schrijver weet het dus niet zeker.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Wat is de hoofdgedachte van de hele tekst?',
+        o: [{ t: 'We moeten terug naar de maan, omdat we er veel kunnen leren.', ok: 1 }, { t: 'Bij de zuidpool van de maan zit waarschijnlijk bevroren water dat je kunt gebruiken.', f: 'deel' }, { t: 'De schrijver vindt een reis naar de maan geldverspilling.', f: 'omgekeerd' }, { t: 'Mensen kunnen binnenkort op de maan gaan wonen.', f: 'eigen' }],
+        hint: 'Wat vindt de schrijver? Kijk naar de laatste zin van alinea 1 en naar alinea 5.', uitleg: 'De schrijver vindt het een goed plan. Hij geeft twee argumenten: we kunnen er leren, en we kunnen er oefenen voor Mars.' }
     ] },
 
   // ---------- Dieren in de winter ----------
@@ -3892,6 +3972,9 @@ BL_TEKSTEN.push(
       { vh: 'bewaken', vorm: 'wn', v: 'Een bevroren boskikker ademt nog heel langzaam.', ok: 'niet', bw: [1, 3],
         hint: 'Lees alinea 2 goed. Wat gebeurt er met zijn hart en zijn adem?',
         uitleg: 'Er staat: "Zijn hart stopt met kloppen en hij ademt niet meer."' },
+      { vh: 'structuur', vorm: 'mc', v: 'Welke zin vat de hele tekst het best samen?',
+        o: [{ t: 'De boskikker overleeft het bevriezen, omdat suiker werkt als antivries.', ok: 1 }, { t: 'De boskikker is ongeveer zo groot als een duim.', f: 'deel' }, { t: 'De boskikker gaat in de winter dood, en in het voorjaar komt er een nieuwe.', f: 'omgekeerd' }, { t: 'De boskikker trekt in de winter naar een warmer land.', f: 'eigen' }],
+        hint: 'Wat is het bijzondere aan de boskikker? Lees alinea 3 nog eens.', uitleg: 'De boskikker bevriest in de winter, maar hij overleeft. Dat komt door suiker die als antivries werkt.' },
       { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 3 staat: "zodat die niet kapotgaan". Klik op het woord waar "die" naar verwijst.',
         ok: [[2, 4, 'cellen']], al: 2,
         hint: 'Wat moet heel blijven? Kijk in dezelfde zin.',
@@ -3969,6 +4052,9 @@ BL_TEKSTEN.push(
         o: [{ t: 'Door de warmte in huis wordt hij te vroeg wakker.', ok: 1 }, { t: 'Muggen houden van kou.', f: 'omgekeerd' }, { t: 'Muggen leggen in de winter hun eitjes in huis.', f: 'eigen' }, { t: 'De mug is uit de struik gevlogen.', f: 'verkeerdeplek' }],
         bw: [3, 2], hint: 'Lees het antwoord in alinea 4.',
         uitleg: 'Muggen overwinteren in schuren en kelders. In een warm huis worden ze soms te vroeg wakker.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Welke zin vat de hele tekst het best samen?',
+        o: [{ t: 'Insecten zijn in de winter niet weg, maar zitten overal verstopt.', ok: 1 }, { t: 'Lieveheersbeestjes kruipen soms met tientallen in een kier van een kozijn.', f: 'deel' }, { t: 'In de winter gaan alle insecten dood, en in het voorjaar komen er geen meer.', f: 'omgekeerd' }, { t: 'Insecten vliegen in de winter naar warme landen.', f: 'eigen' }],
+        hint: 'Lees de eerste alinea. Welke zin zegt waar de tekst over gaat?', uitleg: 'De eerste alinea zegt het al: de insecten zijn niet verdwenen, ze zitten verstopt. De rest van de tekst geeft voorbeelden.' },
       { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik op de zin waarin de schrijver de lezer een advies geeft.',
         ok: [[4, 1]], al: 4,
         hint: 'Zoek in de laatste alinea een zin die zegt wat jij moet doen.',
@@ -4019,7 +4105,10 @@ BL_TEKSTEN.push(
         uitleg: 'Het internet was voor gewone mensen te ingewikkeld. Dat veranderde door het world wide web.' },
       { vh: 'kritisch', vorm: 'wn', v: 'De schrijver vindt het belangrijk dat Berners-Lee zijn uitvinding gratis weggaf.', ok: 'staat', bw: [3, 3],
         hint: 'Staat er wat de schrijver ervan vindt, of alleen wat Berners-Lee deed?',
-        uitleg: 'De tekst vertelt alleen dat Berners-Lee het gratis weggaf en waarom. Wat de schrijver daarvan vindt, staat er niet.' }
+        uitleg: 'De tekst vertelt alleen dat Berners-Lee het gratis weggaf en waarom. Wat de schrijver daarvan vindt, staat er niet.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Welke zin vat de hele tekst het best samen?',
+        o: [{ t: 'Het internet begon in 1969 klein, en het web maakte het voor iedereen bruikbaar.', ok: 1 }, { t: 'In 1988 kreeg Amsterdam een verbinding met het Amerikaanse netwerk.', f: 'deel' }, { t: 'Het internet werd in 1991 in één keer door Tim Berners-Lee uitgevonden.', f: 'omgekeerd' }, { t: 'Het internet werkt alleen in de Verenigde Staten en in Zwitserland, waar het begon.', f: 'eigen' }],
+        hint: 'De tekst vertelt een geschiedenis. Hoe begon het, en wat veranderde later?', uitleg: 'De tekst begint bij het eerste bericht in 1969. Daarna groeide het netwerk. Door het web kon iedereen het internet gebruiken.' }
     ] },
 
   { id: 'n6-uit-2', thema: 'uitvinding', niv: 6, nr: 2, titel: 'Vijf keer sterker dan staal', struct: 'tijd',
@@ -4058,7 +4147,10 @@ BL_TEKSTEN.push(
         uitleg: 'De collega wilde eerst niet. Uiteindelijk gaf die collega toe.' },
       { vh: 'bewaken', vorm: 'wn', v: 'Stephanie Kwolek verdiende veel geld met kevlar.', ok: 'staat',
         hint: 'Staat er in de tekst iets over geld voor Kwolek?',
-        uitleg: 'De tekst vertelt hoe kevlar ontstond en waarvoor het wordt gebruikt. Over wat Kwolek verdiende, staat niets.' }
+        uitleg: 'De tekst vertelt hoe kevlar ontstond en waarvoor het wordt gebruikt. Over wat Kwolek verdiende, staat niets.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Wat is de hoofdgedachte van de hele tekst?',
+        o: [{ t: 'Kwolek zette door met een vreemd mengsel, en zo ontstond het supersterke kevlar.', ok: 1 }, { t: 'Kevlar zit in helmen, handschoenen, kano\'s, tennisrackets en kabels onder de zee.', f: 'deel' }, { t: 'Kwolek gooide het mislukte mengsel weg, en daarna vond ze iets beters.', f: 'omgekeerd' }, { t: 'Kevlar werd uitgevonden om autobanden goedkoper te maken.', f: 'eigen' }],
+        hint: 'Wat gebeurde er met het vreemde mengsel? En wat zegt de laatste alinea?', uitleg: 'Kwolek gaf het vreemde mengsel niet op. Daardoor ontstond kevlar, dat nu levens redt. De voorbeelden in alinea 4 zijn details.' }
     ] },
 
   { id: 'n6-uit-3', soort: 'betoog', thema: 'uitvinding', niv: 6, nr: 3, titel: 'Plastic: te handig om weg te gooien', struct: 'betoog',
@@ -4115,10 +4207,6 @@ BL_TEKSTEN.push(
       ['Ik pleit daarom voor drie uur bewegen per week, waarvan minstens één uur buiten.', 'Kinderen die fit zijn, leren beter en voelen zich prettiger.', 'Daar heeft iedereen voordeel van.']
     ],
     vragen: [
-      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik op de zin in alinea 1 waarin het standpunt van de schrijver staat.',
-        ok: [[0, 3]], al: 0,
-        hint: 'Zoek in alinea 1 de zin met "ik vind".',
-        uitleg: '"Toch vind ik dat het nog steeds te weinig is." Dat is het standpunt: twee uur gym is te weinig.' },
       { vh: 'signaal', vorm: 'mc', v: 'Alinea 1 eindigt met een zin die begint met "Toch". Wat laat dat zien?',
         o: [{ t: 'De schrijver vindt het nog te weinig.', ok: 1 }, { t: 'De schrijver is blij met de nieuwe wet over gym.', f: 'omgekeerd' }, { t: 'Er komt een voorbeeld van een gymles.', f: 'signaal' }, { t: 'De schrijver vat de tekst samen.', f: 'structuur' }],
         bw: [0, 2], hint: 'De zin ervoor noemt het een flinke verbetering. Wat zegt de schrijver daarna?',
@@ -4135,10 +4223,17 @@ BL_TEKSTEN.push(
         o: [{ t: 'Hij zegt dat bewegen ook in de klas kan.', ok: 1 }, { t: 'Hij zegt dat de tegenstanders gelijk hebben.', f: 'omgekeerd' }, { t: 'Hij zegt dat rekenen en lezen minder belangrijk zijn dan gym.', f: 'eigen' }, { t: 'Hij zegt dat er een nieuwe gymzaal moet komen.', f: 'eigen' }],
         bw: [3, 3], hint: 'Lees wat er na "Maar" staat in alinea 4.',
         uitleg: 'De schrijver begrijpt het tegenargument, maar zegt dat bewegen niet altijd in de gymzaal hoeft. Een beweegpauze kost bijna geen tijd.' },
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik op de zin in alinea 1 waarin het standpunt van de schrijver staat.',
+        ok: [[0, 3]], al: 0,
+        hint: 'Zoek in alinea 1 de zin met "ik vind".',
+        uitleg: '"Toch vind ik dat het nog steeds te weinig is." Dat is het standpunt: twee uur gym is te weinig.' },
       { vh: 'woord', vorm: 'mc', v: 'Wat betekent "Ik pleit voor" in alinea 5?',
         o: [{ t: 'Ik vind dat iets moet gebeuren.', ok: 1 }, { t: 'Ik ben ergens fel op tegen.', f: 'omgekeerd' }, { t: 'Ik vraag om hulp.', f: 'eigen' }, { t: 'Ik maak een grapje.', f: 'eigen' }],
         bw: [4, 0], hint: 'Wat wil de schrijver dat er gaat gebeuren?',
-        uitleg: 'Als je ergens voor pleit, zeg je dat je vindt dat het moet gebeuren. De schrijver wil drie uur bewegen per week.' }
+        uitleg: 'Als je ergens voor pleit, zeg je dat je vindt dat het moet gebeuren. De schrijver wil drie uur bewegen per week.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Wat is de hoofdgedachte van de hele tekst?',
+        o: [{ t: 'De schrijver wil drie uur bewegen per week in plaats van twee.', ok: 1 }, { t: 'Na de gymles kunnen veel kinderen zich in de klas beter concentreren.', f: 'deel' }, { t: 'De schrijver vindt twee uur gym per week meer dan genoeg voor de meeste kinderen.', f: 'omgekeerd' }, { t: 'Kinderen moeten elke dag een uur in de gymzaal zitten.', f: 'eigen' }],
+        hint: 'Wat vindt de schrijver? Kijk naar de laatste zin van alinea 1 en naar alinea 5.', uitleg: 'De schrijver vindt twee uur gym te weinig en pleit voor drie uur bewegen. De argumenten staan in alinea 2 en 3.' }
     ] },
 
   { id: 'n6-sport-2', thema: 'sport', niv: 6, nr: 2, titel: 'Winnen tegen elke prijs?', struct: 'oorzaak',
@@ -4151,10 +4246,6 @@ BL_TEKSTEN.push(
       ['Controleurs kunnen sporters op elk moment testen, ook thuis.', 'Daarvoor moeten topsporters steeds doorgeven waar ze zijn.', 'Volgens sommige sporters is dat een grote inbreuk op hun privacy.', 'Anderen vinden het een kleine prijs voor eerlijke sport.']
     ],
     vragen: [
-      { vh: 'woord', vorm: 'klik', doel: 'zin', v: 'Klik op de zin die uitlegt wat doping is.',
-        ok: [[1, 0]], al: 1,
-        hint: 'Lees alinea 2. Welke zin zegt wat het woord betekent?',
-        uitleg: 'Doping is het gebruik van verboden middelen of methodes om beter te presteren.' },
       { vh: 'structuur', vorm: 'mc', v: 'Welke vraag beantwoordt alinea 3?',
         o: [{ t: 'Waarom is doping verboden?', ok: 1 }, { t: 'Wie controleert sporters?', f: 'verkeerdeplek' }, { t: 'Wat is doping?', f: 'verkeerdeplek' }, { t: 'Wie was Lance Armstrong?', f: 'verkeerdeplek' }],
         hint: 'Alinea 3 begint met een vraag.',
@@ -4171,9 +4262,16 @@ BL_TEKSTEN.push(
         o: [{ t: 'Hij noemt beide kanten zonder zelf te kiezen.', ok: 1 }, { t: 'Hij vindt dat controles moeten stoppen.', f: 'kritisch' }, { t: 'Hij vindt dat sporters nog vaker gecontroleerd moeten worden.', f: 'kritisch' }, { t: 'Hij zegt dat alle sporters doping gebruiken.', f: 'eigen' }],
         bw: [4, 2], hint: 'Staat er in alinea 5 "ik vind"? Wat zeggen "sommige sporters" en "anderen"?',
         uitleg: 'De schrijver vertelt wat sommige sporters vinden en wat anderen vinden. Hij geeft geen eigen mening.' },
+      { vh: 'woord', vorm: 'klik', doel: 'zin', v: 'Klik op de zin die uitlegt wat doping is.',
+        ok: [[1, 0]], al: 1,
+        hint: 'Lees alinea 2. Welke zin zegt wat het woord betekent?',
+        uitleg: 'Doping is het gebruik van verboden middelen of methodes om beter te presteren.' },
       { vh: 'infereren', vorm: 'wn', v: 'Armstrong had zijn Tourzeges al verloren voordat hij stopte met wielrennen.', ok: 'staat', bw: [3, 3],
         hint: 'Staat er in de tekst wanneer Armstrong stopte met wielrennen?',
-        uitleg: 'De tekst zegt alleen dat zijn zeges in 2012 werden afgenomen. Wanneer hij stopte, staat er niet. Je kunt dit dus niet uit de tekst halen.' }
+        uitleg: 'De tekst zegt alleen dat zijn zeges in 2012 werden afgenomen. Wanneer hij stopte, staat er niet. Je kunt dit dus niet uit de tekst halen.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Wat is de hoofdgedachte van de hele tekst?',
+        o: [{ t: 'Doping is oneerlijk en gevaarlijk, dus sporters worden gecontroleerd.', ok: 1 }, { t: 'Lance Armstrong raakte al zijn Tourzeges kwijt.', f: 'deel' }, { t: 'Doping is gewoon toegestaan, zolang een sporter het maar eerlijk aan iedereen vertelt.', f: 'omgekeerd' }, { t: 'Topsporters moeten minder trainen, zodat de druk kleiner wordt.', f: 'eigen' }],
+        hint: 'Lees alinea 3 nog eens. Waarom is doping verboden, en wat gebeurt er daarom?', uitleg: 'De tekst legt uit wat doping is en waarom het verboden is. Ook lees je hoe sporters worden gecontroleerd.' }
     ] },
 
   { id: 'n6-sport-3', thema: 'sport', niv: 6, nr: 3, titel: 'Hoe de Paralympische Spelen begonnen', struct: 'tijd',
@@ -4212,7 +4310,10 @@ BL_TEKSTEN.push(
         uitleg: '"Volgens Guttmann gaf sport hun niet alleen sterkere armen, maar ook weer zelfvertrouwen en plezier." Dat is wat Guttmann vond.' },
       { vh: 'bewaken', vorm: 'wn', v: 'Aan de eerste Paralympische Spelen in Rome deden duizenden sporters mee.', ok: 'niet', bw: [3, 1],
         hint: 'Hoeveel sporters deden er in 1960 mee? Waar gaat "duizenden" over?',
-        uitleg: 'In 1960 waren het ongeveer vierhonderd sporters. "Duizenden" gaat over de Spelen van tegenwoordig.' }
+        uitleg: 'In 1960 waren het ongeveer vierhonderd sporters. "Duizenden" gaat over de Spelen van tegenwoordig.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Welke zin vat de hele tekst het best samen?',
+        o: [{ t: 'Uit Guttmanns sport voor mensen in een rolstoel groeiden de Paralympische Spelen.', ok: 1 }, { t: 'In 1960 deden ongeveer vierhonderd sporters mee in Rome.', f: 'deel' }, { t: 'De Paralympische Spelen zijn ouder dan de Olympische Spelen.', f: 'omgekeerd' }, { t: 'Na de oorlog mochten soldaten met een dwarslaesie van de artsen helemaal niet meer sporten.', f: 'eigen' }],
+        hint: 'De tekst vertelt een geschiedenis. Wie begon ermee, en wat groeide eruit?', uitleg: 'Guttmann liet zijn patiënten sporten en hield in 1948 een wedstrijd. Daaruit groeiden de Paralympische Spelen.' }
     ] },
 
   // ---------- Kritisch kijken ----------
@@ -4233,6 +4334,9 @@ BL_TEKSTEN.push(
         ok: [[1, 2]], al: 1,
         hint: 'Zoek in alinea 2 de zin met "bang", "boos" en "geld".',
         uitleg: 'Iemand maakt een nepbericht om mensen bang of boos te maken. Of om geld te verdienen met veel klikken.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "publiceert" in alinea 3?',
+        o: [{ t: 'Laat iedereen lezen', ok: 1 }, { t: 'Controleert of het klopt', f: 'verkeerdeplek' }, { t: 'Schrijft in een schrift', f: 'eigen' }, { t: 'Verwijdert', f: 'omgekeerd' }],
+        bw: [2, 2], hint: 'Een nieuwsorganisatie controleert haar berichten eerst. Wat doet ze daarna met het bericht?', uitleg: 'Eerst controleert de organisatie het bericht. Daarna zet ze het online of in de krant, zodat iedereen het kan lezen. Dat is publiceren.' },
       { vh: 'kritisch', vorm: 'schema', v: 'Zet de drie controlevragen uit de tekst in het schema.',
         vakken: ['Vraag 1', 'Vraag 2', 'Vraag 3'],
         items: ['Wie heeft het geschreven?', 'Staat het ook op andere betrouwbare plekken?', 'Hoe oud is het bericht?'],
@@ -4251,7 +4355,10 @@ BL_TEKSTEN.push(
         uitleg: '"Juist" benadrukt: op het moment dat je schrikt of boos wordt, is wachten extra belangrijk.' },
       { vh: 'verwijzen', vorm: 'wn', v: 'In alinea 3 slaat "dat" in "doet dat vaak niet" op het controleren van berichten.', ok: 'waar', bw: [2, 3],
         hint: 'Lees de zin ervoor. Wat doet een bekende nieuwsorganisatie meestal?',
-        uitleg: 'Een bekende nieuwsorganisatie controleert berichten. Een onbekende website doet dat, controleren, vaak niet.' }
+        uitleg: 'Een bekende nieuwsorganisatie controleert berichten. Een onbekende website doet dat, controleren, vaak niet.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Welke zin vat de hele tekst het best samen?',
+        o: [{ t: 'Kijk wie een bericht schreef, waar het nog staat en hoe oud het is.', ok: 1 }, { t: 'Sommige nepberichten hebben een logo en een foto, zodat ze echt lijken.', f: 'deel' }, { t: 'Berichten in een groepsapp zijn bijna altijd waar.', f: 'omgekeerd' }, { t: 'Je mag nooit meer een bericht doorsturen naar je vrienden.', f: 'eigen' }],
+        hint: 'Welke alinea geeft de meeste informatie? Wat kun je volgens die alinea zelf doen?', uitleg: 'De tekst legt uit dat veel berichten niet kloppen. Daarna geeft hij vragen waarmee je zelf controleert of je een bericht kunt vertrouwen.' }
     ] },
 
   { id: 'n6-med-2', thema: 'media', niv: 6, nr: 2, titel: 'Is dit een tip of reclame?', struct: 'betoog',
@@ -4275,6 +4382,9 @@ BL_TEKSTEN.push(
       { vh: 'bewaken', vorm: 'wn', v: 'In Nederland mag een influencer verzwijgen dat hij betaald is.', ok: 'niet', bw: [2, 1],
         hint: 'Lees de tweede zin van alinea 3.',
         uitleg: 'Een influencer die betaald wordt of iets gratis krijgt, moet dat duidelijk laten zien.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Wat is de hoofdgedachte van de hele tekst?',
+        o: [{ t: 'Veel tips van influencers zijn reclame, dus let op wie eraan verdient.', ok: 1 }, { t: 'Een influencer die betaald wordt, moet #reclame of #adv laten zien.', f: 'deel' }, { t: 'Tips van influencers zijn altijd eerlijk, omdat ze alle spullen gewoon zelf kopen.', f: 'omgekeerd' }, { t: 'Kinderen mogen geen filmpjes van influencers meer kijken.', f: 'eigen' }],
+        hint: 'Wat gebeurt er met Lisa? En welke vraag moet je jezelf volgens de laatste alinea stellen?', uitleg: 'Lisa denkt dat ze een eerlijke tip krijgt, maar het is reclame. De tekst raadt aan om steeds te vragen: verdient iemand hier iets aan?' },
       { vh: 'signaal', vorm: 'klik', doel: 'zin', v: 'Alinea 5 begint met "Daarom". Klik op de zin in alinea 4 die de reden geeft.',
         ok: [[3, 1], [3, 2]], al: 3,
         hint: 'Waarom zie je de melding vaak niet?',
@@ -4320,7 +4430,10 @@ BL_TEKSTEN.push(
       { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Een column eindigt vaak met een knipoog. Klik op de zin in de laatste alinea die een knipoog naar volwassenen is.',
         ok: [[3, 2]], al: 3,
         hint: 'Over wie gaat de laatste zin?',
-        uitleg: 'Met een knipoog zegt de schrijver: ook volwassenen mogen hun telefoon vaker wegleggen.' }
+        uitleg: 'Met een knipoog zegt de schrijver: ook volwassenen mogen hun telefoon vaker wegleggen.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Welke zin vat de hele tekst het best samen?',
+        o: [{ t: 'De schrijver vond het kluisje eerst belachelijk, maar nu is ze er blij mee.', ok: 1 }, { t: 'In de pauze deed de halve klas mee aan tikkertje.', f: 'deel' }, { t: 'De schrijver vindt het kluisje nog steeds een belachelijk plan.', f: 'omgekeerd' }, { t: 'De juf nam de telefoons af, omdat de cijfers voor rekenen slecht waren.', f: 'eigen' }],
+        hint: 'Vergelijk het begin met alinea 3. Wat vindt de schrijver eerst, en wat later?', uitleg: 'Eerst vond de schrijver het plan belachelijk. Na drie maanden denkt ze er anders over: ze is minder afgeleid en lacht meer.' }
     ] }
 );
 
@@ -4639,10 +4752,6 @@ BL_TEKSTEN.push(
       ['Daarom is het slim om ook te kijken wie de foto heeft geplaatst.', 'Staat hij op de site van een bekende nieuwsorganisatie?', 'Of komt hij van een onbekend account?', 'Je kunt ook zoeken of de foto al eerder ergens is verschenen.', 'Twijfel je?', 'Deel de foto dan liever niet.']
     ],
     vragen: [
-      { vh: 'structuur', vorm: 'klik', doel: 'zin', v: 'Klik op de vraag waar alinea 3 een antwoord op geeft.',
-        ok: [[2, 0]], al: 2,
-        hint: 'Zoek in alinea 3 een zin met een vraagteken.',
-        uitleg: 'Alinea 3 begint met de vraag: "Hoe zie je of een foto nep is?" Daarna volgen tips.' },
       { vh: 'woord', vorm: 'mc', v: 'Wat is "kunstmatige intelligentie" in deze tekst?',
         o: [{ t: 'Programma\'s die zelf plaatjes maken', ok: 1 }, { t: 'Mensen die heel slim zijn', f: 'eigen' }, { t: 'Een dure camera', f: 'eigen' }, { t: 'Een app om foto\'s te delen met vrienden', f: 'verkeerdeplek' }],
         bw: [1, 4], hint: 'Lees de zin na "kunstmatige intelligentie". Wat doet zo\'n programma?',
@@ -4658,10 +4767,17 @@ BL_TEKSTEN.push(
       { vh: 'infereren', vorm: 'wn', v: 'Een foto die heel vaak gedeeld wordt, is dus echt.', ok: 'niet', bw: [0, 2],
         hint: 'Denk aan de foto van de haai. Hoe vaak werd die gedeeld, en was hij echt?',
         uitleg: 'De haaienfoto werd door duizenden mensen gedeeld, maar hij was nep. Vaak gedeeld zegt dus niets over echt.' },
+      { vh: 'structuur', vorm: 'klik', doel: 'zin', v: 'Klik op de vraag waar alinea 3 een antwoord op geeft.',
+        ok: [[2, 0]], al: 2,
+        hint: 'Zoek in alinea 3 een zin met een vraagteken.',
+        uitleg: 'Alinea 3 begint met de vraag: "Hoe zie je of een foto nep is?" Daarna volgen tips.' },
       { vh: 'kritisch', vorm: 'mc', v: 'Welke bron kun je volgens de tekst het best vertrouwen?',
         o: [{ t: 'De site van een bekende nieuwsorganisatie', ok: 1 }, { t: 'Een onbekend account met veel volgers', f: 'kritisch' }, { t: 'Een foto die veel mensen delen', f: 'kritisch' }, { t: 'Een appje van een klasgenoot die het ook gehoord heeft', f: 'kritisch' }],
         bw: [3, 1], hint: 'Lees alinea 4. Waar moet je op letten?',
-        uitleg: 'In alinea 4 staat: kijk wie de foto heeft geplaatst. Is het een bekende nieuwsorganisatie of een onbekend account? Bij een onbekend account weet je niet wie erachter zit. Dat veel mensen iets delen, zegt niets over of het klopt.' }
+        uitleg: 'In alinea 4 staat: kijk wie de foto heeft geplaatst. Is het een bekende nieuwsorganisatie of een onbekend account? Bij een onbekend account weet je niet wie erachter zit. Dat veel mensen iets delen, zegt niets over of het klopt.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Wat is de hoofdgedachte van de hele tekst?',
+        o: [{ t: 'Nepfoto\'s zijn makkelijk te maken, dus kijk goed en let op wie ze plaatst.', ok: 1 }, { t: 'AI maakt soms handen met zes vingers.', f: 'deel' }, { t: 'Nepfoto\'s zijn heel moeilijk te maken, dus je komt ze op internet bijna nooit tegen.', f: 'omgekeerd' }, { t: 'Je mag op internet nooit een foto delen.', f: 'eigen' }],
+        hint: 'Welk probleem noemt de tekst? En wat kun je volgens alinea 3 en 4 doen?', uitleg: 'Nepfoto\'s maak je tegenwoordig met een app. Je herkent ze aan de details en aan de afzender. Twijfel je, deel de foto dan niet.' }
     ] },
 
   { id: 'n5-med-2', thema: 'media', niv: 5, nr: 2, titel: 'Waarom je blijft scrollen', struct: 'opsomming',
@@ -4683,6 +4799,8 @@ BL_TEKSTEN.push(
         o: [{ t: 'Een gevolg', ok: 1 }, { t: 'Een tegenstelling', f: 'signaal' }, { t: 'Een voorbeeld', f: 'signaal' }, { t: 'Een tijd', f: 'signaal' }],
         bw: [1, 1], hint: 'Omdat er geen einde komt, gebeurt er iets. Wat is dat?',
         uitleg: 'Omdat de filmpjes nooit ophouden, is er geen moment om te stoppen. Dat is een gevolg.' },
+      { vh: 'woord', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 2 op het woord dat betekent: duidelijk en logisch.',
+        ok: [[1, 1, 'vanzelfsprekend']], al: 1, hint: 'Bij een boek weet je wanneer een hoofdstuk uit is. Hoe is dat bij een eindeloze lijst?', uitleg: 'Bij een boek is het einde van een hoofdstuk een duidelijk moment om te stoppen. Een eindeloze lijst heeft zo\'n moment niet.' },
       { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 4 staat: "hoe meer reclame ze je kunnen laten zien". Klik op het woord waar "ze" naar verwijst.',
         ok: [[3, 0, 'makers']], al: 3,
         hint: 'Wie laten je reclame zien? Lees de zin ervoor.',
@@ -4700,7 +4818,10 @@ BL_TEKSTEN.push(
         uitleg: '"Zet meldingen uit" en "Spreek met jezelf af hoe lang je kijkt" zijn adviezen.' },
       { vh: 'bewaken', vorm: 'wn', v: 'Volgens de tekst moet je alle meldingen uitzetten.', ok: 'niet', bw: [4, 1],
         hint: 'Lees het advies over meldingen precies. Welke meldingen?',
-        uitleg: 'Er staat dat je de meldingen uitzet die je niet nodig hebt. Niet alle meldingen dus.' }
+        uitleg: 'Er staat dat je de meldingen uitzet die je niet nodig hebt. Niet alle meldingen dus.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Welke zin vat de hele tekst het best samen?',
+        o: [{ t: 'Apps gebruiken trucs, maar je kunt zelf bepalen wanneer je stopt.', ok: 1 }, { t: 'Elke like voelt als een kleine beloning.', f: 'deel' }, { t: 'Apps willen graag dat je snel stopt met kijken en iets anders gaat doen.', f: 'omgekeerd' }, { t: 'Je mag maar een half uur per dag op je telefoon.', f: 'eigen' }],
+        hint: 'De tekst noemt trucs. Wat kun je er volgens de laatste alinea zelf aan doen?', uitleg: 'De tekst legt uit met welke trucs apps je laten kijken en waarom. Aan het eind staat wat je zelf kunt doen.' }
     ] },
 
   { id: 'n5-med-3', soort: 'instructie', thema: 'media', niv: 5, nr: 3, titel: 'Een goede bron voor je spreekbeurt', struct: 'tijd',
@@ -4739,7 +4860,10 @@ BL_TEKSTEN.push(
         uitleg: 'Bij stap 2 kijk je waarom de tekst is geschreven. Om iets uit te leggen of om iets te verkopen?' },
       { vh: 'bewaken', vorm: 'wn', v: 'Wikipedia is geen goede bron voor een spreekbeurt.', ok: 'staat',
         hint: 'Wordt Wikipedia in de tekst genoemd?',
-        uitleg: 'De tekst noemt een museum, een dierentuin en een krant. Over Wikipedia staat niets.' }
+        uitleg: 'De tekst noemt een museum, een dierentuin en een krant. Over Wikipedia staat niets.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Welke zin vat de hele tekst het best samen?',
+        o: [{ t: 'Met vijf stappen check je of een bron te vertrouwen is.', ok: 1 }, { t: 'Een winkel in duikspullen wil je misschien iets verkopen.', f: 'deel' }, { t: 'Alle informatie op internet klopt altijd, dus je hoeft voor je spreekbeurt niets te controleren.', f: 'omgekeerd' }, { t: 'Een spreekbeurt over haaien moet je alleen uit boeken halen.', f: 'eigen' }],
+        hint: 'Kijk naar de laatste zin van alinea 1. Wat beloven de stappen?', uitleg: 'De tekst geeft vijf stappen om een bron te controleren. De duikwinkel is een voorbeeld bij stap 2.' }
     ] },
 
   // ---------- Sport en bewegen ----------
@@ -4797,6 +4921,8 @@ BL_TEKSTEN.push(
         o: [{ t: 'Maar', ok: 1 }, { t: 'Want', f: 'signaal' }, { t: 'Daarom', f: 'signaal' }, { t: 'Of', f: 'signaal' }],
         hint: 'Eerst staat wat mensen dachten. Daarna dat het niet klopt. Welk woord past bij die tegenstelling?',
         uitleg: 'Mensen dachten iets, maar het klopt niet. Dat is een tegenstelling, dus "Maar".' },
+      { vh: 'woord', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 3 op het woord dat betekent: weer heel maken.',
+        ok: [[2, 2, 'herstellen']], al: 2, hint: 'Er zijn kleine beschadigingen in je spieren. Wat doet je lichaam daarna?', uitleg: 'Je lichaam maakt de kleine beschadigingen weer heel. Dat herstellen doet pijn. Herstellen betekent weer heel maken.' },
       { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik op de zin die bewijst dat melkzuur niet de oorzaak is.',
         ok: [[1, 3]], al: 1,
         hint: 'Wanneer is het melkzuur weg? En wanneer komt de pijn?',
@@ -4852,7 +4978,10 @@ BL_TEKSTEN.push(
         uitleg: 'Dat de kans steeds kleiner wordt, is een verwachting van weerkundigen. Het gaat over de toekomst, dus het is nog geen feit.' },
       { vh: 'bewaken', vorm: 'wn', v: 'Henk Angenent was een boer uit Friesland.', ok: 'staat',
         hint: 'Wat staat er over Henk Angenent?',
-        uitleg: 'Er staat alleen dat hij in 1997 won. Wat hij deed of waar hij vandaan kwam, staat er niet.' }
+        uitleg: 'Er staat alleen dat hij in 1997 won. Wat hij deed of waar hij vandaan kwam, staat er niet.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Welke zin vat de hele tekst het best samen?',
+        o: [{ t: 'Door zachtere winters komt een Elfstedentocht steeds minder vaak.', ok: 1 }, { t: 'De laatste Elfstedentocht was op 4 januari 1997.', f: 'deel' }, { t: 'Door de klimaatverandering komt er juist vaker een Elfstedentocht.', f: 'omgekeerd' }, { t: 'De Elfstedentocht mag niet meer, omdat hij te gevaarlijk is.', f: 'eigen' }],
+        hint: 'Waarom is de tocht er sinds 1997 niet meer geweest? Lees alinea 3.', uitleg: 'Voor de tocht moet het lang hard vriezen. Door zachtere winters gebeurt dat minder vaak. Toch is de vereniging er elk jaar klaar voor.' }
     ] },
 
   // ---------- Je lijf ----------
@@ -4880,6 +5009,9 @@ BL_TEKSTEN.push(
       { vh: 'infereren', vorm: 'wn', v: 'Tom leest zijn woordjes vijf keer achter elkaar terug. Volgens de tekst is dat de beste manier.', ok: 'niet', bw: [3, 1],
         hint: 'Wat werkt beter dan teruglezen? En wanneer kun je het best herhalen?',
         uitleg: 'Teruglezen werkt minder goed dan jezelf overhoren. En het is beter om te herhalen met steeds meer tijd ertussen.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Wat is de hoofdgedachte van de hele tekst?',
+        o: [{ t: 'Je onthoudt beter door slim herhalen, jezelf overhoren en goed slapen.', ok: 1 }, { t: 'Ebbinghaus leerde lange lijsten met verzonnen woorden uit zijn hoofd.', f: 'deel' }, { t: 'Als je iets één keer goed leert, vergeet je het nooit meer.', f: 'omgekeerd' }, { t: 'Je moet de avond voor een toets zo lang mogelijk opblijven.', f: 'eigen' }],
+        hint: 'De tekst geeft een paar tips. Welke keuze noemt ze samen?', uitleg: 'De tekst legt uit waarom je vergeet. Daarna geeft hij drie tips: herhalen met steeds meer tijd ertussen, jezelf overhoren en slapen.' },
       { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 4 op het woord dat een tegenstelling aangeeft.',
         ok: [[3, 3, 'maar']], al: 3,
         hint: 'Het kost moeite, en toch werkt het juist beter. Welk woord zet die twee tegenover elkaar?',
@@ -4907,6 +5039,9 @@ BL_TEKSTEN.push(
         o: [{ t: 'Hoe werkt een prik en wie heeft hem bedacht?', ok: 1 }, { t: 'Waarom doet een prik pijn en hoe lang duurt het?', f: 'eigen' }, { t: 'Hoe ontstaat mazelen en wat eet een koe?', f: 'eigen' }, { t: 'Waar woonde Jenner en wanneer stierf hij?', f: 'deel' }],
         bw: [0, 2], hint: 'Lees het einde van alinea 1.',
         uitleg: 'Alinea 1 eindigt met twee vragen: hoe werkt zo\'n prik, en wie heeft hem bedacht?' },
+      { vh: 'structuur', vorm: 'mc', v: 'Welke zin vat de hele tekst het best samen?',
+        o: [{ t: 'Jenner bedacht de eerste prik tegen pokken, en vaccins beschermen nu veel kinderen.', ok: 1 }, { t: 'Melkmeisjes met koepokken kregen bijna nooit pokken.', f: 'deel' }, { t: 'Vaccins maken je eerst een beetje ziek, zodat je daarna nooit meer ziek wordt.', f: 'omgekeerd' }, { t: 'Alle ziektes zijn nu over de hele wereld verdwenen.', f: 'eigen' }],
+        hint: 'De tekst begint bij Jenner en eindigt in Nederland. Waar gaat het over?', uitleg: 'De tekst vertelt hoe Jenner de eerste prik bedacht en hoe een vaccin werkt. Daardoor komen veel ziektes bijna niet meer voor.' },
       { vh: 'infereren', vorm: 'klik', doel: 'zin', v: 'Klik op de zin die Jenner op het idee bracht.',
         ok: [[1, 3]], al: 1,
         hint: 'Wat merkte Jenner op bij de melkmeisjes?',
@@ -4941,13 +5076,16 @@ BL_TEKSTEN.push(
       ['Ik vind dat sportclubs in hun kantine geen frisdrank meer zouden moeten verkopen.', 'Een kraan met lekker koud water is veel beter.']
     ],
     vragen: [
+      { vh: 'bewaken', vorm: 'wn', v: 'In appelsap "zonder toegevoegde suikers" zit geen suiker.', ok: 'niet', bw: [1, 2],
+        hint: 'Lees alinea 2. Waar komt de suiker in appelsap vandaan?',
+        uitleg: 'Er wordt geen suiker toegevoegd, maar er zit wel suiker in. Die zit van nature in de appels.' },
       { vh: 'structuur', vorm: 'klik', doel: 'zin', v: 'Klik op de vraag waar de tekst over gaat.',
         ok: [[0, 2]], al: 0,
         hint: 'Zoek in alinea 1 een zin met een vraagteken.',
         uitleg: 'De tekst gaat over hoeveel suiker er in je drinken zit. En over wat dat met je doet.' },
-      { vh: 'bewaken', vorm: 'wn', v: 'In appelsap "zonder toegevoegde suikers" zit geen suiker.', ok: 'niet', bw: [1, 2],
-        hint: 'Lees alinea 2. Waar komt de suiker in appelsap vandaan?',
-        uitleg: 'Er wordt geen suiker toegevoegd, maar er zit wel suiker in. Die zit van nature in de appels.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "tast je tanden aan" in alinea 3?',
+        o: [{ t: 'Maakt ze kapot', ok: 1 }, { t: 'Raakt je tanden aan', f: 'letterlijk' }, { t: 'Maakt je tanden wit', f: 'omgekeerd' }, { t: 'Poetst je tanden', f: 'eigen' }],
+        bw: [2, 1], hint: 'Bacteriën maken zuur van suiker. Is dat goed of slecht voor je tanden?', uitleg: 'Het zuur maakt je tanden langzaam kapot. Aantasten betekent hier: beschadigen.' },
       { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 2 staat: "Die suiker zit van nature in de appels". In welk drankje zit die suiker? Klik op dat woord.',
         ok: [[1, 2, 'appelsap']], al: 1,
         hint: 'Lees de zin ervoor. Over welk drankje gaat die zin?',
@@ -4966,7 +5104,10 @@ BL_TEKSTEN.push(
         uitleg: '"Ik vind dat sportclubs in hun kantine geen frisdrank meer zouden moeten verkopen." is een mening. Ook "veel beter" is wat de schrijver vindt.' },
       { vh: 'bewaken', vorm: 'wn', v: 'In een glas sinaasappelsap zit meer suiker dan in een glas appelsap.', ok: 'staat',
         hint: 'Welke drankjes worden in alinea 2 genoemd?',
-        uitleg: 'De tekst noemt cola en appelsap. Over sinaasappelsap staat niets.' }
+        uitleg: 'De tekst noemt cola en appelsap. Over sinaasappelsap staat niets.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Wat is de hoofdgedachte van de hele tekst?',
+        o: [{ t: 'In frisdrank en sap zit veel suiker, dus drink liever water.', ok: 1 }, { t: 'In een blikje cola zitten bijna negen suikerklontjes.', f: 'deel' }, { t: 'Appelsap is juist gezond, omdat de suiker van nature in de appels zelf zit.', f: 'omgekeerd' }, { t: 'Sportclubs moeten stoppen met het verkopen van snoep.', f: 'eigen' }],
+        hint: 'Wat is het probleem, en wat raadt de tekst aan?', uitleg: 'De tekst laat zien hoeveel suiker er in drinken zit en waarom dat slecht is. Het advies is vooral water te drinken.' }
     ] }
 );
 
@@ -6301,6 +6442,8 @@ BL_TEKSTEN.push(
       { vh: 'bewaken', vorm: 'wn', v: 'Op 21 december 2023 ging de Maeslantkering voor het eerst in zijn geschiedenis dicht.', ok: 'niet', bw: [0, 1],
         hint: 'Lees de tweede zin van alinea 1 goed.',
         uitleg: 'Het was de eerste keer sinds 2007. De kering was dus al eerder dicht geweest bij een storm.' },
+      { vh: 'woord', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 4 op het woord dat betekent: echt nodig.',
+        ok: [[3, 1, 'noodzakelijk']], al: 3, hint: 'Rijkswaterstaat noemt de sluiting vervelend, "maar" ook iets anders. Waarom moest de kering dicht?', uitleg: 'De sluiting was vervelend voor de schepen, maar hij moest gebeuren om Rotterdam te beschermen. Noodzakelijk betekent echt nodig.' },
       { vh: 'signaal', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 2 op de zin die een gevolg van harde wind noemt.',
         ok: [[1, 1], [1, 2]], al: 1,
         hint: 'Wat doet de wind met het zeewater?',
@@ -6318,7 +6461,10 @@ BL_TEKSTEN.push(
         uitleg: 'Er staat: "Een computer neemt die beslissing, niet een mens."' },
       { vh: 'bewaken', vorm: 'wn', v: 'Door storm Pia liep een deel van Rotterdam onder water.', ok: 'staat',
         hint: 'Zoek in de tekst of er ergens water binnenkwam.',
-        uitleg: 'De tekst zegt dat de kering dichtging en dat alles werkte. Of er ergens water binnenkwam, staat er niet.' }
+        uitleg: 'De tekst zegt dat de kering dichtging en dat alles werkte. Of er ergens water binnenkwam, staat er niet.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Welke zin vat de hele tekst het best samen?',
+        o: [{ t: 'Door storm Pia ging de Maeslantkering dicht om Rotterdam te beschermen.', ok: 1 }, { t: 'Tijdens de sluiting konden geen schepen naar de haven.', f: 'deel' }, { t: 'De Maeslantkering ging niet dicht, omdat de computer op het laatste moment een fout maakte.', f: 'omgekeerd' }, { t: 'De Maeslantkering gaat elke week een keer dicht.', f: 'eigen' }],
+        hint: 'Dit is een nieuwsbericht. Waar gaat het nieuws over, volgens de eerste alinea?', uitleg: 'Het nieuws staat in de eerste alinea: de kering ging door storm Pia dicht. De rest legt uit hoe de kering werkt.' }
     ] },
   { id: 'wat-b5', thema: 'water', niv: 5, nr: 5, soort: 'tabel', titel: 'Hoe hoog ligt Nederland?', struct: 'vergelijking',
     sam: 'Hoogtes in Nederland meet je ten opzichte van NAP, en ongeveer een kwart van het land ligt daaronder.',
@@ -6355,7 +6501,10 @@ BL_TEKSTEN.push(
         uitleg: 'Een kwart van het land ligt onder het NAP. Dat deel zou bij hoog water onder kunnen lopen.' },
       { vh: 'kritisch', vorm: 'wn', v: 'Alle hoogtes in de tabel staan er tot op de centimeter precies in.', ok: 'niet', bw: [4, 0],
         hint: 'Kijk naar de bron onder de tabel en naar de woorden in de tabel.',
-        uitleg: 'Onder de tabel staat "afgerond", en bij twee plekken staat "ongeveer". Alleen bij de polder staan centimeters.' }
+        uitleg: 'Onder de tabel staat "afgerond", en bij twee plekken staat "ongeveer". Alleen bij de polder staan centimeters.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Wat is de hoofdgedachte van de hele tekst?',
+        o: [{ t: 'Hoogtes meet je vanaf het NAP, en een kwart van het land ligt eronder.', ok: 1 }, { t: 'Het hoogste punt van Nederland is de Vaalserberg.', f: 'deel' }, { t: 'Bijna heel Nederland ligt hoog boven de zee, dus overstromen kan eigenlijk niet.', f: 'omgekeerd' }, { t: 'Met een laser kun je zien waar het gaat overstromen.', f: 'eigen' }],
+        hint: 'Welk begrip komt in bijna elke alinea terug?', uitleg: 'De tekst legt uit wat het NAP is en hoe je hoogtes meet. Ongeveer een kwart van het land ligt onder het NAP.' }
     ] },
   { id: 'wat-b6', thema: 'water', niv: 5, nr: 6, lang: true, titel: 'Van Zuiderzee tot IJsselmeer', struct: 'tijd',
     sam: 'Na de overstroming van 1916 werd de Zuiderzee met de Afsluitdijk afgesloten, en zo ontstonden het IJsselmeer en nieuwe polders.',
@@ -6393,7 +6542,10 @@ BL_TEKSTEN.push(
         uitleg: 'Voor de vissers verdween de haring, en daarmee hun werk. Dat is het nadeel van de afsluiting.' },
       { vh: 'bewaken', vorm: 'wn', v: 'Cornelis Lely heeft de afsluiting zelf nog meegemaakt.', ok: 'staat',
         hint: 'Zoek wat de tekst over Lely zegt.',
-        uitleg: 'De tekst zegt alleen dat Lely het plan uitrekende. Of hij 1932 nog meemaakte, staat er niet.' }
+        uitleg: 'De tekst zegt alleen dat Lely het plan uitrekende. Of hij 1932 nog meemaakte, staat er niet.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Welke zin vat de hele tekst het best samen?',
+        o: [{ t: 'De Zuiderzee werd afgesloten, en zo ontstonden het IJsselmeer en nieuwe polders.', ok: 1 }, { t: 'Op Urk leefden veel mensen van de visvangst.', f: 'deel' }, { t: 'De Zuiderzee bestaat nog steeds, omdat het plan van Lely nooit is doorgegaan.', f: 'omgekeerd' }, { t: 'Na de Afsluitdijk konden de vissers veel meer haring vangen.', f: 'eigen' }],
+        hint: 'Wat gebeurde er na de ramp van 1916? En wat ontstond er daardoor?', uitleg: 'Na de overstroming van 1916 werd het plan van Lely uitgevoerd. De Afsluitdijk sloot de Zuiderzee af. Zo ontstonden het IJsselmeer en nieuwe polders.' }
     ] },
 
   // ---------- Niveau 6: Sport en bewegen, tekst 4 tot en met 6 ----------
@@ -6411,6 +6563,9 @@ BL_TEKSTEN.push(
         o: [{ t: 'Ze staan steeds vooraan in de alinea.', ok: 1 }, { t: 'Ze staan tussen aanhalingstekens.', f: 'omgekeerd' }, { t: 'Ze staan helemaal aan het eind.', f: 'structuur' }, { t: 'Ze beginnen altijd met "Waarom".', f: 'deel' }],
         hint: 'Kijk naar de eerste zin van alinea 2 tot en met 5.',
         uitleg: 'Elke alinea begint met een vraag van de interviewer. Het antwoord van de sportarts staat erachter, tussen aanhalingstekens.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Welke zin vat de hele tekst het best samen?',
+        o: [{ t: 'Groeiende kinderen krijgen soms pijn, en dan kun je beter minder doen.', ok: 1 }, { t: 'Bij de knie heet het de ziekte van Osgood-Schlatter.', f: 'deel' }, { t: 'Bij pijn in je knie moet je juist extra hard doortrainen.', f: 'omgekeerd' }, { t: 'Kinderen die veel sporten, moeten helemaal stoppen tot ze volwassen zijn.', f: 'eigen' }],
+        hint: 'Kijk naar de titel. Wat is het advies van de sportarts?', uitleg: 'De sportarts legt uit dat de pijn door de groei komt. Haar advies: minder doen van wat pijn doet, en niet doorbijten.' },
       { vh: 'woord', vorm: 'klik', doel: 'zin', v: 'Klik op de zin die uitlegt wat groeischijven zijn.',
         ok: [[1, 2]], al: 1,
         hint: 'Zoek in alinea 2 een uitleg na een komma.',
@@ -6453,6 +6608,9 @@ BL_TEKSTEN.push(
         ok: [[2, 2]], al: 2,
         hint: 'Zoek een woord als "maar" of "toch".',
         uitleg: 'Ze verbeterde veel wereldrecords. "Toch" laat zien dat ze haar talent op de Spelen niet kon tonen. Dat kwam door de oorlog.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "menigte" in alinea 5?',
+        o: [{ t: 'Heel veel mensen', ok: 1 }, { t: 'Een paar goede vrienden', f: 'omgekeerd' }, { t: 'Een mooie koets', f: 'verkeerdeplek' }, { t: 'Een groot feest', f: 'eigen' }],
+        bw: [4, 2], hint: 'Fanny werd bij haar terugkomst toegejuicht. Door wie? Lees ook het woord "enorme".', uitleg: 'Bij haar terugkomst stonden heel veel mensen te juichen. Een menigte is een grote groep mensen bij elkaar.' },
       { vh: 'bewaken', vorm: 'wn', v: 'In Berlijn won Fanny een bronzen medaille.', ok: 'niet', bw: [1, 4],
         hint: 'Lees de laatste zin van alinea 2.',
         uitleg: 'Er staat: "Een medaille won ze daar niet." Ze kreeg wel een handtekening van Jesse Owens.' },
@@ -6460,6 +6618,9 @@ BL_TEKSTEN.push(
         ok: [[3, 1]], al: 3,
         hint: 'Lees alinea 4. Wat vonden veel mensen dat een moeder moest doen?',
         uitleg: 'Veel mensen vonden dat een moeder met twee kinderen thuis hoorde. Dat is een mening, geen feit.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Waar gaat de tekst vooral over?',
+        o: [{ t: 'Fanny won in 1948 als moeder vier keer goud, tegen alle verwachting in.', ok: 1 }, { t: 'Fanny kreeg van de stad Amsterdam een fiets cadeau.', f: 'deel' }, { t: 'Fanny stopte met sporten toen ze kinderen kreeg.', f: 'omgekeerd' }, { t: 'Fanny won in 1936 in Berlijn haar eerste gouden medaille op de honderd meter.', f: 'eigen' }],
+        hint: 'Wat maakte Fanny zo bijzonder? Lees alinea 4 en de laatste zin.', uitleg: 'Fanny won in 1948 vier gouden medailles. Veel mensen vonden dat een moeder van dertig thuis hoorde. Zij liet zien dat het wel kon.' },
       { vh: 'verwijzen', vorm: 'klik', doel: 'woord', streng: 1, v: 'In alinea 4 staat "volgens hen". Klik op het woord waar "hen" naar verwijst.',
         ok: [[3, 0, 'mensen']], al: 3,
         hint: 'Wie dachten dat haar beste tijd voorbij was?',
@@ -6504,9 +6665,14 @@ BL_TEKSTEN.push(
         o: [{ t: 'Om de buren tegemoet te komen', ok: 1 }, { t: 'Omdat ze zelf graag zitten', f: 'eigen' }, { t: 'Omdat het grasveld modderig is', f: 'verkeerdeplek' }, { t: 'Om de wethouder te bedanken', f: 'eigen' }],
         bw: [2, 3], hint: 'Lees alinea 3 helemaal. Over wie gaat die alinea?',
         uitleg: 'Alinea 3 gaat over de zorgen van de buren. De kinderen bedenken oplossingen, zoals bankjes en struiken, zodat de buren minder bezwaar hebben.' },
+      { vh: 'woord', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 4 op het woord dat betekent: een rondvraag.',
+        ok: [[3, 0, 'enquête']], al: 3, hint: 'Lees de zin erna. Wat weet de klas door de enquête?', uitleg: 'De klas vroeg alle 28 leerlingen of ze het veldje zouden gebruiken. Zo\'n rondvraag heet een enquête.' },
       { vh: 'bewaken', vorm: 'wn', v: 'De wethouder heeft al ja gezegd tegen het plan.', ok: 'staat',
         hint: 'Lees de laatste alinea. Wat vragen de kinderen aan het eind?',
-        uitleg: 'De kinderen vragen juist wat de wethouder van het plan vindt. Of de wethouder ja zegt, staat er niet.' }
+        uitleg: 'De kinderen vragen juist wat de wethouder van het plan vindt. Of de wethouder ja zegt, staat er niet.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Wat is de hoofdgedachte van de brief?',
+        o: [{ t: 'Groep 8 vraagt om een sportveldje, omdat kinderen te weinig plek hebben.', ok: 1 }, { t: 'Het grasveld aan de Lindelaan is na een regenbui een modderpoel.', f: 'deel' }, { t: 'Groep 8 wil dat de wethouder het grasveld weghaalt.', f: 'omgekeerd' }, { t: 'De buren willen graag een sportveldje waar kinderen tot laat in de avond lawaai maken.', f: 'eigen' }],
+        hint: 'Wat vraagt groep 8 in de eerste alinea? En waarom?', uitleg: 'In de eerste alinea staat de vraag: een sportveldje aan de Lindelaan. De rest van de brief geeft redenen en antwoorden op bezwaren.' }
     ] }
 );
 
@@ -6537,6 +6703,9 @@ BL_TEKSTEN.push(
         o: [{ t: 'Er staan feiten in, en hij wil niets verkopen.', ok: 1 }, { t: 'Hij is langer dan tekst A.', f: 'eigen' }, { t: 'Er staan meer uitroeptekens in.', f: 'omgekeerd' }, { t: 'Hij gaat over sporters.', f: 'deel' }],
         hint: 'Bedenk wie de tekst schreef en waarom.',
         uitleg: 'Tekst B geeft feiten met getallen en komt van een organisatie die niets verkoopt. Tekst A wil je het drankje laten kopen.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Welke zin vat beide teksten het best samen?',
+        o: [{ t: 'De reclame zegt dat energiedrank helpt, de uitleg raadt het kinderen af.', ok: 1 }, { t: 'In een blikje zit net zoveel cafeïne als in een kop koffie.', f: 'deel' }, { t: 'Beide teksten raden kinderen aan om energiedrank te drinken.', f: 'omgekeerd' }, { t: 'Sporters mogen van de scheidsrechter geen energiedrank drinken tijdens een wedstrijd.', f: 'eigen' }],
+        hint: 'Vergelijk de eerste twee alinea\'s met de laatste twee. Zeggen ze hetzelfde?', uitleg: 'De reclame belooft energie. De andere tekst legt uit wat er in zit en raadt het kinderen af. De teksten spreken elkaar tegen.' },
       { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 3 op het woord dat een tegenstelling aangeeft.',
         ok: [[2, 1, 'Maar']], al: 2,
         hint: 'De eerste zin zegt dat het snel lijkt te werken. Welk woord laat zien dat het anders zit?',
@@ -6583,7 +6752,10 @@ BL_TEKSTEN.push(
         uitleg: 'De organisatie telt iedereen die op een dag binnenkomt. De politie schat hoeveel mensen er tegelijk zijn. Daarom verschillen de getallen.' },
       { vh: 'bewaken', vorm: 'wn', v: 'Het Zomerfeest kostte de gemeente veel geld.', ok: 'staat',
         hint: 'Zoek in beide berichten iets over geld van de gemeente.',
-        uitleg: 'Geen van de twee berichten zegt iets over geld van de gemeente.' }
+        uitleg: 'Geen van de twee berichten zegt iets over geld van de gemeente.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Welke zin vat beide teksten het best samen?',
+        o: [{ t: 'De berichten noemen andere aantallen, omdat ze anders tellen.', ok: 1 }, { t: 'Twee mensen werden door de EHBO behandeld.', f: 'deel' }, { t: 'Beide berichten noemen precies hetzelfde aantal bezoekers op het plein.', f: 'omgekeerd' }, { t: 'De politie telde meer bezoekers dan de organisatie.', f: 'eigen' }],
+        hint: 'Welk getal staat in het eerste bericht, en welk in het tweede? Waarom verschillen ze?', uitleg: 'De organisatie spreekt van 30.000 en de politie van 12.000. Alinea 4 legt uit dat ze anders tellen.' }
     ] },
   { id: 'n5-med-6', thema: 'media', niv: 5, nr: 6, soort: 'twee', titel: 'Twee teksten over je telefoon', struct: 'vergelijking',
     sam: 'Een gedicht en een informatieve tekst laten op een andere manier zien dat je telefoon veel van je aandacht vraagt.',
@@ -6607,6 +6779,9 @@ BL_TEKSTEN.push(
       { vh: 'infereren', vorm: 'wn', v: 'In het gedicht zijn de thee en de hond vergeten.', ok: 'waar', bw: [1, 0],
         hint: 'Lees het tweede couplet. Wat gebeurt er met de thee en de hond?',
         uitleg: 'De thee is koud geworden en de hond wacht bij de deur. De dichter heeft ze vergeten door het scherm.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Wat hebben de twee teksten met elkaar gemeen?',
+        o: [{ t: 'Allebei laten ze zien dat je telefoon veel van je aandacht vraagt.', ok: 1 }, { t: 'Allebei vertellen ze dat de hond bij de deur wacht om naar buiten te gaan.', f: 'deel' }, { t: 'Allebei zeggen ze dat je telefoon je juist tijd bespaart.', f: 'omgekeerd' }, { t: 'Allebei raden ze aan om je telefoon weg te gooien.', f: 'eigen' }],
+        hint: 'Het gedicht vertelt het als een verhaal, de andere tekst legt uit. Waarover gaan ze allebei?', uitleg: 'In het gedicht blijft iemand steeds "nog één" berichtje kijken. De uitleg vertelt hoe apps je laten kijken. Allebei gaan ze over je aandacht.' },
       { vh: 'signaal', vorm: 'klik', doel: 'zin', v: 'Klik in tekst B, alinea 4, op de zin die een gevolg noemt.',
         ok: [[3, 3], [3, 5]], al: 3,
         hint: 'Welke zin vertelt wat er daarna met jou gebeurt?',
@@ -6635,6 +6810,9 @@ BL_TEKSTEN.push(
         o: [{ t: 'De schrijver gebruikt alleen eigen ervaringen.', ok: 1 }, { t: 'De schrijver heeft een gekke naam.', f: 'eigen' }, { t: 'Tekst A is korter.', f: 'eigen' }, { t: 'Tekst A gaat over oma.', f: 'deel' }],
         bw: [0, 1], hint: 'Waarop baseert Kookgek88 zijn mening? En waarop tekst B?',
         uitleg: 'Kookgek88 noemt alleen zijn eigen ervaring en die van zijn oma. Dat bewijst niet dat het voor iedereen veilig is. Tekst B geeft uitleg die voor alle producten geldt.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Welke zin vat beide teksten het best samen?',
+        o: [{ t: 'Het forum zegt dat alles na de datum kan, maar dat klopt alleen bij THT.', ok: 1 }, { t: 'In Nederland gooit iedereen per jaar ruim dertig kilo eten weg, dat is zonde.', f: 'deel' }, { t: 'Het forum en het Voedingscentrum zeggen precies hetzelfde.', f: 'omgekeerd' }, { t: 'Vers vlees kun je na de datum gewoon ruiken en proeven.', f: 'eigen' }],
+        hint: 'Vergelijk wat het forum zegt met alinea 3 en 4. Klopt het forum helemaal?', uitleg: 'Het forum zegt dat je alles na de datum kunt eten. Het Voedingscentrum zegt: bij THT vaak wel, bij TGT niet.' },
       { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in tekst A op een bewering zonder bewijs over fabrikanten.',
         ok: [[0, 2]], al: 0,
         hint: 'Wat zegt Kookgek88 over waarom er datums op staan?',
@@ -6676,6 +6854,9 @@ BL_TEKSTEN.push(
         ok: [[3, 3]], al: 3,
         hint: 'Lees het eind van recensie 2.',
         uitleg: 'Ruben schrijft: "Wie van natuurfilms houdt, zal wel genieten." Hij snapt dus dat anderen de film wel mooi kunnen vinden.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "het verhaal stelt weinig voor" in alinea 3?',
+        o: [{ t: 'Het is niet bijzonder', ok: 1 }, { t: 'Het verhaal is heel kort', f: 'eigen' }, { t: 'Het verhaal is te eng', f: 'eigen' }, { t: 'Het verhaal is heel spannend', f: 'omgekeerd' }],
+        bw: [2, 2], hint: 'Lees de zinnen erna. Wat wist de recensent al na een halfuur?', uitleg: 'De recensent wist al snel hoe het zat en wachtte daarna alleen nog. Het verhaal was dus niet bijzonder.' },
       { vh: 'infereren', vorm: 'wn', v: 'Ruben vond het geheim van het licht te makkelijk te raden.', ok: 'waar', bw: [2, 3],
         hint: 'Lees de vierde zin van alinea 3.',
         uitleg: 'Ruben wist al na een halfuur wie er achter het licht zat. Hij vond het dus te makkelijk.' },
@@ -6693,7 +6874,10 @@ BL_TEKSTEN.push(
       { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In recensie 1 staat "deze film". Klik op de titel van die film in alinea 1.',
         ok: [[0, 0, 'Vuurtoren']], al: 0,
         hint: 'De titel staat in de eerste zin.',
-        uitleg: 'De film heet De Vuurtoren. "Deze film" verwijst daarnaar.' }
+        uitleg: 'De film heet De Vuurtoren. "Deze film" verwijst daarnaar.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Welke zin vat beide recensies het best samen?',
+        o: [{ t: 'De ene recensent vindt de film spannend, de andere vindt hem saai.', ok: 1 }, { t: 'Allebei vinden ze de muziek van de film goed.', f: 'deel' }, { t: 'Allebei vinden ze de film veel te spannend en eng voor kinderen.', f: 'omgekeerd' }, { t: 'De film gaat over twee broers die een vuurtoren bouwen.', f: 'eigen' }],
+        hint: 'Lees het begin van beide recensies. Zijn ze het eens?', uitleg: 'De eerste recensent zat op het puntje van zijn stoel. De tweede vond het verhaal voorspelbaar en te lang. Over de muziek zijn ze het wel eens.' }
     ] },
   { id: 'n6-med-6', thema: 'media', niv: 6, nr: 6, soort: 'twee', titel: 'Maakt chocola slim?', struct: 'vergelijking',
     sam: 'Een pakkende kop zegt dat chocola slim maakt, maar het echte onderzoek was klein, kort en betaald door een chocolademaker.',
@@ -6732,7 +6916,10 @@ BL_TEKSTEN.push(
       { vh: 'structuur', vorm: 'klik', doel: 'zin', v: 'Klik op de zin die de conclusie van tekst B geeft.',
         ok: [[4, 2], [4, 1]], al: 4,
         hint: 'Zoek de laatste alinea. Welke zin vat het samen?',
-        uitleg: '"Van chocola maakt slim is dus geen sprake." Het woord "dus" laat zien dat dit de conclusie is.' }
+        uitleg: '"Van chocola maakt slim is dus geen sprake." Het woord "dus" laat zien dat dit de conclusie is.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Wat is de hoofdgedachte van de hele tekst?',
+        o: [{ t: 'De kop zegt dat chocola slim maakt, maar het onderzoek laat dat niet zien.', ok: 1 }, { t: 'Aan het onderzoek deden maar dertig volwassenen mee, en geen kinderen.', f: 'deel' }, { t: 'Wetenschappers hebben met een groot onderzoek bewezen dat kinderen slimmer worden van chocola.', f: 'omgekeerd' }, { t: 'Je mag geen berichten over chocola meer delen.', f: 'eigen' }],
+        hint: 'Vergelijk de eerste alinea met de laatste. Wat zegt de schrijver over de kop?', uitleg: 'De kop belooft dat chocola slim maakt. De schrijver laat zien dat het onderzoek klein was. "Chocola maakt slim" klopt dus niet.' }
     ] }
 );
 
@@ -7438,7 +7625,10 @@ BL_TEKSTEN.push(
         ok: [[2, 3, 'steen']], al: 2, hint: 'Zoek het woord na "als".', uitleg: 'De vlieger viel als een steen. Dat betekent: recht en snel naar beneden.' },
       { vh: 'infereren', vorm: 'mc', v: 'Waarom is de vlieger belangrijk in dit verhaal?',
         o: [{ t: 'Door de vlieger leert Mira iemand kennen', ok: 1 }, { t: 'Mira krijgt de vlieger van Lisa', f: 'tegen' }, { t: 'De vlieger gaat kapot in de regen', f: 'tegen' }],
-        bw: [3, 4], hint: 'Wat gebeurt er na het helpen met de vlieger?', uitleg: 'Door de vlieger komen Mira en Ruben aan de praat. Zo krijgt Mira een vriend.' }
+        bw: [3, 4], hint: 'Wat gebeurt er na het helpen met de vlieger?', uitleg: 'Door de vlieger komen Mira en Ruben aan de praat. Zo krijgt Mira een vriend.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Waar gaat het verhaal vooral over?',
+        o: [{ t: 'Mira is na de verhuizing eenzaam, maar door Ruben voelt ze zich beter.', ok: 1 }, { t: 'Mira ziet meteen wat er mis is met de vlieger. De staart is te kort.', f: 'deel' }, { t: 'Mira is blij in de nieuwe stad en mist haar oude klas helemaal niet.', f: 'omgekeerd' }, { t: 'Mira gaat terug naar Utrecht, omdat Lisa haar mist.', f: 'eigen' }],
+        hint: 'Vergelijk hoe Mira zich op maandag voelt met hoe ze zich op zondag voelt.', uitleg: 'Op maandag voelt Mira zich alleen. Door de vlieger leert ze Ruben kennen. Op zondag denkt ze: misschien wordt deze stad toch nog wat.' }
     ] },
   { id: 'lit-5-2', thema: 'verhalen', niv: 5, nr: 2, titel: 'De brug', soort: 'verhaal', struct: 'probleem',
     sam: 'Thijs wordt door oudere jongens uitgedaagd om van een hoge brug in het kanaal te springen en moet kiezen tussen erbij horen en zijn eigen gevoel.',
@@ -7463,7 +7653,10 @@ BL_TEKSTEN.push(
         ok: [[4, 0], [4, 1]], al: 4, hint: 'Lees alinea 5. Wat doet en zegt Thijs?', uitleg: 'Thijs klimt terug en zegt: "Ik doe het niet." Hij springt niet.' },
       { vh: 'infereren', vorm: 'mc', v: 'Waarom eindigt het verhaal bij het zwembad "waar je zeker weet hoe diep het is"?',
         o: [{ t: 'Het laat zien dat Thijs verstandig koos', ok: 1 }, { t: 'Het zwembad is dichterbij dan het kanaal', f: 'eigen' }, { t: 'Kevin gaat ook mee naar het zwembad', f: 'tegen' }],
-        bw: [4, 6], hint: 'Denk aan de vragen die Thijs op de reling had.', uitleg: 'Thijs wist niet hoe diep het kanaal was. In het zwembad weet je dat wel. Zijn keuze was dus slim.' }
+        bw: [4, 6], hint: 'Denk aan de vragen die Thijs op de reling had.', uitleg: 'Thijs wist niet hoe diep het kanaal was. In het zwembad weet je dat wel. Zijn keuze was dus slim.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Waar gaat het verhaal vooral over?',
+        o: [{ t: 'Thijs durft nee te zeggen tegen de oudere jongens.', ok: 1 }, { t: 'Op de heetste dag springen jongens van de oude spoorbrug.', f: 'deel' }, { t: 'Thijs springt van de brug, zodat de jongens hem niet meer uitlachen.', f: 'omgekeerd' }, { t: 'Thijs en Jesse krijgen ruzie, omdat Jesse niet wil zwemmen.', f: 'eigen' }],
+        hint: 'Wat moet Thijs kiezen? En wat kiest hij aan het eind?', uitleg: 'Thijs wordt uitgedaagd om te springen. Hij is bang en kiest ervoor om het niet te doen. Hij kijkt Kevin recht aan.' }
     ] },
   { id: 'lit-5-3', thema: 'verhalen', niv: 5, nr: 3, titel: 'De laatste wedstrijd', soort: 'verhaal', struct: 'tijd',
     sam: 'Tijdens een belangrijke hockeywedstrijd denkt Fatima terug aan haar overleden trainer, en die herinnering geeft haar de moed om de beslissende strafbal te nemen.',
@@ -7474,18 +7667,21 @@ BL_TEKSTEN.push(
       ['Fatima knippert met haar ogen.', 'Ze is terug op het hockeyveld.', 'Ze kijkt niet meer naar de keeper.', 'Ze kijkt naar de linkerhoek van het doel, laag bij de grond.'],
       ['Ze haalt uit.', 'De bal glijdt langs de uitgestoken stick van de keeper, precies in de hoek.', 'Het fluitsignaal gaat en haar teamgenoten springen op haar.', 'Fatima kijkt omhoog naar de grijze lucht.', '"Dank je, Henk", fluistert ze.']],
     vragen: [
-      { vh: 'structuur', vorm: 'klik', doel: 'zin', v: 'Bij welke zin springt het verhaal terug in de tijd? Klik erop.',
-        ok: [[1, 2]], al: 1, hint: 'Lees alinea 2. Hoe oud is Fatima ineens?', uitleg: 'Ineens is Fatima weer acht jaar oud. Daar begint een herinnering.' },
       { vh: 'woord', vorm: 'mc', v: 'Er staat: "alsof iemand de radio lager zet". Wat bedoelt de schrijver?',
         o: [{ t: 'Fatima hoort het publiek bijna niet meer', ok: 1 }, { t: 'Er staat een radio langs het veld', f: 'letterlijk' }, { t: 'Het publiek gaat naar huis', f: 'tegen' }],
         bw: [1, 1], hint: 'Wat gebeurt er met het geluid als je de radio lager zet?', uitleg: 'Fatima concentreert zich zo goed dat ze het publiek bijna niet meer hoort.' },
+      { vh: 'structuur', vorm: 'klik', doel: 'zin', v: 'Bij welke zin springt het verhaal terug in de tijd? Klik erop.',
+        ok: [[1, 2]], al: 1, hint: 'Lees alinea 2. Hoe oud is Fatima ineens?', uitleg: 'Ineens is Fatima weer acht jaar oud. Daar begint een herinnering.' },
       { vh: 'bewaken', vorm: 'wn', v: 'Trainer Henk staat langs het veld bij de wedstrijd.', ok: 'niet', bw: [2, 5],
         hint: 'Lees alinea 3. Wat is er met Henk gebeurd?', uitleg: 'Henk is vorig jaar overleden. Hij kan niet bij de wedstrijd zijn.' },
       { vh: 'infereren', vorm: 'klik', doel: 'zin', v: 'Welke zin laat zien dat Fatima de tip van Henk opvolgt? Klik erop.',
         ok: [[3, 2], [3, 3]], al: 3, hint: 'Lees alinea 4. Waar kijkt Fatima naar?', uitleg: 'Fatima kijkt niet naar de keeper, maar naar de hoek. Dat was de tip van Henk.' },
       { vh: 'infereren', vorm: 'mc', v: 'Waarom staat de herinnering aan Henk midden in de wedstrijd?',
         o: [{ t: 'De herinnering helpt Fatima op het moeilijkste moment', ok: 1 }, { t: 'De schrijver wil uitleggen hoe hockey werkt', f: 'eigen' }, { t: 'Fatima is de wedstrijd even vergeten', f: 'letterlijk' }],
-        hint: 'Wat doet Fatima met wat Henk zei?', uitleg: 'Fatima denkt aan Henk vlak voor de strafbal. Zijn tip geeft haar moed.' }
+        hint: 'Wat doet Fatima met wat Henk zei?', uitleg: 'Fatima denkt aan Henk vlak voor de strafbal. Zijn tip geeft haar moed.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Waar gaat het verhaal vooral over?',
+        o: [{ t: 'Door een tip van haar trainer durft Fatima de strafbal te nemen.', ok: 1 }, { t: 'Bij het afscheid van Henk stond het team met de sticks omhoog.', f: 'deel' }, { t: 'Fatima mist de strafbal, omdat ze aan Henk denkt.', f: 'omgekeerd' }, { t: 'Fatima wil niet meer hockeyen, omdat Henk er niet meer is.', f: 'eigen' }],
+        hint: 'Aan wie denkt Fatima vlak voor de strafbal? En wat doet ze daarna?', uitleg: 'Fatima is zenuwachtig. Dan denkt ze aan de tip van Henk. Ze kijkt naar de hoek en scoort.' }
     ] },
   { id: 'lit-5-4', thema: 'verhalen', niv: 5, nr: 4, titel: 'Een klein leugentje', soort: 'verhaal', struct: 'oorzaak',
     sam: 'Daan liegt dat hij een beroemde voetballer kent, de leugen wordt steeds groter, en uiteindelijk vertelt hij de waarheid en merkt dat dat opluchting geeft.',
@@ -7509,7 +7705,10 @@ BL_TEKSTEN.push(
       { vh: 'structuur', vorm: 'klik', doel: 'zin', v: 'Aan welke zin zie je dat Daan zich aan het eind beter voelt? Klik erop.',
         ok: [[4, 3]], al: 4, hint: 'Wat gebeurt er met de steen in zijn buik?', uitleg: 'De steen in zijn buik verdwijnt. Daan is opgelucht.' },
       { vh: 'bewaken', vorm: 'wn', v: 'Uit het verhaal blijkt dat de oom van Daan de aanvoerder wel kent.', ok: 'niet', bw: [3, 2],
-        hint: 'Wat zegt Daan na school tegen de juf?', uitleg: 'Daan zegt zelf dat zijn oom de aanvoerder niet kent. Alles was verzonnen.' }
+        hint: 'Wat zegt Daan na school tegen de juf?', uitleg: 'Daan zegt zelf dat zijn oom de aanvoerder niet kent. Alles was verzonnen.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Waar gaat het verhaal vooral over?',
+        o: [{ t: 'Daans leugen groeit, en de waarheid vertellen lucht hem op.', ok: 1 }, { t: 'Juf Petra vraagt of Daans oom in de klas wil komen.', f: 'deel' }, { t: 'Daan blijft liegen, en niemand komt erachter.', f: 'omgekeerd' }, { t: 'Daans oom komt in de klas vertellen over de aanvoerder van Oranje.', f: 'eigen' }],
+        hint: 'Hoe begint het, en hoe voelt Daan zich aan het eind?', uitleg: 'Daan verzint iets en de leugen groeit. Hij voelt een steen in zijn buik. Als hij de waarheid vertelt, verdwijnt die steen.' }
     ] },
   { id: 'lit-5-5', thema: 'verhalen', niv: 5, nr: 5, titel: 'Het licht in de vuurtoren', soort: 'verhaal', struct: 'tijd',
     sam: 'Op een eiland zorgt Ella voor de vuurtoren als haar opa ziek is, en ze ontdekt in een stormnacht hoe belangrijk het licht is voor een vissersboot.',
@@ -7520,18 +7719,21 @@ BL_TEKSTEN.push(
       ['Ze volgt de instructies één voor één.', 'Klep openmaken.', 'Schakelaar omzetten.', 'Even gebeurt er niets.', 'Dan zoemt de motor en begint de grote lamp te draaien.', 'Een bundel licht zwaait over het zwarte water.'],
       ['Door de verrekijker ziet Ella een klein bootje tussen de golven.', 'Het draait langzaam bij en vaart weg van de rotsen.', 'De volgende ochtend staat er een visser aan de deur met een emmer verse makreel.', '"Voor wie het licht aandeed", zegt hij.', 'Opa kijkt Ella vanuit zijn bed trots aan.']],
     vragen: [
-      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Waarom moet Ella vanavond zelf naar boven? Klik op de zin die dat uitlegt.',
-        ok: [[1, 0]], al: 1, hint: 'Lees de eerste zin van alinea 2.', uitleg: 'Opa ligt met hoge koorts in bed. Hij kan niet naar boven.' },
       { vh: 'woord', vorm: 'mc', v: 'Wat betekent "Buiten giert de wind om de toren"?',
         o: [{ t: 'De wind waait hard en maakt veel lawaai', ok: 1 }, { t: 'De wind is helemaal gaan liggen', f: 'omgekeerd' }, { t: 'De wind blaast de toren omver', f: 'tegen' }],
         bw: [1, 2], hint: 'Kijk ook naar de regen in de zin erna.', uitleg: 'Gieren is een hoog, hard geluid. Het stormt.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Waarom moet Ella vanavond zelf naar boven? Klik op de zin die dat uitlegt.',
+        ok: [[1, 0]], al: 1, hint: 'Lees de eerste zin van alinea 2.', uitleg: 'Opa ligt met hoge koorts in bed. Hij kan niet naar boven.' },
       { vh: 'bewaken', vorm: 'wn', v: 'Ella wist al precies hoe de lamp werkte.', ok: 'niet', bw: [2, 3],
         hint: 'Wat vindt Ella boven?', uitleg: 'Ella vindt het boekje van opa met alle stappen. Ze moest het nog leren.' },
       { vh: 'infereren', vorm: 'klik', doel: 'zin', v: 'Aan welke zin zie je dat het licht een boot heeft geholpen? Klik erop.',
         ok: [[4, 1], [4, 3]], al: 4, hint: 'Lees alinea 5. Wat doet het bootje?', uitleg: 'Het bootje vaart weg van de rotsen. Dankzij het licht ziet de visser waar het gevaarlijk is.' },
       { vh: 'infereren', vorm: 'mc', v: 'Waarom kijkt opa aan het eind trots?',
         o: [{ t: 'Ella heeft alleen een moeilijke, belangrijke taak gedaan', ok: 1 }, { t: 'Opa is weer helemaal beter', f: 'tegen' }, { t: 'De visser brengt vis voor opa', f: 'deel' }],
-        bw: [4, 3], hint: 'Wat zegt de visser over wie het licht aandeed?', uitleg: 'Ella deed het licht aan en hielp zo de visser. Opa is trots op haar.' }
+        bw: [4, 3], hint: 'Wat zegt de visser over wie het licht aandeed?', uitleg: 'Ella deed het licht aan en hielp zo de visser. Opa is trots op haar.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Waar gaat het verhaal vooral over?',
+        o: [{ t: 'Ella steekt zelf de lamp aan en redt zo een boot.', ok: 1 }, { t: 'Ella vindt boven het boekje met de stappen van opa.', f: 'deel' }, { t: 'Ella durft niet naar boven en de boot loopt op de rotsen.', f: 'omgekeerd' }, { t: 'Ella en opa gaan samen vissen op zee in een storm.', f: 'eigen' }],
+        hint: 'Wat doet Ella in de stormnacht? En wat gebeurt er door haar?', uitleg: 'Opa is ziek, dus Ella klimt zelf naar de lamp. Door het licht vaart een bootje weg van de rotsen.' }
     ] },
   { id: 'lit-5-6', thema: 'verhalen', niv: 5, nr: 6, titel: 'Trekvogels', soort: 'gedicht', struct: 'vergelijking',
     sam: 'In het gedicht vergelijkt een kind dat moet verhuizen zichzelf met trekvogels, die ook vertrekken en ergens anders een nieuw thuis vinden.',
@@ -7554,7 +7756,10 @@ BL_TEKSTEN.push(
         ok: [[4, 0], [4, 1], [4, 2], [4, 3]], al: 4, hint: 'Lees couplet 5. Hoe vliegen de ganzen?', uitleg: 'Ganzen vliegen nooit alleen. Het kind ook niet. Dat geeft moed.' },
       { vh: 'infereren', vorm: 'mc', v: 'Hoe verandert het gevoel van het kind in het gedicht?',
         o: [{ t: 'Van onzeker naar opgelucht', ok: 1 }, { t: 'Van blij naar boos', f: 'eigen' }, { t: 'Het gevoel blijft steeds hetzelfde', f: 'eigen' }],
-        hint: 'Vergelijk couplet 4 met het laatste couplet.', uitleg: 'Eerst weet het kind niet hoe het zal zijn. Aan het eind voelt het zich licht.' }
+        hint: 'Vergelijk couplet 4 met het laatste couplet.', uitleg: 'Eerst weet het kind niet hoe het zal zijn. Aan het eind voelt het zich licht.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Waar gaat het gedicht vooral over?',
+        o: [{ t: 'Een kind moet verhuizen en voelt zich net een trekvogel.', ok: 1 }, { t: 'In de herfst vliegen ganzen in een lange rij voorbij.', f: 'deel' }, { t: 'Een kind wil niet verhuizen en blijft gewoon in zijn oude huis.', f: 'omgekeerd' }, { t: 'Een kind krijgt een gans als huisdier in het nieuwe huis.', f: 'eigen' }],
+        hint: 'Over wie gaat het vanaf strofe 3? Met wie vergelijkt het kind zich?', uitleg: 'Het kind moet verhuizen. Het vergelijkt zich met de ganzen, die ook vertrekken en samen vliegen.' }
     ] }
 );
 
@@ -7574,13 +7779,19 @@ BL_TEKSTEN.push(
         bw: [0, 2], hint: 'Wat weten de kinderen echt over de man? En wat bedenken ze erbij?', uitleg: 'De kinderen weten bijna niets van de man. Ze verzinnen er zelf verhalen bij.' },
       { vh: 'infereren', vorm: 'klik', doel: 'zin', v: 'Welke zin laat zien dat Nova anders is dan de andere kinderen? Klik erop.',
         ok: [[2, 2], [2, 4]], al: 2, hint: 'Lees alinea 3. Wat doen de anderen, en wat doet Nova?', uitleg: 'De anderen rennen weg, maar Nova blijft staan.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "echtgenote" in alinea 5?',
+        o: [{ t: 'De vrouw met wie hij getrouwd was', ok: 1 }, { t: 'Zijn dochter', f: 'eigen' }, { t: 'Zijn buurvrouw', f: 'eigen' }, { t: 'Zijn oude collega bij het vliegveld', f: 'eigen' }],
+        bw: [4, 3], hint: 'Lees de zinnen erna. Van wie was de jas, en waarom draagt hij hem nog?', uitleg: 'De jas was van haar, en hij draagt hem nog omdat hij haar mist. Een echtgenote is de vrouw met wie je getrouwd bent.' },
       { vh: 'bewaken', vorm: 'wn', v: 'De buurman is nog steeds piloot.', ok: 'niet', bw: [4, 1],
         hint: 'Lees alinea 5. Wat antwoordt de man?', uitleg: 'De man zegt "Was". Hij is gestopt omdat hij niet meer goed kan zien.' },
       { vh: 'infereren', vorm: 'klik', doel: 'zin', v: 'Waarom draagt de man altijd dezelfde jas? Klik op de zin die het uitlegt.',
         ok: [[4, 5]], al: 4, hint: 'Lees de laatste zin van alinea 5.', uitleg: 'De jas was van zijn overleden vrouw. Zo voelt hij haar nog dichtbij.' },
       { vh: 'infereren', vorm: 'mc', v: 'Wat zegt de laatste zin van het verhaal over Nova?',
         o: [{ t: 'Ze wil dat de anderen de buurman ook leren kennen', ok: 1 }, { t: 'Ze wil haar voetbal aan Bas en Lina laten zien', f: 'eigen' }, { t: 'Ze durft niet meer alleen naar de buurman', f: 'tegen' }],
-        bw: [5, 2], hint: 'Wat weet Nova nu wat Bas en Lina nog niet weten?', uitleg: 'Nova weet nu dat de man aardig en eenzaam is. Ze wil dat haar vrienden dat ook zien.' }
+        bw: [5, 2], hint: 'Wat weet Nova nu wat Bas en Lina nog niet weten?', uitleg: 'Nova weet nu dat de man aardig en eenzaam is. Ze wil dat haar vrienden dat ook zien.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Waar gaat het verhaal vooral over?',
+        o: [{ t: 'De buurman lijkt eng, maar Nova ontdekt dat hij eenzaam is.', ok: 1 }, { t: 'Nova kreeg haar voetbal van haar oma cadeau.', f: 'deel' }, { t: 'Nova ontdekt dat de buurman echt een spion is.', f: 'omgekeerd' }, { t: 'De buurman pakt de voetbal af en geeft hem nooit meer terug.', f: 'eigen' }],
+        hint: 'Wat denken de kinderen eerst? Wat ontdekt Nova als ze aanbelt?', uitleg: 'Eerst verzinnen de kinderen enge verhalen. Nova belt aan en hoort dat hij zijn vrouw mist. Hij is niet eng, maar eenzaam.' }
     ] },
   { id: 'lit-6-2', thema: 'verhalen', niv: 6, nr: 2, titel: 'Het horloge', soort: 'verhaal', struct: 'tijd',
     sam: 'Jonas krijgt het oude horloge van zijn overleden opa, dat steeds stilstaat, en leert van zijn vader dat je het elke dag moet opwinden, net als een herinnering.',
@@ -7591,18 +7802,21 @@ BL_TEKSTEN.push(
       ['Papa neemt het horloge rustig van hem over.', 'Hij draait aan het kleine knopje aan de zijkant, een paar keer heen en weer.', 'Onmiddellijk begint het weer te tikken.', '"Dit is een opwindhorloge", legt hij uit.', '"Het heeft geen batterij. Je moet het elke ochtend een beetje aandacht geven, anders stopt het."'],
       ['Sindsdien begint Jonas elke ochtend met hetzelfde ritueel.', 'Tandenpoetsen, aankleden en dan twintig keer draaien aan het knopje.', 'Soms vertelt hij opa ondertussen in gedachten wat hij vandaag allemaal gaat doen.', 'Het horloge is nog steeds te groot.', 'Maar Jonas groeit, en ooit past het precies.']],
     vragen: [
-      { vh: 'woord', vorm: 'klik', doel: 'woord', v: 'In alinea 3 staat dat Jonas bang is dat hij iets heeft verknoeid. Klik op het woord dat dat zegt.',
-        ok: [[2, 4, 'verpest']], al: 2, hint: 'Lees de laatste zin van alinea 3.', uitleg: 'Jonas is bang dat hij het horloge heeft verpest. Dat betekent: kapotgemaakt of verknoeid.' },
       { vh: 'structuur', vorm: 'mc', v: 'Wat gebeurt er in alinea 2?',
         o: [{ t: 'Jonas denkt terug aan momenten met opa', ok: 1 }, { t: 'Jonas gaat met opa naar de schuur', f: 'letterlijk' }, { t: 'Papa vertelt over vroeger', f: 'tegen' }],
         bw: [1, 1], hint: 'Is opa er echt bij, of denkt Jonas aan hem?', uitleg: 'Opa is overleden. Door het tikken denkt Jonas terug aan hoe opa was.' },
+      { vh: 'woord', vorm: 'klik', doel: 'woord', v: 'In alinea 3 staat dat Jonas bang is dat hij iets heeft verknoeid. Klik op het woord dat dat zegt.',
+        ok: [[2, 4, 'verpest']], al: 2, hint: 'Lees de laatste zin van alinea 3.', uitleg: 'Jonas is bang dat hij het horloge heeft verpest. Dat betekent: kapotgemaakt of verknoeid.' },
       { vh: 'bewaken', vorm: 'wn', v: 'Het horloge stopte omdat de batterij leeg was.', ok: 'niet', bw: [3, 4],
         hint: 'Lees alinea 4. Wat zegt papa over een batterij?', uitleg: 'Het horloge heeft geen batterij. Je moet het opwinden.' },
       { vh: 'infereren', vorm: 'klik', doel: 'zin', v: 'Welke zin laat zien dat het opwinden ook een manier is om opa te herinneren? Klik erop.',
         ok: [[4, 2]], al: 4, hint: 'Lees alinea 5. Wat doet Jonas tijdens het draaien?', uitleg: 'Tijdens het opwinden vertelt Jonas opa in gedachten over zijn dag. Zo blijft opa dichtbij.' },
       { vh: 'infereren', vorm: 'mc', v: 'De laatste zin is: "Maar Jonas groeit, en ooit past het precies." Wat kan dat ook betekenen?',
         o: [{ t: 'Jonas wordt later een beetje zoals opa', ok: 1 }, { t: 'Jonas koopt later een kleiner horloge', f: 'eigen' }, { t: 'Het horloge wordt later groter', f: 'letterlijk' }],
-        bw: [4, 4], hint: 'Denk aan wat het horloge voor Jonas betekent.', uitleg: 'Het horloge staat voor opa. Als het past, is Jonas gegroeid, misschien wel net zoals opa.' }
+        bw: [4, 4], hint: 'Denk aan wat het horloge voor Jonas betekent.', uitleg: 'Het horloge staat voor opa. Als het past, is Jonas gegroeid, misschien wel net zoals opa.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Waar gaat het verhaal vooral over?',
+        o: [{ t: 'Door het horloge op te winden denkt Jonas elke dag aan opa.', ok: 1 }, { t: 'Op het horloge zit een versleten leren bandje.', f: 'deel' }, { t: 'Jonas gooit het horloge weg, omdat het kapot is.', f: 'omgekeerd' }, { t: 'Jonas koopt een nieuwe batterij voor het horloge van opa.', f: 'eigen' }],
+        hint: 'Wat doet Jonas aan het eind elke ochtend? En aan wie denkt hij dan?', uitleg: 'Jonas windt het horloge elke ochtend op. Ondertussen praat hij in gedachten met opa. Zo blijft opa dichtbij.' }
     ] },
   { id: 'lit-6-3', thema: 'verhalen', niv: 6, nr: 3, titel: 'De perfecte foto', soort: 'verhaal', struct: 'probleem',
     sam: 'Liam wint bijna een fotowedstrijd met een bewerkte foto, maar besluit eerlijk te zijn, en een andere, echte foto blijkt uiteindelijk meer waard.',
@@ -7616,8 +7830,14 @@ BL_TEKSTEN.push(
       { vh: 'infereren', vorm: 'mc', v: 'Waarom bewerkt Liam zijn foto?',
         o: [{ t: 'Hij vindt zijn echte foto\'s niet bijzonder genoeg', ok: 1 }, { t: 'De wedstrijd vraagt om bewerkte foto\'s', f: 'tegen' }, { t: 'Zijn camera is kapotgegaan', f: 'eigen' }],
         bw: [0, 3], hint: 'Lees de laatste zin van alinea 1.', uitleg: 'Geen van zijn foto\'s is bijzonder genoeg. Daarom maakt hij er een mooiere van.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "Hij trekt zijn foto terug" in alinea 4?',
+        o: [{ t: 'Hij doet niet meer mee met die foto', ok: 1 }, { t: 'Hij maakt de foto nog een keer opnieuw', f: 'eigen' }, { t: 'Hij haalt de foto van het hek in de tuin', f: 'letterlijk' }, { t: 'Hij stuurt de foto nog een keer in', f: 'omgekeerd' }],
+        bw: [3, 2], hint: 'Lees de zin ervoor. Wat vertelt Liam eerlijk in zijn mail?', uitleg: 'Liam vertelt dat de vogel nep is. Daarom wil hij niet meer meedoen met die foto. Dat heet je foto terugtrekken.' },
       { vh: 'infereren', vorm: 'klik', doel: 'zin', v: 'Welke zin laat zien dat je een foto niet altijd kunt vertrouwen? Klik erop.',
         ok: [[1, 1], [1, 3]], al: 1, hint: 'Lees alinea 2. Wat zegt de tekst over of het opvalt?', uitleg: 'Niemand zou zien dat het nep is. Een foto kan dus echt lijken terwijl hij bewerkt is.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Waar gaat het verhaal vooral over?',
+        o: [{ t: 'Liam kiest voor eerlijkheid, en dat wordt beloond.', ok: 1 }, { t: 'Liam fotografeert mieren, paddenstoelen en een spin in de dauw.', f: 'deel' }, { t: 'Liam wint de camera met zijn foto van de ijsvogel.', f: 'omgekeerd' }, { t: 'Liam leert met een app mooie foto\'s maken voor de krant.', f: 'eigen' }],
+        hint: 'Wat doet Liam op vrijdagavond? En wat gebeurt er op zaterdag?', uitleg: 'Liam vertelt eerlijk dat de ijsvogel nep is. Hij stuurt een echte foto. Die krijgt een prijs voor eerlijkheid en geduld.' },
       { vh: 'infereren', vorm: 'klik', doel: 'zin', v: 'Aan welke zin zie je dat Liam zich schuldig voelt? Klik erop.',
         ok: [[2, 3], [2, 4]], al: 2, hint: 'Lees alinea 3. Hoe reageert Liam op het telefoontje?', uitleg: 'Liam wordt misselijk. Hij weet dat hij iets oneerlijks heeft gedaan.' },
       { vh: 'bewaken', vorm: 'wn', v: 'Liam wint de eerste prijs van de wedstrijd.', ok: 'niet', bw: [3, 2],
@@ -7649,7 +7869,10 @@ BL_TEKSTEN.push(
         ok: [[4, 4]], al: 4, hint: 'Lees de laatste zin van het verhaal.', uitleg: 'Mama knipoogt naar papa. Ze wisten al dat de dag zo zou eindigen.' },
       { vh: 'infereren', vorm: 'mc', v: 'Wat leren Roos en Tim van Omgekeerde Dag?',
         o: [{ t: 'Sommige regels zijn er met een goede reden', ok: 1 }, { t: 'Je moet nooit pannenkoeken eten', f: 'eigen' }, { t: 'Ouders mogen nooit op de bank zitten', f: 'eigen' }],
-        bw: [4, 3], hint: 'Wat zegt Tim aan het eind?', uitleg: 'Tim zegt dat er regels zijn die ze moeten houden. Ze snappen nu waarom die regels er zijn.' }
+        bw: [4, 3], hint: 'Wat zegt Tim aan het eind?', uitleg: 'Tim zegt dat er regels zijn die ze moeten houden. Ze snappen nu waarom die regels er zijn.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Waar gaat het verhaal vooral over?',
+        o: [{ t: 'Roos en Tim merken dat sommige regels toch handig zijn.', ok: 1 }, { t: 'Op Omgekeerde Dag is het ontbijt pannenkoeken met slagroom.', f: 'deel' }, { t: 'Roos en Tim vinden hun eigen regels de hele dag geweldig.', f: 'omgekeerd' }, { t: 'Papa en mama maken op 1 april extra strenge regels.', f: 'eigen' }],
+        hint: 'Lees wat Tim aan het eind zegt. Wat hebben de kinderen geleerd?', uitleg: 'De kinderen bepalen de regels, maar het gaat steeds mis. Aan het eind zegt Tim dat ze sommige regels beter kunnen houden.' }
     ] },
   { id: 'lit-6-5', thema: 'verhalen', niv: 6, nr: 5, titel: 'Het eiland', soort: 'verhaal', struct: 'tijd',
     sam: 'Tijdens een kanotocht raken Elif en Mats na een rustpauze op een eilandje verdwaald, maar doordat ze samenwerken en goed nadenken, vinden ze de weg terug voordat het donker wordt.',
@@ -7671,7 +7894,10 @@ BL_TEKSTEN.push(
         ok: [[3, 2], [3, 3]], al: 3, hint: 'Lees alinea 4. Wat ziet Mats in de verte?', uitleg: 'Mats ziet een hoge elektriciteitsmast. Die staat vlak bij het kamp.' },
       { vh: 'infereren', vorm: 'mc', v: 'Mats zegt aan het eind: "Teambuilding." Waarom is dat grappig?',
         o: [{ t: 'Ze hebben door het verdwalen echt leren samenwerken', ok: 1 }, { t: 'De meester had dit spel zo bedacht', f: 'eigen' }, { t: 'Mats weet niet wat het woord betekent', f: 'eigen' }],
-        bw: [4, 0], hint: 'Vergelijk hoe ze peddelen in alinea 1 en alinea 5.', uitleg: 'Eerst peddelden ze nooit tegelijk. Na het verdwalen werkten ze echt samen. Dat is teambuilding.' }
+        bw: [4, 0], hint: 'Vergelijk hoe ze peddelen in alinea 1 en alinea 5.', uitleg: 'Eerst peddelden ze nooit tegelijk. Na het verdwalen werkten ze echt samen. Dat is teambuilding.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Waar gaat het verhaal vooral over?',
+        o: [{ t: 'Elif en Mats vinden samen de weg terug.', ok: 1 }, { t: 'Elif en Mats rusten uit op een eilandje met treurwilgen.', f: 'deel' }, { t: 'Elif en Mats raken verdwaald en worden door de meester met een boot gered.', f: 'omgekeerd' }, { t: 'Elif en Mats doen een wedstrijd wie het snelst kan kanoën.', f: 'eigen' }],
+        hint: 'Hoe vinden ze de weg terug? Doen ze dat alleen of samen?', uitleg: 'Na de pauze zijn ze de groep kwijt. Met de kaart en de mast vinden ze de weg. Door samen te tellen varen ze eindelijk recht.' }
     ] },
   { id: 'lit-6-6', thema: 'verhalen', niv: 6, nr: 6, titel: 'Wat ik meeneem', soort: 'gedicht', struct: 'opsomming',
     sam: 'In het gedicht neemt een leerling van groep 8 afscheid van de basisschool en somt op welke herinneringen de leerling meeneemt.',
@@ -7693,7 +7919,10 @@ BL_TEKSTEN.push(
       { vh: 'bewaken', vorm: 'wn', v: 'De tas is zwaar omdat er veel boeken in zitten.', ok: 'niet', bw: [4, 0],
         hint: 'Lees het laatste couplet. Wat zit er in de tas?', uitleg: 'De tas is leeg. Hij voelt zwaar door alle herinneringen en gevoelens.' },
       { vh: 'infereren', vorm: 'klik', doel: 'zin', v: 'Welke regel legt uit waar de herinneringen echt zitten? Klik erop.',
-        ok: [[4, 3]], al: 4, hint: 'Lees de laatste regel.', uitleg: 'De herinneringen zitten niet in de tas, maar onder het vel. Ze horen bij de leerling zelf.' }
+        ok: [[4, 3]], al: 4, hint: 'Lees de laatste regel.', uitleg: 'De herinneringen zitten niet in de tas, maar onder het vel. Ze horen bij de leerling zelf.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Waar gaat het gedicht vooral over?',
+        o: [{ t: 'Een leerling gaat van school en neemt herinneringen mee.', ok: 1 }, { t: 'De juf heeft de naam van de leerling van de deur gehaald.', f: 'deel' }, { t: 'De leerling wil alles van de basisschool zo snel mogelijk vergeten.', f: 'omgekeerd' }, { t: 'De leerling moet een zware tas naar de nieuwe school dragen.', f: 'eigen' }],
+        hint: 'Lees de laatste strofe. Wat neemt de leerling mee, als het niet in een tas past?', uitleg: 'De leerling gaat van school. Hij somt op wat hij meeneemt: geuren, vrienden, het kamp en meester Bram.' }
     ] }
 );
 
@@ -8014,6 +8243,9 @@ BL_TEKSTEN.push(
         o: [{ t: 'De opvang werkt elke dag met egels.', ok: 1 }, { t: 'Petra heeft de egel zelf gezien.', f: 'deel' }, { t: 'De tekst van de opvang is nieuwer.', f: 'omgekeerd' }, { t: 'De opvang wil je een egel verkopen.', f: 'eigen' }],
         hint: 'Kijk naar de makers. Wie weet het meest van egels?',
         uitleg: 'Petra geeft een tip van haar moeder van vroeger. De egelopvang werkt elke dag met egels. Die is daarom betrouwbaarder.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "verdragen" in alinea 4?',
+        o: [{ t: 'Ertegen kunnen', ok: 1 }, { t: 'Iets met je meedragen', f: 'letterlijk' }, { t: 'Iets heel lekker vinden', f: 'eigen' }, { t: 'Iets niet kunnen vinden', f: 'eigen' }],
+        bw: [3, 1], hint: 'Lees de hele zin. Wat gebeurt er als een egel melk drinkt?', uitleg: 'Egels krijgen buikpijn en diarree van melk. Ze kunnen er dus slecht tegen. Dat betekent: slecht verdragen.' },
       { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in tekst B op de zin die de tip van Petra tegenspreekt.',
         ok: [[3, 0], [3, 1]],
         hint: 'Petra gaf de egel iets te drinken. Wat zegt tekst B daarover?',
@@ -8032,7 +8264,10 @@ BL_TEKSTEN.push(
         uitleg: '"Want" kondigt een reden aan: Petra wil de egel houden, want hij is zo schattig.' },
       { vh: 'bewaken', vorm: 'wn', v: 'Petra woont vlak bij een bos.', ok: 'staat',
         hint: 'Staat er iets over waar Petra woont?',
-        uitleg: 'We weten alleen dat de egel door haar tuin liep. Of er een bos in de buurt is, staat er niet.' }
+        uitleg: 'We weten alleen dat de egel door haar tuin liep. Of er een bos in de buurt is, staat er niet.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Wat is het belangrijkste verschil tussen de twee teksten?',
+        o: [{ t: 'Tekst A geeft de egel melk, tekst B zegt: doe dat nooit.', ok: 1 }, { t: 'Tekst B zegt dat een egel een nachtdier is.', f: 'deel' }, { t: 'Allebei de teksten zeggen dat melk goed is voor een egel.', f: 'omgekeerd' }, { t: 'Tekst A zegt dat je egels nooit mag aanraken.', f: 'eigen' }],
+        hint: 'Wat gaf de schrijver van tekst A? En wat zegt tekst B daarover?', uitleg: 'In tekst A krijgt de egel melk. Tekst B legt uit dat egels daar buikpijn van krijgen. Water is beter.' }
     ] },
   { id: 'n5-br-2', thema: 'bronnen', niv: 5, nr: 2, soort: 'twee', titel: 'De lekkerste appeltaart?', struct: 'vergelijking',
     sam: 'Bakkerij Korrel zegt in een reclame dat ze de beste appeltaart heeft, maar volgens de krant werd ze tweede bij een wedstrijd.',
@@ -8049,6 +8284,9 @@ BL_TEKSTEN.push(
         o: [{ t: 'Je een taart laten kopen', ok: 1 }, { t: 'Vertellen wie de wedstrijd won', f: 'verkeerdeplek' }, { t: 'Je leren hoe je een taart bakt', f: 'eigen' }, { t: 'Je waarschuwen voor te zacht deeg', f: 'verkeerdeplek' }],
         hint: 'Kijk naar de maker en de tekstsoort onder de kop.',
         uitleg: 'Tekst A is een reclamefolder van de bakkerij zelf. Er staat een aanbieding in. De maker wil dat je een taart koopt.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat is een "jury" in alinea 3?',
+        o: [{ t: 'Mensen die beoordelen', ok: 1 }, { t: 'De vaste klanten van de bakkerij', f: 'eigen' }, { t: 'De bakkers die meedoen', f: 'verkeerdeplek' }, { t: 'De mensen van de krant', f: 'eigen' }],
+        bw: [2, 2], hint: 'Wat deed de jury met alle taarten? Lees ook alinea 3 verder.', uitleg: 'De jury proefde de taarten en gaf cijfers. Zo bepaalden ze wie won. Dat doet een jury.' },
       { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in tekst A op de zin die tekst B laat zien als overdreven.',
         ok: [[0, 0]],
         hint: 'Wat zegt tekst A over de beste taart van het land? Wat zegt de jury?',
@@ -8066,7 +8304,10 @@ BL_TEKSTEN.push(
         uitleg: '"Hij" is bakker Wim Korrel. Hij wil volgend jaar winnen.' },
       { vh: 'bewaken', vorm: 'wn', v: 'Bij de wedstrijd deden zestig bakkers mee.', ok: 'waar', bw: [2, 1],
         hint: 'Lees tekst B. Hoeveel bakkers deden mee?',
-        uitleg: 'In tekst B staat: "Er deden zestig bakkers mee."' }
+        uitleg: 'In tekst B staat: "Er deden zestig bakkers mee."' },
+      { vh: 'structuur', vorm: 'mc', v: 'Wat is het belangrijkste verschil tussen de twee teksten?',
+        o: [{ t: 'Volgens de reclame is Korrel de beste, volgens de krant tweede.', ok: 1 }, { t: 'De krant zegt dat de taart van Korrel erg sappig was.', f: 'deel' }, { t: 'De krant zegt ook dat Korrel de wedstrijd heeft gewonnen.', f: 'omgekeerd' }, { t: 'De reclame zegt dat de taart van Korrel te zacht is.', f: 'eigen' }],
+        hint: 'Vergelijk de eerste zin van tekst A met de eerste zin van tekst B.', uitleg: 'De reclame noemt de taart de lekkerste van het land. Volgens de krant werd Korrel tweede. Een bakker uit Zeeland won.' }
     ] },
   { id: 'n5-br-3', thema: 'bronnen', niv: 5, nr: 3, soort: 'twee', titel: 'Een groener schoolplein', struct: 'vergelijking',
     sam: 'De leerlingenraad wil meer groen op het schoolplein, en de conciërge ziet ook nadelen; ze kijken vanuit een ander perspectief.',
@@ -8083,6 +8324,9 @@ BL_TEKSTEN.push(
         o: [{ t: 'Hij moet als conciërge voor het plein zorgen.', ok: 1 }, { t: 'Hij houdt niet van bomen.', f: 'tegen' }, { t: 'Hij is lid van de leerlingenraad.', f: 'eigen' }, { t: 'Hij wil een moestuin aanleggen.', f: 'verkeerdeplek' }],
         hint: 'Kijk naar de maker van tekst B. Wat is zijn werk op school?',
         uitleg: 'Ruud is de conciërge. Hij zorgt voor het gebouw en het plein. Daarom denkt hij aan water geven en bladeren vegen. Dat is zijn perspectief.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "slagen" in alinea 4?',
+        o: [{ t: 'Lukken', ok: 1 }, { t: 'Iemand een klap geven', f: 'letterlijk' }, { t: 'Mislukken', f: 'omgekeerd' }, { t: 'Beginnen', f: 'eigen' }],
+        bw: [3, 2], hint: 'Lees de hele zin. Wat moet er gebeuren als ouders en kinderen helpen?', uitleg: 'Als ouders en kinderen helpen, kan het plan lukken. Slagen betekent hier lukken.' },
       { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in tekst A op een zin met een mening.',
         ok: [[0, 4]],
         hint: 'Zoek een zin met "vinden wij".',
@@ -8101,7 +8345,10 @@ BL_TEKSTEN.push(
         uitleg: '"Maar" laat een tegenstelling zien: het is een mooi plan, maar er zijn ook problemen.' },
       { vh: 'bewaken', vorm: 'wn', v: 'Er komt volgend jaar een groen schoolplein.', ok: 'staat',
         hint: 'Staat er dat het plan al is goedgekeurd?',
-        uitleg: 'Het plan wordt besproken. Of het doorgaat en wanneer, staat er niet.' }
+        uitleg: 'Het plan wordt besproken. Of het doorgaat en wanneer, staat er niet.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Wat is het belangrijkste verschil tussen de twee teksten?',
+        o: [{ t: 'De leerlingen zien voordelen, de conciërge ziet ook problemen.', ok: 1 }, { t: 'De leerlingen hebben tweehonderd handtekeningen opgehaald.', f: 'deel' }, { t: 'De conciërge vindt het plan slecht en wil er niet aan meehelpen.', f: 'omgekeerd' }, { t: 'Allebei de teksten willen meer tegels op het schoolplein.', f: 'eigen' }],
+        hint: 'Wat vindt de conciërge van het plan? Lees het begin van tekst B.', uitleg: 'De leerlingen noemen alleen voordelen. De conciërge vindt het mooi, maar noemt ook problemen, zoals de bladeren en de vakantie.' }
     ] },
 
   // ===== niveau 6 (groep 8) =====
@@ -8137,7 +8384,10 @@ BL_TEKSTEN.push(
         uitleg: 'De werksters zijn de wespen die eten zoeken en het nest bouwen. In de herfst sterven ze.' },
       { vh: 'bewaken', vorm: 'wn', v: 'Volgens tekst B steken wespen vooral als je dicht bij het nest komt.', ok: 'waar', bw: [2, 2],
         hint: 'Lees wanneer wespen steken volgens tekst B.',
-        uitleg: 'Tekst B zegt dat wespen vooral steken bij het nest. Of als je naar ze slaat.' }
+        uitleg: 'Tekst B zegt dat wespen vooral steken bij het nest. Of als je naar ze slaat.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Wat is het belangrijkste verschil tussen de twee teksten?',
+        o: [{ t: 'Tekst A zegt: altijd weghalen. Tekst B zegt: vaak niet nodig.', ok: 1 }, { t: 'Tekst B zegt dat wespen vliegen en rupsen vangen.', f: 'deel' }, { t: 'Tekst B zegt ook dat je het nest altijd meteen moet laten weghalen.', f: 'omgekeerd' }, { t: 'Tekst A zegt dat wespen nuttig zijn voor de natuur.', f: 'eigen' }],
+        hint: 'Wat wil tekst A dat je doet? En wat zegt tekst B daarover?', uitleg: 'Het bedrijf wil dat je meteen belt. De natuurvereniging legt uit dat je een nest vaak kunt laten zitten.' }
     ] },
   { id: 'n6-br-2', thema: 'bronnen', niv: 6, nr: 2, soort: 'twee', titel: 'Twee verslagen van één wedstrijd', struct: 'vergelijking',
     sam: 'Twee voetbalclubs schrijven over dezelfde wedstrijd, maar elke club vertelt het verhaal vanuit haar eigen perspectief.',
@@ -8154,6 +8404,9 @@ BL_TEKSTEN.push(
         o: [{ t: 'Elke club schrijft vanuit haar eigen team.', ok: 1 }, { t: 'Het gaat om twee verschillende wedstrijden.', f: 'eigen' }, { t: 'Eén van de clubs liegt over de uitslag.', f: 'tegen' }, { t: 'De teksten zijn op een andere dag geschreven.', f: 'tegen' }],
         hint: 'Kijk naar de makers. Over welk team schrijft elke maker?',
         uitleg: 'Beide clubs schrijven over dezelfde wedstrijd met dezelfde uitslag: 2-1. Maar elke club bekijkt het vanuit haar eigen spelers. Dat noem je perspectief.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "competitie" in alinea 2?',
+        o: [{ t: 'Reeks wedstrijden voor punten', ok: 1 }, { t: 'Eén wedstrijd op zaterdagochtend', f: 'deel' }, { t: 'De kantine van de club', f: 'eigen' }, { t: 'Een training van het team', f: 'eigen' }],
+        bw: [1, 2], hint: 'De Meeuwen staan eerste. Duinrand staat derde. Waarin staan ze?', uitleg: 'Clubs spelen een heel seizoen tegen elkaar. Wie de meeste punten heeft, staat eerste. Dat heet de competitie.' },
       { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in tekst B op wat de club vindt van de uitslag.',
         ok: [[3, 2]],
         hint: 'Zoek een zin met "wij vinden".',
@@ -8188,6 +8441,9 @@ BL_TEKSTEN.push(
         o: [{ t: 'Tekst A is geschreven op de eerste dag.', ok: 1 }, { t: 'De gemeente vindt de stalling lelijk.', f: 'tegen' }, { t: 'Fatima werkt bij de gemeente.', f: 'eigen' }, { t: 'De problemen zijn al opgelost.', f: 'eigen' }],
         hint: 'Kijk naar de datum van elke tekst.',
         uitleg: 'Tekst A is van de dag dat de stalling openging. Toen had nog niemand ervaring. Tekst B is bijna drie weken later geschreven. Een persbericht vertelt ook vooral het goede nieuws.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "diefstal" in alinea 2?',
+        o: [{ t: 'Het stelen van iets', ok: 1 }, { t: 'Het kapotgaan van iets', f: 'eigen' }, { t: 'Het kwijtraken van je sleutel', f: 'eigen' }, { t: 'Het parkeren op de stoep', f: 'verkeerdeplek' }],
+        bw: [1, 4], hint: 'Lees de zin ervoor. Waarvoor zijn er camera\'s?', uitleg: 'Camera\'s houden de stalling in de gaten. Dan durven mensen minder snel een fiets te stelen. Stelen heet ook diefstal.' },
       { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in tekst B op de zin waarin Fatima tekst A gelijk geeft.',
         ok: [[2, 1]],
         hint: 'Zoek in tekst B naar "dat is waar".',
@@ -8206,7 +8462,10 @@ BL_TEKSTEN.push(
         uitleg: '"Waardoor" kondigt een gevolg aan. De poortjes doen het niet. Daardoor staan er lange rijen. Ook "daardoor" in de zin erna is goed.' },
       { vh: 'bewaken', vorm: 'wn', v: 'In de nieuwe stalling is plek voor drieduizend fietsen.', ok: 'waar', bw: [0, 1],
         hint: 'Lees het begin van tekst A.',
-        uitleg: 'In tekst A staat: "Er is plek voor drieduizend fietsen."' }
+        uitleg: 'In tekst A staat: "Er is plek voor drieduizend fietsen."' },
+      { vh: 'structuur', vorm: 'mc', v: 'Wat is het belangrijkste verschil tussen de twee teksten?',
+        o: [{ t: 'De gemeente is trots, maar de fietser ziet nog problemen.', ok: 1 }, { t: 'De stalling heeft plek voor drieduizend fietsen.', f: 'deel' }, { t: 'De fietser vindt dat alles in de stalling perfect werkt.', f: 'omgekeerd' }, { t: 'De gemeente wil dat iedereen zijn fiets op de stoep zet.', f: 'eigen' }],
+        hint: 'Wat vindt de gemeente van de stalling? En wat vindt de fietser?', uitleg: 'De gemeente noemt alleen wat goed is. De fietser vindt het gebouw mooi, maar ziet ook problemen.' }
     ] }
 );
 
