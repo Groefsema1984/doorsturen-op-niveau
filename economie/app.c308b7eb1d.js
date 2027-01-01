@@ -457,7 +457,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // geen eigen Google-server: Economie op Niveau werkt via de ouderomgeving (gezin.js); leeg = testmodus
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '6fe9f429f5';
+const BOUW = 'c308b7eb1d';
 const APP_NAAM = 'Economie op Niveau';
 // Groep 5 tot en met klas 3. De niveaus houden de nummers van het hele platform: niveau 3 tot en met 6 = groep 5 tot en met 8
 // (kerndoel Mens en maatschappij 28A), niveau 7, 8 en 9 = klas 1, 2 en 3 (27A en 27B). Niveau 10-12 (examenstof) volgt in fase 2.
@@ -6679,13 +6679,13 @@ const instapPunt = x => x.goed ? (x.zeker===false?.5:1) : 0;
 function instapNiveau(log){
   // Leerroute 28-12 (keuring 16, Levitt 1971): het niveau waar de trap op uitkomt (gemiddelde van de laatste 6 vragen),
   // maar nooit boven een niveau waar de helft of meer fout was (minstens 2 vragen op dat niveau).
-  const st={}; log.forEach(x=>{ st[x.niv]=st[x.niv]||[0,0]; st[x.niv][1]++; st[x.niv][0]+=x.goed?1:0 });   // goed met Twijfel telt hier als goed: twee keer Twijfel drukt het niveau niet (kwaliteitscontrole 1-1-2027)
+  const st={}; log.forEach(x=>{ st[x.niv]=st[x.niv]||[0,0]; st[x.niv][1]++; st[x.niv][0]+=x.goed?(x.zeker===false&&(x.vorm||(x.it&&x.it.vorm))==='mc'?.5:1):0 });   // goed met Twijfel telt als goed, behalve bij meerkeuze (daar is Twijfel vaak een gok; keuring 16, kwaliteitscontrole 1-1-2027)
   const laatste=log.slice(-6); let niv=Math.round(laatste.reduce((a,x)=>a+x.niv,0)/Math.max(1,laatste.length));
   const slecht=Object.keys(st).map(Number).filter(n=>st[n][1]>=2&&st[n][0]/st[n][1]<=.5);
   if(slecht.length) niv=Math.min(niv,Math.min(...slecht));
   // Economie begint pas bij groep 5: onder het laagste niveau kan de trap niet zakken, dus het gemiddelde valt daar te hoog uit.
   // Eén niveau boven het laagste mag daarom alleen met meer dan de helft goed op dat niveau (30-12).
-  // Een goed antwoord met Twijfel telt hier ook als goed (kwaliteitscontrole 1-1-2027). Te laag geplaatst? De plaatsingscontrole stelt binnen 20 opgaven een niveau hoger voor.
+  // Goed met Twijfel telt ook hier als goed, behalve bij meerkeuze: daar telt het half (kwaliteitscontrole 1-1-2027). Te laag geplaatst? De plaatsingscontrole stelt binnen 20 opgaven een niveau hoger voor.
   if(niv===nivMin()+1&&st[niv]&&st[niv][0]/st[niv][1]<=.5) niv=nivMin();
   return Math.max(nivMin(),niv);
 }
