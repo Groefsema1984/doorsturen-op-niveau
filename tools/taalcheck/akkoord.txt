@@ -983,6 +983,7 @@ MORFOLOGIK_RULE_NL_NL | t-fouten | Mijn kind maakt in de brugklas nog veel d/t-f
 MORFOLOGIK_RULE_NL_NL | taakwissel | Volgens de tekst kost één enkele taakwissel veel tijd.
 MORFOLOGIK_RULE_NL_NL | table | Benoem dingen in huis in het Engels: table, chair, window.
 MORFOLOGIK_RULE_NL_NL | tegula | Een paar Latijnse woorden met hun betekenis: murus (muur), fenestra (venster), tegula (tegel), vinum (wijn).
+MORFOLOGIK_RULE_NL_NL | textarea | textarea, input.vrij, .vrij
 MORFOLOGIK_RULE_NL_NL | th | Engelse klanken: th, w en r
 MORFOLOGIK_RULE_NL_NL | than | Kies het goede woord: An elephant is ... than a dog. (bigger / more big)
 MORFOLOGIK_RULE_NL_NL | than | Kies het goede woord: An elephant is ... than a dog. (bigger / more big) Antwoord: bigger

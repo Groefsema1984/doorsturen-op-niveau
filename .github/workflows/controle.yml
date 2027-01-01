@@ -13,6 +13,8 @@ jobs:
           node-version: 22
       - name: Werkt op oude iPads (geen lookbehind in regexen, Safari onder 16.4)
         run: node tools/oudsafaricheck.js
+      - name: Rekenhulp kent elk vak (geen 'Alleen undefined')
+        run: node tools/tarieventest.mjs
       - name: Oefentoets groep 8, getallen nakijken (komma, eenheid, breuken)
         run: node tools/oefentoets/getaltest.js
       - name: Tabellen oefentoets passen op een telefoon
@@ -105,6 +107,8 @@ jobs:
           node tools/bl-ouderregeltest.js
           node tools/bl-slimhoofdtest.js
           node tools/bl-foutlogtest.js
+          node tools/bl-vrijtekstest.js
+          node tools/bl-stemreservetest.js
           node tools/bl-openvotest.js
           node tools/bl-twijfeltest.js
           node tools/bl-leerroutetest.js
