@@ -51,7 +51,7 @@ function kop(diepte, titel, omschrijving, url, ld) {
 <link rel="apple-touch-icon" href="${p}huisstijl/logo/png/icoon-vierkant-180.png">
 <link rel="stylesheet" href="${p}huisstijl/op-niveau.css">
 <link rel="stylesheet" href="${p}site.css?v=34">
-<link rel="stylesheet" href="${p}voorpagina.css?v=18">
+<link rel="stylesheet" href="${p}voorpagina.css?v=19">
 <link rel="stylesheet" href="${p}vindbaar.css?v=3">
 <script src="${p}js/winkel.js"></script>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
@@ -95,13 +95,13 @@ function voet(diepte) {
   ${onderwerpen}
   <div class="on-in">
     <img class="on-woordmerk wm-klein" src="${p}huisstijl/logo/woordmerk-algemeen-licht.svg" alt="Op Niveau" width="102" height="30">
-    <span>© 2026 Op Niveau</span>
+    <span>© 2027 Op Niveau</span>
     <nav aria-label="Onderaan"><a href="${p}prijzen.html">Prijzen</a><a href="${p}scholen.html">Voor scholen</a><a href="${p}over.html">Over</a><a href="${p}wetenschap.html">Waarom het werkt</a><a href="${p}contact.html">Contact</a><a href="${p}privacy.html">Privacy</a><a href="${p}voorwaarden.html">Voorwaarden</a></nav>
     <span data-sociaal></span>
   </div>
 </footer>
 <aside class="vp-plak" aria-label="Snel beginnen"><a class="on-knop on-knop-actie" href="${p}demo/">▶ Probeer nu gratis</a></aside>
-<script src="${p}js/sociaal.js?v=7"></script>
+<script src="${p}js/sociaal.js?v=8"></script>
 <script src="${p}js/voorpagina.js"></script>
 <script src="${p}js/teller.js?v=4" defer></script>
 </body>

@@ -397,7 +397,7 @@ body.pabo .on-balk nav .on-tab{padding-left:.55rem;padding-right:.55rem}
 @media (max-width:900px){.p-ringen{grid-template-columns:repeat(2,minmax(0,1fr))}.p-vgd{grid-template-columns:1fr}}
 @media (max-width:520px){.p-ring{width:96px;height:96px}.p-ringvak[open]{grid-template-columns:1fr;justify-items:center}.p-ringvak[open] .p-ringlijst{width:100%}.p-mini{width:70px}.p-dash-hoofd{padding:1rem}}
 .p-ringwrap{position:relative;margin-top:1.2rem}
-.p-ringwrap .p-ringen{margin-top:0;filter:grayscale(1);opacity:.45}
+.p-ringwrap .p-ringen{margin-top:0;filter:grayscale(1);opacity:.7}
 .p-ringen-leeg .p-ringnaam::after{content:none}
 .p-ringslot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92%,26rem);background:#fff;border:2px solid #F28C28;border-radius:16px;padding:1.1rem 1.2rem;box-shadow:0 20px 40px -18px rgba(12,29,72,.45);display:flex;flex-direction:column;align-items:center;gap:.45rem;text-align:center}
 .p-ringslot b{font:800 1.1rem var(--on-kop);color:var(--on-navy)}
