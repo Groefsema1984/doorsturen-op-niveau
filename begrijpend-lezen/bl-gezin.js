@@ -106,6 +106,35 @@ function blDossierVak(){
   const v = typeof blVoortgang === 'function' ? blVoortgang() : null; if (!v) return null;
   return { n: v.n, p: Math.round(v.p), d: v.d.map(x => Math.max(0, Math.min(100, Math.round(x)))), h: Math.min(999, v.h), od: (B.dagen || []).length, x: { lg: Math.min(999, Object.keys(B.klaar || {}).length) } };   // x.lg = gelezen teksten (dossier, afspraak thread 8/20)
 }
+// ---------- foutenanalyse voor het ouderaccount (verzoek 13, voorwaarden 19, 1-1-2027) ----------
+// Bij elke eerste foute poging gaat er een klein event mee: onderdeel (letter), soort vraag en denkfout uit een VASTE lijst,
+// en of het kind zeker was. Nooit de vraagtekst, nooit het antwoord, nooit wat het kind koos.
+// Letters in de volgorde van de ringen: W = Woorden, O = Opbouw, A = Afleiden, K = Kritisch.
+const BL_FOUT_DOMEIN = { woord: 'W', verwijzen: 'W', signaal: 'O', structuur: 'O', infereren: 'A', bewaken: 'A', kritisch: 'K' };
+const BL_FOUT_TYPE = { woord: 'Woordbetekenis', verwijzen: 'Verwijswoord', signaal: 'Signaalwoord', structuur: 'Hoofdzaak en opbouw', infereren: 'Tussen de regels lezen', bewaken: 'Precies lezen', kritisch: 'Feit of mening' };
+const BL_FOUT_MISC = { deel: 'Detail in plaats van de hoofdzaak', omgekeerd: 'Precies andersom gelezen', eigen: 'Eigen kennis in plaats van de tekst',
+  letterlijk: 'Lijkt op de tekst, past niet bij de vraag', verwijs: 'Verkeerd verwijswoord', signaal: 'Verband verkeerd begrepen', structuur: 'Opbouw verkeerd gezien',
+  verkeerdeplek: 'Ander deel van de tekst', kritisch: 'Feit en mening verward', tegen: 'Klopt niet met de tekst', verteller: 'Verteller verward',
+  begrip: 'Begrip verward', rijm: 'Rijm niet gehoord', wnStaat: 'Dacht dat het er niet stond', wnErbij: 'Er zelf iets bij gedacht', wnPrecies: 'Niet precies gelezen',
+  klik: 'Verkeerde plek in de tekst', volgorde: 'Volgorde of opbouw niet gezien' };
+const BL_EV_SLEUTEL = 'opn-bl-ev', BL_EV_MAX = 60;
+function blEvLees(){ try { const x = JSON.parse(localStorage.getItem(BL_EV_SLEUTEL) || '[]'); return Array.isArray(x) ? x : [] } catch (e) { return [] } }
+function blEvZet(l){ try { localStorage.setItem(BL_EV_SLEUTEL, JSON.stringify(l.slice(-BL_EV_MAX))) } catch (e) { } }
+function blFoutMisc(q, k){
+  if ((q.vorm === 'mc' || q.vorm === 'gat') && q.o && q.o[k] && BL_FOUT_MISC[q.o[k].f]) return BL_FOUT_MISC[q.o[k].f];
+  if (q.vorm === 'wn') return k === 'staat' ? BL_FOUT_MISC.wnStaat : q.ok === 'staat' ? BL_FOUT_MISC.wnErbij : BL_FOUT_MISC.wnPrecies;
+  if (q.vorm === 'klik') return BL_FOUT_MISC.klik;
+  if (q.vorm === 'orden' || q.vorm === 'schema') return BL_FOUT_MISC.volgorde;
+  return '';
+}
+function blFoutEvent(q, k, vh, zeker){
+  if (!blGekoppeld() || !BL_FOUT_DOMEIN[vh]) return null;
+  const e = { eid: 'bl' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), t: 'fout', domein: BL_FOUT_DOMEIN[vh], type: BL_FOUT_TYPE[vh],
+    niveau: Math.max(0, Math.min(12, +B.niv || 0)) };
+  const m = blFoutMisc(q, k); if (m) e.misc = m;
+  if (zeker === true || zeker === false) e.zeker = zeker;
+  blEvZet(blEvLees().concat(e)); blGzVuil(); return e;
+}
 function blGzStand(t){ if (t && B.gezin) B.gezin.toegang = { ok: !!t.ok, tot: t.tot ? +new Date(t.tot) || t.tot : 0, status: t.status || '' } }
 
 async function blKoppel(code){
@@ -139,7 +168,9 @@ async function blGzSync(){
   _blGzBezig = true;
   try {
     const vak = blDossierVak();
-    const j = await blGzPost(Object.assign({ actie: 'sync2', id: B.gezin.id, code: B.gezin.code, staat: blGzVerstuur(), events: [] }, vak ? { vak } : {}));
+    const events = blEvLees().slice(0, 30);
+    const j = await blGzPost(Object.assign({ actie: 'sync2', id: B.gezin.id, code: B.gezin.code, staat: blGzVerstuur(), events }, vak ? { vak } : {}));
+    if (j && Array.isArray(j.verwerkt) && j.verwerkt.length) { const weg = new Set(j.verwerkt); blEvZet(blEvLees().filter(e => !weg.has(e.eid))) }
     blGzStand(j.toegang);
     if (j.staat) blGzNeemOver(j.staat);
     if (j.klas && blGroepVanServer(j.klas, B.gezin && B.gezin.via === 'school') && typeof thuis === 'function' && document.querySelector('.bl-balk [data-balk="home"].aan')) thuis();
