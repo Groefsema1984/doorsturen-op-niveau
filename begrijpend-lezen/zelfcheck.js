@@ -102,7 +102,7 @@ function zcAdvies(r, o, open) {
   if (open.length) zinnen.push('Kijk nog eens naar dit punt van de lijst: "' + open[0].replace(/\.$/, '') + '".');
   if (r.teLang && zinnen.length < 3) zinnen.push(`Maak het wat korter: hoogstens ${o.max} woorden.`);
   if ((r.geenZin || r.nietKern) && zinnen.length < 3) zinnen.push('Schrijf het in een hele zin. Vertel wat er gebeurt en waarom.');
-  if (!zinnen.length) zinnen.push(o.spreken ? 'Goed gedaan! Je hebt alles van de lijst gedaan.' : 'Sterk! Je gebruikte de belangrijke woorden en je antwoord is goed van lengte.');
+  if (!zinnen.length) zinnen.push(o.spreken ? 'Goed gedaan! Je hebt alles van de lijst gedaan.' : 'Goed zo! Je gebruikte de belangrijke woorden. Vergelijk je antwoord nu zelf met het voorbeeld.');
   return zinnen.slice(0, 3);
 }
 

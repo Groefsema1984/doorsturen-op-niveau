@@ -117,6 +117,8 @@ jobs:
           node tools/bl-langexamtest.js
           node tools/bl-begripherhaaltest.js
           node tools/bl-leesnorm.js
+          node tools/bl-overlap.js
+          node tools/bl-hervattest.js
           node tools/bl-nakijktest.js
           node tools/bl-voorleestest.js
           node tools/bl-weektellingtest.js

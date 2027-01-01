@@ -51,7 +51,7 @@ const BL_SOORT = { betoog: 'Betoog', column: 'Column', nieuws: 'Nieuwsbericht', 
 const BL_BOEKEN = {
   jong: [['Jip en Janneke', 'Annie M.G. Schmidt', 'Korte verhaaltjes om samen of zelf te lezen.'], ['Kikker', 'Max Velthuijs', 'Prentenboeken over Kikker en zijn vrienden.'], ['Dikkie Dik', 'Jet Boeke', 'Korte verhalen over een grote rode kat.'], ['Nijntje', 'Dick Bruna', 'Om voor te lezen en daarna zelf te lezen.']],
   midden: [['Dolfje Weerwolfje', 'Paul van Loon', 'Spannend en grappig over een kleine weerwolf.'], ['Pluk van de Petteflet', 'Annie M.G. Schmidt', 'Pluk woont in een torenkamer en beleeft van alles.'], ['Mees Kees', 'Mirjam Oldenhave', 'Over een meester die anders is dan anderen.'], ['De Gorgels', 'Jochem Myjer', 'Over kleine wezentjes die kinderen beschermen.']],
-  oud: [['Koning van Katoren', 'Jan Terlouw', 'Stach moet zeven opdrachten volbrengen om koning te worden.'], ['Oorlogswinter', 'Jan Terlouw', 'Michiel in de laatste winter van de Tweede Wereldoorlog.'], ['Kruistocht in spijkerbroek', 'Thea Beckman', 'Dolf reist per ongeluk naar de middeleeuwen.'], ['Het leven van een Loser', 'Jeff Kinney', 'Het grappige dagboek van Greg.']],
+  oud: [['Koning van Katoren', 'Jan Terlouw', 'Stach moet zeven opdrachten volbrengen om koning te worden.'], ['Oorlogswinter', 'Jan Terlouw', 'Michiel in de laatste winter van de Tweede Wereldoorlog.'], ['Kruistocht in spijkerbroek', 'Thea Beckman', 'Dolf reist met een tijdmachine en belandt bij een kinderkruistocht.'], ['Het leven van een Loser', 'Jeff Kinney', 'Het grappige dagboek van Greg.']],
   vo: [['Oorlogsgeheimen', 'Jacques Vriens', 'Tuur ontdekt in de oorlog een geheim over zijn vriendin Maartje.'], ['Het boek van alle dingen', 'Guus Kuijer', 'Thomas ziet dingen die anderen niet zien, in een streng gelovig gezin.'], ['De jongen in de gestreepte pyjama', 'John Boyne', 'Een vriendschap aan twee kanten van een prikkeldraad.'], ['Wonder', 'R.J. Palacio', 'August gaat voor het eerst naar een gewone school.'], ['De Hongerspelen', 'Suzanne Collins', 'Katniss moet overleven in een wrede wedstrijd.'], ['Het Achterhuis', 'Anne Frank', 'Het dagboek van Anne in het Achterhuis.']]
 };
 const BL_GROEPEN = [3, 4, 5, 6, 7, 8];
@@ -304,9 +304,10 @@ function startInstap(niv, fase, mis, tel){
 }
 function instapVerder(s){
   const { fase, niv } = s.instap, mis = s.instap.mis.concat(s.mis), start = nivVanGroep(B.groep);
-  if (fase === 'begin' && s.goed >= 4) return startInstap(1, 'a', mis, { vorige: s.goed, vorigeN: s.rij.length });
+  const gezien = (s.instap.gezien || []).concat(s.rij.map(r => r.q.vh));   // welke soorten vragen echt gemaakt zijn (uitslag: alleen getoetste onderdelen)
+  if (fase === 'begin' && s.goed >= 4) return startInstap(1, 'a', mis, { vorige: s.goed, vorigeN: s.rij.length, gezien });
   B.begin = fase === 'begin';
-  if (fase === 'a' && s.goed >= 4 && instapTekst(niv + 1)) return startInstap(niv + 1, 'b', mis, { vorige: s.goed, vorigeN: s.rij.length });
+  if (fase === 'a' && s.goed >= 4 && instapTekst(niv + 1)) return startInstap(niv + 1, 'b', mis, { vorige: s.goed + (s.instap.vorige || 0), vorigeN: s.rij.length + (s.instap.vorigeN || 0), gezien });
   const gemeten = fase === 'b' ? (s.goed >= 4 ? niv : niv - 1) : s.goed <= 2 && niv > 1 ? niv - 1 : niv;
   // instaptoets opnieuw (onder Niveaus): alleen omhoog, nooit onder het niveau dat het kind al had (keuring 16, balk-groep)
   const uit = B.instapWas ? Math.max(gemeten, B.instapWas) : gemeten; delete B.instapWas;
@@ -316,9 +317,9 @@ function instapVerder(s){
   B.instap = { d: new Date().toISOString().slice(0, 10), t: nu(), g: B.groep, niv: uit, omhoog: eerder && uit > voor };
   mis.forEach(m => { const x = vhVan(m.vh); x.stap = 0; x.due = nu() + BL_RITME[0] * BL_DAG });
   blBewaar();
-  if (blTestAan() && blTestKlaar(uit, mis)) return;
+  if (blTestAan() && blTestKlaar(uit, mis, gezien)) return;
   const tekst = gemeten < uit ? `Deze teksten waren nog best lastig. Je blijft bij de teksten van ${naamNiv(uit)}. Oefen rustig verder, dan gaat het steeds beter.`
-    : B.begin ? 'Je begint met de eerste zinnen: korte teksten om rustig te leren lezen. Gaat dat goed, dan lees je daarna de andere teksten van groep 3.'
+    : B.begin ? 'Je begint met korte teksten. Gaat dat goed? Dan krijg je langere teksten.'
     : uit > start ? `Knap! Je leest al teksten van ${naamNiv(uit)}. Daar ga je mee verder.`
     : uit < start ? `Je begint met de teksten van ${naamNiv(uit)}. Zo bouw je het rustig op. Met de niveautoets ga je daarna weer een stap omhoog.`
     : `De teksten van ${naamNiv(uit)} passen precies bij jou.`;
@@ -643,8 +644,8 @@ function jongTekst(s){ return isJong() ? naarStukje(s) : s }
 function zetFb(html){ $('#blFb').innerHTML = isJong() ? naarStukje(html) : html }
 function foutTip(q, k){
   if (q.vorm === 'mc' || q.vorm === 'gat') { const f = q.o[k].f; return (f === 'verteller' && SES.item && SES.item.tekst && SES.item.tekst.niv <= 6 ? BL_FOUT.vertellerJong : BL_FOUT[f]) || '' }
-  if (q.vorm === 'schema') { const n = k.findIndex((x, i) => x !== i); return n === 0 ? `Het eerste vak (${q.vakken[0]}) klopt nog niet.` : `De eerste ${n} ${n === 1 ? 'vak klopt' : 'vakken kloppen'}. Bij "${q.vakken[n]}" gaat het mis.` }
-  if (q.vorm === 'orden') { const n = k.findIndex((x, i) => x !== i); return n === 0 ? 'De eerste zin klopt nog niet. Welke zin begint het verhaal?' : `De eerste ${n} ${n === 1 ? 'zin staat' : 'zinnen staan'} goed. Daarna gaat het mis.` }
+  if (q.vorm === 'schema') { const n = k.findIndex((x, i) => x !== i); return n === 0 ? `Het eerste vak (${q.vakken[0]}) klopt nog niet.` : `${n === 1 ? 'Het eerste vak klopt' : `De eerste ${n} vakken kloppen`}. Bij "${q.vakken[n]}" gaat het mis.` }
+  if (q.vorm === 'orden') { const n = k.findIndex((x, i) => x !== i); return n === 0 ? 'De eerste zin klopt nog niet. Welke zin begint het verhaal?' : `${n === 1 ? 'De eerste zin staat' : `De eerste ${n} zinnen staan`} goed. Daarna gaat het mis.` }
   if (q.vorm === 'wn') {
     if (k === 'staat') return 'Het staat wél in de tekst. Zoek de zin erover.';
     if (q.ok === 'staat') return 'Zoek het bewijs. Staat dit echt in de tekst, of denk je het er zelf bij?';

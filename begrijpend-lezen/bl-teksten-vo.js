@@ -1880,7 +1880,7 @@ BL_TEKSTEN.push(
         hint: 'Waarin kruipen de lieveheersbeestjes?',
         uitleg: '"Daarin" verwijst naar de dennenappels.' },
       { vh: 'infereren', vorm: 'mc', v: 'Waarom zet je het hotel op een plek met ochtendzon?',
-        o: [{ t: 'Insecten worden er warm en actief van.', ok: 1 }, { t: 'Dan kun je zelf de insecten goed fotograferen.', f: 'eigen' }, { t: 'Dan droogt het hout sneller na de regen.', f: 'deel' }, { t: 'Dan zie je het hotel van ver.', f: 'eigen' }],
+        o: [{ t: 'Insecten worden er warm en actief van.', ok: 1 }, { t: 'Dan kun je zelf de insecten goed fotograferen.', f: 'eigen' }, { t: 'Dan blijft het hotel lekker koel.', f: 'omgekeerd' }, { t: 'Dan zie je het hotel van ver.', f: 'eigen' }],
         bw: [4, 1], hint: 'Insecten zijn koudbloedig: ze hebben warmte van buiten nodig. Wat doet de zon in de ochtend?',
         uitleg: 'Insecten hebben warmte nodig om actief te worden. De ochtendzon warmt het hotel op, zodat de bewoners op tijd op pad kunnen.' },
       { vh: 'bewaken', vorm: 'wn', v: 'In een insectenhotel komen ook wespen wonen.', ok: 'staat',
@@ -2166,7 +2166,7 @@ BL_TEKSTEN.push(
       { vh: 'bewaken', vorm: 'wn', v: 'Meer dan de helft van de leerlingen vond dat ze te weinig zelf mochten doen.', ok: 'niet', bw: [2, 1],
         hint: 'Lees de tweede zin van alinea 3 en kijk in de tabel.',
         uitleg: 'Het was ruim een derde (39 procent), niet meer dan de helft.' },
-      { vh: 'bewaken', vorm: 'wn', v: 'De leerlingen die het zwaarst werk deden, waren het meest tevreden.', ok: 'staat',
+      { vh: 'bewaken', vorm: 'wn', v: 'De leerlingen die het zwaarste werk deden, waren het meest tevreden.', ok: 'staat',
         hint: 'Staat er iets over zwaar werk en tevredenheid?',
         uitleg: 'De tekst zegt niets over het verband tussen zwaar werk en tevredenheid.' }
     ] }
@@ -2801,9 +2801,9 @@ BL_TEKSTEN.push(
         ok: [[3, 1]], al: 3,
         hint: 'Zoek de zin met "een treurige ontwikkeling".',
         uitleg: 'Het familielid vindt het een treurige ontwikkeling, omdat ouderen echte aandacht nodig hebben.' },
-      { vh: 'infereren', vorm: 'wn', v: 'Het personeel is bang dat er door de robot later minder medewerkers nodig zijn.', ok: 'waar', bw: [3, 3],
+      { vh: 'infereren', vorm: 'wn', v: 'Een deel van het personeel is bang dat er door de robot later minder medewerkers nodig zijn.', ok: 'waar', bw: [3, 3],
         hint: 'Lees de laatste zin van alinea 4.',
-        uitleg: 'Het personeel is bang dat de robot wordt gebruikt om te bezuinigen op medewerkers.' },
+        uitleg: 'Een deel van het personeel is bang dat de robot wordt gebruikt om te bezuinigen op medewerkers.' },
       { vh: 'woord', vorm: 'mc', v: 'Wat betekent "op den duur" in alinea 4?',
         o: [{ t: 'Na langere tijd', ok: 1 }, { t: 'Als het heel duur wordt voor het verpleeghuis om medewerkers te betalen', f: 'letterlijk' }, { t: 'Meteen', f: 'omgekeerd' }, { t: 'Soms', f: 'eigen' }],
         bw: [3, 3], hint: 'Is het personeel bang voor nu, of voor later?',
@@ -3191,31 +3191,27 @@ BL_TEKSTEN.push(
         bw: [2, 2], hint: '',
         uitleg: 'Verbleken betekent: bleker of lichter worden. De flamingo verliest zijn kleur.' }
     ] },
-  { id: 'toets-78-2', thema: 'toets', niv: 8, toets: 7, nr: 2, titel: 'Eén dag per week zonder vlees', struct: 'betoog',
+  { id: 'toets-78-2', thema: 'toets', niv: 8, toets: 7, nr: 2, titel: 'Een stiltelokaal in de pauze', struct: 'betoog',
     al: [
-      ['In onze schoolkantine kun je elke dag kiezen uit broodjes met ham, kipburgers en saucijzenbroodjes.', 'Een vegetarische keuze is er bijna nooit.', 'Leerlingen die geen vlees eten, moeten het doen met een kaasbroodje of een zakje chips.', 'Ik vind dat de kantine minstens één dag per week alleen gerechten zonder vlees moet verkopen.'],
-      ['Mijn belangrijkste argument gaat over het klimaat.', 'Voor de productie van vlees zijn veel land, water en voer nodig, en koeien stoten bovendien broeikasgassen uit.', 'Als een hele school één dag per week geen vlees eet, scheelt dat dus echt iets.', 'Bovendien leren leerlingen zo dat een maaltijd zonder vlees ook lekker kan zijn.'],
-      ['Een tweede argument is gezondheid.', 'Veel snacks in onze kantine zijn vet en zout.', 'Een vleesvrije dag geeft de kantine de kans om nieuwe, gezondere gerechten te proberen, zoals wraps met falafel of soep met linzen.', 'Wie weet worden die zo populair dat ze ook op andere dagen op het menu komen.', 'Op andere scholen is dat precies zo gegaan.'],
-      ['Sommige leerlingen zeggen dat ze zelf willen bepalen wat ze eten.', 'Dat snap ik, maar het gaat maar om één dag.', 'Wie per se vlees wil, kan die dag een eigen broodje meenemen.', 'Dat kost weinig moeite.', 'De andere vier dagen blijft alles gewoon hetzelfde.', 'Niemand wordt dus iets verboden, er komt alleen iets nieuws bij.'],
-      ['Laten we het een half jaar proberen en daarna aan alle leerlingen vragen wat ze ervan vinden.', 'Ik denk dat veel mensen positief verrast zullen zijn.', 'En misschien kiezen ze daarna ook thuis vaker voor een maaltijd zonder vlees.']
+      ['In de pauzes is het in onze school erg druk.', 'In de aula praat iedereen door elkaar en op de gang klinkt muziek uit telefoons.', 'Wie even rustig wil zitten, kan eigenlijk nergens heen.', 'Ik vind dat onze school een stiltelokaal moet krijgen, waar je in de pauze rustig kunt zitten.'],
+      ['Mijn belangrijkste argument is dat je hoofd soms rust nodig heeft.', 'Na drie lessen achter elkaar zit je vol met informatie.', 'Even tien minuten niets hoeven, helpt je om je in de volgende les weer te concentreren.', 'Bovendien zijn er leerlingen die snel last hebben van drukte en lawaai.', 'Voor hen kan een stille plek het verschil maken tussen een goede en een slechte dag.'],
+      ['Een tweede argument is dat je in een stiltelokaal ook kunt lezen of leren.', 'Thuis is het bij veel leerlingen niet altijd rustig.', 'Op school kunnen ze dan in de pauze alvast een hoofdstuk doorlezen of een toets voorbereiden.', 'Op sommige andere scholen bestaat zo\'n lokaal al, en daar wordt het goed gebruikt.', 'Zo krijgt iedereen een eerlijke kans om rustig te werken.'],
+      ['Sommige mensen zeggen dat er in onze school geen lokaal over is.', 'Dat begrijp ik, maar het lokaal hoeft alleen in de pauzes stil te zijn.', 'In de lessen kan het gewoon als klaslokaal worden gebruikt.', 'Er hoeft dus niets nieuws gebouwd te worden en het kost bijna geen geld.'],
+      ['Laten we het drie maanden proberen en daarna aan leerlingen en docenten vragen hoe het bevalt.', 'Ik verwacht dat meer leerlingen er gebruik van maken dan je denkt.', 'En wie weet wordt de rest van de school er ook wat rustiger van.']
     ],
     vragen: [
-      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 1 op de zin met het standpunt van de schrijver.',
-        ok: [[0, 3]], al: 0, hint: '',
-        uitleg: 'De schrijver vindt dat de kantine minstens één dag per week alleen gerechten zonder vlees moet verkopen.' },
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 1 op de zin met het standpunt van de schrijver.', ok: [[0, 3]], al: 0, hint: '',
+        uitleg: 'De schrijver vindt dat de school een stiltelokaal moet krijgen, waar je in de pauze rustig kunt zitten.' },
       { vh: 'structuur', vorm: 'mc', v: 'Welk argument noemt de schrijver het belangrijkst?',
-        o: [{ t: 'Het klimaat', ok: 1 }, { t: 'De gezondheid van leerlingen die vaak vette en zoute snacks in de kantine kopen', f: 'verkeerdeplek' }, { t: 'De prijs', f: 'eigen' }, { t: 'De keuzevrijheid', f: 'omgekeerd' }],
-        bw: [1, 0], hint: '',
-        uitleg: 'De schrijver begint alinea 2 met: "Mijn belangrijkste argument gaat over het klimaat."' },
+        o: [{ t: 'Je hoofd heeft soms rust nodig.', ok: 1 }, { t: 'Leerlingen kunnen er in de pauze een toets voorbereiden als het thuis niet rustig is.', f: 'verkeerdeplek' }, { t: 'Het kost weinig geld.', f: 'verkeerdeplek' }, { t: 'Er klinkt muziek op de gang.', f: 'deel' }],
+        bw: [1, 0], hint: '', uitleg: 'De schrijver begint alinea 2 met: "Mijn belangrijkste argument is dat je hoofd soms rust nodig heeft."' },
       { vh: 'kritisch', vorm: 'wn', v: 'De schrijver reageert in alinea 4 op een tegenargument.', ok: 'waar', bw: [3, 0], hint: '',
-        uitleg: 'Sommige leerlingen willen zelf bepalen wat ze eten. De schrijver reageert daarop: het gaat maar om één dag.' },
-      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 2 op het woord waarmee de schrijver nog een voordeel toevoegt.',
-        ok: [[1, 3, 'Bovendien']], al: 1, hint: '',
-        uitleg: '"Bovendien" voegt een voordeel toe: leerlingen leren dat eten zonder vlees ook lekker is.' },
-      { vh: 'infereren', vorm: 'mc', v: 'Waarom wil de schrijver na een half jaar de leerlingen om hun mening vragen?',
-        o: [{ t: 'Om te zien of het plan werkt en bevalt', ok: 1 }, { t: 'Om te bewijzen dat de leerlingen die per se vlees willen eten ongelijk hadden', f: 'eigen' }, { t: 'Omdat de kantine dat eist', f: 'eigen' }, { t: 'Om het plan meteen te stoppen', f: 'omgekeerd' }],
-        bw: [4, 0], hint: '',
-        uitleg: 'Door het te proberen en daarna te vragen, kun je zien of de vleesvrije dag bevalt.' }
+        uitleg: 'Sommige mensen zeggen dat er geen lokaal over is. De schrijver reageert daarop: het lokaal hoeft alleen in de pauzes stil te zijn.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 2 op het woord waarmee de schrijver nog een voordeel toevoegt.', ok: [[1, 3, 'Bovendien']], al: 1, hint: '',
+        uitleg: '"Bovendien" voegt een voordeel toe: ook leerlingen die snel last hebben van drukte, hebben iets aan het lokaal.' },
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom wil de schrijver na drie maanden leerlingen en docenten om hun mening vragen?',
+        o: [{ t: 'Om te zien of het plan werkt en bevalt', ok: 1 }, { t: 'Om te bewijzen dat de mensen die zeggen dat er geen lokaal over is ongelijk hadden', f: 'eigen' }, { t: 'Omdat de directeur dat eist', f: 'eigen' }, { t: 'Om het plan meteen weer te stoppen', f: 'omgekeerd' }],
+        bw: [4, 0], hint: '', uitleg: 'De schrijver wil het eerst proberen. Daarna wil de schrijver weten of het goed werkt en of mensen het fijn vinden.' }
     ] },
   { id: 'toets-78-3', thema: 'toets', niv: 8, toets: 7, nr: 3, titel: 'Van werkbroek tot modeartikel', struct: 'tijd',
     al: [
@@ -3245,31 +3241,27 @@ BL_TEKSTEN.push(
     ] }
 );
 BL_TEKSTEN.push(
-  { id: 'toets2-78-1', thema: 'toets', niv: 8, toets: 7, versie: 2, nr: 1, titel: 'Hoe beschermt een vaccin je?', struct: 'oorzaak',
+  { id: 'toets2-78-1', thema: 'toets', niv: 8, toets: 7, versie: 2, nr: 1, titel: 'Waarom barst een vulkaan uit?', struct: 'oorzaak',
     al: [
-      ['Je lichaam wordt elke dag aangevallen door bacteriën en virussen.', 'Meestal merk je daar niets van, omdat je afweersysteem ze opruimt.', 'Maar sommige ziekteverwekkers zijn zo gevaarlijk dat je er erg ziek van kunt worden voordat je lichaam ze heeft verslagen.', 'Daar helpt een vaccin tegen.', 'Maar hoe werkt zo\'n prik eigenlijk precies?'],
-      ['Om te begrijpen hoe een vaccin werkt, moet je eerst weten hoe je afweersysteem leert.', 'Als je voor het eerst ziek wordt van een bepaald virus, duurt het een paar dagen voordat je lichaam de juiste afweerstoffen heeft gemaakt.', 'Daarna onthoudt je afweersysteem hoe dat virus eruitziet.', 'Komt hetzelfde virus later terug, dan kan je lichaam veel sneller reageren.', 'Vaak word je dan helemaal niet meer ziek.', 'Of je wordt veel minder ziek dan de eerste keer.'],
-      ['Een vaccin maakt slim gebruik van dat geheugen.', 'Het bevat een verzwakte of onschadelijke versie van de ziekteverwekker, of alleen een klein stukje ervan.', 'Daar word je niet ziek van, maar je afweersysteem leert er wel van.', 'Zo ben je beschermd voordat je de echte ziekteverwekker ooit tegenkomt.', 'Je lichaam is dan als het ware al getraind.'],
-      ['Soms heb je na een prik een dag last van een zere arm of een beetje koorts.', 'Dat is een teken dat je afweersysteem aan het werk is.', 'Bij sommige vaccins is na een paar jaar een nieuwe prik nodig, omdat het geheugen van je afweersysteem langzaam minder wordt.'],
-      ['Als veel mensen zijn ingeënt, kan een ziekte zich bovendien moeilijk verspreiden.', 'Daardoor worden ook mensen beschermd die zelf geen vaccin kunnen krijgen, zoals heel jonge baby\'s.', 'Dat noemen deskundigen groepsbescherming.']
+      ['Diep onder je voeten is het heel heet.', 'Op sommige plekken is het daar zo heet dat gesteente smelt.', 'Dat gesmolten gesteente heet magma.', 'Soms komt het met veel geweld naar boven: een vulkaan barst uit.', 'Maar hoe komt het eigenlijk dat een vulkaan uitbarst?'],
+      ['Om een uitbarsting te begrijpen, moet je eerst weten hoe magma zich gedraagt.', 'Magma is lichter dan het vaste gesteente eromheen.', 'Daardoor stijgt het langzaam op, zoals een luchtbel in water.', 'Vaak verzamelt het zich een paar kilometer onder de grond in een grote ruimte: de magmakamer.', 'Daar kan het magma lange tijd blijven zitten.'],
+      ['In magma zitten gassen, zoals waterdamp.', 'Diep onder de grond blijven die gassen opgelost, omdat de druk daar heel hoog is.', 'Komt het magma hoger, dan wordt de druk lager en vormen de gassen bellen.', 'Dat werkt hetzelfde als bij een fles frisdrank die je opendraait.', 'Als de druk van de gasbellen te groot wordt, breekt het magma door de aardkorst heen.'],
+      ['Niet elke vulkaan barst op dezelfde manier uit.', 'Zodra magma boven de grond komt, heet het lava.', 'Bij dunne, vloeibare lava kunnen de gassen makkelijk ontsnappen, en stroomt de lava vaak rustig naar buiten.', 'Is de lava dik en taai, dan blijven de gassen gevangen en bouwt de druk steeds verder op.', 'Zo\'n vulkaan kan ontploffen en wolken as kilometers hoog de lucht in blazen.'],
+      ['Toch wonen er veel mensen vlak bij vulkanen.', 'De grond op de hellingen is namelijk erg vruchtbaar, omdat de as veel voedingsstoffen voor planten bevat.', 'Wetenschappers houden actieve vulkanen daarom goed in de gaten.', 'Ze meten kleine aardbevingen en veranderingen in de gassen, zodat ze mensen op tijd kunnen waarschuwen.']
     ],
     vragen: [
-      { vh: 'structuur', vorm: 'mc', v: 'Waarom legt de schrijver in alinea 2 eerst uit hoe het afweersysteem leert?',
-        o: [{ t: 'Omdat je dat moet weten om te snappen hoe een vaccin werkt', ok: 1 }, { t: 'Omdat hij wil laten zien dat je zonder vaccin nooit ziek wordt van een virus of een bacterie', f: 'omgekeerd' }, { t: 'Omdat het een ander onderwerp is', f: 'structuur' }, { t: 'Om de tekst langer te maken', f: 'eigen' }],
-        bw: [1, 0], hint: '',
-        uitleg: 'Een vaccin maakt gebruik van het geheugen van je afweersysteem. Daarom moet je eerst weten hoe dat geheugen werkt.' },
-      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 3 op de zin die zegt wat er in een vaccin zit.',
-        ok: [[2, 1]], al: 2, hint: '',
-        uitleg: 'Een vaccin bevat een verzwakte of onschadelijke versie van de ziekteverwekker, of een klein stukje ervan.' },
-      { vh: 'infereren', vorm: 'wn', v: 'Een zere arm na een prik betekent dat het vaccin niet werkt.', ok: 'niet', bw: [3, 1], hint: '',
-        uitleg: 'Een zere arm is juist een teken dat je afweersysteem aan het werk is.' },
-      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 3 staat "Een vaccin maakt slim gebruik van dat geheugen". Van wie is dat geheugen? Klik in alinea 2 op dat woord.',
-        ok: [[1, 2, 'afweersysteem']], al: 1, hint: '',
-        uitleg: 'Het gaat om het geheugen van je afweersysteem: het onthoudt hoe een virus eruitziet.' },
+      { vh: 'structuur', vorm: 'mc', v: 'Waarom legt de schrijver in alinea 2 eerst uit hoe magma zich gedraagt?',
+        o: [{ t: 'Omdat je dat moet weten om een uitbarsting te snappen', ok: 1 }, { t: 'Omdat de schrijver wil laten zien dat magma altijd meteen naar buiten komt als het gesmolten is', f: 'omgekeerd' }, { t: 'Omdat het een ander onderwerp is', f: 'structuur' }, { t: 'Om de tekst langer te maken', f: 'eigen' }],
+        bw: [1, 0], hint: '', uitleg: 'Alinea 2 begint met: "Om een uitbarsting te begrijpen, moet je eerst weten hoe magma zich gedraagt." Het is dus nodige voorkennis.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 3 op de zin die zegt wanneer het magma door de aardkorst breekt.', ok: [[2, 4]], al: 2, hint: '',
+        uitleg: 'Als de druk van de gasbellen te groot wordt, breekt het magma door de aardkorst heen.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Bij een vulkaan met taaie lava is de kans op een harde ontploffing kleiner.', ok: 'niet', bw: [3, 3], hint: '',
+        uitleg: 'Bij taaie lava blijven de gassen gevangen en bouwt de druk op. De kans op een ontploffing is dan juist groter.' },
+      { vh: 'verwijzen', vorm: 'klik', doel: 'woord', v: 'In alinea 2 staat: "Daardoor stijgt het langzaam op." Wat stijgt er op? Klik in alinea 2 op dat woord.', ok: [[1, 1, 'magma']], al: 1, hint: '',
+        uitleg: 'Het gaat om magma: dat is lichter dan het gesteente eromheen en stijgt daardoor op.' },
       { vh: 'kritisch', vorm: 'mc', v: 'Wat wil de schrijver met de laatste alinea duidelijk maken?',
-        o: [{ t: 'Inenten beschermt ook anderen.', ok: 1 }, { t: 'Heel jonge baby\'s hebben geen afweersysteem en worden daarom vaker ziek dan anderen.', f: 'eigen' }, { t: 'Vaccins zijn gevaarlijk.', f: 'omgekeerd' }, { t: 'Je hebt maar één prik nodig.', f: 'verkeerdeplek' }],
-        bw: [4, 1], hint: '',
-        uitleg: 'Als veel mensen zijn ingeënt, worden ook mensen beschermd die zelf geen vaccin kunnen krijgen.' }
+        o: [{ t: 'Vulkanen zijn gevaarlijk, maar ook nuttig, en ze worden goed bewaakt.', ok: 1 }, { t: 'Mensen bij een vulkaan weten niet dat hun grond vruchtbaar is en verhuizen daarom nooit naar een veiliger plek.', f: 'eigen' }, { t: 'Vulkanen barsten nooit meer uit.', f: 'omgekeerd' }, { t: 'As is slecht voor planten.', f: 'omgekeerd' }],
+        bw: [4, 1], hint: '', uitleg: 'Mensen wonen bij vulkanen omdat de grond vruchtbaar is. Wetenschappers letten goed op, zodat ze op tijd kunnen waarschuwen.' }
     ] },
   { id: 'toets2-78-2', thema: 'toets', niv: 8, toets: 7, versie: 2, nr: 2, titel: 'Gratis met de bus naar school', struct: 'betoog',
     al: [
@@ -3379,31 +3371,27 @@ BL_TEKSTEN.push(
         bw: [3, 2], hint: '',
         uitleg: 'De deeltjes zijn niet meer uit het milieu te halen. Daarom is het belangrijk dat er geen nieuw plastic bijkomt.' }
     ] },
-  { id: 'toets-89-2', thema: 'toets', niv: 9, toets: 8, nr: 2, titel: 'Laat jongeren vanaf zestien stemmen', struct: 'betoog',
+  { id: 'toets-89-2', thema: 'toets', niv: 9, toets: 8, nr: 2, titel: 'Laat de bladblazer in de schuur', struct: 'betoog',
     al: [
-      ['In Nederland mag je pas stemmen als je achttien bent.', 'Toch gaan veel besluiten van de politiek juist over jongeren: over onderwijs, het klimaat, woningen en de toekomst van het land.', 'Ik vind dat jongeren daarom al vanaf zestien jaar moeten mogen stemmen.', 'Hieronder leg ik uit waarom dat volgens mij goed zou zijn voor jongeren én voor de democratie.'],
-      ['Mijn eerste argument is dat zestienjarigen al veel verantwoordelijkheid dragen.', 'Ze mogen werken en belasting betalen, ze kiezen een opleiding en sommigen wonen al op kamers.', 'Het is vreemd dat ze wel moeten meebetalen aan de staat, maar niet mogen meebeslissen over hoe het geld wordt besteed.', 'Bovendien merken zij de gevolgen van politieke keuzes vaak het langst, omdat ze nog een heel leven voor zich hebben.'],
-      ['Een tweede argument is dat jongeren die vroeg leren stemmen, vaker blijven stemmen.', 'Wie op zestien nog thuis woont en op school uitleg krijgt over politiek, gaat makkelijker naar het stembureau.', 'Op je achttiende verhuis je vaak of begin je aan een studie, en dan schiet stemmen er sneller bij in.', 'In Oostenrijk, waar jongeren al sinds 2007 vanaf zestien mogen stemmen, is daar veel onderzoek naar gedaan.'],
-      ['Tegenstanders zeggen dat zestienjarigen nog niet genoeg weten van politiek.', 'Maar dat geldt ook voor veel volwassenen, en die mogen gewoon stemmen.', 'Bovendien kunnen scholen jongeren goed voorbereiden, bijvoorbeeld met lessen burgerschap en debatten in de klas.', 'Kennis is dus geen reden om een hele groep uit te sluiten.', 'Wie mag stemmen, gaat zich vaak juist meer verdiepen in de politiek.'],
-      ['Ik roep de politiek daarom op om de stemleeftijd te verlagen.', 'Laat jongeren meepraten over de toekomst die van hen is.', 'Want een democratie wordt sterker als zo veel mogelijk mensen meedoen, ook de jongste generatie.']
+      ['Elke herfst hoor je ze weer: bladblazers.', 'Gemeenten, hoveniers en steeds meer mensen met een eigen tuin gebruiken ze om bladeren van stoepen en gazons te blazen.', 'Ik vind dat gemeenten moeten stoppen met bladblazers en weer moeten overstappen op harken en bezems.', 'Hieronder leg ik uit waarom dat beter is voor mensen, voor dieren en voor het milieu.'],
+      ['Mijn eerste argument is het lawaai.', 'Een bladblazer maakt zo veel herrie dat je hem zelfs door gesloten ramen heen nog hoort.', 'Voor mensen die thuis werken, voor zieken en voor jonge kinderen die een middagslaapje doen, is dat erg vervelend.', 'Bovendien draagt degene die de blazer bedient vaak oordoppen, terwijl voorbijgangers het lawaai gewoon over zich heen krijgen.', 'Een hark of een bezem maakt bijna geen geluid.'],
+      ['Een tweede argument is dat bladeren helemaal geen afval zijn.', 'Onder een laag blad leven veel kleine dieren, zoals kevers, spinnen en pissebedden.', 'Een bladblazer blaast die diertjes samen met de bladeren weg.', 'Ook egels gebruiken hopen blad om in te overwinteren.', 'Wie bladeren onder struiken laat liggen, geeft de natuur dus een handje en hoeft zelf minder te doen.'],
+      ['Tegenstanders zeggen dat werken met een hark veel meer tijd kost.', 'Dat klopt voor een deel, maar dat is niet het hele verhaal.', 'Natte bladeren plakken aan de grond, en dan krijgt ook een bladblazer ze moeilijk in beweging.', 'Daarnaast hoeft niet elk blad weg: alleen op stoepen en fietspaden is het echt nodig, want daar kunnen mensen uitglijden.'],
+      ['Ik roep gemeenten daarom op om de bladblazer in de schuur te laten staan.', 'Laat bladeren in perken en onder struiken liggen, en veeg alleen de plekken waar het gevaarlijk is.', 'Dan wordt de herfst weer een stuk stiller, voor ons én voor de dieren.']
     ],
     vragen: [
-      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 1 op de zin met het standpunt van de schrijver.',
-        ok: [[0, 2]], al: 0, hint: '',
-        uitleg: 'De schrijver vindt dat jongeren al vanaf zestien jaar moeten mogen stemmen.' },
-      { vh: 'kritisch', vorm: 'mc', v: 'Hoe reageert de schrijver op het argument dat zestienjarigen te weinig weten van politiek?',
-        o: [{ t: 'Ook veel volwassenen weten weinig, en scholen kunnen jongeren voorbereiden.', ok: 1 }, { t: 'Hij geeft toe dat jongeren te weinig weten en stelt voor om de stemleeftijd te laten zoals hij is.', f: 'omgekeerd' }, { t: 'Hij zegt dat jongeren meer weten dan volwassenen.', f: 'eigen' }, { t: 'Hij gaat er niet op in.', f: 'eigen' }],
-        bw: [3, 1], hint: '',
-        uitleg: 'De schrijver zegt dat ook veel volwassenen weinig weten, en dat scholen jongeren goed kunnen voorbereiden.' },
-      { vh: 'bewaken', vorm: 'wn', v: 'In Oostenrijk mogen zestienjarigen stemmen.', ok: 'waar', bw: [2, 3], hint: '',
-        uitleg: 'In Oostenrijk mogen jongeren al sinds 2007 vanaf zestien jaar stemmen.' },
-      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 4 op het woord waarmee de schrijver een extra argument tegen de tegenstanders geeft.',
-        ok: [[3, 2, 'Bovendien']], al: 3, hint: '',
-        uitleg: '"Bovendien" voegt een extra punt toe: scholen kunnen jongeren goed voorbereiden.' },
-      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "er schiet iets bij in" in alinea 3?',
-        o: [{ t: 'Je vergeet het of komt er niet aan toe.', ok: 1 }, { t: 'Je doet het juist extra vaak, omdat je meer vrije tijd hebt als student.', f: 'omgekeerd' }, { t: 'Je schiet raak.', f: 'letterlijk' }, { t: 'Je hebt er geen zin in.', f: 'deel' }],
-        bw: [2, 2], hint: '',
-        uitleg: 'Als er iets bij inschiet, komt het er niet van. Je vergeet het of hebt er geen tijd voor.' }
+      { vh: 'kritisch', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 1 op de zin met het standpunt van de schrijver.', ok: [[0, 2]], al: 0, hint: '',
+        uitleg: 'De schrijver vindt dat gemeenten moeten stoppen met bladblazers en weer harken en bezems moeten gebruiken.' },
+      { vh: 'kritisch', vorm: 'mc', v: 'Hoe reageert de schrijver op het argument dat harken meer tijd kost?',
+        o: [{ t: 'De schrijver geeft het deels toe, maar zegt dat niet al het blad weg hoeft.', ok: 1 }, { t: 'De schrijver geeft de tegenstanders helemaal gelijk en wil de bladblazers op stoepen en fietspaden blijven gebruiken.', f: 'omgekeerd' }, { t: 'De schrijver zegt dat harken sneller gaat.', f: 'eigen' }, { t: 'De schrijver gaat er niet op in.', f: 'eigen' }],
+        bw: [3, 1], hint: '', uitleg: 'De schrijver zegt: "Dat klopt voor een deel." Daarna volgt dat natte bladeren ook voor een blazer lastig zijn en dat alleen stoepen en fietspaden leeg moeten.' },
+      { vh: 'bewaken', vorm: 'wn', v: 'Volgens de schrijver kunnen mensen uitglijden over blad op stoepen en fietspaden.', ok: 'waar', bw: [3, 3], hint: '',
+        uitleg: 'In alinea 4 staat dat blad op stoepen en fietspaden weg moet, want daar kunnen mensen uitglijden.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 4 op het woord waarmee de schrijver een extra argument tegen de tegenstanders geeft.', ok: [[3, 3, 'Daarnaast']], al: 3, hint: '',
+        uitleg: '"Daarnaast" voegt een extra punt toe: niet elk blad hoeft weg.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "de natuur een handje geven" in alinea 3?',
+        o: [{ t: 'De natuur helpen', ok: 1 }, { t: 'Met je hand bladeren onder een struik leggen, zodat de tuin er netjes uitziet', f: 'letterlijk' }, { t: 'Minder werk doen in de tuin', f: 'deel' }, { t: 'De natuur met rust laten', f: 'eigen' }],
+        bw: [2, 4], hint: '', uitleg: 'Wie iemand een handje geeft, helpt een beetje. Door bladeren te laten liggen, help je de dieren die erin leven.' }
     ] },
   { id: 'toets-89-3', thema: 'toets', niv: 9, toets: 8, nr: 3, titel: 'Stoom tussen Amsterdam en Haarlem', struct: 'tijd',
     al: [
@@ -3973,7 +3961,7 @@ BL_TEKSTEN.push(
     al: [
       ['Leerlingen leren op school wiskunde, Frans en aardrijkskunde.', 'Maar hoe je erachter komt of een bericht op je telefoon klopt, leren de meesten nergens.', 'Dat is vreemd, want juist die vaardigheid gebruik je elke dag.', 'Ik vind daarom dat factchecken een vaste plek op het rooster moet krijgen, vanaf de eerste klas.'],
       ['Mijn eerste argument is dat jongeren hun nieuws steeds vaker via sociale media binnenkrijgen.', 'Daar staat echt nieuws tussen grappen, reclame en desinformatie, en alles ziet er ongeveer hetzelfde uit.', 'Wie niet heeft geleerd om de afzender te controleren, kan het verschil nauwelijks zien.', 'Uit onderzoek in de Verenigde Staten bleek zelfs dat veel scholieren een reclame niet van een nieuwsbericht konden onderscheiden.'],
-      ['Mijn tweede argument is dat factchecken goed te leren is.', 'Professionele factcheckers gebruiken een paar eenvoudige vragen: wie zegt dit, wat is het bewijs en wat zeggen andere bronnen?', 'Ze lezen niet alleen het bericht zelf, maar openen een nieuw tabblad om op te zoeken wie erachter zit.', 'Zulke trucs kun je in een paar lessen leren en daarna steeds oefenen.', 'In Finland, waar mediawijsheid al jaren in veel vakken terugkomt, wordt dat vaak als voorbeeld genoemd.'],
+      ['Mijn tweede argument is dat factchecken goed te leren is.', 'Professionele factcheckers gebruiken een paar eenvoudige vragen: wie zegt dit, wat is het bewijs en wat zeggen andere bronnen?', 'Ze lezen niet alleen het bericht zelf, maar openen een nieuw tabblad om op te zoeken wie erachter zit.', 'Zulke trucs kun je in een paar lessen leren en daarna steeds oefenen.', 'Finland, waar mediawijsheid al jaren in veel vakken terugkomt, wordt vaak als voorbeeld genoemd.'],
       ['Sommige leraren zeggen dat het rooster al vol zit, en dat er geen ruimte is voor een nieuw vak.', 'Dat begrijp ik, maar factchecken hoeft geen apart vak te zijn.', 'Bij geschiedenis kun je bronnen beoordelen, bij biologie een gezondheidsclaim natrekken en bij Nederlands een opiniestuk ontleden.', 'Zo wordt het een vaardigheid die in alle vakken terugkomt.'],
       ['Anderen zeggen dat jongeren zelf wel slim genoeg zijn om nepnieuws te herkennen.', '"Iedereen die ik ken, trapt er nooit in", hoor je dan.', 'Dat lijkt me eerder een reden tot zorg dan tot geruststelling: wie denkt dat hij nooit wordt misleid, controleert ook minder.'],
       ['Kortom: in een wereld vol informatie is factchecken net zo belangrijk als lezen en rekenen.', 'Laten we jongeren daarom niet alleen leren wat er in de boeken staat, maar ook hoe ze kunnen controleren wat er op hun scherm verschijnt.', 'Dan zijn ze niet alleen beter voorbereid op hun examen, maar vooral op het leven daarna.']
@@ -4808,37 +4796,37 @@ BL_TEKSTEN.push(
 );
 
 BL_TEKSTEN.push(
-  { id: 'toets-910-1', thema: 'toets', niv: 10, toets: 9, nr: 1, titel: 'De Afsluitdijk', struct: 'tijd',
+  { id: 'toets-910-1', thema: 'toets', niv: 10, toets: 9, nr: 1, titel: 'Een kortere weg naar Azië', struct: 'tijd',
     al: [
-      ['Wie over de Afsluitdijk rijdt, ziet aan de ene kant de Waddenzee en aan de andere kant het IJsselmeer.', 'Toch was dat IJsselmeer nog geen honderd jaar geleden een binnenzee: de Zuiderzee.', 'Die zee stond in open verbinding met de Noordzee, en bij storm kon het water ver landinwaarts komen.', 'De bouw van de dijk veranderde het landschap van Nederland ingrijpend.', 'Ook het leven van duizenden vissers zou er voorgoed door veranderen.'],
-      ['Al in de zeventiende eeuw bedachten ingenieurs plannen om de Zuiderzee af te sluiten.', 'Die plannen bleven eeuwenlang op papier staan, omdat de techniek nog niet ver genoeg was en het werk onbetaalbaar leek.', 'Aan het eind van de negentiende eeuw maakte ingenieur Cornelis Lely een uitgewerkt ontwerp.', 'Ook toen vonden veel politici het project te duur en te riskant.', 'Er moest immers een dijk van tientallen kilometers lang in open zee worden aangelegd, en zoiets had nog nooit iemand gedaan.'],
-      ['In januari 1916 sloeg het noodlot toe.', 'Tijdens een zware storm braken op verschillende plaatsen rond de Zuiderzee de dijken door, en grote delen van het land kwamen onder water te staan.', 'Bovendien was er in dezelfde periode door de Eerste Wereldoorlog een tekort aan voedsel.', 'Die twee gebeurtenissen overtuigden het parlement: in 1918 werd de Zuiderzeewet aangenomen.', 'Lely was toen minister en kon zijn eigen plan eindelijk uitvoeren.', 'Hij overleed in 1929 en heeft de voltooiing van de dijk dus niet meer meegemaakt.'],
-      ['Het werk begon in 1927.', 'Duizenden arbeiders stortten met schepen en kranen keileem en zand in zee, en verstevigden de dijk met basalt.', 'Op 28 mei 1932 werd het laatste gat gedicht.', 'Van de zee was een meer geworden, dat door het water uit de IJssel langzaam zoet werd.', 'Een jaar later werd de weg over de dijk geopend voor het verkeer.'],
-      ['De Afsluitdijk is ruim dertig kilometer lang en beschermt sindsdien een groot deel van Nederland tegen overstromingen.', 'Achter de dijk werden bovendien nieuwe polders drooggelegd, zoals de Noordoostpolder en Flevoland, waar nu boeren werken en mensen wonen.', 'Voor de vissers op de Zuiderzee was de afsluiting echter een ramp, omdat de zoutwatervis verdween.', 'Zo heeft een groot bouwwerk bijna altijd winnaars en verliezers.']
+      ['Wie vanuit Europa met een schip naar Azië wil, hoeft niet meer om heel Afrika heen te varen.', 'Sinds 1869 ligt er in Egypte een kanaal dat de Middellandse Zee met de Rode Zee verbindt: het Kanaal van Suez.', 'Daardoor werd de reis duizenden kilometers korter.', 'Toch was de weg naar dat kanaal lang en moeizaam.', 'Het verhaal van het kanaal laat zien hoe techniek, politiek en handel met elkaar verweven zijn.'],
+      ['Al in de oudheid groeven Egyptische farao\'s kanalen tussen de Nijl en de Rode Zee.', 'Die raakten steeds weer vol met zand en werden uiteindelijk verlaten.', 'Rond 1800 lieten Franse ingenieurs van Napoleon opnieuw onderzoek doen.', 'Zij rekenden uit dat de Rode Zee bijna tien meter hoger lag dan de Middellandse Zee.', 'Die berekening was fout, maar daardoor verdween het plan voorlopig in de la.', 'Nauwkeurigere metingen maakten later duidelijk dat het hoogteverschil nauwelijks bestond.'],
+      ['Pas in 1854 kreeg de Franse diplomaat Ferdinand de Lesseps toestemming van de Egyptische heerser om het kanaal aan te leggen.', 'In 1859 begon het werk.', 'Tienduizenden Egyptische arbeiders groeven jarenlang onder zware omstandigheden, vaak gedwongen en slecht betaald.', 'Later namen stoommachines en baggerschepen een deel van het werk over.', 'Op 17 november 1869 werd het kanaal met een groot feest geopend.', 'Tijdens de aanleg kwamen volgens schattingen duizenden arbeiders om het leven door ziekten en ongelukken.'],
+      ['Omdat de twee zeeën ongeveer even hoog liggen, zijn er in het kanaal geen sluizen nodig.', 'Het kanaal werd al snel een van de belangrijkste scheepvaartroutes ter wereld.', 'Daarom wilden ook andere landen er invloed op hebben.', 'In 1875 kocht Groot-Brittannië het Egyptische deel van de aandelen.', 'Pas in 1956 nam Egypte het kanaal weer zelf in handen, wat tot een internationale crisis leidde.', 'Sindsdien wordt het kanaal beheerd door een Egyptische overheidsorganisatie.'],
+      ['In een gewoon jaar varen er meer dan twintigduizend schepen door het kanaal.', 'Dat levert Egypte veel geld op.', 'De route is echter ook kwetsbaar.', 'In maart 2021 liep het grote containerschip Ever Given vast, waardoor het kanaal zes dagen was geblokkeerd.', 'Honderden schepen moesten wachten, en winkels over de hele wereld merkten dat sommige producten later kwamen.']
     ],
     vragen: [
       { vh: 'structuur', vorm: 'mc', v: 'Hoe is deze tekst vooral opgebouwd?',
-        o: [{ t: 'In de volgorde van de tijd', ok: 1 }, { t: 'Als betoog met argumenten en een tegenargument', f: 'structuur' }, { t: 'Als vergelijking tussen twee dijken in Nederland', f: 'structuur' }, { t: 'Als instructie in stappen', f: 'structuur' }],
+        o: [{ t: 'In de volgorde van de tijd', ok: 1 }, { t: 'Als betoog met argumenten en een tegenargument', f: 'structuur' }, { t: 'Als vergelijking tussen twee kanalen in de wereld', f: 'structuur' }, { t: 'Als instructie in stappen', f: 'structuur' }],
         hint: '',
-        uitleg: 'De tekst loopt van de zeventiende eeuw via 1916, 1918, 1927 en 1932 naar nu.' },
-      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 3 op de zin die vertelt wat het parlement uiteindelijk besloot.',
-        ok: [[2, 3]], al: 2, hint: '',
-        uitleg: 'In 1918 werd de Zuiderzeewet aangenomen.' },
-      { vh: 'infereren', vorm: 'wn', v: 'Zonder de storm van 1916 was de Zuiderzeewet misschien niet al in 1918 aangenomen.', ok: 'waar', bw: [2, 3], hint: '',
-        uitleg: 'De storm en het voedseltekort overtuigden het parlement. Daarvoor vonden politici het plan te duur en te riskant.' },
-      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 5 op het woord dat aangeeft dat er ook een nadeel was.',
+        uitleg: 'De tekst loopt van de oudheid via 1800, 1854, 1869, 1875 en 1956 naar 2021.' },
+      { vh: 'bewaken', vorm: 'klik', doel: 'zin', v: 'Klik in alinea 3 op de zin die vertelt wanneer het kanaal werd geopend.',
+        ok: [[2, 4]], al: 2, hint: '',
+        uitleg: 'Op 17 november 1869 werd het kanaal met een groot feest geopend.' },
+      { vh: 'infereren', vorm: 'wn', v: 'Als de berekening van de ingenieurs van Napoleon had geklopt, had het kanaal sluizen nodig gehad.', ok: 'waar', bw: [3, 0], hint: '',
+        uitleg: 'Er zijn geen sluizen nodig omdat de zeeën ongeveer even hoog liggen. Bij tien meter verschil zouden er wel sluizen moeten komen.' },
+      { vh: 'signaal', vorm: 'klik', doel: 'woord', v: 'Klik in alinea 5 op het woord dat aangeeft dat er ook een nadeel is.',
         ok: [[4, 2, 'echter']], al: 4, hint: '',
-        uitleg: '"Voor de vissers op de Zuiderzee was de afsluiting echter een ramp": na de voordelen volgt een nadeel.' },
-      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "het noodlot sloeg toe" (alinea 3)?',
-        o: [{ t: 'Er gebeurde een ramp', ok: 1 }, { t: 'Iemand werd geslagen', f: 'letterlijk' }, { t: 'Er werd een belangrijk besluit genomen', f: 'verkeerdeplek' }, { t: 'Het weer werd juist beter', f: 'omgekeerd' }],
+        uitleg: '"De route is echter ook kwetsbaar": na het voordeel voor Egypte volgt een nadeel.' },
+      { vh: 'woord', vorm: 'mc', v: 'Wat betekent "het plan verdween in de la" (alinea 2)?',
+        o: [{ t: 'Er werd voorlopig niets mee gedaan', ok: 1 }, { t: 'Het plan werd opgeborgen in een kast van Napoleon, zodat niemand het kon lezen', f: 'letterlijk' }, { t: 'Het plan werd meteen uitgevoerd', f: 'omgekeerd' }, { t: 'Het plan werd verbeterd', f: 'eigen' }],
         hint: '',
-        uitleg: 'In de zinnen erna staat dat de dijken doorbraken en het land onder water liep: een ramp.' }
+        uitleg: 'Door de foute berekening leek het plan onmogelijk. Er gebeurde daarna lange tijd niets mee.' }
     ] },
   { id: 'toets-910-2', thema: 'toets', niv: 10, toets: 9, nr: 2, titel: 'Stop met het verzetten van de klok', struct: 'betoog',
     al: [
       ['Twee keer per jaar zet half Europa de klok een uur vooruit of achteruit.', 'Op de maandag na de overgang naar zomertijd zitten veel leerlingen en werknemers gapend aan hun tafel.', 'Ik vind dat we moeten stoppen met dat heen en weer schuiven van de tijd.', 'Eén vaste tijd voor het hele jaar is beter voor onze gezondheid en ons humeur.', 'Hieronder leg ik uit waarom die verandering volgens mij al veel te lang op zich laat wachten.'],
       ['Mijn eerste argument is dat ons lichaam niet zomaar een uur kan verspringen.', 'Onze biologische klok wordt vooral geregeld door daglicht, en die laat zich niet in één nacht verzetten.', 'Veel mensen slapen daardoor na de overgang een paar dagen slechter.', 'Volgens slaaponderzoekers duurt het soms wel een week voordat je weer helemaal in je ritme zit.', 'Wie slaperig is, is bovendien minder alert, bijvoorbeeld in het verkeer.'],
-      ['Daarnaast is de oorspronkelijke reden voor de zomertijd grotendeels verdwenen.', 'In Nederland werd de zomertijd in 1977 ingevoerd om energie te besparen, omdat mensen dan minder lang de lampen aan hoefden te hebben.', 'Tegenwoordig gebruiken we zuinige ledlampen, en de besparing is zo klein dat je die nauwelijks kunt meten.', 'Een maatregel die bijna vijftig jaar oud is, verdient dus een nieuwe beoordeling.'],
+      ['Daarnaast is de oorspronkelijke reden voor de zomertijd grotendeels verdwenen.', 'In Nederland werd de zomertijd in 1977 ingevoerd om energie te besparen, omdat mensen dan minder lang de lampen aan hoefden te hebben.', 'Tegenwoordig gebruiken we zuinige ledlampen, en de besparing is zo klein dat je die nauwelijks kunt meten.', 'Een maatregel van ongeveer vijftig jaar oud verdient dus een nieuwe beoordeling.'],
       ['Voorstanders van de zomertijd wijzen erop dat het in de zomer \'s avonds langer licht is.', 'Dat is fijn voor wie na het werk wil sporten of op een terras wil zitten.', 'Maar ook met één vaste tijd blijven de zomeravonden lang en licht, alleen iets minder lang dan nu.', 'Dat kleine verlies weegt niet op tegen twee keer per jaar een verstoorde nachtrust voor miljoenen mensen.'],
       ['Het Europees Parlement stemde in 2019 al voor het afschaffen van het verzetten van de klok.', 'Omdat de Europese landen het niet eens werden over welke tijd dan zou gelden, is er sindsdien niets veranderd.', 'Ik roep de Nederlandse regering daarom op om in Europa aan te dringen op een besluit, zodat we eindelijk van dit gedoe af zijn.', 'Het wordt tijd dat ons land daarin het voortouw neemt.']
     ],
@@ -5621,7 +5609,7 @@ BL_TEKSTEN.push(
     sam: 'Miljoenen Nederlanders zijn laaggeletterd, wat hen in werk, gezondheid en contact met instanties belemmert; schaamte maakt het probleem onzichtbaar, maar met hulp en eenvoudiger teksten valt veel te winnen.',
     al: [
       ['Een brief van de Belastingdienst begrijpen, een bijsluiter lezen of een formulier van de gemeente invullen: voor de meeste mensen is dat een kleine moeite.', 'Voor ongeveer drie miljoen mensen in Nederland tussen zestien en vijfenzeventig jaar is het een flinke opgave.', 'Zij zijn laaggeletterd: ze hebben zoveel moeite met lezen en schrijven dat ze daar in het dagelijks leven last van hebben.', 'Dat zijn veel meer mensen dan de meeste Nederlanders denken.'],
-      ['Laaggeletterdheid is iets anders dan analfabetisme.', 'De meeste laaggeletterden kunnen wel lezen, maar niet goed genoeg om een ingewikkelde tekst te begrijpen.', 'Een groot deel van hen is in Nederland geboren en heeft hier gewoon op school gezeten.', 'Soms gaat het om mensen die vroeger dyslexie hadden zonder dat iemand dat merkte, of die door omstandigheden thuis weinig hebben gelezen.', 'Ook mensen die Nederlands als tweede taal hebben geleerd, kunnen laaggeletterd zijn in het Nederlands, terwijl ze in hun moedertaal wel goed lezen.'],
+      ['Laaggeletterdheid is iets anders dan analfabetisme.', 'De meeste laaggeletterden kunnen wel lezen, maar niet goed genoeg om een ingewikkelde tekst te begrijpen.', 'Een groot deel van hen is in Nederland geboren en heeft hier gewoon op school gezeten.', 'Soms gaat het om mensen met dyslexie bij wie dat vroeger niet is opgemerkt, of die door omstandigheden thuis weinig hebben gelezen.', 'Ook mensen die Nederlands als tweede taal hebben geleerd, kunnen laaggeletterd zijn in het Nederlands, terwijl ze in hun moedertaal wel goed lezen.'],
       ['De gevolgen zijn groot.', 'Laaggeletterden hebben vaker geen werk of een baan met een laag inkomen.', 'Ze begrijpen de uitleg van hun arts minder goed en lopen daardoor meer risico om medicijnen verkeerd te gebruiken.', 'Bovendien raken ze in een samenleving waarin steeds meer digitaal gaat, makkelijk achterop.', 'Wie een bericht van de bank niet goed begrijpt, is ook een makkelijker doelwit voor oplichters.'],
       ['Een extra probleem is dat veel laaggeletterden zich schamen.', 'Ze bedenken slimme manieren om hun probleem te verbergen, bijvoorbeeld door te zeggen dat ze hun bril zijn vergeten of door een formulier mee naar huis te nemen.', 'Daardoor weten collega\'s, vrienden en soms zelfs familieleden niet dat er iets aan de hand is.', 'En wie het probleem niet ziet, kan ook geen hulp aanbieden.'],
       ['Toch valt er veel te verbeteren.', 'In veel bibliotheken kunnen volwassenen terecht bij een Taalhuis, waar vrijwilligers hen helpen om beter te leren lezen en schrijven.', 'Daarnaast zou het al enorm helpen als overheden, zorgverleners en bedrijven hun teksten eenvoudiger maakten.', 'Een brief in heldere taal, met korte zinnen en gewone woorden, is niet alleen fijner voor laaggeletterden, maar voor iedereen.', 'Gelukkig herschrijven steeds meer gemeenten hun brieven daarom in eenvoudige taal.'],
@@ -6932,7 +6920,7 @@ BL_BEGRIPPEN.push(
 );
 
 BL_EXAMEN.push(
-  { id: 'ex3-1', examen: 3, nr: 1, niv: 11, label: 'Beschouwing', titel: 'Waarom tieners laat naar bed gaan',
+  { id: 'ex3-1', examen: 3, nr: 1, niv: 11, label: 'Beschouwing', titel: 'De biologische klok van pubers',
     al: [
       ['Wie een tiener in huis heeft, kent het beeld: om elf uur \'s avonds is het nog druk op de slaapkamer en om zeven uur \'s ochtends is er nauwelijks beweging in te krijgen.', 'Ouders denken vaak dat het aan de telefoon ligt, of aan een gebrek aan discipline.', 'Wetenschappers zien een ingewikkelder beeld, waarin biologie, gewoontes en schooltijden allemaal een rol spelen.', 'Wie het probleem wil begrijpen, moet dus verder kijken dan de telefoon alleen.'],
       ['Om te beginnen verschuift tijdens de puberteit de biologische klok.', 'Het slaaphormoon melatonine wordt bij jongeren later op de avond aangemaakt dan bij kinderen en volwassenen.', 'Een vijftienjarige wordt daardoor vaak pas rond elf uur echt slaperig, ook als hij keurig op tijd in bed ligt.', 'Dat is dus geen kwestie van luiheid, maar van een lichaam dat tijdelijk een ander ritme volgt.', 'Rond het twintigste levensjaar schuift de klok meestal weer een stukje terug, en dan wordt het vanzelf makkelijker om vroeg op te staan.'],
@@ -7353,15 +7341,15 @@ BL_MICRO.push(
 // Telt nooit mee. De tekst van de leerling wordt niet bewaard en niet verstuurd. Per examentekst één vraag, nooit dezelfde inhoud als een vraag uit het examen zelf.
 Object.assign(BL_EXAMEN_OPEN, {
   'ex1-1': [{ begrip: 'informatie', v: 'Leg in je eigen woorden uit hoe de voedselbank ervoor zorgt dat er minder eten wordt weggegooid.',
-    kern: ['supermarkt|winkel|fabrikant|boer', 'datum|deuk|verkoopt|verkopen', 'weggegooid|weggooien|verspild|gebruikt'], min: 10, max: 40,
+    kern: ['supermarkt|winkel|fabrikant|boer', 'datum|deuk|verkoopt|verkopen', 'weggegooid|weggooien|verspild|gebruikt|prullenbak|afvalbak|vuilnisbak'], min: 10, max: 40,
     checklist: ['Ik zeg waar het eten vandaan komt.', 'Ik zeg wat voor eten het is.', 'Ik schrijf in mijn eigen woorden.'],
     voorbeeld: 'De voedselbank krijgt eten van supermarkten, fabrikanten en boeren dat nog goed is, maar niet meer wordt verkocht, zoals melk die bijna over de datum is. Anders zou dat eten worden weggegooid.' }],
   'ex1-2': [{ begrip: 'argumentatie', v: 'De schrijver geeft twee argumenten voor zijn standpunt. Schrijf die twee argumenten op in je eigen woorden.',
     kern: ['veilig|gewond|ogen|handen|slachtoffer|gevaarlijk|gevaar', 'dieren|huisdieren|dier|honden|katten|vogels'], min: 8, max: 35,
     checklist: ['Ik noem twee argumenten.', 'Ik noem geen tegenargument.', 'Ik schrijf in mijn eigen woorden.'],
-    voorbeeld: 'Zelf vuurwerk afsteken is niet veilig: mensen raken gewond aan hun ogen of handen. En dieren zoals honden, katten en vogels worden er erg bang van.' }],
+    voorbeeld: 'Zelf vuurwerk afsteken is gevaarlijk: mensen raken gewond aan hun ogen of handen. En dieren zoals honden, katten en vogels worden er erg bang van.' }],
   'ex1-3': [{ begrip: 'informatie', v: 'Je wilt buddy worden. Wat moet je doen? Noem twee stappen uit de tekst.',
-    kern: ['aanmelden|meld|aanmelding|opgeven|geef je op|geeft je op|inschrijven', 'bakker|schoolapp|lokaal', 'training'], min: 8, max: 35,
+    kern: ['aanmelden|meld|aanmelding|opgeven|geef je op|geeft je op|geef je je op|inschrijven', 'bakker|schoolapp|lokaal', 'training'], min: 8, max: 35,
     checklist: ['Ik noem twee stappen.', 'Ik zet de stappen in de goede volgorde.', 'Ik noem bij wie je je meldt.'],
     voorbeeld: 'Je meldt je vóór 15 januari aan bij mevrouw Bakker, met een bericht of in lokaal 1.12. Daarna krijg je een korte training.' }],
   'ex2-1': [{ begrip: 'informatie', v: 'Vroeger stond bij elke sluis een sluiswachter. Leg in je eigen woorden uit hoe één bedienaar nu soms meerdere sluizen tegelijk in de gaten kan houden.',
@@ -7369,11 +7357,11 @@ Object.assign(BL_EXAMEN_OPEN, {
     checklist: ['Ik noem waar de bedienaar zit.', 'Ik noem hoe hij de boten ziet.', 'Ik noem hoe hij met de schippers praat.'],
     voorbeeld: 'De bedienaar zit in een centrale post en bedient de sluizen op afstand. Met camera’s kijkt hij of de boten goed liggen, en via de marifoon praat hij met de schippers.' }],
   'ex2-2': [{ begrip: 'argumentatie', v: 'Noem in je eigen woorden de twee argumenten die de schrijver geeft voor een telefoonvrije pauze.',
-    kern: ['praten|kletsen|samen|elkaar', 'veilig|pesten|foto|naaktfoto|groepsfoto'], min: 8, max: 35,
+    kern: ['praten|kletsen|samen|elkaar', 'veilig|pesten|gepest|pest|foto|naaktfoto|groepsfoto'], min: 8, max: 35,
     checklist: ['Ik noem twee argumenten.', 'Ik noem geen nadeel of oplossing.', 'Ik schrijf in mijn eigen woorden.'],
     voorbeeld: 'Zonder telefoon praten leerlingen in de pauze weer met elkaar. En de pauze wordt veiliger, omdat er minder stiekem foto’s worden gemaakt en gedeeld.' }],
   'ex2-3': [{ begrip: 'hoofdgedachte', v: 'Opa vindt de zelfscankassa eerst helemaal niks en op het eind een uitstekende uitvinding. Leg uit wat ervoor zorgt dat zijn mening verandert.',
-    kern: ['piepje|scan|scannen|lukt', 'eerst|begin|kapot|niks', 'trots|eind|uiteindelijk|later'], min: 12, max: 45,
+    kern: ['piepje|scan|scannen|lukt', 'eerst|begin|kapot|niks', 'trots|eind|uiteindelijk|later|leuk|blij'], min: 12, max: 45,
     checklist: ['Ik noem wat opa eerst vindt.', 'Ik noem het moment waarop het verandert.', 'Ik noem wat opa er op het eind van vindt.'],
     voorbeeld: 'Eerst denkt opa dat het apparaat kapot is. Als er eindelijk een piepje klinkt en het scannen lukt, is hij trots en wil hij alles scannen. Daarom vindt hij het op het eind een uitstekende uitvinding.' }],
   'ex3-1': [{ begrip: 'informatie', v: 'Veel jongeren slapen in het weekend lang uit. Leg uit waarom dat volgens de tekst het probleem niet oplost.',
@@ -7389,7 +7377,7 @@ Object.assign(BL_EXAMEN_OPEN, {
     checklist: ['Ik noem twee manieren.', 'Ik haal ze uit alinea 4.', 'Ik schrijf in mijn eigen woorden.'],
     voorbeeld: 'De webwinkel zet de beste beoordelingen bovenaan. Of de winkel laat alleen recensies zien van mensen die het product in die eigen winkel hebben gekocht.' }],
   'ex4-1': [{ begrip: 'informatie', v: 'Wat laat het Britse experiment met de telefoonnummers volgens de onderzoekers zien? Noem ook de kanttekening die de schrijver erbij maakt.',
-    kern: ['creatief|creativiteit|toepassingen|ideeën', 'saai|verveling|verveeld|dagdromen', 'kleine groep|klein|vervolgonderzoek'], min: 20, max: 60,
+    kern: ['creatief|creativiteit|toepassingen|ideeën', 'saai|verveling|verveeld|dagdromen', 'kleine groep|klein|vervolgonderzoek|weinig mensen|weinig deelnemers'], min: 20, max: 60,
     checklist: ['Ik noem de uitkomst van het experiment.', 'Ik noem de verklaring van de onderzoekers.', 'Ik noem de kanttekening.'],
     voorbeeld: 'Wie zich eerst verveelde met een saaie taak, bedacht daarna meer ideeën bij een creativiteitstest. Volgens de onderzoekers gaat een verveeld brein dagdromen, en dat helpt bij nieuwe ideeën. Maar het ging om een kleine groep, en vervolgonderzoek vond niet altijd hetzelfde.' }],
   'ex4-2': [{ begrip: 'argumentatie', v: 'Veel mensen zeggen dat ouderen en mensen met een beperking dan niet meer in de stad kunnen komen. Welke oplossingen geeft de schrijver daarvoor?',
@@ -7397,7 +7385,7 @@ Object.assign(BL_EXAMEN_OPEN, {
     checklist: ['Ik noem de uitzonderingen.', 'Ik noem het vervoer vanaf de rand van de stad.', 'Ik schrijf in mijn eigen woorden.'],
     voorbeeld: 'Er moeten uitzonderingen blijven voor bewoners, hulpdiensten en mensen die slecht ter been zijn. En er moeten goede pendelbussen rijden vanaf parkeerterreinen aan de rand van de stad.' }],
   'ex4-3': [{ begrip: 'informatie', v: 'Ook een eerlijke getuige kan zich vergissen. Noem twee oorzaken uit de tekst.',
-    kern: ['vraag|sturend|sturende', 'media|beelden|tv|televisie|nieuws|krant'], min: 10, max: 45,
+    kern: ['vraag|sturend|sturende', 'media|beelden|tv|televisie|nieuws|krant|internet|online'], min: 10, max: 45,
     checklist: ['Ik noem twee oorzaken.', 'Ik haal ze uit alinea 4.', 'Ik schrijf in mijn eigen woorden.'],
     voorbeeld: 'Een politieagent kan een sturende vraag stellen. En de getuige kan later in de media beelden van een verdachte hebben gezien, waardoor zijn herinnering verandert.' }]
 });

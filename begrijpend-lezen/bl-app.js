@@ -227,10 +227,11 @@ function blAppStart(){
   return true;
 }
 // Na de instaptoets in de testmodus: uitslag bewaren (alleen getallen) en het vak dichtdoen.
-function blTestKlaar(uit, mis){
+function blTestKlaar(uit, mis, gezien){
   if (!blTest()) return false;
-  const zwak = new Set(mis.map(m => m.vh));
-  const delen = BL_DELEN.filter(x => x.vh.some(k => k !== 'kritisch' || uit >= BL_KRITISCH_VANAF)).map(x => [x.naam, x.vh.some(k => zwak.has(k)) ? 'nog oefenen' : 'goed']);
+  const zwak = new Set(mis.map(m => m.vh)), gemaakt = new Set(gezien || mis.map(m => m.vh));
+  // alleen onderdelen met minstens één gemaakte vraag krijgen een oordeel (kwaliteitscontrole 1-1-2027)
+  const delen = BL_DELEN.filter(x => x.vh.some(k => k !== 'kritisch' || uit >= BL_KRITISCH_VANAF)).filter(x => x.vh.some(k => gemaakt.has(k))).map(x => [x.naam, x.vh.some(k => zwak.has(k)) ? 'nog oefenen' : 'goed']);
   try { localStorage.setItem('opn-test-lezen', JSON.stringify({ n: uit, delen, t: Date.now() })) } catch (e) { }
   blTestDicht(mis);
   return true;
