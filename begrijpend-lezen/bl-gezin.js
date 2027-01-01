@@ -112,11 +112,7 @@ function blDossierVak(){
 // Letters in de volgorde van de ringen: W = Woorden, O = Opbouw, A = Afleiden, K = Kritisch.
 const BL_FOUT_DOMEIN = { woord: 'W', verwijzen: 'W', signaal: 'O', structuur: 'O', infereren: 'A', bewaken: 'A', kritisch: 'K' };
 const BL_FOUT_TYPE = { woord: 'Woordbetekenis', verwijzen: 'Verwijswoord', signaal: 'Signaalwoord', structuur: 'Hoofdzaak en opbouw', infereren: 'Tussen de regels lezen', bewaken: 'Precies lezen', kritisch: 'Feit of mening' };
-const BL_FOUT_MISC = { deel: 'Detail in plaats van de hoofdzaak', omgekeerd: 'Precies andersom gelezen', eigen: 'Eigen kennis in plaats van de tekst',
-  letterlijk: 'Lijkt op de tekst, past niet bij de vraag', verwijs: 'Verkeerd verwijswoord', signaal: 'Verband verkeerd begrepen', structuur: 'Opbouw verkeerd gezien',
-  verkeerdeplek: 'Ander deel van de tekst', kritisch: 'Feit en mening verward', tegen: 'Klopt niet met de tekst', verteller: 'Verteller verward',
-  begrip: 'Begrip verward', rijm: 'Rijm niet gehoord', wnStaat: 'Dacht dat het er niet stond', wnErbij: 'Er zelf iets bij gedacht', wnPrecies: 'Niet precies gelezen',
-  klik: 'Verkeerde plek in de tekst', volgorde: 'Volgorde of opbouw niet gezien' };
+const BL_FOUT_MISC = { deel: 'Lette op een detail in plaats van de hoofdzaak', omgekeerd: 'Las het precies andersom', eigen: 'Gebruikte eigen kennis in plaats van de tekst', letterlijk: 'Koos iets wat op de tekst lijkt, maar niet bij de vraag past', verwijs: 'Koppelde het verwijswoord aan het verkeerde woord', signaal: 'Begreep het verband tussen de zinnen verkeerd', structuur: 'Haalde hoofdzaak en bijzaak door elkaar', verkeerdeplek: 'Zocht in een ander deel van de tekst', kritisch: 'Haalde feit en mening door elkaar', tegen: 'Koos iets wat de tekst tegenspreekt', verteller: 'Haalde verteller en personage door elkaar', begrip: 'Haalde twee begrippen door elkaar', rijm: 'Hoorde het rijm niet', wnStaat: 'Dacht dat het er niet stond', wnErbij: 'Dacht er zelf iets bij', wnPrecies: 'Las het niet precies', klik: 'Tikte het verkeerde woord of de verkeerde zin aan', volgorde: 'Zag de volgorde niet goed' };
 const BL_EV_SLEUTEL = 'opn-bl-ev', BL_EV_MAX = 60;
 function blEvLees(){ try { const x = JSON.parse(localStorage.getItem(BL_EV_SLEUTEL) || '[]'); return Array.isArray(x) ? x : [] } catch (e) { return [] } }
 function blEvZet(l){ try { localStorage.setItem(BL_EV_SLEUTEL, JSON.stringify(l.slice(-BL_EV_MAX))) } catch (e) { } }

@@ -37,7 +37,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   const e=r.e||{};
   ok(Object.keys(e).every(k=>['eid','t','domein','type','niveau','misc','zeker'].includes(k)),'alleen toegestane velden: '+Object.keys(e).join(','));
   ok(e.t==='fout'&&['W','O','A','K'].includes(e.domein)&&r.lijstType.includes(e.type),'domein is een letter en type uit de vaste lijst ('+e.domein+', '+e.type+')');
-  ok(e.misc==='Detail in plaats van de hoofdzaak','denkfout uit de vaste lijst: '+e.misc);
+  ok(e.misc==='Lette op een detail in plaats van de hoofdzaak','denkfout uit de vaste lijst: '+e.misc);
   ok(r.wn&&r.wn.misc==='Dacht dat het er niet stond'&&r.lijstMisc.includes(r.wn.misc),'waar/niet waar: denkfout uit de vaste lijst');
   const alles=JSON.stringify([r.e,r.wn]); ok(!r.vraagTekst.some(t=>t&&t.length>8&&alles.includes(t)),'geen tekst uit de vraag, de keuzes of het antwoord');
   ok(Array.isArray(r.verzonden)&&r.verzonden.length===2,'events gaan mee met sync2');
