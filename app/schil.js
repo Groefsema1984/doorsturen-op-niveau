@@ -425,6 +425,10 @@ function schilSlimRestLees(){
 // een regel 'opn-slimrest' betekent: een deel van de Slimme Start loopt nog. Met rest = de echte resterende seconden (na Stoppen);
 // zonder rest (geschat) is de app midden in een deel dichtgegaan: dan weet het vak zelf hoeveel er over is (?slimverder=1, keuring 16 SR1)
 function schilSlimRest(){ try { const o = JSON.parse(localStorage.getItem('opn-slimrest') || 'null'); return o && o.d === schilDatum(0) && (o.geschat || o.rest >= 15) && (o.deel === 'herhaal' || o.deel === 'nieuw') ? o : null } catch (e) { return null } }
+// STRENGE VARIANT (kwaliteitscontrole 1-1, expert-verslaving + expert-gedrag; NIET live zonder Sanders keuze op zijn kaart):
+// Slimme Start is 10 minuten in één vak, na afloop "Klaar voor vandaag" zonder "Nog een keer?" en zonder +1,
+// geen ster per vak en geen "speel nog ... voor een ster", week als "Deze week: N dagen" (zoals het ouderaccount: 10 minuten, 3-5 dagen per week).
+const SCHIL_STRENG = true;
 function schilSlimBlok(OPEN, VG){
   schilSlimRestLees();
   const p = schilSlimPlan(OPEN, VG);
@@ -432,16 +436,24 @@ function schilSlimBlok(OPEN, VG){
   const r = schilSlimRest(), min = r && !r.geschat ? Math.max(1, Math.round(r.rest / 60)) : 0;
   const tijd = r ? (r.geschat ? 'slim=10&slimverder=1' : 'slims=' + r.rest) : 'slim=10';
   const href = r && r.deel === 'nieuw' ? schilMetParam(schilVakUrl(OPEN[p.twee.id], false), tijd + '&deel=nieuw')
-    : schilMetParam(schilVakUrl(OPEN[p.een.id], false), tijd + '&deel=herhaal&volgend=' + encodeURIComponent(p.twee.naam));
+    : schilMetParam(schilVakUrl(OPEN[p.een.id], false), tijd + '&deel=herhaal' + (SCHIL_STRENG ? '' : '&volgend=' + encodeURIComponent(p.twee.naam)));
   /* korte zinnen (groep 3-4, hooguit 8 woorden; keuring 16 SR7); de knop noemt de echte rest (SR3) */
   const mn = r && !r.geschat && r.rest < 60 ? 'even' : `${min} ${min === 1 ? 'minuut' : 'minuten'}`;   /* onder een minuut: 'Nog even' (SR6) */
-  const uitleg = !r ? `10 minuten herhalen bij ${esc(p.een.naam)}. Daarna 10 minuten nieuwe stof bij ${esc(p.twee.naam)}.`
+  const nieuwKind = !((VG[p.een.id] && VG[p.een.id].h) > 0);
+  const uitleg = SCHIL_STRENG && !r ? (nieuwKind ? `We beginnen met nieuwe stof bij ${esc(p.een.naam)}, stap voor stap.` : `10 minuten herhalen bij ${esc(p.een.naam)}.`)
+    : !r ? `10 minuten herhalen bij ${esc(p.een.naam)}. Daarna 10 minuten nieuwe stof bij ${esc(p.twee.naam)}.`
     : r.deel === 'nieuw' ? (r.geschat ? `Ga verder met nieuwe stof bij ${esc(p.twee.naam)}.` : `Nog ${mn} nieuwe stof bij ${esc(p.twee.naam)}.`)
-    : (r.geschat ? `Ga verder met herhalen bij ${esc(p.een.naam)}.` : `Nog ${mn} herhalen bij ${esc(p.een.naam)}.`) + ` Daarna nieuwe stof bij ${esc(p.twee.naam)}.`;
+    : (r.geschat ? `Ga verder met herhalen bij ${esc(p.een.naam)}.` : `Nog ${mn} herhalen bij ${esc(p.een.naam)}.`) + (SCHIL_STRENG ? '' : ` Daarna nieuwe stof bij ${esc(p.twee.naam)}.`);
   const klaar = schilSlimWeek().includes(schilDatum(0)), feest = /[?&]slimklaar=1/.test(schilSlimVan);
+  /* streng: na afloop geen knop die uitnodigt tot nog een ronde; vrij oefenen kan bij de vakken hieronder */
+  if (SCHIL_STRENG && klaar && !r) return `<div class="s-slimblok">${feest ? `<div class="s-slimfeest" id="sSlimFeest" role="status" tabindex="-1"><b>Goed gewerkt!</b> Je hebt de Slimme Start afgerond.</div>` : ''}<div class="s-slimgroot klaar" id="sSlimGroot" data-een="${p.een.id}" data-twee="${p.twee.id}">
+    <span class="s-slimic" aria-hidden="true">${schilVinkSvg()}</span>
+    <span class="s-slimtekst"><b>Klaar voor vandaag</b><small>Morgen weer 10 minuten. Wil je nu nog iets doen? Kies hieronder een vak.</small></span>
+    ${schilWeekBalk()}</div>
+    <button class="s-watis" id="sWatIs">Wat is Slimme Start?</button></div>`;
   return `<div class="s-slimblok">${feest ? `<div class="s-slimfeest" id="sSlimFeest" role="status" tabindex="-1"><b>🎉 Goed gedaan!</b> Je hebt de Slimme Start afgerond.</div>` : ''}<a class="s-slimgroot${klaar && !r ? ' klaar' : ''}" id="sSlimGroot" data-een="${p.een.id}" data-twee="${p.twee.id}" data-deel="${r ? r.deel : ''}" href="${esc(href)}">
     <span class="s-slimic" aria-hidden="true">${klaar && !r ? schilVinkSvg() : schilKlokSvg()}</span>
-    <span class="s-slimtekst"><b>${r ? 'Ga verder waar je was' : klaar ? 'Vandaag gedaan! Nog een keer?' : 'Slimme Start · 20 minuten'}</b><small>${uitleg}</small></span>
+    <span class="s-slimtekst"><b>${r ? 'Ga verder waar je was' : klaar ? 'Vandaag gedaan! Nog een keer?' : SCHIL_STRENG ? 'Slimme Start · 10 minuten' : 'Slimme Start · 20 minuten'}</b><small>${uitleg}</small></span>
     ${schilWeekBalk()}<span class="s-pijl" aria-hidden="true">→</span></a>
     <button class="s-watis" id="sWatIs">Wat is Slimme Start?</button></div>`;
 }
@@ -458,6 +470,8 @@ function schilVinkSvg(){ return '<svg viewBox="0 0 40 40" width="40" height="40"
 function schilWeekBalk(){
   // 8 rondjes rechts in de balk van de Slimme Start: ma t/m zo (groen met vinkje = afgerond) en helemaal rechts de teller
   const terug = (new Date().getDay() + 6) % 7, week = schilSlimWeek(), namen = ['ma', 'di', 'wo', 'do', 'vr', 'za', 'zo'], tel = schilSlimTeller();
+  if (SCHIL_STRENG) { let k = 0; for (let i = 0; i <= terug; i++) if (week.includes(schilDatum(i - terug))) k++;
+    return k ? `<span class="s-week s-weektekst">Deze week: ${k} ${k === 1 ? 'dag' : 'dagen'}</span>` : '' }
   let n = 0;
   const dagen = namen.map((nm, i) => { const ok = week.includes(schilDatum(i - terug)); if (ok) n++;
     return `<span class="s-dag${ok ? ' ok' : ''}${i === terug ? ' nu' : ''}"><span class="s-dagbol">${ok ? '✓' : ''}</span>${nm}</span>` }).join('');
@@ -566,7 +580,7 @@ function schilUitleg(){
     <p>Bij Slimme Start kiest de app voor jou wat je het beste kunt oefenen. Je hoeft zelf niets te zoeken.</p>
     <ul>
       <li><b>Slimme Start bij een vak:</b> 15 minuten oefenen in dat vak. Je krijgt vragen die je bijna kunt, en vragen die je eerder fout had. Die komen terug op het goede moment, zodat je ze echt onthoudt.</li>
-      <li><b>De grote knop bovenaan:</b> 20 minuten, in twee delen. Eerst 10 minuten herhalen in het vak waar het meeste klaarstaat om te herhalen. Daarna 10 minuten nieuwe stof in een ander vak: het vak waarin je het langst niet hebt geoefend. Zo blijft alles bij.</li>
+      ${SCHIL_STRENG ? '<li><b>De grote knop bovenaan:</b> 10 minuten in één vak. Je herhaalt wat klaarstaat om te herhalen. Is er nog niets te herhalen, dan begin je met nieuwe stof. Drie tot vijf dagen per week is genoeg.</li>' : '<li><b>De grote knop bovenaan:</b> 20 minuten, in twee delen. Eerst 10 minuten herhalen in het vak waar het meeste klaarstaat om te herhalen. Daarna 10 minuten nieuwe stof in een ander vak: het vak waarin je het langst niet hebt geoefend. Zo blijft alles bij.</li>'}
       <li><b>Linksonder</b> zie je hoeveel minuten je nog hebt. Is de tijd om? Dan ben je klaar. Stop je eerder? Later die dag ga je verder.</li>
     </ul>
     <h3>Niveau en cirkels</h3>
@@ -807,7 +821,7 @@ function schilScherm(){
       <button class="s-vakknop" data-v="${v.id}"><span class="s-vakkop"><img class="s-ic" src="../huisstijl/logo/vak/${v.id}.svg?v=3" alt="" width="48" height="48"><span><b>${esc(v.naam)}</b><small>${open ? schilNiveau(g) : '<svg class="s-slot" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="2.5" y="7" width="11" height="8" rx="2" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg> ' + (VG[v.id] && VG[v.id].n && v.id !== 'typen' ? `Instaptoets: niveau ${VG[v.id].n}` : v.id === 'typen' ? 'Gratis proefles' : 'Gratis instaptoets')}</small></span>${open ? '<span class="s-pijl" aria-hidden="true">→</span>' : ''}</span>
       ${g && g.n < 12 ? `<span class="s-balk" aria-hidden="true"><i data-css="width:${Math.round(g.p)}%"></i></span>` : ''}
       <span class="s-ringen${v.delen.length > 5 ? ' vijf zes' : v.delen.length > 4 ? ' vijf' : ''}">${v.delen.map((d, i) => schilRing(d, i, open, g ? g.d[i] : undefined)).join('')}</span></button>
-      ${open && schilPastBijGroep(v, schilGroep()) ? `<span class="s-slimvakrij"><a class="s-slimvak" href="${esc(schilVakUrl(OPEN[v.id], schilVakRest(v.id) || true))}">${schilKlokSvg()}<span>${schilVakRest(v.id) ? `${esc(v.naam)}: speel nog ${schilMinuten(schilVakRest(v.id))} <span class="s-nw">voor een ster</span>` : schilVakGeschat(v.id) ? `${esc(v.naam)}: ga verder <span class="s-nw">voor je ster</span>` : `Slimme Start ${esc(v.naam)} <span class="s-nw">· 15 minuten</span>`}</span></a>${schilVakSter(v.id, v.naam)}</span>${schilVakFeest === v.id ? `<span class="s-vakfeest" id="sVakFeest" role="status" tabindex="-1">🎉 Goed gedaan! Je hebt een kwartier geoefend.</span>` : ''}` : ''}</div>` }).join('')}</div>
+      ${open && schilPastBijGroep(v, schilGroep()) ? `<span class="s-slimvakrij"><a class="s-slimvak" href="${esc(schilVakUrl(OPEN[v.id], schilVakRest(v.id) || true))}">${schilKlokSvg()}<span>${schilVakRest(v.id) ? (SCHIL_STRENG ? `${esc(v.naam)}: ga verder <span class="s-nw">· nog ${schilMinuten(schilVakRest(v.id))}</span>` : `${esc(v.naam)}: speel nog ${schilMinuten(schilVakRest(v.id))} <span class="s-nw">voor een ster</span>`) : schilVakGeschat(v.id) ? (SCHIL_STRENG ? `${esc(v.naam)}: ga verder` : `${esc(v.naam)}: ga verder <span class="s-nw">voor je ster</span>`) : `Slimme Start ${esc(v.naam)} <span class="s-nw">· 15 minuten</span>`}</span></a>${SCHIL_STRENG ? '' : schilVakSter(v.id, v.naam)}</span>${schilVakFeest === v.id ? `<span class="s-vakfeest" id="sVakFeest" role="status" tabindex="-1">${SCHIL_STRENG ? 'Klaar: je hebt een kwartier geoefend.' : '🎉 Goed gedaan! Je hebt een kwartier geoefend.'}</span>` : ''}` : ''}</div>` }).join('')}</div>
     ${DM ? feest : ''}
     <p class="s-privacy"><button class="s-watis" id="sPrivacy">Wat gebeurt er met jouw gegevens?</button></p>
     ${SCHIL_SPECIALS_AAN ? kerstVoet() : ''}`);
@@ -821,7 +835,7 @@ function schilScherm(){
   if (slimKlaar) { const k = $('#sSlimFeest') || $('#sVakFeest'); if (k) { k.focus(); if (k.id === 'sVakFeest') k.scrollIntoView({ block: 'center' }) } schilSlimVan = ''; schilVakFeest = '' }
   const nj = $('#sNieuwjaar'); if (nj) nj.onclick = () => { location.hash = 'nieuwjaar' };
   const w = $('#sWatIs'); if (w) w.onclick = schilUitleg;
-  const g = $('#sSlimGroot'); if (g) g.onclick = () => { try { schilVakBezigWeg();
+  const g = $('a#sSlimGroot'); if (g) g.onclick = () => { try { schilVakBezigWeg();
       /* nieuwe start: deel 1 loopt (rest nog onbekend). Gaat de app dicht, dan biedt het startscherm "Ga verder waar je was" (SR1) */
       if (!g.dataset.deel) localStorage.setItem('opn-slimrest', JSON.stringify({ d: schilDatum(0), deel: 'herhaal', geschat: true })) } catch (e) {}
     /* verder met deel 2 (nieuwe stof): geen plan voor een volgend deel, wel opnieuw 'bezig' voor het vinkje straks */
