@@ -22,12 +22,12 @@ const GELUID=wav(), RES='https://pgdnappzbdlukhtjpkhk.supabase.co/storage/v1/obj
     await p.goto('http://127.0.0.1:8799/begrijpend-lezen/index.html'); await p.waitForTimeout(1000);
     const r=await p.evaluate(async()=>{ BL_OPNAMES=new Set(); leesVoor(['Dit is een zin zonder vaste opname om voor te lezen.']);
       const t0=Date.now(); await new Promise(k=>setTimeout(k,300)); while(AOEDE.bezig&&Date.now()-t0<20000) await new Promise(k=>setTimeout(k,100));
-      return { klaar:!AOEDE.bezig, melding:[...document.querySelectorAll('.melding,.k-melding,[role=status]')].map(x=>x.textContent).join(' '), computerstem:window.__computerstem } });
+      return { klaar:!AOEDE.bezig, melding:[...document.querySelectorAll('.k-melding')].map(x=>x.textContent).join(' '), computerstem:window.__computerstem } });
     await p.close(); return Object.assign(r,{gevraagd,errs});
   }
   const a=await proef(true);
   ok(a.klaar&&a.gevraagd.includes('stem')&&a.gevraagd.includes('reserve')&&a.computerstem===0&&!a.errs.length,'stemsite laadt niet: dezelfde opname van Supabase (reserve), geen computerstem');
   const c=await proef(false);
-  ok(c.klaar&&c.gevraagd.includes('reserve')&&c.computerstem===0&&!c.errs.length,'stemsite en reserve laden niet: stil, geen computerstem');
+  ok(c.klaar&&c.gevraagd.includes('reserve')&&/lukt nu even niet/.test(c.melding)&&c.computerstem===0&&!c.errs.length,'stemsite en reserve laden niet: stil met een melding, geen computerstem');
   await b.close(); srv.kill(); console.log(fouten?`\n${fouten} test(s) mislukt`:'\nStem-reserve Begrijpend Lezen: goed'); process.exit(fouten?1:0);
 })();

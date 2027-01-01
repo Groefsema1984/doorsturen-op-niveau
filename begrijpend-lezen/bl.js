@@ -150,7 +150,10 @@ function kiesMicro(vh, vormen, nietId, erna){
 }
 
 // ---------- tekenen ----------
-function app(html, breed){ stopVoorlezen();
+let BL_VRIJ_TEKST = null;   // de tekst bij een scherm met een tekstvak (schrijf, schrijfOpen)
+// Korte melding onderin (zelfde stijl als kerst.js, klasse k-melding uit app.css), bijvoorbeeld als voorlezen even niet lukt (keuring 16, 1-1-2027)
+function melding(t, ms){ try { document.querySelectorAll('.k-melding').forEach(x => x.remove()); const m = document.createElement('div'); m.className = 'k-melding'; m.setAttribute('role', 'status'); m.textContent = t; document.body.appendChild(m); setTimeout(() => m.remove(), ms || 4000) } catch (e) { } }
+function app(html, breed){ stopVoorlezen(); BL_VRIJ_TEKST = null;
   const m = document.getElementById('app');
   m.innerHTML = html;
   m.classList.toggle('breed', !!breed);
@@ -204,15 +207,14 @@ function voorleesVraag(q, volg, zelf){
 // Wat het kind zelf typt (eigen vraag, zin of examenantwoord) gaat nooit naar de voorleesstem: de opnames zijn openbaar
 // (thread 19, 1-1-2027). Het voorlezen leest alleen vaste teksten; deze rem haalt voor de zekerheid elke zin weg waarin
 // iets staat wat in een tekstvak op het scherm is getypt (class="vrij"), tenzij het een vaste opname van onze eigen tekst is.
-let BL_VRIJ_TEKST = null;   // de tekst bij een scherm met een tekstvak (schrijf, schrijfOpen)
 function blZonderVrij(rij, eigen){
   const vrij = [...document.querySelectorAll('textarea, input.vrij, .vrij')].map(e => String(('value' in e ? e.value : e.textContent) || '').replace(/\s+/g, ' ').trim().toLowerCase().replace(/^[\s"“'.,;:!?]+|[\s"”'.,;:!?]+$/g, '')).filter(v => v.length >= 3);
   if (!vrij.length) return rij;
   let bekend = '';   // de vaste tekst en vragen van de huidige tekst: een overgetypte zin daaruit verraadt niets van het kind (keuring 16)
-  try { const t = BL_VRIJ_TEKST || (typeof SES !== 'undefined' && SES && (SES.tekst || (SES.item && SES.item.tekst))); if (t) bekend = JSON.stringify(t).toLowerCase().replace(/\s+/g, ' ') } catch (e) { }
+  try { const t = BL_VRIJ_TEKST || (typeof SES !== 'undefined' && SES && (SES.tekst || (SES.item && SES.item.tekst))); if (t) bekend = JSON.stringify(t).replace(/\\"/g, '"').toLowerCase().replace(/\s+/g, ' ') } catch (e) { }
   return rij.filter(z => { if (eigen && eigen(z)) return true;   // vaste opname van onze eigen tekst: gaat niet naar de server
     const l = z.toLowerCase(), kaal = l.replace(/^[\s"“'.,;:!?]+|[\s"”'.,;:!?]+$/g, '');
-    if (kaal.length >= 12 && bekend.includes(kaal.replace(/"/g, '\\"'))) return true;
+    if (kaal.length >= 12 && bekend.includes(kaal)) return true;
     return !vrij.some(v => l.includes(v) || (v.length >= 12 && v.includes(l) && l.length >= 12)) });
 }
 async function leesVoor(stukken){
@@ -836,7 +838,7 @@ function afronden(goed, vh, fb){
 // Na de tekst: schrijven over wat je las. Om en om de tekst samenvatten in één zin en zelf een vraag bedenken.
 // Groep 3-4 vertelt het na. Wat het kind schrijft, wordt niet bewaard of verstuurd.
 function schrijf(){
-  BL_VRIJ_TEKST = SES.tekst;
+  const vrijT = SES.tekst; setTimeout(() => { BL_VRIJ_TEKST = vrijT }, 0);
   const t = SES.tekst, n = B.schrijf || 0, verder = tel => { SES.geschreven = true; if (tel) { B.schrijf = n + 1; blBewaar() } klaar() };
   if (isJong()) {
     app(`<div class="k-kaart k-midden bl-klaar"><span class="k-groot" aria-hidden="true">🗣️</span><h1>Vertel het na</h1>
@@ -883,7 +885,7 @@ function openVraagVan(t){
   return ['Wat is de hoofdgedachte van de tekst? Schrijf het in één of twee zinnen.', ['Ik noem het onderwerp van de hele tekst.', 'Ik noem het belangrijkste, geen detail.', 'Ik schrijf in mijn eigen woorden.']];
 }
 function schrijfOpen(t, verder){
-  BL_VRIJ_TEKST = t;
+  setTimeout(() => { BL_VRIJ_TEKST = t }, 0);
   const [v, checklist] = openVraagVan(t);
   app(`<div class="k-vraagkop"><button class="k-stop" id="blSlaOver">Sla over</button><span>Open vraag</span></div>
     <div class="bl-lees">
