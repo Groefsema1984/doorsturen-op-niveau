@@ -41,7 +41,7 @@ function blSvUitleg(t){
 // de lengte en een checklist. De tekst van het kind blijft op het scherm: niet bewaard, niet verstuurd.
 function blSvZelf(t){
   if (typeof zcHtml !== 'function' || !t.kern) return '';
-  const [min, max] = t.niv <= 6 ? [15, 50] : t.niv <= 9 ? [25, 70] : [35, 90];
+  const [min, max] = t.niv <= 6 ? [15, 50] : t.niv <= 9 ? [20, 70] : [20, 90];
   const mc = t.vragen.find(q => q.vorm === 'mc'), voorbeeld = mc && (mc.o.find(o => o.ok) || {}).t;
   return `<h2 class="bl-tussen">Stap 5 · Schrijf het zelf</h2>
     <p class="zacht klein">Wil je oefenen? Schrijf de samenvatting in je eigen woorden. De app geeft je tips. Dit telt niet mee.</p>

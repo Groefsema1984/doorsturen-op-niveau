@@ -1,5 +1,5 @@
 actie.js
-app.2c548e27d5.js
+app.d07fc868bc.js
 film/film.html
 film/films.js
 film/gevaar.html
@@ -179,6 +179,8 @@ film/stem/z242.mp3
 film/stem/z243.mp3
 film/stem/z244.mp3
 film/stem/z245.mp3
+film/stem/z246.mp3
+film/stem/z247.mp3
 film/stem/z25.mp3
 film/stem/z26.mp3
 film/stem/z27.mp3
@@ -467,6 +469,7 @@ src/aoede.js
 src/app.css
 src/build.py
 src/gezin.js
+src/hervat.js
 src/hulpstand.js
 src/inhoud-beeld.js
 src/inhoud-extra.js
@@ -494,6 +497,7 @@ src/sociaal.js
 src/spel.js
 src/sw.js
 src/teken.js
+src/terug.js
 src/uitlegfilms.js
 src/uitspraak.js
 src/voorrang.js

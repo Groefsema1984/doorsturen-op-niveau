@@ -207,7 +207,7 @@ function blGzKoppelScherm(code, teLang){
       <input id="blCode" class="k-invoer" data-code="2" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" placeholder="ABCD-EFGH" value="${esc(code)}">
       <p class="k-fb fout" id="blKoppelFout" role="alert"${teLang ? '' : ' hidden'}>${teLang ? 'Het koppelen duurde te lang. Controleer de internetverbinding en probeer het opnieuw.' : ''}</p>
       <div class="k-knoppen midden">${teLang && BL_GZ_SLEUTEL ? '<button type="button" class="on-knop on-knop-actie" id="blOpnieuw">Probeer opnieuw</button>' : ''}<button class="on-knop ${teLang && BL_GZ_SLEUTEL ? 'on-knop-rand donker' : 'on-knop-actie'}" id="blKoppelKnop">Koppelen</button></div></form>
-    <p class="zacht klein">Een koppelcode werkt 7 dagen, één keer.</p></div>${voet()}`);
+    <p class="zacht klein">Een koppelcode werkt één keer en is 7 dagen geldig.</p></div>${voet()}`);
   const f = $('#blKoppelForm'), fout = $('#blKoppelFout');
   if ($('#blOpnieuw')) $('#blOpnieuw').onclick = () => { if (!blGzStart()) B.groep ? thuis() : kiesGroep() };   // stil koppelen nog een keer, met dezelfde sleutel
   f.onsubmit = async e => {

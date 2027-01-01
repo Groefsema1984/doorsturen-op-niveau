@@ -7,7 +7,7 @@ const pak = naam => { const i = bron.indexOf('function ' + naam + '('); let d = 
   for (; j < bron.length; j++) { if (bron[j] === '{') d++; else if (bron[j] === '}' && --d === 0) break } return bron.slice(i, j + 1) };
 const regel = naam => bron.split('\n').find(r => r.startsWith('const ' + naam + ' ='));
 const ctx = {}; vm.createContext(ctx);
-vm.runInContext([regel('normWoord'), regel('isRij'), pak('isGoed'), pak('woordElders'), 'this.normWoord = normWoord; this.isGoed = isGoed;'].join('\n'), ctx);
+vm.runInContext([regel('normWoord'), regel('isRij'), pak('wisselGroep'), pak('isGoed'), pak('woordElders'), 'this.normWoord = normWoord; this.isGoed = isGoed;'].join('\n'), ctx);
 let fout = 0; const ok = (b, t) => { console.log((b ? 'ok   ' : 'FOUT ') + t); if (!b) fout++ };
 const w = (v, okk) => ({ vorm: 'klik', doel: 'woord', v, ok: okk });
 const k = (a, z, woord) => ({ a, z, w: ctx.normWoord(woord) });

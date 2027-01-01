@@ -3,10 +3,10 @@
 // kerndoelen (po en onderbouw) en van het examenprogramma maatschappijleer (bovenbouw).
 // Een oefentoets verandert het niveau niet en levert geen diploma op; fouten gaan wel naar de foutenbank.
 const EXAMENS=[
-  {id:'po',naam:'Eindtoets basisschool · burgerschap',ref:'groep 8',niveaus:[6,7,8],n:30,min:40,voor:'Voor groep 7 en 8',info:'Democratie, rechtsstaat, waarden, samenleven, geld en media door elkaar, op het niveau van groep 7 en 8. Zo zie je of je klaar bent voor de brugklas.',
+  {id:'po',naam:'Eindtoets basisschool · burgerschap',ref:'groep 8',niveaus:[5,6],n:30,min:40,voor:'Voor groep 7 en 8',info:'Democratie, rechtsstaat, waarden, samenleven, geld en media door elkaar, op het niveau van groep 7 en 8. Zo zie je of je klaar bent voor de brugklas.',
     verdeling:{D:.2,R:.2,W:.15,S:.15,M:.15,N:.15}},
-  {id:'ob',naam:'Toets onderbouw · de democratische rechtsstaat',ref:'klas 1-2',niveaus:[9,10],n:30,min:45,voor:'Voor klas 1 en 2',info:'Basiswaarden, grondrechten, bestuurslagen, trias politica, rechtspraak, diversiteit en mediawijsheid volgens de kerndoelen voor de onderbouw.',verdeling:{D:.2,R:.2,W:.15,S:.15,M:.15,N:.15}},
-  {id:'ml',naam:'Toets maatschappijleer',ref:'klas 3-4',niveaus:[11,12],n:30,min:50,voor:'Voor vmbo klas 3-4 en havo/vwo klas 4',info:'Rechtsstaat, parlementaire democratie, verzorgingsstaat en pluriforme samenleving: een goede voorbereiding op het schoolexamen maatschappijleer.',verdeling:{D:.25,R:.2,W:.1,S:.2,M:.15,N:.1}},
+  {id:'ob',naam:'Toets onderbouw · de democratische rechtsstaat',ref:'klas 1-2',niveaus:[7,8],n:30,min:45,voor:'Voor klas 1 en 2',info:'Basiswaarden, grondrechten, bestuurslagen, trias politica, rechtspraak, diversiteit en mediawijsheid volgens de kerndoelen voor de onderbouw.',verdeling:{D:.2,R:.2,W:.15,S:.15,M:.15,N:.15}},
+  {id:'ml',naam:'Toets maatschappijleer',ref:'klas 3-4',niveaus:[9,10],n:30,min:50,voor:'Voor vmbo klas 3-4 en havo/vwo klas 4',info:'Rechtsstaat, parlementaire democratie, verzorgingsstaat en pluriforme samenleving: een goede voorbereiding op het schoolexamen maatschappijleer.',verdeling:{D:.25,R:.2,W:.1,S:.2,M:.15,N:.1}},
 ];
 SCHERMEN.oefentoets=function(){
   const laatste=id=>(S.toetsen||[]).filter(t=>t.soort==='Oefentoets'&&t.examen===id).slice(-1)[0];
@@ -28,14 +28,14 @@ function maakToetsVolgensWijzer(e,bron){
 const maakToetsItems=(niveaus,n,bron)=>maakToetsVolgensWijzer({n,niveaus,verdeling:Object.fromEntries(DOMEINEN.map(d=>[d.id,1/DOMEINEN.length]))},bron);
 function startOefentoets(id){
   const e=EXAMENS.find(x=>x.id===id); const items=maakToetsVolgensWijzer(e,'toets');
-  SES={soort:'toets',oefentoets:e,titel:'Oefentoets '+e.naam,niv:Math.max(...e.niveaus),herk:null,items:zonderTweelingen(items),antw:[],res:[],i:0,n:items.length,start:Date.now(),eind:Date.now()+e.min*60000*(S.rustig?1.5:1)};
+  SES={soort:'toets',oefentoets:e,titel:'Oefentoets '+e.naam,niv:Math.max(...e.niveaus),herk:null,items:geenDrieMc(zonderTweelingen(items),'toets'),antw:[],res:[],i:0,n:items.length,start:Date.now(),eind:Date.now()+e.min*60000*(S.rustig?1.5:1)};
   toetsKlokStart(); volgendeItem();
 }
 const REF_GRENS=70;   // eigen indicatiegrens per referentieniveau (geen officiële cesuur)
 let toetsKlokTimer=null;
 function toetsKlokStart(){ clearInterval(toetsKlokTimer); toetsKlokTimer=setInterval(toetsKlokTik,1000) }
 function toetsKlokTik(){
-  if(!SES||!SES.eind){ clearInterval(toetsKlokTimer); return }
+  if(!SES||!SES.eind||scherm!=='quiz'){ clearInterval(toetsKlokTimer); return }   // gestopt of ander scherm: de klok stopt, er wordt niets bewaard (kwaliteitscontrole 1-1-2027)
   const rest=Math.max(0,SES.eind-Date.now()); const el=$('#toetsKlok');
   // De klok staat standaard verborgen (tijdsdruk kan toetsangst versterken); de leerling kan hem zelf tonen.
   // In de laatste 5 minuten is hij altijd zichtbaar.
@@ -64,7 +64,7 @@ eindeToets=function(){
   if(SES.meting) return metingKlaar(t);
   go('uitslag',{html:`<div class="wrap smal"><div class="kaart mid"><span class="eyebrow" style="color:var(--knop)">Oefentoets ${esc(e.naam)}</span>
    <div class="cijfer ${totaal>=DREMPEL?'vold':''}">${totaal}%</div>
-   <h2>${totaal>=80?'Sterk! Op dit niveau ben je klaar voor de echte toets.':totaal>=60?'Bijna. Oefen nog gericht op je zwakste domein.':'Hier valt nog veel te winnen. Begin bij je zwakste domein.'}</h2>
+   <h2>${totaal>=80?'Sterk! Op dit niveau ben je klaar voor de echte toets.':totaal>=60?'Bijna. Oefen nog gericht op het domein dat het minst goed ging.':'Hier valt nog veel te winnen. Begin bij het domein dat het minst goed ging.'}</h2>
    <div style="text-align:left;margin:16px auto;max-width:420px">${Object.keys(per).map(d=>`<div class="minirij"><span>${DOM[d].kort}</span>${balk(per[d],DOM[d].k)}<b>${per[d]}%</b></div>`).join('')}</div>
    ${Object.keys(perRef).length?`<div style="text-align:left;margin:16px auto;max-width:420px"><span class="eyebrow">Per niveau</span>${Object.entries(perRef).map(([r,x])=>`<div class="minirij"><span>${r}</span>${balk(x,'var(--knop)')}<b>${x}%</b></div>`).join('')}<p class="zacht klein">${perRef['2F']>=REF_GRENS?'Je beheerst 1F en zit op 2F-niveau.':perRef['1F']>=REF_GRENS?'Je beheerst 1F. Voor 2F valt nog wat te winnen.':'Oefen eerst verder op 1F-niveau.'} Dit is een indicatie: de echte doorstroomtoets maakt geen grens bekend, wij rekenen met ${REF_GRENS}% goed.</p></div>`:''}
    <p class="zacht">${SES.antw.length} opgaven in ${t.duurMin} minuten.</p>

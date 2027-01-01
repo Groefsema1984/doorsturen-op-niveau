@@ -38,7 +38,9 @@ function blInstapStart(){
   if (!blInstapOpen() && !blInstapMag().mag) return blNiveaus();   // knop is er dan niet; voor de zekerheid
   // opnieuw: de uitslag kan het niveau niet laten zakken (zie instapVerder in bl.js)
   // met een account zakt het niveau nooit door een instaptoets (zelfde regel als de andere vakken, thread 20)
-  B.instapWas = blInstapOpen() && !blGekoppeld() ? 0 : Math.max(B.niv || 0, B.hoogst || 0);
+  // de eerste keer telt de echte uitslag, ook met een account: te moeilijk = lager beginnen (keuze Sander 1-1-2027)
+  // maar nooit onder een niveau dat het kind al verdiende (B.hoogst, bv. een gehaalde niveautoets of een ander toestel) (keuring 16)
+  B.instapWas = blInstapOpen() && !((B.hoogst || 0) > nivVanGroep(B.groep)) ? 0 : Math.max(B.niv || 0, B.hoogst || 0);
   if (B.groep === 3 && instapBegin()) return startInstap(1, 'begin', []);
   startInstap(blInstapBeginNiv(), 'a', []);
 }
@@ -78,7 +80,7 @@ function blFouten(){
   const later = vhOpen().filter(k => B.vh[k] && B.vh[k].due > nu() && (B.vh[k].stap || 0) === 0);
   const dag = t => new Date(t).toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' });
   app(`${blBalkHtml('fouten')}<div class="bl-kop"><div><span class="on-label">Foutenbank</span><h1>Wat nog niet lukte</h1></div></div>
-    <p class="zacht klein bl-tip">Ging een vraag fout? Dan komt die leesvaardigheid later terug, met een nieuwe korte tekst. Zo onthoud je het beter.</p>
+    <p class="zacht klein bl-tip">Ging een vraag fout? Dan komt die leesvaardigheid later terug, met een korte tekst. Zo onthoud je het beter.</p>
     ${alles ? `<button class="bl-herhaal" id="blHerhaal"><b>Herhaal nu · ${alles} ${alles === 1 ? 'onderdeel' : 'onderdelen'}</b><small>Korte nieuwe teksten om te oefenen wat nog niet lukte.</small><span aria-hidden="true">→</span></button>` : '<div class="k-kaart"><p>Er staat nu niets klaar om te herhalen.</p></div>'}
     ${nuK.length ? `<h2 class="bl-tussen">Nu herhalen</h2><div class="bl-vhs">${nuK.map(k => `<div class="bl-vh">${ring(vhPct(k))}<div><b>${BL_VH[k].naam}</b><small>${BL_VH[k].uitleg}</small></div></div>`).join('')}</div>` : ''}
     ${bg.length ? `<h2 class="bl-tussen">Examenbegrippen</h2><div class="bl-strats">${bg.map(id => { const b = begripVan(id); return `<button class="bl-strat zwak" data-b="${id}"><b>${b.ic} ${esc(b.naam)}</b><small>Ging nog niet goed in je oefenexamen</small></button>` }).join('')}</div>` : ''}
@@ -112,7 +114,7 @@ function blOuders(){
   const kop = blGekoppeld() ? (B.gezin.via === 'school' ? 'Uw kind oefent met een code van school.' : 'Deze app is gekoppeld aan uw ouderaccount.') : 'Deze app is nog niet gekoppeld aan een ouderaccount.';
   app(`${blBalkHtml('ouders')}<div class="bl-kop"><div><span class="on-label">Voor ouders</span><h1>Ouders</h1></div></div>
     <div class="k-kaart"><p><b>${kop}</b></p><p class="zacht">In het ouderaccount ziet u wat uw kind oefent. Daar past u ook de groep aan. Na de zomervakantie gaat uw kind vanzelf een groep hoger.</p>
-      <p><a class="on-knop on-knop-rand donker" href="../account.html" target="_blank" rel="noopener">Naar het ouderaccount</a></p></div>
+      ${typeof BL_APP !== 'undefined' && BL_APP ? '' : '<p><a class="on-knop on-knop-rand donker" href="../account.html" target="_blank" rel="noopener">Naar het ouderaccount</a></p>'}</div>
     <div class="k-kaart"><p><b>Leesniveau</b></p><p class="zacht">Uw kind leest nu de teksten van ${naamNiv(B.niv)}. Die passen ongeveer bij ${clibNiveau(B.niv)}. Dat kunt u gebruiken bij het kiezen van een boek. Dit is een indicatie, geen officiële CLIB-meting.</p></div>
     <div class="k-kaart"><p><b>Praat erover</b></p><p class="zacht">Na een tekst staat soms een gesprekskaartje met een vraag om thuis over te praten. Er is geen goed of fout antwoord. Het gaat om het gesprek.</p></div>
     ${voet()}`);

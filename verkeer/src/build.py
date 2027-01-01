@@ -2,7 +2,7 @@
 import os, glob, hashlib, re, base64
 d = os.path.dirname(os.path.abspath(__file__)); root = os.path.join(d, '..')
 r = lambda f: open(os.path.join(d, f), encoding='utf-8').read()
-delen = ['master.js', 'sociaal.js', 'uitspraak.js','aoede.js', 'rvv.js', 'teken.js', 'voorrang.js', '../film/films.js', '../film/stem/stem.js', 'inhoud.js', 'inhoud-vo.js', 'inhoud-varia.js', 'inhoud-extra.js', 'inhoud-gevaar.js', 'inhoud-groep8.js', 'inhoud-groep34.js', 'inhoud-beeld.js', 'inhoud-foto.js', 'inhoud-route.js', 'motor.js', 'hulpstand.js', 'schermen.js', 'spel.js', 'route.js', 'kopbalk.js', 'lancering.js', 'gezin.js', 'school.js', 'kwaliteit.js', 'uitlegfilms.js', 'opnapp.js', 'maker.js']
+delen = ['master.js', 'sociaal.js', 'uitspraak.js','aoede.js', 'rvv.js', 'teken.js', 'voorrang.js', '../film/films.js', '../film/stem/stem.js', 'inhoud.js', 'inhoud-vo.js', 'inhoud-varia.js', 'inhoud-extra.js', 'inhoud-gevaar.js', 'inhoud-groep8.js', 'inhoud-groep34.js', 'inhoud-beeld.js', 'inhoud-foto.js', 'inhoud-route.js', 'motor.js', 'hulpstand.js', 'schermen.js', 'terug.js', 'spel.js', 'hervat.js', 'route.js', 'kopbalk.js', 'lancering.js', 'gezin.js', 'school.js', 'kwaliteit.js', 'uitlegfilms.js', 'opnapp.js', 'maker.js']
 js = "const BOUW = '/*BOUW*/';\n" + '\n'.join(r(f) for f in delen)
 # echte Nederlandse woorden (OpenTaal, tools/bron/opentaal-woorden.txt.gz) op één letter afstand van een woord uit Verkeer
 # (erbij, eraf, anders of twee omgedraaid; zelfde eerste letter): een tikfout die zo'n woord oplevert telt niet goed (licht/lucht, langer/lager)
@@ -31,7 +31,7 @@ assert naam in out
 m = re.search(r'<script>(.*?)</script>', out, re.S)
 h = base64.b64encode(hashlib.sha256(m.group(1).encode('utf-8')).digest()).decode()
 csp = ("default-src 'self'; script-src 'self' 'sha256-%s'; connect-src 'self' https://pgdnappzbdlukhtjpkhk.supabase.co https://op-niveau.nl https://media.op-niveau.nl; "
-       "img-src 'self' data: blob: https://op-niveau.nl https://media.op-niveau.nl; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: data: https://pgdnappzbdlukhtjpkhk.supabase.co https://op-niveau.nl https://media.op-niveau.nl; "
+       "img-src 'self' data: blob: https://op-niveau.nl https://media.op-niveau.nl; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: data: https://pgdnappzbdlukhtjpkhk.supabase.co https://op-niveau.nl https://media.op-niveau.nl https://stem.op-niveau.nl https://stem2.op-niveau.nl; "
        "manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'") % h
 out = out.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="%s">' % csp, 1)
 assert 'Content-Security-Policy' in out

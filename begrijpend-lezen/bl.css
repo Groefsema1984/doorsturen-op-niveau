@@ -307,3 +307,5 @@ body.bl-filmopen{overflow:hidden}
 #app textarea,#app input:not([type=checkbox]):not([type=radio]){box-sizing:border-box;max-width:100%}
 
 .bl-ouderactie{margin:14px 0 6px;padding:12px 14px;border-radius:12px;background:#FFF3E6;border:2px solid #F28C28;font-size:15px;text-align:left;color:#0C1D48}.bl-ouderactie a{display:inline-block;margin-top:8px;color:#0C1D48;font-weight:700}
+/* Grote letters (200%) op een smal scherm: lange woorden als "Begrijpend" breken af in plaats van buiten beeld te vallen (kwaliteitscontrole 1-1-2027) */
+#app h1, #app h2, .bl-kop h1 { overflow-wrap: anywhere; hyphens: auto; }
