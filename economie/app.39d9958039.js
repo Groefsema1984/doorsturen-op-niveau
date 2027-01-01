@@ -457,7 +457,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // geen eigen Google-server: Economie op Niveau werkt via de ouderomgeving (gezin.js); leeg = testmodus
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '6c90f2485d';
+const BOUW = '39d9958039';
 const APP_NAAM = 'Economie op Niveau';
 // Groep 5 tot en met klas 3. De niveaus houden de nummers van het hele platform: niveau 3 tot en met 6 = groep 5 tot en met 8
 // (kerndoel Mens en maatschappij 28A), niveau 7, 8 en 9 = klas 1, 2 en 3 (27A en 27B). Niveau 10-12 (examenstof) volgt in fase 2.
@@ -2264,7 +2264,7 @@ thema({id:'zekerheid',dom:'O',naam:'Inkomen en zekerheid',ic:'🤝',van:7,tot:9,
   kern:['Wie geen inkomen uit werk heeft, kan soms een uitkering krijgen.','Werkenden betalen premies en belasting voor de sociale zekerheid.','Inkomens zijn niet gelijk verdeeld. Belasting en uitkeringen maken de verschillen kleiner.','Over de hoogte van uitkeringen verschillen mensen van mening.'],
   begrippen:[['uitkering','verzamelnaam voor geld van de overheid als je geen of te weinig loon hebt',7],['kinderbijslag','bijdrage voor ouders in de kosten van opvoeden',7],['toeslag','bijdrage van het Rijk aan bijvoorbeeld huur of zorg',7],['pensioen','inkomen voor later, opgebouwd tijdens het werken',7],['AOW','basispensioen van de overheid',7],['huishouden','mensen die samen wonen en kosten delen',7],
    ['WW','tijdelijk inkomen als je je baan verliest',8],['bijstand','laatste vangnet als je geen ander inkomen hebt',8],['volksverzekering','sociale regeling voor iedereen die hier woont',8],['werknemersverzekering','sociale regeling voor mensen in loondienst',8],['sociale premie','verplichte bijdrage voor regelingen zoals de AOW',8],['vangnet','alle regelingen samen die mensen zonder inkomen helpen',8],
-   ['herverdeling','de overheid int geld bij de een en geeft het aan de ander',9],['Lorenzcurve','lijn die de verdeling van inkomens laat zien',9],['nivelleren','inkomensverschillen kleiner maken',9],['denivelleren','inkomensverschillen groter maken',9],['armoedeval','meer werken levert nauwelijks extra geld op',9],['vergrijzing','het aandeel ouderen in de bevolking groeit',9]]});
+   ['herverdeling','inkomen dat de overheid via belasting ophaalt en via uitkeringen en toeslagen aan anderen geeft',9],['Lorenzcurve','lijn die de verdeling van inkomens laat zien',9],['nivelleren','inkomensverschillen kleiner maken',9],['denivelleren','inkomensverschillen groter maken',9],['armoedeval','meer werken levert nauwelijks extra geld op',9],['vergrijzing','het aandeel ouderen in de bevolking groeit',9]]});
 // ---------------- Nederland en de wereld (I) ----------------
 thema({id:'handel',dom:'I',naam:'Handel met de wereld',ic:'🚢',van:7,tot:9,kd:'vo 27A',
   kern:['Landen handelen, omdat niet elk land alles goed of goedkoop kan maken.','In de Europese Unie gaan goederen zonder invoerrechten de grens over.','Een invoerrecht beschermt eigen bedrijven, maar maakt producten duurder.','Een andere wisselkoers verandert de prijs van buitenlandse producten.'],
@@ -7728,7 +7728,10 @@ function startMeting(soort){
   else { if(!m.voor){ melding('Maak eerst de voormeting.'); return } niv=m.voor.niv; lds=m.voor.lds }
   const gezien=new Set(); const items=lds.map(id=>uniekItem(()=>{ let it=maakItem(id,{trede:3,bron:'toets'}); if(!['open','mc'].includes(it.vorm)) it=maakItem(id,{trede:3,vorm:VAST(it),bron:'toets'}); return it },gezien));
   // nooit drie keer meerkeuze achter elkaar; wisselt daardoor een leerdoel, dan bewaart de voormeting het leerdoel dat echt gevraagd is
-  const rij=geenDrieMc(shuffle(items),'toets'); if(soort==='Voormeting') lds=rij.map(x=>x.ld);
+  // de nameting houdt precies de leerdoelen van de voormeting: dan alleen een andere volgorde of vorm
+  const zelfde=l=>l.map(x=>x.ld).sort().join()===lds.slice().sort().join();
+  let rij=geenDrieMc(shuffle(items),'toets'); if(soort==='Voormeting') lds=rij.map(x=>x.ld); else for(let i=0;i<60&&!zelfde(rij);i++) rij=geenDrieMc(shuffle(items),'toets');
+  if(!zelfde(rij)) rij=shuffle(items);   // gelijke leerdoelen gaan voor: anders zijn de twee metingen niet te vergelijken
   SES={soort:'toets',meting:{id:soort.toLowerCase(),naam:soort,soort,lds},titel:soort+' · niveau '+niv,niv,herk:null,items:rij,antw:[],res:[],i:0,n:items.length,start:Date.now(),eind:Date.now()+METING.min*60000*(S.rustig?1.5:1)};
   toetsKlokStart(); volgendeItem();
 }
