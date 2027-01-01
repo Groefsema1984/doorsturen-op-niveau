@@ -571,7 +571,7 @@ function schilUitleg(){
     </ul>
     <h3>Niveau en cirkels</h3>
     <p>Elk vak heeft 12 niveaus, van groep 3 tot de middelbare school. Bij elk vak zie je op welk niveau je zit en hoe ver je op weg bent naar het volgende niveau. De cirkels laten per onderdeel zien hoeveel je al kunt.</p>
-    <p class="zacht klein">Voor ouders: de voortgang staat alleen op dit apparaat. Er gaat geen naam of ander persoonsgegeven mee.</p>
+    <p class="zacht klein">Voor ouders: zonder koppeling staat de voortgang alleen op dit apparaat. Is het kind gekoppeld, dan bewaren we de voortgang ook bij uw account, tot u het kind of het account wist. Er gaat geen echte naam of ander persoonsgegeven mee.</p>
     <div class="s-dlgknoppen"><button class="on-knop on-knop-actie" id="sDlgDicht">Begrepen</button></div></div>`;
   d.addEventListener('click', e => { if (e.target === d) schilSluit() });
   document.body.appendChild(d);
@@ -606,6 +606,7 @@ function schilPrivacy(){
       <li>Alleen je ouder kan zien hoe het gaat. Oefen je op school, dan ziet je juf of meester het ook.</li>
       <li>Je ouder kan alles wissen met één knop.</li>
     </ul>
+    <p class="zacht klein">Voor ouders: alles staat in de <a href="${SITE}/privacy.html">privacyverklaring</a>.</p>
     <div class="s-dlgknoppen"><button class="on-knop on-knop-actie" id="sDlgDicht">Begrepen</button></div></div>`;
   d.addEventListener('click', e => { if (e.target === d) schilSluit() });
   document.body.appendChild(d);
@@ -1023,7 +1024,7 @@ function route(){
 // Startscherm opbouwen; gaat er iets mis, dan nooit een leeg scherm maar een knop om opnieuw te laden (melding Sander 28-12)
 function schilSchermVeilig(){
   try { schilScherm() } catch (e) {
-    try { app(`<section class="s-welkom"><h1 id="sKop">Alle vakken</h1><p class="zacht">Er ging iets mis bij het openen.</p><p><button class="knop" type="button" onclick="location.replace(location.pathname + (winkelApp() ? '?winkel=1' : ''))">Opnieuw laden</button></p></section>`) } catch (e2) {}
+    try { app(`<section class="s-welkom"><h1 id="sKop">Alle vakken</h1><p class="zacht">Er ging iets mis bij het openen.</p><p><button class="knop" type="button" id="sHerlaad">Opnieuw laden</button></p></section>`); const hl = document.getElementById('sHerlaad'); if (hl) hl.addEventListener('click', () => location.replace(location.pathname + (winkelApp() ? '?winkel=1' : ''))) } catch (e2) {}
   }
 }
 /* terug uit een vak (iPad bewaart de pagina): staat er niets in beeld, dan het startscherm opnieuw opbouwen */
