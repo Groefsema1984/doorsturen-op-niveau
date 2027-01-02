@@ -236,7 +236,7 @@ body[data-scherm=quiz] .topnav{position:static}
 .bk b{display:block;font:800 15px/1.3 var(--kop);margin-bottom:4px}
 .bk.nee{background:repeating-linear-gradient(45deg,var(--lijn),var(--lijn) 6px,transparent 6px,transparent 12px);color:transparent;border-top-color:var(--lijn);box-shadow:none}
 .bk.nee b{color:var(--zacht)}
-.welkom-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px;align-items:start}
+.welkom-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:22px;align-items:start}
 
 /* ---------- oefenen ---------- */
 .vraag{white-space:pre-line;font:700 22px/1.4 var(--kop);margin:6px 0 22px}
@@ -244,6 +244,7 @@ body[data-scherm=quiz] .topnav{position:static}
 .opties{display:grid;gap:10px}
 .optie{border:2px solid var(--lijn);background:var(--kaart);border-radius:8px;padding:14px 16px;text-align:left;font-size:17px;display:flex;gap:14px;align-items:center;min-height:58px;transition:border-color .1s,background .1s}
 .optie:hover{border-color:color-mix(in srgb,var(--acc) 55%,var(--lijn))}
+.optie{min-width:0;overflow-wrap:anywhere;hyphens:auto}
 .optie .l{font:800 15px/1 var(--kop);color:var(--ink);min-width:34px;height:34px;display:grid;place-items:center;border-radius:6px;background:var(--bg);flex:none}
 .optie.kies{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,var(--kaart))}
 .optie.kies .l{background:var(--knop);color:#fff}
@@ -692,7 +693,7 @@ body[data-scherm=welkom] .topnav .rechts{display:flex}
 .vpschermen figcaption b{display:block;color:var(--ink);font-size:17px;margin-bottom:2px}
 .vpfilm,.vpstart{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:22px}
 .vpfilm p,.vpstart p{margin:0}
-.vptwee{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+.vptwee{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:22px}
 .vpdoel{display:flex;flex-direction:column}
 .vpdoel p{color:var(--zacht)}
 .vprij{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:auto;padding-top:8px}
@@ -988,7 +989,7 @@ body[data-fase=jong] .optie,body[data-fase=midden] .optie{font-size:19px;font-we
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app" tabindex="-1"><!--vindtekst--><section class="vindtekst" style="max-width:46rem;margin:2rem auto;padding:0 1.25rem;line-height:1.6"><h1>Economie oefenen op het eigen niveau, voor groep 5 tot en met klas 3</h1><p>Economie op Niveau is er voor de basisschool vanaf groep 5 en voor de onderbouw van het voortgezet onderwijs. Leerlingen oefenen op hun eigen niveau en krijgen bij elke fout uitleg.</p><h2>Wat oefen je?</h2><ul><li><b>Kiezen en kopen</b>: keuzes maken, reclame en je rechten.</li><li><b>Geld en bank</b>: rondkomen, sparen, lenen en verzekeren.</li><li><b>Markt en prijs</b>: vraag, aanbod en concurrentie.</li><li><b>Werk en bedrijf</b>: loon, kosten en winst.</li><li><b>De overheid</b>: belasting en sociale zekerheid.</li><li><b>Nederland en de wereld</b>: handel, welvaart en milieu.</li></ul><p>Economie op Niveau hoort bij <a href="https://op-niveau.nl/">Op Niveau</a>. Gemaakt door een docent en vader.</p></section><!--/vindtekst--></div>
 <script src="actie.js"></script>
-<script src="app.16b9741024.js"></script>
+<script src="app.7b11b31451.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
