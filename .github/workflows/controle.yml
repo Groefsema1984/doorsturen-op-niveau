@@ -45,6 +45,10 @@ jobs:
         run: node tools/groepoudertest.js
       - name: Slimme Start, weekvinkjes, teller en wisselend herhaalvak
         run: node tools/slimweektest.js
+      - name: Privacylink in de app naar de kale pagina
+        run: node tools/schilprivacytest.js
+      - name: Koppelmelding in het Nederlands
+        run: node tools/koppelmeldingtest.js
       - name: Slimme Start per vak (nog minuten tot de ster)
         run: node tools/slimvakresttest.js
       - name: App (elk vak op het startscherm opent in de Op Niveau-app)
