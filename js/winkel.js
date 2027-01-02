@@ -13,7 +13,7 @@
   var pad = location.pathname.replace(/\/+$/, '/');
   var start = '/app/?winkel=1';
   // de oefentoets groep 8 gaat juist alleen open in de app, dus die pagina niet terugsturen
-  if (/\/(index\.html)?$/.test(pad) && !/\/(app|oefentoets-groep-8)\/$/.test(pad) || /\/(prijzen|account)\.html$/.test(pad)) { location.replace(start); return; }
+  if (/\/(index\.html)?$/.test(pad) && !/\/(app|oefentoets-groep-8)\/$/.test(pad) || /\/(prijzen|account)\.html$/.test(pad) || /\/pabo\/toegang\.html$/.test(pad)) { location.replace(start); return; }   /* pabo/toegang: kopen met iDEAL mag niet in de app (tweede controle 2-1, expert-apple 3) */
   document.documentElement.classList.add('winkel');
   function verberg() {
     var links = document.querySelectorAll('a[href]');

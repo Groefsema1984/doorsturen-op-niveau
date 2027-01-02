@@ -1,5 +1,5 @@
-// Bouwt privacy-app.html: de privacyverklaring zonder menu, voettekst, prijzen of links, voor in de app (App Store / Google Play).
-// Bron is privacy.html; draai dit na elke wijziging daarvan. Met --check faalt het als privacy-app.html niet gelijk is.
+// Bouwt app/privacy.html: de privacyverklaring zonder menu, voettekst, prijzen of links, voor in de app (App Store / Google Play).
+// Bron is privacy.html; draai dit na elke wijziging daarvan. Met --check faalt het als app/privacy.html niet gelijk is.
 import { readFileSync, writeFileSync } from 'node:fs';
 const bron = readFileSync('privacy.html', 'utf8');
 const kop = bron.match(/<h1>[\s\S]*?<\/h1>/)[0];
@@ -18,8 +18,8 @@ const html = `<!doctype html>
 <meta name="robots" content="noindex">
 <title>Privacyverklaring · Op Niveau</title>
 <link rel="canonical" href="https://op-niveau.nl/privacy.html">
-<link rel="stylesheet" href="huisstijl/op-niveau.css">
-<link rel="stylesheet" href="site.css?v=34">
+<link rel="stylesheet" href="../huisstijl/op-niveau.css">
+<link rel="stylesheet" href="../site.css?v=34">
 </head>
 <body class="on-body">
 <!-- Gemaakt door tools/privacy-app/bouw.mjs uit privacy.html. Niet met de hand aanpassen. -->
@@ -31,7 +31,7 @@ ${main.trim()}
 </html>
 `;
 if (process.argv.includes('--check')) {
-  let nu = ''; try { nu = readFileSync('privacy-app.html', 'utf8'); } catch (e) {}
-  if (nu !== html) { console.error('privacy-app.html loopt achter op privacy.html: draai node tools/privacy-app/bouw.mjs'); process.exit(1); }
+  let nu = ''; try { nu = readFileSync('app/privacy.html', 'utf8'); } catch (e) {}
+  if (nu !== html) { console.error('app/privacy.html loopt achter op privacy.html: draai node tools/privacy-app/bouw.mjs'); process.exit(1); }
   console.log('privacy-app: gelijk met privacy.html');
-} else { writeFileSync('privacy-app.html', html); console.log('privacy-app.html gemaakt'); }
+} else { writeFileSync('app/privacy.html', html); console.log('app/privacy.html gemaakt'); }
