@@ -13,6 +13,8 @@ jobs:
           node-version: 22
       - name: Werkt op oude iPads (geen lookbehind in regexen, Safari onder 16.4)
         run: node tools/oudsafaricheck.js
+      - name: Privacypagina voor de app gelijk met privacy.html
+        run: node tools/privacy-app/bouw.mjs --check
       - name: Rekenhulp kent elk vak (geen 'Alleen undefined')
         run: node tools/tarieventest.mjs
       - name: Oefentoets groep 8, getallen nakijken (komma, eenheid, breuken)

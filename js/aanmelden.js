@@ -141,6 +141,12 @@
       if (ACTIE.kop) $('#stapMaand h2').textContent = ACTIE.kop;
       if (ACTIE.tekst) $('#stapMaand h2 + p').textContent = ACTIE.tekst;
     }
+    // via "Eén vak" op de prijzenpagina: zeg dat de gratis maand alle vakken geeft en de keuze daarna komt (kwaliteitscontrole 31b)
+    if (/^[a-z]+$/.test(ZOEK.get('pakket') || '') && ZOEK.get('pakket') !== 'compleet' && !$('#mdLosVak')) {
+      const p = document.createElement('p'); p.id = 'mdLosVak'; p.className = 'klein';
+      p.textContent = 'U probeert nu alle vakken. Daarna kiest u zelf: één vak, Compleet of niets.';
+      $('#stapMaand h2 + p').after(p);
+    }
     $('#mdKnop').onclick = async e => {
       const code = $('#mdCode').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
       if (code.length < 4 || code.length > 16) { codeVeld(true); return toonFout(veldFout($('#mdCode'), 'Vul de code in die u heeft gekregen.')); }
