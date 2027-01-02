@@ -75,9 +75,6 @@ ok(/if \(slimKlaar\)/.test(src) && /Goed gedaan!<\/b> Je hebt de Slimme Start af
   const O = { rekenen: 'rekenen', taal: 'taal' }, V = { rekenen: { t: 1, h: 2 }, taal: { t: 2, h: 1 } };
   let h = ctx.blok(O, V);
   ok(/href="https:\/\/vak.nl\/rekenen\/\?slim=10&amp;deel=herhaal|href="https:\/\/vak.nl\/rekenen\/\?slim=10&deel=herhaal/.test(h) && /Slimme Start · 20 minuten/.test(h), 'gewoon: 10 minuten herhalen');
-  { delete opslag['opn-slimdag']; const hn = ctx.blok(O, {});
-    ok(/Eerst de instaptoets van (Rekenen|Taal)\. Die duurt ongeveer 20 minuten\./.test(hn) && !/herhalen bij/.test(hn), 'nieuw kind zonder stand: eerst de instaptoets, niet herhalen (tweede controle 2-1)');
-    delete opslag['opn-slimdag']; }
   zoek = '?slimrest=240&slimdeel=herhaal'; h = ctx.blok(O, V);
   ok(zoek === '' && !opslag['opn-slimrest'] && !/Ga verder/.test(h), 'los adres met ?slimrest zonder lopende Slimme Start: geen rest (SR5)');
   opslag['opn-slimrest'] = JSON.stringify({ d: '2027-1-4', deel: 'herhaal', geschat: true }); h = ctx.blok(O, V);

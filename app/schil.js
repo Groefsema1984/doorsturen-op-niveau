@@ -437,10 +437,7 @@ function schilSlimBlok(OPEN, VG){
   const mn = r && !r.geschat && r.rest < 60 ? 'even' : `${min} ${min === 1 ? 'minuut' : 'minuten'}`;   /* onder een minuut: 'Nog even' (SR6) */
   /* nog niets te herhalen (nieuw kind): niet "herhalen" beloven (kwaliteitscontrole 1-1, expert-gedrag) */
   const niksHerhalen = !!(VG[p.een.id] && VG[p.een.id].h === 0);   /* alleen als het vak echt 0 meldt; geen h = onbekend */
-  /* nieuw kind: dit vak meldt nog niets, dus eerst de instaptoets (tweede kwaliteitscontrole 2-1, expert-ouders 5) */
-  const nogGeenStand = !VG[p.een.id];
-  const uitleg = !r && nogGeenStand ? `Eerst de instaptoets van ${esc(p.een.naam)}. Die duurt ongeveer 20 minuten.`
-    : !r ? (niksHerhalen ? `Eerst 10 minuten nieuwe stof bij ${esc(p.een.naam)}, stap voor stap. Daarna 10 minuten bij ${esc(p.twee.naam)}.` : `10 minuten herhalen bij ${esc(p.een.naam)}. Daarna 10 minuten nieuwe stof bij ${esc(p.twee.naam)}.`)
+  const uitleg = !r ? (niksHerhalen ? `Eerst 10 minuten nieuwe stof bij ${esc(p.een.naam)}, stap voor stap. Daarna 10 minuten bij ${esc(p.twee.naam)}.` : `10 minuten herhalen bij ${esc(p.een.naam)}. Daarna 10 minuten nieuwe stof bij ${esc(p.twee.naam)}.`)
     : r.deel === 'nieuw' ? (r.geschat ? `Ga verder met nieuwe stof bij ${esc(p.twee.naam)}.` : `Nog ${mn} nieuwe stof bij ${esc(p.twee.naam)}.`)
     : (r.geschat ? `Ga verder met herhalen bij ${esc(p.een.naam)}.` : `Nog ${mn} herhalen bij ${esc(p.een.naam)}.`) + ` Daarna nieuwe stof bij ${esc(p.twee.naam)}.`;
   const klaar = schilSlimWeek().includes(schilDatum(0)), feest = /[?&]slimklaar=1/.test(schilSlimVan);
