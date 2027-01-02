@@ -46,6 +46,8 @@ const blSes = (k, v) => { try { if (v === undefined) return sessionStorage.getIt
 // ---------- voortgang voor het startscherm ----------
 function blVoortgang(){
   if (!B || !B.niv) return null;
+  // Nog geen uitslag (instaptoets gestopt, niets gelezen, geen toets): geen voortgang meesturen, dan blijft de tegel "Gratis instaptoets" (melding App Store 2-1-2027, zoals Topo en Verkeer)
+  if (!B.instap && !Object.keys(B.klaar || {}).length && !(B.toets || []).length) return null;
   const gelezen = BL_TEKSTEN.filter(t => !t.toets && !t.instap && !t.nieuws && t.niv === B.niv && B.klaar[t.id] != null).length;
   const per = BL_TEKSTEN.filter(t => !t.toets && !t.instap && !t.nieuws && t.niv === B.niv).length || 24;
   // Feit en mening (het laatste onderdeel) pas vanaf groep 7: daarvoor gaat er geen getal mee, dan blijft die cirkel leeg.
