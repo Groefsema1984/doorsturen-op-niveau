@@ -606,7 +606,7 @@ function schilPrivacy(){
       <li>We vragen niet je echte naam, je e-mailadres of je school. Je kiest zelf een bijnaam.</li>
       <li>We onthouden alleen wat je goed en fout doet. Zo krijg je vragen op jouw niveau.</li>
       <li>Er is geen reclame. We geven niets door aan andere bedrijven.</li>
-      <li>Mag je van je ouder hardop spreken bij Engels? Dan luistert de spraakdienst van je toestel mee.</li>
+      <li>Mag je van je ouder hardop praten bij Engels? Dan luistert je tablet of telefoon naar wat je zegt.</li>
       <li>Alleen je ouder kan zien hoe het gaat. Oefen je op school, dan ziet je juf of meester het ook.</li>
       <li>Je ouder kan alles wissen met één knop.</li>
     </ul>
