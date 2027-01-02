@@ -16,8 +16,7 @@
   ],
   "g3-over-tien": [
    "G01.plusmin",
-   "G02.over10",
-   "G02.onder10"
+   "G02.over10"
   ],
   "g3-geld": [
    "M01.geld"
@@ -39,8 +38,7 @@
    "G02.tafels"
   ],
   "g4-klok": [
-   "M01.klok",
-   "M02.digitaal"
+   "M01.klok"
   ],
   "g5-delen": [
    "V01.eerlijk",
@@ -581,9 +579,7 @@
    "T1.jaren",
    "T2.jaren",
    "T3.jaren",
-   "T4.jaren",
-   "T4.vchr",
-   "T5.vchr"
+   "T4.jaren"
   ],
   "gs5-tien-tijdvakken": [
    "P1.overzicht",
@@ -591,7 +587,9 @@
    "T2.tijdvakjaar",
    "T3.tijdvakjaar",
    "T4.tijdvakjaar",
-   "T5.tijdvakjaar"
+   "T5.tijdvakjaar",
+   "T4.vchr",
+   "T5.vchr"
   ],
   "gs5-hunebedden": [
    "P1.tv1",
@@ -612,12 +610,9 @@
    "P3.tv3",
    "B2.tv3",
    "B3.tv3",
-   "C.4",
    "C.5"
   ],
   "gs6-middeleeuwen": [
-   "T5.periode",
-   "T6.periode",
    "P3.tv4"
   ],
   "gs6-steden-staten": [
@@ -800,7 +795,6 @@
    "M7.lichaam.in"
   ],
   "n8-geleiders": [
-   "K8.energie",
    "K8.energie.in",
    "S8.eigen",
    "S8.eigen.in"
@@ -858,8 +852,6 @@
    "M1.groeten"
   ],
   "e4-tellen": [
-   "W1.getallen.horen",
-   "W1.getallen.zin",
    "M1.tellen"
   ],
   "e5-kleuren": [
@@ -888,8 +880,7 @@
    "M4.weg"
   ],
   "e5-weer-maanden": [
-   "W3.weer.betekenis",
-   "W3.maanden.betekenis"
+   "W3.weer.betekenis"
   ],
   "e4-familie": [
    "W2.familie.horen",

@@ -96,6 +96,10 @@ ok(/if \(slimKlaar\)/.test(src) && /Goed gedaan!<\/b> Je hebt de Slimme Start af
   opslag['opn-slimrest'] = JSON.stringify({ d: '2027-1-5', deel: 'herhaal', geschat: true });
   zoek = '?slimrest=99999&slimdeel=herhaal'; h = ctx.blok(O, V); ok(/slims=600&/.test(h), 'nooit meer dan 10 minuten rest');
   zoek = '?slimrest=120&slimdeel=raar'; delete opslag['opn-slimrest']; h = ctx.blok(O, V); ok(!/slims=/.test(h), 'alleen deel herhaal of nieuw');
+  ['opn-slimdag', 'opn-slimlaatst', 'opn-slimrest'].forEach(k => delete opslag[k]); h = ctx.blok(O, {});
+  ok(/Eerst de instaptoets van (Rekenen|Taal)\. Zo weten we wat je al kunt\./.test(h) && !/herhalen bij/.test(h), 'nieuw kind zonder stand: eerst de instaptoets, geen "herhalen" (tweede controle, expert-ouders:5)');
+  ['opn-slimdag', 'opn-slimlaatst', 'opn-slimrest'].forEach(k => delete opslag[k]); h = ctx.blok(O, { rekenen: { t: 1, h: 0 }, taal: { t: 2, h: 0 } });
+  ok(/Eerst 10 minuten nieuwe stof bij/.test(h) && !/instaptoets/.test(h), 'wel een stand, niets te herhalen: nieuwe stof');
   const klik = stuk("const g = $('#sSlimGroot')", "\n  $$('.s-vakknop')");
   ok(/if \(!g\.dataset\.deel\) localStorage\.setItem\('opn-slimrest', JSON\.stringify\(\{ d: schilDatum\(0\), deel: 'herhaal', geschat: true \}\)\)/.test(klik) && /dataset\.deel === 'nieuw'/.test(klik)
     && /localStorage\.setItem\('opn-slimrest', JSON\.stringify\(\{ d: schilDatum\(0\), deel: 'nieuw', geschat: true \}\)\)/.test(src), 'klik: een nieuwe start of deel 2 legt vast dat er een deel loopt (SR1)');

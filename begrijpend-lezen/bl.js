@@ -338,7 +338,8 @@ function instapVerder(s){
   mis.forEach(m => { const x = vhVan(m.vh); x.stap = 0; x.due = nu() + BL_RITME[0] * BL_DAG });
   blBewaar();
   if (blTestAan() && blTestKlaar(uit, mis, gezien)) return;
-  const tekst = gemeten < uit ? `Deze teksten waren nog best lastig. Je blijft bij de teksten van ${naamNiv(uit)}. Oefen rustig verder, dan gaat het steeds beter.`
+  const tekst = gemeten < uit && uit > voor ? `Deze teksten waren nog best lastig. Toch lees je verder met de teksten van ${naamNiv(uit)}, want dat niveau had je al gehaald. Oefen rustig verder, dan gaat het steeds beter.`
+    : gemeten < uit ? `Deze teksten waren nog best lastig. Je blijft bij de teksten van ${naamNiv(uit)}. Oefen rustig verder, dan gaat het steeds beter.`
     : B.begin ? 'Je begint met korte teksten. Gaat dat goed? Dan krijg je langere teksten.'
     : uit > start ? `Knap! Je leest al teksten van ${naamNiv(uit)}. Daar ga je mee verder.`
     : uit < start ? `Je begint met de teksten van ${naamNiv(uit)}. Zo bouw je het rustig op. Met de niveautoets ga je daarna weer een stap omhoog.`
