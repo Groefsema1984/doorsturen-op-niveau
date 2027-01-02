@@ -356,7 +356,7 @@
   "groep": 8,
   "titel": "Schrijven wat iemand zegt",
   "vragen": [
-   "Welke zin is goed geschreven?|'Ik ben klaar,' zegt Noor.|'Ik ben klaar' zegt Noor.|'Ik ben klaar:' zegt Noor.|47|Staat het stukje met zegt achteraan? Dan komt er een komma voor het laatste aanhalingsteken."
+   "Welke zin is goed geschreven?|'Ik ben klaar', zegt Noor.|'Ik ben klaar' zegt Noor.|'Ik ben klaar:' zegt Noor.|47|Staat het stukje met zegt achteraan? Dan komt er een komma na het laatste aanhalingsteken."
   ]
  },
  {
@@ -1175,7 +1175,7 @@
   "groep": 5,
   "titel": "De twaalf provincies",
   "vragen": [
-   "Welke provincie is gemaakt uit water?|Flevoland|Friesland|Zeeland|23|Flevoland is nieuw land. Het is gemaakt uit water."
+   "Welke provincie was vroeger water?|Flevoland|Friesland|Zeeland|23|Flevoland was vroeger water. Mensen hebben het water weggepompt."
   ]
  },
  {
@@ -2057,7 +2057,7 @@
   "groep": 5,
   "titel": "Wie wil dat jij iets doet?",
   "vragen": [
-   "Wat doet reclame met een product?|Het laat het mooier zien dan het is|Het laat zien wat er mis mee is|Het vertelt hoe het gemaakt wordt|20|Reclame wil dat je iets koopt. Het laat het product mooier zien dan het is."
+   "Wat doet reclame met een product?|Ze laat het mooier zien dan het is|Ze laat zien wat er mis mee is|Ze vertelt hoe het gemaakt wordt|20|Reclame wil dat je iets koopt. Ze laat het product mooier zien dan het is."
   ]
  },
  {
