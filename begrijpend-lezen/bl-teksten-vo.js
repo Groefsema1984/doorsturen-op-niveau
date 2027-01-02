@@ -8448,7 +8448,7 @@ const BL_SAM_KERN = {
   'v7-gz-5': ['telefoon|mobiel|scherm|gamen|filmpjes', 'slaap|slapen|slecht|moe|wakker', 'gang|wegleggen|weglegt|buiten de kamer|uitgeruster'],
   'v7-gz-6': ['eiwitshake|eiwit|shake|eiwitten|proteïne|poeder', 'spieren|trainen|training|sporten|rust|genoeg eiwit|niet nodig|normaal eten'],
   'v8-we-1': ['vaccin|vaccins|prik|vaccinatie|inenting', 'afweer|afweersysteem|lichaam|herkent|herkennen|traint|oefent|beschermt|antistoffen', 'verzwakte|onschadelijk|dood|stukje|ziekteverwekker|virus|bacterie'],
-  'v8-we-2': ['chatbot|AI|kunstmatige intelligentie|ChatGPT', 'voorspelt|voorspellen|woorden|raden', 'controleren|checken|onzin|fouten|klopt|klopt niet|niet altijd waar|niet waar'],
+  'v8-we-2': ['chatbot|AI|kunstmatige intelligentie|ChatGPT', 'voorspelt|voorspellen|woorden|raden', 'controleren|checken|onzin|fouten|klopt niet|niet altijd waar|niet waar'],
   'v8-we-3': ['experiment|proef|onderzoek', 'één ding|een ding|één factor|herhalen|herhaal|hypothese|onderzoeksvraag|conclusie'],
   'v8-we-4': ['tuinkers|kers|plantjes|planten', 'licht|donker', 'hoger|langer|bleek|slap|groen|stevig|groeien|groeiden'],
   'v8-we-5': ['Leeuwenhoek|Antoni|Delft|lakenkoopman', 'lenzen|lens|microscoop|vergrootglas', 'bacteriën|bacterie|kleine diertjes|beestjes|micro-organismen|eerste|als eerste'],

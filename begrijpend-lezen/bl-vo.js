@@ -4,7 +4,7 @@
 //    een klas, of is het de demo, dan komt bl-teksten-vo.js meteen mee, nog vóór bl.js start.
 // 2. Daarna: kiest het kind een klas in de groepkeuze, of komt er via het account een VO-niveau binnen, dan laden we het
 //    bestand eerst en gaan dan pas verder. Er gaat niets naar ons toe: het is alleen een extra bestand van deze site.
-const BL_VO_BESTAND = 'bl-teksten-vo.js?v=28';
+const BL_VO_BESTAND = 'bl-teksten-vo.js?v=29';
 const blVoGeladen = () => !!globalThis.BL_VO;
 // Groep 8 (niveau 6) heeft de niveautoets naar klas 1 nodig, en die staat in bl-teksten-vo.js: daarom vanaf groep 8 / niveau 6 laden (kwaliteitscontrole 1-1-2027).
 const blVoVoor = b => !!b && ((+b.groep || 0) >= 8 || (+b.niv || 0) >= 6 || (+b.hoogst || 0) >= 6);

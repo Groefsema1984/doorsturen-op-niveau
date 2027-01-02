@@ -5596,7 +5596,7 @@ BL_TEKSTEN.push(
         bw: [1, 3], hint: '', uitleg: 'Papa pakt een stoel. Die duwt Mila voor zich uit.' },
       { vh: 'structuur', vorm: 'klik', doel: 'zin', v: 'Hoe loopt het af? Klik op die zin.',
         ok: [[2, 3]], al: 2, hint: '', uitleg: 'Aan het eind schaatst Mila helemaal zelf.' },
-      { vh: 'woord', vorm: 'mc', v: 'Waarom geeft papa Mila een stoel?', o: [{ t: 'Dan valt ze niet meer', ok: 1 }, { t: 'Dan kan ze op de stoel zitten', f: 'eigen' }, { t: 'Dan gaat ze sneller', f: 'eigen' }], bw: [2, 1], hint: '', uitleg: 'Mila valt steeds om. Met de stoel valt ze niet meer.' }
+      { vh: 'infereren', vorm: 'mc', v: 'Waarom geeft papa Mila een stoel?', o: [{ t: 'Dan valt ze niet meer', ok: 1 }, { t: 'Dan kan ze op de stoel zitten', f: 'eigen' }, { t: 'Dan gaat ze sneller', f: 'eigen' }], bw: [2, 1], hint: '', uitleg: 'Mila valt steeds om. Met de stoel valt ze niet meer.' }
     ] },
 
   { id: 'toets2-12-3', thema: 'toets', niv: 2, toets: 1, versie: 2, nr: 3, titel: 'Een taart voor papa', pic: '🎂',
