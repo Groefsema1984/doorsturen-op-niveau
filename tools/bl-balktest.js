@@ -39,7 +39,8 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   const r6=await p.evaluate(()=>{ B=Object.assign(blLeeg(),{groep:5,niv:5,hoogst:5,instap:{d:'2026-12-01',g:5,niv:5}}); blNiveaus(); document.getElementById('blInstapKaart').click();
     SES.goed=0; instapVerder(SES); return B.niv });
   ok(r6===5,'instaptoets opnieuw met alles fout: niveau blijft 5 ('+r6+')');
-  const r7=await p.evaluate(()=>{ B=Object.assign(blLeeg(),{groep:5,niv:3,hoogst:3}); blBewaar(); blInstapStart(); SES.goed=0; instapVerder(SES); return B.niv });
+  // hoogst 0: niets verdiend (hoogst 3 in groep 5 = verdiend in groep 4, dat zakt niet meer, controle 31 ronde 2)
+  const r7=await p.evaluate(()=>{ B=Object.assign(blLeeg(),{groep:5,niv:3,hoogst:0}); blBewaar(); blInstapStart(); SES.goed=0; instapVerder(SES); return B.niv });
   ok(r7===2,'eerste instaptoets met alles fout: wel een niveau lager ('+r7+')');
   // met account: geen "opnieuw" onder Niveaus, en ook een eerste instaptoets laat het niveau niet zakken
   const r8=await p.evaluate(()=>{ B=Object.assign(blLeeg(),{groep:5,niv:5,hoogst:5,instap:{d:'2026-12-01',t:Date.now()-5*864e5,g:5,niv:5},gezin:{id:'k',code:'c',naam:''}}); blNiveaus();
@@ -57,6 +58,16 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(r8.niv===4,'account, instaptoets opnieuw met alles fout: niveau 4 blijft ('+r8.niv+')');
   ok(r8.verdiend===4,'account, eerste instaptoets maar al niveau 4 verdiend: blijft 4 ('+r8.verdiend+')');
   ok(!r8.zin.includes('passen precies')&&r8.zin.includes('nog best lastig'),'account, alles fout: geen "passen precies bij jou", wel een eerlijke zin (kwaliteitscontrole 1-1-2027)');
+  // controle 31 ronde 2: na een nieuwe groep precies op de grens (hoogst = niveau van de nieuwe groep) niet zakken
+  const rg=await p.evaluate(()=>{ const gz={id:'k',code:'c',naam:''}, uit={};
+    B=Object.assign(blLeeg(),{groep:6,niv:4,hoogst:4,instap:{d:'2026-09-01',t:Date.now()-120*864e5,g:5,niv:4},gezin:gz}); uit.open=blInstapOpen(); blInstapStart(); SES.goed=0; instapVerder(SES); uit.grens=B.niv; uit.zinGrens=document.body.textContent;
+    B=Object.assign(blLeeg(),{groep:6,niv:3,hoogst:4,instap:{d:'2026-09-01',t:Date.now()-120*864e5,g:5,niv:4},gezin:gz}); blInstapStart(); SES.goed=0; instapVerder(SES); uit.terug=B.niv; uit.zinTerug=document.body.textContent;
+    B=Object.assign(blLeeg(),{groep:6,niv:4,hoogst:0,gezin:gz}); blInstapStart(); SES.goed=0; instapVerder(SES); uit.echt=B.niv;
+    return uit });
+  ok(rg.open&&rg.grens===4,'nieuwe groep, al niveau 4 verdiend (= groep 6): eerste instaptoets alles fout blijft 4 ('+rg.grens+')');
+  ok(rg.zinGrens.includes('Je blijft bij'),'grens: de zin zegt "Je blijft bij"');
+  ok(rg.terug===4&&rg.zinTerug.includes('want dat niveau had je al gehaald')&&!rg.zinTerug.includes('Je blijft bij'),'eerst gezakt, verdiend niveau 4: terug naar 4 met een eerlijke zin ('+rg.terug+')');
+  ok(rg.echt===3,'echte eerste instaptoets (niets verdiend) in groep 6, alles fout: mag lager, niveau 3 ('+rg.echt+')');
   // oudervenster zonder account
   const r9=await p.evaluate(()=>{ B=Object.assign(blLeeg(),{groep:5,niv:3,hoogst:3}); blAccount(); const knop=!!document.getElementById('blVraagOuder');
     document.getElementById('blVraagOuder').click(); const kop=document.querySelector('#app h1').textContent;
