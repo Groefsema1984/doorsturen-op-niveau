@@ -56,6 +56,30 @@ let fout = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FOUT ') + m); i
   ok(await p.evaluate(() => /instaptoets/.test(document.body.innerText)), 'instaptoets: na herladen de vraag over de instaptoets');
   await p.click('#blHervatVerder'); await p.waitForTimeout(200);
   ok(await p.evaluate(() => SES && SES.instap && SES.instap.fase === 'a' && SES.instap.niv === 4 && SES.i === 1), 'instaptoets gaat verder in dezelfde fase bij vraag 2');
+  // controle 31 ronde 2: hervatten en dan echt afmaken, tot en met de uitslag (niveautoets en instaptoets)
+  await p.evaluate(() => { localStorage.removeItem('opn-toets-bl'); SES = null; B.groep = 6; B.niv = 4; blBewaar();
+    window.__uit = null; const o = toetsUitslag; toetsUitslag = function(s){ window.__uit = { goed: s.goed, res: s.res.slice(), n: s.rij.length }; return o.apply(this, arguments) } });
+  await p.evaluate(() => startToets()); await kies(); await kies(); await kies();
+  const voor = await p.evaluate(() => SES.res.slice());
+  await p.reload(); await p.waitForTimeout(400);
+  await p.evaluate(() => { window.__uit = null; const o = toetsUitslag; toetsUitslag = function(s){ window.__uit = { goed: s.goed, res: s.res.slice(), n: s.rij.length }; return o.apply(this, arguments) } });
+  await p.click('#blHervatVerder'); await p.waitForTimeout(200);
+  for (let n = 0; n < 40 && await p.evaluate(() => !!SES); n++) await kies();
+  const u = await p.evaluate(() => window.__uit);
+  ok(u && u.res.length === u.n, 'hervat en afgemaakt: elke vraag telt één keer mee (' + (u && u.res.length) + ' van ' + (u && u.n) + ')');
+  ok(u && u.goed === u.res.filter(Boolean).length, 'hervat en afgemaakt: het aantal goed klopt met de antwoorden (' + (u && u.goed) + ')');
+  ok(u && JSON.stringify(u.res.slice(0, 3)) === JSON.stringify(voor), 'de 3 antwoorden van vóór het herladen staan in de uitslag');
+  ok(await p.evaluate(() => /van de \d+<\/b> goed|van de \d+ goed/.test(document.body.innerHTML) && localStorage.getItem('opn-toets-bl') === null), 'de uitslag staat in beeld en de bewaarde toets is weg');
+  // instaptoets: hervatten en afmaken tot de uitslag, zonder dubbel tellen
+  await p.evaluate(() => { localStorage.removeItem('opn-toets-bl'); SES = null; B.groep = 6; B.niv = 4; B.instap = null; blBewaar(); startInstap(4, 'a', []) });
+  await kies(); await kies();
+  await p.reload(); await p.waitForTimeout(400);
+  await p.evaluate(() => { window.__iv = null; const o = instapVerder; instapVerder = function(s){ if (!window.__iv) window.__iv = { goed: s.goed, res: s.res.slice(), n: s.rij.length, i: s.i }; return o.apply(this, arguments) } });
+  await p.click('#blHervatVerder'); await p.waitForTimeout(200);
+  for (let n = 0; n < 60 && await p.evaluate(() => !!SES || !document.querySelector('.bl-klaar')); n++) await kies();
+  const iv = await p.evaluate(() => window.__iv);
+  ok(iv && iv.res.length === iv.n && iv.goed === iv.res.filter(Boolean).length, 'instaptoets hervat: eerste deel telt elke vraag één keer (' + (iv && iv.goed) + ' goed, ' + (iv && iv.res.length) + ' van ' + (iv && iv.n) + ')');
+  ok(await p.evaluate(() => !!document.querySelector('.bl-klaar') && /Instaptoets klaar/.test(document.body.innerText) && localStorage.getItem('opn-toets-bl') === null), 'instaptoets hervat: de uitslag "Instaptoets klaar" komt en de bewaarde toets is weg');
   await b.close(); srv.close();
   console.log(fout ? fout + ' fouten' : 'Toets hervatten: alles goed');
   process.exit(fout ? 1 : 0);

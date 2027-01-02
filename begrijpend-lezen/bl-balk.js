@@ -40,7 +40,8 @@ function blInstapStart(){
   // met een account zakt het niveau nooit door een instaptoets (zelfde regel als de andere vakken, thread 20)
   // de eerste keer telt de echte uitslag, ook met een account: te moeilijk = lager beginnen (keuze Sander 1-1-2027)
   // maar nooit onder een niveau dat het kind al verdiende (B.hoogst, bv. een gehaalde niveautoets of een ander toestel) (keuring 16)
-  B.instapWas = blInstapOpen() && !((B.hoogst || 0) > nivVanGroep(B.groep)) ? 0 : Math.max(B.niv || 0, B.hoogst || 0);
+  // ook niet als dat verdiende niveau precies het niveau van de nieuwe groep is (>=, controle 31 ronde 2)
+  B.instapWas = blInstapOpen() && !((B.hoogst || 0) >= nivVanGroep(B.groep)) ? 0 : Math.max(B.niv || 0, B.hoogst || 0);
   if (B.groep === 3 && instapBegin()) return startInstap(1, 'begin', []);
   startInstap(blInstapBeginNiv(), 'a', []);
 }
