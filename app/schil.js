@@ -437,7 +437,8 @@ function schilSlimBlok(OPEN, VG){
   const mn = r && !r.geschat && r.rest < 60 ? 'even' : `${min} ${min === 1 ? 'minuut' : 'minuten'}`;   /* onder een minuut: 'Nog even' (SR6) */
   /* nog niets te herhalen (nieuw kind): niet "herhalen" beloven (kwaliteitscontrole 1-1, expert-gedrag) */
   const niksHerhalen = !!(VG[p.een.id] && VG[p.een.id].h === 0);   /* alleen als het vak echt 0 meldt; geen h = onbekend */
-  const uitleg = !r ? (niksHerhalen ? `Eerst 10 minuten nieuwe stof bij ${esc(p.een.naam)}, stap voor stap. Daarna 10 minuten bij ${esc(p.twee.naam)}.` : `10 minuten herhalen bij ${esc(p.een.naam)}. Daarna 10 minuten nieuwe stof bij ${esc(p.twee.naam)}.`)
+  const geenStand = !VG[p.een.id];   /* nog geen instaptoets in dit vak: de ronde begint met de instaptoets (tweede controle, expert-ouders:5) */
+  const uitleg = !r ? (geenStand ? `Eerst de instaptoets van ${esc(p.een.naam)}. Zo weten we wat je al kunt.` : niksHerhalen ? `Eerst 10 minuten nieuwe stof bij ${esc(p.een.naam)}, stap voor stap. Daarna 10 minuten bij ${esc(p.twee.naam)}.` : `10 minuten herhalen bij ${esc(p.een.naam)}. Daarna 10 minuten nieuwe stof bij ${esc(p.twee.naam)}.`)
     : r.deel === 'nieuw' ? (r.geschat ? `Ga verder met nieuwe stof bij ${esc(p.twee.naam)}.` : `Nog ${mn} nieuwe stof bij ${esc(p.twee.naam)}.`)
     : (r.geschat ? `Ga verder met herhalen bij ${esc(p.een.naam)}.` : `Nog ${mn} herhalen bij ${esc(p.een.naam)}.`) + ` Daarna nieuwe stof bij ${esc(p.twee.naam)}.`;
   const klaar = schilSlimWeek().includes(schilDatum(0)), feest = /[?&]slimklaar=1/.test(schilSlimVan);
@@ -605,6 +606,7 @@ function schilPrivacy(){
       <li>We vragen niet je echte naam, je e-mailadres of je school. Je kiest zelf een bijnaam.</li>
       <li>We onthouden alleen wat je goed en fout doet. Zo krijg je vragen op jouw niveau.</li>
       <li>Er is geen reclame. We geven niets door aan andere bedrijven.</li>
+      <li>Mag je van je ouder hardop spreken bij Engels? Dan luistert de spraakdienst van je toestel mee.</li>
       <li>Alleen je ouder kan zien hoe het gaat. Oefen je op school, dan ziet je juf of meester het ook.</li>
       <li>Je ouder kan alles wissen met één knop.</li>
     </ul>
@@ -946,7 +948,7 @@ function schilKoppelLink(){
       schilGroepVanOuder(j.groep);
       localStorage.removeItem('opn-demo');
       location.replace(location.pathname + (winkelApp() ? '?winkel=1&gekoppeld=1' : '?gekoppeld=1'));
-    } catch (e) { fout(e.message || 'Koppelen lukte niet. Controleer je internet en probeer het opnieuw.'); knop.disabled = false; knop.textContent = 'Koppel' }
+    } catch (e) { fout(e instanceof TypeError || !e.message || /fetch|load failed|network/i.test(e.message) ? 'Koppelen lukte niet. Controleer je internet en probeer het opnieuw.' : e.message);   /* geen Engelse browsermelding (tweede controle) */ knop.disabled = false; knop.textContent = 'Koppel' }
   };
   knop.onclick = ok; i.onkeydown = e => { if (e.key === 'Enter') ok() };
   i.focus();
