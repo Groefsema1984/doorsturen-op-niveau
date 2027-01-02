@@ -2068,5 +2068,95 @@
   "vragen": [
    "Wat willen veel hoofdletters en uitroeptekens?|Je boos of bang maken|Het bericht beter leesbaar maken|Laten zien dat het echt nieuws is|47|Let op de toon. Veel hoofdletters en uitroeptekens willen je boos of bang maken."
   ]
+ },
+ {
+  "id": "t6-g-of-ch",
+  "vak": "taal",
+  "groep": 6,
+  "titel": "G of ch?",
+  "vragen": [
+   "Waarom schrijf je hoogte met een g?|Het komt van het woord hoog|Er staat geen t achter|Alle woorden met oo krijgen een g|41|Hoogte komt van hoog. Komt het woord van een woord met een g? Dan houd je de g."
+  ]
+ },
+ {
+  "id": "t7-meervoud-s-en",
+  "vak": "taal",
+  "groep": 7,
+  "titel": "Meervoud: -s, -'s of -en",
+  "vragen": [
+   "Waarom schrijf je opa's met een apostrof?|Het woord eindigt op een a|Het woord eindigt op -el|Het is een heel kort woord|39|Eindigt een woord op a, i, o, u of y? Dan zet je een apostrof voor de s."
+  ]
+ },
+ {
+  "id": "e6-can",
+  "vak": "engels",
+  "groep": 6,
+  "titel": "Can en can't",
+  "vragen": [
+   "Wat is can't voluit?|cannot|can do|can it|19|Can't is kort voor cannot. Je zegt het als één woord."
+  ]
+ },
+ {
+  "id": "n5-magneten",
+  "vak": "nt",
+  "groep": 5,
+  "titel": "Magneten",
+  "vragen": [
+   "Wat doet de naald van een kompas?|Die wijst naar het noorden|Die trekt hout aan|Die wijst naar de zon|56|De naald van een kompas is ook een magneet. Die wijst altijd naar het noorden."
+  ]
+ },
+ {
+  "id": "bs5-grondrechten",
+  "vak": "burgerschap",
+  "groep": 5,
+  "titel": "Grondrechten",
+  "vragen": [
+   "Welk grondrecht zegt dat je zelf kiest wat je gelooft?|Vrijheid van godsdienst|Vrijheid van meningsuiting|Gelijke behandeling|53|Vrijheid van godsdienst betekent: je mag zelf kiezen wat je gelooft. Of dat je niet gelooft."
+  ]
+ },
+ {
+  "id": "t6-vergelijken",
+  "vak": "taal",
+  "groep": 6,
+  "titel": "Groot, groter, grootst",
+  "vragen": [
+   "Wat wordt ver als je twee dingen vergelijkt?|verder|verer|verst|37|Eindigt het woord op een r? Dan komt er der achter. Ver wordt verder."
+  ]
+ },
+ {
+  "id": "t7-gevoelswoorden",
+  "vak": "taal",
+  "groep": 7,
+  "titel": "Woorden voor gevoel",
+  "vragen": [
+   "Wanneer ben je opgelucht?|Als iets spannends goed is afgelopen|Als iets tegenvalt|Als je wilt wat een ander heeft|19|Opgelucht ben je als iets spannends goed is afgelopen. Je zucht en ontspant."
+  ]
+ },
+ {
+  "id": "e7-continuous",
+  "vak": "engels",
+  "groep": 7,
+  "titel": "Wat gebeurt er nu?",
+  "vragen": [
+   "Hoe schrijf je run met -ing?|running|runing|runeing|47|Bij run komt er een extra n bij: running."
+  ]
+ },
+ {
+  "id": "n7-planten-groeien",
+  "vak": "nt",
+  "groep": 7,
+  "titel": "Hoe groeit een plant?",
+  "vragen": [
+   "Wat doen de wortels van een plant?|Ze houden de plant vast en nemen water op|Ze maken bloemen en zaadjes|Ze vangen het licht van de zon|29|De wortels houden de plant vast in de grond. Ze nemen ook water op."
+  ]
+ },
+ {
+  "id": "bs7-provincie",
+  "vak": "burgerschap",
+  "groep": 7,
+  "titel": "De provincie",
+  "vragen": [
+   "Wie benoemt de commissaris van de Koning?|De regering|De inwoners van de provincie|De burgemeester|41|De voorzitter is de commissaris van de Koning. Die wordt benoemd door de regering."
+  ]
  }
 ]

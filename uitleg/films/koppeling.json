@@ -345,6 +345,18 @@
   ],
   "t7-schema": [
    "L5.hoofdzaak"
+  ],
+  "t6-g-of-ch": [
+   "S4.g-ch"
+  ],
+  "t7-meervoud-s-en": [
+   "S5.meervoud"
+  ],
+  "t6-vergelijken": [
+   "Z4.vergelijken"
+  ],
+  "t7-gevoelswoorden": [
+   "W5.gevoel"
   ]
  },
  "typen": {
@@ -489,6 +501,12 @@
   ],
   "bs6-klopt-dit-bericht": [
    "desinfo.4"
+  ],
+  "bs5-grondrechten": [
+   "grondrechten.3"
+  ],
+  "bs7-provincie": [
+   "bestuur.5"
   ]
  },
  "lezen": {
@@ -840,6 +858,14 @@
   ],
   "n3-lichaam": [
    "M1.lichaam"
+  ],
+  "n5-magneten": [
+   "K3.kracht",
+   "K3.kracht.in"
+  ],
+  "n7-planten-groeien": [
+   "D5.plant",
+   "D5.plant.in"
   ]
  },
  "topo": {
@@ -895,6 +921,12 @@
   "e4-school": [
    "W2.school.horen",
    "W2.school.zin"
+  ],
+  "e6-can": [
+   "G4.can"
+  ],
+  "e7-continuous": [
+   "G5.continuous"
   ]
  },
  "economie": {
