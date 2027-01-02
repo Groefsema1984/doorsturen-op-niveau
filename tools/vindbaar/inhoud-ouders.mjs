@@ -185,7 +185,7 @@ export const OUDERS = [
     intro: 'Zoekt u een alternatief voor Squla, Junior Einstein of een andere oefenapp? Dit is wat Op Niveau uw kind biedt. Op Niveau is gemaakt door een docent en vader, die zag wat kinderen nodig hebben om stof echt te onthouden.',
     secties: [
       { kop: 'Wat Op Niveau uw kind biedt', kaarten: [
-        ['Groeit mee na groep 8', 'Bij Rekenen en Begrijpend Lezen oefent uw kind door tot en met 6 vwo, in dezelfde app.'],
+        ['Groeit mee na groep 8', 'Bij Rekenen, Taal, Engels, Begrijpend Lezen en Burgerschap oefent uw kind door tot en met 6 vwo, in dezelfde app.'],
         ['Uitleg bij de fout die uw kind maakt', 'Antwoordt uw kind bij 45 − 8 met 43? Dan deed het 8 − 5 in plaats van 5 − 8. De uitleg laat zien: eerst 5 eraf naar 40, dan nog 3 eraf naar 37. Bij Rekenen en Taal past de uitleg bij de denkfout.'],
         ['Slim herhalen', 'In de meeste vakken komt wat goed gaat terug na 2 dagen, 1 week, 2 weken, 1 maand en 2 maanden. Zo onthoudt uw kind het, ook voor de toets.'],
         ['Tien vakken in één app', 'Rekenen, Taal, Begrijpend Lezen, Engels, Topo, Typen, Geschiedenis, Natuur & Techniek, Verkeer en Burgerschap.'],

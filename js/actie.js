@@ -3,7 +3,15 @@
    Na 1 februari 2027 00:00 (NL) doet dit vanzelf niets meer. Alleen tekst in de pagina; de aanmelding zelf regelt de server. */
 (function () {
   var TOT = Date.UTC(2027, 0, 31, 23, 0, 0); // 1 februari 00:00 NL
-  if (Date.now() >= TOT) return;
+  /* Na de actie (1 februari t/m 2 maart 2027): één vaste regel voor gezinnen die in januari begonnen (kwaliteitscontrole 2-1, expert-website 4) */
+  var NA = Date.UTC(2027, 2, 2, 23, 0, 0); // 3 maart 00:00 NL
+  if (Date.now() >= TOT) {
+    if (Date.now() < NA) {
+      var naZet = function () { var l = document.querySelectorAll('[data-na-actie]'); for (var i = 0; i < l.length; i++) l[i].textContent = l[i].getAttribute('data-na-actie'); };
+      if (document.body) naZet(); else document.addEventListener('DOMContentLoaded', naZet);
+    }
+    return;
+  }
   var REGELS = [
     [/\b7 dagen gratis\b/g, '30 dagen gratis'],
     [/\bDe eerste 7 dagen zijn gratis\b/g, 'De eerste 30 dagen zijn gratis'],
