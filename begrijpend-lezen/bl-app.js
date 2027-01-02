@@ -46,8 +46,6 @@ const blSes = (k, v) => { try { if (v === undefined) return sessionStorage.getIt
 // ---------- voortgang voor het startscherm ----------
 function blVoortgang(){
   if (!B || !B.niv) return null;
-  // Nog geen uitslag (instaptoets gestopt, niets gelezen, geen toets): geen voortgang meesturen, dan blijft de tegel "Gratis instaptoets" (melding App Store 2-1-2027, zoals Topo en Verkeer)
-  if (!B.instap && !Object.keys(B.klaar || {}).length && !(B.toets || []).length) return null;
   const gelezen = BL_TEKSTEN.filter(t => !t.toets && !t.instap && !t.nieuws && t.niv === B.niv && B.klaar[t.id] != null).length;
   const per = BL_TEKSTEN.filter(t => !t.toets && !t.instap && !t.nieuws && t.niv === B.niv).length || 24;
   // Feit en mening (het laatste onderdeel) pas vanaf groep 7: daarvoor gaat er geen getal mee, dan blijft die cirkel leeg.
@@ -57,7 +55,8 @@ function blVoortgang(){
 function blStartUrl(){
   let u = location.hostname === 'raw.githack.com' ? 'https://raw.githack.com/Groefsema1984/doorsturen-op-niveau/claude/project-thread-alvmdi/app/index.html' : '../app/';
   if (BL_APP && location.hostname !== 'raw.githack.com') u = '../app/?winkel=1';
-  const v = blVoortgang();
+  // Nog geen uitslag (instaptoets gestopt, niets gelezen, geen toets): geen voortgang naar het startscherm, dan blijft de tegel "Gratis instaptoets" (melding App Store 2-1-2027, zoals Topo en Verkeer). Het ouderdossier blijft wel tellen.
+  const v = typeof B !== 'undefined' && B && (B.instap || Object.keys(B.klaar || {}).length || (B.toets || []).length) ? blVoortgang() : null;
   if (v) u += (u.indexOf('?') > -1 ? '&' : '?') + 'vg=' + ['lezen', v.n, Math.round(v.p), v.d.map(x => Math.max(0, Math.min(100, Math.round(x)))).join('.'), Math.min(999, v.h), Math.min(99999, Object.values(B.vh || {}).reduce((a, x) => a + (+(x && x.t) || 0), 0))].join('~');   /* 6e veld: aantal antwoorden, startscherm stuurt pas bij na 20 (doorsturen 281) */
   try {   // nog tijd over in een blok van de Slimme Start? Dan onthoudt het startscherm die rest voor vandaag (Sander 25-12)
     const tot = blSlimTot(), deel = blSes('opn-slim-deel') || (tot ? 'vak' : '');   /* 'vak' = Slimme Start van alleen dit vak (Sander 27-12) */
