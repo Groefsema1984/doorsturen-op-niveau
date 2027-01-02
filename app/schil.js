@@ -610,7 +610,7 @@ function schilPrivacy(){
       <li>Alleen je ouder kan zien hoe het gaat. Oefen je op school, dan ziet je juf of meester het ook.</li>
       <li>Je ouder kan alles wissen met één knop.</li>
     </ul>
-    <p class="zacht klein">Voor ouders: alles staat in de <a href="${SITE}/privacy.html">privacyverklaring</a>.</p>
+    <p class="zacht klein">Voor ouders: alles staat in de <a href="${SITE}/app/privacy.html">privacyverklaring</a>.</p>
     <div class="s-dlgknoppen"><button class="on-knop on-knop-actie" id="sDlgDicht">Begrepen</button></div></div>`;
   d.addEventListener('click', e => { if (e.target === d) schilSluit() });
   document.body.appendChild(d);
